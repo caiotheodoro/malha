@@ -77,26 +77,94 @@
    "matched_defects": [
     1
    ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00102",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "1389.30",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00102",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "14743.79",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00102",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "18493.79",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-pro",
+   "world_id": "malha-2025-00102",
+   "episodes": 3,
+   "episode_losses": [
+    "1639.30",
+    "2889.30",
+    "2139.30"
+   ],
+   "episode_calls": [
+    41,
+    41,
+    41
+   ],
+   "loss_spread_brl": "1250.00",
+   "n_findings": 4,
+   "n_tool_calls": 41,
+   "tp": 1.0,
+   "fp": 3.3333333333333335,
+   "fn": 1.0,
+   "precision": 0.2976190476190476,
+   "recall": 0.5,
+   "expected_loss_brl": "2222.63",
+   "matched_defects": [
+    1
+   ]
   }
  ],
  "vs_file_as_is": {
   "primary": "gemini-pro",
   "baseline": "file_as_is",
-  "n_worlds": 1,
-  "mean_diff_brl": "-30627.60",
+  "n_worlds": 2,
+  "mean_diff_brl": "-21574.38",
   "ci95_brl": [
    "-30627.60",
-   "-30627.60"
+   "-12521.16"
   ],
   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
  },
  "vs_malha_rules": {
   "primary": "gemini-pro",
   "baseline": "malha_rules",
-  "n_worlds": 1,
-  "mean_diff_brl": "1080.34",
+  "n_worlds": 2,
+  "mean_diff_brl": "956.835",
   "ci95_brl": [
-   "1080.34",
+   "833.33",
    "1080.34"
   ],
   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"

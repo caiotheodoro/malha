@@ -9,7 +9,6 @@ import json
 import subprocess
 import sys
 
-DATASET = "/kaggle/input/malha-traces/traces.jsonl"
 OUT = "/kaggle/working/lora-qwen3-8b-v1"
 
 SFT_SRC = r'''
@@ -36,9 +35,8 @@ def train(dataset_path: str, out_dir: str, epochs: int = 2,
     cfg = SFTConfig(
         output_dir=out_dir, num_train_epochs=epochs,
         per_device_train_batch_size=1, gradient_accumulation_steps=8,
-        learning_rate=2e-4, lr_scheduler_type="cosine", warmup_ratio=0.05,
-        logging_steps=5, save_strategy="epoch", report_to=[], seed=11,
-        max_seq_length=max_len)
+        learning_rate=2e-4, logging_steps=5, save_strategy="epoch",
+        report_to=[], seed=11, max_length=max_len)
     trainer = SFTTrainer(model=model, tokenizer=tok, train_dataset=ds, args=cfg)
     stats = trainer.train()
     trainer.save_model(out_dir)
@@ -54,6 +52,13 @@ if __name__ == "__main__":
     a = ap.parse_args()
     print(json.dumps(train(a.dataset, a.out, a.epochs)))
 '''
+
+import glob
+import os
+print("input tree:", os.listdir("/kaggle/input") if os.path.isdir("/kaggle/input") else "NONE")
+hits = glob.glob("/kaggle/input/**/traces.jsonl", recursive=True)
+print("traces found:", hits)
+DATASET = hits[0]
 
 subprocess.run([sys.executable, "-m", "pip", "install", "-q",
                 "unsloth", "trl", "datasets"], check=True)

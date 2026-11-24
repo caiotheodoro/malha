@@ -27,9 +27,8 @@ def train(dataset_path: str, out_dir: str, epochs: int = 2,
     cfg = SFTConfig(
         output_dir=out_dir, num_train_epochs=epochs,
         per_device_train_batch_size=1, gradient_accumulation_steps=8,
-        learning_rate=2e-4, lr_scheduler_type="cosine", warmup_ratio=0.05,
-        logging_steps=5, save_strategy="epoch", report_to=[], seed=11,
-        max_seq_length=max_len, dataset_text_field="messages")
+        learning_rate=2e-4, logging_steps=5, save_strategy="epoch",
+        report_to=[], seed=11, max_length=max_len)
     trainer = SFTTrainer(model=model, tokenizer=tok, train_dataset=ds, args=cfg)
     stats = trainer.train()
     trainer.save_model(out_dir)

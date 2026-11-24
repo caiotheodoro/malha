@@ -16,7 +16,6 @@ dist/
 # generated artifacts (worlds, trajectories, runs) — regenerated, not committed
 results/generated/
 worlds/
-worlds/
 artifacts/
 data/raw/
 *.parquet

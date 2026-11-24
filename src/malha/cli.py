@@ -6,9 +6,9 @@ import json
 import sys
 from decimal import Decimal
 from pathlib import Path
+from typing import Annotated
 
 import typer
-from typing import Annotated
 
 app = typer.Typer(help="malha — SPED-native RLVR environment for accounting agents")
 

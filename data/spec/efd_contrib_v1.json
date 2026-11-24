@@ -1,0 +1,2023 @@
+{
+  "provenance": {
+    "source_url": "https://github.com/sped-br/python-sped/blob/master/sped/efd/pis_cofins_registros.py",
+    "source_sha256": "bd5249aef28c786ab6f259fbc8f2e9e024577db9ca3dd09d42707149d974f82a",
+    "extracted_at": "2026-11-24",
+    "note": "Seed spec transcoded from python-sped encodings of the official leiaute. See data/spec/EXTRACTION.md for the verification trigger against the official Guia Pratico."
+  },
+  "coverage": [
+    "0000",
+    "0001",
+    "0110",
+    "0140",
+    "0150",
+    "0190",
+    "0200",
+    "0990",
+    "A001",
+    "A100",
+    "A170",
+    "A990",
+    "C001",
+    "C010",
+    "C100",
+    "C170",
+    "C190",
+    "C500",
+    "C501",
+    "C505",
+    "C990",
+    "M001",
+    "M100",
+    "M105",
+    "M200",
+    "M500",
+    "M505",
+    "M600",
+    "M990",
+    "9001",
+    "9900",
+    "9990",
+    "9999"
+  ],
+  "records": {
+    "0000": {
+      "description": "Abertura do Arquivo Digital e Identificação da Pessoa Jurídica >>> line = '|0000|002|0|||01042011|30042011|EMPRESA YYY|77777777000191|MG|3106200||00|0|' >>> r = Registro0000(line) >>> r.REG '0000' >>> r.COD_VER '002' >>> r.TIPO_ESCRIT '0'",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0000",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_VER",
+          "length": 3,
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 5,
+          "code": "NUM_REC_ANTERIOR",
+          "length": 41,
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "DT_INI",
+          "required": true,
+          "kind": "date"
+        },
+        {
+          "index": 7,
+          "code": "DT_FIN",
+          "required": true,
+          "kind": "date"
+        },
+        {
+          "index": 8,
+          "code": "NOME",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 10,
+          "code": "UF",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 11,
+          "code": "COD_MUN",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 12,
+          "code": "SUFRAMA",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 13,
+          "code": "IND_NAT_PJ",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 14,
+          "code": "IND_ATIV",
+          "required": true,
+          "kind": "text"
+        }
+      ]
+    },
+    "0001": {
+      "description": "Abertura do Bloco 0",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0001",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_MOV",
+          "required": true,
+          "kind": "text"
+        }
+      ]
+    },
+    "0110": {
+      "description": "Regimes de Apuração da Contribuição Social e de Apropriação de Crédito",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0110",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_INC_TRIB",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "IND_APRO_CRED",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "COD_TIPO_CONT",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "IND_REG_CUM",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "0140": {
+      "description": "Tabela de Cadastro de Estabelecimento",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0140",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_EST",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "NOME",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 5,
+          "code": "UF",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 6,
+          "code": "IE",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "COD_MUN",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 8,
+          "code": "IM",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "SUFRAMA",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "0150": {
+      "description": "Tabela de Cadastro do Participante",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0150",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_PART",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "NOME",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 4,
+          "code": "COD_PAIS",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 6,
+          "code": "CPF",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "IE",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "COD_MUN",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "SUFRAMA",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 10,
+          "code": "END",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 11,
+          "code": "NUM",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 12,
+          "code": "COMPL",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 13,
+          "code": "BAIRRO",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "0190": {
+      "description": "Identificação das Unidades de Medida",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0190",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "UNID",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "DESCR",
+          "required": true,
+          "kind": "text"
+        }
+      ]
+    },
+    "0200": {
+      "description": "Tabela de Identificação do Item (Produtos e Serviços)",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0200",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_ITEM",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "DESCR_ITEM",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 4,
+          "code": "COD_BARRA",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "COD_ANT_ITEM",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "UNID_INV",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "TIPO_ITEM",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 8,
+          "code": "COD_NCM",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "EX_IPI",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 10,
+          "code": "COD_GEN",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 11,
+          "code": "COD_LST",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 12,
+          "code": "ALIQ_ICMS",
+          "kind": "numeric",
+          "required": false
+        }
+      ]
+    },
+    "0990": {
+      "description": "Encerramento do Bloco 0",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0990",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "QTD_LIN_0",
+          "required": true,
+          "kind": "numeric"
+        }
+      ]
+    },
+    "A001": {
+      "description": "Abertura do Bloco A",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "A001",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_MOV",
+          "required": true,
+          "kind": "text"
+        }
+      ]
+    },
+    "A100": {
+      "description": "Documento – Nota Fiscal de Serviço",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "A100",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_OPER",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "IND_EMIT",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 4,
+          "code": "COD_PART",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "COD_SIT",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 6,
+          "code": "SER",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "SUB",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "NUM_DOC",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 9,
+          "code": "CHV_NFSE",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 10,
+          "code": "DT_DOC",
+          "required": true,
+          "kind": "date"
+        },
+        {
+          "index": 11,
+          "code": "DT_EXE_SERV",
+          "required": true,
+          "kind": "date"
+        },
+        {
+          "index": 12,
+          "code": "VL_DOC",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 13,
+          "code": "IND_PGTO",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 14,
+          "code": "VL_DESC",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 15,
+          "code": "VL_BC_PIS",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 16,
+          "code": "VL_PIS",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 17,
+          "code": "VL_BC_COFINS",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 18,
+          "code": "VL_COFINS",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 19,
+          "code": "VL_PIS_RET",
+          "fixed": "",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 20,
+          "code": "VL_COFINS_RET",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 21,
+          "code": "VL_ISS",
+          "kind": "numeric",
+          "required": false
+        }
+      ]
+    },
+    "A170": {
+      "description": "Complemento de Documento – Itens do Documento",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "A170",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "NUM_ITEM",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "COD_ITEM",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 4,
+          "code": "DESCR_COMPL",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "VL_ITEM",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 6,
+          "code": "VL_DESC",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "NAT_BC_CRED",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "IND_ORIG_CRED",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "CST_PIS",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 10,
+          "code": "VL_BC_PIS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 11,
+          "code": "ALIQ_PIS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 12,
+          "code": "VL_PIS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 13,
+          "code": "CST_COFINS",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 14,
+          "code": "VL_BC_COFINS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 15,
+          "code": "ALIQ_COFINS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 16,
+          "code": "VL_COFINS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 17,
+          "code": "COD_CTA",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 18,
+          "code": "COD_CCUS",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "A990": {
+      "description": "Encerramento do Bloco A",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "A990",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "QTD_LIN_A",
+          "required": true,
+          "kind": "numeric"
+        }
+      ]
+    },
+    "C001": {
+      "description": "Abertura do Bloco C",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "C001",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_MOV",
+          "required": true,
+          "kind": "text"
+        }
+      ]
+    },
+    "C010": {
+      "description": "Identificação do Estabelecimento",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "C010",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 3,
+          "code": "IND_ESCRI",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "C100": {
+      "description": "Documento - Nota Fiscal (código 01), Nota Fiscal Avulsa (código 1B), Nota Fiscal de Produtor (código 04) e NF-e (código 55)",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "C100",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_OPER",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "IND_EMIT",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 4,
+          "code": "COD_PART",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 5,
+          "code": "COD_MOD",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 6,
+          "code": "COD_SIT",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 7,
+          "code": "SER",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "NUM_DOC",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 10,
+          "code": "CHV_NFE",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 11,
+          "code": "DT_DOC",
+          "kind": "date",
+          "required": false
+        },
+        {
+          "index": 12,
+          "code": "DT_E_S",
+          "required": true,
+          "kind": "date"
+        },
+        {
+          "index": 13,
+          "code": "VL_DOC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 14,
+          "code": "VL_DESC",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 15,
+          "code": "VL_ABAT_NT",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 16,
+          "code": "VL_MERC",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 17,
+          "code": "IND_FRT",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 18,
+          "code": "VL_FRT",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 19,
+          "code": "VL_SEG",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 20,
+          "code": "VL_OUT_DA",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 21,
+          "code": "VL_BC_ICMS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 22,
+          "code": "VL_ICMS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 23,
+          "code": "VL_BC_ICMS_ST",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 24,
+          "code": "VL_ICMS_ST",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 25,
+          "code": "VL_IPI",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 26,
+          "code": "VL_PIS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 27,
+          "code": "VL_COFINS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 28,
+          "code": "VL_PIS_ST",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 29,
+          "code": "VL_COFINS_ST",
+          "kind": "numeric",
+          "required": false
+        }
+      ]
+    },
+    "C170": {
+      "description": "Complemento de Documento – Itens do Documento (códigos 01, 1B, 04 e 55)",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "C170",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "NUM_ITEM",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "COD_ITEM",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 4,
+          "code": "DESCR_COMPL",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "QTD",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "UNID",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "VL_ITEM",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 8,
+          "code": "VL_DESC",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "IND_MOV",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 10,
+          "code": "CST_ICMS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 11,
+          "code": "CFOP",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 12,
+          "code": "COD_NAT",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 13,
+          "code": "VL_BC_ICMS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 14,
+          "code": "ALIQ_ICMS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 15,
+          "code": "VL_ICMS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 16,
+          "code": "VL_BC_ICMS_ST",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 17,
+          "code": "ALIQ_ST",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 18,
+          "code": "VL_ICMS_ST",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 19,
+          "code": "IND_APUR",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 20,
+          "code": "CST_IPI",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 21,
+          "code": "COD_ENQ",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 22,
+          "code": "VL_BC_IPI",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 23,
+          "code": "ALIQ_IPI",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 24,
+          "code": "VL_IPI",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 25,
+          "code": "CST_PIS",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 26,
+          "code": "VL_BC_PIS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 27,
+          "code": "ALIQ_PIS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 28,
+          "code": "QUANT_BC_PIS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 29,
+          "code": "ALIQ_PIS_QUANT",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 30,
+          "code": "VL_PIS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 31,
+          "code": "CST_COFINS",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 32,
+          "code": "VL_BC_COFINS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 33,
+          "code": "ALIQ_COFINS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 34,
+          "code": "QUANT_BC_COFINS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 35,
+          "code": "ALIQ_COFINS_QUANT",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 36,
+          "code": "VL_COFINS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 37,
+          "code": "COD_CTA",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "C190": {
+      "description": "Consolidação de Notas Fiscais Eletrônicas (Código 55) – Operações de Aquisição com Direito a Crédito, e Operações de Devolução de Compras e Vendas.",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "C190",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_MOD",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "DT_REF_INI",
+          "required": true,
+          "kind": "date"
+        },
+        {
+          "index": 4,
+          "code": "DT_REF_FIN",
+          "required": true,
+          "kind": "date"
+        },
+        {
+          "index": 5,
+          "code": "COD_ITEM",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 6,
+          "code": "COD_NCM",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "EX_IPI",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "VL_TOT_ITEM",
+          "required": true,
+          "kind": "numeric"
+        }
+      ]
+    },
+    "C500": {
+      "description": "Nota Fiscal/Conta de Energia Elétrica (Código 06), Nota Fiscal/Conta de fornecimento D’água Canalizada (Código 29) e Nota Fiscal/Consumo Fornecimento de Gás (Código 28) – Documentos de Entrada / Aquisição com Crédito",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "C500",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_PART",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "COD_MOD",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 4,
+          "code": "COD_SIT",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 5,
+          "code": "SER",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "SUB",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "NUM_DOC",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 8,
+          "code": "DT_DOC",
+          "required": true,
+          "kind": "date"
+        },
+        {
+          "index": 9,
+          "code": "DT_ENT",
+          "kind": "date",
+          "required": false
+        },
+        {
+          "index": 10,
+          "code": "VL_DOC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 11,
+          "code": "VL_ICMS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 12,
+          "code": "COD_INF",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 13,
+          "code": "VL_PIS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 14,
+          "code": "VL_COFINS",
+          "kind": "numeric",
+          "required": false
+        }
+      ]
+    },
+    "C501": {
+      "description": "Complemento da operação (Códigos 06, 28 e 29) – PIS/PASEP",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "C501",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "CST_PIS",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "VL_ITEM",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 4,
+          "code": "NAT_BC_CRED",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "VL_BC_PIS",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 6,
+          "code": "ALIQ_PIS",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 7,
+          "code": "VL_PIS",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 8,
+          "code": "COD_CTA",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "C505": {
+      "description": "Complemento da operação (Códigos 06, 28 e 29) – COFINS",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "C505",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "CST_COFINS",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "VL_ITEM",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 4,
+          "code": "NAT_BC_CRED",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "VL_BC_COFINS",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 6,
+          "code": "ALIQ_COFINS",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 7,
+          "code": "VL_COFINS",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 8,
+          "code": "COD_CTA",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "C990": {
+      "description": "Encerramento do Bloco C",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "C990",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "QTD_LIN_C",
+          "required": true,
+          "kind": "numeric"
+        }
+      ]
+    },
+    "M001": {
+      "description": "Abertura do Bloco M",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "M001",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_MOV",
+          "required": true,
+          "kind": "text"
+        }
+      ]
+    },
+    "M100": {
+      "description": "Crédito de PIS/PASEP Relativo ao Período",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "M100",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_CRED",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "IND_CRED_ORI",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 4,
+          "code": "VL_BC_PIS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "ALIQ_PIS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "QUANT_BC_PIS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "ALIQ_PIS_QUANT",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "VL_CRED",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 9,
+          "code": "VL_AJUS_ACRES",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 10,
+          "code": "VL_AJUS_REDUC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 11,
+          "code": "VL_CRED_DIF",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 12,
+          "code": "VL_CRED_DISP",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 13,
+          "code": "IND_DESC_CRED",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 14,
+          "code": "VL_CRED_DESC",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 15,
+          "code": "SLD_CRED",
+          "required": true,
+          "kind": "text"
+        }
+      ]
+    },
+    "M105": {
+      "description": "Detalhamento da Base de Cálculo do Crédito Apurado no Período – PIS/PASEP",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "M105",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "NAT_BC_CRED",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "CST_PIS",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 4,
+          "code": "VL_BC_PIS_TOT",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "VL_BC_PIS_CUM",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "VL_BC_PIS_NC",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "VL_BC_PIS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "QUANT_BC_PIS_TOT",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "QUANT_BC_PIS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 10,
+          "code": "DESC_CRED",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "M200": {
+      "description": "Consolidação da Contribuição para o PIS/PASEP do Período",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "M200",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "VL_TOT_CONT_NC_PER",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 3,
+          "code": "VL_TOT_CRED_DESC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 4,
+          "code": "VL_TOT_CRED_DESC_ANT",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 5,
+          "code": "VL_TOT_CONT_NC_DEV",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 6,
+          "code": "VL_RET_NC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 7,
+          "code": "VL_OUT_DED_NC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 8,
+          "code": "VL_CONT_NC_REC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 9,
+          "code": "VL_TOT_CONT_CUM_PER",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 10,
+          "code": "VL_RET_CUM",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 11,
+          "code": "VL_OUT_DED_CUM",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 12,
+          "code": "VL_CONT_CUM_REC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 13,
+          "code": "VL_TOT_CONT_REC",
+          "required": true,
+          "kind": "numeric"
+        }
+      ]
+    },
+    "M500": {
+      "description": "Crédito de COFINS Relativo ao Período",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "M500",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_CRED",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "IND_CRED_ORI",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 4,
+          "code": "VL_BC_COFINS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "ALIQ_COFINS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "QUANT_BC_COFINS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "ALIQ_COFINS_QUANT",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "VL_CRED",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 9,
+          "code": "VL_AJUS_ACRES",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 10,
+          "code": "VL_AJUS_REDUC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 11,
+          "code": "VL_CRED_DIFER",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 12,
+          "code": "VL_CRED_DISP",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 13,
+          "code": "IND_DESC_CRED",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 14,
+          "code": "VL_CRED_DESC",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 15,
+          "code": "SLD_CRED",
+          "required": true,
+          "kind": "text"
+        }
+      ]
+    },
+    "M505": {
+      "description": "Detalhamento da Base de Cálculo do Crédito Apurado no Período – COFINS",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "M505",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "NAT_BC_CRED",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "CST_COFINS",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 4,
+          "code": "VL_BC_COFINS_TOT",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "VL_BC_COFINS_CUM",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "VL_BC_COFINS_NC",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "VL_BC_COFINS",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "QUANT_BC_COFINS_TOT",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "QUANT_BC_COFINS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 10,
+          "code": "DESC_CRED",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "M600": {
+      "description": "Consolidação da Contribuição para a Seguridade Social - COFINS do Período",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "M600",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "VL_TOT_CONT_NC_PER",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 3,
+          "code": "VL_TOT_CRED_DESC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 4,
+          "code": "VL_TOT_CRED_DESC_ANT",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 5,
+          "code": "VL_TOT_CONT_NC_DEV",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 6,
+          "code": "VL_RET_NC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 7,
+          "code": "VL_OUT_DED_NC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 8,
+          "code": "VL_CONT_NC_REC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 9,
+          "code": "VL_TOT_CONT_CUM_PER",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 10,
+          "code": "VL_RET_CUM",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 11,
+          "code": "VL_OUT_DED_CUM",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 12,
+          "code": "VL_CONT_CUM_REC",
+          "required": true,
+          "kind": "numeric"
+        },
+        {
+          "index": 13,
+          "code": "VL_TOT_CONT_REC",
+          "required": true,
+          "kind": "numeric"
+        }
+      ]
+    },
+    "M990": {
+      "description": "Encerramento do Bloco M",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "M990",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "QTD_LIN_M",
+          "required": true,
+          "kind": "numeric"
+        }
+      ]
+    },
+    "9001": {
+      "description": "Abertura do Bloco 9",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "9001",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_MOV",
+          "required": true,
+          "kind": "text"
+        }
+      ]
+    },
+    "9900": {
+      "description": "Registros do Arquivo",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "9900",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "REG_BLC",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "index": 3,
+          "code": "QTD_REG_BLC",
+          "required": true,
+          "kind": "numeric"
+        }
+      ]
+    },
+    "9990": {
+      "description": "Encerramento do Bloco 9",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "9990",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "QTD_LIN_9",
+          "required": true,
+          "kind": "numeric"
+        }
+      ]
+    },
+    "9999": {
+      "description": "Encerramento do Arquivo Digital",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "9999",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "QTD_LIN",
+          "required": true,
+          "kind": "numeric"
+        }
+      ]
+    }
+  },
+  "missing_from_source": []
+}

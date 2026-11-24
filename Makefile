@@ -1,0 +1,24 @@
+.PHONY: spec sync validate test lint generate verify privacy-gate
+
+spec:        ## extract spec tables from vendored sources
+	uv run python scripts/extract_spec.py
+
+sync:        ## install deps
+	uv sync --extra dev
+
+validate: lint test privacy-gate  ## the exit condition
+
+lint:
+	uv run ruff check src tests scripts
+
+test:
+	uv run pytest
+
+generate:    ## generate one clean world (determinism demo)
+	uv run malha generate --seed 42 --out results/generated/seed42
+
+verify:      ## run the verifier stack on the last generated world
+	uv run malha verify results/generated/seed42
+
+privacy-gate:  ## fail if private material leaked outside docs/private
+	@test ! -d docs/private || (echo "docs/private must stay untracked" && git ls-files docs/private | grep -q . && exit 1 || exit 0)

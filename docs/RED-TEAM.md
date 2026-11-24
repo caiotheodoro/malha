@@ -1,0 +1,43 @@
+# RED-TEAM — attacks on malha's own claims
+
+Run before any submission. Each attack names what it would break. Findings go
+here unedited; broken claims are published broken.
+
+## Attack list
+
+1. **Oracle leak.** Search the codebase for a path where the oracle, a tool,
+   or a prompt template reads `truth/defects.json` or generator internals.
+   Breaks: every priced number.
+2. **Citation-anchor drift.** Inject a defect, then check its anchor span
+   actually resolves to the injected site after rendering — record + line
+   inside the span. Off-by-one breaks G-c.
+3. **FP-cost calibration.** If `rework_cost_per_fp` dominates all exposures,
+   `flag_everything` still loses for arithmetic reasons — the G-e guard is
+   doing the ranking, not detection. Report per-profile decomposition.
+4. **Spec-subset overclaim.** A headline like "validates ECD" is false — we
+   validate 26 records' declared fields. Any doc implying more is a finding.
+5. **Generator unrealism.** Compare generated balancete/statement
+   distributions vs SICONFI-MSC and CVM-DFP aggregates (data agent's
+   calibration report). A world whose receita pattern a human auditor would
+   reject is a world the agent may be shortcutting.
+6. **Tinker irreproducibility.** If a trained result cannot name job ID,
+   seed, renderer config and sampling params, it is not a result. Check the
+   run log completeness before quoting any trained number.
+7. **Leilâute drift.** `data/spec` is transcoded from python-sped, not from
+   the Guia Prático PDF. `EXTRACTION.md` names the cross-check; if a v1
+   record differs from the official table, D006's reversal clause fires.
+8. **Contamination via texture.** CGU NF-e product descriptions are public —
+   a model may have memorized vocabulary. Held-out surface-forms guard (§4.4)
+   covers defect patterns; vocabulary memorization is named here as a
+   residual threat, not covered.
+9. **`malha_rules` floor gaming.** An agent could echo the engine's own
+   output if tools expose it. `run_check` returns rule results *without*
+   oracle knowledge — but verify no tool leaks `detectable_by` mappings.
+10. **Currency/rounding.** Decimal vs float drift in loss aggregation. Test:
+    hand-computed micro-case in `test_loss.py`.
+
+## Findings log
+
+| Date | Attack | Result | Disposition |
+|---|---|---|---|
+| — | — | none run yet — P0 | — |

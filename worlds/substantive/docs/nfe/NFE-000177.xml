@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe55167050867853996961095129954141051728301778">
+      <ide><nNF>000177</nNF><serie>1</serie><dhEmi>2025-11-06</dhEmi></ide>
+      <emit><CNPJ>99214933000149</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99341737000135</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>6941.46</vProd></prod></det>
+      <total><vNF>6941.46</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

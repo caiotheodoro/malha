@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78709226647299189917607858057724429894149626">
+      <ide><nNF>000087</nNF><serie>1</serie><dhEmi>2025-06-02</dhEmi></ide>
+      <emit><CNPJ>99050877000154</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99952503000124</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>27277.92</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>76837.80</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>38809.08</vProd></prod></det>
+      <total><vNF>142924.80</vNF><vPIS>2358.26</vPIS><vCOFINS>10862.28</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

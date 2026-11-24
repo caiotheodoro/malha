@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05576522733431524274426200202279299948764143">
+      <ide><nNF>000105</nNF><serie>1</serie><dhEmi>2025-07-18</dhEmi></ide>
+      <emit><CNPJ>99337981000124</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99914215000185</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>106136.28</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>108756.96</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>89175.45</vProd></prod></det>
+      <total><vNF>304068.69</vNF><vPIS>5017.13</vPIS><vCOFINS>23109.22</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34679293721015579507982117828694602840241810">
+      <ide><nNF>000087</nNF><serie>1</serie><dhEmi>2025-06-19</dhEmi></ide>
+      <emit><CNPJ>99337981000124</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99914215000185</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>39505.60</vProd></prod></det>
+      <total><vNF>39505.60</vNF><vPIS>651.84</vPIS><vCOFINS>3002.43</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

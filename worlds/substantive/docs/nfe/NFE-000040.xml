@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe85110284700671884380794812791296209005050693">
+      <ide><nNF>000040</nNF><serie>1</serie><dhEmi>2025-03-24</dhEmi></ide>
+      <emit><CNPJ>99499370000182</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99341737000135</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>18834.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>26510.70</vProd></prod></det>
+      <total><vNF>45345.54</vNF><vPIS>748.20</vPIS><vCOFINS>3446.26</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

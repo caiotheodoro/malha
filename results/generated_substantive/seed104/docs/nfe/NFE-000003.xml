@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53141557768393295219526493331859223052304972">
+      <ide><nNF>000003</nNF><serie>1</serie><dhEmi>2025-01-26</dhEmi></ide>
+      <emit><CNPJ>99007070000139</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99914215000185</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>12072.15</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>24140.80</vProd></prod></det>
+      <total><vNF>36212.95</vNF><vPIS>597.51</vPIS><vCOFINS>2752.18</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

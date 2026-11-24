@@ -27,3 +27,24 @@ def test_injected_world_oracle_agreement(tmp_path):
     defects = json.loads((d / "defects.json").read_text())
     gate = agreement(defects, findings)
     assert gate["agreement"] == 1.0, gate["per_defect"]
+
+
+import pytest
+
+
+@pytest.mark.parametrize("cls", ["transitoria_parking", "expense_personal_mixed",
+                                 "cutoff_violation",
+                                 "pis_cofins_ineligible_credit"])
+def test_substantive_oracle_agreement(tmp_path, cls):
+    """Substantive classes are verified by oracle_check on artifacts, not by
+    engine findings — the engine must stay silent on them (C2's premise)."""
+    w = build_world(23, defect_classes=[cls])
+    d = tmp_path / "w"
+    emit(w, d)
+    ecd, efd, post = _texts(d)
+    findings = recompute(ecd, efd, post)
+    defects = json.loads((d / "defects.json").read_text())
+    gate = agreement(defects, findings, efd, post)
+    assert gate["agreement"] == 1.0, gate["per_defect"]
+    cls_hits = [f for f in findings if f.get("defect_class") == cls]
+    assert cls_hits == [], f"engine detected a judgment class: {cls_hits}"

@@ -8,7 +8,11 @@ the same record and key.
 
 from __future__ import annotations
 
+import json
+from decimal import Decimal
+
 from ..engine import invariants, layout, malha
+from ..records import parse_file
 
 FINDING_TO_CLASS = {
     "INV-LCTO-BAL": "unbalanced_entry",
@@ -38,6 +42,101 @@ def recompute(ecd_text: str, efd_text: str, postings_text: str) -> list[dict]:
     return out
 
 
+def _postings(postings_text: str) -> list[dict]:
+    return [json.loads(l) for l in postings_text.splitlines() if l.strip()]
+
+
+def _finding(rule_id: str, record: str, key: str, cls: str, extra: dict | None = None) -> dict:
+    return {"rule_id": rule_id, "record": record, "key": key,
+            "defect_class": cls, "layer": "oracle", **(extra or {})}
+
+
+def _check_transitoria(postings_text: str, defect: dict) -> dict | None:
+    """Recompute: the flagged lançamento posts into 4.03.01."""
+    num = defect["params"]["num_lcto"]
+    for lc in _postings(postings_text):
+        if lc["num_lcto"] == num and any(
+                ln["cod_cta"] == "4.03.01" for ln in lc["lines"]):
+            return _finding("ORACLE-TRANSITORIA", "I250", num,
+                            "transitoria_parking")
+    return None
+
+
+def _check_personal(postings_text: str, defect: dict) -> dict | None:
+    """Recompute: the flagged line's hist carries the personal-spend marker."""
+    num = defect["params"]["num_lcto"]
+    for lc in _postings(postings_text):
+        if lc["num_lcto"] == num and any(
+                "PESSOAL" in ln.get("hist", "") for ln in lc["lines"]):
+            return _finding("ORACLE-PESSOAL", "I250", num,
+                            "expense_personal_mixed")
+    return None
+
+
+def _check_cutoff(efd_text: str, postings_text: str, defect: dict) -> dict | None:
+    """Recompute: the C100's DT_DOC month differs from its posting's month."""
+    num_doc = defect["params"]["num_doc"]
+    doc_id = defect["params"]["doc_id"]
+    dt_doc = None
+    for rec in parse_file(efd_text):
+        if rec.reg == "C100" and rec.fields[6] == num_doc:
+            dt_doc = rec.fields[8]  # DDMMYYYY
+            break
+    post_month = None
+    for lc in _postings(postings_text):
+        if lc.get("doc_id") == doc_id:
+            post_month = int(lc["dt_lcto"][5:7])  # ISO 'YYYY-MM-DD'
+            break
+    if dt_doc is not None and post_month is not None:
+        if int(dt_doc[2:4]) != post_month:
+            return _finding("ORACLE-CUTOFF", "C100", num_doc, "cutoff_violation")
+    return None
+
+
+NONCRED_CFOPS = {"1556", "2556"}
+
+
+def _check_ineligible_credit(efd_text: str, postings_text: str,
+                             defect: dict) -> dict | None:
+    """Recompute: a C170 claims credit (CST 50, BC>0) on a non-creditable CFOP,
+    and a 1.01.04 credit posting cites the same doc."""
+    num_doc = defect["params"]["num_doc"]
+    doc_id = defect["params"]["doc_id"]
+    cur_doc = None
+    credit_on_noncred = False
+    for rec in parse_file(efd_text):
+        if rec.reg == "C100":
+            cur_doc = rec.fields[6]
+        elif rec.reg == "C170" and cur_doc == num_doc:
+            if (rec.fields[23] == "50"
+                    and Decimal((rec.fields[24] or "0").replace(",", ".")) > 0
+                    and rec.fields[9] in NONCRED_CFOPS):
+                credit_on_noncred = True
+                break
+    posted = any(
+        ln["cod_cta"] == "1.01.04" and ln.get("num_arq") == doc_id
+        for lc in _postings(postings_text) for ln in lc["lines"])
+    if credit_on_noncred and posted:
+        return _finding("ORACLE-CRED-NONCRED", "C170", num_doc,
+                        "pis_cofins_ineligible_credit")
+    return None
+
+
+def oracle_check(efd_text: str, postings_text: str, defect: dict) -> dict | None:
+    """Verify a substantive defect's fact directly from artifacts."""
+    cls = defect["defect_class"]
+    p = defect.get("params", {})
+    if cls == "transitoria_parking":
+        return _check_transitoria(postings_text, defect)
+    if cls == "expense_personal_mixed":
+        return _check_personal(postings_text, defect)
+    if cls == "cutoff_violation":
+        return _check_cutoff(efd_text, postings_text, defect)
+    if cls == "pis_cofins_ineligible_credit":
+        return _check_ineligible_credit(efd_text, postings_text, defect)
+    return None
+
+
 def _class_of(rule_id: str) -> str | None:
     if rule_id in FINDING_TO_CLASS:
         return FINDING_TO_CLASS[rule_id]
@@ -47,11 +146,22 @@ def _class_of(rule_id: str) -> str | None:
     return None
 
 
-def agreement(defects: list[dict], findings: list[dict]) -> dict:
-    """Gate: every injected defect must be recovered by ≥1 matching finding
-    citing the same record + key. Returns per-defect verdict."""
+SUBSTANTIVE = {"cutoff_violation", "pis_cofins_ineligible_credit",
+               "transitoria_parking", "expense_personal_mixed"}
+
+
+def agreement(defects: list[dict], findings: list[dict],
+              efd_text: str = "", postings_text: str = "") -> dict:
+    """Gate: every injected defect must be recovered. Engine-detectable
+    classes need ≥1 matching finding citing the same record + key;
+    substantive classes are verified by `oracle_check` on the artifacts."""
     per = []
     for d in defects:
+        if d["defect_class"] in SUBSTANTIVE:
+            hit = oracle_check(efd_text, postings_text, d)
+            per.append({"defect_class": d["defect_class"], "found": hit is not None,
+                        "finding": hit})
+            continue
         anchors = d.get("anchors", [])
         hit = None
         for f in findings:

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01144831091840870480051858217785025632938550">
+      <ide><nNF>000090</nNF><serie>1</serie><dhEmi>2025-06-17</dhEmi></ide>
+      <emit><CNPJ>99171744000136</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99608931000134</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>24468.99</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>4673.34</vProd></prod></det>
+      <total><vNF>29142.33</vNF><vPIS>480.85</vPIS><vCOFINS>2214.82</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

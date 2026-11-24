@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe72758452976787888266942975347279859014863936">
+      <ide><nNF>000016</nNF><serie>1</serie><dhEmi>2025-02-16</dhEmi></ide>
+      <emit><CNPJ>99499370000182</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99341737000135</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>4472.64</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>38310.72</vProd></prod></det>
+      <total><vNF>42783.36</vNF><vPIS>705.93</vPIS><vCOFINS>3251.54</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

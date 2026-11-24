@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe21897613884247955853196200414224364498742070">
+      <ide><nNF>000052</nNF><serie>1</serie><dhEmi>2025-04-12</dhEmi></ide>
+      <emit><CNPJ>99857427000178</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99914215000185</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>53322.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>18016.60</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>19696.88</vProd></prod></det>
+      <total><vNF>91035.98</vNF><vPIS>1502.09</vPIS><vCOFINS>6918.73</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

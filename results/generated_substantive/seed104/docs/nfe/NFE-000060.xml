@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe88650568626900900433456198221272205333630447">
+      <ide><nNF>000060</nNF><serie>1</serie><dhEmi>2025-04-01</dhEmi></ide>
+      <emit><CNPJ>99434942000145</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99914215000185</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>1605.12</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>19218.50</vProd></prod></det>
+      <total><vNF>20823.62</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

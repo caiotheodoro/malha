@@ -91,3 +91,21 @@ engine's answers. The load-bearing test requires substantive classes
 (`pis_cofins_ineligible_credit`, `cutoff_violation`, `transitoria_parking`,
 `expense_personal_mixed`) before any capability claim. No headline is drawn
 from this table.
+
+## D011 — substantive injectors landed; rules arm is no longer the ceiling
+
+Four judgment classes implemented: `transitoria_parking`, `expense_personal_mixed`,
+`cutoff_violation`, `pis_cofins_ineligible_credit`. Post-injection the world is
+re-derived (balancetes/J100/J150/apuração recomputed) so artifacts stay
+self-consistent except the injected break — an honest requirement discovered
+when the first draft left M-block totals stale.
+
+Oracle gate for these classes verifies the injected *fact* by recomputing
+artifacts (posting lines, C170 CST/BC fields, doc-vs-posting month), not by
+matching engine findings — the engine must stay silent on them, which is C2's
+premise. Loss pricing: each carries `vl_doc` for the P(autuação)×(1+0.75)
+profile formula.
+
+First single-world probe (seed 77, two substantive defects): malha_rules and
+file_as_is tie at 20,806.46 (both blind); gemini-flash found both defects,
+0.00. A signal, not a result — the 5-seed mixed batch follows.

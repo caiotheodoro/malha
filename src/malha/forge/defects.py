@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import copy
 import random
+from datetime import date
 from decimal import Decimal
 
 REGISTRY: dict[str, dict] = {
@@ -23,10 +24,10 @@ REGISTRY: dict[str, dict] = {
     "nfe_value_mismatch": {"implemented": False, "detectable_by": "L3"},
     "apuracao_vs_dre": {"implemented": False, "detectable_by": "L3"},
     "participant_master_break": {"implemented": True, "detectable_by": "L3"},
-    "cutoff_violation": {"implemented": False, "detectable_by": "L3_assist"},
-    "pis_cofins_ineligible_credit": {"implemented": False, "detectable_by": "agent_judgment"},
-    "transitoria_parking": {"implemented": False, "detectable_by": "agent_judgment"},
-    "expense_personal_mixed": {"implemented": False, "detectable_by": "agent_judgment"},
+    "cutoff_violation": {"implemented": True, "detectable_by": "L3_assist"},
+    "pis_cofins_ineligible_credit": {"implemented": True, "detectable_by": "agent_judgment"},
+    "transitoria_parking": {"implemented": True, "detectable_by": "agent_judgment"},
+    "expense_personal_mixed": {"implemented": True, "detectable_by": "agent_judgment"},
     "layout_violation": {"implemented": False, "detectable_by": "L1"},
     "control_total_forgery": {"implemented": False, "detectable_by": "L1"},
     "sequence_gap": {"implemented": False, "detectable_by": "L3_assist"},
@@ -74,10 +75,135 @@ def _inj_participant_master_break(world: dict, rng: random.Random) -> dict:
     }
 
 
+def _doc_dict(world: dict, doc_id: str) -> dict | None:
+    for dd in world["a_docs"] + world["c_docs"] + world["c500_docs"]:
+        if dd["doc_id"] == doc_id:
+            return dd
+    return None
+
+
+def _inj_pis_cofins_ineligible_credit(world: dict, rng: random.Random) -> dict:
+    """Claim PIS/COFINS credit on a purchase whose CFOP marks it ineligible.
+
+    The credit postings, the C170 credit fields and the apuração all become
+    internally consistent — the only evidence is the substance: a credit CST
+    on a non-creditable input CFOP."""
+    from .economy import CFOP_IN_NOCRED, COFINS_RATE, PIS_RATE, _money
+
+    docs = [d for d in world["docs"]
+            if d.kind == "nfe" and d.direction == "in" and not d.creditable]
+    doc = rng.choice(docs)
+    doc.creditable = True
+    doc.pis_cred = _money(doc.vl_doc * PIS_RATE)
+    doc.cofins_cred = _money(doc.vl_doc * COFINS_RATE)
+
+    lc = next(l for l in world["lctos"] if l.get("doc_id") == doc.doc_id)
+    lc["lines"] += [
+        {"cod_cta": "1.01.04", "dc": "D", "vl": doc.pis_cred,
+         "hist": f"Crédito PIS NF {doc.num_doc}", "cod_part": doc.cod_part,
+         "num_arq": doc.doc_id},
+        {"cod_cta": "1.01.04", "dc": "D", "vl": doc.cofins_cred,
+         "hist": f"Crédito COFINS NF {doc.num_doc}", "cod_part": doc.cod_part,
+         "num_arq": doc.doc_id},
+    ]
+    for line in lc["lines"]:
+        if line["dc"] == "C" and line["cod_cta"] == "2.01.01":
+            line["vl"] += doc.pis_cred + doc.cofins_cred
+
+    dd = _doc_dict(world, doc.doc_id)
+    dd["creditable"] = True
+    dd["pis_cred"], dd["cofins_cred"] = doc.pis_cred, doc.cofins_cred
+    for it in dd["items"]:
+        it["pis"] = _money(it["vl_item"] * PIS_RATE)
+        it["cofins"] = _money(it["vl_item"] * COFINS_RATE)
+    return {
+        "defect_class": "pis_cofins_ineligible_credit",
+        "anchors": [{"file": "efd_contrib.txt", "record": "C170", "key": doc.num_doc},
+                    {"file": "ecd.txt", "record": "I250", "key": lc["num_lcto"]}],
+        "params": {"doc_id": doc.doc_id, "num_doc": doc.num_doc,
+                   "vl_doc": str(doc.vl_doc),
+                   "cfops": [i.cfop for i in doc.items],
+                   "noncred_cfops": CFOP_IN_NOCRED,
+                   "pis_cred": str(doc.pis_cred), "cofins_cred": str(doc.cofins_cred)},
+    }
+
+
+def _inj_transitoria_parking(world: dict, rng: random.Random) -> dict:
+    """Park a December expense in 4.03.01 transitória instead of the result."""
+    dec_lcs = [l for l in world["lctos"]
+               if l["dt_lcto"].month == 12 and l["ind_lcto"] == "N"]
+    rng.shuffle(dec_lcs)
+    lc = None
+    line = None
+    for cand in dec_lcs:
+        dlines = [ln for ln in cand["lines"]
+                  if ln["dc"] == "D" and ln["cod_cta"].startswith("4.02.")
+                  and ln["cod_cta"] not in ("4.02.06", "4.02.07")]
+        if dlines:
+            lc, line = cand, rng.choice(dlines)
+            break
+    if lc is None:  # degenerate economy: no eligible December expense
+        lc = rng.choice(dec_lcs)
+        line = next(ln for ln in lc["lines"] if ln["dc"] == "D")
+    moved_from = line["cod_cta"]
+    line["cod_cta"] = "4.03.01"
+    line["hist"] += " — rateio transitória"
+    return {
+        "defect_class": "transitoria_parking",
+        "anchors": [{"file": "ecd.txt", "record": "I250", "key": lc["num_lcto"]},
+                    {"file": "ecd.txt", "record": "I155", "key": "4.03.01"}],
+        "params": {"num_lcto": lc["num_lcto"], "moved_from": moved_from,
+                   "vl": str(line["vl"]), "vl_doc": str(line["vl"])},
+    }
+
+
+def _inj_expense_personal_mixed(world: dict, rng: random.Random) -> dict:
+    """Mark one expense line as a partner's personal spend in its hist."""
+    cands = [ln for lc in world["lctos"] for ln in lc["lines"]
+             if ln["dc"] == "D" and ln["cod_cta"].startswith("4.02.")
+             and ln["cod_cta"] not in ("4.02.06", "4.02.07")]
+    line = rng.choice(cands)
+    lc = next(l for l in world["lctos"] if line in l["lines"])
+    line["hist"] += " — DESPESA PESSOAL SOCIO VIAGEM FAMILIA"
+    return {
+        "defect_class": "expense_personal_mixed",
+        "anchors": [{"file": "ecd.txt", "record": "I250", "key": lc["num_lcto"]}],
+        "params": {"num_lcto": lc["num_lcto"], "cod_cta": line["cod_cta"],
+                   "vl": str(line["vl"]), "vl_doc": str(line["vl"])},
+    }
+
+
+def _inj_cutoff_violation(world: dict, rng: random.Random) -> dict:
+    """Shift a sale NF-e's issue date back one month; the posting stays put.
+
+    Doc month ≠ posting month — competence evidence, not an arithmetic break."""
+    posted = {l["doc_id"]: l for l in world["lctos"] if l.get("doc_id")}
+    docs = [d for d in world["docs"]
+            if d.kind == "nfe" and d.direction == "out"
+            and d.doc_id in posted and 2 <= d.dt_doc.month <= 12]
+    doc = rng.choice(docs)
+    lc = posted[doc.doc_id]
+    old = doc.dt_doc
+    doc.dt_doc = date(old.year, old.month - 1, min(old.day, 28))
+    _doc_dict(world, doc.doc_id)["dt_doc"] = doc.dt_doc
+    return {
+        "defect_class": "cutoff_violation",
+        "anchors": [{"file": "efd_contrib.txt", "record": "C100", "key": doc.num_doc},
+                    {"file": "ecd.txt", "record": "I250", "key": lc["num_lcto"]}],
+        "params": {"doc_id": doc.doc_id, "num_doc": doc.num_doc,
+                   "vl_doc": str(doc.vl_doc),
+                   "dt_doc": str(doc.dt_doc), "dt_lcto": str(lc["dt_lcto"])},
+    }
+
+
 INJECTORS = {
     "unbalanced_entry": _inj_unbalanced_entry,
     "unrecorded_nfe": _inj_unrecorded_nfe,
     "participant_master_break": _inj_participant_master_break,
+    "pis_cofins_ineligible_credit": _inj_pis_cofins_ineligible_credit,
+    "transitoria_parking": _inj_transitoria_parking,
+    "expense_personal_mixed": _inj_expense_personal_mixed,
+    "cutoff_violation": _inj_cutoff_violation,
 }
 
 

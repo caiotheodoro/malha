@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe51584280923518108319687474500995675852899820">
+      <ide><nNF>000027</nNF><serie>1</serie><dhEmi>2025-02-08</dhEmi></ide>
+      <emit><CNPJ>99042699000110</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99914215000185</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>9403</NCM><CFOP>1102</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>12835.61</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>5629.68</vProd></prod></det>
+      <total><vNF>18465.29</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

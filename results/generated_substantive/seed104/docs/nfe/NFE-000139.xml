@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe82175536526232321229584813321823716997908691">
+      <ide><nNF>000139</nNF><serie>1</serie><dhEmi>2025-09-07</dhEmi></ide>
+      <emit><CNPJ>99007070000139</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99914215000185</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>50072.19</vProd></prod></det>
+      <total><vNF>50072.19</vNF><vPIS>826.19</vPIS><vCOFINS>3805.49</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

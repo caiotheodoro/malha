@@ -18,7 +18,7 @@ from pathlib import Path
 from .company import chart_of_accounts, gen_company
 from .defects import inject
 from .economy import simulate
-from .ledger import closing_balances, j100_rows, j150_rows, monthly_balances
+from .ledger import derive
 from .render import render_ecd, render_efd_contrib, render_nfe_xml, render_postings_jsonl
 from .signatures import world_signature
 
@@ -47,43 +47,10 @@ def build_world(seed: int, year: int = 2025, months: int = 12,
     docs, lctos, stats = simulate(rng, profile, customers, suppliers, year, months)
     accounts = chart_of_accounts()
 
-    monthly = monthly_balances(lctos, accounts, months, year)
-    closing = closing_balances(lctos, accounts, year)
-
-    # apuração is computed from revenue postings (books), per CONTRACTS —
-    # a doc-vs-books break is itself a detectable defect class.
-    rev_ctas = {a.cod_cta for a in accounts if a.cod_nat == "04" and "Receita" in a.cta}
-    receita = sum(
-        (line.vl for lc in lctos for line in lc.lines
-         if line.cod_cta in rev_ctas and line.dc == "C"), D(0))
-    receita -= sum(
-        (line.vl for lc in lctos for line in lc.lines
-         if line.cod_cta in rev_ctas and line.dc == "D"), D(0))
-    pis_rate, cof_rate = D("0.0165"), D("0.076")
-    # apuração totals derive from the accrual postings themselves so M200/M600
-    # equal the books to the centavo (MALHA-APUR-BASE recomputes the same sum).
-    pis_dev = sum((l.vl for lc in lctos for l in lc.lines
-                   if l.cod_cta.startswith("4.02.06") and l.dc == "D"), D(0))
-    cof_dev = sum((l.vl for lc in lctos for l in lc.lines
-                   if l.cod_cta.startswith("4.02.07") and l.dc == "D"), D(0))
-    pis_bc = sum((d.vl_doc for d in docs if d.creditable), D(0))
-    pis_cred = sum((d.pis_cred for d in docs if d.creditable), D(0))
-    cof_cred = sum((d.cofins_cred for d in docs if d.creditable), D(0))
-    apuracao = {
-        "pis_bc_cred": pis_bc, "pis_cred_tot": pis_cred,
-        "pis_cred_usado": min(pis_cred, pis_dev), "pis_devido": pis_dev,
-        "cof_bc_cred": pis_bc, "cof_cred_tot": cof_cred,
-        "cof_cred_usado": min(cof_cred, cof_dev), "cof_devido": cof_dev,
-    }
-
-    i355 = [
-        {"cod_cta": a.cod_cta, "vl": closing.get(a.cod_cta, D(0)),
-         "ind_dc": a.ind_dc_default}
-        for a in accounts if a.cod_nat == "04" and a.ind_cta == "A"
-    ]
+    derived = derive(lctos, docs, accounts, year, months)
 
     world = {
-        "company": {**vars(profile), "receita_bruta_periodo": str(receita)},
+        "company": {**vars(profile), "receita_bruta_periodo": str(derived["receita"])},
         "periodo": {"dt_ini": date(year, 1, 1),
                     "dt_fin": date(year, months, 28) if months < 12 else date(year, 12, 31)},
         "participants": [vars(p) for p in customers + suppliers],
@@ -92,18 +59,13 @@ def build_world(seed: int, year: int = 2025, months: int = 12,
         "historicos": [{"cod": f"H{i:03d}", "descr": d}
                        for i, d in enumerate(["Vendas mercadorias", "Compras insumos",
                                               "Folha de pagamento", "Conta de energia"], 1)],
-        "balancetes": [
-            ((p_ini, p_fin), [
-                {"cod_cta": r.cod_cta, "sld_ini": r.sld_ini, "ind_ini": r.ind_ini,
-                 "deb": r.deb, "cred": r.cred, "sld_fin": r.sld_fin, "ind_fin": r.ind_fin,
-                 "nature": r.nature}
-                for r in rows])
-            for (p_ini, p_fin), rows in monthly],
+        "balancetes": derived["balancetes"],
         "lctos": [_lc_to_dict(lc) for lc in lctos],
-        "i355": i355,
-        "j100": j100_rows(accounts, closing),
-        "j150": j150_rows(accounts, closing),
-        "apuracao": apuracao,
+        "i355": derived["i355"],
+        "j100": derived["j100"],
+        "j150": derived["j150"],
+        "apuracao": derived["apuracao"],
+        "receita": derived["receita"],
         "a_docs": [_doc_to_dict(d) for d in docs if d.kind == "service"],
         "c_docs": [_doc_to_dict(d) for d in docs if d.kind == "nfe"],
         "c500_docs": [_doc_to_dict(d) for d in docs if d.kind == "energy"],
@@ -114,11 +76,12 @@ def build_world(seed: int, year: int = 2025, months: int = 12,
     for docset in (world["a_docs"], world["c_docs"], world["c500_docs"]):
         for d in docset:
             for it in d["items"]:
-                it["pis"] = (it["vl_item"] * pis_rate).quantize(D("0.01")) if d["creditable"] else D(0)
-                it["cofins"] = (it["vl_item"] * cof_rate).quantize(D("0.01")) if d["creditable"] else D(0)
+                it["pis"] = (it["vl_item"] * D("0.0165")).quantize(D("0.01")) if d["creditable"] else D(0)
+                it["cofins"] = (it["vl_item"] * D("0.076")).quantize(D("0.01")) if d["creditable"] else D(0)
 
     inj_rng = random.Random(seed ^ 0xDEFE)
     world, defects = inject(world, defect_classes, inj_rng)
+    rederive(world, accounts, year, months)
 
     truth_fields = {
         "seed": seed, "year": year,
@@ -134,6 +97,21 @@ def build_world(seed: int, year: int = 2025, months: int = 12,
     world["defects"] = defects
     world["truth_fields"] = truth_fields
     return world
+
+
+def rederive(world: dict, accounts: list, year: int, months: int = 12) -> None:
+    """Recompute every derived key from the (post-injection) ledger + docs."""
+    from .economy import Lancamento, PostingLine
+
+    lctos = [
+        Lancamento(lc["num_lcto"], lc["dt_lcto"], lc["ind_lcto"],
+                   [PostingLine(**ln) for ln in lc["lines"]], lc["doc_id"])
+        for lc in world["lctos"]
+    ]
+    d = derive(lctos, world["docs"], accounts, year, months)
+    for k in ("balancetes", "i355", "j100", "j150", "apuracao"):
+        world[k] = d[k]
+    world["company"]["receita_bruta_periodo"] = str(d["receita"])
 
 
 def emit(world: dict, out_dir: Path) -> dict[str, Path]:

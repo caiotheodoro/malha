@@ -140,3 +140,55 @@ def j150_rows(accounts: list[Account], closing: dict[str, Decimal]) -> list[dict
                 "vl": abs(vl), "ind_vl": "R" if a.ind_dc_default == "C" else "D",
             })
     return rows
+
+
+def derive(lctos: list[Lancamento], docs: list[Doc],
+           accounts: list[Account], year: int, months: int = 12) -> dict:
+    """Derived structures from the (possibly mutated) ledger + docs.
+
+    Called once on the clean world and again after defect injection so every
+    artifact stays self-consistent except the intended break.
+    """
+    monthly = monthly_balances(lctos, accounts, months, year)
+    closing = closing_balances(lctos, accounts, year)
+
+    rev_ctas = {a.cod_cta for a in accounts if a.cod_nat == "04" and "Receita" in a.cta}
+    receita = sum(
+        (l.vl for lc in lctos for l in lc.lines
+         if l.cod_cta in rev_ctas and l.dc == "C"), D(0))
+    receita -= sum(
+        (l.vl for lc in lctos for l in lc.lines
+         if l.cod_cta in rev_ctas and l.dc == "D"), D(0))
+    pis_dev = sum((l.vl for lc in lctos for l in lc.lines
+                   if l.cod_cta.startswith("4.02.06") and l.dc == "D"), D(0))
+    cof_dev = sum((l.vl for lc in lctos for l in lc.lines
+                   if l.cod_cta.startswith("4.02.07") and l.dc == "D"), D(0))
+    pis_bc = sum((d.vl_doc for d in docs if d.creditable), D(0))
+    pis_cred = sum((d.pis_cred for d in docs if d.creditable), D(0))
+    cof_cred = sum((d.cofins_cred for d in docs if d.creditable), D(0))
+    apuracao = {
+        "pis_bc_cred": pis_bc, "pis_cred_tot": pis_cred,
+        "pis_cred_usado": min(pis_cred, pis_dev), "pis_devido": pis_dev,
+        "cof_bc_cred": pis_bc, "cof_cred_tot": cof_cred,
+        "cof_cred_usado": min(cof_cred, cof_dev), "cof_devido": cof_dev,
+    }
+    i355 = [
+        {"cod_cta": a.cod_cta, "vl": closing.get(a.cod_cta, D(0)),
+         "ind_dc": a.ind_dc_default}
+        for a in accounts if a.cod_nat == "04" and a.ind_cta == "A"
+    ]
+    return {
+        "balancetes": [
+            ((p_ini, p_fin), [
+                {"cod_cta": r.cod_cta, "sld_ini": r.sld_ini, "ind_ini": r.ind_ini,
+                 "deb": r.deb, "cred": r.cred, "sld_fin": r.sld_fin,
+                 "ind_fin": r.ind_fin, "nature": r.nature}
+                for r in rows])
+            for (p_ini, p_fin), rows in monthly],
+        "closing": closing,
+        "i355": i355,
+        "j100": j100_rows(accounts, closing),
+        "j150": j150_rows(accounts, closing),
+        "apuracao": apuracao,
+        "receita": receita,
+    }

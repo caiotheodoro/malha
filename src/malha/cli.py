@@ -47,7 +47,9 @@ def oracle(world_dir: Path):
                          (w / "efd_contrib.txt").read_text(),
                          (w / "postings.jsonl").read_text())
     defects = json.loads((w / "defects.json").read_text())
-    gate = agreement(defects, findings)
+    gate = agreement(defects, findings,
+                     (w / "efd_contrib.txt").read_text(),
+                     (w / "postings.jsonl").read_text())
     print(json.dumps(gate, default=str, indent=1))
     sys.exit(0 if gate["agreement"] == 1.0 else 1)
 

@@ -6,7 +6,7 @@ from malha.forge.generator import build_world, emit
 
 
 def _world(tmp_path, seed=23):
-    w = build_world(seed)
+    w = build_world(seed, defect_classes=["unbalanced_entry", "unrecorded_nfe"])
     d = tmp_path / "w"
     emit(w, d)
     defects = json.loads((d / "defects.json").read_text())

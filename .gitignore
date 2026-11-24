@@ -22,3 +22,4 @@ data/raw/
 
 # local
 .DS_Store
+models/

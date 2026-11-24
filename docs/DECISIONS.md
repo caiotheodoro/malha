@@ -158,3 +158,23 @@ arms and malha_rules at mean−1SD across seeds." qwen3-8b was already the
 pre-registered local arm — the subject swap preserves arm comparability.
 Inkling-2-Mini stays in the arm table as zero-shot only (HF weights are
 Apache-2.0; local CPU inference is a documented maybe, not a gate).
+
+## D014 — C3 SFT smoke: PASS on free-tier Kaggle (2026-11-24)
+
+Kaggle kernel `caiotheodor/malha-sft-v1` v11, Tesla T4 (no bf16, plain
+bf16-emulated compute), unsloth Qwen3-8B-bnb-4bit + LoRA r=16.
+
+- 14 traces x 2 epochs, 4 optimizer steps, **340s train**, train_loss
+  0.5429, mean_token_accuracy 0.9068. Full wall clock ~14 min incl.
+  unsloth install + 5GB model download.
+- Output: `models/lora-qwen3-8b-v1/` (449MB, gitignored; kernel output
+  remains fetchable via `kaggle kernels output`).
+- Quota observed: ~0.25 GPU-h of the 30h/week T4 pool — the smoke is
+  cheap; a 100-trace run would still be <2h. GRPO (rollout-heavy) is
+  the budget question, not SFT.
+- T4 gotchas hit, all fixed in-tree: trl renamed `max_seq_length`,
+  `warmup_ratio`, `tokenizer`; transformers auto-enables bf16 (T4 has
+  none); fp16 + GradScaler can't unscale bf16 grads. Final config:
+  `bf16: False`, no fp16, adaptive signature filtering.
+- Reversal clause: if GRPO rollout compute blows the weekly pool, C3
+  falls back to SFT-only claims per the pre-reg amendment (D011).

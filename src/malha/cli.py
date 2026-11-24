@@ -65,6 +65,36 @@ def eval(world_dir: Path, arms: str = "file_as_is,flag_everything,stratified_ran
     print(json.dumps(rows, indent=1))
 
 
+@app.command()
+def rollout(seeds: str = "42", arms: str = "malha_rules,gemini-2.5-flash",
+            out: Path = Path("results/rollout.json"), profile: str = "neutral",
+            year: int = 2025, defects: str | None = None):
+    """Generate a world pool and run arms across it; writes priced table +
+    paired bootstrap intervals."""
+    import json as _json
+
+    from .eval.runner import generate_pool, paired_bootstrap, run_arms
+    seed_list = [int(s) for s in seeds.split(",")]
+    classes = defects.split(",") if defects else None
+    pool_root = out.parent / "generated"
+    dirs = generate_pool(seed_list, pool_root, year, classes)
+    defects_by = {d.name: _json.loads((d / "defects.json").read_text()) for d in dirs}
+    receita_by = {d.name: Decimal(str(_json.loads((d / "truth" / "company.json").read_text())
+                                     ["receita_bruta_periodo"])) for d in dirs}
+    arm_list = [a.strip() for a in arms.split(",")]
+    rows = run_arms(dirs, defects_by, receita_by, arm_list,
+                    profile=profile, traj_root=out.parent / "trajectories")
+    intervals = {}
+    for arm in arm_list:
+        if arm != "file_as_is":
+            intervals[f"{arm}_vs_file_as_is"] = paired_bootstrap(rows, arm, "file_as_is")
+    report = {"seeds": seed_list, "arms": arm_list, "profile": profile,
+              "rows": rows, "intervals": intervals}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(_json.dumps(report, indent=1))
+    print(_json.dumps({"rows": len(rows), "out": str(out), "intervals": intervals}, indent=1))
+
+
 def main():
     app()
 

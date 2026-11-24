@@ -1,0 +1,105 @@
+{
+ "seeds": [
+  42
+ ],
+ "arms": [
+  "file_as_is",
+  "flag_everything",
+  "malha_rules",
+  "gemini-flash"
+ ],
+ "profile": "neutral",
+ "rows": [
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00042",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "1899.95",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00042",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "5649.95",
+   "matched_defects": []
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00042",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "expected_loss_brl": "0.00",
+   "matched_defects": [
+    0
+   ]
+  },
+  {
+   "arm": "gemini-flash",
+   "world_id": "malha-2025-00042",
+   "n_findings": 1,
+   "n_tool_calls": 20,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "expected_loss_brl": "0.00",
+   "matched_defects": [
+    0
+   ]
+  }
+ ],
+ "intervals": {
+  "flag_everything_vs_file_as_is": {
+   "primary": "flag_everything",
+   "baseline": "file_as_is",
+   "n_worlds": 1,
+   "mean_diff_brl": "3750.00",
+   "ci95_brl": [
+    "3750.00",
+    "3750.00"
+   ],
+   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+  },
+  "malha_rules_vs_file_as_is": {
+   "primary": "malha_rules",
+   "baseline": "file_as_is",
+   "n_worlds": 1,
+   "mean_diff_brl": "-1899.95",
+   "ci95_brl": [
+    "-1899.95",
+    "-1899.95"
+   ],
+   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+  },
+  "gemini-flash_vs_file_as_is": {
+   "primary": "gemini-flash",
+   "baseline": "file_as_is",
+   "n_worlds": 1,
+   "mean_diff_brl": "-1899.95",
+   "ci95_brl": [
+    "-1899.95",
+    "-1899.95"
+   ],
+   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+  }
+ }
+}

@@ -71,3 +71,13 @@ Prático leiaute — corrections live in `scripts/extract_spec.py` where a
 reviewer can check them field-by-field. Reversal: if the official-spec
 cross-check (`data/spec/EXTRACTION.md`) shows any override is wrong, the
 record is corrected and GEN_VERSION bumps.
+
+**D009 — 2026-11-24 — Tinker smoke gate result: key valid, billing blocked.**
+`TINKER_API_KEY` authenticates against tinker 0.39.2 (org
+`dev.caiotheodoro@gmail.com`); `get_server_capabilities` returns 402 — the org
+has no payment method/quota. C3 training arm stays blocked until billing is
+resolved by the user. Gemini arm verified the same session (50 models incl.
+gemini-2.5-pro/flash via the OpenAI-compatible v1beta surface). Deprecation
+noted: use `tinker.RestClient`, not `ServiceClient.get_server_capabilities`,
+in the real driver. Reversal: none — unblocking is an account action, not a
+repo change.

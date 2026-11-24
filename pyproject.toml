@@ -23,7 +23,7 @@ env = [
     "uvicorn>=0.30",
 ]
 tinker = [
-    "tinker>=0",          # Thinking Machines training API — pin when the smoke gate runs
+    "tinker>=0.39.2",     # Thinking Machines training API — verified 0.39.2, gate results in DECISIONS
 ]
 
 [project.scripts]

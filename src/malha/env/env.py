@@ -7,12 +7,13 @@ this class, added when the farm needs it; the episode semantics live here.
 from __future__ import annotations
 
 import json
+import os
 import random
 from pathlib import Path
 
 from .schema import Action, EpisodeResult, Finding, Observation
 
-TOOL_BUDGET = 60
+TOOL_BUDGET = int(os.environ.get("MALHA_TOOL_BUDGET", "60"))
 
 
 class AuditoriaEnv:

@@ -109,3 +109,18 @@ profile formula.
 First single-world probe (seed 77, two substantive defects): malha_rules and
 file_as_is tie at 20,806.46 (both blind); gemini-flash found both defects,
 0.00. A signal, not a result — the 5-seed mixed batch follows.
+
+## D012 — within-episode variance is a measurement problem, priced in
+
+5-seed substantive batch (1 judgment + 1 engine class per world, TOOL_BUDGET=60):
+gemini-flash scored 2/2 on three worlds and 0/2 on two. Diagnostics at
+budget 150 showed the mechanism is not the cap but path variance: seed103
+re-ran clean (both defects, call 31); seed102 submitted *clean* at call 41 —
+a true miss that even skipped an engine-detectable defect.
+
+Consequence: single episodes are not estimates. API-arm episodes run k≥3
+per world; the reported loss is the per-world mean and the run spread is
+published beside it (assay's same lesson: a deterministic arm never whiffs,
+an agent's variance is part of what you're measuring). TOOL_BUDGET=60 stays
+the registered instrument; MALHA_TOOL_BUDGET overrides it for diagnostics
+only — headline numbers always carry the budget.

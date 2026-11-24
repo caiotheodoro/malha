@@ -143,12 +143,17 @@ ARMS = {
         "base_url": "https://opencode.ai/zen/v1",
         "env_key": "OPENCODE_API_KEY",
         "headers": {"x-opencode-session": "malha-eval"}},
+    # Local arm — Ollama's OpenAI-compatible endpoint; no key needed.
+    "qwen3-8b": {
+        "model": "qwen3:8b",
+        "base_url": "http://localhost:11434/v1",
+        "env_key": None},
 }
 
 
 def make_arm(arm: str) -> ApiArm:
     cfg = ARMS[arm]
-    key = os.environ.get(cfg["env_key"])
+    key = os.environ.get(cfg["env_key"]) if cfg["env_key"] else "local"
     if not key:
         raise RuntimeError(f"{cfg['env_key']} not set for arm {arm}")
     return ApiArm(cfg["model"], cfg["base_url"], key,

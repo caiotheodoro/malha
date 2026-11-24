@@ -39,7 +39,7 @@ world/
   "seed": 42,
   "signature": "sha256 over sorted truth fields — see forge/signatures.py",
   "company": {
-    "cnpj": "synthetic, valid check digits, verifiably unassigned",
+    "cnpj": "synthetic, valid check digits, drawn from the reserved 99.xxx.xxx base declared in forge/company.py",
     "nome": "...", "uf": "SP", "cnae": "...",
     "regime": "lucro_real",
     "receita_bruta_periodo": "decimal BRL"
@@ -159,8 +159,10 @@ Any headline must hold in all three profiles or the divergence is the result.
 - **Determinism of money**: all amounts are `Decimal`, cents-exact, rendered
   with comma decimals per SPED convention.
 - **Synthetic identity**: generated CNPJs must pass check-digit validation and
-  be drawn from a reserved range declared in `forge/company.py`; never emit a
-  real CNPJ.
+  are drawn from the `99.xxx.xxx` base convention declared in
+  `forge/company.py`. Absolute certainty of unassignment is impossible; the
+  convention plus clearly-synthetic names is the control. Never emit a
+  real-sourced CNPJ.
 - **No model ever scores**: verifier layers and the oracle are programs. Model
   output is evidence, never verdict.
 - **Compute etiquette**: the 4 VMs run generation/eval/data pipelines; model

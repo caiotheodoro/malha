@@ -48,3 +48,26 @@ Rejected: hand-transcription (unverifiable), akretion extractor (correct
 approach but heavier; may still run as the cross-check). Reversal: if the
 cross-check shows drift >0 on any v1 record, the affected record is corrected
 and GEN_VERSION bumps — the test pool rotates.
+
+**D007 — 2026-11-24 — Findings match defects by citation, not by class alone.**
+A `flag_finding` only counts as recovering a defect when its citation hits the
+defect's anchor (same record, and same key when the anchor names one — num_doc,
+cod_part, num_lcto). Consequence, measured on `results/first_numbers.json`:
+`flag_everything` scores recall 0.0 even while naming every class, because a
+blanket citation carries no anchor. This is deliberate — "there is an error
+somewhere" is not an audit finding; the agent must point at the record.
+Reversal: if an anchor type proves unresolvable from the agent-visible
+surface, that class's anchor is redesigned and the change is logged here.
+
+**D008 — 2026-11-24 — Post-tag amendments logged before first code commit.**
+Three edits landed after `prereg-v1`, all corrections rather than scope change:
+(a) `CONTRACTS.md` CNPJ wording — "verifiably unassigned" overclaims; replaced
+by the declared `99.xxx.xxx` convention plus a stated residual-uncertainty
+note. (b) `taxonomy.json` — `coa_referencial_gap` cited C051 (not in v1
+coverage); corrected to I051. (c) `efd_contrib_v1.json` regenerated with
+documented OVERRIDES: vendored `python-sped` omits `CNPJ`/`TIPO_ESCRIT`/
+`IND_SIT_ESP` from EFD 0000, `CNPJ` from 0150, `CNPJ` from C010 vs the Guia
+Prático leiaute — corrections live in `scripts/extract_spec.py` where a
+reviewer can check them field-by-field. Reversal: if the official-spec
+cross-check (`data/spec/EXTRACTION.md`) shows any override is wrong, the
+record is corrected and GEN_VERSION bumps.

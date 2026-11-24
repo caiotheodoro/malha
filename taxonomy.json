@@ -14,7 +14,7 @@
       "layer": "intra_filing",
       "detectable_by": "L2",
       "severity_class": "presentation",
-      "description": "I051/C051 maps a leaf account to a missing or wrong referencial account, or leaves it unmapped."
+      "description": "I051 maps a leaf account to a missing or wrong referencial account, or leaves it unmapped."
     },
     {
       "id": "j100_vs_i155_break",

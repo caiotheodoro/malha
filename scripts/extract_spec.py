@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Extract SPED field tables from vendored python-sped registros.py sources.
 
 Provenance (recorded in the output JSON):
@@ -51,6 +50,43 @@ CAMPO_RE = re.compile(
 #  - C100 lists CHV_NFE twice (index 9 and 10); the leiaute carries it once, at
 #    position 10. We drop the index-9 duplicate.
 #  - 'COD_SIT;' carries a stray semicolon in the source code field name.
+#
+# OVERRIDES — fields the vendored source omits vs the official Guia Pratico
+# leiaute (high-confidence corrections only; the full cross-check is the
+# trigger in data/spec/EXTRACTION.md). Format: reg -> inserted field dicts,
+# positioned by 'index'.
+OVERRIDES = {
+    "efd": {
+        "0000": [
+            {"index": 3, "code": "TIPO_ESCRIT", "kind": "text", "required": True},
+            {"index": 4, "code": "IND_SIT_ESP", "kind": "text", "required": False},
+            {"index": 9, "code": "CNPJ", "kind": "text", "required": True},
+        ],
+        "0150": [
+            {"index": 5, "code": "CNPJ", "kind": "text", "required": False},
+        ],
+        "C010": [
+            {"index": 2, "code": "CNPJ", "kind": "text", "required": True},
+        ],
+    },
+    "ecd": {},
+}
+
+
+def _apply_overrides(module: str, records: dict[str, dict]) -> None:
+    for reg_id, ins in OVERRIDES.get(module, {}).items():
+        if reg_id not in records:
+            continue
+        fields = records[reg_id]["fields"]
+        existing = {f["code"] for f in fields}
+        for f in ins:
+            if f["code"] in existing:
+                continue
+            f.setdefault("required", False)
+            fields.append(f)
+        fields.sort(key=lambda x: x.get("index", 0))
+        for i, f in enumerate(fields, start=1):
+            f["index"] = i
 def _fix_quirks(reg_id: str, fields: list[dict]) -> list[dict]:
     for f in fields:
         if "code" in f:
@@ -126,6 +162,9 @@ def extract(source: Path, subset: list[str]) -> dict:
         fields.sort(key=lambda f: f.get("index", 0))
         fields = _fix_quirks(reg_id, fields)
         records[reg_id] = {"description": doc, "fields": fields}
+
+    module = "efd" if "efd" in source.name else "ecd"
+    _apply_overrides(module, records)
 
     sha = hashlib.sha256(source.read_bytes()).hexdigest()
     return {

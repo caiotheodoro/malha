@@ -5,7 +5,10 @@ description = "SPED-native RLVR environment for accounting agents — the oracle
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "Apache-2.0" }
-dependencies = []
+dependencies = [
+    "pydantic>=2.7",
+    "typer>=0.12",
+]
 
 [project.optional-dependencies]
 dev = [

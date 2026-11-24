@@ -32,11 +32,14 @@ def train(dataset_path: str, out_dir: str, epochs: int = 2,
         model, r=16, lora_alpha=32, lora_dropout=0.0,
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
                         "gate_proj", "up_proj", "down_proj"])
-    cfg = SFTConfig(
-        output_dir=out_dir, num_train_epochs=epochs,
-        per_device_train_batch_size=1, gradient_accumulation_steps=8,
-        learning_rate=2e-4, logging_steps=5, save_strategy="epoch",
-        report_to=[], seed=11, max_length=max_len)
+    import inspect
+    want = {"output_dir": out_dir, "num_train_epochs": epochs,
+            "per_device_train_batch_size": 1, "gradient_accumulation_steps": 8,
+            "learning_rate": 2e-4, "logging_steps": 5, "save_strategy": "epoch",
+            "report_to": [], "seed": 11, "max_length": max_len,
+            "max_seq_length": max_len}
+    ok = set(inspect.signature(SFTConfig.__init__).parameters)
+    cfg = SFTConfig(**{k: v for k, v in want.items() if k in ok})
     trainer = SFTTrainer(model=model, tokenizer=tok, train_dataset=ds, args=cfg)
     stats = trainer.train()
     trainer.save_model(out_dir)

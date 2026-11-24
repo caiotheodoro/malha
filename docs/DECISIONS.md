@@ -124,3 +124,22 @@ published beside it (assay's same lesson: a deterministic arm never whiffs,
 an agent's variance is part of what you're measuring). TOOL_BUDGET=60 stays
 the registered instrument; MALHA_TOOL_BUDGET overrides it for diagnostics
 only — headline numbers always carry the budget.
+
+## D013 — first C2 verdict: agent capability yes, reliability no (k=3)
+
+5 worlds × 3 episodes at TOOL_BUDGET=60, mixed defect draws (1 substantive +
+1 engine-detectable each). Per-world means: gemini-flash hits 0.00 on two
+worlds and whiffs often enough elsewhere that the mean priced loss runs
++4,134.03 vs malha_rules, 95% CI [-2,346, +12,220] — NOT separated, trending
+against the agent. vs file_as_is -18,324.88 [-29,800, -6,850] separated.
+
+Within-world spreads are the mechanism: seed103 produced 74,305.80 / 0.00 /
+41,113.36 on three identical episodes. The engine deterministically pockets
+its class every world (tp=1, fn=1 on all five). Capability exists (0.00 is
+achievable); reliability doesn't (whiff probability ~1/3-1/2 at temp 0.0).
+
+C2 as registered — "an agentic LLM beats malha_rules on substantive classes,
+priced" — is currently contradicted, which is a publishable branch: the
+engine is the load-bearing component. Open follow-ups: does a stronger arm
+(gemini-pro) shrink the whiff rate; does k→5 tighten the interval; does the
+agent's hit rate scale with the number of injected defects.

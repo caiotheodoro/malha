@@ -143,3 +143,18 @@ priced" — is currently contradicted, which is a publishable branch: the
 engine is the load-bearing component. Open follow-ups: does a stronger arm
 (gemini-pro) shrink the whiff rate; does k→5 tighten the interval; does the
 agent's hit rate scale with the number of injected defects.
+
+## D014 — C3 training path amended: qwen3-8b on Kaggle + Modal free tiers
+
+Tinker's free tier is checkpoint STORAGE only (100GB / 100 checkpoints —
+storage was never the constraint; compute was). Training is pay-as-you-go
+credits, billing still 402-blocked, and the owner declined to add a credit
+balance. C3's vehicle changes: Inkling-2-Mini × Tinker → **qwen3-8b ×
+Kaggle free GPU (30h/wk P100/T4) + Modal free credits ($30/mo)**.
+Modal covers SFT + smoke iterations; Kaggle's weekly quota covers GRPO.
+
+The claim is untouched: "a trained open model closes on/beats frontier API
+arms and malha_rules at mean−1SD across seeds." qwen3-8b was already the
+pre-registered local arm — the subject swap preserves arm comparability.
+Inkling-2-Mini stays in the arm table as zero-shot only (HF weights are
+Apache-2.0; local CPU inference is a documented maybe, not a gate).

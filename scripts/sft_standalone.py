@@ -12,6 +12,7 @@ MODEL = "unsloth/Qwen3-8B-bnb-4bit"   # 4-bit base + LoRA fits T4 16GB
 
 def train(dataset_path: str, out_dir: str, epochs: int = 2,
           max_len: int = 4096) -> dict:
+    import torch
     from datasets import Dataset
     from trl import SFTConfig, SFTTrainer
     from unsloth import FastLanguageModel
@@ -23,7 +24,8 @@ def train(dataset_path: str, out_dir: str, epochs: int = 2,
                 m["content"] = ""
     ds = Dataset.from_list([{"messages": r["messages"]} for r in rows])
     model, tok = FastLanguageModel.from_pretrained(
-        MODEL, max_seq_length=max_len, load_in_4bit=True)
+        MODEL, max_seq_length=max_len, load_in_4bit=True,
+        dtype=torch.float16)
     model = FastLanguageModel.get_peft_model(
         model, r=16, lora_alpha=32, lora_dropout=0.0,
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj",

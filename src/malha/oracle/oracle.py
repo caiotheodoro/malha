@@ -125,7 +125,6 @@ def _check_ineligible_credit(efd_text: str, postings_text: str,
 def oracle_check(efd_text: str, postings_text: str, defect: dict) -> dict | None:
     """Verify a substantive defect's fact directly from artifacts."""
     cls = defect["defect_class"]
-    p = defect.get("params", {})
     if cls == "transitoria_parking":
         return _check_transitoria(postings_text, defect)
     if cls == "expense_personal_mixed":

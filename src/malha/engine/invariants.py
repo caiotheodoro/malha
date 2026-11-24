@@ -84,6 +84,14 @@ def run(ecd_text: str) -> list[dict]:
                  for rec in recs if rec.reg == "J100"}
     coa_leaf = {rec.fields[4] for rec in recs if rec.reg == "I050" and len(rec.fields) > 4
                 and rec.fields[2] == "A"}
+
+    # ---- INV-COA-REF: every I250 COD_CTA must exist in the I050 chart ----
+    for rec in recs:
+        if rec.reg == "I250" and rec.fields and rec.fields[0] not in coa_leaf:
+            findings.append({"rule_id": "INV-COA-REF", "file": "ecd.txt",
+                             "line": rec.line, "record": "I250",
+                             "key": rec.fields[0],
+                             "detail": f"conta {rec.fields[0]} lançada mas ausente no plano (I050)"})
     for cta, (vl, ind) in j100_leaf.items():
         if cta in coa_leaf:
             got = dec_close.get(cta)

@@ -123,10 +123,11 @@ def emit(world: dict, out_dir: Path) -> dict[str, Path]:
     parts = {p["cod_part"]: p for p in world["participants"]}
     co = world["company"]
     paths = {}
+    from .defects import apply_file_ops
     paths["ecd"] = out / "ecd.txt"
-    paths["ecd"].write_text(render_ecd(world))
+    paths["ecd"].write_text(apply_file_ops(render_ecd(world), world["defects"], "ecd"))
     paths["efd"] = out / "efd_contrib.txt"
-    paths["efd"].write_text(render_efd_contrib(world))
+    paths["efd"].write_text(apply_file_ops(render_efd_contrib(world), world["defects"], "efd"))
     paths["postings"] = out / "postings.jsonl"
     paths["postings"].write_text(render_postings_jsonl(world["lctos"]))
     for d in world["docs"]:

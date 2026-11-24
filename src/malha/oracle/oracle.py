@@ -22,6 +22,8 @@ FINDING_TO_CLASS = {
     "MALHA-DOC-DUP": "duplicate_posting",
     "MALHA-APUR-BASE": "apuracao_vs_dre",
     "INV-J100-I155": "j100_vs_i155_break",
+    "INV-COA-REF": "coa_referencial_gap",
+    "MALHA-SEQ-GAP": "sequence_gap",
     "L1-FIELD-COUNT": "layout_violation",
     "L1-REQ": "layout_violation",
     "L1-TYPE": "layout_violation",

@@ -144,4 +144,16 @@ def run(ecd_text: str, efd_text: str, postings_text: str) -> list[dict]:
             findings.append({"rule_id": "MALHA-APUR-BASE", "file": "efd_contrib.txt",
                              "line": m600.line, "record": "M600", "key": "cofins",
                              "detail": f"M600 contribuição {declared} != COFINS accruals {accr['cof']}"})
+
+    # ---- MALHA-SEQ-GAP: NUM_LCTO sequence must be contiguous ----
+    nums = sorted(int(r.fields[0]) for r in ecd
+                  if r.reg == "I200" and r.fields and r.fields[0].isdigit())
+    if nums:
+        present = set(nums)
+        missing = [n for n in range(nums[0], nums[-1] + 1) if n not in present]
+        for n in missing:
+            findings.append({"rule_id": "MALHA-SEQ-GAP", "file": "ecd.txt",
+                             "record": "I200", "key": str(n),
+                             "detail": f"num_lcto {n} ausente na sequência "
+                                       f"{nums[0]}..{nums[-1]}"})
     return findings

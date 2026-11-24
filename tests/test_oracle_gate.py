@@ -32,7 +32,9 @@ def test_injected_world_oracle_agreement(tmp_path):
 
 
 @pytest.mark.parametrize("cls", ["duplicate_posting", "nfe_value_mismatch",
-                                 "j100_vs_i155_break", "apuracao_vs_dre"])
+                                 "j100_vs_i155_break", "apuracao_vs_dre",
+                                 "coa_referencial_gap", "sequence_gap",
+                                 "layout_violation", "control_total_forgery"])
 def test_engine_detectable_oracle_agreement(tmp_path, cls):
     """New engine-detectable classes: the engine finding must cite the anchor."""
     w = build_world(29, defect_classes=[cls])

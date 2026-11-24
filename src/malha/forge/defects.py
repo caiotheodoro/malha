@@ -17,7 +17,7 @@ from decimal import Decimal
 
 REGISTRY: dict[str, dict] = {
     "unbalanced_entry": {"implemented": True, "detectable_by": "L2"},
-    "coa_referencial_gap": {"implemented": False, "detectable_by": "L2"},
+    "coa_referencial_gap": {"implemented": True, "detectable_by": "L2"},
     "j100_vs_i155_break": {"implemented": True, "detectable_by": "L3"},
     "duplicate_posting": {"implemented": True, "detectable_by": "L3"},
     "unrecorded_nfe": {"implemented": True, "detectable_by": "L3"},
@@ -28,9 +28,9 @@ REGISTRY: dict[str, dict] = {
     "pis_cofins_ineligible_credit": {"implemented": True, "detectable_by": "agent_judgment"},
     "transitoria_parking": {"implemented": True, "detectable_by": "agent_judgment"},
     "expense_personal_mixed": {"implemented": True, "detectable_by": "agent_judgment"},
-    "layout_violation": {"implemented": False, "detectable_by": "L1"},
-    "control_total_forgery": {"implemented": False, "detectable_by": "L1"},
-    "sequence_gap": {"implemented": False, "detectable_by": "L3_assist"},
+    "layout_violation": {"implemented": True, "detectable_by": "L1"},
+    "control_total_forgery": {"implemented": True, "detectable_by": "L1"},
+    "sequence_gap": {"implemented": True, "detectable_by": "L3_assist"},
 }
 
 
@@ -268,6 +268,100 @@ def _post_apuracao_break(world: dict, rng: random.Random) -> dict:
     }
 
 
+def _inj_coa_referencial_gap(world: dict, rng: random.Random) -> dict:
+    """Post a balanced entry on accounts that don't exist in the I050 chart.
+
+    Both sides go to ghost codes so the trial balance stays consistent —
+    the only evidence is cod_cta not in I050."""
+    nums = [int(l["num_lcto"]) for l in world["lctos"] if l["num_lcto"].isdigit()]
+    num = str(max(nums) + 1)
+    last_dt = max(l["dt_lcto"] for l in world["lctos"])
+    ghost_d, ghost_c = "9.01.01", "9.02.01"
+    vl = Decimal(rng.randint(500, 9000)).quantize(Decimal("0.01"))
+    world["lctos"].append({
+        "num_lcto": num, "dt_lcto": last_dt, "ind_lcto": "N",
+        "doc_id": None, "vl_lcto": vl,
+        "lines": [{"cod_cta": ghost_d, "dc": "D", "vl": vl,
+                   "cod_part": "", "num_arq": "", "hist": "AJUSTE"},
+                  {"cod_cta": ghost_c, "dc": "C", "vl": vl,
+                   "cod_part": "", "num_arq": "", "hist": "AJUSTE"}],
+    })
+    return {
+        "defect_class": "coa_referencial_gap",
+        "anchors": [{"file": "ecd.txt", "record": "I250", "key": ghost_d},
+                    {"file": "ecd.txt", "record": "I250", "key": ghost_c}],
+        "params": {"num_lcto": num, "ghost_accounts": [ghost_d, ghost_c],
+                   "vl_doc": str(vl)},
+    }
+
+
+def _inj_sequence_gap(world: dict, rng: random.Random) -> dict:
+    """Renumber the last lançamento +2, leaving one num_lcto unused."""
+    last = world["lctos"][-1]
+    old = int(last["num_lcto"])
+    missing = str(old + 1)
+    last["num_lcto"] = str(old + 2)
+    return {
+        "defect_class": "sequence_gap",
+        "anchors": [{"file": "ecd.txt", "record": "I200", "key": missing}],
+        "params": {"missing_num_lcto": missing, "renumbered_to": str(old + 2)},
+    }
+
+
+def _inj_layout_violation(world: dict, rng: random.Random) -> dict:
+    """Mark one I250 line to lose a field at render time (file op)."""
+    lc = rng.choice(world["lctos"])
+    return {
+        "defect_class": "layout_violation",
+        "anchors": [{"file": "ecd.txt", "record": "I250"}],
+        "params": {"num_lcto": lc["num_lcto"]},
+        "file_op": {"file": "ecd", "op": "drop_last_field",
+                    "record": "I250", "num_lcto": lc["num_lcto"]},
+    }
+
+
+def _inj_control_total_forgery(world: dict, rng: random.Random) -> dict:
+    """Mark the |9990| block totalizer to be decremented at render time."""
+    return {
+        "defect_class": "control_total_forgery",
+        "anchors": [{"file": "ecd.txt", "record": "9990"}],
+        "params": {},
+        "file_op": {"file": "ecd", "op": "corrupt_total", "record": "9990"},
+    }
+
+
+def apply_file_ops(text: str, defects: list[dict], file_key: str) -> str:
+    """Apply deferred file-level mutations declared by defect file_ops."""
+    lines = text.split("\n")
+    for d in defects:
+        op = d.get("file_op") or {}
+        if op.get("file") != file_key:
+            continue
+        if op["op"] == "drop_last_field":
+            num = op["num_lcto"]
+            i200 = next((i for i, ln in enumerate(lines)
+                         if ln.startswith("|I200|") and num in ln.split("|")), None)
+            if i200 is None:
+                continue
+            j = next((j for j in range(i200 + 1, len(lines))
+                      if lines[j].startswith("|I250|")), None)
+            if j is not None:
+                parts = lines[j].split("|")
+                del parts[-2]
+                lines[j] = "|".join(parts)
+        elif op["op"] == "corrupt_total":
+            for i, ln in enumerate(lines):
+                if ln.startswith(f"|{op['record']}|"):
+                    parts = ln.split("|")
+                    for k in range(2, len(parts)):
+                        if parts[k].isdigit() and int(parts[k]) > 1:
+                            parts[k] = str(int(parts[k]) - 1)
+                            break
+                    lines[i] = "|".join(parts)
+                    break
+    return "\n".join(lines)
+
+
 INJECTORS = {
     "unbalanced_entry": _inj_unbalanced_entry,
     "unrecorded_nfe": _inj_unrecorded_nfe,
@@ -278,6 +372,10 @@ INJECTORS = {
     "transitoria_parking": _inj_transitoria_parking,
     "expense_personal_mixed": _inj_expense_personal_mixed,
     "cutoff_violation": _inj_cutoff_violation,
+    "coa_referencial_gap": _inj_coa_referencial_gap,
+    "sequence_gap": _inj_sequence_gap,
+    "layout_violation": _inj_layout_violation,
+    "control_total_forgery": _inj_control_total_forgery,
 }
 
 # classes that mutate DERIVED structures — applied after re-derivation so the

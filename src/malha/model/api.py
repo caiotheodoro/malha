@@ -130,6 +130,10 @@ ARMS = {
         "model": "gemini-3.1-pro-preview",
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
         "env_key": "GEMINI_API_KEY"},
+    "gemini-hydrogen": {
+        "model": "gemini-4-hydrogen",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "env_key": "GEMINI_API_KEY"},
     # OpenCode Go models route via the `opencode-go/` provider prefix and
     # REQUIRE the x-opencode-session header — without it the gateway answers
     # MissingSessionID. Quota is the Go monthly limit (D011-era probing).

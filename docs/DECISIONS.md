@@ -178,3 +178,19 @@ bf16-emulated compute), unsloth Qwen3-8B-bnb-4bit + LoRA r=16.
   `bf16: False`, no fp16, adaptive signature filtering.
 - Reversal clause: if GRPO rollout compute blows the weekly pool, C3
   falls back to SFT-only claims per the pre-reg amendment (D011).
+
+## D015 — C2: capability verdict is model-dependent (2026-11-24)
+
+gemini-4-hydrogen k=3 on the same 5 substantive worlds (same defects,
+same budget): 14/15 episodes at 0.00 loss, precision 1.0, mean 983 BRL.
+
+Margins (paired bootstrap, worlds resampled):
+- vs file_as_is -32.2k CI [-54.3k, -12.7k] SEPARATED
+- vs flag_everything -35.9k CI [-58.0k, -16.4k] SEPARATED (beats floor)
+- vs malha_rules -9.9k CI [-26.0k, +262] not separated (upper +262)
+
+D012's "capability yes, reliability no" refines: bimodal whiffs are a
+flash/pro property — flash [74.3k,0,41.1k] on seed103 where hydrogen
+went [0,0,0]; pro over-flags (precision 0.30-0.52) where hydrogen never
+raises a false finding. The C2 claim vs malha_rules is one world short
+of separation at n=5 — the ~30-world scale-up is the deciding run.

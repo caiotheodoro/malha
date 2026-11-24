@@ -18,11 +18,11 @@ from decimal import Decimal
 REGISTRY: dict[str, dict] = {
     "unbalanced_entry": {"implemented": True, "detectable_by": "L2"},
     "coa_referencial_gap": {"implemented": False, "detectable_by": "L2"},
-    "j100_vs_i155_break": {"implemented": False, "detectable_by": "L3"},
-    "duplicate_posting": {"implemented": False, "detectable_by": "L3"},
+    "j100_vs_i155_break": {"implemented": True, "detectable_by": "L3"},
+    "duplicate_posting": {"implemented": True, "detectable_by": "L3"},
     "unrecorded_nfe": {"implemented": True, "detectable_by": "L3"},
-    "nfe_value_mismatch": {"implemented": False, "detectable_by": "L3"},
-    "apuracao_vs_dre": {"implemented": False, "detectable_by": "L3"},
+    "nfe_value_mismatch": {"implemented": True, "detectable_by": "L3"},
+    "apuracao_vs_dre": {"implemented": True, "detectable_by": "L3"},
     "participant_master_break": {"implemented": True, "detectable_by": "L3"},
     "cutoff_violation": {"implemented": True, "detectable_by": "L3_assist"},
     "pis_cofins_ineligible_credit": {"implemented": True, "detectable_by": "agent_judgment"},
@@ -196,27 +196,116 @@ def _inj_cutoff_violation(world: dict, rng: random.Random) -> dict:
     }
 
 
+def _inj_duplicate_posting(world: dict, rng: random.Random) -> dict:
+    """Post one document's lançamento twice under a new number — the source
+    doc is booked double; balances inflate consistently after re-derive."""
+    lc = rng.choice([l for l in world["lctos"] if l.get("doc_id")])
+    dup = copy.deepcopy(lc)
+    dup["num_lcto"] = f"{int(max(l['num_lcto'] for l in world['lctos'])) + 1:06d}"
+    world["lctos"].append(dup)
+    return {
+        "defect_class": "duplicate_posting",
+        "anchors": [{"file": "postings.jsonl", "record": "LCTO", "key": lc["doc_id"]},
+                    {"file": "ecd.txt", "record": "I200", "key": dup["num_lcto"]}],
+        "params": {"doc_id": lc["doc_id"], "num_lcto": lc["num_lcto"],
+                   "dup_num_lcto": dup["num_lcto"],
+                   "vl_doc": str(dup["vl_lcto"])},
+    }
+
+
+def _inj_nfe_value_mismatch(world: dict, rng: random.Random) -> dict:
+    """Scale a doc-posting's lines so posted total ≠ NF-e VL_DOC (Dr=Cr still
+    balanced — every line scales together)."""
+    posted_ids = {l["doc_id"] for l in world["lctos"] if l.get("doc_id")}
+    docs = [d for d in world["docs"] if d.kind == "nfe" and d.doc_id in posted_ids]
+    rng.shuffle(docs)
+    lc = None
+    doc = None
+    for cand in docs:
+        hit = [l for l in world["lctos"] if l.get("doc_id") == cand.doc_id
+               and any(ln["vl"] == cand.vl_doc for ln in l["lines"])]
+        if hit:
+            doc, lc = cand, hit[0]
+            break
+    if lc is None:
+        raise ValueError("no primary doc posting to scale")
+    for line in lc["lines"]:
+        line["vl"] = (line["vl"] * Decimal("1.07")).quantize(Decimal("0.01"))
+    lc["vl_lcto"] = sum(l["vl"] for l in lc["lines"] if l["dc"] == "D")
+    return {
+        "defect_class": "nfe_value_mismatch",
+        "anchors": [{"file": "efd_contrib.txt", "record": "C100", "key": doc.num_doc}],
+        "params": {"doc_id": doc.doc_id, "num_doc": doc.num_doc,
+                   "vl_doc": str(doc.vl_doc)},
+    }
+
+
+def _post_j100_break(world: dict, rng: random.Random) -> dict:
+    """Post-derive: scale one J100 row's closing so balanço ≠ I155."""
+    rows = [r for r in world["j100"] if Decimal(str(r["vl"])) != 0]
+    row = rng.choice(rows)
+    old = Decimal(str(row["vl"]))
+    row["vl"] = (old * Decimal("0.91")).quantize(Decimal("0.01"))
+    return {
+        "defect_class": "j100_vs_i155_break",
+        "anchors": [{"file": "ecd.txt", "record": "J100", "key": row["cod_agl"]}],
+        "params": {"cod_agl": row["cod_agl"],
+                   "vl_doc": str(abs(old - row["vl"]))},
+    }
+
+
+def _post_apuracao_break(world: dict, rng: random.Random) -> dict:
+    """Post-derive: shift declared PIS devido so M200 ≠ the accrual postings."""
+    ap = world["apuracao"]
+    old = ap["pis_devido"]
+    ap["pis_devido"] = (old * Decimal("1.07")).quantize(Decimal("0.01"))
+    ap["pis_cred_usado"] = min(ap["pis_cred_usado"], ap["pis_devido"])
+    return {
+        "defect_class": "apuracao_vs_dre",
+        "anchors": [{"file": "efd_contrib.txt", "record": "M200", "key": "pis"}],
+        "params": {"vl_doc": str(abs(ap["pis_devido"] - old)),
+                   "declared": str(ap["pis_devido"]), "expected": str(old)},
+    }
+
+
 INJECTORS = {
     "unbalanced_entry": _inj_unbalanced_entry,
     "unrecorded_nfe": _inj_unrecorded_nfe,
     "participant_master_break": _inj_participant_master_break,
+    "duplicate_posting": _inj_duplicate_posting,
+    "nfe_value_mismatch": _inj_nfe_value_mismatch,
     "pis_cofins_ineligible_credit": _inj_pis_cofins_ineligible_credit,
     "transitoria_parking": _inj_transitoria_parking,
     "expense_personal_mixed": _inj_expense_personal_mixed,
     "cutoff_violation": _inj_cutoff_violation,
 }
 
+# classes that mutate DERIVED structures — applied after re-derivation so the
+# only divergence is the intended one (posting-level injectors run first).
+POST_INJECTORS = {
+    "j100_vs_i155_break": _post_j100_break,
+    "apuracao_vs_dre": _post_apuracao_break,
+}
 
-def inject(world: dict, classes: list[str] | None, rng: random.Random) -> tuple[dict, list[dict]]:
-    """Return (defective_world, defects). Applies each requested (or drawn)
-    implemented injector once."""
+
+def inject(world: dict, classes: list[str] | None, rng: random.Random,
+           rederive_fn=None) -> tuple[dict, list[dict]]:
+    """Return (defective_world, defects). Posting-level injectors run first,
+    then `rederive_fn(w)` recomputes derived structures, then POST injectors
+    mutate the derived artifacts directly."""
     w = copy.deepcopy(world)
     if classes is None:
         impl = [k for k, v in REGISTRY.items() if v["implemented"]]
         classes = rng.sample(impl, k=rng.randint(1, min(3, len(impl))))
     defects = []
     for cls in classes:
-        if cls not in INJECTORS:
+        if cls not in INJECTORS and cls not in POST_INJECTORS:
             raise ValueError(f"defect class '{cls}' is registered but not implemented")
-        defects.append(INJECTORS[cls](w, rng))
+        if cls in INJECTORS:
+            defects.append(INJECTORS[cls](w, rng))
+    if rederive_fn is not None:
+        rederive_fn(w)
+    for cls in classes:
+        if cls in POST_INJECTORS:
+            defects.append(POST_INJECTORS[cls](w, rng))
     return w, defects

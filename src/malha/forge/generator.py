@@ -80,8 +80,8 @@ def build_world(seed: int, year: int = 2025, months: int = 12,
                 it["cofins"] = (it["vl_item"] * D("0.076")).quantize(D("0.01")) if d["creditable"] else D(0)
 
     inj_rng = random.Random(seed ^ 0xDEFE)
-    world, defects = inject(world, defect_classes, inj_rng)
-    rederive(world, accounts, year, months)
+    world, defects = inject(world, defect_classes, inj_rng,
+                            rederive_fn=lambda w: rederive(w, accounts, year, months))
 
     truth_fields = {
         "seed": seed, "year": year,

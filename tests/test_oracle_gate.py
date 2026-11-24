@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from malha.forge.generator import build_world, emit
 from malha.oracle.oracle import agreement, recompute
 
@@ -29,7 +31,18 @@ def test_injected_world_oracle_agreement(tmp_path):
     assert gate["agreement"] == 1.0, gate["per_defect"]
 
 
-import pytest
+@pytest.mark.parametrize("cls", ["duplicate_posting", "nfe_value_mismatch",
+                                 "j100_vs_i155_break", "apuracao_vs_dre"])
+def test_engine_detectable_oracle_agreement(tmp_path, cls):
+    """New engine-detectable classes: the engine finding must cite the anchor."""
+    w = build_world(29, defect_classes=[cls])
+    d = tmp_path / "w"
+    emit(w, d)
+    findings = recompute(*_texts(d))
+    defects = json.loads((d / "defects.json").read_text())
+    gate = agreement(defects, findings)
+    assert gate["agreement"] == 1.0, gate["per_defect"]
+
 
 
 @pytest.mark.parametrize("cls", ["transitoria_parking", "expense_personal_mixed",

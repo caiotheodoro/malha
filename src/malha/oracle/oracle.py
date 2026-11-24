@@ -19,6 +19,7 @@ FINDING_TO_CLASS = {
     "MALHA-DOC-POST": "unrecorded_nfe",
     "MALHA-PART-0150": "participant_master_break",
     "MALHA-DOC-VAL": "nfe_value_mismatch",
+    "MALHA-DOC-DUP": "duplicate_posting",
     "MALHA-APUR-BASE": "apuracao_vs_dre",
     "INV-J100-I155": "j100_vs_i155_break",
     "L1-FIELD-COUNT": "layout_violation",

@@ -100,6 +100,25 @@ def run(ecd_text: str, efd_text: str, postings_text: str) -> list[dict]:
                              "line": rec.line, "record": "C100", "key": num_doc,
                              "detail": f"doc {num_doc} VL_DOC {vl_doc} has no posting line of equal value"})
 
+    # ---- MALHA-DOC-DUP: same doc re-posted under an identical lançamento ----
+    # aux postings (payment, CMV) legitimately share doc_id but differ in
+    # content — the signal is two lançamentos with the SAME line multiset.
+    by_sig: dict[tuple, list[str]] = defaultdict(list)
+    for ln in postings_text.splitlines():
+        if not ln.strip():
+            continue
+        p = json.loads(ln)
+        if not p.get("doc_id"):
+            continue
+        sig = (p["doc_id"], frozenset(
+            (l["cod_cta"], l["dc"], str(l["vl"])) for l in p["lines"]))
+        by_sig[sig].append(p["num_lcto"])
+    for (did, _), nums in by_sig.items():
+        if len(nums) > 1:
+            findings.append({"rule_id": "MALHA-DOC-DUP", "file": "postings.jsonl",
+                             "record": "LCTO", "key": did,
+                             "detail": f"doc {did} posted by identical lançamentos {sorted(nums)}"})
+
     # ---- MALHA-APUR-BASE: M200/M600 totals vs accrual postings ----
     m200 = next((r for r in efd if r.reg == "M200"), None)
     m600 = next((r for r in efd if r.reg == "M600"), None)
@@ -117,12 +136,12 @@ def run(ecd_text: str, efd_text: str, postings_text: str) -> list[dict]:
         declared = _dec(m200.fields[0])
         if declared != accr["pis"]:
             findings.append({"rule_id": "MALHA-APUR-BASE", "file": "efd_contrib.txt",
-                             "line": m200.line, "record": "M200",
+                             "line": m200.line, "record": "M200", "key": "pis",
                              "detail": f"M200 contribuição {declared} != PIS accruals {accr['pis']}"})
     if m600:
         declared = _dec(m600.fields[0])
         if declared != accr["cof"]:
             findings.append({"rule_id": "MALHA-APUR-BASE", "file": "efd_contrib.txt",
-                             "line": m600.line, "record": "M600",
+                             "line": m600.line, "record": "M600", "key": "cofins",
                              "detail": f"M600 contribuição {declared} != COFINS accruals {accr['cof']}"})
     return findings

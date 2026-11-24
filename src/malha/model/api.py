@@ -128,10 +128,14 @@ ARMS = {
         "model": "gemini-3.1-pro-preview",
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
         "env_key": "GEMINI_API_KEY"},
-    "deepseek-chat": {
-        "model": "deepseek-chat",
-        "base_url": "https://api.deepseek.com",
-        "env_key": "DEEPSEEK_API_KEY"},
+    "deepseek": {
+        "model": "deepseek-v4-pro",
+        "base_url": "https://opencode.ai/zen/v1",
+        "env_key": "OPENCODE_API_KEY"},
+    "deepseek-flash": {
+        "model": "deepseek-v4.1-flash-free",
+        "base_url": "https://opencode.ai/zen/v1",
+        "env_key": "OPENCODE_API_KEY"},
 }
 
 

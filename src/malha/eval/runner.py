@@ -35,8 +35,8 @@ def run_arms(world_dirs: list[Path], defects_by_dir: dict[str, list[dict]],
     for d in world_dirs:
         wname = d.name
         for arm in arms:
-            if arm in ("gemini-flash", "gemini-pro", "deepseek-chat") or \
-                    arm.startswith(("gemini-", "deepseek-")):
+            if arm in ("gemini-flash", "gemini-pro", "deepseek", "deepseek-flash",
+                       "deepseek-chat") or arm.startswith(("gemini-", "deepseek-")):
                 from ..env.env import AuditoriaEnv
                 from ..model.api import make_arm
                 env = AuditoriaEnv(d, arm=arm)

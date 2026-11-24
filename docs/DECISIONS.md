@@ -81,3 +81,13 @@ gemini-2.5-pro/flash via the OpenAI-compatible v1beta surface). Deprecation
 noted: use `tinker.RestClient`, not `ServiceClient.get_server_capabilities`,
 in the real driver. Reversal: none — unblocking is an account action, not a
 repo change.
+
+**D010 — 2026-11-24 — Pilot caveat: current defect surface is rule-detectable only.**
+The 5-seed pilot (`results/rollout_pilot.json`, 8 injected defects) shows
+gemini-flash tying malha_rules at 0.00 loss. This validates plumbing — tools,
+env guardrails, scoring, intervals — but NOT C2: every implemented injector is
+recoverable by `run_check`, so an agent that calls it once inherits the
+engine's answers. The load-bearing test requires substantive classes
+(`pis_cofins_ineligible_credit`, `cutoff_violation`, `transitoria_parking`,
+`expense_personal_mixed`) before any capability claim. No headline is drawn
+from this table.

@@ -527,6 +527,7 @@ dev = [
 ]
 env = [
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "uvicorn" },
 ]
 tinker = [
@@ -536,6 +537,7 @@ tinker = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", marker = "extra == 'env'", specifier = ">=0.115" },
+    { name = "httpx", marker = "extra == 'env'", specifier = ">=0.27" },
     { name = "openai", marker = "extra == 'api'", specifier = ">=1" },
     { name = "pydantic", specifier = ">=2.7" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },

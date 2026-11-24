@@ -8,12 +8,13 @@ from decimal import Decimal
 from pathlib import Path
 
 import typer
+from typing import Annotated
 
 app = typer.Typer(help="malha — SPED-native RLVR environment for accounting agents")
 
 
 @app.command()
-def generate(seed: int = typer.Option(...), out: Path = typer.Option(...),
+def generate(seed: Annotated[int, typer.Option()], out: Annotated[Path, typer.Option()],
              year: int = 2025, months: int = 12,
              defects: str | None = None):
     """Generate one world (deterministic under seed)."""

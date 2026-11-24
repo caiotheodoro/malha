@@ -41,7 +41,10 @@ def train(dataset_path: str, out_dir: str, epochs: int = 2,
             "max_seq_length": max_len}
     ok = set(inspect.signature(SFTConfig.__init__).parameters)
     cfg = SFTConfig(**{k: v for k, v in want.items() if k in ok})
-    trainer = SFTTrainer(model=model, tokenizer=tok, train_dataset=ds, args=cfg)
+    tkw = {"model": model, "train_dataset": ds, "args": cfg,
+           "tokenizer": tok, "processing_class": tok}
+    ok2 = set(inspect.signature(SFTTrainer.__init__).parameters)
+    trainer = SFTTrainer(**{k: v for k, v in tkw.items() if k in ok2})
     stats = trainer.train()
     trainer.save_model(out_dir)
     return {"train_loss": stats.training_loss, "out": out_dir,

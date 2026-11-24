@@ -75,9 +75,11 @@ terminar, chame submit."""
 
 class ApiArm:
     def __init__(self, model: str, base_url: str, api_key: str,
-                 max_calls: int = 40, temperature: float = 0.0):
+                 max_calls: int = 40, temperature: float = 0.0,
+                 headers: dict | None = None):
         from openai import OpenAI
-        self.client = OpenAI(base_url=base_url, api_key=api_key)
+        self.client = OpenAI(base_url=base_url, api_key=api_key,
+                             timeout=300.0, default_headers=headers or {})
         self.model = model
         self.max_calls = max_calls
         self.temperature = temperature
@@ -128,14 +130,19 @@ ARMS = {
         "model": "gemini-3.1-pro-preview",
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
         "env_key": "GEMINI_API_KEY"},
+    # OpenCode Go models route via the `opencode-go/` provider prefix and
+    # REQUIRE the x-opencode-session header — without it the gateway answers
+    # MissingSessionID. Quota is the Go monthly limit (D011-era probing).
     "deepseek": {
-        "model": "deepseek-v4-pro",
+        "model": "opencode-go/deepseek-v4-pro",
         "base_url": "https://opencode.ai/zen/v1",
-        "env_key": "OPENCODE_API_KEY"},
+        "env_key": "OPENCODE_API_KEY",
+        "headers": {"x-opencode-session": "malha-eval"}},
     "deepseek-flash": {
-        "model": "deepseek-v4.1-flash-free",
+        "model": "opencode-go/deepseek-v4.1-flash",
         "base_url": "https://opencode.ai/zen/v1",
-        "env_key": "OPENCODE_API_KEY"},
+        "env_key": "OPENCODE_API_KEY",
+        "headers": {"x-opencode-session": "malha-eval"}},
 }
 
 
@@ -144,4 +151,5 @@ def make_arm(arm: str) -> ApiArm:
     key = os.environ.get(cfg["env_key"])
     if not key:
         raise RuntimeError(f"{cfg['env_key']} not set for arm {arm}")
-    return ApiArm(cfg["model"], cfg["base_url"], key)
+    return ApiArm(cfg["model"], cfg["base_url"], key,
+                  headers=cfg.get("headers"))

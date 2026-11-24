@@ -17,6 +17,10 @@ def train(dataset_path: str, out_dir: str, epochs: int = 2,
     from unsloth import FastLanguageModel
 
     rows = [json.loads(l) for l in open(dataset_path) if l.strip()]
+    for r in rows:
+        for m in r["messages"]:
+            if m.get("content") is None:
+                m["content"] = ""
     ds = Dataset.from_list([{"messages": r["messages"]} for r in rows])
     model, tok = FastLanguageModel.from_pretrained(
         MODEL, max_seq_length=max_len, load_in_4bit=True)

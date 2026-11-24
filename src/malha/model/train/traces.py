@@ -78,14 +78,20 @@ def rules_trace(world_dir: str | Path) -> dict:
             "source": "malha_rules", "n_flags": len(findings)}
 
 
-def trajectory_to_messages(traj_path: str | Path) -> dict | None:
+def trajectory_to_messages(traj_path: str | Path,
+                           world_dir: str | Path | None = None) -> dict | None:
     """Reconstruct chat messages from a recorded ApiArm trajectory.
 
     Entries alternate {"model_out"} (assistant, holds tool_call ids) and
-    {"tool"/"obs"} (tool results, in tool_call order). Returns None on a
-    trajectory with no model turns."""
+    {"tool"/"obs"} (tool results, in tool_call order). The trajectory log
+    doesn't carry the system+brief prefix — `world_dir` rebuilds it via the
+    env reset, required for SFT. Returns None on a trajectory with no model
+    turns."""
     entries = [json.loads(l) for l in Path(traj_path).read_text().splitlines() if l.strip()]
     messages = []
+    if world_dir is not None:
+        env = AuditoriaEnv(world_dir, arm="sft-trace")
+        messages = [{"role": "system", "content": SYSTEM}, _brief(env)]
     pending_tools = 0
     for e in entries:
         if "model_out" in e:

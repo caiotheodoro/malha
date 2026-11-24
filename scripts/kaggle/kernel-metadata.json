@@ -1,0 +1,15 @@
+{
+ "id": "caiotheodor/malha-sft-v1",
+ "title": "malha sft v1",
+ "code_file": "kernel.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "caiotheodor/malha-traces"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

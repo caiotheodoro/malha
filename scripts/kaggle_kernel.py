@@ -1,33 +1,31 @@
-"""Kaggle kernel for the qwen3-8b SFT run — paste/push as a Kaggle notebook.
+# Kaggle kernel — malha qwen3-8b SFT smoke. Self-contained: the kernel only
+# needs the malha-traces dataset attached (traces.jsonl) — no private repo.
+#
+# Push: kaggle kernels push -p scripts/kaggle (needs kernel-metadata.json).
+# Quota: ~30 GPU-hrs/week on T4/P100; 14 traces x 2 epochs is minutes.
 
-Setup on the Kaggle side:
-  1. New notebook on kaggle.com, accelerator = T4 x2 (or P100).
-  2. Add dataset "malha-traces" holding traces.jsonl (upload artifacts via
-     `kaggle datasets create -p data/ -u` after curating).
-  3. Attach the malha repo: Settings > Add-Ons can't pull private repos, so
-     bundle what training needs — this script vendored inline + the wheel.
-     `uv build` produces dist/malha-*.whl; upload it into the dataset too.
-  4. pip install unsloth trl datasets, then run this file's cells.
-
-Weekly quota is ~30 GPU-hrs; one epoch over a few hundred short traces fits
-in a fraction of it. Checkpoint lands in /kaggle/working/lora — download it
-or push to a Kaggle dataset for the eval VM.
-"""
-
-# cell 1 — deps (uncomment inside Kaggle)
-# !pip install -q unsloth trl datasets
-
-# cell 2 — data + train
-DATASET = "/kaggle/input/malha-traces/traces.jsonl"
-OUT = "/kaggle/working/lora-qwen3-8b-v1"
-
+import json
 import subprocess
 import sys
 
-print(subprocess.run([
-    sys.executable, "-m", "malha.model.train.entry",
-    "--dataset", DATASET, "--out", OUT, "--epochs", "2"],
-    check=False, capture_output=True, text=True).stdout[-2000:])
+DATASET = "/kaggle/input/malha-traces/traces.jsonl"
+OUT = "/kaggle/working/lora-qwen3-8b-v1"
+SCRIPT = "/kaggle/working/sft_standalone.py"
 
-# cell 3 — archive
-# !tar -czf /kaggle/working/lora.tar.gz -C /kaggle/working lora-qwen3-8b-v1
+subprocess.run([sys.executable, "-m", "pip", "install", "-q",
+                "unsloth", "trl", "datasets"], check=True)
+
+# the standalone trainer ships inside this repo at scripts/sft_standalone.py;
+# kaggle uploads the whole code_file dir, so it sits next to this file.
+import shutil
+shutil.copy("sft_standalone.py", SCRIPT)
+
+r = subprocess.run([sys.executable, SCRIPT,
+                    "--dataset", DATASET, "--out", OUT, "--epochs", "2"],
+                   check=False, capture_output=True, text=True)
+print(r.stdout[-3000:])
+print(r.stderr[-2000:], file=sys.stderr)
+
+subprocess.run(["tar", "-czf", "/kaggle/working/lora.tar.gz",
+                "-C", "/kaggle/working", "lora-qwen3-8b-v1"], check=False)
+print(json.dumps({"done": True, "out": OUT}))

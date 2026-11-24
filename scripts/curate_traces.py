@@ -57,10 +57,12 @@ def main():
                     manifest["api_skipped"] += 1
                     continue
                 tp = args.traj_dir / f"{wname}_{row['arm']}_ep{ep}.jsonl"
-                if not tp.exists():
+                wdir = next((p for p in Path("results").rglob(wname)
+                             if (p / "world.json").exists()), None)
+                if not tp.exists() or wdir is None:
                     manifest["api_skipped"] += 1
                     continue
-                m = trajectory_to_messages(tp)
+                m = trajectory_to_messages(tp, wdir)
                 if m:
                     lines.append(json.dumps(m, ensure_ascii=False))
                     manifest["api_perfect"] += 1

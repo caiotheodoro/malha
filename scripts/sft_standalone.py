@@ -1,0 +1,46 @@
+"""Standalone qwen3-8b QLoRA SFT — zero malha deps, runs on Kaggle T4 or Modal.
+
+  pip install unsloth trl datasets
+  python sft_standalone.py --dataset traces.jsonl --out /out/lora
+"""
+
+import argparse
+import json
+
+MODEL = "unsloth/Qwen3-8B-bnb-4bit"   # 4-bit base + LoRA fits T4 16GB
+
+
+def train(dataset_path: str, out_dir: str, epochs: int = 2,
+          max_len: int = 4096) -> dict:
+    from datasets import Dataset
+    from trl import SFTConfig, SFTTrainer
+    from unsloth import FastLanguageModel
+
+    rows = [json.loads(l) for l in open(dataset_path) if l.strip()]
+    ds = Dataset.from_list([{"messages": r["messages"]} for r in rows])
+    model, tok = FastLanguageModel.from_pretrained(
+        MODEL, max_seq_length=max_len, load_in_4bit=True)
+    model = FastLanguageModel.get_peft_model(
+        model, r=16, lora_alpha=32, lora_dropout=0.0,
+        target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
+                        "gate_proj", "up_proj", "down_proj"])
+    cfg = SFTConfig(
+        output_dir=out_dir, num_train_epochs=epochs,
+        per_device_train_batch_size=1, gradient_accumulation_steps=8,
+        learning_rate=2e-4, lr_scheduler_type="cosine", warmup_ratio=0.05,
+        logging_steps=5, save_strategy="epoch", report_to=[], seed=11,
+        max_seq_length=max_len, dataset_text_field="messages")
+    trainer = SFTTrainer(model=model, tokenizer=tok, train_dataset=ds, args=cfg)
+    stats = trainer.train()
+    trainer.save_model(out_dir)
+    return {"train_loss": stats.training_loss, "out": out_dir,
+            "model": MODEL, "n_traces": len(rows)}
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--epochs", type=int, default=2)
+    a = ap.parse_args()
+    print(json.dumps(train(a.dataset, a.out, a.epochs)))

@@ -6,6 +6,9 @@ spec:        ## extract spec tables from vendored sources
 sync:        ## install deps
 	uv sync --extra dev
 
+sync-all:    ## every extra — uv sync is exact; a lone --extra strips the rest
+	uv sync --all-extras
+
 validate: lint test privacy-gate  ## the exit condition
 
 lint:

@@ -71,7 +71,7 @@ def eval(world_dir: Path, arms: str = "file_as_is,flag_everything,stratified_ran
 @app.command()
 def rollout(seeds: str = "42", arms: str = "malha_rules,gemini-2.5-flash",
             out: Path = Path("results/rollout.json"), profile: str = "neutral",
-            year: int = 2025, defects: str | None = None):
+            year: int = 2025, defects: str | None = None, episodes: int = 1):
     """Generate a world pool and run arms across it; writes priced table +
     paired bootstrap intervals."""
     import json as _json
@@ -86,7 +86,8 @@ def rollout(seeds: str = "42", arms: str = "malha_rules,gemini-2.5-flash",
                                      ["receita_bruta_periodo"])) for d in dirs}
     arm_list = [a.strip() for a in arms.split(",")]
     rows = run_arms(dirs, defects_by, receita_by, arm_list,
-                    profile=profile, traj_root=out.parent / "trajectories")
+                    profile=profile, traj_root=out.parent / "trajectories",
+                    episodes=episodes)
     intervals = {}
     for arm in arm_list:
         if arm != "file_as_is":

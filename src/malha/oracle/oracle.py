@@ -87,9 +87,9 @@ def _check_cutoff(efd_text: str, postings_text: str, defect: dict) -> dict | Non
         if lc.get("doc_id") == doc_id:
             post_month = int(lc["dt_lcto"][5:7])  # ISO 'YYYY-MM-DD'
             break
-    if dt_doc is not None and post_month is not None:
-        if int(dt_doc[2:4]) != post_month:
-            return _finding("ORACLE-CUTOFF", "C100", num_doc, "cutoff_violation")
+    if (dt_doc is not None and post_month is not None
+            and int(dt_doc[2:4]) != post_month):
+        return _finding("ORACLE-CUTOFF", "C100", num_doc, "cutoff_violation")
     return None
 
 
@@ -107,12 +107,12 @@ def _check_ineligible_credit(efd_text: str, postings_text: str,
     for rec in parse_file(efd_text):
         if rec.reg == "C100":
             cur_doc = rec.fields[6]
-        elif rec.reg == "C170" and cur_doc == num_doc:
-            if (rec.fields[23] == "50"
-                    and Decimal((rec.fields[24] or "0").replace(",", ".")) > 0
-                    and rec.fields[9] in NONCRED_CFOPS):
-                credit_on_noncred = True
-                break
+        elif (rec.reg == "C170" and cur_doc == num_doc
+                and rec.fields[23] == "50"
+                and Decimal((rec.fields[24] or "0").replace(",", ".")) > 0
+                and rec.fields[9] in NONCRED_CFOPS):
+            credit_on_noncred = True
+            break
     posted = any(
         ln["cod_cta"] == "1.01.04" and ln.get("num_arq") == doc_id
         for lc in _postings(postings_text) for ln in lc["lines"])

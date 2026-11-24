@@ -142,7 +142,7 @@ def j150_rows(accounts: list[Account], closing: dict[str, Decimal]) -> list[dict
     return rows
 
 
-def derive(lctos: list[Lancamento], docs: list[Doc],
+def derive(lctos: list[Lancamento], docs: list,
            accounts: list[Account], year: int, months: int = 12) -> dict:
     """Derived structures from the (possibly mutated) ledger + docs.
 

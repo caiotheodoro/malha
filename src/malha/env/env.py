@@ -175,7 +175,7 @@ def scripted_stratified_random(env: AuditoriaEnv, taxonomy: list[str], seed: int
 # =====================================================================
 
 from ..ledger import TrustLedger, digest_visible_files, is_duplicate, verify_flag
-from .sql_index import TABLE_ORIGIN, build_index, format_rows, run_query
+from .sql_index import TABLE_ORIGIN, build_index, format_rows, run_query, schema_text
 
 V2_INSTRUCTION = """Audite o conjunto de escriturações SPED (ECD + EFD-Contribuições + NF-e + lançamentos{scan_note}).
 
@@ -305,6 +305,7 @@ class AuditoriaEnvV2:
             "world_id": self.manifest["world_id"],
             "files": files,
             "task": "auditoria",
+            "schema": schema_text(self._db),
             "instruction": instruction,
             "n_baseline": len(baseline),
             "n_warnings": len(self.ledger.warnings),

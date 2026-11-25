@@ -250,7 +250,8 @@ class ApiArmV2(ApiArm):
         files = "\n".join(f"- {f}" for f in obs["files"])
         brief = (f"{obs['instruction']}\n\nArquivos do conjunto:\n{files}\n\n"
                  f"Pré-pass baseline: {obs.get('n_baseline', '?')} achados travados, "
-                 f"{obs.get('n_warnings', 0)} warnings abertos.")
+                 f"{obs.get('n_warnings', 0)} warnings abertos.\n\n"
+                 f"Esquema SQL (somente-leitura):\n{obs.get('schema', '')}")
         messages = [{"role": "system", "content": SYSTEM_V2},
                     {"role": "user", "content": brief}]
         traj = []

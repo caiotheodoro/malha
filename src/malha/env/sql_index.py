@@ -317,3 +317,14 @@ def format_rows(cols: list[str], rows: list[tuple]) -> str:
         out.append(line)
         total += len(line) + 1
     return "\n".join(out) or "no rows"
+
+
+def schema_text(con: sqlite3.Connection) -> str:
+    """Compact `table(col, col, ...)` listing for the episode brief — agents
+    must not have to guess column names (smoke 101 failure mode)."""
+    lines = []
+    for (tname,) in con.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"):
+        cols = [r[1] for r in con.execute(f'PRAGMA table_info("{tname}")')]
+        lines.append(f"{tname}({', '.join(cols)})")
+    return "\n".join(lines)

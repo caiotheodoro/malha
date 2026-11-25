@@ -300,3 +300,20 @@ Collection: https://huggingface.co/collections/caiotheodoro/malha-6b071d26ff6872
 - datasets/caiotheodoro/malha-traces — 80 verified SFT traces, card carries the measured negative
 - caiotheodoro/malha-qwen3-8b-sft-v2 — adapter, card leads with the zero-findings result
 Negative results are in the cards, not the footnotes — the publish unit is the measurement, not the artifact alone.
+
+## D023 — class-conditional slice: capability is real, selectivity is the failure (2026-11-25)
+
+results/class_slice.json — findings re-scored per episode from trajectories,
+defect instances attributed by class (substantive vs engine-detectable),
+90 episodes per arm. Hydrogen recall 0.578 on BOTH slices; deepseek 0.289
+substantive vs 0.533 engine. malha_rules recall ~0.5 across mixed worlds
+by construction (catches engine class, blind on substantive). The
+publishable inversion: on the substantive slice hydrogen recall 0.578 vs
+rules 0.0 — agents add real capability exactly where the engine is
+blind — yet the engine wins overall because agent misses are NON-SELECTIVE:
+hydrogen loses more money to uncaught engine-detectable defects (7.1k/ep)
+than to substantive ones (4.7k/ep), defects the rules engine catches for
+free. The agent failure is not absence of judgment; it is absence of the
+boring reliability the engine has for free. Hydrogen fp cost exactly 0.00
+across 90 episodes — never once over-flags; pro's over-flagging is a
+model property, not an agent property.

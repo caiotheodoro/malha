@@ -16,6 +16,7 @@ Implemented for v0 (per COVERAGE.md):
 
 from __future__ import annotations
 
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 
@@ -40,6 +41,49 @@ def _index_0150(recs, fields_map):
         cod_part = f[0]
         out[cod_part] = {k: (f[i] if i < len(f) else "") for k, i in fields_map.items()}
     return out
+
+
+def run_xml(efd_text: str, xml_texts: dict[str, str]) -> list[dict]:
+    """L3 NF-e XML cross-checks — every XML in the doc store must agree with
+    the filing that declares it.
+
+    - MALHA-NFE-VAL: XML <vNF> must equal the C100 VL_DOC of the same nNF.
+    - MALHA-NFE-CFOP: XML item CFOP set must equal the C170 CFOP set."""
+    efd = parse_file(efd_text)
+    findings: list[dict] = []
+    c100: dict[str, tuple[Decimal, int]] = {}   # num_doc -> (vl_doc, line)
+    c170_cfop: dict[str, set] = defaultdict(set)
+    cur_doc = None
+    for rec in efd:
+        if rec.reg == "C100" and len(rec.fields) > 10:
+            cur_doc = rec.fields[6]
+            c100[cur_doc] = (_dec(rec.fields[10]), rec.line)
+        elif rec.reg == "C170" and cur_doc and len(rec.fields) > 9:
+            c170_cfop[cur_doc].add(rec.fields[9])
+    for fname, xml in xml_texts.items():
+        try:
+            root = ET.fromstring(xml)
+        except ET.ParseError:
+            continue
+        def txt(tag: str) -> str:
+            el = root.find(f".//{tag}")
+            return el.text if el is not None and el.text else ""
+        nnf = txt("nNF")
+        if not nnf or nnf not in c100:
+            continue
+        vnf = _dec(txt("vNF"))
+        vl_doc, line = c100[nnf]
+        if vnf != vl_doc:
+            findings.append({"rule_id": "MALHA-NFE-VAL", "file": fname,
+                             "line": line, "record": "C100", "key": nnf,
+                             "detail": f"XML vNF {vnf} != C100 VL_DOC {vl_doc}"})
+        xml_cfops = {el.text for el in root.iter("CFOP") if el.text}
+        if nnf in c170_cfop and xml_cfops != c170_cfop[nnf]:
+            findings.append({"rule_id": "MALHA-NFE-CFOP", "file": fname,
+                             "record": "C170", "key": nnf,
+                             "detail": f"XML CFOPs {sorted(xml_cfops)} != "
+                                       f"C170 CFOPs {sorted(c170_cfop[nnf])}"})
+    return findings
 
 
 def run(ecd_text: str, efd_text: str, postings_text: str) -> list[dict]:

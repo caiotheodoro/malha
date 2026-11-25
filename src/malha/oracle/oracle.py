@@ -33,7 +33,8 @@ FINDING_TO_CLASS = {
 }
 
 
-def recompute(ecd_text: str, efd_text: str, postings_text: str) -> list[dict]:
+def recompute(ecd_text: str, efd_text: str, postings_text: str,
+              xml_texts: dict[str, str] | None = None) -> list[dict]:
     """All engine findings, each tagged with its defect class when mappable."""
     out = []
     for f in layout.run(ecd_text, efd_text):
@@ -42,6 +43,9 @@ def recompute(ecd_text: str, efd_text: str, postings_text: str) -> list[dict]:
         out.append({**f, "layer": "L2", "defect_class": _class_of(f["rule_id"])})
     for f in malha.run(ecd_text, efd_text, postings_text):
         out.append({**f, "layer": "L3", "defect_class": _class_of(f["rule_id"])})
+    if xml_texts:
+        for f in malha.run_xml(efd_text, xml_texts):
+            out.append({**f, "layer": "L3", "defect_class": _class_of(f["rule_id"])})
     return out
 
 

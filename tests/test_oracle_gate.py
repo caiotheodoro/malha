@@ -63,3 +63,30 @@ def test_substantive_oracle_agreement(tmp_path, cls):
     assert gate["agreement"] == 1.0, gate["per_defect"]
     cls_hits = [f for f in findings if f.get("defect_class") == cls]
     assert cls_hits == [], f"engine detected a judgment class: {cls_hits}"
+
+
+def test_nfe_xml_clean_world(tmp_path):
+    """XML cross-checks: a clean world's doc store must produce zero findings."""
+    from malha.engine.malha import run_xml
+    w = build_world(31, defect_classes=[])
+    d = tmp_path / "w"
+    emit(w, d)
+    xmls = {f"docs/nfe/{p.name}": p.read_text() for p in (d / "docs" / "nfe").glob("*.xml")}
+    assert xmls
+    findings = run_xml((d / "efd_contrib.txt").read_text(), xmls)
+    assert findings == [], f"clean XML store produced findings: {findings[:2]}"
+
+
+def test_nfe_xml_value_mismatch_detected(tmp_path):
+    """Mutating an XML vNF while C100 stays must fire MALHA-NFE-VAL."""
+    import re
+
+    from malha.engine.malha import run_xml
+    w = build_world(37, defect_classes=[])
+    d = tmp_path / "w"
+    emit(w, d)
+    xmls = {f"docs/nfe/{p.name}": p.read_text() for p in (d / "docs" / "nfe").glob("*.xml")}
+    fname = next(iter(xmls))
+    xmls[fname] = re.sub(r"<vNF>([\d.]+)</vNF>", "<vNF>999999.99</vNF>", xmls[fname])
+    findings = run_xml((d / "efd_contrib.txt").read_text(), xmls)
+    assert any(f["rule_id"] == "MALHA-NFE-VAL" for f in findings), findings

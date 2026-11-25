@@ -57,9 +57,14 @@ def verify_flag(ledger: TrustLedger, defect_class: str, citations: list[dict],
                        f"mint one via sql_query/read_document/inspect_scan first")
     for c in citations:
         if not _citation_backed(ledger, c, receipt_ids):
-            return False, (f"UNBACKED_CITATION: cite a receipt_id from "
-                           f"sql_query/read_document/inspect_scan that contains "
-                           f"record={c.get('record')} key={c.get('key')}")
+            return False, (f"UNBACKED_CITATION: no given receipt covers "
+                           f"record={c.get('record')} key={c.get('key')}. "
+                           f"FORMAT: record is the SPED record type or OCR — "
+                           f'e.g. {{"file": "efd_contrib.txt", "record": "C100", "key": "000212"}} '
+                           f'or scan evidence {{"file": "docs/scans/NFE-000212-CANH.png", "record": "OCR", "key": "000212"}}. '
+                           f"key is the VALUE (num_doc/num_lcto/scan id), never a column name. "
+                           f"Re-query the evidence with sql_query/inspect_scan citing these values, "
+                           f"then pass the new receipt ids.")
     return True, ""
 
 

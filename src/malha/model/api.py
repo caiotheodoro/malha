@@ -239,6 +239,13 @@ que explora 25 chamadas sem flagar é falha total. Rejeição não custa nada
 Regras duras:
 - Toda observação emite receipts rcpt_NNNN. flag_finding sem receipt_ids
   cobrindo cada citação é rejeitado (fail-closed).
+- FORMATO da citação: record é o tipo de registro SPED ou OCR; key é o VALOR
+  (num_doc, num_lcto ou scan id) — nunca nome de coluna nem tabela SQL.
+  Ex.: {"file": "efd_contrib.txt", "record": "C100", "key": "000212"}
+       {"file": "docs/scans/NFE-000212-CANH.png", "record": "OCR", "key": "000212"}
+       {"file": "ecd.txt", "record": "I250", "key": "000457"}
+  Se rejeitado, leia a mensagem: ela diz o formato exato. Nunca repita a
+  mesma citação malformada — corrija o formato ou re-busque a evidência.
 - Caminho rápido: SELECT no ocr_docs cruza papel×postings×efd_c100 de uma vez.
 - defect_class sempre da taxonomia dada no briefing.
 - Ao terminar de flagar tudo, chame submit."""

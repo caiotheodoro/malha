@@ -380,3 +380,24 @@ never entered a table. Matrix restarted on the compressed surface. The
 change predates all confirmatory measurement; pre-reg text itself is
 untouched (it never specified surface verbosity — correctly, as that is
 implementation).
+
+## D026 addendum — curation-time budget compression (2026-11-25)
+
+SFT trace curation runs with MALHA_TOOL_BUDGET_V2=15 (eval remains 25):
+frontier agents use the full 25-call budget by default, so unshaped episodes
+structurally exceed the 3,500-token horizon even on the compressed surface.
+Curation-time budget compression selects efficient behavior at the source;
+it is trace collection, not measurement — no eval number is affected.
+
+## D027 — citation schema was unlearnable; rejection messages now teach it (2026-11-25)
+
+Pre-matrix smoke on seed502: the agent correctly detected scan_cutoff_delivery
+and failed to flag it FIVE times — every attempt UNBACKED_CITATION because it
+put the scan id in `record` and a column name in `key`. Scan-defect flag rate
+was effectively 0% despite correct detection: the matrix would have measured
+schema friction, not capability. Fix: rejection messages now carry the exact
+well-formed citation format (record = SPED record type or OCR; key = the
+VALUE), the system prompt has three concrete examples, and agents are told
+never to repeat a malformed citation. Post-fix smoke: scan_cutoff_delivery
+flagged, zero rejections. 9 pre-fix matrix episodes purged pre-analysis;
+matrix restarted. This predates all confirmatory measurement.

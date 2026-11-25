@@ -270,7 +270,7 @@ class ApiArmV2(ApiArm):
                 traj.append({"tool": tc.function.name, "args": args,
                              "obs": ob.result[:2000]})
                 messages.append({"role": "tool", "tool_call_id": tc.id,
-                                 "content": ob.result[:4000]})
+                                 "content": ob.result[:2000]})
                 if env.done:
                     break
             if env.done:

@@ -9,6 +9,7 @@ dependencies = [
     "numpy>=1.26",
     "pillow>=10",
     "pydantic>=2.7",
+    "pytesseract>=0.3.13",
     "typer>=0.12",
 ]
 

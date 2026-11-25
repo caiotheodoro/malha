@@ -1,0 +1,225 @@
+"""Phase 4 v2 ablation runner — generate pool, oracle gate, scripted + API arms.
+
+Usage:
+  uv run python scripts/run_v2_ablation.py generate   # 30 seeds x 3 noises
+  uv run python scripts/run_v2_ablation.py gate       # oracle agreement 100% or die
+  uv run python scripts/run_v2_ablation.py scripted   # free arms everywhere
+  uv run python scripts/run_v2_ablation.py api --family gemini-flash [--noises clean,mild_scan,noisy_scan]
+
+All output is resume-safe JSONL under results/v2/ — reruns skip completed cells.
+Raw findings + defects + receita are stored per episode so build_v2_tables.py
+can re-score across the full sensitivity grid (Gate 4: single scoring path).
+"""
+from __future__ import annotations
+
+import json
+import sys
+import time
+from decimal import Decimal
+from pathlib import Path
+
+sys.path.insert(0, "src")
+
+from malha.eval.scorer import score
+from malha.forge.generator import build_world, emit
+
+ROOT = Path("results/v2")
+POOL = ROOT / "pool"
+SEEDS = list(range(501, 531))
+NOISES = ["clean", "mild_scan", "noisy_scan"]
+SCRIPTED_ARMS = ["file_as_is", "flag_everything", "malha_rules", "ocr_rules"]
+
+
+def world_dir(seed: int, noise: str) -> Path:
+    return POOL / noise / f"seed{seed}"
+
+
+def generate() -> None:
+    t0 = time.time()
+    n = 0
+    for noise in NOISES:
+        for seed in SEEDS:
+            d = world_dir(seed, noise)
+            if (d / "world.json").exists():
+                continue
+            emit(build_world(seed, defect_classes=None), d, scan_noise=noise)
+            n += 1
+    print(f"generated {n} worlds in {time.time() - t0:.0f}s")
+
+
+def gate() -> None:
+    """Guard §5.1: oracle recomputation must recover every injected defect in
+    every pool world, from artifacts only."""
+    from malha.oracle.oracle import agreement, recompute
+    bad = []
+    total = 0
+    for noise in NOISES:
+        for seed in SEEDS:
+            d = world_dir(seed, noise)
+            if not (d / "world.json").exists():
+                bad.append((noise, seed, "missing"))
+                continue
+            findings = recompute((d / "ecd.txt").read_text(),
+                                 (d / "efd_contrib.txt").read_text(),
+                                 (d / "postings.jsonl").read_text())
+            defects = json.loads((d / "defects.json").read_text())
+            ocr_texts = {}
+            # oracle evidence base: the perfect cache (truth/), never the
+            # degraded agent-visible one — the gate judges the WORLD, not the OCR
+            ocr_dir = d / "truth" / "ocr_perfect"
+            if not ocr_dir.is_dir():
+                ocr_dir = d / "docs" / "ocr"
+            if ocr_dir.is_dir():
+                for jp in ocr_dir.glob("*.json"):
+                    ocr_texts[jp.stem] = json.loads(jp.read_text()).get("full_text", "")
+            g = agreement(defects, findings, (d / "efd_contrib.txt").read_text(),
+                          (d / "postings.jsonl").read_text(), ocr_texts)
+            total += 1
+            if g["agreement"] != 1.0:
+                bad.append((noise, seed, f"agreement {g['agreement']:.2f}"))
+    report = {"n_worlds": total, "n_fail": len(bad), "failures": bad}
+    (ROOT / "oracle_gate.json").write_text(json.dumps(report, indent=1))
+    if bad:
+        print(f"ORACLE GATE FAILED: {len(bad)}/{total}")
+        for b in bad[:10]:
+            print(" ", b)
+        sys.exit(1)
+    print(f"ORACLE GATE: {total}/{total} worlds 100%")
+
+
+def _world_ctx(d: Path):
+    defects = json.loads((d / "defects.json").read_text())
+    manifest = json.loads((d / "world.json").read_text())
+    receita = Decimal(manifest["truth_fields"]["receita_bruta"])
+    return defects, receita, manifest["world_id"]
+
+
+def _done_keys(path: Path) -> set:
+    if not path.exists():
+        return set()
+    keys = set()
+    for ln in path.read_text().splitlines():
+        if ln.strip():
+            r = json.loads(ln)
+            if "error" not in r:  # errors are retried, never treated as done
+                keys.add((r["arm"], r["noise"], r["seed"], r.get("episode", 0)))
+    return keys
+
+
+def _append(path: Path, row: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as f:
+        f.write(json.dumps(row, default=str) + "\n")
+
+
+def scripted() -> None:
+    from malha.eval.arms import run_arm
+    out = ROOT / "episodes_scripted.jsonl"
+    done = _done_keys(out)
+    n = 0
+    for noise in NOISES:
+        for seed in SEEDS:
+            d = world_dir(seed, noise)
+            defects, receita, wid = _world_ctx(d)
+            for arm in SCRIPTED_ARMS:
+                if (arm, noise, seed, 0) in done:
+                    continue
+                res = run_arm(arm, d)
+                findings = [f.model_dump() if hasattr(f, "model_dump") else f
+                            for f in res.findings]
+                s = score(defects, findings, receita, "neutral")
+                _append(out, {
+                    "arm": arm, "noise": noise, "seed": seed, "episode": 0,
+                    "world_id": wid, "findings": findings, "defects": defects,
+                    "receita_bruta": str(receita),
+                    "n_tool_calls": res.n_tool_calls, "n_rejected": 0,
+                    "neutral_loss": s["expected_loss_brl"],
+                    "tp": s["tp"], "fp": s["fp"], "fn": s["fn"]})
+                n += 1
+    print(f"scripted: {n} episodes written")
+
+
+def _one_episode(job: dict) -> dict:
+    """Run one API episode — worker fn, threads are IO-bound on the API."""
+    from malha.env.env import AuditoriaEnvV2
+    from malha.model.api import make_arm_v2
+    d = world_dir(job["seed"], job["noise"])
+    defects, receita, wid = _world_ctx(d)
+    arm_name = job["arm"]
+    env = AuditoriaEnvV2(d, arm=arm_name,
+                         enforce_ledger=arm_name.startswith("agent_v2_ledger"))
+    t0 = time.time()
+    try:
+        res = make_arm_v2(arm_name).run(
+            env, ROOT / "traj" / f"{job['seed']}_{job['noise']}_{arm_name}_ep{job['episode']}.jsonl")
+    except Exception as e:  # noqa: BLE001 — batch loop must survive transient API failures
+        return {"arm": arm_name, "noise": job["noise"], "seed": job["seed"],
+                "episode": job["episode"], "world_id": wid, "error": str(e)[:300]}
+    s = score(defects, res["findings"], receita, "neutral")
+    return {
+        "arm": arm_name, "noise": job["noise"], "seed": job["seed"],
+        "episode": job["episode"], "world_id": wid, "findings": res["findings"],
+        "defects": defects, "receita_bruta": str(receita),
+        "n_tool_calls": res["n_tool_calls"], "n_rejected": res.get("n_rejected", 0),
+        "wall_s": round(time.time() - t0, 1),
+        "neutral_loss": s["expected_loss_brl"],
+        "tp": s["tp"], "fp": s["fp"], "fn": s["fn"]}
+
+
+def api(family: str, noises: list[str], episodes: int = 3, workers: int = 8) -> None:
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    out = ROOT / "episodes_api.jsonl"
+    done = _done_keys(out)
+    variants = ["agent_v2_sql", "agent_v2_ledger"]
+    jobs = []
+    for noise in noises:
+        for seed in SEEDS:
+            for variant in variants:
+                # cost control: noise sensitivity measured on the ledger variant
+                if noise != "clean" and variant != "agent_v2_ledger":
+                    continue
+                arm_name = f"{variant}+{family}"
+                for ep in range(episodes):
+                    if (arm_name, noise, seed, ep) not in done:
+                        jobs.append({"arm": arm_name, "noise": noise,
+                                     "seed": seed, "episode": ep})
+    print(f"api: {len(jobs)} episodes to run with {workers} workers")
+    lock = __import__("threading").Lock()
+    n = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = {pool.submit(_one_episode, j): j for j in jobs}
+        for fut in as_completed(futs):
+            row = fut.result()
+            with lock:
+                _append(out, row)
+                n += 1
+                if "error" in row:
+                    print(f"  [{n}/{len(jobs)}] ERROR {row['arm']} {row['noise']} "
+                          f"seed{row['seed']}: {row['error'][:80]}")
+                else:
+                    print(f"  [{n}/{len(jobs)}] {row['arm']} {row['noise']} seed{row['seed']} "
+                          f"ep{row['episode']}: loss {row['neutral_loss']} "
+                          f"tp{row['tp']} fp{row['fp']} calls{row['n_tool_calls']}")
+    print(f"api: {n} episodes written")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "generate"
+    if cmd == "generate":
+        generate()
+    elif cmd == "gate":
+        gate()
+    elif cmd == "scripted":
+        scripted()
+    elif cmd == "api":
+        fam = "gemini-flash"
+        noises = NOISES
+        args = sys.argv[2:]
+        if "--family" in args:
+            fam = args[args.index("--family") + 1]
+        if "--noises" in args:
+            noises = args[args.index("--noises") + 1].split(",")
+        w = 8
+        if "--workers" in args:
+            w = int(args[args.index("--workers") + 1])
+        api(fam, noises, workers=w)

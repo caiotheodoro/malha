@@ -72,7 +72,8 @@ def defect_exposure(defect: dict, receita_bruta: Decimal, profile: str = "neutra
 
 
 def expected_loss(defects: list[dict], findings: list[dict], matched: set[int],
-                  receita_bruta: Decimal, profile: str = "neutral") -> Decimal:
+                  receita_bruta: Decimal, profile: str = "neutral",
+                  rework_cost: Decimal | None = None) -> Decimal:
     """Loss = Σ exposure over MISSED defects + Σ REWORK_COST over FP findings.
 
     `matched` is the set of defect indices recovered by findings (from scorer).
@@ -83,4 +84,4 @@ def expected_loss(defects: list[dict], findings: list[dict], matched: set[int],
             total += defect_exposure(d, receita_bruta, profile)
     n_fp = len(findings) - len(matched)
     n_fp = max(n_fp, 0)
-    return total + REWORK_COST * n_fp
+    return total + (rework_cost if rework_cost is not None else REWORK_COST) * n_fp

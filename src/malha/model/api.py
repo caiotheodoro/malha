@@ -295,6 +295,9 @@ class ApiArmV2(ApiArm):
             traj_path.parent.mkdir(parents=True, exist_ok=True)
             traj_path.write_text("".join(json.dumps(t, ensure_ascii=False) + "\n"
                                          for t in traj))
+            # SFT-ready artifact: the exact message list, system prompt included
+            traj_path.with_suffix(".messages.json").write_text(
+                json.dumps({"messages": messages}, ensure_ascii=False))
         return env.result().model_dump()
 
 

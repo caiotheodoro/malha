@@ -248,12 +248,24 @@ def render_scan_layer(world: dict, out: Path, parts: dict,
         rel = f"docs/scans/{scan_id}.png"
         (out / rel).write_bytes(png)
 
-        backend = BACKENDS[ocr_backend]()
-        if ocr_backend == "perfect":
+        # dual cache: perfect layout extraction always — it is the oracle's
+        # evidence base, written under truth/ (never agent-visible). The
+        # agent-visible cache is perfect for clean scans; under scan noise it
+        # is real OCR over degraded pixels (tesseract), so noise degrades the
+        # TEXT agents read, not just the pixels.
+        perfect = BACKENDS["perfect"]()
+        perfect_spans = perfect.from_layout(spans)
+        (out / "truth" / "ocr_perfect").mkdir(parents=True, exist_ok=True)
+        write_cache(cache_payload(scan_id, plan["scan_type"], rel, png,
+                                  perfect.name, perfect.version, perfect_spans),
+                    out / "truth" / "ocr_perfect" / f"{scan_id}.json")
+
+        use_real_ocr = scan_noise != "clean" and BACKENDS["tesseract"].available()
+        backend = BACKENDS["tesseract"]() if use_real_ocr else BACKENDS[ocr_backend]()
+        if backend.name == "perfect_layout":
             ocr_spans = backend.from_layout(spans)
         else:
-            tmp = out / rel  # tesseract reads pixels
-            ocr_spans = backend.extract(tmp)
+            ocr_spans = backend.extract(out / rel)  # real OCR reads pixels
         payload = cache_payload(scan_id, plan["scan_type"], rel, png,
                                 backend.name, backend.version, ocr_spans)
         write_cache(payload, out / "docs" / "ocr" / f"{scan_id}.json")

@@ -49,7 +49,9 @@ def oracle(world_dir: Path):
                          (w / "postings.jsonl").read_text())
     defects = json.loads((w / "defects.json").read_text())
     ocr_texts = {}
-    ocr_dir = w / "docs" / "ocr"
+    ocr_dir = w / "truth" / "ocr_perfect"
+    if not ocr_dir.is_dir():
+        ocr_dir = w / "docs" / "ocr"
     if ocr_dir.is_dir():
         for jp in sorted(ocr_dir.glob("*.json")):
             ocr_texts[jp.stem] = json.loads(jp.read_text()).get("full_text", "")

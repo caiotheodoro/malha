@@ -37,7 +37,15 @@ from malha.model.api import SYSTEM, TOOLS
 def find_world(seed: int) -> Path:
     for p in glob.glob(f"/kaggle/input/**/c2pool/seed{seed}", recursive=True):
         return Path(p)
-    raise FileNotFoundError(f"seed{seed} not in inputs")
+    root = Path("/kaggle/working/pool")
+    if not (root / "c2pool").exists():
+        tars = glob.glob("/kaggle/input/**/c2pool.tar.gz", recursive=True)
+        assert tars, "c2pool missing (neither dir nor tarball)"
+        import tarfile
+        root.mkdir(exist_ok=True)
+        with tarfile.open(tars[0]) as t:
+            t.extractall(root)
+    return root / "c2pool" / f"seed{seed}"
 
 
 def rollout(model, tok, wdir: Path) -> dict:

@@ -1,49 +1,45 @@
-# HANDOFF — operator log and open questions
+# Handoff — live state (2026-11-25 ~01:30)
 
-## Compute topology (4 × 32 GB CPU VMs)
+## In flight right now
 
-| VM | Name | Runs |
-|---|---|---|
-| VM1 | `forge` | generator dev, oracle, engine, env server, world store |
-| VM2 | `farm-api` | deepseek + gemini rollout runners, trajectory store |
-| VM3 | `farm-local` | qwen3-8b gguf loops, SFT trace curation, **Tinker rollout/training driver** |
-| VM4 | `data-ops` | SICONFI/CGU/CVM/CNPJ pipelines, `make validate` CI, assay-on-malha, paper builds |
+1. **GRPO smoke kernel** `caiotheodor/malha-grpo-smoke` — group-baseline
+   REINFORCE on seeds 301-302, k=4. Cost measurement is the deliverable.
+   Source: `scripts/grpo_kernel_train.py`. Iterate: edit, copy to
+   /tmp/grpo_kaggle/kernel.py, `kaggle kernels push -p /tmp/grpo_kaggle`.
+   Output: `kaggle kernels output caiotheodor/malha-grpo-smoke -p /tmp/kkg`.
+2. **qwen eval kernel** `caiotheodor/malha-qwen-eval` — base qwen3-8b vs
+   SFT-v2 adapter on C2 seeds 201-205, protocol-matched (budget 60, temp 0).
+   Source: `scripts/qwen_eval_kernel.py`. Output rows land in
+   /kaggle/working/qwen_eval/rows.json inside the kernel output tarball.
+   When complete: download output, extract rows.json, commit to
+   `results/qwen_eval_k1.json`, extend README table + DECISIONS entry.
+3. **deepseek 30-world batch** — 3 patient workers (seeds split a/b/c),
+   rate-window bound (OpenCode Go 5h windows). Reports:
+   `results/rollout_c2_ds_k3_30{a,b,c}.json`. When all 30 worlds have
+   deepseek rows: `uv run python /tmp/ds_finalize.py` merges + bootstraps
+   into `results/rollout_c2_ds_k3_30_merged.json`. Commit, extend README.
+4. **pro seeds 104-105** — patient retry loop (`/tmp/c2_pro2.log`), lowest
+   value; kill it if it 429s past noon.
 
-Sync medium: git + `results/` artifacts. Heavy compute etiquette: training is
-Tinker-side; no local GPU training ever — including smoke tests.
+## Finished and committed
 
-## Open questions (each with its resolution trigger)
+- C2 n=30 hydrogen verdict (D016) — beats floor/file_as_is, NOT separated
+  from malha_rules (+3.2k, CI crosses zero). README carries the table.
+- 15/15 defect classes; NF-e XML L3 checks (MALHA-NFE-VAL/CFOP).
+- SFT v2 adapter (80 traces, loss 0.390) in models/lora-qwen3-8b-v2/
+  (gitignored); dataset caiotheodor/malha-traces v2.
+- Kaggle datasets: malha-pkg (wheel, v2 with spec tables inside),
+  malha-c2pool, malha-sft-v2-adapter, malha-traces.
 
-- **Q1 — Tinker gate.** Do we have `TINKER_API_KEY` access, and does a 1-job
-  LoRA smoke run end-to-end on `Inkling-2-Mini`? **Trigger:** first P3 need.
-  **Fallback:** `Qwen3-8B` LoRA on AWS A10G (plumb HANDOFF pattern).
-- **Q2 — Inkling-2-Mini served inference.** Playground/inference stability
-  for eval arms; the model is days old. **Trigger:** P2 arm rollout smoke.
-  **Fallback:** drop the zero-shot Inkling row, keep it as trained candidate
-  only.
-- **Q3 — Município/CFOP/NCM domain tables.** Which reference tables to vendor
-  (IBGE município codes are public; CFOP/NCM validity sets are public). L3
-  rules need the subset they cite only. **Trigger:** first L3 rule requiring
-  a domain table — vendor that one, not the whole catalog.
-- **Q4 — Official referencial chart.** Vendor the real RFB plano de contas
-  referencial table? **Trigger:** when `coa_referencial_gap` injector needs
-  realistic target codes. Until then `MALHA-REF` subset stands (COVERAGE).
-- **Q5 — Loss-profile publication.** Do the three P_aut profiles hold the
-  ordering, or is the ranking profile-dependent? **Trigger:** first floors
-  table — the sensitivity result is itself reportable either way.
+## Keys/env
 
-## Operator notes
+- OPENCODE_API_KEY in .env = the working Go key (4th one). deepseek arms
+  route opencode-go/ prefix + x-opencode-session header.
+- GEMINI_API_KEY serves flash+hydrogen; pro is 429-cursed on this key.
 
-- Two `malha generate` against the same out dir overwrite silently — use
-  fresh dirs or `--force`.
-- `eval` writes `results/` next to the world pool; `intervals.py --out` is
-  required or it overwrites the canonical file (reconforge footgun, ported).
-- Agent arms need `DEEPSEEK_API_KEY` / `GEMINI_API_KEY` in env; absence skips
-  the arm with a log line, never a silent zero.
-- `docs/private/` is gitignored and enforced by `make privacy-gate`.
+## After the batches: the actual remaining research
 
-## Session log
-
-| Date | Who | What |
-|---|---|---|
-| 2026-11-23 | devin | repo scaffolded: doc spine, prereg-v1, spec extraction, P0 slice |
+- GRPO gate 2: 10 iterations + band measurement (10-80% solve-rate
+  filter, iron law 5) — only if smoke cost is sane.
+- Failure-mode table across 4 model families once deepseek lands.
+- qwen-trained-arm vs base-arm comparison = the C3 headline.

@@ -29,7 +29,7 @@ from decimal import Decimal
 from pathlib import Path
 
 MODEL = "unsloth/Qwen3-8B-bnb-4bit"
-MAX_CTX = 4096
+MAX_CTX = 2048
 MAX_NEW = 512
 TOOL_BUDGET = 40
 K_GROUP = 4
@@ -142,14 +142,21 @@ def update(model, tok, optimizer, episodes: list[dict]) -> dict:
             ids = torch.tensor([seq], device=model.device)
             out = model(input_ids=ids)
             logits = out.logits[0]
-            lp = torch.log_softmax(logits.float(), dim=-1)
             tgt = ids[0, 1:]
-            tok_lp = lp[:-1].gather(1, tgt.unsqueeze(1)).squeeze(1)
-            sel = tok_lp[gen_start - 1:]
-            if sel.numel() == 0:
+            # chunked log-softmax: never materialize a second vocab-width copy
+            sel_sum = torch.zeros(1, device=model.device)
+            cnt = 0
+            for c0 in range(gen_start - 1, logits.shape[0] - 1, 128):
+                cend = min(c0 + 128, logits.shape[0] - 1)
+                lp_c = torch.log_softmax(logits[c0:cend].float(), dim=-1)
+                sel_sum = sel_sum + lp_c.gather(1, tgt[c0:cend].unsqueeze(1)).sum()
+                cnt += cend - c0
+                del lp_c
+            del out, logits
+            if cnt == 0:
                 continue
-            ep_loss = ep_loss + sel.sum()
-            ntok += sel.numel()
+            ep_loss = ep_loss + sel_sum
+            ntok += cnt
         if ntok == 0:
             continue
         loss = -float(a) * ep_loss / ntok

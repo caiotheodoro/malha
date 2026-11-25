@@ -124,23 +124,24 @@ def run_arm(model, tok, arm_name: str) -> list[dict]:
 def main():
     from unsloth import FastLanguageModel
     all_rows = []
-    # 1) base arm
-    model, tok = FastLanguageModel.from_pretrained(
-        MODEL, max_seq_length=MAX_CTX + MAX_NEW, load_in_4bit=True)
-    all_rows += run_arm(model, tok, "qwen3-8b-base")
-    del model
-    gc.collect()
-    import torch
-    torch.cuda.empty_cache()
+    # base arm rows already measured (results/qwen_eval_base_rows.json in repo)
     # 2) sft arm
     model, tok = FastLanguageModel.from_pretrained(
         MODEL, max_seq_length=MAX_CTX + MAX_NEW, load_in_4bit=True)
     tars = glob.glob("/kaggle/input/**/lora.tar.gz", recursive=True)
-    assert tars, "adapter tarball missing"
     adir = Path("/kaggle/working/sft_adapter")
     adir.mkdir(exist_ok=True)
-    with tarfile.open(tars[0]) as t:
-        t.extractall(adir)
+    if tars:
+        with tarfile.open(tars[0]) as t:
+            t.extractall(adir)
+    else:
+        # kaggle auto-extracts tarballs on upload — find the exploded files
+        hits = glob.glob("/kaggle/input/**/adapter_config.json", recursive=True)
+        assert hits, "adapter missing (neither tarball nor extracted)"
+        import shutil
+        src = Path(hits[0]).parent
+        for f in src.iterdir():
+            shutil.copy(f, adir / f.name)
     inner = sorted(adir.glob("**/adapter_config.json"), )
     if inner:
         model.load_adapter(str(inner[0].parent))

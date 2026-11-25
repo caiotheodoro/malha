@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe15552408273065929422972174061749249240622113">
+      <ide><nNF>000002</nNF><serie>1</serie><dhEmi>2025-01-17</dhEmi></ide>
+      <emit><CNPJ>99032708000191</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99662126000199</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>12664.19</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>4652.88</vProd></prod></det>
+      <total><vNF>17317.07</vNF><vPIS>285.73</vPIS><vCOFINS>1316.10</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

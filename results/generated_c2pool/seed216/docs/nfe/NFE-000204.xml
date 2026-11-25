@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62755580753349609388950998628070314606363469">
+      <ide><nNF>000204</nNF><serie>1</serie><dhEmi>2025-12-17</dhEmi></ide>
+      <emit><CNPJ>99113653000144</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99673146000165</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>13417.02</vProd></prod></det>
+      <total><vNF>13417.02</vNF><vPIS>221.38</vPIS><vCOFINS>1019.69</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

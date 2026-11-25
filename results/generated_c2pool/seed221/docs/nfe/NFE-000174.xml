@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe60218906358530989385781829590163930088390848">
+      <ide><nNF>000174</nNF><serie>1</serie><dhEmi>2025-12-22</dhEmi></ide>
+      <emit><CNPJ>99584729000110</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99446008000143</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>39452.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>84664.41</vProd></prod></det>
+      <total><vNF>124117.16</vNF><vPIS>2047.93</vPIS><vCOFINS>9432.90</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

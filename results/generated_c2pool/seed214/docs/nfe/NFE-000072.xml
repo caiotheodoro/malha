@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16673913913197357334616705943154294651293197">
+      <ide><nNF>000072</nNF><serie>1</serie><dhEmi>2025-05-17</dhEmi></ide>
+      <emit><CNPJ>99428962000103</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99435004000160</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>57505.80</vProd></prod></det>
+      <total><vNF>57505.80</vNF><vPIS>948.85</vPIS><vCOFINS>4370.44</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

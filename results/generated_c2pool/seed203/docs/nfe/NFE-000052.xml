@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe03603490147269956274711276500131926642153143">
+      <ide><nNF>000052</nNF><serie>1</serie><dhEmi>2025-04-21</dhEmi></ide>
+      <emit><CNPJ>99100577000132</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99044405000199</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>40435.95</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>46054.14</vProd></prod></det>
+      <total><vNF>86490.09</vNF><vPIS>1427.09</vPIS><vCOFINS>6573.25</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

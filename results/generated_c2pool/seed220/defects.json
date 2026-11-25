@@ -1,0 +1,52 @@
+[
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000119"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000266"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000119",
+   "num_doc": "000119",
+   "vl_doc": "23103.62",
+   "cfops": [
+    "2556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "381.21",
+   "cofins_cred": "1755.88"
+  }
+ },
+ {
+  "defect_class": "duplicate_posting",
+  "anchors": [
+   {
+    "file": "postings.jsonl",
+    "record": "LCTO",
+    "key": "NFE-000153"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "000489"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000153",
+   "num_lcto": "000344",
+   "dup_num_lcto": "000489",
+   "vl_doc": "11037.86"
+  }
+ }
+]

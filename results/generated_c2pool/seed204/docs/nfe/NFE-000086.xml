@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe18418154734655691843900415304697613860542971">
+      <ide><nNF>000086</nNF><serie>1</serie><dhEmi>2025-06-23</dhEmi></ide>
+      <emit><CNPJ>99864367000110</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99901994000184</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>4252.08</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>16834.80</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>56108.80</vProd></prod></det>
+      <total><vNF>77195.68</vNF><vPIS>1273.73</vPIS><vCOFINS>5866.87</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

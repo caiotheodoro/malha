@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe11250949347226337343178848498887696884004900">
+      <ide><nNF>000042</nNF><serie>1</serie><dhEmi>2025-03-14</dhEmi></ide>
+      <emit><CNPJ>99804982000131</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99446008000143</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>27516.28</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>55427.28</vProd></prod></det>
+      <total><vNF>82943.56</vNF><vPIS>1368.57</vPIS><vCOFINS>6303.71</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

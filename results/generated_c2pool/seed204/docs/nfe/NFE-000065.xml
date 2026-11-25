@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe74728188395513369434637085947777462912673615">
+      <ide><nNF>000065</nNF><serie>1</serie><dhEmi>2025-04-27</dhEmi></ide>
+      <emit><CNPJ>99139139000188</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99901994000184</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>95222.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>242.36</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>8156.13</vProd></prod></det>
+      <total><vNF>103620.89</vNF><vPIS>1709.74</vPIS><vCOFINS>7875.19</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

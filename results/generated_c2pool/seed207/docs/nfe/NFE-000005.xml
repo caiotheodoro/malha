@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61034505650095146265934018384364117761636278">
+      <ide><nNF>000005</nNF><serie>1</serie><dhEmi>2025-01-04</dhEmi></ide>
+      <emit><CNPJ>99156925000193</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99778166000109</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>26277.12</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>108961.71</vProd></prod></det>
+      <total><vNF>135238.83</vNF><vPIS>2231.44</vPIS><vCOFINS>10278.15</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

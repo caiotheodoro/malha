@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe63368885250291868434469733917980906518424906">
+      <ide><nNF>000140</nNF><serie>1</serie><dhEmi>2025-10-14</dhEmi></ide>
+      <emit><CNPJ>99339773000164</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99247048000166</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>10094.70</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>29215.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>67467.40</vProd></prod></det>
+      <total><vNF>106777.10</vNF><vPIS>1761.82</vPIS><vCOFINS>8115.06</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

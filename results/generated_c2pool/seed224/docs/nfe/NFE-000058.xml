@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe15925841888017813122062982322291906169066765">
+      <ide><nNF>000058</nNF><serie>1</serie><dhEmi>2025-04-22</dhEmi></ide>
+      <emit><CNPJ>99420918000157</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99884958000150</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8536</NCM><CFOP>2108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>21418.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>4287.36</vProd></prod></det>
+      <total><vNF>25705.96</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe00402862025052063316466498261133351801761403">
+      <ide><nNF>000076</nNF><serie>1</serie><dhEmi>2025-05-19</dhEmi></ide>
+      <emit><CNPJ>99218547000125</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99435004000160</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>13586.76</vProd></prod></det>
+      <total><vNF>13586.76</vNF><vPIS>224.18</vPIS><vCOFINS>1032.59</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

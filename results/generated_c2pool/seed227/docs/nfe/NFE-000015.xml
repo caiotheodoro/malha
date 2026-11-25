@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe23228230083947911041688381487086304123271059">
+      <ide><nNF>000015</nNF><serie>1</serie><dhEmi>2025-02-27</dhEmi></ide>
+      <emit><CNPJ>99927876000145</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99953387000168</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>30780.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>17281.07</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>7406.39</vProd></prod></det>
+      <total><vNF>55467.46</vNF><vPIS>915.21</vPIS><vCOFINS>4215.53</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

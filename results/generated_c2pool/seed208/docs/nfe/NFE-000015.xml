@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe54637430004958295290705292422742357789739959">
+      <ide><nNF>000015</nNF><serie>1</serie><dhEmi>2025-02-21</dhEmi></ide>
+      <emit><CNPJ>99440381000197</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99551135000102</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>89823.68</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>17716.37</vProd></prod></det>
+      <total><vNF>107540.05</vNF><vPIS>1774.41</vPIS><vCOFINS>8173.04</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

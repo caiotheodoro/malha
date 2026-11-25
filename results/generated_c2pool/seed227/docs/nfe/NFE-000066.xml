@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16128744833804859863650383720425340097217119">
+      <ide><nNF>000066</nNF><serie>1</serie><dhEmi>2025-05-22</dhEmi></ide>
+      <emit><CNPJ>99892029000192</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99953387000168</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>79421.90</vProd></prod></det>
+      <total><vNF>79421.90</vNF><vPIS>1310.46</vPIS><vCOFINS>6036.06</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

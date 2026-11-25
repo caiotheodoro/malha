@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe39351678820663610334459277329406458382476201">
+      <ide><nNF>000105</nNF><serie>1</serie><dhEmi>2025-07-07</dhEmi></ide>
+      <emit><CNPJ>99886911000125</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99505174000173</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>4935.04</vProd></prod></det>
+      <total><vNF>4935.04</vNF><vPIS>81.43</vPIS><vCOFINS>375.06</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

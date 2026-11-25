@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe69179978945722205869917850013168362595771762">
+      <ide><nNF>000070</nNF><serie>1</serie><dhEmi>2025-05-26</dhEmi></ide>
+      <emit><CNPJ>99639295000108</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99044405000199</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>20375.86</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>4802</NCM><CFOP>1556</CFOP><qCom>51.00</qCom><uCom>UN</uCom><vProd>37092.30</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>4935.36</vProd></prod></det>
+      <total><vNF>62403.52</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe76669293020592495660690893769336264966135458">
+      <ide><nNF>000137</nNF><serie>1</serie><dhEmi>2025-09-16</dhEmi></ide>
+      <emit><CNPJ>99902085000160</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99551135000102</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>66439.23</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>29073.66</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>20663.37</vProd></prod></det>
+      <total><vNF>116176.26</vNF><vPIS>1916.91</vPIS><vCOFINS>8829.40</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

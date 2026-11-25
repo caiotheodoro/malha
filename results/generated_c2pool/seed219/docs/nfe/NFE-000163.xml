@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe57128080899701193540800975341181315628931733">
+      <ide><nNF>000163</nNF><serie>1</serie><dhEmi>2025-11-02</dhEmi></ide>
+      <emit><CNPJ>99650922000101</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99552972000156</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>60633.87</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>7208.50</vProd></prod></det>
+      <total><vNF>67842.37</vNF><vPIS>1119.40</vPIS><vCOFINS>5156.02</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

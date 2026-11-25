@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09122076387337419155832396903340999976400875">
+      <ide><nNF>000148</nNF><serie>1</serie><dhEmi>2025-10-10</dhEmi></ide>
+      <emit><CNPJ>99119189000101</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99552972000156</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>1210.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8536</NCM><CFOP>2108</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>27361.14</vProd></prod></det>
+      <total><vNF>28571.70</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

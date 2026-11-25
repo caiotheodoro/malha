@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe22264933644368606301647240966862331890453265">
+      <ide><nNF>000023</nNF><serie>1</serie><dhEmi>2025-02-16</dhEmi></ide>
+      <emit><CNPJ>99561214000102</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99884958000150</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>25652.47</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>24062.92</vProd></prod></det>
+      <total><vNF>49715.39</vNF><vPIS>820.30</vPIS><vCOFINS>3778.37</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

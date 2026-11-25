@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38236022779464520626256530071989873644187828">
+      <ide><nNF>000101</nNF><serie>1</serie><dhEmi>2025-06-07</dhEmi></ide>
+      <emit><CNPJ>99398427000157</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99676101000144</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>2101</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>2859.36</vProd></prod></det>
+      <total><vNF>2859.36</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

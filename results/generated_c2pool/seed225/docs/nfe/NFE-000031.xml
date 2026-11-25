@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05093447567972542330719741852697606733695484">
+      <ide><nNF>000031</nNF><serie>1</serie><dhEmi>2025-03-09</dhEmi></ide>
+      <emit><CNPJ>99638560000133</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99186501000171</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>18858.10</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>109799.04</vProd></prod></det>
+      <total><vNF>128657.14</vNF><vPIS>2122.84</vPIS><vCOFINS>9777.94</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

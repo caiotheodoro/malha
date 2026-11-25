@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30341644475432265492247925559122136276757115">
+      <ide><nNF>000144</nNF><serie>1</serie><dhEmi>2025-10-13</dhEmi></ide>
+      <emit><CNPJ>99534738000104</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99186501000171</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>6236.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>31913.50</vProd></prod></det>
+      <total><vNF>38150.06</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe21410583640962216693104959933127970322108851">
+      <ide><nNF>000175</nNF><serie>1</serie><dhEmi>2025-11-22</dhEmi></ide>
+      <emit><CNPJ>99594062000136</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99601734000193</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>2032.23</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>8912.50</vProd></prod></det>
+      <total><vNF>10944.73</vNF><vPIS>180.59</vPIS><vCOFINS>831.80</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

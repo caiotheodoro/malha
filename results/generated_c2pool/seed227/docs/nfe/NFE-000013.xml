@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe39997840030061079838605405242292940371366359">
+      <ide><nNF>000013</nNF><serie>1</serie><dhEmi>2025-02-19</dhEmi></ide>
+      <emit><CNPJ>99927876000145</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99953387000168</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>35255.10</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>86117.50</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>10922.34</vProd></prod></det>
+      <total><vNF>132294.94</vNF><vPIS>2182.87</vPIS><vCOFINS>10054.42</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59524499922624155873729339820170750761724916">
+      <ide><nNF>000065</nNF><serie>1</serie><dhEmi>2025-05-28</dhEmi></ide>
+      <emit><CNPJ>99728643000113</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99778166000109</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>111664.14</vProd></prod></det>
+      <total><vNF>111664.14</vNF><vPIS>1842.46</vPIS><vCOFINS>8486.47</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

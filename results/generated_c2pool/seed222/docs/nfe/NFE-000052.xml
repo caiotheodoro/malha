@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe13096262709883703102952792765657713951981041">
+      <ide><nNF>000052</nNF><serie>1</serie><dhEmi>2025-04-09</dhEmi></ide>
+      <emit><CNPJ>99514226000178</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99246672000149</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>7443.45</vProd></prod></det>
+      <total><vNF>7443.45</vNF><vPIS>122.82</vPIS><vCOFINS>565.70</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

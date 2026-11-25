@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe39034007573652549662727924797665549759982634">
+      <ide><nNF>000094</nNF><serie>1</serie><dhEmi>2025-06-19</dhEmi></ide>
+      <emit><CNPJ>99784561000196</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99755317000103</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>1515</NCM><CFOP>1101</CFOP><qCom>58.00</qCom><uCom>UN</uCom><vProd>20255.34</vProd></prod></det>
+      <total><vNF>20255.34</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

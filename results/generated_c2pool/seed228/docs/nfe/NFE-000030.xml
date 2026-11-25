@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78742803039511509519462474375573186448999815">
+      <ide><nNF>000030</nNF><serie>1</serie><dhEmi>2025-02-09</dhEmi></ide>
+      <emit><CNPJ>99992125000102</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99601734000193</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>17533.89</vProd></prod></det>
+      <total><vNF>17533.89</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

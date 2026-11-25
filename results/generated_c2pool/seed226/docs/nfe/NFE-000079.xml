@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe03944439863645608671504240145973802381315609">
+      <ide><nNF>000079</nNF><serie>1</serie><dhEmi>2025-06-20</dhEmi></ide>
+      <emit><CNPJ>99181087000108</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99033404000149</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>52297.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>35789.60</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>27776.52</vProd></prod></det>
+      <total><vNF>115863.47</vNF><vPIS>1911.75</vPIS><vCOFINS>8805.62</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe23547888169393849293677268476940696760009278">
+      <ide><nNF>000176</nNF><serie>1</serie><dhEmi>2025-12-13</dhEmi></ide>
+      <emit><CNPJ>99230045000110</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99662126000199</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>1101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>5824.08</vProd></prod></det>
+      <total><vNF>5824.08</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

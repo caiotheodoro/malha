@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe46554086517088675780723751879424837180884187">
+      <ide><nNF>000177</nNF><serie>1</serie><dhEmi>2025-12-09</dhEmi></ide>
+      <emit><CNPJ>99071492000173</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99177531000111</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>18431.42</vProd></prod></det>
+      <total><vNF>18431.42</vNF><vPIS>304.12</vPIS><vCOFINS>1400.79</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

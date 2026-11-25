@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe43679721810955310802828621397215777502525175">
+      <ide><nNF>000175</nNF><serie>1</serie><dhEmi>2025-10-19</dhEmi></ide>
+      <emit><CNPJ>99694483000139</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99776764000130</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3904</NCM><CFOP>1556</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>2565.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>1556</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>33608.85</vProd></prod></det>
+      <total><vNF>36173.85</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

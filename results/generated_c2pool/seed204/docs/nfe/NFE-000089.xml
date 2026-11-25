@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe63539605720824927436843970177737862546868070">
+      <ide><nNF>000089</nNF><serie>1</serie><dhEmi>2025-06-11</dhEmi></ide>
+      <emit><CNPJ>99864367000110</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99901994000184</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>75388.24</vProd></prod></det>
+      <total><vNF>75388.24</vNF><vPIS>1243.91</vPIS><vCOFINS>5729.51</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

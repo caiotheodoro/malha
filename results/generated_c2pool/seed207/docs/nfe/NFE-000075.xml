@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe21340648095937756506551817437260857203805538">
+      <ide><nNF>000075</nNF><serie>1</serie><dhEmi>2025-05-11</dhEmi></ide>
+      <emit><CNPJ>99822092000152</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99778166000109</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>19372.50</vProd></prod></det>
+      <total><vNF>19372.50</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe82271470694932208248079214022456278996807721">
+      <ide><nNF>000040</nNF><serie>1</serie><dhEmi>2025-03-28</dhEmi></ide>
+      <emit><CNPJ>99864367000110</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99901994000184</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>9493.92</vProd></prod></det>
+      <total><vNF>9493.92</vNF><vPIS>156.65</vPIS><vCOFINS>721.54</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

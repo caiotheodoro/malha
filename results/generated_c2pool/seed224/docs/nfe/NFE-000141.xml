@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe94415868601122585929727716351146831789869513">
+      <ide><nNF>000141</nNF><serie>1</serie><dhEmi>2025-09-28</dhEmi></ide>
+      <emit><CNPJ>99736807000154</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99884958000150</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>45.00</qCom><uCom>UN</uCom><vProd>30439.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>47.00</qCom><uCom>UN</uCom><vProd>36285.41</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>45.00</qCom><uCom>UN</uCom><vProd>29072.25</vProd></prod></det>
+      <total><vNF>95797.01</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

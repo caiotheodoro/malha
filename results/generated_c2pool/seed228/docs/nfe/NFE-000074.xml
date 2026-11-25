@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe52421012586833670239709759553735203714915835">
+      <ide><nNF>000074</nNF><serie>1</serie><dhEmi>2025-05-26</dhEmi></ide>
+      <emit><CNPJ>99864174000160</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99601734000193</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>1348.12</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>74932.75</vProd></prod></det>
+      <total><vNF>76280.87</vNF><vPIS>1258.63</vPIS><vCOFINS>5797.35</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

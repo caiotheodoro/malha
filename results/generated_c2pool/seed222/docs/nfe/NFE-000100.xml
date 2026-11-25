@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe54236051963140894430873975229958497583136785">
+      <ide><nNF>000100</nNF><serie>1</serie><dhEmi>2025-07-02</dhEmi></ide>
+      <emit><CNPJ>99466580000174</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99246672000149</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>10906.48</vProd></prod></det>
+      <total><vNF>10906.48</vNF><vPIS>179.96</vPIS><vCOFINS>828.89</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

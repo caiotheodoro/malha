@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe60515110160000428077282312338437862098536754">
+      <ide><nNF>000050</nNF><serie>1</serie><dhEmi>2025-03-14</dhEmi></ide>
+      <emit><CNPJ>99405929000168</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99007422000156</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>60.00</qCom><uCom>UN</uCom><vProd>17061.60</vProd></prod></det>
+      <total><vNF>17061.60</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

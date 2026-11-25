@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe47359136544005214888473714223048457918377232">
+      <ide><nNF>000106</nNF><serie>1</serie><dhEmi>2025-07-23</dhEmi></ide>
+      <emit><CNPJ>99946795000192</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99007422000156</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>38606.40</vProd></prod></det>
+      <total><vNF>38606.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

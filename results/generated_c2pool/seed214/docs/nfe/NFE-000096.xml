@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe73977810847039564429774393710594590605791078">
+      <ide><nNF>000096</nNF><serie>1</serie><dhEmi>2025-06-28</dhEmi></ide>
+      <emit><CNPJ>99980577000174</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99435004000160</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>7318</NCM><CFOP>2556</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>13545.17</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3904</NCM><CFOP>1556</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>1614.80</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>1556</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>150.52</vProd></prod></det>
+      <total><vNF>15310.49</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

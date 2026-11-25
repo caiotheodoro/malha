@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31052790839723796139894481886717093895409626">
+      <ide><nNF>000151</nNF><serie>1</serie><dhEmi>2025-10-27</dhEmi></ide>
+      <emit><CNPJ>99660346000183</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99676101000144</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>81086.40</vProd></prod></det>
+      <total><vNF>81086.40</vNF><vPIS>1337.93</vPIS><vCOFINS>6162.57</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

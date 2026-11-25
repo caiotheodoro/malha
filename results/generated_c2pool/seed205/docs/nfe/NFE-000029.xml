@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe48045950477376417526979668778842289915534013">
+      <ide><nNF>000029</nNF><serie>1</serie><dhEmi>2025-02-12</dhEmi></ide>
+      <emit><CNPJ>99090197000164</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99505174000173</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>2101</CFOP><qCom>49.00</qCom><uCom>UN</uCom><vProd>11469.92</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>1102</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>8059.95</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>1101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>2689.40</vProd></prod></det>
+      <total><vNF>22219.27</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

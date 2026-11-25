@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe95715511617146706164369563705636876765616088">
+      <ide><nNF>000148</nNF><serie>1</serie><dhEmi>2025-09-25</dhEmi></ide>
+      <emit><CNPJ>99709981000108</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99316604000109</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>56902.64</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>3929.75</vProd></prod></det>
+      <total><vNF>60832.39</vNF><vPIS>1003.73</vPIS><vCOFINS>4623.26</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

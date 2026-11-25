@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe20028268194132009664695129579719445530917286">
+      <ide><nNF>000135</nNF><serie>1</serie><dhEmi>2025-09-23</dhEmi></ide>
+      <emit><CNPJ>99978192000172</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99601734000193</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>61151.50</vProd></prod></det>
+      <total><vNF>61151.50</vNF><vPIS>1009.00</vPIS><vCOFINS>4647.51</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

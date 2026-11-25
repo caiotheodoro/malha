@@ -1,0 +1,32 @@
+[
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000027"
+   }
+  ],
+  "params": {
+   "num_lcto": "000027",
+   "cod_cta": "4.02.02",
+   "vl": "86825.28",
+   "vl_doc": "86825.28"
+  }
+ },
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000306"
+   }
+  ],
+  "params": {
+   "num_lcto": "000306",
+   "cod_cta": "2.01.01"
+  }
+ }
+]

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe99134382288310525433813483009922388850401395">
+      <ide><nNF>000078</nNF><serie>1</serie><dhEmi>2025-05-23</dhEmi></ide>
+      <emit><CNPJ>99460019000188</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99901994000184</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>60980.76</vProd></prod></det>
+      <total><vNF>60980.76</vNF><vPIS>1006.18</vPIS><vCOFINS>4634.54</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

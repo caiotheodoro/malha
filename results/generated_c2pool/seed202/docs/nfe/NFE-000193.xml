@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe45196309686039172098064062070408572289871737">
+      <ide><nNF>000193</nNF><serie>1</serie><dhEmi>2025-12-08</dhEmi></ide>
+      <emit><CNPJ>99130837000112</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99676101000144</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>8539.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>1515</NCM><CFOP>1101</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>22169.50</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>18190.70</vProd></prod></det>
+      <total><vNF>48899.55</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

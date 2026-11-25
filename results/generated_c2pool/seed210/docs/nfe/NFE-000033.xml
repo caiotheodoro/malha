@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe69610913653078629806646515361994379954319804">
+      <ide><nNF>000033</nNF><serie>1</serie><dhEmi>2025-02-09</dhEmi></ide>
+      <emit><CNPJ>99077162000195</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99007422000156</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>9436.36</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>2556</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>47483.15</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>20798.80</vProd></prod></det>
+      <total><vNF>77718.31</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

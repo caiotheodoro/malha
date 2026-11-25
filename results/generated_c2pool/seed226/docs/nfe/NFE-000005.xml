@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe28406567372877077551069236825960403276432022">
+      <ide><nNF>000005</nNF><serie>1</serie><dhEmi>2025-01-25</dhEmi></ide>
+      <emit><CNPJ>99370560000103</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99033404000149</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>7714.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>11985.10</vProd></prod></det>
+      <total><vNF>19699.94</vNF><vPIS>325.05</vPIS><vCOFINS>1497.20</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

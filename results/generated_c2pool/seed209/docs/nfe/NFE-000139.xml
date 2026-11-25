@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe20291039271014913389040781957815216382868020">
+      <ide><nNF>000139</nNF><serie>1</serie><dhEmi>2025-10-08</dhEmi></ide>
+      <emit><CNPJ>99029431000148</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99177531000111</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>10075.20</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>30972.48</vProd></prod></det>
+      <total><vNF>41047.68</vNF><vPIS>677.29</vPIS><vCOFINS>3119.62</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -194,3 +194,23 @@ flash/pro property — flash [74.3k,0,41.1k] on seed103 where hydrogen
 went [0,0,0]; pro over-flags (precision 0.30-0.52) where hydrogen never
 raises a false finding. The C2 claim vs malha_rules is one world short
 of separation at n=5 — the ~30-world scale-up is the deciding run.
+
+## D016 — C2 verdict at n=30: hydrogen matches-or-loses to rules on mean loss (2026-11-24)
+
+30 worlds x k=3 episodes, mixed draws (1 judgment + 1 engine-detectable,
+all 15 classes in rotation), gemini-4-hydrogen, TOOL_BUDGET=60.
+Paired bootstrap over worlds:
+
+- vs file_as_is -12.0k CI [-17.9k, -6.8k] SEPARATED
+- vs flag_everything -15.8k CI [-21.7k, -10.5k] SEPARATED (beats floor)
+- vs malha_rules +3.2k CI [-1.5k, +8.3k] NOT separated, mean positive
+
+Hydrogen: 14/30 worlds fully clean, 10/30 deterministic misses (identical
+[X,X,X] across episodes — whole classes systematically invisible), mean
+12.3k. D015's n=5 lean (-9.9k vs rules) REVERSED at n=30 — small-n
+artifact, exactly what the scale-up was for. Pre-registered reading:
+capability confirmed (floor + file_as_is margins), superiority over the
+deterministic engine NOT established — the honest-negative branch stands
+until a stronger-arm or trained-arm run. Failure-mode taxonomy: flash =
+stochastic per-episode whiffs; pro = over-flagging (precision 0.3-0.5);
+hydrogen = deterministic per-class blindness.

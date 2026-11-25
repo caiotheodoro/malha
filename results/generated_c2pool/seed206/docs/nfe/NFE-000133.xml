@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31543538656543900966178340807648043172450227">
+      <ide><nNF>000133</nNF><serie>1</serie><dhEmi>2025-08-14</dhEmi></ide>
+      <emit><CNPJ>99994687000195</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99082680000105</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>43385.10</vProd></prod></det>
+      <total><vNF>43385.10</vNF><vPIS>715.85</vPIS><vCOFINS>3297.27</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

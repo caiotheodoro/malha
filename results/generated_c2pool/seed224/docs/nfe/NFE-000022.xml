@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe87316911604753019248521734123717925601489004">
+      <ide><nNF>000022</nNF><serie>1</serie><dhEmi>2025-02-01</dhEmi></ide>
+      <emit><CNPJ>99133806000115</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99884958000150</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>30046.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>3336.48</vProd></prod></det>
+      <total><vNF>33383.28</vNF><vPIS>550.82</vPIS><vCOFINS>2537.13</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

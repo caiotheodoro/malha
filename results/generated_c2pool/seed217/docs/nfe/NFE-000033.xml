@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe03049007260954977011126121900164016332034166">
+      <ide><nNF>000033</nNF><serie>1</serie><dhEmi>2025-03-27</dhEmi></ide>
+      <emit><CNPJ>99050169000113</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99247048000166</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>44160.90</vProd></prod></det>
+      <total><vNF>44160.90</vNF><vPIS>728.65</vPIS><vCOFINS>3356.23</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

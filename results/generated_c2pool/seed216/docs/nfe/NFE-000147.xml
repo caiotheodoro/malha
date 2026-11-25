@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe67436348378355943229549501306919270630069806">
+      <ide><nNF>000147</nNF><serie>1</serie><dhEmi>2025-08-16</dhEmi></ide>
+      <emit><CNPJ>99990584000157</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99673146000165</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>7318</NCM><CFOP>1101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>25272.85</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>1768.85</vProd></prod></det>
+      <total><vNF>27041.70</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

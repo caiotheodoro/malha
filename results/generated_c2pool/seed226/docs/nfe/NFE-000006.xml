@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe65767443434629402671379881681662957159912531">
+      <ide><nNF>000006</nNF><serie>1</serie><dhEmi>2025-01-06</dhEmi></ide>
+      <emit><CNPJ>99370560000103</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99033404000149</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>115606.40</vProd></prod></det>
+      <total><vNF>115606.40</vNF><vPIS>1907.51</vPIS><vCOFINS>8786.09</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

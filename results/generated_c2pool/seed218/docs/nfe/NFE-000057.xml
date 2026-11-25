@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30986290528802043609700388195987629744032292">
+      <ide><nNF>000057</nNF><serie>1</serie><dhEmi>2025-04-23</dhEmi></ide>
+      <emit><CNPJ>99896979000195</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99195603000153</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>24597.98</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>5099.96</vProd></prod></det>
+      <total><vNF>29697.94</vNF><vPIS>490.02</vPIS><vCOFINS>2257.04</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

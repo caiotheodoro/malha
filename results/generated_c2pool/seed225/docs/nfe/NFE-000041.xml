@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62277880862482150192048676854279479661864386">
+      <ide><nNF>000041</nNF><serie>1</serie><dhEmi>2025-04-21</dhEmi></ide>
+      <emit><CNPJ>99638560000133</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99186501000171</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>52592.76</vProd></prod></det>
+      <total><vNF>52592.76</vNF><vPIS>867.78</vPIS><vCOFINS>3997.05</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

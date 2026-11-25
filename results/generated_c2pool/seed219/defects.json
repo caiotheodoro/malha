@@ -1,0 +1,39 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000161"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000368"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000161",
+   "num_doc": "000161",
+   "vl_doc": "54549.31",
+   "dt_doc": "2025-10-02",
+   "dt_lcto": "2025-11-05"
+  }
+ },
+ {
+  "defect_class": "control_total_forgery",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "9990"
+   }
+  ],
+  "params": {},
+  "file_op": {
+   "file": "ecd",
+   "op": "corrupt_total",
+   "record": "9990"
+  }
+ }
+]

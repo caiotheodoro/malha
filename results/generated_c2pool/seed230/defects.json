@@ -1,0 +1,38 @@
+[
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000187"
+   }
+  ],
+  "params": {
+   "num_lcto": "000187",
+   "cod_cta": "4.02.01",
+   "vl": "55723.51",
+   "vl_doc": "55723.51"
+  }
+ },
+ {
+  "defect_class": "participant_master_break",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "0150",
+    "key": "C005"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "0150",
+    "key": "C005"
+   }
+  ],
+  "params": {
+   "cod_part": "C005",
+   "ie_ecd": "918786022",
+   "ie_efd": "918786270"
+  }
+ }
+]

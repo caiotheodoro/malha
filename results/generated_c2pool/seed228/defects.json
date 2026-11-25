@@ -1,0 +1,46 @@
+[
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000128"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000288"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000128",
+   "num_doc": "000128",
+   "vl_doc": "17298.30",
+   "cfops": [
+    "2556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "285.42",
+   "cofins_cred": "1314.67"
+  }
+ },
+ {
+  "defect_class": "control_total_forgery",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "9990"
+   }
+  ],
+  "params": {},
+  "file_op": {
+   "file": "ecd",
+   "op": "corrupt_total",
+   "record": "9990"
+  }
+ }
+]

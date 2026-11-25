@@ -1,0 +1,38 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000159"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000355"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000159",
+   "num_doc": "000159",
+   "vl_doc": "19297.92",
+   "dt_doc": "2025-10-08",
+   "dt_lcto": "2025-11-20"
+  }
+ },
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000395"
+   }
+  ],
+  "params": {
+   "num_lcto": "000395",
+   "cod_cta": "2.01.01"
+  }
+ }
+]

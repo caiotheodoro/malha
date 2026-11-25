@@ -27,13 +27,28 @@ both outcome branches are committed before the experiment code that decides
 them. Every number this repo ever publishes is a measured number; the tables
 below name what is not yet measured instead of claiming it.
 
-| Arm | Expected loss (BRL) | Interval |
+Measured at n=30 worlds, k=3 episodes, mixed defect draws over all 15
+classes (`results/rollout_c2_h2_k3_30.json`; margins are paired bootstrap
+over worlds, D016):
+
+| Arm | Mean loss (BRL) | vs `gemini-hydrogen` |
 |---|---|---|
-| `file_as_is` | *not yet measured* | — |
-| `flag_everything` | *not yet measured* | — |
-| `malha_rules` (deterministic engine as an arm) | *not yet measured* | — |
-| `deepseek` / `gemini-2.5` / `qwen3-8b` agent loops | *not yet measured* | — |
-| `inkling-2-mini` (Tinker), SFT and RL | *not yet measured* | — |
+| `flag_everything` (floor) | 28,110 | −15.8k CI [−21.7k, −10.5k] — separated |
+| `file_as_is` | 24,360 | −12.0k CI [−17.9k, −6.8k] — separated |
+| `gemini-hydrogen` | 12,331 | — |
+| `malha_rules` (deterministic engine as an arm) | 9,140 | +3.2k CI [−1.5k, +8.3k] — **not separated** |
+
+The pre-registered reading: capability confirmed against the floor and the
+do-nothing baseline; superiority over the deterministic engine **not
+established** — the honest-negative branch. Failure modes differ by model:
+flash whiffs stochastically per-episode, pro over-flags (precision 0.3–0.5),
+hydrogen is blind deterministically per-class.
+
+| Arm | Mean loss (BRL) | Status |
+|---|---|---|
+| `deepseek` (v4-pro) agent loop | *measuring — 30-world batch in flight* | — |
+| `qwen3-8b` base / SFT-v2 | *measuring — Kaggle eval kernel in flight* | — |
+| `qwen3-8b` GRPO | *smoke gate in flight* | — |
 
 ## What it is
 

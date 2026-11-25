@@ -11,6 +11,20 @@
   (untested — need GPU); curated-traces pipeline scripts/curate_v2_traces.py
 - Gate-4 tables builder: scripts/build_v2_tables.py
 
+## UPDATE 2026-11-25 evening
+- D028: scorer FP semantics fixed (redundant!=FP), adjacency backing for sequence_gap,
+  expert synthesis replaced curation: 154 traces (139 defective + 15 clean-negative),
+  mean 1622 tok, all<=2630. sft_traces_expert.jsonl
+- D029: cost capture exact for post-fix episodes, estimated for early ones
+- noise pools REGENERATED with real tesseract (por traineddata manually installed
+  to /opt/homebrew/share/tessdata); oracle gate 90/90 100%
+- ocr_rules noise-robustness fixed (InvalidOperation on garbled OCR numbers)
+- build_v2_tables.py now uses canonical scorer module (not a replicated copy)
+- qwen probe: base qwen3:8b engages (seed501: 3 findings/12 rejected) — GRPO viable
+- Modal workspace PAUSED (billing state) — pivoted to local MLX training:
+  mlx-lm 0.32.2, Qwen3-8B-4bit LoRA r16x16layers batch2x4accum 160 iters, running
+- curation killed (superseded by expert synthesis)
+
 ## RUNNING (background, logs in /tmp/malha-*.log)
 - flash matrix: `uv run python -u scripts/run_v2_ablation.py api --family gemini-flash --noises clean --workers 5`
 - deepseek matrix: same with `--family deepseek --workers 2`

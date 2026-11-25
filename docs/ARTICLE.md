@@ -43,11 +43,31 @@ reads answer keys, priced-loss-as-reward.
 Protocol: 30 worlds × k=3 episodes, mixed draws, paired bootstrap over worlds
 (the world is the unit of randomness — D012). Arms: file_as_is,
 flag_everything, malha_rules, gemini-hydrogen, deepseek-v4-pro (+partial
-flash/pro evidence). Results table as in README. The key methodological
-point: single episodes are not estimates — flash/deepseek episode variance is
-bimodal within identical worlds.
+flash/pro evidence). The comparator is owned upfront: malha_rules is blind
+on judgment classes *by design choice, not law of nature* — every rule it
+misses is codifiable in principle. The right question is therefore not
+"agent vs engine" but "what is the engine's blindness worth", and that price
+is a declared judgment parameter: P(autuação), the probability the Receita
+audits. Results are reported as a **regime map** over that parameter
+(D024): under conservative enforcement (p=0.05) both agents are decisively
+worse (+5.1k/+5.4k, separated); under aggressive enforcement (p=0.40)
+hydrogen flips ahead of the engine (−3.3k). The boolean verdict was never
+the honest object; the map is.
 
-### 4. The failure-mode taxonomy (the paper's real contribution)
+### 4. The class-conditional slice (the paper's best numbers, D023)
+On the substantive slice, hydrogen recall is 0.578 where the rules engine
+is definitionally 0.0 — agents add real, measurable capability exactly where
+rules are blind. Yet the engine wins on expected loss because agent misses
+are **non-selective**: hydrogen loses more to uncaught engine-detectable
+defects (7.1k BRL/episode) than to judgment defects (4.7k) — defects the
+engine catches for free. The failure is not absence of judgment; it is
+absence of the boring reliability the engine has for free. The obvious
+implication — engine-as-tool inside the agent loop, which the environment
+already offers as `run_check` — becomes the paper's forward pointer.
+Precision decomposition: hydrogen fp cost exactly 0.00 across 90 episodes;
+over-flagging is a model property (pro), not an agent property.
+
+### 5. The failure-mode taxonomy
 Four model families, four distinct failure geometries:
 - flash: stochastic per-episode whiff-or-solve
 - pro: precision collapse (over-flagging; the expensive direction of error)
@@ -58,7 +78,7 @@ This taxonomy is invisible to binary evals: whiff rates, flag-spam, and
 class-blindness all average into the same accuracy number. Only the priced,
 per-episode, per-class view separates them.
 
-### 5. Trainability (C3, the negative)
+### 6. Trainability (C3, the negative)
 SFT pipeline proven end-to-end on $0 (Kaggle T4, 80 verified traces, loss
 0.39). Then the measured collapse: probe shows perfect tool-call syntax with
 59/60 identical modal actions; zero findings across all eval seeds. GRPO:
@@ -68,12 +88,12 @@ here SFT *destroyed* variance rather than creating capability. Framing:
 the failure is measured in the model class at this scale/budget, not in the
 pipeline — a useful negative for anyone budgeting agentic RL.
 
-### 6. Limitations (named plainly)
+### 7. Limitations (named plainly)
 n=30 worlds; single task mode (auditoria); synthetic texture vs real filings;
 k=3 episodes; loss model is one reading of the fine table; hydrogen/deepseek
 are moving vendor targets; pro evidence partial (rate-limit-cursed).
 
-### 7. Related work
+### 8. Related work
 OSWorld/WorkArena/τ-bench (binary), GDPval (rubrics), Terminal-Bench —
 none price money. Accounting NLP literature — none agentic. RLVR negative
 results — scarce in print, which is part of why C3 matters.
@@ -85,11 +105,12 @@ semantic color, 89/183mm print width, vector PDF)
   injection → agent loop → oracle recomputation → priced loss. One horizontal
   flow, artifact thumbnails (ECD fragment, XML fragment), the fine table as a
   small inset. Message: the score is statutory money computed by programs.
-- **Fig 2** (quantitative grid, 183mm, 2 panels): (a) per-arm per-world mean
-  loss strip plot over 30 worlds, log scale BRL, arms ordered by mean;
-  (b) forest plot of paired-bootstrap margins vs malha_rules with CI —
-  hydrogen's interval straddling zero vs deepseek's fully positive. Message:
-  agents beat floors, not the engine — and one is decisively worse.
+- **Fig 2** (quantitative grid, 183mm, 2 panels): (a) the regime map — paired
+  margin vs malha_rules as a function of P(autuação), one line per agent arm
+  with CI ribbons, zero line marked; conservative and aggressive endpoints
+  annotated. (b) class-conditional recall bars: substantive vs engine-
+  detectable per arm, malha_rules included (0.0 vs ~1.0 by construction).
+  Message: the verdict is a map, and the capability is real but non-selective.
 - **Fig 3** (quantitative grid, 183mm, the signature figure): episode-loss
   heatmap, rows = 30 worlds, columns = k episodes, one panel per model
   family (hydrogen, deepseek + flash/pro insets). Hydrogen shows solid row

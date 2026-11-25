@@ -292,3 +292,11 @@ C2 reading across both n=30 tables: no agent arm beats the deterministic
 engine; hydrogen trends worse without separating, deepseek separates in
 the negative. The pre-registered honest-negative branch is now supported
 by a statistically separated result, not merely absence of separation.
+
+## D022 — public artifacts: HF collection published (2026-11-25)
+
+Collection: https://huggingface.co/collections/caiotheodoro/malha-6b071d26ff68721ad0fcabb4
+- datasets/caiotheodoro/malha-benchmark — 30 worlds + taxonomy + both n=30 tables
+- datasets/caiotheodoro/malha-traces — 80 verified SFT traces, card carries the measured negative
+- caiotheodoro/malha-qwen3-8b-sft-v2 — adapter, card leads with the zero-findings result
+Negative results are in the cards, not the footnotes — the publish unit is the measurement, not the artifact alone.

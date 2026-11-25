@@ -1,0 +1,44 @@
+# v2 execution status — resume point (updated 2026-11-25)
+
+## DONE
+- Phase 1: Trust Ledger + SQL + AuditoriaEnvV2 — committed `33543a9`, gate passed
+- Phase 2: scan layer/OCR/4 scan classes/oracle/ocr_rules — committed `2d1474b`
+  pilot gate 100% on 19 classes × 3 seeds; byte-identical PNGs; 90/90 pool worlds oracle gate
+- Phase 3: PRE-REGISTRATION-V2.md frozen at tag `prereg-v2`; D025/D026/D027 in DECISIONS.md
+- Surface frozen: compressed (~897 tok overhead), 2000-char driver cap, teachable
+  citation rejections. Smoke-validated end-to-end.
+- Kernels: scripts/sft_v2_kernel.py, scripts/grpo_v2_kernel.py, scripts/modal_v2.py
+  (untested — need GPU); curated-traces pipeline scripts/curate_v2_traces.py
+- Gate-4 tables builder: scripts/build_v2_tables.py
+
+## RUNNING (background, logs in /tmp/malha-*.log)
+- flash matrix: `uv run python -u scripts/run_v2_ablation.py api --family gemini-flash --noises clean --workers 5`
+- deepseek matrix: same with `--family deepseek --workers 2`
+- curation: `MALHA_TOOL_BUDGET_V2=15 uv run python -u scripts/curate_v2_traces.py --target 160 --family gemini-flash`
+- brew install tesseract-lang (por traineddata, 344MB)
+
+## RESUME CHECKLIST (in order)
+1. Wait for tesseract por → regenerate mild/noisy pools: DELETE results/v2/pool/{mild_scan,noisy_scan}
+   then `uv run python scripts/run_v2_ablation.py generate` (dual-cache: truth/ocr_perfect +
+   tesseract agent-visible). Re-run oracle gate. Purge mild/noisy rows in episodes_scripted.jsonl
+   and rerun `scripted` for those cells.
+2. When flash clean matrix finishes: run `api --family gemini-flash --noises mild_scan,noisy_scan`
+   (ledger variant only, per cost control in the runner) and `--with-v1` for the agent_v1 contrast.
+3. `uv run python scripts/build_v2_tables.py` — primary endpoint + grid + bootstrap.
+4. Curation at 160 traces → modal run scripts/modal_v2.py::sft then ::grpo (T4, free credits).
+   NOTE: modal image needs malha installable — build wheel first (`uv build`) and adjust
+   modal_v2.py to pip-install the wheel instead of the src-copy hack.
+5. qwen eval on locked seeds 501-530: scripts/qwen_eval_kernel.py needs v2 adaptation
+   (AuditoriaEnvV2, TOOLS_V2) — see grpo kernel rollout() for the pattern.
+6. Paper: results into paper/ — v1 uncommitted edits exist, do not discard.
+
+## KEY MEASUREMENT FACTS
+- scripted floor clean/neutral: file_as_is R$39.1k, flag_everything R$43.8k,
+  malha_rules R$15.8k, ocr_rules R$6.3k mean loss (n=30)
+- pool: 71 defect instances per noise level, 17 scan-class instances per level
+- smoke lessons: agents default to full 25-call budget; citation schema was the
+  biggest flag blocker (fixed D027); scan_* vs book class confusion fixed in prompt
+
+## KEYS/INFRA
+- .env has GEMINI_API_KEY, OPENCODE_API_KEY (deepseek needs x-opencode-session header — already in api.py)
+- Modal creds at ~/.modal.toml (T4 free credits); no kaggle creds

@@ -39,7 +39,39 @@ def run_arms(world_dirs: list[Path], defects_by_dir: dict[str, list[dict]],
         wname = d.name
         for arm in arms:
             from ..model.api import ARMS as API_ARMS
-            if arm in API_ARMS:
+            if arm.startswith("agent_v2_"):
+                from ..env.env import AuditoriaEnvV2
+                from ..model.api import make_arm_v2
+                ep_scores, ep_calls = [], []
+                for ep in range(episodes):
+                    env = AuditoriaEnvV2(d, arm=arm,
+                                         enforce_ledger=arm.startswith("agent_v2_ledger"))
+                    res = make_arm_v2(arm).run(
+                        env, traj_root / f"{wname}_{arm}_ep{ep}.jsonl"
+                        if traj_root else None)
+                    s = score(defects_by_dir[wname], res["findings"],
+                              receita_by_dir[wname], profile)
+                    ep_scores.append(s)
+                    ep_calls.append(res["n_tool_calls"])
+                losses = [Decimal(x["expected_loss_brl"]) for x in ep_scores]
+                mean_loss = sum(losses) / len(losses)
+                rows.append({
+                    "arm": arm, "world_id": res["world_id"], "episodes": episodes,
+                    "episode_losses": [str(x) for x in losses],
+                    "episode_calls": ep_calls,
+                    "loss_spread_brl": str(max(losses) - min(losses)),
+                    "n_findings": len(res["findings"]),
+                    "n_tool_calls": sum(ep_calls) // len(ep_calls),
+                    "n_rejected": res.get("n_rejected", 0),
+                    "tp": sum(x["tp"] for x in ep_scores) / episodes,
+                    "fp": sum(x["fp"] for x in ep_scores) / episodes,
+                    "fn": sum(x["fn"] for x in ep_scores) / episodes,
+                    "precision": sum(x["precision"] for x in ep_scores) / episodes,
+                    "recall": sum(x["recall"] for x in ep_scores) / episodes,
+                    "expected_loss_brl": str(mean_loss.quantize(Decimal("0.01"))),
+                    "matched_defects": ep_scores[-1]["matched_defects"],
+                })
+            elif arm in API_ARMS:
                 from ..env.env import AuditoriaEnv
                 from ..model.api import make_arm
                 ep_scores, ep_calls = [], []

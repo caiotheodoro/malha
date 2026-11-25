@@ -44,3 +44,4 @@ class EpisodeResult(BaseModel):
     findings: list[Finding]
     n_tool_calls: int
     submitted: bool
+    n_rejected: int = 0

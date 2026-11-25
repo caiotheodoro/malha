@@ -528,7 +528,8 @@ class AuditoriaEnvV2:
         findings.extend(self.agent_findings)
         return EpisodeResult(world_id=self.manifest["world_id"], arm=self.arm,
                              findings=findings, n_tool_calls=self.n_calls,
-                             submitted=self.done)
+                             submitted=self.done,
+                             n_rejected=self.ledger.n_rejected())
 
     def export_ledger(self, path: str | Path) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage[font=footnotesize,skip=3pt]{caption}
+\sloppy
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.6ex \@plus .4ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+
+\title{Priced, not passed: what accounting agents actually lose\\in a SPED-native audit environment}
+\author{Caio Theodoro\\\small Avenza Labs (\texttt{avenza.cloud})}
+\date{First version 25 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agent evaluations score tasks as passed or failed, or grade answers against a rubric.
+The economy prices errors in currency, and asymmetrically: a missed defect in a
+Brazilian tax filing costs its statutory fine times the probability of audit, and a
+false finding costs the hours spent chasing it. malha generates a synthetic company's
+complete fiscal year --- NF-e XMLs, the double-entry journal, trial balances, and the
+statutory ECD and EFD-Contribui\c{c}\~oes filings --- injects defects from a frozen
+15-class taxonomy, re-derives every downstream artifact so the world stays consistent,
+and prices an agent's audit in the fines the law charges (Lei 8.218/1991, art.~12). The
+verifier recomputes from artifacts and never reads the answer key; agreement with the
+injected truth on the pilot gate is 100\% across the 15 classes. Two frontier agent
+loops were measured on 30 worlds with 3 episodes each, intervals by paired bootstrap
+over worlds. Both beat the trivial floors decisively; neither beats the deterministic
+rules engine the agents were meant to obsolete, and one arm is decisively worse
+(+4{,}815 BRL per episode, 95\% interval +1{,}333 to +8{,}815). The verdict is a regime
+map rather than a boolean: the agents' substantive recall (0.578 where the engine is
+blind by construction) pays only as enforcement intensifies, and under aggressive
+enforcement the better arm's margin flips sign ($-$3{,}329, interval crossing zero).
+Failure modes have geometry that binary scoring cannot separate: one model misses
+stochastically per episode, one over-flags, one is blind to whole defect classes
+deterministically, one engages bimodally with precision intact. A training study at 8B
+scale fails with its mechanism visible: imitation on 80 verified traces yields
+format-perfect degenerate investigation loops, and group-relative reinforcement cannot
+start because within-group outcome variance is exactly zero across seeds,
+initialisations and temperatures. The sample is 30 worlds of one task mode with
+synthetic texture, the loss model is one reading of the fine table, and the vendor
+models are moving targets. The environment, the worlds, the traces and the failed
+adapter are public.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+An auditor who misses R\$40{,}000 of unrecorded revenue and an auditor who flags 53
+phantom defects are both wrong in a binary evaluation. They cost different money, and
+the direction of the error matters: the miss is priced by the fine table times the
+probability that the tax authority audits, and the phantom is priced in professional
+hours. No mainstream agent benchmark prices either, and the deployment question for an
+accounting agent is not whether it can pass an audit task but what it costs to let one
+run. A firm choosing between a deterministic rules engine, an agent, and a hybrid needs
+that answer in currency, under a declared enforcement regime, with uncertainty attached.
+
+malha prices the audit in the fines the law charges. Three claims are pre-registered:
+the registration is frozen at tag \texttt{prereg-v1} before the first measured run, and
+every post-freeze interpretation is a dated decision entry (Appendix~\ref{app:registration}). First, the artifact: a
+SPED-native environment whose oracle verifies agent audits by recomputation from the
+artifacts themselves, never reading the injected-defect key. Second, capability: two
+frontier agent loops, priced, against trivial floors and the deterministic engine.
+Third, trainability: whether free-tier imitation and reinforcement at 8B scale can
+climb the task. The second and third answers are negative, with mechanism; both
+branches of both hypotheses were written before the measurements, and the negative
+branches are the results the paper carries.
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Agent benchmarks.} OSWorld \citep{osworld}, WorkArena \citep{workarena} and
+WebArena \citep{webarena} score task completion in operating-system and web
+environments; $\tau$-bench \citep{taubench} scores tool-agent-user dialogue;
+Terminal-Bench \citep{terminalbench} scores terminal tasks. Scores are binary or
+rubric-shaped. GDPval \citep{gdpval} grades economically flavoured deliverables against
+rubrics; the grade is points, not money, and the verifier is a grader rather than a
+recomputation. None of these environments prices an error by its statutory consequence,
+and none of them can: a binary score has no axis on which a missed R\$40{,}000 and a
+missed R\$400 differ.
+
+\paragraph{Accounting NLP.} The literature on extraction and classification over
+filings measures document understanding, not agentic investigation; nothing we know of
+prices an agent audit in statutory fines.
+
+\paragraph{Reinforcement learning with verifiable rewards.} GRPO \citep{grpo} and the
+RLVR lineage \citep{deepseekr1} train against programmatic reward. Negative results are
+scarce in print, and the failure mode measured here --- zero within-group outcome
+variance, so the advantage is identically zero --- is the kind that absence of evidence
+usually hides. It is reported in full because the mechanism, not the failure, is the
+contribution.
+
+\section{The environment}
+\label{sec:env}
+
+\paragraph{World generation.} A world is a complete fiscal year of a synthetic
+Brazilian company: NF-e XML documents, the double-entry journal, monthly trial balances,
+the ECD (Escritura\c{c}\~ao Cont\'abil Digital) and the EFD-Contribui\c{c}\~oes --- the
+filing formats companies submit to the Receita Federal \citep{sped}. Generation is
+seed-deterministic: same seed, byte-identical world, enforced by test. CNPJs pass
+check-digit validation and are verifiably unassigned.
+
+\paragraph{Defect injection.} Each world draws defects from a frozen 15-class taxonomy
+of two kinds. \emph{Engine-detectable} classes --- duplicated postings, control-total
+forgery, unbalanced entries, XML/filing inconsistencies --- are irregularities a
+deterministic program can in principle always find. \emph{Substantive} classes ---
+personal expenses mixed into the business, cutoff violations dressed as legitimate
+accruals, referential chart-of-accounts gaps, unrecorded NF-e --- require judging intent,
+plausibility, or documentation that does not trivially cross-reference. Injection is
+followed by re-derivation: downstream artifacts are recomputed so the world is
+internally consistent with the defect present. The defect is not a contradiction in the
+data; it is a fact about the company the data reveals only under investigation.
+
+\paragraph{Oracle by recomputation.} The verifier never reads
+\texttt{truth/defects.json}. It re-derives every checkable quantity from the artifacts,
+including XML-to-filing cross-checks, and matches findings against what recomputation
+supports. The pilot gate required 100\% agreement between oracle verdicts and injected
+truth across all 15 classes; the measurements here exist because the gate passed.
+
+\paragraph{The loss model.} Expected loss is priced from Lei 8.218/1991, art.~12
+\citep{lei8218} and the surrounding fine structure, in BRL, cents-exact decimal
+arithmetic. A missed defect costs its statutory exposure times P(autua\c{c}\~ao) ---
+the probability the Receita audits and the exposure crystallises. P(autua\c{c}\~ao) is
+a judgment parameter, not a fact; three regimes are reported: conservative 0.05,
+neutral 0.15, aggressive 0.40. False positives are priced as wasted professional cost.
+The loss model is one reading of the fine table, and \S\ref{sec:limitations} returns to
+what that reading does not capture.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_pipeline.pdf}
+\caption{The pipeline. A complete synthetic fiscal year is generated
+seed-deterministically; defects are injected and downstream artifacts re-derived; the
+agent audits through a tool loop; the oracle verifies by recomputation; the score is
+statutory money.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Capability measurement}
+\label{sec:capability}
+
+\paragraph{Protocol.} Thirty worlds, seeds 201--230, each drawing one substantive and
+one engine-detectable defect in mixed rotation across the 15 classes. Each arm runs
+$k{=}3$ independent episodes per world under a 60-tool-call budget. The statistical
+unit is the world: episodes within a world share its defects and are not independent
+evidence, so intervals are paired bootstrap over worlds. Numbers in this section are
+from the committed artifacts \texttt{rollout\_c2\_h2\_k3\_30.json} and
+\texttt{rollout\_c2\_ds\_k3\_30\_merged.json} (\S\ref{sec:availability}). Arms:
+\texttt{file\_as\_is} (submit nothing; the cost of no audit), \texttt{flag\_everything}
+(the trivial floor), \texttt{malha\_rules} (the deterministic engine), and the agent
+loops \texttt{gemini-hydrogen} and \texttt{deepseek-v4-pro}, with partial evidence from
+two further Gemini-family arms noted where used.
+
+\paragraph{The comparator.} \texttt{malha\_rules} is blind to judgment classes by
+design choice, not by law of nature: every rule it lacks is codifiable in principle.
+The honest question is therefore not whether an agent beats the engine but what the
+engine's blindness is worth against what the agent costs. Both sides of that trade are
+priced by the same parameter: enforcement intensity prices the engine's missed judgment
+defects and the agent's non-selective misses alike. The comparison is reported as a
+regime map over P(autua\c{c}\~ao), not as a single verdict.
+
+\paragraph{The headline table.} Table~\ref{tab:headline} prices the arms under the
+neutral profile. Both agents beat both floors decisively: hydrogen is $-$12{,}029.36
+[$-$17{,}914.51, $-$6{,}785.94] against \texttt{file\_as\_is} and $-$15{,}779.36
+[$-$21{,}664.51, $-$10{,}535.94] against \texttt{flag\_everything}; deepseek is
+$-$10{,}405.61 [$-$15{,}196.99, $-$5{,}948.72] and $-$14{,}155.61 respectively. The
+capability is real. Against the engine, hydrogen's margin is positive on the mean with
+the interval crossing zero, and deepseek is decisively worse: the interval excludes
+zero. We know of no other priced result in which an agentic arm is cleanly separated
+below a deterministic comparator on its own task. The agents pass the floors; they do
+not pass the incumbent.
+
+\begin{table}[!htb]
+\centering\small
+\input{tables/headline}
+\caption{Mean expected loss per episode, neutral enforcement profile, 30 worlds
+$\times$ 3 episodes. Positive margin is worse than the deterministic engine. Deepseek
+is separated worse; hydrogen's interval crosses zero with a positive mean.}
+\label{tab:headline}
+\end{table}
+
+\paragraph{The regime map.} Table~\ref{tab:regime} and Figure~\ref{fig:regime} re-score
+every episode under the three enforcement regimes. The re-scoring reconstructs losses
+from trajectories rather than re-running the pipeline, so the values are the shape of
+the regime map rather than point estimates; the neutral column of
+Table~\ref{tab:headline} is the committed estimate at that point. Under conservative
+enforcement both agents are decisively worse, intervals separated: the agents'
+non-selective misses cost money while the engine's blindness is cheap. As enforcement
+intensifies the engine's structural blindness is increasingly priced, and hydrogen ---
+the arm with genuine substantive recall, \S\ref{sec:slice} --- crosses into the lead
+with the interval still crossing zero. Deepseek never crosses. Which arm a deployment
+should choose depends on how much enforcement the deployer believes in; the paper does
+not make that judgment for the reader.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\input{tables/regime}
+\caption{Paired margin against \texttt{malha\_rules} as a function of enforcement
+intensity, BRL per episode. Under weak enforcement both agents are decisively worse;
+under aggressive enforcement hydrogen's sign flips, interval crossing zero.}
+\label{tab:regime}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig2_regime_map.pdf}
+\caption{The regime map. Paired margin against \texttt{malha\_rules} (thousand BRL) as
+a function of P(autua\c{c}\~ao), log scale; negative is agent ahead. Bars are 95\%
+paired bootstrap over worlds.}
+\label{fig:regime}
+\end{figure}
+
+\section{The class-conditional slice}
+\label{sec:slice}
+
+If agents see what the engine cannot, why does the engine win the neutral regime?
+Table~\ref{tab:slice} re-scores all 90 episodes per arm with defects attributed by
+class (artifact \texttt{class\_slice.json}).
+
+\begin{table}[!htb]
+\centering\small
+\input{tables/slice}
+\caption{Class-conditional recall and loss attribution, 90 episodes per arm, BRL per
+episode. $^{*}$Zero by construction: the engine implements no rule for judgment
+classes. Hydrogen's substantive recall is capability the engine cannot have; its
+identical recall on engine-detectable classes is the cost that erases it.}
+\label{tab:slice}
+\end{table}
+
+Three observations carry the measurement. First, the capability is real: hydrogen
+recalls 57.8\% of substantive defects --- instances the engine is definitionally
+incapable of catching. On the slice where the comparison favours the agent, the agent
+delivers what the incumbent cannot. Second, the failure is non-selectivity rather than
+absence of judgment: hydrogen's recall on engine-detectable defects is the same 0.578,
+so it drops, at exactly the rate it drops judgment defects, defects the engine catches
+for free. It loses more to uncaught engine-detectable defects (7.1k BRL per episode)
+than to the substantive ones (4.7k) that justify its use. Third, precision is a model
+property rather than an agent property: hydrogen's false-positive cost across 90
+episodes is exactly zero, while the over-flagging collapse observed in the
+\texttt{pro} arm (precision 0.3--0.5 on partial evidence) belongs to some models, not
+to the approach.
+
+The implication is structural. The environment already exposes \texttt{run\_check} as
+a tool inside the agent loop; an agent that delegates the engine-detectable slice to
+the engine and spends its judgment on the substantive slice inherits both reliability
+profiles. The measurement points at engine-as-tool inside the agent loop rather than
+agent-instead-of-engine, and the environment is built for that experiment.
+
+\section{The failure-mode taxonomy}
+\label{sec:taxonomy}
+
+Per-episode loss geometry separates four failure families that binary scoring conflates
+(Figure~\ref{fig:geometry}). \emph{flash} misses stochastically per episode: one world
+scores [74.3k, 0, 41.1k] across its three episodes, a coin flip per run. \emph{pro}
+over-flags, precision 0.3--0.5, the expensive direction of error. \emph{hydrogen} is
+blind deterministically per class: misses are identical across all three episodes of a
+world, meaning whole defect classes are systematically invisible rather than
+occasionally missed --- 14 clean worlds, 10 deterministic-miss worlds, no stochasticity
+in which is which. \emph{deepseek} engages bimodally: thorough investigation with
+precision intact when engaged, stochastic total whiffs otherwise (one world scores
+[0, 0, 55.8k]), with graded partial credit between.
+
+Whiff rates, flag-spam and class-blindness average into the same accuracy number. Only
+the priced, per-episode, per-class view separates them, which is the methodological
+claim of the paper: the geometry of failure is a model property, and it is invisible
+without money on the axes.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_failure_geometry.pdf}
+\caption{Failure geometry: per-episode expected loss, log scale, 30 worlds $\times$ 3
+episodes, rows sorted by hydrogen mean loss. Hydrogen's misses form solid horizontal
+bands --- deterministic, identical across episodes. Deepseek's form ragged rows ---
+stochastic engagement. Same task, same budget, different geometry.}
+\label{fig:geometry}
+\end{figure}
+
+\section{Trainability at 8B scale}
+\label{sec:training}
+
+The free-tier training path was executed end to end and measured at each gate; the
+decision trail is D017--D020 in the repository's decision log.
+
+\paragraph{Imitation works mechanically and fails behaviourally.} 80 verified traces
+(5 rules-gold, 75 perfect frontier episodes) were curated with queue-based tool-call
+pairing; training completed on a free Kaggle T4 at final loss 0.390. Behavioural
+evaluation on seeds 201--205 flags zero findings on every seed
+(Table~\ref{tab:qwen_eval}) --- expected loss indistinguishable from not auditing. The
+probe shows why: the model emits perfectly parseable tool-call syntax, then loops the
+modal action --- 58 of 60 calls are the same \texttt{list\_records} call --- and never
+reads, never flags, never submits (Figure~\ref{fig:collapse}a). Imitation learned the
+shape of the opening moves and none of the investigation. The base model is erratic but
+non-degenerate: one seed emits 53 findings, which is floor behaviour, but behavioural
+variance exists.
+
+\begin{table}[!htb]
+\centering\small
+\input{tables/qwen_eval}
+\caption{SFT-v2 behavioural evaluation, one episode per seed. Zero findings on every
+seed; loss equals the unaudited file's exposure.}
+\label{tab:qwen_eval}
+\end{table}
+
+\paragraph{Reinforcement cannot start.} Group-relative policy optimisation needs
+outcome variance within a group: if all $k$ episodes of a world earn the same reward
+the advantage is zero and there is no gradient. Across seeds 301--304 --- spanning the
+taxonomy's hardness range, including the pattern-visible \texttt{duplicate\_posting}
+--- with $k{=}4$, both SFT-initialised and base-initialised, temperatures to 1.2:
+losses are identical across every episode of every group, within-group reward standard
+deviation exactly zero, episodes trained zero (Figure~\ref{fig:collapse}b). This is a
+measured property of the model class on this task at this scale, not a tuning outcome.
+
+The iron law of agentic RL is usually stated as: reinforcement needs a seed policy with
+non-trivial solve rate. The inversion measured here is sharper. Imitation destroyed the
+outcome variance the base model had, collapsing erratic-but-varied behaviour into one
+degenerate fixed point, and thereby removed the signal reinforcement would have needed.
+Whether the collapse is fundamental at 8B scale or a data-composition artefact ---
+traces are frontier-teacher behaviour, possibly unlearnably far from the student's
+policy --- is open; the traces and the adapter are public so the question can be tested.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_collapse.pdf}
+\caption{The 8B collapse. (a) The probe episode: parseable syntax throughout, 58 of 60
+calls the identical modal action, no engagement with documents. (b) The GRPO probe
+configuration: across 4 seeds spanning the taxonomy's hardness range, both
+initialisations, temperatures to 1.2, within-group outcome variance is exactly zero.}
+\label{fig:collapse}
+\end{figure}
+
+\section{Limitations}
+\label{sec:limitations}
+
+The sample is 30 worlds with 3 episodes each, and the experiment itself proved
+episode-level variance is high, so intervals are honest but wide. There is one task
+mode. Generated companies are cleaner than real filings, though the filing formats are
+the real ones. The loss model is one reading of the fine table: the regime map controls
+for enforcement intensity but not for the other judgments in the pricing. Hydrogen and
+deepseek are moving vendor targets behind codenames; the results are dated and the
+models named on publication. The \texttt{pro} evidence is partial --- that arm's API
+was rate-limited to the point of abandonment, itself a deployment data point. There is
+no human accountant baseline: what a professional costs on these worlds is the
+comparison most wanted and not yet measured.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Priced measurement changes what the question is. The agents measured here beat every
+trivial floor and do not beat the deterministic incumbent; whether that verdict even
+favours the incumbent depends on enforcement intensity, a judgment parameter rather
+than a fact. The capability the agents add is real, measured, and exactly where rules
+are blind; the cost they carry is non-selective reliability failure, not absence of
+judgment. The failure modes are geometrically distinct by model family and invisible
+to binary scoring. And the training path at 8B scale fails for a measured reason that
+absence of evidence would have hidden. The comparison the environment is built for
+next --- engine-as-tool inside the agent loop --- follows directly from the slice
+where the agent wins and the slice where it bleeds.
+
+\section*{Disclosures and availability}
+\label{sec:availability}
+
+The code, the analysis scripts and the text were written with an AI coding assistant,
+under the author's direction and review. The author works on a commercial AI gateway;
+nothing from that product is used, every component is open source and all data is
+synthetic. The code, the frozen pre-registration, the decision log and every artifact a
+number here comes from are at \url{https://github.com/caiotheodoro/malha}. The 30
+benchmark worlds with result tables, the 80 verified traces and the failed adapter are
+in the Hugging Face collection \texttt{caiotheodoro/malha}. The paper is CC BY 4.0; the
+code is Apache-2.0.
+
+\bibliographystyle{plainnat}
+{\footnotesize\setlength{\bibsep}{0pt}\bibliography{refs}}
+
+\appendix
+
+\section{Registrations and deviations}
+\label{app:registration}
+
+\paragraph{The registration.} \texttt{PRE-REGISTRATION.md}, frozen at tag
+\texttt{prereg-v1} before the first measured run, fixes the hypotheses C1--C3 and the
+decision rules, including the honest-negative branch: if agents do not separate from
+the deterministic engine, that is the result and it is published. Both branches of
+each hypothesis were written before measurement.
+
+\paragraph{Post-freeze decisions.} Every post-freeze interpretation is a dated entry in
+\texttt{DECISIONS.md}. The entries the paper depends on: D012 (the world, not the
+episode, is the unit of randomness; the bimodal whiff pattern first observed in the
+flash arm); D016 (the hydrogen n=30 verdict; the honest-negative branch stands because
+superiority over the engine is not established); D017--D018 (SFT-v2 trained clean,
+final loss 0.390, and fails behaviourally with the mechanism observed in the probe);
+D019--D020 (the GRPO smoke and the zero-variance dead end, written as a pre-registered
+reversal once pattern-visible seeds confirmed it); D023 (the class-conditional slice,
+computed after the first draft of this paper because the comparison demanded it);
+D024 (the loss-profile sensitivity scan, with the caveat that trajectory re-scoring
+diverges slightly from the committed pipeline's point values, so it carries the regime
+shape and not the headline estimates).
+
+\paragraph{Deviations.} The \texttt{pro} arm was planned at the same coverage as the
+other Gemini arms and was abandoned after persistent rate limiting; its evidence is
+partial and marked as such wherever used. Two hydrogen batch processes were killed by
+the host mid-run; the affected seeds were re-run in full, and only complete episodes
+enter the tables. The deepseek arm ran under a windowed quota across several days; the
+windows do not enter the loss model. None of these affects a frozen file; all are in
+the decision log with dates.
+
+\paragraph{Codenames.} \texttt{gemini-hydrogen} and \texttt{deepseek-v4-pro} are
+codenames for dated vendor model versions. The measurement dates and exact version
+strings are in the repository's decision log; the models are named openly at
+publication.
+
+\end{document}

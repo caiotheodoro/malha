@@ -263,6 +263,35 @@ def simulate(
                                      f"Serviço doc {doc.num_doc}", part.cod_part, doc.doc_id))
             lctos.append(Lancamento(next_lcto(), dt, "N", lines, doc_id=doc.doc_id))
 
+
+        # ---- travel expenses (v2: paper-receipt layer; no fiscal doc, no credit) ----
+        # quarterly business trips guarantee hospedagem targets exist in every world
+        travel_specs = []
+        if m in (3, 6, 9, 12):
+            travel_specs.append("hospedagem")
+        for _ in range(rng.randint(0, 1)):
+            travel_specs.append(rng.choice(["hospedagem", "passagem", "refeicao"]))
+        for spec in travel_specs:
+            dt = month + timedelta(days=rng.randint(0, 27))
+            part = rng.choice(suppliers)
+            if spec == "hospedagem":
+                vl = _money(D(str(round(rng.uniform(320, 1900), 2))))
+                descr, hist = "HOSPEDAGEM 2-3 DIARIAS", "Hospedagem viagem técnica"
+            elif spec == "passagem":
+                vl = _money(D(str(round(rng.uniform(580, 3100), 2))))
+                descr, hist = "PASSAGEM AEREA IDA E VOLTA", "Passagem aérea visita cliente"
+            else:
+                vl = _money(D(str(round(rng.uniform(85, 460), 2))))
+                descr, hist = "REFEICAO RESTAURANTE", "Refeição reunião comercial"
+            doc = mk_doc("travel", "in", dt, part.cod_part,
+                         [DocItem(descr, "0000", "0", D(1), "UN", vl)],
+                         vl, D(0), D(0), False)
+            docs.append(doc)
+            lctos.append(Lancamento(next_lcto(), dt, "N", [
+                PostingLine("4.02.08", "D", vl, hist, part.cod_part, doc.doc_id),
+                PostingLine("1.01.01", "C", vl, hist, part.cod_part, doc.doc_id),
+            ], doc_id=doc.doc_id))
+
         # ---- monthly PIS/COFINS accrual on sales (non-cumulative) ----
         last = date(year, m, 28)
         pis_due = _money(vendas_mes * PIS_RATE)

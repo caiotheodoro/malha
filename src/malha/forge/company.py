@@ -111,6 +111,7 @@ def chart_of_accounts() -> list[Account]:
     add("4.02.05", "Depreciação", "04", "A", 3, "4.02", "D", "R4.02.05")
     add("4.02.06", "PIS s/ Vendas", "04", "A", 3, "4.02", "D", "R4.02.06")
     add("4.02.07", "COFINS s/ Vendas", "04", "A", 3, "4.02", "D", "R4.02.07")
+    add("4.02.08", "Despesas de Viagem", "04", "A", 3, "4.02", "D", "R4.02.08")
     add("4.03", "Transitórias", "04", "S", 2, "4", "D", "R4.03")
     add("4.03.01", "Transitória de Apuração", "04", "A", 3, "4.03", "D", "R4.03.01")
     return A

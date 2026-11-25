@@ -69,6 +69,7 @@ def build_world(seed: int, year: int = 2025, months: int = 12,
         "a_docs": [_doc_to_dict(d) for d in docs if d.kind == "service"],
         "c_docs": [_doc_to_dict(d) for d in docs if d.kind == "nfe"],
         "c500_docs": [_doc_to_dict(d) for d in docs if d.kind == "energy"],
+        "travel_docs": [_doc_to_dict(d) for d in docs if d.kind == "travel"],
         "docs": docs,
         "stats": stats,
     }
@@ -83,6 +84,9 @@ def build_world(seed: int, year: int = 2025, months: int = 12,
     world, defects = inject(world, defect_classes, inj_rng,
                             rederive_fn=lambda w: rederive(w, accounts, year, months))
 
+    scan_rng = random.Random(f"{seed}:scan-plan")
+    world["scan_plans"] = plan_scans(world, scan_rng)
+
     truth_fields = {
         "seed": seed, "year": year,
         "cnpj": world["company"]["cnpj"], "nome": world["company"]["nome"],
@@ -91,12 +95,67 @@ def build_world(seed: int, year: int = 2025, months: int = 12,
         "n_docs": stats["n_docs"],
         "defects": [d["defect_class"] for d in defects],
     }
+    from . import GEN_VERSION
+    world["gen_version"] = GEN_VERSION
     world["world_id"] = f"malha-{year}-{seed:05d}"
     world["seed"] = seed
     world["signature"] = world_signature(truth_fields)
     world["defects"] = defects
     world["truth_fields"] = truth_fields
     return world
+
+
+def plan_scans(world: dict, rng: random.Random) -> list[dict]:
+    """Decide which physical documents exist in this world (v2 scan layer).
+
+    Receipts cover every travel expense (they are the paper layer of travel);
+    DANFE/NFS-e/canhoto are sampled. Any doc carrying a defect scan override
+    is force-included so the evidence always renders."""
+    plans: list[dict] = []
+    seen: set[str] = set()
+    overrides = world.get("scan_overrides", {})
+
+    def add(scan_id: str, doc_id: str, scan_type: str, layout: str = "sp"):
+        if scan_id in seen:
+            return
+        seen.add(scan_id)
+        plans.append({"scan_id": scan_id, "doc_id": doc_id,
+                      "scan_type": scan_type, "layout": layout})
+
+    for d in world.get("travel_docs", []):
+        add(d["doc_id"], d["doc_id"], "receipt")
+
+    nfes = world["c_docs"]
+    sales = [d for d in nfes if d["direction"] == "out"]
+    purchases = [d for d in nfes if d["direction"] == "in"]
+    rng.shuffle(sales)
+    rng.shuffle(purchases)
+    for d in sales[:2] + purchases[:2]:
+        add(d["doc_id"], d["doc_id"], "danfe")
+    for d in sales[:2]:
+        add(f"{d['doc_id']}-CANH", d["doc_id"], "canhoto")
+
+    svc = list(world["a_docs"])
+    rng.shuffle(svc)
+    for i, d in enumerate(svc[:3]):
+        add(d["doc_id"], d["doc_id"], "nfse", layout=("sp", "rj", "bh")[i % 3])
+
+    # defect overrides force inclusion — evidence must always render
+    by_id = {d.doc_id: d for d in world["docs"]}
+    for scan_id in overrides:
+        doc_id = scan_id.removesuffix("-CANH")
+        dd = by_id.get(doc_id)
+        if dd is None:
+            continue
+        if scan_id.endswith("-CANH"):
+            add(scan_id, doc_id, "canhoto")
+        elif dd.kind == "travel":
+            add(scan_id, doc_id, "receipt")
+        elif dd.kind == "service":
+            add(scan_id, doc_id, "nfse")
+        elif dd.kind == "nfe":
+            add(scan_id, doc_id, "danfe")
+    return plans
 
 
 def rederive(world: dict, accounts: list, year: int, months: int = 12) -> None:
@@ -114,7 +173,8 @@ def rederive(world: dict, accounts: list, year: int, months: int = 12) -> None:
     world["company"]["receita_bruta_periodo"] = str(d["receita"])
 
 
-def emit(world: dict, out_dir: Path) -> dict[str, Path]:
+def emit(world: dict, out_dir: Path, scan_noise: str = "clean",
+         ocr_backend: str = "perfect") -> dict[str, Path]:
     """Write the world directory. Returns path map."""
     out = Path(out_dir)
     (out / "truth").mkdir(parents=True, exist_ok=True)
@@ -135,6 +195,9 @@ def emit(world: dict, out_dir: Path) -> dict[str, Path]:
             continue
         dd = _doc_to_dict(d)
         (out / "docs" / "nfe" / f"{d.doc_id}.xml").write_text(render_nfe_xml(dd, co, parts))
+
+    scan_meta = render_scan_layer(world, out, parts, scan_noise, ocr_backend)
+
     (out / "truth" / "company.json").write_text(json.dumps(co, default=str, indent=1))
     (out / "truth" / "postings.jsonl").write_text(render_postings_jsonl(world["lctos"]))
     (out / "truth" / "apuracao.json").write_text(json.dumps(world["apuracao"], default=str, indent=1))
@@ -142,10 +205,61 @@ def emit(world: dict, out_dir: Path) -> dict[str, Path]:
     manifest = {
         "world_id": world["world_id"], "seed": world["seed"],
         "signature": world["signature"], "truth_fields": world["truth_fields"],
+        "gen_version": world.get("gen_version", "gen-v1"),
+        "scan_noise": scan_noise if scan_meta else None,
+        "ocr_backend": ocr_backend if scan_meta else None,
+        "n_scans": len(scan_meta),
         "files": sorted(p.name for p in out.rglob("*") if p.is_file()),
     }
     (out / "world.json").write_text(json.dumps(manifest, indent=1))
     return paths
+
+
+def render_scan_layer(world: dict, out: Path, parts: dict,
+                      scan_noise: str, ocr_backend: str) -> list[dict]:
+    """Render every planned scan, degrade per the world's noise regime, OCR
+    once, and write docs/scans/*.png + docs/ocr/*.json (the cache episodes
+    read). Deterministic: per-scan RNG seeded from world seed + scan_id."""
+    from ..ocr import BACKENDS, cache_payload, write_cache
+    from .scans import degrade, render_scan, scan_png
+
+    plans = world.get("scan_plans", [])
+    if not plans:
+        return []
+    (out / "docs" / "scans").mkdir(parents=True, exist_ok=True)
+    (out / "docs" / "ocr").mkdir(parents=True, exist_ok=True)
+    overrides = world.get("scan_overrides", {})
+    by_id = {d.doc_id: d for d in world["docs"]}
+    co = world["company"]
+    meta = []
+    for plan in sorted(plans, key=lambda p: p["scan_id"]):
+        scan_id, doc_id = plan["scan_id"], plan["doc_id"]
+        d = by_id.get(doc_id)
+        if d is None:
+            continue
+        dd = _doc_to_dict(d)
+        part = parts.get(dd.get("cod_part"), {})
+        ov = overrides.get(scan_id) or overrides.get(doc_id)
+        canvas, spans = render_scan(plan["scan_type"], dd, co, part, ov,
+                                    layout=plan.get("layout", "sp"))
+        scan_rng = random.Random(f"{world['seed']}:{scan_id}")
+        img, spans = degrade(canvas.img, spans, scan_noise, scan_rng)
+        png = scan_png(img)
+        rel = f"docs/scans/{scan_id}.png"
+        (out / rel).write_bytes(png)
+
+        backend = BACKENDS[ocr_backend]()
+        if ocr_backend == "perfect":
+            ocr_spans = backend.from_layout(spans)
+        else:
+            tmp = out / rel  # tesseract reads pixels
+            ocr_spans = backend.extract(tmp)
+        payload = cache_payload(scan_id, plan["scan_type"], rel, png,
+                                backend.name, backend.version, ocr_spans)
+        write_cache(payload, out / "docs" / "ocr" / f"{scan_id}.json")
+        meta.append({"scan_id": scan_id, "rel_path": rel,
+                     "doc_type": plan["scan_type"]})
+    return meta
 
 
 def world_hash(world_dir: Path) -> str:

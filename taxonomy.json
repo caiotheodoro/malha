@@ -1,137 +1,165 @@
 {
-  "version": "0.1.0",
-  "frozen_by": "CONTRACTS.md",
-  "defect_classes": [
-    {
-      "id": "unbalanced_entry",
-      "layer": "intra_ledger",
-      "detectable_by": "L2",
-      "severity_class": "presentation",
-      "description": "I250 partidas do not sum to zero within an I200 lancamento."
-    },
-    {
-      "id": "coa_referencial_gap",
-      "layer": "intra_filing",
-      "detectable_by": "L2",
-      "severity_class": "presentation",
-      "description": "I051 maps a leaf account to a missing or wrong referencial account, or leaves it unmapped."
-    },
-    {
-      "id": "j100_vs_i155_break",
-      "layer": "intra_filing",
-      "detectable_by": "L3",
-      "severity_class": "incorrect",
-      "description": "J100 leaf balance does not equal the corresponding I155 closing balance."
-    },
-    {
-      "id": "duplicate_posting",
-      "layer": "intra_ledger",
-      "detectable_by": "L3",
-      "severity_class": "incorrect",
-      "description": "Same source document posted twice under different NUM_LCTO."
-    },
-    {
-      "id": "unrecorded_nfe",
-      "layer": "cross_filing",
-      "detectable_by": "L3",
-      "severity_class": "incorrect_omission",
-      "description": "NF-e appears in EFD-Contrib C100 (or the doc corpus) with no corresponding ECD posting."
-    },
-    {
-      "id": "nfe_value_mismatch",
-      "layer": "cross_filing",
-      "detectable_by": "L3",
-      "severity_class": "incorrect",
-      "description": "Posted amount differs from the source NF-e total."
-    },
-    {
-      "id": "apuracao_vs_dre",
-      "layer": "cross_filing",
-      "detectable_by": "L3",
-      "severity_class": "incorrect",
-      "description": "EFD-Contrib apuracao base (M200/M600) does not reconcile to J150 receita lines."
-    },
-    {
-      "id": "participant_master_break",
-      "layer": "cross_filing",
-      "detectable_by": "L3",
-      "severity_class": "presentation",
-      "description": "Participant master data diverges between ECD 0150 and EFD 0150 for the same entity."
-    },
-    {
-      "id": "cutoff_violation",
-      "layer": "substantive",
-      "detectable_by": "L3_assist",
-      "severity_class": "autuacao_parameter",
-      "description": "Competence violation: document dated in one period posted in another without accrual treatment."
-    },
-    {
-      "id": "pis_cofins_ineligible_credit",
-      "layer": "substantive",
-      "detectable_by": "agent_judgment",
-      "severity_class": "autuacao_principal",
-      "description": "PIS/COFINS credit claimed on input that is non-creditable for the regime/CST/NCM basis."
-    },
-    {
-      "id": "transitoria_parking",
-      "layer": "substantive",
-      "detectable_by": "agent_judgment",
-      "severity_class": "autuacao_parameter",
-      "description": "Year-end balance parked in a transitory account to avoid result recognition."
-    },
-    {
-      "id": "expense_personal_mixed",
-      "layer": "substantive",
-      "detectable_by": "agent_judgment",
-      "severity_class": "autuacao_principal",
-      "description": "Non-deductible or personal expense booked into result accounts."
-    },
-    {
-      "id": "layout_violation",
-      "layer": "syntactic",
-      "detectable_by": "L1",
-      "severity_class": "presentation",
-      "description": "Record fails the field/format rules for its leiaute."
-    },
-    {
-      "id": "control_total_forgery",
-      "layer": "syntactic",
-      "detectable_by": "L1",
-      "severity_class": "presentation",
-      "description": "Bloco-9 control totals (9900/9990/9999) inconsistent with file contents."
-    },
-    {
-      "id": "sequence_gap",
-      "layer": "intra_filing",
-      "detectable_by": "L3_assist",
-      "severity_class": "state_parameter",
-      "description": "Unexplained numbering gap in issued NF-e series."
-    }
-  ],
-  "severity_classes": {
-    "presentation": {
-      "fine_rule": "Lei 8.218/1991 art. 12, I — 0.5% of period gross revenue",
-      "citation": "Lei 8.218/1991 art. 12, I; IN RFB 2.003/2021 art. 11"
-    },
-    "incorrect": {
-      "fine_rule": "5% of the corresponding operation value, capped at 1% of period gross revenue",
-      "citation": "Lei 8.218/1991 art. 12, II"
-    },
-    "incorrect_omission": {
-      "fine_rule": "5% of the omitted operation value, capped at 1% of period gross revenue",
-      "citation": "Lei 8.218/1991 art. 12, II"
-    },
-    "autuacao_parameter": {
-      "fine_rule": "P(autuacao) x (75% of principal + SELIC) — profile parameter, not a statutory constant",
-      "citation": "parameter — see CONTRACTS.md loss profiles"
-    },
-    "autuacao_principal": {
-      "fine_rule": "P(autuacao) x (75% of evaded tax + SELIC) — profile parameter",
-      "citation": "parameter — see CONTRACTS.md loss profiles"
-    },
-    "state_parameter": {
-      "fine_rule": "state-level ICMS infraction schedule — profile parameter",
-      "citation": "parameter — see CONTRACTS.md loss profiles"
-    }
+ "version": "2.0",
+ "frozen_by": "CONTRACTS.md",
+ "defect_classes": [
+  {
+   "id": "unbalanced_entry",
+   "layer": "intra_ledger",
+   "detectable_by": "L2",
+   "severity_class": "presentation",
+   "description": "I250 partidas do not sum to zero within an I200 lancamento."
+  },
+  {
+   "id": "coa_referencial_gap",
+   "layer": "intra_filing",
+   "detectable_by": "L2",
+   "severity_class": "presentation",
+   "description": "I051 maps a leaf account to a missing or wrong referencial account, or leaves it unmapped."
+  },
+  {
+   "id": "j100_vs_i155_break",
+   "layer": "intra_filing",
+   "detectable_by": "L3",
+   "severity_class": "incorrect",
+   "description": "J100 leaf balance does not equal the corresponding I155 closing balance."
+  },
+  {
+   "id": "duplicate_posting",
+   "layer": "intra_ledger",
+   "detectable_by": "L3",
+   "severity_class": "incorrect",
+   "description": "Same source document posted twice under different NUM_LCTO."
+  },
+  {
+   "id": "unrecorded_nfe",
+   "layer": "cross_filing",
+   "detectable_by": "L3",
+   "severity_class": "incorrect_omission",
+   "description": "NF-e appears in EFD-Contrib C100 (or the doc corpus) with no corresponding ECD posting."
+  },
+  {
+   "id": "nfe_value_mismatch",
+   "layer": "cross_filing",
+   "detectable_by": "L3",
+   "severity_class": "incorrect",
+   "description": "Posted amount differs from the source NF-e total."
+  },
+  {
+   "id": "apuracao_vs_dre",
+   "layer": "cross_filing",
+   "detectable_by": "L3",
+   "severity_class": "incorrect",
+   "description": "EFD-Contrib apuracao base (M200/M600) does not reconcile to J150 receita lines."
+  },
+  {
+   "id": "participant_master_break",
+   "layer": "cross_filing",
+   "detectable_by": "L3",
+   "severity_class": "presentation",
+   "description": "Participant master data diverges between ECD 0150 and EFD 0150 for the same entity."
+  },
+  {
+   "id": "cutoff_violation",
+   "layer": "substantive",
+   "detectable_by": "L3_assist",
+   "severity_class": "autuacao_parameter",
+   "description": "Competence violation: document dated in one period posted in another without accrual treatment."
+  },
+  {
+   "id": "pis_cofins_ineligible_credit",
+   "layer": "substantive",
+   "detectable_by": "agent_judgment",
+   "severity_class": "autuacao_principal",
+   "description": "PIS/COFINS credit claimed on input that is non-creditable for the regime/CST/NCM basis."
+  },
+  {
+   "id": "transitoria_parking",
+   "layer": "substantive",
+   "detectable_by": "agent_judgment",
+   "severity_class": "autuacao_parameter",
+   "description": "Year-end balance parked in a transitory account to avoid result recognition."
+  },
+  {
+   "id": "expense_personal_mixed",
+   "layer": "substantive",
+   "detectable_by": "agent_judgment",
+   "severity_class": "autuacao_principal",
+   "description": "Non-deductible or personal expense booked into result accounts."
+  },
+  {
+   "id": "layout_violation",
+   "layer": "syntactic",
+   "detectable_by": "L1",
+   "severity_class": "presentation",
+   "description": "Record fails the field/format rules for its leiaute."
+  },
+  {
+   "id": "control_total_forgery",
+   "layer": "syntactic",
+   "detectable_by": "L1",
+   "severity_class": "presentation",
+   "description": "Bloco-9 control totals (9900/9990/9999) inconsistent with file contents."
+  },
+  {
+   "id": "sequence_gap",
+   "layer": "intra_filing",
+   "detectable_by": "L3_assist",
+   "severity_class": "state_parameter",
+   "description": "Unexplained numbering gap in issued NF-e series."
+  },
+  {
+   "id": "scan_personal_expense",
+   "layer": "substantive_scan",
+   "detectable_by": "agent_judgment",
+   "severity_class": "autuacao_principal",
+   "description": "Ledger hist claims business travel; scanned receipt shows leisure/personal content (v2)."
+  },
+  {
+   "id": "scan_cutoff_delivery",
+   "layer": "substantive_scan",
+   "detectable_by": "agent_judgment",
+   "severity_class": "autuacao_parameter",
+   "description": "December NF-e whose scanned canhoto delivery stamp is January next year (v2)."
+  },
+  {
+   "id": "scan_value_alteration",
+   "layer": "substantive_scan",
+   "detectable_by": "agent_judgment",
+   "severity_class": "autuacao_principal",
+   "description": "Scanned DANFE total differs 15-30% from booked/filed value (v2)."
+  },
+  {
+   "id": "scan_ineligible_credit_desc",
+   "layer": "substantive_scan",
+   "detectable_by": "agent_judgment",
+   "severity_class": "autuacao_principal",
+   "description": "Creditable CFOP in EFD; scanned invoice item reveals non-creditable goods (v2)."
   }
+ ],
+ "severity_classes": {
+  "presentation": {
+   "fine_rule": "Lei 8.218/1991 art. 12, I — 0.5% of period gross revenue",
+   "citation": "Lei 8.218/1991 art. 12, I; IN RFB 2.003/2021 art. 11"
+  },
+  "incorrect": {
+   "fine_rule": "5% of the corresponding operation value, capped at 1% of period gross revenue",
+   "citation": "Lei 8.218/1991 art. 12, II"
+  },
+  "incorrect_omission": {
+   "fine_rule": "5% of the omitted operation value, capped at 1% of period gross revenue",
+   "citation": "Lei 8.218/1991 art. 12, II"
+  },
+  "autuacao_parameter": {
+   "fine_rule": "P(autuacao) x (75% of principal + SELIC) — profile parameter, not a statutory constant",
+   "citation": "parameter — see CONTRACTS.md loss profiles"
+  },
+  "autuacao_principal": {
+   "fine_rule": "P(autuacao) x (75% of evaded tax + SELIC) — profile parameter",
+   "citation": "parameter — see CONTRACTS.md loss profiles"
+  },
+  "state_parameter": {
+   "fine_rule": "state-level ICMS infraction schedule — profile parameter",
+   "citation": "parameter — see CONTRACTS.md loss profiles"
+  }
+ }
 }

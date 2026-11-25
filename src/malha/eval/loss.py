@@ -47,6 +47,10 @@ CLASS_PRICING = {
     "transitoria_parking": "substantive",
     "expense_personal_mixed": "substantive",
     "sequence_gap": "presentation",
+    "scan_personal_expense": "substantive",
+    "scan_cutoff_delivery": "substantive",
+    "scan_value_alteration": "operation_plus_autuacao",
+    "scan_ineligible_credit_desc": "substantive",
 }
 
 

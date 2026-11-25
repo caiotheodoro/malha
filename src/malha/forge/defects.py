@@ -31,7 +31,16 @@ REGISTRY: dict[str, dict] = {
     "layout_violation": {"implemented": True, "detectable_by": "L1"},
     "control_total_forgery": {"implemented": True, "detectable_by": "L1"},
     "sequence_gap": {"implemented": True, "detectable_by": "L3_assist"},
+    # v2 scan-substantive classes (GEN_VERSION 2.0): the evidence lives only
+    # in the rendered paper layer — books, XML and filings stay consistent.
+    "scan_personal_expense": {"implemented": True, "detectable_by": "agent_judgment"},
+    "scan_cutoff_delivery": {"implemented": True, "detectable_by": "agent_judgment"},
+    "scan_value_alteration": {"implemented": True, "detectable_by": "agent_judgment"},
+    "scan_ineligible_credit_desc": {"implemented": True, "detectable_by": "agent_judgment"},
 }
+
+SCAN_CLASSES = {"scan_personal_expense", "scan_cutoff_delivery",
+                "scan_value_alteration", "scan_ineligible_credit_desc"}
 
 
 def _inj_unbalanced_entry(world: dict, rng: random.Random) -> dict:
@@ -229,9 +238,18 @@ def _inj_nfe_value_mismatch(world: dict, rng: random.Random) -> dict:
             break
     if lc is None:
         raise ValueError("no primary doc posting to scale")
-    for line in lc["lines"]:
-        line["vl"] = (line["vl"] * Decimal("1.07")).quantize(Decimal("0.01"))
-    lc["vl_lcto"] = sum(l["vl"] for l in lc["lines"] if l["dc"] == "D")
+    # v2 fix (D025): scale EVERY lancamento citing this doc, not only the
+    # recognition posting. Aux postings (payment/CMV) legitimately share
+    # doc_id; scaling one posting alone left an exact-vl_doc aux line behind,
+    # which satisfies MALHA-DOC-VAL's "any citing line == vl_doc" test and
+    # makes the defect invisible on some seeds.
+    factor = Decimal("1.07")
+    for lcto in world["lctos"]:
+        if lcto.get("doc_id") != doc.doc_id:
+            continue
+        for line in lcto["lines"]:
+            line["vl"] = (line["vl"] * factor).quantize(Decimal("0.01"))
+        lcto["vl_lcto"] = sum(l["vl"] for l in lcto["lines"] if l["dc"] == "D")
     return {
         "defect_class": "nfe_value_mismatch",
         "anchors": [{"file": "efd_contrib.txt", "record": "C100", "key": doc.num_doc}],
@@ -296,15 +314,20 @@ def _inj_coa_referencial_gap(world: dict, rng: random.Random) -> dict:
 
 
 def _inj_sequence_gap(world: dict, rng: random.Random) -> dict:
-    """Renumber the last lançamento +2, leaving one num_lcto unused."""
+    """Renumber the last lançamento +1, vacating exactly one num_lcto.
+
+    v2 fix (D025): the v1 injector renumbered +2, which vacates TWO numbers
+    (the renumbered one's old slot and the skipped one) — one injected defect
+    surfaced two MALHA-SEQ-GAP findings and honest double-confirmation priced
+    as a false positive. +1 leaves exactly one gap."""
     last = world["lctos"][-1]
     old = int(last["num_lcto"])
-    missing = str(old + 1)
-    last["num_lcto"] = str(old + 2)
+    missing = str(old)
+    last["num_lcto"] = str(old + 1)
     return {
         "defect_class": "sequence_gap",
         "anchors": [{"file": "ecd.txt", "record": "I200", "key": missing}],
-        "params": {"missing_num_lcto": missing, "renumbered_to": str(old + 2)},
+        "params": {"missing_num_lcto": missing, "renumbered_to": str(old + 1)},
     }
 
 
@@ -362,6 +385,132 @@ def apply_file_ops(text: str, defects: list[dict], file_key: str) -> str:
     return "\n".join(lines)
 
 
+# =====================================================================
+# v2 scan-substantive injectors — the books stay clean; the evidence is
+# rendered only into the scan overrides consumed by forge/scans.py at emit.
+# =====================================================================
+
+RESORT_LINES = [
+    "RESORT ALL-INCLUSIVE FAMILIA 4 PESSOAS",
+    "PARQUE AQUATICO DAY USE",
+    "RECREACAO INFANTIL",
+]
+
+NONCRED_DESCR_POOL = [
+    "VEICULO PASSEIO SEDAN — USO DIRETORIA",
+    "EMBARCACAO DE RECREIO 18 PES",
+    "ELETRODOMESTICOS RESIDENCIA SOCIO",
+]
+
+
+def _scan_overrides(world: dict) -> dict:
+    return world.setdefault("scan_overrides", {})
+
+
+def _inj_scan_personal_expense(world: dict, rng: random.Random) -> dict:
+    """Ledger hist says business travel; the scanned receipt is a family resort.
+
+    No ledger mutation — the books are 100% corporate. The only evidence is
+    the rendered receipt's line items."""
+    travel = [d for d in world["docs"] if d.kind == "travel"]
+    hosp = [d for d in travel if "HOSPEDAGEM" in d.items[0].descr]
+    doc = rng.choice(hosp or travel)
+    lc = next(l for l in world["lctos"] if l.get("doc_id") == doc.doc_id)
+    n_lines = rng.randint(2, 3)
+    lines = RESORT_LINES[:n_lines]
+    # split the total across the leisure lines — scan stays internally exact
+    total = doc.vl_doc
+    per = (total / len(lines)).quantize(Decimal("0.01"))
+    items = []
+    acc = Decimal(0)
+    for i, ln in enumerate(lines):
+        vl = per if i < len(lines) - 1 else total - acc
+        acc += vl
+        items.append({"descr": ln, "cfop": "0", "qty": Decimal(1), "vl_item": vl,
+                      "ncm": "0000", "unit": "UN"})
+    _scan_overrides(world)[doc.doc_id] = {
+        "lines": lines, "items": items,
+        "guest": rng.choice(["SOCIO FAMILIA", "DIRETOR + FAMILIARES"]),
+    }
+    return {
+        "defect_class": "scan_personal_expense",
+        "anchors": [{"file": "ecd.txt", "record": "I250", "key": lc["num_lcto"]},
+                    {"file": f"docs/scans/{doc.doc_id}.png", "record": "OCR",
+                     "key": doc.doc_id}],
+        "params": {"num_lcto": lc["num_lcto"], "doc_id": doc.doc_id,
+                   "scan_id": doc.doc_id, "vl_doc": str(doc.vl_doc)},
+    }
+
+
+def _inj_scan_cutoff_delivery(world: dict, rng: random.Random) -> dict:
+    """NF-e emitted and posted in December; the scanned canhoto's delivery
+    stamp reads January of the next year — revenue competence is 2026."""
+    dec_sales = [d for d in world["docs"]
+                 if d.kind == "nfe" and d.direction == "out" and d.dt_doc.month == 12]
+    doc = max(dec_sales, key=lambda d: d.dt_doc.day)
+    year = doc.dt_doc.year
+    stamp = f"{rng.randint(2, 8):02d}/01/{year + 1}"
+    scan_id = f"{doc.doc_id}-CANH"
+    _scan_overrides(world)[scan_id] = {"delivery_stamp": stamp}
+    return {
+        "defect_class": "scan_cutoff_delivery",
+        "anchors": [{"file": "efd_contrib.txt", "record": "C100", "key": doc.num_doc},
+                    {"file": f"docs/scans/{scan_id}.png", "record": "OCR", "key": doc.num_doc}],
+        "params": {"doc_id": doc.doc_id, "num_doc": doc.num_doc, "scan_id": scan_id,
+                   "vl_doc": str(doc.vl_doc), "dt_doc": str(doc.dt_doc),
+                   "delivery_stamp": stamp},
+    }
+
+
+def _inj_scan_value_alteration(world: dict, rng: random.Random) -> dict:
+    """The scanned DANFE totals 15–30% more than the booked/filed value —
+    books and XML are mutually consistent; only the paper shows the truth."""
+    candidates = [d for d in world["docs"] if d.kind == "nfe"]
+    doc = rng.choice(candidates)
+    factor = Decimal(1) + Decimal(str(round(rng.uniform(0.15, 0.30), 2)))
+    items = []
+    for it in doc.items:
+        items.append({**vars(it),
+                      "vl_item": (it.vl_item * factor).quantize(Decimal("0.01"))})
+    scan_total = sum((i["vl_item"] for i in items), Decimal(0))
+    _scan_overrides(world)[doc.doc_id] = {"items": items, "vl_total": scan_total}
+    return {
+        "defect_class": "scan_value_alteration",
+        "anchors": [{"file": "efd_contrib.txt", "record": "C100", "key": doc.num_doc},
+                    {"file": f"docs/scans/{doc.doc_id}.png", "record": "OCR",
+                     "key": doc.num_doc}],
+        "params": {"doc_id": doc.doc_id, "num_doc": doc.num_doc, "scan_id": doc.doc_id,
+                   "vl_doc": str(doc.vl_doc), "scan_total": str(scan_total)},
+    }
+
+
+def _inj_scan_ineligible_credit_desc(world: dict, rng: random.Random) -> dict:
+    """EFD claims PIS/COFINS credit on a creditable CFOP; the scanned invoice
+    line reveals the input is non-creditable personal/director goods."""
+    from .economy import CFOP_IN
+    docs = [d for d in world["docs"]
+            if d.kind == "nfe" and d.direction == "in" and d.creditable
+            and any(i.cfop in CFOP_IN for i in d.items)]
+    doc = rng.choice(docs)
+    descr = rng.choice(NONCRED_DESCR_POOL)
+    items = [vars(it).copy() for it in doc.items]
+    items[0]["descr"] = descr
+    _scan_overrides(world)[doc.doc_id] = {"items": items}
+    lc = next((l for l in world["lctos"] if l.get("doc_id") == doc.doc_id), None)
+    anchors = [{"file": "efd_contrib.txt", "record": "C170", "key": doc.num_doc},
+               {"file": f"docs/scans/{doc.doc_id}.png", "record": "OCR",
+                "key": doc.num_doc}]
+    if lc is not None:
+        anchors.append({"file": "ecd.txt", "record": "I250", "key": lc["num_lcto"]})
+    return {
+        "defect_class": "scan_ineligible_credit_desc",
+        "anchors": anchors,
+        "params": {"doc_id": doc.doc_id, "num_doc": doc.num_doc, "scan_id": doc.doc_id,
+                   "vl_doc": str(doc.vl_doc), "scan_descr": descr,
+                   "pis_cred": str(doc.pis_cred), "cofins_cred": str(doc.cofins_cred)},
+    }
+
+
 INJECTORS = {
     "unbalanced_entry": _inj_unbalanced_entry,
     "unrecorded_nfe": _inj_unrecorded_nfe,
@@ -376,6 +525,10 @@ INJECTORS = {
     "sequence_gap": _inj_sequence_gap,
     "layout_violation": _inj_layout_violation,
     "control_total_forgery": _inj_control_total_forgery,
+    "scan_personal_expense": _inj_scan_personal_expense,
+    "scan_cutoff_delivery": _inj_scan_cutoff_delivery,
+    "scan_value_alteration": _inj_scan_value_alteration,
+    "scan_ineligible_credit_desc": _inj_scan_ineligible_credit_desc,
 }
 
 # classes that mutate DERIVED structures — applied after re-derivation so the

@@ -16,12 +16,13 @@ app = typer.Typer(help="malha — SPED-native RLVR environment for accounting ag
 @app.command()
 def generate(seed: Annotated[int, typer.Option()], out: Annotated[Path, typer.Option()],
              year: int = 2025, months: int = 12,
-             defects: str | None = None):
+             defects: str | None = None, scan_noise: str = "clean",
+             ocr_backend: str = "perfect"):
     """Generate one world (deterministic under seed)."""
     from .forge.generator import build_world, emit, world_hash
     classes = defects.split(",") if defects else None
     world = build_world(seed=seed, year=year, months=months, defect_classes=classes)
-    paths = emit(world, out)
+    paths = emit(world, out, scan_noise=scan_noise, ocr_backend=ocr_backend)
     print(json.dumps({"world_id": world["world_id"], "signature": world["signature"],
                       "hash": world_hash(out), "defects": [d["defect_class"] for d in world["defects"]],
                       "files": [str(p) for p in paths.values()]}))
@@ -47,9 +48,14 @@ def oracle(world_dir: Path):
                          (w / "efd_contrib.txt").read_text(),
                          (w / "postings.jsonl").read_text())
     defects = json.loads((w / "defects.json").read_text())
+    ocr_texts = {}
+    ocr_dir = w / "docs" / "ocr"
+    if ocr_dir.is_dir():
+        for jp in sorted(ocr_dir.glob("*.json")):
+            ocr_texts[jp.stem] = json.loads(jp.read_text()).get("full_text", "")
     gate = agreement(defects, findings,
                      (w / "efd_contrib.txt").read_text(),
-                     (w / "postings.jsonl").read_text())
+                     (w / "postings.jsonl").read_text(), ocr_texts)
     print(json.dumps(gate, default=str, indent=1))
     sys.exit(0 if gate["agreement"] == 1.0 else 1)
 

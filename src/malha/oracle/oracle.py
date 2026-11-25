@@ -100,6 +100,118 @@ def _check_cutoff(efd_text: str, postings_text: str, defect: dict) -> dict | Non
     return None
 
 
+# ---- v2 scan-class recomputation: contradicting evidence must be visible
+# in the OCR cache artifacts, never trusted from defect params. ----
+
+def _ocr_texts(ocr_dir_texts: dict[str, str] | None) -> dict[str, str]:
+    return ocr_dir_texts or {}
+
+
+def _brl_parse(s: str) -> Decimal:
+    return Decimal(s.replace(".", "").replace(",", "."))
+
+
+def _check_scan_personal(postings_text: str, ocr_texts: dict[str, str],
+                         defect: dict) -> dict | None:
+    """Recompute: the posting claims business travel while the scan's OCR text
+    carries leisure-only content (resort/family/parque)."""
+    num = defect["params"]["num_lcto"]
+    scan_id = defect["params"]["scan_id"]
+    business = any(
+        lc["num_lcto"] == num and any(
+            any(k in ln.get("hist", "").lower() for k in
+                ("viagem técnica", "visita cliente", "reunião comercial"))
+            for ln in lc["lines"])
+        for lc in _postings(postings_text))
+    text = ocr_texts.get(scan_id, "").upper()
+    leisure = any(k in text for k in ("RESORT", "FAMILIA", "FAMÍLIA", "PARQUE AQUATICO",
+                                      "RECREACAO INFANTIL"))
+    if business and leisure:
+        return _finding("ORACLE-SCAN-PESSOAL", "I250", num, "scan_personal_expense")
+    return None
+
+
+def _check_scan_cutoff(efd_text: str, ocr_texts: dict[str, str],
+                       defect: dict) -> dict | None:
+    """Recompute: C100 DT_DOC is December while the canhoto OCR shows a
+    January-next-year delivery stamp."""
+    num_doc = defect["params"]["num_doc"]
+    scan_id = defect["params"]["scan_id"]
+    dt_doc = None
+    for rec in parse_file(efd_text):
+        if rec.reg == "C100" and rec.fields[6] == num_doc:
+            dt_doc = rec.fields[8]
+            break
+    text = ocr_texts.get(scan_id, "")
+    import re as _re
+    jan = _re.search(r"0[1-9]/01/(\d{4})", text)
+    linked = num_doc in text or num_doc.lstrip("0") in text
+    if (dt_doc and dt_doc[2:4] == "12" and jan and linked
+            and int(jan.group(1)) == int(dt_doc[4:8]) + 1):
+        return _finding("ORACLE-SCAN-CUTOFF", "C100", num_doc, "scan_cutoff_delivery")
+    return None
+
+
+def _check_scan_value(efd_text: str, ocr_texts: dict[str, str],
+                      defect: dict) -> dict | None:
+    """Recompute: the scan's rendered total differs from the filed VL_DOC."""
+    import re as _re
+    num_doc = defect["params"]["num_doc"]
+    scan_id = defect["params"]["scan_id"]
+    vl_doc = None
+    for rec in parse_file(efd_text):
+        if rec.reg == "C100" and rec.fields[6] == num_doc:
+            vl_doc = Decimal(rec.fields[10].replace(",", "."))
+            break
+    text = ocr_texts.get(scan_id, "")
+    totals = _re.findall(r"R\$\s*([\d\.,]+)", text)
+    if vl_doc is None or not totals:
+        return None
+    scan_total = _brl_parse(totals[-1])
+    if scan_total != vl_doc:
+        return _finding("ORACLE-SCAN-VAL", "C100", num_doc, "scan_value_alteration")
+    return None
+
+
+def _check_scan_ineligible(efd_text: str, ocr_texts: dict[str, str],
+                           defect: dict) -> dict | None:
+    """Recompute: C170 claims credit on a creditable CFOP while the scan
+    describes non-creditable goods."""
+    num_doc = defect["params"]["num_doc"]
+    scan_id = defect["params"]["scan_id"]
+    cur_doc = None
+    credit = False
+    for rec in parse_file(efd_text):
+        if rec.reg == "C100":
+            cur_doc = rec.fields[6]
+        elif (rec.reg == "C170" and cur_doc == num_doc
+                and rec.fields[23] == "50"
+                and Decimal((rec.fields[24] or "0").replace(",", ".")) > 0):
+            credit = True
+            break
+    text = ocr_texts.get(scan_id, "").upper()
+    noncred = any(k in text for k in ("VEICULO PASSEIO", "VEÍCULO PASSEIO",
+                                      "EMBARCACAO", "ELETRODOMESTICOS RESIDENCIA"))
+    if credit and noncred:
+        return _finding("ORACLE-SCAN-INELIG", "C170", num_doc,
+                        "scan_ineligible_credit_desc")
+    return None
+
+
+def oracle_check_scan(efd_text: str, postings_text: str, ocr_texts: dict[str, str],
+                      defect: dict) -> dict | None:
+    cls = defect["defect_class"]
+    if cls == "scan_personal_expense":
+        return _check_scan_personal(postings_text, ocr_texts, defect)
+    if cls == "scan_cutoff_delivery":
+        return _check_scan_cutoff(efd_text, ocr_texts, defect)
+    if cls == "scan_value_alteration":
+        return _check_scan_value(efd_text, ocr_texts, defect)
+    if cls == "scan_ineligible_credit_desc":
+        return _check_scan_ineligible(efd_text, ocr_texts, defect)
+    return None
+
+
 NONCRED_CFOPS = {"1556", "2556"}
 
 
@@ -155,14 +267,23 @@ def _class_of(rule_id: str) -> str | None:
 SUBSTANTIVE = {"cutoff_violation", "pis_cofins_ineligible_credit",
                "transitoria_parking", "expense_personal_mixed"}
 
+SCAN_SUBSTANTIVE = {"scan_personal_expense", "scan_cutoff_delivery",
+                    "scan_value_alteration", "scan_ineligible_credit_desc"}
+
 
 def agreement(defects: list[dict], findings: list[dict],
-              efd_text: str = "", postings_text: str = "") -> dict:
+              efd_text: str = "", postings_text: str = "",
+              ocr_texts: dict[str, str] | None = None) -> dict:
     """Gate: every injected defect must be recovered. Engine-detectable
     classes need ≥1 matching finding citing the same record + key;
     substantive classes are verified by `oracle_check` on the artifacts."""
     per = []
     for d in defects:
+        if d["defect_class"] in SCAN_SUBSTANTIVE:
+            hit = oracle_check_scan(efd_text, postings_text, ocr_texts or {}, d)
+            per.append({"defect_class": d["defect_class"], "found": hit is not None,
+                        "finding": hit})
+            continue
         if d["defect_class"] in SUBSTANTIVE:
             hit = oracle_check(efd_text, postings_text, d)
             per.append({"defect_class": d["defect_class"], "found": hit is not None,

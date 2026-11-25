@@ -255,3 +255,24 @@ GRPO v2 initializes from BASE qwen3-8b, not the SFT adapter. Reversal
 clause: if base-init also shows reward_std ~0 across the first smoke
 seeds, 8B-scale RL on long-horizon audit is a dead end at this budget
 and the honest negative is the report.
+
+## D020 — 8B-scale RL dead-end confirmed: the negative is the report (2026-11-25)
+
+Seeds 303-304 (cutoff_violation, duplicate_posting — the latter pattern-
+visible) with BASE qwen3-8b init at temperature 1.2: reward_std = 0.0,
+episodes_trained = 0, identical losses across all k=4 episodes on both
+worlds. Combined with v6 (seeds 301-302, same result) the reversal clause
+of D019 is met: across 4 seeds spanning the taxonomy's hardness range,
+qwen3-8b produces zero outcome variance regardless of init (base or SFT)
+or temperature. Mechanism: the degenerate investigation loop is an
+attractor deep enough that sampling does not escape it — behavioral
+variance collapses before outcome variance can exist. RL cannot start
+because there is nothing to reinforce. C3 as pre-registered (free-tier
+SFT→GRPO on 8B) is a measured dead end, not an unattempted one: SFT
+smoke, adapter training, eval, and two GRPO init variants all ran; the
+pipeline is green end-to-end and the failure is in the model class, not
+the machinery. What remains live for C3-scale claims is outside the
+free-tier constraint (larger model class or paid compute) and is not
+pursued in this repo's current pass. Iteration cost measurement stands:
+~2,700-4,300s per k=4 iteration on T4, dominated by degenerate full-
+budget rollouts.

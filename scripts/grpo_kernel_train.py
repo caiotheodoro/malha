@@ -33,7 +33,7 @@ MAX_CTX = 2048
 MAX_NEW = 512
 TOOL_BUDGET = 40
 K_GROUP = 4
-SEEDS = [301, 302]
+SEEDS = [303, 304]
 OUT = Path("/kaggle/working/grpo-smoke")
 
 from malha.env.env import AuditoriaEnv

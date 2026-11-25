@@ -77,27 +77,562 @@
    "matched_defects": [
     1
    ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00212",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "9410.86",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00212",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "9698.69",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00212",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "13448.69",
+   "matched_defects": []
+  },
+  {
+   "arm": "deepseek",
+   "world_id": "malha-2025-00212",
+   "episodes": 3,
+   "episode_losses": [
+    "9698.69",
+    "9660.86",
+    "9660.86"
+   ],
+   "episode_calls": [
+    61,
+    45,
+    54
+   ],
+   "loss_spread_brl": "37.83",
+   "n_findings": 2,
+   "n_tool_calls": 53,
+   "tp": 0.6666666666666666,
+   "fp": 0.6666666666666666,
+   "fn": 1.3333333333333333,
+   "precision": 0.6666666666666666,
+   "recall": 0.3333333333333333,
+   "expected_loss_brl": "9673.47",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00213",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "16118.00",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00213",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "44677.36",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00213",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "48427.36",
+   "matched_defects": []
+  },
+  {
+   "arm": "deepseek",
+   "world_id": "malha-2025-00213",
+   "episodes": 3,
+   "episode_losses": [
+    "0.00",
+    "16368.00",
+    "16368.00"
+   ],
+   "episode_calls": [
+    33,
+    15,
+    24
+   ],
+   "loss_spread_brl": "16368.00",
+   "n_findings": 2,
+   "n_tool_calls": 24,
+   "tp": 1.3333333333333333,
+   "fp": 0.6666666666666666,
+   "fn": 0.6666666666666666,
+   "precision": 0.6666666666666666,
+   "recall": 0.6666666666666666,
+   "expected_loss_brl": "10912.00",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00214",
+   "n_findings": 2,
+   "n_tool_calls": 4,
+   "tp": 1,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.5,
+   "recall": 0.5,
+   "expected_loss_brl": "4064.26",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00214",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "34252.06",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00214",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "38002.06",
+   "matched_defects": []
+  },
+  {
+   "arm": "deepseek",
+   "world_id": "malha-2025-00214",
+   "episodes": 3,
+   "episode_losses": [
+    "34252.06",
+    "34252.06",
+    "34752.06"
+   ],
+   "episode_calls": [
+    61,
+    61,
+    52
+   ],
+   "loss_spread_brl": "500.00",
+   "n_findings": 2,
+   "n_tool_calls": 58,
+   "tp": 0.0,
+   "fp": 0.6666666666666666,
+   "fn": 2.0,
+   "precision": 0.6666666666666666,
+   "recall": 0.0,
+   "expected_loss_brl": "34418.73",
+   "matched_defects": []
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00215",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "5065.70",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00215",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "30960.29",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00215",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "34710.29",
+   "matched_defects": []
+  },
+  {
+   "arm": "deepseek",
+   "world_id": "malha-2025-00215",
+   "episodes": 3,
+   "episode_losses": [
+    "5315.70",
+    "5315.70",
+    "5315.70"
+   ],
+   "episode_calls": [
+    34,
+    35,
+    61
+   ],
+   "loss_spread_brl": "0.00",
+   "n_findings": 2,
+   "n_tool_calls": 43,
+   "tp": 1.0,
+   "fp": 1.0,
+   "fn": 1.0,
+   "precision": 0.5,
+   "recall": 0.5,
+   "expected_loss_brl": "5315.70",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00216",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "6382.03",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00216",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "6522.59",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00216",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "10272.59",
+   "matched_defects": []
+  },
+  {
+   "arm": "deepseek",
+   "world_id": "malha-2025-00216",
+   "episodes": 3,
+   "episode_losses": [
+    "6522.59",
+    "0.00",
+    "0.00"
+   ],
+   "episode_calls": [
+    61,
+    36,
+    30
+   ],
+   "loss_spread_brl": "6522.59",
+   "n_findings": 2,
+   "n_tool_calls": 42,
+   "tp": 1.3333333333333333,
+   "fp": 0.0,
+   "fn": 0.6666666666666666,
+   "precision": 1.0,
+   "recall": 0.6666666666666666,
+   "expected_loss_brl": "2174.20",
+   "matched_defects": [
+    0,
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00217",
+   "n_findings": 0,
+   "n_tool_calls": 2,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "14635.58",
+   "matched_defects": []
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00217",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "14635.58",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00217",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "18385.58",
+   "matched_defects": []
+  },
+  {
+   "arm": "deepseek",
+   "world_id": "malha-2025-00217",
+   "episodes": 3,
+   "episode_losses": [
+    "14635.58",
+    "14635.58",
+    "14635.58"
+   ],
+   "episode_calls": [
+    61,
+    61,
+    61
+   ],
+   "loss_spread_brl": "0.00",
+   "n_findings": 0,
+   "n_tool_calls": 61,
+   "tp": 0.0,
+   "fp": 0.0,
+   "fn": 2.0,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "14635.58",
+   "matched_defects": []
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00218",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "1995.93",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00218",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "2474.82",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00218",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "6224.82",
+   "matched_defects": []
+  },
+  {
+   "arm": "deepseek",
+   "world_id": "malha-2025-00218",
+   "episodes": 3,
+   "episode_losses": [
+    "2245.93",
+    "2474.82",
+    "2474.82"
+   ],
+   "episode_calls": [
+    55,
+    61,
+    61
+   ],
+   "loss_spread_brl": "228.89",
+   "n_findings": 0,
+   "n_tool_calls": 59,
+   "tp": 0.3333333333333333,
+   "fp": 0.3333333333333333,
+   "fn": 1.6666666666666667,
+   "precision": 0.8333333333333334,
+   "recall": 0.16666666666666666,
+   "expected_loss_brl": "2398.52",
+   "matched_defects": []
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00219",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "14319.19",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00219",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "43450.63",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00219",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "47200.63",
+   "matched_defects": []
+  },
+  {
+   "arm": "deepseek",
+   "world_id": "malha-2025-00219",
+   "episodes": 3,
+   "episode_losses": [
+    "14569.19",
+    "14569.19",
+    "43450.63"
+   ],
+   "episode_calls": [
+    61,
+    29,
+    61
+   ],
+   "loss_spread_brl": "28881.44",
+   "n_findings": 0,
+   "n_tool_calls": 50,
+   "tp": 0.6666666666666666,
+   "fp": 0.6666666666666666,
+   "fn": 1.3333333333333333,
+   "precision": 0.6666666666666666,
+   "recall": 0.3333333333333333,
+   "expected_loss_brl": "24196.34",
+   "matched_defects": []
   }
  ],
  "vs_file_as_is": {
   "primary": "deepseek",
   "baseline": "file_as_is",
-  "n_worlds": 1,
-  "mean_diff_brl": "-22765.47",
+  "n_worlds": 9,
+  "mean_diff_brl": "-11745.88333333333333333333333",
   "ci95_brl": [
-   "-22765.47",
-   "-22765.47"
+   "-20518.15666666666666666666667",
+   "-3723.075555555555555555555556"
   ],
   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
  },
  "vs_malha_rules": {
   "primary": "deepseek",
   "baseline": "malha_rules",
-  "n_worlds": 1,
-  "mean_diff_brl": "11632.74",
+  "n_worlds": 9,
+  "mean_diff_brl": "4818.414444444444444444444444",
   "ci95_brl": [
-   "11632.74",
-   "11632.74"
+   "-1052.974444444444444444444444",
+   "12428.39333333333333333333333"
   ],
   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
  }

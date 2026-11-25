@@ -165,12 +165,15 @@ def _one_episode(job: dict) -> dict:
         return {"arm": arm_name, "noise": job["noise"], "seed": job["seed"],
                 "episode": job["episode"], "world_id": wid, "error": str(e)[:300]}
     s = score(defects, res["findings"], receita, "neutral")
+    u = res.get("api_usage") or {}
     return {
         "arm": arm_name, "noise": job["noise"], "seed": job["seed"],
         "episode": job["episode"], "world_id": wid, "findings": res["findings"],
         "defects": defects, "receita_bruta": str(receita),
         "n_tool_calls": res["n_tool_calls"], "n_rejected": res.get("n_rejected", 0),
         "wall_s": round(time.time() - t0, 1),
+        "prompt_tokens": u.get("prompt_tokens", 0),
+        "completion_tokens": u.get("completion_tokens", 0),
         "neutral_loss": s["expected_loss_brl"],
         "tp": s["tp"], "fp": s["fp"], "fn": s["fn"]}
 

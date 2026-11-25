@@ -73,15 +73,19 @@ def defect_exposure(defect: dict, receita_bruta: Decimal, profile: str = "neutra
 
 def expected_loss(defects: list[dict], findings: list[dict], matched: set[int],
                   receita_bruta: Decimal, profile: str = "neutral",
-                  rework_cost: Decimal | None = None) -> Decimal:
+                  rework_cost: Decimal | None = None,
+                  n_fp: int | None = None) -> Decimal:
     """Loss = Σ exposure over MISSED defects + Σ REWORK_COST over FP findings.
 
     `matched` is the set of defect indices recovered by findings (from scorer).
+    `n_fp` is the scorer's false-positive count (D028: redundant-but-correct
+    findings excluded). When omitted — legacy callers — falls back to the
+    v1 granularity count len(findings) - len(matched).
     """
     total = D(0)
     for i, d in enumerate(defects):
         if i not in matched:
             total += defect_exposure(d, receita_bruta, profile)
-    n_fp = len(findings) - len(matched)
-    n_fp = max(n_fp, 0)
+    if n_fp is None:
+        n_fp = max(len(findings) - len(matched), 0)
     return total + (rework_cost if rework_cost is not None else REWORK_COST) * n_fp

@@ -35,6 +35,18 @@ def _citation_backed(ledger: TrustLedger, citation: dict,
                       for ap in r.artifact_paths)
         for obs in r.observed_records:
             key_match = not ckey or obs.key == ckey or obs.key in key_vars
+            # D028: absence evidence is inherently adjacency evidence — a
+            # citation of a MISSING sequence number (e.g. sequence_gap's
+            # vacated num_lcto) can never be observed directly; what a query
+            # observes is the neighbours. Numeric-key citations are backed
+            # when the same record type surfaced the key or its immediate
+            # numeric neighbours.
+            if not key_match and ckey.isdigit() and obs.key.isdigit():
+                try:
+                    if abs(int(obs.key) - int(ckey)) == 1 and obs.record == crec:
+                        key_match = True
+                except ValueError:
+                    pass
             if obs.record == crec and key_match and (file_ok or obs.file == cfile):
                 return True
         if ckey and key_vars & set(r.observed_tokens):

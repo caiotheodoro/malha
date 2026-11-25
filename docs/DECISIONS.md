@@ -401,3 +401,47 @@ VALUE), the system prompt has three concrete examples, and agents are told
 never to repeat a malformed citation. Post-fix smoke: scan_cutoff_delivery
 flagged, zero rejections. 9 pre-fix matrix episodes purged pre-analysis;
 matrix restarted. This predates all confirmatory measurement.
+
+## D028 — scorer FP semantics, adjacency backing, expert synthesis (2026-11-25)
+
+Three coupled corrections, all pre-analysis (no confirmatory result exists yet),
+all offline-rescoreable because episodes store raw findings+defects:
+
+1. **Scorer FP semantics.** The v1-inherited scorer counted correct-but-redundant
+   findings as false positives: the deterministic pre-pass emits one finding per
+   anchor key, so a multi-anchor defect (e.g. coa_referencial_gap with two ghost
+   accounts) scored 1 TP + 1 FP. A false positive is a false accusation, not a
+   repeated true one: findings matching ANY defect in class+anchor now count as
+   `redundant` telemetry, never FP. Loss pricing uses the corrected FP count.
+   v1/v2 comparability is preserved by uniform offline rescoring.
+2. **Adjacency backing in the verifier.** sequence_gap's anchor is a MISSING
+   num_lcto — a record that exists nowhere, so no receipt could ever observe it
+   and the class was unflaggable under strict backing. Numeric-key citations are
+   now backed when the receipt observed the key's immediate numeric neighbours
+   in the same record type: absence evidence is inherently adjacency evidence.
+3. **Expert trace synthesis.** Live API-agent trace curation admitted ~0 traces
+   at the 3500-token gate (compressed-surface episodes run 5-7k tokens — this is
+   itself a horizon-compression finding for the paper). Stage-1 SFT traces are
+   instead synthesized by a scripted expert playing the REAL v2 environment —
+   genuine receipts, real hash chain, fail-closed verification enforced — with
+   oracle knowledge of the defect mixture, admitted under the same zero-FP +
+   length gate, tightened to zero-FN on defective worlds. GRPO shapes judgment
+   on top; Stage 1 only teaches format, citation discipline and commitment.
+   Reversal clause: if curated agent traces at the gate become available in
+   sufficient number, retrain Stage 1 on them and compare.
+
+Also discovered: schema_text in the episode brief shows renamed key columns
+(descr vs descr_compl, dc vs ind_dc) that do not match the real sqlite schema —
+agents recover via SQL error feedback at some budget cost. Documented as known
+friction; not worth a third matrix restart. Fixed for the expert.
+
+## D029 — API cost capture: exact where possible, estimated for early episodes (2026-11-25)
+
+Pre-reg §6 requires exact API cost per arm. Token-usage capture was added to
+the v2 driver after the clean-noise matrix was already running (episodes did
+carry home raw messages in results/v2/traj/*.messages.json). Cost reporting
+rule: episodes launched after the capture landed carry exact prompt/completion
+token counts in the episode row; earlier episodes are priced from the stored
+message transcripts with the provider's published per-token prices and a
+documented tokenizer estimate, flagged `cost_method: estimated` in the table.
+The sensitivity analysis uses exact-cost episodes wherever they exist.

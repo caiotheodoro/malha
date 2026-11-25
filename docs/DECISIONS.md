@@ -333,3 +333,25 @@ compensates the non-selective misses as the engine's blindness gets
 expensive. Mechanism: rules blindness is priced by enforcement intensity.
 The honest C2 framing is a regime map over a declared judgment parameter,
 not a single verdict — this directly answers the comparator-design critique.
+
+## D025 — v2 generator corrections and pre-registration freeze (2026-11-25)
+
+Three v1 defects in the generator/injectors corrected under GEN_VERSION 2.0
+(v1 frozen artifacts untouched; v1 numbers already published stand):
+
+1. `sequence_gap` injector renumbered the last lançamento +2, vacating TWO
+   sequence numbers per injected defect — one injected defect surfaced two
+   MALHA-SEQ-GAP findings, so an honest double-confirmation priced as a
+   false positive. v2 renumbers +1: exactly one gap per injection.
+2. `nfe_value_mismatch` scaled only the recognition posting. Economy texture
+   posts aux lançamentos (payment/CMV) sharing the doc_id; an unscaled aux
+   line at exact VL_DOC satisfied MALHA-DOC-VAL's any-citing-line test and
+   made the defect invisible on some seeds (seed 13 reproduced). v2 scales
+   every doc-linked posting: the books are consistently wrong against the
+   filed document, which is the defect's intent.
+3. Taxonomy extended to 19 classes (4 scan-substantive), `taxonomy.json`
+   version 2.0. v1's 15 entries unchanged.
+
+PRE-REGISTRATION-V2.md frozen at tag `prereg-v2` before any paid API or GPU
+evaluation on v2 worlds. Test pool seeds 501–530 locked there; smoke seeds
+101–105 produce no evidence.

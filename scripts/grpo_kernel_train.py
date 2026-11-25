@@ -53,7 +53,7 @@ def gen_world(seed: int) -> Path:
     return d
 
 
-def rollout(model, tok, wdir: Path, temperature: float = 1.0) -> dict:
+def rollout(model, tok, wdir: Path, temperature: float = 1.2) -> dict:
     """One episode. Returns messages + per-turn (context_len, gen_ids) spans
     for the policy-gradient loss, plus the scorer reward."""
     env = AuditoriaEnv(wdir, arm="qwen-grpo")
@@ -180,6 +180,7 @@ def main():
         model, r=16, lora_alpha=32, use_gradient_checkpointing="unsloth",
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
                         "gate_proj", "up_proj", "down_proj"])
+    # D019: train from BASE — sft-init collapse leaves zero advantage variance
     model.train()
     optimizer = torch.optim.AdamW(
         [p for p in model.parameters() if p.requires_grad], lr=1e-5)

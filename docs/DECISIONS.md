@@ -239,3 +239,19 @@ wherever behavior varies, even without binary solves. Base rows committed
 at results/qwen_eval_base_rows.json. Reversal clause: if GRPO reward does
 not move within the first smoke iterations, the honest report is that 8B
 imitation on long-horizon audit traces is a dead end at this scale.
+
+## D019 — GRPO smoke: pipeline green, zero advantage variance from SFT init (2026-11-25)
+
+malha-grpo-smoke v5 completed seeds 301-302, k=4. Mechanics verified:
+rollouts, scoring, update loop all execute on T4. Cost measured at
+~4,100-4,300s/iteration (vs 30-40min estimated) — weekly pool yields
+~26 iterations, not 45; budget amendment. The decisive measurement:
+reward_std = 0.0 on both seeds — all 4 episodes produce byte-identical
+losses (degenerate loop is attractor-deep even at temperature 1.0), so
+episodes_trained = 0. Iron law 4 confirmed inverted: the SFT checkpoint
+is a WORSE RL init than base, because base qwen is erratic (variance
+exists: zero-flag vs 53-finding spam) while SFT collapsed it. Amendment:
+GRPO v2 initializes from BASE qwen3-8b, not the SFT adapter. Reversal
+clause: if base-init also shows reward_std ~0 across the first smoke
+seeds, 8B-scale RL on long-horizon audit is a dead end at this budget
+and the honest negative is the report.

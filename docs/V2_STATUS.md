@@ -32,6 +32,13 @@
 - brew install tesseract-lang (por traineddata, 344MB)
 
 ## RESUME CHECKLIST (in order)
+0. READ FIRST: chain watchers are armed — when flash/deepseek clean matrices finish,
+   noise matrices + v1 contrast auto-launch (scripts/chain_*.sh, logs /tmp/malha-chain.log).
+   MLX SFT launches itself when the model finishes downloading.
+   WHEN MLX TRAINING FINISHES: uv run python training/mlx_gate_probe.py — pre-reg §8 gate.
+   If gate passes: adapt scripts/qwen_eval_kernel.py to MLX (load adapter, same probe loop
+   as mlx_gate_probe.py but on locked seeds 501-530, score with scorer.py). GRPO port to MLX
+   is unwritten — scripts/grpo_v2_kernel.py is the unsloth reference; Modal paused.
 1. Wait for tesseract por → regenerate mild/noisy pools: DELETE results/v2/pool/{mild_scan,noisy_scan}
    then `uv run python scripts/run_v2_ablation.py generate` (dual-cache: truth/ocr_perfect +
    tesseract agent-visible). Re-run oracle gate. Purge mild/noisy rows in episodes_scripted.jsonl

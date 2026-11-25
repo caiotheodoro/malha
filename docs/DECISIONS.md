@@ -317,3 +317,19 @@ free. The agent failure is not absence of judgment; it is absence of the
 boring reliability the engine has for free. Hydrogen fp cost exactly 0.00
 across 90 episodes — never once over-flags; pro's over-flagging is a
 model property, not an agent property.
+
+## D024 — loss-profile sensitivity: the verdict is a regime map, not a boolean (2026-11-25)
+
+results/loss_profile_sensitivity.json — every episode re-scored under
+conservative/neutral/aggressive P(autuacao) = 0.05/0.15/0.40, paired
+bootstrap vs malha_rules recomputed. (Caveat: small divergence from the
+headline n=30 numbers — sensitivity uses trajectory re-scoring; treat as
+regime shape, not point estimates.) Shape: conservative enforcement —
+BOTH agents decisively worse (hydrogen +5.1k CI [+1.1k, +9.7k], deepseek
++5.4k CI [+2.4k, +8.9k], both separated). Neutral — deepseek separated
+worse, hydrogen interval crosses zero. Aggressive — hydrogen flips sign
+(-3.3k, crosses zero): its substantive recall (0.578 vs 0) increasingly
+compensates the non-selective misses as the engine's blindness gets
+expensive. Mechanism: rules blindness is priced by enforcement intensity.
+The honest C2 framing is a regime map over a declared judgment parameter,
+not a single verdict — this directly answers the comparator-design critique.

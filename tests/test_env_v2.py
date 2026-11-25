@@ -71,7 +71,8 @@ def test_adjudication_flow(world_seqgap):
     # with a real receipt -> confirmed, finding enters the result
     r = env.step(Action(kind="sql_query", args={
         "sql": "SELECT num_lcto FROM ecd_i200 ORDER BY line_no LIMIT 10"}))
-    rid = "rcpt_" + r.result.strip().rsplit("rcpt_", 1)[-1]
+    import re as _re
+    rid = "rcpt_" + _re.findall(r"rcpt_(\d+)", r.result)[-1]
     r = env.step(Action(kind="adjudicate_warning", args={
         "finding_id": wid, "verdict": "confirm", "receipt_ids": [rid],
         "rationale": "missing number never posted"}))
@@ -125,7 +126,8 @@ def test_duplicate_baseline_flag_is_noop(world_nfe):
     anchor = defects[0]["anchors"][0]
     r = env.step(Action(kind="sql_query", args={
         "sql": f"SELECT num_doc FROM efd_c100 WHERE num_doc = '{anchor['key']}'"}))
-    rid = "rcpt_" + r.result.strip().rsplit("rcpt_", 1)[-1]
+    import re as _re
+    rid = "rcpt_" + _re.findall(r"rcpt_(\d+)", r.result)[-1]
     n_before = len(env.agent_findings)
     r = env.step(Action(kind="flag_finding", args={
         "defect_class": defects[0]["defect_class"],

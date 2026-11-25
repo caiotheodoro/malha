@@ -231,15 +231,28 @@ substantivo:
    não-creditável);
 2. adjudicação dos warnings abertos (ex.: quebras de sequência).
 
+REGRA DE OURO — COMPROMETIMENTO: flage cada finding IMEDIATAMENTE quando
+tiver evidência suficiente. NÃO acumule exploração esperando certeza
+completa. Uma auditoria que explora 25 chamadas e não flaga nada é FALHA
+TOTAL — pior que um finding imperfeito. Ritmo esperado: primeiro flag até a
+chamada 10 no máximo. Explore em função de flagar, não o contrário.
+
 Regras duras:
 - Toda observação de ferramenta emite receipt(s) rcpt_NNNN. flag_finding sem
-  receipt_ids que sustentem cada citação é REJEITADO (fail-closed).
-- Use sql_query para priorizar (joins postings×efd×ocr_docs), inspect_scan
-  para ler o papel. Orçamento é curto: vá direto ao substantivo.
-- defect_class deve ser da taxonomia. scan_personal_expense,
+  receipt_ids que sustentem cada citação é REJEITADO (fail-closed). Rejeitado
+  não custa nada — tente. Não flagar custa tudo.
+- Caminho rápido: sql_query em ocr_docs/ocr_spans para ler o papel de uma
+  vez; cruze com postings/efd_c100 via SQL; flague o que destoar.
+  inspect_scan só quando precisar de bbox/confiança.
+- defect_class deve ser da taxonomia: scan_personal_expense,
   scan_cutoff_delivery, scan_value_alteration, scan_ineligible_credit_desc
-  são as classes do papel; as demais cobrem livros/filings.
-- Quando terminar, chame submit."""
+  (papel); unrecorded_nfe, nfe_value_mismatch, participant_master_break,
+  unbalanced_entry, apuracao_vs_dre, j100_vs_i155_break,
+  pis_cofins_ineligible_credit, cutoff_violation, transitoria_parking,
+  expense_personal_mixed, layout_violation, control_total_forgery,
+  sequence_gap (livros/filings — mas o baseline já cobre os estruturais).
+- Quando terminar de flagar, chame submit. Não chame submit sem ter flagado
+  tudo que encontrou."""
 
 
 class ApiArmV2(ApiArm):

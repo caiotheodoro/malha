@@ -322,25 +322,33 @@ class AuditoriaEnvV2:
             self.done = True
             return Observation(ok=False, result="tool budget exhausted; episode closed")
         try:
-            if action.kind == "sql_query":
-                return self._t_sql(action)
-            if action.kind == "read_document":
-                return self._t_read_document(action)
-            if action.kind == "inspect_scan":
-                return self._t_inspect_scan(action)
-            if action.kind == "ledger_summary":
-                return self._t_ledger_summary()
-            if action.kind == "flag_finding":
-                return self._t_flag(action)
-            if action.kind == "adjudicate_warning":
-                return self._t_adjudicate(action)
+            handlers = {"sql_query": self._t_sql, "read_document": self._t_read_document,
+                        "inspect_scan": self._t_inspect_scan, "ledger_summary": lambda _a: self._t_ledger_summary(),
+                        "flag_finding": self._t_flag, "adjudicate_warning": self._t_adjudicate}
             if action.kind == "submit":
                 self.ledger.seal()
                 self.done = True
                 return Observation(ok=True, result="submitted")
+            if action.kind in handlers:
+                obs = handlers[action.kind](action)
+                return self._pace(obs, action.kind)
         except (PermissionError, KeyError, ValueError) as e:
             return Observation(ok=False, result=str(e))
         return Observation(ok=False, result=f"unknown action {action.kind}")
+
+    def _pace(self, obs: Observation, kind: str) -> Observation:
+        """Budget pacing + commitment pressure on every observation (v2 smoke
+        diagnostic: agents explored 26 calls without a single flag attempt)."""
+        remaining = TOOL_BUDGET_V2 - self.n_calls
+        pace = f"\n[orçamento: {remaining} chamadas restantes]"
+        if kind != "flag_finding" and not self.agent_findings and remaining <= 12:
+            pace += (" ATENÇÃO: você ainda não registrou nenhum finding. Flage "
+                     "incrementalmente assim que tiver evidência — auditoria sem "
+                     "finding é auditoria falha. flag_finding AGORA se houver suspeita.")
+        elif not self.agent_findings and remaining <= 18:
+            pace += " Lembrete: flage findings incrementalmente; não acumule exploração."
+        obs.result += pace
+        return obs
 
     def _t_sql(self, action: Action) -> Observation:
         sql = action.args.get("sql", "")

@@ -40,15 +40,24 @@ over worlds, D016):
 
 The pre-registered reading: capability confirmed against the floor and the
 do-nothing baseline; superiority over the deterministic engine **not
-established** — the honest-negative branch. Failure modes differ by model:
-flash whiffs stochastically per-episode, pro over-flags (precision 0.3–0.5),
-hydrogen is blind deterministically per-class.
+established** — the honest-negative branch. The deepseek table (D021,
+`results/rollout_c2_ds_k3_30_merged.json`) sharpens it: vs `malha_rules`
+**+4.8k CI [+1.3k, +8.8k] — separated positive**. No agent arm beats the
+deterministic engine; deepseek proves an agent can be decisively *worse*.
 
-| Arm | Mean loss (BRL) | Status |
-|---|---|---|
-| `deepseek` (v4-pro) agent loop | *measuring — 30-world batch in flight* | — |
-| `qwen3-8b` base / SFT-v2 | *measuring — Kaggle eval kernel in flight* | — |
-| `qwen3-8b` GRPO | *smoke gate in flight* | — |
+| Arm | Mean loss (BRL) | vs `malha_rules` | Failure mode |
+|---|---|---|---|
+| `malha_rules` | 9,140 | — | blind on judgment classes by design |
+| `gemini-hydrogen` | 12,331 | +3.2k, CI crosses zero | deterministic per-class blindness `[X,X,X]` |
+| `deepseek` (v4-pro) | 13,955 | **+4.8k CI [+1.3k, +8.8k] — worse, separated** | stochastic bimodal whiffs, precision never collapses |
+| `gemini-flash` (n=5) | — | not separated | coin-flip whiff-or-solve variance |
+| `gemini-pro` (partial) | — | — | over-flags, precision 0.3–0.5 |
+| `qwen3-8b` base/SFT | ≈ file_as_is | — | degenerate investigation loops, never flags (D018/D020) |
+
+C3 update (D020): free-tier SFT→GRPO on qwen3-8b is a measured dead end —
+zero outcome variance across 4 seeds × k=4 regardless of init or
+temperature; RL cannot start with nothing to reinforce. The pipeline is
+green end-to-end on $0; the failure is in the model class at this scale.
 
 ## What it is
 

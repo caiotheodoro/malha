@@ -10,7 +10,9 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-SPEC_DIR = Path(__file__).resolve().parents[2] / "data" / "spec"
+# Wheel-installable: spec tables ship inside the package. The repo copies in
+# data/spec remain the editing source; scripts/sync_spec.py copies them here.
+SPEC_DIR = Path(__file__).resolve().parent / "spec_data"
 
 
 @dataclass(frozen=True)

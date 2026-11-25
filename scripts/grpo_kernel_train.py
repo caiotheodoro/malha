@@ -16,9 +16,11 @@ import subprocess
 import sys
 import time
 
+import glob
+whl = sorted(glob.glob("/kaggle/input/**/malha-*.whl", recursive=True))
+assert whl, "malha wheel not found in inputs"
 subprocess.run([sys.executable, "-m", "pip", "install", "-q",
-                "unsloth", "trl", "git+https://github.com/caiotheodoro/malha.git"],
-               check=True)
+                "unsloth", "trl", whl[-1]], check=True)
 
 import torch
 from decimal import Decimal

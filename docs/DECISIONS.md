@@ -355,3 +355,28 @@ Three v1 defects in the generator/injectors corrected under GEN_VERSION 2.0
 PRE-REGISTRATION-V2.md frozen at tag `prereg-v2` before any paid API or GPU
 evaluation on v2 worlds. Test pool seeds 501–530 locked there; smoke seeds
 101–105 produce no evidence.
+
+## D026 — v2 surface compression: the horizon gate was architecturally unreachable (2026-11-25)
+
+Smoke/curation measurement before any confirmatory analysis: fixed episode
+overhead (system prompt + brief) was ~3,050 tokens — the system prompt 555,
+the user brief ~2,494 (schema dump ~1,500, file listing ~800, duplicated
+tool docs ~850). Pre-reg §8 gates 8B evaluation on 95th-pct trajectories
+≤3,500 tokens; with 3,050 fixed, even a zero-call episode nearly breached
+the gate. Early curation rejections confirmed: seed301 ~9,807 tokens.
+
+This is an implementation bug against V2_PLAN's horizon-compression design,
+not a spec change: the compressed surface keeps every element the design
+requires (baseline lock-in, scan map, taxonomy, key-column schema) and drops
+what duplicated the API tool declarations or is one cheap SELECT away.
+Fixed overhead now ~897 tokens. Compressed: env instruction (tool docs
+dropped — the tool schemas already declare them), key-columns-only schema
+table, file listing dropped (SQL covers records; scan list already in the
+instruction), system prompt tightened. Observation format unchanged.
+
+Cost: 12 completed pilot-matrix episodes (verbose surface) scrapped before
+any analysis — they are not comparable to compressed-surface episodes and
+never entered a table. Matrix restarted on the compressed surface. The
+change predates all confirmatory measurement; pre-reg text itself is
+untouched (it never specified surface verbosity — correctly, as that is
+implementation).

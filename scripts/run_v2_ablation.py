@@ -141,17 +141,26 @@ def scripted() -> None:
 
 def _one_episode(job: dict) -> dict:
     """Run one API episode — worker fn, threads are IO-bound on the API."""
-    from malha.env.env import AuditoriaEnvV2
-    from malha.model.api import make_arm_v2
+    from malha.env.env import AuditoriaEnv, AuditoriaEnvV2
+    from malha.model.api import make_arm, make_arm_v2
     d = world_dir(job["seed"], job["noise"])
     defects, receita, wid = _world_ctx(d)
     arm_name = job["arm"]
-    env = AuditoriaEnvV2(d, arm=arm_name,
-                         enforce_ledger=arm_name.startswith("agent_v2_ledger"))
+    if arm_name.startswith("agent_v1"):
+        # v1 architecture contrast: v1 env (voluntary run_check, pagination
+        # tools, no ledger) driven by the v1 driver — same underlying model
+        family = arm_name.split("+", 1)[1] if "+" in arm_name else "gemini-flash"
+        env = AuditoriaEnv(d, arm=arm_name)
+        runner = lambda: make_arm(family).run(
+            env, ROOT / "traj" / f"{job['seed']}_{job['noise']}_{arm_name}_ep{job['episode']}.jsonl")
+    else:
+        env = AuditoriaEnvV2(d, arm=arm_name,
+                             enforce_ledger=arm_name.startswith("agent_v2_ledger"))
+        runner = lambda: make_arm_v2(arm_name).run(
+            env, ROOT / "traj" / f"{job['seed']}_{job['noise']}_{arm_name}_ep{job['episode']}.jsonl")
     t0 = time.time()
     try:
-        res = make_arm_v2(arm_name).run(
-            env, ROOT / "traj" / f"{job['seed']}_{job['noise']}_{arm_name}_ep{job['episode']}.jsonl")
+        res = runner()
     except Exception as e:  # noqa: BLE001 — batch loop must survive transient API failures
         return {"arm": arm_name, "noise": job["noise"], "seed": job["seed"],
                 "episode": job["episode"], "world_id": wid, "error": str(e)[:300]}
@@ -171,12 +180,16 @@ def api(family: str, noises: list[str], episodes: int = 3, workers: int = 8) -> 
     out = ROOT / "episodes_api.jsonl"
     done = _done_keys(out)
     variants = ["agent_v2_sql", "agent_v2_ledger"]
+    if "--with-v1" in sys.argv:
+        variants.append("agent_v1")
     jobs = []
     for noise in noises:
         for seed in SEEDS:
             for variant in variants:
                 # cost control: noise sensitivity measured on the ledger variant
                 if noise != "clean" and variant != "agent_v2_ledger":
+                    continue
+                if variant == "agent_v1" and noise != "clean":
                     continue
                 arm_name = f"{variant}+{family}"
                 for ep in range(episodes):

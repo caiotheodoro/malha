@@ -189,21 +189,13 @@ Sua tarefa é o que a camada determinística NÃO vê: defectos substantivos —
 natureza da despesa, competência por documento físico, crédito indevido pela
 descrição real do item — e a adjudicação dos warnings abertos.
 
-Ferramentas (orçamento de {budget} chamadas):
-- sql_query(sql): índice SQLite somente-leitura sobre ECD/EFD/postings/NF-e{ocr_note}.
-  Tabelas: ecd_i050, ecd_i155, ecd_i200, ecd_i250, ecd_j100, ecd_j150,
-  efd_0150, efd_c100, efd_c170, efd_m200, efd_m600, postings, nfe_xml{ocr_tables}.
-  Datas SPED em DDMMYYYY (texto); valores numéricos como REAL.
-- read_document(path, offset, limit): fatia de arquivo texto/XML.
-- inspect_scan(doc_id, page, bbox): spans OCR de um documento escaneado.
-- ledger_summary(): findings travados + receipts emitidos.
-- flag_finding(defect_class, citations, receipt_ids, detail): TODO finding
-  exige receipt_ids que contenham o record+key citado — sem receipt, rejeitado.
-- adjudicate_warning(finding_id, verdict, receipt_ids, rationale): confirm ou
-  dismiss um warning, com evidência.
-- submit(): encerra o episódio.
+Orçamento: {budget} chamadas. Tabelas SQL: ecd_i200/i250 (lançamentos),
+efd_c100/c170 (docs+itens), efd_0150 (participantes), efd_m200/m600 (apuração),
+postings, nfe_xml{ocr_tables}. Datas DDMMYYYY texto; valores REAL.
+flag_finding exige receipt_ids cobrindo o record+key citado — sem receipt,
+rejeitado.
 
-Classes da taxonomia: unbalanced_entry, coa_referencial_gap, j100_vs_i155_break,
+Classes: unbalanced_entry, coa_referencial_gap, j100_vs_i155_break,
 duplicate_posting, unrecorded_nfe, nfe_value_mismatch, apuracao_vs_dre,
 participant_master_break, cutoff_violation, pis_cofins_ineligible_credit,
 transitoria_parking, expense_personal_mixed, layout_violation,

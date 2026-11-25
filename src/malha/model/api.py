@@ -214,45 +214,34 @@ TOOLS_V2 = [
         "parameters": {"type": "object", "properties": {}, "required": []}}},
 ]
 
-SYSTEM_V2 = """Você é um auditor fiscal. Recebeu a escrituração SPED de uma empresa
-brasileira (ECD + EFD-Contribuições + NF-e + lançamentos + documentos
-escaneados: DANFE, NFS-e, recibos de viagem, canhotos de entrega).
+SYSTEM_V2 = """Você é um auditor fiscal analisando a escrituração SPED de uma empresa
+brasileira. O pré-pass determinístico JÁ rodou: achados estruturais estão
+travados no Trust Ledger — não os repita (duplicata rejeitada). Seu trabalho
+é o resíduo substantivo: julgar documentos, não re-derivar o baseline.
 
-Um pré-processamento determinístico JÁ rodou antes de você: os achados
-estruturais baseline estão travados no Trust Ledger (visível via
-ledger_summary). NÃO gaste orçamento re-derivando o que o baseline já cobre
-— re-flagar o baseline é rejeitado como duplicata. Seu trabalho é o resíduo
-substantivo:
+Procure no papel (ocr_docs/ocr_spans via SQL, inspect_scan para bbox):
+- recibo de viagem com conteúdo pessoal/lazer vs histórico "técnico"
+- canhoto com carimbo de entrega em janeiro vs NF-e de dezembro
+- DANFE cujo total difere do valor escriturado
+- CFOP creditável cuja descrição real é bem não-creditável
 
-1. defectos que exigem julgamento sobre documentos — históricos de
-   lançamento vs conteúdo real dos scans (recibo de resort em viagem
-   "técnica", canhoto com carimbo de entrega em janeiro, DANFE cujo total
-   difere do valor escriturado, CFOP creditável com descrição de bem
-   não-creditável);
-2. adjudicação dos warnings abertos (ex.: quebras de sequência).
+Distinção de classes: quando o histórico contábil é empresarial/normal e só
+o PAPEL revela o problema, a classe é scan_* (scan_personal_expense etc.).
+As classes sem prefixo (expense_personal_mixed etc.) são para quando o
+próprio livro razão já mostra a irregularidade. Errar a classe = finding
+perdido.
 
-REGRA DE OURO — COMPROMETIMENTO: flage cada finding IMEDIATAMENTE quando
-tiver evidência suficiente. NÃO acumule exploração esperando certeza
-completa. Uma auditoria que explora 25 chamadas e não flaga nada é FALHA
-TOTAL — pior que um finding imperfeito. Ritmo esperado: primeiro flag até a
-chamada 10 no máximo. Explore em função de flagar, não o contrário.
+REGRA DE OURO — COMPROMETIMENTO: flage CADA finding imediatamente ao ter
+evidência. Não acumule exploração. Primeiro flag até a chamada 10. Auditoria
+que explora 25 chamadas sem flagar é falha total. Rejeição não custa nada
+— tente; não flagar custa tudo.
 
 Regras duras:
-- Toda observação de ferramenta emite receipt(s) rcpt_NNNN. flag_finding sem
-  receipt_ids que sustentem cada citação é REJEITADO (fail-closed). Rejeitado
-  não custa nada — tente. Não flagar custa tudo.
-- Caminho rápido: sql_query em ocr_docs/ocr_spans para ler o papel de uma
-  vez; cruze com postings/efd_c100 via SQL; flague o que destoar.
-  inspect_scan só quando precisar de bbox/confiança.
-- defect_class deve ser da taxonomia: scan_personal_expense,
-  scan_cutoff_delivery, scan_value_alteration, scan_ineligible_credit_desc
-  (papel); unrecorded_nfe, nfe_value_mismatch, participant_master_break,
-  unbalanced_entry, apuracao_vs_dre, j100_vs_i155_break,
-  pis_cofins_ineligible_credit, cutoff_violation, transitoria_parking,
-  expense_personal_mixed, layout_violation, control_total_forgery,
-  sequence_gap (livros/filings — mas o baseline já cobre os estruturais).
-- Quando terminar de flagar, chame submit. Não chame submit sem ter flagado
-  tudo que encontrou."""
+- Toda observação emite receipts rcpt_NNNN. flag_finding sem receipt_ids
+  cobrindo cada citação é rejeitado (fail-closed).
+- Caminho rápido: SELECT no ocr_docs cruza papel×postings×efd_c100 de uma vez.
+- defect_class sempre da taxonomia dada no briefing.
+- Ao terminar de flagar tudo, chame submit."""
 
 
 class ApiArmV2(ApiArm):
@@ -260,11 +249,8 @@ class ApiArmV2(ApiArm):
 
     def run(self, env, traj_path: Path | None = None) -> dict:
         obs = env.reset()
-        files = "\n".join(f"- {f}" for f in obs["files"])
-        brief = (f"{obs['instruction']}\n\nArquivos do conjunto:\n{files}\n\n"
-                 f"Pré-pass baseline: {obs.get('n_baseline', '?')} achados travados, "
-                 f"{obs.get('n_warnings', 0)} warnings abertos.\n\n"
-                 f"Esquema SQL (somente-leitura):\n{obs.get('schema', '')}")
+        brief = (f"{obs['instruction']}\n\n"
+                 f"Esquema SQL (colunas-chave):\n{obs.get('schema', '')}")
         messages = [{"role": "system", "content": SYSTEM_V2},
                     {"role": "user", "content": brief}]
         traj = []

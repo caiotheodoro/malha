@@ -319,12 +319,31 @@ def format_rows(cols: list[str], rows: list[tuple]) -> str:
     return "\n".join(out) or "no rows"
 
 
+# key columns per table for the brief — join keys, money, dates, ids only.
+# Full column discovery is one cheap SELECT * LIMIT 3 away when needed; the
+# brief budget is for judgment, not data dictionary (D026 horizon fix).
+KEY_COLS = {
+    "ecd_i200": ["num_lcto", "dt_lcto", "vl_lcto"],
+    "ecd_i250": ["num_lcto", "cod_cta", "vl_dc", "dc", "hist", "num_arq"],
+    "efd_0150": ["cod_part", "nome", "cnpj"],
+    "efd_c100": ["num_doc", "cod_part", "dt_doc", "vl_doc", "ind_oper"],
+    "efd_c170": ["num_doc", "cfop", "vl_item", "vl_pis", "vl_cofins", "descr"],
+    "efd_m200": ["vl_tot_cont_nc_per", "vl_tot_cred_desc", "vl_tot_ap"],
+    "efd_m600": ["vl_tot_cont_nc_per", "vl_tot_cred_desc", "vl_tot_ap"],
+    "postings": ["num_lcto", "dt_lcto", "doc_id", "vl_lcto"],
+    "nfe_xml": ["doc_id", "nnf", "vnf", "cnpj_emit", "cnpj_dest"],
+    "ocr_docs": ["doc_id", "doc_type", "full_text", "mean_conf"],
+    "ocr_spans": ["doc_id", "span_id", "text", "conf", "bbox"],
+}
+
+
 def schema_text(con: sqlite3.Connection) -> str:
-    """Compact `table(col, col, ...)` listing for the episode brief — agents
-    must not have to guess column names (smoke 101 failure mode)."""
+    """Key-columns-only listing — compact enough for the horizon budget."""
     lines = []
     for (tname,) in con.execute(
             "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"):
-        cols = [r[1] for r in con.execute(f'PRAGMA table_info("{tname}")')]
+        cols = KEY_COLS.get(tname)
+        if cols is None:
+            cols = [r[1] for r in con.execute(f'PRAGMA table_info("{tname}")')][:6]
         lines.append(f"{tname}({', '.join(cols)})")
     return "\n".join(lines)

@@ -116,9 +116,14 @@ def scripted_ocr_rules(env: AuditoriaEnv, world_dir):
                               f"ocr_rules: january stamp in {sid}"))
         totals = money.findall(text)
         if totals and doc.get("doc_type") == "danfe":
-            scan_total = _D(totals[-1].replace(".", "").replace(",", "."))
+            # noisy OCR garbles numeric tokens — the deterministic floor's
+            # honest degradation under scan noise is unparseable = undetected
+            try:
+                scan_total = _D(totals[-1].replace(".", "").replace(",", "."))
+            except Exception:  # noqa: BLE001 — decimal.InvalidOperation under noise
+                scan_total = None
             _dt, vl = vl_doc_of(num_doc)
-            if vl is not None and scan_total != vl:
+            if scan_total is not None and vl is not None and scan_total != vl:
                 extra.append(("scan_value_alteration", "efd_contrib.txt", "C100", num_doc,
                               f"ocr_rules: scan total {scan_total} != filed {vl}"))
         if noncred.search(text) and doc.get("doc_type") == "danfe":

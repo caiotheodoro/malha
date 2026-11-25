@@ -16,7 +16,7 @@ image = (modal.Image.debian_slim()
          .pip_install_from_requirements("requirements-modal.txt")
          .add_local_file("scripts/sft_v2_kernel.py", "/root/sft_v2_kernel.py")
          .add_local_file("scripts/grpo_v2_kernel.py", "/root/grpo_v2_kernel.py")
-         .add_local_file("results/v2/sft_traces.jsonl", "/data/sft_traces.jsonl")
+         .add_local_file("results/v2/sft_traces_expert.jsonl", "/data/sft_traces.jsonl")
          .add_local_dir("src/malha", "/root/malha_src/malha"))
 
 

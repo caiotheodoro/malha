@@ -46,31 +46,22 @@ def load_rows() -> list[dict]:
 
 
 def rescore(row: dict, profile: str, rework: Decimal) -> Decimal:
-    """Re-derive matched set + loss from raw findings/defects — single scoring
-    path shared with the pipeline (scorer.match logic replicated exactly)."""
+    """Rescore via the canonical scorer module — single scoring path (D028
+    redundant-aware FP semantics), never a replicated copy."""
+    return _rescore_with_rework(row, profile, rework)
+
+
+def _rescore_with_rework(row: dict, profile: str, rework: Decimal) -> Decimal:
+    """Rework-cost sensitivity: score() prices the default rework rate; for the
+    R$1500 cell recompute loss with the same matched set but the alternate rate."""
+    from malha.eval.loss import expected_loss
+    from malha.eval.scorer import score
     defects, findings = row["defects"], row["findings"]
-    matched: set[int] = set()
-    used: set[int] = set()
-    for i, d in enumerate(defects):
-        for j, f in enumerate(findings):
-            if j in used or f.get("defect_class") != d["defect_class"]:
-                continue
-            hit = False
-            for c in f.get("citations", []):
-                for a in d.get("anchors", []):
-                    rec_ok = c.get("record") == a["record"]
-                    key_ok = a.get("key") and a["key"] in (c.get("key") or "")
-                    if (rec_ok and (not a.get("key") or key_ok)) or key_ok:
-                        hit = True
-                        break
-                if hit:
-                    break
-            if hit:
-                matched.add(i)
-                used.add(j)
-                break
+    s = score(defects, findings, Decimal(row["receita_bruta"]), profile)
+    matched = set(s["matched_defects"])
     return expected_loss(defects, findings, matched,
-                         Decimal(row["receita_bruta"]), profile, rework)
+                         Decimal(row["receita_bruta"]), profile, rework,
+                         n_fp=s["fp"])
 
 
 def world_means(rows: list[dict], profile: str, rework: Decimal) -> dict:

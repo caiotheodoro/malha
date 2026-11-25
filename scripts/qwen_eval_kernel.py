@@ -25,7 +25,7 @@ MODEL = "unsloth/Qwen3-8B-bnb-4bit"
 MAX_CTX = 6144
 MAX_NEW = 512
 TOOL_BUDGET = 60
-SEEDS = [201, 202, 203, 204, 205]
+SEEDS = [201]
 OUT = Path("/kaggle/working/qwen_eval")
 
 from malha.env.env import AuditoriaEnv
@@ -50,6 +50,7 @@ def find_world(seed: int) -> Path:
 
 def rollout(model, tok, wdir: Path) -> dict:
     env = AuditoriaEnv(wdir, arm="qwen-eval")
+    probe = []
     obs = env.reset()
     brief = (f"{obs['instruction']}\n\nArquivos do conjunto:\n" +
              "\n".join(f"- {f}" for f in obs["files"]))
@@ -69,6 +70,7 @@ def rollout(model, tok, wdir: Path) -> dict:
                                  do_sample=False,
                                  pad_token_id=tok.eos_token_id)
         gen_text = tok.decode(out[0][ids.shape[1]:], skip_special_tokens=True)
+        probe.append({"turn": n_calls, "raw": gen_text[:600]})
         messages.append({"role": "assistant", "content": gen_text})
         actions = parse_actions(gen_text)
         if not actions:
@@ -90,6 +92,7 @@ def rollout(model, tok, wdir: Path) -> dict:
     findings = [f.model_dump() if hasattr(f, "model_dump") else dict(f)
                 for f in res.findings]
     sc = score(defects, findings, receita)
+    Path("/kaggle/working/probe.json").write_text(json.dumps(probe, indent=1))
     return {"loss_brl": sc["expected_loss_brl"], "n_calls": n_calls,
             "n_findings": len(findings), "tp": sc["tp"], "fp": sc["fp"],
             "fn": sc["fn"]}
@@ -129,25 +132,19 @@ def main():
     model, tok = FastLanguageModel.from_pretrained(
         MODEL, max_seq_length=MAX_CTX + MAX_NEW, load_in_4bit=True)
     tars = glob.glob("/kaggle/input/**/lora.tar.gz", recursive=True)
-    adir = Path("/kaggle/working/sft_adapter")
-    adir.mkdir(exist_ok=True)
     if tars:
+        adir = Path("/kaggle/working/sft_adapter")
+        adir.mkdir(exist_ok=True)
         with tarfile.open(tars[0]) as t:
             t.extractall(adir)
     else:
-        # kaggle auto-extracts tarballs on upload — find the exploded files
-        hits = glob.glob("/kaggle/input/**/adapter_config.json", recursive=True)
+        # kaggle auto-extracts tarballs — use the exploded dir in place
+        hits = sorted(glob.glob("/kaggle/input/**/adapter_config.json", recursive=True))
         assert hits, "adapter missing (neither tarball nor extracted)"
-        import shutil
-        src = Path(hits[0]).parent
-        for f in src.iterdir():
-            shutil.copy(f, adir / f.name)
-    inner = sorted(adir.glob("**/adapter_config.json"), )
-    if inner:
-        model.load_adapter(str(inner[0].parent))
-    else:
-        subs = [p for p in adir.iterdir() if p.is_dir()]
-        model.load_adapter(str(subs[0]))
+        adir = Path(hits[0]).parent
+    inner = sorted(Path(adir).glob("**/adapter_config.json"))
+    assert inner, "adapter_config.json not found under extracted tree"
+    model.load_adapter(str(inner[0].parent))
     all_rows += run_arm(model, tok, "qwen3-8b-sft-v2")
     (OUT / "rows.json").write_text(json.dumps(all_rows, indent=1))
     print(json.dumps({"status": "complete", "n_rows": len(all_rows)}))

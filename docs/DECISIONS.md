@@ -222,3 +222,20 @@ from the 30-world C2 pool). train_loss 0.390 (vs 0.543 on 14 traces),
 n_traces 80, kernel malha-sft-v2. Adapter at models/lora-qwen3-8b-v2/
 (gitignored). trajectory_to_messages tool-pairing made queue-based —
 hydrogen's uneven tool-result sequences broke the index arithmetic.
+
+## D018 — SFT-v2 behavioral negative: format-competent, task-incompetent (2026-11-25)
+
+qwen3-8b + SFT-v2 adapter evaluated on locked seeds 201-205 (k=1, protocol-
+matched, Kaggle kernel malha-qwen-eval): ZERO flag_finding calls on all 5
+seeds. Probe raw generations show perfect parseable tool-call format — the
+model opens episodes correctly (run_check, list_records) then loops the
+same list_records call until budget exhaustion, or submits early empty.
+Mean loss ~18k ≈ file_as_is. Base qwen3-8b by contrast is erratic (zero-
+flag on 3 seeds, 53-finding spam on seed202) — mean ~11.4k. SFT on 80
+imitation traces taught surface openings without task competence: exactly
+the iron-law-4 bad case. This raises the stakes on the GRPO stage rather
+than closing it — continuous expected-loss reward gives advantage signal
+wherever behavior varies, even without binary solves. Base rows committed
+at results/qwen_eval_base_rows.json. Reversal clause: if GRPO reward does
+not move within the first smoke iterations, the honest report is that 8B
+imitation on long-horizon audit traces is a dead end at this scale.

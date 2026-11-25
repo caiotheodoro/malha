@@ -22,12 +22,14 @@ assert whl, "malha wheel not found in inputs"
 subprocess.run([sys.executable, "-m", "pip", "install", "-q",
                 "unsloth", "trl", whl[-1]], check=True)
 
+import os
+os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 import torch
 from decimal import Decimal
 from pathlib import Path
 
 MODEL = "unsloth/Qwen3-8B-bnb-4bit"
-MAX_CTX = 6144
+MAX_CTX = 4096
 MAX_NEW = 512
 TOOL_BUDGET = 40
 K_GROUP = 4

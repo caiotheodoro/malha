@@ -49,7 +49,7 @@ def main():
         for row in r.get("rows", []):
             losses = row.get("episode_losses")
             if losses is None or row.get("arm", "") not in (
-                    "gemini-flash", "gemini-pro", "deepseek", "deepseek-flash"):
+                    "gemini-flash", "gemini-pro", "gemini-hydrogen", "deepseek", "deepseek-flash"):
                 continue
             wname = f"seed{row['world_id'].rsplit('-', 1)[-1].lstrip('0')}"
             for ep, loss in enumerate(losses):

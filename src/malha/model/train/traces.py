@@ -92,17 +92,15 @@ def trajectory_to_messages(traj_path: str | Path,
     if world_dir is not None:
         env = AuditoriaEnv(world_dir, arm="sft-trace")
         messages = [{"role": "system", "content": SYSTEM}, _brief(env)]
-    pending_tools = 0
+    pending: list[str] = []
     for e in entries:
         if "model_out" in e:
             msg = dict(e["model_out"])
             msg["role"] = "assistant"
             messages.append(msg)
-            pending_tools = len(msg.get("tool_calls") or [])
+            pending = [t["id"] for t in (msg.get("tool_calls") or [])]
         elif "tool" in e and messages:
-            tc = (messages[-1].get("tool_calls") or [])
-            call_id = tc[len(tc) - pending_tools]["id"] if pending_tools else "call_?"
-            pending_tools = max(pending_tools - 1, 0)
+            call_id = pending.pop(0) if pending else "call_?"
             messages.append({"role": "tool", "tool_call_id": call_id,
                              "content": e["obs"][:4000]})
     if not any(m["role"] == "assistant" for m in messages):

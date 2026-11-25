@@ -65,7 +65,7 @@ def run_xml(efd_text: str, xml_texts: dict[str, str]) -> list[dict]:
             root = ET.fromstring(xml)
         except ET.ParseError:
             continue
-        def txt(tag: str) -> str:
+        def txt(tag: str, root: ET.Element = root) -> str:
             el = root.find(f".//{tag}")
             return el.text if el is not None and el.text else ""
         nnf = txt("nNF")

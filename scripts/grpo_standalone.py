@@ -55,7 +55,7 @@ def train(worlds: list[str], sft_path: str, out_dir: str,
     """One iteration = k rollouts on one world + one GRPO update."""
     from unsloth import FastLanguageModel
 
-    model, tok = FastLanguageModel.from_pretrained(
+    model, _tok = FastLanguageModel.from_pretrained(
         MODEL, max_seq_length=8192, load_in_4bit=True)
     if sft_path:
         model.load_adapter(sft_path)

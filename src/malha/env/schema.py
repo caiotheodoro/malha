@@ -22,11 +22,14 @@ class Finding(BaseModel):
     defect_class: str
     citations: list[Citation]
     detail: str = ""
+    receipt_ids: list[str] = Field(default_factory=list)   # v2 provenance
 
 
 class Action(BaseModel):
     kind: Literal["list_records", "read_document", "query_records",
-                  "run_check", "flag_finding", "submit"]
+                  "run_check", "flag_finding", "submit",
+                  "sql_query", "inspect_scan", "ledger_summary",
+                  "adjudicate_warning"]
     args: dict = Field(default_factory=dict)
 
 

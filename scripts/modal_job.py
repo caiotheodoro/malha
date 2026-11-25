@@ -18,7 +18,6 @@ image = (modal.Image.debian_slim()
 
 @app.function(image=image, gpu="T4", volumes={"/out": vol}, timeout=3600)
 def train(epochs: int = 2):
-    import json
     import subprocess
     import sys
     r = subprocess.run(

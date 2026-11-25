@@ -10,23 +10,23 @@ Smoke simplifications (documented in docs/GRPO.md):
 - no clipping, no KL term in v0 (smoke measures cost + pipeline correctness)
 """
 
+import glob
 import json
 import os
 import subprocess
 import sys
 import time
 
-import glob
 whl = sorted(glob.glob("/kaggle/input/**/malha-*.whl", recursive=True))
 assert whl, "malha wheel not found in inputs"
 subprocess.run([sys.executable, "-m", "pip", "install", "-q",
                 "unsloth", "trl", whl[-1]], check=True)
 
-import os
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
-import torch
 from decimal import Decimal
 from pathlib import Path
+
+import torch
 
 MODEL = "unsloth/Qwen3-8B-bnb-4bit"
 MAX_CTX = 2048
@@ -80,7 +80,7 @@ def rollout(model, tok, wdir: Path, temperature: float = 1.2) -> dict:
         spans.append({"context_len": ids.shape[1], "gen_ids": gen_ids,
                       "prefix_ids": ids[0].tolist()})
         # Parse tool calls the model emitted (qwen3 format in chat template).
-        msgs, actions = parse_turn(gen_text)
+        _msgs, actions = parse_turn(gen_text)
         messages.append({"role": "assistant", "content": gen_text})
         if not actions:
             n_calls += 1
@@ -110,7 +110,7 @@ def parse_turn(text: str):
     on unparseable output (the episode ends, priced as file_as_is)."""
     import re
     actions = []
-    for m in re.finditer(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", text, re.S):
+    for m in re.finditer(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", text, re.DOTALL):
         try:
             spec = json.loads(m.group(1))
             actions.append(Action(kind=spec.get("name", "submit"),

@@ -1,0 +1,72 @@
+"""Fail-closed citation verification.
+
+When the agent calls flag_finding, every citation must be backed by evidence
+the episode actually minted: a receipt whose payload contains the cited
+record+key (or the key as an observed token, for OCR/document receipts where
+the anchor is a doc_id / num_doc / extracted span rather than a SPED row).
+
+A finding that fails verification is logged as `rejected_finding` — visible
+in diagnostics, never passed to the scorer, never priced as a false positive.
+"""
+
+from __future__ import annotations
+
+from .ledger import TrustLedger, token_variants
+
+
+def _citation_backed(ledger: TrustLedger, citation: dict,
+                     receipt_ids: list[str]) -> bool:
+    """A citation is backed when at least one referenced receipt either
+    (a) observed the exact (record, key) in a file-compatible row, or
+    (b) observed the key as a token — entity identity is what binds, since
+    the same num_doc/num_lcto surfaces across postings, ECD and XML with
+    different record labels. Anchorless citations (empty key) need only a
+    receipt over the cited file."""
+    cfile = citation.get("file", "")
+    crec = citation.get("record", "")
+    ckey = citation.get("key", "") or ""
+    key_vars = token_variants(ckey) if ckey else set()
+
+    for rid in receipt_ids:
+        r = ledger.receipts.get(rid)
+        if r is None:
+            continue
+        file_ok = any(cfile == ap or ap.endswith(cfile) or cfile.endswith(ap)
+                      for ap in r.artifact_paths)
+        for obs in r.observed_records:
+            key_match = not ckey or obs.key == ckey or obs.key in key_vars
+            if obs.record == crec and key_match and (file_ok or obs.file == cfile):
+                return True
+        if ckey and key_vars & set(r.observed_tokens):
+            return True
+        if not ckey and file_ok:
+            return True
+    return False
+
+
+def verify_flag(ledger: TrustLedger, defect_class: str, citations: list[dict],
+                receipt_ids: list[str]) -> tuple[bool, str]:
+    """The fail-closed gate. Returns (ok, reason)."""
+    if not receipt_ids:
+        return False, ("UNBACKED_CITATION: no receipt_ids given — cite a receipt_id "
+                       "from sql_query/read_document/inspect_scan that contains "
+                       "the cited record+key")
+    missing = [rid for rid in receipt_ids if rid not in ledger.receipts]
+    if missing:
+        return False, (f"UNBACKED_CITATION: receipt(s) {missing} do not exist — "
+                       f"mint one via sql_query/read_document/inspect_scan first")
+    for c in citations:
+        if not _citation_backed(ledger, c, receipt_ids):
+            return False, (f"UNBACKED_CITATION: cite a receipt_id from "
+                           f"sql_query/read_document/inspect_scan that contains "
+                           f"record={c.get('record')} key={c.get('key')}")
+    return True, ""
+
+
+def is_duplicate(ledger: TrustLedger, defect_class: str,
+                 citations: list[dict]) -> bool:
+    """True when every citation of this finding is already committed under the
+    same defect class — re-flagging must not double-count nor cost a FP."""
+    keys = {(defect_class, c.get("record", ""), c.get("key", "") or "")
+            for c in citations}
+    return bool(keys) and keys <= ledger.committed

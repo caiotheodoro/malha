@@ -69,6 +69,7 @@ if __name__ == "__main__":
 
 import glob
 import os
+
 print("input tree:", os.listdir("/kaggle/input") if os.path.isdir("/kaggle/input") else "NONE")
 hits = glob.glob("/kaggle/input/**/traces.jsonl", recursive=True)
 print("traces found:", hits)

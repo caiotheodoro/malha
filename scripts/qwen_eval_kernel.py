@@ -5,17 +5,16 @@ TOOLS + scoring. k=1 smoke — first read, variance caveat applies (D012).
 Base arm episodes double as the never-measured qwen3-8b baseline.
 """
 
+import glob
 import json
 import subprocess
 import sys
 
-import glob
 whl = sorted(glob.glob("/kaggle/input/**/malha-*.whl", recursive=True))
 assert whl, "malha wheel missing"
 subprocess.run([sys.executable, "-m", "pip", "install", "-q",
                 "unsloth", whl[-1]], check=True)
 
-import gc
 import tarfile
 import time
 from decimal import Decimal
@@ -101,7 +100,7 @@ def rollout(model, tok, wdir: Path) -> dict:
 def parse_actions(text: str):
     import re
     actions = []
-    for m in re.finditer(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", text, re.S):
+    for m in re.finditer(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", text, re.DOTALL):
         try:
             spec = json.loads(m.group(1))
             actions.append(Action(kind=spec.get("name", "submit"),

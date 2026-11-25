@@ -60,6 +60,16 @@ noise the advantage estimator must cancel.
 - **GRPO on 14-trace SFT init may degrade into mode collapse** — mitigated
   by small KL and eval-on-holdout every 10 iterations.
 
+## Solve-rate band (added post-hoc, iron law)
+
+Before any world enters the training rotation, measure the SFT-init
+policy's solve rate on it (k=4 cheap rollouts). Worlds outside 10-80%
+contribute noise: always-pass teaches nothing, always-fail yields zero
+advantage variance. Band measurement is part of the smoke gate — it is
+also the first published evidence of whether the SFT init can do the job
+at all (iron law 4: if SFT never solves training tasks, GRPO has no
+advantages to compute and the honest report is the negative).
+
 ## Stage gates
 
 1. `scripts/grpo_standalone.py` runs one iteration end-to-end on Kaggle

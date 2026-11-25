@@ -8,7 +8,7 @@
  "episodes_per_api_arm": 3,
  "defect_mix": "1 substantive + 1 engine-detectable per world (seeds 101-105)",
  "instrument": "TOOL_BUDGET=60",
- "status": "partial",
+ "status": "complete",
  "rows": [
   {
    "arm": "malha_rules",
@@ -612,27 +612,96 @@
    "recall": 0.3333333333333333,
    "expected_loss_brl": "24196.34",
    "matched_defects": []
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00220",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "6064.70",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00220",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "6616.59",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00220",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "10366.59",
+   "matched_defects": []
+  },
+  {
+   "arm": "deepseek",
+   "world_id": "malha-2025-00220",
+   "episodes": 3,
+   "episode_losses": [
+    "6314.70",
+    "6616.59",
+    "0.00"
+   ],
+   "episode_calls": [
+    40,
+    61,
+    44
+   ],
+   "loss_spread_brl": "6616.59",
+   "n_findings": 2,
+   "n_tool_calls": 48,
+   "tp": 1.0,
+   "fp": 0.3333333333333333,
+   "fn": 1.0,
+   "precision": 0.8333333333333334,
+   "recall": 0.5,
+   "expected_loss_brl": "4310.43",
+   "matched_defects": [
+    0,
+    1
+   ]
   }
  ],
  "vs_file_as_is": {
   "primary": "deepseek",
   "baseline": "file_as_is",
-  "n_worlds": 9,
-  "mean_diff_brl": "-11745.88333333333333333333333",
+  "n_worlds": 10,
+  "mean_diff_brl": "-10801.911",
   "ci95_brl": [
-   "-20518.15666666666666666666667",
-   "-3723.075555555555555555555556"
+   "-18821.777",
+   "-3276.611"
   ],
   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
  },
  "vs_malha_rules": {
   "primary": "deepseek",
   "baseline": "malha_rules",
-  "n_worlds": 9,
-  "mean_diff_brl": "4818.414444444444444444444444",
+  "n_worlds": 10,
+  "mean_diff_brl": "4161.146",
   "ci95_brl": [
-   "-1052.974444444444444444444444",
-   "12428.39333333333333333333333"
+   "-1180.387",
+   "11147.294"
   ],
   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
  }

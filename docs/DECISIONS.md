@@ -276,3 +276,19 @@ free-tier constraint (larger model class or paid compute) and is not
 pursued in this repo's current pass. Iteration cost measurement stands:
 ~2,700-4,300s per k=4 iteration on T4, dominated by degenerate full-
 budget rollouts.
+
+## D021 — deepseek n=30: first separated verdict — agents can be decisively worse than rules (2026-11-25)
+
+deepseek-v4-pro (opencode-go), 30 worlds x k=3, same pool/protocol as D016.
+Paired bootstrap: vs file_as_is -10.4k CI [-15.2k, -5.9k] separated; vs
+flag_everything -14.2k CI [-18.9k, -9.7k] separated (beats floor); vs
+malha_rules +4.8k CI [+1.3k, +8.8k] — SEPARATED POSITIVE. The first arm
+whose interval against the deterministic engine excludes zero: deepseek
+is decisively WORSE than malha_rules on expected loss. Failure shape:
+stochastic bimodal episodes like flash (same world produces [0, 0, 55.8k]),
+but precision never collapses (0.67-1.0 across worlds) — when it engages
+it is careful; the losses come from episodes that never engage at all.
+C2 reading across both n=30 tables: no agent arm beats the deterministic
+engine; hydrogen trends worse without separating, deepseek separates in
+the negative. The pre-registered honest-negative branch is now supported
+by a statistically separated result, not merely absence of separation.

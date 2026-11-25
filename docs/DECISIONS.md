@@ -214,3 +214,11 @@ deterministic engine NOT established — the honest-negative branch stands
 until a stronger-arm or trained-arm run. Failure-mode taxonomy: flash =
 stochastic per-episode whiffs; pro = over-flagging (precision 0.3-0.5);
 hydrogen = deterministic per-class blindness.
+
+## D017 — SFT v2: 80-trace run green on Kaggle T4 (2026-11-25)
+
+Dataset v2 = 80 traces (5 rules-gold + 75 perfect hydrogen/flash episodes
+from the 30-world C2 pool). train_loss 0.390 (vs 0.543 on 14 traces),
+n_traces 80, kernel malha-sft-v2. Adapter at models/lora-qwen3-8b-v2/
+(gitignored). trajectory_to_messages tool-pairing made queue-based —
+hydrogen's uneven tool-result sequences broke the index arithmetic.

@@ -9,7 +9,7 @@ import json
 import subprocess
 import sys
 
-OUT = "/kaggle/working/lora-qwen3-8b-v1"
+OUT = "/kaggle/working/lora-qwen3-8b-v2"
 
 SFT_SRC = r'''
 import argparse
@@ -87,5 +87,5 @@ print(r.stdout[-3000:])
 print(r.stderr[-2000:], file=sys.stderr)
 
 subprocess.run(["tar", "-czf", "/kaggle/working/lora.tar.gz",
-                "-C", "/kaggle/working", "lora-qwen3-8b-v1"], check=False)
+                "-C", "/kaggle/working", "lora-qwen3-8b-v2"], check=False)
 print(json.dumps({"done": True, "out": OUT}))

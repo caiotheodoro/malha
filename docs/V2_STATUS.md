@@ -148,3 +148,18 @@ zero attempts — shaped GRPO reward variance should exist. Validates D031 salva
 
 RESUME: check /tmp/malha-chain.log for milestones; grpo_report.json 'validated' flag gates eval.
 KNOWN DEVIATION: shape anneal floors at 0.2 vs plan's 0 — needs DECISIONS entry when run completes.
+
+## 2026-11-26 final — template-prefill bug found+fixed; everything relaunched
+
+ROOT CAUSE (both GRPO zero-variance AND corrupted evals): qwen3 chat template pre-fills
+<tool_call> in the PROMPT; completions start with bare JSON. Regex never matched call #1.
+GRPO stopped at first close-tag → wf 0 → zero reward variance (NOT a capability wall!).
+Eval executed the SECOND emitted call per turn — all prior 8B numbers (sft ceiling incl.)
+are corrupted by this and need rerun with the fixed harness.
+
+FIXED+COMMITTED: prepend "<tool_call>" before regex in both mlx_grpo.py and mlx_eval.py;
+shaping no longer excludes baseline anchors.
+
+RUNNING: fixed shaped grpo (/tmp/malha-v21-grpo2.log). WATCH training/grpo_report.json —
+validated=True means nonzero variance finally. Then: rerun base+sft evals with fixed harness
+(numbers will change), finish vlm matrix cells, rebuild tables, paper.

@@ -471,6 +471,30 @@ stochastic engagement. Same task, same budget, different geometry.}
 \end{figure}
 
 \section{Trainability at 8B scale}
+\label{sec:trainability}
+
+\paragraph{The imitation ceiling, observed twice.} Stage-1 SFT on verified
+expert traces produces format without judgment, in both directions the
+distribution permits. The first checkpoint (shallow expert traces, mean five
+calls) learned \emph{instant-submit}: two-call episodes whose measured true
+positives were entirely the deterministic baseline's, an auditor that bills
+for the pre-pass and goes home. Regenerating the traces with mandatory
+investigation depth (D031) and retraining produced the mirror failure:
+episodes that consume the full 25-call budget in well-formed, correctly-cited
+investigation --- survey, scan inspection, cross-checks --- and never flag
+anything, looping \texttt{inspect\_scan} over sequential receipt ids with
+verbatim narration. Both checkpoints pass naive format checks; neither audits.
+The behavioral gate the pre-registration requires exists precisely because
+these are distinguishable only behaviorally: the strengthened gate (flags on
+\emph{each} probe world) fails the second checkpoint 0/3. Imitation over a
+templated expert distribution teaches the shape of audit actions without
+their decision structure; the corruption is invisible to the loss curve
+(0.059 at convergence). This is the designed motivation for Stage 2:
+reinforcement on verifiable rewards is the mechanism that shapes judgment,
+and the pre-registered reversal clause (reward variance over world groups)
+is the screen for whether the base policy emits enough signal to reinforce.
+
+
 \label{sec:training}
 
 The free-tier training path was executed end to end on \texttt{unsloth/Qwen3-8B-bnb-4bit}

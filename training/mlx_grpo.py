@@ -132,13 +132,14 @@ def main() -> None:
 
     from mlx_lm import load
     from mlx_lm.tuner import linear_to_lora_layers
-    model, tok = load("mlx-community/Qwen3-8B-4bit", adapter_path=args.adapter)
+    # correct incantation per mlx_lm.lora: base model -> wrap lora structure ->
+    # load trained adapter weights into the lora params with strict=False.
+    # (loading with adapter_path first would be overwritten by the re-wrap)
+    model, tok = load("mlx-community/Qwen3-8B-4bit")
     model.freeze()
     linear_to_lora_layers(model, num_layers=16,
                           config={"rank": 16, "scale": 20.0, "dropout": 0.0})
-    # NOTE: load with adapter_path already applies trained lora weights;
-    # re-wrapping must not reset them — validation checkpoint: verify adapter
-    # weights persist (compare one lora matrix before/after) in the smoke run.
+    model.load_weights(str(Path(args.adapter) / "adapters.safetensors"), strict=False)
     opt = optim.Adam(learning_rate=args.lr)
 
     report = {"iters": [], "validated": False}

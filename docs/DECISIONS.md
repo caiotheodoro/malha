@@ -445,3 +445,14 @@ token counts in the episode row; earlier episodes are priced from the stored
 message transcripts with the provider's published per-token prices and a
 documented tokenizer estimate, flagged `cost_method: estimated` in the table.
 The sensitivity analysis uses exact-cost episodes wherever they exist.
+
+## D030 — deepseek arm is deepseek-v4.1-flash, not v4-pro (2026-11-25)
+
+Cost control decision by the investigator before any confirmatory analysis:
+v4-pro priced the deepseek matrix at ~$50-100 (reasoning tokens dominate and
+are invisible in transcripts); v4.1-flash is $0.12/1M in, $0.48/1M out —
+roughly 5-10x cheaper. The arm is renamed `+deepseek-flash` in all rows so it
+can never be confused with v4-pro measurements. The 7 diagnostic v4-pro
+episodes were purged. This changes what the deepseek cell measures (a cheaper,
+weaker model) — it is a family substitution, disclosed in the paper's arm
+specification, and the gemini-flash comparison is unaffected.

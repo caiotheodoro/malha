@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34037797539718847113215801629722011971329899">
+      <ide><nNF>000178</nNF><serie>1</serie><dhEmi>2025-11-18</dhEmi></ide>
+      <emit><CNPJ>99201167000188</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99143102000123</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>4962.42</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>4104.60</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>788.67</vProd></prod></det>
+      <total><vNF>9855.69</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe54064879018663891263256111793485397820428260">
+      <ide><nNF>000125</nNF><serie>1</serie><dhEmi>2025-08-21</dhEmi></ide>
+      <emit><CNPJ>99021368000101</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99103562000128</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>29591.25</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>76084.11</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>14145.76</vProd></prod></det>
+      <total><vNF>119821.12</vNF><vPIS>1977.05</vPIS><vCOFINS>9106.41</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

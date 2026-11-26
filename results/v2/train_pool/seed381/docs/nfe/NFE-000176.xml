@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe51652729629109384051684963055458307091537992">
+      <ide><nNF>000176</nNF><serie>1</serie><dhEmi>2025-10-07</dhEmi></ide>
+      <emit><CNPJ>99940812000184</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99494217000162</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>84042.88</vProd></prod></det>
+      <total><vNF>84042.88</vNF><vPIS>1386.71</vPIS><vCOFINS>6387.26</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

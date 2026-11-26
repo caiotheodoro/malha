@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe32435774308449662264675216062555096303564570">
+      <ide><nNF>000118</nNF><serie>1</serie><dhEmi>2025-08-03</dhEmi></ide>
+      <emit><CNPJ>99235476000179</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99409933000102</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>28555.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>7965.45</vProd></prod></det>
+      <total><vNF>36520.80</vNF><vPIS>602.59</vPIS><vCOFINS>2775.58</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

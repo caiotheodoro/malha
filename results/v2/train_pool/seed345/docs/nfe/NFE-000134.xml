@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe87820393497210061597463065191629723064226520">
+      <ide><nNF>000134</nNF><serie>1</serie><dhEmi>2025-09-01</dhEmi></ide>
+      <emit><CNPJ>99684558000109</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99006054000121</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3926</NCM><CFOP>2556</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>5306.86</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>43.00</qCom><uCom>UN</uCom><vProd>19902.12</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>3244.40</vProd></prod></det>
+      <total><vNF>28453.38</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

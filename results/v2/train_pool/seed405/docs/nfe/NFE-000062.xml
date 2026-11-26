@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64611086829653475419649283019379767300953674">
+      <ide><nNF>000062</nNF><serie>1</serie><dhEmi>2025-03-01</dhEmi></ide>
+      <emit><CNPJ>99469535000173</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99193541000140</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>27862.56</vProd></prod></det>
+      <total><vNF>27862.56</vNF><vPIS>459.73</vPIS><vCOFINS>2117.55</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

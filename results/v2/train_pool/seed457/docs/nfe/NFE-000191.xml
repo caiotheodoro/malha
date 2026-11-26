@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe43750938418306791362996463842916318347788278">
+      <ide><nNF>000191</nNF><serie>1</serie><dhEmi>2025-12-25</dhEmi></ide>
+      <emit><CNPJ>99172589000172</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99359055000150</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>13645.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>41726.08</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>14302.20</vProd></prod></det>
+      <total><vNF>69673.78</vNF><vPIS>1149.62</vPIS><vCOFINS>5295.21</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

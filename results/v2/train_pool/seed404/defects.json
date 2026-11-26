@@ -1,0 +1,45 @@
+[
+ {
+  "defect_class": "duplicate_posting",
+  "anchors": [
+   {
+    "file": "postings.jsonl",
+    "record": "LCTO",
+    "key": "NFE-000174"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "000498"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000174",
+   "num_lcto": "000377",
+   "dup_num_lcto": "000498",
+   "vl_doc": "15721.36"
+  }
+ },
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000177"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000384"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000177",
+   "num_doc": "000177",
+   "vl_doc": "20553.39",
+   "dt_doc": "2025-09-16",
+   "dt_lcto": "2025-10-27"
+  }
+ }
+]

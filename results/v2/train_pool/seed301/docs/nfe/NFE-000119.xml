@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe48179404816806156884933295462223818306506597">
+      <ide><nNF>000119</nNF><serie>1</serie><dhEmi>2025-07-21</dhEmi></ide>
+      <emit><CNPJ>99664099000193</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99656453000138</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>103951.20</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>9093.84</vProd></prod></det>
+      <total><vNF>113045.04</vNF><vPIS>1865.24</vPIS><vCOFINS>8591.42</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78854567021824811594541757087999693579959460">
+      <ide><nNF>000002</nNF><serie>1</serie><dhEmi>2025-01-01</dhEmi></ide>
+      <emit><CNPJ>99819142000142</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99261170000197</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>19502.28</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>65913.86</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>4999.32</vProd></prod></det>
+      <total><vNF>90415.46</vNF><vPIS>1491.86</vPIS><vCOFINS>6871.57</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

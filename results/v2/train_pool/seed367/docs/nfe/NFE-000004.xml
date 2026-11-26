@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30086105745796461567164815255807054809487191">
+      <ide><nNF>000004</nNF><serie>1</serie><dhEmi>2025-01-27</dhEmi></ide>
+      <emit><CNPJ>99863100000109</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99991358000190</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>21301.12</vProd></prod></det>
+      <total><vNF>21301.12</vNF><vPIS>351.47</vPIS><vCOFINS>1618.89</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

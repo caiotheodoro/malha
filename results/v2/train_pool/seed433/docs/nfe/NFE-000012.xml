@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75940830678078649601920755028073086437591810">
+      <ide><nNF>000012</nNF><serie>1</serie><dhEmi>2025-01-22</dhEmi></ide>
+      <emit><CNPJ>99005241000190</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99708711000182</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>23971.14</vProd></prod></det>
+      <total><vNF>23971.14</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

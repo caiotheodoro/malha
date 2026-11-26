@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78410569123786424785383334381381473461042901">
+      <ide><nNF>000098</nNF><serie>1</serie><dhEmi>2025-07-17</dhEmi></ide>
+      <emit><CNPJ>99991211000109</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99946587000193</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>22945.86</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>50240.58</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>5678.68</vProd></prod></det>
+      <total><vNF>78865.12</vNF><vPIS>1301.27</vPIS><vCOFINS>5993.75</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

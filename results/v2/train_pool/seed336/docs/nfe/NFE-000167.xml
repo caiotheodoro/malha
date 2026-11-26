@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe39541725417686759116772439560253434665201832">
+      <ide><nNF>000167</nNF><serie>1</serie><dhEmi>2025-10-10</dhEmi></ide>
+      <emit><CNPJ>99204297000174</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99812461000126</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>2293.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>25386.71</vProd></prod></det>
+      <total><vNF>27680.43</vNF><vPIS>456.73</vPIS><vCOFINS>2103.71</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

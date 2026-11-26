@@ -1,0 +1,55 @@
+[
+ {
+  "defect_class": "duplicate_posting",
+  "anchors": [
+   {
+    "file": "postings.jsonl",
+    "record": "LCTO",
+    "key": "NFE-000008"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "000469"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000008",
+   "num_lcto": "000016",
+   "dup_num_lcto": "000469",
+   "vl_doc": "2953.00"
+  }
+ },
+ {
+  "defect_class": "layout_violation",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250"
+   }
+  ],
+  "params": {
+   "num_lcto": "000320"
+  },
+  "file_op": {
+   "file": "ecd",
+   "op": "drop_last_field",
+   "record": "I250",
+   "num_lcto": "000320"
+  }
+ },
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "1.01.03"
+   }
+  ],
+  "params": {
+   "cod_agl": "1.01.03",
+   "vl_doc": "31365.49"
+  }
+ }
+]

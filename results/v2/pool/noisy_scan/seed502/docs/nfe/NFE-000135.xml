@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe90449780945284106401804175414528441981816807">
+      <ide><nNF>000135</nNF><serie>1</serie><dhEmi>2025-08-01</dhEmi></ide>
+      <emit><CNPJ>99337313000105</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99176660000195</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>11607.00</vProd></prod></det>
+      <total><vNF>11607.00</vNF><vPIS>191.52</vPIS><vCOFINS>882.13</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

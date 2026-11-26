@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe23541303421306856396909977430096426371397334">
+      <ide><nNF>000012</nNF><serie>1</serie><dhEmi>2025-02-03</dhEmi></ide>
+      <emit><CNPJ>99657098000111</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99232403000123</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>4611.12</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>9585.96</vProd></prod></det>
+      <total><vNF>14197.08</vNF><vPIS>234.25</vPIS><vCOFINS>1078.98</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

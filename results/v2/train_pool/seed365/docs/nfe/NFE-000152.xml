@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53581937571764667971556551112323462854756224">
+      <ide><nNF>000152</nNF><serie>1</serie><dhEmi>2025-09-26</dhEmi></ide>
+      <emit><CNPJ>99824783000195</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99968813000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>1712.64</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>24486.15</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8471</NCM><CFOP>1556</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>754.64</vProd></prod></det>
+      <total><vNF>26953.43</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

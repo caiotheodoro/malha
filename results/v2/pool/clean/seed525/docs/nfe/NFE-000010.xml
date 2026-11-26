@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05592521390486890106219379801529664676300496">
+      <ide><nNF>000010</nNF><serie>1</serie><dhEmi>2025-01-22</dhEmi></ide>
+      <emit><CNPJ>99643254000195</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99497622000134</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>4903.89</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>26771.16</vProd></prod></det>
+      <total><vNF>31675.05</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

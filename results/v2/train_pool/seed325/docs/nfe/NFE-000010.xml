@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe04875007911902625677551179463906650781194202">
+      <ide><nNF>000010</nNF><serie>1</serie><dhEmi>2025-01-22</dhEmi></ide>
+      <emit><CNPJ>99251927000161</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99591553000123</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>17426.64</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>17125.90</vProd></prod></det>
+      <total><vNF>34552.54</vNF><vPIS>570.12</vPIS><vCOFINS>2625.99</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

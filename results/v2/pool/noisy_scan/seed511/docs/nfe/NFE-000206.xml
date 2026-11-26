@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe94048865651185774692868080999209324954703351">
+      <ide><nNF>000206</nNF><serie>1</serie><dhEmi>2025-12-17</dhEmi></ide>
+      <emit><CNPJ>99220160000103</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99475462000122</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>9260.52</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>13604.50</vProd></prod></det>
+      <total><vNF>22865.02</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

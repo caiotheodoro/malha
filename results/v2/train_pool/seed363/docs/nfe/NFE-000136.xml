@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64496869803882088515698644377096490994087167">
+      <ide><nNF>000136</nNF><serie>1</serie><dhEmi>2025-08-05</dhEmi></ide>
+      <emit><CNPJ>99193797000158</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99866651000126</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>4802</NCM><CFOP>2101</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>43082.82</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>47.00</qCom><uCom>UN</uCom><vProd>5151.20</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>4802</NCM><CFOP>1101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>16933.44</vProd></prod></det>
+      <total><vNF>65167.46</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

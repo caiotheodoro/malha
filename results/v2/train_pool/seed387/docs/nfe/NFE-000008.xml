@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe20182160609713657982114749644361485543310697">
+      <ide><nNF>000008</nNF><serie>1</serie><dhEmi>2025-01-01</dhEmi></ide>
+      <emit><CNPJ>99833002000129</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99214006000129</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>40421.41</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>2630.85</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>4468.32</vProd></prod></det>
+      <total><vNF>47520.58</vNF><vPIS>784.09</vPIS><vCOFINS>3611.56</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

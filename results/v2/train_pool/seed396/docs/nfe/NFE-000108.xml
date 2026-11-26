@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe93041793609721773128769424238819172565689913">
+      <ide><nNF>000108</nNF><serie>1</serie><dhEmi>2025-06-04</dhEmi></ide>
+      <emit><CNPJ>99330765000157</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99293552000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>13987.54</vProd></prod></det>
+      <total><vNF>13987.54</vNF><vPIS>230.79</vPIS><vCOFINS>1063.05</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

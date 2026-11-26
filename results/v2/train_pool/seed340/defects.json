@@ -1,0 +1,38 @@
+[
+ {
+  "defect_class": "control_total_forgery",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "9990"
+   }
+  ],
+  "params": {},
+  "file_op": {
+   "file": "ecd",
+   "op": "corrupt_total",
+   "record": "9990"
+  }
+ },
+ {
+  "defect_class": "duplicate_posting",
+  "anchors": [
+   {
+    "file": "postings.jsonl",
+    "record": "LCTO",
+    "key": "NFE-000172"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "000439"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000172",
+   "num_lcto": "000380",
+   "dup_num_lcto": "000439",
+   "vl_doc": "69193.66"
+  }
+ }
+]

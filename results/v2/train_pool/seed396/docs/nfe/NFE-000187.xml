@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe21427142508821803784984579628356583666092542">
+      <ide><nNF>000187</nNF><serie>1</serie><dhEmi>2025-10-18</dhEmi></ide>
+      <emit><CNPJ>99551837000196</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99293552000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>9403</NCM><CFOP>2108</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>7327.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>2108</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>992.12</vProd></prod></det>
+      <total><vNF>8319.47</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

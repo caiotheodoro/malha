@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe74574782870570949791427415304063505493378615">
+      <ide><nNF>000038</nNF><serie>1</serie><dhEmi>2025-03-21</dhEmi></ide>
+      <emit><CNPJ>99817395000187</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99589196000169</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>24352.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>14860.89</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>66906.98</vProd></prod></det>
+      <total><vNF>106120.71</vNF><vPIS>1750.99</vPIS><vCOFINS>8065.17</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

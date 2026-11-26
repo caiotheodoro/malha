@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe80286496654885189367482529332219026407252539">
+      <ide><nNF>000193</nNF><serie>1</serie><dhEmi>2025-12-18</dhEmi></ide>
+      <emit><CNPJ>99772684000107</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99802226000173</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>2843.20</vProd></prod></det>
+      <total><vNF>2843.20</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

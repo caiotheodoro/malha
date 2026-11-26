@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe45544109923000776011554014568364601795260693">
+      <ide><nNF>000092</nNF><serie>1</serie><dhEmi>2025-06-14</dhEmi></ide>
+      <emit><CNPJ>99606143000109</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99162985000119</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>1515</NCM><CFOP>1556</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>1648.00</vProd></prod></det>
+      <total><vNF>1648.00</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

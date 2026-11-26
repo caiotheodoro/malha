@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33202499954689727591065841043045365996526111">
+      <ide><nNF>000065</nNF><serie>1</serie><dhEmi>2025-05-06</dhEmi></ide>
+      <emit><CNPJ>99482593000137</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99869675000139</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>64291.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>9722.07</vProd></prod></det>
+      <total><vNF>74013.07</vNF><vPIS>1221.22</vPIS><vCOFINS>5624.99</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

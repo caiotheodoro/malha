@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53007481315477744448931848906917932078192446">
+      <ide><nNF>000061</nNF><serie>1</serie><dhEmi>2025-05-05</dhEmi></ide>
+      <emit><CNPJ>99946437000180</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99694110000168</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>38589.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>47557.50</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>43137.09</vProd></prod></det>
+      <total><vNF>129284.39</vNF><vPIS>2133.19</vPIS><vCOFINS>9825.61</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

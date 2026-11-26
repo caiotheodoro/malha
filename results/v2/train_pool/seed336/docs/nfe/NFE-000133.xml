@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe08319277258202598453445148763092024135094338">
+      <ide><nNF>000133</nNF><serie>1</serie><dhEmi>2025-08-07</dhEmi></ide>
+      <emit><CNPJ>99410040000179</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99812461000126</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>1100.80</vProd></prod></det>
+      <total><vNF>1100.80</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe18941997510728641474245450001228454987993487">
+      <ide><nNF>000015</nNF><serie>1</serie><dhEmi>2025-01-05</dhEmi></ide>
+      <emit><CNPJ>99690071000120</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99844996000189</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>53.00</qCom><uCom>UN</uCom><vProd>18078.83</vProd></prod></det>
+      <total><vNF>18078.83</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

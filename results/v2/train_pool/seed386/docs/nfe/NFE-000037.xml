@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68893430884191424527493227218721403602163527">
+      <ide><nNF>000037</nNF><serie>1</serie><dhEmi>2025-03-18</dhEmi></ide>
+      <emit><CNPJ>99741961000114</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99721391000109</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>46347.00</vProd></prod></det>
+      <total><vNF>46347.00</vNF><vPIS>764.73</vPIS><vCOFINS>3522.37</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

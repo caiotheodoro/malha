@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe00012668155257323732358311528645766080906550">
+      <ide><nNF>000166</nNF><serie>1</serie><dhEmi>2025-10-01</dhEmi></ide>
+      <emit><CNPJ>99592115000180</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99029668000129</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>32126.34</vProd></prod></det>
+      <total><vNF>32126.34</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

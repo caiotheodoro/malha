@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe40832606062603825453996128333283958408909911">
+      <ide><nNF>000063</nNF><serie>1</serie><dhEmi>2025-05-20</dhEmi></ide>
+      <emit><CNPJ>99140601000167</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99857009000180</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>31496.85</vProd></prod></det>
+      <total><vNF>31496.85</vNF><vPIS>519.70</vPIS><vCOFINS>2393.76</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

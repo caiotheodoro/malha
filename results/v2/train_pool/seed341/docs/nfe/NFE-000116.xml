@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe73603809546726530853935058654474456879839744">
+      <ide><nNF>000116</nNF><serie>1</serie><dhEmi>2025-08-08</dhEmi></ide>
+      <emit><CNPJ>99068343000155</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99595638000180</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>25035.31</vProd></prod></det>
+      <total><vNF>25035.31</vNF><vPIS>413.08</vPIS><vCOFINS>1902.68</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35016733697653181038008676134196086690808351">
+      <ide><nNF>000003</nNF><serie>1</serie><dhEmi>2025-01-04</dhEmi></ide>
+      <emit><CNPJ>99263717000193</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99190563000157</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>2235.53</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>4805.92</vProd></prod></det>
+      <total><vNF>7041.45</vNF><vPIS>116.18</vPIS><vCOFINS>535.15</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

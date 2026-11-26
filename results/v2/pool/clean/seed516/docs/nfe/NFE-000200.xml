@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe25463585190194381479170928372147199572772337">
+      <ide><nNF>000200</nNF><serie>1</serie><dhEmi>2025-12-13</dhEmi></ide>
+      <emit><CNPJ>99039574000130</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99566356000154</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>17859.12</vProd></prod></det>
+      <total><vNF>17859.12</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

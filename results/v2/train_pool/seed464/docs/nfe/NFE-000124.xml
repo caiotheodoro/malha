@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31597180382997334032401923965035137257892208">
+      <ide><nNF>000124</nNF><serie>1</serie><dhEmi>2025-09-04</dhEmi></ide>
+      <emit><CNPJ>99853601000104</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99172145000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>33094.26</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>73498.62</vProd></prod></det>
+      <total><vNF>106592.88</vNF><vPIS>1758.78</vPIS><vCOFINS>8101.06</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

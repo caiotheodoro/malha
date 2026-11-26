@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe96302926288307147775252140346728878919387183">
+      <ide><nNF>000039</nNF><serie>1</serie><dhEmi>2025-03-24</dhEmi></ide>
+      <emit><CNPJ>99649479000159</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99589196000169</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>842.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>24297.50</vProd></prod></det>
+      <total><vNF>25140.38</vNF><vPIS>414.82</vPIS><vCOFINS>1910.67</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

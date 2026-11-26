@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53002473777453436540290790429877599131077716">
+      <ide><nNF>000186</nNF><serie>1</serie><dhEmi>2025-11-18</dhEmi></ide>
+      <emit><CNPJ>99837855000139</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99810197000191</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>1196.65</vProd></prod></det>
+      <total><vNF>1196.65</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe70116524689154747202887365683332884570208918">
+      <ide><nNF>000102</nNF><serie>1</serie><dhEmi>2025-06-22</dhEmi></ide>
+      <emit><CNPJ>99152194000108</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99991358000190</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>7535.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>45271.68</vProd></prod></det>
+      <total><vNF>52807.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

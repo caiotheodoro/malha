@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe19148788632672577091481610893004043410211923">
+      <ide><nNF>000190</nNF><serie>1</serie><dhEmi>2025-11-06</dhEmi></ide>
+      <emit><CNPJ>99611836000190</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99262021000142</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>8733.88</vProd></prod></det>
+      <total><vNF>8733.88</vNF><vPIS>144.11</vPIS><vCOFINS>663.77</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

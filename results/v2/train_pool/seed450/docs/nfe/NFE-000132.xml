@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe42601842500989580543210369270184359216316428">
+      <ide><nNF>000132</nNF><serie>1</serie><dhEmi>2025-08-06</dhEmi></ide>
+      <emit><CNPJ>99273041000119</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99517677000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>698.22</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>26967.46</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>21035.00</vProd></prod></det>
+      <total><vNF>48700.68</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

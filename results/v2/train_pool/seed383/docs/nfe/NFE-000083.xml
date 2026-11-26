@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59863884778754651117506938392212986020526031">
+      <ide><nNF>000083</nNF><serie>1</serie><dhEmi>2025-05-22</dhEmi></ide>
+      <emit><CNPJ>99602442000175</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99151985000113</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>32084.76</vProd></prod></det>
+      <total><vNF>32084.76</vNF><vPIS>529.40</vPIS><vCOFINS>2438.44</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

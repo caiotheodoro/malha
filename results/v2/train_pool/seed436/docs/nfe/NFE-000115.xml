@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe08577114256617791251896072232395058039867495">
+      <ide><nNF>000115</nNF><serie>1</serie><dhEmi>2025-07-08</dhEmi></ide>
+      <emit><CNPJ>99870136000110</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99503935000158</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>5334.28</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>73322.55</vProd></prod></det>
+      <total><vNF>78656.83</vNF><vPIS>1297.84</vPIS><vCOFINS>5977.92</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

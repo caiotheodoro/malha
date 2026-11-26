@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe85832460867556660665206340801301213222597132">
+      <ide><nNF>000095</nNF><serie>1</serie><dhEmi>2025-06-02</dhEmi></ide>
+      <emit><CNPJ>99461328000172</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99488381000167</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>1681.96</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>2984.07</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>7402.23</vProd></prod></det>
+      <total><vNF>12068.26</vNF><vPIS>199.13</vPIS><vCOFINS>917.19</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

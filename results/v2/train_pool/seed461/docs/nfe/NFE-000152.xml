@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66035570598626990805556463533308044447881414">
+      <ide><nNF>000152</nNF><serie>1</serie><dhEmi>2025-09-14</dhEmi></ide>
+      <emit><CNPJ>99580829000178</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99796750000189</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>4802</NCM><CFOP>1101</CFOP><qCom>49.00</qCom><uCom>UN</uCom><vProd>34599.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3904</NCM><CFOP>1101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>2538.90</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>11136.28</vProd></prod></det>
+      <total><vNF>48275.06</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

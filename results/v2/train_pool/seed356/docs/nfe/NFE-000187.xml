@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe23586153268179722384839143360052094108997502">
+      <ide><nNF>000187</nNF><serie>1</serie><dhEmi>2025-11-28</dhEmi></ide>
+      <emit><CNPJ>99493296000197</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99494303000175</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>37047.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>9742.80</vProd></prod></det>
+      <total><vNF>46790.30</vNF><vPIS>772.04</vPIS><vCOFINS>3556.06</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

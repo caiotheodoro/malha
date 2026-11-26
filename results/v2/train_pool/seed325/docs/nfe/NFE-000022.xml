@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe51326188476024679581475103589015992590874734">
+      <ide><nNF>000022</nNF><serie>1</serie><dhEmi>2025-02-10</dhEmi></ide>
+      <emit><CNPJ>99251927000161</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99591553000123</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>31650.36</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>38882.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>33818.98</vProd></prod></det>
+      <total><vNF>104351.34</vNF><vPIS>1721.80</vPIS><vCOFINS>7930.70</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

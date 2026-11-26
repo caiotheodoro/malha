@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe86608863526594066161078027499119490563345006">
+      <ide><nNF>000170</nNF><serie>1</serie><dhEmi>2025-10-06</dhEmi></ide>
+      <emit><CNPJ>99767757000172</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99419804000197</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>25812.77</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>28072.00</vProd></prod></det>
+      <total><vNF>53884.77</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

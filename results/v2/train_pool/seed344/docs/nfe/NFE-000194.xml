@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe65398273939604000007164745549717424083880721">
+      <ide><nNF>000194</nNF><serie>1</serie><dhEmi>2025-12-14</dhEmi></ide>
+      <emit><CNPJ>99298471000195</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99403123000130</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>53315.63</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>9249.50</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>23585.46</vProd></prod></det>
+      <total><vNF>86150.59</vNF><vPIS>1421.48</vPIS><vCOFINS>6547.44</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

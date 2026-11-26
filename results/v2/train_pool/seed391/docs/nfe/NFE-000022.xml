@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe18260918274856211201272218972181225421226731">
+      <ide><nNF>000022</nNF><serie>1</serie><dhEmi>2025-02-20</dhEmi></ide>
+      <emit><CNPJ>99734082000165</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99177428000171</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>2372.40</vProd></prod></det>
+      <total><vNF>2372.40</vNF><vPIS>39.14</vPIS><vCOFINS>180.30</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

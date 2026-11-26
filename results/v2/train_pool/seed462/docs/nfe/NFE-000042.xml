@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68310901636544070211008336633551465550843645">
+      <ide><nNF>000042</nNF><serie>1</serie><dhEmi>2025-03-17</dhEmi></ide>
+      <emit><CNPJ>99382661000196</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99853172000175</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>9658.38</vProd></prod></det>
+      <total><vNF>9658.38</vNF><vPIS>159.36</vPIS><vCOFINS>734.04</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe00949017100304659592502055534058183935194894">
+      <ide><nNF>000038</nNF><serie>1</serie><dhEmi>2025-03-18</dhEmi></ide>
+      <emit><CNPJ>99580682000116</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99814154000184</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>7359.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>92384.56</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>59871.53</vProd></prod></det>
+      <total><vNF>159615.84</vNF><vPIS>2633.66</vPIS><vCOFINS>12130.80</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

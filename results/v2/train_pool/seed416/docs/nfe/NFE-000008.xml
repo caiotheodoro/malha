@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe14102023616145084661671117206278848721403303">
+      <ide><nNF>000008</nNF><serie>1</serie><dhEmi>2025-01-04</dhEmi></ide>
+      <emit><CNPJ>99203903000137</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99878564000199</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>2108</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>3325.12</vProd></prod></det>
+      <total><vNF>3325.12</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

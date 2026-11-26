@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61147783838882370007099861390469587269761673">
+      <ide><nNF>000116</nNF><serie>1</serie><dhEmi>2025-07-06</dhEmi></ide>
+      <emit><CNPJ>99882806000118</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99205286000109</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>7318</NCM><CFOP>1556</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>8748.20</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>4802</NCM><CFOP>2556</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>1662.44</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>17722.88</vProd></prod></det>
+      <total><vNF>28133.52</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

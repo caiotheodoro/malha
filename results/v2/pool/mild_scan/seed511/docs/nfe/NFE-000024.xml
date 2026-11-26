@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe90214684302730930292295048268135989784810039">
+      <ide><nNF>000024</nNF><serie>1</serie><dhEmi>2025-02-25</dhEmi></ide>
+      <emit><CNPJ>99136807000113</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99475462000122</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>89658.40</vProd></prod></det>
+      <total><vNF>89658.40</vNF><vPIS>1479.36</vPIS><vCOFINS>6814.04</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

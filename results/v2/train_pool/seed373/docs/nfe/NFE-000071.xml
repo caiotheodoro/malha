@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34979207785434896495596021974250817779149323">
+      <ide><nNF>000071</nNF><serie>1</serie><dhEmi>2025-04-12</dhEmi></ide>
+      <emit><CNPJ>99482997000120</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99122167000192</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>5642.95</vProd></prod></det>
+      <total><vNF>5642.95</vNF><vPIS>93.11</vPIS><vCOFINS>428.86</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

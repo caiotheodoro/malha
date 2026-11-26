@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe60602472404106031025017458469955875473241817">
+      <ide><nNF>000139</nNF><serie>1</serie><dhEmi>2025-09-05</dhEmi></ide>
+      <emit><CNPJ>99299131000189</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99020906000135</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>28796.10</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>6701.45</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>ROLAMENTO 6204</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>19031.81</vProd></prod></det>
+      <total><vNF>54529.36</vNF><vPIS>899.73</vPIS><vCOFINS>4144.23</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

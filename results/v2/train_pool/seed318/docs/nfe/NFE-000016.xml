@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe42245690543274492582834719864346839802057157">
+      <ide><nNF>000016</nNF><serie>1</serie><dhEmi>2025-01-01</dhEmi></ide>
+      <emit><CNPJ>99808145000180</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99475936000136</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>1556</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>2652.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>3921.68</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>12275.82</vProd></prod></det>
+      <total><vNF>18850.30</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

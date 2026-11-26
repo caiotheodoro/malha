@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78614401304557624643373802984206412360142966">
+      <ide><nNF>000052</nNF><serie>1</serie><dhEmi>2025-04-07</dhEmi></ide>
+      <emit><CNPJ>99620169000101</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99205286000109</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>6139.10</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>3344.82</vProd></prod></det>
+      <total><vNF>9483.92</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

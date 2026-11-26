@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62632876746295819589651862808926506566078463">
+      <ide><nNF>000049</nNF><serie>1</serie><dhEmi>2025-04-25</dhEmi></ide>
+      <emit><CNPJ>99765757000133</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99635902000161</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>21491.70</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>8757.06</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>17118.21</vProd></prod></det>
+      <total><vNF>47366.97</vNF><vPIS>781.56</vPIS><vCOFINS>3599.89</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

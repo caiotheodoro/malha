@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe88369518419714589800828608022817706843732344">
+      <ide><nNF>000141</nNF><serie>1</serie><dhEmi>2025-09-09</dhEmi></ide>
+      <emit><CNPJ>99907678000110</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99857009000180</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>4166.89</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>20053.60</vProd></prod></det>
+      <total><vNF>24220.49</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

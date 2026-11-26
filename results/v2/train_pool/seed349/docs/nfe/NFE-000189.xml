@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59400356176522308756913917189486750608188704">
+      <ide><nNF>000189</nNF><serie>1</serie><dhEmi>2025-12-26</dhEmi></ide>
+      <emit><CNPJ>99655320000147</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99526670000103</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>81897.27</vProd></prod></det>
+      <total><vNF>81897.27</vNF><vPIS>1351.30</vPIS><vCOFINS>6224.19</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

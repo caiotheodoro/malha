@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe08504546649175696545825253635997516368235177">
+      <ide><nNF>000129</nNF><serie>1</serie><dhEmi>2025-09-10</dhEmi></ide>
+      <emit><CNPJ>99308781000143</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99400846000186</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>34765.13</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3926</NCM><CFOP>1101</CFOP><qCom>48.00</qCom><uCom>UN</uCom><vProd>14816.64</vProd></prod></det>
+      <total><vNF>49581.77</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

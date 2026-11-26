@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe40332669667361999466828056581443810822194544">
+      <ide><nNF>000087</nNF><serie>1</serie><dhEmi>2025-05-07</dhEmi></ide>
+      <emit><CNPJ>99370782000118</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99261170000197</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8536</NCM><CFOP>2556</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>12522.49</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>15350.00</vProd></prod></det>
+      <total><vNF>27872.49</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

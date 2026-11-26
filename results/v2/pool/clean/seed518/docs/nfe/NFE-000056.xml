@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe21576022926980218643745938553431481990520432">
+      <ide><nNF>000056</nNF><serie>1</serie><dhEmi>2025-04-03</dhEmi></ide>
+      <emit><CNPJ>99413426000134</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99546487000170</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8536</NCM><CFOP>2101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>1972.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>45.00</qCom><uCom>UN</uCom><vProd>25317.90</vProd></prod></det>
+      <total><vNF>27290.30</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

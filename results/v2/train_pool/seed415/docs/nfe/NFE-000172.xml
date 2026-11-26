@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61707665507637562509833548241639980191174870">
+      <ide><nNF>000172</nNF><serie>1</serie><dhEmi>2025-12-04</dhEmi></ide>
+      <emit><CNPJ>99045618000135</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99258632000117</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>64506.54</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>46492.16</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>38964.16</vProd></prod></det>
+      <total><vNF>149962.86</vNF><vPIS>2474.39</vPIS><vCOFINS>11397.18</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

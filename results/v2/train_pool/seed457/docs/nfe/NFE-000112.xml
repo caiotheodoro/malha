@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe25976377827931766270419468756019062985129506">
+      <ide><nNF>000112</nNF><serie>1</serie><dhEmi>2025-07-04</dhEmi></ide>
+      <emit><CNPJ>99897280000140</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99359055000150</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>15154.92</vProd></prod></det>
+      <total><vNF>15154.92</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

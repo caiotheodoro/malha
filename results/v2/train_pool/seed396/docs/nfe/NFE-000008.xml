@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02247515749961096531315510719922351168303497">
+      <ide><nNF>000008</nNF><serie>1</serie><dhEmi>2025-01-20</dhEmi></ide>
+      <emit><CNPJ>99861022000103</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99293552000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>13230.77</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>31191.86</vProd></prod></det>
+      <total><vNF>44422.63</vNF><vPIS>732.97</vPIS><vCOFINS>3376.12</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

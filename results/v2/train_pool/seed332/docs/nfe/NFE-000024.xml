@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe50423641828222543879840328551121829982066733">
+      <ide><nNF>000024</nNF><serie>1</serie><dhEmi>2025-02-13</dhEmi></ide>
+      <emit><CNPJ>99002377000147</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99546460000187</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>60564.28</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>16545.84</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>49817.24</vProd></prod></det>
+      <total><vNF>126927.36</vNF><vPIS>2094.30</vPIS><vCOFINS>9646.48</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe69079356100952983916225533948742437742290329">
+      <ide><nNF>000197</nNF><serie>1</serie><dhEmi>2025-12-10</dhEmi></ide>
+      <emit><CNPJ>99964458000128</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99432238000153</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>7318</NCM><CFOP>2101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>3087.54</vProd></prod></det>
+      <total><vNF>3087.54</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

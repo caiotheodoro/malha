@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe49284440341813094455453518538784738695271046">
+      <ide><nNF>000193</nNF><serie>1</serie><dhEmi>2025-12-19</dhEmi></ide>
+      <emit><CNPJ>99593033000150</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99219159000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>19977.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>63086.14</vProd></prod></det>
+      <total><vNF>83063.86</vNF><vPIS>1370.55</vPIS><vCOFINS>6312.85</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

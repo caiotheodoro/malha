@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31032409477563874502586243186216625945923316">
+      <ide><nNF>000065</nNF><serie>1</serie><dhEmi>2025-04-24</dhEmi></ide>
+      <emit><CNPJ>99938183000158</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99913540000123</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>13407.87</vProd></prod></det>
+      <total><vNF>13407.87</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

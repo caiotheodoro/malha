@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe82366011611693254579175010897749046106839694">
+      <ide><nNF>000105</nNF><serie>1</serie><dhEmi>2025-06-05</dhEmi></ide>
+      <emit><CNPJ>99048101000108</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99976691000120</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>2556</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>12746.52</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>1556</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>6536.80</vProd></prod></det>
+      <total><vNF>19283.32</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

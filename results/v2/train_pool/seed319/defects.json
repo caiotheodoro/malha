@@ -1,0 +1,22 @@
+[
+ {
+  "defect_class": "participant_master_break",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "0150",
+    "key": "F010"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "0150",
+    "key": "F010"
+   }
+  ],
+  "params": {
+   "cod_part": "F010",
+   "ie_ecd": "101876163",
+   "ie_efd": "101876978"
+  }
+ }
+]

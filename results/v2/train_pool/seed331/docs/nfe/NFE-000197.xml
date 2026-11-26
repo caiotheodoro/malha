@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe56838121787589029739072093859635288592638816">
+      <ide><nNF>000197</nNF><serie>1</serie><dhEmi>2025-12-01</dhEmi></ide>
+      <emit><CNPJ>99042443000102</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99913540000123</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>11134.48</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>13824.65</vProd></prod></det>
+      <total><vNF>24959.13</vNF><vPIS>411.83</vPIS><vCOFINS>1896.89</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

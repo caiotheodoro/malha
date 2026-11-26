@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe07175936617053064251533757802601453151200107">
+      <ide><nNF>000218</nNF><serie>1</serie><dhEmi>2025-12-07</dhEmi></ide>
+      <emit><CNPJ>99101859000154</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99488381000167</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>7343.70</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>2708.97</vProd></prod></det>
+      <total><vNF>10052.67</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

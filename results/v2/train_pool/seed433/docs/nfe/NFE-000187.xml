@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe32718942211753224724424582815052489393479874">
+      <ide><nNF>000187</nNF><serie>1</serie><dhEmi>2025-11-22</dhEmi></ide>
+      <emit><CNPJ>99767158000159</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99708711000182</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>5106.30</vProd></prod></det>
+      <total><vNF>5106.30</vNF><vPIS>84.25</vPIS><vCOFINS>388.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

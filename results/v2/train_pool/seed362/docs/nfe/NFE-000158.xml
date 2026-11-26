@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe04272516022284478100964186776742132460288459">
+      <ide><nNF>000158</nNF><serie>1</serie><dhEmi>2025-09-12</dhEmi></ide>
+      <emit><CNPJ>99932952000100</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99969433000117</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>31591.36</vProd></prod></det>
+      <total><vNF>31591.36</vNF><vPIS>521.26</vPIS><vCOFINS>2400.94</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

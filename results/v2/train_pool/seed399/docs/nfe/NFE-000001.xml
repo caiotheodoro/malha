@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe70949144608320960565727865277785921469097024">
+      <ide><nNF>000001</nNF><serie>1</serie><dhEmi>2025-01-19</dhEmi></ide>
+      <emit><CNPJ>99945328000148</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99164040000136</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>95721.59</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>30305.00</vProd></prod></det>
+      <total><vNF>126026.59</vNF><vPIS>2079.44</vPIS><vCOFINS>9578.02</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe92805767406099261497438045489982544422033599">
+      <ide><nNF>000047</nNF><serie>1</serie><dhEmi>2025-03-08</dhEmi></ide>
+      <emit><CNPJ>99734001000127</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99094668000102</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>4802</NCM><CFOP>1102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>3169.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>164.55</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>2101</CFOP><qCom>42.00</qCom><uCom>UN</uCom><vProd>23548.14</vProd></prod></det>
+      <total><vNF>26882.29</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

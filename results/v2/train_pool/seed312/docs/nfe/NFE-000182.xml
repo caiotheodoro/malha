@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe12730268517590299920175549389797300525198581">
+      <ide><nNF>000182</nNF><serie>1</serie><dhEmi>2025-11-14</dhEmi></ide>
+      <emit><CNPJ>99189531000131</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99688527000118</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8536</NCM><CFOP>2108</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>1086.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>4530.24</vProd></prod></det>
+      <total><vNF>5616.64</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

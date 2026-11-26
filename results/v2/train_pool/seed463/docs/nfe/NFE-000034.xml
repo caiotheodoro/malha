@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75508674635697202149572905573822040557934858">
+      <ide><nNF>000034</nNF><serie>1</serie><dhEmi>2025-03-11</dhEmi></ide>
+      <emit><CNPJ>99551314000140</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99820323000199</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>16482.39</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>87432.93</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>54656.36</vProd></prod></det>
+      <total><vNF>158571.68</vNF><vPIS>2616.43</vPIS><vCOFINS>12051.45</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

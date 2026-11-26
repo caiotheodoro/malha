@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33819213220871631676483759292848799827764341">
+      <ide><nNF>000089</nNF><serie>1</serie><dhEmi>2025-05-18</dhEmi></ide>
+      <emit><CNPJ>99888837000186</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99718825000103</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>7318</NCM><CFOP>2101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>7658.80</vProd></prod></det>
+      <total><vNF>7658.80</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

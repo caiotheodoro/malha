@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe60932239529915172161441555908238075435038197">
+      <ide><nNF>000176</nNF><serie>1</serie><dhEmi>2025-11-13</dhEmi></ide>
+      <emit><CNPJ>99706711000143</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99961214000191</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>558.58</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>43823.28</vProd></prod></det>
+      <total><vNF>44381.86</vNF><vPIS>732.30</vPIS><vCOFINS>3373.02</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

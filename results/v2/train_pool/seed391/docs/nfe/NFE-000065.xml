@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe08184199004177989170584751192229969196137093">
+      <ide><nNF>000065</nNF><serie>1</serie><dhEmi>2025-04-28</dhEmi></ide>
+      <emit><CNPJ>99407789000167</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99177428000171</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>5307.92</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>16954.28</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>RESINA POLIETILENO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>1014.53</vProd></prod></det>
+      <total><vNF>23276.73</vNF><vPIS>384.07</vPIS><vCOFINS>1769.03</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

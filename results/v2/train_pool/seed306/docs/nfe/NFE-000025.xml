@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe07964977175322184563943925011375678594791087">
+      <ide><nNF>000025</nNF><serie>1</serie><dhEmi>2025-02-22</dhEmi></ide>
+      <emit><CNPJ>99275160000100</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99961214000191</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3926</NCM><CFOP>1556</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>33386.34</vProd></prod></det>
+      <total><vNF>33386.34</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

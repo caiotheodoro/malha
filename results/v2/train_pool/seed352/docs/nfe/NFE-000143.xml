@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe10586021275762626257188976451723137968353503">
+      <ide><nNF>000143</nNF><serie>1</serie><dhEmi>2025-09-23</dhEmi></ide>
+      <emit><CNPJ>99108513000188</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99150283000115</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>18438.30</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>38166.24</vProd></prod></det>
+      <total><vNF>56604.54</vNF><vPIS>933.97</vPIS><vCOFINS>4301.95</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

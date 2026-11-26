@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe19955438012464689328959392046545269333174417">
+      <ide><nNF>000176</nNF><serie>1</serie><dhEmi>2025-11-22</dhEmi></ide>
+      <emit><CNPJ>99991389000141</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99050288000176</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>14304.25</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>7893.80</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>18254.72</vProd></prod></det>
+      <total><vNF>40452.77</vNF><vPIS>667.47</vPIS><vCOFINS>3074.41</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

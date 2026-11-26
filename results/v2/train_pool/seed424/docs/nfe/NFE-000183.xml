@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34720432918800846571380515665862287984729717">
+      <ide><nNF>000183</nNF><serie>1</serie><dhEmi>2025-11-01</dhEmi></ide>
+      <emit><CNPJ>99876056000171</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99840887000193</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8536</NCM><CFOP>1102</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>10859.20</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8471</NCM><CFOP>2108</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>2575.65</vProd></prod></det>
+      <total><vNF>13434.85</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

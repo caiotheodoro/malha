@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62332275107793893101520014225015785279748017">
+      <ide><nNF>000047</nNF><serie>1</serie><dhEmi>2025-04-04</dhEmi></ide>
+      <emit><CNPJ>99915310000101</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99162985000119</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>26967.27</vProd></prod></det>
+      <total><vNF>26967.27</vNF><vPIS>444.96</vPIS><vCOFINS>2049.51</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

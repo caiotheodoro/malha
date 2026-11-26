@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59483449778304417323812207734318744944769342">
+      <ide><nNF>000056</nNF><serie>1</serie><dhEmi>2025-03-11</dhEmi></ide>
+      <emit><CNPJ>99953147000163</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99303901000110</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2201</NCM><CFOP>2556</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>31191.81</vProd></prod></det>
+      <total><vNF>31191.81</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

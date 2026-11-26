@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe40977134788116600855648817651892809331577154">
+      <ide><nNF>000010</nNF><serie>1</serie><dhEmi>2025-01-09</dhEmi></ide>
+      <emit><CNPJ>99650548000144</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99853172000175</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>20346.48</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>3850.28</vProd></prod></det>
+      <total><vNF>24196.76</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

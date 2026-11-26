@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe10464118076389795003971459221251315148162099">
+      <ide><nNF>000196</nNF><serie>1</serie><dhEmi>2025-11-25</dhEmi></ide>
+      <emit><CNPJ>99021442000181</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99262021000142</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>26720.96</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>1696.17</vProd></prod></det>
+      <total><vNF>28417.13</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

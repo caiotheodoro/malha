@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30844720825110260668567246749523353611241611">
+      <ide><nNF>000118</nNF><serie>1</serie><dhEmi>2025-08-04</dhEmi></ide>
+      <emit><CNPJ>99747771000104</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99602329000190</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>52.00</qCom><uCom>UN</uCom><vProd>15764.32</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>12183.78</vProd></prod></det>
+      <total><vNF>27948.10</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

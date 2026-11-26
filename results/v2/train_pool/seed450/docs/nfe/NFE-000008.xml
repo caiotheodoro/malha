@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe20053100527122567569661290654182716523087473">
+      <ide><nNF>000008</nNF><serie>1</serie><dhEmi>2025-01-26</dhEmi></ide>
+      <emit><CNPJ>99518710000175</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99517677000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>9033.12</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>63961.95</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>30321.24</vProd></prod></det>
+      <total><vNF>103316.31</vNF><vPIS>1704.72</vPIS><vCOFINS>7852.04</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

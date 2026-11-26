@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe27504518599156029498289865596995997520152394">
+      <ide><nNF>000023</nNF><serie>1</serie><dhEmi>2025-02-13</dhEmi></ide>
+      <emit><CNPJ>99317750000159</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99741872000178</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>41900.16</vProd></prod></det>
+      <total><vNF>41900.16</vNF><vPIS>691.35</vPIS><vCOFINS>3184.41</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

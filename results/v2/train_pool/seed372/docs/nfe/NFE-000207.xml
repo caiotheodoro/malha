@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe85951282497592214690669478560366383486562466">
+      <ide><nNF>000207</nNF><serie>1</serie><dhEmi>2025-11-15</dhEmi></ide>
+      <emit><CNPJ>99598309000192</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99741872000178</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>7318</NCM><CFOP>1102</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>2474.57</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>8386.35</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>28721.16</vProd></prod></det>
+      <total><vNF>39582.08</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe89694109463182521075175278724081571566054113">
+      <ide><nNF>000107</nNF><serie>1</serie><dhEmi>2025-06-05</dhEmi></ide>
+      <emit><CNPJ>99634302000189</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99345957000137</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>1101</CFOP><qCom>48.00</qCom><uCom>UN</uCom><vProd>36603.84</vProd></prod></det>
+      <total><vNF>36603.84</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

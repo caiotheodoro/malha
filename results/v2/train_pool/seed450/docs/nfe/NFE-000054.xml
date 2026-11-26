@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78109019715023716751641826364487980162737618">
+      <ide><nNF>000054</nNF><serie>1</serie><dhEmi>2025-04-12</dhEmi></ide>
+      <emit><CNPJ>99920031000128</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99517677000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>76059.79</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>5500.06</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>4761.09</vProd></prod></det>
+      <total><vNF>86320.94</vNF><vPIS>1424.30</vPIS><vCOFINS>6560.39</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

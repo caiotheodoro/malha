@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe54787593685239759791698576252465968282818720">
+      <ide><nNF>000143</nNF><serie>1</serie><dhEmi>2025-09-12</dhEmi></ide>
+      <emit><CNPJ>99966372000134</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99276961000190</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>23449.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>18003.48</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>12580.92</vProd></prod></det>
+      <total><vNF>54034.00</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

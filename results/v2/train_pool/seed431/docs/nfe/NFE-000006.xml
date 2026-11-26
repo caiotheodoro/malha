@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75092536563207596940617336805759064098824190">
+      <ide><nNF>000006</nNF><serie>1</serie><dhEmi>2025-01-16</dhEmi></ide>
+      <emit><CNPJ>99200439000125</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99815041000101</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8536</NCM><CFOP>2101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>3472.92</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>25553.06</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>1101</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>43726.48</vProd></prod></det>
+      <total><vNF>72752.46</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

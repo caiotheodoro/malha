@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe94171813032628579591773940100815985408617367">
+      <ide><nNF>000096</nNF><serie>1</serie><dhEmi>2025-07-26</dhEmi></ide>
+      <emit><CNPJ>99057533000177</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99323815000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>8531.12</vProd></prod></det>
+      <total><vNF>8531.12</vNF><vPIS>140.76</vPIS><vCOFINS>648.37</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

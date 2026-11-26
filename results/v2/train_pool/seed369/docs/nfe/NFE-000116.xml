@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe65372453899537749256366823868388382225065695">
+      <ide><nNF>000116</nNF><serie>1</serie><dhEmi>2025-07-05</dhEmi></ide>
+      <emit><CNPJ>99272607000198</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99814154000184</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>7318</NCM><CFOP>2101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>6974.66</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>630.50</vProd></prod></det>
+      <total><vNF>7605.16</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

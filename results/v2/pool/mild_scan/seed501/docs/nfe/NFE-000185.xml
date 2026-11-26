@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31713594726707558956192995199988086782897202">
+      <ide><nNF>000185</nNF><serie>1</serie><dhEmi>2025-11-17</dhEmi></ide>
+      <emit><CNPJ>99708301000131</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99659268000105</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>12835.85</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>54316.71</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>11069.44</vProd></prod></det>
+      <total><vNF>78222.00</vNF><vPIS>1290.66</vPIS><vCOFINS>5944.87</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

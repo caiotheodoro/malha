@@ -1,0 +1,66 @@
+[
+ {
+  "defect_class": "sequence_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "443"
+   }
+  ],
+  "params": {
+   "missing_num_lcto": "443",
+   "renumbered_to": "444"
+  }
+ },
+ {
+  "defect_class": "scan_ineligible_credit_desc",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000030"
+   },
+   {
+    "file": "docs/scans/NFE-000030.png",
+    "record": "OCR",
+    "key": "000030"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000062"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000030",
+   "num_doc": "000030",
+   "scan_id": "NFE-000030",
+   "vl_doc": "26279.97",
+   "scan_descr": "VEICULO PASSEIO SEDAN \u2014 USO DIRETORIA",
+   "pis_cred": "433.62",
+   "cofins_cred": "1997.28"
+  }
+ },
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000430"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000430",
+   "moved_from": "4.02.01",
+   "vl": "13040.35",
+   "vl_doc": "13040.35"
+  }
+ }
+]

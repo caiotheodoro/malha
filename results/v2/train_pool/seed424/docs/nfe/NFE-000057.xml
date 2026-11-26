@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe65836042828543922787615420767880633936531385">
+      <ide><nNF>000057</nNF><serie>1</serie><dhEmi>2025-04-15</dhEmi></ide>
+      <emit><CNPJ>99421840000195</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99840887000193</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>9128.24</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>15315.30</vProd></prod></det>
+      <total><vNF>24443.54</vNF><vPIS>403.32</vPIS><vCOFINS>1857.71</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

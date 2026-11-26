@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75854992050675227337827046134856531603244173">
+      <ide><nNF>000183</nNF><serie>1</serie><dhEmi>2025-11-21</dhEmi></ide>
+      <emit><CNPJ>99979975000170</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99913540000123</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>6318.09</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>15349.18</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>67545.40</vProd></prod></det>
+      <total><vNF>89212.67</vNF><vPIS>1472.01</vPIS><vCOFINS>6780.16</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

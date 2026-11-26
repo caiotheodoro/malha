@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe72028374486248531095939059560351552863903286">
+      <ide><nNF>000208</nNF><serie>1</serie><dhEmi>2025-12-21</dhEmi></ide>
+      <emit><CNPJ>99445930000116</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99093115000135</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>3855.50</vProd></prod></det>
+      <total><vNF>3855.50</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

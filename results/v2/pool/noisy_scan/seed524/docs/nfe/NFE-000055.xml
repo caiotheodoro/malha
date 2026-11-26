@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68584380892586624639211905895883171819880528">
+      <ide><nNF>000055</nNF><serie>1</serie><dhEmi>2025-04-19</dhEmi></ide>
+      <emit><CNPJ>99353142000108</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99011578000100</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>5402.08</vProd></prod></det>
+      <total><vNF>5402.08</vNF><vPIS>89.13</vPIS><vCOFINS>410.56</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05616255500373106147803353698101677055451817">
+      <ide><nNF>000022</nNF><serie>1</serie><dhEmi>2025-02-17</dhEmi></ide>
+      <emit><CNPJ>99486822000191</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99349392000166</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>54961.26</vProd></prod></det>
+      <total><vNF>54961.26</vNF><vPIS>906.86</vPIS><vCOFINS>4177.06</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59771910211509065668437728486633039857279385">
+      <ide><nNF>000125</nNF><serie>1</serie><dhEmi>2025-08-20</dhEmi></ide>
+      <emit><CNPJ>99851926000158</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99217145000106</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>5247.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>10309.44</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>48299.50</vProd></prod></det>
+      <total><vNF>63856.34</vNF><vPIS>1053.63</vPIS><vCOFINS>4853.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

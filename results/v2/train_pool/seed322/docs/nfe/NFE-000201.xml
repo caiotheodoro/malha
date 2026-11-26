@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe96678913703026826297830299786947611763708931">
+      <ide><nNF>000201</nNF><serie>1</serie><dhEmi>2025-12-03</dhEmi></ide>
+      <emit><CNPJ>99773780000170</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99163616000140</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>1827.15</vProd></prod></det>
+      <total><vNF>1827.15</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

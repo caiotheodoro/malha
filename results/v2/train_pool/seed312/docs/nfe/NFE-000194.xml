@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe65351039040863989340471061375620593877674573">
+      <ide><nNF>000194</nNF><serie>1</serie><dhEmi>2025-12-03</dhEmi></ide>
+      <emit><CNPJ>99005889000167</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99688527000118</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>27154.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>2286.97</vProd></prod></det>
+      <total><vNF>29441.37</vNF><vPIS>485.78</vPIS><vCOFINS>2237.54</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

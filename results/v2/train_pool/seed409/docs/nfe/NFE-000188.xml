@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe03779891395222747990756098925339567755203979">
+      <ide><nNF>000188</nNF><serie>1</serie><dhEmi>2025-12-26</dhEmi></ide>
+      <emit><CNPJ>99187317000146</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99157377000116</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>1697.08</vProd></prod></det>
+      <total><vNF>1697.08</vNF><vPIS>28.00</vPIS><vCOFINS>128.98</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

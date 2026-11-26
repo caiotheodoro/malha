@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe88938424493597404917832377770197978386124487">
+      <ide><nNF>000006</nNF><serie>1</serie><dhEmi>2025-01-01</dhEmi></ide>
+      <emit><CNPJ>99495626000183</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99718825000103</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>105613.95</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>84931.47</vProd></prod></det>
+      <total><vNF>190545.42</vNF><vPIS>3144.00</vPIS><vCOFINS>14481.45</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

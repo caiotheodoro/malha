@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09140313004030097170647514022847203792909929">
+      <ide><nNF>000025</nNF><serie>1</serie><dhEmi>2025-02-22</dhEmi></ide>
+      <emit><CNPJ>99979187000184</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99072699000162</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>39263.94</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>4802</NCM><CFOP>1101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>914.70</vProd></prod></det>
+      <total><vNF>40178.64</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

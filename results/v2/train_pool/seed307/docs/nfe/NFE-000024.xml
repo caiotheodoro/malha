@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75405873629343381775643974130434763470327613">
+      <ide><nNF>000024</nNF><serie>1</serie><dhEmi>2025-02-20</dhEmi></ide>
+      <emit><CNPJ>99682733000110</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99802226000173</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>49.00</qCom><uCom>UN</uCom><vProd>39095.14</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>1556</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>5249.70</vProd></prod></det>
+      <total><vNF>44344.84</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

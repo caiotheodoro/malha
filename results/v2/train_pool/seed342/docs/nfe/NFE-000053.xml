@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe70089932082560606166342849263015737159573223">
+      <ide><nNF>000053</nNF><serie>1</serie><dhEmi>2025-04-08</dhEmi></ide>
+      <emit><CNPJ>99593033000150</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99219159000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>24400.48</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>31392.27</vProd></prod></det>
+      <total><vNF>55792.75</vNF><vPIS>920.58</vPIS><vCOFINS>4240.25</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

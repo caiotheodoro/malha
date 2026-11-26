@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe18447925543008844042614393783168171369917889">
+      <ide><nNF>000124</nNF><serie>1</serie><dhEmi>2025-08-01</dhEmi></ide>
+      <emit><CNPJ>99120504000102</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99488847000124</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>35042.70</vProd></prod></det>
+      <total><vNF>35042.70</vNF><vPIS>578.20</vPIS><vCOFINS>2663.25</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

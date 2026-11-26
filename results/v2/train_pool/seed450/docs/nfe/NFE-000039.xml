@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe26424397373616621853157300020528522106181429">
+      <ide><nNF>000039</nNF><serie>1</serie><dhEmi>2025-03-13</dhEmi></ide>
+      <emit><CNPJ>99826082000195</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99517677000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>2671.97</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>7318</NCM><CFOP>2556</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>13565.52</vProd></prod></det>
+      <total><vNF>16237.49</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

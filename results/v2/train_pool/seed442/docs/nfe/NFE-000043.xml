@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe72862609046279053562945715324437956975983967">
+      <ide><nNF>000043</nNF><serie>1</serie><dhEmi>2025-03-03</dhEmi></ide>
+      <emit><CNPJ>99908505000116</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99810197000191</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>16335.55</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>30653.60</vProd></prod></det>
+      <total><vNF>46989.15</vNF><vPIS>775.32</vPIS><vCOFINS>3571.18</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

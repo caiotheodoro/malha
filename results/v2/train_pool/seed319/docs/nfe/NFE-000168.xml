@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe92135838420331316102077596905725345221270411">
+      <ide><nNF>000168</nNF><serie>1</serie><dhEmi>2025-11-08</dhEmi></ide>
+      <emit><CNPJ>99184035000195</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99946587000193</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>98288.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>59396.40</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>46567.98</vProd></prod></det>
+      <total><vNF>204252.78</vNF><vPIS>3370.17</vPIS><vCOFINS>15523.21</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

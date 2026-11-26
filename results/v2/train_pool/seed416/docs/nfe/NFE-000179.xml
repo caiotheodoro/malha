@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe00550545717382223194153437287434778027137349">
+      <ide><nNF>000179</nNF><serie>1</serie><dhEmi>2025-12-28</dhEmi></ide>
+      <emit><CNPJ>99533382000186</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99878564000199</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>52107.22</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>27001.50</vProd></prod></det>
+      <total><vNF>79108.72</vNF><vPIS>1305.29</vPIS><vCOFINS>6012.26</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

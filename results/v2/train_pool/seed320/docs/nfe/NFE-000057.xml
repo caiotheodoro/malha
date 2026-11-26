@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe48264531980638886946101090192455587408995808">
+      <ide><nNF>000057</nNF><serie>1</serie><dhEmi>2025-04-18</dhEmi></ide>
+      <emit><CNPJ>99662620000153</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99535347000104</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>1579.28</vProd></prod></det>
+      <total><vNF>1579.28</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe24825473965664070266299929051735614242238406">
+      <ide><nNF>000182</nNF><serie>1</serie><dhEmi>2025-11-21</dhEmi></ide>
+      <emit><CNPJ>99100174000193</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99889567000128</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>26852.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>5477.04</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>45432.67</vProd></prod></det>
+      <total><vNF>77761.71</vNF><vPIS>1283.07</vPIS><vCOFINS>5909.89</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

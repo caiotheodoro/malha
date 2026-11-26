@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe40040787559598548093716867593696146322099012">
+      <ide><nNF>000117</nNF><serie>1</serie><dhEmi>2025-08-25</dhEmi></ide>
+      <emit><CNPJ>99702841000108</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99637423000184</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>53860.50</vProd></prod></det>
+      <total><vNF>53860.50</vNF><vPIS>888.70</vPIS><vCOFINS>4093.40</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

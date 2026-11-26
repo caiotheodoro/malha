@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35796772943907286896265055303117758963832000">
+      <ide><nNF>000202</nNF><serie>1</serie><dhEmi>2025-12-20</dhEmi></ide>
+      <emit><CNPJ>99179517000157</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99096440000151</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>41002.10</vProd></prod></det>
+      <total><vNF>41002.10</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe15685995224569094703423782199578539212521928">
+      <ide><nNF>000179</nNF><serie>1</serie><dhEmi>2025-10-04</dhEmi></ide>
+      <emit><CNPJ>99231686000199</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99844996000189</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>98003.30</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>19038.60</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>7937.65</vProd></prod></det>
+      <total><vNF>124979.55</vNF><vPIS>2062.16</vPIS><vCOFINS>9498.45</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

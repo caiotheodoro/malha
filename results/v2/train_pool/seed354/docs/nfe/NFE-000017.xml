@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02090881410421905434211490347994293593707759">
+      <ide><nNF>000017</nNF><serie>1</serie><dhEmi>2025-02-12</dhEmi></ide>
+      <emit><CNPJ>99814417000155</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99207436000113</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>17634.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>16427.84</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>71249.04</vProd></prod></det>
+      <total><vNF>105311.28</vNF><vPIS>1737.64</vPIS><vCOFINS>8003.66</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

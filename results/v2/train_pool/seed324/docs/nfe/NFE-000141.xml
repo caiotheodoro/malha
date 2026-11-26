@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09440763546075876449835524313973722992369430">
+      <ide><nNF>000141</nNF><serie>1</serie><dhEmi>2025-10-14</dhEmi></ide>
+      <emit><CNPJ>99149320000175</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99751209000154</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>551.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>8229.90</vProd></prod></det>
+      <total><vNF>8781.40</vNF><vPIS>144.89</vPIS><vCOFINS>667.39</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

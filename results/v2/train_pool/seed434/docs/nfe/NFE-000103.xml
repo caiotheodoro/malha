@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe79569067623055105104480101297757864793672343">
+      <ide><nNF>000103</nNF><serie>1</serie><dhEmi>2025-07-11</dhEmi></ide>
+      <emit><CNPJ>99530661000196</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99072699000162</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>23020.25</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>26095.68</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>7059.48</vProd></prod></det>
+      <total><vNF>56175.41</vNF><vPIS>926.89</vPIS><vCOFINS>4269.33</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe57927148885716697000598759860354312750279065">
+      <ide><nNF>000065</nNF><serie>1</serie><dhEmi>2025-04-14</dhEmi></ide>
+      <emit><CNPJ>99572175000130</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99980056000117</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>29985.41</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>103569.55</vProd></prod></det>
+      <total><vNF>133554.96</vNF><vPIS>2203.66</vPIS><vCOFINS>10150.18</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

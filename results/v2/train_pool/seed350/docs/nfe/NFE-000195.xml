@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62539423829839913235118289749152331988610925">
+      <ide><nNF>000195</nNF><serie>1</serie><dhEmi>2025-12-13</dhEmi></ide>
+      <emit><CNPJ>99068372000117</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99841476000112</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>1556</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>5926.90</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>1515</NCM><CFOP>1556</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>18796.68</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>23283.49</vProd></prod></det>
+      <total><vNF>48007.07</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66333055408253422285313952831102769637720490">
+      <ide><nNF>000174</nNF><serie>1</serie><dhEmi>2025-10-24</dhEmi></ide>
+      <emit><CNPJ>99700199000128</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99976691000120</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>15721.36</vProd></prod></det>
+      <total><vNF>15721.36</vNF><vPIS>259.40</vPIS><vCOFINS>1194.82</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

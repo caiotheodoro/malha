@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe26475187265910936040058816060648989597761080">
+      <ide><nNF>000078</nNF><serie>1</serie><dhEmi>2025-05-07</dhEmi></ide>
+      <emit><CNPJ>99087613000175</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99524155000194</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>1556</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>5445.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8536</NCM><CFOP>1556</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>5410.82</vProd></prod></det>
+      <total><vNF>10856.66</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

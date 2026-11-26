@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe80707643749290525252827635321616264773633847">
+      <ide><nNF>000134</nNF><serie>1</serie><dhEmi>2025-09-09</dhEmi></ide>
+      <emit><CNPJ>99090919000180</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99409933000102</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>15653.30</vProd></prod></det>
+      <total><vNF>15653.30</vNF><vPIS>258.28</vPIS><vCOFINS>1189.65</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

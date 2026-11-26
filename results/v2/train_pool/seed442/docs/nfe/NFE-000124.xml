@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62164544024854647868582633936166194369849930">
+      <ide><nNF>000124</nNF><serie>1</serie><dhEmi>2025-08-25</dhEmi></ide>
+      <emit><CNPJ>99908505000116</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99810197000191</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>31483.32</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>27763.56</vProd></prod></det>
+      <total><vNF>59246.88</vNF><vPIS>977.57</vPIS><vCOFINS>4502.76</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe74381795612570103828065061644349230927340237">
+      <ide><nNF>000061</nNF><serie>1</serie><dhEmi>2025-04-21</dhEmi></ide>
+      <emit><CNPJ>99123038000119</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99261170000197</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>57431.46</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>37586.70</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>24934.46</vProd></prod></det>
+      <total><vNF>119952.62</vNF><vPIS>1979.22</vPIS><vCOFINS>9116.40</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

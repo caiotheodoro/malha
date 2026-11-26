@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe39920206676960239174672509442758262166389258">
+      <ide><nNF>000070</nNF><serie>1</serie><dhEmi>2025-05-16</dhEmi></ide>
+      <emit><CNPJ>99680456000107</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99756926000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>23076.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>60383.73</vProd></prod></det>
+      <total><vNF>83460.29</vNF><vPIS>1377.09</vPIS><vCOFINS>6342.98</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

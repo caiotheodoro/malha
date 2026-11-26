@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe74547582479089538181601386559039017120411485">
+      <ide><nNF>000041</nNF><serie>1</serie><dhEmi>2025-03-05</dhEmi></ide>
+      <emit><CNPJ>99217416000123</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99869675000139</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>27419.34</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>5010.30</vProd></prod></det>
+      <total><vNF>32429.64</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

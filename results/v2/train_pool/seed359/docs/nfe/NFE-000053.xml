@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe20403915397817729222107496196059373544275600">
+      <ide><nNF>000053</nNF><serie>1</serie><dhEmi>2025-04-14</dhEmi></ide>
+      <emit><CNPJ>99908772000193</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99529529000164</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>34363.55</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>31064.88</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>40489.25</vProd></prod></det>
+      <total><vNF>105917.68</vNF><vPIS>1747.64</vPIS><vCOFINS>8049.74</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

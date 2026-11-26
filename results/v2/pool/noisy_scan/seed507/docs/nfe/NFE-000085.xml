@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe29062877372566003106681448766817861697065950">
+      <ide><nNF>000085</nNF><serie>1</serie><dhEmi>2025-05-25</dhEmi></ide>
+      <emit><CNPJ>99128415000102</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99919910000130</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>1818.19</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>19692.33</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>22973.47</vProd></prod></det>
+      <total><vNF>44483.99</vNF><vPIS>733.99</vPIS><vCOFINS>3380.78</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

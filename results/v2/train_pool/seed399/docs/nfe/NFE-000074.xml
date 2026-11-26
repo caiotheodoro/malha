@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe13965198501011787703330187324144933066243045">
+      <ide><nNF>000074</nNF><serie>1</serie><dhEmi>2025-06-16</dhEmi></ide>
+      <emit><CNPJ>99945328000148</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99164040000136</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>38365.84</vProd></prod></det>
+      <total><vNF>38365.84</vNF><vPIS>633.04</vPIS><vCOFINS>2915.80</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

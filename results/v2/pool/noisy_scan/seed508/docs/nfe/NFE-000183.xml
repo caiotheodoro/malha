@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66391136901445710303643680320203287081683660">
+      <ide><nNF>000183</nNF><serie>1</serie><dhEmi>2025-11-23</dhEmi></ide>
+      <emit><CNPJ>99624775000103</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99518878000180</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>46851.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>26301.24</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>41827.80</vProd></prod></det>
+      <total><vNF>114980.04</vNF><vPIS>1897.17</vPIS><vCOFINS>8738.48</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

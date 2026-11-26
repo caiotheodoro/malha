@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe03062001567594455368763737422822402835613630">
+      <ide><nNF>000046</nNF><serie>1</serie><dhEmi>2025-03-19</dhEmi></ide>
+      <emit><CNPJ>99557885000191</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99976691000120</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>47372.21</vProd></prod></det>
+      <total><vNF>47372.21</vNF><vPIS>781.64</vPIS><vCOFINS>3600.29</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

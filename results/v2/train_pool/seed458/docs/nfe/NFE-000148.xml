@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe08875952141859223161162721854533478881607528">
+      <ide><nNF>000148</nNF><serie>1</serie><dhEmi>2025-10-03</dhEmi></ide>
+      <emit><CNPJ>99093151000107</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99635902000161</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>43664.09</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>33568.20</vProd></prod></det>
+      <total><vNF>77232.29</vNF><vPIS>1274.33</vPIS><vCOFINS>5869.65</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

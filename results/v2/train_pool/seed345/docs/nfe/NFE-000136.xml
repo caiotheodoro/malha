@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe40007496914432625850744335088007730703953490">
+      <ide><nNF>000136</nNF><serie>1</serie><dhEmi>2025-09-17</dhEmi></ide>
+      <emit><CNPJ>99783278000140</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99006054000121</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>6026.42</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>1102</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>15328.30</vProd></prod></det>
+      <total><vNF>21354.72</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

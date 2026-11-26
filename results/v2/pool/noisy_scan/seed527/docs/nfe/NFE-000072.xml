@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe22459443628917713946989118495433581293752826">
+      <ide><nNF>000072</nNF><serie>1</serie><dhEmi>2025-05-14</dhEmi></ide>
+      <emit><CNPJ>99737438000114</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99825364000178</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>41165.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>49795.83</vProd></prod></det>
+      <total><vNF>90961.58</vNF><vPIS>1500.87</vPIS><vCOFINS>6913.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

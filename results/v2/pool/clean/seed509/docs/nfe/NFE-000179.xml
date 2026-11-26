@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61152616515788397141404134289136249186306170">
+      <ide><nNF>000179</nNF><serie>1</serie><dhEmi>2025-11-07</dhEmi></ide>
+      <emit><CNPJ>99795738000150</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99220321000169</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>5304.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>4714.20</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>3195.18</vProd></prod></det>
+      <total><vNF>13214.13</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

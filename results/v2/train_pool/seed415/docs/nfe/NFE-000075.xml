@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02845057091039627426259679150281609599420512">
+      <ide><nNF>000075</nNF><serie>1</serie><dhEmi>2025-05-01</dhEmi></ide>
+      <emit><CNPJ>99956034000111</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99258632000117</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>601.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>19786.99</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>43.00</qCom><uCom>UN</uCom><vProd>12814.43</vProd></prod></det>
+      <total><vNF>33203.02</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

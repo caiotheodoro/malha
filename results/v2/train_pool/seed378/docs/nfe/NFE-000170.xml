@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53533849201230137909872945586582953386444678">
+      <ide><nNF>000170</nNF><serie>1</serie><dhEmi>2025-10-22</dhEmi></ide>
+      <emit><CNPJ>99462277000101</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99303901000110</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>8426.05</vProd></prod></det>
+      <total><vNF>8426.05</vNF><vPIS>139.03</vPIS><vCOFINS>640.38</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

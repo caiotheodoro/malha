@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe03807279281949277598407009316102078642968765">
+      <ide><nNF>000067</nNF><serie>1</serie><dhEmi>2025-04-28</dhEmi></ide>
+      <emit><CNPJ>99080579000107</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99303901000110</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>73784.08</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>13123.38</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>95013.36</vProd></prod></det>
+      <total><vNF>181920.82</vNF><vPIS>3001.69</vPIS><vCOFINS>13825.98</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

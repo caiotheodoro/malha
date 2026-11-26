@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe27550217803200336296930882897701841939664680">
+      <ide><nNF>000188</nNF><serie>1</serie><dhEmi>2025-11-27</dhEmi></ide>
+      <emit><CNPJ>99084054000140</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99527169000161</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>13369.52</vProd></prod></det>
+      <total><vNF>13369.52</vNF><vPIS>220.60</vPIS><vCOFINS>1016.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

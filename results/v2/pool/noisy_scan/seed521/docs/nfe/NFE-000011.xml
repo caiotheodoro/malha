@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe39988928753338555479891957464545458511598480">
+      <ide><nNF>000011</nNF><serie>1</serie><dhEmi>2025-01-24</dhEmi></ide>
+      <emit><CNPJ>99834110000116</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99000377000108</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>23834.34</vProd></prod></det>
+      <total><vNF>23834.34</vNF><vPIS>393.27</vPIS><vCOFINS>1811.41</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

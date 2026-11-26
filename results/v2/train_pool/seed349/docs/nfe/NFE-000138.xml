@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe08806248752282650603357054045569076117086756">
+      <ide><nNF>000138</nNF><serie>1</serie><dhEmi>2025-09-18</dhEmi></ide>
+      <emit><CNPJ>99462579000171</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99526670000103</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>36272.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>33988.56</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>RESINA POLIETILENO</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>36133.89</vProd></prod></det>
+      <total><vNF>106395.05</vNF><vPIS>1755.52</vPIS><vCOFINS>8086.02</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

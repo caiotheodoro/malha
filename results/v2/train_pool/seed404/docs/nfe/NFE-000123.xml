@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe19791251849576665182462044834685245202440218">
+      <ide><nNF>000123</nNF><serie>1</serie><dhEmi>2025-07-16</dhEmi></ide>
+      <emit><CNPJ>99348900000191</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99976691000120</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>18035.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>22068.18</vProd></prod></det>
+      <total><vNF>40103.58</vNF><vPIS>661.71</vPIS><vCOFINS>3047.87</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

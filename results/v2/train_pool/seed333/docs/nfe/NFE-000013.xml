@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe29540092055015803756017801208114415926220768">
+      <ide><nNF>000013</nNF><serie>1</serie><dhEmi>2025-02-21</dhEmi></ide>
+      <emit><CNPJ>99096979000100</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99370288000153</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>18515.21</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>21898.08</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>34744.90</vProd></prod></det>
+      <total><vNF>75158.19</vNF><vPIS>1240.11</vPIS><vCOFINS>5712.02</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

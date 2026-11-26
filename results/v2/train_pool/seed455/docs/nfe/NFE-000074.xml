@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe83042855881063818303665944690728051644726396">
+      <ide><nNF>000074</nNF><serie>1</serie><dhEmi>2025-06-15</dhEmi></ide>
+      <emit><CNPJ>99685512000104</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99400846000186</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>25052.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>38814.58</vProd></prod></det>
+      <total><vNF>63867.38</vNF><vPIS>1053.81</vPIS><vCOFINS>4853.92</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

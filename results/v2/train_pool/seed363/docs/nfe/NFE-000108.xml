@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe21667702202334863610432092007779534844051559">
+      <ide><nNF>000108</nNF><serie>1</serie><dhEmi>2025-07-01</dhEmi></ide>
+      <emit><CNPJ>99313040000150</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99866651000126</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>72096.25</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>56648.48</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>2174.48</vProd></prod></det>
+      <total><vNF>130919.21</vNF><vPIS>2160.17</vPIS><vCOFINS>9949.86</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

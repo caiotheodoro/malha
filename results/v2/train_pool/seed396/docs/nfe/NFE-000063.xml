@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe86959621759959362643129885257382136579230550">
+      <ide><nNF>000063</nNF><serie>1</serie><dhEmi>2025-04-11</dhEmi></ide>
+      <emit><CNPJ>99330765000157</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99293552000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>3477.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>61401.49</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>32480.28</vProd></prod></det>
+      <total><vNF>97359.52</vNF><vPIS>1606.43</vPIS><vCOFINS>7399.32</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

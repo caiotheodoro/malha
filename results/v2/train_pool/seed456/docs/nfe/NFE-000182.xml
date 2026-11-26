@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01242130715195098839199173126197510586998422">
+      <ide><nNF>000182</nNF><serie>1</serie><dhEmi>2025-11-21</dhEmi></ide>
+      <emit><CNPJ>99766391000117</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99488847000124</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>61432.15</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>51693.42</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>79205.00</vProd></prod></det>
+      <total><vNF>192330.57</vNF><vPIS>3173.45</vPIS><vCOFINS>14617.12</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

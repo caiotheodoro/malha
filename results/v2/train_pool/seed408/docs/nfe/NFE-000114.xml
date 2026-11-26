@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe32387093880373259102792726293202672323199301">
+      <ide><nNF>000114</nNF><serie>1</serie><dhEmi>2025-07-07</dhEmi></ide>
+      <emit><CNPJ>99842633000104</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99277878000136</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>21554.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>29623.08</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>5998.64</vProd></prod></det>
+      <total><vNF>57176.22</vNF><vPIS>943.41</vPIS><vCOFINS>4345.39</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

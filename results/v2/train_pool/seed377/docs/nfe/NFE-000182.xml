@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe84152708684922085428838232555153834214564079">
+      <ide><nNF>000182</nNF><serie>1</serie><dhEmi>2025-11-02</dhEmi></ide>
+      <emit><CNPJ>99256785000125</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99527169000161</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>87767.08</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>29424.78</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>67984.50</vProd></prod></det>
+      <total><vNF>185176.36</vNF><vPIS>3055.41</vPIS><vCOFINS>14073.40</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

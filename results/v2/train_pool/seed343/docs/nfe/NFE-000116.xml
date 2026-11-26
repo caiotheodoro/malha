@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01202060132278983078137137741853797293626422">
+      <ide><nNF>000116</nNF><serie>1</serie><dhEmi>2025-09-17</dhEmi></ide>
+      <emit><CNPJ>99335308000155</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99523649000154</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>7704.70</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>61708.02</vProd></prod></det>
+      <total><vNF>69412.72</vNF><vPIS>1145.31</vPIS><vCOFINS>5275.37</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

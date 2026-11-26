@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe80262654642846091013581061998104638159867750">
+      <ide><nNF>000073</nNF><serie>1</serie><dhEmi>2025-05-18</dhEmi></ide>
+      <emit><CNPJ>99399795000110</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99595638000180</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>6046.20</vProd></prod></det>
+      <total><vNF>6046.20</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

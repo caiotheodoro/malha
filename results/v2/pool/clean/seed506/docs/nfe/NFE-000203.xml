@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe49937533721904654999605483653452511512013258">
+      <ide><nNF>000203</nNF><serie>1</serie><dhEmi>2025-11-13</dhEmi></ide>
+      <emit><CNPJ>99927719000130</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99281330000160</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>1670.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>26242.50</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>9660.30</vProd></prod></det>
+      <total><vNF>37573.55</vNF><vPIS>619.96</vPIS><vCOFINS>2855.59</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

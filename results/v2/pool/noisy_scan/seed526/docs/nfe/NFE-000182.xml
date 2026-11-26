@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75207326440915610127289745222082691184825007">
+      <ide><nNF>000182</nNF><serie>1</serie><dhEmi>2025-11-26</dhEmi></ide>
+      <emit><CNPJ>99355281000162</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99223981000101</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>44560.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>2556</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>10724.37</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8536</NCM><CFOP>2556</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>4342.94</vProd></prod></det>
+      <total><vNF>59628.19</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

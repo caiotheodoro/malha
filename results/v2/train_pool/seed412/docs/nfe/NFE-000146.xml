@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78270538486212924902434264319668457189835966">
+      <ide><nNF>000146</nNF><serie>1</serie><dhEmi>2025-09-12</dhEmi></ide>
+      <emit><CNPJ>99204885000108</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99906637000109</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>40864.56</vProd></prod></det>
+      <total><vNF>40864.56</vNF><vPIS>674.27</vPIS><vCOFINS>3105.71</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

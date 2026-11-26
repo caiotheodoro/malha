@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09017560111416460356323377347978406818699293">
+      <ide><nNF>000086</nNF><serie>1</serie><dhEmi>2025-06-16</dhEmi></ide>
+      <emit><CNPJ>99822054000108</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99602329000190</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>7318</NCM><CFOP>1102</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>12432.37</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>43.00</qCom><uCom>UN</uCom><vProd>1391.05</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>13968.25</vProd></prod></det>
+      <total><vNF>27791.67</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

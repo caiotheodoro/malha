@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe76337147596428171924819540758396672799623226">
+      <ide><nNF>000203</nNF><serie>1</serie><dhEmi>2025-12-04</dhEmi></ide>
+      <emit><CNPJ>99090973000126</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99311656000192</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>9278.71</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>82604.10</vProd></prod></det>
+      <total><vNF>91882.81</vNF><vPIS>1516.07</vPIS><vCOFINS>6983.09</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

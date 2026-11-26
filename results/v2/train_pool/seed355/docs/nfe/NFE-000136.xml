@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe92981307311905178285105175958166710398094364">
+      <ide><nNF>000136</nNF><serie>1</serie><dhEmi>2025-08-17</dhEmi></ide>
+      <emit><CNPJ>99686222000177</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99115838000198</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>15930.03</vProd></prod></det>
+      <total><vNF>15930.03</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

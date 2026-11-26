@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe06922254270855097394328648651544116172970565">
+      <ide><nNF>000108</nNF><serie>1</serie><dhEmi>2025-07-03</dhEmi></ide>
+      <emit><CNPJ>99678349000144</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99115150000108</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>4477.55</vProd></prod></det>
+      <total><vNF>4477.55</vNF><vPIS>73.88</vPIS><vCOFINS>340.29</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

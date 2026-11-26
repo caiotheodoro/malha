@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe57459809176768472933745925389432575964309829">
+      <ide><nNF>000090</nNF><serie>1</serie><dhEmi>2025-06-28</dhEmi></ide>
+      <emit><CNPJ>99323517000189</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99973571000170</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>5221.72</vProd></prod></det>
+      <total><vNF>5221.72</vNF><vPIS>86.16</vPIS><vCOFINS>396.85</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

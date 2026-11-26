@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01396499387544570925107322671441930715061737">
+      <ide><nNF>000080</nNF><serie>1</serie><dhEmi>2025-05-03</dhEmi></ide>
+      <emit><CNPJ>99421736000109</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99610033000110</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2201</NCM><CFOP>2556</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>3520.98</vProd></prod></det>
+      <total><vNF>3520.98</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

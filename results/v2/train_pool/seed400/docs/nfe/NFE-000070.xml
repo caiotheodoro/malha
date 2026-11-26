@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe23695482795946922317853074786093688101115811">
+      <ide><nNF>000070</nNF><serie>1</serie><dhEmi>2025-05-21</dhEmi></ide>
+      <emit><CNPJ>99097304000186</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99589196000169</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>1538.24</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>9111.33</vProd></prod></det>
+      <total><vNF>10649.57</vNF><vPIS>175.72</vPIS><vCOFINS>809.37</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

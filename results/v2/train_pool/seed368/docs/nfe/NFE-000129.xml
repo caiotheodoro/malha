@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe19461617182208059900039233854299041743613790">
+      <ide><nNF>000129</nNF><serie>1</serie><dhEmi>2025-08-15</dhEmi></ide>
+      <emit><CNPJ>99439627000100</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99610033000110</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>26842.08</vProd></prod></det>
+      <total><vNF>26842.08</vNF><vPIS>442.89</vPIS><vCOFINS>2040.00</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

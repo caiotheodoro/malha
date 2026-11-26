@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe41183386795813332625419402395785039789756892">
+      <ide><nNF>000149</nNF><serie>1</serie><dhEmi>2025-11-09</dhEmi></ide>
+      <emit><CNPJ>99500557000159</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99523649000154</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>22592.64</vProd></prod></det>
+      <total><vNF>22592.64</vNF><vPIS>372.78</vPIS><vCOFINS>1717.04</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

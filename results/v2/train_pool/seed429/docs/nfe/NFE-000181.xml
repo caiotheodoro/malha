@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38754040053186311183895060007323419198357963">
+      <ide><nNF>000181</nNF><serie>1</serie><dhEmi>2025-11-07</dhEmi></ide>
+      <emit><CNPJ>99937321000184</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99021223000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>4843.34</vProd></prod></det>
+      <total><vNF>4843.34</vNF><vPIS>79.92</vPIS><vCOFINS>368.09</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

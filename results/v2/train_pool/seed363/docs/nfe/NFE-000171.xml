@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe26020638789462409695764615122426109309861124">
+      <ide><nNF>000171</nNF><serie>1</serie><dhEmi>2025-10-18</dhEmi></ide>
+      <emit><CNPJ>99353368000109</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99866651000126</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>9403</NCM><CFOP>2108</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>4267.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>20112.84</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>1101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>23606.58</vProd></prod></det>
+      <total><vNF>47986.77</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

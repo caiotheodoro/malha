@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe14728246946427995350571170344011008581337157">
+      <ide><nNF>000126</nNF><serie>1</serie><dhEmi>2025-08-19</dhEmi></ide>
+      <emit><CNPJ>99201846000157</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99780312000122</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>11703.50</vProd></prod></det>
+      <total><vNF>11703.50</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

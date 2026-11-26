@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe40639283980335870816690150837809047587264090">
+      <ide><nNF>000050</nNF><serie>1</serie><dhEmi>2025-04-26</dhEmi></ide>
+      <emit><CNPJ>99090973000126</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99311656000192</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>19076.96</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>21360.50</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>8639.20</vProd></prod></det>
+      <total><vNF>49076.66</vNF><vPIS>809.76</vPIS><vCOFINS>3729.83</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

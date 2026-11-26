@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe19010790704915005355949345521410534018074023">
+      <ide><nNF>000111</nNF><serie>1</serie><dhEmi>2025-07-20</dhEmi></ide>
+      <emit><CNPJ>99542187000112</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99067106000170</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>4757.61</vProd></prod></det>
+      <total><vNF>4757.61</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

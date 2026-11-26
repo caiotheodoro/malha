@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05528716643310447448055178638727603270322596">
+      <ide><nNF>000077</nNF><serie>1</serie><dhEmi>2025-05-08</dhEmi></ide>
+      <emit><CNPJ>99438310000150</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99391180000147</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>13379.55</vProd></prod></det>
+      <total><vNF>13379.55</vNF><vPIS>220.76</vPIS><vCOFINS>1016.85</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

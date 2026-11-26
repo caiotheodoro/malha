@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30345512952899791000803017645586410437989211">
+      <ide><nNF>000168</nNF><serie>1</serie><dhEmi>2025-11-24</dhEmi></ide>
+      <emit><CNPJ>99381390000154</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99122167000192</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>87337.77</vProd></prod></det>
+      <total><vNF>87337.77</vNF><vPIS>1441.07</vPIS><vCOFINS>6637.67</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

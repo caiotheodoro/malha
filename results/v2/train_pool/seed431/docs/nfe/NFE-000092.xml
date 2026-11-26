@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe37214735910378669890029697161254093256327737">
+      <ide><nNF>000092</nNF><serie>1</serie><dhEmi>2025-06-19</dhEmi></ide>
+      <emit><CNPJ>99036222000121</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99815041000101</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>24431.36</vProd></prod></det>
+      <total><vNF>24431.36</vNF><vPIS>403.12</vPIS><vCOFINS>1856.78</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

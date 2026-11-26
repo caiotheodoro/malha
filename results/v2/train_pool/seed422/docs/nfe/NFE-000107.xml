@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe45807657616902767566506818266625696836940210">
+      <ide><nNF>000107</nNF><serie>1</serie><dhEmi>2025-07-28</dhEmi></ide>
+      <emit><CNPJ>99176635000101</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99306330000177</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>6358.16</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>1392.30</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>1556</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>1724.22</vProd></prod></det>
+      <total><vNF>9474.68</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

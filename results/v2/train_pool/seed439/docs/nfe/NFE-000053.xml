@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62124834827731023161149228974093857381332934">
+      <ide><nNF>000053</nNF><serie>1</serie><dhEmi>2025-04-18</dhEmi></ide>
+      <emit><CNPJ>99533560000179</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99345029000172</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>98186.20</vProd></prod></det>
+      <total><vNF>98186.20</vNF><vPIS>1620.07</vPIS><vCOFINS>7462.15</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

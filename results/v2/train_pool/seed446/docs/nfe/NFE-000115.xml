@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe49576205059598234356420899770378908361833974">
+      <ide><nNF>000115</nNF><serie>1</serie><dhEmi>2025-07-25</dhEmi></ide>
+      <emit><CNPJ>99913081000188</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99802700000167</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>59.00</qCom><uCom>UN</uCom><vProd>39685.17</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>43.00</qCom><uCom>UN</uCom><vProd>13769.89</vProd></prod></det>
+      <total><vNF>53455.06</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

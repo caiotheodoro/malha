@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe50102130002379132744676551239233602785205292">
+      <ide><nNF>000075</nNF><serie>1</serie><dhEmi>2025-04-01</dhEmi></ide>
+      <emit><CNPJ>99894622000178</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99854303000139</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>2556</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>648.90</vProd></prod></det>
+      <total><vNF>648.90</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75957792483363202266597904693484248271764440">
+      <ide><nNF>000006</nNF><serie>1</serie><dhEmi>2025-01-18</dhEmi></ide>
+      <emit><CNPJ>99661087000105</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99478462000186</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>7607.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>8025.60</vProd></prod></det>
+      <total><vNF>15632.60</vNF><vPIS>257.94</vPIS><vCOFINS>1188.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

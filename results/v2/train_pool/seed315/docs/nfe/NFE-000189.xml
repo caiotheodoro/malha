@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe48509817611404691972068546633581396916417499">
+      <ide><nNF>000189</nNF><serie>1</serie><dhEmi>2025-12-13</dhEmi></ide>
+      <emit><CNPJ>99103678000167</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99725124000100</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>45.00</qCom><uCom>UN</uCom><vProd>23209.65</vProd></prod></det>
+      <total><vNF>23209.65</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

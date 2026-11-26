@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66017619314729122724913212802707114989303332">
+      <ide><nNF>000163</nNF><serie>1</serie><dhEmi>2025-10-04</dhEmi></ide>
+      <emit><CNPJ>99274368000105</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99219159000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>22032.14</vProd></prod></det>
+      <total><vNF>22032.14</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

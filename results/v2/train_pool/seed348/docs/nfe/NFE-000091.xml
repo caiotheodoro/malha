@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64301481515937540172934217051699404643138400">
+      <ide><nNF>000091</nNF><serie>1</serie><dhEmi>2025-06-19</dhEmi></ide>
+      <emit><CNPJ>99066430000173</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99805654000150</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>37529.37</vProd></prod></det>
+      <total><vNF>37529.37</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

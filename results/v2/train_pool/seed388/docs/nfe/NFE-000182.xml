@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe41515504663154630629456316723643788065697601">
+      <ide><nNF>000182</nNF><serie>1</serie><dhEmi>2025-12-19</dhEmi></ide>
+      <emit><CNPJ>99287767000100</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99364432000149</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>7318</NCM><CFOP>1102</CFOP><qCom>48.00</qCom><uCom>UN</uCom><vProd>13842.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>1101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>925.44</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>2101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>4870.88</vProd></prod></det>
+      <total><vNF>19639.04</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

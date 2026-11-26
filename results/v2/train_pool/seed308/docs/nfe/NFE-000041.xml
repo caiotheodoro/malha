@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16299637803254809528955482651133514140387657">
+      <ide><nNF>000041</nNF><serie>1</serie><dhEmi>2025-03-25</dhEmi></ide>
+      <emit><CNPJ>99179205000143</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99155342000148</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>24522.48</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>29034.40</vProd></prod></det>
+      <total><vNF>53556.88</vNF><vPIS>883.69</vPIS><vCOFINS>4070.32</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

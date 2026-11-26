@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe54240794367452748678018445652412665905382254">
+      <ide><nNF>000152</nNF><serie>1</serie><dhEmi>2025-09-26</dhEmi></ide>
+      <emit><CNPJ>99789899000130</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99389360000194</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>1556</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>28019.06</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3904</NCM><CFOP>1556</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>14116.16</vProd></prod></det>
+      <total><vNF>42135.22</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16519826272277655861993825642394440848680153">
+      <ide><nNF>000026</nNF><serie>1</serie><dhEmi>2025-02-08</dhEmi></ide>
+      <emit><CNPJ>99014695000128</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99878956000158</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>3570.64</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>62038.80</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>80593.92</vProd></prod></det>
+      <total><vNF>146203.36</vNF><vPIS>2412.36</vPIS><vCOFINS>11111.46</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

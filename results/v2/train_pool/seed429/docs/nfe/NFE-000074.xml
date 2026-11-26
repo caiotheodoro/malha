@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe32935040061462178287675052366363376713853713">
+      <ide><nNF>000074</nNF><serie>1</serie><dhEmi>2025-04-13</dhEmi></ide>
+      <emit><CNPJ>99923165000100</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99021223000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>8256.45</vProd></prod></det>
+      <total><vNF>8256.45</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

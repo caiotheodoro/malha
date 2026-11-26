@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe99395038852799804828658011272309974415135226">
+      <ide><nNF>000129</nNF><serie>1</serie><dhEmi>2025-08-12</dhEmi></ide>
+      <emit><CNPJ>99305810000113</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99096440000151</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2710</NCM><CFOP>2108</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>5513.52</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>6361.20</vProd></prod></det>
+      <total><vNF>11874.72</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

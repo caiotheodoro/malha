@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe18406419116165256403868787945733112677637931">
+      <ide><nNF>000130</nNF><serie>1</serie><dhEmi>2025-08-02</dhEmi></ide>
+      <emit><CNPJ>99074601000106</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99511482000101</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>19325.29</vProd></prod></det>
+      <total><vNF>19325.29</vNF><vPIS>318.87</vPIS><vCOFINS>1468.72</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

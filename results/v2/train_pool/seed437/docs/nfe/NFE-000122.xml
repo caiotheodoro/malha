@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe11846033996033800240352003953985731477423148">
+      <ide><nNF>000122</nNF><serie>1</serie><dhEmi>2025-08-17</dhEmi></ide>
+      <emit><CNPJ>99040436000171</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99103562000128</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>14198.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>87815.35</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>1965.81</vProd></prod></det>
+      <total><vNF>103979.56</vNF><vPIS>1715.66</vPIS><vCOFINS>7902.45</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

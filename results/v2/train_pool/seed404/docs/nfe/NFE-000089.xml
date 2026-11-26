@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe12008726583084244292501976472299360141666149">
+      <ide><nNF>000089</nNF><serie>1</serie><dhEmi>2025-05-08</dhEmi></ide>
+      <emit><CNPJ>99461997000144</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99976691000120</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>2086.40</vProd></prod></det>
+      <total><vNF>2086.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

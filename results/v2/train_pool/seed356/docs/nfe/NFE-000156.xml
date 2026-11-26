@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78505971490997799393378451312619171151686436">
+      <ide><nNF>000156</nNF><serie>1</serie><dhEmi>2025-09-25</dhEmi></ide>
+      <emit><CNPJ>99864066000197</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99494303000175</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>16604.94</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>21683.20</vProd></prod></det>
+      <total><vNF>38288.14</vNF><vPIS>631.75</vPIS><vCOFINS>2909.90</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

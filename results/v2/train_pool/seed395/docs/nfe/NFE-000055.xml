@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe86788191343416782050655017264817630426225101">
+      <ide><nNF>000055</nNF><serie>1</serie><dhEmi>2025-05-05</dhEmi></ide>
+      <emit><CNPJ>99124044000190</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99353006000100</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>2304.68</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>33206.70</vProd></prod></det>
+      <total><vNF>35511.38</vNF><vPIS>585.94</vPIS><vCOFINS>2698.86</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

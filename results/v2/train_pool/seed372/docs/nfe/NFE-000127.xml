@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34948448537687011431200442956874193491426175">
+      <ide><nNF>000127</nNF><serie>1</serie><dhEmi>2025-07-11</dhEmi></ide>
+      <emit><CNPJ>99598084000174</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99741872000178</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>575.92</vProd></prod></det>
+      <total><vNF>575.92</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

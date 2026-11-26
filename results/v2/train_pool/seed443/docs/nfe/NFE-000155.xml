@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59632840651254256743018349401985419117555652">
+      <ide><nNF>000155</nNF><serie>1</serie><dhEmi>2025-10-10</dhEmi></ide>
+      <emit><CNPJ>99984898000147</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99022317000196</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>65822.38</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>83711.32</vProd></prod></det>
+      <total><vNF>149533.70</vNF><vPIS>2467.31</vPIS><vCOFINS>11364.56</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

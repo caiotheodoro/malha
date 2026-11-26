@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe41472881708092800169995206387453220890492576">
+      <ide><nNF>000041</nNF><serie>1</serie><dhEmi>2025-03-01</dhEmi></ide>
+      <emit><CNPJ>99688741000174</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99190563000157</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>4764.62</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>55593.12</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>9835.56</vProd></prod></det>
+      <total><vNF>70193.30</vNF><vPIS>1158.19</vPIS><vCOFINS>5334.69</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

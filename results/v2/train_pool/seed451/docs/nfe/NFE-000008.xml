@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe22624704092533858511022674766560202233115592">
+      <ide><nNF>000008</nNF><serie>1</serie><dhEmi>2025-01-11</dhEmi></ide>
+      <emit><CNPJ>99351092000111</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99621480000175</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>9403</NCM><CFOP>2108</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>3127.93</vProd></prod></det>
+      <total><vNF>3127.93</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66952675812422601079008921994996831282040361">
+      <ide><nNF>000215</nNF><serie>1</serie><dhEmi>2025-12-03</dhEmi></ide>
+      <emit><CNPJ>99742397000154</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99854303000139</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>52.00</qCom><uCom>UN</uCom><vProd>40386.32</vProd></prod></det>
+      <total><vNF>40386.32</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

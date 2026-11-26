@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64293961533023539229088886967245964387602755">
+      <ide><nNF>000025</nNF><serie>1</serie><dhEmi>2025-02-10</dhEmi></ide>
+      <emit><CNPJ>99813172000141</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99919910000130</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>56092.75</vProd></prod></det>
+      <total><vNF>56092.75</vNF><vPIS>925.53</vPIS><vCOFINS>4263.05</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

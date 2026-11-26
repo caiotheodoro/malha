@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe46806692505564386635485586332140585711941920">
+      <ide><nNF>000099</nNF><serie>1</serie><dhEmi>2025-06-21</dhEmi></ide>
+      <emit><CNPJ>99837994000162</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99973571000170</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>6150.20</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>10989.72</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>48216.60</vProd></prod></det>
+      <total><vNF>65356.52</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

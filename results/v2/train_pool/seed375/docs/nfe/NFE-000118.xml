@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53674577839047527402566874694182812165259071">
+      <ide><nNF>000118</nNF><serie>1</serie><dhEmi>2025-08-13</dhEmi></ide>
+      <emit><CNPJ>99093971000190</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99382922000178</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>7078.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>23977.96</vProd></prod></det>
+      <total><vNF>31056.46</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

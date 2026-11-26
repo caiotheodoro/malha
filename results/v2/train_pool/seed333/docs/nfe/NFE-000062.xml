@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe11941687892720068241566219014126855363777740">
+      <ide><nNF>000062</nNF><serie>1</serie><dhEmi>2025-04-24</dhEmi></ide>
+      <emit><CNPJ>99021989000187</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99370288000153</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>1515</NCM><CFOP>1101</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>430.58</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>4034.20</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>15663.46</vProd></prod></det>
+      <total><vNF>20128.24</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

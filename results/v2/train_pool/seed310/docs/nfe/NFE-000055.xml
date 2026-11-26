@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09092705104879669262329838016949331318645582">
+      <ide><nNF>000055</nNF><serie>1</serie><dhEmi>2025-04-05</dhEmi></ide>
+      <emit><CNPJ>99182584000120</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99198169000165</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>49589.82</vProd></prod></det>
+      <total><vNF>49589.82</vNF><vPIS>818.23</vPIS><vCOFINS>3768.83</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

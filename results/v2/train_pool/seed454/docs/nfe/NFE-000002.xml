@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe11480684624149128843806957378488411163546835">
+      <ide><nNF>000002</nNF><serie>1</serie><dhEmi>2025-01-24</dhEmi></ide>
+      <emit><CNPJ>99275712000180</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99616028000115</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>30628.62</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>11547.58</vProd></prod></det>
+      <total><vNF>42176.20</vNF><vPIS>695.91</vPIS><vCOFINS>3205.39</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59810807520325001434322856486621545465286225">
+      <ide><nNF>000173</nNF><serie>1</serie><dhEmi>2025-10-07</dhEmi></ide>
+      <emit><CNPJ>99400856000111</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99583815000108</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>1959.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>48960.45</vProd></prod></det>
+      <total><vNF>50920.05</vNF><vPIS>840.18</vPIS><vCOFINS>3869.92</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

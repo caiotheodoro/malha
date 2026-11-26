@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe13590865800612697545519578925817412461364911">
+      <ide><nNF>000073</nNF><serie>1</serie><dhEmi>2025-05-20</dhEmi></ide>
+      <emit><CNPJ>99525265000170</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99020906000135</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>9128.73</vProd></prod></det>
+      <total><vNF>9128.73</vNF><vPIS>150.62</vPIS><vCOFINS>693.78</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

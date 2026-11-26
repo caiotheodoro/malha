@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe49797469069510299473349312230172154603595378">
+      <ide><nNF>000108</nNF><serie>1</serie><dhEmi>2025-08-17</dhEmi></ide>
+      <emit><CNPJ>99557030000160</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99869675000139</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>3197.22</vProd></prod></det>
+      <total><vNF>3197.22</vNF><vPIS>52.75</vPIS><vCOFINS>242.99</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

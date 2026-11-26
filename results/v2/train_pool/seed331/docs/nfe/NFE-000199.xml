@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64846407280155024030226728690562317689859617">
+      <ide><nNF>000199</nNF><serie>1</serie><dhEmi>2025-12-01</dhEmi></ide>
+      <emit><CNPJ>99760617000172</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99913540000123</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>17531.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>51725.28</vProd></prod></det>
+      <total><vNF>69257.03</vNF><vPIS>1142.74</vPIS><vCOFINS>5263.53</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

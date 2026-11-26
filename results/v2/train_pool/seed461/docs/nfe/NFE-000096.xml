@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe40863151477226339987826950696662294280496835">
+      <ide><nNF>000096</nNF><serie>1</serie><dhEmi>2025-06-14</dhEmi></ide>
+      <emit><CNPJ>99655523000133</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99796750000189</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>29076.80</vProd></prod></det>
+      <total><vNF>29076.80</vNF><vPIS>479.77</vPIS><vCOFINS>2209.84</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

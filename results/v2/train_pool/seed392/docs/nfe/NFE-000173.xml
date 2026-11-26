@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe22629545909979606847870358261367974750819867">
+      <ide><nNF>000173</nNF><serie>1</serie><dhEmi>2025-11-04</dhEmi></ide>
+      <emit><CNPJ>99801061000115</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99482474000184</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>1101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>10113.12</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>2090.88</vProd></prod></det>
+      <total><vNF>12204.00</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

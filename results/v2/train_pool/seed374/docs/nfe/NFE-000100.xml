@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe06561010430771868925215353189207288145568121">
+      <ide><nNF>000100</nNF><serie>1</serie><dhEmi>2025-07-19</dhEmi></ide>
+      <emit><CNPJ>99320128000108</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99162985000119</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>74921.21</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>20300.85</vProd></prod></det>
+      <total><vNF>95222.06</vNF><vPIS>1571.16</vPIS><vCOFINS>7236.88</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

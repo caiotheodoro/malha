@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe65083674748535161216774178174064174605051124">
+      <ide><nNF>000037</nNF><serie>1</serie><dhEmi>2025-03-03</dhEmi></ide>
+      <emit><CNPJ>99312328000100</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99906637000109</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>270.92</vProd></prod></det>
+      <total><vNF>270.92</vNF><vPIS>4.47</vPIS><vCOFINS>20.59</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

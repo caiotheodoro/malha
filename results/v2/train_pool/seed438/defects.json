@@ -1,0 +1,43 @@
+[
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000473"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000473",
+   "moved_from": "4.02.01",
+   "vl": "15406.86",
+   "vl_doc": "15406.86"
+  }
+ },
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000211"
+   },
+   {
+    "file": "docs/nfe/NFE-000211.xml",
+    "record": "NFe",
+    "key": "000211"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000211",
+   "num_doc": "000211",
+   "vl_doc": "33502.40"
+  }
+ }
+]

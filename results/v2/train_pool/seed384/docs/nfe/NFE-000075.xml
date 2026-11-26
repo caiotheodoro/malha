@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe08665949493583523119814950594508632028160135">
+      <ide><nNF>000075</nNF><serie>1</serie><dhEmi>2025-05-14</dhEmi></ide>
+      <emit><CNPJ>99643887000101</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99050288000176</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>13386.42</vProd></prod></det>
+      <total><vNF>13386.42</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

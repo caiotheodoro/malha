@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe00985631774145763591273178004204462948891679">
+      <ide><nNF>000135</nNF><serie>1</serie><dhEmi>2025-07-16</dhEmi></ide>
+      <emit><CNPJ>99175658000100</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99063340000129</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>2815.00</vProd></prod></det>
+      <total><vNF>2815.00</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

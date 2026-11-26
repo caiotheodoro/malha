@@ -456,3 +456,18 @@ can never be confused with v4-pro measurements. The 7 diagnostic v4-pro
 episodes were purged. This changes what the deepseek cell measures (a cheaper,
 weaker model) — it is a family substitution, disclosed in the paper's arm
 specification, and the gemini-flash comparison is unaffected.
+
+## D031 — SFT degeneracy: instant-submit; expert traces gain mandatory depth (2026-11-25)
+
+First MLX SFT checkpoint (320 iters, loss 0.059) passed the literal behavioral
+gate but is degenerate on locked seeds: episodes end in 2 tool calls (6-8s),
+true positives attributable entirely to the deterministic baseline. Root cause
+is the expert-trace distribution: mean 5 calls with many 2-4 call traces, and
+clean-negative traces teaching survey→submit with no investigation. Fix:
+expert synthesis now mandates investigation depth on every world — scan
+inspection, a postings-vs-docs coverage cross-check, and a transitória probe
+before negative commitment — so investigation-before-commitment is the learned
+pattern. The v1 checkpoint and its eval rows are discarded; retraining on the
+regenerated distribution. This is exactly the failure the Stage-1 screen
+exists to catch; the gate probe is strengthened to require >=1 flag on EACH
+probe world of a defective world, not aggregate.

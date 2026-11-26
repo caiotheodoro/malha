@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05571665046903547892037310363974319134533809">
+      <ide><nNF>000091</nNF><serie>1</serie><dhEmi>2025-06-22</dhEmi></ide>
+      <emit><CNPJ>99227693000117</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99878956000158</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>16147.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>19225.70</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>51012.39</vProd></prod></det>
+      <total><vNF>86385.93</vNF><vPIS>1425.37</vPIS><vCOFINS>6565.33</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

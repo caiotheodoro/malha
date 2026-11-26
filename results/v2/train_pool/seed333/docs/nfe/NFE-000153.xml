@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe76765849080742915367619402988844829720672628">
+      <ide><nNF>000153</nNF><serie>1</serie><dhEmi>2025-10-25</dhEmi></ide>
+      <emit><CNPJ>99096979000100</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99370288000153</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>16313.15</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>27900.62</vProd></prod></det>
+      <total><vNF>44213.77</vNF><vPIS>729.53</vPIS><vCOFINS>3360.25</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe52996272811479700442788902002245202514556901">
+      <ide><nNF>000062</nNF><serie>1</serie><dhEmi>2025-04-27</dhEmi></ide>
+      <emit><CNPJ>99420790000121</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99478462000186</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>30013.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>59961.72</vProd></prod></det>
+      <total><vNF>89975.52</vNF><vPIS>1484.60</vPIS><vCOFINS>6838.14</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

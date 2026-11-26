@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe87847872875929305923695189156289028911082551">
+      <ide><nNF>000126</nNF><serie>1</serie><dhEmi>2025-08-28</dhEmi></ide>
+      <emit><CNPJ>99498440000188</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99810197000191</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>50545.44</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>90449.10</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>4763.01</vProd></prod></det>
+      <total><vNF>145757.55</vNF><vPIS>2405.00</vPIS><vCOFINS>11077.57</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78347268542919643728239066199540697496240038">
+      <ide><nNF>000130</nNF><serie>1</serie><dhEmi>2025-08-25</dhEmi></ide>
+      <emit><CNPJ>99470067000157</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99419227000133</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>2439.89</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>6829.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>5967.84</vProd></prod></det>
+      <total><vNF>15236.73</vNF><vPIS>251.41</vPIS><vCOFINS>1157.99</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

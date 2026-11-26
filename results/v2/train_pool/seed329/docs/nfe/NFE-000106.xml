@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16722522053082511784022148614235885055960245">
+      <ide><nNF>000106</nNF><serie>1</serie><dhEmi>2025-07-18</dhEmi></ide>
+      <emit><CNPJ>99848928000198</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99323815000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>10311.70</vProd></prod></det>
+      <total><vNF>10311.70</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

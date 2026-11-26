@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe46028125813656564860944429565065535531315404">
+      <ide><nNF>000197</nNF><serie>1</serie><dhEmi>2025-12-11</dhEmi></ide>
+      <emit><CNPJ>99159612000199</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99863318000163</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>73507.28</vProd></prod></det>
+      <total><vNF>73507.28</vNF><vPIS>1212.87</vPIS><vCOFINS>5586.55</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

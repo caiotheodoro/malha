@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe88606529176261338218899666229652454903289725">
+      <ide><nNF>000191</nNF><serie>1</serie><dhEmi>2025-10-26</dhEmi></ide>
+      <emit><CNPJ>99800758000171</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99494189000183</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>43.00</qCom><uCom>UN</uCom><vProd>19009.01</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>58.00</qCom><uCom>UN</uCom><vProd>32990.40</vProd></prod></det>
+      <total><vNF>51999.41</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

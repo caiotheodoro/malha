@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31682352893457619409640926095181874302611238">
+      <ide><nNF>000115</nNF><serie>1</serie><dhEmi>2025-07-27</dhEmi></ide>
+      <emit><CNPJ>99123820000138</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99517677000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>8126.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>1556</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>16790.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>8448.66</vProd></prod></det>
+      <total><vNF>33365.06</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

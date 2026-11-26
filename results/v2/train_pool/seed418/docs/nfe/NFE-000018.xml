@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe37544922403592145585843552353712492854828527">
+      <ide><nNF>000018</nNF><serie>1</serie><dhEmi>2025-02-13</dhEmi></ide>
+      <emit><CNPJ>99004934000169</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99371649000186</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>55531.23</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>70159.60</vProd></prod></det>
+      <total><vNF>125690.83</vNF><vPIS>2073.90</vPIS><vCOFINS>9552.50</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

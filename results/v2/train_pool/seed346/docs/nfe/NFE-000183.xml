@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75725156348677052843103409300429982889985368">
+      <ide><nNF>000183</nNF><serie>1</serie><dhEmi>2025-12-26</dhEmi></ide>
+      <emit><CNPJ>99395531000198</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99637423000184</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>27577.44</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8536</NCM><CFOP>1556</CFOP><qCom>43.00</qCom><uCom>UN</uCom><vProd>25799.57</vProd></prod></det>
+      <total><vNF>53377.01</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

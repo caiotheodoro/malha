@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe23298209326431316152558921911744522930091591">
+      <ide><nNF>000081</nNF><serie>1</serie><dhEmi>2025-06-13</dhEmi></ide>
+      <emit><CNPJ>99655320000147</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99526670000103</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>20358.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>1542.54</vProd></prod></det>
+      <total><vNF>21901.26</vNF><vPIS>361.37</vPIS><vCOFINS>1664.50</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe87190999951664209984342411413638280444464142">
+      <ide><nNF>000003</nNF><serie>1</serie><dhEmi>2025-01-04</dhEmi></ide>
+      <emit><CNPJ>99873853000103</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99115150000108</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>1406.73</vProd></prod></det>
+      <total><vNF>1406.73</vNF><vPIS>23.21</vPIS><vCOFINS>106.91</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

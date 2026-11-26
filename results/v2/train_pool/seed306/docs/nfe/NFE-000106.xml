@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe82104735340683770961893034770641651605468136">
+      <ide><nNF>000106</nNF><serie>1</serie><dhEmi>2025-07-15</dhEmi></ide>
+      <emit><CNPJ>99053183000170</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99961214000191</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>1102</CFOP><qCom>42.00</qCom><uCom>UN</uCom><vProd>23966.46</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>58.00</qCom><uCom>UN</uCom><vProd>47926.56</vProd></prod></det>
+      <total><vNF>71893.02</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

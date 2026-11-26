@@ -1,0 +1,37 @@
+[
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000095"
+   },
+   {
+    "file": "docs/nfe/NFE-000095.xml",
+    "record": "NFe",
+    "key": "000095"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000095",
+   "num_doc": "000095",
+   "vl_doc": "5234.58"
+  }
+ },
+ {
+  "defect_class": "nfe_value_mismatch",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000114"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000114",
+   "num_doc": "000114",
+   "vl_doc": "57605.05"
+  }
+ }
+]

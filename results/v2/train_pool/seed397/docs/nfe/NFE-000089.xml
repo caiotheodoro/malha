@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe18684267783846896624420263710609752470147793">
+      <ide><nNF>000089</nNF><serie>1</serie><dhEmi>2025-06-16</dhEmi></ide>
+      <emit><CNPJ>99935155000187</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99094668000102</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>3177.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>4802</NCM><CFOP>1102</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>23589.90</vProd></prod></det>
+      <total><vNF>26767.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

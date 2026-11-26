@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe84688709770255949868042699175908703074236959">
+      <ide><nNF>000209</nNF><serie>1</serie><dhEmi>2025-12-17</dhEmi></ide>
+      <emit><CNPJ>99905543000115</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99812461000126</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>4441.86</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>4559.80</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>RESINA POLIETILENO</xProd><NCM>1515</NCM><CFOP>1102</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>7210.80</vProd></prod></det>
+      <total><vNF>16212.46</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

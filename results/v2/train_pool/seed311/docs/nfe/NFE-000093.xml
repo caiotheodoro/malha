@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe70437172001628669364164218872493829978433786">
+      <ide><nNF>000093</nNF><serie>1</serie><dhEmi>2025-06-24</dhEmi></ide>
+      <emit><CNPJ>99869813000180</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99269672000164</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>17861.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>22185.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>33242.72</vProd></prod></det>
+      <total><vNF>73289.52</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

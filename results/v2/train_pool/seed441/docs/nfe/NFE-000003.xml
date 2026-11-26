@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe15810356224264870568952525880839729420411944">
+      <ide><nNF>000003</nNF><serie>1</serie><dhEmi>2025-01-11</dhEmi></ide>
+      <emit><CNPJ>99385335000132</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99965435000138</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>64382.22</vProd></prod></det>
+      <total><vNF>64382.22</vNF><vPIS>1062.31</vPIS><vCOFINS>4893.05</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

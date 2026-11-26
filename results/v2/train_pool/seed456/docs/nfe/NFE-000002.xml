@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe60984741389840897199217663274077832775817411">
+      <ide><nNF>000002</nNF><serie>1</serie><dhEmi>2025-01-02</dhEmi></ide>
+      <emit><CNPJ>99766391000117</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99488847000124</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>1159.23</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>41007.96</vProd></prod></det>
+      <total><vNF>42167.19</vNF><vPIS>695.76</vPIS><vCOFINS>3204.71</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

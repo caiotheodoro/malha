@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe93977815779917991041822817621481246438276497">
+      <ide><nNF>000090</nNF><serie>1</serie><dhEmi>2025-06-27</dhEmi></ide>
+      <emit><CNPJ>99620564000194</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99583815000108</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>105555.64</vProd></prod></det>
+      <total><vNF>105555.64</vNF><vPIS>1741.67</vPIS><vCOFINS>8022.23</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

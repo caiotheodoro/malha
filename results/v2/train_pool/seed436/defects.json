@@ -1,0 +1,25 @@
+[
+ {
+  "defect_class": "coa_referencial_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.01.01"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.02.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "475",
+   "ghost_accounts": [
+    "9.01.01",
+    "9.02.01"
+   ],
+   "vl_doc": "5313.00"
+  }
+ }
+]

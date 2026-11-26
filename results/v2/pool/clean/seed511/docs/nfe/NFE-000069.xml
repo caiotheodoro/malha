@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe10549271591566883172260232366593121305841101">
+      <ide><nNF>000069</nNF><serie>1</serie><dhEmi>2025-04-11</dhEmi></ide>
+      <emit><CNPJ>99506721000135</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99475462000122</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>49727.04</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>26069.55</vProd></prod></det>
+      <total><vNF>75796.59</vNF><vPIS>1250.64</vPIS><vCOFINS>5760.54</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe96097163187336456728669749651173940263404624">
+      <ide><nNF>000007</nNF><serie>1</serie><dhEmi>2025-01-08</dhEmi></ide>
+      <emit><CNPJ>99383825000108</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99812461000126</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>12820.08</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>41222.59</vProd></prod></det>
+      <total><vNF>54042.67</vNF><vPIS>891.70</vPIS><vCOFINS>4107.24</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

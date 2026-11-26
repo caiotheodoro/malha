@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe37179426626588648914110655245130925721008771">
+      <ide><nNF>000080</nNF><serie>1</serie><dhEmi>2025-06-07</dhEmi></ide>
+      <emit><CNPJ>99322140000143</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99589196000169</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>36454.40</vProd></prod></det>
+      <total><vNF>36454.40</vNF><vPIS>601.50</vPIS><vCOFINS>2770.53</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

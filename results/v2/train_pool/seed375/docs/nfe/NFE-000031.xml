@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe41520366792887737547111632376695757353522025">
+      <ide><nNF>000031</nNF><serie>1</serie><dhEmi>2025-02-16</dhEmi></ide>
+      <emit><CNPJ>99133411000112</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99382922000178</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>9403</NCM><CFOP>2108</CFOP><qCom>47.00</qCom><uCom>UN</uCom><vProd>10896.48</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3926</NCM><CFOP>1101</CFOP><qCom>52.00</qCom><uCom>UN</uCom><vProd>22012.64</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>8292.36</vProd></prod></det>
+      <total><vNF>41201.48</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

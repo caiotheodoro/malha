@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe19827082809843259107467249416684740878212312">
+      <ide><nNF>000134</nNF><serie>1</serie><dhEmi>2025-08-09</dhEmi></ide>
+      <emit><CNPJ>99685231000143</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99518878000180</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>29127.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>7318</NCM><CFOP>1102</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>3461.31</vProd></prod></det>
+      <total><vNF>32588.81</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

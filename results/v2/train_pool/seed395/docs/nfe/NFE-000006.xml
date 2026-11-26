@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe95669999871771153834093287263159263655681930">
+      <ide><nNF>000006</nNF><serie>1</serie><dhEmi>2025-01-15</dhEmi></ide>
+      <emit><CNPJ>99728094000187</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99353006000100</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2201</NCM><CFOP>1102</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>2650.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>25540.35</vProd></prod></det>
+      <total><vNF>28191.23</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

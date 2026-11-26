@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe56098074521354370851737088232962266133081059">
+      <ide><nNF>000152</nNF><serie>1</serie><dhEmi>2025-09-04</dhEmi></ide>
+      <emit><CNPJ>99114344000199</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99214935000138</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>24637.62</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>24003.40</vProd></prod></det>
+      <total><vNF>48641.02</vNF><vPIS>802.58</vPIS><vCOFINS>3696.72</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

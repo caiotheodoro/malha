@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66196443359314182552953705701585834115476825">
+      <ide><nNF>000179</nNF><serie>1</serie><dhEmi>2025-11-17</dhEmi></ide>
+      <emit><CNPJ>99577856000191</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99171422000197</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>4384.17</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>50155.25</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>12933.77</vProd></prod></det>
+      <total><vNF>67473.19</vNF><vPIS>1113.31</vPIS><vCOFINS>5127.96</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

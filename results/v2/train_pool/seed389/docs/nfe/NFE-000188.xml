@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35572702136329189733275093306747378785303030">
+      <ide><nNF>000188</nNF><serie>1</serie><dhEmi>2025-12-25</dhEmi></ide>
+      <emit><CNPJ>99211417000160</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99602329000190</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>1102</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>6514.86</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>28631.24</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>7336.80</vProd></prod></det>
+      <total><vNF>42482.90</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

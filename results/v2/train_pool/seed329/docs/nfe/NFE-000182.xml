@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35999977773097024042168994730135300658862384">
+      <ide><nNF>000182</nNF><serie>1</serie><dhEmi>2025-12-04</dhEmi></ide>
+      <emit><CNPJ>99294250000149</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99323815000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>5776.51</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>10243.44</vProd></prod></det>
+      <total><vNF>16019.95</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

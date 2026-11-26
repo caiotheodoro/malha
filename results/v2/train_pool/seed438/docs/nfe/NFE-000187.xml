@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38080973711413128553201258535057977496937928">
+      <ide><nNF>000187</nNF><serie>1</serie><dhEmi>2025-11-23</dhEmi></ide>
+      <emit><CNPJ>99924776000165</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99583815000108</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>31841.42</vProd></prod></det>
+      <total><vNF>31841.42</vNF><vPIS>525.38</vPIS><vCOFINS>2419.95</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

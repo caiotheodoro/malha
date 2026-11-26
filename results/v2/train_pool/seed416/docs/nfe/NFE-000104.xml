@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe76087174240672563872767564830850913477367197">
+      <ide><nNF>000104</nNF><serie>1</serie><dhEmi>2025-07-18</dhEmi></ide>
+      <emit><CNPJ>99633012000110</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99878564000199</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>43.00</qCom><uCom>UN</uCom><vProd>37543.73</vProd></prod></det>
+      <total><vNF>37543.73</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

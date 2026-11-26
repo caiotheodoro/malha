@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe95064438553355979407212281171977629494241367">
+      <ide><nNF>000086</nNF><serie>1</serie><dhEmi>2025-06-03</dhEmi></ide>
+      <emit><CNPJ>99751042000121</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99041978000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>8684.00</vProd></prod></det>
+      <total><vNF>8684.00</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

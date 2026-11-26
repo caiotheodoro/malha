@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30194121848925536188231618793641629785600178">
+      <ide><nNF>000101</nNF><serie>1</serie><dhEmi>2025-07-23</dhEmi></ide>
+      <emit><CNPJ>99897887000120</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99810197000191</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>65243.34</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>63655.09</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>22905.68</vProd></prod></det>
+      <total><vNF>151804.11</vNF><vPIS>2504.77</vPIS><vCOFINS>11537.11</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

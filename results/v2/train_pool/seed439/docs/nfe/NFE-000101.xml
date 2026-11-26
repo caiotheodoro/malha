@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66661695254195722174168678283216886848186453">
+      <ide><nNF>000101</nNF><serie>1</serie><dhEmi>2025-06-03</dhEmi></ide>
+      <emit><CNPJ>99490741000165</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99345029000172</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>8203.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>24710.00</vProd></prod></det>
+      <total><vNF>32913.80</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

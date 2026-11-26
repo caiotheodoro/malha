@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe46055116808572936011369121522997586088378283">
+      <ide><nNF>000147</nNF><serie>1</serie><dhEmi>2025-10-11</dhEmi></ide>
+      <emit><CNPJ>99655444000122</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99207436000113</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>8011.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>68982.55</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>3749.04</vProd></prod></det>
+      <total><vNF>80742.99</vNF><vPIS>1332.26</vPIS><vCOFINS>6136.47</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

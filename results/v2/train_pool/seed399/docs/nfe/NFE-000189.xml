@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe48764759725814682003256649674155609840436413">
+      <ide><nNF>000189</nNF><serie>1</serie><dhEmi>2025-12-24</dhEmi></ide>
+      <emit><CNPJ>99058530000158</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99164040000136</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>82364.10</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>4943.28</vProd></prod></det>
+      <total><vNF>87307.38</vNF><vPIS>1440.57</vPIS><vCOFINS>6635.36</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

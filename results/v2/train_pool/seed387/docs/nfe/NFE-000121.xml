@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe49017867004226988720400317096677304947195563">
+      <ide><nNF>000121</nNF><serie>1</serie><dhEmi>2025-07-03</dhEmi></ide>
+      <emit><CNPJ>99883663000169</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99214006000129</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>11272.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>42219.14</vProd></prod></det>
+      <total><vNF>53491.54</vNF><vPIS>882.61</vPIS><vCOFINS>4065.36</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

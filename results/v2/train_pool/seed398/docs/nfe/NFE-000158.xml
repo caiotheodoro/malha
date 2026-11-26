@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64665005351603267400097439012572801129829387">
+      <ide><nNF>000158</nNF><serie>1</serie><dhEmi>2025-09-19</dhEmi></ide>
+      <emit><CNPJ>99390083000130</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99448648000192</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>26911.98</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>23096.51</vProd></prod></det>
+      <total><vNF>50008.49</vNF><vPIS>825.14</vPIS><vCOFINS>3800.65</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

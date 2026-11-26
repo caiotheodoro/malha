@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe94244180246366769952027773585876204464873137">
+      <ide><nNF>000123</nNF><serie>1</serie><dhEmi>2025-08-10</dhEmi></ide>
+      <emit><CNPJ>99335763000150</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99805654000150</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>94328.19</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>110985.20</vProd></prod></det>
+      <total><vNF>205313.39</vNF><vPIS>3387.67</vPIS><vCOFINS>15603.82</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe50834139769481953168264580197101461782043662">
+      <ide><nNF>000207</nNF><serie>1</serie><dhEmi>2025-12-16</dhEmi></ide>
+      <emit><CNPJ>99810700000109</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99262021000142</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>41202.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>35407.52</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>18273.09</vProd></prod></det>
+      <total><vNF>94883.33</vNF><vPIS>1565.57</vPIS><vCOFINS>7211.13</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

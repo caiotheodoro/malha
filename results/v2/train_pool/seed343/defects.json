@@ -1,0 +1,46 @@
+[
+ {
+  "defect_class": "coa_referencial_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.01.01"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.02.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "393",
+   "ghost_accounts": [
+    "9.01.01",
+    "9.02.01"
+   ],
+   "vl_doc": "1247.00"
+  }
+ },
+ {
+  "defect_class": "scan_personal_expense",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000205"
+   },
+   {
+    "file": "docs/scans/TRAVEL-000097.png",
+    "record": "OCR",
+    "key": "TRAVEL-000097"
+   }
+  ],
+  "params": {
+   "num_lcto": "000205",
+   "doc_id": "TRAVEL-000097",
+   "scan_id": "TRAVEL-000097",
+   "vl_doc": "836.97"
+  }
+ }
+]

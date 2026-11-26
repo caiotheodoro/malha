@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe93332476285253989196072693389390862950779656">
+      <ide><nNF>000027</nNF><serie>1</serie><dhEmi>2025-02-21</dhEmi></ide>
+      <emit><CNPJ>99563958000158</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99961214000191</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>1034.32</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>1556</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>3877.72</vProd></prod></det>
+      <total><vNF>4912.04</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

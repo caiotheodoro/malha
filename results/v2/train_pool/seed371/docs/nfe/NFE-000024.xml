@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe86096016086548165030610827508654106871493925">
+      <ide><nNF>000024</nNF><serie>1</serie><dhEmi>2025-02-07</dhEmi></ide>
+      <emit><CNPJ>99911819000178</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99627754000133</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>41468.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>97641.54</vProd></prod></det>
+      <total><vNF>139110.34</vNF><vPIS>2295.32</vPIS><vCOFINS>10572.39</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

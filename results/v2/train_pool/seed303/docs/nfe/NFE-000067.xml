@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe23070498098838795895590287020850291244287306">
+      <ide><nNF>000067</nNF><serie>1</serie><dhEmi>2025-04-13</dhEmi></ide>
+      <emit><CNPJ>99303991000149</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99251849000103</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>14269.50</vProd></prod></det>
+      <total><vNF>14269.50</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

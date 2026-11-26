@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe44113355208990237446402412866458442283069712">
+      <ide><nNF>000070</nNF><serie>1</serie><dhEmi>2025-05-17</dhEmi></ide>
+      <emit><CNPJ>99370595000134</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99371649000186</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>78322.74</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>16401.00</vProd></prod></det>
+      <total><vNF>94723.74</vNF><vPIS>1562.94</vPIS><vCOFINS>7199.00</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe65705627891373113595566897003358400081035969">
+      <ide><nNF>000013</nNF><serie>1</serie><dhEmi>2025-01-26</dhEmi></ide>
+      <emit><CNPJ>99447617000117</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99261170000197</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>4802</NCM><CFOP>2101</CFOP><qCom>58.00</qCom><uCom>UN</uCom><vProd>16344.98</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>2108</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>4891.80</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>3616.99</vProd></prod></det>
+      <total><vNF>24853.77</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

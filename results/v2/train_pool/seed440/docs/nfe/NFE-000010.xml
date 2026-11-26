@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe76836358435424187917822607751786889535087595">
+      <ide><nNF>000010</nNF><serie>1</serie><dhEmi>2025-01-27</dhEmi></ide>
+      <emit><CNPJ>99786039000143</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99787803000103</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>47.00</qCom><uCom>UN</uCom><vProd>38235.91</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>12171.78</vProd></prod></det>
+      <total><vNF>50407.69</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

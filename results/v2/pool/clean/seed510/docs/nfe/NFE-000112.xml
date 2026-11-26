@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe19761307711974925662634363031949232555832224">
+      <ide><nNF>000112</nNF><serie>1</serie><dhEmi>2025-07-13</dhEmi></ide>
+      <emit><CNPJ>99613174000197</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99800807000176</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2710</NCM><CFOP>2108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>89.70</vProd></prod></det>
+      <total><vNF>89.70</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

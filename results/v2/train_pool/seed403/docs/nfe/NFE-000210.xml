@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35992104132456158833161509434528284475628250">
+      <ide><nNF>000210</nNF><serie>1</serie><dhEmi>2025-12-17</dhEmi></ide>
+      <emit><CNPJ>99021580000160</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99654416000190</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>1101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>1019.30</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>52.00</qCom><uCom>UN</uCom><vProd>25410.84</vProd></prod></det>
+      <total><vNF>26430.14</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

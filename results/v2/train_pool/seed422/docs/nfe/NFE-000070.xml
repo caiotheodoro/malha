@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe25538857903638202037415292262688115611869466">
+      <ide><nNF>000070</nNF><serie>1</serie><dhEmi>2025-05-10</dhEmi></ide>
+      <emit><CNPJ>99205578000141</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99306330000177</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>75210.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>8596.00</vProd></prod></det>
+      <total><vNF>83806.00</vNF><vPIS>1382.80</vPIS><vCOFINS>6369.26</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

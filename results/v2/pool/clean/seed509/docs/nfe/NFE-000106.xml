@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe72773938891496842024802088778664045254744522">
+      <ide><nNF>000106</nNF><serie>1</serie><dhEmi>2025-07-04</dhEmi></ide>
+      <emit><CNPJ>99286667000160</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99220321000169</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>36938.67</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>55996.04</vProd></prod></det>
+      <total><vNF>92934.71</vNF><vPIS>1533.42</vPIS><vCOFINS>7063.04</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

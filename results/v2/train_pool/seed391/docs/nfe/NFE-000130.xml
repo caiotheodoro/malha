@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe54456618539051412919297134822241137986354172">
+      <ide><nNF>000130</nNF><serie>1</serie><dhEmi>2025-07-21</dhEmi></ide>
+      <emit><CNPJ>99426865000181</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99177428000171</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>81783.72</vProd></prod></det>
+      <total><vNF>81783.72</vNF><vPIS>1349.43</vPIS><vCOFINS>6215.56</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

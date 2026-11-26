@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe39044060462761211407746841061828935233922810">
+      <ide><nNF>000084</nNF><serie>1</serie><dhEmi>2025-06-10</dhEmi></ide>
+      <emit><CNPJ>99342306000193</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99488847000124</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>63947.13</vProd></prod></det>
+      <total><vNF>63947.13</vNF><vPIS>1055.13</vPIS><vCOFINS>4859.98</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

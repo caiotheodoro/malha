@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe69410159834467647884977076144840558859795914">
+      <ide><nNF>000027</nNF><serie>1</serie><dhEmi>2025-02-17</dhEmi></ide>
+      <emit><CNPJ>99056873000183</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99980056000117</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>38496.36</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>26979.84</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>10004.54</vProd></prod></det>
+      <total><vNF>75480.74</vNF><vPIS>1245.43</vPIS><vCOFINS>5736.54</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

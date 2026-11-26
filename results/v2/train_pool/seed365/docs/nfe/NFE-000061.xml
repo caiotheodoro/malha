@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe15613692653453750633946620559396566177170203">
+      <ide><nNF>000061</nNF><serie>1</serie><dhEmi>2025-04-05</dhEmi></ide>
+      <emit><CNPJ>99464790000123</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99968813000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>22880.80</vProd></prod></det>
+      <total><vNF>22880.80</vNF><vPIS>377.53</vPIS><vCOFINS>1738.94</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

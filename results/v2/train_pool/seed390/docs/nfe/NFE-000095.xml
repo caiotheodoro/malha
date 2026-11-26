@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38925589202694596319342767373075429163972626">
+      <ide><nNF>000095</nNF><serie>1</serie><dhEmi>2025-06-16</dhEmi></ide>
+      <emit><CNPJ>99227534000112</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99989536000149</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>7244.68</vProd></prod></det>
+      <total><vNF>7244.68</vNF><vPIS>119.54</vPIS><vCOFINS>550.60</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

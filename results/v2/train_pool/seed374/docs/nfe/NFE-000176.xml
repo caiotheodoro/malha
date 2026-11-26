@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09428094720283674674890787892530332293304772">
+      <ide><nNF>000176</nNF><serie>1</serie><dhEmi>2025-11-01</dhEmi></ide>
+      <emit><CNPJ>99692892000104</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99162985000119</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>4596.64</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>2489.22</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>175.59</vProd></prod></det>
+      <total><vNF>7261.45</vNF><vPIS>119.81</vPIS><vCOFINS>551.87</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

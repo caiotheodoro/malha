@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe49585446246467951797104194187542401751840818">
+      <ide><nNF>000169</nNF><serie>1</serie><dhEmi>2025-09-09</dhEmi></ide>
+      <emit><CNPJ>99734082000165</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99177428000171</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>12120.05</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>20693.70</vProd></prod></det>
+      <total><vNF>32813.75</vNF><vPIS>541.43</vPIS><vCOFINS>2493.84</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75746703911796797037124316270249739728440761">
+      <ide><nNF>000062</nNF><serie>1</serie><dhEmi>2025-04-28</dhEmi></ide>
+      <emit><CNPJ>99253327000132</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99980056000117</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>3126.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>2893.26</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>29404.08</vProd></prod></det>
+      <total><vNF>35423.94</vNF><vPIS>584.50</vPIS><vCOFINS>2692.22</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

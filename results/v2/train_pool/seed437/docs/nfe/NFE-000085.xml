@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64355430117028140837514972447781609175552048">
+      <ide><nNF>000085</nNF><serie>1</serie><dhEmi>2025-06-06</dhEmi></ide>
+      <emit><CNPJ>99021368000101</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99103562000128</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>4869.48</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>21424.56</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>66983.56</vProd></prod></det>
+      <total><vNF>93277.60</vNF><vPIS>1539.08</vPIS><vCOFINS>7089.10</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

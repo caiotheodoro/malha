@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe55344201042036326925813718260800594646304783">
+      <ide><nNF>000019</nNF><serie>1</serie><dhEmi>2025-02-04</dhEmi></ide>
+      <emit><CNPJ>99498866000131</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99913540000123</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>31260.28</vProd></prod></det>
+      <total><vNF>31260.28</vNF><vPIS>515.79</vPIS><vCOFINS>2375.78</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

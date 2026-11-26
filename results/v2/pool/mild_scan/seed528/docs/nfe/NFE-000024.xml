@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe21906268096058702431559331279489752632684602">
+      <ide><nNF>000024</nNF><serie>1</serie><dhEmi>2025-02-13</dhEmi></ide>
+      <emit><CNPJ>99321232000109</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99857009000180</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>9056.40</vProd></prod></det>
+      <total><vNF>9056.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59669275984229006703723008545830098290146700">
+      <ide><nNF>000085</nNF><serie>1</serie><dhEmi>2025-06-10</dhEmi></ide>
+      <emit><CNPJ>99932715000140</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99488847000124</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>48922.09</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>74684.25</vProd></prod></det>
+      <total><vNF>123606.34</vNF><vPIS>2039.50</vPIS><vCOFINS>9394.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

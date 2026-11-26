@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35183858815134144704609654552637920087592607">
+      <ide><nNF>000103</nNF><serie>1</serie><dhEmi>2025-06-22</dhEmi></ide>
+      <emit><CNPJ>99389487000103</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99214006000129</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>43368.08</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>94903.48</vProd></prod></det>
+      <total><vNF>138271.56</vNF><vPIS>2281.48</vPIS><vCOFINS>10508.64</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

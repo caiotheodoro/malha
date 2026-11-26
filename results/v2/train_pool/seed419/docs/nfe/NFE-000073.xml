@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe14041438557734877034857951662988623880520748">
+      <ide><nNF>000073</nNF><serie>1</serie><dhEmi>2025-05-14</dhEmi></ide>
+      <emit><CNPJ>99853592000151</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99136046000108</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>98274.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>53268.46</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>2473.99</vProd></prod></det>
+      <total><vNF>154017.29</vNF><vPIS>2541.29</vPIS><vCOFINS>11705.31</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

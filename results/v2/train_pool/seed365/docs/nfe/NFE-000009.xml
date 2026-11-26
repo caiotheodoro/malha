@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe25674311926842443498954064025215444135301302">
+      <ide><nNF>000009</nNF><serie>1</serie><dhEmi>2025-01-08</dhEmi></ide>
+      <emit><CNPJ>99031172000190</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99968813000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>6279.24</vProd></prod></det>
+      <total><vNF>6279.24</vNF><vPIS>103.61</vPIS><vCOFINS>477.22</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

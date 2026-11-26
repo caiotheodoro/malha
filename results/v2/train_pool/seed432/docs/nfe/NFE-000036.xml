@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe18647762464885716289048961994701317511912784">
+      <ide><nNF>000036</nNF><serie>1</serie><dhEmi>2025-03-07</dhEmi></ide>
+      <emit><CNPJ>99300873000187</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99067106000170</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>10438.25</vProd></prod></det>
+      <total><vNF>10438.25</vNF><vPIS>172.23</vPIS><vCOFINS>793.31</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

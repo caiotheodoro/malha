@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe89575031467588041677203810448144389291529907">
+      <ide><nNF>000152</nNF><serie>1</serie><dhEmi>2025-10-28</dhEmi></ide>
+      <emit><CNPJ>99095416000106</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99006054000121</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>23221.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>74419.96</vProd></prod></det>
+      <total><vNF>97641.71</vNF><vPIS>1611.09</vPIS><vCOFINS>7420.77</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

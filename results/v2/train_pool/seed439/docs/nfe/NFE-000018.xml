@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe07023194342528612439219350837312085591062468">
+      <ide><nNF>000018</nNF><serie>1</serie><dhEmi>2025-02-08</dhEmi></ide>
+      <emit><CNPJ>99994710000141</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99345029000172</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>34160.49</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>100256.14</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>23496.84</vProd></prod></det>
+      <total><vNF>157913.47</vNF><vPIS>2605.57</vPIS><vCOFINS>12001.42</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

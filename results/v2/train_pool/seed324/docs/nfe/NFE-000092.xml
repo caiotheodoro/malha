@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe55781341585291291813921877873664092726208235">
+      <ide><nNF>000092</nNF><serie>1</serie><dhEmi>2025-07-21</dhEmi></ide>
+      <emit><CNPJ>99215730000177</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99751209000154</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>17730.96</vProd></prod></det>
+      <total><vNF>17730.96</vNF><vPIS>292.56</vPIS><vCOFINS>1347.55</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

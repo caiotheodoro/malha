@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe69016610132880951884290459525496147688925334">
+      <ide><nNF>000187</nNF><serie>1</serie><dhEmi>2025-12-27</dhEmi></ide>
+      <emit><CNPJ>99983361000162</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99546487000170</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8536</NCM><CFOP>2101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>15122.70</vProd></prod></det>
+      <total><vNF>15122.70</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe06385618173894378626104824620926982872998446">
+      <ide><nNF>000141</nNF><serie>1</serie><dhEmi>2025-08-23</dhEmi></ide>
+      <emit><CNPJ>99402841000192</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99063340000129</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>16698.42</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>838.86</vProd></prod></det>
+      <total><vNF>17537.28</vNF><vPIS>289.37</vPIS><vCOFINS>1332.83</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

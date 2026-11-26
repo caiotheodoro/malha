@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31298174278938977994591967089700313495495193">
+      <ide><nNF>000003</nNF><serie>1</serie><dhEmi>2025-01-10</dhEmi></ide>
+      <emit><CNPJ>99787686000170</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99529529000164</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>3602.65</vProd></prod></det>
+      <total><vNF>3602.65</vNF><vPIS>59.44</vPIS><vCOFINS>273.80</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

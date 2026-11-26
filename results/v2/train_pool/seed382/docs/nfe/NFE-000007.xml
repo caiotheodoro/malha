@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe46577742644817538004779701310100513937745246">
+      <ide><nNF>000007</nNF><serie>1</serie><dhEmi>2025-01-04</dhEmi></ide>
+      <emit><CNPJ>99917882000111</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99276961000190</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>56122.20</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>11074.25</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>39360.78</vProd></prod></det>
+      <total><vNF>106557.23</vNF><vPIS>1758.19</vPIS><vCOFINS>8098.35</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

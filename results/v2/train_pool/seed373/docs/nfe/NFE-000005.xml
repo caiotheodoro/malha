@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe03068929219452314192721386006693725790923686">
+      <ide><nNF>000005</nNF><serie>1</serie><dhEmi>2025-01-11</dhEmi></ide>
+      <emit><CNPJ>99666347000135</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99122167000192</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>24233.90</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>9123.04</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>5749.96</vProd></prod></det>
+      <total><vNF>39106.90</vNF><vPIS>645.26</vPIS><vCOFINS>2972.12</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

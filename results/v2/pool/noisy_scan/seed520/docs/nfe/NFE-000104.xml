@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe03402397443575029668537329518302019776241451">
+      <ide><nNF>000104</nNF><serie>1</serie><dhEmi>2025-06-13</dhEmi></ide>
+      <emit><CNPJ>99399159000198</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99063340000129</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>55863.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>67715.16</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>25378.11</vProd></prod></det>
+      <total><vNF>148956.27</vNF><vPIS>2457.78</vPIS><vCOFINS>11320.68</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

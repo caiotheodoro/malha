@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe44367887600313695449652844983580727400609245">
+      <ide><nNF>000039</nNF><serie>1</serie><dhEmi>2025-02-05</dhEmi></ide>
+      <emit><CNPJ>99971206000126</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99888278000104</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>29414.16</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>27787.11</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3926</NCM><CFOP>1101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>2240.89</vProd></prod></det>
+      <total><vNF>59442.16</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

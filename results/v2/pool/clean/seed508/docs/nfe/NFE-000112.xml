@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe83975507192328886148752972079771128409539374">
+      <ide><nNF>000112</nNF><serie>1</serie><dhEmi>2025-07-01</dhEmi></ide>
+      <emit><CNPJ>99921733000126</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99518878000180</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>35475.12</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>72731.25</vProd></prod></det>
+      <total><vNF>108206.37</vNF><vPIS>1785.41</vPIS><vCOFINS>8223.68</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe58567909277065897331415043915679699001293187">
+      <ide><nNF>000169</nNF><serie>1</serie><dhEmi>2025-10-01</dhEmi></ide>
+      <emit><CNPJ>99526787000197</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99496073000183</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8536</NCM><CFOP>2556</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>13684.23</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8471</NCM><CFOP>1556</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>4330.02</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8536</NCM><CFOP>2556</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>34770.45</vProd></prod></det>
+      <total><vNF>52784.70</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

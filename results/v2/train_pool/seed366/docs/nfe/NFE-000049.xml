@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33813780806636159935949436502041096920593550">
+      <ide><nNF>000049</nNF><serie>1</serie><dhEmi>2025-04-28</dhEmi></ide>
+      <emit><CNPJ>99792872000105</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99511482000101</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>2626.03</vProd></prod></det>
+      <total><vNF>2626.03</vNF><vPIS>43.33</vPIS><vCOFINS>199.58</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

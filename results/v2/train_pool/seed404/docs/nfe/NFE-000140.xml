@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78792860920941469300563470113618863129616336">
+      <ide><nNF>000140</nNF><serie>1</serie><dhEmi>2025-08-13</dhEmi></ide>
+      <emit><CNPJ>99104942000187</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99976691000120</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>52533.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>15273.84</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>17442.15</vProd></prod></det>
+      <total><vNF>85249.59</vNF><vPIS>1406.62</vPIS><vCOFINS>6478.97</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

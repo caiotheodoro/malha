@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01493307789218900624512639126838006630794211">
+      <ide><nNF>000142</nNF><serie>1</serie><dhEmi>2025-08-08</dhEmi></ide>
+      <emit><CNPJ>99184690000143</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99155342000148</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>98916.28</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>88295.22</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>9330.45</vProd></prod></det>
+      <total><vNF>196541.95</vNF><vPIS>3242.94</vPIS><vCOFINS>14937.19</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

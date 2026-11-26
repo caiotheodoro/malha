@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe84311212103984956156260161616179519931772972">
+      <ide><nNF>000129</nNF><serie>1</serie><dhEmi>2025-07-28</dhEmi></ide>
+      <emit><CNPJ>99062855000104</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99021223000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>4802</NCM><CFOP>1102</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>674.04</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>1954.14</vProd></prod></det>
+      <total><vNF>2628.18</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

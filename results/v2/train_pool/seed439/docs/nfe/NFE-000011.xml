@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe39372865158347095307489940038271747088728910">
+      <ide><nNF>000011</nNF><serie>1</serie><dhEmi>2025-01-21</dhEmi></ide>
+      <emit><CNPJ>99338731000109</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99345029000172</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>24083.81</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>47.00</qCom><uCom>UN</uCom><vProd>27486.07</vProd></prod></det>
+      <total><vNF>51569.88</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

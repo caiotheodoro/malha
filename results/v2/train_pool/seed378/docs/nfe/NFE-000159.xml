@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe83604217350667805917314294750335181948517874">
+      <ide><nNF>000159</nNF><serie>1</serie><dhEmi>2025-09-11</dhEmi></ide>
+      <emit><CNPJ>99688922000109</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99303901000110</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>1101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>19418.44</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>3631.68</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>4802</NCM><CFOP>1101</CFOP><qCom>53.00</qCom><uCom>UN</uCom><vProd>19475.91</vProd></prod></det>
+      <total><vNF>42526.03</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

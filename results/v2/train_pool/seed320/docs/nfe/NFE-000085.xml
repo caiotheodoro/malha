@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66299210833407357360028625088501430554123616">
+      <ide><nNF>000085</nNF><serie>1</serie><dhEmi>2025-06-03</dhEmi></ide>
+      <emit><CNPJ>99496922000107</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99535347000104</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>1695.70</vProd></prod></det>
+      <total><vNF>1695.70</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

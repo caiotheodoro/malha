@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe93719707546836278358186752504936582604855288">
+      <ide><nNF>000057</nNF><serie>1</serie><dhEmi>2025-05-03</dhEmi></ide>
+      <emit><CNPJ>99925884000152</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99602687000100</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>27686.45</vProd></prod></det>
+      <total><vNF>27686.45</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

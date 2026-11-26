@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe80655889093928322034313206425158225041759491">
+      <ide><nNF>000153</nNF><serie>1</serie><dhEmi>2025-09-06</dhEmi></ide>
+      <emit><CNPJ>99829428000109</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99311656000192</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>17025.16</vProd></prod></det>
+      <total><vNF>17025.16</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe40862721703443578576954912249061503375664167">
+      <ide><nNF>000111</nNF><serie>1</serie><dhEmi>2025-07-16</dhEmi></ide>
+      <emit><CNPJ>99047479000189</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99496073000183</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8536</NCM><CFOP>2108</CFOP><qCom>49.00</qCom><uCom>UN</uCom><vProd>24259.90</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>9495.82</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>1102</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>13400.50</vProd></prod></det>
+      <total><vNF>47156.22</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

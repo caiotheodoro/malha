@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe13885626619426328898119402419646654346192203">
+      <ide><nNF>000070</nNF><serie>1</serie><dhEmi>2025-04-13</dhEmi></ide>
+      <emit><CNPJ>99400960000106</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99844996000189</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>6792.30</vProd></prod></det>
+      <total><vNF>6792.30</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

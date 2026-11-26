@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe97434868507276705508228723063060480953637115">
+      <ide><nNF>000092</nNF><serie>1</serie><dhEmi>2025-06-23</dhEmi></ide>
+      <emit><CNPJ>99069328000121</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99810197000191</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>2101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>27659.68</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>11677.47</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>42.00</qCom><uCom>UN</uCom><vProd>31189.20</vProd></prod></det>
+      <total><vNF>70526.35</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

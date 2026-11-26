@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe96317335040544668269352046520768394988721426">
+      <ide><nNF>000085</nNF><serie>1</serie><dhEmi>2025-06-28</dhEmi></ide>
+      <emit><CNPJ>99300033000114</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99115150000108</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>6264.60</vProd></prod></det>
+      <total><vNF>6264.60</vNF><vPIS>103.37</vPIS><vCOFINS>476.11</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe55138048330972647448428453540630469921898599">
+      <ide><nNF>000131</nNF><serie>1</serie><dhEmi>2025-09-05</dhEmi></ide>
+      <emit><CNPJ>99043031000197</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99546460000187</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>100234.29</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>18619.04</vProd></prod></det>
+      <total><vNF>118853.33</vNF><vPIS>1961.08</vPIS><vCOFINS>9032.85</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

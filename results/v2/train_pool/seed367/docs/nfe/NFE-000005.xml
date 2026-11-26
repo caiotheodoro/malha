@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31979909363142826832781656833221011409047867">
+      <ide><nNF>000005</nNF><serie>1</serie><dhEmi>2025-01-24</dhEmi></ide>
+      <emit><CNPJ>99623876000151</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99991358000190</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>8795.30</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>64489.62</vProd></prod></det>
+      <total><vNF>73284.92</vNF><vPIS>1209.20</vPIS><vCOFINS>5569.65</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

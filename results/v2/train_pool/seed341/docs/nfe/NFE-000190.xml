@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe40207732968727417730872144286531158707858990">
+      <ide><nNF>000190</nNF><serie>1</serie><dhEmi>2025-12-19</dhEmi></ide>
+      <emit><CNPJ>99669682000197</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99595638000180</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>303.99</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>36468.25</vProd></prod></det>
+      <total><vNF>36772.24</vNF><vPIS>606.74</vPIS><vCOFINS>2794.69</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

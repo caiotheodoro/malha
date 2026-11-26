@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe60446812630957941890517728999589477876544090">
+      <ide><nNF>000110</nNF><serie>1</serie><dhEmi>2025-06-20</dhEmi></ide>
+      <emit><CNPJ>99485931000194</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99980056000117</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>48.00</qCom><uCom>UN</uCom><vProd>25597.44</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2201</NCM><CFOP>1556</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>29914.64</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>ROLAMENTO 6204</xProd><NCM>4802</NCM><CFOP>1556</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>13697.80</vProd></prod></det>
+      <total><vNF>69209.88</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

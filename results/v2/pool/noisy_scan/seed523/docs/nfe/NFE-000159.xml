@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe98375923959214293724984038303329159976398164">
+      <ide><nNF>000159</nNF><serie>1</serie><dhEmi>2025-10-25</dhEmi></ide>
+      <emit><CNPJ>99562347000195</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99843733000155</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>2721.52</vProd></prod></det>
+      <total><vNF>2721.52</vNF><vPIS>44.91</vPIS><vCOFINS>206.84</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

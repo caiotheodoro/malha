@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68141003457508846513783006630524321533525175">
+      <ide><nNF>000083</nNF><serie>1</serie><dhEmi>2025-06-08</dhEmi></ide>
+      <emit><CNPJ>99312077000164</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99802226000173</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>13082.08</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>32895.72</vProd></prod></det>
+      <total><vNF>45977.80</vNF><vPIS>758.63</vPIS><vCOFINS>3494.31</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

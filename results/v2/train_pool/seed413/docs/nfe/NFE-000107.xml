@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe39067584671977520105261666392546683268032107">
+      <ide><nNF>000107</nNF><serie>1</serie><dhEmi>2025-06-21</dhEmi></ide>
+      <emit><CNPJ>99151624000177</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99190563000157</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>32508.90</vProd></prod></det>
+      <total><vNF>32508.90</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe83566010809967186978569018654715363587325199">
+      <ide><nNF>000048</nNF><serie>1</serie><dhEmi>2025-03-28</dhEmi></ide>
+      <emit><CNPJ>99085254000117</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99518878000180</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>13905.98</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>18697.36</vProd></prod></det>
+      <total><vNF>32603.34</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

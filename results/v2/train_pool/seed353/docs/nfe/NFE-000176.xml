@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68914004650115768949721088249633084275030398">
+      <ide><nNF>000176</nNF><serie>1</serie><dhEmi>2025-11-26</dhEmi></ide>
+      <emit><CNPJ>99654774000101</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99093115000135</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>19663.04</vProd></prod></det>
+      <total><vNF>19663.04</vNF><vPIS>324.44</vPIS><vCOFINS>1494.39</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

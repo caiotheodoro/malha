@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe94783093102425571007422850567792000733313520">
+      <ide><nNF>000034</nNF><serie>1</serie><dhEmi>2025-03-27</dhEmi></ide>
+      <emit><CNPJ>99063483000130</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99840887000193</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>71438.31</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>8516.32</vProd></prod></det>
+      <total><vNF>79954.63</vNF><vPIS>1319.25</vPIS><vCOFINS>6076.55</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

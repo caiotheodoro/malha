@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe84830177882460738044873473967439145401848293">
+      <ide><nNF>000036</nNF><serie>1</serie><dhEmi>2025-02-10</dhEmi></ide>
+      <emit><CNPJ>99182059000105</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99176660000195</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>4690.07</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>9403</NCM><CFOP>1102</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>1436.70</vProd></prod></det>
+      <total><vNF>6126.77</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe07208078031403428659773376515253393717562517">
+      <ide><nNF>000183</nNF><serie>1</serie><dhEmi>2025-11-20</dhEmi></ide>
+      <emit><CNPJ>99853592000151</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99136046000108</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>84127.80</vProd></prod></det>
+      <total><vNF>84127.80</vNF><vPIS>1388.11</vPIS><vCOFINS>6393.71</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

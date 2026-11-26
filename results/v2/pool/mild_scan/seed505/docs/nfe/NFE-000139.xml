@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe07758028017243833248241613238784714169170948">
+      <ide><nNF>000139</nNF><serie>1</serie><dhEmi>2025-09-15</dhEmi></ide>
+      <emit><CNPJ>99756920000100</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99269333000188</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>25536.42</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>4258.91</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>8175.72</vProd></prod></det>
+      <total><vNF>37971.05</vNF><vPIS>626.52</vPIS><vCOFINS>2885.80</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe42705276798983818826712312116038304283877882">
+      <ide><nNF>000030</nNF><serie>1</serie><dhEmi>2025-02-06</dhEmi></ide>
+      <emit><CNPJ>99519275000101</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99177428000171</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>7961.76</vProd></prod></det>
+      <total><vNF>7961.76</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

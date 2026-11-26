@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33857461149485677048794007847669530886436138">
+      <ide><nNF>000030</nNF><serie>1</serie><dhEmi>2025-03-23</dhEmi></ide>
+      <emit><CNPJ>99016714000155</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99758037000140</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>45138.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>97517.57</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>54528.10</vProd></prod></det>
+      <total><vNF>197184.27</vNF><vPIS>3253.54</vPIS><vCOFINS>14986.00</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

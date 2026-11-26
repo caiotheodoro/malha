@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe67966705623554246071070696485510425172999814">
+      <ide><nNF>000183</nNF><serie>1</serie><dhEmi>2025-11-08</dhEmi></ide>
+      <emit><CNPJ>99602623000100</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99527169000161</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>84242.81</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>4831.86</vProd></prod></det>
+      <total><vNF>89074.67</vNF><vPIS>1469.73</vPIS><vCOFINS>6769.67</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

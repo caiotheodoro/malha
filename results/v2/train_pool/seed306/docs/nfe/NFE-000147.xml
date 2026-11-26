@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe58714449689538734457597183136153238129993639">
+      <ide><nNF>000147</nNF><serie>1</serie><dhEmi>2025-09-07</dhEmi></ide>
+      <emit><CNPJ>99053183000170</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99961214000191</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>43.00</qCom><uCom>UN</uCom><vProd>22910.40</vProd></prod></det>
+      <total><vNF>22910.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

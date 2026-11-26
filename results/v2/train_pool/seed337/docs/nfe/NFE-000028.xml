@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe00236018923199796407904875622511624753684569">
+      <ide><nNF>000028</nNF><serie>1</serie><dhEmi>2025-02-10</dhEmi></ide>
+      <emit><CNPJ>99099116000197</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99524155000194</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>73083.43</vProd></prod></det>
+      <total><vNF>73083.43</vNF><vPIS>1205.88</vPIS><vCOFINS>5554.34</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75230231062326203681104045704613517472955764">
+      <ide><nNF>000115</nNF><serie>1</serie><dhEmi>2025-07-15</dhEmi></ide>
+      <emit><CNPJ>99810328000130</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99497916000166</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>13882.22</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>16903.99</vProd></prod></det>
+      <total><vNF>30786.21</vNF><vPIS>507.97</vPIS><vCOFINS>2339.75</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

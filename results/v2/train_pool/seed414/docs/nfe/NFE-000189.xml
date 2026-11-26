@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38317508067302862648429262053100458243223846">
+      <ide><nNF>000189</nNF><serie>1</serie><dhEmi>2025-12-02</dhEmi></ide>
+      <emit><CNPJ>99361456000144</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99888278000104</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>11481.46</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>9345.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>2968.92</vProd></prod></det>
+      <total><vNF>23795.38</vNF><vPIS>392.62</vPIS><vCOFINS>1808.45</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

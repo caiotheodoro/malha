@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16899160054613848144981287484065649075369755">
+      <ide><nNF>000043</nNF><serie>1</serie><dhEmi>2025-03-17</dhEmi></ide>
+      <emit><CNPJ>99094531000158</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99796750000189</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>11850.87</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>19680.82</vProd></prod></det>
+      <total><vNF>31531.69</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

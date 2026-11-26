@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64966900337487965869397720911481673862242868">
+      <ide><nNF>000129</nNF><serie>1</serie><dhEmi>2025-09-16</dhEmi></ide>
+      <emit><CNPJ>99260568000109</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99172145000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>59.00</qCom><uCom>UN</uCom><vProd>32291.29</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>9343.56</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>18341.64</vProd></prod></det>
+      <total><vNF>59976.49</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

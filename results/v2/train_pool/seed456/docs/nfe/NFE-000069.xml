@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe25404687260551811141311776976931184748783744">
+      <ide><nNF>000069</nNF><serie>1</serie><dhEmi>2025-05-20</dhEmi></ide>
+      <emit><CNPJ>99342306000193</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99488847000124</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>34400.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>11717.25</vProd></prod></det>
+      <total><vNF>46117.85</vNF><vPIS>760.94</vPIS><vCOFINS>3504.96</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

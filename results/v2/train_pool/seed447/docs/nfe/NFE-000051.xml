@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35132957637260162039517922988599114761084128">
+      <ide><nNF>000051</nNF><serie>1</serie><dhEmi>2025-04-05</dhEmi></ide>
+      <emit><CNPJ>99964207000143</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99712918000120</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>9818.86</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>36349.74</vProd></prod></det>
+      <total><vNF>46168.60</vNF><vPIS>761.78</vPIS><vCOFINS>3508.81</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

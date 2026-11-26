@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe42558208844850712821075934857837683727852186">
+      <ide><nNF>000042</nNF><serie>1</serie><dhEmi>2025-03-06</dhEmi></ide>
+      <emit><CNPJ>99168638000101</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99843733000155</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>8840.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>843.12</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2201</NCM><CFOP>2556</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>9502.92</vProd></prod></det>
+      <total><vNF>19186.84</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

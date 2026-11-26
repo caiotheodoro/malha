@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe90356842733046305787424284102467118601773580">
+      <ide><nNF>000047</nNF><serie>1</serie><dhEmi>2025-03-15</dhEmi></ide>
+      <emit><CNPJ>99206615000136</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99176660000195</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>1988.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>28097.58</vProd></prod></det>
+      <total><vNF>30086.38</vNF><vPIS>496.43</vPIS><vCOFINS>2286.56</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

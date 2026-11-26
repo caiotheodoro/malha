@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe73602780561289953446616997255877396366023101">
+      <ide><nNF>000055</nNF><serie>1</serie><dhEmi>2025-04-24</dhEmi></ide>
+      <emit><CNPJ>99929048000146</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99616028000115</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>34038.68</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>37474.59</vProd></prod></det>
+      <total><vNF>71513.27</vNF><vPIS>1179.97</vPIS><vCOFINS>5435.01</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

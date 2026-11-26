@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe85652510036243911151239467752299896391567121">
+      <ide><nNF>000167</nNF><serie>1</serie><dhEmi>2025-10-19</dhEmi></ide>
+      <emit><CNPJ>99583917000123</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99020906000135</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>2286.97</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>35262.84</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>35114.69</vProd></prod></det>
+      <total><vNF>72664.50</vNF><vPIS>1198.96</vPIS><vCOFINS>5522.50</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

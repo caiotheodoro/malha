@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02897126165335169578150309863927122792346665">
+      <ide><nNF>000034</nNF><serie>1</serie><dhEmi>2025-03-14</dhEmi></ide>
+      <emit><CNPJ>99725296000175</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99276961000190</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>47517.99</vProd></prod></det>
+      <total><vNF>47517.99</vNF><vPIS>784.05</vPIS><vCOFINS>3611.37</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

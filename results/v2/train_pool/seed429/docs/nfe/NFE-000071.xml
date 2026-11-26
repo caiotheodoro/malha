@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe44306643147221904740522529037152330698146319">
+      <ide><nNF>000071</nNF><serie>1</serie><dhEmi>2025-04-17</dhEmi></ide>
+      <emit><CNPJ>99984920000159</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99021223000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>4802</NCM><CFOP>2556</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>3031.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>267.48</vProd></prod></det>
+      <total><vNF>3298.48</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

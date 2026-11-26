@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe14335455813354856022043958530993263263771233">
+      <ide><nNF>000046</nNF><serie>1</serie><dhEmi>2025-03-24</dhEmi></ide>
+      <emit><CNPJ>99674326000161</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99518878000180</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>1515</NCM><CFOP>1556</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>1734.57</vProd></prod></det>
+      <total><vNF>1734.57</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

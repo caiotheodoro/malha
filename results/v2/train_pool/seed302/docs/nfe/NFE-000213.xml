@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66636657647257295611475007255787387829445636">
+      <ide><nNF>000213</nNF><serie>1</serie><dhEmi>2025-12-26</dhEmi></ide>
+      <emit><CNPJ>99711953000125</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99497916000166</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>51991.83</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>38360.40</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>49034.70</vProd></prod></det>
+      <total><vNF>139386.93</vNF><vPIS>2299.88</vPIS><vCOFINS>10593.41</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe11949687560128835942211958188202724003786001">
+      <ide><nNF>000002</nNF><serie>1</serie><dhEmi>2025-01-13</dhEmi></ide>
+      <emit><CNPJ>99761794000173</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99364432000149</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>15900.32</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>30095.23</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>1283.80</vProd></prod></det>
+      <total><vNF>47279.35</vNF><vPIS>780.11</vPIS><vCOFINS>3593.23</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

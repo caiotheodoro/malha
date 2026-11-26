@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe47726661686770306993786175287682525953448749">
+      <ide><nNF>000174</nNF><serie>1</serie><dhEmi>2025-10-11</dhEmi></ide>
+      <emit><CNPJ>99055392000153</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99825364000178</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>2806.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>19908.21</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>21565.70</vProd></prod></det>
+      <total><vNF>44280.47</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

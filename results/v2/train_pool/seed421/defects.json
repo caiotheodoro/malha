@@ -1,0 +1,51 @@
+[
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000015"
+   }
+  ],
+  "params": {
+   "num_lcto": "000015",
+   "cod_cta": "1.01.04"
+  }
+ },
+ {
+  "defect_class": "duplicate_posting",
+  "anchors": [
+   {
+    "file": "postings.jsonl",
+    "record": "LCTO",
+    "key": "NFE-000102"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "000470"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000102",
+   "num_lcto": "000221",
+   "dup_num_lcto": "000470",
+   "vl_doc": "53394.23"
+  }
+ },
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "2.01.04"
+   }
+  ],
+  "params": {
+   "cod_agl": "2.01.04",
+   "vl_doc": "41051.20"
+  }
+ }
+]

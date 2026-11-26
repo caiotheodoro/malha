@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe43962490496571050585905140386835202179797732">
+      <ide><nNF>000192</nNF><serie>1</serie><dhEmi>2025-12-28</dhEmi></ide>
+      <emit><CNPJ>99570589000120</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99027294000102</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>2101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>631.35</vProd></prod></det>
+      <total><vNF>631.35</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

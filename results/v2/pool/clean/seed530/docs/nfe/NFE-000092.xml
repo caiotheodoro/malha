@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64499636579187306619319777548746707625497650">
+      <ide><nNF>000092</nNF><serie>1</serie><dhEmi>2025-06-15</dhEmi></ide>
+      <emit><CNPJ>99875082000185</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99110823000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>101282.76</vProd></prod></det>
+      <total><vNF>101282.76</vNF><vPIS>1671.17</vPIS><vCOFINS>7697.49</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

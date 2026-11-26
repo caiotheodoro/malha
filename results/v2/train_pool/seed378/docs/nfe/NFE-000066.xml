@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe23883777574477790504742938688002507994035686">
+      <ide><nNF>000066</nNF><serie>1</serie><dhEmi>2025-04-15</dhEmi></ide>
+      <emit><CNPJ>99098758000171</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99303901000110</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>16553.42</vProd></prod></det>
+      <total><vNF>16553.42</vNF><vPIS>273.13</vPIS><vCOFINS>1258.06</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

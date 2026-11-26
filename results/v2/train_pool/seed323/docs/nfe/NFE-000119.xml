@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09539313086543047303199898870981644511230810">
+      <ide><nNF>000119</nNF><serie>1</serie><dhEmi>2025-08-01</dhEmi></ide>
+      <emit><CNPJ>99569559000102</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99143102000123</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>3166.65</vProd></prod></det>
+      <total><vNF>3166.65</vNF><vPIS>52.25</vPIS><vCOFINS>240.67</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38762007882084702459998964166914548161971934">
+      <ide><nNF>000063</nNF><serie>1</serie><dhEmi>2025-04-08</dhEmi></ide>
+      <emit><CNPJ>99606245000124</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99656880000116</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>23645.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>70599.44</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>5964.24</vProd></prod></det>
+      <total><vNF>100209.28</vNF><vPIS>1653.45</vPIS><vCOFINS>7615.91</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

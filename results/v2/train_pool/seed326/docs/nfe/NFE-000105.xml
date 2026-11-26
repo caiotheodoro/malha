@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe81409791089139584935485030071873157849974016">
+      <ide><nNF>000105</nNF><serie>1</serie><dhEmi>2025-07-23</dhEmi></ide>
+      <emit><CNPJ>99672474000147</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99496073000183</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>676.47</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>48705.12</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>36083.32</vProd></prod></det>
+      <total><vNF>85464.91</vNF><vPIS>1410.17</vPIS><vCOFINS>6495.33</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe98309684922048145506440530946768879334944755">
+      <ide><nNF>000197</nNF><serie>1</serie><dhEmi>2025-11-24</dhEmi></ide>
+      <emit><CNPJ>99236177000159</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99475936000136</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>30419.00</vProd></prod></det>
+      <total><vNF>30419.00</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

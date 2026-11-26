@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe72923205507868114320146372220969665349859511">
+      <ide><nNF>000189</nNF><serie>1</serie><dhEmi>2025-11-06</dhEmi></ide>
+      <emit><CNPJ>99827737000140</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99475462000122</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>1556</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>33489.18</vProd></prod></det>
+      <total><vNF>33489.18</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

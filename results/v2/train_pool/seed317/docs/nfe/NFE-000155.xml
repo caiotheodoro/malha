@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe06193804046550565176265618717143154294873712">
+      <ide><nNF>000155</nNF><serie>1</serie><dhEmi>2025-09-09</dhEmi></ide>
+      <emit><CNPJ>99106407000165</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99020906000135</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>2994.30</vProd></prod></det>
+      <total><vNF>2994.30</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

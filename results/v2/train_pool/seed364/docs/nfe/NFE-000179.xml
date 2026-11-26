@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe25703987922971628404018446837712916515925029">
+      <ide><nNF>000179</nNF><serie>1</serie><dhEmi>2025-11-09</dhEmi></ide>
+      <emit><CNPJ>99240699000124</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99096440000151</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>3252.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>21289.06</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>7774.92</vProd></prod></det>
+      <total><vNF>32315.98</vNF><vPIS>533.21</vPIS><vCOFINS>2456.01</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

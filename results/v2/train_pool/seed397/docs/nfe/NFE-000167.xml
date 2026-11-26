@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe55742861385189298094919441310897612322607845">
+      <ide><nNF>000167</nNF><serie>1</serie><dhEmi>2025-10-09</dhEmi></ide>
+      <emit><CNPJ>99713449000164</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99094668000102</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>28261.36</vProd></prod></det>
+      <total><vNF>28261.36</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

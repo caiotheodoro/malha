@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe72078484879919852158222675378086179615929292">
+      <ide><nNF>000022</nNF><serie>1</serie><dhEmi>2025-02-21</dhEmi></ide>
+      <emit><CNPJ>99935690000138</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99758037000140</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>20400.12</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>1548.82</vProd></prod></det>
+      <total><vNF>21948.94</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

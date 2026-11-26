@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe11625005065747367026618882107939652764518953">
+      <ide><nNF>000155</nNF><serie>1</serie><dhEmi>2025-10-20</dhEmi></ide>
+      <emit><CNPJ>99235330000123</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99602329000190</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>35160.84</vProd></prod></det>
+      <total><vNF>35160.84</vNF><vPIS>580.15</vPIS><vCOFINS>2672.22</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe48139244032903195948005745008604304398235726">
+      <ide><nNF>000117</nNF><serie>1</serie><dhEmi>2025-08-07</dhEmi></ide>
+      <emit><CNPJ>99908388000190</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99961214000191</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>32103.00</vProd></prod></det>
+      <total><vNF>32103.00</vNF><vPIS>529.70</vPIS><vCOFINS>2439.83</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

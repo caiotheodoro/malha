@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe27009144393596728498674332143520973058732441">
+      <ide><nNF>000018</nNF><serie>1</serie><dhEmi>2025-02-17</dhEmi></ide>
+      <emit><CNPJ>99900925000156</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99758037000140</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>1910.23</vProd></prod></det>
+      <total><vNF>1910.23</vNF><vPIS>31.52</vPIS><vCOFINS>145.18</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

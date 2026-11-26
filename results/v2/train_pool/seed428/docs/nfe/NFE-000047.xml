@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe06510273900584039163811344370207359193697038">
+      <ide><nNF>000047</nNF><serie>1</serie><dhEmi>2025-03-04</dhEmi></ide>
+      <emit><CNPJ>99962761000191</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99889567000128</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>34408.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>51015.60</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>23651.96</vProd></prod></det>
+      <total><vNF>109076.12</vNF><vPIS>1799.76</vPIS><vCOFINS>8289.79</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

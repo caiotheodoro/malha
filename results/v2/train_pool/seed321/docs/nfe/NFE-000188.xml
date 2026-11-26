@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe11203183237415812537927959684726455206294951">
+      <ide><nNF>000188</nNF><serie>1</serie><dhEmi>2025-12-21</dhEmi></ide>
+      <emit><CNPJ>99257936000160</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99409933000102</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>13105.65</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>10244.20</vProd></prod></det>
+      <total><vNF>23349.85</vNF><vPIS>385.27</vPIS><vCOFINS>1774.59</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

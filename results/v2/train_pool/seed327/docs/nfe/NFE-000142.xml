@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe70832862286859598839943208327037205491317201">
+      <ide><nNF>000142</nNF><serie>1</serie><dhEmi>2025-09-26</dhEmi></ide>
+      <emit><CNPJ>99177957000175</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99878956000158</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8536</NCM><CFOP>2101</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>31873.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>43.00</qCom><uCom>UN</uCom><vProd>27642.98</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>51.00</qCom><uCom>UN</uCom><vProd>28327.44</vProd></prod></det>
+      <total><vNF>87844.02</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

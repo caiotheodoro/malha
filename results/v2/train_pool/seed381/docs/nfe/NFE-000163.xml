@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe04895545666373611917558895659851857281149398">
+      <ide><nNF>000163</nNF><serie>1</serie><dhEmi>2025-09-15</dhEmi></ide>
+      <emit><CNPJ>99661189000120</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99494217000162</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>90391.37</vProd></prod></det>
+      <total><vNF>90391.37</vNF><vPIS>1491.46</vPIS><vCOFINS>6869.74</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe48800729789081315312547699573200706224559336">
+      <ide><nNF>000087</nNF><serie>1</serie><dhEmi>2025-06-09</dhEmi></ide>
+      <emit><CNPJ>99751646000178</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99546460000187</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>104374.60</vProd></prod></det>
+      <total><vNF>104374.60</vNF><vPIS>1722.18</vPIS><vCOFINS>7932.47</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

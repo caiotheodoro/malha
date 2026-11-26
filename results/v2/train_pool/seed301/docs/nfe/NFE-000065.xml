@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe42494821130666410296522268198193151533834124">
+      <ide><nNF>000065</nNF><serie>1</serie><dhEmi>2025-04-06</dhEmi></ide>
+      <emit><CNPJ>99996873000163</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99656453000138</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>17173.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>4156.20</vProd></prod></det>
+      <total><vNF>21330.00</vNF><vPIS>351.94</vPIS><vCOFINS>1621.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

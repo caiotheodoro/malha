@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe22804357927760798417090909957732934450079019">
+      <ide><nNF>000066</nNF><serie>1</serie><dhEmi>2025-05-15</dhEmi></ide>
+      <emit><CNPJ>99641821000174</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99164040000136</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>38491.92</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>65992.32</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>56844.32</vProd></prod></det>
+      <total><vNF>161328.56</vNF><vPIS>2661.92</vPIS><vCOFINS>12260.97</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

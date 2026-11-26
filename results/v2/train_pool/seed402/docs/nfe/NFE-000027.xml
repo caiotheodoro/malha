@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe83387447780756168827654617521454204286455107">
+      <ide><nNF>000027</nNF><serie>1</serie><dhEmi>2025-02-08</dhEmi></ide>
+      <emit><CNPJ>99101298000193</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99102043000145</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>71078.62</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>8159.28</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>17998.35</vProd></prod></det>
+      <total><vNF>97236.25</vNF><vPIS>1604.40</vPIS><vCOFINS>7389.96</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe86443654294787941833930431412056591218904824">
+      <ide><nNF>000071</nNF><serie>1</serie><dhEmi>2025-06-20</dhEmi></ide>
+      <emit><CNPJ>99477411000130</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99603011000123</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>46785.27</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>47837.44</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>51605.46</vProd></prod></det>
+      <total><vNF>146228.17</vNF><vPIS>2412.76</vPIS><vCOFINS>11113.34</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

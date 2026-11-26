@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35729444462000969555986079507428269262987052">
+      <ide><nNF>000063</nNF><serie>1</serie><dhEmi>2025-06-02</dhEmi></ide>
+      <emit><CNPJ>99262493000103</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99523649000154</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>54714.00</vProd></prod></det>
+      <total><vNF>54714.00</vNF><vPIS>902.78</vPIS><vCOFINS>4158.26</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

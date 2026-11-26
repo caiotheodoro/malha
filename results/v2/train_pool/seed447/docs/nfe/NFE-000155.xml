@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe43829294046890812033578798802608173191728532">
+      <ide><nNF>000155</nNF><serie>1</serie><dhEmi>2025-10-11</dhEmi></ide>
+      <emit><CNPJ>99964207000143</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99712918000120</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>67624.23</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>2617.44</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>ROLAMENTO 6204</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>39711.21</vProd></prod></det>
+      <total><vNF>109952.88</vNF><vPIS>1814.22</vPIS><vCOFINS>8356.42</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

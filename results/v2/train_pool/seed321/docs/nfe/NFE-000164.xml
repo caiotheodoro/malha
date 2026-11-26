@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe89298868059958537251532276323057688279215745">
+      <ide><nNF>000164</nNF><serie>1</serie><dhEmi>2025-11-25</dhEmi></ide>
+      <emit><CNPJ>99445074000107</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99409933000102</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>63597.30</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>93254.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>2573.34</vProd></prod></det>
+      <total><vNF>159424.64</vNF><vPIS>2630.51</vPIS><vCOFINS>12116.27</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

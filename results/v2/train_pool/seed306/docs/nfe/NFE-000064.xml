@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe29450112752225583462788690128029785677746458">
+      <ide><nNF>000064</nNF><serie>1</serie><dhEmi>2025-04-02</dhEmi></ide>
+      <emit><CNPJ>99206177000106</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99961214000191</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>53.00</qCom><uCom>UN</uCom><vProd>34502.47</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>8033.94</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>9403</NCM><CFOP>2108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>16864.10</vProd></prod></det>
+      <total><vNF>59400.51</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

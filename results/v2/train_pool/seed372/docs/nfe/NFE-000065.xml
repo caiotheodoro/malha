@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe26161288150017992630692326765020016123156405">
+      <ide><nNF>000065</nNF><serie>1</serie><dhEmi>2025-04-08</dhEmi></ide>
+      <emit><CNPJ>99598084000174</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99741872000178</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>2193.68</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>18673.39</vProd></prod></det>
+      <total><vNF>20867.07</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

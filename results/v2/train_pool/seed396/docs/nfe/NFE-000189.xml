@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe56048425961543976000492056456041156008393047">
+      <ide><nNF>000189</nNF><serie>1</serie><dhEmi>2025-10-22</dhEmi></ide>
+      <emit><CNPJ>99570846000124</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99293552000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>58.00</qCom><uCom>UN</uCom><vProd>20925.24</vProd></prod></det>
+      <total><vNF>20925.24</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

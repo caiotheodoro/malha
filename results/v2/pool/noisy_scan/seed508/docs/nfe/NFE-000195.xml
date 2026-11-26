@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe97881660394354147366942018494595062439523821">
+      <ide><nNF>000195</nNF><serie>1</serie><dhEmi>2025-12-19</dhEmi></ide>
+      <emit><CNPJ>99992195000160</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99518878000180</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>18294.36</vProd></prod></det>
+      <total><vNF>18294.36</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe69498223910729545638055866993076860227002925">
+      <ide><nNF>000096</nNF><serie>1</serie><dhEmi>2025-06-01</dhEmi></ide>
+      <emit><CNPJ>99772954000180</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99103562000128</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>43.00</qCom><uCom>UN</uCom><vProd>38514.24</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>42.00</qCom><uCom>UN</uCom><vProd>2561.58</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>48.00</qCom><uCom>UN</uCom><vProd>11661.12</vProd></prod></det>
+      <total><vNF>52736.94</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

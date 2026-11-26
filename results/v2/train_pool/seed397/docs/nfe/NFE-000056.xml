@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61798934571700470945365402233671431347760610">
+      <ide><nNF>000056</nNF><serie>1</serie><dhEmi>2025-04-05</dhEmi></ide>
+      <emit><CNPJ>99385471000122</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99094668000102</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>5111.64</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>23911.65</vProd></prod></det>
+      <total><vNF>29023.29</vNF><vPIS>478.88</vPIS><vCOFINS>2205.77</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

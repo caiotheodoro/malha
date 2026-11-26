@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe67475339866232680142777409819021919114597465">
+      <ide><nNF>000091</nNF><serie>1</serie><dhEmi>2025-06-01</dhEmi></ide>
+      <emit><CNPJ>99577856000191</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99171422000197</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>16765.22</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>73059.60</vProd></prod></det>
+      <total><vNF>89824.82</vNF><vPIS>1482.11</vPIS><vCOFINS>6826.69</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

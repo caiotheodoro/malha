@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe12274877716975724582869230702211234833961345">
+      <ide><nNF>000172</nNF><serie>1</serie><dhEmi>2025-11-28</dhEmi></ide>
+      <emit><CNPJ>99718487000100</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99712918000120</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>8726.27</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>11923.20</vProd></prod></det>
+      <total><vNF>20649.47</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

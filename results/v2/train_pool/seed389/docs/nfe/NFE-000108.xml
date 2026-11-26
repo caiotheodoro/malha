@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe45658695630438773049173728967249785800367212">
+      <ide><nNF>000108</nNF><serie>1</serie><dhEmi>2025-07-06</dhEmi></ide>
+      <emit><CNPJ>99048961000133</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99602329000190</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2201</NCM><CFOP>1102</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>15801.24</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>10093.44</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>28290.90</vProd></prod></det>
+      <total><vNF>54185.58</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

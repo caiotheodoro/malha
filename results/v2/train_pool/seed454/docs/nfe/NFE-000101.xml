@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe58484868185721595652665012647440700956943213">
+      <ide><nNF>000101</nNF><serie>1</serie><dhEmi>2025-07-02</dhEmi></ide>
+      <emit><CNPJ>99929048000146</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99616028000115</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>1838.16</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>15583.44</vProd></prod></det>
+      <total><vNF>17421.60</vNF><vPIS>287.46</vPIS><vCOFINS>1324.04</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

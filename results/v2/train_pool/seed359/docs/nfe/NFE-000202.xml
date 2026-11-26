@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53274905336413083453275980430324189470154548">
+      <ide><nNF>000202</nNF><serie>1</serie><dhEmi>2025-12-16</dhEmi></ide>
+      <emit><CNPJ>99093483000183</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99529529000164</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3926</NCM><CFOP>2556</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>8181.44</vProd></prod></det>
+      <total><vNF>8181.44</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

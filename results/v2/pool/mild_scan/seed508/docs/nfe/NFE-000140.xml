@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe22011237618261202562346423037456226082345218">
+      <ide><nNF>000140</nNF><serie>1</serie><dhEmi>2025-09-19</dhEmi></ide>
+      <emit><CNPJ>99187182000119</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99518878000180</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>8730.36</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>23891.70</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>93549.64</vProd></prod></det>
+      <total><vNF>126171.70</vNF><vPIS>2081.83</vPIS><vCOFINS>9589.05</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

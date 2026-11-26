@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe04932262540470519574289661453765606276382729">
+      <ide><nNF>000040</nNF><serie>1</serie><dhEmi>2025-03-03</dhEmi></ide>
+      <emit><CNPJ>99279509000182</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99323815000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>2101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>20466.30</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>23748.56</vProd></prod></det>
+      <total><vNF>44214.86</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

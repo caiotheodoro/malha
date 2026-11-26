@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe25546132037596061358640655305165789077335481">
+      <ide><nNF>000135</nNF><serie>1</serie><dhEmi>2025-09-05</dhEmi></ide>
+      <emit><CNPJ>99778975000102</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99602329000190</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>7318</NCM><CFOP>1101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>2310.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3904</NCM><CFOP>1101</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>24166.10</vProd></prod></det>
+      <total><vNF>26476.60</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66145286201436025601673528176174911128775971">
+      <ide><nNF>000187</nNF><serie>1</serie><dhEmi>2025-11-11</dhEmi></ide>
+      <emit><CNPJ>99876284000141</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99115150000108</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>8899.24</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2201</NCM><CFOP>2556</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>5224.52</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>7318</NCM><CFOP>1556</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>8074.98</vProd></prod></det>
+      <total><vNF>22198.74</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

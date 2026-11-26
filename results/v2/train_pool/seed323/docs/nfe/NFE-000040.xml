@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe12439145363098817337893373296083547094292598">
+      <ide><nNF>000040</nNF><serie>1</serie><dhEmi>2025-03-12</dhEmi></ide>
+      <emit><CNPJ>99771397000182</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99143102000123</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>4128.66</vProd></prod></det>
+      <total><vNF>4128.66</vNF><vPIS>68.12</vPIS><vCOFINS>313.78</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

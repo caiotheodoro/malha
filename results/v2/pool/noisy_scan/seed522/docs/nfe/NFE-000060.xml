@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02221445525599801481054333510227359334493752">
+      <ide><nNF>000060</nNF><serie>1</serie><dhEmi>2025-04-20</dhEmi></ide>
+      <emit><CNPJ>99383394000171</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99245568000130</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>9403</NCM><CFOP>2108</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>12982.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>24188.52</vProd></prod></det>
+      <total><vNF>37171.32</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe13668400542772758381418561868270405920683722">
+      <ide><nNF>000040</nNF><serie>1</serie><dhEmi>2025-03-07</dhEmi></ide>
+      <emit><CNPJ>99802041000169</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99171422000197</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>40649.70</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>9973.92</vProd></prod></det>
+      <total><vNF>50623.62</vNF><vPIS>835.29</vPIS><vCOFINS>3847.40</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

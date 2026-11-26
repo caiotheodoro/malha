@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe44684179729608290324888892347987703629389950">
+      <ide><nNF>000012</nNF><serie>1</serie><dhEmi>2025-01-21</dhEmi></ide>
+      <emit><CNPJ>99946377000103</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99787803000103</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>7318</NCM><CFOP>1102</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>20380.76</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>47.00</qCom><uCom>UN</uCom><vProd>35478.89</vProd></prod></det>
+      <total><vNF>55859.65</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

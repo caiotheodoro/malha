@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53950008954053030752058513868941612063891950">
+      <ide><nNF>000028</nNF><serie>1</serie><dhEmi>2025-02-01</dhEmi></ide>
+      <emit><CNPJ>99860327000109</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99303901000110</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>56658.46</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>22798.10</vProd></prod></det>
+      <total><vNF>79456.56</vNF><vPIS>1311.03</vPIS><vCOFINS>6038.70</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

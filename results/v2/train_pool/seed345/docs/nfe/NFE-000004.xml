@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05325861559634098276505528077472784190487214">
+      <ide><nNF>000004</nNF><serie>1</serie><dhEmi>2025-01-19</dhEmi></ide>
+      <emit><CNPJ>99704187000171</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99006054000121</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>11416.64</vProd></prod></det>
+      <total><vNF>11416.64</vNF><vPIS>188.37</vPIS><vCOFINS>867.66</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

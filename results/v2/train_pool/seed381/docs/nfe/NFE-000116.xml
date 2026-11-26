@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe41315163708540935426765219527078775518744433">
+      <ide><nNF>000116</nNF><serie>1</serie><dhEmi>2025-06-07</dhEmi></ide>
+      <emit><CNPJ>99631516000100</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99494217000162</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3926</NCM><CFOP>2556</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>1330.04</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3926</NCM><CFOP>1556</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>23318.90</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>20548.08</vProd></prod></det>
+      <total><vNF>45197.02</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

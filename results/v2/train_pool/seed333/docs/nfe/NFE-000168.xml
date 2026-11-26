@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01864185247490078200608917034631578379186124">
+      <ide><nNF>000168</nNF><serie>1</serie><dhEmi>2025-11-14</dhEmi></ide>
+      <emit><CNPJ>99404780000100</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99370288000153</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>1021.80</vProd></prod></det>
+      <total><vNF>1021.80</vNF><vPIS>16.86</vPIS><vCOFINS>77.66</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

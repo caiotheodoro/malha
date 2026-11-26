@@ -1,0 +1,62 @@
+[
+ {
+  "defect_class": "scan_value_alteration",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000054"
+   },
+   {
+    "file": "docs/scans/NFE-000054.png",
+    "record": "OCR",
+    "key": "000054"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000054",
+   "num_doc": "000054",
+   "scan_id": "NFE-000054",
+   "vl_doc": "68380.57",
+   "scan_total": "88894.75"
+  }
+ },
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000188"
+   },
+   {
+    "file": "docs/scans/NFE-000188-CANH.png",
+    "record": "OCR",
+    "key": "000188"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000188",
+   "num_doc": "000188",
+   "scan_id": "NFE-000188-CANH",
+   "vl_doc": "70632.34",
+   "dt_doc": "2025-12-26",
+   "delivery_stamp": "03/01/2026"
+  }
+ },
+ {
+  "defect_class": "apuracao_vs_dre",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "M200",
+    "key": "pis"
+   }
+  ],
+  "params": {
+   "vl_doc": "6918.68",
+   "declared": "105756.90",
+   "expected": "98838.22"
+  }
+ }
+]

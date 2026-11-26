@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe70084162556550211624258817833341579009383595">
+      <ide><nNF>000124</nNF><serie>1</serie><dhEmi>2025-09-10</dhEmi></ide>
+      <emit><CNPJ>99364071000130</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99581706000151</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>26063.04</vProd></prod></det>
+      <total><vNF>26063.04</vNF><vPIS>430.04</vPIS><vCOFINS>1980.79</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

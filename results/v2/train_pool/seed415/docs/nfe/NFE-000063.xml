@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33210808942498094592738777889013915177176732">
+      <ide><nNF>000063</nNF><serie>1</serie><dhEmi>2025-05-11</dhEmi></ide>
+      <emit><CNPJ>99752710000135</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99258632000117</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>5096.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>25343.20</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>84165.18</vProd></prod></det>
+      <total><vNF>114605.22</vNF><vPIS>1890.99</vPIS><vCOFINS>8710.00</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

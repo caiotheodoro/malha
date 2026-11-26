@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe77810116183956002136455181779040426314720763">
+      <ide><nNF>000062</nNF><serie>1</serie><dhEmi>2025-04-04</dhEmi></ide>
+      <emit><CNPJ>99445270000173</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99494303000175</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>64236.78</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>44039.40</vProd></prod></det>
+      <total><vNF>108276.18</vNF><vPIS>1786.56</vPIS><vCOFINS>8228.99</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

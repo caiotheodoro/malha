@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61725830999891387250302224352903483641024314">
+      <ide><nNF>000142</nNF><serie>1</serie><dhEmi>2025-09-04</dhEmi></ide>
+      <emit><CNPJ>99151373000120</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99276961000190</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>30004.62</vProd></prod></det>
+      <total><vNF>30004.62</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

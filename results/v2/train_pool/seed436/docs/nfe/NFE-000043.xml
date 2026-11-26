@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64088833528912774168693218613008584943967696">
+      <ide><nNF>000043</nNF><serie>1</serie><dhEmi>2025-03-16</dhEmi></ide>
+      <emit><CNPJ>99613370000161</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99503935000158</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>1101</CFOP><qCom>42.00</qCom><uCom>UN</uCom><vProd>35372.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>4802</NCM><CFOP>2101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>1563.00</vProd></prod></det>
+      <total><vNF>36935.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

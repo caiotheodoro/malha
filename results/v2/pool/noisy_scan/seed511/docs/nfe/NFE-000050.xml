@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe44543187415149122159623034990520266568367811">
+      <ide><nNF>000050</nNF><serie>1</serie><dhEmi>2025-03-27</dhEmi></ide>
+      <emit><CNPJ>99827737000140</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99475462000122</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>2108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>2299.22</vProd></prod></det>
+      <total><vNF>2299.22</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

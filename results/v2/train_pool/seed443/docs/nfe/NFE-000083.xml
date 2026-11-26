@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16863350635295040141291079141282439592317687">
+      <ide><nNF>000083</nNF><serie>1</serie><dhEmi>2025-05-25</dhEmi></ide>
+      <emit><CNPJ>99032414000160</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99022317000196</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>13792.27</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>613.62</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>72.42</vProd></prod></det>
+      <total><vNF>14478.31</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

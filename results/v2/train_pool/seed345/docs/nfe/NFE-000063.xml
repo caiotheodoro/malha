@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe67726150629246578053949810733109543031969824">
+      <ide><nNF>000063</nNF><serie>1</serie><dhEmi>2025-05-17</dhEmi></ide>
+      <emit><CNPJ>99413191000180</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99006054000121</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>6678.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>63099.92</vProd></prod></det>
+      <total><vNF>69777.92</vNF><vPIS>1151.34</vPIS><vCOFINS>5303.12</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

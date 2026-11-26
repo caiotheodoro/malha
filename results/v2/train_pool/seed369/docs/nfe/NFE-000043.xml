@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe97783216861140164419067000968851493652329261">
+      <ide><nNF>000043</nNF><serie>1</serie><dhEmi>2025-03-10</dhEmi></ide>
+      <emit><CNPJ>99243704000152</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99814154000184</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>33077.07</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>2108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>7559.43</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>6233.78</vProd></prod></det>
+      <total><vNF>46870.28</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe28720676434990904663937076018455141743188355">
+      <ide><nNF>000204</nNF><serie>1</serie><dhEmi>2025-12-16</dhEmi></ide>
+      <emit><CNPJ>99720164000150</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99989536000149</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>15902.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>3523.95</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>6295.74</vProd></prod></det>
+      <total><vNF>25722.49</vNF><vPIS>424.42</vPIS><vCOFINS>1954.91</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

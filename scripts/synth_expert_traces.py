@@ -175,6 +175,22 @@ class ExpertAudit:
                          "(SELECT COUNT(*) FROM ecd_i200) AS n_lctos"},
                  self.pick(SURVEY_TXT))
 
+        # 1b. mandatory investigation depth (D031): instant-submit degeneracy in
+        # the first SFT checkpoint traced to shallow expert traces. Every audit,
+        # including clean-negative ones, inspects scan evidence and cross-checks
+        # postings-vs-docs before any commitment decision.
+        scans = sorted(p.stem for p in (self.dir / "docs" / "ocr").glob("*.json"))
+        if scans:
+            # deterministic rotation over the world's scans — not always the first
+            pick = scans[self.seed % len(scans)]
+            self.act("inspect_scan", {"doc_id": pick},
+                     self.pick(SCAN_OPEN))
+        self.act("sql_query",
+                 {"sql": "SELECT d.num_doc, d.vl_doc, COUNT(p.num_lcto) AS n_postings "
+                         "FROM efd_c100 d LEFT JOIN postings p ON p.doc_id = d.num_doc "
+                         "GROUP BY d.num_doc ORDER BY d.vl_doc DESC LIMIT 5"},
+                 "Cruzando os maiores documentos com os lançamentos — cobertura contábil.")
+
         # 2. per-defect investigation + flag — but ONLY for defects the
         # deterministic pre-pass missed: baseline findings already score as
         # the arm's output, so re-flagging them wastes budget and teaches
@@ -235,6 +251,11 @@ class ExpertAudit:
                          "Achado confirmado — travando no ledger com as citações.")
 
         # 3. submit
+        if not ordered and not defects:
+            self.act("sql_query",
+                     {"sql": "SELECT num_lcto, cod_cta, vl_dc, hist FROM ecd_i250 "
+                             "WHERE cod_cta LIKE '9.%' OR hist LIKE '%transit%' LIMIT 5"},
+                     "Verificando contas transitórias e achados fora do padrão antes de encerrar.")
         self.act("submit", {}, self.pick(SUBMIT_TXT))
         return self.env.result().model_dump()
 

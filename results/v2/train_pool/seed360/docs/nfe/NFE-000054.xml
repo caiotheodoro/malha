@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe57325514040345575319182611162053907758877658">
+      <ide><nNF>000054</nNF><serie>1</serie><dhEmi>2025-04-22</dhEmi></ide>
+      <emit><CNPJ>99217227000150</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99321419000102</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>63673.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>33309.08</vProd></prod></det>
+      <total><vNF>96982.83</vNF><vPIS>1600.22</vPIS><vCOFINS>7370.70</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

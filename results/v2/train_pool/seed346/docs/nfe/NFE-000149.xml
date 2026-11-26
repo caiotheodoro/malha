@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe10219335355354012111326482693977999446215200">
+      <ide><nNF>000149</nNF><serie>1</serie><dhEmi>2025-10-01</dhEmi></ide>
+      <emit><CNPJ>99602730000120</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99637423000184</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>3876.14</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2201</NCM><CFOP>1556</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>1177.98</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>1556</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>25784.49</vProd></prod></det>
+      <total><vNF>30838.61</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

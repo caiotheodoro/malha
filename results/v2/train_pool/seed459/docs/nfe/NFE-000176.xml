@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34457442338524121924177900423594651339906838">
+      <ide><nNF>000176</nNF><serie>1</serie><dhEmi>2025-11-18</dhEmi></ide>
+      <emit><CNPJ>99086844000164</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99419804000197</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>45368.65</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>10707.97</vProd></prod></det>
+      <total><vNF>56076.62</vNF><vPIS>925.26</vPIS><vCOFINS>4261.82</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

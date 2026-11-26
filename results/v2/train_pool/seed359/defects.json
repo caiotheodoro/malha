@@ -1,0 +1,45 @@
+[
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000197"
+   },
+   {
+    "file": "docs/scans/NFE-000197-CANH.png",
+    "record": "OCR",
+    "key": "000197"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000197",
+   "num_doc": "000197",
+   "scan_id": "NFE-000197-CANH",
+   "vl_doc": "145563.52",
+   "dt_doc": "2025-12-25",
+   "delivery_stamp": "05/01/2026"
+  }
+ },
+ {
+  "defect_class": "participant_master_break",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "0150",
+    "key": "C003"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "0150",
+    "key": "C003"
+   }
+  ],
+  "params": {
+   "cod_part": "C003",
+   "ie_ecd": "197685751",
+   "ie_efd": "197686417"
+  }
+ }
+]

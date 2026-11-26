@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe74359555659579308784469114788211300083817738">
+      <ide><nNF>000074</nNF><serie>1</serie><dhEmi>2025-05-07</dhEmi></ide>
+      <emit><CNPJ>99105209000187</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99843733000155</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>2101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>3149.82</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3904</NCM><CFOP>1101</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>28708.24</vProd></prod></det>
+      <total><vNF>31858.06</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

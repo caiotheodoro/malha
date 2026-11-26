@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68289548526994752369190686130756152878597158">
+      <ide><nNF>000182</nNF><serie>1</serie><dhEmi>2025-11-19</dhEmi></ide>
+      <emit><CNPJ>99418430000195</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99345029000172</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>27476.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>27633.10</vProd></prod></det>
+      <total><vNF>55109.82</vNF><vPIS>909.31</vPIS><vCOFINS>4188.35</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

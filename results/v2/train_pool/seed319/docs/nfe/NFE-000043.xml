@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35281009169739447241245783720332215571499849">
+      <ide><nNF>000043</nNF><serie>1</serie><dhEmi>2025-03-10</dhEmi></ide>
+      <emit><CNPJ>99419367000101</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99946587000193</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>4631.16</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>36445.89</vProd></prod></det>
+      <total><vNF>41077.05</vNF><vPIS>677.77</vPIS><vCOFINS>3121.86</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

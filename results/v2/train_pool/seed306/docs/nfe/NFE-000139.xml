@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01224401650570073877150111222375162449756348">
+      <ide><nNF>000139</nNF><serie>1</serie><dhEmi>2025-09-18</dhEmi></ide>
+      <emit><CNPJ>99627780000161</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99961214000191</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>48760.92</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>11994.75</vProd></prod></det>
+      <total><vNF>60755.67</vNF><vPIS>1002.47</vPIS><vCOFINS>4617.43</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

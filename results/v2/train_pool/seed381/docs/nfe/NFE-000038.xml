@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe76063169252722230995627613250983274151213225">
+      <ide><nNF>000038</nNF><serie>1</serie><dhEmi>2025-03-01</dhEmi></ide>
+      <emit><CNPJ>99686601000167</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99494217000162</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>33150.72</vProd></prod></det>
+      <total><vNF>33150.72</vNF><vPIS>546.99</vPIS><vCOFINS>2519.45</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

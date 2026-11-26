@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe74383852980221195183761075702724582719890094">
+      <ide><nNF>000136</nNF><serie>1</serie><dhEmi>2025-08-05</dhEmi></ide>
+      <emit><CNPJ>99905543000115</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99812461000126</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8536</NCM><CFOP>1556</CFOP><qCom>59.00</qCom><uCom>UN</uCom><vProd>12636.03</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>594.18</vProd></prod></det>
+      <total><vNF>13230.21</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

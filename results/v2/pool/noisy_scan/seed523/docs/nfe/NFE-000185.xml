@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe41837994048673098532312792733088427546168407">
+      <ide><nNF>000185</nNF><serie>1</serie><dhEmi>2025-11-04</dhEmi></ide>
+      <emit><CNPJ>99258643000105</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99843733000155</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>9403</NCM><CFOP>1101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>5696.11</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>45.00</qCom><uCom>UN</uCom><vProd>20956.50</vProd></prod></det>
+      <total><vNF>26652.61</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

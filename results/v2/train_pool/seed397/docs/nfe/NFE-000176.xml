@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe87074500412654999918776999780522905975475860">
+      <ide><nNF>000176</nNF><serie>1</serie><dhEmi>2025-11-16</dhEmi></ide>
+      <emit><CNPJ>99770234000185</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99094668000102</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>52179.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>47448.03</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>16536.38</vProd></prod></det>
+      <total><vNF>116163.81</vNF><vPIS>1916.70</vPIS><vCOFINS>8828.45</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

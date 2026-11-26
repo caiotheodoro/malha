@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38526474546538341593602336766051734576384790">
+      <ide><nNF>000178</nNF><serie>1</serie><dhEmi>2025-11-19</dhEmi></ide>
+      <emit><CNPJ>99206235000100</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99616028000115</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>7318</NCM><CFOP>1556</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>6381.10</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>2556</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>39268.26</vProd></prod></det>
+      <total><vNF>45649.36</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

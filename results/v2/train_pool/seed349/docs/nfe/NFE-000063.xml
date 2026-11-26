@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66177570744109727206605051282610646297689577">
+      <ide><nNF>000063</nNF><serie>1</serie><dhEmi>2025-05-07</dhEmi></ide>
+      <emit><CNPJ>99780742000144</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99526670000103</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>13794.71</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>8949.60</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>8874.46</vProd></prod></det>
+      <total><vNF>31618.77</vNF><vPIS>521.71</vPIS><vCOFINS>2403.03</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

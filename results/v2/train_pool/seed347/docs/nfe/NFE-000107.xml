@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68524097969097644700195826388438790398219456">
+      <ide><nNF>000107</nNF><serie>1</serie><dhEmi>2025-07-12</dhEmi></ide>
+      <emit><CNPJ>99275195000140</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99628564000130</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>72108.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>3094.74</vProd></prod></det>
+      <total><vNF>75203.30</vNF><vPIS>1240.85</vPIS><vCOFINS>5715.45</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

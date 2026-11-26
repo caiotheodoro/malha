@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe88929242193508065777097700055423806193344041">
+      <ide><nNF>000103</nNF><serie>1</serie><dhEmi>2025-07-06</dhEmi></ide>
+      <emit><CNPJ>99099872000116</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99857009000180</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>47278.44</vProd></prod></det>
+      <total><vNF>47278.44</vNF><vPIS>780.09</vPIS><vCOFINS>3593.16</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

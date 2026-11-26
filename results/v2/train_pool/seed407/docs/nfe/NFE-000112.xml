@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62700840437150780926264092671334776777391225">
+      <ide><nNF>000112</nNF><serie>1</serie><dhEmi>2025-08-18</dhEmi></ide>
+      <emit><CNPJ>99073891000173</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99869675000139</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>52501.86</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>19547.80</vProd></prod></det>
+      <total><vNF>72049.66</vNF><vPIS>1188.82</vPIS><vCOFINS>5475.77</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

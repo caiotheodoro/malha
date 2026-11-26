@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68491061932485312851379079199209442816958552">
+      <ide><nNF>000155</nNF><serie>1</serie><dhEmi>2025-10-01</dhEmi></ide>
+      <emit><CNPJ>99883867000108</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99163616000140</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>72501.94</vProd></prod></det>
+      <total><vNF>72501.94</vNF><vPIS>1196.28</vPIS><vCOFINS>5510.15</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

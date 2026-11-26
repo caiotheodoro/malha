@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe98147501558804891883052863325921192164794426">
+      <ide><nNF>000190</nNF><serie>1</serie><dhEmi>2025-11-26</dhEmi></ide>
+      <emit><CNPJ>99378899000148</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99205286000109</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>2131.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>14094.21</vProd></prod></det>
+      <total><vNF>16226.09</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

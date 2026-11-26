@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53483325918073690052447188597583335831245515">
+      <ide><nNF>000218</nNF><serie>1</serie><dhEmi>2025-12-03</dhEmi></ide>
+      <emit><CNPJ>99894622000178</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99854303000139</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>33858.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>4802</NCM><CFOP>1101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>20523.90</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>60.00</qCom><uCom>UN</uCom><vProd>10798.20</vProd></prod></det>
+      <total><vNF>65180.10</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

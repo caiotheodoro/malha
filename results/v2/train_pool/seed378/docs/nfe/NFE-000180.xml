@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe67277528177590338437793817657338838608093374">
+      <ide><nNF>000180</nNF><serie>1</serie><dhEmi>2025-10-13</dhEmi></ide>
+      <emit><CNPJ>99152148000109</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99303901000110</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>1556</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>26070.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3904</NCM><CFOP>1556</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>648.86</vProd></prod></det>
+      <total><vNF>26718.86</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

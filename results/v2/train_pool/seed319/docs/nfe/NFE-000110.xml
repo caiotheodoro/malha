@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe11656700999973417332097741175528885998815352">
+      <ide><nNF>000110</nNF><serie>1</serie><dhEmi>2025-08-27</dhEmi></ide>
+      <emit><CNPJ>99564096000188</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99946587000193</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>22311.90</vProd></prod></det>
+      <total><vNF>22311.90</vNF><vPIS>368.15</vPIS><vCOFINS>1695.70</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

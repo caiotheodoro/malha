@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe55246866153466438493455592658449484083241810">
+      <ide><nNF>000005</nNF><serie>1</serie><dhEmi>2025-01-27</dhEmi></ide>
+      <emit><CNPJ>99978072000175</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99610033000110</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>28251.72</vProd></prod></det>
+      <total><vNF>28251.72</vNF><vPIS>466.15</vPIS><vCOFINS>2147.13</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe10448127296025582779729215842624794894039423">
+      <ide><nNF>000178</nNF><serie>1</serie><dhEmi>2025-11-04</dhEmi></ide>
+      <emit><CNPJ>99851926000158</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99217145000106</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>21783.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>15312.70</vProd></prod></det>
+      <total><vNF>37096.54</vNF><vPIS>612.09</vPIS><vCOFINS>2819.34</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

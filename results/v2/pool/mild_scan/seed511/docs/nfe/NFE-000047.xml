@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59576387753793420169267504502736591430588534">
+      <ide><nNF>000047</nNF><serie>1</serie><dhEmi>2025-03-06</dhEmi></ide>
+      <emit><CNPJ>99915859000198</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99475462000122</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>5048.88</vProd></prod></det>
+      <total><vNF>5048.88</vNF><vPIS>83.31</vPIS><vCOFINS>383.71</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

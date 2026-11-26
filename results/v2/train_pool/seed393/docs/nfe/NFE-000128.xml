@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02057319545526319651826051377905377898855276">
+      <ide><nNF>000128</nNF><serie>1</serie><dhEmi>2025-08-07</dhEmi></ide>
+      <emit><CNPJ>99039684000100</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99329773000183</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>20454.10</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>21290.49</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>77926.44</vProd></prod></det>
+      <total><vNF>119671.03</vNF><vPIS>1974.57</vPIS><vCOFINS>9095.00</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

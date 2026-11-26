@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe54834143862953712246276403567729419543004686">
+      <ide><nNF>000075</nNF><serie>1</serie><dhEmi>2025-04-12</dhEmi></ide>
+      <emit><CNPJ>99457314000185</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99337747000105</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>17546.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>5607.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>6434.30</vProd></prod></det>
+      <total><vNF>29587.86</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe90444941278398224424595676014937132879355364">
+      <ide><nNF>000069</nNF><serie>1</serie><dhEmi>2025-04-06</dhEmi></ide>
+      <emit><CNPJ>99572175000130</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99980056000117</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>57970.66</vProd></prod></det>
+      <total><vNF>57970.66</vNF><vPIS>956.52</vPIS><vCOFINS>4405.77</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

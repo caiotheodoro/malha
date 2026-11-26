@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59819067687655785919220559079984080679770012">
+      <ide><nNF>000151</nNF><serie>1</serie><dhEmi>2025-09-22</dhEmi></ide>
+      <emit><CNPJ>99189071000141</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99524155000194</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>7318</NCM><CFOP>2101</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>22223.52</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>43.00</qCom><uCom>UN</uCom><vProd>28632.41</vProd></prod></det>
+      <total><vNF>50855.93</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

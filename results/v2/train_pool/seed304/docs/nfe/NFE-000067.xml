@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe72987333380290536892017762941680897726739586">
+      <ide><nNF>000067</nNF><serie>1</serie><dhEmi>2025-05-25</dhEmi></ide>
+      <emit><CNPJ>99244072000141</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99217306000161</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>632.97</vProd></prod></det>
+      <total><vNF>632.97</vNF><vPIS>10.44</vPIS><vCOFINS>48.11</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

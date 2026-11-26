@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe96025625443942010419570180639210637673688832">
+      <ide><nNF>000204</nNF><serie>1</serie><dhEmi>2025-12-16</dhEmi></ide>
+      <emit><CNPJ>99470067000157</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99419227000133</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>4052.65</vProd></prod></det>
+      <total><vNF>4052.65</vNF><vPIS>66.87</vPIS><vCOFINS>308.00</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

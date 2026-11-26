@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe74050236425074450332945788177570380783768216">
+      <ide><nNF>000094</nNF><serie>1</serie><dhEmi>2025-06-15</dhEmi></ide>
+      <emit><CNPJ>99387402000158</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99205286000109</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>3470.64</vProd></prod></det>
+      <total><vNF>3470.64</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

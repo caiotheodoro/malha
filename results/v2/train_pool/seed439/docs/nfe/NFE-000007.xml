@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe87462330834671077625365461521680991381503154">
+      <ide><nNF>000007</nNF><serie>1</serie><dhEmi>2025-01-10</dhEmi></ide>
+      <emit><CNPJ>99468659000134</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99345029000172</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>9952.95</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>19328.56</vProd></prod></det>
+      <total><vNF>29281.51</vNF><vPIS>483.14</vPIS><vCOFINS>2225.39</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe06051583278811617496192685452047632221589198">
+      <ide><nNF>000025</nNF><serie>1</serie><dhEmi>2025-02-28</dhEmi></ide>
+      <emit><CNPJ>99021926000120</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99796750000189</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>6930.63</vProd></prod></det>
+      <total><vNF>6930.63</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

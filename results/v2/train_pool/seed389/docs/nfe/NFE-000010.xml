@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe15589920802703878834582962589732375725325470">
+      <ide><nNF>000010</nNF><serie>1</serie><dhEmi>2025-01-14</dhEmi></ide>
+      <emit><CNPJ>99229441000127</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99602329000190</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>12537.35</vProd></prod></det>
+      <total><vNF>12537.35</vNF><vPIS>206.87</vPIS><vCOFINS>952.84</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

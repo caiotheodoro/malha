@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe58779664188972073226519131560525322541574570">
+      <ide><nNF>000125</nNF><serie>1</serie><dhEmi>2025-08-24</dhEmi></ide>
+      <emit><CNPJ>99682733000110</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99802226000173</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>17942.40</vProd></prod></det>
+      <total><vNF>17942.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

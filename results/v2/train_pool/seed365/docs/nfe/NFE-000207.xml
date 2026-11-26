@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe96044282979634626867871729056802775157827432">
+      <ide><nNF>000207</nNF><serie>1</serie><dhEmi>2025-12-16</dhEmi></ide>
+      <emit><CNPJ>99776008000101</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99968813000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>43969.14</vProd></prod></det>
+      <total><vNF>43969.14</vNF><vPIS>725.49</vPIS><vCOFINS>3341.65</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

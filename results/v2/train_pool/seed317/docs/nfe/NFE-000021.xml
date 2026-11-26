@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75753794180429423364421696745018045451281965">
+      <ide><nNF>000021</nNF><serie>1</serie><dhEmi>2025-02-16</dhEmi></ide>
+      <emit><CNPJ>99020445000109</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99020906000135</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>9214.10</vProd></prod></det>
+      <total><vNF>9214.10</vNF><vPIS>152.03</vPIS><vCOFINS>700.27</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

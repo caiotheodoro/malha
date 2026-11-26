@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe60324886499856642248471848146482831202655088">
+      <ide><nNF>000028</nNF><serie>1</serie><dhEmi>2025-02-20</dhEmi></ide>
+      <emit><CNPJ>99734082000165</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99177428000171</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>63437.15</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>31346.88</vProd></prod></det>
+      <total><vNF>94784.03</vNF><vPIS>1563.94</vPIS><vCOFINS>7203.59</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

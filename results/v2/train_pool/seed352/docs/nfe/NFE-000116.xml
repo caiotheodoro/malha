@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe44793607139412686002944293011370167162519525">
+      <ide><nNF>000116</nNF><serie>1</serie><dhEmi>2025-07-24</dhEmi></ide>
+      <emit><CNPJ>99284326000155</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99150283000115</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>23277.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>45066.40</vProd></prod></det>
+      <total><vNF>68344.24</vNF><vPIS>1127.68</vPIS><vCOFINS>5194.16</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

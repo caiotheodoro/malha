@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30864011963605537349831265196638920599683680">
+      <ide><nNF>000071</nNF><serie>1</serie><dhEmi>2025-05-19</dhEmi></ide>
+      <emit><CNPJ>99312328000100</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99906637000109</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>20543.11</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>101961.65</vProd></prod></det>
+      <total><vNF>122504.76</vNF><vPIS>2021.33</vPIS><vCOFINS>9310.36</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe63561615602016328156155507581685473840260882">
+      <ide><nNF>000080</nNF><serie>1</serie><dhEmi>2025-05-18</dhEmi></ide>
+      <emit><CNPJ>99193797000158</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99866651000126</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>2306.25</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>9699.80</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>58.00</qCom><uCom>UN</uCom><vProd>25800.72</vProd></prod></det>
+      <total><vNF>37806.77</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

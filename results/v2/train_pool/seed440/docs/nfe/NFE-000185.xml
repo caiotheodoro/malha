@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe41659349418650478478899266086486235015919929">
+      <ide><nNF>000185</nNF><serie>1</serie><dhEmi>2025-11-17</dhEmi></ide>
+      <emit><CNPJ>99946377000103</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99787803000103</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>48.00</qCom><uCom>UN</uCom><vProd>4795.68</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>563.37</vProd></prod></det>
+      <total><vNF>5359.05</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

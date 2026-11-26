@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68673223166122667342162303848354271025206353">
+      <ide><nNF>000195</nNF><serie>1</serie><dhEmi>2025-12-20</dhEmi></ide>
+      <emit><CNPJ>99857886000151</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99205286000109</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>2691.30</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>9737.97</vProd></prod></det>
+      <total><vNF>12429.27</vNF><vPIS>205.08</vPIS><vCOFINS>944.62</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

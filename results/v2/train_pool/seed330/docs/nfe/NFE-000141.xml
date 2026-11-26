@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe91726669992565423658809480526055819080536582">
+      <ide><nNF>000141</nNF><serie>1</serie><dhEmi>2025-08-16</dhEmi></ide>
+      <emit><CNPJ>99630209000104</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99980056000117</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>7318</NCM><CFOP>1556</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>12736.96</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>47.00</qCom><uCom>UN</uCom><vProd>9758.61</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>ROLAMENTO 6204</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>13351.75</vProd></prod></det>
+      <total><vNF>35847.32</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35721580720115059024125076442127230540318449">
+      <ide><nNF>000163</nNF><serie>1</serie><dhEmi>2025-10-27</dhEmi></ide>
+      <emit><CNPJ>99399795000110</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99595638000180</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2201</NCM><CFOP>1556</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>26384.41</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>4802</NCM><CFOP>1556</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>7229.31</vProd></prod></det>
+      <total><vNF>33613.72</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

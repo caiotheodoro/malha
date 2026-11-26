@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe92023053926630824440039724098971454900310603">
+      <ide><nNF>000115</nNF><serie>1</serie><dhEmi>2025-08-03</dhEmi></ide>
+      <emit><CNPJ>99232148000119</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99382922000178</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>18896.96</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>45801.21</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>10460.24</vProd></prod></det>
+      <total><vNF>75158.41</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

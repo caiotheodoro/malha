@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe94519821272112069671029069004604071394043647">
+      <ide><nNF>000147</nNF><serie>1</serie><dhEmi>2025-09-10</dhEmi></ide>
+      <emit><CNPJ>99391096000123</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99659268000105</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>40739.79</vProd></prod></det>
+      <total><vNF>40739.79</vNF><vPIS>672.21</vPIS><vCOFINS>3096.22</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

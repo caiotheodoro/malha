@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe03509397449226170417886140988167629482881687">
+      <ide><nNF>000105</nNF><serie>1</serie><dhEmi>2025-07-08</dhEmi></ide>
+      <emit><CNPJ>99559726000126</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99027294000102</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>1387.20</vProd></prod></det>
+      <total><vNF>1387.20</vNF><vPIS>22.89</vPIS><vCOFINS>105.43</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

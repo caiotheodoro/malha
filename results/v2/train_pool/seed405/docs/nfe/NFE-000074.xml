@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe22934455497713107469573884337427768418752163">
+      <ide><nNF>000074</nNF><serie>1</serie><dhEmi>2025-05-13</dhEmi></ide>
+      <emit><CNPJ>99408931000190</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99193541000140</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>2108</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>4877.64</vProd></prod></det>
+      <total><vNF>4877.64</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

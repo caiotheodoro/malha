@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe44949784669573912462334990830851327820307960">
+      <ide><nNF>000036</nNF><serie>1</serie><dhEmi>2025-03-18</dhEmi></ide>
+      <emit><CNPJ>99392246000113</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99050288000176</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>62459.84</vProd></prod></det>
+      <total><vNF>62459.84</vNF><vPIS>1030.59</vPIS><vCOFINS>4746.95</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

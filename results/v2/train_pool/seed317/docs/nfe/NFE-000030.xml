@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe06642606682731237433920402431715179445493096">
+      <ide><nNF>000030</nNF><serie>1</serie><dhEmi>2025-02-22</dhEmi></ide>
+      <emit><CNPJ>99649363000110</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99020906000135</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>1101</CFOP><qCom>51.00</qCom><uCom>UN</uCom><vProd>37621.17</vProd></prod></det>
+      <total><vNF>37621.17</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

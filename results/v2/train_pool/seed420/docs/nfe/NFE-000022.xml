@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe13280101041072203573120769401865194685829632">
+      <ide><nNF>000022</nNF><serie>1</serie><dhEmi>2025-02-27</dhEmi></ide>
+      <emit><CNPJ>99281222000197</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99705814000199</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>62027.02</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>19074.46</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>29009.28</vProd></prod></det>
+      <total><vNF>110110.76</vNF><vPIS>1816.83</vPIS><vCOFINS>8368.42</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

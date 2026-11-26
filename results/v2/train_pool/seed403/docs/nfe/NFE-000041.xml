@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe93587043275018220080944998822421140586252785">
+      <ide><nNF>000041</nNF><serie>1</serie><dhEmi>2025-03-18</dhEmi></ide>
+      <emit><CNPJ>99199503000103</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99654416000190</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>74502.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>1940.76</vProd></prod></det>
+      <total><vNF>76442.76</vNF><vPIS>1261.31</vPIS><vCOFINS>5809.65</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59295001569942435384808907033356152611569315">
+      <ide><nNF>000102</nNF><serie>1</serie><dhEmi>2025-07-03</dhEmi></ide>
+      <emit><CNPJ>99438522000137</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99359055000150</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>19534.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>68675.60</vProd></prod></det>
+      <total><vNF>88210.16</vNF><vPIS>1455.47</vPIS><vCOFINS>6703.97</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

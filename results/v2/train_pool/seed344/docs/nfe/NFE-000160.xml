@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe69681278437873874629003815729717016785938933">
+      <ide><nNF>000160</nNF><serie>1</serie><dhEmi>2025-10-28</dhEmi></ide>
+      <emit><CNPJ>99710045000117</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99403123000130</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>2367.85</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>42895.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>84985.92</vProd></prod></det>
+      <total><vNF>130248.77</vNF><vPIS>2149.10</vPIS><vCOFINS>9898.91</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

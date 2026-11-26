@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe37521366359017604364750501676377961755125707">
+      <ide><nNF>000014</nNF><serie>1</serie><dhEmi>2025-01-13</dhEmi></ide>
+      <emit><CNPJ>99797012000156</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99219159000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>2556</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>4558.58</vProd></prod></det>
+      <total><vNF>4558.58</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe32736205096568163537530383334138483370187221">
+      <ide><nNF>000024</nNF><serie>1</serie><dhEmi>2025-02-17</dhEmi></ide>
+      <emit><CNPJ>99216153000138</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99840887000193</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>16375.28</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>7857.33</vProd></prod></det>
+      <total><vNF>24232.61</vNF><vPIS>399.84</vPIS><vCOFINS>1841.68</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

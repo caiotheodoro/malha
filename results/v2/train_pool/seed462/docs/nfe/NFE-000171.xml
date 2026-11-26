@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe70153585705701755495547406768716776323680499">
+      <ide><nNF>000171</nNF><serie>1</serie><dhEmi>2025-10-23</dhEmi></ide>
+      <emit><CNPJ>99088659000109</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99853172000175</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>12512.34</vProd></prod></det>
+      <total><vNF>12512.34</vNF><vPIS>206.45</vPIS><vCOFINS>950.94</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

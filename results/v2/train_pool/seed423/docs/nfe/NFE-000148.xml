@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31354793396064277398236367671906772553833218">
+      <ide><nNF>000148</nNF><serie>1</serie><dhEmi>2025-09-11</dhEmi></ide>
+      <emit><CNPJ>99156842000102</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99171422000197</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>752.96</vProd></prod></det>
+      <total><vNF>752.96</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,51 @@
+[
+ {
+  "defect_class": "participant_master_break",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "0150",
+    "key": "C001"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "0150",
+    "key": "C001"
+   }
+  ],
+  "params": {
+   "cod_part": "C001",
+   "ie_ecd": "324103679",
+   "ie_efd": "324103838"
+  }
+ },
+ {
+  "defect_class": "sequence_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "461"
+   }
+  ],
+  "params": {
+   "missing_num_lcto": "461",
+   "renumbered_to": "462"
+  }
+ },
+ {
+  "defect_class": "control_total_forgery",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "9990"
+   }
+  ],
+  "params": {},
+  "file_op": {
+   "file": "ecd",
+   "op": "corrupt_total",
+   "record": "9990"
+  }
+ }
+]

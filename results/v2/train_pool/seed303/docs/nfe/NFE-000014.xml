@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38150122461067276234564808345583880342162522">
+      <ide><nNF>000014</nNF><serie>1</serie><dhEmi>2025-01-28</dhEmi></ide>
+      <emit><CNPJ>99303991000149</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99251849000103</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>4802</NCM><CFOP>1556</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>8780.42</vProd></prod></det>
+      <total><vNF>8780.42</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

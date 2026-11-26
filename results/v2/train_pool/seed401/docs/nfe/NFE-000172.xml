@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe81450700728630861393240879053310649579594868">
+      <ide><nNF>000172</nNF><serie>1</serie><dhEmi>2025-10-25</dhEmi></ide>
+      <emit><CNPJ>99741317000146</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99106250000178</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>8659.77</vProd></prod></det>
+      <total><vNF>8659.77</vNF><vPIS>142.89</vPIS><vCOFINS>658.14</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

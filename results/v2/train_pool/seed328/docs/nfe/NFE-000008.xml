@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53254302298775462377112392809311086960136431">
+      <ide><nNF>000008</nNF><serie>1</serie><dhEmi>2025-01-05</dhEmi></ide>
+      <emit><CNPJ>99461328000172</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99488381000167</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>8668.32</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>2593.92</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>4163.08</vProd></prod></det>
+      <total><vNF>15425.32</vNF><vPIS>254.52</vPIS><vCOFINS>1172.32</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

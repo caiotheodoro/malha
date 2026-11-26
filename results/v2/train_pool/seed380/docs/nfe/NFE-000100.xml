@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe08768364191280113948972812478231496226468258">
+      <ide><nNF>000100</nNF><serie>1</serie><dhEmi>2025-06-18</dhEmi></ide>
+      <emit><CNPJ>99275598000199</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99345957000137</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>65106.36</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>44401.23</vProd></prod></det>
+      <total><vNF>109507.59</vNF><vPIS>1806.88</vPIS><vCOFINS>8322.58</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

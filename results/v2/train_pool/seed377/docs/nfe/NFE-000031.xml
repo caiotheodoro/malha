@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe96877325323870318407828561299594047013119979">
+      <ide><nNF>000031</nNF><serie>1</serie><dhEmi>2025-02-22</dhEmi></ide>
+      <emit><CNPJ>99799086000121</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99527169000161</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>14298.74</vProd></prod></det>
+      <total><vNF>14298.74</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe08743945430170638401865144120222998390815635">
+      <ide><nNF>000161</nNF><serie>1</serie><dhEmi>2025-10-28</dhEmi></ide>
+      <emit><CNPJ>99708301000131</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99659268000105</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>29474.76</vProd></prod></det>
+      <total><vNF>29474.76</vNF><vPIS>486.33</vPIS><vCOFINS>2240.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

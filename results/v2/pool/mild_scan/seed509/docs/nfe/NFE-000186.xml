@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09056081912082708480032478870256616474551049">
+      <ide><nNF>000186</nNF><serie>1</serie><dhEmi>2025-12-08</dhEmi></ide>
+      <emit><CNPJ>99329948000152</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99220321000169</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>17919.28</vProd></prod></det>
+      <total><vNF>17919.28</vNF><vPIS>295.67</vPIS><vCOFINS>1361.87</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

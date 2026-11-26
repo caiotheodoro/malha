@@ -1,0 +1,76 @@
+[
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000127"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000277"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000127",
+   "num_doc": "000127",
+   "vl_doc": "6577.32",
+   "cfops": [
+    "1556",
+    "1556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "108.53",
+   "cofins_cred": "499.88"
+  }
+ },
+ {
+  "defect_class": "coa_referencial_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.01.01"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.02.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "496",
+   "ghost_accounts": [
+    "9.01.01",
+    "9.02.01"
+   ],
+   "vl_doc": "3504.00"
+  }
+ },
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000480"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000480",
+   "moved_from": "4.02.01",
+   "vl": "2961.12",
+   "vl_doc": "2961.12"
+  }
+ }
+]

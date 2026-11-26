@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe56045495367925998706611246618278391960593631">
+      <ide><nNF>000049</nNF><serie>1</serie><dhEmi>2025-03-01</dhEmi></ide>
+      <emit><CNPJ>99391312000130</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99656880000116</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>17172.16</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>9403</NCM><CFOP>1101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>14303.70</vProd></prod></det>
+      <total><vNF>31475.86</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

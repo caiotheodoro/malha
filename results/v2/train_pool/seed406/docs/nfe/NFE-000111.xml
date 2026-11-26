@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe55478198737931857735393573322500403079571378">
+      <ide><nNF>000111</nNF><serie>1</serie><dhEmi>2025-07-20</dhEmi></ide>
+      <emit><CNPJ>99412477000141</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99973571000170</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>8800.30</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>15680.88</vProd></prod></det>
+      <total><vNF>24481.18</vNF><vPIS>403.94</vPIS><vCOFINS>1860.57</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

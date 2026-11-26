@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe86568043069250601741121423643162033618287118">
+      <ide><nNF>000183</nNF><serie>1</serie><dhEmi>2025-11-20</dhEmi></ide>
+      <emit><CNPJ>99600229000124</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99810197000191</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3904</NCM><CFOP>1101</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>1600.30</vProd></prod></det>
+      <total><vNF>1600.30</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe25637353664546269038052628784892272053177225">
+      <ide><nNF>000169</nNF><serie>1</serie><dhEmi>2025-10-09</dhEmi></ide>
+      <emit><CNPJ>99761595000165</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99989536000149</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>18061.96</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>6367.68</vProd></prod></det>
+      <total><vNF>24429.64</vNF><vPIS>403.09</vPIS><vCOFINS>1856.65</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

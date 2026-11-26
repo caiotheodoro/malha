@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe46139298669417522527254818023748474836692631">
+      <ide><nNF>000181</nNF><serie>1</serie><dhEmi>2025-11-08</dhEmi></ide>
+      <emit><CNPJ>99568666000108</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99546460000187</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3926</NCM><CFOP>1101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>1157.25</vProd></prod></det>
+      <total><vNF>1157.25</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

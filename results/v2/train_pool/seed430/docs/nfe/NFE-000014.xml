@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe72788541781330507468491335971713994841413046">
+      <ide><nNF>000014</nNF><serie>1</serie><dhEmi>2025-02-18</dhEmi></ide>
+      <emit><CNPJ>99723487000106</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99694110000168</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>10729.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8471</NCM><CFOP>2108</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>6629.70</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>5541.12</vProd></prod></det>
+      <total><vNF>22900.42</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

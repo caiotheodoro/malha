@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30029955309466113589637889576762101582349354">
+      <ide><nNF>000111</nNF><serie>1</serie><dhEmi>2025-07-14</dhEmi></ide>
+      <emit><CNPJ>99300033000114</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99115150000108</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>25636.52</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>7949.60</vProd></prod></det>
+      <total><vNF>33586.12</vNF><vPIS>554.17</vPIS><vCOFINS>2552.55</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

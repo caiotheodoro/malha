@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16421211228780265487284252796499154212966385">
+      <ide><nNF>000151</nNF><serie>1</serie><dhEmi>2025-09-19</dhEmi></ide>
+      <emit><CNPJ>99577471000124</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99494303000175</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>67417.28</vProd></prod></det>
+      <total><vNF>67417.28</vNF><vPIS>1112.39</vPIS><vCOFINS>5123.71</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

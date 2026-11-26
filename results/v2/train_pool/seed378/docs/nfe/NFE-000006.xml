@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30979646683150421918239574002955472755300339">
+      <ide><nNF>000006</nNF><serie>1</serie><dhEmi>2025-01-23</dhEmi></ide>
+      <emit><CNPJ>99080579000107</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99303901000110</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>28484.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>1108.62</vProd></prod></det>
+      <total><vNF>29593.18</vNF><vPIS>488.29</vPIS><vCOFINS>2249.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

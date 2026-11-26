@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30017122006656212419909405231139954195670566">
+      <ide><nNF>000072</nNF><serie>1</serie><dhEmi>2025-04-16</dhEmi></ide>
+      <emit><CNPJ>99052738000160</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99488381000167</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>14991.26</vProd></prod></det>
+      <total><vNF>14991.26</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

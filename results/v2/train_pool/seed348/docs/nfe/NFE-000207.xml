@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe21987202976423190106298044638090847434413142">
+      <ide><nNF>000207</nNF><serie>1</serie><dhEmi>2025-12-24</dhEmi></ide>
+      <emit><CNPJ>99771763000101</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99805654000150</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>4802</NCM><CFOP>2101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>24101.92</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>3738.72</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>1102</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>5852.55</vProd></prod></det>
+      <total><vNF>33693.19</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

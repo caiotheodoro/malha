@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35573275743158000463902860299805236872155640">
+      <ide><nNF>000200</nNF><serie>1</serie><dhEmi>2025-12-23</dhEmi></ide>
+      <emit><CNPJ>99834025000158</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99812461000126</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>45299.67</vProd></prod></det>
+      <total><vNF>45299.67</vNF><vPIS>747.44</vPIS><vCOFINS>3442.77</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

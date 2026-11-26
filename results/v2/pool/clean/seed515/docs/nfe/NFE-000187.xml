@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe86422813031992328411077436243609286500719766">
+      <ide><nNF>000187</nNF><serie>1</serie><dhEmi>2025-11-01</dhEmi></ide>
+      <emit><CNPJ>99247977000175</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99287194000115</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>34241.42</vProd></prod></det>
+      <total><vNF>34241.42</vNF><vPIS>564.98</vPIS><vCOFINS>2602.35</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

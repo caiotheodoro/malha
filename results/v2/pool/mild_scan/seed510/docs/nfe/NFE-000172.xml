@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe26902906492543222681374207036528784939727921">
+      <ide><nNF>000172</nNF><serie>1</serie><dhEmi>2025-11-27</dhEmi></ide>
+      <emit><CNPJ>99439072000105</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99800807000176</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>8799.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>28314.00</vProd></prod></det>
+      <total><vNF>37113.60</vNF><vPIS>612.37</vPIS><vCOFINS>2820.63</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

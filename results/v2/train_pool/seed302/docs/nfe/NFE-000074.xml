@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe36985044619021451835318038801243758706386782">
+      <ide><nNF>000074</nNF><serie>1</serie><dhEmi>2025-05-16</dhEmi></ide>
+      <emit><CNPJ>99528164000153</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99497916000166</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>36148.70</vProd></prod></det>
+      <total><vNF>36148.70</vNF><vPIS>596.45</vPIS><vCOFINS>2747.30</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

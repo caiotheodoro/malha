@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe90984131766952205264412599989331890863889647">
+      <ide><nNF>000126</nNF><serie>1</serie><dhEmi>2025-08-25</dhEmi></ide>
+      <emit><CNPJ>99606535000178</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99171422000197</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>8743.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>27640.00</vProd></prod></det>
+      <total><vNF>36383.80</vNF><vPIS>600.33</vPIS><vCOFINS>2765.17</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

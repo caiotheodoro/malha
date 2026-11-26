@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33865720602415720915138478981132958942474090">
+      <ide><nNF>000070</nNF><serie>1</serie><dhEmi>2025-05-22</dhEmi></ide>
+      <emit><CNPJ>99107700000147</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99269672000164</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>243.77</vProd></prod></det>
+      <total><vNF>243.77</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78927418826059866823941719639142108519836213">
+      <ide><nNF>000203</nNF><serie>1</serie><dhEmi>2025-12-11</dhEmi></ide>
+      <emit><CNPJ>99968191000147</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99115150000108</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>7037.58</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>27100.16</vProd></prod></det>
+      <total><vNF>34137.74</vNF><vPIS>563.27</vPIS><vCOFINS>2594.47</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

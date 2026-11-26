@@ -1,0 +1,16 @@
+[
+ {
+  "defect_class": "sequence_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "455"
+   }
+  ],
+  "params": {
+   "missing_num_lcto": "455",
+   "renumbered_to": "456"
+  }
+ }
+]

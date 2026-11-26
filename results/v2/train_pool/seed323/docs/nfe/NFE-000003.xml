@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe13342569387397153837404564892943265314122303">
+      <ide><nNF>000003</nNF><serie>1</serie><dhEmi>2025-01-15</dhEmi></ide>
+      <emit><CNPJ>99569559000102</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99143102000123</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>39970.47</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>18418.95</vProd></prod></det>
+      <total><vNF>58389.42</vNF><vPIS>963.43</vPIS><vCOFINS>4437.60</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

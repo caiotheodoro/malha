@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe45205582784963871455842380573071971941818169">
+      <ide><nNF>000123</nNF><serie>1</serie><dhEmi>2025-07-13</dhEmi></ide>
+      <emit><CNPJ>99589985000108</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99919910000130</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>1102</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>2762.22</vProd></prod></det>
+      <total><vNF>2762.22</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

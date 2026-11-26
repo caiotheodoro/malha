@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35716223555257877124635392028192614937825298">
+      <ide><nNF>000189</nNF><serie>1</serie><dhEmi>2025-11-11</dhEmi></ide>
+      <emit><CNPJ>99882887000156</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99176660000195</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>7806.40</vProd></prod></det>
+      <total><vNF>7806.40</vNF><vPIS>128.81</vPIS><vCOFINS>593.29</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

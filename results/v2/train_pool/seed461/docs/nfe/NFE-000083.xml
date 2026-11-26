@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe27530643203841584468956315855476593822482809">
+      <ide><nNF>000083</nNF><serie>1</serie><dhEmi>2025-05-19</dhEmi></ide>
+      <emit><CNPJ>99721439000170</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99796750000189</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>36546.72</vProd></prod></det>
+      <total><vNF>36546.72</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

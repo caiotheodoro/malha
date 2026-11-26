@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe70190913807267232848436085277608247674635762">
+      <ide><nNF>000056</nNF><serie>1</serie><dhEmi>2025-04-13</dhEmi></ide>
+      <emit><CNPJ>99727450000148</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99219159000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>15449.55</vProd></prod></det>
+      <total><vNF>15449.55</vNF><vPIS>254.92</vPIS><vCOFINS>1174.17</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

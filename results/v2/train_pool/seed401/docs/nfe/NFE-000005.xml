@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe26829763747181224295805476963999838328585378">
+      <ide><nNF>000005</nNF><serie>1</serie><dhEmi>2025-01-26</dhEmi></ide>
+      <emit><CNPJ>99334967000177</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99106250000178</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>82591.77</vProd></prod></det>
+      <total><vNF>82591.77</vNF><vPIS>1362.76</vPIS><vCOFINS>6276.97</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

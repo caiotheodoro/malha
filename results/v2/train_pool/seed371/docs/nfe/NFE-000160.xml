@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59280123592314153857805471628352810498178852">
+      <ide><nNF>000160</nNF><serie>1</serie><dhEmi>2025-10-13</dhEmi></ide>
+      <emit><CNPJ>99981116000116</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99627754000133</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>12826.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>1102</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>1195.36</vProd></prod></det>
+      <total><vNF>14021.36</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

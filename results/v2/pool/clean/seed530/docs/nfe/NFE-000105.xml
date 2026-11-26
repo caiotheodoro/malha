@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe45353831902511938865416409494942587234067860">
+      <ide><nNF>000105</nNF><serie>1</serie><dhEmi>2025-07-08</dhEmi></ide>
+      <emit><CNPJ>99796738000174</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99110823000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>73593.08</vProd></prod></det>
+      <total><vNF>73593.08</vNF><vPIS>1214.29</vPIS><vCOFINS>5593.07</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

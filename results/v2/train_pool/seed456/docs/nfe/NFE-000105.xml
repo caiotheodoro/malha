@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09253114464464436983773805558659422345981359">
+      <ide><nNF>000105</nNF><serie>1</serie><dhEmi>2025-07-08</dhEmi></ide>
+      <emit><CNPJ>99275901000153</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99488847000124</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>41366.13</vProd></prod></det>
+      <total><vNF>41366.13</vNF><vPIS>682.54</vPIS><vCOFINS>3143.83</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

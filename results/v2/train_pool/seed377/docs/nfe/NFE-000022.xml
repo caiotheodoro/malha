@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe84239543421762750174029490608551344396337060">
+      <ide><nNF>000022</nNF><serie>1</serie><dhEmi>2025-02-13</dhEmi></ide>
+      <emit><CNPJ>99256785000125</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99527169000161</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>2816.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>14615.88</vProd></prod></det>
+      <total><vNF>17432.76</vNF><vPIS>287.64</vPIS><vCOFINS>1324.89</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

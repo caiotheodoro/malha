@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe97203962684251273396544856028674520494743251">
+      <ide><nNF>000080</nNF><serie>1</serie><dhEmi>2025-05-19</dhEmi></ide>
+      <emit><CNPJ>99322962000124</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99802700000167</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>1915.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>46488.40</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>3325.11</vProd></prod></det>
+      <total><vNF>51729.11</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

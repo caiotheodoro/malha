@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe83800040760342362731510578664630911959117190">
+      <ide><nNF>000031</nNF><serie>1</serie><dhEmi>2025-03-14</dhEmi></ide>
+      <emit><CNPJ>99262493000103</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99523649000154</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>26916.61</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>87427.75</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>47446.00</vProd></prod></det>
+      <total><vNF>161790.36</vNF><vPIS>2669.54</vPIS><vCOFINS>12296.07</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

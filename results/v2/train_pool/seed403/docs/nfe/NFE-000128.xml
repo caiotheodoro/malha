@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe24810113209173567079647528256407532199476158">
+      <ide><nNF>000128</nNF><serie>1</serie><dhEmi>2025-07-10</dhEmi></ide>
+      <emit><CNPJ>99232092000100</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99654416000190</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>24317.28</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>49.00</qCom><uCom>UN</uCom><vProd>40320.63</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>1645.68</vProd></prod></det>
+      <total><vNF>66283.59</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

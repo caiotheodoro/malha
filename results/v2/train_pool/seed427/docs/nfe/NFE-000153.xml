@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe32088800237238410391436886221680875631937703">
+      <ide><nNF>000153</nNF><serie>1</serie><dhEmi>2025-09-12</dhEmi></ide>
+      <emit><CNPJ>99831051000122</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99643078000191</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8536</NCM><CFOP>1102</CFOP><qCom>53.00</qCom><uCom>UN</uCom><vProd>11199.43</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>2101</CFOP><qCom>53.00</qCom><uCom>UN</uCom><vProd>36162.96</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>13756.50</vProd></prod></det>
+      <total><vNF>61118.89</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

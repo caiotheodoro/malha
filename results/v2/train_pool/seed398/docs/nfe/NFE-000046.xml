@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe92282844695470541174755992975449705215879123">
+      <ide><nNF>000046</nNF><serie>1</serie><dhEmi>2025-03-20</dhEmi></ide>
+      <emit><CNPJ>99178874000109</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99448648000192</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>30469.86</vProd></prod></det>
+      <total><vNF>30469.86</vNF><vPIS>502.75</vPIS><vCOFINS>2315.71</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

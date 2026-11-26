@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe22186071203135568414118960704173060505842591">
+      <ide><nNF>000139</nNF><serie>1</serie><dhEmi>2025-08-13</dhEmi></ide>
+      <emit><CNPJ>99638839000117</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99488381000167</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>1515</NCM><CFOP>1102</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>24185.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>11598.51</vProd></prod></det>
+      <total><vNF>35784.01</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe25913914658509132048274595045318687891114542">
+      <ide><nNF>000086</nNF><serie>1</serie><dhEmi>2025-05-12</dhEmi></ide>
+      <emit><CNPJ>99467945000185</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99656453000138</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>17920.32</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>66643.88</vProd></prod></det>
+      <total><vNF>84564.20</vNF><vPIS>1395.31</vPIS><vCOFINS>6426.88</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

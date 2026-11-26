@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75996822667622343456903592349047861190693779">
+      <ide><nNF>000172</nNF><serie>1</serie><dhEmi>2025-12-06</dhEmi></ide>
+      <emit><CNPJ>99657098000111</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99232403000123</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>97560.86</vProd></prod></det>
+      <total><vNF>97560.86</vNF><vPIS>1609.75</vPIS><vCOFINS>7414.63</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

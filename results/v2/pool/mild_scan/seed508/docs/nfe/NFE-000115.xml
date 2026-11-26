@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe94384494667072739167671340177828581787849534">
+      <ide><nNF>000115</nNF><serie>1</serie><dhEmi>2025-07-15</dhEmi></ide>
+      <emit><CNPJ>99325392000126</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99518878000180</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>8355.52</vProd></prod></det>
+      <total><vNF>8355.52</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

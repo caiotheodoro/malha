@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe21856822793314369263306561779515885646981975">
+      <ide><nNF>000032</nNF><serie>1</serie><dhEmi>2025-02-14</dhEmi></ide>
+      <emit><CNPJ>99098758000171</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99303901000110</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>21408.86</vProd></prod></det>
+      <total><vNF>21408.86</vNF><vPIS>353.25</vPIS><vCOFINS>1627.07</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

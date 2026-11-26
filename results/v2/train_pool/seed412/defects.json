@@ -1,0 +1,42 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000053"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000113"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000053",
+   "num_doc": "000053",
+   "vl_doc": "105761.79",
+   "dt_doc": "2025-03-14",
+   "dt_lcto": "2025-04-23"
+  }
+ },
+ {
+  "defect_class": "layout_violation",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250"
+   }
+  ],
+  "params": {
+   "num_lcto": "000408"
+  },
+  "file_op": {
+   "file": "ecd",
+   "op": "drop_last_field",
+   "record": "I250",
+   "num_lcto": "000408"
+  }
+ }
+]

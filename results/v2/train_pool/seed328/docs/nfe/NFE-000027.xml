@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe45445555884111984476817473099444285369822583">
+      <ide><nNF>000027</nNF><serie>1</serie><dhEmi>2025-02-24</dhEmi></ide>
+      <emit><CNPJ>99268228000124</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99488381000167</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>1673.34</vProd></prod></det>
+      <total><vNF>1673.34</vNF><vPIS>27.61</vPIS><vCOFINS>127.17</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

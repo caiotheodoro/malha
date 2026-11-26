@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe07108237482774739429505069671082506795708889">
+      <ide><nNF>000104</nNF><serie>1</serie><dhEmi>2025-07-09</dhEmi></ide>
+      <emit><CNPJ>99834552000162</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99370288000153</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>16928.10</vProd></prod></det>
+      <total><vNF>16928.10</vNF><vPIS>279.31</vPIS><vCOFINS>1286.54</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

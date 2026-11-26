@@ -1,0 +1,43 @@
+[
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000154"
+   },
+   {
+    "file": "docs/nfe/NFE-000154.xml",
+    "record": "NFe",
+    "key": "000154"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000154",
+   "num_doc": "000154",
+   "vl_doc": "42003.76"
+  }
+ },
+ {
+  "defect_class": "duplicate_posting",
+  "anchors": [
+   {
+    "file": "postings.jsonl",
+    "record": "LCTO",
+    "key": "NFE-000173"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "000497"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000173",
+   "num_lcto": "000372",
+   "dup_num_lcto": "000497",
+   "vl_doc": "63166.85"
+  }
+ }
+]

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe44691591653129631427946386673193277796059650">
+      <ide><nNF>000179</nNF><serie>1</serie><dhEmi>2025-11-15</dhEmi></ide>
+      <emit><CNPJ>99181261000112</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99756926000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>11726.37</vProd></prod></det>
+      <total><vNF>11726.37</vNF><vPIS>193.49</vPIS><vCOFINS>891.20</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

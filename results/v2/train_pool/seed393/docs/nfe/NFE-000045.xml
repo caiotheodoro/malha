@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe12146910898462163117716115435582993921318512">
+      <ide><nNF>000045</nNF><serie>1</serie><dhEmi>2025-03-19</dhEmi></ide>
+      <emit><CNPJ>99255541000128</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99329773000183</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>15061.41</vProd></prod></det>
+      <total><vNF>15061.41</vNF><vPIS>248.51</vPIS><vCOFINS>1144.67</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe76429051861439543734088405917396430277089570">
+      <ide><nNF>000013</nNF><serie>1</serie><dhEmi>2025-01-16</dhEmi></ide>
+      <emit><CNPJ>99600219000199</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99524155000194</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>2101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>8856.09</vProd></prod></det>
+      <total><vNF>8856.09</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

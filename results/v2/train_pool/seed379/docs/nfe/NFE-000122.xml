@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe77104907580325060628161665096250426220245017">
+      <ide><nNF>000122</nNF><serie>1</serie><dhEmi>2025-08-09</dhEmi></ide>
+      <emit><CNPJ>99920530000115</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99205286000109</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>23959.71</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>6006.84</vProd></prod></det>
+      <total><vNF>29966.55</vNF><vPIS>494.45</vPIS><vCOFINS>2277.46</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

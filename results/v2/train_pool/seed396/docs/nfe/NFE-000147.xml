@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe17394591113242508874469849446917564695844945">
+      <ide><nNF>000147</nNF><serie>1</serie><dhEmi>2025-08-04</dhEmi></ide>
+      <emit><CNPJ>99330765000157</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99293552000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>11543.16</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>102664.38</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>68998.08</vProd></prod></det>
+      <total><vNF>183205.62</vNF><vPIS>3022.89</vPIS><vCOFINS>13923.63</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

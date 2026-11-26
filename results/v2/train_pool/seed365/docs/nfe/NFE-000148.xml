@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe03975513994703180790442886402921526311513284">
+      <ide><nNF>000148</nNF><serie>1</serie><dhEmi>2025-09-13</dhEmi></ide>
+      <emit><CNPJ>99464790000123</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99968813000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>14998.83</vProd></prod></det>
+      <total><vNF>14998.83</vNF><vPIS>247.48</vPIS><vCOFINS>1139.91</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

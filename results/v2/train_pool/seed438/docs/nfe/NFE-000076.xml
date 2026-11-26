@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe55216559836635706291536332806389201875027866">
+      <ide><nNF>000076</nNF><serie>1</serie><dhEmi>2025-05-15</dhEmi></ide>
+      <emit><CNPJ>99620564000194</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99583815000108</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>5644.84</vProd></prod></det>
+      <total><vNF>5644.84</vNF><vPIS>93.14</vPIS><vCOFINS>429.01</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

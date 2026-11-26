@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe45926542779563902479678842371182998613932644">
+      <ide><nNF>000042</nNF><serie>1</serie><dhEmi>2025-03-02</dhEmi></ide>
+      <emit><CNPJ>99977695000123</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99800807000176</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>8245.20</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>1102</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>4150.74</vProd></prod></det>
+      <total><vNF>12395.94</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31533791885997255696188358888407880265943526">
+      <ide><nNF>000165</nNF><serie>1</serie><dhEmi>2025-10-06</dhEmi></ide>
+      <emit><CNPJ>99228675000150</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99093883000199</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>1102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>4458.30</vProd></prod></det>
+      <total><vNF>4458.30</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

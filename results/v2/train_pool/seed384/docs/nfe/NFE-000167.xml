@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe04551497367769653905787666755636373474454217">
+      <ide><nNF>000167</nNF><serie>1</serie><dhEmi>2025-10-16</dhEmi></ide>
+      <emit><CNPJ>99292788000114</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99050288000176</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>17733.45</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2201</NCM><CFOP>2556</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>9520.16</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>52.00</qCom><uCom>UN</uCom><vProd>19784.44</vProd></prod></det>
+      <total><vNF>47038.05</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

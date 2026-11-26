@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38687768951452507366043308137035811614161413">
+      <ide><nNF>000197</nNF><serie>1</serie><dhEmi>2025-12-21</dhEmi></ide>
+      <emit><CNPJ>99166952000147</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99973571000170</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>3156.96</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>40817.60</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>17025.96</vProd></prod></det>
+      <total><vNF>61000.52</vNF><vPIS>1006.51</vPIS><vCOFINS>4636.04</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

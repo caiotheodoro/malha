@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe29077306891194254469825348506748457285494291">
+      <ide><nNF>000036</nNF><serie>1</serie><dhEmi>2025-02-15</dhEmi></ide>
+      <emit><CNPJ>99955056000167</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99844996000189</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>48.00</qCom><uCom>UN</uCom><vProd>25075.20</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>16104.20</vProd></prod></det>
+      <total><vNF>41179.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

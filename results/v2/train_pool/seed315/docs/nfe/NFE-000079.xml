@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe82997494249022251155777048931355475172605144">
+      <ide><nNF>000079</nNF><serie>1</serie><dhEmi>2025-05-09</dhEmi></ide>
+      <emit><CNPJ>99052364000182</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99725124000100</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>57811.05</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>41075.86</vProd></prod></det>
+      <total><vNF>98886.91</vNF><vPIS>1631.63</vPIS><vCOFINS>7515.41</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe24228185569107191503338628473803103834744069">
+      <ide><nNF>000102</nNF><serie>1</serie><dhEmi>2025-06-28</dhEmi></ide>
+      <emit><CNPJ>99024305000109</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99021223000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>2490.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>41145.00</vProd></prod></det>
+      <total><vNF>43635.88</vNF><vPIS>719.99</vPIS><vCOFINS>3316.33</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe36570410526434039938514248983823739635276460">
+      <ide><nNF>000152</nNF><serie>1</serie><dhEmi>2025-08-11</dhEmi></ide>
+      <emit><CNPJ>99761676000165</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99337747000105</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>8827.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>29508.90</vProd></prod></det>
+      <total><vNF>38336.46</vNF><vPIS>632.55</vPIS><vCOFINS>2913.57</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

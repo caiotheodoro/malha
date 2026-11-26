@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe22151777564615465593393939146835478654459151">
+      <ide><nNF>000194</nNF><serie>1</serie><dhEmi>2025-12-07</dhEmi></ide>
+      <emit><CNPJ>99112528000110</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99021223000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>3945.50</vProd></prod></det>
+      <total><vNF>3945.50</vNF><vPIS>65.10</vPIS><vCOFINS>299.86</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

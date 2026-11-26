@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe58252590391633674070022243184240767243972165">
+      <ide><nNF>000176</nNF><serie>1</serie><dhEmi>2025-11-17</dhEmi></ide>
+      <emit><CNPJ>99889836000156</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99096440000151</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>9599.70</vProd></prod></det>
+      <total><vNF>9599.70</vNF><vPIS>158.40</vPIS><vCOFINS>729.58</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

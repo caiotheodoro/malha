@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe71019943141023529800511715766389728757202614">
+      <ide><nNF>000133</nNF><serie>1</serie><dhEmi>2025-09-22</dhEmi></ide>
+      <emit><CNPJ>99349815000148</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99751209000154</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>9403</NCM><CFOP>1101</CFOP><qCom>51.00</qCom><uCom>UN</uCom><vProd>34795.77</vProd></prod></det>
+      <total><vNF>34795.77</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

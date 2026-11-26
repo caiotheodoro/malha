@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05092452737720484024980889782279057547303064">
+      <ide><nNF>000160</nNF><serie>1</serie><dhEmi>2025-09-05</dhEmi></ide>
+      <emit><CNPJ>99958905000136</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99656453000138</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>52889.76</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>7618.62</vProd></prod></det>
+      <total><vNF>60508.38</vNF><vPIS>998.39</vPIS><vCOFINS>4598.64</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

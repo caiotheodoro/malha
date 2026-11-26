@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe22634095563089433003592558962023215453965923">
+      <ide><nNF>000102</nNF><serie>1</serie><dhEmi>2025-06-10</dhEmi></ide>
+      <emit><CNPJ>99254803000130</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99741872000178</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>33770.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>52473.84</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>44289.60</vProd></prod></det>
+      <total><vNF>130533.84</vNF><vPIS>2153.81</vPIS><vCOFINS>9920.57</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

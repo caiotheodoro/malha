@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe14135161630008258216534506217979206851521363">
+      <ide><nNF>000206</nNF><serie>1</serie><dhEmi>2025-12-12</dhEmi></ide>
+      <emit><CNPJ>99268088000194</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99866651000126</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>8248.56</vProd></prod></det>
+      <total><vNF>8248.56</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

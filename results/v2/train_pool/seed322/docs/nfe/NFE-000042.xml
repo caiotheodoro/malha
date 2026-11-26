@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe88500318470674101698524833148055178456959148">
+      <ide><nNF>000042</nNF><serie>1</serie><dhEmi>2025-03-23</dhEmi></ide>
+      <emit><CNPJ>99773780000170</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99163616000140</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>4178.46</vProd></prod></det>
+      <total><vNF>4178.46</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64348130120909971117152933549567885051013805">
+      <ide><nNF>000055</nNF><serie>1</serie><dhEmi>2025-03-12</dhEmi></ide>
+      <emit><CNPJ>99031844000167</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99293552000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8536</NCM><CFOP>1102</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>707.49</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>2101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>13896.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>48.00</qCom><uCom>UN</uCom><vProd>15945.12</vProd></prod></det>
+      <total><vNF>30548.61</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe92447213151603268871322771304989269287971405">
+      <ide><nNF>000026</nNF><serie>1</serie><dhEmi>2025-02-14</dhEmi></ide>
+      <emit><CNPJ>99819358000108</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99857009000180</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>1102</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>18398.25</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>1515</NCM><CFOP>1102</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>41395.75</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>4894.68</vProd></prod></det>
+      <total><vNF>64688.68</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

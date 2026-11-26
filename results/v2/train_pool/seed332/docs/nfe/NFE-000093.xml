@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38800964951976799142009419305361874645588908">
+      <ide><nNF>000093</nNF><serie>1</serie><dhEmi>2025-06-01</dhEmi></ide>
+      <emit><CNPJ>99568666000108</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99546460000187</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>2108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>25742.14</vProd></prod></det>
+      <total><vNF>25742.14</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

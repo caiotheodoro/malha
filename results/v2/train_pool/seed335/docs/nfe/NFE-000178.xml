@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe36248879615109113450660362005159902204544784">
+      <ide><nNF>000178</nNF><serie>1</serie><dhEmi>2025-10-03</dhEmi></ide>
+      <emit><CNPJ>99516646000193</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99001020000144</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>27595.12</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>43688.98</vProd></prod></det>
+      <total><vNF>71284.10</vNF><vPIS>1176.19</vPIS><vCOFINS>5417.59</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

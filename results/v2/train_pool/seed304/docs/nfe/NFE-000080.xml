@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe22766501516343374749147029416348655754920399">
+      <ide><nNF>000080</nNF><serie>1</serie><dhEmi>2025-06-22</dhEmi></ide>
+      <emit><CNPJ>99146786000117</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99217306000161</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>25960.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>19712.55</vProd></prod></det>
+      <total><vNF>45673.05</vNF><vPIS>753.61</vPIS><vCOFINS>3471.15</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

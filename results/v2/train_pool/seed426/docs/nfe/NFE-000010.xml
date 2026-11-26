@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35122309959707310036673233629720475633891344">
+      <ide><nNF>000010</nNF><serie>1</serie><dhEmi>2025-01-17</dhEmi></ide>
+      <emit><CNPJ>99974650000103</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99349392000166</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>8022.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>58.00</qCom><uCom>UN</uCom><vProd>15272.56</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>2556</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>4152.00</vProd></prod></det>
+      <total><vNF>27447.12</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

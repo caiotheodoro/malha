@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe07845636058958216688264868112891100500078459">
+      <ide><nNF>000024</nNF><serie>1</serie><dhEmi>2025-02-21</dhEmi></ide>
+      <emit><CNPJ>99376128000111</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99969433000117</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>15916.20</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>32057.24</vProd></prod></det>
+      <total><vNF>47973.44</vNF><vPIS>791.56</vPIS><vCOFINS>3645.98</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

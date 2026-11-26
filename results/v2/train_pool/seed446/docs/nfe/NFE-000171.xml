@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe67676141349837271142194430754800659983222869">
+      <ide><nNF>000171</nNF><serie>1</serie><dhEmi>2025-10-05</dhEmi></ide>
+      <emit><CNPJ>99208557000180</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99802700000167</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>115241.88</vProd></prod></det>
+      <total><vNF>115241.88</vNF><vPIS>1901.49</vPIS><vCOFINS>8758.38</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

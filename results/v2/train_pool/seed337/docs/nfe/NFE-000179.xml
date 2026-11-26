@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe45969656379799765870186426746570084173222851">
+      <ide><nNF>000179</nNF><serie>1</serie><dhEmi>2025-11-04</dhEmi></ide>
+      <emit><CNPJ>99099116000197</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99524155000194</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>10602.72</vProd></prod></det>
+      <total><vNF>10602.72</vNF><vPIS>174.94</vPIS><vCOFINS>805.81</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

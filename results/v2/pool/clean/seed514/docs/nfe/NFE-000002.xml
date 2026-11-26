@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01362822443984334974863703513114240047136322">
+      <ide><nNF>000002</nNF><serie>1</serie><dhEmi>2025-01-14</dhEmi></ide>
+      <emit><CNPJ>99968191000147</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99115150000108</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>21635.57</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>8002.45</vProd></prod></det>
+      <total><vNF>29638.02</vNF><vPIS>489.03</vPIS><vCOFINS>2252.49</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

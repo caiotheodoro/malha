@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe17380014505961757579006729297463517063909528">
+      <ide><nNF>000139</nNF><serie>1</serie><dhEmi>2025-08-15</dhEmi></ide>
+      <emit><CNPJ>99523800000154</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99802700000167</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8471</NCM><CFOP>2108</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>12466.08</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>4258.50</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>28047.06</vProd></prod></det>
+      <total><vNF>44771.64</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

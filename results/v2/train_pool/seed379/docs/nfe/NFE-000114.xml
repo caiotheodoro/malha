@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe96442049260008940842394470059665780609595792">
+      <ide><nNF>000114</nNF><serie>1</serie><dhEmi>2025-07-08</dhEmi></ide>
+      <emit><CNPJ>99828558000127</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99205286000109</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>1259.28</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8536</NCM><CFOP>2101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>17814.65</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>1488.22</vProd></prod></det>
+      <total><vNF>20562.15</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe08969988624412658476318338449302355843244698">
+      <ide><nNF>000187</nNF><serie>1</serie><dhEmi>2025-12-11</dhEmi></ide>
+      <emit><CNPJ>99655277000110</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99301795000135</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>75666.85</vProd></prod></det>
+      <total><vNF>75666.85</vNF><vPIS>1248.50</vPIS><vCOFINS>5750.68</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

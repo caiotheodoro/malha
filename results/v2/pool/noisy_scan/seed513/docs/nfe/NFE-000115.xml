@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe81981670539612958538790826027389413901272003">
+      <ide><nNF>000115</nNF><serie>1</serie><dhEmi>2025-07-16</dhEmi></ide>
+      <emit><CNPJ>99453560000169</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99214935000138</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>1515</NCM><CFOP>1102</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>26216.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8536</NCM><CFOP>2101</CFOP><qCom>60.00</qCom><uCom>UN</uCom><vProd>46042.20</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>1069.25</vProd></prod></det>
+      <total><vNF>73327.45</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

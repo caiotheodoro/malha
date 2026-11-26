@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe13743006822821587544525344632361365147766799">
+      <ide><nNF>000110</nNF><serie>1</serie><dhEmi>2025-07-13</dhEmi></ide>
+      <emit><CNPJ>99415988000117</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99787803000103</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>4802</NCM><CFOP>1101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>12804.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>2442.37</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>31320.52</vProd></prod></det>
+      <total><vNF>46567.64</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

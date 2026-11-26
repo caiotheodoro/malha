@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68850142054556927133001628507829498859762743">
+      <ide><nNF>000173</nNF><serie>1</serie><dhEmi>2025-11-26</dhEmi></ide>
+      <emit><CNPJ>99266009000106</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99961214000191</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>12427.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>7271.67</vProd></prod></det>
+      <total><vNF>19698.67</vNF><vPIS>325.03</vPIS><vCOFINS>1497.10</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

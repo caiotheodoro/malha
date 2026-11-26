@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe51323384487596041641189926533527909592950576">
+      <ide><nNF>000161</nNF><serie>1</serie><dhEmi>2025-10-16</dhEmi></ide>
+      <emit><CNPJ>99946896000163</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99269333000188</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8536</NCM><CFOP>1102</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>1912.33</vProd></prod></det>
+      <total><vNF>1912.33</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

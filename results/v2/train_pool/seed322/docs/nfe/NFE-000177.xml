@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe77813314513230959223496304873129786137702363">
+      <ide><nNF>000177</nNF><serie>1</serie><dhEmi>2025-11-24</dhEmi></ide>
+      <emit><CNPJ>99324805000158</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99163616000140</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>50526.72</vProd></prod></det>
+      <total><vNF>50526.72</vNF><vPIS>833.69</vPIS><vCOFINS>3840.03</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

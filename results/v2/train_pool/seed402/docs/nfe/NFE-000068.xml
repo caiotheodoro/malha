@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe15196103879546654115198986529031028084897072">
+      <ide><nNF>000068</nNF><serie>1</serie><dhEmi>2025-04-25</dhEmi></ide>
+      <emit><CNPJ>99101298000193</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99102043000145</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>4693.56</vProd></prod></det>
+      <total><vNF>4693.56</vNF><vPIS>77.44</vPIS><vCOFINS>356.71</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

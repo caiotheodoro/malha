@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe56681298247084585198174799712783860785987145">
+      <ide><nNF>000178</nNF><serie>1</serie><dhEmi>2025-10-18</dhEmi></ide>
+      <emit><CNPJ>99317750000159</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99741872000178</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>20660.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>46652.97</vProd></prod></det>
+      <total><vNF>67313.77</vNF><vPIS>1110.68</vPIS><vCOFINS>5115.85</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

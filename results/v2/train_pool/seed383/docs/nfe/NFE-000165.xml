@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe89147135670713591561115543678142161421874099">
+      <ide><nNF>000165</nNF><serie>1</serie><dhEmi>2025-09-20</dhEmi></ide>
+      <emit><CNPJ>99659657000122</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99151985000113</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>3369.04</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>1101</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>21293.74</vProd></prod></det>
+      <total><vNF>24662.78</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

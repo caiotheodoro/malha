@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe83774427746503364674761856945741072313294582">
+      <ide><nNF>000010</nNF><serie>1</serie><dhEmi>2025-01-25</dhEmi></ide>
+      <emit><CNPJ>99363414000142</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99419227000133</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>1101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>3445.33</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>1102</CFOP><qCom>59.00</qCom><uCom>UN</uCom><vProd>50613.74</vProd></prod></det>
+      <total><vNF>54059.07</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

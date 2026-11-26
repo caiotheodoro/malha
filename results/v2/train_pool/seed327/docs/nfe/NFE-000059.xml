@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe49744111134143222844767495859725030991121411">
+      <ide><nNF>000059</nNF><serie>1</serie><dhEmi>2025-04-15</dhEmi></ide>
+      <emit><CNPJ>99768088000153</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99878956000158</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>40161.45</vProd></prod></det>
+      <total><vNF>40161.45</vNF><vPIS>662.66</vPIS><vCOFINS>3052.27</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe57997939958772784524702188914958564773019194">
+      <ide><nNF>000170</nNF><serie>1</serie><dhEmi>2025-11-16</dhEmi></ide>
+      <emit><CNPJ>99316908000176</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99482474000184</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>42223.44</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>29403.80</vProd></prod></det>
+      <total><vNF>71627.24</vNF><vPIS>1181.85</vPIS><vCOFINS>5443.67</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

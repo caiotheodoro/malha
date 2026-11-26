@@ -1,0 +1,17 @@
+[
+ {
+  "defect_class": "apuracao_vs_dre",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "M200",
+    "key": "pis"
+   }
+  ],
+  "params": {
+   "vl_doc": "5707.04",
+   "declared": "87236.12",
+   "expected": "81529.08"
+  }
+ }
+]

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61590860813995313600707912041679983657608887">
+      <ide><nNF>000193</nNF><serie>1</serie><dhEmi>2025-11-18</dhEmi></ide>
+      <emit><CNPJ>99116895000191</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99448648000192</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>37924.11</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>47948.30</vProd></prod></det>
+      <total><vNF>85872.41</vNF><vPIS>1416.89</vPIS><vCOFINS>6526.30</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

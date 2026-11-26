@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02937875083529904880375308306909261580986299">
+      <ide><nNF>000137</nNF><serie>1</serie><dhEmi>2025-07-15</dhEmi></ide>
+      <emit><CNPJ>99481841000125</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99494217000162</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>1556</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>4875.00</vProd></prod></det>
+      <total><vNF>4875.00</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

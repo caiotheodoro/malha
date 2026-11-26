@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe44096661803001210063937990129790901844556713">
+      <ide><nNF>000133</nNF><serie>1</serie><dhEmi>2025-09-04</dhEmi></ide>
+      <emit><CNPJ>99789991000109</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99627754000133</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>21070.08</vProd></prod></det>
+      <total><vNF>21070.08</vNF><vPIS>347.66</vPIS><vCOFINS>1601.33</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

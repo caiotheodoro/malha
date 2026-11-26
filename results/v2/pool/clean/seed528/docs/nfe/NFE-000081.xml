@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61744555362408678011147069101906309453003773">
+      <ide><nNF>000081</nNF><serie>1</serie><dhEmi>2025-06-08</dhEmi></ide>
+      <emit><CNPJ>99188311000193</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99857009000180</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>42213.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>24801.67</vProd></prod></det>
+      <total><vNF>67015.27</vNF><vPIS>1105.75</vPIS><vCOFINS>5093.16</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

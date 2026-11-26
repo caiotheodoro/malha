@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe95415759363723516204804538220871812231574810">
+      <ide><nNF>000145</nNF><serie>1</serie><dhEmi>2025-09-20</dhEmi></ide>
+      <emit><CNPJ>99667463000179</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99518878000180</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>25725.70</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>34622.23</vProd></prod></det>
+      <total><vNF>60347.93</vNF><vPIS>995.74</vPIS><vCOFINS>4586.44</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

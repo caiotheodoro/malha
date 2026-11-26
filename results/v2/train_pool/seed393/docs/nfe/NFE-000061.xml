@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe04221189353535723041650374585422991201677478">
+      <ide><nNF>000061</nNF><serie>1</serie><dhEmi>2025-04-20</dhEmi></ide>
+      <emit><CNPJ>99039684000100</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99329773000183</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>98511.12</vProd></prod></det>
+      <total><vNF>98511.12</vNF><vPIS>1625.43</vPIS><vCOFINS>7486.85</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

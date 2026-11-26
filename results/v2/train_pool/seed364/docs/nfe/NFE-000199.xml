@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe24612109987911888136839095393823110716707562">
+      <ide><nNF>000199</nNF><serie>1</serie><dhEmi>2025-12-18</dhEmi></ide>
+      <emit><CNPJ>99028620000104</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99096440000151</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>5028.48</vProd></prod></det>
+      <total><vNF>5028.48</vNF><vPIS>82.97</vPIS><vCOFINS>382.16</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

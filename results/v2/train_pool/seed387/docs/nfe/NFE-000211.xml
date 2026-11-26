@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61561081840677914225182731194171268479100500">
+      <ide><nNF>000211</nNF><serie>1</serie><dhEmi>2025-12-06</dhEmi></ide>
+      <emit><CNPJ>99923580000156</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99214006000129</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>4412.25</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2201</NCM><CFOP>1102</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>24466.20</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8536</NCM><CFOP>2108</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>34460.40</vProd></prod></det>
+      <total><vNF>63338.85</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

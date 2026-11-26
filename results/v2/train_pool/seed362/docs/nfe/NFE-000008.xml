@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe58459456066256644983834028522393461193736210">
+      <ide><nNF>000008</nNF><serie>1</serie><dhEmi>2025-01-20</dhEmi></ide>
+      <emit><CNPJ>99391127000146</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99969433000117</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>6394.92</vProd></prod></det>
+      <total><vNF>6394.92</vNF><vPIS>105.52</vPIS><vCOFINS>486.01</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78986714830967358780394346167561441934553636">
+      <ide><nNF>000151</nNF><serie>1</serie><dhEmi>2025-10-27</dhEmi></ide>
+      <emit><CNPJ>99080066000104</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99072699000162</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>39686.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>1346.54</vProd></prod></det>
+      <total><vNF>41033.42</vNF><vPIS>677.05</vPIS><vCOFINS>3118.54</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

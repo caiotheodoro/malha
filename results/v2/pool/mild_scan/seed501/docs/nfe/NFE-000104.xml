@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe32458034894431503148984125247789047941864222">
+      <ide><nNF>000104</nNF><serie>1</serie><dhEmi>2025-06-09</dhEmi></ide>
+      <emit><CNPJ>99993219000104</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99659268000105</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3904</NCM><CFOP>1556</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>4756.86</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>2556</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>431.53</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>1515</NCM><CFOP>1556</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>13301.80</vProd></prod></det>
+      <total><vNF>18490.19</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe51926265175369129536542624920478992105572902">
+      <ide><nNF>000113</nNF><serie>1</serie><dhEmi>2025-07-02</dhEmi></ide>
+      <emit><CNPJ>99063483000130</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99840887000193</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>2629.90</vProd></prod></det>
+      <total><vNF>2629.90</vNF><vPIS>43.39</vPIS><vCOFINS>199.87</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

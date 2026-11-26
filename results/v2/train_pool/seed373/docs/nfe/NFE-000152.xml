@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33805610651469019382554122488049763681248208">
+      <ide><nNF>000152</nNF><serie>1</serie><dhEmi>2025-10-26</dhEmi></ide>
+      <emit><CNPJ>99666347000135</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99122167000192</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>5592.44</vProd></prod></det>
+      <total><vNF>5592.44</vNF><vPIS>92.28</vPIS><vCOFINS>425.03</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

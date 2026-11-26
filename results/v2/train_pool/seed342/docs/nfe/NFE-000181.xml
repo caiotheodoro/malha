@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe49611099283767423243457201261472226585403000">
+      <ide><nNF>000181</nNF><serie>1</serie><dhEmi>2025-11-06</dhEmi></ide>
+      <emit><CNPJ>99414942000183</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99219159000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>2602.17</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>6414.21</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8536</NCM><CFOP>1102</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>6272.96</vProd></prod></det>
+      <total><vNF>15289.34</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

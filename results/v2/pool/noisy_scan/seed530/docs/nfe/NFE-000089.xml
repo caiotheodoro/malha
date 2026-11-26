@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe24495431092695974930118710427061134145950649">
+      <ide><nNF>000089</nNF><serie>1</serie><dhEmi>2025-06-02</dhEmi></ide>
+      <emit><CNPJ>99815108000108</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99110823000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>45157.39</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>30549.96</vProd></prod></det>
+      <total><vNF>75707.35</vNF><vPIS>1249.17</vPIS><vCOFINS>5753.76</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

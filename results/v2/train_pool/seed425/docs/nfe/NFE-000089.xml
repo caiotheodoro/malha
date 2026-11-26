@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe91581881979637848183975959112974888817821553">
+      <ide><nNF>000089</nNF><serie>1</serie><dhEmi>2025-06-15</dhEmi></ide>
+      <emit><CNPJ>99062984000100</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99093883000199</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>20374.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>34701.48</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3904</NCM><CFOP>1101</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>5645.29</vProd></prod></det>
+      <total><vNF>60721.52</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

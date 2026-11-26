@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe28871694491653280627676715759650278718357758">
+      <ide><nNF>000104</nNF><serie>1</serie><dhEmi>2025-06-04</dhEmi></ide>
+      <emit><CNPJ>99179710000198</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99293552000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>1068.96</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>2682.72</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>17944.70</vProd></prod></det>
+      <total><vNF>21696.38</vNF><vPIS>357.99</vPIS><vCOFINS>1648.92</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

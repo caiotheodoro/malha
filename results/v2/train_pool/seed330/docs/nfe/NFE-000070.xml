@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe78421483168945654942930081696931181020221887">
+      <ide><nNF>000070</nNF><serie>1</serie><dhEmi>2025-04-16</dhEmi></ide>
+      <emit><CNPJ>99572175000130</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99980056000117</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>81247.25</vProd></prod></det>
+      <total><vNF>81247.25</vNF><vPIS>1340.58</vPIS><vCOFINS>6174.79</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

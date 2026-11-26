@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe26871248071186298276422258034670136465913833">
+      <ide><nNF>000062</nNF><serie>1</serie><dhEmi>2025-04-11</dhEmi></ide>
+      <emit><CNPJ>99563121000109</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99527169000161</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>41184.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>80021.75</vProd></prod></det>
+      <total><vNF>121205.75</vNF><vPIS>1999.89</vPIS><vCOFINS>9211.64</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

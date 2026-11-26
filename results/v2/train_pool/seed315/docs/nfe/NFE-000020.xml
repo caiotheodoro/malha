@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe73904728063666768816008809433617565064116828">
+      <ide><nNF>000020</nNF><serie>1</serie><dhEmi>2025-02-03</dhEmi></ide>
+      <emit><CNPJ>99392069000175</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99725124000100</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>11337.96</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>71762.78</vProd></prod></det>
+      <total><vNF>83100.74</vNF><vPIS>1371.16</vPIS><vCOFINS>6315.66</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

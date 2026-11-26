@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe39404369992371020619414913424611586947846004">
+      <ide><nNF>000165</nNF><serie>1</serie><dhEmi>2025-10-20</dhEmi></ide>
+      <emit><CNPJ>99464790000123</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99968813000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>108320.14</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>43696.80</vProd></prod></det>
+      <total><vNF>152016.94</vNF><vPIS>2508.28</vPIS><vCOFINS>11553.29</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

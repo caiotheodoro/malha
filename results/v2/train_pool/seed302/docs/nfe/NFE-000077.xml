@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe07528085424996006191985073434966156880390795">
+      <ide><nNF>000077</nNF><serie>1</serie><dhEmi>2025-05-01</dhEmi></ide>
+      <emit><CNPJ>99689169000168</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99497916000166</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>37072.25</vProd></prod></det>
+      <total><vNF>37072.25</vNF><vPIS>611.69</vPIS><vCOFINS>2817.49</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

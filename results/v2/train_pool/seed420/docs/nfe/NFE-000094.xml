@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe37202160733721129457144302421269555267388205">
+      <ide><nNF>000094</nNF><serie>1</serie><dhEmi>2025-06-01</dhEmi></ide>
+      <emit><CNPJ>99834882000158</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99705814000199</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>59.00</qCom><uCom>UN</uCom><vProd>45339.14</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>1231.42</vProd></prod></det>
+      <total><vNF>46570.56</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

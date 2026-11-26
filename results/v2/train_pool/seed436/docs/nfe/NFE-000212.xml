@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe87325536825323581999049611748365056842415713">
+      <ide><nNF>000212</nNF><serie>1</serie><dhEmi>2025-12-22</dhEmi></ide>
+      <emit><CNPJ>99727336000118</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99503935000158</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>4943.95</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>4802</NCM><CFOP>1102</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>44770.50</vProd></prod></det>
+      <total><vNF>49714.45</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

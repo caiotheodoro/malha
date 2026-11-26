@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe70638881570619653790326468650382139252716467">
+      <ide><nNF>000156</nNF><serie>1</serie><dhEmi>2025-09-19</dhEmi></ide>
+      <emit><CNPJ>99118942000136</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99583815000108</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>4802</NCM><CFOP>1102</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>9034.48</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>5406.72</vProd></prod></det>
+      <total><vNF>14441.20</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe79313943148272041056084618305877128258121717">
+      <ide><nNF>000091</nNF><serie>1</serie><dhEmi>2025-06-23</dhEmi></ide>
+      <emit><CNPJ>99326514000107</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99301795000135</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>109154.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>18857.88</vProd></prod></det>
+      <total><vNF>128012.68</vNF><vPIS>2112.21</vPIS><vCOFINS>9728.96</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe74221650119229105771854523265430386678505939">
+      <ide><nNF>000113</nNF><serie>1</serie><dhEmi>2025-08-11</dhEmi></ide>
+      <emit><CNPJ>99770234000185</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99094668000102</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>7192.83</vProd></prod></det>
+      <total><vNF>7192.83</vNF><vPIS>118.68</vPIS><vCOFINS>546.66</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

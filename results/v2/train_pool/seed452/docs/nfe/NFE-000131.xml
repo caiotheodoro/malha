@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe82344789565065387763766365967630776896023950">
+      <ide><nNF>000131</nNF><serie>1</serie><dhEmi>2025-08-21</dhEmi></ide>
+      <emit><CNPJ>99325884000111</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99389360000194</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>63132.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>67455.32</vProd></prod></det>
+      <total><vNF>130587.72</vNF><vPIS>2154.70</vPIS><vCOFINS>9924.67</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe95784108338711392279239095564674502350852419">
+      <ide><nNF>000061</nNF><serie>1</serie><dhEmi>2025-04-15</dhEmi></ide>
+      <emit><CNPJ>99204550000190</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99020906000135</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>1515</NCM><CFOP>1101</CFOP><qCom>60.00</qCom><uCom>UN</uCom><vProd>8782.20</vProd></prod></det>
+      <total><vNF>8782.20</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

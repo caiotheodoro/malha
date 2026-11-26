@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe37804586945234856995887218529298387224807615">
+      <ide><nNF>000173</nNF><serie>1</serie><dhEmi>2025-10-24</dhEmi></ide>
+      <emit><CNPJ>99899253000106</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99001020000144</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>5537.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>2594.64</vProd></prod></det>
+      <total><vNF>8132.52</vNF><vPIS>134.19</vPIS><vCOFINS>618.07</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

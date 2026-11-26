@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe15895125756910909441022231122331512752180761">
+      <ide><nNF>000035</nNF><serie>1</serie><dhEmi>2025-03-15</dhEmi></ide>
+      <emit><CNPJ>99090973000126</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99311656000192</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>3633.30</vProd></prod></det>
+      <total><vNF>3633.30</vNF><vPIS>59.95</vPIS><vCOFINS>276.13</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

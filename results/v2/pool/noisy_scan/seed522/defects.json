@@ -1,0 +1,53 @@
+[
+ {
+  "defect_class": "scan_value_alteration",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000147"
+   },
+   {
+    "file": "docs/scans/NFE-000147.png",
+    "record": "OCR",
+    "key": "000147"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000147",
+   "num_doc": "000147",
+   "scan_id": "NFE-000147",
+   "vl_doc": "19312.50",
+   "scan_total": "24720.00"
+  }
+ },
+ {
+  "defect_class": "sequence_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "481"
+   }
+  ],
+  "params": {
+   "missing_num_lcto": "481",
+   "renumbered_to": "482"
+  }
+ },
+ {
+  "defect_class": "nfe_value_mismatch",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000077"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000077",
+   "num_doc": "000077",
+   "vl_doc": "55984.99"
+  }
+ }
+]

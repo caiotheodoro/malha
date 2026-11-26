@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe17742889264289752355685855592103142009967813">
+      <ide><nNF>000066</nNF><serie>1</serie><dhEmi>2025-04-19</dhEmi></ide>
+      <emit><CNPJ>99628881000157</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99511482000101</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>29248.98</vProd></prod></det>
+      <total><vNF>29248.98</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

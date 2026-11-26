@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe87407481630224539806188180275441296306468225">
+      <ide><nNF>000100</nNF><serie>1</serie><dhEmi>2025-06-10</dhEmi></ide>
+      <emit><CNPJ>99322962000124</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99802700000167</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>4619.12</vProd></prod></det>
+      <total><vNF>4619.12</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

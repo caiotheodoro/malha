@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34937776386501685988995579369737225839160382">
+      <ide><nNF>000075</nNF><serie>1</serie><dhEmi>2025-05-25</dhEmi></ide>
+      <emit><CNPJ>99674701000173</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99756926000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>2556</CFOP><qCom>45.00</qCom><uCom>UN</uCom><vProd>21224.25</vProd></prod></det>
+      <total><vNF>21224.25</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

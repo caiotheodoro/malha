@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe56872209236335503968626819590796513688388214">
+      <ide><nNF>000149</nNF><serie>1</serie><dhEmi>2025-09-16</dhEmi></ide>
+      <emit><CNPJ>99291959000190</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99389360000194</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>24187.15</vProd></prod></det>
+      <total><vNF>24187.15</vNF><vPIS>399.09</vPIS><vCOFINS>1838.22</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,67 @@
+[
+ {
+  "defect_class": "scan_ineligible_credit_desc",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000150"
+   },
+   {
+    "file": "docs/scans/NFE-000150.png",
+    "record": "OCR",
+    "key": "000150"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000322"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000150",
+   "num_doc": "000150",
+   "scan_id": "NFE-000150",
+   "vl_doc": "1454.28",
+   "scan_descr": "ELETRODOMESTICOS RESIDENCIA SOCIO",
+   "pis_cred": "24.00",
+   "cofins_cred": "110.53"
+  }
+ },
+ {
+  "defect_class": "control_total_forgery",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "9990"
+   }
+  ],
+  "params": {},
+  "file_op": {
+   "file": "ecd",
+   "op": "corrupt_total",
+   "record": "9990"
+  }
+ },
+ {
+  "defect_class": "scan_personal_expense",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000330"
+   },
+   {
+    "file": "docs/scans/TRAVEL-000154.png",
+    "record": "OCR",
+    "key": "TRAVEL-000154"
+   }
+  ],
+  "params": {
+   "num_lcto": "000330",
+   "doc_id": "TRAVEL-000154",
+   "scan_id": "TRAVEL-000154",
+   "vl_doc": "427.70"
+  }
+ }
+]

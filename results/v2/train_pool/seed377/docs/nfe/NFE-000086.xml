@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe77091815296844408761951400036383282378747935">
+      <ide><nNF>000086</nNF><serie>1</serie><dhEmi>2025-06-21</dhEmi></ide>
+      <emit><CNPJ>99602623000100</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99527169000161</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>5145.36</vProd></prod></det>
+      <total><vNF>5145.36</vNF><vPIS>84.90</vPIS><vCOFINS>391.05</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

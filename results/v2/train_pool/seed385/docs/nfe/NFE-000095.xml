@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe26649437032460514021818214714142206862253800">
+      <ide><nNF>000095</nNF><serie>1</serie><dhEmi>2025-06-17</dhEmi></ide>
+      <emit><CNPJ>99971708000157</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99868330000160</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>8649.96</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>2352.64</vProd></prod></det>
+      <total><vNF>11002.60</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

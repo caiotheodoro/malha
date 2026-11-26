@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe24590905730809729011237058984553835087975678">
+      <ide><nNF>000112</nNF><serie>1</serie><dhEmi>2025-07-01</dhEmi></ide>
+      <emit><CNPJ>99363146000169</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99780312000122</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>30555.98</vProd></prod></det>
+      <total><vNF>30555.98</vNF><vPIS>504.17</vPIS><vCOFINS>2322.25</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

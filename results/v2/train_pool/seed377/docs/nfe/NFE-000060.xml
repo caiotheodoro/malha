@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe84628620203582210704063796561458157394584025">
+      <ide><nNF>000060</nNF><serie>1</serie><dhEmi>2025-04-04</dhEmi></ide>
+      <emit><CNPJ>99084054000140</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99527169000161</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>14054.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>19596.83</vProd></prod></det>
+      <total><vNF>33650.83</vNF><vPIS>555.24</vPIS><vCOFINS>2557.46</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

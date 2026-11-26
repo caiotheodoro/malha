@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02272237478100421770853711235350580748028785">
+      <ide><nNF>000089</nNF><serie>1</serie><dhEmi>2025-06-03</dhEmi></ide>
+      <emit><CNPJ>99810328000130</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99497916000166</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>55609.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>1662.91</vProd></prod></det>
+      <total><vNF>57272.71</vNF><vPIS>945.00</vPIS><vCOFINS>4352.73</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

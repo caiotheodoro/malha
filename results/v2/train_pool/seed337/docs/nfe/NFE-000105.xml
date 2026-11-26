@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34319319968850543839963037705031790212575935">
+      <ide><nNF>000105</nNF><serie>1</serie><dhEmi>2025-07-05</dhEmi></ide>
+      <emit><CNPJ>99024993000107</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99524155000194</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>34925.12</vProd></prod></det>
+      <total><vNF>34925.12</vNF><vPIS>576.26</vPIS><vCOFINS>2654.31</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

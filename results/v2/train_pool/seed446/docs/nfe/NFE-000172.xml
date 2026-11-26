@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe06291507287210876379395758107901268091880627">
+      <ide><nNF>000172</nNF><serie>1</serie><dhEmi>2025-10-21</dhEmi></ide>
+      <emit><CNPJ>99208557000180</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99802700000167</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>58347.90</vProd></prod></det>
+      <total><vNF>58347.90</vNF><vPIS>962.74</vPIS><vCOFINS>4434.44</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

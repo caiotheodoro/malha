@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53126015415622910446320739034770754778743214">
+      <ide><nNF>000018</nNF><serie>1</serie><dhEmi>2025-02-02</dhEmi></ide>
+      <emit><CNPJ>99639476000134</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99610033000110</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>410.04</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>69131.75</vProd></prod></det>
+      <total><vNF>69541.79</vNF><vPIS>1147.44</vPIS><vCOFINS>5285.18</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33559304643903767850760441891189699153659553">
+      <ide><nNF>000120</nNF><serie>1</serie><dhEmi>2025-07-07</dhEmi></ide>
+      <emit><CNPJ>99296129000156</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99021223000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>18398.64</vProd></prod></det>
+      <total><vNF>18398.64</vNF><vPIS>303.58</vPIS><vCOFINS>1398.30</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe40263011082117083739385051022150707066161034">
+      <ide><nNF>000116</nNF><serie>1</serie><dhEmi>2025-07-25</dhEmi></ide>
+      <emit><CNPJ>99940405000177</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99825364000178</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>2030.14</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2201</NCM><CFOP>1556</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>156.56</vProd></prod></det>
+      <total><vNF>2186.70</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe28188803430912525812118268128702857684620207">
+      <ide><nNF>000090</nNF><serie>1</serie><dhEmi>2025-06-24</dhEmi></ide>
+      <emit><CNPJ>99710045000117</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99403123000130</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>16538.94</vProd></prod></det>
+      <total><vNF>16538.94</vNF><vPIS>272.89</vPIS><vCOFINS>1256.96</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

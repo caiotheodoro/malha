@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe85236430442254312317263689060137544350834882">
+      <ide><nNF>000189</nNF><serie>1</serie><dhEmi>2025-11-27</dhEmi></ide>
+      <emit><CNPJ>99605621000166</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99021223000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8471</NCM><CFOP>1556</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>9525.88</vProd></prod></det>
+      <total><vNF>9525.88</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

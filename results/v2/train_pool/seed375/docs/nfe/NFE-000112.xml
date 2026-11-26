@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05783024050117060406945201512063343679266892">
+      <ide><nNF>000112</nNF><serie>1</serie><dhEmi>2025-08-08</dhEmi></ide>
+      <emit><CNPJ>99087001000182</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99382922000178</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>10236.04</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>882.42</vProd></prod></det>
+      <total><vNF>11118.46</vNF><vPIS>183.45</vPIS><vCOFINS>845.00</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

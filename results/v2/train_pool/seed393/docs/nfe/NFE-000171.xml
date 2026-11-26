@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe67665401814767177151324016553572766168833034">
+      <ide><nNF>000171</nNF><serie>1</serie><dhEmi>2025-10-07</dhEmi></ide>
+      <emit><CNPJ>99770246000100</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99329773000183</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>9403</NCM><CFOP>2108</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>2737.10</vProd></prod></det>
+      <total><vNF>2737.10</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

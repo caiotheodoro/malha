@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe00031425470462342426906128147537137615667669">
+      <ide><nNF>000191</nNF><serie>1</serie><dhEmi>2025-11-28</dhEmi></ide>
+      <emit><CNPJ>99418430000195</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99345029000172</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>13525.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>12011.20</vProd></prod></det>
+      <total><vNF>25536.80</vNF><vPIS>421.36</vPIS><vCOFINS>1940.80</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

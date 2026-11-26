@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe23295525729198407219805351319468506207853084">
+      <ide><nNF>000164</nNF><serie>1</serie><dhEmi>2025-10-02</dhEmi></ide>
+      <emit><CNPJ>99635998000168</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99526670000103</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>5416.77</vProd></prod></det>
+      <total><vNF>5416.77</vNF><vPIS>89.38</vPIS><vCOFINS>411.67</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

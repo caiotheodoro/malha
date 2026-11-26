@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe45721779127022524186518852237330288715598125">
+      <ide><nNF>000141</nNF><serie>1</serie><dhEmi>2025-08-10</dhEmi></ide>
+      <emit><CNPJ>99556248000109</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99277878000136</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8536</NCM><CFOP>2108</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>1136.08</vProd></prod></det>
+      <total><vNF>1136.08</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05658068468955373222881357514806318596341355">
+      <ide><nNF>000058</nNF><serie>1</serie><dhEmi>2025-04-03</dhEmi></ide>
+      <emit><CNPJ>99384116000139</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99432238000153</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>1723.26</vProd></prod></det>
+      <total><vNF>1723.26</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

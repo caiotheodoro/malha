@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35050326864394414137985025583790260953702196">
+      <ide><nNF>000018</nNF><serie>1</serie><dhEmi>2025-02-28</dhEmi></ide>
+      <emit><CNPJ>99573347000190</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99535347000104</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>20228.80</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>52139.52</vProd></prod></det>
+      <total><vNF>72368.32</vNF><vPIS>1194.08</vPIS><vCOFINS>5499.99</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

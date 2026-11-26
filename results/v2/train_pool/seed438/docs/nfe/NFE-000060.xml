@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62697141844608784402949693999029996853789155">
+      <ide><nNF>000060</nNF><serie>1</serie><dhEmi>2025-04-19</dhEmi></ide>
+      <emit><CNPJ>99503773000158</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99583815000108</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>41984.95</vProd></prod></det>
+      <total><vNF>41984.95</vNF><vPIS>692.75</vPIS><vCOFINS>3190.86</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

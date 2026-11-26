@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe91489787456428462840650061237799906649915595">
+      <ide><nNF>000139</nNF><serie>1</serie><dhEmi>2025-09-24</dhEmi></ide>
+      <emit><CNPJ>99143406000190</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99321419000102</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>24852.33</vProd></prod></det>
+      <total><vNF>24852.33</vNF><vPIS>410.06</vPIS><vCOFINS>1888.78</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

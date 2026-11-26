@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe19980084053596519394434197900793179695464817">
+      <ide><nNF>000041</nNF><serie>1</serie><dhEmi>2025-03-26</dhEmi></ide>
+      <emit><CNPJ>99254803000130</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99741872000178</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>15602.52</vProd></prod></det>
+      <total><vNF>15602.52</vNF><vPIS>257.44</vPIS><vCOFINS>1185.79</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

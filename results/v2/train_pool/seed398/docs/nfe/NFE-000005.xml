@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe48557455151454906244592628925018625287499345">
+      <ide><nNF>000005</nNF><serie>1</serie><dhEmi>2025-01-25</dhEmi></ide>
+      <emit><CNPJ>99883672000150</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99448648000192</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>20451.73</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>31907.25</vProd></prod></det>
+      <total><vNF>52358.98</vNF><vPIS>863.92</vPIS><vCOFINS>3979.28</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

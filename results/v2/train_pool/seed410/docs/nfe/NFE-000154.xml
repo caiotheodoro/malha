@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe06450944718899837640835481373332886863809587">
+      <ide><nNF>000154</nNF><serie>1</serie><dhEmi>2025-09-26</dhEmi></ide>
+      <emit><CNPJ>99099641000102</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99718825000103</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>12882.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>9673.02</vProd></prod></det>
+      <total><vNF>22555.74</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

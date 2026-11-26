@@ -1,0 +1,70 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000016"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000032"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000016",
+   "num_doc": "000016",
+   "vl_doc": "54423.83",
+   "dt_doc": "2025-01-12",
+   "dt_lcto": "2025-02-15"
+  }
+ },
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000187"
+   },
+   {
+    "file": "docs/scans/NFE-000187-CANH.png",
+    "record": "OCR",
+    "key": "000187"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000187",
+   "num_doc": "000187",
+   "scan_id": "NFE-000187-CANH",
+   "vl_doc": "72655.93",
+   "dt_doc": "2025-12-27",
+   "delivery_stamp": "03/01/2026"
+  }
+ },
+ {
+  "defect_class": "coa_referencial_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.01.01"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.02.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "441",
+   "ghost_accounts": [
+    "9.01.01",
+    "9.02.01"
+   ],
+   "vl_doc": "7392.00"
+  }
+ }
+]

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09382222667443441725144542991077436210350791">
+      <ide><nNF>000174</nNF><serie>1</serie><dhEmi>2025-10-06</dhEmi></ide>
+      <emit><CNPJ>99919120000154</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99262021000142</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>2556</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>550.98</vProd></prod></det>
+      <total><vNF>550.98</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

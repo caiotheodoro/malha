@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe81338629638380855435977105062336649892433618">
+      <ide><nNF>000046</nNF><serie>1</serie><dhEmi>2025-03-20</dhEmi></ide>
+      <emit><CNPJ>99106407000165</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99020906000135</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>12099.96</vProd></prod></det>
+      <total><vNF>12099.96</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

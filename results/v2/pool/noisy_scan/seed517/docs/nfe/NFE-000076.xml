@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe41467541066639325674148151150255525193450399">
+      <ide><nNF>000076</nNF><serie>1</serie><dhEmi>2025-05-05</dhEmi></ide>
+      <emit><CNPJ>99471222000150</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99756926000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>2556</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>1292.48</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>16532.20</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>7318</NCM><CFOP>2556</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>18676.00</vProd></prod></det>
+      <total><vNF>36500.68</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

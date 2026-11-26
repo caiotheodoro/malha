@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe94447548518176461409344411127372341606717792">
+      <ide><nNF>000077</nNF><serie>1</serie><dhEmi>2025-06-08</dhEmi></ide>
+      <emit><CNPJ>99490073000176</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99785362000100</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>1876.16</vProd></prod></det>
+      <total><vNF>1876.16</vNF><vPIS>30.96</vPIS><vCOFINS>142.59</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

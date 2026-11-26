@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62932853351055686846511025966767521769341124">
+      <ide><nNF>000052</nNF><serie>1</serie><dhEmi>2025-04-20</dhEmi></ide>
+      <emit><CNPJ>99003242000104</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99857009000180</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>23228.12</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2710</NCM><CFOP>2108</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>23558.94</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>17474.64</vProd></prod></det>
+      <total><vNF>64261.70</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

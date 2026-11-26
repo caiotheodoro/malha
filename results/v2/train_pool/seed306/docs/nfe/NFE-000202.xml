@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75763906774889789375689260838771889396814006">
+      <ide><nNF>000202</nNF><serie>1</serie><dhEmi>2025-12-24</dhEmi></ide>
+      <emit><CNPJ>99053183000170</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99961214000191</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>19180.35</vProd></prod></det>
+      <total><vNF>19180.35</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

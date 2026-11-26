@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe60935076518613070009688022651876061405447441">
+      <ide><nNF>000141</nNF><serie>1</serie><dhEmi>2025-08-20</dhEmi></ide>
+      <emit><CNPJ>99950998000152</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99262021000142</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>22978.56</vProd></prod></det>
+      <total><vNF>22978.56</vNF><vPIS>379.15</vPIS><vCOFINS>1746.37</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

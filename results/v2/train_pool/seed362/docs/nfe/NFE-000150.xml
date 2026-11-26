@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe69196513039086061071521374539712162534931570">
+      <ide><nNF>000150</nNF><serie>1</serie><dhEmi>2025-09-14</dhEmi></ide>
+      <emit><CNPJ>99391127000146</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99969433000117</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>76164.90</vProd></prod></det>
+      <total><vNF>76164.90</vNF><vPIS>1256.72</vPIS><vCOFINS>5788.53</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

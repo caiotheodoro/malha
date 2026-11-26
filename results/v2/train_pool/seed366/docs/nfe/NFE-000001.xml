@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe46704981399227618194039771311741849587022558">
+      <ide><nNF>000001</nNF><serie>1</serie><dhEmi>2025-01-12</dhEmi></ide>
+      <emit><CNPJ>99074601000106</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99511482000101</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>23546.70</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>29128.14</vProd></prod></det>
+      <total><vNF>52674.84</vNF><vPIS>869.13</vPIS><vCOFINS>4003.29</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

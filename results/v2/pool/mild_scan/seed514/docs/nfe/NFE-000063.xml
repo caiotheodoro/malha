@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe77728020426003549829991670496872548436062875">
+      <ide><nNF>000063</nNF><serie>1</serie><dhEmi>2025-04-04</dhEmi></ide>
+      <emit><CNPJ>99364196000160</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99115150000108</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>1515</NCM><CFOP>1101</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>25443.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>59.00</qCom><uCom>UN</uCom><vProd>52250.40</vProd></prod></det>
+      <total><vNF>77694.28</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

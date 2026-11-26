@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe35118466967128291089814300024324766987887194">
+      <ide><nNF>000010</nNF><serie>1</serie><dhEmi>2025-01-26</dhEmi></ide>
+      <emit><CNPJ>99391827000130</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99581706000151</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2201</NCM><CFOP>1556</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>10411.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8536</NCM><CFOP>1556</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>5462.38</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>RESINA POLIETILENO</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>12655.20</vProd></prod></det>
+      <total><vNF>28529.08</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

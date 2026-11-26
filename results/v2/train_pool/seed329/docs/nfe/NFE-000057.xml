@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe19102788661924010975424117864042071773715666">
+      <ide><nNF>000057</nNF><serie>1</serie><dhEmi>2025-04-07</dhEmi></ide>
+      <emit><CNPJ>99838644000110</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99323815000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>3097.92</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>40869.95</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>47.00</qCom><uCom>UN</uCom><vProd>19943.04</vProd></prod></det>
+      <total><vNF>63910.91</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

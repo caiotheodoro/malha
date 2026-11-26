@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe17380516763372539457794539710685333974092636">
+      <ide><nNF>000156</nNF><serie>1</serie><dhEmi>2025-11-25</dhEmi></ide>
+      <emit><CNPJ>99468131000165</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99878564000199</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>20976.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>100567.11</vProd></prod></det>
+      <total><vNF>121543.11</vNF><vPIS>2005.46</vPIS><vCOFINS>9237.28</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

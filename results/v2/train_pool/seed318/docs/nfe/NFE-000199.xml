@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38428150805760020613750106299450904896965688">
+      <ide><nNF>000199</nNF><serie>1</serie><dhEmi>2025-11-27</dhEmi></ide>
+      <emit><CNPJ>99975409000190</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99475936000136</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>22345.40</vProd></prod></det>
+      <total><vNF>22345.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

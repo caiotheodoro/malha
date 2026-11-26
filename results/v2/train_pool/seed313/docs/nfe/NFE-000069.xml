@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68808157064210157392367803904285732024144961">
+      <ide><nNF>000069</nNF><serie>1</serie><dhEmi>2025-04-20</dhEmi></ide>
+      <emit><CNPJ>99801946000114</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99699465000140</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>12563.72</vProd></prod></det>
+      <total><vNF>12563.72</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

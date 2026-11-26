@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe10267367340298798063007428397446044169207589">
+      <ide><nNF>000001</nNF><serie>1</serie><dhEmi>2025-01-21</dhEmi></ide>
+      <emit><CNPJ>99416332000119</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99094668000102</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>22128.00</vProd></prod></det>
+      <total><vNF>22128.00</vNF><vPIS>365.11</vPIS><vCOFINS>1681.73</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe17117943959539219665230438693826046581239145">
+      <ide><nNF>000187</nNF><serie>1</serie><dhEmi>2025-12-12</dhEmi></ide>
+      <emit><CNPJ>99037815000102</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99306330000177</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>55720.14</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>49584.80</vProd></prod></det>
+      <total><vNF>105304.94</vNF><vPIS>1737.53</vPIS><vCOFINS>8003.18</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

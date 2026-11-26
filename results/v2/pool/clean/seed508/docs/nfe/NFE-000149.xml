@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62747909661082869627288039462355214189126278">
+      <ide><nNF>000149</nNF><serie>1</serie><dhEmi>2025-09-03</dhEmi></ide>
+      <emit><CNPJ>99667463000179</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99518878000180</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>42357.26</vProd></prod></det>
+      <total><vNF>42357.26</vNF><vPIS>698.89</vPIS><vCOFINS>3219.15</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

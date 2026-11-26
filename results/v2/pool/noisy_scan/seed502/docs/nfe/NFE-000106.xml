@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe84030382400227895249422111889058349383454742">
+      <ide><nNF>000106</nNF><serie>1</serie><dhEmi>2025-06-04</dhEmi></ide>
+      <emit><CNPJ>99613318000105</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99176660000195</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>4802</NCM><CFOP>1556</CFOP><qCom>42.00</qCom><uCom>UN</uCom><vProd>25459.14</vProd></prod></det>
+      <total><vNF>25459.14</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

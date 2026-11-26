@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe93303631114915415862533083384491875984275356">
+      <ide><nNF>000085</nNF><serie>1</serie><dhEmi>2025-05-14</dhEmi></ide>
+      <emit><CNPJ>99504846000126</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99337747000105</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>20280.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>4327.84</vProd></prod></det>
+      <total><vNF>24608.34</vNF><vPIS>406.04</vPIS><vCOFINS>1870.23</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

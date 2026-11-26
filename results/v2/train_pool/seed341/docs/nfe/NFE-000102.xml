@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53341230136187848073884361309683284780305208">
+      <ide><nNF>000102</nNF><serie>1</serie><dhEmi>2025-07-12</dhEmi></ide>
+      <emit><CNPJ>99299675000140</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99595638000180</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>25921.92</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>6210.60</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>8556.96</vProd></prod></det>
+      <total><vNF>40689.48</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

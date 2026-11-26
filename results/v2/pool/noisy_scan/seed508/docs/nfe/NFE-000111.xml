@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe28824749579879331908389502742662490120765382">
+      <ide><nNF>000111</nNF><serie>1</serie><dhEmi>2025-07-04</dhEmi></ide>
+      <emit><CNPJ>99384202000141</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99518878000180</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>3641.10</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>67980.80</vProd></prod></det>
+      <total><vNF>71621.90</vNF><vPIS>1181.76</vPIS><vCOFINS>5443.26</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

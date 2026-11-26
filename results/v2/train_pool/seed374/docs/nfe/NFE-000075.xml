@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe98674246694675894981012707748699418866681828">
+      <ide><nNF>000075</nNF><serie>1</serie><dhEmi>2025-05-08</dhEmi></ide>
+      <emit><CNPJ>99886446000122</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99162985000119</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>4591.30</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>2101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>7444.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>17246.95</vProd></prod></det>
+      <total><vNF>29282.25</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02854278947031006491250259722865212827229196">
+      <ide><nNF>000089</nNF><serie>1</serie><dhEmi>2025-06-25</dhEmi></ide>
+      <emit><CNPJ>99868011000155</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99207436000113</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>47.00</qCom><uCom>UN</uCom><vProd>33557.53</vProd></prod></det>
+      <total><vNF>33557.53</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

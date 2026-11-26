@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe90557670975841549122684388122443059097520561">
+      <ide><nNF>000142</nNF><serie>1</serie><dhEmi>2025-09-23</dhEmi></ide>
+      <emit><CNPJ>99194746000140</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99869675000139</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>8878.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3926</NCM><CFOP>1556</CFOP><qCom>59.00</qCom><uCom>UN</uCom><vProd>52890.55</vProd></prod></det>
+      <total><vNF>61768.90</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe28968807045043599567566848570372599263849500">
+      <ide><nNF>000175</nNF><serie>1</serie><dhEmi>2025-10-12</dhEmi></ide>
+      <emit><CNPJ>99972524000101</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99854303000139</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>33266.88</vProd></prod></det>
+      <total><vNF>33266.88</vNF><vPIS>548.90</vPIS><vCOFINS>2528.28</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

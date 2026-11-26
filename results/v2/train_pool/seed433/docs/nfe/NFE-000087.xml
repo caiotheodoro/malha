@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59692857297018312866761581316005495299491175">
+      <ide><nNF>000087</nNF><serie>1</serie><dhEmi>2025-05-10</dhEmi></ide>
+      <emit><CNPJ>99767158000159</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99708711000182</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>448.41</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>15801.84</vProd></prod></det>
+      <total><vNF>16250.25</vNF><vPIS>268.13</vPIS><vCOFINS>1235.02</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe28508633049513688664906889790974550573679830">
+      <ide><nNF>000140</nNF><serie>1</serie><dhEmi>2025-08-07</dhEmi></ide>
+      <emit><CNPJ>99577471000124</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99494303000175</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>44270.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>17614.94</vProd></prod></det>
+      <total><vNF>61885.69</vNF><vPIS>1021.11</vPIS><vCOFINS>4703.31</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

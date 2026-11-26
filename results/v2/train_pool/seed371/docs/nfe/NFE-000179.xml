@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe06226322070386925390758523349812174989995857">
+      <ide><nNF>000179</nNF><serie>1</serie><dhEmi>2025-12-09</dhEmi></ide>
+      <emit><CNPJ>99642545000169</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99627754000133</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>41680.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>17688.93</vProd></prod></det>
+      <total><vNF>59369.28</vNF><vPIS>979.59</vPIS><vCOFINS>4512.07</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

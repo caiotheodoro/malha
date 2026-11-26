@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe98955448415953518510762089044442996900582422">
+      <ide><nNF>000096</nNF><serie>1</serie><dhEmi>2025-05-22</dhEmi></ide>
+      <emit><CNPJ>99234496000125</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99214006000129</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>9403</NCM><CFOP>1101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>3340.36</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>9403</NCM><CFOP>2108</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>4973.76</vProd></prod></det>
+      <total><vNF>8314.12</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

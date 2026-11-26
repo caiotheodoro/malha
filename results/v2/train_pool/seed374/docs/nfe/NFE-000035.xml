@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe56910887686684869848555482777450323474977116">
+      <ide><nNF>000035</nNF><serie>1</serie><dhEmi>2025-03-11</dhEmi></ide>
+      <emit><CNPJ>99692892000104</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99162985000119</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>51671.88</vProd></prod></det>
+      <total><vNF>51671.88</vNF><vPIS>852.59</vPIS><vCOFINS>3927.06</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

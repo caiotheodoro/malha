@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe42153206311091321820925447411928596330668019">
+      <ide><nNF>000090</nNF><serie>1</serie><dhEmi>2025-05-02</dhEmi></ide>
+      <emit><CNPJ>99664248000114</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99190563000157</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>2628.90</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>1101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>6118.80</vProd></prod></det>
+      <total><vNF>8747.70</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

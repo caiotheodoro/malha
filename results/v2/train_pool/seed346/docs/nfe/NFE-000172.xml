@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe44862489369865099366291917521811470017027070">
+      <ide><nNF>000172</nNF><serie>1</serie><dhEmi>2025-12-01</dhEmi></ide>
+      <emit><CNPJ>99862959000101</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99637423000184</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>2108.55</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>36987.93</vProd></prod></det>
+      <total><vNF>39096.48</vNF><vPIS>645.09</vPIS><vCOFINS>2971.33</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

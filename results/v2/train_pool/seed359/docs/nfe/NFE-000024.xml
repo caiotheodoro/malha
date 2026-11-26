@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe85855552709698857784487171268757945574821164">
+      <ide><nNF>000024</nNF><serie>1</serie><dhEmi>2025-02-10</dhEmi></ide>
+      <emit><CNPJ>99908772000193</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99529529000164</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>52046.18</vProd></prod></det>
+      <total><vNF>52046.18</vNF><vPIS>858.76</vPIS><vCOFINS>3955.51</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

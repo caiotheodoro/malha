@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe98404245308891393785882247032574663831197049">
+      <ide><nNF>000196</nNF><serie>1</serie><dhEmi>2025-11-13</dhEmi></ide>
+      <emit><CNPJ>99186032000190</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99854303000139</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>1556</CFOP><qCom>49.00</qCom><uCom>UN</uCom><vProd>14839.65</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>2556</CFOP><qCom>49.00</qCom><uCom>UN</uCom><vProd>13258.42</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8471</NCM><CFOP>2556</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>1775.34</vProd></prod></det>
+      <total><vNF>29873.41</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

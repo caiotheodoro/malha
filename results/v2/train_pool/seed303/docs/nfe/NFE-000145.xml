@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66517608397713032382270823756527906538319328">
+      <ide><nNF>000145</nNF><serie>1</serie><dhEmi>2025-09-25</dhEmi></ide>
+      <emit><CNPJ>99828046000160</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99251849000103</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>18969.34</vProd></prod></det>
+      <total><vNF>18969.34</vNF><vPIS>312.99</vPIS><vCOFINS>1441.67</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

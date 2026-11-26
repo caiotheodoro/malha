@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe91349083243867568559538344574194033831344885">
+      <ide><nNF>000192</nNF><serie>1</serie><dhEmi>2025-12-25</dhEmi></ide>
+      <emit><CNPJ>99154961000118</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99157377000116</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>68472.18</vProd></prod></det>
+      <total><vNF>68472.18</vNF><vPIS>1129.79</vPIS><vCOFINS>5203.89</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

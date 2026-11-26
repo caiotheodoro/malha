@@ -1,0 +1,44 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000104"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000230"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000104",
+   "num_doc": "000104",
+   "vl_doc": "100985.46",
+   "dt_doc": "2025-06-16",
+   "dt_lcto": "2025-08-02"
+  }
+ },
+ {
+  "defect_class": "participant_master_break",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "0150",
+    "key": "F009"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "0150",
+    "key": "F009"
+   }
+  ],
+  "params": {
+   "cod_part": "F009",
+   "ie_ecd": "263492166",
+   "ie_efd": "263492421"
+  }
+ }
+]

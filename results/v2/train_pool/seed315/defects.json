@@ -1,0 +1,37 @@
+[
+ {
+  "defect_class": "scan_personal_expense",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000223"
+   },
+   {
+    "file": "docs/scans/TRAVEL-000105.png",
+    "record": "OCR",
+    "key": "TRAVEL-000105"
+   }
+  ],
+  "params": {
+   "num_lcto": "000223",
+   "doc_id": "TRAVEL-000105",
+   "scan_id": "TRAVEL-000105",
+   "vl_doc": "1346.25"
+  }
+ },
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "2.01.04"
+   }
+  ],
+  "params": {
+   "cod_agl": "2.01.04",
+   "vl_doc": "29866.59"
+  }
+ }
+]

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe46681284559075724289076861979847409265307551">
+      <ide><nNF>000078</nNF><serie>1</serie><dhEmi>2025-05-01</dhEmi></ide>
+      <emit><CNPJ>99792039000156</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99517677000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>52073.00</vProd></prod></det>
+      <total><vNF>52073.00</vNF><vPIS>859.20</vPIS><vCOFINS>3957.55</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

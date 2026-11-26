@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe50652605963925648171015773314910626955824896">
+      <ide><nNF>000146</nNF><serie>1</serie><dhEmi>2025-08-14</dhEmi></ide>
+      <emit><CNPJ>99661189000120</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99494217000162</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>54084.01</vProd></prod></det>
+      <total><vNF>54084.01</vNF><vPIS>892.39</vPIS><vCOFINS>4110.38</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe37346623159507941426007555359846828184292760">
+      <ide><nNF>000079</nNF><serie>1</serie><dhEmi>2025-05-10</dhEmi></ide>
+      <emit><CNPJ>99753762000126</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99517677000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>46842.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>47183.58</vProd></prod></det>
+      <total><vNF>94026.46</vNF><vPIS>1551.44</vPIS><vCOFINS>7146.01</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

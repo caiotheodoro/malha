@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62076731320822707555784922679606019306468925">
+      <ide><nNF>000046</nNF><serie>1</serie><dhEmi>2025-03-06</dhEmi></ide>
+      <emit><CNPJ>99927719000130</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99281330000160</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>15241.01</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>35666.82</vProd></prod></det>
+      <total><vNF>50907.83</vNF><vPIS>839.98</vPIS><vCOFINS>3869.00</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

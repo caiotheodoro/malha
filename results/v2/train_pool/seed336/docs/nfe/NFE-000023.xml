@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe71989538974441572939367212257317997654372304">
+      <ide><nNF>000023</nNF><serie>1</serie><dhEmi>2025-02-25</dhEmi></ide>
+      <emit><CNPJ>99383825000108</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99812461000126</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>9403</NCM><CFOP>6101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>39412.24</vProd></prod></det>
+      <total><vNF>39412.24</vNF><vPIS>650.30</vPIS><vCOFINS>2995.33</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

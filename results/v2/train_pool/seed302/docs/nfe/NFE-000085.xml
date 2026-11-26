@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe85629248402436703172027254468673000505687004">
+      <ide><nNF>000085</nNF><serie>1</serie><dhEmi>2025-05-02</dhEmi></ide>
+      <emit><CNPJ>99798782000113</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99497916000166</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>1556</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>5678.30</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>1556</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>33957.20</vProd></prod></det>
+      <total><vNF>39635.50</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

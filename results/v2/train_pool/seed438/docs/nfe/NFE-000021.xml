@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe81400063614298214285837162665153603696146819">
+      <ide><nNF>000021</nNF><serie>1</serie><dhEmi>2025-02-05</dhEmi></ide>
+      <emit><CNPJ>99503773000158</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99583815000108</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>78818.61</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>88547.22</vProd></prod></det>
+      <total><vNF>167365.83</vNF><vPIS>2761.54</vPIS><vCOFINS>12719.80</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe04752143256595308488359983222579381637503967">
+      <ide><nNF>000051</nNF><serie>1</serie><dhEmi>2025-04-01</dhEmi></ide>
+      <emit><CNPJ>99670507000110</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99258277000186</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>19447.23</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>38393.40</vProd></prod></det>
+      <total><vNF>57840.63</vNF><vPIS>954.37</vPIS><vCOFINS>4395.89</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

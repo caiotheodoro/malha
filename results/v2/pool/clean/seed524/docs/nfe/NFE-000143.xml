@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe83082104590518255749603724686985544421848982">
+      <ide><nNF>000143</nNF><serie>1</serie><dhEmi>2025-09-13</dhEmi></ide>
+      <emit><CNPJ>99138450000102</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99011578000100</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>5213.92</vProd></prod></det>
+      <total><vNF>5213.92</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

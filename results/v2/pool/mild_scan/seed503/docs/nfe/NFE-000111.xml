@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31651629842213865277444442344484469731024164">
+      <ide><nNF>000111</nNF><serie>1</serie><dhEmi>2025-07-03</dhEmi></ide>
+      <emit><CNPJ>99867158000120</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99159124000181</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>10924.16</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3926</NCM><CFOP>1556</CFOP><qCom>58.00</qCom><uCom>UN</uCom><vProd>25580.90</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>2556</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>5172.84</vProd></prod></det>
+      <total><vNF>41677.90</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

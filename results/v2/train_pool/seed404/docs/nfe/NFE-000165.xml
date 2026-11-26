@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe96631784681866777645013718090234109746413649">
+      <ide><nNF>000165</nNF><serie>1</serie><dhEmi>2025-09-03</dhEmi></ide>
+      <emit><CNPJ>99138870000199</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99976691000120</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>1102</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>19903.10</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>1101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>13909.90</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>26345.16</vProd></prod></det>
+      <total><vNF>60158.16</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

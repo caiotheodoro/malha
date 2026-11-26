@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe42883357439870996255697356030161431707344745">
+      <ide><nNF>000054</nNF><serie>1</serie><dhEmi>2025-03-25</dhEmi></ide>
+      <emit><CNPJ>99461997000144</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99976691000120</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>58.00</qCom><uCom>UN</uCom><vProd>47344.82</vProd></prod></det>
+      <total><vNF>47344.82</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe86079504993962509207110722713475720096815192">
+      <ide><nNF>000140</nNF><serie>1</serie><dhEmi>2025-09-11</dhEmi></ide>
+      <emit><CNPJ>99603595000137</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99656880000116</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>24395.28</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>9431.22</vProd></prod></det>
+      <total><vNF>33826.50</vNF><vPIS>558.14</vPIS><vCOFINS>2570.81</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

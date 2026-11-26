@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe24008087584995696391172520129735152343397604">
+      <ide><nNF>000159</nNF><serie>1</serie><dhEmi>2025-10-24</dhEmi></ide>
+      <emit><CNPJ>99496922000107</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99535347000104</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2201</NCM><CFOP>2556</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>20925.84</vProd></prod></det>
+      <total><vNF>20925.84</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

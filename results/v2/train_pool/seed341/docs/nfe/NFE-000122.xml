@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe48119465700171789039594991902036337079064289">
+      <ide><nNF>000122</nNF><serie>1</serie><dhEmi>2025-08-10</dhEmi></ide>
+      <emit><CNPJ>99249393000139</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99595638000180</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>49.00</qCom><uCom>UN</uCom><vProd>18539.64</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>4802</NCM><CFOP>1102</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>26080.92</vProd></prod></det>
+      <total><vNF>44620.56</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

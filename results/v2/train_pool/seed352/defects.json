@@ -1,0 +1,22 @@
+[
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000030"
+   },
+   {
+    "file": "docs/nfe/NFE-000030.xml",
+    "record": "NFe",
+    "key": "000030"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000030",
+   "num_doc": "000030",
+   "vl_doc": "56523.17"
+  }
+ }
+]

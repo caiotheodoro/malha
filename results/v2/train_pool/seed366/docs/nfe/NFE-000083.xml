@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe11698826619017651388451457411495324201840077">
+      <ide><nNF>000083</nNF><serie>1</serie><dhEmi>2025-05-14</dhEmi></ide>
+      <emit><CNPJ>99857661000103</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99511482000101</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>1251.84</vProd></prod></det>
+      <total><vNF>1251.84</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

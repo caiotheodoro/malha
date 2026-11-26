@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe93874452504580520763743045885513467464504977">
+      <ide><nNF>000007</nNF><serie>1</serie><dhEmi>2025-01-03</dhEmi></ide>
+      <emit><CNPJ>99024305000109</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99021223000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>7783.65</vProd></prod></det>
+      <total><vNF>7783.65</vNF><vPIS>128.43</vPIS><vCOFINS>591.56</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

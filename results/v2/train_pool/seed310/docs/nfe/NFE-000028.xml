@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe04005697303467337953190378297858332439112645">
+      <ide><nNF>000028</nNF><serie>1</serie><dhEmi>2025-02-18</dhEmi></ide>
+      <emit><CNPJ>99621117000150</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99198169000165</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>15705.48</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>50454.50</vProd></prod></det>
+      <total><vNF>66159.98</vNF><vPIS>1091.64</vPIS><vCOFINS>5028.16</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

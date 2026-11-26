@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe95962206208375782474795415527666959091366883">
+      <ide><nNF>000109</nNF><serie>1</serie><dhEmi>2025-08-08</dhEmi></ide>
+      <emit><CNPJ>99878956000158</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99207436000113</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>13587.93</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>62854.12</vProd></prod></det>
+      <total><vNF>76442.05</vNF><vPIS>1261.29</vPIS><vCOFINS>5809.60</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

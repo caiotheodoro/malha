@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34511245837809891803177401775923870303503186">
+      <ide><nNF>000099</nNF><serie>1</serie><dhEmi>2025-07-18</dhEmi></ide>
+      <emit><CNPJ>99348170000129</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99878564000199</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>10048.20</vProd></prod></det>
+      <total><vNF>10048.20</vNF><vPIS>165.80</vPIS><vCOFINS>763.66</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

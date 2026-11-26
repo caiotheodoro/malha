@@ -1,0 +1,52 @@
+[
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000044"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000089"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000044",
+   "num_doc": "000044",
+   "vl_doc": "13900.91",
+   "cfops": [
+    "2556",
+    "2556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "229.37",
+   "cofins_cred": "1056.47"
+  }
+ },
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000169"
+   },
+   {
+    "file": "docs/nfe/NFE-000169.xml",
+    "record": "NFe",
+    "key": "000169"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000169",
+   "num_doc": "000169",
+   "vl_doc": "105714.38"
+  }
+ }
+]

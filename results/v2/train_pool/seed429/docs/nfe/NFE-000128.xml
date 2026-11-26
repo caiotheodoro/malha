@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe28905088514446095720261630289507677659407850">
+      <ide><nNF>000128</nNF><serie>1</serie><dhEmi>2025-07-22</dhEmi></ide>
+      <emit><CNPJ>99870004000198</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99021223000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>20119.48</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3904</NCM><CFOP>1101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>26658.90</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8471</NCM><CFOP>2108</CFOP><qCom>56.00</qCom><uCom>UN</uCom><vProd>40797.12</vProd></prod></det>
+      <total><vNF>87575.50</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

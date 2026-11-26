@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe86326535311333011909485867367712307679475177">
+      <ide><nNF>000022</nNF><serie>1</serie><dhEmi>2025-02-28</dhEmi></ide>
+      <emit><CNPJ>99237852000164</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99494189000183</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>114972.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>33478.40</vProd></prod></det>
+      <total><vNF>148450.40</vNF><vPIS>2449.43</vPIS><vCOFINS>11282.23</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

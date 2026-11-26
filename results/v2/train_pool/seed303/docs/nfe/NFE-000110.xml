@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34236167803771868191719584702666712178561172">
+      <ide><nNF>000110</nNF><serie>1</serie><dhEmi>2025-07-25</dhEmi></ide>
+      <emit><CNPJ>99861491000122</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99251849000103</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>27615.28</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>47285.46</vProd></prod></det>
+      <total><vNF>74900.74</vNF><vPIS>1235.86</vPIS><vCOFINS>5692.46</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

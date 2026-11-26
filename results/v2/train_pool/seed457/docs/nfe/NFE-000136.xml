@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe06438091219391932134349985266382568257723149">
+      <ide><nNF>000136</nNF><serie>1</serie><dhEmi>2025-09-07</dhEmi></ide>
+      <emit><CNPJ>99711290000149</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99359055000150</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>37500.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>42826.70</vProd></prod></det>
+      <total><vNF>80326.70</vNF><vPIS>1325.39</vPIS><vCOFINS>6104.83</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

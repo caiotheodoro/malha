@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe26540890974511071795071144648547923760925991">
+      <ide><nNF>000013</nNF><serie>1</serie><dhEmi>2025-01-11</dhEmi></ide>
+      <emit><CNPJ>99071681000146</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99403123000130</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>3926</NCM><CFOP>1101</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>47411.10</vProd></prod></det>
+      <total><vNF>47411.10</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,68 @@
+[
+ {
+  "defect_class": "participant_master_break",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "0150",
+    "key": "F004"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "0150",
+    "key": "F004"
+   }
+  ],
+  "params": {
+   "cod_part": "F004",
+   "ie_ecd": "854385490",
+   "ie_efd": "854386215"
+  }
+ },
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000170"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000358"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000170",
+   "num_doc": "000170",
+   "vl_doc": "20681.32",
+   "cfops": [
+    "1556",
+    "1556",
+    "1556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "341.24",
+   "cofins_cred": "1571.78"
+  }
+ },
+ {
+  "defect_class": "control_total_forgery",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "9990"
+   }
+  ],
+  "params": {},
+  "file_op": {
+   "file": "ecd",
+   "op": "corrupt_total",
+   "record": "9990"
+  }
+ }
+]

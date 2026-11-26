@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62322313432613948003345018451101012885059857">
+      <ide><nNF>000155</nNF><serie>1</serie><dhEmi>2025-10-08</dhEmi></ide>
+      <emit><CNPJ>99092803000180</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99595638000180</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>6173.82</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>16006.34</vProd></prod></det>
+      <total><vNF>22180.16</vNF><vPIS>365.97</vPIS><vCOFINS>1685.69</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

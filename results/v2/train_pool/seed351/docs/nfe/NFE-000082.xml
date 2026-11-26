@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe47504337262018168549582873177436695670529592">
+      <ide><nNF>000082</nNF><serie>1</serie><dhEmi>2025-05-09</dhEmi></ide>
+      <emit><CNPJ>99761676000165</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99337747000105</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>85211.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>34915.60</vProd></prod></det>
+      <total><vNF>120126.95</vNF><vPIS>1982.09</vPIS><vCOFINS>9129.65</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

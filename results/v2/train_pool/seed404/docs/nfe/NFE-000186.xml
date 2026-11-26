@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe70177671167527691140869467624151327884176509">
+      <ide><nNF>000186</nNF><serie>1</serie><dhEmi>2025-10-03</dhEmi></ide>
+      <emit><CNPJ>99115701000133</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99976691000120</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>34856.07</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>1517.95</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>3445.00</vProd></prod></det>
+      <total><vNF>39819.02</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

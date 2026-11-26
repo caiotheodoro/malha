@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01073056997636612232378013684942598782126854">
+      <ide><nNF>000006</nNF><serie>1</serie><dhEmi>2025-01-06</dhEmi></ide>
+      <emit><CNPJ>99709109000160</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99529529000164</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>22432.56</vProd></prod></det>
+      <total><vNF>22432.56</vNF><vPIS>370.14</vPIS><vCOFINS>1704.87</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

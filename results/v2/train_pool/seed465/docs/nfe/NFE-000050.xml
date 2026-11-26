@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38750915301858717028061371045236170727881758">
+      <ide><nNF>000050</nNF><serie>1</serie><dhEmi>2025-04-06</dhEmi></ide>
+      <emit><CNPJ>99766612000157</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99232403000123</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>58.00</qCom><uCom>UN</uCom><vProd>37265.58</vProd></prod></det>
+      <total><vNF>37265.58</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

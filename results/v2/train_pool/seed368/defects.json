@@ -1,0 +1,16 @@
+[
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000039"
+   }
+  ],
+  "params": {
+   "num_lcto": "000039",
+   "cod_cta": "1.01.01"
+  }
+ }
+]

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe29508912161520818211742045397843155770728600">
+      <ide><nNF>000134</nNF><serie>1</serie><dhEmi>2025-08-15</dhEmi></ide>
+      <emit><CNPJ>99817660000127</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99721391000109</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>20466.55</vProd></prod></det>
+      <total><vNF>20466.55</vNF><vPIS>337.70</vPIS><vCOFINS>1555.46</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

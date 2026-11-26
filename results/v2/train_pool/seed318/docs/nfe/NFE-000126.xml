@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe28944176712331614833552057849434840783424537">
+      <ide><nNF>000126</nNF><serie>1</serie><dhEmi>2025-07-05</dhEmi></ide>
+      <emit><CNPJ>99879934000102</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99475936000136</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>5314.92</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>9627.25</vProd></prod></det>
+      <total><vNF>14942.17</vNF><vPIS>246.55</vPIS><vCOFINS>1135.60</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

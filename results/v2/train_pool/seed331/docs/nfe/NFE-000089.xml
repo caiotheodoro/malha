@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe69171798474065967309163869729071745298439071">
+      <ide><nNF>000089</nNF><serie>1</serie><dhEmi>2025-06-18</dhEmi></ide>
+      <emit><CNPJ>99296284000172</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99913540000123</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>16661.40</vProd></prod></det>
+      <total><vNF>16661.40</vNF><vPIS>274.91</vPIS><vCOFINS>1266.27</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe37383296382315830318218164802659188126504364">
+      <ide><nNF>000161</nNF><serie>1</serie><dhEmi>2025-10-17</dhEmi></ide>
+      <emit><CNPJ>99123599000118</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99311656000192</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>42089.60</vProd></prod></det>
+      <total><vNF>42089.60</vNF><vPIS>694.48</vPIS><vCOFINS>3198.81</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe38528565065469779624743745658771987334881697">
+      <ide><nNF>000173</nNF><serie>1</serie><dhEmi>2025-11-15</dhEmi></ide>
+      <emit><CNPJ>99326139000197</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99965435000138</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>23808.24</vProd></prod></det>
+      <total><vNF>23808.24</vNF><vPIS>392.84</vPIS><vCOFINS>1809.43</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

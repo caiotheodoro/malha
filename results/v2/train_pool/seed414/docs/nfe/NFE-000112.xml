@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe50247663101202075978087436924235763549551984">
+      <ide><nNF>000112</nNF><serie>1</serie><dhEmi>2025-07-14</dhEmi></ide>
+      <emit><CNPJ>99971206000126</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99888278000104</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>49.00</qCom><uCom>UN</uCom><vProd>16868.25</vProd></prod></det>
+      <total><vNF>16868.25</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

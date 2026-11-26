@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe18784385703855918234600842065574118428932445">
+      <ide><nNF>000018</nNF><serie>1</serie><dhEmi>2025-02-04</dhEmi></ide>
+      <emit><CNPJ>99535789000142</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99193541000140</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>7792.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>23332.23</vProd></prod></det>
+      <total><vNF>31124.58</vNF><vPIS>513.56</vPIS><vCOFINS>2365.47</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

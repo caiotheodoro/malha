@@ -1,0 +1,61 @@
+[
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000171"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000378"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000171",
+   "num_doc": "000171",
+   "vl_doc": "22840.59",
+   "cfops": [
+    "2556",
+    "1556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "376.87",
+   "cofins_cred": "1735.88"
+  }
+ },
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "1.01.04"
+   }
+  ],
+  "params": {
+   "cod_agl": "1.01.04",
+   "vl_doc": "190.15"
+  }
+ },
+ {
+  "defect_class": "apuracao_vs_dre",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "M200",
+    "key": "pis"
+   }
+  ],
+  "params": {
+   "vl_doc": "7347.96",
+   "declared": "112318.84",
+   "expected": "104970.88"
+  }
+ }
+]

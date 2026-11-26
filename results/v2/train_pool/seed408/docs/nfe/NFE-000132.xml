@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe93268080938152130848872366878695261111871528">
+      <ide><nNF>000132</nNF><serie>1</serie><dhEmi>2025-08-11</dhEmi></ide>
+      <emit><CNPJ>99959806000179</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99277878000136</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>8462.65</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>15660.40</vProd></prod></det>
+      <total><vNF>24123.05</vNF><vPIS>398.03</vPIS><vCOFINS>1833.35</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

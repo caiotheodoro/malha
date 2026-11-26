@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe77054492855167422276141170536829815033800288">
+      <ide><nNF>000093</nNF><serie>1</serie><dhEmi>2025-05-01</dhEmi></ide>
+      <emit><CNPJ>99570846000124</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99293552000100</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>4802</NCM><CFOP>1556</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>27643.44</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>7318</NCM><CFOP>1556</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>9203.48</vProd></prod></det>
+      <total><vNF>36846.92</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe24760319310466379608332779820774518940120130">
+      <ide><nNF>000185</nNF><serie>1</serie><dhEmi>2025-11-02</dhEmi></ide>
+      <emit><CNPJ>99917581000198</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99610033000110</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>13614.30</vProd></prod></det>
+      <total><vNF>13614.30</vNF><vPIS>224.64</vPIS><vCOFINS>1034.69</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

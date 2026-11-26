@@ -1,0 +1,44 @@
+[
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000076"
+   },
+   {
+    "file": "docs/nfe/NFE-000076.xml",
+    "record": "NFe",
+    "key": "000076"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000076",
+   "num_doc": "000076",
+   "vl_doc": "23162.14"
+  }
+ },
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000198"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000429"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000198",
+   "num_doc": "000198",
+   "vl_doc": "109872.90",
+   "dt_doc": "2025-11-13",
+   "dt_lcto": "2026-01-03"
+  }
+ }
+]

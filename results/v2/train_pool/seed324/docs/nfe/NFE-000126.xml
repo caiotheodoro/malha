@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe56346378461672198408255696937298978110972150">
+      <ide><nNF>000126</nNF><serie>1</serie><dhEmi>2025-09-24</dhEmi></ide>
+      <emit><CNPJ>99482284000167</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99751209000154</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>13110.48</vProd></prod></det>
+      <total><vNF>13110.48</vNF><vPIS>216.32</vPIS><vCOFINS>996.40</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

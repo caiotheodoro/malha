@@ -1,0 +1,37 @@
+[
+ {
+  "defect_class": "participant_master_break",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "0150",
+    "key": "F005"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "0150",
+    "key": "F005"
+   }
+  ],
+  "params": {
+   "cod_part": "F005",
+   "ie_ecd": "676931298",
+   "ie_efd": "676931679"
+  }
+ },
+ {
+  "defect_class": "nfe_value_mismatch",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000058"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000058",
+   "num_doc": "000058",
+   "vl_doc": "27037.56"
+  }
+ }
+]

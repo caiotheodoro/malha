@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe18571304248115658637067309542350346967726285">
+      <ide><nNF>000084</nNF><serie>1</serie><dhEmi>2025-05-04</dhEmi></ide>
+      <emit><CNPJ>99401979000177</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99345957000137</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>9956.98</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>2831.48</vProd></prod></det>
+      <total><vNF>12788.46</vNF><vPIS>211.01</vPIS><vCOFINS>971.92</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

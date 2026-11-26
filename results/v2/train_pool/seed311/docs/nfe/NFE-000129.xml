@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe96067279414111003894817573976368958581288754">
+      <ide><nNF>000129</nNF><serie>1</serie><dhEmi>2025-08-18</dhEmi></ide>
+      <emit><CNPJ>99107700000147</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99269672000164</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>7417.41</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>1101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>10973.76</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>41286.85</vProd></prod></det>
+      <total><vNF>59678.02</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

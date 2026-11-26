@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe42713712641306496662593729433630710816878804">
+      <ide><nNF>000022</nNF><serie>1</serie><dhEmi>2025-02-02</dhEmi></ide>
+      <emit><CNPJ>99815108000108</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99110823000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>9957.10</vProd></prod></det>
+      <total><vNF>9957.10</vNF><vPIS>164.29</vPIS><vCOFINS>756.74</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

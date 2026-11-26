@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66918415561721847873266869578898006773260235">
+      <ide><nNF>000017</nNF><serie>1</serie><dhEmi>2025-02-01</dhEmi></ide>
+      <emit><CNPJ>99436829000107</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99063340000129</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>67018.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>3640.35</vProd></prod></det>
+      <total><vNF>70659.23</vNF><vPIS>1165.88</vPIS><vCOFINS>5370.10</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

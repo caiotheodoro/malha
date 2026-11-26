@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34614533330476403256457215487352228318464854">
+      <ide><nNF>000140</nNF><serie>1</serie><dhEmi>2025-09-27</dhEmi></ide>
+      <emit><CNPJ>99778975000102</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99602329000190</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>40109.85</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>29408.73</vProd></prod></det>
+      <total><vNF>69518.58</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

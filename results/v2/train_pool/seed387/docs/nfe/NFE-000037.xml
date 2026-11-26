@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe44992927303132401455689903647982097111746430">
+      <ide><nNF>000037</nNF><serie>1</serie><dhEmi>2025-03-04</dhEmi></ide>
+      <emit><CNPJ>99436979000102</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99214006000129</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>34362.97</vProd></prod></det>
+      <total><vNF>34362.97</vNF><vPIS>566.99</vPIS><vCOFINS>2611.59</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

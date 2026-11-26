@@ -1,0 +1,73 @@
+[
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000141"
+   },
+   {
+    "file": "docs/nfe/NFE-000141.xml",
+    "record": "NFe",
+    "key": "000141"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000141",
+   "num_doc": "000141",
+   "vl_doc": "100578.57"
+  }
+ },
+ {
+  "defect_class": "scan_ineligible_credit_desc",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000014"
+   },
+   {
+    "file": "docs/scans/NFE-000014.png",
+    "record": "OCR",
+    "key": "000014"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000029"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000014",
+   "num_doc": "000014",
+   "scan_id": "NFE-000014",
+   "vl_doc": "41306.58",
+   "scan_descr": "ELETRODOMESTICOS RESIDENCIA SOCIO",
+   "pis_cred": "681.56",
+   "cofins_cred": "3139.30"
+  }
+ },
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000137"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000303"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000137",
+   "num_doc": "000137",
+   "vl_doc": "152056.94",
+   "dt_doc": "2025-08-07",
+   "dt_lcto": "2025-09-07"
+  }
+ }
+]

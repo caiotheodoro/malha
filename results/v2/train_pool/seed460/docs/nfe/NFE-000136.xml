@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01266263468403614842944246274795629250587287">
+      <ide><nNF>000136</nNF><serie>1</serie><dhEmi>2025-09-16</dhEmi></ide>
+      <emit><CNPJ>99787971000190</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99758037000140</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>26476.46</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>6058.20</vProd></prod></det>
+      <total><vNF>32534.66</vNF><vPIS>536.82</vPIS><vCOFINS>2472.63</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

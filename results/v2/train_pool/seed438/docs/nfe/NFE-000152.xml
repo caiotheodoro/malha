@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe46583500950214520622272864750455028504761564">
+      <ide><nNF>000152</nNF><serie>1</serie><dhEmi>2025-09-20</dhEmi></ide>
+      <emit><CNPJ>99638994000133</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99583815000108</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>2108</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>3257.10</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>1101</CFOP><qCom>53.00</qCom><uCom>UN</uCom><vProd>14480.13</vProd></prod></det>
+      <total><vNF>17737.23</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

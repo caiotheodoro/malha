@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33187148711072128073702806010705801602608725">
+      <ide><nNF>000098</nNF><serie>1</serie><dhEmi>2025-06-15</dhEmi></ide>
+      <emit><CNPJ>99274368000105</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99219159000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>6363.68</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>1515</NCM><CFOP>1102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>6641.25</vProd></prod></det>
+      <total><vNF>13004.93</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

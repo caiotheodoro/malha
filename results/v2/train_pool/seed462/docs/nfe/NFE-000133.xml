@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09271893172268782807585468867832085800297960">
+      <ide><nNF>000133</nNF><serie>1</serie><dhEmi>2025-08-19</dhEmi></ide>
+      <emit><CNPJ>99378736000165</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99853172000175</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>889.05</vProd></prod></det>
+      <total><vNF>889.05</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

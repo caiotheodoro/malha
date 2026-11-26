@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe37198908352683719472725793012565613057566991">
+      <ide><nNF>000203</nNF><serie>1</serie><dhEmi>2025-12-23</dhEmi></ide>
+      <emit><CNPJ>99863819000140</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99150283000115</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>13391.19</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>38161.14</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>1515</NCM><CFOP>1556</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>17935.40</vProd></prod></det>
+      <total><vNF>69487.73</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

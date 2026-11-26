@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe72355464722809431967384055075550742411840850">
+      <ide><nNF>000049</nNF><serie>1</serie><dhEmi>2025-03-04</dhEmi></ide>
+      <emit><CNPJ>99729127000103</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99001020000144</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3926</NCM><CFOP>2556</CFOP><qCom>42.00</qCom><uCom>UN</uCom><vProd>30937.20</vProd></prod></det>
+      <total><vNF>30937.20</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

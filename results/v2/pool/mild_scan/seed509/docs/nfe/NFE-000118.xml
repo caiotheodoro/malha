@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68370378425395997793859509972729807788029421">
+      <ide><nNF>000118</nNF><serie>1</serie><dhEmi>2025-08-08</dhEmi></ide>
+      <emit><CNPJ>99632635000179</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99220321000169</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>11482.24</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>50440.68</vProd></prod></det>
+      <total><vNF>61922.92</vNF><vPIS>1021.73</vPIS><vCOFINS>4706.14</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

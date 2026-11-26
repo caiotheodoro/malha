@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe43577320478534531340260827064013304126602298">
+      <ide><nNF>000119</nNF><serie>1</serie><dhEmi>2025-07-26</dhEmi></ide>
+      <emit><CNPJ>99497050000193</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99825364000178</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>1102</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>11305.34</vProd></prod></det>
+      <total><vNF>11305.34</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

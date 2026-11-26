@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe51406232645721303626640984830737000576399152">
+      <ide><nNF>000060</nNF><serie>1</serie><dhEmi>2025-05-12</dhEmi></ide>
+      <emit><CNPJ>99250397000137</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99172145000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>9839.95</vProd></prod></det>
+      <total><vNF>9839.95</vNF><vPIS>162.36</vPIS><vCOFINS>747.84</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

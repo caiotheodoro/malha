@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe37245177799065480880581866009977221066536354">
+      <ide><nNF>000113</nNF><serie>1</serie><dhEmi>2025-08-28</dhEmi></ide>
+      <emit><CNPJ>99214744000176</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99163616000140</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>5840.60</vProd></prod></det>
+      <total><vNF>5840.60</vNF><vPIS>96.37</vPIS><vCOFINS>443.89</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

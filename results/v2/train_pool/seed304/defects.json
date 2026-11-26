@@ -1,0 +1,61 @@
+[
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000183"
+   },
+   {
+    "file": "docs/scans/NFE-000183-CANH.png",
+    "record": "OCR",
+    "key": "000183"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000183",
+   "num_doc": "000183",
+   "scan_id": "NFE-000183-CANH",
+   "vl_doc": "64586.22",
+   "dt_doc": "2025-12-25",
+   "delivery_stamp": "02/01/2026"
+  }
+ },
+ {
+  "defect_class": "nfe_value_mismatch",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000131"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000131",
+   "num_doc": "000131",
+   "vl_doc": "33116.25"
+  }
+ },
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000418"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000418",
+   "moved_from": "4.02.08",
+   "vl": "370.61",
+   "vl_doc": "370.61"
+  }
+ }
+]

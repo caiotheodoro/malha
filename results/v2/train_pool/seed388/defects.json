@@ -1,0 +1,40 @@
+[
+ {
+  "defect_class": "nfe_value_mismatch",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000171"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000171",
+   "num_doc": "000171",
+   "vl_doc": "45338.16"
+  }
+ },
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000176"
+   },
+   {
+    "file": "docs/scans/NFE-000176-CANH.png",
+    "record": "OCR",
+    "key": "000176"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000176",
+   "num_doc": "000176",
+   "scan_id": "NFE-000176-CANH",
+   "vl_doc": "18336.06",
+   "dt_doc": "2025-12-24",
+   "delivery_stamp": "07/01/2026"
+  }
+ }
+]

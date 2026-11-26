@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe48946383629651484873278947312783765542185591">
+      <ide><nNF>000125</nNF><serie>1</serie><dhEmi>2025-07-20</dhEmi></ide>
+      <emit><CNPJ>99115701000133</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99976691000120</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>5578.20</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>51.00</qCom><uCom>UN</uCom><vProd>17591.94</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>1305.60</vProd></prod></det>
+      <total><vNF>24475.74</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

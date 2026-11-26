@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe39803863258775712813381230382143124876044513">
+      <ide><nNF>000027</nNF><serie>1</serie><dhEmi>2025-02-14</dhEmi></ide>
+      <emit><CNPJ>99878484000133</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99262021000142</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>7127.77</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>2094.60</vProd></prod></det>
+      <total><vNF>9222.37</vNF><vPIS>152.17</vPIS><vCOFINS>700.90</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

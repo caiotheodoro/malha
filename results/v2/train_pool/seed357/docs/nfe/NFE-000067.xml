@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe20542525322435684740298643294585531707923302">
+      <ide><nNF>000067</nNF><serie>1</serie><dhEmi>2025-04-15</dhEmi></ide>
+      <emit><CNPJ>99997716000172</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99391180000147</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>9403</NCM><CFOP>2556</CFOP><qCom>51.00</qCom><uCom>UN</uCom><vProd>26046.21</vProd></prod></det>
+      <total><vNF>26046.21</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

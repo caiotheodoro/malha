@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66542065793802893892258202551105333390149298">
+      <ide><nNF>000066</nNF><serie>1</serie><dhEmi>2025-04-16</dhEmi></ide>
+      <emit><CNPJ>99364115000122</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99198169000165</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>7318</NCM><CFOP>2101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>3851.35</vProd></prod></det>
+      <total><vNF>3851.35</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

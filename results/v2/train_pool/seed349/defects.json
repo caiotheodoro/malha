@@ -1,0 +1,37 @@
+[
+ {
+  "defect_class": "scan_personal_expense",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000439"
+   },
+   {
+    "file": "docs/scans/TRAVEL-000202.png",
+    "record": "OCR",
+    "key": "TRAVEL-000202"
+   }
+  ],
+  "params": {
+   "num_lcto": "000439",
+   "doc_id": "TRAVEL-000202",
+   "scan_id": "TRAVEL-000202",
+   "vl_doc": "564.75"
+  }
+ },
+ {
+  "defect_class": "sequence_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "443"
+   }
+  ],
+  "params": {
+   "missing_num_lcto": "443",
+   "renumbered_to": "444"
+  }
+ }
+]

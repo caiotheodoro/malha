@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75184161964148056193629013974486506113851861">
+      <ide><nNF>000165</nNF><serie>1</serie><dhEmi>2025-09-28</dhEmi></ide>
+      <emit><CNPJ>99964391000121</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99177428000171</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>61628.82</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>25400.43</vProd></prod></det>
+      <total><vNF>87029.25</vNF><vPIS>1435.98</vPIS><vCOFINS>6614.22</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

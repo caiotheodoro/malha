@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe57836914256734998557750526037823726100429468">
+      <ide><nNF>000128</nNF><serie>1</serie><dhEmi>2025-08-19</dhEmi></ide>
+      <emit><CNPJ>99698427000172</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99866651000126</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>1807.88</vProd></prod></det>
+      <total><vNF>1807.88</vNF><vPIS>29.83</vPIS><vCOFINS>137.40</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

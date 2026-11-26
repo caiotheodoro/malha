@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe98218539419911800183519357409604086787113810">
+      <ide><nNF>000073</nNF><serie>1</serie><dhEmi>2025-05-27</dhEmi></ide>
+      <emit><CNPJ>99776008000101</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99968813000137</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>81372.48</vProd></prod></det>
+      <total><vNF>81372.48</vNF><vPIS>1342.65</vPIS><vCOFINS>6184.31</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

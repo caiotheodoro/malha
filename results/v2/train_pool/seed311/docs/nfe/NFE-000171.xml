@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe29491577315315545270607012405638231147134102">
+      <ide><nNF>000171</nNF><serie>1</serie><dhEmi>2025-10-09</dhEmi></ide>
+      <emit><CNPJ>99788065000100</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99269672000164</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>1955.92</vProd></prod></det>
+      <total><vNF>1955.92</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

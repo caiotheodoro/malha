@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe17291746803914092768581275902240442584292044">
+      <ide><nNF>000161</nNF><serie>1</serie><dhEmi>2025-09-01</dhEmi></ide>
+      <emit><CNPJ>99421736000109</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99610033000110</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>7318</NCM><CFOP>1101</CFOP><qCom>51.00</qCom><uCom>UN</uCom><vProd>2389.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>42.00</qCom><uCom>UN</uCom><vProd>16868.04</vProd></prod></det>
+      <total><vNF>19257.39</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

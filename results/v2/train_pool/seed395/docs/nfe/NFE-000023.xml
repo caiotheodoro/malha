@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe98959538854731327614274200417429110424253212">
+      <ide><nNF>000023</nNF><serie>1</serie><dhEmi>2025-03-08</dhEmi></ide>
+      <emit><CNPJ>99787881000108</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99353006000100</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>47409.00</vProd></prod></det>
+      <total><vNF>47409.00</vNF><vPIS>782.25</vPIS><vCOFINS>3603.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

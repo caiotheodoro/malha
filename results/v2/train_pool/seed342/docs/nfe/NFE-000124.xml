@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe09580682562748090497684772316488656526785632">
+      <ide><nNF>000124</nNF><serie>1</serie><dhEmi>2025-08-24</dhEmi></ide>
+      <emit><CNPJ>99914606000108</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99219159000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8536</NCM><CFOP>1101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>26196.66</vProd></prod></det>
+      <total><vNF>26196.66</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

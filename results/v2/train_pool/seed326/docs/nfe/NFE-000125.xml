@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe63850843008995163005180438767368007010995587">
+      <ide><nNF>000125</nNF><serie>1</serie><dhEmi>2025-08-23</dhEmi></ide>
+      <emit><CNPJ>99489258000160</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99496073000183</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>48540.78</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>68216.70</vProd></prod></det>
+      <total><vNF>116757.48</vNF><vPIS>1926.50</vPIS><vCOFINS>8873.57</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe92766347323425140052908219279457299515836692">
+      <ide><nNF>000131</nNF><serie>1</serie><dhEmi>2025-08-04</dhEmi></ide>
+      <emit><CNPJ>99875268000134</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99159124000181</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>1101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>18838.05</vProd></prod></det>
+      <total><vNF>18838.05</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

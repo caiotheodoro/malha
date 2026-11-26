@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe82406042373197229807072826190489424743100481">
+      <ide><nNF>000203</nNF><serie>1</serie><dhEmi>2025-12-09</dhEmi></ide>
+      <emit><CNPJ>99322893000159</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99796750000189</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>1562.77</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>3766.72</vProd></prod></det>
+      <total><vNF>5329.49</vNF><vPIS>87.94</vPIS><vCOFINS>405.04</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

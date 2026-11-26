@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66272633233557026605667497553856489244354138">
+      <ide><nNF>000204</nNF><serie>1</serie><dhEmi>2025-12-09</dhEmi></ide>
+      <emit><CNPJ>99382661000196</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99853172000175</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>49604.73</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>4692.90</vProd></prod></det>
+      <total><vNF>54297.63</vNF><vPIS>895.91</vPIS><vCOFINS>4126.62</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

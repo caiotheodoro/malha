@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe45832435009893979734198261997819675000027866">
+      <ide><nNF>000018</nNF><serie>1</serie><dhEmi>2025-02-07</dhEmi></ide>
+      <emit><CNPJ>99001013000142</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99011578000100</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>40170.15</vProd></prod></det>
+      <total><vNF>40170.15</vNF><vPIS>662.81</vPIS><vCOFINS>3052.93</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

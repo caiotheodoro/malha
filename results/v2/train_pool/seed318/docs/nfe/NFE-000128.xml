@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe55920049544873668801165289385517067948624189">
+      <ide><nNF>000128</nNF><serie>1</serie><dhEmi>2025-07-17</dhEmi></ide>
+      <emit><CNPJ>99000646000136</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99475936000136</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>3611.34</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>4813.76</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>2743.07</vProd></prod></det>
+      <total><vNF>11168.17</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

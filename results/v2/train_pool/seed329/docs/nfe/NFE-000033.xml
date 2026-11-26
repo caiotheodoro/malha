@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe82038149667019391941082561674378917089245761">
+      <ide><nNF>000033</nNF><serie>1</serie><dhEmi>2025-03-21</dhEmi></ide>
+      <emit><CNPJ>99128016000141</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99323815000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>5101</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>31927.83</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>26749.00</vProd></prod></det>
+      <total><vNF>58676.83</vNF><vPIS>968.17</vPIS><vCOFINS>4459.44</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

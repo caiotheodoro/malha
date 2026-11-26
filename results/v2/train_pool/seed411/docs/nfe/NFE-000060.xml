@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe23045859196260092975023663495093134023755403">
+      <ide><nNF>000060</nNF><serie>1</serie><dhEmi>2025-04-17</dhEmi></ide>
+      <emit><CNPJ>99108613000104</CNPJ><xNome>Papelaria Central S.A.</xNome></emit>
+      <dest><CNPJ>99027294000102</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>2101</CFOP><qCom>53.00</qCom><uCom>UN</uCom><vProd>26273.16</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>5589.22</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>21108.60</vProd></prod></det>
+      <total><vNF>52970.98</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe89952767554622627541729029588509791811603541">
+      <ide><nNF>000064</nNF><serie>1</serie><dhEmi>2025-04-23</dhEmi></ide>
+      <emit><CNPJ>99872366000118</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99488847000124</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>2108</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>16961.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3904</NCM><CFOP>1101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>3211.40</vProd></prod></det>
+      <total><vNF>20172.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

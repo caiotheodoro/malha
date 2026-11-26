@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31063279257916919618513185364654737025262242">
+      <ide><nNF>000172</nNF><serie>1</serie><dhEmi>2025-10-12</dhEmi></ide>
+      <emit><CNPJ>99515117000175</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99699465000140</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>1515</NCM><CFOP>1101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>11713.34</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>60.00</qCom><uCom>UN</uCom><vProd>20599.20</vProd></prod></det>
+      <total><vNF>32312.54</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

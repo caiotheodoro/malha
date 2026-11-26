@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02030140430161216789345737942233165427085124">
+      <ide><nNF>000024</nNF><serie>1</serie><dhEmi>2025-02-23</dhEmi></ide>
+      <emit><CNPJ>99775261000140</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99475936000136</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3904</NCM><CFOP>5102</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>13972.55</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>22952.00</vProd></prod></det>
+      <total><vNF>36924.55</vNF><vPIS>609.26</vPIS><vCOFINS>2806.27</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe67780206822041214249285612615917529735741081">
+      <ide><nNF>000005</nNF><serie>1</serie><dhEmi>2025-01-28</dhEmi></ide>
+      <emit><CNPJ>99139375000102</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99825364000178</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>89837.38</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>11643.21</vProd></prod></det>
+      <total><vNF>101480.59</vNF><vPIS>1674.43</vPIS><vCOFINS>7712.52</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

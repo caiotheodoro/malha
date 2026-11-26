@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe20034396783403074990296937352867639540348229">
+      <ide><nNF>000121</nNF><serie>1</serie><dhEmi>2025-08-22</dhEmi></ide>
+      <emit><CNPJ>99497342000126</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99323815000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>7318</NCM><CFOP>1556</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>3699.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>2887.62</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>1556</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>6202.56</vProd></prod></det>
+      <total><vNF>12789.18</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

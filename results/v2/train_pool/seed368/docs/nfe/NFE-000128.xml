@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16418820427547557164321908539902235770677138">
+      <ide><nNF>000128</nNF><serie>1</serie><dhEmi>2025-08-22</dhEmi></ide>
+      <emit><CNPJ>99843638000151</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99610033000110</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>25223.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>9403</NCM><CFOP>6108</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>102078.93</vProd></prod></det>
+      <total><vNF>127302.68</vNF><vPIS>2100.49</vPIS><vCOFINS>9675.00</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

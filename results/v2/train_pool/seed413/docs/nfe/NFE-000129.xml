@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe58699640075025707966833534585249391011774515">
+      <ide><nNF>000129</nNF><serie>1</serie><dhEmi>2025-07-24</dhEmi></ide>
+      <emit><CNPJ>99058690000105</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99190563000157</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>1101</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>8615.74</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>1101</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>498.96</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>1102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>246.08</vProd></prod></det>
+      <total><vNF>9360.78</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

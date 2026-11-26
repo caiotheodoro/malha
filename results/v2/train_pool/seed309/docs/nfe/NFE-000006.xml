@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe60994589494388119998609039383882404872921225">
+      <ide><nNF>000006</nNF><serie>1</serie><dhEmi>2025-01-14</dhEmi></ide>
+      <emit><CNPJ>99025426000167</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99311656000192</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>53725.35</vProd></prod></det>
+      <total><vNF>53725.35</vNF><vPIS>886.47</vPIS><vCOFINS>4083.13</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

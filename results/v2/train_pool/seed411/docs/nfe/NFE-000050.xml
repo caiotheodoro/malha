@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01802626901259015378896591740930002115013979">
+      <ide><nNF>000050</nNF><serie>1</serie><dhEmi>2025-04-16</dhEmi></ide>
+      <emit><CNPJ>99550708000183</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99027294000102</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>68843.32</vProd></prod></det>
+      <total><vNF>68843.32</vNF><vPIS>1135.91</vPIS><vCOFINS>5232.09</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

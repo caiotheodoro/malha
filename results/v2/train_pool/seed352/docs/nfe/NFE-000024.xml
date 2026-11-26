@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe19757245767629046581746158702344064516269069">
+      <ide><nNF>000024</nNF><serie>1</serie><dhEmi>2025-02-26</dhEmi></ide>
+      <emit><CNPJ>99386483000171</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99150283000115</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>1102</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>17430.25</vProd></prod></det>
+      <total><vNF>17430.25</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

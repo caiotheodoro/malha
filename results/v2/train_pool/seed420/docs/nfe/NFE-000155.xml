@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe93304803670388388620934628185117269462108610">
+      <ide><nNF>000155</nNF><serie>1</serie><dhEmi>2025-10-24</dhEmi></ide>
+      <emit><CNPJ>99422248000108</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99705814000199</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>28076.49</vProd></prod></det>
+      <total><vNF>28076.49</vNF><vPIS>463.26</vPIS><vCOFINS>2133.81</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

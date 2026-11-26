@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59525440203161848112269437342243649039874079">
+      <ide><nNF>000021</nNF><serie>1</serie><dhEmi>2025-02-19</dhEmi></ide>
+      <emit><CNPJ>99751775000166</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99219637000130</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>13639.50</vProd></prod></det>
+      <total><vNF>13639.50</vNF><vPIS>225.05</vPIS><vCOFINS>1036.60</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

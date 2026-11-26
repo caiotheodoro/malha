@@ -1,0 +1,41 @@
+[
+ {
+  "defect_class": "layout_violation",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250"
+   }
+  ],
+  "params": {
+   "num_lcto": "000122"
+  },
+  "file_op": {
+   "file": "ecd",
+   "op": "drop_last_field",
+   "record": "I250",
+   "num_lcto": "000122"
+  }
+ },
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000444"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000444",
+   "moved_from": "4.02.03",
+   "vl": "8066.71",
+   "vl_doc": "8066.71"
+  }
+ }
+]

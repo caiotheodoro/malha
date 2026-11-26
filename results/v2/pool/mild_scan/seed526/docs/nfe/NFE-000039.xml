@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53739356843446516842884493967406148671637999">
+      <ide><nNF>000039</nNF><serie>1</serie><dhEmi>2025-03-15</dhEmi></ide>
+      <emit><CNPJ>99658988000148</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99223981000101</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>10964.39</vProd></prod></det>
+      <total><vNF>10964.39</vNF><vPIS>180.91</vPIS><vCOFINS>833.29</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

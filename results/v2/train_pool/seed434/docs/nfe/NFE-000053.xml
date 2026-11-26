@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe32616404776223568426281269019815574295119273">
+      <ide><nNF>000053</nNF><serie>1</serie><dhEmi>2025-04-23</dhEmi></ide>
+      <emit><CNPJ>99167455000163</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99072699000162</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>13664.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>43644.64</vProd></prod></det>
+      <total><vNF>57309.20</vNF><vPIS>945.60</vPIS><vCOFINS>4355.50</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

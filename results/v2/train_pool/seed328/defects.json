@@ -1,0 +1,16 @@
+[
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "1.01"
+   }
+  ],
+  "params": {
+   "cod_agl": "1.01",
+   "vl_doc": "402431.02"
+  }
+ }
+]

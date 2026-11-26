@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68940686898458572433872043008275449537448759">
+      <ide><nNF>000152</nNF><serie>1</serie><dhEmi>2025-10-08</dhEmi></ide>
+      <emit><CNPJ>99688536000109</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99301795000135</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>22114.88</vProd></prod></det>
+      <total><vNF>22114.88</vNF><vPIS>364.90</vPIS><vCOFINS>1680.73</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

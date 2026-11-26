@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe71950122226238367603214152044461170009288360">
+      <ide><nNF>000114</nNF><serie>1</serie><dhEmi>2025-07-15</dhEmi></ide>
+      <emit><CNPJ>99270378000172</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99654416000190</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>62837.61</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>29671.95</vProd></prod></det>
+      <total><vNF>92509.56</vNF><vPIS>1526.41</vPIS><vCOFINS>7030.73</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

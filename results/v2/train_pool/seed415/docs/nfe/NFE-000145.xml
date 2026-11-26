@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe13631077683211941979947995350141065888621636">
+      <ide><nNF>000145</nNF><serie>1</serie><dhEmi>2025-10-02</dhEmi></ide>
+      <emit><CNPJ>99752710000135</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99258632000117</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>31.00</qCom><uCom>UN</uCom><vProd>65803.39</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>13855.51</vProd></prod></det>
+      <total><vNF>79658.90</vNF><vPIS>1314.37</vPIS><vCOFINS>6054.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

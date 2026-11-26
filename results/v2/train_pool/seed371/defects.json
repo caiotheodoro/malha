@@ -1,0 +1,23 @@
+[
+ {
+  "defect_class": "scan_personal_expense",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000107"
+   },
+   {
+    "file": "docs/scans/TRAVEL-000051.png",
+    "record": "OCR",
+    "key": "TRAVEL-000051"
+   }
+  ],
+  "params": {
+   "num_lcto": "000107",
+   "doc_id": "TRAVEL-000051",
+   "scan_id": "TRAVEL-000051",
+   "vl_doc": "1001.39"
+  }
+ }
+]

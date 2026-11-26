@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe71468576924802193820482388996708323332690937">
+      <ide><nNF>000139</nNF><serie>1</serie><dhEmi>2025-09-25</dhEmi></ide>
+      <emit><CNPJ>99989648000108</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99276961000190</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2201</NCM><CFOP>1556</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>4402.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>398.74</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8471</NCM><CFOP>1556</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>17436.75</vProd></prod></det>
+      <total><vNF>22238.21</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

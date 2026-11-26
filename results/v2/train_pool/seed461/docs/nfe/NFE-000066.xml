@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe88506011993330061936574418241400706694208444">
+      <ide><nNF>000066</nNF><serie>1</serie><dhEmi>2025-04-22</dhEmi></ide>
+      <emit><CNPJ>99580829000178</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99796750000189</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>1102</CFOP><qCom>42.00</qCom><uCom>UN</uCom><vProd>29229.06</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>7318</NCM><CFOP>1101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>30768.48</vProd></prod></det>
+      <total><vNF>59997.54</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

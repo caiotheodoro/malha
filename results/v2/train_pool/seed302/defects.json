@@ -1,0 +1,56 @@
+[
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000041"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000087"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000041",
+   "num_doc": "000041",
+   "vl_doc": "30608.62",
+   "cfops": [
+    "2556",
+    "2556",
+    "1556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "505.04",
+   "cofins_cred": "2326.26"
+  }
+ },
+ {
+  "defect_class": "coa_referencial_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.01.01"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.02.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "496",
+   "ghost_accounts": [
+    "9.01.01",
+    "9.02.01"
+   ],
+   "vl_doc": "6131.00"
+  }
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000169"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000363"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000169",
+   "num_doc": "000169",
+   "vl_doc": "45342.17",
+   "dt_doc": "2025-09-04",
+   "dt_lcto": "2025-10-24"
+  }
+ },
+ {
+  "defect_class": "coa_referencial_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.01.01"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.02.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "473",
+   "ghost_accounts": [
+    "9.01.01",
+    "9.02.01"
+   ],
+   "vl_doc": "4465.00"
+  }
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000434"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000434",
+   "moved_from": "4.02.04",
+   "vl": "11168.64",
+   "vl_doc": "11168.64"
+  }
+ }
+]

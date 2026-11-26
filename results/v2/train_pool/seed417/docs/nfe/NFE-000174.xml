@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe92249857639063939347254800808389177606518914">
+      <ide><nNF>000174</nNF><serie>1</serie><dhEmi>2025-11-19</dhEmi></ide>
+      <emit><CNPJ>99549012000137</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99041978000169</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>1102</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>7781.88</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>8536</NCM><CFOP>2108</CFOP><qCom>42.00</qCom><uCom>UN</uCom><vProd>25519.20</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3904</NCM><CFOP>1102</CFOP><qCom>58.00</qCom><uCom>UN</uCom><vProd>4148.74</vProd></prod></det>
+      <total><vNF>37449.82</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

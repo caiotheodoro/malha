@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe27848541219399249139235332494776991318899973">
+      <ide><nNF>000018</nNF><serie>1</serie><dhEmi>2025-02-15</dhEmi></ide>
+      <emit><CNPJ>99550653000101</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99820323000199</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>19804.98</vProd></prod></det>
+      <total><vNF>19804.98</vNF><vPIS>326.78</vPIS><vCOFINS>1505.18</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

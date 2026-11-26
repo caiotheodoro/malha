@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe99352142041958059963426530934408554307646073">
+      <ide><nNF>000169</nNF><serie>1</serie><dhEmi>2025-10-22</dhEmi></ide>
+      <emit><CNPJ>99872366000118</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99488847000124</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>53.00</qCom><uCom>UN</uCom><vProd>12626.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>1102</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>37333.60</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>6255.36</vProd></prod></det>
+      <total><vNF>56215.68</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

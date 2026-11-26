@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe50449856378250491041330150188217964478578620">
+      <ide><nNF>000014</nNF><serie>1</serie><dhEmi>2025-01-18</dhEmi></ide>
+      <emit><CNPJ>99886446000122</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99162985000119</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>1515</NCM><CFOP>1101</CFOP><qCom>45.00</qCom><uCom>UN</uCom><vProd>31493.25</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>2101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>28595.45</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>52.00</qCom><uCom>UN</uCom><vProd>45700.72</vProd></prod></det>
+      <total><vNF>105789.42</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

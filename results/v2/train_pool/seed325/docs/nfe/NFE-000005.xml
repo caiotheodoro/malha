@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe66275320717261245987931505522420965014027223">
+      <ide><nNF>000005</nNF><serie>1</serie><dhEmi>2025-01-01</dhEmi></ide>
+      <emit><CNPJ>99204543000198</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99591553000123</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>71666.86</vProd></prod></det>
+      <total><vNF>71666.86</vNF><vPIS>1182.50</vPIS><vCOFINS>5446.68</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

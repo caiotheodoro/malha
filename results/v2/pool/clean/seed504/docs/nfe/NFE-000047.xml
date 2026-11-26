@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe04606085466701728404764857745823686975514419">
+      <ide><nNF>000047</nNF><serie>1</serie><dhEmi>2025-03-04</dhEmi></ide>
+      <emit><CNPJ>99875251000187</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99863318000163</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8536</NCM><CFOP>2101</CFOP><qCom>42.00</qCom><uCom>UN</uCom><vProd>3299.94</vProd></prod></det>
+      <total><vNF>3299.94</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

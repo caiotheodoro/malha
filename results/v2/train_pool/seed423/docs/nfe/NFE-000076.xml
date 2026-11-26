@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe82021986547999783046834270735875812926504596">
+      <ide><nNF>000076</nNF><serie>1</serie><dhEmi>2025-05-04</dhEmi></ide>
+      <emit><CNPJ>99625506000153</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99171422000197</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>49760.46</vProd></prod></det>
+      <total><vNF>49760.46</vNF><vPIS>821.05</vPIS><vCOFINS>3781.79</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

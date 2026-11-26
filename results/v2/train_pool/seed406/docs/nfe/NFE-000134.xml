@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe27701337360232885745637233515939735199605641">
+      <ide><nNF>000134</nNF><serie>1</serie><dhEmi>2025-08-12</dhEmi></ide>
+      <emit><CNPJ>99166952000147</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99973571000170</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>85616.42</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>24296.16</vProd></prod></det>
+      <total><vNF>109912.58</vNF><vPIS>1813.56</vPIS><vCOFINS>8353.36</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

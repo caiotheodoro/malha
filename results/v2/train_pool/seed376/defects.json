@@ -1,0 +1,33 @@
+[
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000291"
+   }
+  ],
+  "params": {
+   "num_lcto": "000291",
+   "cod_cta": "4.02.01",
+   "vl": "26738.46",
+   "vl_doc": "26738.46"
+  }
+ },
+ {
+  "defect_class": "apuracao_vs_dre",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "M200",
+    "key": "pis"
+   }
+  ],
+  "params": {
+   "vl_doc": "8335.20",
+   "declared": "127409.47",
+   "expected": "119074.27"
+  }
+ }
+]

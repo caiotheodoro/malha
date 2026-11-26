@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe86599341969040724339627945733960581781992428">
+      <ide><nNF>000012</nNF><serie>1</serie><dhEmi>2025-01-07</dhEmi></ide>
+      <emit><CNPJ>99508768000138</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99323815000179</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>1556</CFOP><qCom>54.00</qCom><uCom>UN</uCom><vProd>6202.44</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>8536</NCM><CFOP>1556</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>890.16</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>1556</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>3668.48</vProd></prod></det>
+      <total><vNF>10761.08</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

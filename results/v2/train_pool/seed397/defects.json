@@ -1,0 +1,31 @@
+[
+ {
+  "defect_class": "scan_ineligible_credit_desc",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000106"
+   },
+   {
+    "file": "docs/scans/NFE-000106.png",
+    "record": "OCR",
+    "key": "000106"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000230"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000106",
+   "num_doc": "000106",
+   "scan_id": "NFE-000106",
+   "vl_doc": "7575.75",
+   "scan_descr": "VEICULO PASSEIO SEDAN \u2014 USO DIRETORIA",
+   "pis_cred": "125.00",
+   "cofins_cred": "575.76"
+  }
+ }
+]

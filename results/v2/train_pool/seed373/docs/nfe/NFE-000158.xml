@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05934410426074684978006483309410374616924171">
+      <ide><nNF>000158</nNF><serie>1</serie><dhEmi>2025-10-23</dhEmi></ide>
+      <emit><CNPJ>99991746000171</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99122167000192</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>11000.88</vProd></prod></det>
+      <total><vNF>11000.88</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

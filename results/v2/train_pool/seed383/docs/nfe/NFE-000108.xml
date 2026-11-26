@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe25161298267479271706428764135936872754484509">
+      <ide><nNF>000108</nNF><serie>1</serie><dhEmi>2025-06-06</dhEmi></ide>
+      <emit><CNPJ>99566039000138</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99151985000113</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>84735.72</vProd></prod></det>
+      <total><vNF>84735.72</vNF><vPIS>1398.14</vPIS><vCOFINS>6439.91</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

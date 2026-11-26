@@ -1,0 +1,59 @@
+[
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000409"
+   }
+  ],
+  "params": {
+   "num_lcto": "000409",
+   "cod_cta": "1.01.02"
+  }
+ },
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000497"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000497",
+   "moved_from": "4.02.01",
+   "vl": "17406.63",
+   "vl_doc": "17406.63"
+  }
+ },
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000136"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000289"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000136",
+   "num_doc": "000136",
+   "vl_doc": "104608.09",
+   "dt_doc": "2025-06-04",
+   "dt_lcto": "2025-07-08"
+  }
+ }
+]

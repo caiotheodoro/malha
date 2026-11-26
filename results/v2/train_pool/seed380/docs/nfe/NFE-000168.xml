@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02579453606092773011421485857600772540358878">
+      <ide><nNF>000168</nNF><serie>1</serie><dhEmi>2025-10-02</dhEmi></ide>
+      <emit><CNPJ>99782567000124</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99345957000137</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>17993.34</vProd></prod></det>
+      <total><vNF>17993.34</vNF><vPIS>296.89</vPIS><vCOFINS>1367.49</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

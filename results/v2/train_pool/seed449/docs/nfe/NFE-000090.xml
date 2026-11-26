@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe32562279604020114666250379100145079897544843">
+      <ide><nNF>000090</nNF><serie>1</serie><dhEmi>2025-05-28</dhEmi></ide>
+      <emit><CNPJ>99300831000146</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99219637000130</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>26268.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>2101</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>20694.98</vProd></prod></det>
+      <total><vNF>46963.82</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

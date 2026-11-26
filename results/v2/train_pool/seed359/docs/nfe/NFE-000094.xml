@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61230258329720087026009974209324615182467413">
+      <ide><nNF>000094</nNF><serie>1</serie><dhEmi>2025-06-18</dhEmi></ide>
+      <emit><CNPJ>99024033000139</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99529529000164</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>2160.54</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>67579.38</vProd></prod></det>
+      <total><vNF>69739.92</vNF><vPIS>1150.71</vPIS><vCOFINS>5300.23</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

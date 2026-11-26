@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe90451066821579297330246190526172380275263954">
+      <ide><nNF>000060</nNF><serie>1</serie><dhEmi>2025-04-22</dhEmi></ide>
+      <emit><CNPJ>99852821000113</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99261170000197</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>59342.79</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>36753.28</vProd></prod></det>
+      <total><vNF>96096.07</vNF><vPIS>1585.59</vPIS><vCOFINS>7303.30</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe50094392097739501866657020272861683422234876">
+      <ide><nNF>000062</nNF><serie>1</serie><dhEmi>2025-04-26</dhEmi></ide>
+      <emit><CNPJ>99486822000191</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99349392000166</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>3894.59</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>79178.05</vProd></prod></det>
+      <total><vNF>83072.64</vNF><vPIS>1370.70</vPIS><vCOFINS>6313.52</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

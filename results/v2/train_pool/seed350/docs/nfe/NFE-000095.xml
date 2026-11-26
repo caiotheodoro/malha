@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe74602325953695220680832469872545981193771002">
+      <ide><nNF>000095</nNF><serie>1</serie><dhEmi>2025-06-18</dhEmi></ide>
+      <emit><CNPJ>99834825000179</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99841476000112</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2201</NCM><CFOP>2101</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>13242.68</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>1515</NCM><CFOP>2101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>9793.56</vProd></prod></det>
+      <total><vNF>23036.24</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,61 @@
+[
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000042"
+   },
+   {
+    "file": "docs/nfe/NFE-000042.xml",
+    "record": "NFe",
+    "key": "000042"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000042",
+   "num_doc": "000042",
+   "vl_doc": "16968.84"
+  }
+ },
+ {
+  "defect_class": "coa_referencial_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.01.01"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.02.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "461",
+   "ghost_accounts": [
+    "9.01.01",
+    "9.02.01"
+   ],
+   "vl_doc": "1095.00"
+  }
+ },
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000127"
+   }
+  ],
+  "params": {
+   "num_lcto": "000127",
+   "cod_cta": "4.02.08",
+   "vl": "888.77",
+   "vl_doc": "888.77"
+  }
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000107"
+   }
+  ],
+  "params": {
+   "num_lcto": "000107",
+   "cod_cta": "1.01.03"
+  }
+ },
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000329"
+   }
+  ],
+  "params": {
+   "num_lcto": "000329",
+   "cod_cta": "4.02.01",
+   "vl": "24614.42",
+   "vl_doc": "24614.42"
+  }
+ },
+ {
+  "defect_class": "sequence_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "464"
+   }
+  ],
+  "params": {
+   "missing_num_lcto": "464",
+   "renumbered_to": "465"
+  }
+ }
+]

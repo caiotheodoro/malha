@@ -1,0 +1,53 @@
+[
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000188"
+   }
+  ],
+  "params": {
+   "num_lcto": "000188",
+   "cod_cta": "2.01.01"
+  }
+ },
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000208"
+   },
+   {
+    "file": "docs/scans/NFE-000208-CANH.png",
+    "record": "OCR",
+    "key": "000208"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000208",
+   "num_doc": "000208",
+   "scan_id": "NFE-000208-CANH",
+   "vl_doc": "79207.84",
+   "dt_doc": "2025-12-26",
+   "delivery_stamp": "07/01/2026"
+  }
+ },
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "1.01.02"
+   }
+  ],
+  "params": {
+   "cod_agl": "1.01.02",
+   "vl_doc": "155384.06"
+  }
+ }
+]

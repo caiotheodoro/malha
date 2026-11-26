@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe95109538843924686119244846692577402839392614">
+      <ide><nNF>000138</nNF><serie>1</serie><dhEmi>2025-09-23</dhEmi></ide>
+      <emit><CNPJ>99402220000109</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99873803000118</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>19323.00</vProd></prod></det>
+      <total><vNF>19323.00</vNF><vPIS>318.83</vPIS><vCOFINS>1468.55</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

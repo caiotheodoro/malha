@@ -1,0 +1,50 @@
+[
+ {
+  "defect_class": "layout_violation",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250"
+   }
+  ],
+  "params": {
+   "num_lcto": "000341"
+  },
+  "file_op": {
+   "file": "ecd",
+   "op": "drop_last_field",
+   "record": "I250",
+   "num_lcto": "000341"
+  }
+ },
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000009"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000018"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000009",
+   "num_doc": "000009",
+   "vl_doc": "30794.10",
+   "cfops": [
+    "1556",
+    "1556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "508.10",
+   "cofins_cred": "2340.35"
+  }
+ }
+]

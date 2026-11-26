@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16254455274331704388039183566518520511403844">
+      <ide><nNF>000001</nNF><serie>1</serie><dhEmi>2025-01-10</dhEmi></ide>
+      <emit><CNPJ>99804600000170</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99050288000176</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>1404.16</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8471</NCM><CFOP>6108</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>15340.02</vProd></prod></det>
+      <total><vNF>16744.18</vNF><vPIS>276.28</vPIS><vCOFINS>1272.56</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

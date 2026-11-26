@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe42789768196806719968470568960822752475065677">
+      <ide><nNF>000156</nNF><serie>1</serie><dhEmi>2025-10-17</dhEmi></ide>
+      <emit><CNPJ>99861719000184</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99103562000128</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>44887.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>52323.84</vProd></prod></det>
+      <total><vNF>97210.84</vNF><vPIS>1603.98</vPIS><vCOFINS>7388.02</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

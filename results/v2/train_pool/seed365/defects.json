@@ -1,0 +1,52 @@
+[
+ {
+  "defect_class": "nfe_value_mismatch",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000015"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000015",
+   "num_doc": "000015",
+   "vl_doc": "66316.37"
+  }
+ },
+ {
+  "defect_class": "control_total_forgery",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "9990"
+   }
+  ],
+  "params": {},
+  "file_op": {
+   "file": "ecd",
+   "op": "corrupt_total",
+   "record": "9990"
+  }
+ },
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000076"
+   },
+   {
+    "file": "docs/nfe/NFE-000076.xml",
+    "record": "NFe",
+    "key": "000076"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000076",
+   "num_doc": "000076",
+   "vl_doc": "75266.78"
+  }
+ }
+]

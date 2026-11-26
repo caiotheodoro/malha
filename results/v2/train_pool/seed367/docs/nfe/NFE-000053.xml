@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe54440243441371800469931004797506802643780824">
+      <ide><nNF>000053</nNF><serie>1</serie><dhEmi>2025-04-23</dhEmi></ide>
+      <emit><CNPJ>99863100000109</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99991358000190</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>2730.31</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>32798.55</vProd></prod></det>
+      <total><vNF>35528.86</vNF><vPIS>586.23</vPIS><vCOFINS>2700.19</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

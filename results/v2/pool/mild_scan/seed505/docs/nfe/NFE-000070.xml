@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe68771288954116220204300429730863752169607495">
+      <ide><nNF>000070</nNF><serie>1</serie><dhEmi>2025-05-04</dhEmi></ide>
+      <emit><CNPJ>99934767000155</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99269333000188</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>25649.91</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>61142.97</vProd></prod></det>
+      <total><vNF>86792.88</vNF><vPIS>1432.08</vPIS><vCOFINS>6596.26</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

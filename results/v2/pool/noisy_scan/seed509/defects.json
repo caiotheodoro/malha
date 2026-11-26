@@ -1,0 +1,42 @@
+[
+ {
+  "defect_class": "scan_value_alteration",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000178"
+   },
+   {
+    "file": "docs/scans/NFE-000178.png",
+    "record": "OCR",
+    "key": "000178"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000178",
+   "num_doc": "000178",
+   "scan_id": "NFE-000178",
+   "vl_doc": "52744.16",
+   "scan_total": "66985.08"
+  }
+ },
+ {
+  "defect_class": "layout_violation",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250"
+   }
+  ],
+  "params": {
+   "num_lcto": "000134"
+  },
+  "file_op": {
+   "file": "ecd",
+   "op": "drop_last_field",
+   "record": "I250",
+   "num_lcto": "000134"
+  }
+ }
+]

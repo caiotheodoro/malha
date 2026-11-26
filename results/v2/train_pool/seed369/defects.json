@@ -1,0 +1,62 @@
+[
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000191"
+   },
+   {
+    "file": "docs/scans/NFE-000191-CANH.png",
+    "record": "OCR",
+    "key": "000191"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000191",
+   "num_doc": "000191",
+   "scan_id": "NFE-000191-CANH",
+   "vl_doc": "135675.61",
+   "dt_doc": "2025-12-27",
+   "delivery_stamp": "02/01/2026"
+  }
+ },
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000248"
+   }
+  ],
+  "params": {
+   "num_lcto": "000248",
+   "cod_cta": "4.02.01",
+   "vl": "6996.75",
+   "vl_doc": "6996.75"
+  }
+ },
+ {
+  "defect_class": "scan_personal_expense",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000447"
+   },
+   {
+    "file": "docs/scans/TRAVEL-000207.png",
+    "record": "OCR",
+    "key": "TRAVEL-000207"
+   }
+  ],
+  "params": {
+   "num_lcto": "000447",
+   "doc_id": "TRAVEL-000207",
+   "scan_id": "TRAVEL-000207",
+   "vl_doc": "1829.63"
+  }
+ }
+]

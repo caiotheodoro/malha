@@ -1,0 +1,68 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000062"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000131"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000062",
+   "num_doc": "000062",
+   "vl_doc": "27862.56",
+   "dt_doc": "2025-03-01",
+   "dt_lcto": "2025-04-02"
+  }
+ },
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000374"
+   }
+  ],
+  "params": {
+   "num_lcto": "000374",
+   "cod_cta": "4.02.06"
+  }
+ },
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000050"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000102"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000050",
+   "num_doc": "000050",
+   "vl_doc": "54622.25",
+   "cfops": [
+    "1556",
+    "2556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "901.27",
+   "cofins_cred": "4151.29"
+  }
+ }
+]

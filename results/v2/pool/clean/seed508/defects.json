@@ -1,0 +1,31 @@
+[
+ {
+  "defect_class": "scan_ineligible_credit_desc",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000184"
+   },
+   {
+    "file": "docs/scans/NFE-000184.png",
+    "record": "OCR",
+    "key": "000184"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000395"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000184",
+   "num_doc": "000184",
+   "scan_id": "NFE-000184",
+   "vl_doc": "54076.14",
+   "scan_descr": "ELETRODOMESTICOS RESIDENCIA SOCIO",
+   "pis_cred": "892.26",
+   "cofins_cred": "4109.79"
+  }
+ }
+]

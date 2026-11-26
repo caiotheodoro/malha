@@ -1,0 +1,38 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000037"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000083"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000037",
+   "num_doc": "000037",
+   "vl_doc": "102643.32",
+   "dt_doc": "2025-02-11",
+   "dt_lcto": "2025-03-11"
+  }
+ },
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "1.01.03"
+   }
+  ],
+  "params": {
+   "cod_agl": "1.01.03",
+   "vl_doc": "54102.36"
+  }
+ }
+]

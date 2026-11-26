@@ -1,0 +1,23 @@
+[
+ {
+  "defect_class": "duplicate_posting",
+  "anchors": [
+   {
+    "file": "postings.jsonl",
+    "record": "LCTO",
+    "key": "NFE-000195"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "000476"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000195",
+   "num_lcto": "000428",
+   "dup_num_lcto": "000476",
+   "vl_doc": "8410.85"
+  }
+ }
+]

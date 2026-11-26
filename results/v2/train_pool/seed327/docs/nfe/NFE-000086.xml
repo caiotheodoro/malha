@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33304925055120590987657442415790742317046964">
+      <ide><nNF>000086</nNF><serie>1</serie><dhEmi>2025-06-24</dhEmi></ide>
+      <emit><CNPJ>99768088000153</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99878956000158</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>34998.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>2110.08</vProd></prod></det>
+      <total><vNF>37108.80</vNF><vPIS>612.30</vPIS><vCOFINS>2820.27</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,60 @@
+[
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000001"
+   },
+   {
+    "file": "docs/nfe/NFE-000001.xml",
+    "record": "NFe",
+    "key": "000001"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000001",
+   "num_doc": "000001",
+   "vl_doc": "87248.35"
+  }
+ },
+ {
+  "defect_class": "scan_value_alteration",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000185"
+   },
+   {
+    "file": "docs/scans/NFE-000185.png",
+    "record": "OCR",
+    "key": "000185"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000185",
+   "num_doc": "000185",
+   "scan_id": "NFE-000185",
+   "vl_doc": "66675.00",
+   "scan_total": "80676.75"
+  }
+ },
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000258"
+   }
+  ],
+  "params": {
+   "num_lcto": "000258",
+   "cod_cta": "4.02.08",
+   "vl": "1166.02",
+   "vl_doc": "1166.02"
+  }
+ }
+]

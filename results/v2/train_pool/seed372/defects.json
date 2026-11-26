@@ -1,0 +1,25 @@
+[
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000216"
+   },
+   {
+    "file": "docs/scans/NFE-000216-CANH.png",
+    "record": "OCR",
+    "key": "000216"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000216",
+   "num_doc": "000216",
+   "scan_id": "NFE-000216-CANH",
+   "vl_doc": "41147.16",
+   "dt_doc": "2025-12-25",
+   "delivery_stamp": "03/01/2026"
+  }
+ }
+]

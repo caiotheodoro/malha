@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe74195510660854353514484567732956054727245891">
+      <ide><nNF>000176</nNF><serie>1</serie><dhEmi>2025-10-21</dhEmi></ide>
+      <emit><CNPJ>99749982000186</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99854303000139</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>29429.40</vProd></prod></det>
+      <total><vNF>29429.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

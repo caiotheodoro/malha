@@ -1,0 +1,73 @@
+[
+ {
+  "defect_class": "scan_personal_expense",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000268"
+   },
+   {
+    "file": "docs/scans/TRAVEL-000122.png",
+    "record": "OCR",
+    "key": "TRAVEL-000122"
+   }
+  ],
+  "params": {
+   "num_lcto": "000268",
+   "doc_id": "TRAVEL-000122",
+   "scan_id": "TRAVEL-000122",
+   "vl_doc": "1420.26"
+  }
+ },
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000056"
+   },
+   {
+    "file": "docs/nfe/NFE-000056.xml",
+    "record": "NFe",
+    "key": "000056"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000056",
+   "num_doc": "000056",
+   "vl_doc": "66302.98"
+  }
+ },
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000214"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000470"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000214",
+   "num_doc": "000214",
+   "vl_doc": "21736.82",
+   "cfops": [
+    "1556",
+    "2556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "358.66",
+   "cofins_cred": "1652.00"
+  }
+ }
+]

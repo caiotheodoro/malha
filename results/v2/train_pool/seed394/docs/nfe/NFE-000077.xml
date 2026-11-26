@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe87666019605094750404326098009107849394719366">
+      <ide><nNF>000077</nNF><serie>1</serie><dhEmi>2025-06-16</dhEmi></ide>
+      <emit><CNPJ>99520640000190</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99258277000186</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>44045.64</vProd></prod></det>
+      <total><vNF>44045.64</vNF><vPIS>726.75</vPIS><vCOFINS>3347.47</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,70 @@
+[
+ {
+  "defect_class": "control_total_forgery",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "9990"
+   }
+  ],
+  "params": {},
+  "file_op": {
+   "file": "ecd",
+   "op": "corrupt_total",
+   "record": "9990"
+  }
+ },
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000191"
+   },
+   {
+    "file": "docs/scans/NFE-000191-CANH.png",
+    "record": "OCR",
+    "key": "000191"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000191",
+   "num_doc": "000191",
+   "scan_id": "NFE-000191-CANH",
+   "vl_doc": "22320.44",
+   "dt_doc": "2025-12-25",
+   "delivery_stamp": "07/01/2026"
+  }
+ },
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000153"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000323"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000153",
+   "num_doc": "000153",
+   "vl_doc": "72293.19",
+   "cfops": [
+    "1556",
+    "1556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "1192.84",
+   "cofins_cred": "5494.28"
+  }
+ }
+]

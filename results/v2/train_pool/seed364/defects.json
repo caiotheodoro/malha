@@ -1,0 +1,30 @@
+[
+ {
+  "defect_class": "sequence_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "449"
+   }
+  ],
+  "params": {
+   "missing_num_lcto": "449",
+   "renumbered_to": "450"
+  }
+ },
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "2"
+   }
+  ],
+  "params": {
+   "cod_agl": "2",
+   "vl_doc": "107295.02"
+  }
+ }
+]

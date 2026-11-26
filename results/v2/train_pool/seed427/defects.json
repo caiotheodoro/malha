@@ -1,0 +1,31 @@
+[
+ {
+  "defect_class": "sequence_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "453"
+   }
+  ],
+  "params": {
+   "missing_num_lcto": "453",
+   "renumbered_to": "454"
+  }
+ },
+ {
+  "defect_class": "apuracao_vs_dre",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "M200",
+    "key": "pis"
+   }
+  ],
+  "params": {
+   "vl_doc": "6593.50",
+   "declared": "100786.37",
+   "expected": "94192.87"
+  }
+ }
+]

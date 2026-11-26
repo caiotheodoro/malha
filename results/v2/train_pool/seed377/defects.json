@@ -1,0 +1,54 @@
+[
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000071"
+   }
+  ],
+  "params": {
+   "num_lcto": "000071",
+   "cod_cta": "4.02.08",
+   "vl": "659.91",
+   "vl_doc": "659.91"
+  }
+ },
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000041"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000083"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000041",
+   "num_doc": "000041",
+   "vl_doc": "20721.75",
+   "dt_doc": "2025-02-17",
+   "dt_lcto": "2025-04-10"
+  }
+ },
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000162"
+   }
+  ],
+  "params": {
+   "num_lcto": "000162",
+   "cod_cta": "1.01.03"
+  }
+ }
+]

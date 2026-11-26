@@ -1,0 +1,47 @@
+[
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000102"
+   }
+  ],
+  "params": {
+   "num_lcto": "000102",
+   "cod_cta": "4.02.04",
+   "vl": "3264.24",
+   "vl_doc": "3264.24"
+  }
+ },
+ {
+  "defect_class": "scan_ineligible_credit_desc",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000009"
+   },
+   {
+    "file": "docs/scans/NFE-000009.png",
+    "record": "OCR",
+    "key": "000009"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000014"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000009",
+   "num_doc": "000009",
+   "scan_id": "NFE-000009",
+   "vl_doc": "50615.43",
+   "scan_descr": "EMBARCACAO DE RECREIO 18 PES",
+   "pis_cred": "835.15",
+   "cofins_cred": "3846.77"
+  }
+ }
+]

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe08487652061821523895718888375352832900316143">
+      <ide><nNF>000069</nNF><serie>1</serie><dhEmi>2025-05-04</dhEmi></ide>
+      <emit><CNPJ>99396973000159</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99093883000199</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>31453.00</vProd></prod></det>
+      <total><vNF>31453.00</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

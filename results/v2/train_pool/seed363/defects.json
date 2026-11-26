@@ -1,0 +1,17 @@
+[
+ {
+  "defect_class": "nfe_value_mismatch",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000090"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000090",
+   "num_doc": "000090",
+   "vl_doc": "81628.04"
+  }
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "defect_class": "participant_master_break",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "0150",
+    "key": "C002"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "0150",
+    "key": "C002"
+   }
+  ],
+  "params": {
+   "cod_part": "C002",
+   "ie_ecd": "171045068",
+   "ie_efd": "171045219"
+  }
+ }
+]

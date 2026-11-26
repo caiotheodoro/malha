@@ -1,0 +1,43 @@
+[
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000112"
+   },
+   {
+    "file": "docs/nfe/NFE-000112.xml",
+    "record": "NFe",
+    "key": "000112"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000112",
+   "num_doc": "000112",
+   "vl_doc": "2042.46"
+  }
+ },
+ {
+  "defect_class": "scan_personal_expense",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000318"
+   },
+   {
+    "file": "docs/scans/TRAVEL-000142.png",
+    "record": "OCR",
+    "key": "TRAVEL-000142"
+   }
+  ],
+  "params": {
+   "num_lcto": "000318",
+   "doc_id": "TRAVEL-000142",
+   "scan_id": "TRAVEL-000142",
+   "vl_doc": "1734.00"
+  }
+ }
+]

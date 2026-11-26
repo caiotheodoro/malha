@@ -1,0 +1,32 @@
+[
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000024"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000047"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000024",
+   "num_doc": "000024",
+   "vl_doc": "28060.17",
+   "cfops": [
+    "2556",
+    "2556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "462.99",
+   "cofins_cred": "2132.57"
+  }
+ }
+]

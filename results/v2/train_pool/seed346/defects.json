@@ -1,0 +1,55 @@
+[
+ {
+  "defect_class": "scan_value_alteration",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000072"
+   },
+   {
+    "file": "docs/scans/NFE-000072.png",
+    "record": "OCR",
+    "key": "000072"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000072",
+   "num_doc": "000072",
+   "scan_id": "NFE-000072",
+   "vl_doc": "108948.65",
+   "scan_total": "132917.36"
+  }
+ },
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000149"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000327"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000149",
+   "num_doc": "000149",
+   "vl_doc": "30838.61",
+   "cfops": [
+    "1556",
+    "1556",
+    "1556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "508.84",
+   "cofins_cred": "2343.73"
+  }
+ }
+]

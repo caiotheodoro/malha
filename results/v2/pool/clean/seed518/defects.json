@@ -1,0 +1,38 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000016"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000033"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000016",
+   "num_doc": "000016",
+   "vl_doc": "6911.10",
+   "dt_doc": "2025-01-16",
+   "dt_lcto": "2025-02-25"
+  }
+ },
+ {
+  "defect_class": "sequence_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "422"
+   }
+  ],
+  "params": {
+   "missing_num_lcto": "422",
+   "renumbered_to": "423"
+  }
+ }
+]

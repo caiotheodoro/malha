@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05798682557092273710416445198509626470875178">
+      <ide><nNF>000156</nNF><serie>1</serie><dhEmi>2025-09-06</dhEmi></ide>
+      <emit><CNPJ>99972321000115</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99497622000134</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>29852.00</vProd></prod></det>
+      <total><vNF>29852.00</vNF><vPIS>492.56</vPIS><vCOFINS>2268.75</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

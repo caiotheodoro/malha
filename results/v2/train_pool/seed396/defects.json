@@ -1,0 +1,47 @@
+[
+ {
+  "defect_class": "scan_value_alteration",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000170"
+   },
+   {
+    "file": "docs/scans/NFE-000170.png",
+    "record": "OCR",
+    "key": "000170"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000170",
+   "num_doc": "000170",
+   "scan_id": "NFE-000170",
+   "vl_doc": "86299.98",
+   "scan_total": "110463.98"
+  }
+ },
+ {
+  "defect_class": "coa_referencial_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.01.01"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.02.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "501",
+   "ghost_accounts": [
+    "9.01.01",
+    "9.02.01"
+   ],
+   "vl_doc": "3293.00"
+  }
+ }
+]

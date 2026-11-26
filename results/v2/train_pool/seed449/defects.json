@@ -1,0 +1,45 @@
+[
+ {
+  "defect_class": "scan_value_alteration",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000147"
+   },
+   {
+    "file": "docs/scans/NFE-000147.png",
+    "record": "OCR",
+    "key": "000147"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000147",
+   "num_doc": "000147",
+   "scan_id": "NFE-000147",
+   "vl_doc": "13013.46",
+   "scan_total": "15095.61"
+  }
+ },
+ {
+  "defect_class": "scan_personal_expense",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000352"
+   },
+   {
+    "file": "docs/scans/TRAVEL-000164.png",
+    "record": "OCR",
+    "key": "TRAVEL-000164"
+   }
+  ],
+  "params": {
+   "num_lcto": "000352",
+   "doc_id": "TRAVEL-000164",
+   "scan_id": "TRAVEL-000164",
+   "vl_doc": "1898.77"
+  }
+ }
+]

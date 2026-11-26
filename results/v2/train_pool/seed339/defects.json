@@ -1,0 +1,60 @@
+[
+ {
+  "defect_class": "duplicate_posting",
+  "anchors": [
+   {
+    "file": "postings.jsonl",
+    "record": "LCTO",
+    "key": "PAYROLL-000051"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "000436"
+   }
+  ],
+  "params": {
+   "doc_id": "PAYROLL-000051",
+   "num_lcto": "000115",
+   "dup_num_lcto": "000436",
+   "vl_doc": "73614.79"
+  }
+ },
+ {
+  "defect_class": "coa_referencial_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.01.01"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.02.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "437",
+   "ghost_accounts": [
+    "9.01.01",
+    "9.02.01"
+   ],
+   "vl_doc": "8545.00"
+  }
+ },
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000328"
+   }
+  ],
+  "params": {
+   "num_lcto": "000328",
+   "cod_cta": "2.01.04"
+  }
+ }
+]

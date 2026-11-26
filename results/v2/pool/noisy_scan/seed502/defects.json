@@ -1,0 +1,46 @@
+[
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000465"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000465",
+   "moved_from": "4.02.01",
+   "vl": "45956.73",
+   "vl_doc": "45956.73"
+  }
+ },
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000212"
+   },
+   {
+    "file": "docs/scans/NFE-000212-CANH.png",
+    "record": "OCR",
+    "key": "000212"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000212",
+   "num_doc": "000212",
+   "scan_id": "NFE-000212-CANH",
+   "vl_doc": "114439.50",
+   "dt_doc": "2025-12-27",
+   "delivery_stamp": "02/01/2026"
+  }
+ }
+]

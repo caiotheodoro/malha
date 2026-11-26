@@ -1,0 +1,64 @@
+[
+ {
+  "defect_class": "unrecorded_nfe",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000065"
+   },
+   {
+    "file": "docs/nfe/NFE-000065.xml",
+    "record": "NFe",
+    "key": "000065"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000065",
+   "num_doc": "000065",
+   "vl_doc": "93355.11"
+  }
+ },
+ {
+  "defect_class": "scan_value_alteration",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000031"
+   },
+   {
+    "file": "docs/scans/NFE-000031.png",
+    "record": "OCR",
+    "key": "000031"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000031",
+   "num_doc": "000031",
+   "scan_id": "NFE-000031",
+   "vl_doc": "804.08",
+   "scan_total": "1013.14"
+  }
+ },
+ {
+  "defect_class": "participant_master_break",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "0150",
+    "key": "C002"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "0150",
+    "key": "C002"
+   }
+  ],
+  "params": {
+   "cod_part": "C002",
+   "ie_ecd": "339709801",
+   "ie_efd": "339710042"
+  }
+ }
+]

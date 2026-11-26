@@ -1,0 +1,36 @@
+[
+ {
+  "defect_class": "participant_master_break",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "0150",
+    "key": "C002"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "0150",
+    "key": "C002"
+   }
+  ],
+  "params": {
+   "cod_part": "C002",
+   "ie_ecd": "439819629",
+   "ie_efd": "439820465"
+  }
+ },
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "2.01"
+   }
+  ],
+  "params": {
+   "cod_agl": "2.01",
+   "vl_doc": "99730.21"
+  }
+ }
+]

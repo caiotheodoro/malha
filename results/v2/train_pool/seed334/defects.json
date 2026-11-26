@@ -1,0 +1,30 @@
+[
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000283"
+   }
+  ],
+  "params": {
+   "num_lcto": "000283",
+   "cod_cta": "2.01.01"
+  }
+ },
+ {
+  "defect_class": "sequence_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "396"
+   }
+  ],
+  "params": {
+   "missing_num_lcto": "396",
+   "renumbered_to": "397"
+  }
+ }
+]

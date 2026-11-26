@@ -1,0 +1,54 @@
+[
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000205"
+   }
+  ],
+  "params": {
+   "num_lcto": "000205",
+   "cod_cta": "4.02.01",
+   "vl": "27386.99",
+   "vl_doc": "27386.99"
+  }
+ },
+ {
+  "defect_class": "duplicate_posting",
+  "anchors": [
+   {
+    "file": "postings.jsonl",
+    "record": "LCTO",
+    "key": "NFE-000198"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "000439"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000198",
+   "num_lcto": "000429",
+   "dup_num_lcto": "000439",
+   "vl_doc": "25351.59"
+  }
+ },
+ {
+  "defect_class": "apuracao_vs_dre",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "M200",
+    "key": "pis"
+   }
+  ],
+  "params": {
+   "vl_doc": "6606.13",
+   "declared": "100979.35",
+   "expected": "94373.22"
+  }
+ }
+]

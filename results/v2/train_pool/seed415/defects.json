@@ -1,0 +1,67 @@
+[
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000397"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000397",
+   "moved_from": "4.02.03",
+   "vl": "6827.41",
+   "vl_doc": "6827.41"
+  }
+ },
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000022"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000047"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000022",
+   "num_doc": "000022",
+   "vl_doc": "21720.87",
+   "cfops": [
+    "2556",
+    "1556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "358.39",
+   "cofins_cred": "1650.79"
+  }
+ },
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "1.01.02"
+   }
+  ],
+  "params": {
+   "cod_agl": "1.01.02",
+   "vl_doc": "84142.20"
+  }
+ }
+]

@@ -76,7 +76,10 @@ def main() -> None:
               f"{r['findings']} findings, {r['n_rejected']} rejected in {r['turns']} turns")
     total_wf = sum(r["wellformed"] for r in results)
     total_flags = sum(r["flags"] for r in results)
-    gate = total_wf >= 5 and total_flags >= 1
+    # D031: flags required on EACH probe world, not aggregate — the first
+    # checkpoint passed the aggregate test while instant-submitting on 2/3
+    flags_each = all(r["flags"] >= 1 for r in results)
+    gate = total_wf >= 5 and total_flags >= 1 and flags_each
     print(f"GATE {'PASS' if gate else 'FAIL'}: {total_wf} wellformed calls, {total_flags} flags")
     Path("training/gate_probe_report.json").write_text(json.dumps(
         {"results": results, "gate": "pass" if gate else "fail"}, indent=2))

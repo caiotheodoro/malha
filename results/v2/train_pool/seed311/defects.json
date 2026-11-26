@@ -1,0 +1,59 @@
+[
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000364"
+   }
+  ],
+  "params": {
+   "num_lcto": "000364",
+   "cod_cta": "4.02.01",
+   "vl": "18960.01",
+   "vl_doc": "18960.01"
+  }
+ },
+ {
+  "defect_class": "layout_violation",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250"
+   }
+  ],
+  "params": {
+   "num_lcto": "000270"
+  },
+  "file_op": {
+   "file": "ecd",
+   "op": "drop_last_field",
+   "record": "I250",
+   "num_lcto": "000270"
+  }
+ },
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000203"
+   },
+   {
+    "file": "docs/scans/NFE-000203-CANH.png",
+    "record": "OCR",
+    "key": "000203"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000203",
+   "num_doc": "000203",
+   "scan_id": "NFE-000203-CANH",
+   "vl_doc": "1056.09",
+   "dt_doc": "2025-12-27",
+   "delivery_stamp": "03/01/2026"
+  }
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000121"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000275"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000121",
+   "num_doc": "000121",
+   "vl_doc": "6621.42",
+   "cfops": [
+    "2556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "109.25",
+   "cofins_cred": "503.23"
+  }
+ },
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000186"
+   },
+   {
+    "file": "docs/scans/NFE-000186-CANH.png",
+    "record": "OCR",
+    "key": "000186"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000186",
+   "num_doc": "000186",
+   "scan_id": "NFE-000186-CANH",
+   "vl_doc": "52188.82",
+   "dt_doc": "2025-12-24",
+   "delivery_stamp": "02/01/2026"
+  }
+ },
+ {
+  "defect_class": "layout_violation",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250"
+   }
+  ],
+  "params": {
+   "num_lcto": "000208"
+  },
+  "file_op": {
+   "file": "ecd",
+   "op": "drop_last_field",
+   "record": "I250",
+   "num_lcto": "000208"
+  }
+ }
+]

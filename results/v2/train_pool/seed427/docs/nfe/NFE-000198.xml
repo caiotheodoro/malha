@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34038726238278710706430290483684139040647271">
+      <ide><nNF>000198</nNF><serie>1</serie><dhEmi>2025-12-11</dhEmi></ide>
+      <emit><CNPJ>99664683000149</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99643078000191</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>4802</NCM><CFOP>1101</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>2582.40</vProd></prod></det>
+      <total><vNF>2582.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

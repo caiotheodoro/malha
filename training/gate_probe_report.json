@@ -1,0 +1,29 @@
+{
+  "results": [
+    {
+      "seed": 301,
+      "turns": 2,
+      "wellformed": 2,
+      "flags": 0,
+      "findings": 1,
+      "n_rejected": 0
+    },
+    {
+      "seed": 302,
+      "turns": 2,
+      "wellformed": 2,
+      "flags": 0,
+      "findings": 2,
+      "n_rejected": 0
+    },
+    {
+      "seed": 303,
+      "turns": 25,
+      "wellformed": 25,
+      "flags": 9,
+      "findings": 2,
+      "n_rejected": 8
+    }
+  ],
+  "gate": "pass"
+}

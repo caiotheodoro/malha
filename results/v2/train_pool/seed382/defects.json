@@ -1,0 +1,53 @@
+[
+ {
+  "defect_class": "scan_value_alteration",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000188"
+   },
+   {
+    "file": "docs/scans/NFE-000188.png",
+    "record": "OCR",
+    "key": "000188"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000188",
+   "num_doc": "000188",
+   "scan_id": "NFE-000188",
+   "vl_doc": "51308.16",
+   "scan_total": "62082.88"
+  }
+ },
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "1.01.03"
+   }
+  ],
+  "params": {
+   "cod_agl": "1.01.03",
+   "vl_doc": "24829.22"
+  }
+ },
+ {
+  "defect_class": "apuracao_vs_dre",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "M200",
+    "key": "pis"
+   }
+  ],
+  "params": {
+   "vl_doc": "7155.60",
+   "declared": "109378.44",
+   "expected": "102222.84"
+  }
+ }
+]

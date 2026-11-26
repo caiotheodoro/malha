@@ -1,0 +1,47 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000054"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000114"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000054",
+   "num_doc": "000054",
+   "vl_doc": "147161.84",
+   "dt_doc": "2025-03-26",
+   "dt_lcto": "2025-05-13"
+  }
+ },
+ {
+  "defect_class": "scan_cutoff_delivery",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000193"
+   },
+   {
+    "file": "docs/scans/NFE-000193-CANH.png",
+    "record": "OCR",
+    "key": "000193"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000193",
+   "num_doc": "000193",
+   "scan_id": "NFE-000193-CANH",
+   "vl_doc": "110592.82",
+   "dt_doc": "2025-12-24",
+   "delivery_stamp": "07/01/2026"
+  }
+ }
+]

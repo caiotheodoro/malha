@@ -1,0 +1,52 @@
+[
+ {
+  "defect_class": "sequence_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "456"
+   }
+  ],
+  "params": {
+   "missing_num_lcto": "456",
+   "renumbered_to": "457"
+  }
+ },
+ {
+  "defect_class": "scan_value_alteration",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000079"
+   },
+   {
+    "file": "docs/scans/NFE-000079.png",
+    "record": "OCR",
+    "key": "000079"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000079",
+   "num_doc": "000079",
+   "scan_id": "NFE-000079",
+   "vl_doc": "24527.52",
+   "scan_total": "31640.50"
+  }
+ },
+ {
+  "defect_class": "j100_vs_i155_break",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "J100",
+    "key": "2.01.04"
+   }
+  ],
+  "params": {
+   "cod_agl": "2.01.04",
+   "vl_doc": "36496.96"
+  }
+ }
+]

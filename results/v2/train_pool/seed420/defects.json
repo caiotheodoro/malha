@@ -1,0 +1,24 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000084"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000188"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000084",
+   "num_doc": "000084",
+   "vl_doc": "19291.02",
+   "dt_doc": "2025-05-18",
+   "dt_lcto": "2025-06-21"
+  }
+ }
+]

@@ -1,0 +1,31 @@
+[
+ {
+  "defect_class": "scan_ineligible_credit_desc",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000071"
+   },
+   {
+    "file": "docs/scans/NFE-000071.png",
+    "record": "OCR",
+    "key": "000071"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000151"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000071",
+   "num_doc": "000071",
+   "scan_id": "NFE-000071",
+   "vl_doc": "5100.12",
+   "scan_descr": "EMBARCACAO DE RECREIO 18 PES",
+   "pis_cred": "84.15",
+   "cofins_cred": "387.61"
+  }
+ }
+]

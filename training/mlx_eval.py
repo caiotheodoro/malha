@@ -58,7 +58,7 @@ def run_episode(model, tok, seed: int, noise: str, variant: str,
         prompt = _format_prompt(tok, messages, use_tools=use_tools)
         out = generate(model, tok, prompt=prompt, max_tokens=700, verbose=False)
         turns += 1
-        m = TOOL_RE.search(out)
+        m = TOOL_RE.search("<tool_call>" + out)
         messages.append({"role": "assistant", "content": out})
         if not m:
             continue

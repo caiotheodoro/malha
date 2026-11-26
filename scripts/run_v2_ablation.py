@@ -159,11 +159,21 @@ def _one_episode(job: dict) -> dict:
         runner = lambda: make_arm_v2(arm_name).run(
             env, ROOT / "traj" / f"{job['seed']}_{job['noise']}_{arm_name}_ep{job['episode']}.jsonl")
     t0 = time.time()
-    try:
-        res = runner()
-    except Exception as e:  # noqa: BLE001 — batch loop must survive transient API failures
+    res = None
+    err_txt = ""
+    for attempt in range(5):
+        try:
+            res = runner()
+            break
+        except Exception as e:  # noqa: BLE001 — batch loop must survive transient API failures
+            err_txt = str(e)[:300]
+            if "429" in err_txt or "Connection" in err_txt or "rate" in err_txt.lower():
+                time.sleep(min(30 * (2 ** attempt), 240))
+                continue
+            break
+    if res is None:
         return {"arm": arm_name, "noise": job["noise"], "seed": job["seed"],
-                "episode": job["episode"], "world_id": wid, "error": str(e)[:300]}
+                "episode": job["episode"], "world_id": wid, "error": err_txt}
     s = score(defects, res["findings"], receita, "neutral")
     u = res.get("api_usage") or {}
     return {

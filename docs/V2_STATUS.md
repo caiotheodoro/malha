@@ -129,3 +129,22 @@ RESUME CHECKLIST:
 5. base-model eval for H4 comparison NOT YET RUN — needed regardless of reversal:
    uv run python -u training/mlx_eval.py --variant base --noise clean (training seeds per H4: mean-1SD comparison)
 6. noise interaction measured (diagnostic): floor +76% / gemini +26% / deepseek +8% clean→noisy loss degradation; gemini model-origin findings 85/196 clean → 55/153 noisy
+
+## 2026-11-26 v2.1 execution — post-audit resume state
+
+EXTERNAL AUDIT (pasted by user) found: adjudicate_warning schema bug confounded v2.0 matrix
+(sequence_gap structurally unflaggable for agents; paper claim was wrong and has been removed);
+multimodality was text-only in v2.0; all v2.0 hypothesis reads confounded. v2.1 fixes committed.
+
+RUNNING NOW (all chained, no babysitting):
+- GPU: base eval 3/30 done (~2-3h left) → chain_v21_gpu.sh auto-fires shaped GRPO (16 iters,
+  seeds 301-308, adapter none) → conditional locked-seed grpo eval → build_v2_tables.py
+- API: chain_v21_api.sh retrying VLM smoke (gemini quota EXHAUSTED account-wide as of ~07:30 -03;
+  even minimal calls 429 — waits for reset, up to 200 retries/16h) → vlm matrix 3 noises → fixed arm
+  → episodes_v21.jsonl (never touches frozen v2.0 rows)
+
+KEY EARLY FINDING: base qwen3 flags eagerly (fp2 rej2-8 per episode, seeds 501-503) unlike SFT's
+zero attempts — shaped GRPO reward variance should exist. Validates D031 salvage.
+
+RESUME: check /tmp/malha-chain.log for milestones; grpo_report.json 'validated' flag gates eval.
+KNOWN DEVIATION: shape anneal floors at 0.2 vs plan's 0 — needs DECISIONS entry when run completes.

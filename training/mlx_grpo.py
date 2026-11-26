@@ -159,20 +159,29 @@ def main() -> None:
             continue
         advs = [(r - mean_r) / std_r for r in rewards]
 
-        def loss_fn(model):
-            total = mx.array(0.0)
-            n = 0
-            for g, adv in zip(group, advs):
-                if abs(adv) < 1e-9:
-                    continue
-                for prompt_ids, completion_ids in g["spans"]:
-                    lp = completion_logprobs(model, prompt_ids, completion_ids)
-                    total = total - adv * lp  # gradient ascent on advantage-weighted logprob
-                    n += 1
-            return total / max(n, 1)
+        # per-span gradient accumulation: one value_and_grad per span keeps
+        # a single backward graph resident at a time. batching all spans into
+        # one graph OOMs on 24GB (40+ spans x ~2k-token backward graphs).
+        from mlx.utils import tree_map
+        spans_flat = [(g, span) for g in group for span in g["spans"]]
+        n_spans = max(len(spans_flat), 1)
+        acc_grads = None
+        loss_val = 0.0
+        for g, (prompt_ids, completion_ids) in spans_flat:
+            adv = advs[group.index(g)]
+            if abs(adv) < 1e-9:
+                continue
 
-        loss_val, grads = mx.value_and_grad(loss_fn)(model)
-        opt.update(model, grads)
+            def span_loss(model, pi=prompt_ids, ci=completion_ids, a=adv):
+                return -a * completion_logprobs(model, pi, ci) / n_spans
+
+            lv, gr = mx.value_and_grad(span_loss)(model)
+            loss_val += float(lv)
+            mx.eval(gr)  # materialize then release the graph
+            acc_grads = gr if acc_grads is None else tree_map(lambda a, b: a + b, acc_grads, gr)
+        if acc_grads is None:
+            continue
+        opt.update(model, acc_grads)
         mx.eval(model.parameters())
         row = {"iter": it, "seed": seed, "reward_mean": round(mean_r, 4),
                "reward_std": round(std_r, 4), "loss": float(loss_val),

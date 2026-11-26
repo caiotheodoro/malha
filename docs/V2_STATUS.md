@@ -113,3 +113,19 @@
 - gemini noisy fill progressing under persistent 1-worker chain; v1 queued behind.
 - NEXT: smoke verdict decides branch — nonzero variance → full grpo (20 iters, seeds 301-308);
   zero variance → data/init repair needed (consider base-init GRPO: base DID flag in probe).
+
+## 2026-11-26 late — reversal clause forming; resume checklist
+
+STATE: base-init grpo smoke in flight (/tmp/malha-grpo-base-smoke.log). iter0 zero-variance.
+Samplers verified working. If iters 1-2 also zero → D031 reversal fires: declare Stage 2
+unviable, H4 reversed, write training curves into paper §trainability. If any nonzero →
+chain logic already handles full-grpo launch (guarded on nonzero variance).
+
+RESUME CHECKLIST:
+1. cat training/grpo_report.json — check iters for reward_std > 0
+2. tr '\r' '\n' < /tmp/malha-grpo-base-smoke.log | grep iter
+3. gemini noisy/v1 coverage: python3 -c "import json; rows=[json.loads(l) for l in open('results/v2/episodes_api.jsonl')]; print(sum(1 for r in rows if 'gemini' in r['arm'] and r.get('noise')=='noisy_scan' and 'error' not in r), sum(1 for r in rows if r['arm'].startswith('agent_v1') and 'error' not in r))"
+4. when matrix complete: uv run python scripts/build_v2_tables.py → update paper tables
+5. base-model eval for H4 comparison NOT YET RUN — needed regardless of reversal:
+   uv run python -u training/mlx_eval.py --variant base --noise clean (training seeds per H4: mean-1SD comparison)
+6. noise interaction measured (diagnostic): floor +76% / gemini +26% / deepseek +8% clean→noisy loss degradation; gemini model-origin findings 85/196 clean → 55/153 noisy

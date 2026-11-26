@@ -163,12 +163,12 @@ def main() -> None:
         # a single backward graph resident at a time. batching all spans into
         # one graph OOMs on 24GB (40+ spans x ~2k-token backward graphs).
         from mlx.utils import tree_map
-        spans_flat = [(g, span) for g in group for span in g["spans"]]
+        spans_flat = [(gi, span) for gi, g in enumerate(group) for span in g["spans"]]
         n_spans = max(len(spans_flat), 1)
         acc_grads = None
         loss_val = 0.0
-        for g, (prompt_ids, completion_ids) in spans_flat:
-            adv = advs[group.index(g)]
+        for gi, (prompt_ids, completion_ids) in spans_flat:
+            adv = advs[gi]
             if abs(adv) < 1e-9:
                 continue
 

@@ -324,16 +324,16 @@ def format_rows(cols: list[str], rows: list[tuple]) -> str:
 # brief budget is for judgment, not data dictionary (D026 horizon fix).
 KEY_COLS = {
     "ecd_i200": ["num_lcto", "dt_lcto", "vl_lcto"],
-    "ecd_i250": ["num_lcto", "cod_cta", "vl_dc", "dc", "hist", "num_arq"],
+    "ecd_i250": ["num_lcto", "dt_lcto", "cod_cta", "vl_dc", "ind_dc", "hist", "num_arq"],
     "efd_0150": ["cod_part", "nome", "cnpj"],
     "efd_c100": ["num_doc", "cod_part", "dt_doc", "vl_doc", "ind_oper"],
-    "efd_c170": ["num_doc", "cfop", "vl_item", "vl_pis", "vl_cofins", "descr"],
-    "efd_m200": ["vl_tot_cont_nc_per", "vl_tot_cred_desc", "vl_tot_ap"],
-    "efd_m600": ["vl_tot_cont_nc_per", "vl_tot_cred_desc", "vl_tot_ap"],
-    "postings": ["num_lcto", "dt_lcto", "doc_id", "vl_lcto"],
-    "nfe_xml": ["doc_id", "nnf", "vnf", "cnpj_emit", "cnpj_dest"],
+    "efd_c170": ["num_doc", "cfop", "vl_item", "vl_pis", "vl_cofins", "descr_compl"],
+    "efd_m200": ["vl_tot_cont_nc_per", "vl_tot_cred_desc", "vl_tot_cont_nc_dev", "vl_tot_cont_rec"],
+    "efd_m600": ["vl_tot_cont_nc_per", "vl_tot_cred_desc", "vl_tot_cont_nc_dev", "vl_tot_cont_rec"],
+    "postings": ["num_lcto", "dt_lcto", "doc_id", "vl_lcto", "cod_cta", "dc", "hist"],
+    "nfe_xml": ["doc_id", "num_doc", "dt_emi", "vl_nf", "cnpj_emit", "cfops_json"],
     "ocr_docs": ["doc_id", "doc_type", "full_text", "mean_conf"],
-    "ocr_spans": ["doc_id", "span_id", "text", "conf", "bbox"],
+    "ocr_spans": ["doc_id", "span_id", "text", "conf", "x0", "y0", "x1", "y1"],
 }
 
 

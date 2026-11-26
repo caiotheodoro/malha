@@ -153,15 +153,15 @@ def _one_episode(job: dict) -> dict:
         # v1 architecture contrast: v1 env (voluntary run_check, pagination
         # tools, no ledger) driven by the v1 driver — same underlying model
         family = arm_name.split("+", 1)[1] if "+" in arm_name else "gemini-flash"
-        def runner(env=env, family=family):
+        def runner(family=family):
             return make_arm(family).run(
                 AuditoriaEnv(d, arm=arm_name),
                 ROOT / "traj" / f"{job['seed']}_{job['noise']}_{arm_name}_ep{job['episode']}.jsonl")
     else:
-        def runner():
+        enforce = not arm_name.startswith("agent_v2_sql")
+        def runner(enforce=enforce):
             return make_arm_v2(arm_name).run(
-                AuditoriaEnvV2(d, arm=arm_name,
-                               enforce_ledger=arm_name.startswith("agent_v2_ledger")),
+                AuditoriaEnvV2(d, arm=arm_name, enforce_ledger=enforce),
                 ROOT / "traj" / f"{job['seed']}_{job['noise']}_{arm_name}_ep{job['episode']}.jsonl")
     t0 = time.time()
     res = None
@@ -193,19 +193,21 @@ def _one_episode(job: dict) -> dict:
         "tp": s["tp"], "fp": s["fp"], "fn": s["fn"]}
 
 
-def api(family: str, noises: list[str], episodes: int = 3, workers: int = 8) -> None:
+def api(family: str, noises: list[str], episodes: int = 3, workers: int = 8,
+        variants: list[str] | None = None, out_name: str = "episodes_api.jsonl") -> None:
     from concurrent.futures import ThreadPoolExecutor, as_completed
-    out = ROOT / "episodes_api.jsonl"
+    out = ROOT / out_name
     done = _done_keys(out)
-    variants = ["agent_v2_sql", "agent_v2_ledger"]
-    if "--with-v1" in sys.argv:
-        variants.append("agent_v1")
+    if variants is None:
+        variants = ["agent_v2_sql", "agent_v2_ledger"]
+        if "--with-v1" in sys.argv:
+            variants.append("agent_v1")
     jobs = []
     for noise in noises:
         for seed in SEEDS:
             for variant in variants:
-                # cost control: noise sensitivity measured on the ledger variant
-                if noise != "clean" and variant != "agent_v2_ledger":
+                # cost control: noise sensitivity measured on ledger/vlm/fixed variants
+                if noise != "clean" and variant == "agent_v2_sql":
                     continue
                 if variant == "agent_v1" and noise != "clean":
                     continue
@@ -245,12 +247,21 @@ if __name__ == "__main__":
     elif cmd == "api":
         fam = "gemini-flash"
         noises = NOISES
+        variants = None
+        episodes = 3
+        out_name = "episodes_api.jsonl"
         args = sys.argv[2:]
         if "--family" in args:
             fam = args[args.index("--family") + 1]
         if "--noises" in args:
             noises = args[args.index("--noises") + 1].split(",")
+        if "--variants" in args:
+            variants = args[args.index("--variants") + 1].split(",")
+        if "--episodes" in args:
+            episodes = int(args[args.index("--episodes") + 1])
+        if "--out" in args:
+            out_name = args[args.index("--out") + 1]
         w = 8
         if "--workers" in args:
             w = int(args[args.index("--workers") + 1])
-        api(fam, noises, workers=w)
+        api(fam, noises, episodes=episodes, workers=w, variants=variants, out_name=out_name)

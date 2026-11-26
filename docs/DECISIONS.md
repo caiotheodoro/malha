@@ -471,3 +471,50 @@ pattern. The v1 checkpoint and its eval rows are discarded; retraining on the
 regenerated distribution. This is exactly the failure the Stage-1 screen
 exists to catch; the gate probe is strengthened to require >=1 flag on EACH
 probe world of a defective world, not aggregate.
+
+## D032 — GRPO initialization reversed to base after reversal-clause firing (2026-11-26)
+
+*(Consolidated from stray root `DECISIONS.md`, which had duplicated the `D031`
+number.)* Stage-2 smoke (seeds 301–302, 2 samples, temp 0.9) initialized from
+the SFT v2 checkpoint produced `reward_std = 0.0` on every group: the SFT
+policy never flags at any sampled temperature (0/30 model-origin findings on
+locked seeds). Salvage: initialize GRPO from base `Qwen3-8B` with fresh LoRA
+(`--adapter none`). Base-init smoke (`training/grpo_report.json`) also produced
+`reward_std = 0.0` on all 3 iterations under unshaped terminal reward —
+confirming that terminal-only reward cannot bootstrap RL at 8B scale.
+
+## D033 — v2.1 harness audit fixes, true VLM vision arm, and ledger-shaped GRPO (2026-11-26)
+
+Post-v2.0 audit uncovered three implementation defects confounding the v2.0
+matrix, plus one missing component from `V2_PLAN.md`:
+
+1. **`adjudicate_warning` schema mismatch (228/243 calls errored).**
+   `TOOLS_V2` in `src/malha/model/api.py` declared `(warning_id, verdict:
+   "confirmed"|"benign")`, whereas `AuditoriaEnvV2._t_adjudicate` expected
+   `(finding_id, verdict: "confirm"|"dismiss")`. Every v2.0 agent arm therefore
+   scored 0/12 on `sequence_gap` while `malha_rules` scored 4/4. Fixed in both
+   `env.py` and `api.py` with regression test.
+2. **`schema_text` column-name mismatch.** `KEY_COLS` in `sql_index.py`
+   advertised nonexistent columns (`dc`, `descr`, `vl_tot_ap`, `nnf`, `vnf`,
+   `cnpj_dest`, `bbox`) across 6 tables. Fixed and regression-tested.
+3. **Text-only "multimodal" arm.** `inspect_scan` returned only cached
+   Tesseract text spans; no agent arm ever received scan PNG pixels. Added
+   `AuditoriaEnvV2.scan_image_b64()` and `vision=True` in `ApiArmV2` under the
+   distinct arm prefix `agent_v2_vlm+<model>` so VLM vision recovery under scan
+   noise is tested honestly alongside text-only `agent_v2_ledger`.
+4. **Prompt balance.** `SYSTEM_V2` previously listed a 4-bullet checklist only
+   for `scan_*` classes, starving book-substantive classes (`cutoff_violation`,
+   `pis_cofins_ineligible_credit`, `transitoria_parking`). Balanced to cover
+   both book-side and scan-side substantive checks.
+5. **Ledger-shaped warm-up GRPO (`V2_PLAN.md §5.3`).** `training/mlx_grpo.py`
+   had omitted the programmatic retrieval-hit + ledger-verified-flag warm-up
+   shaping designed to break `reward_std = 0.0`. Implemented deterministically
+   (zero LLM judge) for an unconfounded H4 test.
+
+**Governance:** Frozen v2.0 rows (`results/v2/episodes_api.jsonl`) are
+preserved untouched as the pre-fix baseline. All post-fix runs write to
+`results/v2/episodes_v21.jsonl` under distinct arm names (`agent_v2_fixed+*`,
+`agent_v2_vlm+*`) and are reported as the D033 amended analysis alongside the
+original pre-registered v2.0 rows. Reversal clause: if `agent_v2_vlm` still
+fails to beat `ocr_rules` on `noisy_scan`, or if ledger-shaped GRPO still fails
+to beat `qwen3-8b-base`, both negative results stand without further tuning.

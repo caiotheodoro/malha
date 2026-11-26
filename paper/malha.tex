@@ -254,55 +254,98 @@ at the pre-registered 3{,}500-token gate and is instead synthesized by a
 scripted expert playing the real environment under the same verification
 rules (D028; Section~\ref{sec:trainability}).
 
-\section{Results}
+\section{v2 results and D033 harness audit}
 \label{sec:results}
 
-\paragraph{The deterministic floor across the noise axis.} Table~\ref{tab:floor}
-prices the four scripted arms on the locked test pool (seeds 501--530, neutral
-enforcement, R\$250 false-positive rework). The scan-noise axis is real:
-\texttt{ocr\_rules}, the only scripted arm that reads the scan layer, degrades
-monotonically from R\$6{,}283 mean loss per world under clean scans to
-R\$11{,}070 under noisy scans --- its extraction confidence falls and garbled
-numeric tokens become unparseable, so scan-value defects go undetected. Arms
-blind to the scan layer are flat across noise, as they must be. The question
-the matrix answers is whether frontier agents degrade \emph{less} than the
-deterministic floor --- multimodal separation (H3) --- and whether the ledger
-suppresses false-positive cost without costing recall (H2).
+\paragraph{The v2.0 matrix across the noise axis.} Table~\ref{tab:v2grid} and
+Table~\ref{tab:v2contrasts} report the canonical Gate-4 rescoring of all
+committed v2.0 episodes ($n=30$ locked worlds, seeds 501--530, $k=3$ for API
+arms, neutral enforcement, R\$250 FP rework; generated directly from
+\texttt{results/v2/analysis.json} by \texttt{scripts/build\_v2\_tables.py}).
+The scan-noise axis is real: \texttt{ocr\_rules} degrades monotonically from
+R\$6{,}241 (\texttt{clean}) to R\$7{,}991 (\texttt{mild\_scan}) to R\$11{,}070
+(\texttt{noisy\_scan}), a +77\% loss increase as Tesseract garbles numeric
+totals and item descriptions. Arms blind to scans (\texttt{file\_as\_is},
+\texttt{flag\_everything}, \texttt{malha\_rules}) are invariant across noise by
+construction.
 
-\begin{table}[t]
+On the v2.0 primary endpoint (\texttt{malha\_rules} minus
+\texttt{agent\_v2\_ledger}, \texttt{clean}), both frontier flash arms price
+numerically below \texttt{malha\_rules} (+4{,}635 BRL for
+\texttt{gemini-flash}, +1{,}970 BRL for \texttt{deepseek-flash}), but neither
+95\% paired bootstrap interval excludes zero (H1 not separated). Against the
+stronger \texttt{ocr\_rules} floor, however, both text-only agent arms are
+decisively \emph{worse} on \texttt{clean} and \texttt{mild\_scan} (intervals
+excluding zero), and still trail on \texttt{noisy\_scan} (H3 reversed under
+text-only OCR). On H2 (\texttt{agent\_v2\_sql} vs.\
+\texttt{agent\_v2\_ledger}), neither flash arm is an over-flagger, so the
+ledger's fail-closed gate yields no statistically separated loss delta.
+
+\begin{table}[!htb]
 \centering\small
-\begin{tabular}{lrrr}
-\toprule
-arm & clean & mild\_scan & noisy\_scan \\
-\midrule
-\texttt{file\_as\_is}      & 39{,}086 & 39{,}086 & 39{,}086 \\
-\texttt{flag\_everything}  & 43{,}836 & 43{,}836 & 43{,}836 \\
-\texttt{malha\_rules}      & 15{,}761 & 15{,}719 & 15{,}719 \\
-\texttt{ocr\_rules}        &  6{,}283 &  7{,}991 & 11{,}070 \\
-\bottomrule
-\end{tabular}
-\caption{Mean neutral-profile expected loss (BRL per world, lower is better)
-of the scripted floor arms on the locked test pool, $n=30$ seeds per cell.
-Noise-invariant rows are exact by construction: these arms never read scans.}
-\label{tab:floor}
+\input{tables/v2_primary_grid}
+\caption{v2.0 mean neutral-profile expected loss (BRL per world, R\$250 FP
+rework, lower is better) on the locked test pool (seeds 501--530, $n=30$ worlds;
+\texttt{ledger+gemini-flash|clean} $n=29$, \texttt{noisy\_scan} $n=30$ with
+83/90 episodes). Auto-generated from \texttt{results/v2/analysis.json}.}
+\label{tab:v2grid}
 \end{table}
 
-\paragraph{The class-conditional slice, v2.} On the clean-noise locked
-pool, the frontier arm's recall decomposes exactly along the substantive/judgment
-boundary the taxonomy was built to measure (preliminary, $n=87$ episodes of
-\texttt{agent\_v2\_ledger+gemini-flash}, diagnostic surface). Perfect recall on
-every rule-detectable class and --- the v2 addition --- on the scan-substantive
-classes the physical layer carries: \texttt{scan\_cutoff\_delivery} 15/15,
-\texttt{scan\_personal\_expense} 9/9, \texttt{scan\_value\_alteration} 14/18,
-\texttt{scan\_ineligible\_credit\_desc} 6/9. Zero recall on
-\texttt{cutoff\_violation} (0/18), \texttt{sequence\_gap} (0/12) and
-\texttt{transitoria\_parking} (0/9); near-zero on
-\texttt{pis\_cofins\_ineligible\_credit} (1/12). The frontier agent reads
-physical evidence fluently but does not exercise book-side judgment: temporal
-cutoff reasoning in the journal itself, sequence-absence inference, and
-transitória classification remain unattempted or uncommitted. The scan classes
-transfer the multimodal capability directly; the judgment classes are where
-the loss concentrates.
+\begin{table}[!htb]
+\centering\footnotesize
+\input{tables/v2_contrasts}
+\caption{v2.0 paired bootstrap contrasts over shared worlds (10{,}000 resamples,
+seed 11, neutral profile, R\$250 FP rework). Positive $\Delta$EL favours the
+second arm; bold entries exclude zero.}
+\label{tab:v2contrasts}
+\end{table}
+
+\paragraph{Scan-class noise crossover and D033 audit.} Table~\ref{tab:v2scan}
+decomposes recall across the four scan-substantive classes. Under
+\texttt{clean} scans, 20 lines of regex (\texttt{ocr\_rules}) achieve 100\%
+recall because the synthetic trigger phrases are lexically clean. Under
+\texttt{noisy\_scan}, however, Tesseract degradation collapses
+\texttt{ocr\_rules} to 0\% on \texttt{scan\_ineligible\_credit\_desc} and 33\%
+on \texttt{scan\_value\_alteration}, where \texttt{gemini-flash} already
+outperforms the regex floor (33\% vs.\ 0\% and 53\% vs.\ 33\%) even while
+reading only the same degraded OCR text.
+
+A post-v2.0 code audit (D033 in \texttt{docs/DECISIONS.md}) uncovered three
+implementation defects that confounded the v2.0 matrix and must be disclosed
+before drawing capability conclusions:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{Broken \texttt{adjudicate\_warning} schema.} \texttt{TOOLS\_V2}
+  advertised \texttt{(warning\_id, verdict: "confirmed"|"benign")}, while
+  \texttt{AuditoriaEnvV2.\_t\_adjudicate} expected \texttt{(finding\_id,
+  verdict: "confirm"|"dismiss")}. Across all v2.0 trajectories, 228 of 243
+  adjudication calls failed with schema errors, artificially forcing 0/12
+  recall on \texttt{sequence\_gap} for every agent arm (vs.\ 4/4 for
+  \texttt{malha\_rules}).
+\item \textbf{Mismatched SQL \texttt{schema\_text}.} \texttt{KEY\_COLS}
+  advertised nonexistent column names across six tables (\texttt{dc},
+  \texttt{descr}, \texttt{vl\_tot\_ap}, \texttt{nnf}, \texttt{vnf},
+  \texttt{bbox}), burning agent turns on SQL error recovery.
+\item \textbf{Text-only \texttt{inspect\_scan}.} No v2.0 arm ever received scan
+  PNG pixels; both agents and \texttt{ocr\_rules} read only cached Tesseract
+  text.
+\end{enumerate}
+All three defects are fixed and regression-tested in v2.1, together with a
+true vision-language arm (\texttt{agent\_v2\_vlm}) that attaches scan PNGs on
+\texttt{inspect\_scan} and a balanced prompt covering both book-side and
+scan-side substantive classes (\texttt{scripts/run\_v21\_all.sh}). Frozen v2.0
+rows are preserved unmodified as the pre-fix record.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\input{tables/v2_scan_noise}
+\caption{v2.0 per-class recall on the four scan-substantive classes across
+noise regimes. \texttt{ocr\_rules} dominates \texttt{clean} scans (100\%) but
+collapses on noisy \texttt{scan\_ineligible\_credit\_desc} (0\%) and
+\texttt{scan\_value\_alteration} (33\%), where \texttt{gemini-flash} leads
+even without pixel access.}
+\label{tab:v2scan}
+\end{table}
 
 \section{Capability measurement}
 \label{sec:capability}
@@ -470,29 +513,26 @@ stochastic engagement. Same task, same budget, different geometry.}
 \label{fig:geometry}
 \end{figure}
 
-\paragraph{Where the loss lives.} Loss decomposition on the completed
-cells locates the agent's deficit almost entirely in missed-defect fines, not
-over-flagging: for \textsc{deepseek-flash} with ledger enforcement on clean
+\paragraph{Where the loss lives (v2.0).} Loss decomposition on the completed
+v2.0 cells locates the agent's deficit almost entirely in missed-defect fines,
+not over-flagging: for \texttt{agent\_v2\_ledger+deepseek-flash} on clean
 worlds, FP rework is 1.5\% of total priced loss and missed-defect fines are
-98.5\%. The ledger mechanism therefore cannot move the outcome for this model
-class --- H2's premise (an over-flagging policy) is absent --- and the
-headline gap to the floor is a recall gap, concentrated in exactly the
-classes that separate the arms. Per-class recall makes the structure legible:
-the deterministic floor is perfect on every scan-substantive class (it reads
-the OCR layer deterministically, where even frontier agents misread or never
-open a third of the scans) and perfect on \texttt{sequence\_gap} (0.12+ for
-agents: they do not perform the absence-of-a-row inference), while both floor
-and agents score zero on the judgment classes (\texttt{cutoff\_violation},
-\texttt{pis\_cofins\_ineligible\_credit}, \texttt{transitoria\_parking}) that
-define the agent's theoretical upside. The priced result follows: the floor
-wins absolutely at every noise level even though its expected loss
-degrades far faster than the agents' under scan noise (76\% versus
-~8\% clean$\to$noisy on the paired deepseek cells) --- robustness and
-absolute performance decouple. The agent
-advantage hypothesized in H1--H3 exists in the taxonomy but is not realized
-by any evaluated policy: the margin, if it exists, is exactly the judgment
-classes, and unlocking it is the stated purpose of Stage-2 reinforcement
-rather than a property of prompted agents.
+98.5\% (0.9\% FP share for \texttt{gemini-flash}). The ledger mechanism
+therefore cannot move the outcome for these non-over-flagging flash models ---
+H2's premise is absent --- and the headline gap to the floor is a recall gap.
+Per-class recall separates three distinct causes: (i) on \texttt{sequence\_gap},
+0/12 recall was an instrumentation artifact of the D033
+\texttt{adjudicate\_warning} schema bug rather than an agent reasoning failure;
+(ii) on clean scans, \texttt{ocr\_rules} hits 100\% while text-only agents miss
+a fraction of \texttt{scan\_value\_alteration} and
+\texttt{scan\_ineligible\_credit\_desc}; and (iii) on book-side judgment
+classes (\texttt{cutoff\_violation} 0/18, \texttt{transitoria\_parking} 0/9,
+\texttt{pis\_cofins\_ineligible\_credit} 0--8\%), both the floor and the v2.0
+flash arms score near zero (in contrast to v1's \texttt{gemini-hydrogen}
+0.578 substantive recall, reflecting both the D030 flash-model downgrade and
+v2.0's scan-focused system prompt). Unlocking the judgment slice and testing
+true pixel-level vision under scan noise are the explicit targets of the D033
+v2.1 protocol.
 
 \section{Trainability at 8B scale}
 \label{sec:trainability}
@@ -514,17 +554,20 @@ these are distinguishable only behaviorally: the strengthened gate (flags on
 measurement is confirmatory and total: across all thirty test worlds the
 depth-fixed checkpoint emits \emph{zero} model-origin findings in 25-call
 episodes whose every call is well-formed (mean 24.9/25) --- every true
-positive in its scored episodes is the deterministic pre-pass's, its mean
-priced loss (R\$19{,}645) is \emph{worse} than the floor it nominally
-improves on (R\$15{,}761 for \textsc{malha\_rules}), and its citation
-protocol is never exercised because it never commits. Format-perfect,
-judgment-absent. Imitation over a
-templated expert distribution teaches the shape of audit actions without
-their decision structure; the corruption is invisible to the loss curve
-(0.059 at convergence). This is the designed motivation for Stage 2:
-reinforcement on verifiable rewards is the mechanism that shapes judgment,
-and the pre-registered reversal clause (reward variance over world groups)
-is the screen for whether the base policy emits enough signal to reinforce.
+positive in its scored episodes is the deterministic pre-pass's, and its mean
+priced loss (R\$19{,}645) is higher than \texttt{malha\_rules} (R\$15{,}719)
+because \texttt{AuditoriaEnvV2} routes \texttt{sequence\_gap} into open
+warnings requiring adjudication, which the zero-action SFT policy never
+performs. Format-perfect, judgment-absent. Imitation over a templated expert
+distribution teaches the shape of audit actions without their decision
+structure; the corruption is invisible to the loss curve (0.059 at
+convergence). Subsequent Stage-2 GRPO smoke runs from both SFT and base
+initialisations under unshaped terminal reward also recorded
+\texttt{reward\_std} $= 0.0$ on 3/3 iterations (D032); the D033 audit
+further identified that \texttt{training/mlx\_grpo.py} had omitted both
+\texttt{tools=TOOLS\_V2} chat-template injection and the programmatic
+ledger-shaped warm-up reward specified in \texttt{V2\_PLAN.md}~\S5.3, both of
+which are now implemented for the v2.1 H4 run.
 
 
 \label{sec:training}

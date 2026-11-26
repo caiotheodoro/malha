@@ -190,13 +190,13 @@ TOOLS_V2 = [
         "parameters": {"type": "object", "properties": {}, "required": []}}},
     {"type": "function", "function": {
         "name": "adjudicate_warning",
-        "description": "Resolve an open warning (e.g. MALHA-SEQ-GAP) as real or benign, with citations.",
+        "description": "Resolve an open warning (e.g. MALHA-SEQ-GAP) as confirm or dismiss, citing receipts.",
         "parameters": {"type": "object", "properties": {
             "warning_id": {"type": "string"},
-            "verdict": {"type": "string", "enum": ["confirmed", "benign"]},
-            "detail": {"type": "string"},
+            "verdict": {"type": "string", "enum": ["confirm", "dismiss"]},
+            "rationale": {"type": "string"},
             "receipt_ids": {"type": "array", "items": {"type": "string"}}},
-            "required": ["warning_id", "verdict"]}}},
+            "required": ["warning_id", "verdict", "receipt_ids"]}}},
     {"type": "function", "function": {
         "name": "flag_finding",
         "description": "Record an audit finding. receipt_ids MUST cite receipts minted by "
@@ -217,13 +217,21 @@ TOOLS_V2 = [
 SYSTEM_V2 = """Você é um auditor fiscal analisando a escrituração SPED de uma empresa
 brasileira. O pré-pass determinístico JÁ rodou: achados estruturais estão
 travados no Trust Ledger — não os repita (duplicata rejeitada). Seu trabalho
-é o resíduo substantivo: julgar documentos, não re-derivar o baseline.
+é o resíduo substantivo (nos livros E no papel) e a adjudicação de warnings.
 
-Procure no papel (ocr_docs/ocr_spans via SQL, inspect_scan para bbox):
-- recibo de viagem com conteúdo pessoal/lazer vs histórico "técnico"
-- canhoto com carimbo de entrega em janeiro vs NF-e de dezembro
-- DANFE cujo total difere do valor escriturado
-- CFOP creditável cuja descrição real é bem não-creditável
+1) Resíduo substantivo NOS LIVROS (SQL sobre ecd_i050/i155/i200/i250, efd_c100/c170, nfe_xml):
+- cutoff_violation: NF-e/documento emitido em um mês/ano mas lançado em período seguinte (compare efd_c100.dt_doc / nfe_xml.dt_emi com postings.dt_lcto / ecd_i200.dt_lcto).
+- pis_cofins_ineligible_credit: crédito de PIS/COFINS (vl_pis/vl_cofins > 0) em efd_c170 sobre item/CFOP não creditável ou despesa vedada.
+- transitoria_parking: saldo relevante estacionado em conta transitória/a classificar no fechamento (consulte ecd_i050 + ecd_i155 em 2025-12 e ecd_i250).
+- expense_personal_mixed: despesa pessoal/lazer lançada como despesa operacional no próprio histórico contábil (ecd_i250.hist).
+- Warnings abertos (ex. sequence_gap): verifique via SQL e chame adjudicate_warning(warning_id, verdict="confirm"|"dismiss", receipt_ids=[...]).
+
+2) Resíduo substantivo NO PAPEL (ocr_docs/ocr_spans via SQL, inspect_scan para detalhe/imagem):
+- scan_personal_expense: recibo de viagem com conteúdo pessoal/lazer vs histórico contábil "técnico".
+- scan_cutoff_delivery: canhoto com carimbo de entrega em janeiro vs NF-e de dezembro.
+- scan_value_alteration: DANFE cujo total no papel difere do valor escriturado.
+- scan_ineligible_credit_desc: CFOP creditável cuja descrição no papel é bem não-creditável.
+Se o OCR estiver com confiança baixa ou texto corrompido, chame inspect_scan(doc_id) para inspecionar o documento.
 
 Distinção de classes: quando o histórico contábil é empresarial/normal e só
 o PAPEL revela o problema, a classe é scan_* (scan_personal_expense etc.).
@@ -252,7 +260,16 @@ Regras duras:
 
 
 class ApiArmV2(ApiArm):
-    """v2 driver: same OpenAI-compatible loop, v2 tool surface + prompt."""
+    """v2 driver: same OpenAI-compatible loop, v2 tool surface + prompt.
+    When vision=True, inspect_scan also attaches the actual scan PNG as an
+    image_url block so multimodal models can recover OCR-garbled pixels."""
+
+    def __init__(self, model: str, base_url: str, api_key: str,
+                 max_calls: int = 25, temperature: float = 0.0,
+                 headers: dict | None = None, vision: bool = False):
+        super().__init__(model, base_url, api_key, max_calls=max_calls,
+                         temperature=temperature, headers=headers)
+        self.vision = vision
 
     def run(self, env, traj_path: Path | None = None) -> dict:
         obs = env.reset()
@@ -276,6 +293,7 @@ class ApiArmV2(ApiArm):
             traj.append({"model_out": msg.model_dump(exclude_none=True)})
             if not msg.tool_calls:
                 continue
+            pending_images: list[tuple[str, str]] = []
             for tc in msg.tool_calls:
                 args = json.loads(tc.function.arguments or "{}")
                 action = Action(kind=tc.function.name, args=args)
@@ -284,8 +302,23 @@ class ApiArmV2(ApiArm):
                              "obs": ob.result[:2000]})
                 messages.append({"role": "tool", "tool_call_id": tc.id,
                                  "content": ob.result[:2000]})
+                if self.vision and tc.function.name == "inspect_scan" and ob.ok:
+                    doc_id = args.get("doc_id", "")
+                    b64 = env.scan_image_b64(doc_id, bbox=args.get("bbox"))
+                    if b64:
+                        pending_images.append((doc_id, b64))
                 if env.done:
                     break
+            if pending_images and not env.done:
+                content: list[dict] = [{"type": "text", "text": (
+                    "Imagem(ns) escaneada(s) anexada(s) para inspeção visual direta "
+                    "(use os pixels para corrigir eventuais erros do OCR): "
+                    + ", ".join(d for d, _ in pending_images))}]
+                for _doc_id, b64 in pending_images:
+                    content.append({"type": "image_url",
+                                    "image_url": {"url": f"data:image/png;base64,{b64}"}})
+                messages.append({"role": "user", "content": content})
+                traj.append({"vision_attached": [d for d, _ in pending_images]})
             if env.done:
                 break
         if not env.done:
@@ -294,22 +327,32 @@ class ApiArmV2(ApiArm):
             traj_path.parent.mkdir(parents=True, exist_ok=True)
             traj_path.write_text("".join(json.dumps(t, ensure_ascii=False) + "\n"
                                          for t in traj))
-            # SFT-ready artifact: the exact message list, system prompt included
+            # SFT-ready artifact: strip huge base64 image payloads when logging
+            clean_msgs = []
+            for m in messages:
+                if isinstance(m.get("content"), list):
+                    clean_msgs.append({**m, "content": [
+                        {"type": "image_url", "image_url": {"url": "<omitted_b64>"}}
+                        if c.get("type") == "image_url" else c
+                        for c in m["content"]]})
+                else:
+                    clean_msgs.append(m)
             traj_path.with_suffix(".messages.json").write_text(
-                json.dumps({"messages": messages}, ensure_ascii=False))
+                json.dumps({"messages": clean_msgs}, ensure_ascii=False))
         out = env.result().model_dump()
         out["api_usage"] = usage
         return out
 
 
 def make_arm_v2(arm: str) -> ApiArmV2:
-    """agent_v2_sql / agent_v2_ledger share the underlying model config of
-    the plain arm name after the prefix — e.g. agent_v2_ledger+gemini-flash."""
+    """agent_v2_sql / agent_v2_ledger / agent_v2_vlm / agent_v2_fixed share
+    the underlying model config of the plain arm name after the prefix."""
     base = arm.split("+", 1)[1] if "+" in arm else "gemini-flash"
     cfg = ARMS[base]
     key = os.environ.get(cfg["env_key"]) if cfg["env_key"] else "local"
     if not key:
         raise RuntimeError(f"{cfg['env_key']} not set for arm {arm}")
+    vision = arm.startswith("agent_v2_vlm")
     return ApiArmV2(cfg["model"], cfg["base_url"], key,
-                    headers=cfg.get("headers"), max_calls=25)
+                    headers=cfg.get("headers"), max_calls=25, vision=vision)
 

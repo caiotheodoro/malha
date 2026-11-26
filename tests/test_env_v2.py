@@ -197,3 +197,36 @@ def test_ledger_export(world_nfe, tmp_path):
     env.export_ledger(out)
     lines = [json.loads(x) for x in out.read_text().splitlines()]
     assert lines[-1]["kind"] == "seal"
+
+
+def test_adjudicate_warning_matches_tools_v2_schema(world_seqgap):
+    """D033 regression test: TOOLS_V2 uses warning_id + confirm/dismiss."""
+    import re as _re
+    env = AuditoriaEnvV2(world_seqgap)
+    env.reset()
+    wid = next(iter(env.ledger.warnings))
+    r = env.step(Action(kind="sql_query", args={
+        "sql": "SELECT num_lcto FROM ecd_i200 ORDER BY line_no LIMIT 10"}))
+    rid = "rcpt_" + _re.findall(r"rcpt_(\d+)", r.result)[-1]
+    r = env.step(Action(kind="adjudicate_warning", args={
+        "warning_id": wid, "verdict": "confirm", "receipt_ids": [rid],
+        "rationale": "confirmed gap"}))
+    assert r.ok
+    env.step(Action(kind="submit"))
+    assert "sequence_gap" in [f.defect_class for f in env.result().findings]
+
+
+def test_scan_image_b64_returns_valid_png(tmp_path):
+    """D033 VLM arm: scan_image_b64 returns valid base64 PNG from visible scans."""
+    import base64
+    w = build_world(42, defect_classes=["scan_value_alteration"])
+    d = tmp_path / "w_scan"
+    emit(w, d, scan_noise="noisy_scan")
+    env = AuditoriaEnvV2(d)
+    env.reset()
+    scans = sorted(p.stem for p in (d / "docs" / "ocr").glob("*.json"))
+    assert scans
+    b64 = env.scan_image_b64(scans[0])
+    assert b64 is not None
+    raw = base64.b64decode(b64)
+    assert raw[:8] == b"\x89PNG\r\n\x1a\n"

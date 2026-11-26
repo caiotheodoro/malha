@@ -26,14 +26,24 @@ sys.path.insert(0, "src")
 from malha.env.env import AuditoriaEnvV2
 from malha.env.schema import Action
 from malha.eval.scorer import score
-from malha.model.api import SYSTEM_V2
+from malha.model.api import SYSTEM_V2, TOOLS_V2
 
 TOOL_RE = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.S)
 OUT = Path("results/v2/episodes_8b.jsonl")
 
 
+def _format_prompt(tok, messages: list[dict], use_tools: bool) -> str:
+    kw: dict = {"tokenize": False, "add_generation_prompt": True}
+    if use_tools:
+        kw["tools"] = TOOLS_V2
+    try:
+        return tok.apply_chat_template(messages, enable_thinking=False, **kw)
+    except TypeError:
+        return tok.apply_chat_template(messages, **kw)
+
+
 def run_episode(model, tok, seed: int, noise: str, variant: str,
-                max_turns: int = 25) -> dict:
+                max_turns: int = 25, use_tools: bool = True) -> dict:
     world = f"results/v2/pool/{noise}/seed{seed}"
     env = AuditoriaEnvV2(world, arm=variant, enforce_ledger=True)
     obs = env.reset()
@@ -45,8 +55,7 @@ def run_episode(model, tok, seed: int, noise: str, variant: str,
     wellformed = turns = 0
     t0 = time.time()
     for _ in range(max_turns):
-        prompt = tok.apply_chat_template(messages, tokenize=False,
-                                         add_generation_prompt=True)
+        prompt = _format_prompt(tok, messages, use_tools=use_tools)
         out = generate(model, tok, prompt=prompt, max_tokens=700, verbose=False)
         turns += 1
         m = TOOL_RE.search(out)
@@ -81,7 +90,7 @@ def run_episode(model, tok, seed: int, noise: str, variant: str,
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", default="sft", choices=["sft", "base"])
+    ap.add_argument("--variant", default="sft", choices=["sft", "base", "grpo"])
     ap.add_argument("--noise", default="clean")
     ap.add_argument("--seeds", default="501-530")
     ap.add_argument("--adapter", default="training/mlx_adapter")
@@ -96,6 +105,7 @@ def main() -> None:
                 r = json.loads(ln)
                 done.add((r["arm"], r["noise"], r["seed"]))
     variant = f"qwen3-8b-v2-{args.variant}" if args.variant != "base" else "qwen3-8b-base"
+    use_tools = args.variant in ("base", "grpo")
 
     from mlx_lm import load
     kw = {"adapter_path": args.adapter} if args.variant != "base" else {}
@@ -106,7 +116,8 @@ def main() -> None:
             if (variant, args.noise, seed) in done:
                 continue
             try:
-                row = run_episode(model, tok, seed, args.noise, variant)
+                row = run_episode(model, tok, seed, args.noise, variant,
+                                  use_tools=use_tools)
             except Exception as e:  # noqa: BLE001 — batch loop survives transient failures
                 row = {"arm": variant, "noise": args.noise, "seed": seed,
                        "error": str(e)[:200]}

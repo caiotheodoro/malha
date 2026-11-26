@@ -99,6 +99,17 @@ def test_select_only_enforcement(bad):
     assert validate_select(bad) is not None
 
 
+def test_key_cols_match_actual_schema(world):
+    """D033 regression test: every column advertised in schema_text must exist."""
+    from malha.env.sql_index import KEY_COLS
+    con = build_index(world)
+    for table, cols in KEY_COLS.items():
+        actual = {r[1] for r in con.execute(f'PRAGMA table_info("{table}")')}
+        assert actual, f"missing table {table}"
+        missing = [c for c in cols if c not in actual]
+        assert not missing, f"{table} KEY_COLS has nonexistent columns: {missing}"
+
+
 @pytest.mark.parametrize("good", [
     "SELECT num_doc FROM efd_c100",
     "select * from postings where vl > 10",

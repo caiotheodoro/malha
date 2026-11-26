@@ -481,11 +481,47 @@ class AuditoriaEnvV2:
                            result=f"finding {len(self.agent_findings)} recorded "
                                   f"(ledger-verified)")
 
+    def scan_image_b64(self, doc_id: str, bbox: list[int] | None = None,
+                       max_dim: int = 1200) -> str | None:
+        """Return base64-encoded PNG of a visible scan (cropped to bbox if
+        given) for true VLM arms. Never reads truth/."""
+        import base64
+        import io
+
+        from PIL import Image
+
+        ocr_path = self.dir / "docs" / "ocr" / f"{doc_id}.json"
+        if not ocr_path.exists():
+            return None
+        doc = json.loads(ocr_path.read_text())
+        rel = doc.get("rel_path", f"docs/scans/{doc_id}.png")
+        p = (self.dir / rel).resolve()
+        if not str(p).startswith(str(self.dir.resolve())) or "truth" in p.parts or not p.is_file():
+            return None
+        img = Image.open(p)
+        if bbox and len(bbox) == 4:
+            x0, y0, x1, y1 = [int(v) for v in bbox]
+            pad = 24
+            box = (max(0, x0 - pad), max(0, y0 - pad),
+                   min(img.width, x1 + pad), min(img.height, y1 + pad))
+            if box[2] > box[0] and box[3] > box[1]:
+                img = img.crop(box)
+        if max(img.width, img.height) > max_dim:
+            img.thumbnail((max_dim, max_dim))
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        return base64.b64encode(buf.getvalue()).decode("ascii")
+
     def _t_adjudicate(self, action: Action) -> Observation:
-        wid = action.args["finding_id"]
-        verdict = action.args.get("verdict", "")
+        wid = action.args.get("warning_id") or action.args.get("finding_id")
+        if not wid:
+            return Observation(ok=False, result="adjudicate_warning requires warning_id")
+        raw_verdict = str(action.args.get("verdict", "")).lower().strip()
+        verdict_map = {"confirm": "confirm", "confirmed": "confirm",
+                       "dismiss": "dismiss", "benign": "dismiss"}
+        verdict = verdict_map.get(raw_verdict, "")
         receipt_ids = list(action.args.get("receipt_ids", []) or [])
-        rationale = action.args.get("rationale", "")
+        rationale = action.args.get("rationale") or action.args.get("detail") or ""
         if verdict not in ("confirm", "dismiss"):
             return Observation(ok=False, result="verdict must be 'confirm' or 'dismiss'")
         w = self.ledger.warnings.get(wid)

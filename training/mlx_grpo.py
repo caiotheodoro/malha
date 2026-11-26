@@ -35,7 +35,7 @@ import mlx.optimizers as optim
 from malha.env.env import AuditoriaEnvV2
 from malha.env.schema import Action
 from malha.eval.scorer import score
-from malha.model.api import SYSTEM_V2
+from malha.model.api import SYSTEM_V2, TOOLS_V2
 
 TOOL_RE = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.S)
 REPORT = Path("training/grpo_report.json")
@@ -43,7 +43,42 @@ ADAPTER = "training/mlx_adapter_v2"
 OUT_ADAPTER = "training/mlx_adapter_grpo"
 
 
-def rollout(model, tok, seed: int, max_turns: int = 20) -> dict:
+def _format_prompt(tok, messages: list[dict]) -> str:
+    kw: dict = {"tokenize": False, "add_generation_prompt": True, "tools": TOOLS_V2}
+    try:
+        return tok.apply_chat_template(messages, enable_thinking=False, **kw)
+    except TypeError:
+        return tok.apply_chat_template(messages, **kw)
+
+
+def _retrieval_hits(env: AuditoriaEnvV2, defects: list[dict]) -> tuple[int, int]:
+    """Programmatic ledger shaping (V2_PLAN §5.3, zero LLM judge): count how
+    many non-baseline defect anchors were observed in minted receipts."""
+    baseline_keys = {(f.get("defect_class"), str(f.get("key", "")))
+                     for f in env.baseline_findings}
+    targets = []
+    for d in defects:
+        anchors = [str(a.get("key", "")) for a in d.get("anchors", []) if a.get("key")]
+        if any((d["defect_class"], k) in baseline_keys for k in anchors):
+            continue
+        if anchors:
+            targets.append(set(anchors))
+    if not targets:
+        return 0, 0
+    seen_keys: set[str] = set()
+    for rcpt in env.ledger.receipts.values():
+        for rec in rcpt.observed_records:
+            if rec.get("key"):
+                seen_keys.add(str(rec["key"]))
+        for tok_s in rcpt.observed_tokens:
+            seen_keys.add(str(tok_s))
+    hits = sum(1 for tset in targets if any(
+        any(k in sk for sk in seen_keys) for k in tset))
+    return hits, len(targets)
+
+
+def rollout(model, tok, seed: int, max_turns: int = 16,
+            shape_weight: float = 1.0) -> dict:
     """One sampled episode; returns reward + (prompt_ids, completion_ids) spans."""
     from mlx_lm.generate import generate_step
     from mlx_lm.sample_utils import make_sampler
@@ -59,18 +94,15 @@ def rollout(model, tok, seed: int, max_turns: int = 20) -> dict:
     spans: list[tuple[list[int], list[int]]] = []
     wellformed = 0
     for _ in range(max_turns):
-        prompt = tok.apply_chat_template(messages, tokenize=False,
-                                         add_generation_prompt=True)
+        prompt = _format_prompt(tok, messages)
         prompt_ids = tok.encode(prompt)
         completion_ids: list[int] = []
-        stop_at = None
         for tok_id, _lp in generate_step(prompt=mx.array(prompt_ids), model=model,
                                          max_tokens=600, sampler=sampler):
             completion_ids.append(int(tok_id))
             # stop once a full tool call closes — trailing text is noise
             txt = tok.decode(completion_ids[-40:])
             if "</tool_call>" in txt:
-                stop_at = len(completion_ids)
                 break
         out = tok.decode(completion_ids)
         spans.append((prompt_ids, completion_ids))
@@ -93,11 +125,20 @@ def rollout(model, tok, seed: int, max_turns: int = 20) -> dict:
     defects = json.loads(Path(world, "defects.json").read_text())
     receita = Decimal(json.loads(Path(world, "world.json").read_text())["truth_fields"]["receita_bruta"])
     s = score(defects, res["findings"], receita, "neutral")
-    reward = float(-Decimal(s["expected_loss_brl"]) / max(receita, Decimal("1")))
-    reward += 0.1 if res["submitted"] and wellformed >= 2 else 0.0
-    reward -= 0.05 * res.get("n_rejected", 0)
-    return {"seed": seed, "reward": reward, "spans": spans,
-            "tp": s["tp"], "fp": s["fp"], "fn": s["fn"],
+    r_loss = float(-Decimal(s["expected_loss_brl"]) / max(receita, Decimal("1")))
+    ret_hits, ret_total = _retrieval_hits(env, defects)
+    n_model_flags = len(env.agent_findings) + len(env.confirmed_warnings)
+    r_ledger = (
+        0.15 * (ret_hits / max(ret_total, 1))
+        + 0.15 * min(n_model_flags, max(len(defects), 1))
+        + (0.05 if res["submitted"] and wellformed >= 2 else 0.0)
+        - 0.02 * res.get("n_rejected", 0)
+    )
+    reward = r_loss + shape_weight * r_ledger
+    return {"seed": seed, "reward": reward, "r_loss": r_loss, "r_ledger": r_ledger,
+            "ret_hits": ret_hits, "ret_total": ret_total,
+            "n_model_flags": n_model_flags, "n_rejected": res.get("n_rejected", 0),
+            "spans": spans, "tp": s["tp"], "fp": s["fp"], "fn": s["fn"],
             "wellformed": wellformed, "submitted": res["submitted"]}
 
 
@@ -150,7 +191,8 @@ def main() -> None:
     t0 = time.time()
     for it in range(args.iters):
         seed = seeds[it % len(seeds)]
-        group = [rollout(model, tok, seed) for _ in range(args.samples)]
+        lam = max(0.2, 1.0 - 0.8 * (it / max(args.iters - 1, 1)))
+        group = [rollout(model, tok, seed, shape_weight=lam) for _ in range(args.samples)]
         rewards = [g["reward"] for g in group]
         mean_r = sum(rewards) / len(rewards)
         var_r = sum((r - mean_r) ** 2 for r in rewards) / len(rewards)
@@ -158,7 +200,10 @@ def main() -> None:
         if std_r < 1e-6:
             print(f"iter{it} seed{seed}: reward_std=0 — group skipped (reversal-clause telemetry)", flush=True)
             report["iters"].append({"iter": it, "seed": seed, "reward_mean": round(mean_r, 4),
-                                    "reward_std": 0.0, "skipped": True})
+                                    "reward_std": 0.0, "skipped": True,
+                                    "wellformed": sum(g["wellformed"] for g in group),
+                                    "ret_hits": sum(g["ret_hits"] for g in group),
+                                    "n_model_flags": sum(g["n_model_flags"] for g in group)})
             REPORT.write_text(json.dumps(report, indent=2))
             continue
         advs = [(r - mean_r) / std_r for r in rewards]
@@ -189,12 +234,23 @@ def main() -> None:
         mx.eval(model.parameters())
         row = {"iter": it, "seed": seed, "reward_mean": round(mean_r, 4),
                "reward_std": round(std_r, 4), "loss": float(loss_val),
-               "tp": sum(g["tp"] for g in group), "fp": sum(g["fp"] for g in group)}
+               "shape_weight": round(lam, 3),
+               "tp": sum(g["tp"] for g in group), "fp": sum(g["fp"] for g in group),
+               "wellformed": sum(g["wellformed"] for g in group),
+               "ret_hits": sum(g["ret_hits"] for g in group),
+               "n_model_flags": sum(g["n_model_flags"] for g in group),
+               "n_rejected": sum(g["n_rejected"] for g in group)}
+        report["validated"] = True
         report["iters"].append(row)
         print(f"iter{it} seed{seed}: R {mean_r:.3f}±{std_r:.3f} pg_loss {float(loss_val):.3f} "
-              f"tp{row['tp']} fp{row['fp']} ({time.time()-t0:.0f}s)", flush=True)
+              f"tp{row['tp']} fp{row['fp']} ret{row['ret_hits']} mf{row['n_model_flags']} "
+              f"wf{row['wellformed']} ({time.time()-t0:.0f}s)", flush=True)
         REPORT.write_text(json.dumps(report, indent=2))
     Path(OUT_ADAPTER).mkdir(parents=True, exist_ok=True)
+    # save adapter_config.json alongside adapters.safetensors so mlx_lm.load(adapter_path=...) works!
+    (Path(OUT_ADAPTER) / "adapter_config.json").write_text(json.dumps({
+        "fine_tune_type": "lora", "num_layers": 16,
+        "lora_parameters": {"rank": 16, "scale": 20.0, "dropout": 0.0}}, indent=2))
     model.save_weights(str(Path(OUT_ADAPTER) / "adapters.safetensors"))
     print(f"adapter saved to {OUT_ADAPTER}")
 

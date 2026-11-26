@@ -150,11 +150,14 @@ def main() -> None:
         rewards = [g["reward"] for g in group]
         mean_r = sum(rewards) / len(rewards)
         var_r = sum((r - mean_r) ** 2 for r in rewards) / len(rewards)
-        std_r = max(var_r ** 0.5, 1e-6)
-        advs = [(r - mean_r) / std_r for r in rewards]
+        std_r = var_r ** 0.5
         if std_r < 1e-6:
-            print(f"iter{it} seed{seed}: reward_std=0 — group skipped (reversal-clause telemetry)")
+            print(f"iter{it} seed{seed}: reward_std=0 — group skipped (reversal-clause telemetry)", flush=True)
+            report["iters"].append({"iter": it, "seed": seed, "reward_mean": round(mean_r, 4),
+                                    "reward_std": 0.0, "skipped": True})
+            REPORT.write_text(json.dumps(report, indent=2))
             continue
+        advs = [(r - mean_r) / std_r for r in rewards]
 
         def loss_fn(model):
             total = mx.array(0.0)

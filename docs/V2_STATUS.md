@@ -31,6 +31,16 @@
 - curation: `MALHA_TOOL_BUDGET_V2=15 uv run python -u scripts/curate_v2_traces.py --target 160 --family gemini-flash`
 - brew install tesseract-lang (por traineddata, 344MB)
 
+## UPDATE 2 (2026-11-25 late)
+- gemini-flash CLEAN MATRIX DONE (180/180); noise matrix auto-launched via chain,
+  was at 112/180 at checkpoint time
+- deepseek arm switched v4-pro -> v4.1-flash (D030, cost); 40 v4-pro rows purged;
+  matrix relaunched 4 workers. NOTE: v4.1-flash is ALSO a reasoning model —
+  episodes slow (reasoning burn per turn), first episodes land ~20-30min in.
+  Billing detail: zen shows billing_source go-plus (subscription allowance).
+- ollama killed (5GB freed); MLX SFT relaunched batch1/accum8/320iters — past
+  data prep without OOM at checkpoint time
+
 ## RESUME CHECKLIST (in order)
 0. READ FIRST: chain watchers are armed — when flash/deepseek clean matrices finish,
    noise matrices + v1 contrast auto-launch (scripts/chain_*.sh, logs /tmp/malha-chain.log).

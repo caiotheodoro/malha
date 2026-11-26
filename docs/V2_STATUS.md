@@ -57,6 +57,17 @@
   gemini quota — retry chain armed (error rows auto-refill on rerun).
 - cost measured exact: deepseek-flash $0.028/ep, ~$2.5 per 90-ep cell.
 
+## UPDATE 4 — retry bug fixed, GRPO implemented
+- genesis-must-be-first errors on noisy fill were the retry loop reusing envs
+  (double genesis). Fixed: fresh env per attempt. Relaunched; verify new rows
+  land clean before trusting the noisy fill.
+- GRPO fully implemented in training/mlx_grpo.py (generate_step API validated
+  against mlx_lm 0.32.2). UNVALIDATED end-to-end — smoke with --worlds 301-302
+  --samples 2 --iters 2 once memory frees. KNOWN RISK marked in code: adapter
+  weight persistence when re-wrapping with linear_to_lora_layers needs checking.
+- chain_sft_eval.sh armed: training exit -> gate probe -> if pass -> sft eval +
+  base eval, unattended. Watch /tmp/malha-chain.log.
+
 ## RESUME CHECKLIST (in order)
 0. READ FIRST: chain watchers are armed — when flash/deepseek clean matrices finish,
    noise matrices + v1 contrast auto-launch (scripts/chain_*.sh, logs /tmp/malha-chain.log).

@@ -287,6 +287,23 @@ Noise-invariant rows are exact by construction: these arms never read scans.}
 \label{tab:floor}
 \end{table}
 
+\paragraph{The class-conditional slice, v2.} On the clean-noise locked
+pool, the frontier arm's recall decomposes exactly along the substantive/judgment
+boundary the taxonomy was built to measure (preliminary, $n=87$ episodes of
+\texttt{agent\_v2\_ledger+gemini-flash}, diagnostic surface). Perfect recall on
+every rule-detectable class and --- the v2 addition --- on the scan-substantive
+classes the physical layer carries: \texttt{scan\_cutoff\_delivery} 15/15,
+\texttt{scan\_personal\_expense} 9/9, \texttt{scan\_value\_alteration} 14/18,
+\texttt{scan\_ineligible\_credit\_desc} 6/9. Zero recall on
+\texttt{cutoff\_violation} (0/18), \texttt{sequence\_gap} (0/12) and
+\texttt{transitoria\_parking} (0/9); near-zero on
+\texttt{pis\_cofins\_ineligible\_credit} (1/12). The frontier agent reads
+physical evidence fluently but does not exercise book-side judgment: temporal
+cutoff reasoning in the journal itself, sequence-absence inference, and
+transitória classification remain unattempted or uncommitted. The scan classes
+transfer the multimodal capability directly; the judgment classes are where
+the loss concentrates.
+
 \section{Capability measurement}
 \label{sec:capability}
 

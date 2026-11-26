@@ -41,6 +41,22 @@
 - ollama killed (5GB freed); MLX SFT relaunched batch1/accum8/320iters — past
   data prep without OOM at checkpoint time
 
+## UPDATE 3 (2026-11-25 night) — READ FIRST
+- SFT v1 checkpoint was DEGENERATE (instant-submit, 2-call episodes, tp from
+  baseline only) — D031. Expert traces regenerated with mandatory investigation
+  depth (scan inspect + postings cross-check + transitoria probe every world;
+  turns mean 6.8 min 4). SFT v2 retrain running -> training/mlx_adapter_v2,
+  log /tmp/malha-mlx-sft2.log. WHEN DONE: uv run python -u training/mlx_gate_probe.py
+  --adapter training/mlx_adapter_v2 (gate now requires flags on EACH probe world),
+  then uv run python -u training/mlx_eval.py --variant sft --adapter training/mlx_adapter_v2
+  AND --variant base (locked seeds, resumable into results/v2/episodes_8b.jsonl).
+- GRPO: training/mlx_grpo.py is a SCAFFOLD — rollout+reward correct, PG step
+  unimplemented. Validate generate_step API first. Modal path remains alternative.
+- matrix coverage at checkpoint: deepseek clean 180/180 mild 90/90 noisy filling;
+  gemini clean 176+holes mild 90/90 noisy 39+filling; v1 contrast blocked on
+  gemini quota — retry chain armed (error rows auto-refill on rerun).
+- cost measured exact: deepseek-flash $0.028/ep, ~$2.5 per 90-ep cell.
+
 ## RESUME CHECKLIST (in order)
 0. READ FIRST: chain watchers are armed — when flash/deepseek clean matrices finish,
    noise matrices + v1 contrast auto-launch (scripts/chain_*.sh, logs /tmp/malha-chain.log).

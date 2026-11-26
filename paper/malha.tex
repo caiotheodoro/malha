@@ -470,6 +470,28 @@ stochastic engagement. Same task, same budget, different geometry.}
 \label{fig:geometry}
 \end{figure}
 
+\paragraph{Where the loss lives.} Loss decomposition on the completed
+cells locates the agent's deficit almost entirely in missed-defect fines, not
+over-flagging: for \textsc{deepseek-flash} with ledger enforcement on clean
+worlds, FP rework is 1.5\% of total priced loss and missed-defect fines are
+98.5\%. The ledger mechanism therefore cannot move the outcome for this model
+class --- H2's premise (an over-flagging policy) is absent --- and the
+headline gap to the floor is a recall gap, concentrated in exactly the
+classes that separate the arms. Per-class recall makes the structure legible:
+the deterministic floor is perfect on every scan-substantive class (it reads
+the OCR layer deterministically, where even frontier agents misread or never
+open a third of the scans) and perfect on \texttt{sequence\_gap} (0.12+ for
+agents: they do not perform the absence-of-a-row inference), while both floor
+and agents score zero on the judgment classes (\texttt{cutoff\_violation},
+\texttt{pis\_cofins\_ineligible\_credit}, \texttt{transitoria\_parking}) that
+define the agent's theoretical upside. The priced result follows: the floor
+wins absolutely at every noise level even though its scan recall degrades
+four times faster than the agents' under noise (Section noise). The agent
+advantage hypothesized in H1--H3 exists in the taxonomy but is not realized
+by any evaluated policy: the margin, if it exists, is exactly the judgment
+classes, and unlocking it is the stated purpose of Stage-2 reinforcement
+rather than a property of prompted agents.
+
 \section{Trainability at 8B scale}
 \label{sec:trainability}
 

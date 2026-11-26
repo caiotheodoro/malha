@@ -146,18 +146,23 @@ def _one_episode(job: dict) -> dict:
     d = world_dir(job["seed"], job["noise"])
     defects, receita, wid = _world_ctx(d)
     arm_name = job["arm"]
+    # env construction lives inside the runner closure: retry attempts must
+    # get a FRESH env — reusing one re-runs reset() on a non-empty ledger and
+    # the genesis assertion (correctly) fires. Fresh env per attempt.
     if arm_name.startswith("agent_v1"):
         # v1 architecture contrast: v1 env (voluntary run_check, pagination
         # tools, no ledger) driven by the v1 driver — same underlying model
         family = arm_name.split("+", 1)[1] if "+" in arm_name else "gemini-flash"
-        env = AuditoriaEnv(d, arm=arm_name)
-        runner = lambda: make_arm(family).run(
-            env, ROOT / "traj" / f"{job['seed']}_{job['noise']}_{arm_name}_ep{job['episode']}.jsonl")
+        def runner(env=env, family=family):
+            return make_arm(family).run(
+                AuditoriaEnv(d, arm=arm_name),
+                ROOT / "traj" / f"{job['seed']}_{job['noise']}_{arm_name}_ep{job['episode']}.jsonl")
     else:
-        env = AuditoriaEnvV2(d, arm=arm_name,
-                             enforce_ledger=arm_name.startswith("agent_v2_ledger"))
-        runner = lambda: make_arm_v2(arm_name).run(
-            env, ROOT / "traj" / f"{job['seed']}_{job['noise']}_{arm_name}_ep{job['episode']}.jsonl")
+        def runner():
+            return make_arm_v2(arm_name).run(
+                AuditoriaEnvV2(d, arm=arm_name,
+                               enforce_ledger=arm_name.startswith("agent_v2_ledger")),
+                ROOT / "traj" / f"{job['seed']}_{job['noise']}_{arm_name}_ep{job['episode']}.jsonl")
     t0 = time.time()
     res = None
     err_txt = ""

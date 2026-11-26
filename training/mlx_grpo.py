@@ -125,7 +125,7 @@ def main() -> None:
     ap.add_argument("--samples", type=int, default=4)
     ap.add_argument("--iters", type=int, default=20)
     ap.add_argument("--lr", type=float, default=1e-5)
-    ap.add_argument("--adapter", default=ADAPTER)
+    ap.add_argument("--adapter", default=ADAPTER, help="path or 'none' for fresh-init on base")
     args = ap.parse_args()
     lo, hi = (int(x) for x in args.worlds.split("-"))
     seeds = list(range(lo, hi + 1))
@@ -139,7 +139,11 @@ def main() -> None:
     model.freeze()
     linear_to_lora_layers(model, num_layers=16,
                           config={"rank": 16, "scale": 20.0, "dropout": 0.0})
-    model.load_weights(str(Path(args.adapter) / "adapters.safetensors"), strict=False)
+    if args.adapter.lower() != "none":
+        model.load_weights(str(Path(args.adapter) / "adapters.safetensors"), strict=False)
+    # else: fresh LoRA on base — D031 salvage path. base emits flag attempts
+    # (12 rejections in the probe) so reward variance exists; SFT-init is
+    # measurably signal-free (reward_std=0 on all smoke groups).
     opt = optim.Adam(learning_rate=args.lr)
 
     report = {"iters": [], "validated": False}
@@ -190,6 +194,7 @@ def main() -> None:
         print(f"iter{it} seed{seed}: R {mean_r:.3f}±{std_r:.3f} pg_loss {float(loss_val):.3f} "
               f"tp{row['tp']} fp{row['fp']} ({time.time()-t0:.0f}s)", flush=True)
         REPORT.write_text(json.dumps(report, indent=2))
+    Path(OUT_ADAPTER).mkdir(parents=True, exist_ok=True)
     model.save_weights(str(Path(OUT_ADAPTER) / "adapters.safetensors"))
     print(f"adapter saved to {OUT_ADAPTER}")
 

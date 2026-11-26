@@ -54,13 +54,9 @@ def _format_prompt(tok, messages: list[dict]) -> str:
 def _retrieval_hits(env: AuditoriaEnvV2, defects: list[dict]) -> tuple[int, int]:
     """Programmatic ledger shaping (V2_PLAN §5.3, zero LLM judge): count how
     many non-baseline defect anchors were observed in minted receipts."""
-    baseline_keys = {(f.get("defect_class"), str(f.get("key", "")))
-                     for f in env.baseline_findings}
     targets = []
     for d in defects:
         anchors = [str(a.get("key", "")) for a in d.get("anchors", []) if a.get("key")]
-        if any((d["defect_class"], k) in baseline_keys for k in anchors):
-            continue
         if anchors:
             targets.append(set(anchors))
     if not targets:
@@ -107,7 +103,10 @@ def rollout(model, tok, seed: int, max_turns: int = 16,
         out = tok.decode(completion_ids)
         spans.append((prompt_ids, completion_ids))
         messages.append({"role": "assistant", "content": out})
-        m = TOOL_RE.search(out)
+        # qwen3's template pre-fills the opening <tool_call> tag in the PROMPT;
+        # completions start with bare JSON. prepend the opener so call #1 parses
+        # (eval only ever counted later calls — same bug, masked by long generation)
+        m = TOOL_RE.search("<tool_call>" + out)
         if not m:
             continue
         wellformed += 1

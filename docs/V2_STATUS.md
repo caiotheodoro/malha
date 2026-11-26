@@ -100,3 +100,16 @@
 ## KEYS/INFRA
 - .env has GEMINI_API_KEY, OPENCODE_API_KEY (deepseek needs x-opencode-session header — already in api.py)
 - Modal creds at ~/.modal.toml (T4 free credits); no kaggle creds
+
+
+## 2026-11-26 — imitation ceiling confirmatory; grpo smoke in flight
+
+- SFT locked-seed eval COMPLETE (30/30): zero model-origin findings; tp34/fn37 all baseline;
+  mean loss R$19,645 (worse than malha_rules floor 15,761). wf 24.9/25, rej 0. Confirms
+  imitation ceiling as the paper's central trainability negative result.
+- GRPO smoke auto-fired by chain_eval_then_grpo.sh after eval completion. Fixed before firing:
+  zero-variance skip bug (was dead code, advantages inflated 1e6x), per-span grad accumulation
+  (batched graph would OOM). Chain guards full-grpo launch on nonzero reward_std.
+- gemini noisy fill progressing under persistent 1-worker chain; v1 queued behind.
+- NEXT: smoke verdict decides branch — nonzero variance → full grpo (20 iters, seeds 301-308);
+  zero variance → data/init repair needed (consider base-init GRPO: base DID flag in probe).

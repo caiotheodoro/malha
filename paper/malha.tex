@@ -485,8 +485,10 @@ agents: they do not perform the absence-of-a-row inference), while both floor
 and agents score zero on the judgment classes (\texttt{cutoff\_violation},
 \texttt{pis\_cofins\_ineligible\_credit}, \texttt{transitoria\_parking}) that
 define the agent's theoretical upside. The priced result follows: the floor
-wins absolutely at every noise level even though its scan recall degrades
-four times faster than the agents' under noise (Section noise). The agent
+wins absolutely at every noise level even though its expected loss
+degrades far faster than the agents' under scan noise (76\% versus
+~8\% clean$\to$noisy on the paired deepseek cells) --- robustness and
+absolute performance decouple. The agent
 advantage hypothesized in H1--H3 exists in the taxonomy but is not realized
 by any evaluated policy: the margin, if it exists, is exactly the judgment
 classes, and unlocking it is the stated purpose of Stage-2 reinforcement

@@ -518,3 +518,48 @@ preserved untouched as the pre-fix baseline. All post-fix runs write to
 original pre-registered v2.0 rows. Reversal clause: if `agent_v2_vlm` still
 fails to beat `ocr_rules` on `noisy_scan`, or if ledger-shaped GRPO still fails
 to beat `qwen3-8b-base`, both negative results stand without further tuning.
+
+## D034 — template-prefill postmortem and corrected 8B locked-seed verdict (2026-11-27)
+
+All 8B eval rows before commit `eval: same template-prefill parsing fix` are
+corrupted and frozen out of analysis: Qwen3's chat template pre-fills the
+opening `<tool_call>` tag in the prompt, so the parser missed the first emitted
+call of every turn and the harness executed a later call instead. The correct
+post-fix measurement is `results/v2/qwen8b_postfix_analysis.json` (30/30 locked
+seeds for both arms, seeds 501–530).
+
+The decomposition matters: v2 episode scores are UNION scores — deterministic
+baseline findings are locked before the agent acts and must not be mistaken for
+model capability. Under the corrected harness:
+
+- Union expected loss: base R$17,787 vs SFT R$19,645 mean. Paired bootstrap
+  SFT−base = +R$1,857, CI95 [−R$142, +R$4,883]; not separated.
+- Base emitted 22 model-origin/adjudicated findings across 30 episodes, but
+  only 7 matched any injected defect and only 2 were marginal true positives
+  beyond the deterministic baseline (both `sequence_gap` adjudications);
+  18/30 episodes had zero model-origin findings.
+- SFT emitted zero model-origin findings in 30/30 episodes and therefore zero
+  marginal true positives beyond baseline.
+- Neither arm recovered any book-judgment or scan-substantive instance. The
+  high union recall on engine-detectable classes is baseline recall, not 8B
+  reasoning.
+
+Postmortem correction to the earlier imitation-ceiling language: the pre-fix
+numbers did not prove the ceiling. The corrected numbers do prove the narrower
+SFT result — imitation contributes no measured capability beyond the locked
+deterministic baseline — while base Qwen shows sparse but mostly non-marginal
+flag/adjudication behavior. The unresolved capability gap is substantive book
+judgment plus scan perception, not basic tool syntax.
+
+## D035 — GRPO shaping anneal floors at 0.2, not zero (2026-11-27)
+
+`training/mlx_grpo.py` implements the ledger-shaped warm-up coefficient as
+`max(0.2, 1.0 - 0.8 * iter/(iters-1))`, whereas the plan text described the
+shaping term as annealed to zero. Rationale: a nonzero floor preserves dense
+retrieval/flag-verification signal late enough to measure whether RL can start
+at all; annealing exactly to zero would collapse back to the terminal-reward
+case already shown to have zero variance. This is a training-design deviation,
+not an eval-harness change: locked evals are unscaffolded and comparable.
+Reversal clause: if the run validates, the final H4 eval comparison must be
+made against base at the same locked seeds and any residual shaping effect is
+excluded because shaping is training-time reward only.

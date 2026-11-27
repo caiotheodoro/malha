@@ -644,3 +644,19 @@ Reversal clause: if the corrected run cannot sustain nonzero reward variance,
 that negative result is attributable to the corrected reward/compute budget,
 not to the invalidated first run; if it validates and trains, locked evaluation
 remains unscaffolded pure statutory loss exactly as pre-registered.
+
+## D039 — residual local-GRPO protocol simplifications (2026-11-27)
+
+Even after D036/D038, the Apple-Silicon MLX run is a bounded local implementation
+of the planned GRPO experiment, not a bit-exact execution of every training
+scaffold in `V2_PLAN.md` §5.3. The remaining simplifications are: no frozen
+reference-model KL term (the planned $\beta=0.01$ KL is omitted to avoid a second
+8B forward model in unified memory), no dynamic-sampling solve-rate band (the
+fixed train seeds 301–308 are cycled instead), training rollouts use 16 turns and
+512 new tokens per turn while locked evaluation uses 25 turns and 700 new tokens,
+and left-truncation at `MAX_CTX=4096` can remove early instructions on long
+histories. These choices bias toward a conservative compute-feasibility test:
+they can make training weaker or train/eval behaviour mismatched, but they do not
+scaffold the locked evaluation itself. Reversal clause: any H4 result must be
+reported with these exact simplifications; a negative result does not refute
+full-KL, dynamically sampled, longer-horizon GRPO at larger compute.

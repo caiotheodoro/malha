@@ -1,0 +1,26 @@
+{
+  "iters": [
+    {
+      "iter": 0,
+      "seed": 301,
+      "reward_mean": 0.0,
+      "reward_std": 0.0,
+      "skipped": true
+    },
+    {
+      "iter": 1,
+      "seed": 302,
+      "reward_mean": -0.0012,
+      "reward_std": 0.0,
+      "skipped": true
+    },
+    {
+      "iter": 2,
+      "seed": 301,
+      "reward_mean": 0.0,
+      "reward_std": 0.0,
+      "skipped": true
+    }
+  ],
+  "validated": false
+}

@@ -163,3 +163,34 @@ shaping no longer excludes baseline anchors.
 RUNNING: fixed shaped grpo (/tmp/malha-v21-grpo2.log). WATCH training/grpo_report.json —
 validated=True means nonzero variance finally. Then: rerun base+sft evals with fixed harness
 (numbers will change), finish vlm matrix cells, rebuild tables, paper.
+
+## 2026-11-27 late — validated analysis backed up; corrected GRPO restarting
+
+DONE:
+- Corrected post-prefill 8B decomposition committed (`results/v2/qwen8b_postfix_analysis.json`).
+- Complete v2.1 VLM matrix and same-model `fixed+glm` noisy control committed; all remaining
+  VLM/fixed+glm trajectories committed.
+- Final tables regenerated: scan-class recall, exact measured-token API costs, paired H1
+  sensitivity grid. Important correction: H1 mean advantage is positive in all 6 sensitivity
+  cells but bootstrap-separated in only 5/6; conservative + R$1500 FP crosses zero.
+- Paper/blog/Zenodo/PDF corrected for that caveat; exact cost table included.
+- `make validate` green: 85 passed, ruff green.
+- Filtered backup branch pushed: `v21-backup-snapshot` commit `9d8d88f8` (excludes regenerable
+  world pools and all safetensors weights).
+- D037 model-substitution confounds, D038 reward-scaling flag-spam hack, D039 residual local
+  GRPO simplifications recorded.
+
+RUNNING/BLOCKED:
+- Corrected GRPO: PID wrapper 67220 / real 67221, log `/tmp/malha-v21-grpo6.log`, report
+  `training/grpo_report_corrected.json`, output `training/mlx_adapter_grpo_corrected`.
+  At this checkpoint it is still in iter0 sample0 because it is sharing GPU with the invalid run.
+- INVALID contaminated GRPO still running because local process-control approval was not granted:
+  wrapper 68155 / real 68158, log `/tmp/malha-v21-grpo5.log`, currently around iter5. It should be
+  stopped manually or by approving the pending local command: `kill 68158 68155`.
+  Do not use `training/grpo_report.json` or `training/mlx_adapter_grpo` as H4 evidence; they are
+  contaminated by D038's reward-scaling bug.
+- `agent_v1` contrast is quota-blocked on both routes: Gemini 429; GLM/OpenCode Go weekly quota
+  429, reset approximately 2d 6h from 2026-11-27 13:50 -03. Error rows are committed and resume-safe.
+  Retry when quota resets:
+  `uv run python -u scripts/run_v2_ablation.py api --family glm-flash --variants agent_v1 --noises clean --episodes 3 --workers 2 --out episodes_v21.jsonl`
+  or the original Gemini command in the issue.

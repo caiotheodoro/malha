@@ -614,3 +614,31 @@ same-model control does not separate, paper language must say only that the
 measured GLM vision arm beats the OCR/noisy baselines, not that vision in
 general or frontier reasoning caused the result; no v2.1 claim is extrapolated
 to deepseek-pro, gemini-pro, or frontier reasoning models without a new arm.
+
+## D038 — GRPO reward scaling corrected after observing flag-spam hacking (2026-11-27)
+
+The first bounded MLX run validated mechanically (`reward_std > 0`) but exposed
+a reward-design implementation error before H4 could be interpreted. Its loss
+term was normalized by `receita`, while the shaping terms were unnormalized
+constants: up to +0.15 per verified flag capped only by defect count, plus a
+submission bonus. With receita around R$200k, one verified-flag bonus was worth
+roughly R$30k of statutory loss — far outside the `V2_PLAN.md` §5.3 relative
+weighting of +R$500 against multi-thousand-BRL episode losses. The behavior
+immediately predicted by that error appeared in the run itself: mean reward
+rose 0.0025 → 0.1194 → 0.3734 over iterations 0–2 while false positives rose
+0 → 3 → 13 and `n_model_flags` rose 0 → 3 → 13. Those iterations are therefore
+evidence of reward hacking under a misspecified scaffold, not evidence of audit
+capability or of H4.
+
+The corrected implementation preserves the plan's relative BRL weighting while
+keeping the report's receita-normalized units: the +R$500 retrieval/verified-flag
+terms and −R$100 rejection penalty are divided by the same receita as the loss
+term; the verified-flag term is binary (crossing the ledger-verification
+threshold once), not per-flag; and the undocumented submission bonus is removed.
+The pre-correction report is frozen as
+`training/grpo_report_reward_scaling_bug.json`; training restarts from the base
+LoRA rather than continuing a checkpoint already optimized toward the hack.
+Reversal clause: if the corrected run cannot sustain nonzero reward variance,
+that negative result is attributable to the corrected reward/compute budget,
+not to the invalidated first run; if it validates and trains, locked evaluation
+remains unscaffolded pure statutory loss exactly as pre-registered.

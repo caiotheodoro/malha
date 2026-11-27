@@ -8,7 +8,7 @@ clause fires if reward_std == 0 on >80% of screened worlds.
 
 Design (pre-reg §8 Stage 2):
 - group of K sampled rollouts per training world (temperature 0.9)
-- reward: -loss/receita + 0.1 submitted-with-depth bonus - 0.05 per rejection
+- reward: -loss/receita + receita-scaled V2_PLAN retrieval/verified-flag shaping
 - advantage: (r - group_mean) / (group_std + 1e-6); zero-advantage groups skipped
 - PG update over LoRA params only: maximize advantage-weighted completion
   logprobs; per-turn sequences keep memory bounded (prompt+completion ~2-4k)
@@ -166,11 +166,17 @@ def rollout(model, tok, seed: int, max_turns: int = 16,
     r_loss = float(-Decimal(s["expected_loss_brl"]) / max(receita, Decimal(1)))
     ret_hits, ret_total = _retrieval_hits(env, defects)
     n_model_flags = len(env.agent_findings) + len(env.confirmed_warnings)
+    # V2_PLAN §5.3 prices shaping in BRL units against raw statutory loss.
+    # Because r_loss is reported as a fraction of receita, scale the shaping
+    # terms by the same receita so the planned relative weight is preserved.
+    # In particular the verified-flag bonus is binary: it rewards crossing the
+    # ledger-verification threshold once and cannot be farmed by flag spam.
+    hit500 = float(Decimal(500) / max(receita, Decimal(1)))
+    hit100 = float(Decimal(100) / max(receita, Decimal(1)))
     r_ledger = (
-        0.15 * (ret_hits / max(ret_total, 1))
-        + 0.15 * min(n_model_flags, max(len(defects), 1))
-        + (0.05 if res["submitted"] and wellformed >= 2 else 0.0)
-        - 0.02 * res.get("n_rejected", 0)
+        hit500 * (ret_hits / max(ret_total, 1))
+        + (hit500 if n_model_flags else 0.0)
+        - hit100 * res.get("n_rejected", 0)
     )
     reward = r_loss + shape_weight * r_ledger
     return {"seed": seed, "reward": reward, "r_loss": r_loss, "r_ledger": r_ledger,

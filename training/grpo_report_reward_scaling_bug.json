@@ -1,0 +1,59 @@
+{
+  "iters": [
+    {
+      "iter": 0,
+      "seed": 301,
+      "reward_mean": 0.0025,
+      "reward_std": 0.0572,
+      "loss": 16.93505859375,
+      "shape_weight": 1.0,
+      "span_batch": 8,
+      "spans_total": 64,
+      "max_ctx": 4096,
+      "max_new": 512,
+      "tp": 4,
+      "fp": 0,
+      "wellformed": 33,
+      "ret_hits": 0,
+      "n_model_flags": 0,
+      "n_rejected": 7
+    },
+    {
+      "iter": 1,
+      "seed": 302,
+      "reward_mean": 0.1194,
+      "reward_std": 0.1349,
+      "loss": 0.63330078125,
+      "shape_weight": 0.947,
+      "span_batch": 8,
+      "spans_total": 64,
+      "max_ctx": 4096,
+      "max_new": 512,
+      "tp": 4,
+      "fp": 3,
+      "wellformed": 60,
+      "ret_hits": 0,
+      "n_model_flags": 3,
+      "n_rejected": 7
+    },
+    {
+      "iter": 2,
+      "seed": 303,
+      "reward_mean": 0.3734,
+      "reward_std": 0.1571,
+      "loss": -10.1187744140625,
+      "shape_weight": 0.893,
+      "span_batch": 8,
+      "spans_total": 64,
+      "max_ctx": 4096,
+      "max_new": 512,
+      "tp": 4,
+      "fp": 13,
+      "wellformed": 50,
+      "ret_hits": 6,
+      "n_model_flags": 13,
+      "n_rejected": 1
+    }
+  ],
+  "validated": true
+}

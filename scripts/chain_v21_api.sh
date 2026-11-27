@@ -2,7 +2,7 @@
 cd "$(dirname "$0")/.." || exit 1
 set -a; source .env 2>/dev/null; set +a
 # retry smoke until pass (quota storms expected), then launch v2.1 matrix
-for i in $(seq 1 12); do
+for i in $(seq 1 200); do
   if grep -q "VLM SMOKE" /tmp/malha-v21-smoke.log 2>/dev/null; then break; fi
   uv run python -u -c "
 import json

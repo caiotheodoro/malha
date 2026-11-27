@@ -39,10 +39,10 @@ LR = 1e-5
 KL_BETA = 0.01
 TRAIN_SEEDS = list(range(301, 421))     # pre-screened into the solve band
 SCREEN_N = 20                            # reversal-clause screen size
-ITERS = 30
-OUT = Path("/kaggle/working/grpo-v2")
-if not Path("/kaggle").exists():
-    OUT = Path("./grpo-v2-out")
+OUT = Path(os.environ.get("MALHA_GRPO_OUT",
+                          "/kaggle/working/grpo-v2" if Path("/kaggle").exists()
+                          else "./grpo-v2-out"))
+ITERS = int(os.environ.get("MALHA_GRPO_ITERS", "15"))
 
 from malha.env.env import AuditoriaEnvV2
 from malha.env.schema import Action
@@ -113,8 +113,15 @@ def rollout(model, tok, wdir: Path, temperature: float = 1.0) -> dict:
                 {"role": "user", "content": brief}]
     spans, n_calls = [], 0
     while n_calls < TOOL_BUDGET and not env.done:
-        text = tok.apply_chat_template(messages, tokenize=False,
-                                       add_generation_prompt=True, tools=TOOLS_V2)
+        try:
+            text = tok.apply_chat_template(messages, tokenize=False,
+                                           add_generation_prompt=True,
+                                           tools=TOOLS_V2,
+                                           enable_thinking=False)
+        except TypeError:
+            text = tok.apply_chat_template(messages, tokenize=False,
+                                           add_generation_prompt=True,
+                                           tools=TOOLS_V2)
         ids = tok(text, return_tensors="pt").input_ids
         if ids.shape[1] > MAX_CTX:
             ids = ids[:, -MAX_CTX:]

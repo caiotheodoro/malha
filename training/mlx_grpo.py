@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 import sys
 import time
@@ -41,6 +42,8 @@ TOOL_RE = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.DOTALL)
 REPORT = Path("training/grpo_report.json")
 ADAPTER = "training/mlx_adapter_v2"
 OUT_ADAPTER = "training/mlx_adapter_grpo"
+MAX_CTX = 4096
+MAX_NEW = 512
 
 
 def _patch_qwen3_attention_for_training() -> None:
@@ -126,9 +129,11 @@ def rollout(model, tok, seed: int, max_turns: int = 16,
     for _ in range(max_turns):
         prompt = _format_prompt(tok, messages)
         prompt_ids = tok.encode(prompt)
+        if len(prompt_ids) > MAX_CTX:
+            prompt_ids = prompt_ids[-MAX_CTX:]
         completion_ids: list[int] = []
         for tok_id, _lp in generate_step(prompt=mx.array(prompt_ids), model=model,
-                                         max_tokens=600, sampler=sampler):
+                                         max_tokens=MAX_NEW, sampler=sampler):
             completion_ids.append(int(tok_id))
             # stop once a full tool call closes — trailing text is noise
             txt = tok.decode(completion_ids[-40:])
@@ -212,6 +217,8 @@ def main() -> None:
     ap.add_argument("--worlds", default="301-308")
     ap.add_argument("--samples", type=int, default=4)
     ap.add_argument("--iters", type=int, default=20)
+    ap.add_argument("--span-batch", type=int, default=8,
+                    help="uniform stochastic minibatch of trajectory spans per update; 0 = all spans")
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--adapter", default=ADAPTER, help="path or 'none' for fresh-init on base")
     args = ap.parse_args()
@@ -270,12 +277,21 @@ def main() -> None:
         # one graph OOMs on 24GB (40+ spans x ~2k-token backward graphs).
         from mlx.utils import tree_map
         spans_flat = [(gi, span) for gi, g in enumerate(group) for span in g["spans"]]
-        n_spans = max(len(spans_flat), 1)
+        if args.span_batch and len(spans_flat) > args.span_batch:
+            # Uniform timestep minibatching: the mean over sampled spans is an
+            # unbiased estimator of the mean full-trajectory span loss. This is
+            # the standard stochastic-optimizer version of the full sum, up to
+            # a positive constant absorbed by the learning rate.
+            rng = random.Random(20261127 + it)
+            train_spans = rng.sample(spans_flat, args.span_batch)
+        else:
+            train_spans = spans_flat
+        n_spans = max(len(train_spans), 1)
         acc_grads = None
         loss_val = 0.0
-        print(f"iter{it}: backward start over {len(spans_flat)} spans "
+        print(f"iter{it}: backward start over {len(train_spans)}/{len(spans_flat)} spans "
               f"({time.time()-t0:.0f}s)", flush=True)
-        for gi, (prompt_ids, completion_ids) in spans_flat:
+        for gi, (prompt_ids, completion_ids) in train_spans:
             adv = advs[gi]
             if abs(adv) < 1e-9:
                 continue
@@ -286,7 +302,10 @@ def main() -> None:
             # nn.value_and_grad differentiates only trainable_parameters.
             # Plain mx.value_and_grad traverses the frozen quantized base
             # weights and raises QuantizedMatmul::vjp before any update.
+            bt0 = time.time()
             lv, gr = nn.value_and_grad(model, span_loss)()
+            print(f"iter{it} span g{gi}: len{len(prompt_ids) + len(completion_ids)} "
+                  f"backward {time.time()-bt0:.0f}s", flush=True)
             loss_val += float(lv)
             mx.eval(gr)  # materialize then release the graph
             acc_grads = gr if acc_grads is None else tree_map(lambda a, b: a + b, acc_grads, gr)
@@ -297,6 +316,8 @@ def main() -> None:
         row = {"iter": it, "seed": seed, "reward_mean": round(mean_r, 4),
                "reward_std": round(std_r, 4), "loss": float(loss_val),
                "shape_weight": round(lam, 3),
+               "span_batch": len(train_spans), "spans_total": len(spans_flat),
+               "max_ctx": MAX_CTX, "max_new": MAX_NEW,
                "tp": sum(g["tp"] for g in group), "fp": sum(g["fp"] for g in group),
                "wellformed": sum(g["wellformed"] for g in group),
                "ret_hits": sum(g["ret_hits"] for g in group),

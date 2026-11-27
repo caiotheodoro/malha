@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe67082380997435545534838445100686358581501255">
+      <ide><nNF>000074</nNF><serie>1</serie><dhEmi>2025-05-28</dhEmi></ide>
+      <emit><CNPJ>99482717000184</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99608931000134</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>50966.64</vProd></prod></det>
+      <total><vNF>50966.64</vNF><vPIS>840.95</vPIS><vCOFINS>3873.46</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

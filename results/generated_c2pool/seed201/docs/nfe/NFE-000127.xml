@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61144852239759820598543600238853717214821429">
+      <ide><nNF>000127</nNF><serie>1</serie><dhEmi>2025-08-18</dhEmi></ide>
+      <emit><CNPJ>99790302000178</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99749055000166</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>13737.22</vProd></prod></det>
+      <total><vNF>13737.22</vNF><vPIS>226.66</vPIS><vCOFINS>1044.03</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

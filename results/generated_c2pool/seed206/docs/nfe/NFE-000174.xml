@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe03178889383899803963063232086930627589124604">
+      <ide><nNF>000174</nNF><serie>1</serie><dhEmi>2025-10-14</dhEmi></ide>
+      <emit><CNPJ>99688455000109</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99082680000105</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>5708.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>25346.00</vProd></prod></det>
+      <total><vNF>31054.00</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

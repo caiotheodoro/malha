@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33159055176703280454113619425911076154843792">
+      <ide><nNF>000158</nNF><serie>1</serie><dhEmi>2025-10-11</dhEmi></ide>
+      <emit><CNPJ>99368840000179</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99375295000148</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>7318</NCM><CFOP>2108</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>11499.23</vProd></prod></det>
+      <total><vNF>11499.23</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

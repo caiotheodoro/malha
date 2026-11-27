@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe33432789090609512564214377791898227487094312">
+      <ide><nNF>000006</nNF><serie>1</serie><dhEmi>2025-01-13</dhEmi></ide>
+      <emit><CNPJ>99505617000126</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99749055000166</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>78482.32</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>84312.00</vProd></prod></det>
+      <total><vNF>162794.32</vNF><vPIS>2686.11</vPIS><vCOFINS>12372.37</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

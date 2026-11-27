@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31965373117638484937341650730129636409093786">
+      <ide><nNF>000110</nNF><serie>1</serie><dhEmi>2025-07-10</dhEmi></ide>
+      <emit><CNPJ>99050877000154</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99952503000124</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>4543.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>10064.84</vProd></prod></det>
+      <total><vNF>14608.68</vNF><vPIS>241.04</vPIS><vCOFINS>1110.26</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

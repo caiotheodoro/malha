@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe27560950008954087821330688918984036156996743">
+      <ide><nNF>000017</nNF><serie>1</serie><dhEmi>2025-02-08</dhEmi></ide>
+      <emit><CNPJ>99025024000162</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99186501000171</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>10054.95</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>14471.73</vProd></prod></det>
+      <total><vNF>24526.68</vNF><vPIS>404.69</vPIS><vCOFINS>1864.03</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

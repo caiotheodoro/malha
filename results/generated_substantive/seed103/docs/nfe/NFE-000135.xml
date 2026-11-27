@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe91375129546402132768548258648250676172881737">
+      <ide><nNF>000135</nNF><serie>1</serie><dhEmi>2025-09-21</dhEmi></ide>
+      <emit><CNPJ>99307940000195</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99979588000134</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3904</NCM><CFOP>2556</CFOP><qCom>55.00</qCom><uCom>UN</uCom><vProd>48410.45</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>4802</NCM><CFOP>2556</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>6794.00</vProd></prod></det>
+      <total><vNF>55204.45</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

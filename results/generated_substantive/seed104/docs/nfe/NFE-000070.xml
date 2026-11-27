@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe24965194367140346002800873997368741671130495">
+      <ide><nNF>000070</nNF><serie>1</serie><dhEmi>2025-05-18</dhEmi></ide>
+      <emit><CNPJ>99337981000124</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99914215000185</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>13319.46</vProd></prod></det>
+      <total><vNF>13319.46</vNF><vPIS>219.77</vPIS><vCOFINS>1012.28</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

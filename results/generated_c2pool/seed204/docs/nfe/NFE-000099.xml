@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe80226250014330931658062220706878916838984946">
+      <ide><nNF>000099</nNF><serie>1</serie><dhEmi>2025-06-27</dhEmi></ide>
+      <emit><CNPJ>99471562000180</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99901994000184</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3904</NCM><CFOP>1556</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>5263.95</vProd></prod></det>
+      <total><vNF>5263.95</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

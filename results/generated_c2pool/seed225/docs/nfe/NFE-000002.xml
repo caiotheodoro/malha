@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe73022009951629119844261900569625861594903761">
+      <ide><nNF>000002</nNF><serie>1</serie><dhEmi>2025-01-03</dhEmi></ide>
+      <emit><CNPJ>99647547000140</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99186501000171</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>1515</NCM><CFOP>5102</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>5456.75</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>17231.70</vProd></prod></det>
+      <total><vNF>22688.45</vNF><vPIS>374.36</vPIS><vCOFINS>1724.32</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

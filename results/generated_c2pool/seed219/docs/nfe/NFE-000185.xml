@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe34133400478184899492571559261969416059933079">
+      <ide><nNF>000185</nNF><serie>1</serie><dhEmi>2025-12-13</dhEmi></ide>
+      <emit><CNPJ>99341615000149</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99552972000156</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3926</NCM><CFOP>2556</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>13775.84</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>7876.81</vProd></prod></det>
+      <total><vNF>21652.65</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

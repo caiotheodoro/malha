@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64844851003269273604878125639371706866020598">
+      <ide><nNF>000087</nNF><serie>1</serie><dhEmi>2025-06-17</dhEmi></ide>
+      <emit><CNPJ>99742117000108</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99776764000130</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>6101</CFOP><qCom>22.00</qCom><uCom>UN</uCom><vProd>18662.16</vProd></prod></det>
+      <total><vNF>18662.16</vNF><vPIS>307.93</vPIS><vCOFINS>1418.32</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

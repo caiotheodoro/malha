@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe69743818183376991386546188009865144531673651">
+      <ide><nNF>000088</nNF><serie>1</serie><dhEmi>2025-06-20</dhEmi></ide>
+      <emit><CNPJ>99381179000131</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99755317000103</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>3048.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>13600.20</vProd></prod></det>
+      <total><vNF>16648.70</vNF><vPIS>274.70</vPIS><vCOFINS>1265.30</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

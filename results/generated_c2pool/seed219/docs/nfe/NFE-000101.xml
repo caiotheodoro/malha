@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe26002982282257925812716929712405833478566368">
+      <ide><nNF>000101</nNF><serie>1</serie><dhEmi>2025-07-14</dhEmi></ide>
+      <emit><CNPJ>99881690000100</CNPJ><xNome>Química Farol Indústria S.A.</xNome></emit>
+      <dest><CNPJ>99552972000156</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>1101</CFOP><qCom>46.00</qCom><uCom>UN</uCom><vProd>30521.46</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>1102</CFOP><qCom>51.00</qCom><uCom>UN</uCom><vProd>31904.07</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3904</NCM><CFOP>2101</CFOP><qCom>8.00</qCom><uCom>UN</uCom><vProd>6226.16</vProd></prod></det>
+      <total><vNF>68651.69</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

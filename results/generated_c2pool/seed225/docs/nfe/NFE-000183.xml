@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe23707684191449630153353889819745414770821802">
+      <ide><nNF>000183</nNF><serie>1</serie><dhEmi>2025-12-26</dhEmi></ide>
+      <emit><CNPJ>99144138000121</CNPJ><xNome>Insumos Vale Verde Ltda</xNome></emit>
+      <dest><CNPJ>99186501000171</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2710</NCM><CFOP>2556</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>2042.04</vProd></prod></det>
+      <total><vNF>2042.04</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

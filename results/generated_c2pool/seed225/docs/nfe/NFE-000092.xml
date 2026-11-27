@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe62187063968222337091364265437522257535842525">
+      <ide><nNF>000092</nNF><serie>1</serie><dhEmi>2025-07-12</dhEmi></ide>
+      <emit><CNPJ>99025024000162</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99186501000171</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>5102</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>5679.25</vProd></prod></det>
+      <total><vNF>5679.25</vNF><vPIS>93.71</vPIS><vCOFINS>431.62</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

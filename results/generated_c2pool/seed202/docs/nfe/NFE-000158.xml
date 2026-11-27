@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe76002799601757626126504669259377345932638002">
+      <ide><nNF>000158</nNF><serie>1</serie><dhEmi>2025-10-17</dhEmi></ide>
+      <emit><CNPJ>99911043000196</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99676101000144</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>26733.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>32152.45</vProd></prod></det>
+      <total><vNF>58886.05</vNF><vPIS>971.62</vPIS><vCOFINS>4475.34</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

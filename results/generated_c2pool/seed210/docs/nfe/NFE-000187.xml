@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe20498293078336120359476632926121992375467019">
+      <ide><nNF>000187</nNF><serie>1</serie><dhEmi>2025-12-22</dhEmi></ide>
+      <emit><CNPJ>99672392000100</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99007422000156</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>2710</NCM><CFOP>1102</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>8559.04</vProd></prod></det>
+      <total><vNF>8559.04</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

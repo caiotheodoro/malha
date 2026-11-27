@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe40364981362733015479549025412836794041537499">
+      <ide><nNF>000039</nNF><serie>1</serie><dhEmi>2025-03-03</dhEmi></ide>
+      <emit><CNPJ>99445200000115</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99082680000105</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>52596.25</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>9403</NCM><CFOP>5102</CFOP><qCom>29.00</qCom><uCom>UN</uCom><vProd>13678.14</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>5135.88</vProd></prod></det>
+      <total><vNF>71410.27</vNF><vPIS>1178.27</vPIS><vCOFINS>5427.18</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

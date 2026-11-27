@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe31318763002516034636236850784235882571452429">
+      <ide><nNF>000134</nNF><serie>1</serie><dhEmi>2025-08-07</dhEmi></ide>
+      <emit><CNPJ>99727293000170</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99236135000118</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>15874.40</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>3926</NCM><CFOP>5101</CFOP><qCom>17.00</qCom><uCom>UN</uCom><vProd>23678.79</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>9.00</qCom><uCom>UN</uCom><vProd>22590.27</vProd></prod></det>
+      <total><vNF>62143.46</vNF><vPIS>1025.37</vPIS><vCOFINS>4722.90</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

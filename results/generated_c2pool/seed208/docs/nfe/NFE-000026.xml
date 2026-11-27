@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe29242370651782133710861462387900495138510434">
+      <ide><nNF>000026</nNF><serie>1</serie><dhEmi>2025-02-23</dhEmi></ide>
+      <emit><CNPJ>99876956000119</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99551135000102</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>20.00</qCom><uCom>UN</uCom><vProd>12717.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8536</NCM><CFOP>1556</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>9080.72</vProd></prod></det>
+      <total><vNF>21797.72</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

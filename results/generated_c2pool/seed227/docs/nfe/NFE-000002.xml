@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe80311324421934733900428130864398407092770937">
+      <ide><nNF>000002</nNF><serie>1</serie><dhEmi>2025-01-02</dhEmi></ide>
+      <emit><CNPJ>99892029000192</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99953387000168</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>36.00</qCom><uCom>UN</uCom><vProd>12357.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>6426.90</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>5102</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>657.13</vProd></prod></det>
+      <total><vNF>19441.75</vNF><vPIS>320.79</vPIS><vCOFINS>1477.57</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

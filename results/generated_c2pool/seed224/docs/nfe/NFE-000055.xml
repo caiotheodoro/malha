@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe73598473492256688542046493246624252114181743">
+      <ide><nNF>000055</nNF><serie>1</serie><dhEmi>2025-04-26</dhEmi></ide>
+      <emit><CNPJ>99986047000133</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99884958000150</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>2108</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>12670.24</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>3926</NCM><CFOP>1102</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>7142.72</vProd></prod></det>
+      <total><vNF>19812.96</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe11681781694273016704786571419132218147900895">
+      <ide><nNF>000039</nNF><serie>1</serie><dhEmi>2025-03-06</dhEmi></ide>
+      <emit><CNPJ>99910869000130</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99033404000149</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>9403</NCM><CFOP>1102</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>8359.91</vProd></prod></det>
+      <total><vNF>8359.91</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

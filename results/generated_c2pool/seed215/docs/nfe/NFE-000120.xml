@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30728671738544642893328230670647499012837946">
+      <ide><nNF>000120</nNF><serie>1</serie><dhEmi>2025-08-25</dhEmi></ide>
+      <emit><CNPJ>99050060000186</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99662126000199</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>3904</NCM><CFOP>2108</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>14380.53</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>1101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>12319.72</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>9403</NCM><CFOP>1101</CFOP><qCom>47.00</qCom><uCom>UN</uCom><vProd>34834.99</vProd></prod></det>
+      <total><vNF>61535.24</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe46672508186261301299823569418696460479860835">
+      <ide><nNF>000037</nNF><serie>1</serie><dhEmi>2025-03-13</dhEmi></ide>
+      <emit><CNPJ>99652203000120</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99186501000171</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>9403</NCM><CFOP>2101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>434.40</vProd></prod></det>
+      <total><vNF>434.40</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

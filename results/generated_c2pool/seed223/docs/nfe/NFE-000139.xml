@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe87023779906796104874175374649214690889488340">
+      <ide><nNF>000139</nNF><serie>1</serie><dhEmi>2025-09-15</dhEmi></ide>
+      <emit><CNPJ>99819265000183</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99375295000148</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>7572.05</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>2201</NCM><CFOP>6108</CFOP><qCom>32.00</qCom><uCom>UN</uCom><vProd>50226.56</vProd></prod></det>
+      <total><vNF>57798.61</vNF><vPIS>953.68</vPIS><vCOFINS>4392.69</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

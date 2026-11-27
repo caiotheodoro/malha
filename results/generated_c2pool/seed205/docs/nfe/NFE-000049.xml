@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe32713128458220267734452512749425948666008540">
+      <ide><nNF>000049</nNF><serie>1</serie><dhEmi>2025-03-11</dhEmi></ide>
+      <emit><CNPJ>99558439000100</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99505174000173</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8536</NCM><CFOP>1556</CFOP><qCom>18.00</qCom><uCom>UN</uCom><vProd>10965.78</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>9403</NCM><CFOP>1556</CFOP><qCom>52.00</qCom><uCom>UN</uCom><vProd>36816.00</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2201</NCM><CFOP>2556</CFOP><qCom>50.00</qCom><uCom>UN</uCom><vProd>14245.50</vProd></prod></det>
+      <total><vNF>62027.28</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

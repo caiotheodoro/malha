@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16339023498070163634433712729919302227164130">
+      <ide><nNF>000086</nNF><serie>1</serie><dhEmi>2025-07-05</dhEmi></ide>
+      <emit><CNPJ>99647547000140</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99186501000171</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>66976.35</vProd></prod></det>
+      <total><vNF>66976.35</vNF><vPIS>1105.11</vPIS><vCOFINS>5090.20</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

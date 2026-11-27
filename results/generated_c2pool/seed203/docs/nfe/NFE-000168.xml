@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe14420491808584617871172498405497816742010858">
+      <ide><nNF>000168</nNF><serie>1</serie><dhEmi>2025-11-01</dhEmi></ide>
+      <emit><CNPJ>99639295000108</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99044405000199</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>45.00</qCom><uCom>UN</uCom><vProd>12663.00</vProd></prod></det>
+      <total><vNF>12663.00</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

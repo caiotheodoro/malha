@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe07984359099704918949686160132537335269192721">
+      <ide><nNF>000021</nNF><serie>1</serie><dhEmi>2025-02-04</dhEmi></ide>
+      <emit><CNPJ>99385047000188</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99033404000149</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3904</NCM><CFOP>6101</CFOP><qCom>40.00</qCom><uCom>UN</uCom><vProd>80534.00</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3926</NCM><CFOP>6108</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>72124.83</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>43627.08</vProd></prod></det>
+      <total><vNF>196285.91</vNF><vPIS>3238.72</vPIS><vCOFINS>14917.73</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

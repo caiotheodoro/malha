@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe14414128444241761954514538842987337972128307">
+      <ide><nNF>000001</nNF><serie>1</serie><dhEmi>2025-01-27</dhEmi></ide>
+      <emit><CNPJ>99978192000172</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99601734000193</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>7330.56</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>80583.75</vProd></prod></det>
+      <total><vNF>87914.31</vNF><vPIS>1450.59</vPIS><vCOFINS>6681.49</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

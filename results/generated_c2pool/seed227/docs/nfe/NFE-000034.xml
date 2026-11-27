@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe98874819134193002494000356640459820568494558">
+      <ide><nNF>000034</nNF><serie>1</serie><dhEmi>2025-03-13</dhEmi></ide>
+      <emit><CNPJ>99892029000192</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99953387000168</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>7699.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>97981.45</vProd></prod></det>
+      <total><vNF>105681.05</vNF><vPIS>1743.74</vPIS><vCOFINS>8031.76</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

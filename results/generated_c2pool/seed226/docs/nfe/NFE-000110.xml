@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe29530600918868917918296626052706119824870399">
+      <ide><nNF>000110</nNF><serie>1</serie><dhEmi>2025-08-28</dhEmi></ide>
+      <emit><CNPJ>99910869000130</CNPJ><xNome>TecnoParts Comércio Ltda</xNome></emit>
+      <dest><CNPJ>99033404000149</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>3926</NCM><CFOP>1556</CFOP><qCom>48.00</qCom><uCom>UN</uCom><vProd>34472.64</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>4811.94</vProd></prod></det>
+      <total><vNF>39284.58</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

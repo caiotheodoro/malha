@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe07836938493534590713912968480374944930851377">
+      <ide><nNF>000015</nNF><serie>1</serie><dhEmi>2025-01-06</dhEmi></ide>
+      <emit><CNPJ>99771942000130</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99608931000134</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>51.00</qCom><uCom>UN</uCom><vProd>27319.68</vProd></prod></det>
+      <total><vNF>27319.68</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

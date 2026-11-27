@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe12298772092852446240282159960832259287971604">
+      <ide><nNF>000001</nNF><serie>1</serie><dhEmi>2025-01-05</dhEmi></ide>
+      <emit><CNPJ>99090678000170</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99375295000148</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>54668.70</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>2098.26</vProd></prod></det>
+      <total><vNF>56766.96</vNF><vPIS>936.65</vPIS><vCOFINS>4314.29</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe42018297292891010049560679388076889032166702">
+      <ide><nNF>000076</nNF><serie>1</serie><dhEmi>2025-05-26</dhEmi></ide>
+      <emit><CNPJ>99306141000102</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99778166000109</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>18738.90</vProd></prod></det>
+      <total><vNF>18738.90</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

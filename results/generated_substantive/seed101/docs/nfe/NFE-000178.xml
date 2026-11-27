@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe86810620768129956098847422648205687662105575">
+      <ide><nNF>000178</nNF><serie>1</serie><dhEmi>2025-11-12</dhEmi></ide>
+      <emit><CNPJ>99202675000180</CNPJ><xNome>Serralheria Boa Vista ME</xNome></emit>
+      <dest><CNPJ>99952503000124</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2201</NCM><CFOP>6101</CFOP><qCom>2.00</qCom><uCom>UN</uCom><vProd>654.66</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>6.00</qCom><uCom>UN</uCom><vProd>5507.40</vProd></prod></det>
+      <total><vNF>6162.06</vNF><vPIS>101.67</vPIS><vCOFINS>468.32</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

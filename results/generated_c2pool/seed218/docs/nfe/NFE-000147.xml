@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe28303384603169338648448307692696308180141349">
+      <ide><nNF>000147</nNF><serie>1</serie><dhEmi>2025-10-15</dhEmi></ide>
+      <emit><CNPJ>99198121000157</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99195603000153</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>8560.56</vProd></prod></det>
+      <total><vNF>8560.56</vNF><vPIS>141.25</vPIS><vCOFINS>650.60</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

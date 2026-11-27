@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe99601437315920910206686994313348866762139267">
+      <ide><nNF>000070</nNF><serie>1</serie><dhEmi>2025-04-27</dhEmi></ide>
+      <emit><CNPJ>99079924000192</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99236135000118</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>17237.92</vProd></prod></det>
+      <total><vNF>17237.92</vNF><vPIS>284.43</vPIS><vCOFINS>1310.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

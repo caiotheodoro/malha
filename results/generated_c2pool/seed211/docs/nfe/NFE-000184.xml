@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe57763579763152604888023782414109282571363793">
+      <ide><nNF>000184</nNF><serie>1</serie><dhEmi>2025-11-20</dhEmi></ide>
+      <emit><CNPJ>99172704000109</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99776764000130</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>8536</NCM><CFOP>6108</CFOP><qCom>11.00</qCom><uCom>UN</uCom><vProd>13719.31</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>8193.28</vProd></prod></det>
+      <total><vNF>21912.59</vNF><vPIS>361.56</vPIS><vCOFINS>1665.36</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe17985223627250155650491537111652366298349049">
+      <ide><nNF>000142</nNF><serie>1</serie><dhEmi>2025-09-17</dhEmi></ide>
+      <emit><CNPJ>99417336000111</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99676101000144</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>61100.96</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>5102</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>21749.91</vProd></prod></det>
+      <total><vNF>82850.87</vNF><vPIS>1367.04</vPIS><vCOFINS>6296.67</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

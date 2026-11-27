@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe59065976620799060676392031848273411441427386">
+      <ide><nNF>000190</nNF><serie>1</serie><dhEmi>2025-12-03</dhEmi></ide>
+      <emit><CNPJ>99845491000139</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99435004000160</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>39.00</qCom><uCom>UN</uCom><vProd>88030.41</vProd></prod></det>
+      <total><vNF>88030.41</vNF><vPIS>1452.50</vPIS><vCOFINS>6690.31</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

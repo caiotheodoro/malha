@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe52884391711123634503773496313191900583483214">
+      <ide><nNF>000013</nNF><serie>1</serie><dhEmi>2025-01-26</dhEmi></ide>
+      <emit><CNPJ>99210843000180</CNPJ><xNome>Ferragens São Jorge ME</xNome></emit>
+      <dest><CNPJ>99236135000118</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>ROLAMENTO 6204</xProd><NCM>8536</NCM><CFOP>2108</CFOP><qCom>14.00</qCom><uCom>UN</uCom><vProd>728.98</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>41.00</qCom><uCom>UN</uCom><vProd>15763.27</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>3926</NCM><CFOP>1101</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>5606.64</vProd></prod></det>
+      <total><vNF>22098.89</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

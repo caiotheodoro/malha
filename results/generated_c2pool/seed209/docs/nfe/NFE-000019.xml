@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe58128554872869373439381495986567358508514381">
+      <ide><nNF>000019</nNF><serie>1</serie><dhEmi>2025-02-08</dhEmi></ide>
+      <emit><CNPJ>99235340000169</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99177531000111</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>7318</NCM><CFOP>6108</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>8103.84</vProd></prod></det>
+      <total><vNF>8103.84</vNF><vPIS>133.71</vPIS><vCOFINS>615.89</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

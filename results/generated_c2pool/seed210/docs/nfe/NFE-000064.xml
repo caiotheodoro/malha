@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe01018469242331987281261184234471200963479841">
+      <ide><nNF>000064</nNF><serie>1</serie><dhEmi>2025-04-08</dhEmi></ide>
+      <emit><CNPJ>99522111000125</CNPJ><xNome>Cooperativa Semente Boa</xNome></emit>
+      <dest><CNPJ>99007422000156</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>26.00</qCom><uCom>UN</uCom><vProd>12432.94</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>2710</NCM><CFOP>1101</CFOP><qCom>25.00</qCom><uCom>UN</uCom><vProd>8514.75</vProd></prod></det>
+      <total><vNF>20947.69</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

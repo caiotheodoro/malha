@@ -1,0 +1,39 @@
+[
+ {
+  "defect_class": "cutoff_violation",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000121"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000270"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000121",
+   "num_doc": "000121",
+   "vl_doc": "128808.39",
+   "dt_doc": "2025-07-05",
+   "dt_lcto": "2025-08-06"
+  }
+ },
+ {
+  "defect_class": "apuracao_vs_dre",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "M200",
+    "key": "pis"
+   }
+  ],
+  "params": {
+   "vl_doc": "6498.12",
+   "declared": "99328.37",
+   "expected": "92830.25"
+  }
+ }
+]

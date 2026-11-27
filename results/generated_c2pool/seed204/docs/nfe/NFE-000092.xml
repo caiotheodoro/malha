@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe36877809053710663102201820519169493779363198">
+      <ide><nNF>000092</nNF><serie>1</serie><dhEmi>2025-06-21</dhEmi></ide>
+      <emit><CNPJ>99238659000148</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99901994000184</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>37.00</qCom><uCom>UN</uCom><vProd>11922.51</vProd></prod></det>
+      <total><vNF>11922.51</vNF><vPIS>196.72</vPIS><vCOFINS>906.11</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

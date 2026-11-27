@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe87203212458112413642526401358590545304509625">
+      <ide><nNF>000176</nNF><serie>1</serie><dhEmi>2025-12-19</dhEmi></ide>
+      <emit><CNPJ>99600178000130</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99551135000102</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>4802</NCM><CFOP>5101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>16963.31</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>7318</NCM><CFOP>6101</CFOP><qCom>12.00</qCom><uCom>UN</uCom><vProd>1015.08</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>63264.25</vProd></prod></det>
+      <total><vNF>81242.64</vNF><vPIS>1340.50</vPIS><vCOFINS>6174.44</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

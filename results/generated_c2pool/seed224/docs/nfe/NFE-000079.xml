@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe42600650422019883168204517129450163159937541">
+      <ide><nNF>000079</nNF><serie>1</serie><dhEmi>2025-06-14</dhEmi></ide>
+      <emit><CNPJ>99570368000152</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99884958000150</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2710</NCM><CFOP>6108</CFOP><qCom>1.00</qCom><uCom>UN</uCom><vProd>1449.71</vProd></prod></det>
+      <total><vNF>1449.71</vNF><vPIS>23.92</vPIS><vCOFINS>110.18</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

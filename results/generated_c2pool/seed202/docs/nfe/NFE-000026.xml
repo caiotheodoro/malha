@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53428210296048680612879948034585627253529356">
+      <ide><nNF>000026</nNF><serie>1</serie><dhEmi>2025-02-12</dhEmi></ide>
+      <emit><CNPJ>99921178000132</CNPJ><xNome>Tecidos Mar Azul Ltda</xNome></emit>
+      <dest><CNPJ>99676101000144</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3926</NCM><CFOP>2101</CFOP><qCom>48.00</qCom><uCom>UN</uCom><vProd>33729.60</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>4802</NCM><CFOP>2108</CFOP><qCom>59.00</qCom><uCom>UN</uCom><vProd>22416.46</vProd></prod></det>
+      <total><vNF>56146.06</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

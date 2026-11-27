@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe77182194028849917656955622751823753895550225">
+      <ide><nNF>000145</nNF><serie>1</serie><dhEmi>2025-09-24</dhEmi></ide>
+      <emit><CNPJ>99275295000176</CNPJ><xNome>Madeireira Horizonte EIRELI</xNome></emit>
+      <dest><CNPJ>99375295000148</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>DISCO CORTE 7POL</xProd><NCM>8536</NCM><CFOP>1556</CFOP><qCom>44.00</qCom><uCom>UN</uCom><vProd>26207.72</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>2710</NCM><CFOP>1556</CFOP><qCom>53.00</qCom><uCom>UN</uCom><vProd>14665.10</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>1515</NCM><CFOP>2556</CFOP><qCom>38.00</qCom><uCom>UN</uCom><vProd>29822.78</vProd></prod></det>
+      <total><vNF>70695.60</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

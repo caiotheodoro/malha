@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe55970784248512677710846004692239108169761443">
+      <ide><nNF>000181</nNF><serie>1</serie><dhEmi>2025-11-15</dhEmi></ide>
+      <emit><CNPJ>99952198000170</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99316604000109</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>4802</NCM><CFOP>6108</CFOP><qCom>3.00</qCom><uCom>UN</uCom><vProd>706.74</vProd></prod></det>
+      <total><vNF>706.74</vNF><vPIS>11.66</vPIS><vCOFINS>53.71</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

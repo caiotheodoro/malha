@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe14925708358218377224158280508384061632609854">
+      <ide><nNF>000039</nNF><serie>1</serie><dhEmi>2025-03-13</dhEmi></ide>
+      <emit><CNPJ>99973706000105</CNPJ><xNome>Litoral Embalagens Ltda</xNome></emit>
+      <dest><CNPJ>99776764000130</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>3904</NCM><CFOP>5101</CFOP><qCom>27.00</qCom><uCom>UN</uCom><vProd>56975.67</vProd></prod></det>
+      <total><vNF>56975.67</vNF><vPIS>940.10</vPIS><vCOFINS>4330.15</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

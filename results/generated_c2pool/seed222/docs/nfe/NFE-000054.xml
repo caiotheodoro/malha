@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe41320968369225503578935125724757854409121226">
+      <ide><nNF>000054</nNF><serie>1</serie><dhEmi>2025-04-25</dhEmi></ide>
+      <emit><CNPJ>99384938000110</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99246672000149</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>OLEO LUBRIFICANTE</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>10954.44</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>8598.07</vProd></prod></det>
+      <total><vNF>19552.51</vNF><vPIS>322.62</vPIS><vCOFINS>1485.99</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

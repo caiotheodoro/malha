@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe16585001438822558337512918034412110543645197">
+      <ide><nNF>000099</nNF><serie>1</serie><dhEmi>2025-07-09</dhEmi></ide>
+      <emit><CNPJ>99261939000177</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99247048000166</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8536</NCM><CFOP>6101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>5967.50</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>EMBALAGEM PET 500ML</xProd><NCM>1515</NCM><CFOP>6108</CFOP><qCom>4.00</qCom><uCom>UN</uCom><vProd>10701.68</vProd></prod></det>
+      <total><vNF>16669.18</vNF><vPIS>275.04</vPIS><vCOFINS>1266.86</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

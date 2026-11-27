@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe19115588376714794769478437294872842381701854">
+      <ide><nNF>000066</nNF><serie>1</serie><dhEmi>2025-05-12</dhEmi></ide>
+      <emit><CNPJ>99222959000139</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99044405000199</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>SERVICOS DE MANUTENCAO</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>33.00</qCom><uCom>UN</uCom><vProd>71684.91</vProd></prod></det>
+      <total><vNF>71684.91</vNF><vPIS>1182.80</vPIS><vCOFINS>5448.05</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

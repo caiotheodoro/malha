@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe82939545330381967155059521405620340755631174">
+      <ide><nNF>000134</nNF><serie>1</serie><dhEmi>2025-10-20</dhEmi></ide>
+      <emit><CNPJ>99403007000111</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99709145000123</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>55477.10</vProd></prod></det>
+      <total><vNF>55477.10</vNF><vPIS>915.37</vPIS><vCOFINS>4216.26</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

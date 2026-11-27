@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe64879834627119533018196811203599144570077551">
+      <ide><nNF>000025</nNF><serie>1</serie><dhEmi>2025-02-05</dhEmi></ide>
+      <emit><CNPJ>99428962000103</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99435004000160</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>3904</NCM><CFOP>6108</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>36826.65</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>10.00</qCom><uCom>UN</uCom><vProd>28936.50</vProd></prod></det>
+      <total><vNF>65763.15</vNF><vPIS>1085.09</vPIS><vCOFINS>4998.00</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

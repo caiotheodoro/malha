@@ -1,0 +1,44 @@
+[
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000411"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000411",
+   "moved_from": "4.02.01",
+   "vl": "20500.76",
+   "vl_doc": "20500.76"
+  }
+ },
+ {
+  "defect_class": "duplicate_posting",
+  "anchors": [
+   {
+    "file": "postings.jsonl",
+    "record": "LCTO",
+    "key": "NFE-000101"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I200",
+    "key": "000421"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000101",
+   "num_lcto": "000221",
+   "dup_num_lcto": "000421",
+   "vl_doc": "11373.17"
+  }
+ }
+]

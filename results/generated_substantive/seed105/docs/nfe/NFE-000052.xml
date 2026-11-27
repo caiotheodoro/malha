@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe36778591281464866442604178898311214478552067">
+      <ide><nNF>000052</nNF><serie>1</serie><dhEmi>2025-04-19</dhEmi></ide>
+      <emit><CNPJ>99327385000163</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99608931000134</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CONSULTORIA TECNICA</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>3034.49</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>7318</NCM><CFOP>5102</CFOP><qCom>30.00</qCom><uCom>UN</uCom><vProd>45366.30</vProd></prod></det>
+      <total><vNF>48400.79</vNF><vPIS>798.61</vPIS><vCOFINS>3678.46</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

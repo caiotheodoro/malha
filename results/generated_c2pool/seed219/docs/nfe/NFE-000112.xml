@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe75675707995714854959376586709353316280841137">
+      <ide><nNF>000112</nNF><serie>1</serie><dhEmi>2025-08-26</dhEmi></ide>
+      <emit><CNPJ>99054174000102</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99552972000156</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2201</NCM><CFOP>1101</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>8536.95</vProd></prod></det>
+      <total><vNF>8536.95</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

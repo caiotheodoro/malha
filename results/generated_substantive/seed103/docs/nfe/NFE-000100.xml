@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe02245100877549879065099804260898905179700580">
+      <ide><nNF>000100</nNF><serie>1</serie><dhEmi>2025-07-25</dhEmi></ide>
+      <emit><CNPJ>99932921000150</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99979588000134</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PARAFUSO SEXTAVADO</xProd><NCM>2710</NCM><CFOP>5102</CFOP><qCom>15.00</qCom><uCom>UN</uCom><vProd>34321.20</vProd></prod></det>
+      <total><vNF>34321.20</vNF><vPIS>566.30</vPIS><vCOFINS>2608.41</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

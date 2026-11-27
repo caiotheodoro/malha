@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe32394255416501928259764856002109659208563293">
+      <ide><nNF>000038</nNF><serie>1</serie><dhEmi>2025-03-28</dhEmi></ide>
+      <emit><CNPJ>99561214000102</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99884958000150</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>4802</NCM><CFOP>6101</CFOP><qCom>28.00</qCom><uCom>UN</uCom><vProd>65425.08</vProd></prod></det>
+      <total><vNF>65425.08</vNF><vPIS>1079.51</vPIS><vCOFINS>4972.31</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

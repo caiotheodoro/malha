@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe71088725824228519668338433473823152367749647">
+      <ide><nNF>000116</nNF><serie>1</serie><dhEmi>2025-08-15</dhEmi></ide>
+      <emit><CNPJ>99867130000193</CNPJ><xNome>Eletro Service Ltda</xNome></emit>
+      <dest><CNPJ>99979588000134</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>9403</NCM><CFOP>2108</CFOP><qCom>47.00</qCom><uCom>UN</uCom><vProd>38111.83</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>ROLAMENTO 6204</xProd><NCM>3926</NCM><CFOP>2108</CFOP><qCom>57.00</qCom><uCom>UN</uCom><vProd>29988.27</vProd></prod></det>
+    <det nItem="3"><prod><cProd>3</cProd><xProd>TINTA EPOXI CINZA</xProd><NCM>1515</NCM><CFOP>2108</CFOP><qCom>48.00</qCom><uCom>UN</uCom><vProd>4071.84</vProd></prod></det>
+      <total><vNF>72171.94</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

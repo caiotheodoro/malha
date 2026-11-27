@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe14873942778408512816670815672976842383780810">
+      <ide><nNF>000055</nNF><serie>1</serie><dhEmi>2025-04-16</dhEmi></ide>
+      <emit><CNPJ>99385047000188</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99033404000149</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>9403</NCM><CFOP>5101</CFOP><qCom>7.00</qCom><uCom>UN</uCom><vProd>13984.39</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>35.00</qCom><uCom>UN</uCom><vProd>18457.60</vProd></prod></det>
+      <total><vNF>32441.99</vNF><vPIS>535.29</vPIS><vCOFINS>2465.59</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

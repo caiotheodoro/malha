@@ -1,0 +1,43 @@
+[
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000449"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000449",
+   "moved_from": "4.02.01",
+   "vl": "61401.92",
+   "vl_doc": "61401.92"
+  }
+ },
+ {
+  "defect_class": "participant_master_break",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "0150",
+    "key": "C005"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "0150",
+    "key": "C005"
+   }
+  ],
+  "params": {
+   "cod_part": "C005",
+   "ie_ecd": "597048911",
+   "ie_efd": "597049545"
+  }
+ }
+]

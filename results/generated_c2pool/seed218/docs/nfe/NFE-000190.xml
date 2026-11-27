@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe61752452764907558380627887171284628215475834">
+      <ide><nNF>000190</nNF><serie>1</serie><dhEmi>2025-12-10</dhEmi></ide>
+      <emit><CNPJ>99661695000110</CNPJ><xNome>Grupo Mirante S.A.</xNome></emit>
+      <dest><CNPJ>99195603000153</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>8471</NCM><CFOP>5101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>34082.78</vProd></prod></det>
+      <total><vNF>34082.78</vNF><vPIS>562.37</vPIS><vCOFINS>2590.29</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

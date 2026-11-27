@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe05481259195082840156554159208153922126013548">
+      <ide><nNF>000081</nNF><serie>1</serie><dhEmi>2025-05-13</dhEmi></ide>
+      <emit><CNPJ>99364260000103</CNPJ><xNome>Vetor Alimentos EIRELI</xNome></emit>
+      <dest><CNPJ>99426636000167</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CHAPA ACO 3MM</xProd><NCM>2710</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>19395.90</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>LICENCA SOFTWARE</xProd><NCM>8471</NCM><CFOP>6101</CFOP><qCom>5.00</qCom><uCom>UN</uCom><vProd>1183.10</vProd></prod></det>
+      <total><vNF>20579.00</vNF><vPIS>339.55</vPIS><vCOFINS>1564.00</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

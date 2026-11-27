@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe12545679798868089038583274017503275917077190">
+      <ide><nNF>000022</nNF><serie>1</serie><dhEmi>2025-02-01</dhEmi></ide>
+      <emit><CNPJ>99942811000179</CNPJ><xNome>Prisma Componentes Ltda</xNome></emit>
+      <dest><CNPJ>99676101000144</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>2710</NCM><CFOP>5101</CFOP><qCom>21.00</qCom><uCom>UN</uCom><vProd>45205.65</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>MOTOR ELETRICO 5CV</xProd><NCM>1515</NCM><CFOP>6101</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>41690.95</vProd></prod></det>
+      <total><vNF>86896.60</vNF><vPIS>1433.79</vPIS><vCOFINS>6604.14</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

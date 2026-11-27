@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe37796905274544792194138757037975873874667834">
+      <ide><nNF>000149</nNF><serie>1</serie><dhEmi>2025-10-15</dhEmi></ide>
+      <emit><CNPJ>99466580000174</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99246672000149</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>CABO FLEX 2.5MM</xProd><NCM>1515</NCM><CFOP>5101</CFOP><qCom>19.00</qCom><uCom>UN</uCom><vProd>23963.37</vProd></prod></det>
+      <total><vNF>23963.37</vNF><vPIS>395.40</vPIS><vCOFINS>1821.22</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

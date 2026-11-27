@@ -1,0 +1,41 @@
+[
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000279"
+   }
+  ],
+  "params": {
+   "num_lcto": "000279",
+   "cod_cta": "4.02.01",
+   "vl": "39548.37",
+   "vl_doc": "39548.37"
+  }
+ },
+ {
+  "defect_class": "coa_referencial_gap",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.01.01"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "9.02.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "402",
+   "ghost_accounts": [
+    "9.01.01",
+    "9.02.01"
+   ],
+   "vl_doc": "6024.00"
+  }
+ }
+]

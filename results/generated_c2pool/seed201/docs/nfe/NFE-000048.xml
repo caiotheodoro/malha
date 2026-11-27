@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe77589151722478088659536168175893047650100896">
+      <ide><nNF>000048</nNF><serie>1</serie><dhEmi>2025-03-02</dhEmi></ide>
+      <emit><CNPJ>99789256000197</CNPJ><xNome>Distribuidora Norte S.A.</xNome></emit>
+      <dest><CNPJ>99749055000166</CNPJ><xNome>Indústria Metais Rio Claro Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8536</NCM><CFOP>5101</CFOP><qCom>13.00</qCom><uCom>UN</uCom><vProd>16600.35</vProd></prod></det>
+    <det nItem="2"><prod><cProd>2</cProd><xProd>FRETE RODOVIARIO</xProd><NCM>8536</NCM><CFOP>5102</CFOP><qCom>23.00</qCom><uCom>UN</uCom><vProd>58835.38</vProd></prod></det>
+      <total><vNF>75435.73</vNF><vPIS>1244.69</vPIS><vCOFINS>5733.12</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

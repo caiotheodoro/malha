@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe53441822157879979869182429968298634710342421">
+      <ide><nNF>000057</nNF><serie>1</serie><dhEmi>2025-03-26</dhEmi></ide>
+      <emit><CNPJ>99130526000153</CNPJ><xNome>Polímeros Atlântico S.A.</xNome></emit>
+      <dest><CNPJ>99673146000165</CNPJ><xNome>Alimentos Serra Doce S.A.</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>RESINA POLIETILENO</xProd><NCM>3926</NCM><CFOP>1101</CFOP><qCom>34.00</qCom><uCom>UN</uCom><vProd>29737.08</vProd></prod></det>
+      <total><vNF>29737.08</vNF><vPIS>0</vPIS><vCOFINS>0</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

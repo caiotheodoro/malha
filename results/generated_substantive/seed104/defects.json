@@ -1,0 +1,47 @@
+[
+ {
+  "defect_class": "pis_cofins_ineligible_credit",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C170",
+    "key": "000173"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000385"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000173",
+   "num_doc": "000173",
+   "vl_doc": "28386.82",
+   "cfops": [
+    "2556",
+    "2556",
+    "1556"
+   ],
+   "noncred_cfops": [
+    "1556",
+    "2556"
+   ],
+   "pis_cred": "468.38",
+   "cofins_cred": "2157.40"
+  }
+ },
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000141"
+   }
+  ],
+  "params": {
+   "num_lcto": "000141",
+   "cod_cta": "4.02.06"
+  }
+ }
+]

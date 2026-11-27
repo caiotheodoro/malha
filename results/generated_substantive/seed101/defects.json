@@ -1,0 +1,37 @@
+[
+ {
+  "defect_class": "transitoria_parking",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000465"
+   },
+   {
+    "file": "ecd.txt",
+    "record": "I155",
+    "key": "4.03.01"
+   }
+  ],
+  "params": {
+   "num_lcto": "000465",
+   "moved_from": "4.02.04",
+   "vl": "1938.96",
+   "vl_doc": "1938.96"
+  }
+ },
+ {
+  "defect_class": "unbalanced_entry",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000448"
+   }
+  ],
+  "params": {
+   "num_lcto": "000448",
+   "cod_cta": "2.01.01"
+  }
+ }
+]

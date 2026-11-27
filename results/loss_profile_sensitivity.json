@@ -1,0 +1,218 @@
+{
+ "conservative": {
+  "gemini-hydrogen": {
+   "malha_rules": {
+    "primary": "gemini-hydrogen",
+    "baseline": "malha_rules",
+    "n_worlds": 30,
+    "mean_diff_brl": "5086.80411111111111111111111",
+    "ci95_brl": [
+     "1107.09200000000000000000000",
+     "9729.39011111111111111111111"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "file_as_is": {
+    "primary": "gemini-hydrogen",
+    "baseline": "file_as_is",
+    "n_worlds": 30,
+    "mean_diff_brl": "-8665.67788888888888888888889",
+    "ci95_brl": [
+     "-13337.41777777777777777777778",
+     "-4502.172444444444444444444443"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "flag_everything": {
+    "primary": "gemini-hydrogen",
+    "baseline": "flag_everything",
+    "n_worlds": 30,
+    "mean_diff_brl": "-12415.67788888888888888888889",
+    "ci95_brl": [
+     "-17087.41777777777777777777778",
+     "-8252.172444444444444444444447"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   }
+  },
+  "deepseek": {
+   "malha_rules": {
+    "primary": "deepseek",
+    "baseline": "malha_rules",
+    "n_worlds": 30,
+    "mean_diff_brl": "5417.324777777777777777777777",
+    "ci95_brl": [
+     "2442.367555555555555555555556",
+     "8927.650888888888888888888893"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "file_as_is": {
+    "primary": "deepseek",
+    "baseline": "file_as_is",
+    "n_worlds": 30,
+    "mean_diff_brl": "-8335.15722222222222222222222",
+    "ci95_brl": [
+     "-12211.42322222222222222222222",
+     "-4687.69355555555555555555555"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "flag_everything": {
+    "primary": "deepseek",
+    "baseline": "flag_everything",
+    "n_worlds": 30,
+    "mean_diff_brl": "-12085.15722222222222222222222",
+    "ci95_brl": [
+     "-15961.42322222222222222222221",
+     "-8437.69355555555555555555555"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   }
+  }
+ },
+ "neutral": {
+  "gemini-hydrogen": {
+   "malha_rules": {
+    "primary": "gemini-hydrogen",
+    "baseline": "malha_rules",
+    "n_worlds": 30,
+    "mean_diff_brl": "2682.312777777777777777777778",
+    "ci95_brl": [
+     "-2043.758111111111111111111111",
+     "7901.510444444444444444444443"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "file_as_is": {
+    "primary": "gemini-hydrogen",
+    "baseline": "file_as_is",
+    "n_worlds": 30,
+    "mean_diff_brl": "-12538.37655555555555555555555",
+    "ci95_brl": [
+     "-18710.13744444444444444444444",
+     "-6910.26077777777777777777778"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "flag_everything": {
+    "primary": "gemini-hydrogen",
+    "baseline": "flag_everything",
+    "n_worlds": 30,
+    "mean_diff_brl": "-16288.37655555555555555555555",
+    "ci95_brl": [
+     "-22460.13744444444444444444444",
+     "-10660.26077777777777777777778"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   }
+  },
+  "deepseek": {
+   "malha_rules": {
+    "primary": "deepseek",
+    "baseline": "malha_rules",
+    "n_worlds": 30,
+    "mean_diff_brl": "4439.024333333333333333333337",
+    "ci95_brl": [
+     "1218.894111111111111111111111",
+     "8132.841222222222222222222227"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "file_as_is": {
+    "primary": "deepseek",
+    "baseline": "file_as_is",
+    "n_worlds": 30,
+    "mean_diff_brl": "-10781.66500000000000000000000",
+    "ci95_brl": [
+     "-15549.72288888888888888888889",
+     "-6369.705111111111111111111113"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "flag_everything": {
+    "primary": "deepseek",
+    "baseline": "flag_everything",
+    "n_worlds": 30,
+    "mean_diff_brl": "-14531.66500000000000000000000",
+    "ci95_brl": [
+     "-19299.72288888888888888888889",
+     "-10119.70511111111111111111111"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   }
+  }
+ },
+ "aggressive": {
+  "gemini-hydrogen": {
+   "malha_rules": {
+    "primary": "gemini-hydrogen",
+    "baseline": "malha_rules",
+    "n_worlds": 30,
+    "mean_diff_brl": "-3328.916333333333333333333335",
+    "ci95_brl": [
+     "-10909.8920000000000000000000",
+     "4230.976777777777777777777777"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "file_as_is": {
+    "primary": "gemini-hydrogen",
+    "baseline": "file_as_is",
+    "n_worlds": 30,
+    "mean_diff_brl": "-22220.12333333333333333333333",
+    "ci95_brl": [
+     "-33835.03355555555555555555557",
+     "-12373.37188888888888888888889"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "flag_everything": {
+    "primary": "gemini-hydrogen",
+    "baseline": "flag_everything",
+    "n_worlds": 30,
+    "mean_diff_brl": "-25970.12333333333333333333333",
+    "ci95_brl": [
+     "-37585.03355555555555555555557",
+     "-16123.37188888888888888888889"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   }
+  },
+  "deepseek": {
+   "malha_rules": {
+    "primary": "deepseek",
+    "baseline": "malha_rules",
+    "n_worlds": 30,
+    "mean_diff_brl": "1993.272333333333333333333333",
+    "ci95_brl": [
+     "-2981.444777777777777777777778",
+     "6965.463222222222222222222223"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "file_as_is": {
+    "primary": "deepseek",
+    "baseline": "file_as_is",
+    "n_worlds": 30,
+    "mean_diff_brl": "-16897.93466666666666666666667",
+    "ci95_brl": [
+     "-25302.0030000000000000000000",
+     "-9792.483666666666666666666663"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   },
+   "flag_everything": {
+    "primary": "deepseek",
+    "baseline": "flag_everything",
+    "n_worlds": 30,
+    "mean_diff_brl": "-20647.93466666666666666666667",
+    "ci95_brl": [
+     "-29052.0030000000000000000000",
+     "-13542.48366666666666666666666"
+    ],
+    "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+   }
+  }
+ }
+}

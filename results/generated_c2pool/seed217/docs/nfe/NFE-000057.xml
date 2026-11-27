@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe30672431396883363678700675592215165007294786">
+      <ide><nNF>000057</nNF><serie>1</serie><dhEmi>2025-04-22</dhEmi></ide>
+      <emit><CNPJ>99908255000114</CNPJ><xNome>Fazenda Três Rios S.A.</xNome></emit>
+      <dest><CNPJ>99247048000166</CNPJ><xNome>Componentes Alto Vale EIRELI</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>PAPEL A4 BRANCO</xProd><NCM>8471</NCM><CFOP>5102</CFOP><qCom>24.00</qCom><uCom>UN</uCom><vProd>14948.40</vProd></prod></det>
+      <total><vNF>14948.40</vNF><vPIS>246.65</vPIS><vCOFINS>1136.08</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

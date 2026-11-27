@@ -1,0 +1,57 @@
+[
+ {
+  "arm": "qwen3-8b-base",
+  "seed": 201,
+  "time_s": 617,
+  "loss_brl": "14322.70",
+  "n_calls": 60,
+  "n_findings": 3,
+  "tp": 1,
+  "fp": 2,
+  "fn": 1
+ },
+ {
+  "arm": "qwen3-8b-base",
+  "seed": 202,
+  "time_s": 647,
+  "loss_brl": "15084.48",
+  "n_calls": 60,
+  "n_findings": 53,
+  "tp": 1,
+  "fp": 52,
+  "fn": 1
+ },
+ {
+  "arm": "qwen3-8b-base",
+  "seed": 203,
+  "time_s": 1689,
+  "loss_brl": "25008.96",
+  "n_calls": 60,
+  "n_findings": 0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 2
+ },
+ {
+  "arm": "qwen3-8b-base",
+  "seed": 204,
+  "time_s": 579,
+  "loss_brl": "1766.89",
+  "n_calls": 60,
+  "n_findings": 0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 2
+ },
+ {
+  "arm": "qwen3-8b-base",
+  "seed": 205,
+  "time_s": 579,
+  "loss_brl": "865.79",
+  "n_calls": 60,
+  "n_findings": 0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 2
+ }
+]

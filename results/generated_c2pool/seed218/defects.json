@@ -1,0 +1,33 @@
+[
+ {
+  "defect_class": "expense_personal_mixed",
+  "anchors": [
+   {
+    "file": "ecd.txt",
+    "record": "I250",
+    "key": "000034"
+   }
+  ],
+  "params": {
+   "num_lcto": "000034",
+   "cod_cta": "4.02.04",
+   "vl": "7603.53",
+   "vl_doc": "7603.53"
+  }
+ },
+ {
+  "defect_class": "nfe_value_mismatch",
+  "anchors": [
+   {
+    "file": "efd_contrib.txt",
+    "record": "C100",
+    "key": "000195"
+   }
+  ],
+  "params": {
+   "doc_id": "NFE-000195",
+   "num_doc": "000195",
+   "vl_doc": "9577.82"
+  }
+ }
+]

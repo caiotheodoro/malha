@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc>
+  <NFe>
+    <infNFe Id="NFe41762698299932490433815400551957485389345226">
+      <ide><nNF>000139</nNF><serie>1</serie><dhEmi>2025-09-06</dhEmi></ide>
+      <emit><CNPJ>99085157000124</CNPJ><xNome>Comercial Aurora Ltda</xNome></emit>
+      <dest><CNPJ>99953387000168</CNPJ><xNome>Manufatura Porto Seco Ltda</xNome></dest>
+    <det nItem="1"><prod><cProd>1</cProd><xProd>GRAXA INDUSTRIAL</xProd><NCM>2201</NCM><CFOP>5101</CFOP><qCom>16.00</qCom><uCom>UN</uCom><vProd>47648.64</vProd></prod></det>
+      <total><vNF>47648.64</vNF><vPIS>786.20</vPIS><vCOFINS>3621.30</vCOFINS></total>
+    </infNFe>
+  </NFe>
+</nfeProc>

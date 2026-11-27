@@ -1,0 +1,13 @@
+\begin{tabular}{lrr}
+\toprule
+arm & mean loss (BRL/ep) & margin vs \texttt{malha\_rules} [95\% CI] \\
+\midrule
+\texttt{flag\_everything} & 28{,}110.42 & +18{,}970.69 \\
+\texttt{file\_as\_is} & 24{,}360.42 & +15{,}220.69 \\
+\texttt{deepseek-v4-pro} & 13{,}954.81 & +4{,}815.08 [+1{,}333.23, +8{,}815.25] \\
+\texttt{gemini-hydrogen} & 12{,}331.06 & +3{,}191.33 [$-$1{,}532.25, +8{,}326.65] \\
+\texttt{malha\_rules} & 9{,}139.73 & --- \\
+\midrule
+\texttt{malha\_rules} $\cup$ \texttt{hydrogen}$^{\dagger}$ & 5{,}072.94 & $-$4{,}066.79 [$-$6{,}230.57, $-$2{,}257.20] \\
+\bottomrule
+\end{tabular}

@@ -183,12 +183,14 @@ DONE:
 RUNNING/BLOCKED:
 - Corrected GRPO: PID wrapper 67220 / real 67221, log `/tmp/malha-v21-grpo6.log`, report
   `training/grpo_report_corrected.json`, output `training/mlx_adapter_grpo_corrected`.
-  At this checkpoint it is still in iter0 sample0 because it is sharing GPU with the invalid run.
-- INVALID contaminated GRPO still running because local process-control approval was not granted:
-  wrapper 68155 / real 68158, log `/tmp/malha-v21-grpo5.log`, currently around iter5. It should be
-  stopped manually or by approving the pending local command: `kill 68158 68155`.
-  Do not use `training/grpo_report.json` or `training/mlx_adapter_grpo` as H4 evidence; they are
-  contaminated by D038's reward-scaling bug.
+  After the invalid run was stopped it advanced through iter0 and entered iter1.
+- INVALID contaminated GRPO was stopped by user decision after reaching iter5; its log is
+  `/tmp/malha-v21-grpo5.log`. Do not use `training/grpo_report.json` or
+  `training/mlx_adapter_grpo` as H4 evidence; they are contaminated by D038's reward-scaling bug.
+- Corrected GRPO iter0 completed after the stop: technically nonzero but very small reward
+  variance on seed301 (baseline-only world), then iter1 seed302 showed a larger negative reward
+  signal. Telemetry precision has been raised to 8 decimals in the report for future iterations;
+  the running process itself still prints/writes with the older loaded code.
 - `agent_v1` contrast is quota-blocked on both routes: Gemini 429; GLM/OpenCode Go weekly quota
   429, reset approximately 2d 6h from 2026-11-27 13:50 -03. Error rows are committed and resume-safe.
   Retry when quota resets:

@@ -270,7 +270,7 @@ def main() -> None:
             rt0 = time.time()
             g = rollout(model, tok, seed, shape_weight=lam)
             n_tok = sum(len(c) for _p, c in g["spans"])
-            print(f"iter{it} sample{sample_i}: reward {g['reward']:.4f}, "
+            print(f"iter{it} sample{sample_i}: reward {g['reward']:.6f}, "
                   f"{len(g['spans'])} spans/{n_tok} completion tokens, "
                   f"{time.time()-rt0:.0f}s", flush=True)
             group.append(g)
@@ -280,7 +280,7 @@ def main() -> None:
         std_r = var_r ** 0.5
         if std_r < 1e-6:
             print(f"iter{it} seed{seed}: reward_std=0 — group skipped (reversal-clause telemetry)", flush=True)
-            report["iters"].append({"iter": it, "seed": seed, "reward_mean": round(mean_r, 4),
+            report["iters"].append({"iter": it, "seed": seed, "reward_mean": round(mean_r, 8),
                                     "reward_std": 0.0, "skipped": True,
                                     "wellformed": sum(g["wellformed"] for g in group),
                                     "ret_hits": sum(g["ret_hits"] for g in group),
@@ -330,8 +330,8 @@ def main() -> None:
             continue
         opt.update(model, acc_grads)
         mx.eval(model.parameters())
-        row = {"iter": it, "seed": seed, "reward_mean": round(mean_r, 4),
-               "reward_std": round(std_r, 4), "loss": float(loss_val),
+        row = {"iter": it, "seed": seed, "reward_mean": round(mean_r, 8),
+               "reward_std": round(std_r, 8), "loss": float(loss_val),
                "shape_weight": round(lam, 3),
                "span_batch": len(train_spans), "spans_total": len(spans_flat),
                "max_ctx": MAX_CTX, "max_new": MAX_NEW,
@@ -342,7 +342,7 @@ def main() -> None:
                "n_rejected": sum(g["n_rejected"] for g in group)}
         report["validated"] = True
         report["iters"].append(row)
-        print(f"iter{it} seed{seed}: R {mean_r:.3f}±{std_r:.3f} pg_loss {float(loss_val):.3f} "
+        print(f"iter{it} seed{seed}: R {mean_r:.6f}±{std_r:.6f} pg_loss {float(loss_val):.3f} "
               f"tp{row['tp']} fp{row['fp']} ret{row['ret_hits']} mf{row['n_model_flags']} "
               f"wf{row['wellformed']} ({time.time()-t0:.0f}s)", flush=True)
         report_path.write_text(json.dumps(report, indent=2))

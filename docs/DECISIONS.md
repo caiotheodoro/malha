@@ -593,3 +593,24 @@ Finally, GRPO checkpoints now save only LoRA `trainable_parameters()`. The
 earlier `model.save_weights` behavior serialized the frozen quantized base as a
 4.7GB pseudo-adapter; that artifact is invalid as an adapter, superseded before
 any successful update, and excluded from backup/analysis.
+
+## D037 — flash-class/model substitution confounds in v2.1 API arms (2026-11-27)
+
+D030 already substituted `deepseek-v4.1-flash` for `deepseek-v4-pro` for cost;
+those rows measure the cheaper reasoning-flash model, not the frontier pro
+model originally probed. v2.1 adds a second substitution: the true pixel-vision
+arm uses `glm-5.3-flash` through OpenCode because it is the available
+vision-capable tool-calling endpoint under the project quota, not because it is
+the same model as either v2.0 flash arm. Consequently, comparisons between
+`agent_v2_vlm+glm-flash` and `agent_v2_fixed+deepseek-flash` confound modality
+with model family/provider. They are valid arm-level measurements, not causal
+evidence that pixels alone caused the delta.
+
+The disentangling control is `agent_v2_fixed+glm-flash` versus
+`agent_v2_vlm+glm-flash` on identical worlds: same model, same harness, only
+OCR-text versus pixel-image access. The frontier-reasoning arm remains an owed
+separate experiment and is not smuggled into any claim. Reversal clause: if the
+same-model control does not separate, paper language must say only that the
+measured GLM vision arm beats the OCR/noisy baselines, not that vision in
+general or frontier reasoning caused the result; no v2.1 claim is extrapolated
+to deepseek-pro, gemini-pro, or frontier reasoning models without a new arm.

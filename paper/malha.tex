@@ -49,7 +49,9 @@ reverses the capability verdict completely: both text-only
 \texttt{deepseek-v4.1-flash} (+8{,}332 BRL [+4{,}116, +13{,}235] on \texttt{clean})
 and pixel-vision \texttt{glm-5.3-flash} (+10{,}020 BRL [+5{,}106, +15{,}755] on
 \texttt{clean}) separate decisively ahead of \texttt{malha\_rules} across all three
-noise regimes and all six sensitivity profiles. Against the stronger Tesseract-regex
+noise regimes under the neutral profile; the mean advantage remains positive across
+all six enforcement/rework sensitivity cells, with bootstrap separation in five of
+six and only the conservative/high-FP-cost cell crossing zero. Against the stronger Tesseract-regex
 floor (\texttt{ocr\_rules}), which degrades +77.4\% from \texttt{clean}
 (R\$6{,}241) to \texttt{noisy\_scan} (R\$11{,}070), pixel-vision
 \texttt{glm-5.3-flash} degrades only +5.0\% (R\$5{,}699 $\to$ R\$5{,}986), decisively
@@ -330,9 +332,11 @@ Evaluated on identical seeds 501--530 ($k=3$, 180 episodes across
 \texttt{clean} and \texttt{noisy\_scan}), \texttt{agent\_v2\_fixed+deepseek-flash}
 cuts mean neutral expected loss on \texttt{clean} by 46.3\% (R\$13{,}749
 $\to$ \textbf{R\$7{,}387}), \textbf{decisively separating H1} against
-\texttt{malha\_rules} at \textbf{+8{,}332 BRL [+4{,}116, +13{,}235]} --- and
-holding across all six sensitivity profiles (conservative/neutral/aggressive
-$\times$ R\$250/R\$1{,}500). Per-class recall unlocks across every book-side
+\texttt{malha\_rules} at \textbf{+8{,}332 BRL [+4{,}116, +13{,}235]}. The mean
+advantage remains positive across all six sensitivity cells
+(conservative/neutral/aggressive $\times$ R\$250/R\$1{,}500); paired bootstrap
+separation holds in five of six, with only conservative enforcement at
+R\$1{,}500 FP cost crossing zero. Per-class recall unlocks across every book-side
 judgment class where \texttt{ocr\_rules} is 0\% by construction:
 \texttt{sequence\_gap} rises $0\% \to 92\%$ (11/12),
 \texttt{cutoff\_violation} $0\% \to 28\%$ (5/18),
@@ -739,10 +743,13 @@ relative to R\$10k statutory fines, e.g.\ $\sim$\$0.028/episode for
 exposure. The v2.1 capability separation (D033) is a post-audit amended analysis after
 fixing three v2.0 harness defects, with all frozen v2.0 rows preserved alongside it.
 On H2, neither flash arm is an over-flagger, so fail-closed FP suppression remains
-untested on high-FP models; on H4, the ledger-shaped 8B GRPO kernel is implemented and
-tested in code but awaits GPU execution once cloud billing is unpaused. Finally, there
-is no human accountant baseline: what a practitioner costs on these worlds remains the
-most valuable unmeasured comparator.
+untested on high-FP models. H1 is robust but not universal: under conservative
+enforcement with R\$1{,}500 false-positive rework, mean hybrid-agent advantages remain
+positive but paired bootstrap intervals cross zero. On H4, the corrected ledger-shaped
+8B MLX GRPO run is in progress locally after the reward-scaling audit (D038), so this
+version reports the corrected SFT/base measurement but no trained-GRPO verdict. Finally,
+there is no human accountant baseline: what a practitioner costs on these worlds remains
+the most valuable unmeasured comparator.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -753,9 +760,11 @@ frontier agents beat trivial floors yet failed to beat the deterministic rules e
 dropped free engine-detectable defects faster than substantive judgment recovered
 value. Moving the deterministic layer into a mandatory pre-pass outside the agent's
 budget, replacing pagination with a read-only SQL index and fail-closed Trust Ledger,
-and fixing the D033 harness defects reverses that verdict completely: hybrid agents
-separate decisively ahead of \texttt{malha\_rules} across all noise levels and all six
-enforcement/rework profiles (+8{,}332 to +10{,}020 BRL/world on \texttt{clean}). Adding
+and fixing the D033 harness defects reverses that verdict: hybrid agents
+separate decisively ahead of \texttt{malha\_rules} across all noise levels under
+the neutral profile (+8{,}332 to +10{,}020 BRL/world on \texttt{clean}), retain
+positive mean advantage across all six enforcement/rework cells, and separate in
+five of six (all but conservative enforcement at R\$1{,}500 FP cost). Adding
 a physical scan layer exposes a second boundary: 20 lines of Tesseract regex
 (\texttt{ocr\_rules}) match text-only agents on clean scans but degrade +77.4\% under
 physical scan noise, whereas true pixel-level vision (\texttt{agent\_v2\_vlm+glm-flash})

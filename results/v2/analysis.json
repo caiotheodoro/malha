@@ -4283,6 +4283,398 @@
    "fn_share": 1.0
   }
  },
+ "sensitivity_contrasts": {
+  "conservative_r250": {
+   "rules_minus_agent_v2_fixed+deepseek-flash|clean": {
+    "point": 2686.009,
+    "ci95": [
+     840.1438888888889,
+     4696.638666666667
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|clean": {
+    "point": 3431.601,
+    "ci95": [
+     1606.8737777777778,
+     5600.750777777777
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|mild_scan": {
+    "point": 1737.366,
+    "ci95": [
+     8.002444444444444,
+     3510.771333333333
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|mild_scan": {
+    "point": 2788.4467777777777,
+    "ci95": [
+     487.00377777777777,
+     5463.716666666666
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|noisy_scan": {
+    "point": 2188.699777777778,
+    "ci95": [
+     513.0778888888889,
+     3947.5337777777777
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+glm-flash|noisy_scan": {
+    "point": 2547.692777777778,
+    "ci95": [
+     932.2418888888889,
+     4398.224444444444
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|noisy_scan": {
+    "point": 3318.482111111111,
+    "ci95": [
+     1555.4253333333334,
+     5367.879444444445
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   }
+  },
+  "conservative_r1500": {
+   "rules_minus_agent_v2_fixed+deepseek-flash|clean": {
+    "point": 1755.4534444444444,
+    "ci95": [
+     -136.975,
+     3815.2382222222222
+    ],
+    "n_worlds": 30,
+    "excludes_zero": false
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|clean": {
+    "point": 1792.7121111111112,
+    "ci95": [
+     -101.79166666666667,
+     3997.889
+    ],
+    "n_worlds": 30,
+    "excludes_zero": false
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|mild_scan": {
+    "point": 584.5882222222223,
+    "ci95": [
+     -1141.4884444444444,
+     2371.9538888888887
+    ],
+    "n_worlds": 30,
+    "excludes_zero": false
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|mild_scan": {
+    "point": 1010.669,
+    "ci95": [
+     -1348.1524444444444,
+     3769.2224444444446
+    ],
+    "n_worlds": 30,
+    "excludes_zero": false
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|noisy_scan": {
+    "point": 1216.4775555555555,
+    "ci95": [
+     -480.5962222222222,
+     3002.751888888889
+    ],
+    "n_worlds": 30,
+    "excludes_zero": false
+   },
+   "rules_minus_agent_v2_fixed+glm-flash|noisy_scan": {
+    "point": 756.0261111111112,
+    "ci95": [
+     -888.5471111111111,
+     2629.05
+    ],
+    "n_worlds": 30,
+    "excludes_zero": false
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|noisy_scan": {
+    "point": 1485.1487777777777,
+    "ci95": [
+     -362.7478888888889,
+     3598.4152222222224
+    ],
+    "n_worlds": 30,
+    "excludes_zero": false
+   }
+  },
+  "neutral_r250": {
+   "rules_minus_agent_v2_fixed+deepseek-flash|clean": {
+    "point": 8331.726,
+    "ci95": [
+     4115.5434444444445,
+     13234.807555555555
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|clean": {
+    "point": 10019.796,
+    "ci95": [
+     5105.706888888889,
+     15755.272555555555
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|mild_scan": {
+    "point": 6611.519444444444,
+    "ci95": [
+     2668.9055555555556,
+     11108.749666666667
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|mild_scan": {
+    "point": 9271.592666666667,
+    "ci95": [
+     3983.7265555555555,
+     15498.399222222222
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|noisy_scan": {
+    "point": 7004.6414444444445,
+    "ci95": [
+     3137.009666666667,
+     11383.103111111112
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+glm-flash|noisy_scan": {
+    "point": 7985.538444444444,
+    "ci95": [
+     3366.443,
+     13320.376888888888
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|noisy_scan": {
+    "point": 9733.240222222223,
+    "ci95": [
+     5020.048333333333,
+     15079.530666666667
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   }
+  },
+  "neutral_r1500": {
+   "rules_minus_agent_v2_fixed+deepseek-flash|clean": {
+    "point": 7401.170444444444,
+    "ci95": [
+     3124.240222222222,
+     12320.060333333333
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|clean": {
+    "point": 8380.907111111112,
+    "ci95": [
+     3438.690777777778,
+     14114.404444444444
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|mild_scan": {
+    "point": 5458.741666666667,
+    "ci95": [
+     1505.8093333333334,
+     10009.035777777777
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|mild_scan": {
+    "point": 7493.814888888889,
+    "ci95": [
+     2119.063777777778,
+     13836.265777777779
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|noisy_scan": {
+    "point": 6032.419222222222,
+    "ci95": [
+     2132.016888888889,
+     10450.595777777778
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+glm-flash|noisy_scan": {
+    "point": 6193.871777777777,
+    "ci95": [
+     1537.0414444444446,
+     11535.307888888889
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|noisy_scan": {
+    "point": 7899.906888888889,
+    "ci95": [
+     3190.9506666666666,
+     13279.723444444444
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   }
+  },
+  "aggressive_r250": {
+   "rules_minus_agent_v2_fixed+deepseek-flash|clean": {
+    "point": 22446.016333333333,
+    "ci95": [
+     12013.630222222222,
+     34749.19533333334
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|clean": {
+    "point": 26490.281666666666,
+    "ci95": [
+     13753.772666666666,
+     41305.67677777778
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|mild_scan": {
+    "point": 18796.901555555556,
+    "ci95": [
+     8815.798555555555,
+     30503.358111111113
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|mild_scan": {
+    "point": 25479.455444444444,
+    "ci95": [
+     12305.603888888889,
+     40870.027
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|noisy_scan": {
+    "point": 19044.49488888889,
+    "ci95": [
+     9288.622444444445,
+     30083.828333333335
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+glm-flash|noisy_scan": {
+    "point": 21580.151222222223,
+    "ci95": [
+     9471.968888888889,
+     35709.556
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|noisy_scan": {
+    "point": 25770.132555555556,
+    "ci95": [
+     13749.542777777779,
+     39493.06766666667
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   }
+  },
+  "aggressive_r1500": {
+   "rules_minus_agent_v2_fixed+deepseek-flash|clean": {
+    "point": 21515.46077777778,
+    "ci95": [
+     11029.113111111112,
+     33787.052444444445
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|clean": {
+    "point": 24851.39277777778,
+    "ci95": [
+     12168.108666666667,
+     39722.058
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|mild_scan": {
+    "point": 17644.12377777778,
+    "ci95": [
+     7673.192,
+     29339.215555555555
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|mild_scan": {
+    "point": 23701.677666666666,
+    "ci95": [
+     10455.97411111111,
+     39176.123222222224
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+deepseek-flash|noisy_scan": {
+    "point": 18072.272666666668,
+    "ci95": [
+     8329.951222222222,
+     29115.066333333332
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_fixed+glm-flash|noisy_scan": {
+    "point": 19788.484555555555,
+    "ci95": [
+     7595.427888888888,
+     33934.50911111111
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   },
+   "rules_minus_agent_v2_vlm+glm-flash|noisy_scan": {
+    "point": 23936.799222222224,
+    "ci95": [
+     11931.656,
+     37654.564666666665
+    ],
+    "n_worlds": 30,
+    "excludes_zero": true
+   }
+  }
+ },
  "api_costs": {
   "agent_v2_fixed+deepseek-flash|clean": {
    "episodes": 90,

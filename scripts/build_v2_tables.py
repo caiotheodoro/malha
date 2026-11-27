@@ -201,6 +201,27 @@ def main() -> None:
         if bt_s:
             analysis["scan_slice_contrasts"]["fixed_minus_vlm+glm-flash|noisy_scan"] = bt_s
 
+    # H1 sensitivity: paired bootstrap, not just mean ordering, across the full
+    # enforcement x FP-rework grid for the v2.1 arms carrying the paper claim.
+    analysis["sensitivity_contrasts"] = {}
+    h1_arms = (
+        "agent_v2_fixed+deepseek-flash",
+        "agent_v2_fixed+glm-flash",
+        "agent_v2_vlm+glm-flash",
+    )
+    for profile in PROFILES:
+        for rework in REWORKS:
+            label = f"{profile}_r{rework}"
+            wm = world_means(rows, profile, rework)
+            for noise in NOISES:
+                rules = wm.get(f"malha_rules|{noise}", {})
+                for arm in h1_arms:
+                    armkey = f"{arm}|{noise}"
+                    bt = paired_bootstrap(rules, wm.get(armkey, {}))
+                    if bt:
+                        analysis["sensitivity_contrasts"].setdefault(label, {})[
+                            f"rules_minus_{armkey}"] = bt
+
     # 3. Per-class recall & loss decomposition (neutral, R$250)
     cls_stats: dict[tuple[str, str, str], list[int]] = defaultdict(lambda: [0, 0])
     decomp: dict[str, dict[str, float]] = defaultdict(lambda: {

@@ -211,11 +211,11 @@ def completion_logprobs(model, prompt_ids: list[int], completion_ids: list[int])
     return mx.take_along_axis(pl, comp[:, None], axis=-1).sum()
 
 
-def save_adapter(model, note: str = "final") -> None:
+def save_adapter(model, note: str = "final", out_adapter: str = OUT_ADAPTER) -> None:
     """Save only trainable LoRA weights, never the frozen quantized base."""
     from mlx.utils import tree_flatten
 
-    out = Path(OUT_ADAPTER)
+    out = Path(out_adapter)
     out.mkdir(parents=True, exist_ok=True)
     (out / "adapter_config.json").write_text(json.dumps({
         "fine_tune_type": "lora", "num_layers": 16,
@@ -234,7 +234,11 @@ def main() -> None:
                     help="uniform stochastic minibatch of trajectory spans per update; 0 = all spans")
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--adapter", default=ADAPTER, help="path or 'none' for fresh-init on base")
+    ap.add_argument("--out-adapter", default=OUT_ADAPTER)
+    ap.add_argument("--report", default=str(REPORT))
     args = ap.parse_args()
+    out_adapter = args.out_adapter
+    report_path = Path(args.report)
     lo, hi = (int(x) for x in args.worlds.split("-"))
     seeds = list(range(lo, hi + 1))
 
@@ -281,7 +285,7 @@ def main() -> None:
                                     "wellformed": sum(g["wellformed"] for g in group),
                                     "ret_hits": sum(g["ret_hits"] for g in group),
                                     "n_model_flags": sum(g["n_model_flags"] for g in group)})
-            REPORT.write_text(json.dumps(report, indent=2))
+            report_path.write_text(json.dumps(report, indent=2))
             continue
         advs = [(r - mean_r) / std_r for r in rewards]
 
@@ -341,15 +345,15 @@ def main() -> None:
         print(f"iter{it} seed{seed}: R {mean_r:.3f}±{std_r:.3f} pg_loss {float(loss_val):.3f} "
               f"tp{row['tp']} fp{row['fp']} ret{row['ret_hits']} mf{row['n_model_flags']} "
               f"wf{row['wellformed']} ({time.time()-t0:.0f}s)", flush=True)
-        REPORT.write_text(json.dumps(report, indent=2))
-        save_adapter(model, note=f"iter{it}")
-    Path(OUT_ADAPTER).mkdir(parents=True, exist_ok=True)
+        report_path.write_text(json.dumps(report, indent=2))
+        save_adapter(model, note=f"iter{it}", out_adapter=out_adapter)
+    Path(out_adapter).mkdir(parents=True, exist_ok=True)
     # save adapter_config.json alongside adapters.safetensors so mlx_lm.load(adapter_path=...) works!
-    (Path(OUT_ADAPTER) / "adapter_config.json").write_text(json.dumps({
+    (Path(out_adapter) / "adapter_config.json").write_text(json.dumps({
         "fine_tune_type": "lora", "num_layers": 16,
         "lora_parameters": {"rank": 16, "scale": 20.0, "dropout": 0.0}}, indent=2))
-    save_adapter(model, note="final")
-    print(f"adapter saved to {OUT_ADAPTER}")
+    save_adapter(model, note="final", out_adapter=out_adapter)
+    print(f"adapter saved to {out_adapter}")
 
 
 if __name__ == "__main__":

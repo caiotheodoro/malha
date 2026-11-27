@@ -63,11 +63,12 @@ green end-to-end on $0; the failure is in the model class at this scale.
 
 v2 adds a mandatory deterministic pre-pass, read-only SQLite index, fail-closed
 hash-chained Trust Ledger, and a deterministic scanned-document + Tesseract OCR
-layer (19 classes, locked seeds 501–530, 1,614 scored episodes in
+layer (19 classes, locked seeds 501–530, 1,759 scored episodes in
 `results/v2/analysis.json`). After fixing three v2.0 harness defects (D033:
 `adjudicate_warning` schema mismatch, SQL `schema_text` column names, and
 wiring real PNG pixels into `inspect_scan`), **both H1 and H3 separate
-decisively** (neutral profile, R$250 FP rework, paired bootstrap over worlds):
+decisively across the complete 30-world × k=3 matrix** (neutral profile, R$250
+FP rework, paired bootstrap over worlds):
 
 | Arm | `clean` (BRL) | `mild_scan` (BRL) | `noisy_scan` (BRL) | Key paired contrast [95% CI] |
 |---|---:|---:|---:|---|
@@ -75,12 +76,16 @@ decisively** (neutral profile, R$250 FP rework, paired bootstrap over worlds):
 | `ocr_rules` (Tesseract regex floor) | 6,241 | 7,991 | 11,070 | +77.4% degradation clean→noisy |
 | `agent_v2_ledger+deepseek-flash` *(v2.0 pre-fix)* | 13,749 | 14,470 | 14,799 | H1 crosses 0 (+1,970 [−3,586, +7,461]) |
 | **`agent_v2_fixed+deepseek-flash`** *(v2.1 text)* | **7,387** | **9,107** | **8,714** | **H1 SEPARATED: +8,332 [+4,116, +13,235]** |
-| **`agent_v2_vlm+glm-flash`** *(v2.1 pixel vision)* | **4,440** *(n=21)* | **4,855** *(n=21)* | **5,986** *(n=30)* | **H3 SEPARATED (noisy): +5,084 [+1,476, +9,531] vs `ocr_rules`** |
+| `agent_v2_fixed+glm-flash` *(v2.1 text ablation)* | — | — | 7,733 | Same-model text baseline for vision ablation |
+| **`agent_v2_vlm+glm-flash`** *(v2.1 pixel vision)* | **5,699** | **6,447** | **5,986** | **H1 +10,020 [+5,106, +15,755]; H3 (noisy) +5,084 [+1,476, +9,531] vs `ocr_rules` (+5.0% noise degradation)** |
 
-On `noisy_scan`, pixel vision (`agent_v2_vlm+glm-flash`) also separates ahead
-of `ocr_rules` when restricted strictly to the 4 scan-substantive classes
-(**+2,532 [+9, +6,150]**). All unflattering v1 and v2.0 rows remain in full in
-`results/v2/analysis.json` and `paper/malha.pdf`.
+On `noisy_scan`, pixel vision (`agent_v2_vlm+glm-flash`) separates ahead of
+`ocr_rules` on the 4 scan-substantive classes alone (**+2,532 [+9, +6,150]**)
+and separates ahead of its own identical-weight text-only ablation
+(`agent_v2_fixed+glm-flash`) on the 4 scan classes (**+2,163 [+157, +5,465]**),
+doubling recall on both OCR-degraded classes (`scan_value_alteration` 28%→56%,
+`scan_ineligible_credit_desc` 22%→44%). All unflattering v1 and v2.0 rows
+remain in full in `results/v2/analysis.json` and `paper/malha.pdf`.
 
 ## What it is
 

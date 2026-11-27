@@ -8,7 +8,7 @@ clause fires if reward_std == 0 on >80% of screened worlds.
 
 Design (pre-reg §8 Stage 2):
 - group of K sampled rollouts per training world (temperature 0.9)
-- reward: -loss/receita + 0.1 submitted-with-depth bonus - 0.05 per rejection
+- reward: -loss/receita + receita-scaled V2_PLAN retrieval/verified-flag shaping
 - advantage: (r - group_mean) / (group_std + 1e-6); zero-advantage groups skipped
 - PG update over LoRA params only: maximize advantage-weighted completion
   logprobs; per-turn sequences keep memory bounded (prompt+completion ~2-4k)
@@ -94,8 +94,15 @@ def _retrieval_hits(env: AuditoriaEnvV2, defects: list[dict]) -> tuple[int, int]
     targets = []
     for d in defects:
         anchors = [str(a.get("key", "")) for a in d.get("anchors", []) if a.get("key")]
-        if anchors:
-            targets.append(set(anchors))
+        if not anchors:
+            continue
+        # Baseline-covered defects are already locked into the union score;
+        # retrieving them cannot represent marginal agent capability.
+        if any(bf.get("defect_class") == d["defect_class"]
+               and (bf.get("key", "") or "") in anchors
+               for bf in env.baseline_findings):
+            continue
+        targets.append(set(anchors))
     if not targets:
         return 0, 0
     seen_keys: set[str] = set()
@@ -166,11 +173,17 @@ def rollout(model, tok, seed: int, max_turns: int = 16,
     r_loss = float(-Decimal(s["expected_loss_brl"]) / max(receita, Decimal(1)))
     ret_hits, ret_total = _retrieval_hits(env, defects)
     n_model_flags = len(env.agent_findings) + len(env.confirmed_warnings)
+    # V2_PLAN §5.3 prices shaping in BRL units against raw statutory loss.
+    # Because r_loss is reported as a fraction of receita, scale the shaping
+    # terms by the same receita so the planned relative weight is preserved.
+    # In particular the verified-flag bonus is binary: it rewards crossing the
+    # ledger-verification threshold once and cannot be farmed by flag spam.
+    hit500 = float(Decimal(500) / max(receita, Decimal(1)))
+    hit100 = float(Decimal(100) / max(receita, Decimal(1)))
     r_ledger = (
-        0.15 * (ret_hits / max(ret_total, 1))
-        + 0.15 * min(n_model_flags, max(len(defects), 1))
-        + (0.05 if res["submitted"] and wellformed >= 2 else 0.0)
-        - 0.02 * res.get("n_rejected", 0)
+        hit500 * (ret_hits / max(ret_total, 1))
+        + (hit500 if n_model_flags else 0.0)
+        - hit100 * res.get("n_rejected", 0)
     )
     reward = r_loss + shape_weight * r_ledger
     return {"seed": seed, "reward": reward, "r_loss": r_loss, "r_ledger": r_ledger,
@@ -198,11 +211,11 @@ def completion_logprobs(model, prompt_ids: list[int], completion_ids: list[int])
     return mx.take_along_axis(pl, comp[:, None], axis=-1).sum()
 
 
-def save_adapter(model, note: str = "final") -> None:
+def save_adapter(model, note: str = "final", out_adapter: str = OUT_ADAPTER) -> None:
     """Save only trainable LoRA weights, never the frozen quantized base."""
     from mlx.utils import tree_flatten
 
-    out = Path(OUT_ADAPTER)
+    out = Path(out_adapter)
     out.mkdir(parents=True, exist_ok=True)
     (out / "adapter_config.json").write_text(json.dumps({
         "fine_tune_type": "lora", "num_layers": 16,
@@ -221,7 +234,11 @@ def main() -> None:
                     help="uniform stochastic minibatch of trajectory spans per update; 0 = all spans")
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--adapter", default=ADAPTER, help="path or 'none' for fresh-init on base")
+    ap.add_argument("--out-adapter", default=OUT_ADAPTER)
+    ap.add_argument("--report", default=str(REPORT))
     args = ap.parse_args()
+    out_adapter = args.out_adapter
+    report_path = Path(args.report)
     lo, hi = (int(x) for x in args.worlds.split("-"))
     seeds = list(range(lo, hi + 1))
 
@@ -268,7 +285,7 @@ def main() -> None:
                                     "wellformed": sum(g["wellformed"] for g in group),
                                     "ret_hits": sum(g["ret_hits"] for g in group),
                                     "n_model_flags": sum(g["n_model_flags"] for g in group)})
-            REPORT.write_text(json.dumps(report, indent=2))
+            report_path.write_text(json.dumps(report, indent=2))
             continue
         advs = [(r - mean_r) / std_r for r in rewards]
 
@@ -328,15 +345,15 @@ def main() -> None:
         print(f"iter{it} seed{seed}: R {mean_r:.3f}±{std_r:.3f} pg_loss {float(loss_val):.3f} "
               f"tp{row['tp']} fp{row['fp']} ret{row['ret_hits']} mf{row['n_model_flags']} "
               f"wf{row['wellformed']} ({time.time()-t0:.0f}s)", flush=True)
-        REPORT.write_text(json.dumps(report, indent=2))
-        save_adapter(model, note=f"iter{it}")
-    Path(OUT_ADAPTER).mkdir(parents=True, exist_ok=True)
+        report_path.write_text(json.dumps(report, indent=2))
+        save_adapter(model, note=f"iter{it}", out_adapter=out_adapter)
+    Path(out_adapter).mkdir(parents=True, exist_ok=True)
     # save adapter_config.json alongside adapters.safetensors so mlx_lm.load(adapter_path=...) works!
-    (Path(OUT_ADAPTER) / "adapter_config.json").write_text(json.dumps({
+    (Path(out_adapter) / "adapter_config.json").write_text(json.dumps({
         "fine_tune_type": "lora", "num_layers": 16,
         "lora_parameters": {"rank": 16, "scale": 20.0, "dropout": 0.0}}, indent=2))
-    save_adapter(model, note="final")
-    print(f"adapter saved to {OUT_ADAPTER}")
+    save_adapter(model, note="final", out_adapter=out_adapter)
+    print(f"adapter saved to {out_adapter}")
 
 
 if __name__ == "__main__":

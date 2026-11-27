@@ -27,34 +27,45 @@
 Agent evaluations score tasks as passed or failed, or grade answers against a rubric.
 The economy prices errors in currency, and asymmetrically: a missed defect in a
 Brazilian tax filing costs its statutory fine times the probability of audit, and a
-false finding costs the hours spent chasing it. malha generates a synthetic company's
-complete fiscal year --- NF-e XMLs, the double-entry journal, trial balances, and the
-statutory ECD and EFD-Contribui\c{c}\~oes filings --- injects defects from a frozen
-15-class taxonomy, re-derives every downstream artifact so the world stays consistent,
-and prices an agent's audit in the fines the law charges (Lei 8.218/1991, art.~12). The
-verifier recomputes from artifacts and never reads the answer key; agreement with the
-injected truth on the pilot gate is 100\% across the 15 classes. Two frontier agent
-loops were measured on 30 worlds with 3 episodes each, intervals by paired bootstrap
-over worlds. Both beat the trivial floors decisively; neither beats the deterministic
-rules engine the agents were meant to obsolete --- even with that engine exposed as a
-tool inside the loop --- and one arm is decisively worse (+4{,}815 BRL per episode,
-95\% interval +1{,}333 to +8{,}815). The verdict is a regime map rather than a boolean:
-the agents' substantive recall (0.578 where the engine is blind by construction) pays
-only as enforcement intensifies, and under aggressive enforcement the better arm's
-margin flips sign ($-$3{,}329, interval crossing zero). Unioning the deterministic
-engine with the better agent's committed episodes cuts mean loss to 5{,}073 BRL
-($-$4{,}067 vs.\ rules, 95\% interval $-$6{,}231 to $-$2{,}257), isolating the failure
-as non-selective reliability rather than absence of judgment. Failure modes have
-geometry that binary scoring cannot separate: one model misses stochastically per
-episode, one over-flags, one is blind to whole defect classes deterministically, one
-engages bimodally with precision intact. A training study on Qwen3-8B fails with its
-mechanism visible: imitation on 80 verified traces worsens mean loss relative to the
-base model by collapsing erratic behaviour into format-perfect degenerate loops, and
-group-relative reinforcement cannot start because within-group outcome variance is
-exactly zero across seeds, initialisations and temperatures. The sample is 30 worlds of
-one task mode with synthetic texture, the loss model is one reading of the fine table,
-and the vendor models are moving targets. The environment, the worlds, the traces and
-the failed adapter are public.
+false finding costs the hours spent chasing it. \textbf{malha} generates a synthetic
+company's complete fiscal year --- NF-e XMLs, double-entry journal, trial balances,
+rendered scanned source documents, and the statutory ECD and EFD-Contribui\c{c}\~oes
+filings --- injects defects from a frozen taxonomy (15 classes in v1; 19 classes
+including 4 physical-scan classes in v2), re-derives every downstream artifact so the
+world stays consistent, and prices an agent's audit in the fines the law charges
+(Lei 8.218/1991, art.~12). The verifier recomputes from artifacts and never reads the
+answer key (100\% pilot-gate agreement across all 19 classes).
+
+Across two pre-registered studies ($n{=}30$ locked worlds $\times$ $k{=}3$ episodes
+per arm; paired bootstrap over worlds), we establish three results. First (v1),
+standalone frontier agents beat trivial floors decisively yet \emph{fail to beat} the
+deterministic rules engine (\texttt{malha\_rules}) --- even with that engine exposed as
+a tool inside the loop --- with one arm decisively worse (+4{,}815 BRL/episode, 95\% CI
+[+1{,}333, +8{,}815]), because non-selective reliability drops free deterministic
+defects. Second (v2 / v2.1, D033), moving \texttt{malha\_rules} into a mandatory
+pre-pass outside the agent's budget, adding a read-only SQL index and fail-closed
+hash-chained Trust Ledger, and wiring real scan pixels into \texttt{inspect\_scan}
+reverses the capability verdict completely: both text-only
+\texttt{deepseek-v4.1-flash} (+8{,}332 BRL [+4{,}116, +13{,}235] on \texttt{clean})
+and pixel-vision \texttt{glm-5.3-flash} (+10{,}020 BRL [+5{,}106, +15{,}755] on
+\texttt{clean}) separate decisively ahead of \texttt{malha\_rules} across all three
+noise regimes under the neutral profile; the mean advantage remains positive across
+all six enforcement/rework sensitivity cells, with bootstrap separation in five of
+six and only the conservative/high-FP-cost cell crossing zero. Against the stronger Tesseract-regex
+floor (\texttt{ocr\_rules}), which degrades +77.4\% from \texttt{clean}
+(R\$6{,}241) to \texttt{noisy\_scan} (R\$11{,}070), pixel-vision
+\texttt{glm-5.3-flash} degrades only +5.0\% (R\$5{,}699 $\to$ R\$5{,}986), decisively
+separating ahead of \texttt{ocr\_rules} on \texttt{noisy\_scan} both overall (+5{,}084
+BRL [+1{,}476, +9{,}531]) and on the four scan-substantive classes alone (+2{,}532 BRL
+[+9, +6{,}150]). A same-model causal ablation on \texttt{glm-5.3-flash} holding
+weights, prompt, SQL, and ledger identical confirms that pixel access alone doubles
+recall on both OCR-degraded classes (\texttt{scan\_value\_alteration} 28\% $\to$ 56\%,
+\texttt{scan\_ineligible\_credit\_desc} 22\% $\to$ 44\%) and separates decisively on
+the scan-class slice (+2{,}163 BRL [+157, +5{,}465]). Third (8B trainability), free-tier
+SFT on verified traces yields format-perfect, judgment-absent policies (0/30
+model-origin findings), and unshaped terminal-reward GRPO stalls at zero within-group
+reward variance. All worlds, code, trajectories, and Gate-4 analysis artifacts (1{,}759
+scored v2/v2.1 episodes) are public.
 \end{abstract}
 
 \section{Introduction}
@@ -66,19 +77,34 @@ the direction of the error matters: the miss is priced by the fine table times t
 probability that the tax authority audits, and the phantom is priced in professional
 hours. No mainstream agent benchmark prices either, and the deployment question for an
 accounting agent is not whether it can pass an audit task but what it costs to let one
-run. A firm choosing between a deterministic rules engine, an agent, and a hybrid needs
-that answer in currency, under a declared enforcement regime, with uncertainty attached.
+run. A firm choosing between a deterministic rules engine, an OCR regex pipeline, a
+standalone LLM, or a deterministic-first hybrid VLM needs that answer in currency,
+under declared enforcement and scan-noise regimes, with uncertainty attached.
 
-malha prices the audit in the fines the law charges. Three claims are pre-registered:
-the registration is frozen at tag \texttt{prereg-v1} before the first measured run, and
-every post-freeze interpretation is a dated decision entry (Appendix~\ref{app:registration}). First, the artifact: a
-SPED-native environment whose oracle verifies agent audits by recomputation from the
-artifacts themselves, never reading the injected-defect key. Second, capability: two
-frontier agent loops, priced, against trivial floors and the deterministic engine.
-Third, trainability: whether free-tier imitation and reinforcement at 8B scale can
-climb the task. The second and third answers are negative, with mechanism; both
-branches of both hypotheses were written before the measurements, and the negative
-branches are the results the paper carries.
+\textbf{malha} prices the audit in the fines the law charges. The study unfolds in
+three pre-registered acts (tags \texttt{prereg-v1} and \texttt{prereg-v2}; every
+post-freeze amendment and harness audit logged in \texttt{docs/DECISIONS.md},
+D001--D033):
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \textbf{Why standalone agents lose (v1, \S\ref{sec:capability}--\ref{sec:taxonomy}).}
+  On 15 text-based defect classes, frontier agents exhibit real substantive judgment
+  (0.578 recall where rules are blind) yet fail to beat \texttt{malha\_rules} priced ---
+  even with \texttt{run\_check} in-loop --- because pagination stamina and
+  non-selective reliability leak free engine-detectable defects.
+\item \textbf{How deterministic-first architecture and pixel vision win (v2 / v2.1,
+  \S\ref{sec:envv2}--\ref{sec:results}).} Putting \texttt{malha\_rules} in a mandatory
+  pre-pass, exposing a read-only SQLite index and fail-closed hash-chained Trust
+  Ledger, adding 4 scanned-document defect classes across three physical noise regimes,
+  and fixing three v2.0 harness defects uncovered by code audit (D033) separates hybrid
+  agents decisively ahead of \texttt{malha\_rules} (H1) across all noise and
+  enforcement regimes --- and shows that true pixel-level vision (\texttt{agent\_v2\_vlm})
+  decisively overtakes the deterministic \texttt{ocr\_rules} floor under scan noise (H3).
+\item \textbf{Why 8B imitation and unshaped RL still fail (\S\ref{sec:trainability}).}
+  Supervised fine-tuning on verified traces produces format-perfect policies that emit
+  zero model-origin findings, while unshaped terminal-reward GRPO stalls at zero
+  outcome variance across seeds, initialisations, and temperatures.
+\end{enumerate}
 
 \section{Related work}
 \label{sec:related}
@@ -306,9 +332,11 @@ Evaluated on identical seeds 501--530 ($k=3$, 180 episodes across
 \texttt{clean} and \texttt{noisy\_scan}), \texttt{agent\_v2\_fixed+deepseek-flash}
 cuts mean neutral expected loss on \texttt{clean} by 46.3\% (R\$13{,}749
 $\to$ \textbf{R\$7{,}387}), \textbf{decisively separating H1} against
-\texttt{malha\_rules} at \textbf{+8{,}332 BRL [+4{,}116, +13{,}235]} --- and
-holding across all six sensitivity profiles (conservative/neutral/aggressive
-$\times$ R\$250/R\$1{,}500). Per-class recall unlocks across every book-side
+\texttt{malha\_rules} at \textbf{+8{,}332 BRL [+4{,}116, +13{,}235]}. The mean
+advantage remains positive across all six sensitivity cells
+(conservative/neutral/aggressive $\times$ R\$250/R\$1{,}500); paired bootstrap
+separation holds in five of six, with only conservative enforcement at
+R\$1{,}500 FP cost crossing zero. Per-class recall unlocks across every book-side
 judgment class where \texttt{ocr\_rules} is 0\% by construction:
 \texttt{sequence\_gap} rises $0\% \to 92\%$ (11/12),
 \texttt{cutoff\_violation} $0\% \to 28\%$ (5/18),
@@ -325,38 +353,48 @@ non-significantly (R\$6{,}241 vs.\ R\$7{,}387; $-$1{,}146 [$-$3{,}980,
 \texttt{noisy\_scan}, \texttt{ocr\_rules} degrades +77.4\% to R\$11{,}070 while
 text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades only +18.0\% to
 R\$8{,}714 (+2{,}356 [$-$222, +5{,}293]). Enabling true pixel-level vision via
-\texttt{inspect\_scan} (\texttt{agent\_v2\_vlm+glm-flash}) produces a monotonic
-crossover across the noise axis (Figure~\ref{fig:v21crossover}): paired against
-\texttt{ocr\_rules}, $\Delta$EL progresses from $-$146 BRL [$-$2{,}945,
-+2{,}418] on \texttt{clean} ($n=21$ shared worlds; stopped at weekly API quota)
-to +1{,}422 BRL [$-$1{,}497, +5{,}140] on \texttt{mild\_scan} ($n=21$) to
-\textbf{+5{,}084 BRL [+1{,}476, +9{,}531]} on \texttt{noisy\_scan} (complete
-$n=30$ worlds, 90/90 episodes) --- \textbf{decisively separating H3}. On
-\texttt{noisy\_scan}, \texttt{agent\_v2\_vlm+glm-flash} achieves mean neutral
-expected loss of \textbf{R\$5{,}986/world}, beating \texttt{malha\_rules} by
-\textbf{+9{,}733 BRL [+5{,}020, +15{,}080]} and beating \texttt{ocr\_rules} by
-\textbf{+2{,}532 BRL [+9, +6{,}150]} even when restricted strictly to the four
-scan-substantive classes (95\% paired bootstrap CIs excluding zero on both
-endpoints). Pixel vision directly recovers OCR-garbled fields where Tesseract
-regex collapses: on \texttt{noisy\_scan}, \texttt{scan\_value\_alteration}
-recall rises from 33\% (\texttt{ocr\_rules}) and 39\% (text-only
-\texttt{deepseek-flash}) to \textbf{56\%} (\texttt{vlm+glm-flash}), and
-\texttt{scan\_ineligible\_credit\_desc} from 0\% to \textbf{44\%}, alongside
-100\% on \texttt{sequence\_gap} (12/12) and 44\% on \texttt{cutoff\_violation}
-(8/18). 8B GPU runs (\texttt{scripts/modal\_v2.py}) remain ready to launch once
-Modal workspace billing is unpaused.
+\texttt{inspect\_scan} (\texttt{agent\_v2\_vlm+glm-flash}, complete 270/270
+episodes across all three noise levels on seeds 501--530) produces a monotonic
+separation across the noise axis (Figure~\ref{fig:v21crossover}): paired against
+\texttt{ocr\_rules}, $\Delta$EL progresses from +542 BRL [$-$2{,}492, +3{,}559]
+on \texttt{clean} (R\$5{,}699 vs.\ R\$6{,}241) to +1{,}544 BRL [$-$1{,}167,
++4{,}580] on \texttt{mild\_scan} (R\$6{,}447 vs.\ R\$7{,}991) to
+\textbf{+5{,}084 BRL [+1{,}476, +9{,}531]} on \texttt{noisy\_scan} (R\$5{,}986
+vs.\ R\$11{,}070) --- \textbf{decisively separating H3}. Whereas
+\texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan}
+and text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades +18.0\%, true
+pixel vision degrades only \textbf{+5.0\%} (R\$5{,}699 $\to$ R\$5{,}986).
+Against \texttt{malha\_rules}, \texttt{agent\_v2\_vlm+glm-flash} separates H1
+at every noise level (\texttt{clean} \textbf{+10{,}020 [+5{,}106, +15{,}755]},
+\texttt{mild\_scan} \textbf{+9{,}272 [+3{,}984, +15{,}498]},
+\texttt{noisy\_scan} \textbf{+9{,}733 [+5{,}020, +15{,}080]}), and on
+\texttt{noisy\_scan} it beats \texttt{ocr\_rules} by \textbf{+2{,}532 BRL [+9,
++6{,}150]} even when restricted strictly to the four scan-substantive classes
+(95\% paired bootstrap CIs excluding zero on both endpoints). Pixel vision
+directly recovers OCR-garbled fields where Tesseract regex collapses: on
+\texttt{noisy\_scan}, a same-model causal ablation holding \texttt{glm-5.3-flash}
+weights, prompt, SQL index, and Trust Ledger identical (\texttt{agent\_v2\_fixed+glm-flash},
+text-only OCR, R\$7{,}733/world, vs.\ \texttt{agent\_v2\_vlm+glm-flash}, pixel vision,
+R\$5{,}986/world; 90/90 episodes each) shows that pixel access alone \emph{doubles}
+recall on both OCR-degraded scan classes --- \texttt{scan\_value\_alteration} rises
+from 28\% (5/18) to \textbf{56\%} (10/18) and \texttt{scan\_ineligible\_credit\_desc}
+from 22\% (2/9) to \textbf{44\%} (4/9) --- separating decisively on the four-class
+scan slice at \textbf{+2{,}163 BRL [+157, +5{,}465]} (+1{,}748 BRL [$-$783, +5{,}294]
+overall), alongside 100\% on \texttt{sequence\_gap} (12/12) and 44\% on
+\texttt{cutoff\_violation} (8/18). 8B GPU runs (\texttt{scripts/modal\_v2.py}) remain
+ready to launch once Modal workspace billing is unpaused.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figures/fig5_v21_noise_crossover.pdf}
 \caption{v2.1 noise crossover and paired bootstrap contrasts (neutral profile,
-R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 1{,}614
-scored episodes). (a) \texttt{ocr\_rules} degrades +77.4\% from \texttt{clean}
-to \texttt{noisy\_scan}, while \texttt{agent\_v2\_fixed+deepseek-flash}
-degrades +18.0\% and true pixel-vision \texttt{agent\_v2\_vlm+glm-flash}
-maintains the lowest loss across every noise regime ($n=21$ on
-\texttt{clean}/\texttt{mild\_scan}, $n=30$ on \texttt{noisy\_scan}). (b) Paired
-95\% bootstrap CIs: fixing the D033 harness separates H1, and pixel vision
+R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 1{,}759
+scored episodes, complete $n=30$ worlds $\times$ $k=3$ episodes per cell). (a)
+\texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan},
+while text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades +18.0\% and
+true pixel-vision \texttt{agent\_v2\_vlm+glm-flash} degrades only +5.0\%,
+maintaining the lowest loss across every noise regime. (b) Paired 95\%
+bootstrap CIs: fixing the D033 harness separates H1, and pixel vision
 decisively separates H3 on \texttt{noisy\_scan}.}
 \label{fig:v21crossover}
 \end{figure}
@@ -366,11 +404,11 @@ decisively separates H3 on \texttt{noisy\_scan}.}
 \input{tables/v2_primary_grid}
 \caption{v2.0 and v2.1 (D033) mean neutral-profile expected loss (BRL per
 world, R\$250 FP rework, lower is better) on the locked test pool (seeds
-501--530, $n=30$ worlds; \texttt{fixed+deepseek-flash} 270/270 episodes across
-all three noise levels; \texttt{vlm+glm-flash} 90/90 on \texttt{noisy\_scan}
-and 63/62 episodes [$n=21$ worlds] on \texttt{clean}/\texttt{mild\_scan} prior
-to weekly quota). Auto-generated from \texttt{results/v2/analysis.json}
-(1{,}614 scored episodes).}
+501--530, complete $n=30$ worlds $\times$ $k=3$ = 270/270 episodes each for
+\texttt{fixed+deepseek-flash} and \texttt{vlm+glm-flash} across all three noise
+levels, plus 90/90 episodes for the same-model text-only ablation
+\texttt{fixed+glm-flash} on \texttt{noisy\_scan}). Auto-generated from
+\texttt{results/v2/analysis.json} (1{,}759 scored episodes).}
 \label{tab:v2grid}
 \end{table}
 
@@ -384,23 +422,40 @@ favours the second arm; bold entries exclude zero.}
 \end{table}
 
 \paragraph{Scan-class noise decomposition.} Table~\ref{tab:v2scan} decomposes
-v2.0 recall across the four scan-substantive classes. Under \texttt{clean}
+v2.0/v2.1 recall across the four scan-substantive classes. Under \texttt{clean}
 scans, 20 lines of regex (\texttt{ocr\_rules}) achieve 100\% recall because
 the synthetic trigger phrases are lexically clean. Under \texttt{noisy\_scan},
 Tesseract degradation collapses \texttt{ocr\_rules} to 0\% on
 \texttt{scan\_ineligible\_credit\_desc} and 33\% on
-\texttt{scan\_value\_alteration}, where LLM agents already outperform the regex
-floor even while reading only the same degraded OCR text.
+\texttt{scan\_value\_alteration}; pixel vision is the only arm that improves
+both classes in the same-model comparison.
 
 \begin{table}[!htb]
 \centering\footnotesize
 \input{tables/v2_scan_noise}
-\caption{v2.0 per-class recall on the four scan-substantive classes across
-noise regimes. \texttt{ocr\_rules} dominates \texttt{clean} scans (100\%) but
-collapses on noisy \texttt{scan\_ineligible\_credit\_desc} (0\%) and
-\texttt{scan\_value\_alteration} (33\%), where \texttt{gemini-flash} leads
-even without pixel access.}
+\caption{Per-class recall on the four scan-substantive classes across noise
+regimes for the deterministic OCR floor, the pre-fix v2.0 ledger arm, the
+post-fix text-only arms, and the v2.1 pixel-vision arm. \texttt{ocr\_rules}
+dominates \texttt{clean} scans (100\%) but collapses on noisy
+\texttt{scan\_ineligible\_credit\_desc} (0\%) and
+\texttt{scan\_value\_alteration} (33\%). On \texttt{noisy\_scan}, the
+same-model GLM comparison isolates the pixel effect: 22\% $\to$ 44\% and
+28\% $\to$ 56\% on those two classes.}
 \label{tab:v2scan}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\input{tables/v2_api_costs}
+\caption{Measured API-token cost rollup by arm and noise, computed from captured
+per-episode prompt/completion token counts in \texttt{results/v2/analysis.json}.
+Dollar values use list prices in force during the runs (deepseek-flash
+\$0.12/\$0.48 per million input/output tokens under the OpenCode discount,
+glm-5.3-flash \$0.15/\$0.50, gemini-3.8-flash \$0.75/\$3.75). They exclude
+cache-hit discounts, free-tier quota, subscription amortization, and grounding;
+episodes without usage capture are visible in the episodes column rather than
+estimated.}
+\label{tab:v2costs}
 \end{table}
 
 \section{Capability measurement}
@@ -692,38 +747,53 @@ initialisations, temperatures to 1.2, within-group outcome variance is exactly z
 \section{Limitations}
 \label{sec:limitations}
 
-The sample is 30 worlds with 3 episodes each, and the experiment itself proved
-episode-level variance is high, so intervals are honest but wide. There is one task
-mode (\texttt{auditoria}) and two complete frontier arms; \texttt{flash} ($n{=}5$) and
-\texttt{pro} ($n{=}4$, rate-limited to abandonment) provide smaller-sample diagnostic
-evidence only. Generated companies are synthetic \emph{lucro real} single-establishment
-entities covering a declared subset of SPED records (26 ECD, 33 EFD-Contribui\c{c}\~oes;
-\texttt{docs/COVERAGE.md}); transfer to real private filings is unmeasured. The loss
-model is one reading of the fine table: the regime map varies $P(\text{autua\c{c}\~ao})$
-while holding $c_{\text{fp}} = \text{R\$}250.00$ fixed, and omits API/inference token
-cost (small relative to R\$10k statutory fines, but non-zero at scale). Hydrogen and
-deepseek are moving vendor targets behind codenames; exact version strings and run
-dates are logged in \texttt{DECISIONS.md} and named on publication. The hybrid union in
-Table~\ref{tab:headline} is an exact post-hoc bound over committed episodes rather than
-a separate live rollout. Finally, there is no human accountant baseline: what a
-practitioner costs on these worlds is the comparison most wanted and not yet measured.
+Each study evaluates 30 locked worlds with 3 episodes per arm; episode-level variance
+is substantial, so paired-world bootstrap intervals are honest but wide. Only one task
+mode (\texttt{auditoria}) is measured to completion. Generated companies are synthetic
+\emph{lucro real} single-establishment entities covering a declared subset of SPED
+records (26 ECD, 33 EFD-Contribui\c{c}\~oes; \texttt{docs/COVERAGE.md}); transfer to
+real private filings is unmeasured. Although v2 evaluates the full $3 \times 2$
+sensitivity grid ($P(\text{autua\c{c}\~ao}) \in \{0.05, 0.15, 0.40\} \times
+c_{\text{fp}} \in \{\text{R\$}250, \text{R\$}1{,}500\}$), API token costs are
+reported separately rather than added to statutory exposure
+(Table~\ref{tab:v2costs}: mean \$0.028--\$0.031/episode for
+\texttt{deepseek-v4.1-flash}, \$0.036--\$0.041 for \texttt{glm-5.3-flash}, and
+\$0.252 for \texttt{gemini-3.8-flash} where usage capture exists). The v2.1
+capability separation (D033) is a post-audit amended analysis after
+fixing three v2.0 harness defects, with all frozen v2.0 rows preserved alongside it.
+On H2, neither flash arm is an over-flagger, so fail-closed FP suppression remains
+untested on high-FP models. H1 is robust but not universal: under conservative
+enforcement with R\$1{,}500 false-positive rework, mean hybrid-agent advantages remain
+positive but paired bootstrap intervals cross zero. On H4, the corrected ledger-shaped
+8B MLX GRPO run is in progress locally after the reward-scaling audit (D038), so this
+version reports the corrected SFT/base measurement but no trained-GRPO verdict. Finally,
+there is no human accountant baseline: what a practitioner costs on these worlds remains
+the most valuable unmeasured comparator.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Priced measurement changes what the question is. The standalone agents measured here
-beat every trivial floor and do not beat the deterministic incumbent --- even with the
-incumbent's check exposed as a tool inside the loop; whether that verdict even favours
-the incumbent depends on enforcement intensity, a judgment parameter rather than a
-fact. The capability the agents add is real, measured, and located exactly where rules
-are blind; the cost they carry is non-selective reliability failure, not absence of
-judgment. Simply unioning the deterministic engine with the better agent's findings
-cuts expected loss by 44.5\% below the engine alone. Failure modes are geometrically
-distinct by model family and invisible to binary scoring, and the free-tier 8B training
-path fails for a measured variance-collapse mechanism that absence of evidence would
-have hidden. The next experiment the environment is built for --- a mandatory
-deterministic pre-pass paired with an agent focused on substantive classes --- follows
-directly from the slice where the agent wins and the slice where it bleeds.
+Priced measurement changes both the verdict and the architecture. In v1, standalone
+frontier agents beat trivial floors yet failed to beat the deterministic rules engine
+--- even with that engine exposed as a tool --- because non-selective reliability
+dropped free engine-detectable defects faster than substantive judgment recovered
+value. Moving the deterministic layer into a mandatory pre-pass outside the agent's
+budget, replacing pagination with a read-only SQL index and fail-closed Trust Ledger,
+and fixing the D033 harness defects reverses that verdict: hybrid agents
+separate decisively ahead of \texttt{malha\_rules} across all noise levels under
+the neutral profile (+8{,}332 to +10{,}020 BRL/world on \texttt{clean}), retain
+positive mean advantage across all six enforcement/rework cells, and separate in
+five of six (all but conservative enforcement at R\$1{,}500 FP cost). Adding
+a physical scan layer exposes a second boundary: 20 lines of Tesseract regex
+(\texttt{ocr\_rules}) match text-only agents on clean scans but degrade +77.4\% under
+physical scan noise, whereas true pixel-level vision (\texttt{agent\_v2\_vlm+glm-flash})
+degrades only +5.0\% and decisively separates ahead of \texttt{ocr\_rules} on
+\texttt{noisy\_scan} (+5{,}084 BRL overall; +2{,}532 BRL on the four scan classes
+alone). Meanwhile, 8B imitation and unshaped terminal-reward RL still hit a verified
+imitation-ceiling and zero-variance wall. The operational takeaway for regulated
+accounting is concrete: \textbf{never replace deterministic verification with an LLM,
+never stop at text-only OCR when physical documents degrade, and never evaluate an
+auditor without statutory money on the axes.}
 
 \section*{Disclosures and availability}
 \label{sec:availability}

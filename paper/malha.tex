@@ -421,6 +421,18 @@ favours the second arm; bold entries exclude zero.}
 \label{tab:v2contrasts}
 \end{table}
 
+\begin{table}[!htb]
+\centering\footnotesize
+\resizebox{\textwidth}{!}{\input{tables/v2_sensitivity_h1}}
+\caption{H1 sensitivity grid: mean paired \texttt{malha\_rules}-minus-agent
+expected-loss deltas (BRL/world) for the two complete v2.1 arms across enforcement
+probability ($0.05/0.15/0.40$) and false-positive rework cost (R\$250/R\$1{,}500).
+Positive values favour the agent; bold entries are paired-bootstrap separated
+(10{,}000 resamples over worlds). The conservative/R\$1{,}500 row remains positive
+on mean but is the only row whose intervals cross zero.}
+\label{tab:v2sensitivity}
+\end{table}
+
 \paragraph{Scan-class noise decomposition.} Table~\ref{tab:v2scan} decomposes
 v2.0/v2.1 recall across the four scan-substantive classes. Under \texttt{clean}
 scans, 20 lines of regex (\texttt{ocr\_rules}) achieve 100\% recall because

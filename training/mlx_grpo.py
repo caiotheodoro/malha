@@ -321,10 +321,10 @@ def main() -> None:
             # weights and raises QuantizedMatmul::vjp before any update.
             bt0 = time.time()
             lv, gr = nn.value_and_grad(model, span_loss)()
-            print(f"iter{it} span g{gi}: len{len(prompt_ids) + len(completion_ids)} "
-                  f"backward {time.time()-bt0:.0f}s", flush=True)
             loss_val += float(lv)
             mx.eval(gr)  # materialize then release the graph
+            print(f"iter{it} span g{gi}: len{len(prompt_ids) + len(completion_ids)} "
+                  f"backward {time.time()-bt0:.0f}s", flush=True)
             acc_grads = gr if acc_grads is None else tree_map(lambda a, b: a + b, acc_grads, gr)
         if acc_grads is None:
             continue

@@ -64,8 +64,8 @@ def _retrieval_hits(env: AuditoriaEnvV2, defects: list[dict]) -> tuple[int, int]
     seen_keys: set[str] = set()
     for rcpt in env.ledger.receipts.values():
         for rec in rcpt.observed_records:
-            if rec.get("key"):
-                seen_keys.add(str(rec["key"]))
+            if rec.key:
+                seen_keys.add(str(rec.key))
         for tok_s in rcpt.observed_tokens:
             seen_keys.add(str(tok_s))
     hits = sum(1 for tset in targets if any(

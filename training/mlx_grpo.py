@@ -29,18 +29,52 @@ from pathlib import Path
 sys.path.insert(0, "src")
 
 import mlx.core as mx
-import mlx.nn as nn
 import mlx.optimizers as optim
+from mlx import nn
 
 from malha.env.env import AuditoriaEnvV2
 from malha.env.schema import Action
 from malha.eval.scorer import score
 from malha.model.api import SYSTEM_V2, TOOLS_V2
 
-TOOL_RE = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.S)
+TOOL_RE = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.DOTALL)
 REPORT = Path("training/grpo_report.json")
 ADAPTER = "training/mlx_adapter_v2"
 OUT_ADAPTER = "training/mlx_adapter_grpo"
+
+
+def _patch_qwen3_attention_for_training() -> None:
+    """Force Qwen3 attention onto MLX's backward-capable full kernel.
+
+    MLX's inference vector attention kernel is selected automatically at head
+    dim 128 but does not emit the logsumexp needed by its VJP. Padding q/k/v
+    with two zero channels makes the kernel dispatcher choose the full kernel;
+    zeros do not change attention scores, and the padded output channels are
+    sliced away. This is a kernel-selection workaround, not a model change.
+    """
+    from mlx_lm.models import qwen3
+
+    if getattr(qwen3, "_malha_training_patch", False):
+        return
+
+    def pad_head(x: mx.array, target: int = 130) -> mx.array:
+        d = x.shape[-1]
+        if d >= target:
+            return x
+        return mx.pad(x, [(0, 0)] * (x.ndim - 1) + [(0, target - d)])
+
+    def trainable_sdpa(queries, keys, values, cache, scale, mask, sinks=None):
+        d = queries.shape[-1]
+        if d == 128:
+            out = mx.fast.scaled_dot_product_attention(
+                pad_head(queries), pad_head(keys), pad_head(values),
+                scale=scale, mask=mask, sinks=sinks)
+            return out[..., :d]
+        return mx.fast.scaled_dot_product_attention(
+            queries, keys, values, scale=scale, mask=mask, sinks=sinks)
+
+    qwen3.scaled_dot_product_attention = trainable_sdpa
+    qwen3._malha_training_patch = True
 
 
 def _format_prompt(tok, messages: list[dict]) -> str:
@@ -124,7 +158,7 @@ def rollout(model, tok, seed: int, max_turns: int = 16,
     defects = json.loads(Path(world, "defects.json").read_text())
     receita = Decimal(json.loads(Path(world, "world.json").read_text())["truth_fields"]["receita_bruta"])
     s = score(defects, res["findings"], receita, "neutral")
-    r_loss = float(-Decimal(s["expected_loss_brl"]) / max(receita, Decimal("1")))
+    r_loss = float(-Decimal(s["expected_loss_brl"]) / max(receita, Decimal(1)))
     ret_hits, ret_total = _retrieval_hits(env, defects)
     n_model_flags = len(env.agent_findings) + len(env.confirmed_warnings)
     r_ledger = (
@@ -159,6 +193,20 @@ def completion_logprobs(model, prompt_ids: list[int], completion_ids: list[int])
     return mx.take_along_axis(pl, comp[:, None], axis=-1).sum()
 
 
+def save_adapter(model, note: str = "final") -> None:
+    """Save only trainable LoRA weights, never the frozen quantized base."""
+    from mlx.utils import tree_flatten
+
+    out = Path(OUT_ADAPTER)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "adapter_config.json").write_text(json.dumps({
+        "fine_tune_type": "lora", "num_layers": 16,
+        "lora_parameters": {"rank": 16, "scale": 20.0, "dropout": 0.0}}, indent=2))
+    adapter_weights = dict(tree_flatten(model.trainable_parameters()))
+    mx.save_safetensors(str(out / "adapters.safetensors"), adapter_weights)
+    print(f"adapter checkpoint saved ({note}, {len(adapter_weights)} tensors)", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--worlds", default="301-308")
@@ -170,6 +218,7 @@ def main() -> None:
     lo, hi = (int(x) for x in args.worlds.split("-"))
     seeds = list(range(lo, hi + 1))
 
+    _patch_qwen3_attention_for_training()
     from mlx_lm import load
     from mlx_lm.tuner import linear_to_lora_layers
     # correct incantation per mlx_lm.lora: base model -> wrap lora structure ->
@@ -191,7 +240,16 @@ def main() -> None:
     for it in range(args.iters):
         seed = seeds[it % len(seeds)]
         lam = max(0.2, 1.0 - 0.8 * (it / max(args.iters - 1, 1)))
-        group = [rollout(model, tok, seed, shape_weight=lam) for _ in range(args.samples)]
+        print(f"iter{it} seed{seed}: rollout start ({time.time()-t0:.0f}s)", flush=True)
+        group = []
+        for sample_i in range(args.samples):
+            rt0 = time.time()
+            g = rollout(model, tok, seed, shape_weight=lam)
+            n_tok = sum(len(c) for _p, c in g["spans"])
+            print(f"iter{it} sample{sample_i}: reward {g['reward']:.4f}, "
+                  f"{len(g['spans'])} spans/{n_tok} completion tokens, "
+                  f"{time.time()-rt0:.0f}s", flush=True)
+            group.append(g)
         rewards = [g["reward"] for g in group]
         mean_r = sum(rewards) / len(rewards)
         var_r = sum((r - mean_r) ** 2 for r in rewards) / len(rewards)
@@ -215,15 +273,20 @@ def main() -> None:
         n_spans = max(len(spans_flat), 1)
         acc_grads = None
         loss_val = 0.0
+        print(f"iter{it}: backward start over {len(spans_flat)} spans "
+              f"({time.time()-t0:.0f}s)", flush=True)
         for gi, (prompt_ids, completion_ids) in spans_flat:
             adv = advs[gi]
             if abs(adv) < 1e-9:
                 continue
 
-            def span_loss(model, pi=prompt_ids, ci=completion_ids, a=adv):
-                return -a * completion_logprobs(model, pi, ci) / n_spans
+            def span_loss(pi=prompt_ids, ci=completion_ids, a=adv, ns=n_spans):
+                return -a * completion_logprobs(model, pi, ci) / ns
 
-            lv, gr = mx.value_and_grad(span_loss)(model)
+            # nn.value_and_grad differentiates only trainable_parameters.
+            # Plain mx.value_and_grad traverses the frozen quantized base
+            # weights and raises QuantizedMatmul::vjp before any update.
+            lv, gr = nn.value_and_grad(model, span_loss)()
             loss_val += float(lv)
             mx.eval(gr)  # materialize then release the graph
             acc_grads = gr if acc_grads is None else tree_map(lambda a, b: a + b, acc_grads, gr)
@@ -245,12 +308,13 @@ def main() -> None:
               f"tp{row['tp']} fp{row['fp']} ret{row['ret_hits']} mf{row['n_model_flags']} "
               f"wf{row['wellformed']} ({time.time()-t0:.0f}s)", flush=True)
         REPORT.write_text(json.dumps(report, indent=2))
+        save_adapter(model, note=f"iter{it}")
     Path(OUT_ADAPTER).mkdir(parents=True, exist_ok=True)
     # save adapter_config.json alongside adapters.safetensors so mlx_lm.load(adapter_path=...) works!
     (Path(OUT_ADAPTER) / "adapter_config.json").write_text(json.dumps({
         "fine_tune_type": "lora", "num_layers": 16,
         "lora_parameters": {"rank": 16, "scale": 20.0, "dropout": 0.0}}, indent=2))
-    model.save_weights(str(Path(OUT_ADAPTER) / "adapters.safetensors"))
+    save_adapter(model, note="final")
     print(f"adapter saved to {OUT_ADAPTER}")
 
 

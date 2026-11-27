@@ -405,10 +405,19 @@ def main() -> None:
         "arm & noise & episodes & prompt Mtok & output Mtok & total USD & mean USD/ep \\\\",
         "\\midrule",
     ]
+    cost_arm_labels = {
+        "agent_v2_fixed+deepseek-flash": "fixed+ds",
+        "agent_v2_fixed+glm-flash": "fixed+glm",
+        "agent_v2_ledger+deepseek-flash": "ledger+ds",
+        "agent_v2_ledger+gemini-flash": "ledger+gem",
+        "agent_v2_sql+deepseek-flash": "sql+ds",
+        "agent_v2_vlm+glm-flash": "vlm+glm",
+    }
     for key, c in sorted(analysis["api_costs"].items()):
         if not c.get("usage_rows") or "total_cost_usd" not in c:
             continue
         arm, noise = key.split("|", 1)
+        arm = cost_arm_labels.get(arm, arm)
         cost_lines.append(
             f"\\texttt{{{_tex_esc(arm)}}} & \\texttt{{{_tex_esc(noise)}}} & "
             f"{c['usage_rows']}/{c['episodes']} & {c['prompt_tokens']/1e6:.2f} & "

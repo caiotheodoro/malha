@@ -147,6 +147,11 @@ ARMS = {
         "base_url": "https://opencode.ai/zen/v1",
         "env_key": "OPENCODE_API_KEY",
         "headers": {"x-opencode-session": "malha-eval"}},
+    "glm-flash": {
+        "model": "opencode-go/glm-5.3-flash",
+        "base_url": "https://opencode.ai/zen/v1",
+        "env_key": "OPENCODE_API_KEY",
+        "headers": {"x-opencode-session": "malha-eval"}},
     # Local arm — Ollama's OpenAI-compatible endpoint; no key needed.
     "qwen3-8b": {
         "model": "qwen3:8b",

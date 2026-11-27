@@ -634,7 +634,9 @@ The corrected implementation preserves the plan's relative BRL weighting while
 keeping the report's receita-normalized units: the +R$500 retrieval/verified-flag
 terms and −R$100 rejection penalty are divided by the same receita as the loss
 term; the verified-flag term is binary (crossing the ledger-verification
-threshold once), not per-flag; and the undocumented submission bonus is removed.
+threshold once), not per-flag; retrieval targets exclude defects already
+covered by the deterministic baseline, matching the function's non-baseline
+contract; and the undocumented submission bonus is removed.
 The pre-correction report is frozen as
 `training/grpo_report_reward_scaling_bug.json`; training restarts from the base
 LoRA rather than continuing a checkpoint already optimized toward the hack.

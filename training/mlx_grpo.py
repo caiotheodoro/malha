@@ -94,8 +94,15 @@ def _retrieval_hits(env: AuditoriaEnvV2, defects: list[dict]) -> tuple[int, int]
     targets = []
     for d in defects:
         anchors = [str(a.get("key", "")) for a in d.get("anchors", []) if a.get("key")]
-        if anchors:
-            targets.append(set(anchors))
+        if not anchors:
+            continue
+        # Baseline-covered defects are already locked into the union score;
+        # retrieving them cannot represent marginal agent capability.
+        if any(bf.get("defect_class") == d["defect_class"]
+               and (bf.get("key", "") or "") in anchors
+               for bf in env.baseline_findings):
+            continue
+        targets.append(set(anchors))
     if not targets:
         return 0, 0
     seen_keys: set[str] = set()

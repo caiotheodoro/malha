@@ -13,6 +13,7 @@ can re-score across the full sensitivity grid (Gate 4: single scoring path).
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from decimal import Decimal
@@ -24,6 +25,24 @@ from malha.eval.scorer import score
 from malha.forge.generator import build_world, emit
 
 ROOT = Path("results/v2")
+
+
+def load_local_env() -> None:
+    """Load .env for unattended runs without printing or overriding shell env."""
+    p = Path(".env")
+    if not p.exists():
+        return
+    for line in p.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        if key and key not in os.environ:
+            os.environ[key] = value.strip().strip('"').strip("'")
+
+
+load_local_env()
 POOL = ROOT / "pool"
 SEEDS = list(range(501, 531))
 NOISES = ["clean", "mild_scan", "noisy_scan"]

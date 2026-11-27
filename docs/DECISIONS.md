@@ -563,3 +563,33 @@ not an eval-harness change: locked evals are unscaffolded and comparable.
 Reversal clause: if the run validates, the final H4 eval comparison must be
 made against base at the same locked seeds and any residual shaping effect is
 excluded because shaping is training-time reward only.
+
+## D036 — GRPO MLX implementation amendments: bounded context, span minibatch, adapter-only checkpoints (2026-11-27)
+
+The first corrected MLX run reached backward only because shaped reward
+variance was nonzero, then exposed two implementation defects: plain
+`mx.value_and_grad` differentiated into frozen quantized weights
+(`QuantizedMatmul::vjp`), and MLX's inference attention kernel has no backward
+logsumexp at Qwen3 head-dim 128. The training path now differentiates only
+`model.trainable_parameters()` and dispatches attention through the
+backward-capable full kernel by padding q/k/v with two mathematically inert
+zero channels during training.
+
+Exact all-span MLX backward is not computationally feasible for v2 audit
+trajectories on this machine: the first k=4 group needed 2,675s for rollouts
+and produced 64 spans; measured backward cost rises from ~48s at 2,048 tokens
+to ~189s at 4,096 tokens per span. The implementation therefore restores the
+Kaggle kernel's already-specified `MAX_CTX=4096` / `MAX_NEW=512` bounds and
+uses a uniform random minibatch of 8 spans per update. This is standard
+stochastic policy-gradient optimization: the sampled mean is an unbiased
+estimator of the mean full-trajectory span loss up to a positive constant
+absorbed by the learning rate. Reward computation and locked evaluation are
+unchanged. Reversal clause: a positive H4 result is valid as bounded-context,
+minibatched RL training, not as proof of exact full-batch GRPO; a negative result is
+evidence at this compute/optimization budget, not proof that exact large-batch
+GRPO cannot work.
+
+Finally, GRPO checkpoints now save only LoRA `trainable_parameters()`. The
+earlier `model.save_weights` behavior serialized the frozen quantized base as a
+4.7GB pseudo-adapter; that artifact is invalid as an adapter, superseded before
+any successful update, and excluded from backup/analysis.

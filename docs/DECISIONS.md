@@ -660,3 +660,17 @@ they can make training weaker or train/eval behaviour mismatched, but they do no
 scaffold the locked evaluation itself. Reversal clause: any H4 result must be
 reported with these exact simplifications; a negative result does not refute
 full-KL, dynamically sampled, longer-horizon GRPO at larger compute.
+
+## D040 — corrected-GRPO crash resume at iter14 (2026-11-28)
+
+The first corrected run reached iter13 and then crashed at iter14 when the model
+emitted the non-schema tool name `ocr_spans`; `Action` validation correctly
+rejected it, but the rollout harness treated that validation error as fatal.
+The harness now feeds invalid-tool errors back as tool output instead of
+crashing. Training was resumed from the iter13 LoRA checkpoint with the original
+seed schedule and shape anneal (`--start-iter 14`), but Adam optimizer state was
+not checkpointed and therefore restarted fresh. This is a small additional
+training deviation confined to the final two iterations; locked evaluation
+remains unaffected. Reversal clause: if the final H4 outcome is marginal, the
+fresh-optimizer resume is a conservative training-quality caveat, not evidence
+about the locked evaluation harness or about a fresh end-to-end GRPO run.

@@ -196,3 +196,14 @@ RUNNING/BLOCKED:
   Retry when quota resets:
   `uv run python -u scripts/run_v2_ablation.py api --family glm-flash --variants agent_v1 --noises clean --episodes 3 --workers 2 --out episodes_v21.jsonl`
   or the original Gemini command in the issue.
+
+## 2026-11-28 afternoon — corrected GRPO crash fixed and resumed
+
+- First corrected run reached iter13/16, then crashed at iter14 on invalid model tool name
+  `ocr_spans`. Harness fixed to return invalid-tool feedback instead of crashing; D040 records
+  the resume caveat.
+- Resumed from iter13 LoRA checkpoint with fresh Adam state:
+  `uv run python -u training/mlx_grpo.py --adapter training/mlx_adapter_grpo_corrected --worlds 301-308 --samples 4 --iters 16 --span-batch 8 --start-iter 14 --out-adapter training/mlx_adapter_grpo_corrected --report training/grpo_report_corrected.json`
+  log `/tmp/malha-v21-grpo7.log`, wrapper PID 99356, real Python PID 99357 at restart.
+- Remaining work: iterations 14–15, then locked-seed eval on seeds 501–530 using
+  `training/mlx_adapter_grpo_corrected`.

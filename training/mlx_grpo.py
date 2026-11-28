@@ -155,12 +155,19 @@ def rollout(model, tok, seed: int, max_turns: int = 16,
         m = TOOL_RE.search("<tool_call>" + out)
         if not m:
             continue
-        wellformed += 1
         try:
             call = json.loads(m.group(1))
         except json.JSONDecodeError:
             continue
-        ob = env.step(Action(kind=call.get("name", ""), args=call.get("arguments", {})))
+        from pydantic import ValidationError
+        try:
+            action = Action(kind=call.get("name", ""), args=call.get("arguments", {}))
+        except ValidationError:
+            valid = ", ".join(Action.model_fields["kind"].annotation.__args__)
+            messages.append({"role": "tool", "content": f"invalid tool name; use one of: {valid}"})
+            continue
+        wellformed += 1
+        ob = env.step(action)
         messages.append({"role": "tool", "content": ob.result[:2000]})
         if env.done:
             break
@@ -236,6 +243,8 @@ def main() -> None:
     ap.add_argument("--adapter", default=ADAPTER, help="path or 'none' for fresh-init on base")
     ap.add_argument("--out-adapter", default=OUT_ADAPTER)
     ap.add_argument("--report", default=str(REPORT))
+    ap.add_argument("--start-iter", type=int, default=0,
+                    help="resume loop index; with an existing report, appends rather than overwriting")
     args = ap.parse_args()
     out_adapter = args.out_adapter
     report_path = Path(args.report)
@@ -260,8 +269,10 @@ def main() -> None:
     opt = optim.Adam(learning_rate=args.lr)
 
     report = {"iters": [], "validated": False}
+    if args.start_iter and report_path.exists():
+        report = json.loads(report_path.read_text())
     t0 = time.time()
-    for it in range(args.iters):
+    for it in range(args.start_iter, args.iters):
         seed = seeds[it % len(seeds)]
         lam = max(0.2, 1.0 - 0.8 * (it / max(args.iters - 1, 1)))
         print(f"iter{it} seed{seed}: rollout start ({time.time()-t0:.0f}s)", flush=True)

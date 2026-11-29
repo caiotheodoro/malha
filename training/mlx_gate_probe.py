@@ -40,7 +40,8 @@ def probe(seed: int, adapter: str, max_turns: int = 25) -> dict:
                                          add_generation_prompt=True)
         out = generate(model, tok, prompt=prompt, max_tokens=700, verbose=False)
         turns += 1
-        m = TOOL_RE.search(out)
+        # qwen3 chat template pre-fills <tool_call>; completions often start with bare JSON.
+        m = TOOL_RE.search("<tool_call>" + out)
         if not m:
             messages.append({"role": "assistant", "content": out})
             continue

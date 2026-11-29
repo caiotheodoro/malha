@@ -61,6 +61,35 @@ def convert() -> tuple[int, int]:
     return n_in, n_out
 
 
+def validate_truncation(tokenizer, max_seq_length: int = 2048) -> dict:
+    """Fail loudly if the context window removes the behavioral targets.
+
+    The historical v2 SFT run optimized long prompt/tool history while the
+    flag_finding and submit turns lay outside the training window. This check
+    tokenizes each converted example and counts those target calls inside the
+    first max_seq_length tokens.
+    """
+    import re
+    rows = [json.loads(ln) for ln in (DATA_DIR / "train.jsonl").read_text().splitlines() if ln.strip()]
+    flag_re = re.compile(r'"name"\s*:\s*"flag_finding"')
+    submit_re = re.compile(r'"name"\s*:\s*"submit"')
+    per = []
+    for i, r in enumerate(rows):
+        text = tokenizer.apply_chat_template(r["messages"], tokenize=False,
+                                             add_generation_prompt=False)
+        ids = tokenizer.encode(text)
+        prefix = tokenizer.decode(ids[:max_seq_length])
+        flags = len(flag_re.findall(prefix))
+        submits = len(submit_re.findall(prefix))
+        per.append({"row": i, "tokens": len(ids), "truncated": len(ids) > max_seq_length,
+                    "flag_calls_in_window": flags, "submit_calls_in_window": submits})
+    return {"max_seq_length": max_seq_length, "rows": len(per),
+            "truncated_rows": sum(x["truncated"] for x in per),
+            "flag_calls_in_window": sum(x["flag_calls_in_window"] for x in per),
+            "submit_calls_in_window": sum(x["submit_calls_in_window"] for x in per),
+            "per_row": per}
+
+
 def main() -> None:
     epochs = 2
     if "--epochs" in sys.argv:
@@ -77,6 +106,12 @@ def main() -> None:
     from datasets import load_dataset
 
     model, tokenizer = load(MODEL)
+    trunc = validate_truncation(tokenizer)
+    Path("training/mlx_truncation_report.json").write_text(json.dumps(trunc, indent=2))
+    if trunc["flag_calls_in_window"] == 0 or trunc["submit_calls_in_window"] == 0:
+        raise SystemExit(
+            "SFT target truncation: zero flag_finding or submit calls inside the training window; "
+            "see training/mlx_truncation_report.json. Fix trace construction or max_seq_length before training.")
     model.freeze()
     linear_to_lora_layers(model, num_layers=8,  # attention blocks only — T4-equivalent budget
                           config={"rank": 16, "scale": 20.0, "dropout": 0.0})

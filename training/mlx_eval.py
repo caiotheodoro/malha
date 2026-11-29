@@ -81,7 +81,7 @@ def run_episode(model, tok, seed: int, noise: str, variant: str,
     return {"arm": variant, "noise": noise, "seed": seed,
             "findings": res["findings"], "defects": defects,
             "receita_bruta": str(receita),
-            "wellformed": wellformed, "turns": turns,
+            "wellformed": wellformed, "turns": turns, "use_tools": use_tools,
             "n_tool_calls": res["n_tool_calls"], "n_rejected": res.get("n_rejected", 0),
             "wall_s": round(time.time() - t0, 1),
             "neutral_loss": s["expected_loss_brl"],
@@ -94,6 +94,9 @@ def main() -> None:
     ap.add_argument("--noise", default="clean")
     ap.add_argument("--seeds", default="501-530")
     ap.add_argument("--adapter", default="training/mlx_adapter")
+    tools = ap.add_mutually_exclusive_group()
+    tools.add_argument("--use-tools", action="store_true", default=None)
+    tools.add_argument("--no-use-tools", action="store_false", dest="use_tools")
     args = ap.parse_args()
     lo, hi = (int(x) for x in args.seeds.split("-"))
     seeds = list(range(lo, hi + 1))
@@ -105,7 +108,12 @@ def main() -> None:
                 r = json.loads(ln)
                 done.add((r["arm"], r["noise"], r["seed"]))
     variant = f"qwen3-8b-v2-{args.variant}" if args.variant != "base" else "qwen3-8b-base"
-    use_tools = args.variant in ("base", "grpo")
+    if args.use_tools is None:
+        use_tools = args.variant in ("base", "grpo")
+        print("WARNING: historical asymmetric default in use — SFT uses no tools while base/GRPO do. "
+              "Pass --use-tools or --no-use-tools explicitly for future comparable runs.", file=sys.stderr)
+    else:
+        use_tools = args.use_tools
 
     from mlx_lm import load
     kw = {"adapter_path": args.adapter} if args.variant != "base" else {}

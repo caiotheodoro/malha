@@ -754,3 +754,22 @@ on the pre-registered permissive matcher for comparability, while future pre-reg
 should choose strict or permissive matching before measurement. Current strict-grid
 values must be interpreted only alongside per-class diagnostics because legacy citations
 often use looser key formatting than exact equality.
+
+## D045 — future 8B harness guards and local artifact hygiene (2026-11-29)
+
+Future 8B measurement code now makes historically implicit failure modes explicit:
+`mlx_gate_probe.py` applies the same template-prefill parsing correction as the
+fixed eval/GRPO harness; `mlx_eval.py` exposes `--use-tools`/`--no-use-tools`,
+records `use_tools` in rows, and warns when the historical asymmetric default is
+used; `mlx_sft.py` writes `training/mlx_truncation_report.json` and refuses to
+train when zero `flag_finding` or `submit` calls are inside the configured
+training window. These are forward-looking guards only; they do not retroactively
+repair the diagnostic-only status of the completed SFT/GRPO artifacts.
+
+The dirty reward-scaling-bug GRPO report was preserved as
+`training/grpo_report_reward_scaling_bug_full.json`; the tracked `grpo_report.json`
+and pre-correction adapter path were restored, and the final corrected adapter
+weights are ignored as local binary artifacts rather than committed. Reversal
+clause: a future release may publish corrected adapter weights through Hugging Face
+or another artifact store with hashes, but not by silently rewriting measurement
+artifacts in git.

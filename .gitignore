@@ -24,3 +24,6 @@ data/raw/
 .DS_Store
 models/
 models/
+
+# local final RL adapter weights; publish through artifact release, not git
+training/mlx_adapter_grpo_corrected/adapters.safetensors

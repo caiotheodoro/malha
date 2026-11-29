@@ -191,7 +191,9 @@ def _one_episode(job: dict) -> dict:
             break
         except Exception as e:  # noqa: BLE001 — batch loop must survive transient API failures
             err_txt = str(e)[:300]
-            if "429" in err_txt or "Connection" in err_txt or "rate" in err_txt.lower():
+            if "429" in err_txt:
+                break  # outer batch/orchestrator retries after quota reset; do not burn hours per episode
+            if "Connection" in err_txt or "rate" in err_txt.lower():
                 time.sleep(min(30 * (2 ** attempt), 240))
                 continue
             break

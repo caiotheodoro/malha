@@ -743,3 +743,14 @@ separate resume-safe outputs/processes. Reversal clause: if those rows complete,
 the paper/tables must be regenerated before arXiv submission; until then, leak-free
 v1 architecture contrast and clean/mild same-model fixed-text control remain open
 measurements, not evidence.
+
+## D044 — strict-citation sensitivity exposed, not yet headline scoring (2026-11-29)
+
+`score(..., strict=True)` now requires exact record and exact key matching when the
+anchor names a key. `scripts/build_v2_tables.py` exposes a generated strict
+neutral/R$250 sensitivity grid in `results/v2/analysis.json`. This is a sensitivity
+artifact, not a retroactive change to the primary scoring path: primary tables remain
+on the pre-registered permissive matcher for comparability, while future pre-registrations
+should choose strict or permissive matching before measurement. Current strict-grid
+values must be interpreted only alongside per-class diagnostics because legacy citations
+often use looser key formatting than exact equality.

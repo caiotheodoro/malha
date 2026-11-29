@@ -72,25 +72,25 @@ def load_rows() -> list[dict]:
 
 
 def _score_row(row: dict, profile: str, rework: Decimal,
-               class_filter: set[str] | None = None) -> tuple[Decimal, dict]:
+               class_filter: set[str] | None = None, strict: bool = False) -> tuple[Decimal, dict]:
     defects = row["defects"]
     findings = row["findings"]
     if class_filter is not None:
         defects = [d for d in defects if d["defect_class"] in class_filter]
         findings = [f for f in findings if f["defect_class"] in class_filter]
     rb = Decimal(row["receita_bruta"])
-    s = score(defects, findings, rb, profile)
+    s = score(defects, findings, rb, profile, strict=strict)
     matched = set(s["matched_defects"])
     loss = expected_loss(defects, findings, matched, rb, profile, rework, n_fp=s["fp"])
     return loss, s
 
 
 def world_means(rows: list[dict], profile: str, rework: Decimal,
-                class_filter: set[str] | None = None) -> dict[str, dict[int, Decimal]]:
+                class_filter: set[str] | None = None, strict: bool = False) -> dict[str, dict[int, Decimal]]:
     """arm|noise -> seed -> mean loss across episodes (paired unit = world)."""
     cells: dict[tuple, list[Decimal]] = defaultdict(list)
     for r in rows:
-        loss, _ = _score_row(r, profile, rework, class_filter=class_filter)
+        loss, _ = _score_row(r, profile, rework, class_filter=class_filter, strict=strict)
         cells[(r["arm"], r["noise"], r["seed"])].append(loss)
     by_arm: dict[str, dict[int, Decimal]] = defaultdict(dict)
     for (arm, noise, seed), losses in cells.items():
@@ -157,6 +157,13 @@ def main() -> None:
                     "n_worlds": len(vals),
                 }
             analysis["grid"][key] = grid
+
+    # Strict-citation sensitivity grid: exact record/key matching only.
+    wm_strict = world_means(rows, "neutral", Decimal(250), strict=True)
+    analysis["strict_grid_neutral_r250"] = {
+        arm_noise: {"mean_loss": float(sum(sm.values()) / len(sm)), "n_worlds": len(sm)}
+        for arm_noise, sm in sorted(wm_strict.items())
+    }
 
     # 2. Contrasts on neutral / R$250
     wm_primary = world_means(rows, "neutral", Decimal(250))

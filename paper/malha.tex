@@ -79,14 +79,15 @@ standalone LLM, or a deterministic-first hybrid VLM needs that answer in currenc
 under declared enforcement and scan-noise regimes, with uncertainty attached.
 
 \textbf{malha} prices the audit in the fines the law charges. The study unfolds in
-three pre-registered acts (tags \texttt{prereg-v1} and \texttt{prereg-v2}; every
+three registered acts (public tag \texttt{prereg-v1}; local lightweight tag
+\texttt{prereg-v2} at \texttt{9de307d0}, with public-push provenance still owed; every
 post-freeze amendment and harness audit logged in \texttt{docs/DECISIONS.md},
-D001--D033):
+D001--D045):
 \begin{enumerate}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \item \textbf{Why standalone agents lose (v1, \S\ref{sec:capability}--\ref{sec:taxonomy}).}
-  On 15 text-based defect classes, frontier agents exhibit real substantive judgment
-  (0.578 recall where rules are blind) yet fail to beat \texttt{malha\_rules} priced ---
+  On 15 text-based defect classes, frontier agents exhibit apparent substantive judgment
+  (0.578 recall where rules are blind, now leak-contaminated/exploratory) yet fail to beat \texttt{malha\_rules} priced ---
   even with \texttt{run\_check} in-loop --- because pagination stamina and
   non-selective reliability leak free engine-detectable defects.
 \item \textbf{How deterministic-first architecture and pixel vision close the gap (v2 / v2.1,
@@ -211,6 +212,200 @@ agent audits through a tool loop; the oracle verifies by recomputation; the scor
 statutory money.}
 \label{fig:pipeline}
 \end{figure}
+
+\section{Capability measurement}
+\label{sec:capability}
+
+\paragraph{Protocol.} Thirty worlds, seeds 201--230, each drawing one substantive and
+one engine-detectable defect in mixed rotation across the 15 classes. Each arm runs
+$k{=}3$ independent episodes per world at temperature $0.0$ under the 60-tool-call
+budget with identical system prompt and tool definitions --- crucially,
+\texttt{run\_check} is exposed to the agents throughout and noted in the prompt as
+available for structural checks. The statistical unit is the world: episodes within a
+world share its defects and are not independent evidence, so intervals are paired
+bootstrap (10{,}000 resamples) over worlds. Headline numbers come from the committed
+artifacts \texttt{rollout\_c2\_h2\_k3\_30.json} and
+\texttt{rollout\_c2\_ds\_k3\_30\_merged.json} (\S\ref{sec:availability}). Arms:
+\texttt{file\_as\_is} (submit nothing), \texttt{flag\_everything} (15 unanchored
+findings, adding $15 \times 250 = 3{,}750.00$ BRL to \texttt{file\_as\_is}),
+\texttt{malha\_rules} (scripted \texttt{run\_check} + flag every engine output), and
+the frontier agent loops \texttt{gemini-hydrogen} and \texttt{deepseek-v4-pro}, with
+smaller-sample evidence from \texttt{gemini-flash} ($n{=}5$) and \texttt{gemini-pro}
+($n{=}4$, partial) in \S\ref{sec:taxonomy}.
+
+\paragraph{Measurement status after D042.} These v1 rows are exploratory, not
+confirmatory. The pre-correction v1 filesystem exposed \texttt{world.json}, which
+contained defect-class metadata, and most audited legacy v1 trajectories read it. The
+results below remain useful as a failure-mode and environment-design record, but they
+cannot establish clean standalone-agent capability or a clean v1/v2 causal contrast.
+
+
+\paragraph{The comparator.} \texttt{malha\_rules} is blind to substantive classes by
+design choice, not by law of nature: every rule it lacks is codifiable in principle.
+The honest question is therefore not whether an agent beats the engine in the abstract,
+but what the engine's blindness is worth against what the agent costs. Both sides of
+that trade are priced by $P(\text{autua\c{c}\~ao})$, so the comparison is reported as a
+regime map rather than a single verdict.
+
+\paragraph{The headline table.} Table~\ref{tab:headline} prices the arms under the
+neutral profile. Both agents beat both floors decisively: hydrogen is $-$12{,}029.36
+[$-$17{,}914.51, $-$6{,}785.94] against \texttt{file\_as\_is} and $-$15{,}779.36
+[$-$21{,}664.51, $-$10{,}535.94] against \texttt{flag\_everything}; deepseek is
+$-$10{,}405.61 [$-$15{,}196.99, $-$5{,}948.72] against \texttt{file\_as\_is} and
+$-$14{,}155.61 [$-$18{,}946.99, $-$9{,}698.72] against \texttt{flag\_everything}. The
+apparent capability is substantial but leak-contaminated. Against the deterministic engine, however, hydrogen's margin is
+positive on the mean with the interval crossing zero (+3{,}191.33), and deepseek is
+decisively worse (+4{,}815.08, interval excluding zero). Even with \texttt{run\_check}
+inside their tool loop, neither standalone agent beats the incumbent. By contrast, a
+post-hoc analytical union of \texttt{malha\_rules} with \texttt{gemini-hydrogen}'s
+committed episodes --- retaining engine findings unconditionally and adding the agent's
+zero-FP findings --- drops mean loss to 5{,}072.94 BRL/episode, separating cleanly
+ahead of \texttt{malha\_rules} at $-$4{,}066.79 [$-$6{,}230.57, $-$2{,}257.20].
+
+\begin{table}[!htb]
+\centering\small
+\input{tables/headline}
+\caption{Mean expected loss per episode, neutral enforcement profile, 30 worlds
+$\times$ 3 episodes. Positive margin is worse than \texttt{malha\_rules}. Deepseek is
+separated worse; hydrogen's interval crosses zero with a positive mean. $^{\dagger}$Post-hoc
+analytical union of committed \texttt{malha\_rules} and \texttt{gemini-hydrogen}
+episodes (since every hydrogen episode has zero FPs and either catches both defects or
+exhausts budget with zero findings, the union loss is exact from
+\texttt{rollout\_c2\_h2\_k3\_30.json}).}
+\label{tab:headline}
+\end{table}
+
+\paragraph{The regime map.} Table~\ref{tab:regime} and Figure~\ref{fig:regime} re-score
+logged trajectories under all three enforcement regimes
+(\texttt{loss\_profile\_sensitivity.json}). Re-scoring reconstructs findings from
+JSONL tool-call logs rather than the live \texttt{AuditoriaEnv} result object; boundary
+and re-run differences shift neutral point values slightly relative to
+Table~\ref{tab:headline} ($-$509 BRL on hydrogen, $-$376 BRL on deepseek; D024), so
+Table~\ref{tab:headline} carries the committed neutral point estimates while
+Table~\ref{tab:regime} carries the regime-map shape. Under conservative enforcement both
+agents are decisively worse, intervals separated: the agents' non-selective misses cost
+money while the engine's blindness is cheap. As enforcement intensifies the engine's
+structural blindness is increasingly priced, and hydrogen --- the arm with genuine
+substantive recall (\S\ref{sec:slice}) --- crosses into the lead with the interval still
+crossing zero. Deepseek never crosses. Which arm a deployment should choose depends on
+how much enforcement the deployer believes in; the paper does not make that judgment
+for the reader.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\input{tables/regime}
+\caption{Paired margin against \texttt{malha\_rules} as a function of enforcement
+intensity, BRL per episode (re-scored from trajectories; D024). Under weak enforcement
+both agents are decisively worse; under aggressive enforcement hydrogen's sign flips,
+interval crossing zero.}
+\label{tab:regime}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig2_regime_map.pdf}
+\caption{The regime map. Paired margin against \texttt{malha\_rules} (thousand BRL) as
+a function of P(autua\c{c}\~ao), log scale; negative is agent ahead. Bars are 95\%
+paired bootstrap over worlds.}
+\label{fig:regime}
+\end{figure}
+
+\section{The class-conditional slice}
+\label{sec:slice}
+
+If agents see what the engine cannot, why does the engine win the neutral regime?
+Table~\ref{tab:slice} attributes recall and loss by defect kind across all 90 episodes
+per arm (artifact \texttt{class\_slice.json}, alongside the exact \texttt{malha\_rules}
+breakdown from \texttt{rollout\_c2\_h2\_k3\_30.json}).
+
+\begin{table}[!htb]
+\centering\small
+\input{tables/slice}
+\caption{Class-conditional recall and loss attribution, 90 episodes per arm, BRL per
+episode (agent rows from trajectory re-scoring \texttt{class\_slice.json};
+$^{\dagger}$\texttt{malha\_rules} exact from \texttt{rollout\_c2\_h2\_k3\_30.json}:
+28/30 engine-detectable worlds caught, 11 FPs across 30 worlds). $^{*}$Zero by
+construction: the engine implements no rule for substantive classes.}
+\label{tab:slice}
+\end{table}
+
+Three observations carry the measurement. First, the capability is real: hydrogen
+recalls 57.8\% of substantive defects --- instances the engine is definitionally
+incapable of catching. On the slice where the comparison favours the agent, the agent
+delivers what the incumbent cannot. Second, the failure is non-selectivity rather than
+absence of judgment: hydrogen's recall on engine-detectable defects is the same 0.578,
+dropping --- at the exact rate it drops substantive defects --- irregularities that
+\texttt{malha\_rules} catches on 93.3\% of worlds (28/30) at 91.67 BRL/episode FP cost.
+Hydrogen loses more to uncaught engine-detectable defects (7{,}099 BRL per episode)
+than to the substantive ones (4{,}723 BRL) that justify its use. Third, precision is a
+model property rather than an agent property: hydrogen's false-positive cost across 90
+episodes is exactly zero, whereas over-flagging belongs to specific models
+(\S\ref{sec:taxonomy}), not to agentic auditing as such.
+
+The structural implication is sharper than ``give the agent a rules tool.''
+\texttt{run\_check} was \emph{already} exposed as a tool in the loop and named in the
+system prompt, yet agents still exhausted their 60-call budget without emitting
+findings on 38--42\% of episodes. Merely offering the engine voluntarily does not buy
+its reliability. Running \texttt{malha\_rules} as a \emph{mandatory programmatic
+pre-pass} --- outside the agent's budget, unioned with the agent's substantive findings
+--- captures the $-$4{,}067 BRL/episode gain shown in Table~\ref{tab:headline} and is
+the exact hybrid architecture the environment is built to test end to end next.
+
+\section{The failure-mode taxonomy}
+\label{sec:taxonomy}
+
+Per-episode loss geometry separates four failure families that binary scoring conflates
+(Figure~\ref{fig:geometry}). \emph{gemini-flash} ($n{=}5$ worlds, seeds 101--105,
+$k{=}3$, \texttt{rollout\_c2\_k3.json}; margin vs.\ \texttt{malha\_rules} +4{,}134.03
+[$-$2{,}346.40, +12{,}220.37]) misses stochastically per episode: seed 103 scores
+[74.3k, 0, 41.1k] across its three identical episodes, a coin flip per run.
+\emph{gemini-pro} (partial $n{=}4$ worlds, seeds 101--104, $k{=}3$,
+\texttt{rollout\_c2\_pro\_k3.json}, abandoned due to API rate limiting; margin
+$-$2{,}781.03 [$-$9{,}945.01, +956.84]) over-flags on multi-finding worlds, with
+per-world precision 0.30--0.56 (2.0--5.0 FPs/episode), the expensive direction of
+error. \emph{gemini-hydrogen} ($n{=}30$) is blind deterministically per world/class:
+14/30 worlds are completely clean across all three episodes and 10/30 are deterministic
+total misses ([X, X, X] at 61 calls), leaving whole defect configurations systematically
+invisible rather than stochastically dropped. \emph{deepseek-v4-pro} ($n{=}30$) engages
+bimodally: careful investigation with high precision (0.67--1.0 across worlds, mean FP
+cost 66.67 BRL) when engaged, stochastic total whiffs otherwise (seed 201 scores
+[0, 0, 55.8k]), with graded partial credit between.
+
+Whiff rates, flag-spam and class-blindness average into the same accuracy number. Only
+the priced, per-episode, per-class view separates them, which is the methodological
+claim of the paper: the geometry of failure is a model property, and it is invisible
+without money on the axes.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_failure_geometry.pdf}
+\caption{Failure geometry: per-episode expected loss, log scale, 30 worlds $\times$ 3
+episodes, rows sorted by hydrogen mean loss. Hydrogen's misses form solid horizontal
+bands --- deterministic, identical across episodes. Deepseek's form ragged rows ---
+stochastic engagement. Same task, same budget, different geometry.}
+\label{fig:geometry}
+\end{figure}
+
+\paragraph{Where the loss lives (v2.0).} Loss decomposition on the completed
+v2.0 cells locates the agent's deficit almost entirely in missed-defect fines,
+not over-flagging: for \texttt{agent\_v2\_ledger+deepseek-flash} on clean
+worlds, FP rework is 1.5\% of total priced loss and missed-defect fines are
+98.5\% (0.9\% FP share for \texttt{gemini-flash}). The ledger mechanism
+therefore cannot move the outcome for these non-over-flagging flash models ---
+H2's premise is absent --- and the headline gap to the floor is a recall gap.
+Per-class recall separates three distinct causes: (i) on \texttt{sequence\_gap},
+0/12 recall was an instrumentation artifact of the D033
+\texttt{adjudicate\_warning} schema bug rather than an agent reasoning failure;
+(ii) on clean scans, \texttt{ocr\_rules} hits 100\% while text-only agents miss
+a fraction of \texttt{scan\_value\_alteration} and
+\texttt{scan\_ineligible\_credit\_desc}; and (iii) on book-side judgment
+classes (\texttt{cutoff\_violation} 0/18, \texttt{transitoria\_parking} 0/9,
+\texttt{pis\_cofins\_ineligible\_credit} 0--8\%), both the floor and the v2.0
+flash arms score near zero (in contrast to v1's \texttt{gemini-hydrogen}
+0.578 substantive recall, reflecting both the D030 flash-model downgrade and
+v2.0's scan-focused system prompt). Unlocking the judgment slice and testing
+true pixel-level vision under scan noise are the explicit targets of the D033
+v2.1 protocol.
 
 \section{The v2 environment: evidence, noise, and commitment}
 \label{sec:envv2}
@@ -501,193 +696,6 @@ estimated.}
 \label{tab:v2costs}
 \end{table}
 
-\section{Capability measurement}
-\label{sec:capability}
-
-\paragraph{Protocol.} Thirty worlds, seeds 201--230, each drawing one substantive and
-one engine-detectable defect in mixed rotation across the 15 classes. Each arm runs
-$k{=}3$ independent episodes per world at temperature $0.0$ under the 60-tool-call
-budget with identical system prompt and tool definitions --- crucially,
-\texttt{run\_check} is exposed to the agents throughout and noted in the prompt as
-available for structural checks. The statistical unit is the world: episodes within a
-world share its defects and are not independent evidence, so intervals are paired
-bootstrap (10{,}000 resamples) over worlds. Headline numbers come from the committed
-artifacts \texttt{rollout\_c2\_h2\_k3\_30.json} and
-\texttt{rollout\_c2\_ds\_k3\_30\_merged.json} (\S\ref{sec:availability}). Arms:
-\texttt{file\_as\_is} (submit nothing), \texttt{flag\_everything} (15 unanchored
-findings, adding $15 \times 250 = 3{,}750.00$ BRL to \texttt{file\_as\_is}),
-\texttt{malha\_rules} (scripted \texttt{run\_check} + flag every engine output), and
-the frontier agent loops \texttt{gemini-hydrogen} and \texttt{deepseek-v4-pro}, with
-smaller-sample evidence from \texttt{gemini-flash} ($n{=}5$) and \texttt{gemini-pro}
-($n{=}4$, partial) in \S\ref{sec:taxonomy}.
-
-\paragraph{The comparator.} \texttt{malha\_rules} is blind to substantive classes by
-design choice, not by law of nature: every rule it lacks is codifiable in principle.
-The honest question is therefore not whether an agent beats the engine in the abstract,
-but what the engine's blindness is worth against what the agent costs. Both sides of
-that trade are priced by $P(\text{autua\c{c}\~ao})$, so the comparison is reported as a
-regime map rather than a single verdict.
-
-\paragraph{The headline table.} Table~\ref{tab:headline} prices the arms under the
-neutral profile. Both agents beat both floors decisively: hydrogen is $-$12{,}029.36
-[$-$17{,}914.51, $-$6{,}785.94] against \texttt{file\_as\_is} and $-$15{,}779.36
-[$-$21{,}664.51, $-$10{,}535.94] against \texttt{flag\_everything}; deepseek is
-$-$10{,}405.61 [$-$15{,}196.99, $-$5{,}948.72] against \texttt{file\_as\_is} and
-$-$14{,}155.61 [$-$18{,}946.99, $-$9{,}698.72] against \texttt{flag\_everything}. The
-capability is real. Against the deterministic engine, however, hydrogen's margin is
-positive on the mean with the interval crossing zero (+3{,}191.33), and deepseek is
-decisively worse (+4{,}815.08, interval excluding zero). Even with \texttt{run\_check}
-inside their tool loop, neither standalone agent beats the incumbent. By contrast, a
-post-hoc analytical union of \texttt{malha\_rules} with \texttt{gemini-hydrogen}'s
-committed episodes --- retaining engine findings unconditionally and adding the agent's
-zero-FP findings --- drops mean loss to 5{,}072.94 BRL/episode, separating cleanly
-ahead of \texttt{malha\_rules} at $-$4{,}066.79 [$-$6{,}230.57, $-$2{,}257.20].
-
-\begin{table}[!htb]
-\centering\small
-\input{tables/headline}
-\caption{Mean expected loss per episode, neutral enforcement profile, 30 worlds
-$\times$ 3 episodes. Positive margin is worse than \texttt{malha\_rules}. Deepseek is
-separated worse; hydrogen's interval crosses zero with a positive mean. $^{\dagger}$Post-hoc
-analytical union of committed \texttt{malha\_rules} and \texttt{gemini-hydrogen}
-episodes (since every hydrogen episode has zero FPs and either catches both defects or
-exhausts budget with zero findings, the union loss is exact from
-\texttt{rollout\_c2\_h2\_k3\_30.json}).}
-\label{tab:headline}
-\end{table}
-
-\paragraph{The regime map.} Table~\ref{tab:regime} and Figure~\ref{fig:regime} re-score
-logged trajectories under all three enforcement regimes
-(\texttt{loss\_profile\_sensitivity.json}). Re-scoring reconstructs findings from
-JSONL tool-call logs rather than the live \texttt{AuditoriaEnv} result object; boundary
-and re-run differences shift neutral point values slightly relative to
-Table~\ref{tab:headline} ($-$509 BRL on hydrogen, $-$376 BRL on deepseek; D024), so
-Table~\ref{tab:headline} carries the committed neutral point estimates while
-Table~\ref{tab:regime} carries the regime-map shape. Under conservative enforcement both
-agents are decisively worse, intervals separated: the agents' non-selective misses cost
-money while the engine's blindness is cheap. As enforcement intensifies the engine's
-structural blindness is increasingly priced, and hydrogen --- the arm with genuine
-substantive recall (\S\ref{sec:slice}) --- crosses into the lead with the interval still
-crossing zero. Deepseek never crosses. Which arm a deployment should choose depends on
-how much enforcement the deployer believes in; the paper does not make that judgment
-for the reader.
-
-\begin{table}[!htb]
-\centering\footnotesize
-\input{tables/regime}
-\caption{Paired margin against \texttt{malha\_rules} as a function of enforcement
-intensity, BRL per episode (re-scored from trajectories; D024). Under weak enforcement
-both agents are decisively worse; under aggressive enforcement hydrogen's sign flips,
-interval crossing zero.}
-\label{tab:regime}
-\end{table}
-
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=0.62\textwidth]{figures/fig2_regime_map.pdf}
-\caption{The regime map. Paired margin against \texttt{malha\_rules} (thousand BRL) as
-a function of P(autua\c{c}\~ao), log scale; negative is agent ahead. Bars are 95\%
-paired bootstrap over worlds.}
-\label{fig:regime}
-\end{figure}
-
-\section{The class-conditional slice}
-\label{sec:slice}
-
-If agents see what the engine cannot, why does the engine win the neutral regime?
-Table~\ref{tab:slice} attributes recall and loss by defect kind across all 90 episodes
-per arm (artifact \texttt{class\_slice.json}, alongside the exact \texttt{malha\_rules}
-breakdown from \texttt{rollout\_c2\_h2\_k3\_30.json}).
-
-\begin{table}[!htb]
-\centering\small
-\input{tables/slice}
-\caption{Class-conditional recall and loss attribution, 90 episodes per arm, BRL per
-episode (agent rows from trajectory re-scoring \texttt{class\_slice.json};
-$^{\dagger}$\texttt{malha\_rules} exact from \texttt{rollout\_c2\_h2\_k3\_30.json}:
-28/30 engine-detectable worlds caught, 11 FPs across 30 worlds). $^{*}$Zero by
-construction: the engine implements no rule for substantive classes.}
-\label{tab:slice}
-\end{table}
-
-Three observations carry the measurement. First, the capability is real: hydrogen
-recalls 57.8\% of substantive defects --- instances the engine is definitionally
-incapable of catching. On the slice where the comparison favours the agent, the agent
-delivers what the incumbent cannot. Second, the failure is non-selectivity rather than
-absence of judgment: hydrogen's recall on engine-detectable defects is the same 0.578,
-dropping --- at the exact rate it drops substantive defects --- irregularities that
-\texttt{malha\_rules} catches on 93.3\% of worlds (28/30) at 91.67 BRL/episode FP cost.
-Hydrogen loses more to uncaught engine-detectable defects (7{,}099 BRL per episode)
-than to the substantive ones (4{,}723 BRL) that justify its use. Third, precision is a
-model property rather than an agent property: hydrogen's false-positive cost across 90
-episodes is exactly zero, whereas over-flagging belongs to specific models
-(\S\ref{sec:taxonomy}), not to agentic auditing as such.
-
-The structural implication is sharper than ``give the agent a rules tool.''
-\texttt{run\_check} was \emph{already} exposed as a tool in the loop and named in the
-system prompt, yet agents still exhausted their 60-call budget without emitting
-findings on 38--42\% of episodes. Merely offering the engine voluntarily does not buy
-its reliability. Running \texttt{malha\_rules} as a \emph{mandatory programmatic
-pre-pass} --- outside the agent's budget, unioned with the agent's substantive findings
---- captures the $-$4{,}067 BRL/episode gain shown in Table~\ref{tab:headline} and is
-the exact hybrid architecture the environment is built to test end to end next.
-
-\section{The failure-mode taxonomy}
-\label{sec:taxonomy}
-
-Per-episode loss geometry separates four failure families that binary scoring conflates
-(Figure~\ref{fig:geometry}). \emph{gemini-flash} ($n{=}5$ worlds, seeds 101--105,
-$k{=}3$, \texttt{rollout\_c2\_k3.json}; margin vs.\ \texttt{malha\_rules} +4{,}134.03
-[$-$2{,}346.40, +12{,}220.37]) misses stochastically per episode: seed 103 scores
-[74.3k, 0, 41.1k] across its three identical episodes, a coin flip per run.
-\emph{gemini-pro} (partial $n{=}4$ worlds, seeds 101--104, $k{=}3$,
-\texttt{rollout\_c2\_pro\_k3.json}, abandoned due to API rate limiting; margin
-$-$2{,}781.03 [$-$9{,}945.01, +956.84]) over-flags on multi-finding worlds, with
-per-world precision 0.30--0.56 (2.0--5.0 FPs/episode), the expensive direction of
-error. \emph{gemini-hydrogen} ($n{=}30$) is blind deterministically per world/class:
-14/30 worlds are completely clean across all three episodes and 10/30 are deterministic
-total misses ([X, X, X] at 61 calls), leaving whole defect configurations systematically
-invisible rather than stochastically dropped. \emph{deepseek-v4-pro} ($n{=}30$) engages
-bimodally: careful investigation with high precision (0.67--1.0 across worlds, mean FP
-cost 66.67 BRL) when engaged, stochastic total whiffs otherwise (seed 201 scores
-[0, 0, 55.8k]), with graded partial credit between.
-
-Whiff rates, flag-spam and class-blindness average into the same accuracy number. Only
-the priced, per-episode, per-class view separates them, which is the methodological
-claim of the paper: the geometry of failure is a model property, and it is invisible
-without money on the axes.
-
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=\textwidth]{figures/fig3_failure_geometry.pdf}
-\caption{Failure geometry: per-episode expected loss, log scale, 30 worlds $\times$ 3
-episodes, rows sorted by hydrogen mean loss. Hydrogen's misses form solid horizontal
-bands --- deterministic, identical across episodes. Deepseek's form ragged rows ---
-stochastic engagement. Same task, same budget, different geometry.}
-\label{fig:geometry}
-\end{figure}
-
-\paragraph{Where the loss lives (v2.0).} Loss decomposition on the completed
-v2.0 cells locates the agent's deficit almost entirely in missed-defect fines,
-not over-flagging: for \texttt{agent\_v2\_ledger+deepseek-flash} on clean
-worlds, FP rework is 1.5\% of total priced loss and missed-defect fines are
-98.5\% (0.9\% FP share for \texttt{gemini-flash}). The ledger mechanism
-therefore cannot move the outcome for these non-over-flagging flash models ---
-H2's premise is absent --- and the headline gap to the floor is a recall gap.
-Per-class recall separates three distinct causes: (i) on \texttt{sequence\_gap},
-0/12 recall was an instrumentation artifact of the D033
-\texttt{adjudicate\_warning} schema bug rather than an agent reasoning failure;
-(ii) on clean scans, \texttt{ocr\_rules} hits 100\% while text-only agents miss
-a fraction of \texttt{scan\_value\_alteration} and
-\texttt{scan\_ineligible\_credit\_desc}; and (iii) on book-side judgment
-classes (\texttt{cutoff\_violation} 0/18, \texttt{transitoria\_parking} 0/9,
-\texttt{pis\_cofins\_ineligible\_credit} 0--8\%), both the floor and the v2.0
-flash arms score near zero (in contrast to v1's \texttt{gemini-hydrogen}
-0.578 substantive recall, reflecting both the D030 flash-model downgrade and
-v2.0's scan-focused system prompt). Unlocking the judgment slice and testing
-true pixel-level vision under scan noise are the explicit targets of the D033
-v2.1 protocol.
-
 \section{Trainability at 8B scale}
 \label{sec:trainability}
 
@@ -901,6 +909,16 @@ code is Apache-2.0.
 decision rules, including the honest-negative branch: if agents do not separate from
 the deterministic engine, that is the result and it is published. Both branches of
 each hypothesis were written before measurement.
+
+\paragraph{v2 registration provenance.} A local lightweight tag \texttt{prereg-v2}
+exists at \texttt{9de307d0} and predates the v2 measurement rows, but it is not an
+annotated public registration artifact and at correction time only \texttt{prereg-v1}
+was present on the public remote. v2 pre-registration provenance is therefore stronger
+than pure post hoc analysis but weaker than the paper's original wording implied;
+pushing a signed/annotated public tag or immutable archive remains required before
+submission. The v2.1 strong-floor correction (D042--D044) is explicitly post hoc and
+registered as such rather than retroactively treated as part of the original H1/H3
+decision rule.
 
 \paragraph{Post-freeze decisions.} Every post-freeze interpretation is a dated entry in
 \texttt{DECISIONS.md}. The entries the paper depends on: D007 (citation-anchored

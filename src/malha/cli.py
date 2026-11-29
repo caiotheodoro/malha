@@ -70,7 +70,7 @@ def eval(world_dir: Path, arms: str = "file_as_is,flag_everything,stratified_ran
     w = Path(world_dir)
     defects = json.loads((w / "defects.json").read_text())
     truth = json.loads((w / "truth" / "company.json").read_text())
-    receita = Decimal(str(truth.get("receita_bruta", "0")))
+    receita = Decimal(str(truth.get("receita_bruta_periodo", truth.get("receita_bruta", "0"))))
     rows = [evaluate_world(w, defects, receita, a.strip(), seed, profile)
             for a in arms.split(",")]
     print(json.dumps(rows, indent=1))

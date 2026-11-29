@@ -26,7 +26,7 @@ TAXONOMY = [
 ]
 
 SCRIPTED = {"file_as_is", "flag_everything", "stratified_random", "malha_rules",
-            "direct_prompt", "ocr_rules"}
+            "direct_prompt", "ocr_rules", "malha_rules_book4", "ocr_rules_book4"}
 
 
 def run_arm(arm: str, world_dir: str | Path, seed: int = 0):
@@ -41,6 +41,14 @@ def run_arm(arm: str, world_dir: str | Path, seed: int = 0):
         return scripted_malha_rules(env)
     if arm == "ocr_rules":
         return scripted_ocr_rules(env, world_dir)
+    if arm == "malha_rules_book4":
+        res = scripted_malha_rules(env)
+        res.findings.extend(_book4_findings(world_dir))
+        return res
+    if arm == "ocr_rules_book4":
+        res = scripted_ocr_rules(env, world_dir)
+        res.findings.extend(_book4_findings(world_dir))
+        return res
     if arm == "direct_prompt":
         # one-shot arm stub: uses run_check once then flags — stands in for a
         # model one-shot until model drivers land.
@@ -55,6 +63,100 @@ def evaluate_world(world_dir: str | Path, defects: list[dict], receita_bruta,
               receita_bruta, profile)
     return {"arm": arm, "world_id": result.world_id, "n_findings": len(result.findings),
             "n_tool_calls": result.n_tool_calls, **s}
+
+
+def _money_nonzero(x: str) -> bool:
+    try:
+        return float((x or "0").replace(",", ".")) != 0.0
+    except ValueError:
+        return False
+
+
+def _book4_findings(world_dir):
+    """Deterministic book-side judgment floor over agent-visible artifacts.
+
+    These rules encode auditor checks for the four book defect classes without
+    reading defects.json, world truth, or generated answer keys.
+    """
+    import json as _json
+    from pathlib import Path as _P
+
+    from ..env.schema import Finding
+
+    d = _P(world_dir)
+    postings = [_json.loads(ln) for ln in (d / "postings.jsonl").read_text().splitlines() if ln.strip()]
+    efd_lines = (d / "efd_contrib.txt").read_text().splitlines()
+    out = []
+
+    for lc in postings:
+        num = lc["num_lcto"]
+        for ln in lc.get("lines", []):
+            hist = ln.get("hist", "").upper()
+            cta = ln.get("cod_cta", "")
+            if (ln.get("dc") == "D" and cta.startswith("4.02.")
+                    and cta not in {"4.02.06", "4.02.07"}
+                    and ("PESSOAL" in hist or "SOCIO" in hist and "FAMILIA" in hist)):
+                out.append(Finding(defect_class="expense_personal_mixed", detail="book4: personal spend marker", citations=[{"file": "ecd.txt", "record": "I250", "key": num}]))
+            if (ln.get("dc") == "D" and cta == "4.03.01"
+                    and lc.get("dt_lcto", "")[5:7] == "12" and "TRANSIT" in hist):
+                out.append(Finding(defect_class="transitoria_parking", detail="book4: December expense parked in transitory account", citations=[{"file": "ecd.txt", "record": "I250", "key": num}]))
+
+    # Document issue month differs from posting month for posted sale NF-es.
+    c100 = {}
+    cur = None
+    c170_by_doc = {}
+    for rec in efd_lines:
+        parts = rec.split("|")
+        if len(parts) < 12:
+            continue
+        if parts[1] == "C100":
+            cur = parts[8]
+            c100[cur] = {"dt": parts[10], "ind": parts[2]}
+        elif parts[1] == "C170" and cur:
+            c170_by_doc.setdefault(cur, []).append(parts)
+
+    posted = {lc.get("doc_id"): lc for lc in postings if lc.get("doc_id")}
+    seen_cutoff = set()
+    for lc in postings:
+        doc_id = lc.get("doc_id")
+        hist_join = " ".join(ln.get("hist", "") for ln in lc.get("lines", []))
+        # Compare competence against the sale recognition posting, not the
+        # later receipt settlement posting for the same NF.
+        if not doc_id or not doc_id.startswith("NFE-") or "Venda NF" not in hist_join:
+            continue
+        num_doc = doc_id.rsplit("-", 1)[-1]
+        head = c100.get(num_doc)
+        if not head or head["ind"] != "0" or num_doc in seen_cutoff:
+            continue
+        dt = head["dt"]
+        if len(dt) == 8 and int(dt[2:4]) != int(lc.get("dt_lcto", "0000-00")[5:7]):
+            seen_cutoff.add(num_doc)
+            out.append(Finding(defect_class="cutoff_violation", detail="book4: document competence differs from posting month", citations=[{"file": "efd_contrib.txt", "record": "C100", "key": num_doc}]))
+
+    # PIS/COFINS credit claimed on non-creditable input CFOP.
+    noncred = {"1556", "2556"}
+    for num_doc, rows in c170_by_doc.items():
+        head = c100.get(num_doc, {})
+        if head.get("ind") != "1":  # input purchase only
+            continue
+        hit = False
+        for parts in rows:
+            cfop = parts[11] if len(parts) > 11 else ""
+            pis = parts[30] if len(parts) > 30 else ""
+            cof = parts[36] if len(parts) > 36 else ""
+            if cfop in noncred and (_money_nonzero(pis) or _money_nonzero(cof)):
+                hit = True
+        if hit:
+            doc_id = f"NFE-{num_doc}"
+            lc = posted.get(doc_id, {})
+            out.append(Finding(defect_class="pis_cofins_ineligible_credit", detail="book4: credit claimed on non-creditable input CFOP", citations=[{"file": "efd_contrib.txt", "record": "C170", "key": num_doc}]))
+    # de-duplicate exact class/key pairs
+    seen = set(); uniq = []
+    for f in out:
+        key = (f.defect_class, tuple((c.record, c.key) for c in f.citations))
+        if key not in seen:
+            seen.add(key); uniq.append(f)
+    return uniq
 
 
 def scripted_ocr_rules(env: AuditoriaEnv, world_dir):

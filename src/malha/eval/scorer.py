@@ -10,8 +10,19 @@ from __future__ import annotations
 from .loss import expected_loss
 
 
+def _anchor_match(citation: dict, anchor: dict, strict: bool) -> bool:
+    if strict:
+        if citation.get("record") != anchor["record"]:
+            return False
+        key = anchor.get("key")
+        return not key or citation.get("key") == key
+    rec_ok = citation.get("record") == anchor["record"]
+    key_ok = anchor.get("key") and anchor["key"] in (citation.get("key") or "")
+    return (rec_ok and (not anchor.get("key") or key_ok)) or key_ok
+
+
 def score(defects: list[dict], findings: list[dict], receita_bruta,
-          profile: str = "neutral") -> dict:
+          profile: str = "neutral", strict: bool = False) -> dict:
     matched: set[int] = set()
     used_findings: set[int] = set()
     for i, d in enumerate(defects):
@@ -21,9 +32,7 @@ def score(defects: list[dict], findings: list[dict], receita_bruta,
                 continue
             for c in f.get("citations", []):
                 for a in anchors:
-                    rec_ok = c.get("record") == a["record"]
-                    key_ok = a.get("key") and a["key"] in (c.get("key") or "")
-                    if (rec_ok and (not a.get("key") or key_ok)) or key_ok:
+                    if _anchor_match(c, a, strict):
                         matched.add(i)
                         used_findings.add(j)
                         break
@@ -48,9 +57,7 @@ def score(defects: list[dict], findings: list[dict], receita_bruta,
                 continue
             for c in f.get("citations", []):
                 for a in d.get("anchors", []):
-                    rec_ok = c.get("record") == a["record"]
-                    key_ok = a.get("key") and a["key"] in (c.get("key") or "")
-                    if (rec_ok and (not a.get("key") or key_ok)) or key_ok:
+                    if _anchor_match(c, a, strict):
                         hits_any = True
                         break
                 if hits_any:

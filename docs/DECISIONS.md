@@ -700,3 +700,26 @@ $0.00. The driver is patched for future runs, but exact v1 GLM token cost is not
 recoverable from the committed episodes. Reversal clause: if exact provider-side
 usage is later obtained, the cost table may be amended from that artifact; no
 paper capability or loss number depends on the missing cost telemetry.
+
+## D042 — anti-leakage harness correction and book-side deterministic floor (2026-11-29)
+
+The v1/v2 agent-visible filesystem now excludes `world.json` as well as
+`truth/` and `defects.json`; prior v1 and `agent_v1+glm-flash` rows that read
+`world.json` are therefore leak-contaminated telemetry and must be replaced or
+explicitly labeled before confirmatory use. Path containment now uses
+`Path.is_relative_to`, and scan document identifiers reject path separators.
+The CLI revenue fallback reads `receita_bruta_periodo` before the legacy key.
+
+The scorer retains the historical permissive matcher by default for artifact
+comparability, but now exposes `strict=True` exact record/key matching so
+sensitivity analysis can distinguish substantive matches from accidental
+substring/key-only citations.
+
+New committed deterministic floors `malha_rules_book4` and `ocr_rules_book4`
+implement four visible-artifact auditor checks (personal-expense markers,
+December transitory-account parking, document-versus-recognition-month cutoff,
+and PIS/COFINS credit on non-creditable input CFOPs) without reading
+`defects.json` or truth artifacts. Their first locked-pool regeneration covers
+90/90 noise×seed cells for each arm. Reversal clause: these are floors, not
+oracle replacements; any future world-generator change must revalidate them
+against the locked pool and report both permissive and strict scoring.

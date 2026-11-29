@@ -40,13 +40,14 @@ class AuditoriaEnv:
         return sorted(
             p.relative_to(self.dir).as_posix()
             for p in self.dir.rglob("*")
-            if p.is_file() and "truth" not in p.parts and p.name != "defects.json"
+            if p.is_file() and "truth" not in p.parts and p.name not in {"defects.json", "world.json"}
         )
 
     def _read(self, rel: str) -> str:
         p = (self.dir / rel).resolve()
-        if not str(p).startswith(str(self.dir.resolve())) or "truth" in p.parts \
-                or p.name == "defects.json" or not p.is_file():
+        root = self.dir.resolve()
+        if not p.is_relative_to(root) or "truth" in p.parts \
+                or p.name in {"defects.json", "world.json"} or not p.is_file():
             raise PermissionError(f"{rel} is not part of the agent-visible filing set")
         return p.read_text()
 
@@ -226,13 +227,14 @@ class AuditoriaEnvV2:
         return sorted(
             p.relative_to(self.dir).as_posix()
             for p in self.dir.rglob("*")
-            if p.is_file() and "truth" not in p.parts and p.name != "defects.json"
+            if p.is_file() and "truth" not in p.parts and p.name not in {"defects.json", "world.json"}
         )
 
     def _read(self, rel: str) -> str:
         p = (self.dir / rel).resolve()
-        if not str(p).startswith(str(self.dir.resolve())) or "truth" in p.parts \
-                or p.name == "defects.json" or not p.is_file():
+        root = self.dir.resolve()
+        if not p.is_relative_to(root) or "truth" in p.parts \
+                or p.name in {"defects.json", "world.json"} or not p.is_file():
             raise PermissionError(f"{rel} is not part of the agent-visible filing set")
         return p.read_text()
 
@@ -413,6 +415,8 @@ class AuditoriaEnvV2:
 
     def _t_inspect_scan(self, action: Action) -> Observation:
         doc_id = action.args["doc_id"]
+        if "/" in doc_id or "\\" in doc_id or doc_id in {".", ".."}:
+            return Observation(ok=False, result="invalid doc_id")
         page = int(action.args.get("page", 1))
         bbox = action.args.get("bbox")
         ocr_path = self.dir / "docs" / "ocr" / f"{doc_id}.json"

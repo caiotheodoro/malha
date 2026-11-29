@@ -46,7 +46,7 @@ load_local_env()
 POOL = ROOT / "pool"
 SEEDS = list(range(501, 531))
 NOISES = ["clean", "mild_scan", "noisy_scan"]
-SCRIPTED_ARMS = ["file_as_is", "flag_everything", "malha_rules", "ocr_rules"]
+SCRIPTED_ARMS = ["file_as_is", "flag_everything", "malha_rules", "ocr_rules", "malha_rules_book4", "ocr_rules_book4"]
 
 
 def world_dir(seed: int, noise: str) -> Path:

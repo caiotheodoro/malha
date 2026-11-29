@@ -674,3 +674,29 @@ training deviation confined to the final two iterations; locked evaluation
 remains unaffected. Reversal clause: if the final H4 outcome is marginal, the
 fresh-optimizer resume is a conservative training-quality caveat, not evidence
 about the locked evaluation harness or about a fresh end-to-end GRPO run.
+
+## D041 — agent_v1 same-model contrast completed; v1 usage telemetry absent (2026-11-29)
+
+The owed `agent_v1+glm-flash` contrast completed all 90/90 clean locked episodes
+(seeds 501–530, k=3) through the same OpenCode `glm-5.3-flash` endpoint used by
+the v2.1 GLM arms. The run was executed on the Devin VM against an exact copy of
+the committed clean locked pool because session-scoped secrets are not injectable
+into the user's local shell; the world inputs, seeds, episode count, model,
+endpoint, and scoring path were unchanged.
+
+Result: the legacy fixed-query, pre-ledger v1 surface prices at mean
+R$23,986.62/world versus R$5,699.12 for `agent_v2_vlm+glm-flash`; the paired
+v1-minus-v2 delta is +R$18,287.50 [+12,020.21, +24,946.99], and
+`malha_rules` beats v1 by R$8,267.70 [+2,135.40, +14,987.27]. This removes
+model family as an explanation of the architectural reversal, but it is an
+arm-level surface contrast only: v1 differs from v2.1 in SQL access, the
+fail-closed ledger/pre-pass, and pixel access simultaneously, so the result
+does not allocate the delta among those components.
+
+Measurement limitation: the v1 `ApiArm` driver did not accumulate OpenAI usage
+objects for these 90 rows. Its zero token fields are therefore missing telemetry,
+not zero cost; the API-cost table omits the v1 row rather than reporting a false
+$0.00. The driver is patched for future runs, but exact v1 GLM token cost is not
+recoverable from the committed episodes. Reversal clause: if exact provider-side
+usage is later obtained, the cost table may be amended from that artifact; no
+paper capability or loss number depends on the missing cost telemetry.

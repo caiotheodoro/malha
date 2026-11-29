@@ -16,7 +16,7 @@ This project measures what an accounting agent is worth in reais, not in pass ra
 
 The core finding is architectural, not ideological: **standalone agents lose to deterministic rules, but a deterministic-first hybrid agent with a SQL index, fail-closed Trust Ledger, and pixel-level vision beats both deterministic SPED rules (`malha_rules`) and Tesseract OCR regex (`ocr_rules`) decisively — priced in BRL.**
 
-- **Measured (v2.1, locked test pool `501–530`)**: 30 worlds × 3 episodes × 3 physical scan-noise regimes (`clean`, `mild_scan`, `noisy_scan`), 1,789 Gate-4 scored episodes, paired 10,000-resample bootstrap over worlds
+- **Measured (v2.1, locked test pool `501–530`)**: 30 worlds × 3 episodes × 3 physical scan-noise regimes (`clean`, `mild_scan`, `noisy_scan`), 1,879 Gate-4 scored episodes, paired 10,000-resample bootstrap over worlds
 - **H1 separated across noise**: `agent_v2_vlm+glm-flash` cuts neutral expected loss from R$15,719 (`malha_rules`) to **R$5,699** on `clean` (**+10,020 BRL [+5,106, +15,755]**), separating across all 3 noise levels; mean advantage stays positive in all 6 enforcement/rework cells, with bootstrap separation in 5 of 6 (the conservative/R$1,500-FP cell crosses zero)
 - **H3 separated under real scan noise**: `ocr_rules` degrades **+77.4%** from `clean` (6,241 BRL) to `noisy_scan` (11,070 BRL), while pixel-vision `glm-5.3-flash` degrades only **+5.0%** (5,699 → **5,986 BRL**), beating `ocr_rules` by **+5,084 BRL [+1,476, +9,531]** overall and **+2,532 BRL [+9, +6,150]** on the 4 scan-substantive classes alone
 - **Same-model causal vision ablation**: holding `glm-5.3-flash` weights, prompt, SQL index, and Trust Ledger 100% identical on `noisy_scan`, attaching scan PNG pixels **doubles** recall on both OCR-degraded classes (`scan_value_alteration` 28% → 56%, `scan_ineligible_credit_desc` 22% → 44%) and separates on the scan slice (**+2,163 BRL [+157, +5,465]**)
@@ -85,7 +85,7 @@ On the locked 30-world test pool (`seeds 501–530`, `k = 3` episodes per cell =
    {"label":"fixed+deepseek (text)","loss":8714},
    {"label":"fixed+glm (text)","loss":7733},
    {"label":"vlm+glm (pixel vision)","loss":5986}],
- "caption":"Complete 30 worlds × 3 episodes on noisy_scan (neutral profile, P=0.15, R$250/FP). From results/v2/analysis.json (1,789 scored episodes)."}
+ "caption":"Complete 30 worlds × 3 episodes on noisy_scan (neutral profile, P=0.15, R$250/FP). From results/v2/analysis.json (1,879 scored episodes)."}
 ```
 
 ```json
@@ -124,6 +124,10 @@ To rule out model-family confounds, I ran `glm-5.3-flash` on the exact same 30 `
 
 Turning pixels on **doubles** recall on both OCR-degraded classes and separates decisively on the 4-class scan slice (**+2,163 BRL [+157, +5,465]**).
 
+## The legacy interface is the bottleneck, not the model
+
+The owed `agent_v1` contrast is now complete: 90/90 clean locked episodes through the same `glm-5.3-flash` endpoint. Confined to the legacy fixed-query, pre-ledger v1 surface, the same model prices at **R$23,987/world**, versus **R$5,699** for `agent_v2_vlm+glm-flash`; the paired v1-minus-v2 gap is **+R$18,287 [+12,020, +24,947]**. The v1 arm is also decisively worse than `malha_rules` by **R$8,268 [+2,135, +14,987]**. This is an arm-level surface comparison, not a decomposition of SQL, ledger, and pixel effects individually — v1 differs in all three — but it removes model family as the explanation for the architectural reversal.
+
 ## What still fails: 8B imitation and bounded local RL
 
 Frontier VLM capability does not trivially distill to an 8B model. Across both v1 (80 curated frontier traces on Kaggle T4) and v2 (154 verified expert traces on Apple Silicon MLX), 4-bit LoRA SFT on `Qwen3-8B` converges cleanly on training loss (`0.059` in v2) yet emits **zero model-origin findings across all 30 locked test worlds** — format-perfect tool calls, judgment completely absent.
@@ -137,7 +141,7 @@ The corrected shaped-GRPO measurement is now equally clear. After fixing the tem
 3. **Audit your own evaluation harness before trusting a negative result.** Fixing three silent v2.0 harness bugs (D033: `adjudicate_warning` schema mismatch, SQL `schema_text` column names, and text-only `inspect_scan`) cut expected loss by 46% on identical worlds and flipped H1 and H3 from inconclusive to decisively separated.
 4. **Price both error directions in statutory currency.** Accuracy hides the asymmetry between a missed R$40,000 tax exposure and a R$250 false-positive rework bill.
 
-Everything — paper, code, frozen pre-registrations (`prereg-v1`, `prereg-v2`), 33-entry decision log, 1,789 scored v2/v2.1 episodes, and traces — is public:
+Everything — paper, code, frozen pre-registrations (`prereg-v1`, `prereg-v2`), 33-entry decision log, 1,879 scored v2/v2.1 episodes, and traces — is public:
 
 - **Preprint (`paper-v2.1`, Zenodo DOI):** [doi.org/10.5281/zenodo.24589622](https://doi.org/10.5281/zenodo.24589622)
 - **Code, pre-registrations & decision log:** [github.com/caiotheodoro/malha](https://github.com/caiotheodoro/malha)

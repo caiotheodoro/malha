@@ -63,8 +63,10 @@ recall on both OCR-degraded classes (\texttt{scan\_value\_alteration} 28\% $\to$
 \texttt{scan\_ineligible\_credit\_desc} 22\% $\to$ 44\%) and separates decisively on
 the scan-class slice (+2{,}163 BRL [+157, +5{,}465]). Third (8B trainability), free-tier
 SFT on verified traces yields format-perfect, judgment-absent policies (0/30
-model-origin findings), and unshaped terminal-reward GRPO stalls at zero within-group
-reward variance. All worlds, code, trajectories, and Gate-4 analysis artifacts (1{,}759
+model-origin findings). Corrected ledger-shaped GRPO trains mechanically but its
+locked-test policy still emits zero model-origin findings in 30/30 episodes, exactly
+matches SFT priced loss, and fails the pre-registered horizon-shape gate. All worlds,
+code, trajectories, and Gate-4 analysis artifacts (1{,}789
 scored v2/v2.1 episodes) are public.
 \end{abstract}
 
@@ -100,10 +102,11 @@ D001--D033):
   agents decisively ahead of \texttt{malha\_rules} (H1) across all noise and
   enforcement regimes --- and shows that true pixel-level vision (\texttt{agent\_v2\_vlm})
   decisively overtakes the deterministic \texttt{ocr\_rules} floor under scan noise (H3).
-\item \textbf{Why 8B imitation and unshaped RL still fail (\S\ref{sec:trainability}).}
+\item \textbf{Why 8B imitation and bounded local RL still fail (\S\ref{sec:trainability}).}
   Supervised fine-tuning on verified traces produces format-perfect policies that emit
-  zero model-origin findings, while unshaped terminal-reward GRPO stalls at zero
-  outcome variance across seeds, initialisations, and temperatures.
+  zero model-origin findings. Corrected ledger-shaped GRPO escapes the mechanical
+  zero-variance wall but not the behavioural one: its locked-test policy still emits
+  zero model-origin findings, exactly matches SFT priced loss, and fails the shape gate.
 \end{enumerate}
 
 \section{Related work}
@@ -388,7 +391,7 @@ ready to launch once Modal workspace billing is unpaused.
 \centering
 \includegraphics[width=\textwidth]{figures/fig5_v21_noise_crossover.pdf}
 \caption{v2.1 noise crossover and paired bootstrap contrasts (neutral profile,
-R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 1{,}759
+R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 1{,}789
 scored episodes, complete $n=30$ worlds $\times$ $k=3$ episodes per cell). (a)
 \texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan},
 while text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades +18.0\% and
@@ -408,7 +411,7 @@ world, R\$250 FP rework, lower is better) on the locked test pool (seeds
 \texttt{fixed+deepseek-flash} and \texttt{vlm+glm-flash} across all three noise
 levels, plus 90/90 episodes for the same-model text-only ablation
 \texttt{fixed+glm-flash} on \texttt{noisy\_scan}). Auto-generated from
-\texttt{results/v2/analysis.json} (1{,}759 scored episodes).}
+\texttt{results/v2/analysis.json} (1{,}789 scored episodes).}
 \label{tab:v2grid}
 \end{table}
 
@@ -689,8 +692,30 @@ initialisations under unshaped terminal reward also recorded
 \texttt{reward\_std} $= 0.0$ on 3/3 iterations (D032); the D033 audit
 further identified that \texttt{training/mlx\_grpo.py} had omitted both
 \texttt{tools=TOOLS\_V2} chat-template injection and the programmatic
-ledger-shaped warm-up reward specified in \texttt{V2\_PLAN.md}~\S5.3, both of
-which are now implemented for the v2.1 H4 run.
+ledger-shaped warm-up reward specified in \texttt{V2\_PLAN.md}~\S5.3.
+
+\paragraph{Corrected shaped GRPO: mechanically alive, behaviourally absent.}
+The corrected v2.1 MLX implementation completed all 16 bounded iterations after
+the template-prefill, backward-kernel, reward-scaling, invalid-tool, and checkpoint
+repairs (D036--D040). It is therefore no longer a zero-gradient scaffold: nonzero
+within-group reward variance occurred on multiple training worlds, most strongly on
+\texttt{seed306}, and the final iterations used the corrected baseline-aware,
+receita-scaled ledger reward. The locked-test result is nevertheless negative.
+Across seeds 501--530, \texttt{qwen3-8b-v2-grpo} emits \emph{zero} ledger-receipted
+model-origin findings in 30/30 episodes and zero rejected flags; its priced loss is
+byte-for-byte identical to SFT on every world (mean R\$19{,}645,
+median R\$13{,}215). It does not beat the untrained base model
+(R\$17{,}787 mean; paired GRPO-minus-base point estimate +R\$1{,}857, interval
+crossing zero) and is decisively worse than \texttt{malha\_rules}
+(R\$15{,}719 mean; rules advantage R\$3{,}926 [+772, +8{,}064]). It also fails the
+pre-registered shape gate before any positive interpretation is permitted: median
+episode length is 26 tool calls against the required $\leq 10$. Three episodes
+collapse to one or zero well-formed calls, but the dominant failure is not syntax;
+it is a policy that investigates without ever attempting a ledger-verified flag.
+Because this is one local training run rather than the pre-registered three
+independent training seeds, it is a strong negative pilot rather than the full H4
+reversal-clause measurement; because the shape gate fails, it cannot be a positive
+H4 result under any training-seed interpretation.
 
 
 \label{sec:training}
@@ -777,10 +802,13 @@ On H2, neither flash arm is an over-flagger, so fail-closed FP suppression remai
 untested on high-FP models. H1 is robust but not universal: under conservative
 enforcement with R\$1{,}500 false-positive rework, mean hybrid-agent advantages remain
 positive but paired bootstrap intervals cross zero. On H4, the corrected ledger-shaped
-8B MLX GRPO run is in progress locally after the reward-scaling audit (D038), so this
-version reports the corrected SFT/base measurement but no trained-GRPO verdict. Finally,
-there is no human accountant baseline: what a practitioner costs on these worlds remains
-the most valuable unmeasured comparator.
+8B MLX GRPO measurement is a single local training run with the compute simplifications
+and fresh-optimizer crash resume documented in D039--D040, not the pre-registered
+three-training-seed confirmation. Its negative result is nevertheless behaviorally
+strong: zero model-origin findings in 30/30 locked episodes, exact SFT-equivalent
+priced loss, and failure of the shape gate. Finally, there is no human accountant
+baseline: what a practitioner costs on these worlds remains the most valuable
+unmeasured comparator.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -801,8 +829,9 @@ a physical scan layer exposes a second boundary: 20 lines of Tesseract regex
 physical scan noise, whereas true pixel-level vision (\texttt{agent\_v2\_vlm+glm-flash})
 degrades only +5.0\% and decisively separates ahead of \texttt{ocr\_rules} on
 \texttt{noisy\_scan} (+5{,}084 BRL overall; +2{,}532 BRL on the four scan classes
-alone). Meanwhile, 8B imitation and unshaped terminal-reward RL still hit a verified
-imitation-ceiling and zero-variance wall. The operational takeaway for regulated
+alone). Meanwhile, 8B imitation remains judgment-absent, and even corrected
+ledger-shaped local GRPO escapes the zero-variance wall only to hit the same
+behavioural imitation ceiling. The operational takeaway for regulated
 accounting is concrete: \textbf{never replace deterministic verification with an LLM,
 never stop at text-only OCR when physical documents degrade, and never evaluate an
 auditor without statutory money on the axes.}

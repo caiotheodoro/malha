@@ -1,5 +1,5 @@
 {
- "n_rows": 1759,
+ "n_rows": 1789,
  "grid": {
   "conservative_r250": {
    "agent_v2_fixed+deepseek-flash|clean": {
@@ -112,6 +112,10 @@
    },
    "qwen3-8b-base|clean": {
     "mean_loss": 7866.019666666667,
+    "n_worlds": 30
+   },
+   "qwen3-8b-v2-grpo|clean": {
+    "mean_loss": 9723.227,
     "n_worlds": 30
    },
    "qwen3-8b-v2-sft|clean": {
@@ -232,6 +236,10 @@
     "mean_loss": 8491.019666666667,
     "n_worlds": 30
    },
+   "qwen3-8b-v2-grpo|clean": {
+    "mean_loss": 9723.227,
+    "n_worlds": 30
+   },
    "qwen3-8b-v2-sft|clean": {
     "mean_loss": 9723.227,
     "n_worlds": 30
@@ -348,6 +356,10 @@
    },
    "qwen3-8b-base|clean": {
     "mean_loss": 17787.375666666667,
+    "n_worlds": 30
+   },
+   "qwen3-8b-v2-grpo|clean": {
+    "mean_loss": 19644.583,
     "n_worlds": 30
    },
    "qwen3-8b-v2-sft|clean": {
@@ -468,6 +480,10 @@
     "mean_loss": 18412.375666666667,
     "n_worlds": 30
    },
+   "qwen3-8b-v2-grpo|clean": {
+    "mean_loss": 19644.583,
+    "n_worlds": 30
+   },
    "qwen3-8b-v2-sft|clean": {
     "mean_loss": 19644.583,
     "n_worlds": 30
@@ -586,6 +602,10 @@
     "mean_loss": 42590.76266666667,
     "n_worlds": 30
    },
+   "qwen3-8b-v2-grpo|clean": {
+    "mean_loss": 44447.97,
+    "n_worlds": 30
+   },
    "qwen3-8b-v2-sft|clean": {
     "mean_loss": 44447.97,
     "n_worlds": 30
@@ -702,6 +722,10 @@
    },
    "qwen3-8b-base|clean": {
     "mean_loss": 43215.76266666667,
+    "n_worlds": 30
+   },
+   "qwen3-8b-v2-grpo|clean": {
+    "mean_loss": 44447.97,
     "n_worlds": 30
    },
    "qwen3-8b-v2-sft|clean": {
@@ -851,6 +875,24 @@
    "ci95": [
     -17708.300333333333,
     -6162.986
+   ],
+   "n_worlds": 30,
+   "excludes_zero": true
+  },
+  "rules_minus_qwen3-8b-v2-grpo|clean": {
+   "point": -3925.6666666666665,
+   "ci95": [
+    -8064.263666666667,
+    -771.5166666666667
+   ],
+   "n_worlds": 30,
+   "excludes_zero": true
+  },
+  "ocr_minus_qwen3-8b-v2-grpo|clean": {
+   "point": -13403.564,
+   "ci95": [
+    -19816.967666666667,
+    -7631.891333333333
    ],
    "n_worlds": 30,
    "excludes_zero": true
@@ -1155,6 +1197,15 @@
    "excludes_zero": true
   },
   "ocr_minus_qwen3-8b-base|clean": {
+   "point": -9477.897333333332,
+   "ci95": [
+    -15345.735666666667,
+    -4607.2553333333335
+   ],
+   "n_worlds": 30,
+   "excludes_zero": true
+  },
+  "ocr_minus_qwen3-8b-v2-grpo|clean": {
    "point": -9477.897333333332,
    "ci95": [
     -15345.735666666667,
@@ -3840,6 +3891,98 @@
     "recall": 1.0
    }
   },
+  "qwen3-8b-v2-grpo|clean": {
+   "apuracao_vs_dre": {
+    "hit": 3,
+    "total": 3,
+    "recall": 1.0
+   },
+   "coa_referencial_gap": {
+    "hit": 5,
+    "total": 5,
+    "recall": 1.0
+   },
+   "control_total_forgery": {
+    "hit": 3,
+    "total": 3,
+    "recall": 1.0
+   },
+   "cutoff_violation": {
+    "hit": 0,
+    "total": 6,
+    "recall": 0.0
+   },
+   "duplicate_posting": {
+    "hit": 3,
+    "total": 3,
+    "recall": 1.0
+   },
+   "expense_personal_mixed": {
+    "hit": 0,
+    "total": 3,
+    "recall": 0.0
+   },
+   "j100_vs_i155_break": {
+    "hit": 5,
+    "total": 5,
+    "recall": 1.0
+   },
+   "layout_violation": {
+    "hit": 3,
+    "total": 3,
+    "recall": 1.0
+   },
+   "nfe_value_mismatch": {
+    "hit": 1,
+    "total": 1,
+    "recall": 1.0
+   },
+   "pis_cofins_ineligible_credit": {
+    "hit": 0,
+    "total": 4,
+    "recall": 0.0
+   },
+   "scan_cutoff_delivery": {
+    "hit": 0,
+    "total": 5,
+    "recall": 0.0
+   },
+   "scan_ineligible_credit_desc": {
+    "hit": 0,
+    "total": 3,
+    "recall": 0.0
+   },
+   "scan_personal_expense": {
+    "hit": 0,
+    "total": 3,
+    "recall": 0.0
+   },
+   "scan_value_alteration": {
+    "hit": 0,
+    "total": 6,
+    "recall": 0.0
+   },
+   "sequence_gap": {
+    "hit": 0,
+    "total": 4,
+    "recall": 0.0
+   },
+   "transitoria_parking": {
+    "hit": 0,
+    "total": 3,
+    "recall": 0.0
+   },
+   "unbalanced_entry": {
+    "hit": 3,
+    "total": 3,
+    "recall": 1.0
+   },
+   "unrecorded_nfe": {
+    "hit": 8,
+    "total": 8,
+    "recall": 1.0
+   }
+  },
   "qwen3-8b-v2-sft|clean": {
    "apuracao_vs_dre": {
     "hit": 3,
@@ -4270,6 +4413,18 @@
    "fp_share": 0.007,
    "fn_share": 0.993
   },
+  "qwen3-8b-v2-grpo|clean": {
+   "n_ep": 30,
+   "total_loss": 589337.49,
+   "fp_loss": 0.0,
+   "fn_loss": 589337.49,
+   "tp": 34,
+   "fp": 0,
+   "fn": 37,
+   "rejected": 0,
+   "fp_share": 0.0,
+   "fn_share": 1.0
+  },
   "qwen3-8b-v2-sft|clean": {
    "n_ep": 30,
    "total_loss": 589337.49,
@@ -4674,6 +4829,54 @@
     "excludes_zero": true
    }
   }
+ },
+ "h4": {
+  "base_minus_grpo": {
+   "point": -1857.2073333333333,
+   "ci95": [
+    -4883.438666666667,
+    141.66666666666666
+   ],
+   "n_worlds": 30,
+   "excludes_zero": false
+  },
+  "rules_minus_grpo": {
+   "point": -3925.6666666666665,
+   "ci95": [
+    -8064.263666666667,
+    -771.5166666666667
+   ],
+   "n_worlds": 30,
+   "excludes_zero": true
+  },
+  "sft_minus_grpo": {
+   "point": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n_worlds": 30,
+   "excludes_zero": false
+  },
+  "shape_gate": {
+   "episodes": 30,
+   "median_tool_calls": 26.0,
+   "median_tool_calls_pass": false,
+   "trajectory_token_p95": null,
+   "trajectory_token_p95_pass": null
+  },
+  "behavior": {
+   "receipted_findings": 0,
+   "zero_receipted_finding_rows": 30,
+   "wellformed_total": 678,
+   "wellformed_le1_rows": 3,
+   "same_loss_as_sft_rows": 30,
+   "same_findings_as_sft_rows": 30
+  },
+  "training_runs": 1,
+  "required_training_runs": 3,
+  "confirmatory": false,
+  "note": "Single local MLX training run; pre-reg requires three independent training seeds and a shape gate before confirmatory H4 evaluation."
  },
  "api_costs": {
   "agent_v2_fixed+deepseek-flash|clean": {

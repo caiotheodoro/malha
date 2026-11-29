@@ -182,6 +182,17 @@ def main() -> None:
                 if bt_os:
                     analysis["scan_slice_contrasts"][f"ocr_minus_{armkey}"] = bt_os
 
+    # Strongest deterministic-floor contrasts. Positive means the named arm has
+    # lower loss than the floor; negative means the floor is ahead.
+    for noise in NOISES:
+        floor = wm_primary.get(f"ocr_rules_book4|{noise}", {})
+        for arm in ("agent_v2_fixed+deepseek-flash", "agent_v2_fixed+glm-flash",
+                    "agent_v2_vlm+glm-flash", "agent_v1+glm-flash"):
+            armkey = f"{arm}|{noise}"
+            bt = paired_bootstrap(floor, wm_primary.get(armkey, {}))
+            if bt:
+                analysis["contrasts"][f"book4_minus_{armkey}"] = bt
+
     # H2 sql - ledger contrasts on clean
     for fam in ("gemini-flash", "deepseek-flash"):
         sql_k = f"agent_v2_sql+{fam}|clean"
@@ -390,6 +401,9 @@ def main() -> None:
         ("H2: \\texttt{sql} $-$ \\texttt{ledger} (deepseek-flash, clean)", "sql_minus_ledger+deepseek-flash|clean"),
         ("H3 (v2.0): \\texttt{ocr\\_rules} $-$ \\texttt{ledger+gemini-flash} (clean)", "ocr_minus_agent_v2_ledger+gemini-flash|clean"),
         ("H3 (v2.1): \\texttt{ocr\\_rules} $-$ \\texttt{fixed+deepseek-flash} (clean)", "ocr_minus_agent_v2_fixed+deepseek-flash|clean"),
+        ("Strong floor: \\texttt{ocr\\_rules\\_book4} $-$ \\texttt{vlm+glm-flash} (clean)", "book4_minus_agent_v2_vlm+glm-flash|clean"),
+        ("Strong floor: \\texttt{ocr\\_rules\\_book4} $-$ \\texttt{vlm+glm-flash} (mild)", "book4_minus_agent_v2_vlm+glm-flash|mild_scan"),
+        ("Strong floor: \\texttt{ocr\\_rules\\_book4} $-$ \\texttt{vlm+glm-flash} (noisy)", "book4_minus_agent_v2_vlm+glm-flash|noisy_scan"),
         ("H3 (v2.1 VLM): \\texttt{ocr\\_rules} $-$ \\texttt{vlm+glm-flash} (clean)", "ocr_minus_agent_v2_vlm+glm-flash|clean"),
         ("H3 (v2.1 VLM): \\texttt{ocr\\_rules} $-$ \\texttt{vlm+glm-flash} (mild)", "ocr_minus_agent_v2_vlm+glm-flash|mild_scan"),
         ("H3 (v2.0): \\texttt{ocr\\_rules} $-$ \\texttt{ledger+gemini-flash} (noisy)", "ocr_minus_agent_v2_ledger+gemini-flash|noisy_scan"),

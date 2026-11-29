@@ -1,3 +1,6 @@
+
+> **CORRECTION NOTE (2026-11-29).** This narrative predates the D042 correction. Legacy v1 and `agent_v1` measurements are exploratory because the pre-correction filesystem exposed `world.json` defect metadata. The v2.1 agent architecture still improves substantially, but the corrected `ocr_rules_book4` deterministic floor remains ahead of every measured agent; claims below that agents “beat deterministic automation” must be read as comparisons only against the original `malha_rules` or naive `ocr_rules` floors. Current 8B training evidence is diagnostic only.
+
 ---
 Title: 'Malha: Priced, Not Passed — What Accounting Agents Actually Lose (and Win) in a SPED Audit'
 Slug: malha-priced-not-passed

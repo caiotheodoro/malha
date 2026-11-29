@@ -7,7 +7,7 @@ authors:
     given-names: Caio
     affiliation: "Avenza Labs"
     orcid: "https://orcid.org/0009-0005-7343-981X"
-date-released: 2026-11-25
+date-released: 2026-11-29
 license: Apache-2.0
 repository-code: "https://github.com/caiotheodoro/malha"
 keywords:
@@ -19,7 +19,8 @@ keywords:
   - pre-registration
 abstract: >-
   A SPED-native environment that prices agent audits in statutory fines.
-  Two frontier agent loops beat trivial floors but not the deterministic
-  rules engine; the verdict is a regime map over enforcement intensity.
-  A measured training negative at 8B scale. The code is Apache-2.0, the
-  paper CC BY 4.0.
+  Corrected v2.1 evidence shows hybrid architecture and pixel vision closing
+  much of the gap to deterministic verification, while a strengthened
+  deterministic floor remains ahead of every measured agent. Legacy v1 rows
+  are exploratory because of a pre-correction world.json metadata leak; 8B
+  training evidence is diagnostic only.

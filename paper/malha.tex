@@ -33,41 +33,36 @@ rendered scanned source documents, and the statutory ECD and EFD-Contribui\c{c}\
 filings --- injects defects from a frozen taxonomy (15 classes in v1; 19 classes
 including 4 physical-scan classes in v2), re-derives every downstream artifact so the
 world stays consistent, and prices an agent's audit in the fines the law charges
-(Lei 8.218/1991, art.~12). The verifier recomputes from artifacts and never reads the
-answer key (100\% pilot-gate agreement across all 19 classes).
+(Lei 8.218/1991, art.~12). The oracle recomputes artifact evidence rather than trusting
+agent output; injected defect metadata is used to target gate validation, not as a
+model-visible answer.
 
 Across two pre-registered studies ($n{=}30$ locked worlds $\times$ $k{=}3$ episodes
-per arm; paired bootstrap over worlds), we establish three results. First (v1),
-standalone frontier agents beat trivial floors decisively yet \emph{fail to beat} the
-deterministic rules engine (\texttt{malha\_rules}) --- even with that engine exposed as
-a tool inside the loop --- with one arm decisively worse (+4{,}815 BRL/episode, 95\% CI
-[+1{,}333, +8{,}815]), because non-selective reliability drops free deterministic
-defects. Second (v2 / v2.1, D033), moving \texttt{malha\_rules} into a mandatory
-pre-pass outside the agent's budget, adding a read-only SQL index and fail-closed
-hash-chained Trust Ledger, and wiring real scan pixels into \texttt{inspect\_scan}
-reverses the capability verdict completely: both text-only
-\texttt{deepseek-v4.1-flash} (+8{,}332 BRL [+4{,}116, +13{,}235] on \texttt{clean})
-and pixel-vision \texttt{glm-5.3-flash} (+10{,}020 BRL [+5{,}106, +15{,}755] on
-\texttt{clean}) separate decisively ahead of \texttt{malha\_rules} across all three
-noise regimes under the neutral profile; the mean advantage remains positive across
-all six enforcement/rework sensitivity cells, with bootstrap separation in five of
-six and only the conservative/high-FP-cost cell crossing zero. Against the stronger Tesseract-regex
-floor (\texttt{ocr\_rules}), which degrades +77.4\% from \texttt{clean}
-(R\$6{,}241) to \texttt{noisy\_scan} (R\$11{,}070), pixel-vision
-\texttt{glm-5.3-flash} degrades only +5.0\% (R\$5{,}699 $\to$ R\$5{,}986), decisively
-separating ahead of \texttt{ocr\_rules} on \texttt{noisy\_scan} both overall (+5{,}084
-BRL [+1{,}476, +9{,}531]) and on the four scan-substantive classes alone (+2{,}532 BRL
-[+9, +6{,}150]). A same-model causal ablation on \texttt{glm-5.3-flash} holding
-weights, prompt, SQL, and ledger identical confirms that pixel access alone doubles
-recall on both OCR-degraded classes (\texttt{scan\_value\_alteration} 28\% $\to$ 56\%,
-\texttt{scan\_ineligible\_credit\_desc} 22\% $\to$ 44\%) and separates decisively on
-the scan-class slice (+2{,}163 BRL [+157, +5{,}465]). Third (8B trainability), free-tier
-SFT on verified traces yields format-perfect, judgment-absent policies (0/30
-model-origin findings). Corrected ledger-shaped GRPO trains mechanically but its
-locked-test policy still emits zero model-origin findings in 30/30 episodes, exactly
-matches SFT priced loss, and fails the pre-registered horizon-shape gate. All worlds,
-code, trajectories, and Gate-4 analysis artifacts (1{,}789
-scored v2/v2.1 episodes) are public.
+per arm; paired bootstrap over worlds), the corrected evidence supports a narrower
+verdict than earlier drafts. First, standalone frontier agents in the v1 surface beat
+trivial floors yet fail to beat the deterministic rules engine; those v1 rows are now
+exploratory because the pre-correction filesystem exposed \texttt{world.json}, which
+contained defect-class metadata. Audited v2 \texttt{agent\_v2\_*} trajectories did not
+read that file. Second (v2 / v2.1, D033), moving \texttt{malha\_rules} into a mandatory
+pre-pass, adding a read-only SQL index and fail-closed hash-chained Trust Ledger, and
+wiring real scan pixels into \texttt{inspect\_scan} substantially improves hybrid agents:
+\texttt{agent\_v2\_vlm+glm-flash} separates ahead of the original \texttt{malha\_rules}
+floor across all three noise regimes, and pixel vision separates ahead of the naive
+Tesseract-regex \texttt{ocr\_rules} floor on \texttt{noisy\_scan} (+5{,}084 BRL
+[+1{,}476, +9{,}531]). A controlled same-model contrast isolates the pixel-access
+effect on noisy scans (+2{,}163 BRL [+157, +5{,}465] on the scan-class slice).
+The stronger deterministic floor correction is decisive for interpretation:
+\texttt{ocr\_rules\_book4}, four visible-artifact auditor rules added to the OCR floor,
+prices at R\$108/R\$1{,}858/R\$4{,}937 across clean/mild/noisy versus
+R\$5{,}699/R\$6{,}447/R\$5{,}986 for the best agent. It beats the pixel-vision agent
+decisively on clean and mild scans and remains numerically ahead on noisy scans.
+Thus malha does \emph{not} yet show agents exceeding strong deterministic automation;
+it shows how much architecture, scan modality, and evidence discipline close the gap.
+Third (8B trainability), current SFT/GRPO evidence is diagnostic only: corrected
+ledger-shaped GRPO trains mechanically but its locked-test policy emits zero
+model-origin findings in 30/30 episodes, exactly matches SFT priced loss, and fails the
+pre-registered horizon-shape gate. All worlds, code, trajectories, and Gate-4 analysis
+artifacts (2{,}059 scored episodes) are public.
 \end{abstract}
 
 \section{Introduction}
@@ -94,14 +89,16 @@ D001--D033):
   (0.578 recall where rules are blind) yet fail to beat \texttt{malha\_rules} priced ---
   even with \texttt{run\_check} in-loop --- because pagination stamina and
   non-selective reliability leak free engine-detectable defects.
-\item \textbf{How deterministic-first architecture and pixel vision win (v2 / v2.1,
+\item \textbf{How deterministic-first architecture and pixel vision close the gap (v2 / v2.1,
   \S\ref{sec:envv2}--\ref{sec:results}).} Putting \texttt{malha\_rules} in a mandatory
   pre-pass, exposing a read-only SQLite index and fail-closed hash-chained Trust
   Ledger, adding 4 scanned-document defect classes across three physical noise regimes,
   and fixing three v2.0 harness defects uncovered by code audit (D033) separates hybrid
-  agents decisively ahead of \texttt{malha\_rules} (H1) across all noise and
-  enforcement regimes --- and shows that true pixel-level vision (\texttt{agent\_v2\_vlm})
-  decisively overtakes the deterministic \texttt{ocr\_rules} floor under scan noise (H3).
+  agents ahead of the original \texttt{malha\_rules} floor (H1) across all noise and
+  most enforcement regimes. True pixel-level vision also overtakes the naive
+  \texttt{ocr\_rules} floor under scan noise (H3). The corrected stronger
+  \texttt{ocr\_rules\_book4} floor nevertheless remains ahead of every agent, so the
+  result is gap-closure rather than deterministic-floor reversal.
 \item \textbf{Why 8B imitation and bounded local RL still fail (\S\ref{sec:trainability}).}
   Supervised fine-tuning on verified traces produces format-perfect policies that emit
   zero model-origin findings. Corrected ledger-shaped GRPO escapes the mechanical
@@ -375,7 +372,7 @@ at every noise level (\texttt{clean} \textbf{+10{,}020 [+5{,}106, +15{,}755]},
 +6{,}150]} even when restricted strictly to the four scan-substantive classes
 (95\% paired bootstrap CIs excluding zero on both endpoints). Pixel vision
 directly recovers OCR-garbled fields where Tesseract regex collapses: on
-\texttt{noisy\_scan}, a same-model causal ablation holding \texttt{glm-5.3-flash}
+\texttt{noisy\_scan}, a same-model controlled contrast holding \texttt{glm-5.3-flash}
 weights, prompt, SQL index, and Trust Ledger identical (\texttt{agent\_v2\_fixed+glm-flash},
 text-only OCR, R\$7{,}733/world, vs.\ \texttt{agent\_v2\_vlm+glm-flash}, pixel vision,
 R\$5{,}986/world; 90/90 episodes each) shows that pixel access alone \emph{doubles}
@@ -387,24 +384,41 @@ overall), alongside 100\% on \texttt{sequence\_gap} (12/12) and 44\% on
 \texttt{cutoff\_violation} (8/18). 8B GPU runs (\texttt{scripts/modal\_v2.py}) remain
 ready to launch once Modal workspace billing is unpaused.
 
+\paragraph{The stronger deterministic floor changes the headline.}
+A correction-pass floor, \texttt{ocr\_rules\_book4}, adds four auditor rules over
+agent-visible artifacts: personal-expense narration markers, December transitory-account
+parking, document-versus-recognition-month cutoff, and PIS/COFINS credit claimed on
+non-creditable input CFOPs. These rules never read \texttt{defects.json} or truth
+artifacts. On the locked clean pool they recover every world-level instance of the four
+book-side judgment classes with zero class-level false-positive worlds. Priced across
+clean/mild/noisy scans, the combined floor means are R\$108/R\$1{,}858/R\$4{,}937,
+versus R\$5{,}699/R\$6{,}447/R\$5{,}986 for \texttt{agent\_v2\_vlm+glm-flash}.
+The paired floor-minus-agent contrasts are $-$5{,}591 BRL [$-$8{,}453, $-$3{,}025] on
+clean and $-$4{,}589 BRL [$-$7{,}360, $-$2{,}165] on mild scans: the deterministic floor
+is decisively lower-loss. On noisy scans the floor remains numerically ahead by
+1{,}048 BRL but the interval crosses zero [$-$5{,}437, +3{,}582]. Consequently H1/H3 are
+retained only as comparisons against the originally registered \texttt{malha\_rules}
+and \texttt{ocr\_rules} floors, not as evidence that agents exceed strong deterministic
+automation.
+
 \paragraph{The legacy v1 surface is pricedly inadequate under the same model.}
 The owed \texttt{agent\_v1} contrast completed 90/90 clean locked episodes
-through the same \texttt{glm-5.3-flash} endpoint. The legacy fixed-query,
+through the same \texttt{glm-5.3-flash} endpoint, but it is exploratory rather than
+confirmatory: before D042, the v1 filesystem exposed \texttt{world.json}, including
+defect-class metadata, and most legacy v1/\texttt{agent\_v1} trajectories read it. The legacy fixed-query,
 pre-ledger interface prices at R\$23{,}987/world versus R\$5{,}699 for
 \texttt{agent\_v2\_vlm+glm-flash}; the paired v1-minus-v2 delta is
 \textbf{+R\$18{,}287 [+12{,}020, +24{,}947]}, and v1 is also decisively worse
 than \texttt{malha\_rules} by \textbf{R\$8{,}268 [+2{,}135, +14{,}987]}.
 This is an arm-level surface comparison, not a decomposition of SQL, ledger,
-and pixel effects individually: v1 differs from v2.1 in all three. It does,
-however, remove the model-family explanation for the architectural reversal ---
-the same flash model that wins in the v2.1 surface is pricedly worse than the
-deterministic incumbent when confined to the v1 surface.
+and pixel effects individually: v1 differs from v2.1 in all three, and the leak means
+even that surface contrast requires a post-D042 rerun before causal or confirmatory use.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figures/fig5_v21_noise_crossover.pdf}
 \caption{v2.1 noise crossover and paired bootstrap contrasts (neutral profile,
-R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 1{,}879
+R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 2{,}059
 scored episodes, complete $n=30$ worlds $\times$ $k=3$ episodes per cell). (a)
 \texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan},
 while text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades +18.0\% and
@@ -425,7 +439,7 @@ world, R\$250 FP rework, lower is better) on the locked test pool (seeds
 levels, plus 90/90 episodes for the same-model text-only ablation
 \texttt{fixed+glm-flash} on \texttt{noisy\_scan} and 90/90 for the legacy
 \texttt{agent\_v1+glm-flash} clean-surface contrast). Auto-generated from
-\texttt{results/v2/analysis.json} (1{,}879 scored episodes).}
+\texttt{results/v2/analysis.json} (2{,}059 scored episodes).}
 \label{tab:v2grid}
 \end{table}
 
@@ -812,6 +826,16 @@ reported separately rather than added to statutory exposure
 \$0.252 for \texttt{gemini-3.8-flash} where usage capture exists). The v2.1
 capability separation (D033) is a post-audit amended analysis after
 fixing three v2.0 harness defects, with all frozen v2.0 rows preserved alongside it.
+The pre-D042 v1 filesystem also exposed \texttt{world.json}; because that file
+contained defect-class metadata, v1 and \texttt{agent\_v1} measurements collected before
+the correction are exploratory. Audit of v2 \texttt{agent\_v2\_*} prompts and
+trajectories found no reads of \texttt{world.json}, but future confirmatory contrasts
+must use the patched filesystem. Separately, the oracle gate is not evidence-free answer-key
+blinding for every class: injected defect metadata can target which artifact evidence is
+recomputed, especially for substantive classes, although agent output is never accepted as
+truth. The strongest-floor correction further limits the capability claim: agents beat the
+original rules engine and the naive OCR floor in specified cells, but not
+\texttt{ocr\_rules\_book4}.
 On H2, neither flash arm is an over-flagger, so fail-closed FP suppression remains
 untested on high-FP models. H1 is robust but not universal: under conservative
 enforcement with R\$1{,}500 false-positive rework, mean hybrid-agent advantages remain
@@ -827,28 +851,30 @@ unmeasured comparator.
 \section{Conclusion}
 \label{sec:conclusion}
 
-Priced measurement changes both the verdict and the architecture. In v1, standalone
-frontier agents beat trivial floors yet failed to beat the deterministic rules engine
---- even with that engine exposed as a tool --- because non-selective reliability
-dropped free engine-detectable defects faster than substantive judgment recovered
-value. Moving the deterministic layer into a mandatory pre-pass outside the agent's
-budget, replacing pagination with a read-only SQL index and fail-closed Trust Ledger,
-and fixing the D033 harness defects reverses that verdict: hybrid agents
-separate decisively ahead of \texttt{malha\_rules} across all noise levels under
-the neutral profile (+8{,}332 to +10{,}020 BRL/world on \texttt{clean}), retain
-positive mean advantage across all six enforcement/rework cells, and separate in
-five of six (all but conservative enforcement at R\$1{,}500 FP cost). Adding
-a physical scan layer exposes a second boundary: 20 lines of Tesseract regex
-(\texttt{ocr\_rules}) match text-only agents on clean scans but degrade +77.4\% under
-physical scan noise, whereas true pixel-level vision (\texttt{agent\_v2\_vlm+glm-flash})
-degrades only +5.0\% and decisively separates ahead of \texttt{ocr\_rules} on
-\texttt{noisy\_scan} (+5{,}084 BRL overall; +2{,}532 BRL on the four scan classes
-alone). Meanwhile, 8B imitation remains judgment-absent, and even corrected
-ledger-shaped local GRPO escapes the zero-variance wall only to hit the same
-behavioural imitation ceiling. The operational takeaway for regulated
+Priced measurement changes both the verdict and the architecture --- and the corrected
+floor changes the verdict again. In v1, standalone frontier agents beat trivial floors
+yet failed to beat the deterministic rules engine; those measurements are now exploratory
+because the pre-correction filesystem exposed defect metadata. In v2.1, moving the
+deterministic layer into a mandatory pre-pass outside the agent's budget, replacing
+pagination with a read-only SQL index and fail-closed Trust Ledger, and fixing the D033
+harness defects makes hybrid agents decisively better than the original
+\texttt{malha\_rules} floor. Adding a physical scan layer exposes a second boundary:
+20 lines of Tesseract regex match text-only agents on clean scans but degrade +77.4\%
+under physical scan noise, whereas true pixel-level vision degrades only +5.0\% and
+separates ahead of that naive OCR floor on noisy scans.
+
+The corrected deterministic floor prevents overclaiming. Once four visible-artifact
+auditor rules are added, \texttt{ocr\_rules\_book4} prices lower than the best pixel-vision
+agent on every noise regime and decisively lower on clean and mild scans. The strongest
+defensible claim is therefore not that agents surpass deterministic automation. It is that
+statutory priced loss makes the size and source of the remaining gap measurable: evidence
+architecture, scan modality, and ledger discipline close much of it, but deterministic
+verification still carries the floor. Meanwhile, current 8B SFT/GRPO evidence is diagnostic
+only, not a confirmatory trainability result. The operational takeaway for regulated
 accounting is concrete: \textbf{never replace deterministic verification with an LLM,
-never stop at text-only OCR when physical documents degrade, and never evaluate an
-auditor without statutory money on the axes.}
+never stop at text-only OCR when physical documents degrade, never evaluate an auditor
+without statutory money on the axes, and never claim agent capability against a floor you
+have not maximized.}
 
 \section*{Disclosures and availability}
 \label{sec:availability}

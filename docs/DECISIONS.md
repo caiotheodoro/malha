@@ -723,3 +723,23 @@ and PIS/COFINS credit on non-creditable input CFOPs) without reading
 90/90 noise×seed cells for each arm. Reversal clause: these are floors, not
 oracle replacements; any future world-generator change must revalidate them
 against the locked pool and report both permissive and strict scoring.
+
+## D043 — corrected interpretation: strong floor beats all measured agents (2026-11-29)
+
+After D042, generated tables now include `malha_rules_book4` and
+`ocr_rules_book4`. The combined `ocr_rules_book4` floor prices at R$108/R$1,858/
+R$4,937 across clean/mild/noisy scan regimes versus R$5,699/R$6,447/R$5,986 for
+`agent_v2_vlm+glm-flash`. Paired floor-minus-agent bootstrap intervals exclude
+zero against the agent on clean and mild scans and cross zero on noisy scans
+while remaining numerically favorable to the floor. The paper therefore retracts
+any reading that v2.1 agents exceed strong deterministic automation. H1/H3 are
+retained only as comparisons against the originally registered `malha_rules` and
+naive `ocr_rules` floors; the corrected claim is gap closure, not floor reversal.
+
+The pre-D042 exposure of `world.json` makes legacy v1 and `agent_v1` rows
+exploratory. A post-patch `agent_v1+glm-flash` clean rerun and completion of the
+`agent_v2_fixed+glm-flash` clean/mild same-model control cells were launched in
+separate resume-safe outputs/processes. Reversal clause: if those rows complete,
+the paper/tables must be regenerated before arXiv submission; until then, leak-free
+v1 architecture contrast and clean/mild same-model fixed-text control remain open
+measurements, not evidence.

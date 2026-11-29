@@ -481,8 +481,13 @@ rules (D028; Section~\ref{sec:trainability}).
 \paragraph{The v2.0 matrix across the noise axis.} Table~\ref{tab:v2grid} and
 Table~\ref{tab:v2contrasts} report the canonical Gate-4 rescoring of all
 committed v2.0 and v2.1 episodes ($n=30$ locked worlds, seeds 501--530, $k=3$
-for API arms, neutral enforcement, R\$250 FP rework; generated directly from
-\texttt{results/v2/analysis.json} by \texttt{scripts/build\_v2\_tables.py}).
+for the primary API arms, neutral enforcement, R\$250 FP rework; generated directly from
+\texttt{results/v2/analysis.json} by \texttt{scripts/build\_v2\_tables.py}). Error rows are
+excluded before scoring rather than imputed. The pre-fix Gemini cell is incomplete:
+177 noisy-scan rows are provider-quota errors, clean seed 512 is absent (29/30 worlds),
+and noisy seeds 513--516 have only one or two successful episodes each. Those pre-fix
+rows are retained as measurement history, not confirmatory v2.1 evidence; the two primary
+v2.1 arms are complete 270/270 across noise.
 The scan-noise axis is real: \texttt{ocr\_rules} degrades monotonically from
 R\$6{,}241 (\texttt{clean}) to R\$7{,}991 (\texttt{mild\_scan}) to R\$11{,}070
 (\texttt{noisy\_scan}), a +77.4\% loss increase as Tesseract garbles numeric
@@ -730,7 +735,9 @@ is substantial, so paired-world bootstrap intervals are honest but wide. Only on
 mode (\texttt{auditoria}) is measured to completion. Generated companies are synthetic
 \emph{lucro real} single-establishment entities covering a declared subset of SPED
 records (26 ECD, 33 EFD-Contribui\c{c}\~oes; \texttt{docs/COVERAGE.md}); transfer to
-real private filings is unmeasured. Although v2 evaluates the full $3 \times 2$
+real private filings is unmeasured. Within-world episode spread is no longer hidden by world averaging:
+\texttt{analysis.json} now reports neutral/R\$250 mean, median, maximum episode-level
+SD and mean episode range for every arm$\times$noise cell. Although v2 evaluates the full $3 \times 2$
 sensitivity grid ($P(\text{autua\c{c}\~ao}) \in \{0.05, 0.15, 0.40\} \times
 c_{\text{fp}} \in \{\text{R\$}250, \text{R\$}1{,}500\}$), API token costs are
 reported separately rather than added to statutory exposure

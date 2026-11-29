@@ -797,3 +797,16 @@ layout-version selection, and the deliberately non-schema-valid minimal NF-e XML
 Reversal clause: if a regenerated pool changes any measured contrast, the paper must
 report regenerated-pool results as the primary evidence and retain the current rows
 only as historical exploratory artifacts.
+
+## D047 — within-world spread and incomplete-cell coverage exposed (2026-11-29)
+
+`scripts/build_v2_tables.py` now writes `within_world_spread_neutral_r250` to
+`results/v2/analysis.json`: for every arm×noise cell, mean/median/maximum
+episode-level SD and mean episode range before world averaging. The paper also
+states explicitly that provider error rows are excluded rather than imputed and
+quantifies the incomplete pre-fix Gemini cells (177 noisy-scan error rows, clean
+seed 512 absent, noisy seeds 513–516 below k=3). These additions correct analysis
+transparency only; they do not alter the primary complete v2.1 deepseek/GLM cells.
+Reversal clause: if missing provider episodes are later recovered, rows must be
+appended as raw episodes and tables regenerated rather than editing these coverage
+statements retroactively.

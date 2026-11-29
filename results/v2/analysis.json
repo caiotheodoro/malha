@@ -5745,6 +5745,267 @@
    "n_worlds": 30
   }
  },
+ "within_world_spread_neutral_r250": {
+  "agent_v1+glm-flash|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 11024.198501778825,
+   "median_episode_sd": 12257.559020338223,
+   "max_episode_sd": 30383.20144295254,
+   "mean_episode_range": 19766.303
+  },
+  "agent_v2_fixed+deepseek-flash|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 7172.249507949139,
+   "median_episode_sd": 407.447004902603,
+   "max_episode_sd": 37002.92474808084,
+   "mean_episode_range": 12724.642
+  },
+  "agent_v2_fixed+deepseek-flash|mild_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 5766.950194697687,
+   "median_episode_sd": 269.33756729740645,
+   "max_episode_sd": 37074.88239916795,
+   "mean_episode_range": 10160.306666666667
+  },
+  "agent_v2_fixed+deepseek-flash|noisy_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 4540.166485031284,
+   "median_episode_sd": 288.6751345948129,
+   "max_episode_sd": 37074.88239916795,
+   "mean_episode_range": 8032.225
+  },
+  "agent_v2_fixed+glm-flash|noisy_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 2406.0831520485694,
+   "median_episode_sd": 250.0,
+   "max_episode_sd": 22448.759021383197,
+   "mean_episode_range": 4233.923333333333
+  },
+  "agent_v2_ledger+deepseek-flash|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 3436.2993193501597,
+   "median_episode_sd": 144.33756729740645,
+   "max_episode_sd": 37147.26149501198,
+   "mean_episode_range": 5991.220666666666
+  },
+  "agent_v2_ledger+deepseek-flash|mild_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 2346.04947052948,
+   "median_episode_sd": 144.33756729740645,
+   "max_episode_sd": 17345.617407450027,
+   "mean_episode_range": 4095.308666666667
+  },
+  "agent_v2_ledger+deepseek-flash|noisy_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 1603.635186572912,
+   "median_episode_sd": 144.33756729740645,
+   "max_episode_sd": 12410.155812141656,
+   "mean_episode_range": 2794.271
+  },
+  "agent_v2_ledger+gemini-flash|clean": {
+   "n_worlds": 29,
+   "mean_episode_sd": 1646.3566166985247,
+   "median_episode_sd": 144.33756729740645,
+   "max_episode_sd": 11942.258526409483,
+   "mean_episode_range": 2863.14
+  },
+  "agent_v2_ledger+gemini-flash|mild_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 2097.325171326005,
+   "median_episode_sd": 144.33756729740645,
+   "max_episode_sd": 37074.88239916795,
+   "mean_episode_range": 3634.9066666666668
+  },
+  "agent_v2_ledger+gemini-flash|noisy_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 2357.992605736792,
+   "median_episode_sd": 144.3375672974064,
+   "max_episode_sd": 37074.88239916795,
+   "mean_episode_range": 4081.8700000000003
+  },
+  "agent_v2_sql+deepseek-flash|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 2813.1688182229204,
+   "median_episode_sd": 144.33756729740645,
+   "max_episode_sd": 37219.21996646535,
+   "mean_episode_range": 4881.051666666666
+  },
+  "agent_v2_sql+gemini-flash|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 1513.9419229980692,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 37219.21996646535,
+   "mean_episode_range": 2619.9313333333334
+  },
+  "agent_v2_vlm+glm-flash|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 4920.4438126092855,
+   "median_episode_sd": 335.2782212538998,
+   "max_episode_sd": 37363.55753376276,
+   "mean_episode_range": 8588.886333333334
+  },
+  "agent_v2_vlm+glm-flash|mild_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 5247.704372691647,
+   "median_episode_sd": 804.5272365280168,
+   "max_episode_sd": 22519.882621070654,
+   "mean_episode_range": 9386.717999999999
+  },
+  "agent_v2_vlm+glm-flash|noisy_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 3800.7603664959265,
+   "median_episode_sd": 279.87920324370896,
+   "max_episode_sd": 36862.62358846605,
+   "mean_episode_range": 6611.912666666667
+  },
+  "file_as_is|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "file_as_is|mild_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "file_as_is|noisy_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "flag_everything|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "flag_everything|mild_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "flag_everything|noisy_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "malha_rules_book4|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "malha_rules_book4|mild_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "malha_rules_book4|noisy_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "malha_rules|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "malha_rules|mild_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "malha_rules|noisy_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "ocr_rules_book4|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "ocr_rules_book4|mild_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "ocr_rules_book4|noisy_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "ocr_rules|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "ocr_rules|mild_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "ocr_rules|noisy_scan": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "qwen3-8b-base|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "qwen3-8b-v2-grpo|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  },
+  "qwen3-8b-v2-sft|clean": {
+   "n_worlds": 30,
+   "mean_episode_sd": 0.0,
+   "median_episode_sd": 0.0,
+   "max_episode_sd": 0.0,
+   "mean_episode_range": 0.0
+  }
+ },
  "sensitivity_contrasts": {
   "conservative_r250": {
    "rules_minus_agent_v2_fixed+deepseek-flash|clean": {

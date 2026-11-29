@@ -98,6 +98,17 @@ def world_means(rows: list[dict], profile: str, rework: Decimal,
     return dict(by_arm)
 
 
+def episode_losses_by_world(rows: list[dict], profile: str, rework: Decimal,
+                            class_filter: set[str] | None = None,
+                            strict: bool = False) -> dict[tuple, list[Decimal]]:
+    """(arm, noise, seed) -> episode losses before world averaging."""
+    cells: dict[tuple, list[Decimal]] = defaultdict(list)
+    for r in rows:
+        loss, _ = _score_row(r, profile, rework, class_filter=class_filter, strict=strict)
+        cells[(r["arm"], r["noise"], r["seed"])].append(loss)
+    return dict(cells)
+
+
 def paired_bootstrap(a: dict[int, Decimal], b: dict[int, Decimal]) -> dict | None:
     """CI of mean(a) - mean(b) over shared worlds; same resampled indices."""
     shared = sorted(set(a) & set(b))
@@ -166,6 +177,24 @@ def main() -> None:
     }
 
     # 2. Contrasts on neutral / R$250
+    episode_cells = episode_losses_by_world(rows, "neutral", Decimal(250))
+    spread_acc: dict[str, list[tuple[float, float]]] = defaultdict(list)
+    for (arm, noise, _seed), losses in episode_cells.items():
+        vals = [float(x) for x in losses]
+        sd = statistics.stdev(vals) if len(vals) > 1 else 0.0
+        rng = max(vals) - min(vals) if vals else 0.0
+        spread_acc[f"{arm}|{noise}"].append((sd, rng))
+    analysis["within_world_spread_neutral_r250"] = {
+        key: {
+            "n_worlds": len(v),
+            "mean_episode_sd": sum(x[0] for x in v) / len(v),
+            "median_episode_sd": statistics.median(x[0] for x in v),
+            "max_episode_sd": max(x[0] for x in v),
+            "mean_episode_range": sum(x[1] for x in v) / len(v),
+        }
+        for key, v in sorted(spread_acc.items()) if v
+    }
+
     wm_primary = world_means(rows, "neutral", Decimal(250))
     wm_scan = world_means(rows, "neutral", Decimal(250), class_filter=set(SCAN_CLASSES))
 

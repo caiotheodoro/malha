@@ -82,7 +82,7 @@ under declared enforcement and scan-noise regimes, with uncertainty attached.
 three registered acts (public tag \texttt{prereg-v1}; local lightweight tag
 \texttt{prereg-v2} at \texttt{9de307d0}, with public-push provenance still owed; every
 post-freeze amendment and harness audit logged in \texttt{docs/DECISIONS.md},
-D001--D045):
+D001--D046):
 \begin{enumerate}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \item \textbf{Why standalone agents lose (v1, \S\ref{sec:capability}--\ref{sec:taxonomy}).}
@@ -539,8 +539,8 @@ judgment class where \texttt{ocr\_rules} is 0\% by construction:
 \texttt{pis\_cofins\_ineligible\_credit} $0\% \to 25\%$ (3/12), and
 \texttt{expense\_personal\_mixed} $56\% \to 78\%$ (7/9).
 
-Most notably, v2.1 establishes a clean \textbf{noise crossover and multimodal
-separation (H3)} against \texttt{ocr\_rules}. Under \texttt{clean} scans,
+The noise pattern supports a narrower noisy-scan result against naive OCR,
+not the full pre-registered H3. Under \texttt{clean} scans,
 \texttt{ocr\_rules} leads text-only \texttt{agent\_v2\_fixed+deepseek-flash}
 non-significantly (R\$6{,}241 vs.\ R\$7{,}387; $-$1{,}146 [$-$3{,}980,
 +1{,}501]); under \texttt{mild\_scan}, the two remain statistically tied
@@ -555,7 +555,8 @@ separation across the noise axis (Figure~\ref{fig:v21crossover}): paired against
 on \texttt{clean} (R\$5{,}699 vs.\ R\$6{,}241) to +1{,}544 BRL [$-$1{,}167,
 +4{,}580] on \texttt{mild\_scan} (R\$6{,}447 vs.\ R\$7{,}991) to
 \textbf{+5{,}084 BRL [+1{,}476, +9{,}531]} on \texttt{noisy\_scan} (R\$5{,}986
-vs.\ R\$11{,}070) --- \textbf{decisively separating H3}. Whereas
+vs.\ R\$11{,}070). This is decisive only for the noisy-scan endpoint in the overall-loss
+comparison; the clean and mild endpoints do not exclude zero. Whereas
 \texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan}
 and text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades +18.0\%, true
 pixel vision degrades only \textbf{+5.0\%} (R\$5{,}699 $\to$ R\$5{,}986).
@@ -565,7 +566,12 @@ at every noise level (\texttt{clean} \textbf{+10{,}020 [+5{,}106, +15{,}755]},
 \texttt{noisy\_scan} \textbf{+9{,}733 [+5{,}020, +15{,}080]}), and on
 \texttt{noisy\_scan} it beats \texttt{ocr\_rules} by \textbf{+2{,}532 BRL [+9,
 +6{,}150]} even when restricted strictly to the four scan-substantive classes
-(95\% paired bootstrap CIs excluding zero on both endpoints). Pixel vision
+(95\% paired bootstrap CI excluding zero). H3 as pre-registered is therefore
+\textbf{not confirmed}: the scan-slice mild-scan contrast is $-$243 BRL
+[$-$1{,}199, +722], and the noisy-scan positive is thin --- the four scan classes have
+only 3--6 instanced worlds each in the locked pool, two of the four classes have zero
+instances, and exact-citation strict rescoring makes the noisy scan-slice interval
+cross zero (D044). Pixel vision
 directly recovers OCR-garbled fields where Tesseract regex collapses: on
 \texttt{noisy\_scan}, a same-model controlled contrast holding \texttt{glm-5.3-flash}
 weights, prompt, SQL index, and Trust Ledger identical (\texttt{agent\_v2\_fixed+glm-flash},
@@ -617,10 +623,11 @@ R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 2{,}059
 scored episodes, complete $n=30$ worlds $\times$ $k=3$ episodes per cell). (a)
 \texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan},
 while text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades +18.0\% and
-true pixel-vision \texttt{agent\_v2\_vlm+glm-flash} degrades only +5.0\%,
-maintaining the lowest loss across every noise regime. (b) Paired 95\%
-bootstrap CIs: fixing the D033 harness separates H1, and pixel vision
-decisively separates H3 on \texttt{noisy\_scan}.}
+true pixel-vision \texttt{agent\_v2\_vlm+glm-flash} degrades only +5.0\%.
+The strong deterministic floor (purple) is lower-loss than every agent on clean and
+mild scans and numerically lower on noisy scans. (b) Paired 95\%
+bootstrap CIs: fixing the D033 harness separates H1 against the originally registered
+floors, while H3 is decisive only on the noisy-scan endpoint against naive OCR.}
 \label{fig:v21crossover}
 \end{figure}
 
@@ -633,7 +640,8 @@ world, R\$250 FP rework, lower is better) on the locked test pool (seeds
 \texttt{fixed+deepseek-flash} and \texttt{vlm+glm-flash} across all three noise
 levels, plus 90/90 episodes for the same-model text-only ablation
 \texttt{fixed+glm-flash} on \texttt{noisy\_scan} and 90/90 for the legacy
-\texttt{agent\_v1+glm-flash} clean-surface contrast). Auto-generated from
+\texttt{agent\_v1+glm-flash} clean-surface contrast; that v1 contrast is exploratory
+because pre-D042 v1 exposed \texttt{world.json}). Auto-generated from
 \texttt{results/v2/analysis.json} (2{,}059 scored episodes).}
 \label{tab:v2grid}
 \end{table}
@@ -696,126 +704,23 @@ estimated.}
 \label{tab:v2costs}
 \end{table}
 
-\section{Trainability at 8B scale}
+\section{Preliminary 8B trainability diagnostics}
 \label{sec:trainability}
 
-\paragraph{The imitation ceiling, observed twice.} Stage-1 SFT on verified
-expert traces produces format without judgment, in both directions the
-distribution permits. The first checkpoint (shallow expert traces, mean five
-calls) learned \emph{instant-submit}: two-call episodes whose measured true
-positives were entirely the deterministic baseline's, an auditor that bills
-for the pre-pass and goes home. Regenerating the traces with mandatory
-investigation depth (D031) and retraining produced the mirror failure:
-episodes that consume the full 25-call budget in well-formed, correctly-cited
-investigation --- survey, scan inspection, cross-checks --- and never flag
-anything, looping \texttt{inspect\_scan} over sequential receipt ids with
-verbatim narration. Both checkpoints pass naive format checks; neither audits.
-The behavioral gate the pre-registration requires exists precisely because
-these are distinguishable only behaviorally: the strengthened gate (flags on
-\emph{each} probe world) fails the second checkpoint 0/3. The locked-seed
-measurement is confirmatory and total: across all thirty test worlds the
-depth-fixed checkpoint emits \emph{zero} model-origin findings in 25-call
-episodes whose every call is well-formed (mean 24.9/25) --- every true
-positive in its scored episodes is the deterministic pre-pass's, and its mean
-priced loss (R\$19{,}645) is higher than \texttt{malha\_rules} (R\$15{,}719)
-because \texttt{AuditoriaEnvV2} routes \texttt{sequence\_gap} into open
-warnings requiring adjudication, which the zero-action SFT policy never
-performs. Format-perfect, judgment-absent. Imitation over a templated expert
-distribution teaches the shape of audit actions without their decision
-structure; the corruption is invisible to the loss curve (0.059 at
-convergence). Subsequent Stage-2 GRPO smoke runs from both SFT and base
-initialisations under unshaped terminal reward also recorded
-\texttt{reward\_std} $= 0.0$ on 3/3 iterations (D032); the D033 audit
-further identified that \texttt{training/mlx\_grpo.py} had omitted both
-\texttt{tools=TOOLS\_V2} chat-template injection and the programmatic
-ledger-shaped warm-up reward specified in \texttt{V2\_PLAN.md}~\S5.3.
-
-\paragraph{Corrected shaped GRPO: mechanically alive, behaviourally absent.}
-The corrected v2.1 MLX implementation completed all 16 bounded iterations after
-the template-prefill, backward-kernel, reward-scaling, invalid-tool, and checkpoint
-repairs (D036--D040). It is therefore no longer a zero-gradient scaffold: nonzero
-within-group reward variance occurred on multiple training worlds, most strongly on
-\texttt{seed306}, and the final iterations used the corrected baseline-aware,
-receita-scaled ledger reward. The locked-test result is nevertheless negative.
-Across seeds 501--530, \texttt{qwen3-8b-v2-grpo} emits \emph{zero} ledger-receipted
-model-origin findings in 30/30 episodes and zero rejected flags; its priced loss is
-byte-for-byte identical to SFT on every world (mean R\$19{,}645,
-median R\$13{,}215). It does not beat the untrained base model
-(R\$17{,}787 mean; paired GRPO-minus-base point estimate +R\$1{,}857, interval
-crossing zero) and is decisively worse than \texttt{malha\_rules}
-(R\$15{,}719 mean; rules advantage R\$3{,}926 [+772, +8{,}064]). It also fails the
-pre-registered shape gate before any positive interpretation is permitted: median
-episode length is 26 tool calls against the required $\leq 10$. Three episodes
-collapse to one or zero well-formed calls, but the dominant failure is not syntax;
-it is a policy that investigates without ever attempting a ledger-verified flag.
-Because this is one local training run rather than the pre-registered three
-independent training seeds, it is a strong negative pilot rather than the full H4
-reversal-clause measurement; because the shape gate fails, it cannot be a positive
-H4 result under any training-seed interpretation.
-
-
-\label{sec:training}
-
-The free-tier training path was executed end to end on \texttt{unsloth/Qwen3-8B-bnb-4bit}
-with LoRA ($r{=}16$, $\alpha{=}32$, all attention and MLP projections) on a free Kaggle
-Tesla T4 and measured at each gate (decision trail D014, D017--D020).
-
-\paragraph{Imitation works mechanically and fails behaviourally.} 80 verified traces
-(5 rules-gold, 75 perfect frontier episodes from the C2 pool) were curated with
-queue-based tool-call pairing; SFT-v2 converged cleanly on a free T4 to final training
-loss 0.390. Protocol-matched behavioural evaluation on locked seeds 201--205 ($k{=}1$,
-\texttt{MAX\_CTX}$=6144$, 60-call budget, temperature $0.0$) is reported in
-Table~\ref{tab:qwen_eval} alongside the base model (\texttt{qwen\_eval\_base\_rows.json}).
-SFT-v2 flags \emph{zero} findings on every seed --- mean loss 17{,}184.79 BRL,
-indistinguishable from \texttt{file\_as\_is} and 5{,}775 BRL \emph{worse} than the
-untrained base model (11{,}409.76 BRL). The probe shows why: SFT-v2 emits perfectly
-parseable tool-call syntax, then loops the modal opening action --- 58 of 60 calls are
-the identical \texttt{list\_records} call --- and never reads, never flags, never
-submits (Figure~\ref{fig:collapse}a). Imitation learned the shape of the opening moves
-and none of the investigation. The base model is erratic but non-degenerate: it catches
-one defect on seed 201 (3 findings, 2 FPs) and spams 53 findings (1 TP, 52 FPs) on
-seed 202, so behavioural and outcome variance exist before SFT.
-
-\begin{table}[!htb]
-\centering\small
-\input{tables/qwen_eval}
-\caption{Qwen3-8B base vs.\ SFT-v2 behavioural evaluation on locked seeds 201--205
-($k{=}1$, 60-call budget, temperature $0.0$). SFT-v2 emits zero findings on every seed
-(loss equals unaudited exposure), worsening mean loss by +5{,}775 BRL relative to the
-erratic base model while eliminating all behavioural variance.}
-\label{tab:qwen_eval}
-\end{table}
-
-\paragraph{Reinforcement cannot start.} Group-relative policy optimisation requires
-outcome variance within a group: if all $k$ episodes of a world earn the same reward
-($R = -\mathcal{L}$), every advantage is zero and no gradient exists. We ran
-group-baseline REINFORCE (\texttt{MAX\_CTX}$=2048$, 40-call budget, $k{=}4$,
-$\text{lr}=10^{-5}$, $\sim$2{,}700--4{,}300\,s per iteration on T4) across training
-seeds 301--304 --- spanning the taxonomy's hardness range, including the
-pattern-visible \texttt{duplicate\_posting} --- from both SFT-v2 and base
-initialisations at temperatures up to $1.2$. On every seed, losses are byte-identical
-across all $k{=}4$ episodes, within-group reward standard deviation is exactly zero,
-and episodes trained is zero (Figure~\ref{fig:collapse}b).
-
-The iron law of agentic RL is usually stated as: reinforcement needs a seed policy with
-non-trivial solve rate. The inversion measured here is sharper. Under this free-tier
-4-bit LoRA setup and sparse terminal reward, imitation destroyed the outcome variance
-the base model had, collapsing erratic-but-varied behaviour into a single degenerate
-fixed point and removing the signal reinforcement needed; even base initialisation
-remained trapped in zero-variance rollouts on the probe seeds. Whether this collapse
-is fundamental at 8B scale or an artefact of context truncation, sparse terminal
-reward, or frontier-teacher traces unlearnably far from the student's policy is open;
-the traces and the failed adapter are public so both hypotheses can be tested.
-
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=\textwidth]{figures/fig4_collapse.pdf}
-\caption{The 8B collapse. (a) The probe episode: parseable syntax throughout, 58 of 60
-calls the identical modal action, no engagement with documents. (b) The GRPO probe
-configuration: across 4 seeds spanning the taxonomy's hardness range, both
-initialisations, temperatures to 1.2, within-group outcome variance is exactly zero.}
-\label{fig:collapse}
-\end{figure}
+The 8B evidence in this version is diagnostic only. It is not a confirmatory
+trainability result: v1 traces overlap locked evaluation seeds, v2 expert traces
+were synthesized with oracle knowledge, the effective SFT window omitted the
+flag/submit targets, historical eval rows used asymmetric tool availability, and
+local GRPO is a bounded compute approximation rather than full GRPO. Within those
+limits, corrected ledger-shaped GRPO is mechanically alive but behaviourally absent:
+the locked-test policy emits zero ledger-receipted model-origin findings in 30/30
+episodes, exactly matches SFT priced loss, and fails the pre-registered shape gate
+(26 median tool calls versus the required $\leq 10$). Because the measurement is one
+local training run and fails that gate, it is a negative pilot, not the H4 reversal
+measurement. The detailed training trace, contamination analysis, and correction
+history are quarantined to Appendix~\ref{app:trainability} and
+\texttt{docs/TRAINING\_DIAGNOSTIC.md}; they should not be read as evidence of a
+general 8B imitation ceiling.
 
 \section{Limitations}
 \label{sec:limitations}
@@ -843,7 +748,15 @@ blinding for every class: injected defect metadata can target which artifact evi
 recomputed, especially for substantive classes, although agent output is never accepted as
 truth. The strongest-floor correction further limits the capability claim: agents beat the
 original rules engine and the naive OCR floor in specified cells, but not
-\texttt{ocr\_rules\_book4}.
+\texttt{ocr\_rules\_book4}. Moreover, the four added floor rules are intentionally
+artifact-level auditor heuristics over the current generator; to the extent injected
+defects carry overt narration or structural signatures, the floor may overstate what a
+real-world deterministic system would achieve. Finally, D046 corrects several SPED
+renderer semantics only for newly generated worlds: the measured locked pool was
+generated before that correction, uses an annual single-file EFD-Contribui\c{c}\~oes
+representation, and remains a synthetic statutory approximation rather than a validated
+representation of production filings. A regenerated-pool rerun is required before
+claiming the corrected renderer as measured evidence.
 On H2, neither flash arm is an over-flagger, so fail-closed FP suppression remains
 untested on high-FP models. H1 is robust but not universal: under conservative
 enforcement with R\$1{,}500 false-positive rework, mean hybrid-agent advantages remain
@@ -949,6 +862,127 @@ the decision log with dates.
 codenames for dated vendor model versions. The measurement dates and exact version
 strings are in the repository's decision log; the models are named openly at
 publication.
+
+\section{8B training diagnostic detail}
+\label{app:trainability}
+
+\paragraph{The imitation ceiling, observed twice.} Stage-1 SFT on verified
+expert traces produces format without judgment, in both directions the
+distribution permits. The first checkpoint (shallow expert traces, mean five
+calls) learned \emph{instant-submit}: two-call episodes whose measured true
+positives were entirely the deterministic baseline's, an auditor that bills
+for the pre-pass and goes home. Regenerating the traces with mandatory
+investigation depth (D031) and retraining produced the mirror failure:
+episodes that consume the full 25-call budget in well-formed, correctly-cited
+investigation --- survey, scan inspection, cross-checks --- and never flag
+anything, looping \texttt{inspect\_scan} over sequential receipt ids with
+verbatim narration. Both checkpoints pass naive format checks; neither audits.
+The behavioral gate the pre-registration requires exists precisely because
+these are distinguishable only behaviorally: the strengthened gate (flags on
+\emph{each} probe world) fails the second checkpoint 0/3. The locked-seed
+measurement is confirmatory and total: across all thirty test worlds the
+depth-fixed checkpoint emits \emph{zero} model-origin findings in 25-call
+episodes whose every call is well-formed (mean 24.9/25) --- every true
+positive in its scored episodes is the deterministic pre-pass's, and its mean
+priced loss (R\$19{,}645) is higher than \texttt{malha\_rules} (R\$15{,}719)
+because \texttt{AuditoriaEnvV2} routes \texttt{sequence\_gap} into open
+warnings requiring adjudication, which the zero-action SFT policy never
+performs. Format-perfect, judgment-absent. Imitation over a templated expert
+distribution teaches the shape of audit actions without their decision
+structure; the corruption is invisible to the loss curve (0.059 at
+convergence). Subsequent Stage-2 GRPO smoke runs from both SFT and base
+initialisations under unshaped terminal reward also recorded
+\texttt{reward\_std} $= 0.0$ on 3/3 iterations (D032); the D033 audit
+further identified that \texttt{training/mlx\_grpo.py} had omitted both
+\texttt{tools=TOOLS\_V2} chat-template injection and the programmatic
+ledger-shaped warm-up reward specified in \texttt{V2\_PLAN.md}~\S5.3.
+
+\paragraph{Corrected shaped GRPO: mechanically alive, behaviourally absent.}
+The corrected v2.1 MLX implementation completed all 16 bounded iterations after
+the template-prefill, backward-kernel, reward-scaling, invalid-tool, and checkpoint
+repairs (D036--D040). It is therefore no longer a zero-gradient scaffold: nonzero
+within-group reward variance occurred on multiple training worlds, most strongly on
+\texttt{seed306}, and the final iterations used the corrected baseline-aware,
+receita-scaled ledger reward. The locked-test result is nevertheless negative.
+Across seeds 501--530, \texttt{qwen3-8b-v2-grpo} emits \emph{zero} ledger-receipted
+model-origin findings in 30/30 episodes and zero rejected flags; its priced loss is
+byte-for-byte identical to SFT on every world (mean R\$19{,}645,
+median R\$13{,}215). It does not beat the untrained base model
+(R\$17{,}787 mean; paired GRPO-minus-base point estimate +R\$1{,}857, interval
+crossing zero) and is decisively worse than \texttt{malha\_rules}
+(R\$15{,}719 mean; rules advantage R\$3{,}926 [+772, +8{,}064]). It also fails the
+pre-registered shape gate before any positive interpretation is permitted: median
+episode length is 26 tool calls against the required $\leq 10$. Three episodes
+collapse to one or zero well-formed calls, but the dominant failure is not syntax;
+it is a policy that investigates without ever attempting a ledger-verified flag.
+Because this is one local training run rather than the pre-registered three
+independent training seeds, it is a strong negative pilot rather than the full H4
+reversal-clause measurement; because the shape gate fails, it cannot be a positive
+H4 result under any training-seed interpretation.
+
+
+
+The free-tier training path was executed end to end on \texttt{unsloth/Qwen3-8B-bnb-4bit}
+with LoRA ($r{=}16$, $\alpha{=}32$, all attention and MLP projections) on a free Kaggle
+Tesla T4 and measured at each gate (decision trail D014, D017--D020).
+
+\paragraph{Imitation works mechanically and fails behaviourally.} 80 verified traces
+(5 rules-gold, 75 perfect frontier episodes from the C2 pool) were curated with
+queue-based tool-call pairing; SFT-v2 converged cleanly on a free T4 to final training
+loss 0.390. Protocol-matched behavioural evaluation on locked seeds 201--205 ($k{=}1$,
+\texttt{MAX\_CTX}$=6144$, 60-call budget, temperature $0.0$) is reported in
+Table~\ref{tab:qwen_eval} alongside the base model (\texttt{qwen\_eval\_base\_rows.json}).
+SFT-v2 flags \emph{zero} findings on every seed --- mean loss 17{,}184.79 BRL,
+indistinguishable from \texttt{file\_as\_is} and 5{,}775 BRL \emph{worse} than the
+untrained base model (11{,}409.76 BRL). The probe shows why: SFT-v2 emits perfectly
+parseable tool-call syntax, then loops the modal opening action --- 58 of 60 calls are
+the identical \texttt{list\_records} call --- and never reads, never flags, never
+submits (Figure~\ref{fig:collapse}a). Imitation learned the shape of the opening moves
+and none of the investigation. The base model is erratic but non-degenerate: it catches
+one defect on seed 201 (3 findings, 2 FPs) and spams 53 findings (1 TP, 52 FPs) on
+seed 202, so behavioural and outcome variance exist before SFT.
+
+\begin{table}[!htb]
+\centering\small
+\input{tables/qwen_eval}
+\caption{Qwen3-8B base vs.\ SFT-v2 behavioural evaluation on locked seeds 201--205
+($k{=}1$, 60-call budget, temperature $0.0$). SFT-v2 emits zero findings on every seed
+(loss equals unaudited exposure), worsening mean loss by +5{,}775 BRL relative to the
+erratic base model while eliminating all behavioural variance.}
+\label{tab:qwen_eval}
+\end{table}
+
+\paragraph{Reinforcement cannot start.} Group-relative policy optimisation requires
+outcome variance within a group: if all $k$ episodes of a world earn the same reward
+($R = -\mathcal{L}$), every advantage is zero and no gradient exists. We ran
+group-baseline REINFORCE (\texttt{MAX\_CTX}$=2048$, 40-call budget, $k{=}4$,
+$\text{lr}=10^{-5}$, $\sim$2{,}700--4{,}300\,s per iteration on T4) across training
+seeds 301--304 --- spanning the taxonomy's hardness range, including the
+pattern-visible \texttt{duplicate\_posting} --- from both SFT-v2 and base
+initialisations at temperatures up to $1.2$. On every seed, losses are byte-identical
+across all $k{=}4$ episodes, within-group reward standard deviation is exactly zero,
+and episodes trained is zero (Figure~\ref{fig:collapse}b).
+
+The iron law of agentic RL is usually stated as: reinforcement needs a seed policy with
+non-trivial solve rate. The inversion measured here is sharper. Under this free-tier
+4-bit LoRA setup and sparse terminal reward, imitation destroyed the outcome variance
+the base model had, collapsing erratic-but-varied behaviour into a single degenerate
+fixed point and removing the signal reinforcement needed; even base initialisation
+remained trapped in zero-variance rollouts on the probe seeds. Whether this collapse
+is fundamental at 8B scale or an artefact of context truncation, sparse terminal
+reward, or frontier-teacher traces unlearnably far from the student's policy is open;
+the traces and the failed adapter are public so both hypotheses can be tested.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_collapse.pdf}
+\caption{The 8B collapse. (a) The probe episode: parseable syntax throughout, 58 of 60
+calls the identical modal action, no engagement with documents. (b) The GRPO probe
+configuration: across 4 seeds spanning the taxonomy's hardness range, both
+initialisations, temperatures to 1.2, within-group outcome variance is exactly zero.}
+\label{fig:collapse}
+\end{figure}
+
 
 \section{Taxonomy and environment specification}
 \label{app:spec}

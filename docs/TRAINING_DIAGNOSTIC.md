@@ -27,3 +27,8 @@ loss, and fails the shape gate. A future confirmatory version requires clean
 traces without locked-seed overlap or oracle telepathy, training-window
 validation, symmetric evaluation, and at least the pre-registered independent
 training seeds.
+
+## Correction-pass note (2026-11-29)
+
+The main paper now quarantines this material as a diagnostic appendix. It must not be
+cited as evidence for a general 8B imitation ceiling.

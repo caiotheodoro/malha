@@ -24,7 +24,8 @@ def main() -> None:
 
     series = [
         ("malha_rules", "malha_rules (SPED floor)", "#6b7280", "--", "s", 1.8),
-        ("ocr_rules", "ocr_rules (Tesseract regex floor)", "#dc2626", "-", "o", 2.4),
+        ("ocr_rules", "ocr_rules (naive Tesseract floor)", "#dc2626", "-", "o", 2.2),
+        ("ocr_rules_book4", "ocr_rules_book4 (strong deterministic floor)", "#7c3aed", "-", "h", 2.5),
         ("agent_v2_ledger+deepseek-flash", "deepseek-flash (v2.0 pre-fix)", "#9ca3af", ":", "^", 1.8),
         ("agent_v2_fixed+deepseek-flash", "deepseek-flash (v2.1 fixed, text)", "#2563eb", "-", "D", 2.3),
         ("agent_v2_vlm+glm-flash", "glm-5.3-flash (v2.1 true VLM)", "#059669", "-", "P", 2.6),
@@ -47,13 +48,17 @@ def main() -> None:
     ax1.set_xticks([0, 1, 2])
     ax1.set_xticklabels(X_LABELS)
     ax1.set_ylabel("Mean expected loss (k BRL / world)")
-    ax1.set_title("(a) Noise crossover: deterministic OCR vs. v2.1 agents")
+    ax1.set_title("(a) Noise crossover: strong floor vs. v2.1 agents")
     ax1.set_ylim(0, 18.0)
     ax1.grid(True, linestyle=":", alpha=0.5)
-    ax1.legend(frameon=True, fontsize=7.8, loc="upper left")
+    handles, labels = ax1.get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, fontsize=7.4, loc="lower center", ncol=2)
 
     # Panel B: Paired bootstrap contrasts (neutral, R$250)
     contrasts = [
+        ("strong floor − vlm (clean)", "book4_minus_agent_v2_vlm+glm-flash|clean", "#7c3aed"),
+        ("strong floor − vlm (mild)", "book4_minus_agent_v2_vlm+glm-flash|mild_scan", "#7c3aed"),
+        ("strong floor − vlm (noisy)", "book4_minus_agent_v2_vlm+glm-flash|noisy_scan", "#7c3aed"),
         ("H1 v2.0: rules − ds (clean)", "rules_minus_agent_v2_ledger+deepseek-flash|clean", "#9ca3af"),
         ("H1 v2.1: rules − ds (clean)", "rules_minus_agent_v2_fixed+deepseek-flash|clean", "#2563eb"),
         ("H1 v2.1: rules − vlm (noisy)", "rules_minus_agent_v2_vlm+glm-flash|noisy_scan", "#059669"),
@@ -86,7 +91,7 @@ def main() -> None:
     ax2.set_title("(b) Paired bootstrap 95% CIs (n=30 worlds)")
     ax2.grid(True, axis="x", linestyle=":", alpha=0.5)
 
-    plt.tight_layout()
+    plt.tight_layout(rect=[0, 0.13, 1, 1])
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_PDF, bbox_inches="tight")
     fig.savefig(OUT_PNG, bbox_inches="tight")

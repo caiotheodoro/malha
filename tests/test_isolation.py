@@ -49,3 +49,9 @@ def test_scan_doc_id_rejects_path_traversal(world):
         obs = env.step(Action(kind="inspect_scan", args={"doc_id": doc_id}))
         assert not obs.ok
         assert "invalid doc_id" in obs.result
+
+
+def test_generated_world_manifest_has_no_defect_classes(world):
+    import json
+    manifest = json.loads((world / "world.json").read_text())
+    assert "defects" not in manifest["truth_fields"]

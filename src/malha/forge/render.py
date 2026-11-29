@@ -16,14 +16,19 @@ D = Decimal
 
 
 def control_block(spec, lines: list[str], ind_field: str, ind_val: str) -> list[str]:
-    """Append bloco 9: 9001, one 9900 per REG present, 9990, 9999."""
+    """Append bloco 9, including the control records in the 9900 counts."""
     out = list(lines)
     out.append(render_record(spec, "9001", {ind_field: ind_val}))
     counts = Counter(l.split("|")[1] for l in out)
-    for reg in sorted(counts):
+    reg_types = set(counts) | {"9900", "9990", "9999"}
+    counts["9900"] = len(reg_types)
+    counts["9990"] = 1
+    counts["9999"] = 1
+    for reg in sorted(reg_types):
         out.append(render_record(spec, "9900", {"REG_BLC": reg, "QTD_REG_BLC": counts[reg]}))
-    out.append(render_record(spec, "9990", {"QTD_LIN_9": sum(1 for l in out if l[1:2] == "9") + 2}))
-    out.append(render_record(spec, "9999", {"QTD_LIN": len(out) + 1}))
+    qtd_lin_9 = len(reg_types) + 3  # 9001 + 9900 rows + 9990 + 9999
+    out.append(render_record(spec, "9990", {"QTD_LIN_9": qtd_lin_9}))
+    out.append(render_record(spec, "9999", {"QTD_LIN": len(lines) + qtd_lin_9}))
     return out
 
 
@@ -57,7 +62,7 @@ def render_ecd(world: dict) -> str:
         "IND_SIT_INI_PER": "0", "IND_FIN_ESC": "0", "IND_GRANDE_PORTE": "0",
         "TIP_ECD": "0",
     }))
-    lines.append(render_record(ECD, "0001", {"IND_DAD": "1"}))
+    lines.append(render_record(ECD, "0001", {"IND_DAD": "0"}))
     for p in world["participants"]:
         lines.append(render_record(ECD, "0150", {
             "COD_PART": p["cod_part"], "NOME": p["nome"], "COD_PAIS": "1058",
@@ -67,7 +72,7 @@ def render_ecd(world: dict) -> str:
 
     # ---- bloco I ----
     bI = len(lines)
-    lines.append(render_record(ECD, "I001", {"IND_DAD": "1"}))
+    lines.append(render_record(ECD, "I001", {"IND_DAD": "0"}))
     lines.append(render_record(ECD, "I010", {"IND_ESC": "G", "COD_VER_LC": "9.0"}))
     for a in world["coa"]:
         lines.append(render_record(ECD, "I050", {
@@ -110,7 +115,7 @@ def render_ecd(world: dict) -> str:
 
     # ---- bloco J ----
     bJ = len(lines)
-    lines.append(render_record(ECD, "J001", {"IND_DAD": "1"}))
+    lines.append(render_record(ECD, "J001", {"IND_DAD": "0"}))
     lines.append(render_record(ECD, "J005", {
         "DT_INI": d_ini, "DT_FIN": d_fin, "ID_DEM": "1", "CAB_DEM": "D",
     }))
@@ -131,7 +136,7 @@ def render_ecd(world: dict) -> str:
     lines.append(_block_close(ECD, lines, bJ, "J990", "QTD_LIN_J"))
 
     # ---- bloco 9 ----
-    out = control_block(ECD, lines, "IND_DAD", "1")
+    out = control_block(ECD, lines, "IND_DAD", "0")
     return "\n".join(out) + "\n"
 
 
@@ -149,10 +154,10 @@ def render_efd_contrib(world: dict) -> str:
         "NOME": co["nome"], "CNPJ": co["cnpj"], "UF": co["uf"], "COD_MUN": co["cod_mun"],
         "SUFRAMA": "", "IND_NAT_PJ": "00", "IND_ATIV": "1",
     }))
-    lines.append(render_record(S, "0001", {"IND_MOV": "1"}))
+    lines.append(render_record(S, "0001", {"IND_MOV": "0"}))
     lines.append(render_record(S, "0110", {
-        "COD_INC_TRIB": "2", "IND_APRO_CRED": co["ind_apro_cred"],
-        "COD_TIPO_CONT": "1", "IND_REG_CUM": "1",
+        "COD_INC_TRIB": "1", "IND_APRO_CRED": co["ind_apro_cred"],
+        "COD_TIPO_CONT": "1", "IND_REG_CUM": "",
     }))
     lines.append(render_record(S, "0140", {
         "COD_EST": "1", "NOME": co["nome"], "UF": co["uf"], "IE": co["ie"],
@@ -169,10 +174,10 @@ def render_efd_contrib(world: dict) -> str:
 
     # ---- bloco A (service docs) ----
     bA = len(lines)
-    lines.append(render_record(S, "A001", {"IND_MOV": "1" if world["a_docs"] else "0"}))
+    lines.append(render_record(S, "A001", {"IND_MOV": "0" if world["a_docs"] else "1"}))
     for d in world["a_docs"]:
         lines.append(render_record(S, "A100", {
-            "IND_OPER": "1" if d["direction"] == "in" else "0",
+            "IND_OPER": "0" if d["direction"] == "in" else "1",
             "IND_EMIT": "1" if d["direction"] == "in" else "0",
             "COD_PART": d["cod_part"], "COD_SIT": "00", "NUM_DOC": d["num_doc"],
             "CHV_NFSE": "", "DT_DOC": d["dt_doc"], "DT_EXE_SERV": d["dt_doc"],
@@ -184,22 +189,25 @@ def render_efd_contrib(world: dict) -> str:
         for i, it in enumerate(d["items"], start=1):
             lines.append(render_record(S, "A170", {
                 "NUM_ITEM": i, "COD_ITEM": it["ncm"], "DESCR_COMPL": it["descr"],
-                "VL_ITEM": it["vl_item"], "CST_PIS": "50" if d["creditable"] else "70",
-                "VL_BC_PIS": it["vl_item"] if d["creditable"] else D(0),
-                "ALIQ_PIS": D("1.65") if d["creditable"] else D(0), "VL_PIS": it["pis"],
-                "CST_COFINS": "50" if d["creditable"] else "70",
-                "VL_BC_COFINS": it["vl_item"] if d["creditable"] else D(0),
-                "ALIQ_COFINS": D("7.6") if d["creditable"] else D(0), "VL_COFINS": it["cofins"],
+                "VL_ITEM": it["vl_item"],
+                "CST_PIS": "01" if d["direction"] == "out" else ("50" if d["creditable"] else "70"),
+                "VL_BC_PIS": it["vl_item"] if d["direction"] == "out" or d["creditable"] else D(0),
+                "ALIQ_PIS": D("1.65") if d["direction"] == "out" or d["creditable"] else D(0),
+                "VL_PIS": it["pis"],
+                "CST_COFINS": "01" if d["direction"] == "out" else ("50" if d["creditable"] else "70"),
+                "VL_BC_COFINS": it["vl_item"] if d["direction"] == "out" or d["creditable"] else D(0),
+                "ALIQ_COFINS": D("7.6") if d["direction"] == "out" or d["creditable"] else D(0),
+                "VL_COFINS": it["cofins"],
             }))
     lines.append(_block_close(S, lines, bA, "A990", "QTD_LIN_A"))
 
     # ---- bloco C ----
     bC = len(lines)
-    lines.append(render_record(S, "C001", {"IND_MOV": "1"}))
+    lines.append(render_record(S, "C001", {"IND_MOV": "0"}))
     lines.append(render_record(S, "C010", {"CNPJ": co["cnpj"], "IND_ESCRI": "2"}))
     for d in world["c_docs"]:
         lines.append(render_record(S, "C100", {
-            "IND_OPER": "0" if d["direction"] == "out" else "1",
+            "IND_OPER": "1" if d["direction"] == "out" else "0",
             "IND_EMIT": "0" if d["direction"] == "out" else "1",
             "COD_PART": d["cod_part"], "COD_MOD": "55", "COD_SIT": "00",
             "SER": d["serie"], "NUM_DOC": d["num_doc"], "CHV_NFE": d["chave"],
@@ -212,13 +220,14 @@ def render_efd_contrib(world: dict) -> str:
             lines.append(render_record(S, "C170", {
                 "NUM_ITEM": i, "COD_ITEM": it["ncm"], "DESCR_COMPL": it["descr"],
                 "QTD": it["qty"], "UNID": it["unit"], "VL_ITEM": it["vl_item"],
-                "CFOP": it["cfop"], "CST_PIS": "50" if d["creditable"] else "70",
-                "VL_BC_PIS": it["vl_item"] if d["creditable"] else D(0),
-                "ALIQ_PIS": D("1.65") if d["creditable"] else D(0),
+                "CFOP": it["cfop"],
+                "CST_PIS": "01" if d["direction"] == "out" else ("50" if d["creditable"] else "70"),
+                "VL_BC_PIS": it["vl_item"] if d["direction"] == "out" or d["creditable"] else D(0),
+                "ALIQ_PIS": D("1.65") if d["direction"] == "out" or d["creditable"] else D(0),
                 "VL_PIS": it.get("pis", D(0)),
-                "CST_COFINS": "50" if d["creditable"] else "70",
-                "VL_BC_COFINS": it["vl_item"] if d["creditable"] else D(0),
-                "ALIQ_COFINS": D("7.6") if d["creditable"] else D(0),
+                "CST_COFINS": "01" if d["direction"] == "out" else ("50" if d["creditable"] else "70"),
+                "VL_BC_COFINS": it["vl_item"] if d["direction"] == "out" or d["creditable"] else D(0),
+                "ALIQ_COFINS": D("7.6") if d["direction"] == "out" or d["creditable"] else D(0),
                 "VL_COFINS": it.get("cofins", D(0)),
             }))
     for d in world["c500_docs"]:
@@ -241,7 +250,7 @@ def render_efd_contrib(world: dict) -> str:
     # ---- bloco M ----
     bM = len(lines)
     ap = world["apuracao"]
-    lines.append(render_record(S, "M001", {"IND_MOV": "1"}))
+    lines.append(render_record(S, "M001", {"IND_MOV": "0"}))
     lines.append(render_record(S, "M100", {
         "COD_CRED": "101", "IND_CRED_ORI": "0", "VL_BC_PIS": ap["pis_bc_cred"],
         "ALIQ_PIS": D("1.65"), "VL_CRED": ap["pis_cred_tot"], "IND_DESC_CRED": "0",
@@ -272,7 +281,7 @@ def render_efd_contrib(world: dict) -> str:
     }))
     lines.append(_block_close(S, lines, bM, "M990", "QTD_LIN_M"))
 
-    out = control_block(S, lines, "IND_MOV", "1")
+    out = control_block(S, lines, "IND_MOV", "0")
     return "\n".join(out) + "\n"
 
 
@@ -291,8 +300,8 @@ def render_nfe_xml(doc: dict, company: dict, participants: dict[str, dict]) -> s
   <NFe>
     <infNFe Id="NFe{doc['chave']}">
       <ide><nNF>{doc['num_doc']}</nNF><serie>{doc['serie']}</serie><dhEmi>{doc['dt_doc']}</dhEmi></ide>
-      <emit><CNPJ>{part.get('cnpj', '')}</CNPJ><xNome>{part.get('nome', '')}</xNome></emit>
-      <dest><CNPJ>{company['cnpj']}</CNPJ><xNome>{company['nome']}</xNome></dest>
+      <emit><CNPJ>{(company if doc['direction'] == 'out' else part).get('cnpj', '')}</CNPJ><xNome>{(company if doc['direction'] == 'out' else part).get('nome', '')}</xNome></emit>
+      <dest><CNPJ>{(part if doc['direction'] == 'out' else company).get('cnpj', '')}</CNPJ><xNome>{(part if doc['direction'] == 'out' else company).get('nome', '')}</xNome></dest>
 {items_xml}      <total><vNF>{doc['vl_doc']}</vNF><vPIS>{doc['vl_pis']}</vPIS><vCOFINS>{doc['vl_cofins']}</vCOFINS></total>
     </infNFe>
   </NFe>

@@ -33,6 +33,10 @@ The pre-D042 v1 filesystem exposed `world.json`, including defect-class metadata
 
 These floors are part of the scientific result: an agent claim is meaningless unless the strongest deterministic floor is measured.
 
+## Release hygiene
+
+The canonical PDF is `paper/malha.pdf`. The stale duplicate previously kept under `docs/article/` is removed; historical duplicates and large training weights may remain in git history, but new release artifacts should be published through immutable artifact releases rather than committed binaries.
+
 ## Reproduce
 
 ```bash

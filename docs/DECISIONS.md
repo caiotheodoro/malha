@@ -74,7 +74,7 @@ record is corrected and GEN_VERSION bumps.
 
 **D009 — 2026-11-24 — Tinker smoke gate result: key valid, billing blocked.**
 `TINKER_API_KEY` authenticates against tinker 0.39.2 (org
-`dev.caiotheodoro@gmail.com`); `get_server_capabilities` returns 402 — the org
+`org-email-redacted`); `get_server_capabilities` returns 402 — the org
 has no payment method/quota. C3 training arm stays blocked until billing is
 resolved by the user. Gemini arm verified the same session (50 models incl.
 gemini-2.5-pro/flash via the OpenAI-compatible v1beta surface). Deprecation
@@ -773,3 +773,27 @@ weights are ignored as local binary artifacts rather than committed. Reversal
 clause: a future release may publish corrected adapter weights through Hugging Face
 or another artifact store with hashes, but not by silently rewriting measurement
 artifacts in git.
+
+## D046 — forward SPED renderer correction; measured pool remains pre-correction (2026-11-29)
+
+The renderer now fixes several statutory-semantic errors in newly generated worlds:
+SPED block-opening indicators use `0` for blocks with data and `1` for empty blocks;
+A100/C100 operation direction uses input/acquisition `0` and output/supply `1`;
+Lucro Real EFD-Contribuições uses non-cumulative `COD_INC_TRIB=1` with inapplicable
+`IND_REG_CUM` blank; outbound C170/A170 rows use output CST `01` with nonzero
+non-cumulative PIS/COFINS bases/rates while input rows retain creditable `50` or
+non-creditable `70`; NF-e XML emitter/recipient now follow document direction; and
+block-9 `9900` counts include the control records themselves. Regression tests
+cover these semantics. Future `world.json` manifests no longer include defect-class
+metadata in `truth_fields`.
+
+These fixes are forward-looking and do **not** rewrite the committed locked pool or
+the already measured v2.1 episodes. Those measurements therefore remain results on
+the pre-correction synthetic filings. A confirmatory regeneration of worlds and
+rerun of all arms is required before treating the corrected renderer as part of the
+measured evidence. Remaining known statutory approximations include the annual
+single-file EFD-Contribuições representation rather than monthly filings, exact
+layout-version selection, and the deliberately non-schema-valid minimal NF-e XML.
+Reversal clause: if a regenerated pool changes any measured contrast, the paper must
+report regenerated-pool results as the primary evidence and retain the current rows
+only as historical exploratory artifacts.

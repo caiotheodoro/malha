@@ -77,8 +77,9 @@ def build_world(seed: int, year: int = 2025, months: int = 12,
     for docset in (world["a_docs"], world["c_docs"], world["c500_docs"]):
         for d in docset:
             for it in d["items"]:
-                it["pis"] = (it["vl_item"] * D("0.0165")).quantize(D("0.01")) if d["creditable"] else D(0)
-                it["cofins"] = (it["vl_item"] * D("0.076")).quantize(D("0.01")) if d["creditable"] else D(0)
+                taxable = d["direction"] == "out" or d["creditable"]
+                it["pis"] = (it["vl_item"] * D("0.0165")).quantize(D("0.01")) if taxable else D(0)
+                it["cofins"] = (it["vl_item"] * D("0.076")).quantize(D("0.01")) if taxable else D(0)
 
     inj_rng = random.Random(seed ^ 0xDEFE)
     world, defects = inject(world, defect_classes, inj_rng,
@@ -93,7 +94,6 @@ def build_world(seed: int, year: int = 2025, months: int = 12,
         "receita_bruta": str(world["stats"]["receita_bruta"]),
         "n_lctos": len(world["lctos"]),
         "n_docs": stats["n_docs"],
-        "defects": [d["defect_class"] for d in defects],
     }
     from . import GEN_VERSION
     world["gen_version"] = GEN_VERSION

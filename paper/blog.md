@@ -16,11 +16,11 @@ This project measures what an accounting agent is worth in reais, not in pass ra
 
 The core finding is architectural, not ideological: **standalone agents lose to deterministic rules, but a deterministic-first hybrid agent with a SQL index, fail-closed Trust Ledger, and pixel-level vision beats both deterministic SPED rules (`malha_rules`) and Tesseract OCR regex (`ocr_rules`) decisively — priced in BRL.**
 
-- **Measured (v2.1, locked test pool `501–530`)**: 30 worlds × 3 episodes × 3 physical scan-noise regimes (`clean`, `mild_scan`, `noisy_scan`), 1,759 Gate-4 scored episodes, paired 10,000-resample bootstrap over worlds
+- **Measured (v2.1, locked test pool `501–530`)**: 30 worlds × 3 episodes × 3 physical scan-noise regimes (`clean`, `mild_scan`, `noisy_scan`), 1,789 Gate-4 scored episodes, paired 10,000-resample bootstrap over worlds
 - **H1 separated across noise**: `agent_v2_vlm+glm-flash` cuts neutral expected loss from R$15,719 (`malha_rules`) to **R$5,699** on `clean` (**+10,020 BRL [+5,106, +15,755]**), separating across all 3 noise levels; mean advantage stays positive in all 6 enforcement/rework cells, with bootstrap separation in 5 of 6 (the conservative/R$1,500-FP cell crosses zero)
 - **H3 separated under real scan noise**: `ocr_rules` degrades **+77.4%** from `clean` (6,241 BRL) to `noisy_scan` (11,070 BRL), while pixel-vision `glm-5.3-flash` degrades only **+5.0%** (5,699 → **5,986 BRL**), beating `ocr_rules` by **+5,084 BRL [+1,476, +9,531]** overall and **+2,532 BRL [+9, +6,150]** on the 4 scan-substantive classes alone
 - **Same-model causal vision ablation**: holding `glm-5.3-flash` weights, prompt, SQL index, and Trust Ledger 100% identical on `noisy_scan`, attaching scan PNG pixels **doubles** recall on both OCR-degraded classes (`scan_value_alteration` 28% → 56%, `scan_ineligible_credit_desc` 22% → 44%) and separates on the scan slice (**+2,163 BRL [+157, +5,465]**)
-- **8B trainability negative**: SFT on verified traces yields format-perfect, judgment-absent policies (0/30 model-origin findings), and unshaped terminal-reward GRPO stalls at zero within-group reward variance
+- **8B trainability negative**: SFT on verified traces yields format-perfect, judgment-absent policies (0/30 model-origin findings); corrected ledger-shaped GRPO trains mechanically but still yields 0/30 model-origin findings, exactly SFT-equivalent priced loss, and a failed horizon-shape gate
 - **Preprint (v2.1)**: [doi.org/10.5281/zenodo.24589622](https://doi.org/10.5281/zenodo.24589622)
 
 ## Why binary scoring lies in accounting
@@ -85,7 +85,7 @@ On the locked 30-world test pool (`seeds 501–530`, `k = 3` episodes per cell =
    {"label":"fixed+deepseek (text)","loss":8714},
    {"label":"fixed+glm (text)","loss":7733},
    {"label":"vlm+glm (pixel vision)","loss":5986}],
- "caption":"Complete 30 worlds × 3 episodes on noisy_scan (neutral profile, P=0.15, R$250/FP). From results/v2/analysis.json (1,759 scored episodes)."}
+ "caption":"Complete 30 worlds × 3 episodes on noisy_scan (neutral profile, P=0.15, R$250/FP). From results/v2/analysis.json (1,789 scored episodes)."}
 ```
 
 ```json
@@ -124,9 +124,11 @@ To rule out model-family confounds, I ran `glm-5.3-flash` on the exact same 30 `
 
 Turning pixels on **doubles** recall on both OCR-degraded classes and separates decisively on the 4-class scan slice (**+2,163 BRL [+157, +5,465]**).
 
-## What still fails: 8B imitation and unshaped RL
+## What still fails: 8B imitation and bounded local RL
 
-Frontier VLM capability does not trivially distill to an 8B model. Across both v1 (80 curated frontier traces on Kaggle T4) and v2 (154 verified expert traces on Apple Silicon MLX), 4-bit LoRA SFT on `Qwen3-8B` converges cleanly on training loss (`0.059` in v2) yet emits **zero model-origin findings across all 30 locked test worlds** — format-perfect tool calls, judgment completely absent. Subsequent Stage-2 GRPO smoke runs under unshaped terminal reward from both SFT and base initialisations hit `reward_std = 0.0` on every group, leaving zero gradient to start. Programmatic ledger-shaped warm-up GRPO (`V2_PLAN.md §5.3`) is implemented in `training/mlx_grpo.py`; the first bounded run exposed and froze a reward-scaling flag-spam hack (D038), and the corrected local run is in progress rather than reported as a result here.
+Frontier VLM capability does not trivially distill to an 8B model. Across both v1 (80 curated frontier traces on Kaggle T4) and v2 (154 verified expert traces on Apple Silicon MLX), 4-bit LoRA SFT on `Qwen3-8B` converges cleanly on training loss (`0.059` in v2) yet emits **zero model-origin findings across all 30 locked test worlds** — format-perfect tool calls, judgment completely absent.
+
+The corrected shaped-GRPO measurement is now equally clear. After fixing the template-prefill parser, MLX backward path, reward scaling, invalid-tool crash, and checkpoint resume path (D036–D040), the local run completed all 16 bounded iterations with nonzero reward variance on multiple training worlds. On locked seeds 501–530, however, `qwen3-8b-v2-grpo` still produced **zero ledger-receipted model-origin findings in 30/30 episodes**, exactly matched SFT loss on every world (mean **R$19,645**, median **R$13,215**), failed the pre-registered shape gate (**26 median tool calls vs required ≤10**), and remained decisively worse than `malha_rules` (**R$15,719 mean; rules advantage R$3,926 [+772, +8,064]**). It also did not beat the untrained base model (**R$17,787 mean**; paired difference interval crosses zero). This is a strong negative single-run pilot, not the full three-training-seed H4 reversal measurement — but because the shape gate fails, it cannot count as a positive H4 result.
 
 ## Operational takeaways for accounting agents
 
@@ -135,7 +137,7 @@ Frontier VLM capability does not trivially distill to an 8B model. Across both v
 3. **Audit your own evaluation harness before trusting a negative result.** Fixing three silent v2.0 harness bugs (D033: `adjudicate_warning` schema mismatch, SQL `schema_text` column names, and text-only `inspect_scan`) cut expected loss by 46% on identical worlds and flipped H1 and H3 from inconclusive to decisively separated.
 4. **Price both error directions in statutory currency.** Accuracy hides the asymmetry between a missed R$40,000 tax exposure and a R$250 false-positive rework bill.
 
-Everything — paper, code, frozen pre-registrations (`prereg-v1`, `prereg-v2`), 33-entry decision log, 1,759 scored v2/v2.1 episodes, and traces — is public:
+Everything — paper, code, frozen pre-registrations (`prereg-v1`, `prereg-v2`), 33-entry decision log, 1,789 scored v2/v2.1 episodes, and traces — is public:
 
 - **Preprint (`paper-v2.1`, Zenodo DOI):** [doi.org/10.5281/zenodo.24589622](https://doi.org/10.5281/zenodo.24589622)
 - **Code, pre-registrations & decision log:** [github.com/caiotheodoro/malha](https://github.com/caiotheodoro/malha)

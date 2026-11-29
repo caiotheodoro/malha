@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import random
+import statistics
 import sys
 from collections import defaultdict
 from decimal import Decimal
@@ -221,6 +222,53 @@ def main() -> None:
                     if bt:
                         analysis["sensitivity_contrasts"].setdefault(label, {})[
                             f"rules_minus_{armkey}"] = bt
+
+    # H4 is explicitly a gated, multi-training-run comparison. The local MLX
+    # artifact records the single-run diagnostic without upgrading it to a
+    # confirmatory result.
+    analysis["h4"] = {}
+    grpo_key = "qwen3-8b-v2-grpo|clean"
+    base_key = "qwen3-8b-base|clean"
+    rules_key = "malha_rules|clean"
+    if grpo_key in wm_primary:
+        for label, other in (("base", base_key), ("rules", rules_key), ("sft", "qwen3-8b-v2-sft|clean")):
+            bt = paired_bootstrap(wm_primary.get(other, {}), wm_primary.get(grpo_key, {}))
+            if bt:
+                analysis["h4"][f"{label}_minus_grpo"] = bt
+        grpo_rows = [r for r in rows if r.get("arm") == "qwen3-8b-v2-grpo"
+                     and r.get("noise") == "clean" and "error" not in r]
+        calls = sorted(int(r.get("n_tool_calls", 0)) for r in grpo_rows)
+        analysis["h4"]["shape_gate"] = {
+            "episodes": len(calls),
+            "median_tool_calls": statistics.median(calls) if calls else None,
+            "median_tool_calls_pass": bool(calls and statistics.median(calls) <= 10),
+            "trajectory_token_p95": None,
+            "trajectory_token_p95_pass": None,
+        }
+        sft_rows = {r["seed"]: r for r in rows
+                    if r.get("arm") == "qwen3-8b-v2-sft" and r.get("noise") == "clean"
+                    and "error" not in r}
+        analysis["h4"]["behavior"] = {
+            "receipted_findings": sum(
+                1 for r in grpo_rows for f in r["findings"] if f.get("receipt_ids")),
+            "zero_receipted_finding_rows": sum(
+                1 for r in grpo_rows if not any(f.get("receipt_ids") for f in r["findings"])),
+            "wellformed_total": sum(int(r.get("wellformed", 0)) for r in grpo_rows),
+            "wellformed_le1_rows": sum(1 for r in grpo_rows if int(r.get("wellformed", 0)) <= 1),
+            "same_loss_as_sft_rows": sum(
+                1 for r in grpo_rows if r["seed"] in sft_rows
+                and r["neutral_loss"] == sft_rows[r["seed"]]["neutral_loss"]),
+            "same_findings_as_sft_rows": sum(
+                1 for r in grpo_rows if r["seed"] in sft_rows
+                and r["findings"] == sft_rows[r["seed"]]["findings"]),
+        }
+        analysis["h4"]["training_runs"] = 1
+        analysis["h4"]["required_training_runs"] = 3
+        analysis["h4"]["confirmatory"] = False
+        analysis["h4"]["note"] = (
+            "Single local MLX training run; pre-reg requires three independent "
+            "training seeds and a shape gate before confirmatory H4 evaluation."
+        )
 
     # 3. Per-class recall & loss decomposition (neutral, R$250)
     cls_stats: dict[tuple[str, str, str], list[int]] = defaultdict(lambda: [0, 0])

@@ -207,3 +207,19 @@ RUNNING/BLOCKED:
   log `/tmp/malha-v21-grpo7.log`, wrapper PID 99356, real Python PID 99357 at restart.
 - Remaining work: iterations 14–15, then locked-seed eval on seeds 501–530 using
   `training/mlx_adapter_grpo_corrected`.
+
+## 2026-11-29 early — corrected GRPO locked eval complete; negative single-run pilot
+
+DONE:
+- Corrected GRPO completed all 16 iterations (`training/grpo_report_corrected.json`) and the
+  locked-seed eval completed 30/30 rows in `results/v2/episodes_8b.jsonl`.
+- Canonical artifact: `results/v2/analysis.json` key `h4`.
+- Result: GRPO mean loss R$19,645, exactly SFT loss/findings on all 30 worlds;
+  base R$17,787, malha_rules R$15,719. `rules_minus_grpo` is -R$3,926
+  [-8,064, -772], so the deterministic rules arm is decisively better. `base_minus_grpo`
+  is -R$1,857 [-4,883, +142], crossing zero but certainly not a GRPO win.
+- Behavior: zero ledger-receipted model-origin findings in 30/30 GRPO episodes, zero rejected
+  flags, median 26 tool calls (shape gate requires <=10), 3 rows with <=1 well-formed call.
+- Interpretation committed in paper/blog: strong negative single-run pilot, not full
+  three-training-seed H4 reversal; shape gate alone rules out any positive H4 claim.
+- `agent_v1` remains quota-blocked; retry after OpenCode/Gemini resets.

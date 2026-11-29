@@ -387,11 +387,24 @@ overall), alongside 100\% on \texttt{sequence\_gap} (12/12) and 44\% on
 \texttt{cutoff\_violation} (8/18). 8B GPU runs (\texttt{scripts/modal\_v2.py}) remain
 ready to launch once Modal workspace billing is unpaused.
 
+\paragraph{The legacy v1 surface is pricedly inadequate under the same model.}
+The owed \texttt{agent\_v1} contrast completed 90/90 clean locked episodes
+through the same \texttt{glm-5.3-flash} endpoint. The legacy fixed-query,
+pre-ledger interface prices at R\$23{,}987/world versus R\$5{,}699 for
+\texttt{agent\_v2\_vlm+glm-flash}; the paired v1-minus-v2 delta is
+\textbf{+R\$18{,}287 [+12{,}020, +24{,}947]}, and v1 is also decisively worse
+than \texttt{malha\_rules} by \textbf{R\$8{,}268 [+2{,}135, +14{,}987]}.
+This is an arm-level surface comparison, not a decomposition of SQL, ledger,
+and pixel effects individually: v1 differs from v2.1 in all three. It does,
+however, remove the model-family explanation for the architectural reversal ---
+the same flash model that wins in the v2.1 surface is pricedly worse than the
+deterministic incumbent when confined to the v1 surface.
+
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figures/fig5_v21_noise_crossover.pdf}
 \caption{v2.1 noise crossover and paired bootstrap contrasts (neutral profile,
-R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 1{,}789
+R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 1{,}879
 scored episodes, complete $n=30$ worlds $\times$ $k=3$ episodes per cell). (a)
 \texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan},
 while text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades +18.0\% and
@@ -410,8 +423,9 @@ world, R\$250 FP rework, lower is better) on the locked test pool (seeds
 501--530, complete $n=30$ worlds $\times$ $k=3$ = 270/270 episodes each for
 \texttt{fixed+deepseek-flash} and \texttt{vlm+glm-flash} across all three noise
 levels, plus 90/90 episodes for the same-model text-only ablation
-\texttt{fixed+glm-flash} on \texttt{noisy\_scan}). Auto-generated from
-\texttt{results/v2/analysis.json} (1{,}789 scored episodes).}
+\texttt{fixed+glm-flash} on \texttt{noisy\_scan} and 90/90 for the legacy
+\texttt{agent\_v1+glm-flash} clean-surface contrast). Auto-generated from
+\texttt{results/v2/analysis.json} (1{,}879 scored episodes).}
 \label{tab:v2grid}
 \end{table}
 

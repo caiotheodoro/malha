@@ -223,3 +223,23 @@ DONE:
 - Interpretation committed in paper/blog: strong negative single-run pilot, not full
   three-training-seed H4 reversal; shape gate alone rules out any positive H4 claim.
 - `agent_v1` remains quota-blocked; retry after OpenCode/Gemini resets.
+
+## 2026-11-29 afternoon — agent_v1 same-model contrast complete
+
+DONE:
+- `agent_v1+glm-flash` completed 90/90 clean locked episodes on seeds 501–530 after the
+  user supplied a fresh OpenCode key. Execution moved to the Devin VM so the session-scoped
+  key could be injected securely; the exact clean pool archive (12 MB compressed) was copied
+  from the local checkout.
+- Canonical rows are in `results/v2/episodes_v21.jsonl`; tables rebuilt (`analysis.json`
+  now 1,879 rows). Result: mean R$23,986.62/world vs R$5,699.12 for
+  `agent_v2_vlm+glm-flash`; paired v1-minus-v2 +R$18,287.50 [+12,020.21, +24,946.99].
+  `malha_rules` beats v1 by R$8,267.70 [+2,135.40, +14,987.27].
+- D041 records the same-model surface interpretation and the missing v1 API usage telemetry.
+  The cost table omits v1 rather than reporting a false zero cost; future v1 runs now collect usage.
+- Paper/blog counts updated to 1,879 scored episodes and the v1 surface contrast added.
+
+OPEN:
+- Frontier-reasoning arm remains owed separately.
+- Full pre-registered H4 remains a three-independent-training-seed experiment; current GRPO
+  result is a negative single-run pilot.

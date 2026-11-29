@@ -321,10 +321,12 @@ def main() -> None:
         key = f"{r['arm']}|{r['noise']}"
         c = cost_acc[key]
         c["episodes"] += 1
-        if r.get("prompt_tokens") is not None:
+        prompt_tokens = int(r.get("prompt_tokens") or 0)
+        completion_tokens = int(r.get("completion_tokens") or 0)
+        if prompt_tokens + completion_tokens:
             c["usage_rows"] += 1
-            c["prompt_tokens"] += int(r.get("prompt_tokens") or 0)
-            c["completion_tokens"] += int(r.get("completion_tokens") or 0)
+            c["prompt_tokens"] += prompt_tokens
+            c["completion_tokens"] += completion_tokens
         c["family"] = fam
     analysis["api_costs"] = {}
     for key, c in sorted(cost_acc.items()):

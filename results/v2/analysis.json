@@ -1,7 +1,11 @@
 {
- "n_rows": 1789,
+ "n_rows": 1879,
  "grid": {
   "conservative_r250": {
+   "agent_v1+glm-flash|clean": {
+    "mean_loss": 15135.08111111111,
+    "n_worlds": 30
+   },
    "agent_v2_fixed+deepseek-flash|clean": {
     "mean_loss": 3111.5513333333333,
     "n_worlds": 30
@@ -124,6 +128,10 @@
    }
   },
   "conservative_r1500": {
+   "agent_v1+glm-flash|clean": {
+    "mean_loss": 15843.414444444445,
+    "n_worlds": 30
+   },
    "agent_v2_fixed+deepseek-flash|clean": {
     "mean_loss": 4583.7735555555555,
     "n_worlds": 30
@@ -246,6 +254,10 @@
    }
   },
   "neutral_r250": {
+   "agent_v1+glm-flash|clean": {
+    "mean_loss": 23986.616555555556,
+    "n_worlds": 30
+   },
    "agent_v2_fixed+deepseek-flash|clean": {
     "mean_loss": 7387.190333333333,
     "n_worlds": 30
@@ -368,6 +380,10 @@
    }
   },
   "neutral_r1500": {
+   "agent_v1+glm-flash|clean": {
+    "mean_loss": 24694.94988888889,
+    "n_worlds": 30
+   },
    "agent_v2_fixed+deepseek-flash|clean": {
     "mean_loss": 8859.412555555555,
     "n_worlds": 30
@@ -490,6 +506,10 @@
    }
   },
   "aggressive_r250": {
+   "agent_v1+glm-flash|clean": {
+    "mean_loss": 46115.45277777778,
+    "n_worlds": 30
+   },
    "agent_v2_fixed+deepseek-flash|clean": {
     "mean_loss": 18076.287,
     "n_worlds": 30
@@ -612,6 +632,10 @@
    }
   },
   "aggressive_r1500": {
+   "agent_v1+glm-flash|clean": {
+    "mean_loss": 46823.78611111111,
+    "n_worlds": 30
+   },
    "agent_v2_fixed+deepseek-flash|clean": {
     "mean_loss": 19548.509222222223,
     "n_worlds": 30
@@ -735,6 +759,24 @@
   }
  },
  "contrasts": {
+  "rules_minus_agent_v1+glm-flash|clean": {
+   "point": -8267.700222222222,
+   "ci95": [
+    -14987.27488888889,
+    -2135.3952222222224
+   ],
+   "n_worlds": 30,
+   "excludes_zero": true
+  },
+  "ocr_minus_agent_v1+glm-flash|clean": {
+   "point": -17745.597555555556,
+   "ci95": [
+    -24724.015666666666,
+    -11080.722666666667
+   ],
+   "n_worlds": 30,
+   "excludes_zero": true
+  },
   "rules_minus_agent_v2_fixed+deepseek-flash|clean": {
    "point": 8331.726,
    "ci95": [
@@ -1142,6 +1184,15 @@
   }
  },
  "scan_slice_contrasts": {
+  "ocr_minus_agent_v1+glm-flash|clean": {
+   "point": -7646.874111111111,
+   "ci95": [
+    -13006.889444444445,
+    -3562.0608888888887
+   ],
+   "n_worlds": 30,
+   "excludes_zero": true
+  },
   "ocr_minus_agent_v2_fixed+deepseek-flash|clean": {
    "point": -3017.3146666666667,
    "ci95": [
@@ -1315,6 +1366,98 @@
   }
  },
  "per_class_recall": {
+  "agent_v1+glm-flash|clean": {
+   "apuracao_vs_dre": {
+    "hit": 5,
+    "total": 9,
+    "recall": 0.5556
+   },
+   "coa_referencial_gap": {
+    "hit": 7,
+    "total": 15,
+    "recall": 0.4667
+   },
+   "control_total_forgery": {
+    "hit": 3,
+    "total": 9,
+    "recall": 0.3333
+   },
+   "cutoff_violation": {
+    "hit": 2,
+    "total": 18,
+    "recall": 0.1111
+   },
+   "duplicate_posting": {
+    "hit": 9,
+    "total": 9,
+    "recall": 1.0
+   },
+   "expense_personal_mixed": {
+    "hit": 3,
+    "total": 9,
+    "recall": 0.3333
+   },
+   "j100_vs_i155_break": {
+    "hit": 9,
+    "total": 15,
+    "recall": 0.6
+   },
+   "layout_violation": {
+    "hit": 7,
+    "total": 9,
+    "recall": 0.7778
+   },
+   "nfe_value_mismatch": {
+    "hit": 0,
+    "total": 3,
+    "recall": 0.0
+   },
+   "pis_cofins_ineligible_credit": {
+    "hit": 1,
+    "total": 12,
+    "recall": 0.0833
+   },
+   "scan_cutoff_delivery": {
+    "hit": 2,
+    "total": 15,
+    "recall": 0.1333
+   },
+   "scan_ineligible_credit_desc": {
+    "hit": 0,
+    "total": 9,
+    "recall": 0.0
+   },
+   "scan_personal_expense": {
+    "hit": 5,
+    "total": 9,
+    "recall": 0.5556
+   },
+   "scan_value_alteration": {
+    "hit": 6,
+    "total": 18,
+    "recall": 0.3333
+   },
+   "sequence_gap": {
+    "hit": 3,
+    "total": 12,
+    "recall": 0.25
+   },
+   "transitoria_parking": {
+    "hit": 4,
+    "total": 9,
+    "recall": 0.4444
+   },
+   "unbalanced_entry": {
+    "hit": 6,
+    "total": 9,
+    "recall": 0.6667
+   },
+   "unrecorded_nfe": {
+    "hit": 19,
+    "total": 24,
+    "recall": 0.7917
+   }
+  },
   "agent_v2_fixed+deepseek-flash|clean": {
    "apuracao_vs_dre": {
     "hit": 9,
@@ -4077,6 +4220,18 @@
   }
  },
  "loss_decomposition": {
+  "agent_v1+glm-flash|clean": {
+   "n_ep": 90,
+   "total_loss": 2158795.49,
+   "fp_loss": 12750.0,
+   "fn_loss": 2146045.49,
+   "tp": 91,
+   "fp": 51,
+   "fn": 122,
+   "rejected": 0,
+   "fp_share": 0.0059,
+   "fn_share": 0.9941
+  },
   "agent_v2_fixed+deepseek-flash|clean": {
    "n_ep": 90,
    "total_loss": 664847.13,
@@ -4879,6 +5034,13 @@
   "note": "Single local MLX training run; pre-reg requires three independent training seeds and a shape gate before confirmatory H4 evaluation."
  },
  "api_costs": {
+  "agent_v1+glm-flash|clean": {
+   "episodes": 90,
+   "usage_rows": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "usage_coverage": 0.0
+  },
   "agent_v2_fixed+deepseek-flash|clean": {
    "episodes": 90,
    "usage_rows": 90,

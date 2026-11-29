@@ -91,10 +91,16 @@ class ApiArm:
         messages = [{"role": "system", "content": SYSTEM},
                     {"role": "user", "content": brief}]
         traj = []
+        usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "n_requests": 0}
         for _ in range(self.max_calls):
             r = self.client.chat.completions.create(
                 model=self.model, messages=messages, tools=TOOLS,
                 temperature=self.temperature)
+            if getattr(r, "usage", None):
+                usage["prompt_tokens"] += r.usage.prompt_tokens or 0
+                usage["completion_tokens"] += r.usage.completion_tokens or 0
+                usage["total_tokens"] += r.usage.total_tokens or 0
+                usage["n_requests"] += 1
             msg = r.choices[0].message
             messages.append(msg.model_dump(exclude_none=True))
             traj.append({"model_out": msg.model_dump(exclude_none=True)})
@@ -118,7 +124,9 @@ class ApiArm:
             traj_path.parent.mkdir(parents=True, exist_ok=True)
             traj_path.write_text("".join(json.dumps(t, ensure_ascii=False) + "\n"
                                          for t in traj))
-        return env.result().model_dump()
+        out = env.result().model_dump()
+        out["api_usage"] = usage
+        return out
 
 
 ARMS = {

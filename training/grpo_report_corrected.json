@@ -235,6 +235,42 @@
       "ret_hits": 0,
       "n_model_flags": 10,
       "n_rejected": 5
+    },
+    {
+      "iter": 14,
+      "seed": 307,
+      "reward_mean": -0.0007719,
+      "reward_std": 9.97e-06,
+      "loss": -0.072265625,
+      "shape_weight": 0.253,
+      "span_batch": 8,
+      "spans_total": 64,
+      "max_ctx": 4096,
+      "max_new": 512,
+      "tp": 0,
+      "fp": 0,
+      "wellformed": 49,
+      "ret_hits": 1,
+      "n_model_flags": 0,
+      "n_rejected": 0
+    },
+    {
+      "iter": 15,
+      "seed": 308,
+      "reward_mean": 1.527e-05,
+      "reward_std": 2.94e-06,
+      "loss": 0.34228515625,
+      "shape_weight": 0.2,
+      "span_batch": 8,
+      "spans_total": 64,
+      "max_ctx": 4096,
+      "max_new": 512,
+      "tp": 4,
+      "fp": 0,
+      "wellformed": 49,
+      "ret_hits": 0,
+      "n_model_flags": 6,
+      "n_rejected": 2
     }
   ],
   "validated": true

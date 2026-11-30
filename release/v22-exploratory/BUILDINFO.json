@@ -1,0 +1,6 @@
+{
+ "builder_sha256": "56b9a01ed50c806d602ceb0808f506b58b27e319f9113111b637ada43d52ec72",
+ "platform": "linux-x86_64",
+ "python": "3.12.16",
+ "zlib": "1.2.11"
+}

@@ -1,6 +1,6 @@
 .PHONY: spec sync sync-all validate test lint generate verify privacy-gate \
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
-        provenance-gate frozen-gate export-check
+        provenance-gate frozen-gate export-check release release-check
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -73,3 +73,11 @@ export-check:  ## plan the slim release archive and gate its bytes; writes nothi
 
 fresh-clone-check:  ## clone HEAD into a temp dir and run bootstrap, validate, repro-v22, repro-pool there
 	bash scripts/fresh_clone_check.sh
+
+RELEASE_REF ?= HEAD
+RELEASE_LABEL ?= dev
+release:     ## deterministic public bundles + checksums + index from a commit; uploads nothing
+	uv run python scripts/build_release.py build --ref $(RELEASE_REF) --label $(RELEASE_LABEL) --out dist/release
+
+release-check:  ## verify the release in dist/release against its own manifest
+	uv run python scripts/build_release.py verify --dir dist/release

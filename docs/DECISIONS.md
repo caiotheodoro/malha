@@ -1624,3 +1624,53 @@ keep this entry. If a tag that is absent is later pushed, or a signed tag or
 immutable deposit is made, rerun the audit with `--write` and report the new
 state as new; the earlier audit stays in history and the period during which
 the tag was not inspectable must remain disclosed.
+
+## D061 (wave-1 lane `artifact-release`) — deterministic public artifact packaging; nothing uploaded (2026-11-30)
+
+Post-freeze addition outside the frozen set. It touches no file under `src/`,
+not `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, any `PRE-REGISTRATION*.md`,
+and no file under `results/`. It adds no measurement and changes none.
+
+- **What was added.** `scripts/build_release.py` (`build`, `verify`),
+  `tests/test_release_packaging.py`, the `release` and `release-check` targets
+  in the `Makefile`, and the committed index `release/v22-exploratory/`
+  (`RELEASE.json`, `SHA256SUMS`, `README.md`, `BUILDINFO.json`). It replaces
+  nothing: `scripts/export_release_snapshot.py` (v2.1, reads the working tree,
+  non-deterministic gzip, no manifest) and `scripts/package_arxiv.py` are left
+  as they are.
+- **The unit is a commit.** Files are read from the git object store, not from
+  the working tree, so uncommitted or ignored material cannot enter (AGENTS
+  rule 10). Every tracked file is in exactly one of six bundles (`results-v22`,
+  `results-v2`, `results-v1`, `paper`, `training`, `source`); `release/` itself
+  is excluded because an index cannot be inside the commit it describes.
+- **Determinism.** Sorted members, zeroed owner, member mtime = committer time
+  of the source commit, gzip header without name or timestamp. Two builds of
+  the same commit are byte-identical on one machine (tested). Across machines
+  the uncompressed tar digest (`tar_sha256`) is the invariant; the `.tar.gz`
+  digest also depends on the zlib build, which `BUILDINFO.json` records. This
+  cross-machine statement was not measured on a second machine.
+- **Privacy.** The build refuses, rather than drops, `.env` files, anything
+  under `docs/private/`, weights files, the workspace-id and machine-path
+  patterns of `scripts/scrub_provider_ids.py` (D055), symlinks that leave the
+  tree, and credential-shaped strings. `make privacy-gate` is unchanged.
+- **Numbers.** The sizes, counts and digests in `release/v22-exploratory/` are
+  written by the script from the commit named in `RELEASE.json`; the README
+  there is rendered from `RELEASE.json` and a test fails if the two diverge. A
+  second test rebuilds the index from that commit.
+- **What the committed index describes.** The commit that added the packaging
+  code on top of the v2.2 exploratory snapshot, so the `source` bundle carries
+  the tool that built it. The commit that adds the index and any later commit
+  are not in the bundles; a release of a later commit is a new build with a new
+  label.
+- **Not done.** No upload to GitHub Releases, Hugging Face or Zenodo; no tag
+  was created; the D022 Hugging Face collection was not touched and still
+  predates v2.1. The archives are not committed (they are a rebuild away and
+  `dist/` is ignored). World pools, trajectories and weights are untracked and
+  therefore in no bundle; publishing them is a separate decision.
+  `docs/DATASET-CARD.md` still describes a planned, unpublished artifact.
+
+Reversal clause: delete `scripts/build_release.py`,
+`tests/test_release_packaging.py`, `release/`, and the two `Makefile` targets;
+nothing else depends on them. If bundles built by this script have been
+published by then, keep the matching `release/<label>/` directory and this
+entry so the published digests stay checkable.

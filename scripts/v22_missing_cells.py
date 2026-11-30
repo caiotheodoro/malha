@@ -538,6 +538,13 @@ def render_doc(plan: dict) -> str:
         "no episode row; rows come only from the runners. Each batch is appended to "
         f"`{JOURNAL}`."),
         "- Estimates never enter an episode file, a table or the paper.",
+        ("- `run --dry-run` launches nothing and writes nothing. For each command it prints "
+        "how many units the caps would admit if every unit cost the reference maximum, "
+        "in run order and stopping at the first batch that does not fit, as a real run does."),
+        ("- How the estimator and the guard's per-unit worst case behaved on cells that are "
+        "already measured is in `docs/V22_MISSING_CELLS_BACKTEST.md` "
+        "(`scripts/v22_missing_cells_backtest.py`, D070). A reference maximum taken from few "
+        "rows was exceeded by later units there; give such a cell a cap with margin."),
         "",
         "## Commands",
         "",
@@ -549,7 +556,7 @@ def render_doc(plan: dict) -> str:
         "```bash",
         "uv run python scripts/v22_missing_cells.py plan          # rewrite this page and PLAN.json",
         "uv run python scripts/v22_missing_cells.py plan --check  # exit 1 if either is stale",
-        "uv run python scripts/v22_missing_cells.py run --dry-run --max-usd 1  # show batches only",
+        "uv run python scripts/v22_missing_cells.py run --dry-run --max-usd 1  # commands and what the cap admits",
         "```",
         "",
     ]
@@ -617,11 +624,14 @@ def cmd_plan(a) -> int:
 # -------------------------------------------------------------------------- run
 class Budget:
     """Spend of this invocation against explicit caps. `allows` is asked with
-    the worst case of the next batch, so a cap is passed by at most rounding."""
+    the reference maximum of the next batch. A batch that costs more than its
+    reference maximum can pass a cap by the difference; how often that happened
+    on measured cells is in docs/V22_MISSING_CELLS_BACKTEST.md."""
 
     def __init__(self, max_usd: float | None, max_tokens: int | None):
         self.max_usd, self.max_tokens = max_usd, max_tokens
         self.usd, self.tokens = 0.0, 0
+        self.dry_run_stopped = False
 
     def allows(self, usd: float | None, tokens: float) -> bool:
         if self.max_tokens is not None and self.tokens + tokens > self.max_tokens:
@@ -635,6 +645,25 @@ class Budget:
     def add(self, usd: float | None, tokens: int) -> None:
         self.usd += usd or 0.0
         self.tokens += tokens
+
+
+def dry_run_admission(budget: Budget, units: int, batch: int, usd_per_unit: float | None,
+                      tokens_per_unit: float) -> tuple[int, int]:
+    """What the guard would admit if every unit cost the reference maximum:
+    (units, launches). Charges that worst case to `budget` so later cells of
+    the same dry run see what is left. As in a real run, the first batch that
+    does not fit ends the run: nothing after it is admitted. No row, no
+    journal, no model call."""
+    admitted = launches = 0
+    while admitted < units and not budget.dry_run_stopped:
+        b = min(batch, units - admitted)
+        usd = None if usd_per_unit is None else b * usd_per_unit
+        if not budget.allows(usd, b * tokens_per_unit):
+            budget.dry_run_stopped = True
+            break
+        budget.add(usd, math.ceil(b * tokens_per_unit))
+        admitted, launches = admitted + b, launches + 1
+    return admitted, launches
 
 
 def journal(row: dict) -> None:
@@ -692,12 +721,16 @@ def run_agent_shard(cell, i, n, st, ref, a, budget, prices, launch) -> str:
         if st["pending_after_non_provider_error"] and not a.retry_nonprovider:
             return "nonprovider"
         batch = min(a.batch, len(st["pending"]))
+        argv = [*runner_argv(cell, i, n, a.workers), "--max-jobs", str(batch)]
+        # an unpriced family without a token cap has no budget at all: refused below
+        if a.dry_run and (worst_usd is not None or budget.max_tokens is not None):
+            n_pend = len(st["pending"])
+            adm, k = dry_run_admission(budget, n_pend, a.batch, worst_usd, worst_tok)
+            print("DRY-RUN", " ".join(argv), f"# pending={n_pend}; at the reference maximum "
+                  f"the caps admit {adm} of {n_pend} episodes in {k} launches")
+            return "dry_run" if adm == n_pend else f"dry_run:cap_admits_{adm}_of_{n_pend}"
         if not budget.allows(None if worst_usd is None else batch * worst_usd, batch * worst_tok):
             return "budget"
-        argv = [*runner_argv(cell, i, n, a.workers), "--max-jobs", str(batch)]
-        if a.dry_run:
-            print("DRY-RUN", " ".join(argv), f"# pending={len(st['pending'])}")
-            return "dry_run"
         before = len(read_rows(path))
         rc = launch(argv)
         new = read_rows(path)[before:]
@@ -733,16 +766,21 @@ def run_vlm_cell(cell, c, a, budget, prices, launch) -> str:
         if c["complete"]:
             return "done"
         batch = min(a.batch * 5, c["missing"])
-        if not budget.allows(batch * ref["max_cost_usd_per_request"],
-                             batch * ref["max_tokens_per_request"]):
-            return "budget"
         argv = ["-u", "scripts/run_vlm_ocr_floor.py", "transcribe", "--noise", cell["noise"],
                 "--pool-root", pool["root"], "--pool-tag", cell["tag"],
                 "--out-root", str(VLM_ROOT), "--seeds", pool["seeds"],
                 "--workers", str(a.workers), "--limit", str(batch)]
         if a.dry_run:
-            print("DRY-RUN", " ".join(argv), f"# missing={c['missing']}")
-            return "dry_run"
+            adm, k = dry_run_admission(budget, c["missing"], a.batch * 5,
+                                       ref["max_cost_usd_per_request"],
+                                       ref["max_tokens_per_request"])
+            print("DRY-RUN", " ".join(argv), f"# missing={c['missing']}; at the reference "
+                  f"maximum the caps admit {adm} of {c['missing']} requests in {k} launches")
+            return "dry_run" if adm == c["missing"] else (
+                f"dry_run:cap_admits_{adm}_of_{c['missing']}")
+        if not budget.allows(batch * ref["max_cost_usd_per_request"],
+                             batch * ref["max_tokens_per_request"]):
+            return "budget"
         before = len(read_rows(usage))
         rc = launch(argv)
         new = read_rows(usage)[before:]
@@ -818,7 +856,9 @@ def cmd_run(a, launch=_launch, probe_fn=probe) -> int:
                 res = "done"
                 for (i, n), st in zip(cell["shards"], c["shards"], strict=True):
                     r = run_agent_shard(cell, i, n, st, ref, a, budget, prices, launch)
-                    if r not in ("done", "dry_run"):
+                    if r.startswith("dry_run:"):
+                        res = r if res in ("done", "dry_run") else res + "+" + r.split(":")[1]
+                    elif r not in ("done", "dry_run"):
                         res = r
                         if r in ("budget", "quota", "locked"):
                             break
@@ -828,10 +868,11 @@ def cmd_run(a, launch=_launch, probe_fn=probe) -> int:
             break
         if a.dry_run and res == "done":
             res = outcomes[cell["id"]] = "dry_run"
-        if res not in ("done", "dry_run"):
+        if res not in ("done", "dry_run") and not res.startswith("dry_run:"):
             code = EXIT_ERRORS
-    print(json.dumps({"outcomes": outcomes, "spent_usd_this_run": round(budget.usd, 6),
-                      "spent_tokens_this_run": budget.tokens, "exit": code}, indent=1))
+    spent = ("dry_run_charged_at_reference_max" if a.dry_run else "spent")
+    print(json.dumps({"outcomes": outcomes, f"{spent}_usd_this_run": round(budget.usd, 6),
+                      f"{spent}_tokens_this_run": budget.tokens, "exit": code}, indent=1))
     return code
 
 

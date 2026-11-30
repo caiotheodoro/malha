@@ -36,6 +36,8 @@ The committed agent rows hold 57 quota error rows between 2026-11-30T07:15:27Z a
 - A non-provider error (anything but `quota` / `transient`) is not retried: the shard stops and the cell is listed as pending after a non-provider error. Retrying it is a disclosed decision (`--retry-nonprovider`, D054: report the contrast with and without that world).
 - No credential or no pool on disk is exit 2 with nothing written. The guard writes no episode row; rows come only from the runners. Each batch is appended to `results/v22/missing_cells/run_journal.jsonl`.
 - Estimates never enter an episode file, a table or the paper.
+- `run --dry-run` launches nothing and writes nothing. For each command it prints how many units the caps would admit if every unit cost the reference maximum, in run order and stopping at the first batch that does not fit, as a real run does.
+- How the estimator and the guard's per-unit worst case behaved on cells that are already measured is in `docs/V22_MISSING_CELLS_BACKTEST.md` (`scripts/v22_missing_cells_backtest.py`, D070). A reference maximum taken from few rows was exceeded by later units there; give such a cell a cap with margin.
 
 ## Commands
 
@@ -44,7 +46,7 @@ Prerequisites for every cell: `uv sync --extra dev`, Tesseract with the `por` da
 ```bash
 uv run python scripts/v22_missing_cells.py plan          # rewrite this page and PLAN.json
 uv run python scripts/v22_missing_cells.py plan --check  # exit 1 if either is stale
-uv run python scripts/v22_missing_cells.py run --dry-run --max-usd 1  # show batches only
+uv run python scripts/v22_missing_cells.py run --dry-run --max-usd 1  # commands and what the cap admits
 ```
 
 ### `vlm/v22_subtle/noisy_scan`

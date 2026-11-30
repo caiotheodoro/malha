@@ -18,6 +18,9 @@ $PY scripts/build_v22_h5.py
 $PY scripts/build_v22_texture_fp.py
 # agent false positives: population, audit sheets, post hoc bound (D064)
 $PY scripts/build_v22_fp_audit.py
+# post hoc format-tolerant date floor on the H5 cell: analysis only, from its committed rows
+# (D065; `run` needs pool worlds and is not part of the rebuild). Cited by the paper (D068).
+$PY scripts/posthoc_date_floor.py build > /dev/null
 $PY scripts/build_v22_paper.py
 # post hoc robustness: world-level deltas, jackknife, interval methods, price sensitivity (D062)
 $PY scripts/build_v22_robustness.py

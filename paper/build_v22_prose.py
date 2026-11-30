@@ -5,10 +5,15 @@ Owner: paper/. Reads committed artifacts only and writes
   paper/tables/v22_prose_macros.tex   \\newcommand definitions (one per number)
   paper/tables/v22_perworld.tex       per-world split of the H1-H4 and floor-vs-hybrid contrasts
   paper/tables/v22_replication.tex    v2.1 claims next to the same contrast on the regenerated pool
+  paper/tables/v22_h5_date_floor.tex  H5 against the post hoc format-tolerant date floor (D065)
   paper/tables/v22_prose_numbers.json everything above, unrounded, for audit
 
 The H5-by-class macros (\\vttHfiveSurface*, \\vttHfiveSem*, \\vttHfiveNoSurf*, ...) are read
 from results/v22/h5_decomposition.json (scripts/build_v22_h5.py; docs/DECISIONS.md D058).
+
+The \\vttHfiveDateTol* macros and v22_h5_date_floor.tex are read from
+results/v22/posthoc_date_floor/date_floor_counterfactual.json (scripts/posthoc_date_floor.py;
+docs/DECISIONS.md D065, cited from the paper by D068). Every such number is post hoc.
 
 Inputs: results/v22/episodes_v22.jsonl, results/v22/registered_analysis.json,
 results/v2/analysis.json. Contrasts that the registered analysis does not carry are
@@ -33,6 +38,7 @@ OUT = REPO / "paper" / "tables"
 EPISODES = REPO / "results/v22/episodes_v22.jsonl"
 REGISTERED = REPO / "results/v22/registered_analysis.json"
 LEGACY = REPO / "results/v2/analysis.json"
+DATE_FLOOR = REPO / "results/v22/posthoc_date_floor/date_floor_counterfactual.json"
 SELF = "paper/build_v22_prose.py"
 
 FLOOR = "ocr_rules_book4"
@@ -354,6 +360,87 @@ def write_outputs(numbers: dict, post: dict, regc: dict) -> None:
             "rewrite the H5 prose"
         assert all(t["fp_on_texture_matched_class"] == 0 for k, t in tx.items()
                    if not k.startswith("agent_")), "a floor has texture false positives: say so"
+    # H5 against the format-tolerant date floor: post hoc measurement (D065, cited by D068)
+    date_floor_table = None
+    if c5["status"] == "ok" and DATE_FLOOR.exists():
+        df = json.loads(DATE_FLOOR.read_text())
+        assert df["status"] == "post_hoc", "the date-floor artifact must say it is post hoc"
+        rg5 = df["registered_h5_frozen_floor_vs_agent"]
+        assert abs(rg5["point"] - c5["point"]) < 1e-6, "date-floor artifact is stale"
+        arm = df["cell"]["primary_counterfactual_arm"]
+        any_arm = df["cell"]["sensitivity_arm"]
+        tv, sv = df["variants"][arm], df["variants"][any_arm]
+        assert tv["status"] == "post_hoc" and sv["status"] == "post_hoc"
+        ta_, dcl = tv["contrasts_vs_agent"]["all_classes"], tv["date_class"]
+        par, strict = tv["frozen_floor_minus_date_tolerant_floor"], tv["strict_cap3_vs_agent"]
+        gd, orig = tv["grid_decisions"]["date_tolerant_floor"], df["original_wording_pool_no_regression"]
+        txf, prox = df["texture_false_positives"][arm], df["d058_proxy_vs_measurement"]
+        m["HfiveDateTolArm"] = tt(arm)
+        m["HfiveDateTolTP"] = str(dcl["date_tolerant_floor"]["tp"])
+        m["HfiveDateTolN"] = str(dcl["date_tolerant_floor"]["defects"])
+        m["HfiveDateTolClassFP"] = str(dcl["date_tolerant_floor"]["fp"])
+        m["HfiveDateTolBenignFP"] = str(txf["fp_on_benign_canhoto_stamp"])
+        m["HfiveDateTolDelta"] = brl(ta_["point"]); m["HfiveDateTolCI"] = ci(ta_["ci95"])
+        m["HfiveDateTolWorlds"] = str(ta_["n_worlds"])
+        m["HfiveDateTolAgentCheaper"] = str(ta_["n_b_cheaper"])
+        m["HfiveDateTolFloorCheaper"] = str(ta_["n_a_cheaper"])
+        m["HfiveDateTolTied"] = str(ta_["n_tied"])
+        m["HfiveDateTolFloorEL"] = brl(ta_["mean_a"], sign=False)
+        m["HfiveDateTolParserDelta"] = brl(par["point"]); m["HfiveDateTolParserCI"] = ci(par["ci95"])
+        m["HfiveDateTolStrictDelta"] = brl(strict["point"]); m["HfiveDateTolStrictCI"] = ci(strict["ci95"])
+        m["HfiveDateTolGridCells"] = str(sum(gd.values()))
+        m["HfiveDateTolGridSupported"] = str(gd.get("supported_direction", 0))
+        m["HfiveDateTolGridUnresolved"] = str(gd.get("not_resolved", 0))
+        m["HfiveDateTolGridOpposite"] = str(gd.get("opposite_direction", 0))
+        m["HfiveDateTolOrigSame"] = str(orig[arm]["worlds_with_identical_findings"])
+        m["HfiveDateTolOrigN"] = str(orig["n_worlds"])
+        numbers["H5_date_tolerant_floor"] = {
+            "source": DATE_FLOOR.relative_to(REPO).as_posix(), "status": df["status"],
+            "decision_entry": df["decision_entry"], "arm": arm, "all_classes_vs_agent": ta_,
+            "date_class": dcl, "frozen_minus_tolerant": par, "strict_cap3_vs_agent": strict,
+            "grid_decisions": gd, "texture_false_positives": txf,
+            "original_wording_pool": {"n_worlds": orig["n_worlds"], **orig[arm]},
+            "d058_proxy_point_difference": prox["point_difference"], "limits": df["limits"]}
+        # what the prose says about this measurement; stop if a rebuild disagrees
+        assert ta_["decision"] == "not_resolved" and ta_["point"] < 0, "rewrite the H5 date-floor prose"
+        assert ta_["n_a_cheaper"] > ta_["n_b_cheaper"], "rewrite the H5 date-floor prose"
+        assert gd.get("supported_direction", 0) == 0, "rewrite the H5 date-floor prose"
+        assert strict["decision"] == "not_resolved", "rewrite the H5 date-floor prose"
+        assert dcl["date_tolerant_floor"]["tp"] == dcl["date_tolerant_floor"]["defects"]
+        assert dcl["date_tolerant_floor"]["fp"] == 0 and txf["fp_on_benign_canhoto_stamp"] == 0
+        assert orig[arm]["worlds_with_identical_findings"] == orig["n_worlds"]
+        assert abs(prox["point_difference"]) < 1e-6, "the measurement no longer equals the D058 proxy"
+        assert sv["contrasts_vs_agent"]["all_classes"]["point"] == ta_["point"], \
+            "the day-window sensitivity differs: report it"
+
+        def drow(label, c, status):
+            return (f"{label} & {brl(c['point'])} {ci(c['ci95'])} & {c['decision'].replace('_', ' ')} & "
+                    f"{c['n_b_cheaper']} / {c['n_a_cheaper']} / {c['n_tied']} & {status} \\\\\n")
+        fr_ = dcl["frozen_floor"]
+        dt = [f"% auto-generated by {SELF} from {DATE_FLOOR.relative_to(REPO).as_posix()} "
+              f"(scripts/posthoc_date_floor.py; D065) — do not hand-edit "
+              f"(Delta = EL(floor) - EL(agent); every row but the first is post hoc)\n",
+              "\\begin{tabular}{lrlrl}\n\\toprule\n",
+              "floor against the text agent & $\\Delta$EL [95\\% CI], BRL & reading & "
+              "agent / floor cheaper / tied & status \\\\\n\\midrule\n",
+              drow(f"{tt(df['cell']['frozen_floor'])} (frozen; date-format defects "
+                   f"{fr_['tp']}/{fr_['defects']})", rg5, "registered H5"),
+              drow(f"{tt(arm)} (date-format defects {dcl['date_tolerant_floor']['tp']}/"
+                   f"{dcl['date_tolerant_floor']['defects']})", ta_, "post hoc"),
+              drow(f"{tt(any_arm)} (no day window)", sv["contrasts_vs_agent"]["all_classes"],
+                   "post hoc, sensitivity"),
+              drow(f"{tt(arm)}, three semantic classes only",
+                   tv["contrasts_vs_agent"]["semantic_classes_only"], "post hoc"),
+              drow(f"{tt(arm)}, strict citation reading", strict, "post hoc"),
+              "\\midrule\n"]
+        for cellk, v in sorted(tv["price_grid_vs_agent"].items()):
+            prof, price = cellk.rsplit("_r", 1)
+            if cellk == "neutral_r250":
+                continue                                  # the second row
+            dt.append(drow(f"{tt(arm)}; \\texttt{{{prof}}}, FP R\\${brl(int(price), sign=False)}",
+                           v["date_tolerant_floor"], "post hoc"))
+        dt.append("\\bottomrule\n\\end{tabular}\n")
+        date_floor_table = "".join(dt)
     for h, pre in (("H1", "Hone"), ("H2", "Htwo"), ("H3", "Hthree")):
         rs = reg[h].get("retry_sensitivity")
         if rs:
@@ -407,6 +494,8 @@ def write_outputs(numbers: dict, post: dict, regc: dict) -> None:
                  f"{c['n_negative']} / {c['n_positive']} \\\\\n")
     r.append("\\bottomrule\n\\end{tabular}\n")
     (OUT / "v22_replication.tex").write_text("".join(r))
+    if date_floor_table:
+        (OUT / "v22_h5_date_floor.tex").write_text(date_floor_table)
     (OUT / "v22_prose_numbers.json").write_text(json.dumps(numbers, indent=1, sort_keys=True, default=str) + "\n")
 
 

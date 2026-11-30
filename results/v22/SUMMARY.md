@@ -201,3 +201,18 @@ Texture items in the slice: 105 decoy receipts, 105 paraphrased purchase DANFEs,
 | `ocr_rules` | clean | 30 | 2 | 0 | 0 |
 | `ocr_rules` | mild_scan | 30 | 2 | 0 | 0 |
 | `ocr_rules` | noisy_scan | 30 | 10 | 0 | 0 |
+
+
+## H5 against a floor that parses the date format (POST HOC, D065)
+
+Source: `results/v22/posthoc_date_floor/date_floor_counterfactual.json` (`scripts/posthoc_date_floor.py`). Not a registered reading; H5 as registered is the first row and is unchanged. `ocr_rules_book4_datetol` is the frozen `ocr_rules_book4` plus one rule, written outside `src/` after the registered result and the stamp format were known, that widens how a delivery-stamp date is recognised. Cell: v22_subtle clean, 30 worlds, agent `agent_v2_fixed+glm-flash`. Delta = EL(floor) - EL(agent); positive = agent cheaper.
+
+| floor | status | date-format defects found | Delta [95% CI] | reading | agent / floor / tied |
+|---|---|---|---|---|---|
+| `ocr_rules_book4` (frozen) | registered H5 | 0/15 | +7,514 [+3,481, +11,841] | supported direction | 18 / 12 / 0 |
+| `ocr_rules_book4_datetol` | post hoc | 15/15 | -927 [-3,455, +1,190] | not resolved | 11 / 18 / 1 |
+
+- The wider floor raises 0 false positives of the class and 0 on benign stamps of the new format; on the original wording (v22 clean) its findings equal the frozen floor's in 60 of 60 worlds.
+- Registered price cells against the wider floor: 0 favour the agent, 4 not resolved, 2 favour the floor. Strict citation reading: -1,298 [-3,907, +925].
+- Semantic classes only: +1,194 [+298, +2,326]. Frozen floor minus wider floor: +8,441 [+4,940, +12,139].
+- Limits, as the artifact states them: post hoc: the rule was written knowing the stamp format of the slice; clean scans only: the agent was not run on this slice under scan noise; one agent arm, one episode per world, 30 worlds, 15 date-format defects; widens the date parser only; no rule was added for the semantic classes.

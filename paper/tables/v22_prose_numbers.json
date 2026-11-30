@@ -88,6 +88,119 @@
   "status": "ok",
   "verdict": "supported"
  },
+ "H5_date_tolerant_floor": {
+  "all_classes_vs_agent": {
+   "ci95": [
+    -3454.811,
+    1189.8906666666667
+   ],
+   "ci95_bca": [
+    -4204.919666666667,
+    873.7773333333333
+   ],
+   "classes": "all",
+   "decision": "not_resolved",
+   "mean_a": 6985.0216666666665,
+   "mean_b": 7911.871,
+   "n_a_cheaper": 18,
+   "n_b_cheaper": 11,
+   "n_tied": 1,
+   "n_worlds": 30,
+   "perm_p": 0.5064493550644935,
+   "point": -926.8493333333333,
+   "sign_test_p": 0.26493089646101
+  },
+  "arm": "ocr_rules_book4_datetol",
+  "d058_proxy_point_difference": 0.0,
+  "date_class": {
+   "agent": {
+    "defects": 15,
+    "fn": 0,
+    "fp": 0,
+    "miss_loss_per_world": 0.0,
+    "tp": 15
+   },
+   "date_tolerant_floor": {
+    "defects": 15,
+    "fn": 0,
+    "fp": 0,
+    "miss_loss_per_world": 0.0,
+    "tp": 15
+   },
+   "frozen_floor": {
+    "defects": 15,
+    "fn": 15,
+    "fp": 0,
+    "miss_loss_per_world": 8440.624,
+    "tp": 0
+   }
+  },
+  "decision_entry": "docs/DECISIONS.md D065",
+  "frozen_minus_tolerant": {
+   "ci95": [
+    4939.515,
+    12138.596
+   ],
+   "ci95_bca": [
+    5168.694666666666,
+    12442.320666666667
+   ],
+   "decision": "supported_direction",
+   "mean_a": 15425.645666666667,
+   "mean_b": 6985.0216666666665,
+   "n_a_cheaper": 0,
+   "n_b_cheaper": 15,
+   "n_tied": 15,
+   "n_worlds": 30,
+   "perm_p": 0.00019998000199980003,
+   "point": 8440.624,
+   "sign_test_p": 6.103515625e-05
+  },
+  "grid_decisions": {
+   "not_resolved": 4,
+   "opposite_direction": 2
+  },
+  "limits": [
+   "post hoc: the rule was written knowing the stamp format of the slice",
+   "clean scans only: the agent was not run on this slice under scan noise",
+   "one agent arm, one episode per world, 30 worlds, 15 date-format defects",
+   "widens the date parser only; no rule was added for the semantic classes"
+  ],
+  "original_wording_pool": {
+   "n_added_findings": 0,
+   "n_worlds": 60,
+   "worlds_with_identical_findings": 60
+  },
+  "source": "results/v22/posthoc_date_floor/date_floor_counterfactual.json",
+  "status": "post_hoc",
+  "strict_cap3_vs_agent": {
+   "ci95": [
+    -3907.3016666666667,
+    925.3726666666666
+   ],
+   "ci95_bca": [
+    -4500.795,
+    630.2246666666666
+   ],
+   "decision": "not_resolved",
+   "mean_a": 6985.0216666666665,
+   "mean_b": 8282.765666666666,
+   "n_a_cheaper": 20,
+   "n_b_cheaper": 9,
+   "n_tied": 1,
+   "n_worlds": 30,
+   "perm_p": 0.34566543345665435,
+   "point": -1297.744,
+   "sign_test_p": 0.06142834573984146
+  },
+  "texture_false_positives": {
+   "fp_on_benign_canhoto_stamp": 0,
+   "fp_on_texture_any_class": 0,
+   "fp_on_texture_matched_class": 0,
+   "fp_total": 2,
+   "worlds": 30
+  }
+ },
  "generated_by": "paper/build_v22_prose.py",
  "inputs": [
   "results/v22/episodes_v22.jsonl",

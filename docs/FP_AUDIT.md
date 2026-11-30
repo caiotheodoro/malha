@@ -89,6 +89,18 @@ step-by-step guide for the person judging is `docs/FP_AUDIT_REVIEWER.md`.
 attestations and lists warnings; it does not judge, and its string matches are
 not an estimate of anything.
 
+## Review instrument (D078)
+
+Added after D071, with no verdict entered. `scripts/fp_review.py` checks that
+the evidence of every sampled item is complete
+(`results/v22/fp_audit/instrument/READINESS.md`), gives each item a checklist,
+runs a rehearsal that asks for no verdict on practice items outside the sample
+(`results/v22/fp_audit/rehearsal/`), takes a person through the sheet at a
+terminal, and freezes two raters' independent sheets by hash before they
+reconcile. Reconciliation never edits a sheet under `verdicts/`, so the kappa
+and the estimate below stay on the independent verdicts.
+`docs/FP_AUDIT_INSTRUMENT.md`.
+
 ## What the script does with verdicts
 
 It refuses ids outside the sample, codes outside the table, verdicts without an

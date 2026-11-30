@@ -2691,3 +2691,92 @@ number is then left unused, not reassigned. Withdrawing D072 also withdraws
 the ported clauses and test above, which use its macros. If the integration is
 abandoned, the worker branches are unchanged and carry their original
 numbering.
+
+## D078 (wave-3 lane `fp-audit-instrument`) — POST HOC: the false-positive hand audit gets a review instrument: readiness check, checklists, a rehearsal without verdicts, a terminal loop and a reconciliation lock; still no human verdict (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no shard, no sealed result input and no earlier entry of this
+file. `scripts/build_v22_fp_audit.py`, `scripts/build_v22_fp_evidence.py`,
+`scripts/check_v22_fp_verdicts.py`, the D064 population, sample, sheets, key,
+report and tables and the D071 evidence are byte-identical to before. No
+episode was run or rescored and no reported number changes. Numbers are not
+repeated here; each bullet names the artifact that holds them.
+
+- **What was open.** After D071 a reviewer had evidence sheets and a checker
+  for a returned CSV. Nothing said whether the evidence of every sampled item
+  was complete enough to judge from, or how many items need a scan image or a
+  search in the world's files. The reviewer still filled a CSV of the whole
+  sample by hand. There was no way to practise that did not mean reading a
+  sampled item before judging it. For two raters there was a blank worksheet
+  and no rule about what happens to the independent verdicts once the two
+  people talk.
+- **What is added.** `scripts/fp_review.py`, with these commands.
+  `readiness` recomputes from the blind sheet and the evidence whether each
+  sampled item has its evidence, and what judging it requires
+  (`results/v22/fp_audit/instrument/READINESS.json`, `READINESS.md`,
+  `checklists.jsonl`); with `--pool` it compares every scan image named by
+  the evidence with the regenerated world by SHA-256. `checklist` prints the
+  steps of one item. `rehearse` is the review loop with no verdict. `review`
+  takes a person through the sheet at a terminal and writes their CSV and a
+  session log. `attest` asks the attestation questions. `status` prints
+  progress as counts. `reconcile lock|open|check` is the two-rater workflow.
+  `scripts/build_v22_fp_rehearsal.py` builds the practice items
+  (`results/v22/fp_audit/rehearsal/`). `docs/FP_AUDIT_INSTRUMENT.md` is the
+  workflow; `tests/test_v22_fp_instrument.py` covers it. The offline checks
+  run from `scripts/rebuild_v22.sh`.
+- **Fixed by this entry, before any verdict exists.** (a) The practice items:
+  false positives outside the D064 sample whose world (pool, seed) no sampled
+  item uses, the first `N_PRACTICE` by SHA-256 over the seed string
+  `malha-v22-fp-rehearsal-1`. (b) A person rehearses on practice items only.
+  (c) The independent sheets are locked by hash before reconciliation and are
+  never edited by it; κ and the D064 estimate are computed from them as
+  locked. (d) A resolution names both raters or a third person; one rater
+  alone cannot resolve; an item may stay unresolved. (e) Resolved codes are
+  reported beside the independent ones and are not fed to
+  `build_v22_fp_audit.py`. (f) The OCR-confidence value below which the
+  checklist says not to rely on the OCR text (`OCR_LOOK_TWICE`); it changes a
+  sentence on a checklist and nothing else.
+- **Blinding.** `fp_review.py` reads the blind sheets, the D071 evidence, the
+  cell names of `fp_audit.json` and, for `review`, `status` and `reconcile`,
+  the sheets under `verdicts/` it was asked about. It does not read
+  `sheets/key.csv`, `fp_population.jsonl` or a world's truth files; a test
+  observes the files opened by `readiness` and the program walk. The practice
+  builder does open `fp_population.jsonl`, which the D071 builder does not:
+  it copies the eight blind fields of the practice items and reads `sampled`;
+  a test checks its outputs for arm and category strings. Practice items
+  remain in the population as unsampled members of their strata; the sample,
+  the weights and the estimate are unchanged.
+- **What this is not.** No verdict was entered, by a person or a program:
+  `verdicts/` and `reconciliation/` hold only their READMEs, `fp_audit.json`
+  says `not_done`, the tables print "not audited". No reviewer has rehearsed;
+  `rehearse --auto` is a program taking each item through the rendering and
+  answering nothing. The tests drive the loop with scripted input and codes
+  chosen by position in temporary directories, as the D071 tests do; they show
+  the files are well formed, not that a person can use the tool or that it
+  does not steer. The readiness counts describe the reviewer's work over all
+  items together; they are not by arm and are not an estimate of how many
+  claims are true. The terminal check on `review` and `attest` stops a
+  pipeline, not a determined program: the attestation is a statement by the
+  person filing it.
+- **Limits.** Whether the scan images of a regenerated pool equal the hashes
+  in the evidence is checked by `readiness --pool`; what was observed on this
+  branch is in `docs/W3_FP_AUDIT_INSTRUMENT_REPORT.md`, not in a committed
+  result file, because it depends on a scratch pool. The proposed
+  `evidence_checked` text makes agreement easy; a step answered "y" is the
+  reviewer's statement. The practice items are few, are not a sample, and do
+  not have the sample's mix of noise levels and classes.
+
+Reversal clause: delete `scripts/fp_review.py`,
+`scripts/build_v22_fp_rehearsal.py`, `results/v22/fp_audit/instrument/`,
+`rehearsal/` and `reconciliation/`, `docs/FP_AUDIT_INSTRUMENT.md`, the test,
+the five lines in `scripts/rebuild_v22.sh`, the two Makefile targets and the
+paragraphs added to `docs/FP_AUDIT.md`, `docs/FP_AUDIT_REVIEWER.md` and
+`verdicts/README.md`; D064 and D071 are then as they were, and a CSV filled by
+hand remains valid throughout. If a completed sheet or a rehearsal log shows
+that the checklist, the letter prompt or the proposed `evidence_checked`
+steered verdicts, the affected part is withdrawn by a dated entry and the
+sheet is reported with the tool it was filled with. If the practice rule must
+change after someone has rehearsed, the old practice set is kept beside the
+new one. If resolved codes are ever used in an estimate, that is a new entry
+under the reversal clauses of D057 and D058, with rule (e) superseded there.

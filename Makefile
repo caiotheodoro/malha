@@ -2,7 +2,7 @@
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
         provenance-gate frozen-gate export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
-        hf-artifacts hf-check hf-plan
+        hf-artifacts hf-check hf-plan fp-readiness fp-status
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -111,3 +111,10 @@ hf-check:    ## verify the built folder against its manifest and the committed i
 
 hf-plan:     ## dry-run upload plan against the public remote state; uploads nothing
 	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX)
+
+fp-readiness:  ## D078: is every sampled false positive's evidence complete; with POOL=<scratch> also compare scan images
+	uv run python scripts/fp_review.py readiness --check $(if $(POOL),--pool $(POOL),)
+	uv run python scripts/build_v22_fp_rehearsal.py --check
+
+fp-status:   ## D078: progress of the hand audit per filed sheet (counts only, no code)
+	uv run python scripts/fp_review.py status

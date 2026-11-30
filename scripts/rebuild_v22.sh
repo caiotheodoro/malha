@@ -20,6 +20,11 @@ $PY scripts/build_v22_texture_fp.py
 $PY scripts/build_v22_fp_audit.py
 $PY scripts/build_v22_fp_evidence.py --check   # offline; a rebuild needs --pool <scratch>
 $PY scripts/check_v22_fp_verdicts.py
+# review instrument (D078): evidence readiness, practice set, program walk; all offline, no verdict
+$PY scripts/fp_review.py readiness
+$PY scripts/build_v22_fp_rehearsal.py --check
+$PY scripts/fp_review.py rehearse --auto --set sample > /dev/null
+$PY scripts/fp_review.py rehearse --auto --set rehearsal > /dev/null
 $PY scripts/build_v22_paper.py
 # post hoc robustness: world-level deltas, jackknife, interval methods, price sensitivity (D062)
 $PY scripts/build_v22_robustness.py

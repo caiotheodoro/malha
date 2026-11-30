@@ -1,0 +1,2339 @@
+{
+ "agent": {
+  "any_class": {
+   "false_positives_considered": 47,
+   "findings": 13,
+   "findings_by_kind": {
+    "benign_canhoto_stamp": 0,
+    "benign_narration_suffix": 2,
+    "decoy_receipt": 0,
+    "paraphrased_purchase_danfe": 11
+   },
+   "items": 13,
+   "items_by_kind": {
+    "benign_canhoto_stamp": 0,
+    "benign_narration_suffix": 2,
+    "decoy_receipt": 0,
+    "paraphrased_purchase_danfe": 11
+   },
+   "share_of_false_positives": {
+    "k": 13,
+    "n": 47,
+    "rate": 0.2765957446808511,
+    "wilson95": [
+     0.16936563369682642,
+     0.41758563624878886
+    ]
+   },
+   "world_bootstrap": {
+    "ci95_percentile": [
+     6,
+     22
+    ],
+    "leave_one_world_out_range": [
+     10,
+     13
+    ],
+    "max_in_one_world": 3,
+    "n_resamples": 10000,
+    "seed": 11,
+    "total": 13
+   },
+   "worlds_with_one": 9
+  },
+  "citation_audit": {
+   "cites_no_scan": 21,
+   "cites_only_non_texture_scans": 7,
+   "cites_texture_item_d058": 13,
+   "names_texture_document_without_its_scan": 6
+  },
+  "discrimination_by_kind": {
+   "benign_canhoto_stamp": {
+    "agent_false_positives_claiming_class": 0,
+    "agent_recall_on_class": {
+     "k": 15,
+     "n": 15,
+     "rate": 1.0,
+     "wilson95": [
+      0.7961166989641515,
+      1.0
+     ]
+    },
+    "false_alarm_same_class": {
+     "k": 0,
+     "n": 105,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.035294076929109894
+     ]
+    },
+    "false_alarm_same_or_sibling_class_linked": {
+     "k": 1,
+     "n": 105,
+     "rate": 0.009523809523809525,
+     "wilson95": [
+      0.0016831692328561944,
+      0.0519862586118897
+     ]
+    },
+    "floor_recall_on_class": {
+     "k": 0,
+     "n": 15,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.20388330103584862
+     ]
+    },
+    "imitates": "scan_cutoff_delivery",
+    "named_in_9_3": false
+   },
+   "benign_narration_suffix": {
+    "agent_false_positives_claiming_class": 1,
+    "agent_recall_on_class": {
+     "k": 2,
+     "n": 15,
+     "rate": 0.13333333333333333,
+     "wilson95": [
+      0.03736125910306537,
+      0.37881982832322364
+     ]
+    },
+    "false_alarm_same_class": {
+     "k": 1,
+     "n": 240,
+     "rate": 0.004166666666666667,
+     "wilson95": [
+      0.0007358980250827037,
+      0.02322007258362979
+     ]
+    },
+    "false_alarm_same_or_sibling_class_linked": {
+     "k": 1,
+     "n": 240,
+     "rate": 0.004166666666666667,
+     "wilson95": [
+      0.0007358980250827037,
+      0.02322007258362979
+     ]
+    },
+    "floor_recall_on_class": {
+     "k": 0,
+     "n": 15,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.20388330103584862
+     ]
+    },
+    "imitates": "expense_personal_mixed",
+    "named_in_9_3": true
+   },
+   "decoy_receipt": {
+    "agent_false_positives_claiming_class": 1,
+    "agent_recall_on_class": {
+     "k": 14,
+     "n": 15,
+     "rate": 0.9333333333333333,
+     "wilson95": [
+      0.7018347012621998,
+      0.9881331045067315
+     ]
+    },
+    "false_alarm_same_class": {
+     "k": 0,
+     "n": 105,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.035294076929109894
+     ]
+    },
+    "false_alarm_same_or_sibling_class_linked": {
+     "k": 0,
+     "n": 105,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.035294076929109894
+     ]
+    },
+    "floor_recall_on_class": {
+     "k": 0,
+     "n": 15,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.20388330103584862
+     ]
+    },
+    "imitates": "scan_personal_expense",
+    "named_in_9_3": true
+   },
+   "paraphrased_purchase_danfe": {
+    "agent_false_positives_claiming_class": 5,
+    "agent_recall_on_class": {
+     "k": 4,
+     "n": 15,
+     "rate": 0.26666666666666666,
+     "wilson95": [
+      0.10897453325692374,
+      0.5195043405598057
+     ]
+    },
+    "false_alarm_same_class": {
+     "k": 3,
+     "n": 105,
+     "rate": 0.02857142857142857,
+     "wilson95": [
+      0.00976383903870233,
+      0.08065629063731557
+     ]
+    },
+    "false_alarm_same_or_sibling_class_linked": {
+     "k": 7,
+     "n": 105,
+     "rate": 0.06666666666666667,
+     "wilson95": [
+      0.03266588465602071,
+      0.1312556486825412
+     ]
+    },
+    "floor_recall_on_class": {
+     "k": 0,
+     "n": 15,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.20388330103584862
+     ]
+    },
+    "imitates": "scan_ineligible_credit_desc",
+    "named_in_9_3": true
+   }
+  },
+  "false_positives_citing_a_defect_anchor": 3,
+  "fp_total_by_scorer_mode": {
+   "permissive": 47,
+   "strict": 50,
+   "strict_cap1": 53,
+   "strict_cap3": 50
+  },
+  "grid": {
+   "d058|any_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 13,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "items": 13,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "worlds_with_one": 9
+   },
+   "d058|any_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 13,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "items": 13,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "worlds_with_one": 9
+   },
+   "d058|any_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 13,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "items": 13,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "worlds_with_one": 9
+   },
+   "d058|any_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 13,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "items": 13,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "worlds_with_one": 9
+   },
+   "d058|any_reworded_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "d058|any_reworded_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "d058|any_reworded_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "d058|any_reworded_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "d058|same_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "d058|same_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "d058|same_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "d058|same_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "d058|same_or_sibling_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 6,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 6,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 5
+   },
+   "d058|same_or_sibling_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 6,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 6,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 5
+   },
+   "d058|same_or_sibling_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 6,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 6,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 5
+   },
+   "d058|same_or_sibling_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 6,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 6,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 5
+   },
+   "first_citation|any_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 4
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 4
+    },
+    "worlds_with_one": 4
+   },
+   "first_citation|any_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 4
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 4
+    },
+    "worlds_with_one": 4
+   },
+   "first_citation|any_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 4
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 4
+    },
+    "worlds_with_one": 4
+   },
+   "first_citation|any_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 4
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 4
+    },
+    "worlds_with_one": 4
+   },
+   "first_citation|any_reworded_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_citation|any_reworded_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_citation|any_reworded_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_citation|any_reworded_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_citation|same_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_citation|same_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_citation|same_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_citation|same_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_citation|same_or_sibling_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_citation|same_or_sibling_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_citation|same_or_sibling_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_citation|same_or_sibling_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_three_citations|any_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 12,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 10
+    },
+    "items": 11,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 9
+    },
+    "worlds_with_one": 8
+   },
+   "first_three_citations|any_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 12,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 10
+    },
+    "items": 11,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 9
+    },
+    "worlds_with_one": 8
+   },
+   "first_three_citations|any_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 12,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 10
+    },
+    "items": 11,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 9
+    },
+    "worlds_with_one": 8
+   },
+   "first_three_citations|any_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 12,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 10
+    },
+    "items": 11,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 9
+    },
+    "worlds_with_one": 8
+   },
+   "first_three_citations|any_reworded_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "first_three_citations|any_reworded_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "first_three_citations|any_reworded_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "first_three_citations|any_reworded_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "first_three_citations|same_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_three_citations|same_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_three_citations|same_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_three_citations|same_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "first_three_citations|same_or_sibling_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 6,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 6,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 5
+   },
+   "first_three_citations|same_or_sibling_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 6,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 6,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 5
+   },
+   "first_three_citations|same_or_sibling_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 6,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 6,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 5
+   },
+   "first_three_citations|same_or_sibling_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 6,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 6,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 5
+   },
+   "linked_document|any_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 19,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 16
+    },
+    "items": 19,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 16
+    },
+    "worlds_with_one": 12
+   },
+   "linked_document|any_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 19,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 16
+    },
+    "items": 19,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 16
+    },
+    "worlds_with_one": 12
+   },
+   "linked_document|any_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 19,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 16
+    },
+    "items": 19,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 16
+    },
+    "worlds_with_one": 12
+   },
+   "linked_document|any_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 19,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 16
+    },
+    "items": 19,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 16
+    },
+    "worlds_with_one": 12
+   },
+   "linked_document|any_reworded_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "linked_document|any_reworded_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "linked_document|any_reworded_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "linked_document|any_reworded_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "linked_document|same_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "linked_document|same_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "linked_document|same_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "linked_document|same_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "linked_document|same_or_sibling_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 9,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 7
+    },
+    "items": 9,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 7
+    },
+    "worlds_with_one": 8
+   },
+   "linked_document|same_or_sibling_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 9,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 7
+    },
+    "items": 9,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 7
+    },
+    "worlds_with_one": 8
+   },
+   "linked_document|same_or_sibling_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 9,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 7
+    },
+    "items": 9,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 7
+    },
+    "worlds_with_one": 8
+   },
+   "linked_document|same_or_sibling_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 9,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 7
+    },
+    "items": 9,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 7
+    },
+    "worlds_with_one": 8
+   },
+   "scan_file_only|any_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 11,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "items": 11,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "worlds_with_one": 7
+   },
+   "scan_file_only|any_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 11,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "items": 11,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "worlds_with_one": 7
+   },
+   "scan_file_only|any_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 11,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "items": 11,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "worlds_with_one": 7
+   },
+   "scan_file_only|any_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 11,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "items": 11,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "worlds_with_one": 7
+   },
+   "scan_file_only|any_reworded_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 3,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 3,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 2
+   },
+   "scan_file_only|any_reworded_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 3,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 3,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 2
+   },
+   "scan_file_only|any_reworded_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 3,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 3,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 2
+   },
+   "scan_file_only|any_reworded_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 3,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 3,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 2
+   },
+   "scan_file_only|same_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 3,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 3,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 2
+   },
+   "scan_file_only|same_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 3,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 3,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 2
+   },
+   "scan_file_only|same_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 3,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 3,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 2
+   },
+   "scan_file_only|same_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 3,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 3,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 2
+   },
+   "scan_file_only|same_or_sibling_class|permissive": {
+    "false_positives_considered": 47,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 4
+   },
+   "scan_file_only|same_or_sibling_class|strict": {
+    "false_positives_considered": 50,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 4
+   },
+   "scan_file_only|same_or_sibling_class|strict_cap1": {
+    "false_positives_considered": 53,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 4
+   },
+   "scan_file_only|same_or_sibling_class|strict_cap3": {
+    "false_positives_considered": 50,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 4
+   }
+  },
+  "placebo_shifted_inventory": {
+   "d058|any_class": {
+    "placebo_max": 3,
+    "placebo_mean": 0.896551724137931,
+    "placebo_median": 1,
+    "placebo_min": 0,
+    "shifts": 29,
+    "shifts_at_or_above_true": 0,
+    "true_inventory": 13
+   },
+   "d058|same_class": {
+    "placebo_max": 0,
+    "placebo_mean": 0.0,
+    "placebo_median": 0,
+    "placebo_min": 0,
+    "shifts": 29,
+    "shifts_at_or_above_true": 0,
+    "true_inventory": 4
+   },
+   "linked_document|any_class": {
+    "placebo_max": 9,
+    "placebo_mean": 4.172413793103448,
+    "placebo_median": 4,
+    "placebo_min": 1,
+    "shifts": 29,
+    "shifts_at_or_above_true": 0,
+    "true_inventory": 19
+   },
+   "linked_document|same_or_sibling_class": {
+    "placebo_max": 3,
+    "placebo_mean": 1.1379310344827587,
+    "placebo_median": 1,
+    "placebo_min": 0,
+    "shifts": 29,
+    "shifts_at_or_above_true": 0,
+    "true_inventory": 9
+   }
+  },
+  "priced": {
+   "1500": {
+    "all_false_positives_per_world": 2350.0,
+    "rework_brl": 1500.0,
+    "same_class_per_world": 200.0,
+    "same_or_sibling_linked_per_world": 450.0
+   },
+   "250": {
+    "all_false_positives_per_world": 391.6666666666667,
+    "rework_brl": 250.0,
+    "same_class_per_world": 33.333333333333336,
+    "same_or_sibling_linked_per_world": 75.0
+   }
+  },
+  "primary": {
+   "false_positives_considered": 47,
+   "findings": 4,
+   "findings_by_kind": {
+    "benign_canhoto_stamp": 0,
+    "benign_narration_suffix": 1,
+    "decoy_receipt": 0,
+    "paraphrased_purchase_danfe": 3
+   },
+   "items": 4,
+   "items_by_kind": {
+    "benign_canhoto_stamp": 0,
+    "benign_narration_suffix": 1,
+    "decoy_receipt": 0,
+    "paraphrased_purchase_danfe": 3
+   },
+   "per_world": {
+    "718": 1,
+    "722": 1,
+    "727": 2
+   },
+   "rule": "d058",
+   "scope": "same_class",
+   "scorer_mode": "permissive",
+   "share_of_false_positives": {
+    "k": 4,
+    "n": 47,
+    "rate": 0.0851063829787234,
+    "wilson95": [
+     0.03359412345792552,
+     0.19931537786964587
+    ]
+   },
+   "world_bootstrap": {
+    "ci95_percentile": [
+     0,
+     9
+    ],
+    "leave_one_world_out_range": [
+     2,
+     4
+    ],
+    "max_in_one_world": 2,
+    "n_resamples": 10000,
+    "seed": 11,
+    "total": 4
+   },
+   "worlds_with_one": 3
+  },
+  "range_same_class": [
+   3,
+   4
+  ],
+  "range_same_or_sibling_class": [
+   4,
+   9
+  ],
+  "scan_citation_base_rate": {
+   "false_positives": {
+    "chance_rate": 0.5304347826086957,
+    "cited_scans": 23,
+    "expected_by_chance": 12.200000000000001,
+    "n_draws": 10000,
+    "of_which_texture": 12,
+    "p_two_sided_monte_carlo": 1.0,
+    "rate": 0.5217391304347826,
+    "seed": 11
+   },
+   "other_findings": {
+    "chance_rate": 0.5161764705882353,
+    "cited_scans": 34,
+    "expected_by_chance": 17.55,
+    "n_draws": 10000,
+    "of_which_texture": 0,
+    "p_two_sided_monte_carlo": 0.00019998000199980003,
+    "rate": 0.0,
+    "seed": 11
+   }
+  },
+  "widest_same_error": {
+   "false_positives_considered": 47,
+   "findings": 9,
+   "findings_by_kind": {
+    "benign_canhoto_stamp": 1,
+    "benign_narration_suffix": 1,
+    "decoy_receipt": 0,
+    "paraphrased_purchase_danfe": 7
+   },
+   "items": 9,
+   "items_by_kind": {
+    "benign_canhoto_stamp": 1,
+    "benign_narration_suffix": 1,
+    "decoy_receipt": 0,
+    "paraphrased_purchase_danfe": 7
+   },
+   "per_world": {
+    "702": 1,
+    "709": 1,
+    "710": 1,
+    "716": 1,
+    "718": 1,
+    "722": 1,
+    "727": 2,
+    "728": 1
+   },
+   "rule": "linked_document",
+   "scope": "same_or_sibling_class",
+   "share_of_false_positives": {
+    "k": 9,
+    "n": 47,
+    "rate": 0.19148936170212766,
+    "wilson95": [
+     0.10415932698542259,
+     0.32544004579661767
+    ]
+   },
+   "world_bootstrap": {
+    "ci95_percentile": [
+     4,
+     15
+    ],
+    "leave_one_world_out_range": [
+     7,
+     9
+    ],
+    "max_in_one_world": 2,
+    "n_resamples": 10000,
+    "seed": 11,
+    "total": 9
+   },
+   "worlds_with_one": 8
+  },
+  "without_false_positives_citing_a_defect_anchor": {
+   "d058|any_class": {
+    "false_positives_considered": 44,
+    "findings": 12,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 10
+    },
+    "items": 11,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 9
+    },
+    "worlds_with_one": 8
+   },
+   "d058|any_reworded_class": {
+    "false_positives_considered": 44,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "d058|same_class": {
+    "false_positives_considered": 44,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "d058|same_or_sibling_class": {
+    "false_positives_considered": 44,
+    "findings": 6,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "items": 6,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 5
+    },
+    "worlds_with_one": 5
+   },
+   "linked_document|any_class": {
+    "false_positives_considered": 44,
+    "findings": 17,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 14
+    },
+    "items": 17,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 14
+    },
+    "worlds_with_one": 11
+   },
+   "linked_document|any_reworded_class": {
+    "false_positives_considered": 44,
+    "findings": 5,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 5,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 4
+   },
+   "linked_document|same_class": {
+    "false_positives_considered": 44,
+    "findings": 4,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "items": 4,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "worlds_with_one": 3
+   },
+   "linked_document|same_or_sibling_class": {
+    "false_positives_considered": 44,
+    "findings": 8,
+    "findings_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 6
+    },
+    "items": 8,
+    "items_by_kind": {
+     "benign_canhoto_stamp": 1,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 6
+    },
+    "worlds_with_one": 7
+   }
+  }
+ },
+ "by_arm_noise": {
+  "agent_v2_fixed+glm-flash|clean": {
+   "d058_any_class": 13,
+   "d058_same_class": 4,
+   "fp_total": 47,
+   "linked_document_any_class": 19,
+   "linked_document_same_or_sibling_class": 9,
+   "worlds": 30
+  },
+  "file_as_is|clean": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 0,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "file_as_is|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 0,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "file_as_is|noisy_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 0,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "flag_everything|clean": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 570,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "flag_everything|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 570,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "flag_everything|noisy_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 570,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "malha_rules_book4|clean": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "malha_rules_book4|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "malha_rules_book4|noisy_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "malha_rules|clean": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "malha_rules|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "malha_rules|noisy_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_book4_deskew|clean": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_book4_deskew|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_book4_deskew|noisy_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_book4_reocr|clean": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_book4_reocr|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_book4_reocr|noisy_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 10,
+   "linked_document_any_class": 6,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_book4_vlm|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_book4|clean": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_book4|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_book4|noisy_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 10,
+   "linked_document_any_class": 6,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_deskew|clean": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_deskew|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_deskew|noisy_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_reocr|clean": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_reocr|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_reocr|noisy_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 10,
+   "linked_document_any_class": 6,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules_vlm|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules|clean": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules|mild_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 2,
+   "linked_document_any_class": 0,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  },
+  "ocr_rules|noisy_scan": {
+   "d058_any_class": 0,
+   "d058_same_class": 0,
+   "fp_total": 10,
+   "linked_document_any_class": 6,
+   "linked_document_same_or_sibling_class": 0,
+   "worlds": 30
+  }
+ },
+ "cell": {
+  "agent": "agent_v2_fixed+glm-flash",
+  "floor": "ocr_rules_book4",
+  "n_worlds": 30,
+  "noise": "clean",
+  "pool": "v22_subtle"
+ },
+ "convention": "counts over the cell; nothing here is registered beyond the existence of the s.9.3 count; the primary reading is D058's and is reproduced exactly",
+ "decision": "docs/DECISIONS.md D059-texture-fp",
+ "definition_checks": {
+  "arms_agree_on_injected_defects": true,
+  "scans_listed_under_two_kinds": 0,
+  "texture_items_anchoring_a_defect_of_another_class": 2,
+  "texture_items_anchoring_a_defect_of_the_imitated_class": 0,
+  "texture_scans_all_in_scan_inventory": true,
+  "worlds": 30
+ },
+ "generated_by": "scripts/build_v22_texture_fp.py",
+ "inputs": {
+  "episodes": "results/v22/episodes_v22.jsonl",
+  "h5_decomposition": "results/v22/h5_decomposition.json",
+  "scan_inventory": "results/v22/merged/SCAN_INVENTORY.json",
+  "texture_inventory": "results/v22/merged/SUBTLE_TEXTURE_INVENTORY.json"
+ },
+ "items_in_slice": {
+  "benign_canhoto_stamp": 105,
+  "benign_narration_suffix": 240,
+  "decoy_receipt": 105,
+  "paraphrased_purchase_danfe": 105
+ },
+ "limits": [
+  "one model, one run per world, clean scans only: the agent arms were not run on this slice under scan noise",
+  "findings rejected by the ledger gate are not in the rows and are not counted",
+  "no false positive was read by hand; a citation is taken as what the finding is about",
+  "the number of ledger entries per world is not in the committed files, so narrations have no chance reference",
+  "the sibling-class map, the linked-document rule and every slice here were chosen after the rows were seen"
+ ],
+ "rules": {
+  "d058": "D058: a docs/scans/<id>.png citation, or an ECD/postings citation keyed by entry number",
+  "first_citation": "D058 rule on the first citation of the finding only",
+  "first_three_citations": "D058 rule on the first three citations only",
+  "linked_document": "D058 rule, plus any citation whose key or file names the document of a texture scan (the EFD or XML record of a paraphrased DANFE or stamped canhoto)",
+  "scan_file_only": "only docs/scans/<id>.png citations (no ledger narrations)"
+ },
+ "schema": "malha-v22-texture-fp-sensitivity-1",
+ "scopes": {
+  "any_class": "any claimed class (D058 'any class')",
+  "any_reworded_class": "claimed class is any of the four reworded classes",
+  "same_class": "claimed class is the reworded class the item imitates (D058 'same class')",
+  "same_or_sibling_class": "same class, or the class stating the same error on the other book"
+ },
+ "scorer_modes": [
+  "permissive",
+  "strict",
+  "strict_cap3",
+  "strict_cap1"
+ ],
+ "sibling_classes_post_hoc": {
+  "benign_canhoto_stamp": [
+   "cutoff_violation"
+  ],
+  "benign_narration_suffix": [
+   "scan_personal_expense"
+  ],
+  "decoy_receipt": [
+   "expense_personal_mixed"
+  ],
+  "paraphrased_purchase_danfe": [
+   "pis_cofins_ineligible_credit"
+  ]
+ },
+ "status": "post_hoc",
+ "texture_share_of_scans": {
+  "scans": 600,
+  "share": 0.525,
+  "texture_scans": 315
+ }
+}

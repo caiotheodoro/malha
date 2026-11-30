@@ -1962,7 +1962,7 @@ as before. If a format-tolerant floor is registered and run on a new slice, H5
 is rewritten from that measurement under D058's clause and this entry is kept
 as the post hoc precursor.
 
-## D059 — the unmeasured v2.2 cells get a ledger and a budget-guarded resume; no cell was measured (2026-11-30)
+## D066 — the unmeasured v2.2 cells get a ledger and a budget-guarded resume; no cell was measured (2026-11-30)
 
 Post-freeze tooling addition outside the frozen files. Nothing under `src/`,
 `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, any `PRE-REGISTRATION*.md` or any

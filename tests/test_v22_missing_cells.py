@@ -1,4 +1,4 @@
-"""The missing-cells ledger and its budget guard (docs/DECISIONS.md D059).
+"""The missing-cells ledger and its budget guard (docs/DECISIONS.md D066).
 
 No test makes a model call. `run` is exercised against a stub launcher that
 appends rows the way the real runner does, in a temporary tree."""

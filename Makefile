@@ -1,4 +1,4 @@
-.PHONY: spec sync validate test lint generate verify privacy-gate
+.PHONY: spec sync validate test lint generate verify privacy-gate release release-check
 
 spec:        ## extract spec tables from vendored sources
 	uv run python scripts/extract_spec.py
@@ -26,3 +26,11 @@ verify:      ## run the verifier stack on the last generated world
 privacy-gate:  ## fail if private material leaked outside docs/private
 	@test ! -d docs/private || (echo "docs/private must stay untracked" && git ls-files docs/private | grep -q . && exit 1 || exit 0)
 	@uv run python scripts/scrub_provider_ids.py --check
+
+RELEASE_REF ?= HEAD
+RELEASE_LABEL ?= dev
+release:     ## deterministic public bundles + checksums + index from a commit; uploads nothing
+	uv run python scripts/build_release.py build --ref $(RELEASE_REF) --label $(RELEASE_LABEL) --out dist/release
+
+release-check:  ## verify the release in dist/release against its own manifest
+	uv run python scripts/build_release.py verify --dir dist/release

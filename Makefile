@@ -1,7 +1,8 @@
 .PHONY: spec sync sync-all validate test lint generate verify privacy-gate \
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
         provenance-gate frozen-gate export-check release release-check release-index \
-        realism-audit realism-check arxiv-package arxiv-check
+        realism-audit realism-check arxiv-package arxiv-check \
+        hf-artifacts hf-check hf-plan
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -98,3 +99,15 @@ arxiv-package:  ## build the arXiv source package twice, compile it standalone, 
 
 arxiv-check:  ## same verification, then fail unless the package equals the committed manifest
 	uv run python scripts/verify_arxiv_package.py --check
+
+HF_REF ?= HEAD
+HF_OUT ?= dist/hf/malha-v2.2
+HF_INDEX ?= release/hf-v2.2
+hf-artifacts:  ## v2.2 Hugging Face folder + manifest + checksums from a commit; uploads nothing
+	uv run python scripts/build_hf_artifacts.py build --ref $(HF_REF) --out $(HF_OUT) --index $(HF_INDEX)
+
+hf-check:    ## verify the built folder against its manifest and the committed index
+	uv run python scripts/build_hf_artifacts.py verify --dir $(HF_OUT) --index $(HF_INDEX)
+
+hf-plan:     ## dry-run upload plan against the public remote state; uploads nothing
+	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX)

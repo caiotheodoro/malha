@@ -1,0 +1,27 @@
+{
+ "current": "v2.2",
+ "repository": {
+  "id": "caiotheodoro/malha-benchmark",
+  "type": "dataset"
+ },
+ "schema": "malha-hf-versions/1",
+ "versions": [
+  {
+   "evidence_status": "exploratory",
+   "manifest": "MANIFEST.json",
+   "path": "v2.2/",
+   "source_commit": "c77e3b9267edd3d98ca6d657d0b1d044f25369ab",
+   "state": "current",
+   "tag_after_upload": "v2.2-exploratory",
+   "version": "v2.2"
+  },
+  {
+   "evidence_status": "superseded, historical",
+   "note": "not rebuilt, not re-verified and not modified by this release; its own card is the README.md at tag v2.1",
+   "path": "every path of the repository outside v2.2/ and the root index files (README.md, VERSIONS.json, MANIFEST.json, SHA256SUMS)",
+   "state": "stale",
+   "tag": "v2.1",
+   "version": "v2.1"
+  }
+ ]
+}

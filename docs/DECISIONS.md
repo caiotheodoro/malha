@@ -2567,3 +2567,39 @@ Reversal clause: delete `scripts/verify_arxiv_package.py`,
 `tests/test_arxiv_package.py`, `paper/arxiv/` and the two Makefile targets and
 the row in `docs/REPRODUCTION.md`; `scripts/package_arxiv.py` is unchanged and
 no other artifact reads them.
+
+## D076 — the v2.2 Hugging Face folder is built, indexed and planned; nothing was uploaded (2026-11-30)
+
+- **What exists.** `scripts/build_hf_artifacts.py` builds, from a commit and
+  not from the working tree, the folder meant for the dataset repository
+  `caiotheodoro/malha-benchmark`: a generated card, `VERSIONS.json`,
+  `MANIFEST.json`, `SHA256SUMS`, and `v2.2/` holding the loose v2.2 result
+  files plus the six deterministic bundles of D061 (`build_release.py` is
+  reused, not copied). `make hf-artifacts`, `make hf-check`, `make hf-plan`.
+  The committed index is `release/hf-v2.2/`; every count, size and digest is
+  in that index and is written by the builder, none by hand.
+- **Status carried by the card.** v2.2 is exploratory: the card quotes the
+  guard section of `results/v22/SUMMARY.md` from the same commit, including
+  the failed oracle guard. The privacy and key-shape gates of D060 run over
+  every loose file; a finding stops the build.
+- **v2.1 is kept and marked stale.** Everything goes under `v2.2/`; the only
+  remote path overwritten is the root `README.md`. No remote path is deleted.
+  The plan first tags the present remote head `v2.1`, then uploads, then tags
+  `v2.2-exploratory`, then downloads and checks the round trip.
+  `VERSIONS.json` names v2.1 as stale and where it remains readable.
+- **Not uploaded.** No Hugging Face credential was present on the machine, so
+  the run was a dry run. `release/hf-v2.2/UPLOAD_PLAN.md` holds the exact
+  commands and `REMOTE_STATE.json` the remote listing read from the public
+  API without a token. `malha-traces` and the 8B adapter repository stay
+  v2.1 and are not touched; the collection page is not edited.
+- **Limits.** The shard directories and the symlinked paths are only in the
+  bundles, not as loose files; the manifest lists them. The index describes
+  the commit it names, which is the parent of the commit that adds the index;
+  a later commit needs `make hf-artifacts` again. The upload path with
+  `--execute` has never been run against the real repository.
+- **Frozen inputs.** `src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`,
+  the pre-registrations and `results/` are unchanged.
+
+Reversal clause: delete `scripts/build_hf_artifacts.py`,
+`tests/test_hf_artifacts.py`, `release/hf-v2.2/` and the three Makefile
+targets; nothing else depends on them and no remote state was changed.

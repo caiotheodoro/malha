@@ -842,3 +842,32 @@ honesty and forward robustness but do not convert v2.1 post-hoc separations into
 confirmatory H1/H3 evidence. Reversal clause: a regenerated defect-independent scan
 pool and pre-registered rerun may replace the exploratory scan conclusions, but the
 legacy-pool rows must remain archived rather than rewritten.
+
+## D050 — post-D042 leak-free agent_v1 rerun integrated (2026-11-30)
+
+The post-D042 `agent_v1+glm-flash` clean locked-pool rerun completed 90/90 episodes
+(seeds 501–530 × 3). Raw output `results/v2/episodes_v21_leakfree.jsonl` is retained
+as provider/error measurement history; `scripts/filter_v21_leakfree.py` curated the
+successful rows into `results/v2/episodes_v21_leakfree_curated.jsonl` and renamed the
+arm to `agent_v1_postd042+glm-flash` so pre-D042 leak-exposed rows cannot be averaged
+with leak-free rows. Post-D042 trajectories are stored with the `_postd042` arm label;
+the overwrite collision with historical pre-D042 trajectory filenames was corrected and
+the historical tracked trajectories restored.
+
+Canonical rescoring now includes 2,181 scored rows. The leak-free legacy v1 surface
+prices at R$35,155/world on clean versus R$5,699 for `agent_v2_vlm+glm-flash`; the
+paired v1-minus-v2 contrast is +R$29,456 [+22,907, +36,019] in v2.1's favour. This is
+a same-model surface comparison, not a causal decomposition of SQL, ledger, and pixel
+effects. Pre-D042 v1 rows remain in tables only as leak-exposed measurement history.
+Reversal clause: if a future arm decomposes SQL/ledger/pixel factors independently,
+that factorial evidence should supersede causal language but not rewrite these rows.
+
+## D051 — generator version bumped after renderer/pool-semantics corrections (2026-11-30)
+
+`GEN_VERSION` is now `2.1` for newly generated worlds. The committed locked measurement
+pool remains legacy `2.0`; this is intentional and preserves the distinction between
+pre-D046 measured artifacts and worlds generated after the SPED renderer/control-flow
+corrections. Any future regenerated pool must record `gen_version=2.1` or later and
+must not be mixed with legacy rows without explicit labelling. Reversal clause: if a
+further generator-affecting correction lands before regeneration, bump the version
+again rather than reusing `2.1`.

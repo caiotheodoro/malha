@@ -266,7 +266,8 @@ def main() -> None:
     for noise in NOISES:
         floor = wm_primary.get(f"ocr_rules_book4|{noise}", {})
         for arm in ("agent_v2_fixed+deepseek-flash", "agent_v2_fixed+glm-flash",
-                    "agent_v2_vlm+glm-flash", "agent_v1+glm-flash"):
+                    "agent_v2_vlm+glm-flash", "agent_v1+glm-flash",
+                    "agent_v1_postd042+glm-flash"):
             armkey = f"{arm}|{noise}"
             bt = paired_bootstrap(floor, wm_primary.get(armkey, {}))
             if bt:
@@ -291,6 +292,17 @@ def main() -> None:
         bt_s = paired_bootstrap(wm_scan.get(fx_k, {}), wm_scan.get(vlm_k, {}))
         if bt_s:
             analysis["scan_slice_contrasts"]["fixed_minus_vlm+glm-flash|noisy_scan"] = bt_s
+
+    # Direct same-model v1-surface vs v2.1 contrasts. Positive means v2.1 is
+    # lower-loss by that amount. The post-D042 cell is the leak-free measurement;
+    # the pre-D042 cell is retained only as leak-exposed measurement history.
+    for label, v1arm in (("agentv1postd042", "agent_v1_postd042+glm-flash"),
+                         ("agentv1_pred042", "agent_v1+glm-flash")):
+        v1 = wm_primary.get(f"{v1arm}|clean", {})
+        vlm = wm_primary.get("agent_v2_vlm+glm-flash|clean", {})
+        bt = paired_bootstrap(v1, vlm)
+        if bt:
+            analysis["contrasts"][f"{label}_minus_agent_v2_vlm+glm-flash|clean"] = bt
 
     # H1 sensitivity: paired bootstrap, not just mean ordering, across the full
     # enforcement x FP-rework grid for the v2.1 arms carrying the paper claim.
@@ -480,6 +492,7 @@ def main() -> None:
         ("H2: \\texttt{sql} $-$ \\texttt{ledger} (deepseek-flash, clean)", "sql_minus_ledger+deepseek-flash|clean"),
         ("Registered H3 (v2.0): \\texttt{ocr\\_rules} $-$ \\texttt{ledger+gemini-flash} (clean)", "ocr_minus_agent_v2_ledger+gemini-flash|clean"),
         ("Exploratory H3 analogue (v2.1): \\texttt{ocr\\_rules} $-$ \\texttt{fixed+deepseek-flash} (clean)", "ocr_minus_agent_v2_fixed+deepseek-flash|clean"),
+        ("Leak-free v1 surface: \\texttt{agent\\_v1\\_postd042} $-$ \\texttt{vlm+glm-flash} (clean)", "agentv1postd042_minus_agent_v2_vlm+glm-flash|clean"),
         ("Strong floor: \\texttt{ocr\\_rules\\_book4} $-$ \\texttt{vlm+glm-flash} (clean)", "book4_minus_agent_v2_vlm+glm-flash|clean"),
         ("Strong floor: \\texttt{ocr\\_rules\\_book4} $-$ \\texttt{vlm+glm-flash} (mild)", "book4_minus_agent_v2_vlm+glm-flash|mild_scan"),
         ("Strong floor: \\texttt{ocr\\_rules\\_book4} $-$ \\texttt{vlm+glm-flash} (noisy)", "book4_minus_agent_v2_vlm+glm-flash|noisy_scan"),

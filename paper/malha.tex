@@ -64,7 +64,7 @@ Third (8B trainability), current SFT/GRPO evidence is diagnostic only: corrected
 ledger-shaped GRPO trains mechanically but its locked-test policy emits zero
 model-origin findings in 30/30 episodes, exactly matches SFT priced loss, and fails the
 pre-registered horizon-shape gate. All worlds, code, trajectories, and Gate-4 analysis
-artifacts (2{,}059 scored episodes) are prepared for release with the corrected
+artifacts (2{,}181 scored episodes) are prepared for release with the corrected
 submission package.
 \end{abstract}
 
@@ -84,7 +84,7 @@ under declared enforcement and scan-noise regimes, with uncertainty attached.
 \textbf{malha} prices the audit in the fines the law charges. The study unfolds in
 three registered acts (public lightweight tags \texttt{prereg-v1} and
 \texttt{prereg-v2}; every post-freeze amendment and harness audit logged in
-\texttt{docs/DECISIONS.md}, D001--D049):
+\texttt{docs/DECISIONS.md}, D001--D051):
 \begin{enumerate}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \item \textbf{Why standalone agents lose (v1, \S\ref{sec:capability}--\ref{sec:taxonomy}).}
@@ -624,23 +624,24 @@ to R\$6{,}083/R\$6{,}348, while \texttt{ocr\_rules\_book4} remains unchanged at
 R\$4{,}937 (\texttt{analysis.json}).
 
 \paragraph{The legacy v1 surface is pricedly inadequate under the same model.}
-The owed \texttt{agent\_v1} contrast completed 90/90 clean locked episodes
-through the same \texttt{glm-5.3-flash} endpoint, but it is exploratory rather than
-confirmatory: before D042, the v1 filesystem exposed \texttt{world.json}, including
-defect-class metadata, and most legacy v1/\texttt{agent\_v1} trajectories read it. The legacy fixed-query,
-pre-ledger interface prices at R\$23{,}987/world versus R\$5{,}699 for
+The post-D042 leak-free \texttt{agent\_v1\_postd042+glm-flash} contrast completed
+90/90 clean locked episodes through the same \texttt{glm-5.3-flash} endpoint. Without
+access to the pre-D042 \texttt{world.json} defect metadata, the legacy fixed-query,
+pre-ledger interface prices at R\$35{,}155/world versus R\$5{,}699 for
 \texttt{agent\_v2\_vlm+glm-flash}; the paired v1-minus-v2 delta is
-\textbf{+R\$18{,}287 [+12{,}020, +24{,}947]}, and v1 is also decisively worse
-than \texttt{malha\_rules} by \textbf{R\$8{,}268 [+2{,}135, +14{,}987]}.
-This is an arm-level surface comparison, not a decomposition of SQL, ledger,
-and pixel effects individually: v1 differs from v2.1 in all three, and the leak means
-even that surface contrast requires a post-D042 rerun before causal or confirmatory use.
+\textbf{+R\$29{,}456 [+22{,}907, +36{,}019]} in v2.1's favour. The leak-free v1
+surface is also decisively worse than \texttt{malha\_rules}: the rules-minus-v1
+contrast is $-$19{,}437 BRL [$-$26{,}257, $-$12{,}840]. The pre-D042 v1 rows
+(R\$23{,}987/world; v1-minus-v2 +R\$18{,}287 [+12{,}020, +24{,}947]) remain in the
+tables only as leak-exposed measurement history. This is still an arm-level surface
+comparison, not a decomposition of SQL, ledger, and pixel effects individually:
+v1 differs from v2.1 in all three.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figures/fig5_v21_noise_crossover.pdf}
 \caption{v2.1 noise crossover and paired bootstrap contrasts (neutral profile,
-R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 2{,}059
+R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 2{,}181
 scored episodes; API cells are $n=30$ worlds $\times$ $k=3$ where complete, while
 scripted and local 8B cells are deterministic/single-run $k=1$). (a)
 \texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan},
@@ -663,10 +664,10 @@ world, R\$250 FP rework, lower is better) on the locked test pool (seeds
 501--530, complete $n=30$ worlds $\times$ $k=3$ = 270/270 episodes each for
 \texttt{fixed+deepseek-flash} and \texttt{vlm+glm-flash} across all three noise
 levels, plus 90/90 episodes for the same-model text-only ablation
-\texttt{fixed+glm-flash} on \texttt{noisy\_scan} and 90/90 for the legacy
-\texttt{agent\_v1+glm-flash} clean-surface contrast; that v1 contrast is exploratory
-because pre-D042 v1 exposed \texttt{world.json}). Auto-generated from
-\texttt{results/v2/analysis.json} (2{,}059 scored episodes).}
+\texttt{fixed+glm-flash} on \texttt{noisy\_scan}, 90/90 for the post-D042 leak-free
+\texttt{agent\_v1\_postd042+glm-flash} clean-surface contrast, and 90/90 pre-D042
+legacy v1 rows retained only as leak-exposed measurement history). Auto-generated from
+\texttt{results/v2/analysis.json} (2{,}181 scored episodes).}
 \label{tab:v2grid}
 \end{table}
 
@@ -786,7 +787,8 @@ renderer semantics only for newly generated worlds: the measured locked pool was
 generated before that correction, uses an annual single-file EFD-Contribui\c{c}\~oes
 representation, and remains a synthetic statutory approximation rather than a validated
 representation of production filings. A regenerated-pool rerun is required before
-claiming the corrected renderer as measured evidence.
+claiming the corrected renderer as measured evidence; newly generated worlds are now
+labelled \texttt{gen\_version=2.1} to keep them distinct from the measured legacy pool.
 The current scan generator also appends defect-carrying scans to a baseline scan plan,
 so scan inventory shape can itself cue the presence of a defect independent of pixel
 evidence. We found no evidence that the audited agents explicitly exploited this cue,
@@ -902,7 +904,7 @@ publication.
 \section{8B training diagnostic detail}
 \label{app:trainability}
 
-\paragraph{The imitation ceiling, observed twice.} Stage-1 SFT on verified
+\paragraph{Behavioral failure in the diagnostic SFT checkpoint.} Stage-1 SFT on verified
 expert traces produces format without judgment, in both directions the
 distribution permits. The first checkpoint (shallow expert traces, mean five
 calls) learned \emph{instant-submit}: two-call episodes whose measured true
@@ -916,17 +918,17 @@ verbatim narration. Both checkpoints pass naive format checks; neither audits.
 The behavioral gate the pre-registration requires exists precisely because
 these are distinguishable only behaviorally: the strengthened gate (flags on
 \emph{each} probe world) fails the second checkpoint 0/3. The locked-seed
-measurement is confirmatory and total: across all thirty test worlds the
-depth-fixed checkpoint emits \emph{zero} model-origin findings in 25-call
+measurement of this checkpoint is internally consistent but diagnostic rather than
+confirmatory for 8B trainability in general: across all thirty test worlds it emits \emph{zero} model-origin findings in 25-call
 episodes whose every call is well-formed (mean 24.9/25) --- every true
 positive in its scored episodes is the deterministic pre-pass's, and its mean
 priced loss (R\$19{,}645) is higher than \texttt{malha\_rules} (R\$15{,}719)
 because \texttt{AuditoriaEnvV2} routes \texttt{sequence\_gap} into open
 warnings requiring adjudication, which the zero-action SFT policy never
-performs. Format-perfect, judgment-absent. Imitation over a templated expert
-distribution teaches the shape of audit actions without their decision
-structure; the corruption is invisible to the loss curve (0.059 at
-convergence). Subsequent Stage-2 GRPO smoke runs from both SFT and base
+performs. Format-perfect, judgment-absent in this diagnostic training setup. Because later
+inspection found truncation/provenance defects in the training data and harness, this
+must not be generalized into an imitation-ceiling claim; it shows only that the
+measured pipeline failed behaviorally despite a low loss curve (0.059 at convergence). Subsequent Stage-2 GRPO smoke runs from both SFT and base
 initialisations under unshaped terminal reward also recorded
 \texttt{reward\_std} $= 0.0$ on 3/3 iterations (D032); the D033 audit
 further identified that \texttt{training/mlx\_grpo.py} had omitted both
@@ -962,7 +964,7 @@ The free-tier training path was executed end to end on \texttt{unsloth/Qwen3-8B-
 with LoRA ($r{=}16$, $\alpha{=}32$, all attention and MLP projections) on a free Kaggle
 Tesla T4 and measured at each gate (decision trail D014, D017--D020).
 
-\paragraph{Imitation works mechanically and fails behaviourally.} 80 verified traces
+\paragraph{The archived v1 training pipeline also fails behaviourally.} 80 verified traces
 (5 rules-gold, 75 perfect frontier episodes from the C2 pool) were curated with
 queue-based tool-call pairing; SFT-v2 converged cleanly on a free T4 to final training
 loss 0.390. Protocol-matched behavioural evaluation on locked seeds 201--205 ($k{=}1$,

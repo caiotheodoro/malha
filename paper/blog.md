@@ -18,7 +18,7 @@ Therefore the corrected claim is **gap closure, not deterministic-floor reversal
 
 ## Leak correction
 
-Before D042, the v1 filesystem exposed `world.json`, including defect-class metadata. Legacy v1 and `agent_v1` rows are exploratory. Audited v2 `agent_v2_*` trajectories did not read that file, and the patched environment now hides and blocks it with regression tests. A post-patch leak-free `agent_v1` rerun is required before the v1/v2 surface contrast can be used confirmatory.
+Before D042, the v1 filesystem exposed `world.json`, including defect-class metadata, so pre-patch v1 rows are exploratory measurement history. The completed post-patch leak-free `agent_v1_postd042+glm-flash` rerun (90/90 clean episodes) prices the legacy surface at R$35,155/world versus R$5,699 for `agent_v2_vlm+glm-flash` (v1-minus-v2 +R$29,456 [+22,907, +36,019]). Audited v2 `agent_v2_*` trajectories did not read `world.json`, and the patched environment now hides and blocks it with regression tests.
 
 ## Scan modality
 
@@ -30,4 +30,4 @@ Current qwen3-8b SFT/GRPO evidence is diagnostic only. Corrected shaped GRPO tra
 
 ## What remains
 
-Before arXiv submission: finish the leak-free `agent_v1` rerun and missing same-model GLM control cells, regenerate every table from artifacts, validate strict-citation sensitivity, compile the PDF, and archive a slim reproducible release. The operational lesson survives: never replace deterministic verification with an LLM, never stop at text-only OCR when physical documents degrade, and never claim agent capability against a floor that has not been maximized.
+Before arXiv submission: the leak-free `agent_v1` rerun is complete and integrated; remaining optional strengthening includes the missing same-model GLM clean/mild control cells, a slim source-artifact export, and eventual defect-independent scan-pool regeneration. The operational lesson survives: never replace deterministic verification with an LLM, never stop at text-only OCR when physical documents degrade, and never claim agent capability against a floor that has not been maximized.

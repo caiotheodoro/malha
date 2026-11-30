@@ -14,6 +14,8 @@ $PY scripts/build_v22_registered.py
 $PY scripts/build_v22_posthoc.py
 # H5 by defect class, the date-format split and the texture false positives (D058)
 $PY scripts/build_v22_h5.py
+# agent false positives: population, audit sheets, post hoc bound (D059)
+$PY scripts/build_v22_fp_audit.py
 $PY scripts/build_v22_paper.py
 # prose macros and the two paper-side tables (reads the artifacts written above)
 $PY paper/build_v22_prose.py

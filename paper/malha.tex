@@ -117,6 +117,7 @@
 \input{tables/v22_posthoc_macros}
 % tag state and decision range: generated from results/provenance/tag_audit.json
 \input{tables/provenance_macros}
+\input{tables/prereg_v3_proof_macros}
 % ---------------------------------------------------------------------------
 
 \title{Priced, not passed: what accounting agents actually lose\\in a SPED-native audit environment}
@@ -941,8 +942,9 @@ estimated.}
 \label{sec:v22}
 
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\footnotesize
-\textbf{Status of this section.} The v2.2 registration (\texttt{prereg-v3}) was frozen
-before the regenerated pools existed. Two things then went wrong and are reported as
+\textbf{Status of this section.} By the authors' account the v2.2 registration
+(\texttt{prereg-v3}) was frozen before the regenerated pools existed; a reader can check
+its content by hash and cannot check its date (Appendix~\ref{app:registration}). Two things then went wrong and are reported as
 such. The oracle guard failed on the pool registered as confirmatory, so by the
 registration's own rule every claim on that pool is exploratory, and rerunning cannot
 repair that: it needs a new pool under a new registration. The provider's usage limit
@@ -966,7 +968,8 @@ lists four restrictions on the v2.1 scan and floor results that are properties o
 legacy locked pool rather than of any agent: the scan inventory is not
 defect-independent, the pool predates the D046 renderer correction, the v2.1 contrasts
 were designed after inspecting the same pool, and the scan-class slice is thin. v2.2
-regenerates the worlds under a registration frozen before the pool existed. The
+regenerates the worlds under a registration that the authors state was frozen before
+the pool existed (Appendix~\ref{app:registration} says what a reader can check). The
 design and gate tables below report which of those conditions were met. The 19-class
 taxonomy, the loss model (Equation~\ref{eq:loss}), the scorer and the paired-world
 bootstrap are unchanged. The legacy-pool rows in \S\ref{sec:results} are not rewritten
@@ -1776,7 +1779,9 @@ are printed with Table~\ref{tab:v22design}. By the authors' account the tag was 
 before the regenerated pools were built, in the private development repository, and
 it had not been pushed when it was made. The audit finds the tag itself as
 Table~\ref{tab:provtags} states, so a reader checks the freeze by content hash and
-not by date; like \texttt{prereg-v2} it is not an immutable public timestamp. Two decision entries
+not by date; like \texttt{prereg-v2} it is not an immutable public timestamp.
+\prvThreeEvidence{} The owner-side steps that would raise that level, and the ones that
+must not be taken, are in \path{docs/PREREG_V3_TAG_RUNBOOK.md}. Two decision entries
 follow the freeze: D053 (generator 2.2 and the integration choices made at the
 freeze) and D054 (the failed oracle guard, the agent cells as they stood when the provider limit
 first stopped them, the ruling

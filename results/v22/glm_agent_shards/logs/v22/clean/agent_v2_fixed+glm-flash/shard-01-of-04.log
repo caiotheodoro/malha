@@ -1,0 +1,19 @@
+
+=== continuation try 1 2026-11-30T11:14:59Z pending=[(602, 0), (606, 0), (610, 0), (614, 0), (618, 0)]
+api: 15 episodes to run with 3 workers -> results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-01-of-04.jsonl
+  [1/15] agent_v2_fixed+glm-flash clean seed602 ep0: loss 3766.16 tp1 fp1 calls25
+  [2/15] agent_v2_fixed+glm-flash clean seed610 ep0: loss 2775.21 tp0 fp3 calls24
+  [3/15] agent_v2_fixed+glm-flash clean seed606 ep0: loss 1000.00 tp2 fp4 calls25
+  [4/15] agent_v2_fixed+glm-flash clean seed618 ep0: loss 14703.90 tp0 fp1 calls25
+  [5/15] agent_v2_fixed+glm-flash clean seed614 ep0: loss 250.00 tp2 fp1 calls26
+  [6/15] agent_v2_fixed+glm-flash clean seed622 ep0: loss 3539.02 tp2 fp0 calls25
+  [7/15] agent_v2_fixed+glm-flash clean seed630 ep0: loss 0.00 tp3 fp0 calls25
+  [8/15] agent_v2_fixed+glm-flash clean seed626 ep0: loss 33300.56 tp1 fp0 calls24
+  [9/15] agent_v2_fixed+glm-flash clean seed634 ep0: loss 250.00 tp3 fp1 calls26
+  [10/15] agent_v2_fixed+glm-flash clean seed642 ep0: loss 17760.60 tp2 fp2 calls24
+  [11/15] agent_v2_fixed+glm-flash clean seed638 ep0: loss 500.00 tp3 fp2 calls25
+  [12/15] agent_v2_fixed+glm-flash clean seed646 ep0: loss 750.00 tp2 fp3 calls25
+  [13/15] agent_v2_fixed+glm-flash clean seed654 ep0: loss 15327.96 tp1 fp6 calls25
+  [14/15] agent_v2_fixed+glm-flash clean seed658 ep0: loss 13280.89 tp2 fp3 calls26
+  [15/15] agent_v2_fixed+glm-flash clean seed650 ep0: loss 13243.43 tp1 fp5 calls26
+api: 15 episodes written

@@ -1,0 +1,22 @@
+{
+ "regen_root": "/tmp/pg_regen2",
+ "note": "independent full regeneration of all 270 worlds in a second process tree, same commit, Tesseract 5.5.5, OMP_THREAD_LIMIT=1, 7 workers",
+ "problems": [],
+ "confirmatory": {
+  "worlds_compared": 180,
+  "world_hash_mismatches": [],
+  "files_compared": 41271,
+  "file_byte_mismatches": [],
+  "n_file_byte_mismatches": 0,
+  "manifests_identical": true
+ },
+ "subtle": {
+  "worlds_compared": 90,
+  "world_hash_mismatches": [],
+  "files_compared": 20649,
+  "file_byte_mismatches": [],
+  "n_file_byte_mismatches": 0,
+  "manifests_identical": true
+ },
+ "pass": true
+}

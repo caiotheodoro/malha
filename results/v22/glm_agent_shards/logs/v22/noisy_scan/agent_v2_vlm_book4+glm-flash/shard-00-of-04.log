@@ -1,0 +1,74 @@
+{
+ "out": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl",
+ "n_jobs": 15,
+ "jobs": [
+  {
+   "arm": "agent_v2_vlm_book4+glm-flash",
+   "noise": "noisy_scan",
+   "seed": 601,
+   "episode": 0
+  },
+  {
+   "arm": "agent_v2_vlm_book4+glm-flash",
+   "noise": "noisy_scan",
+   "seed": 605,
+   "episode": 0
+  },
+  {
+   "arm": "agent_v2_vlm_book4+glm-flash",
+   "noise": "noisy_scan",
+   "seed": 609,
+   "episode": 0
+  },
+  {
+   "arm": "agent_v2_vlm_book4+glm-flash",
+   "noise": "noisy_scan",
+   "seed": 613,
+   "episode": 0
+  },
+  {
+   "arm": "agent_v2_vlm_book4+glm-flash",
+   "noise": "noisy_scan",
+   "seed": 617,
+   "episode": 0
+  }
+ ],
+ "traj_dir": "results/v22/traj/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04"
+}
+api: 1 episodes to run with 3 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl
+  [1/1] ERROR[fatal] agent_v2_vlm_book4+glm-flash noisy_scan seed601: ModuleNotFoundError: No module named 'openai'
+api: 1 episodes written
+api: 1 episodes to run with 3 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl
+  [1/1] agent_v2_vlm_book4+glm-flash noisy_scan seed601 ep0: loss 750.00 tp1 fp3 calls24
+api: 1 episodes written
+INFO Waiting to acquire exclusive lock for `.venv` at `.venv/.lock`
+api: 14 episodes to run with 2 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl
+  [1/14] agent_v2_vlm_book4+glm-flash noisy_scan seed609 ep0: loss 750.00 tp3 fp3 calls24
+  [2/14] agent_v2_vlm_book4+glm-flash noisy_scan seed605 ep0: loss 1000.00 tp1 fp4 calls25
+  [3/14] agent_v2_vlm_book4+glm-flash noisy_scan seed613 ep0: loss 250.00 tp1 fp1 calls25
+  [4/14] agent_v2_vlm_book4+glm-flash noisy_scan seed617 ep0: loss 1000.00 tp3 fp4 calls24
+  [5/14] agent_v2_vlm_book4+glm-flash noisy_scan seed621 ep0: loss 750.00 tp2 fp3 calls25
+  [6/14] agent_v2_vlm_book4+glm-flash noisy_scan seed625 ep0: loss 750.00 tp3 fp3 calls25
+  [7/14] agent_v2_vlm_book4+glm-flash noisy_scan seed629 ep0: loss 1250.00 tp2 fp5 calls25
+  [8/14] ERROR[quota] agent_v2_vlm_book4+glm-flash noisy_scan seed633: RateLimitError: Error code: 429 - The inference service is overloaded. Please tr
+  [9/14] agent_v2_vlm_book4+glm-flash noisy_scan seed637 ep0: loss 750.00 tp2 fp3 calls26
+  [10/14] agent_v2_vlm_book4+glm-flash noisy_scan seed641 ep0: loss 21645.68 tp1 fp0 calls25
+  [11/14] agent_v2_vlm_book4+glm-flash noisy_scan seed649 ep0: loss 250.00 tp3 fp1 calls26
+  [12/14] agent_v2_vlm_book4+glm-flash noisy_scan seed645 ep0: loss 250.00 tp1 fp1 calls26
+  [13/14] agent_v2_vlm_book4+glm-flash noisy_scan seed653 ep0: loss 500.00 tp3 fp2 calls23
+  [14/14] agent_v2_vlm_book4+glm-flash noisy_scan seed657 ep0: loss 7939.16 tp2 fp4 calls24
+api: 14 episodes written
+api: 1 episodes to run with 2 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl
+  [1/1] ERROR[quota] agent_v2_vlm_book4+glm-flash noisy_scan seed633: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+api: 1 episodes written
+api: 1 episodes to run with 2 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl
+  [1/1] ERROR[quota] agent_v2_vlm_book4+glm-flash noisy_scan seed633: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+api: 1 episodes written
+api: 1 episodes to run with 2 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl
+  [1/1] ERROR[quota] agent_v2_vlm_book4+glm-flash noisy_scan seed633: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+api: 1 episodes written
+
+=== continuation try 1 2026-11-30T10:58:25Z pending=[(633, 0)]
+api: 1 episodes to run with 3 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl
+  [1/1] agent_v2_vlm_book4+glm-flash noisy_scan seed633 ep0: loss 250.00 tp2 fp1 calls25
+api: 1 episodes written

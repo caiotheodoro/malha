@@ -1,0 +1,1751 @@
+{
+ "cell": {
+  "a": "ocr_rules_book4",
+  "b": "agent_v2_fixed+glm-flash",
+  "bootstrap": {
+   "n_resamples": 10000,
+   "seed": 11
+  },
+  "fp_rework_brl": "250",
+  "hypothesis": "H5",
+  "n_worlds": 30,
+  "noise": "clean",
+  "pool": "v22_subtle",
+  "profile": "neutral",
+  "scorer_mode": "permissive"
+ },
+ "class_kinds": {
+  "other": [
+   "apuracao_vs_dre",
+   "coa_referencial_gap",
+   "control_total_forgery",
+   "cutoff_violation",
+   "duplicate_posting",
+   "j100_vs_i155_break",
+   "layout_violation",
+   "nfe_value_mismatch",
+   "participant_master_break",
+   "pis_cofins_ineligible_credit",
+   "scan_value_alteration",
+   "sequence_gap",
+   "transitoria_parking",
+   "unbalanced_entry",
+   "unrecorded_nfe"
+  ],
+  "semantic": [
+   "scan_personal_expense",
+   "scan_ineligible_credit_desc",
+   "expense_personal_mixed"
+  ],
+  "surface_form": [
+   "scan_cutoff_delivery"
+  ]
+ },
+ "companion_cell_per_class": {
+  "noise": "clean",
+  "per_class": {
+   "expense_personal_mixed": {
+    "defects": 4,
+    "kind": "semantic",
+    "tp_a": 4,
+    "tp_b": 4
+   },
+   "scan_cutoff_delivery": {
+    "defects": 15,
+    "kind": "surface_form",
+    "tp_a": 15,
+    "tp_b": 13
+   },
+   "scan_ineligible_credit_desc": {
+    "defects": 15,
+    "kind": "semantic",
+    "tp_a": 15,
+    "tp_b": 7
+   },
+   "scan_personal_expense": {
+    "defects": 15,
+    "kind": "semantic",
+    "tp_a": 15,
+    "tp_b": 15
+   }
+  },
+  "pool": "v22"
+ },
+ "contrasts": {
+  "other_classes_only": {
+   "ci95": [
+    -4366.194666666666,
+    -422.9476666666667
+   ],
+   "ci95_bca": [
+    -5418.818,
+    -782.544
+   ],
+   "classes": [
+    "apuracao_vs_dre",
+    "coa_referencial_gap",
+    "control_total_forgery",
+    "cutoff_violation",
+    "duplicate_posting",
+    "j100_vs_i155_break",
+    "layout_violation",
+    "nfe_value_mismatch",
+    "participant_master_break",
+    "pis_cofins_ineligible_credit",
+    "scan_value_alteration",
+    "sequence_gap",
+    "transitoria_parking",
+    "unbalanced_entry",
+    "unrecorded_nfe"
+   ],
+   "decision": "opposite_direction",
+   "excludes_zero": true,
+   "mean_a": 16.666666666666668,
+   "mean_b": 2137.684333333333,
+   "n_a_cheaper": 23,
+   "n_b_cheaper": 0,
+   "n_tied": 7,
+   "n_worlds": 30,
+   "perm_p": 9.999000099990002e-05,
+   "point": -2121.0176666666666,
+   "sign_test_p": 2.384185791015625e-07,
+   "status": "post_hoc"
+  },
+  "registered_all_classes": {
+   "ci95": [
+    3481.106333333333,
+    11841.461666666666
+   ],
+   "ci95_bca": [
+    3779.575,
+    12222.155333333332
+   ],
+   "classes": "all",
+   "decision": "supported_direction",
+   "excludes_zero": true,
+   "mean_a": 15425.645666666667,
+   "mean_b": 7911.871,
+   "n_a_cheaper": 12,
+   "n_b_cheaper": 18,
+   "n_tied": 0,
+   "n_worlds": 30,
+   "perm_p": 0.000999900009999,
+   "point": 7513.774666666666,
+   "sign_test_p": 0.361594608053565,
+   "status": "registered (H5)"
+  },
+  "semantic_classes_only": {
+   "ci95": [
+    298.27066666666667,
+    2325.9476666666665
+   ],
+   "ci95_bca": [
+    399.576,
+    2614.8936666666664
+   ],
+   "classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "decision": "supported_direction",
+   "excludes_zero": true,
+   "mean_a": 6968.355,
+   "mean_b": 5774.1866666666665,
+   "n_a_cheaper": 5,
+   "n_b_cheaper": 16,
+   "n_tied": 9,
+   "n_worlds": 30,
+   "perm_p": 0.0017998200179982,
+   "point": 1194.1683333333333,
+   "sign_test_p": 0.02660369873046875,
+   "status": "post_hoc"
+  },
+  "surface_form_class_only": {
+   "ci95": [
+    4939.515,
+    12138.596
+   ],
+   "ci95_bca": [
+    5168.694666666666,
+    12442.320666666667
+   ],
+   "classes": [
+    "scan_cutoff_delivery"
+   ],
+   "decision": "supported_direction",
+   "excludes_zero": true,
+   "mean_a": 8440.624,
+   "mean_b": 0.0,
+   "n_a_cheaper": 0,
+   "n_b_cheaper": 15,
+   "n_tied": 15,
+   "n_worlds": 30,
+   "perm_p": 0.00019998000199980003,
+   "point": 8440.624,
+   "sign_test_p": 6.103515625e-05,
+   "status": "post_hoc"
+  },
+  "without_surface_form_class": {
+   "ci95": [
+    -3454.811,
+    1189.8906666666667
+   ],
+   "ci95_bca": [
+    -4204.919666666667,
+    873.7773333333333
+   ],
+   "classes": "all but scan_cutoff_delivery",
+   "decision": "not_resolved",
+   "excludes_zero": false,
+   "mean_a": 6985.0216666666665,
+   "mean_b": 7911.871,
+   "n_a_cheaper": 18,
+   "n_b_cheaper": 11,
+   "n_tied": 1,
+   "n_worlds": 30,
+   "perm_p": 0.5064493550644935,
+   "point": -926.8493333333333,
+   "sign_test_p": 0.26493089646101,
+   "status": "post_hoc"
+  },
+  "worlds_with_surface_form_defect": {
+   "ci95": [
+    8999.25,
+    20830.506
+   ],
+   "ci95_bca": [
+    8867.908,
+    20709.097333333335
+   ],
+   "classes": "all",
+   "decision": "supported_direction",
+   "excludes_zero": true,
+   "mean_a": 22615.057333333334,
+   "mean_b": 7630.184,
+   "n_a_cheaper": 2,
+   "n_b_cheaper": 13,
+   "n_tied": 0,
+   "n_worlds": 15,
+   "perm_p": 0.00029997000299970003,
+   "point": 14984.873333333333,
+   "seeds": [
+    701,
+    704,
+    705,
+    706,
+    712,
+    713,
+    714,
+    715,
+    717,
+    718,
+    721,
+    723,
+    724,
+    727,
+    729
+   ],
+   "sign_test_p": 0.00738525390625,
+   "status": "post_hoc"
+  },
+  "worlds_without_surface_form_defect": {
+   "ci95": [
+    -2005.464,
+    2179.6313333333333
+   ],
+   "ci95_bca": [
+    -2056.108666666667,
+    2126.947333333333
+   ],
+   "classes": "all",
+   "decision": "not_resolved",
+   "excludes_zero": false,
+   "mean_a": 8236.234,
+   "mean_b": 8193.558,
+   "n_a_cheaper": 10,
+   "n_b_cheaper": 5,
+   "n_tied": 0,
+   "n_worlds": 15,
+   "perm_p": 0.999000099990001,
+   "point": 42.676,
+   "seeds": [
+    702,
+    703,
+    707,
+    708,
+    709,
+    710,
+    711,
+    716,
+    719,
+    720,
+    722,
+    725,
+    726,
+    728,
+    730
+   ],
+   "sign_test_p": 0.3017578125,
+   "status": "post_hoc"
+  }
+ },
+ "convention": "Delta = EL(a) - EL(b), BRL per world; positive means b (the agent) is cheaper",
+ "generated_by": "scripts/build_v22_h5.py",
+ "groups": {
+  "all": {
+   "classes": [
+    "apuracao_vs_dre",
+    "coa_referencial_gap",
+    "control_total_forgery",
+    "cutoff_violation",
+    "duplicate_posting",
+    "expense_personal_mixed",
+    "j100_vs_i155_break",
+    "layout_violation",
+    "nfe_value_mismatch",
+    "participant_master_break",
+    "pis_cofins_ineligible_credit",
+    "scan_cutoff_delivery",
+    "scan_ineligible_credit_desc",
+    "scan_personal_expense",
+    "scan_value_alteration",
+    "sequence_gap",
+    "transitoria_parking",
+    "unbalanced_entry",
+    "unrecorded_nfe"
+   ],
+   "contribution_to_delta_per_world": 7513.774666666666,
+   "defects": 75,
+   "exposure_per_world": 23616.560333333335,
+   "exposure_recovered_by_b_over_a_per_world": 7888.774666666666,
+   "fp_a": 2,
+   "fp_b": 47,
+   "fp_cost_a_minus_b_per_world": -375.0,
+   "share_of_delta": 1.0,
+   "tp_a": 15,
+   "tp_b": 46
+  },
+  "other": {
+   "classes": [
+    "apuracao_vs_dre",
+    "coa_referencial_gap",
+    "control_total_forgery",
+    "cutoff_violation",
+    "duplicate_posting",
+    "j100_vs_i155_break",
+    "layout_violation",
+    "nfe_value_mismatch",
+    "participant_master_break",
+    "pis_cofins_ineligible_credit",
+    "scan_value_alteration",
+    "sequence_gap",
+    "transitoria_parking",
+    "unbalanced_entry",
+    "unrecorded_nfe"
+   ],
+   "contribution_to_delta_per_world": -2121.0176666666666,
+   "defects": 15,
+   "exposure_per_world": 8207.581333333334,
+   "exposure_recovered_by_b_over_a_per_world": -1804.351,
+   "fp_a": 2,
+   "fp_b": 40,
+   "fp_cost_a_minus_b_per_world": -316.6666666666667,
+   "share_of_delta": -0.28228390665960884,
+   "tp_a": 15,
+   "tp_b": 11
+  },
+  "semantic": {
+   "classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "contribution_to_delta_per_world": 1194.1683333333333,
+   "defects": 45,
+   "exposure_per_world": 6968.3550000000005,
+   "exposure_recovered_by_b_over_a_per_world": 1252.5016666666668,
+   "fp_a": 0,
+   "fp_b": 7,
+   "fp_cost_a_minus_b_per_world": -58.33333333333333,
+   "share_of_delta": 0.1589305490662394,
+   "tp_a": 0,
+   "tp_b": 20
+  },
+  "surface_form": {
+   "classes": [
+    "scan_cutoff_delivery"
+   ],
+   "contribution_to_delta_per_world": 8440.624,
+   "defects": 15,
+   "exposure_per_world": 8440.624,
+   "exposure_recovered_by_b_over_a_per_world": 8440.624,
+   "fp_a": 0,
+   "fp_b": 0,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "share_of_delta": 1.1233533575933694,
+   "tp_a": 0,
+   "tp_b": 15
+  }
+ },
+ "inputs": {
+  "episodes": {
+   "path": "results/v22/episodes_v22.jsonl",
+   "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+  },
+  "registered_analysis": {
+   "path": "results/v22/registered_analysis.json",
+   "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+  },
+  "texture_inventory": {
+   "path": "results/v22/merged/SUBTLE_TEXTURE_INVENTORY.json"
+  }
+ },
+ "per_class": {
+  "apuracao_vs_dre": {
+   "contribution_to_delta_per_world": 0.0,
+   "defects": 1,
+   "exposure_per_world": 8.777666666666667,
+   "exposure_recovered_by_b_over_a_per_world": 0.0,
+   "fp_a": 0,
+   "fp_b": 0,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 1.0,
+   "recall_b": 1.0,
+   "tp_a": 1,
+   "tp_b": 1,
+   "worlds_with_class": 1
+  },
+  "coa_referencial_gap": {
+   "contribution_to_delta_per_world": 0.0,
+   "defects": 1,
+   "exposure_per_world": 1014.0383333333333,
+   "exposure_recovered_by_b_over_a_per_world": 0.0,
+   "fp_a": 0,
+   "fp_b": 0,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 1.0,
+   "recall_b": 1.0,
+   "tp_a": 1,
+   "tp_b": 1,
+   "worlds_with_class": 1
+  },
+  "control_total_forgery": {
+   "contribution_to_delta_per_world": 0.0,
+   "defects": 1,
+   "exposure_per_world": 905.9143333333334,
+   "exposure_recovered_by_b_over_a_per_world": 0.0,
+   "fp_a": 0,
+   "fp_b": 0,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 1.0,
+   "recall_b": 1.0,
+   "tp_a": 1,
+   "tp_b": 1,
+   "worlds_with_class": 1
+  },
+  "cutoff_violation": {
+   "contribution_to_delta_per_world": -890.48,
+   "defects": 1,
+   "exposure_per_world": 848.8133333333334,
+   "exposure_recovered_by_b_over_a_per_world": -848.8133333333334,
+   "fp_a": 0,
+   "fp_b": 5,
+   "fp_cost_a_minus_b_per_world": -41.666666666666664,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 848.8133333333334,
+   "recall_a": 1.0,
+   "recall_b": 0.0,
+   "tp_a": 1,
+   "tp_b": 0,
+   "worlds_with_class": 1
+  },
+  "duplicate_posting": {
+   "contribution_to_delta_per_world": 0.0,
+   "defects": 1,
+   "exposure_per_world": 14.715,
+   "exposure_recovered_by_b_over_a_per_world": 0.0,
+   "fp_a": 0,
+   "fp_b": 0,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 1.0,
+   "recall_b": 1.0,
+   "tp_a": 1,
+   "tp_b": 1,
+   "worlds_with_class": 1
+  },
+  "expense_personal_mixed": {
+   "contribution_to_delta_per_world": 15.277666666666667,
+   "defects": 15,
+   "exposure_per_world": 3322.721,
+   "exposure_recovered_by_b_over_a_per_world": 23.611,
+   "fp_a": 0,
+   "fp_b": 1,
+   "fp_cost_a_minus_b_per_world": -8.333333333333334,
+   "kind": "semantic",
+   "miss_loss_per_world_a": 3322.721,
+   "miss_loss_per_world_b": 3299.11,
+   "recall_a": 0.0,
+   "recall_b": 0.13333333333333333,
+   "tp_a": 0,
+   "tp_b": 2,
+   "worlds_with_class": 15
+  },
+  "j100_vs_i155_break": {
+   "contribution_to_delta_per_world": 0.0,
+   "defects": 1,
+   "exposure_per_world": 124.50266666666667,
+   "exposure_recovered_by_b_over_a_per_world": 0.0,
+   "fp_a": 0,
+   "fp_b": 0,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 1.0,
+   "recall_b": 1.0,
+   "tp_a": 1,
+   "tp_b": 1,
+   "worlds_with_class": 1
+  },
+  "layout_violation": {
+   "contribution_to_delta_per_world": 0.0,
+   "defects": 1,
+   "exposure_per_world": 1044.715,
+   "exposure_recovered_by_b_over_a_per_world": 0.0,
+   "fp_a": 0,
+   "fp_b": 0,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 1.0,
+   "recall_b": 1.0,
+   "tp_a": 1,
+   "tp_b": 1,
+   "worlds_with_class": 1
+  },
+  "nfe_value_mismatch": {
+   "contribution_to_delta_per_world": -91.66666666666667,
+   "defects": 1,
+   "exposure_per_world": 77.969,
+   "exposure_recovered_by_b_over_a_per_world": 0.0,
+   "fp_a": 0,
+   "fp_b": 11,
+   "fp_cost_a_minus_b_per_world": -91.66666666666667,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 1.0,
+   "recall_b": 1.0,
+   "tp_a": 1,
+   "tp_b": 1,
+   "worlds_with_class": 1
+  },
+  "participant_master_break": {
+   "contribution_to_delta_per_world": 0.0,
+   "defects": 1,
+   "exposure_per_world": 1073.6533333333334,
+   "exposure_recovered_by_b_over_a_per_world": 0.0,
+   "fp_a": 0,
+   "fp_b": 0,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 1.0,
+   "recall_b": 1.0,
+   "tp_a": 1,
+   "tp_b": 1,
+   "worlds_with_class": 1
+  },
+  "pis_cofins_ineligible_credit": {
+   "contribution_to_delta_per_world": -206.281,
+   "defects": 1,
+   "exposure_per_world": 72.94766666666666,
+   "exposure_recovered_by_b_over_a_per_world": -72.94766666666666,
+   "fp_a": 0,
+   "fp_b": 16,
+   "fp_cost_a_minus_b_per_world": -133.33333333333334,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 72.94766666666666,
+   "recall_a": 1.0,
+   "recall_b": 0.0,
+   "tp_a": 1,
+   "tp_b": 0,
+   "worlds_with_class": 1
+  },
+  "scan_cutoff_delivery": {
+   "contribution_to_delta_per_world": 8440.624,
+   "defects": 15,
+   "exposure_per_world": 8440.624,
+   "exposure_recovered_by_b_over_a_per_world": 8440.624,
+   "fp_a": 0,
+   "fp_b": 0,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "kind": "surface_form",
+   "miss_loss_per_world_a": 8440.624,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 0.0,
+   "recall_b": 1.0,
+   "tp_a": 0,
+   "tp_b": 15,
+   "worlds_with_class": 15
+  },
+  "scan_ineligible_credit_desc": {
+   "contribution_to_delta_per_world": 1033.3003333333334,
+   "defects": 15,
+   "exposure_per_world": 3483.889,
+   "exposure_recovered_by_b_over_a_per_world": 1074.967,
+   "fp_a": 0,
+   "fp_b": 5,
+   "fp_cost_a_minus_b_per_world": -41.666666666666664,
+   "kind": "semantic",
+   "miss_loss_per_world_a": 3483.889,
+   "miss_loss_per_world_b": 2408.922,
+   "recall_a": 0.0,
+   "recall_b": 0.26666666666666666,
+   "tp_a": 0,
+   "tp_b": 4,
+   "worlds_with_class": 15
+  },
+  "scan_personal_expense": {
+   "contribution_to_delta_per_world": 145.59033333333332,
+   "defects": 15,
+   "exposure_per_world": 161.745,
+   "exposure_recovered_by_b_over_a_per_world": 153.92366666666666,
+   "fp_a": 0,
+   "fp_b": 1,
+   "fp_cost_a_minus_b_per_world": -8.333333333333334,
+   "kind": "semantic",
+   "miss_loss_per_world_a": 161.745,
+   "miss_loss_per_world_b": 7.8213333333333335,
+   "recall_a": 0.0,
+   "recall_b": 0.9333333333333333,
+   "tp_a": 0,
+   "tp_b": 14,
+   "worlds_with_class": 15
+  },
+  "scan_value_alteration": {
+   "contribution_to_delta_per_world": -558.3793333333333,
+   "defects": 1,
+   "exposure_per_world": 516.7126666666667,
+   "exposure_recovered_by_b_over_a_per_world": -516.7126666666667,
+   "fp_a": 0,
+   "fp_b": 5,
+   "fp_cost_a_minus_b_per_world": -41.666666666666664,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 516.7126666666667,
+   "recall_a": 1.0,
+   "recall_b": 0.0,
+   "tp_a": 1,
+   "tp_b": 0,
+   "worlds_with_class": 1
+  },
+  "sequence_gap": {
+   "contribution_to_delta_per_world": 0.0,
+   "defects": 1,
+   "exposure_per_world": 932.898,
+   "exposure_recovered_by_b_over_a_per_world": 0.0,
+   "fp_a": 2,
+   "fp_b": 2,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 1.0,
+   "recall_b": 1.0,
+   "tp_a": 1,
+   "tp_b": 1,
+   "worlds_with_class": 1
+  },
+  "transitoria_parking": {
+   "contribution_to_delta_per_world": -374.21066666666667,
+   "defects": 1,
+   "exposure_per_world": 365.87733333333335,
+   "exposure_recovered_by_b_over_a_per_world": -365.87733333333335,
+   "fp_a": 0,
+   "fp_b": 1,
+   "fp_cost_a_minus_b_per_world": -8.333333333333334,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 365.87733333333335,
+   "recall_a": 1.0,
+   "recall_b": 0.0,
+   "tp_a": 1,
+   "tp_b": 0,
+   "worlds_with_class": 1
+  },
+  "unbalanced_entry": {
+   "contribution_to_delta_per_world": 0.0,
+   "defects": 1,
+   "exposure_per_world": 1123.5463333333332,
+   "exposure_recovered_by_b_over_a_per_world": 0.0,
+   "fp_a": 0,
+   "fp_b": 0,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 1.0,
+   "recall_b": 1.0,
+   "tp_a": 1,
+   "tp_b": 1,
+   "worlds_with_class": 1
+  },
+  "unrecorded_nfe": {
+   "contribution_to_delta_per_world": 0.0,
+   "defects": 1,
+   "exposure_per_world": 82.50066666666666,
+   "exposure_recovered_by_b_over_a_per_world": 0.0,
+   "fp_a": 0,
+   "fp_b": 0,
+   "fp_cost_a_minus_b_per_world": 0.0,
+   "kind": "other",
+   "miss_loss_per_world_a": 0.0,
+   "miss_loss_per_world_b": 0.0,
+   "recall_a": 1.0,
+   "recall_b": 1.0,
+   "tp_a": 1,
+   "tp_b": 1,
+   "worlds_with_class": 1
+  }
+ },
+ "schema": "malha-v22-h5-decomposition-1",
+ "semantic_recall": {
+  "a": [
+   0,
+   45
+  ],
+  "b": [
+   20,
+   45
+  ]
+ },
+ "sensitivity_without_surface_form_class": {
+  "decision_changes": true,
+  "post_hoc": true,
+  "price_grid": {
+   "aggressive_r1500": {
+    "with": {
+     "ci95": [
+      8053.736,
+      30506.407333333333
+     ],
+     "decision": "supported_direction",
+     "point": 18924.52566666667
+    },
+    "without": {
+     "ci95": [
+      -10238.515666666666,
+      2060.3306666666667
+     ],
+     "decision": "not_resolved",
+     "n_a_cheaper": 22,
+     "n_b_cheaper": 7,
+     "n_tied": 1,
+     "point": -3583.8076666666666
+    }
+   },
+   "aggressive_r250": {
+    "with": {
+     "ci95": [
+      10107.589666666667,
+      32239.997333333333
+     ],
+     "decision": "supported_direction",
+     "point": 20799.52566666667
+    },
+    "without": {
+     "ci95": [
+      -8303.064333333334,
+      3803.5016666666666
+     ],
+     "decision": "not_resolved",
+     "n_a_cheaper": 16,
+     "n_b_cheaper": 13,
+     "n_tied": 1,
+     "point": -1708.8076666666666
+    }
+   },
+   "conservative_r1500": {
+    "with": {
+     "ci95": [
+      -1332.3796666666667,
+      2011.66
+     ],
+     "decision": "not_resolved",
+     "point": 324.47633333333334
+    },
+    "without": {
+     "ci95": [
+      -3610.6356666666666,
+      -1438.1086666666667
+     ],
+     "decision": "opposite_direction",
+     "n_a_cheaper": 22,
+     "n_b_cheaper": 7,
+     "n_tied": 1,
+     "point": -2489.065666666667
+    }
+   },
+   "conservative_r250": {
+    "with": {
+     "ci95": [
+      811.8353333333333,
+      3682.0693333333334
+     ],
+     "decision": "supported_direction",
+     "point": 2199.4763333333335
+    },
+    "without": {
+     "ci95": [
+      -1513.4383333333333,
+      146.66966666666667
+     ],
+     "decision": "not_resolved",
+     "n_a_cheaper": 22,
+     "n_b_cheaper": 7,
+     "n_tied": 1,
+     "point": -614.0656666666666
+    }
+   },
+   "neutral_r1500": {
+    "with": {
+     "ci95": [
+      1399.7003333333334,
+      10122.152333333333
+     ],
+     "decision": "supported_direction",
+     "point": 5638.774666666666
+    },
+    "without": {
+     "ci95": [
+      -5403.031666666667,
+      -488.9153333333333
+     ],
+     "decision": "opposite_direction",
+     "n_a_cheaper": 22,
+     "n_b_cheaper": 7,
+     "n_tied": 1,
+     "point": -2801.849333333333
+    }
+   },
+   "neutral_r250": {
+    "with": {
+     "ci95": [
+      3481.106333333333,
+      11841.461666666666
+     ],
+     "decision": "supported_direction",
+     "point": 7513.774666666666
+    },
+    "without": {
+     "ci95": [
+      -3454.811,
+      1189.8906666666667
+     ],
+     "decision": "not_resolved",
+     "n_a_cheaper": 18,
+     "n_b_cheaper": 11,
+     "n_tied": 1,
+     "point": -926.8493333333333
+    }
+   }
+  },
+  "primary": {
+   "with": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "decision": "supported_direction",
+    "point": 7513.774666666666
+   },
+   "without": {
+    "ci95": [
+     -3454.811,
+     1189.8906666666667
+    ],
+    "decision": "not_resolved",
+    "point": -926.8493333333333
+   }
+  },
+  "strict_cap3": {
+   "with": {
+    "ci95": [
+     3076.2323333333334,
+     11486.328
+    ],
+    "point": 7142.88
+   },
+   "without": {
+    "ci95": [
+     -3499.705,
+     1154.3793333333333
+    ],
+    "decision": "not_resolved",
+    "point": -965.296
+   }
+  },
+  "what": "the registered H5 contrast with and without `scan_cutoff_delivery`: its defects and any finding of that class are removed from both arms, every other defect and finding is scored as registered",
+  "without_decisions": {
+   "not_resolved": 4,
+   "opposite_direction": 2
+  }
+ },
+ "status": {
+  "decision_entry": "docs/DECISIONS.md D058",
+  "post_hoc": [
+   "contrasts on class slices",
+   "split of the worlds by date-format defect",
+   "sensitivity_without_surface_form_class",
+   "the definition of a false positive on texture by cited item",
+   "companion_cell_per_class"
+  ],
+  "registered_reading": "H5 itself: registered_all_classes below is copied from registered_analysis.json and is not changed by this file",
+  "registered_reporting_rules": {
+   "per_class": "PRE-REGISTRATION-V3.md s.8 (secondary, reported in full)",
+   "per_class_contrasts_are_descriptive": "s.9.4",
+   "surface_form_row_and_semantic_aggregate": "s.9.1",
+   "texture_false_positives": "s.9.3"
+  }
+ },
+ "surface_form_recall": {
+  "a": [
+   0,
+   15
+  ],
+  "b": [
+   15,
+   15
+  ]
+ },
+ "texture": {
+  "by_arm_noise": {
+   "agent_v2_fixed+glm-flash|clean": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 2,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 11
+    },
+    "fp_by_claimed_class": {
+     "cutoff_violation": 5,
+     "expense_personal_mixed": 1,
+     "nfe_value_mismatch": 11,
+     "pis_cofins_ineligible_credit": 16,
+     "scan_ineligible_credit_desc": 5,
+     "scan_personal_expense": 1,
+     "scan_value_alteration": 5,
+     "sequence_gap": 2,
+     "transitoria_parking": 1
+    },
+    "fp_on_texture_any_class": 13,
+    "fp_on_texture_matched_class": 4,
+    "fp_total": 47,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 1,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 3
+    },
+    "named_in_9_3_matched_class": 4,
+    "worlds": 30
+   },
+   "file_as_is|clean": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {},
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 0,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "file_as_is|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {},
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 0,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "file_as_is|noisy_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {},
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 0,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "flag_everything|clean": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "apuracao_vs_dre": 30,
+     "coa_referencial_gap": 30,
+     "control_total_forgery": 30,
+     "cutoff_violation": 30,
+     "duplicate_posting": 30,
+     "expense_personal_mixed": 30,
+     "j100_vs_i155_break": 30,
+     "layout_violation": 30,
+     "nfe_value_mismatch": 30,
+     "participant_master_break": 30,
+     "pis_cofins_ineligible_credit": 30,
+     "scan_cutoff_delivery": 30,
+     "scan_ineligible_credit_desc": 30,
+     "scan_personal_expense": 30,
+     "scan_value_alteration": 30,
+     "sequence_gap": 30,
+     "transitoria_parking": 30,
+     "unbalanced_entry": 30,
+     "unrecorded_nfe": 30
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 570,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "flag_everything|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "apuracao_vs_dre": 30,
+     "coa_referencial_gap": 30,
+     "control_total_forgery": 30,
+     "cutoff_violation": 30,
+     "duplicate_posting": 30,
+     "expense_personal_mixed": 30,
+     "j100_vs_i155_break": 30,
+     "layout_violation": 30,
+     "nfe_value_mismatch": 30,
+     "participant_master_break": 30,
+     "pis_cofins_ineligible_credit": 30,
+     "scan_cutoff_delivery": 30,
+     "scan_ineligible_credit_desc": 30,
+     "scan_personal_expense": 30,
+     "scan_value_alteration": 30,
+     "sequence_gap": 30,
+     "transitoria_parking": 30,
+     "unbalanced_entry": 30,
+     "unrecorded_nfe": 30
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 570,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "flag_everything|noisy_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "apuracao_vs_dre": 30,
+     "coa_referencial_gap": 30,
+     "control_total_forgery": 30,
+     "cutoff_violation": 30,
+     "duplicate_posting": 30,
+     "expense_personal_mixed": 30,
+     "j100_vs_i155_break": 30,
+     "layout_violation": 30,
+     "nfe_value_mismatch": 30,
+     "participant_master_break": 30,
+     "pis_cofins_ineligible_credit": 30,
+     "scan_cutoff_delivery": 30,
+     "scan_ineligible_credit_desc": 30,
+     "scan_personal_expense": 30,
+     "scan_value_alteration": 30,
+     "sequence_gap": 30,
+     "transitoria_parking": 30,
+     "unbalanced_entry": 30,
+     "unrecorded_nfe": 30
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 570,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "malha_rules_book4|clean": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "malha_rules_book4|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "malha_rules_book4|noisy_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "malha_rules|clean": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "malha_rules|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "malha_rules|noisy_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_book4_deskew|clean": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_book4_deskew|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_book4_deskew|noisy_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_book4_reocr|clean": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_book4_reocr|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_book4_reocr|noisy_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "scan_value_alteration": 8,
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 10,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_book4_vlm|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_book4|clean": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_book4|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_book4|noisy_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "scan_value_alteration": 8,
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 10,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_deskew|clean": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_deskew|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_deskew|noisy_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_reocr|clean": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_reocr|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_reocr|noisy_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "scan_value_alteration": 8,
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 10,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules_vlm|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules|clean": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules|mild_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 2,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   },
+   "ocr_rules|noisy_scan": {
+    "any_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "fp_by_claimed_class": {
+     "scan_value_alteration": 8,
+     "sequence_gap": 2
+    },
+    "fp_on_texture_any_class": 0,
+    "fp_on_texture_matched_class": 0,
+    "fp_total": 10,
+    "matched_class_by_kind": {
+     "benign_canhoto_stamp": 0,
+     "benign_narration_suffix": 0,
+     "decoy_receipt": 0,
+     "paraphrased_purchase_danfe": 0
+    },
+    "named_in_9_3_matched_class": 0,
+    "worlds": 30
+   }
+  },
+  "definition": {
+   "any_class": "any false positive that cites a texture item",
+   "cited": "a citation of docs/scans/<scan id>.png, or of an ECD or postings record whose key is the entry number",
+   "matched_class": "a false positive whose claimed class is the reworded class a texture item imitates and which cites that item"
+  },
+  "items_in_slice": {
+   "benign_canhoto_stamp": 105,
+   "benign_narration_suffix": 240,
+   "decoy_receipt": 105,
+   "paraphrased_purchase_danfe": 105
+  },
+  "kinds": {
+   "benign_canhoto_stamp": "scan_cutoff_delivery",
+   "benign_narration_suffix": "expense_personal_mixed",
+   "decoy_receipt": "scan_personal_expense",
+   "paraphrased_purchase_danfe": "scan_ineligible_credit_desc"
+  },
+  "named_in_9_3": [
+   "decoy_receipt",
+   "paraphrased_purchase_danfe",
+   "benign_narration_suffix"
+  ]
+ }
+}

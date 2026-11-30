@@ -1,0 +1,30 @@
+# malha
+
+SPED-native RLVR environment for accounting agents. The oracle is the
+Brazilian government's own validation spec (ECD + EFD-Contribuições layouts);
+the score is expected loss priced in the statutory fines of Lei 8.218/1991,
+art. 12.
+
+## Start here
+
+- `AGENTS.md` — orientation, rules, reproduce-in-60-seconds
+- `CONTRACTS.md` — frozen schemas, defect taxonomy, fine table, split rules
+- `PRE-REGISTRATION.md` — hypotheses, endpoint, guards, outcome branches
+- `PRE-REGISTRATION-V2.md`, `PRE-REGISTRATION-V3.md` — later registrations (tag `prereg-v3` in this repository; `prereg-v1` and `prereg-v2` were tags of an earlier development repository and are not present here)
+- `results/v22/SUMMARY.md` — v2.2 readings (generated). v2.2 is exploratory: oracle guard failed; every registered cell is complete; two v2.1 scan readings did not replicate; on the subtle-wording slice (H5) the text agent is cheaper than the frozen floors, with many false positives, and the whole margin is a delivery-stamp date format the floors do not parse, not wording (`results/v22/h5_decomposition.json`). See `docs/DECISIONS.md` D054–D058
+- `docs/methodology.md` — the forge recipe this repo follows
+- `docs/COVERAGE.md` — what the verifier does NOT check
+
+## Layout
+
+- `src/malha/forge` — world generator (company → economy → postings → ECD/EFD)
+- `src/malha/oracle` — recompute-from-artifact gate
+- `src/malha/engine` — L1 layout, L2 invariants, L3 malha rules
+- `src/malha/env` — OpenEnv-shaped episode server
+- `src/malha/eval` — arms, scorer, loss model, intervals
+- `data/spec` — vendored spec tables + provenance
+- `scripts/` — spec extraction, publishing
+
+## Verify
+
+    uv sync --extra dev && uv run pytest

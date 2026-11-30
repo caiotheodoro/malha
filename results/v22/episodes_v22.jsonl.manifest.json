@@ -1,0 +1,842 @@
+{
+ "cells": {
+  "legacy_v2|clean|file_as_is": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|clean|flag_everything": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|clean|malha_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|clean|malha_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|clean|ocr_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|clean|ocr_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|clean|ocr_rules_book4_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|clean|ocr_rules_book4_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|clean|ocr_rules_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|clean|ocr_rules_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|file_as_is": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|flag_everything": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|malha_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|malha_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|ocr_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|ocr_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|ocr_rules_book4_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|ocr_rules_book4_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|ocr_rules_book4_vlm": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|ocr_rules_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|ocr_rules_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|mild_scan|ocr_rules_vlm": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|file_as_is": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|flag_everything": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|malha_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|malha_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|ocr_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|ocr_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|ocr_rules_book4_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|ocr_rules_book4_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|ocr_rules_book4_vlm": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|ocr_rules_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|ocr_rules_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "legacy_v2|noisy_scan|ocr_rules_vlm": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|clean|agent_v2_fixed+glm-flash": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|clean|file_as_is": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|clean|flag_everything": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|clean|malha_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|clean|malha_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|clean|ocr_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|clean|ocr_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|clean|ocr_rules_book4_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|clean|ocr_rules_book4_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|clean|ocr_rules_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|clean|ocr_rules_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|file_as_is": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|flag_everything": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|malha_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|malha_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|ocr_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|ocr_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|ocr_rules_book4_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|ocr_rules_book4_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|ocr_rules_book4_vlm": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|ocr_rules_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|ocr_rules_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|mild_scan|ocr_rules_vlm": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|noisy_scan|file_as_is": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|noisy_scan|flag_everything": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|noisy_scan|malha_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|noisy_scan|malha_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|noisy_scan|ocr_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|noisy_scan|ocr_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|noisy_scan|ocr_rules_book4_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|noisy_scan|ocr_rules_book4_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|noisy_scan|ocr_rules_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22_subtle|noisy_scan|ocr_rules_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 30,
+   "n_worlds": 30
+  },
+  "v22|clean|agent_v2_fixed+glm-flash": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|clean|file_as_is": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|clean|flag_everything": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|clean|malha_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|clean|malha_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|clean|ocr_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|clean|ocr_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|clean|ocr_rules_book4_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|clean|ocr_rules_book4_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|clean|ocr_rules_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|clean|ocr_rules_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|mild_scan|file_as_is": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|mild_scan|flag_everything": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|mild_scan|malha_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|mild_scan|malha_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|mild_scan|ocr_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|mild_scan|ocr_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|mild_scan|ocr_rules_book4_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|mild_scan|ocr_rules_book4_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|mild_scan|ocr_rules_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|mild_scan|ocr_rules_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|agent_v2_fixed+glm-flash": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|agent_v2_vlm+glm-flash": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|agent_v2_vlm_book4+glm-flash": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|file_as_is": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|flag_everything": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|malha_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|malha_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|ocr_rules": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|ocr_rules_book4": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|ocr_rules_book4_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|ocr_rules_book4_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|ocr_rules_book4_vlm": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|ocr_rules_deskew": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|ocr_rules_reocr": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  },
+  "v22|noisy_scan|ocr_rules_vlm": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 60,
+   "n_worlds": 60
+  }
+ },
+ "conflicts": [],
+ "gen_versions": {
+  "legacy_v2": {
+   "2.0": 1020
+  },
+  "v22": {
+   "2.2": 2160
+  },
+  "v22_subtle": {
+   "2.2": 990
+  }
+ },
+ "inputs": [
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 180,
+   "n_rows": 180,
+   "path": "results/v22/floor_shards/inworld/legacy_v2/clean/shard-00-of-01.jsonl",
+   "sha256": "2ed58128e690358ff97701a7526e4034aa3557f39a4b23b27de92f4b38c632bd"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 180,
+   "n_rows": 180,
+   "path": "results/v22/floor_shards/inworld/legacy_v2/mild_scan/shard-00-of-01.jsonl",
+   "sha256": "f2f576ea77d9a61c00af075cae5c4f5550eae240b13b8534da462cdc15f65244"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 180,
+   "n_rows": 180,
+   "path": "results/v22/floor_shards/inworld/legacy_v2/noisy_scan/shard-00-of-01.jsonl",
+   "sha256": "f871076f0663f442ce2105e36e408aff3f3946674f328fb64ee43b89866ab112"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 360,
+   "n_rows": 360,
+   "path": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+   "sha256": "fbccb7ca3c527f2845d7e1ffc7cdc7c44ae0358c733e3aedd83a041156d30f7a"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 360,
+   "n_rows": 360,
+   "path": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+   "sha256": "65634123a8ef20615e6d0c374e3b5c1759d925093daa2632a4964b2692bbf74f"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 360,
+   "n_rows": 360,
+   "path": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+   "sha256": "14498bc66bb004f53144effec69a573fe39d4138e51343b7e34a1c18ab3d36c9"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 180,
+   "n_rows": 180,
+   "path": "results/v22/floor_shards/inworld/v22_subtle/clean/shard-00-of-01.jsonl",
+   "sha256": "ca67a5ae5d3a8bc8c9928f5596b0dc659d1abb9ce016778af1d1986df0bc76a0"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 180,
+   "n_rows": 180,
+   "path": "results/v22/floor_shards/inworld/v22_subtle/mild_scan/shard-00-of-01.jsonl",
+   "sha256": "c6ace81c8981904a2c9d0f9bdb187b925ec4e6e593502889d1f15030c00826da"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 180,
+   "n_rows": 180,
+   "path": "results/v22/floor_shards/inworld/v22_subtle/noisy_scan/shard-00-of-01.jsonl",
+   "sha256": "317f16e1246abd3d0d49c2be14b4f36ae5944d7ea65386af07ecfab9d5c09a00"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 15,
+   "path": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-00-of-04.jsonl",
+   "sha256": "033189f9b601e6f50d2860410d8a98ecda6af9c5cb957ea38605c11d6fdce704"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 15,
+   "path": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-01-of-04.jsonl",
+   "sha256": "bdef16b7fa37c5a60446a081e2c462c9f4b35f40c4870c3b0381edb6df7a4cab"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 15,
+   "path": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+   "sha256": "870937e6e991216ac032f0c745b4e5c3276479c00fc871d49ec69abafec78264"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 15,
+   "path": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-03-of-04.jsonl",
+   "sha256": "5199e5c451c259a59b95cc26915f0f8443dedac2073978106ce2d92cfd78584b"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 23,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-00-of-04.jsonl",
+   "sha256": "b2db996750af6c95893a0da80d7975c8a26997e159ce72ad1b31ebdc277b6d79"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 23,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-04.jsonl",
+   "sha256": "d69625bb9de1ecad14c81a3c0594b3ceb5caf1117701c1228402363feec384b4"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 15,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+   "sha256": "5bc9b3bfd97aa147d95185cc5fedbfc88fe203a5806cb0d33db77ef657734912"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 19,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-03-of-04.jsonl",
+   "sha256": "87c1021b26f03ecfb383032053311f359491afc0b15a85974cb1aa3150d17e00"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 23,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-00-of-04.jsonl",
+   "sha256": "7f535a175fa278dec493b3454d222e8b397e348b4927f469193f9399828edab6"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 19,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-04.jsonl",
+   "sha256": "aefd3f1ec9d04551a96f373073114e55bae2207724738da4cf0536770ca00b9c"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 19,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-02-of-04.jsonl",
+   "sha256": "ee74cb8451d23b89be25a009456a9e70cc4724ec09436c944ef4903de8bb1c36"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 19,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-03-of-04.jsonl",
+   "sha256": "6f1045f524c0e260a8cd3337d8551e534a3aade9f2a9ed9dc8d4122c26ec2dda"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 20,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl",
+   "sha256": "31c8228af51b13e7951dc30f7fbdf6cabca18645f44e8fd7fe94dbcc9304ef06"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 19,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-01-of-04.jsonl",
+   "sha256": "7b959091a89767cdd932db4a8854038464979c8be9a91bd68cd4c4dcfe36eb32"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 19,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-02-of-04.jsonl",
+   "sha256": "74df029ab762532d4fc6404233a003355f9ecae3ec1e3cbaa9ff2397ff282a62"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 15,
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-03-of-04.jsonl",
+   "sha256": "419e8205d2c8e7bc87ca972a65a36fac5a7b94595a7bf8f16a2d9ae89dbbb48c"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 15,
+   "path": "results/v22/glm_agent_shards/v22_subtle/clean/agent_v2_fixed+glm-flash/shard-00-of-02.jsonl",
+   "sha256": "155955c49bc07394421c9337dffe0802d81e0132bd3792af8365ad568371a144"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 15,
+   "n_rows": 15,
+   "path": "results/v22/glm_agent_shards/v22_subtle/clean/agent_v2_fixed+glm-flash/shard-01-of-02.jsonl",
+   "sha256": "0322daf22003756ab2d260ca7fd8ef11c3eb38dd3edf052a9350c48b9e17232f"
+  },
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 1740,
+   "n_rows": 1740,
+   "path": "results/v22/merged/external_normalized.jsonl",
+   "sha256": "87634ce3fa4b257050930a5c74f7ded12960215ee54e8c2a9b3377b4d4e29462"
+  }
+ ],
+ "n_corrupt_lines": 0,
+ "n_duplicate_success_rows": 0,
+ "n_error_rows_seen": 53,
+ "n_input_files": 28,
+ "n_merged_rows": 4170,
+ "out": "results/v22/episodes_v22.jsonl",
+ "out_sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a",
+ "provenance_problems": [],
+ "schema": "malha-v22-merge-1",
+ "unresolved_errors": []
+}

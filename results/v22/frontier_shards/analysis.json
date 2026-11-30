@@ -1,0 +1,211 @@
+{
+ "status": "exploratory, post hoc w.r.t. prereg-v3; see SPEC.md",
+ "spec_sha256": "c3ee65d685e0ea73234513d14b875a13aca0dd967dfeafc1c034ff9d0f8470a0",
+ "seeds": [
+  601,
+  603,
+  605,
+  607,
+  609,
+  611,
+  613,
+  615,
+  617,
+  619,
+  621,
+  623,
+  625,
+  627,
+  629,
+  631,
+  633,
+  635,
+  637,
+  639,
+  641,
+  643,
+  645,
+  647,
+  649,
+  651,
+  653,
+  655,
+  657,
+  659
+ ],
+ "bootstrap": {
+  "n": 10000,
+  "seed": 11,
+  "interval": "percentile"
+ },
+ "inputs": [
+  {
+   "path": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
+   "sha256": "2b83cbad6086715e6148c6d2f8fad7fa0ddaceb5c0a26484e68f4f4068b01b9b"
+  },
+  {
+   "path": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+   "sha256": "14498bc66bb004f53144effec69a573fe39d4138e51343b7e34a1c18ab3d36c9"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-00-of-04.jsonl",
+   "sha256": "d704446c0e905a0d9a9e61d9ba65213fa48424171386d33cbaf8b3c03b2c54a2"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-04.jsonl",
+   "sha256": "560a4e457bfeb22624d467c9ca5ac680feac2666a4e9ffcdcac21a44e102d9cc"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+   "sha256": "5bc9b3bfd97aa147d95185cc5fedbfc88fe203a5806cb0d33db77ef657734912"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-03-of-04.jsonl",
+   "sha256": "4c86ec206dd2c18e25c81a92a77b47de24d89707ef7379513149101855270cab"
+  }
+ ],
+ "error_rows": {
+  "agent_v2_ledger+deepseek": {
+   "quota": [
+    617,
+    619,
+    621,
+    623,
+    625,
+    615
+   ]
+  }
+ },
+ "cells": {
+  "agent_v2_ledger+deepseek": {
+   "n_worlds": 7,
+   "mean_neutral_loss": "1030.60",
+   "tp": 7,
+   "fp": 7,
+   "fn": 4,
+   "fp_per_episode": 1.0,
+   "recall_pooled": 0.6364,
+   "worlds_with_fp": 4,
+   "mean_tool_calls": 25.71,
+   "prompt_tokens": 1773026,
+   "completion_tokens": 131692,
+   "missing_seeds": [
+    615,
+    617,
+    619,
+    621,
+    623,
+    625,
+    627,
+    629,
+    631,
+    633,
+    635,
+    637,
+    639,
+    641,
+    643,
+    645,
+    647,
+    649,
+    651,
+    653,
+    655,
+    657,
+    659
+   ]
+  },
+  "agent_v2_sql+deepseek": {
+   "n_worlds": 0
+  },
+  "ocr_rules_book4": {
+   "n_worlds": 30,
+   "mean_neutral_loss": "5070.22",
+   "tp": 48,
+   "fp": 8,
+   "fn": 12,
+   "fp_per_episode": 0.2667,
+   "recall_pooled": 0.8,
+   "worlds_with_fp": 6,
+   "mean_tool_calls": 2.83,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "missing_seeds": []
+  },
+  "malha_rules": {
+   "n_worlds": 30,
+   "mean_neutral_loss": "12900.37",
+   "tp": 20,
+   "fp": 2,
+   "fn": 40,
+   "fp_per_episode": 0.0667,
+   "recall_pooled": 0.3333,
+   "worlds_with_fp": 1,
+   "mean_tool_calls": 2.83,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "missing_seeds": []
+  },
+  "agent_v2_fixed+glm-flash": {
+   "n_worlds": 28,
+   "mean_neutral_loss": "7523.90",
+   "tp": 41,
+   "fp": 27,
+   "fn": 13,
+   "fp_per_episode": 0.9643,
+   "recall_pooled": 0.7593,
+   "worlds_with_fp": 19,
+   "mean_tool_calls": 25.14,
+   "prompt_tokens": 5175153,
+   "completion_tokens": 471349,
+   "missing_seeds": [
+    653,
+    657
+   ]
+  }
+ },
+ "F1_book4_minus_ledger_deepseek": {
+  "n_paired": 7,
+  "mean_diff": -905.19,
+  "ci95": [
+   -2086.39,
+   -167.42
+  ],
+  "worlds_a_gt_b": 1,
+  "worlds_a_lt_b": 5,
+  "complete": false
+ },
+ "F2_glmflash_fixed_minus_ledger_deepseek": {
+  "n_paired": 7,
+  "mean_diff": -195.16,
+  "ci95": [
+   -453.14,
+   71.43
+  ],
+  "worlds_a_gt_b": 2,
+  "worlds_a_lt_b": 4,
+  "complete": false
+ },
+ "context_malha_rules_minus_ledger_deepseek": {
+  "n_paired": 7,
+  "mean_diff": 6839.31,
+  "ci95": [
+   -281.44,
+   15386.06
+  ],
+  "worlds_a_gt_b": 3,
+  "worlds_a_lt_b": 3,
+  "complete": false
+ },
+ "H2v2_sql_minus_ledger_loss": {
+  "n_paired": 0
+ },
+ "H2v2_sql_minus_ledger_fp": {
+  "n_paired": 0
+ },
+ "H2v2_probe": {
+  "gate_fp_per_episode_sql": null,
+  "gate_met": false,
+  "reading": "not run / incomplete"
+ }
+}

@@ -1,0 +1,101 @@
+##### --seeds 501-530 --out-root results/v22/vlm_ocr_shards/legacy_v21
+mild_scan   pool_docs_ocr      docs=593 missing=0 token=0.9739 money=0.9479 date=1.0
+mild_scan   tess_raw           docs=593 missing=0 token=0.9737 money=0.949 date=1.0
+mild_scan   tess_deskew        docs=593 missing=0 token=0.9634 money=0.9859 date=1.0
+mild_scan   vlm_glm-5.3-flash  docs=593 missing=0 token=0.9962 money=1.0 date=1.0
+noisy_scan  pool_docs_ocr      docs=593 missing=0 token=0.8406 money=0.8389 date=0.8997
+noisy_scan  tess_raw           docs=593 missing=0 token=0.8397 money=0.8448 date=0.9012
+noisy_scan  tess_deskew        docs=593 missing=0 token=0.9644 money=0.9795 date=0.9985
+malha_rules_book4|mild_scan            n= 30 loss=   9586.23 tp=54 fp=13 fn=17
+malha_rules_book4|noisy_scan           n= 30 loss=   9586.23 tp=54 fp=13 fn=17
+ocr_rules|mild_scan                    n= 30 loss=   7990.96 tp=51 fp=13 fn=20
+ocr_rules|noisy_scan                   n= 30 loss=  11069.95 tp=48 fp=16 fn=23
+ocr_rules_book4|mild_scan              n= 30 loss=   1858.28 tp=67 fp=13 fn=4
+ocr_rules_book4|noisy_scan             n= 30 loss=   4937.26 tp=64 fp=16 fn=7
+ocr_rules_book4_deskew|mild_scan       n= 30 loss=   3704.87 tp=66 fp=13 fn=5
+ocr_rules_book4_deskew|noisy_scan      n= 30 loss=   3704.87 tp=66 fp=13 fn=5
+ocr_rules_book4_reocr|mild_scan        n= 30 loss=   1858.28 tp=67 fp=13 fn=4
+ocr_rules_book4_reocr|noisy_scan       n= 30 loss=   4928.93 tp=64 fp=15 fn=7
+ocr_rules_book4_vlm|mild_scan          n= 30 loss=    108.33 tp=71 fp=13 fn=0
+ocr_rules_deskew|mild_scan             n= 30 loss=   9837.56 tp=50 fp=13 fn=21
+ocr_rules_deskew|noisy_scan            n= 30 loss=   9837.56 tp=50 fp=13 fn=21
+ocr_rules_reocr|mild_scan              n= 30 loss=   7990.96 tp=51 fp=13 fn=20
+ocr_rules_reocr|noisy_scan             n= 30 loss=  11061.62 tp=48 fp=15 fn=23
+ocr_rules_vlm|mild_scan                n= 30 loss=   6241.02 tp=55 fp=13 fn=16
+ocr_rules_book4_reocr_minus_ocr_rules_book4|mild_scan: 0.0 CI95 [0.0, 0.0] (n=30)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|mild_scan: 1846.6 CI95 [-1137.26, 6677.05] (n=30)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|mild_scan: 1846.6 CI95 [-1137.26, 6677.05] (n=30)
+ocr_rules_book4_vlm_minus_ocr_rules_book4|mild_scan: -1749.94 CI95 [-3499.88, -361.43] (n=30)
+ocr_rules_book4_vlm_minus_ocr_rules_book4_deskew|mild_scan: -3596.54 CI95 [-8536.82, -510.99] (n=30)
+ocr_rules_book4_vlm_minus_malha_rules_book4|mild_scan: -9477.9 CI95 [-15345.74, -4607.26] (n=30)
+ocr_rules_book4_reocr_minus_ocr_rules_book4|noisy_scan: -8.33 CI95 [-33.33, 16.67] (n=30)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|noisy_scan: -1224.06 CI95 [-3282.36, 293.15] (n=30)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|noisy_scan: -1232.39 CI95 [-3299.02, 293.15] (n=30)
+##### --pool-root results/v22/pool/confirmatory --pool-tag confirmatory --out-root results/v22/vlm_ocr_shards --seeds 601-660
+mild_scan   pool_docs_ocr      docs=1200 missing=0 token=0.9605 money=0.8935 date=1.0
+mild_scan   tess_raw           docs=1200 missing=0 token=0.9605 money=0.8935 date=1.0
+mild_scan   tess_deskew        docs=1200 missing=0 token=0.9616 money=0.9889 date=0.9993
+mild_scan   vlm_glm-5.3-flash  docs=1200 missing=631 token=0.4744 money=0.4807 date=0.4736
+noisy_scan  pool_docs_ocr      docs=1200 missing=0 token=0.8418 money=0.8284 date=0.9187
+noisy_scan  tess_raw           docs=1200 missing=0 token=0.8418 money=0.8284 date=0.9187
+noisy_scan  tess_deskew        docs=1200 missing=0 token=0.9589 money=0.9817 date=0.9986
+noisy_scan  vlm_glm-5.3-flash  docs=1200 missing=0 token=0.9918 money=0.9991 date=0.9993
+malha_rules_book4|mild_scan            n= 60 loss=  10711.95 tp=61 fp=7 fn=62
+malha_rules_book4|noisy_scan           n= 60 loss=  10711.95 tp=61 fp=7 fn=62
+ocr_rules|mild_scan                    n= 60 loss=   6202.44 tp=87 fp=7 fn=36
+ocr_rules|noisy_scan                   n= 60 loss=   6570.53 tp=84 fp=22 fn=39
+ocr_rules_book4|mild_scan              n= 60 loss=   4146.39 tp=104 fp=7 fn=19
+ocr_rules_book4|noisy_scan             n= 60 loss=   4514.48 tp=101 fp=22 fn=22
+ocr_rules_book4_deskew|mild_scan       n= 60 loss=   1751.22 tp=113 fp=7 fn=10
+ocr_rules_book4_deskew|noisy_scan      n= 60 loss=   2058.92 tp=113 fp=7 fn=10
+ocr_rules_book4_reocr|mild_scan        n= 60 loss=   4146.39 tp=104 fp=7 fn=19
+ocr_rules_book4_reocr|noisy_scan       n= 60 loss=   4514.48 tp=101 fp=22 fn=22
+ocr_rules_book4_vlm|noisy_scan         n= 60 loss=    681.85 tp=121 fp=7 fn=2
+ocr_rules_deskew|mild_scan             n= 60 loss=   3807.27 tp=96 fp=7 fn=27
+ocr_rules_deskew|noisy_scan            n= 60 loss=   4114.97 tp=96 fp=7 fn=27
+ocr_rules_reocr|mild_scan              n= 60 loss=   6202.44 tp=87 fp=7 fn=36
+ocr_rules_reocr|noisy_scan             n= 60 loss=   6570.53 tp=84 fp=22 fn=39
+ocr_rules_vlm|noisy_scan               n= 60 loss=   2737.90 tp=104 fp=7 fn=19
+ocr_rules_book4_reocr_minus_ocr_rules_book4|mild_scan: 0.0 CI95 [0.0, 0.0] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|mild_scan: -2395.17 CI95 [-4610.71, -593.74] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|mild_scan: -2395.17 CI95 [-4610.71, -593.74] (n=60)
+ocr_rules_book4_reocr_minus_ocr_rules_book4|noisy_scan: 0.0 CI95 [0.0, 0.0] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|noisy_scan: -2455.56 CI95 [-4368.54, -918.58] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|noisy_scan: -2455.56 CI95 [-4368.54, -918.58] (n=60)
+ocr_rules_book4_vlm_minus_ocr_rules_book4|noisy_scan: -3832.63 CI95 [-5931.26, -2063.15] (n=60)
+ocr_rules_book4_vlm_minus_ocr_rules_book4_deskew|noisy_scan: -1377.07 CI95 [-2532.33, -414.05] (n=60)
+ocr_rules_book4_vlm_minus_malha_rules_book4|noisy_scan: -10030.1 CI95 [-13568.49, -6866.25] (n=60)
+##### --pool-root results/v22/pool/subtle --pool-tag subtle --out-root results/v22/vlm_ocr_shards --seeds 701-730
+mild_scan   pool_docs_ocr      docs=600 missing=0 token=0.9575 money=0.8991 date=1.0
+mild_scan   tess_raw           docs=600 missing=0 token=0.9575 money=0.8991 date=1.0
+mild_scan   tess_deskew        docs=600 missing=0 token=0.9582 money=0.9873 date=1.0
+mild_scan   vlm_glm-5.3-flash  docs=600 missing=0 token=0.995 money=1.0 date=1.0
+noisy_scan  pool_docs_ocr      docs=600 missing=0 token=0.8365 money=0.8442 date=0.9217
+noisy_scan  tess_raw           docs=600 missing=0 token=0.8365 money=0.8442 date=0.9217
+noisy_scan  tess_deskew        docs=600 missing=0 token=0.9558 money=0.9764 date=0.9983
+noisy_scan  vlm_glm-5.3-flash  docs=600 missing=65 token=0.8887 money=0.8965 date=0.8917
+malha_rules_book4|mild_scan            n= 30 loss=  15942.36 tp=14 fp=2 fn=61
+malha_rules_book4|noisy_scan           n= 30 loss=  15942.36 tp=14 fp=2 fn=61
+ocr_rules|mild_scan                    n= 30 loss=  16713.28 tp=12 fp=2 fn=63
+ocr_rules|noisy_scan                   n= 30 loss=  17296.66 tp=11 fp=10 fn=64
+ocr_rules_book4|mild_scan              n= 30 loss=  15425.65 tp=15 fp=2 fn=60
+ocr_rules_book4|noisy_scan             n= 30 loss=  16009.02 tp=14 fp=10 fn=61
+ocr_rules_book4_deskew|mild_scan       n= 30 loss=  15425.65 tp=15 fp=2 fn=60
+ocr_rules_book4_deskew|noisy_scan      n= 30 loss=  15425.65 tp=15 fp=2 fn=60
+ocr_rules_book4_reocr|mild_scan        n= 30 loss=  15425.65 tp=15 fp=2 fn=60
+ocr_rules_book4_reocr|noisy_scan       n= 30 loss=  16009.02 tp=14 fp=10 fn=61
+ocr_rules_book4_vlm|mild_scan          n= 30 loss=  15425.65 tp=15 fp=2 fn=60
+ocr_rules_deskew|mild_scan             n= 30 loss=  16713.28 tp=12 fp=2 fn=63
+ocr_rules_deskew|noisy_scan            n= 30 loss=  16713.28 tp=12 fp=2 fn=63
+ocr_rules_reocr|mild_scan              n= 30 loss=  16713.28 tp=12 fp=2 fn=63
+ocr_rules_reocr|noisy_scan             n= 30 loss=  17296.66 tp=11 fp=10 fn=64
+ocr_rules_vlm|mild_scan                n= 30 loss=  16713.28 tp=12 fp=2 fn=63
+ocr_rules_book4_reocr_minus_ocr_rules_book4|mild_scan: 0.0 CI95 [0.0, 0.0] (n=30)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|mild_scan: 0.0 CI95 [0.0, 0.0] (n=30)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|mild_scan: 0.0 CI95 [0.0, 0.0] (n=30)
+ocr_rules_book4_vlm_minus_ocr_rules_book4|mild_scan: 0.0 CI95 [0.0, 0.0] (n=30)
+ocr_rules_book4_vlm_minus_ocr_rules_book4_deskew|mild_scan: 0.0 CI95 [0.0, 0.0] (n=30)
+ocr_rules_book4_vlm_minus_malha_rules_book4|mild_scan: -516.71 CI95 [-1550.14, 0.0] (n=30)
+ocr_rules_book4_reocr_minus_ocr_rules_book4|noisy_scan: 0.0 CI95 [0.0, 0.0] (n=30)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|noisy_scan: -583.38 CI95 [-1666.8, -25.0] (n=30)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|noisy_scan: -583.38 CI95 [-1666.8, -25.0] (n=30)

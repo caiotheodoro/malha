@@ -1,0 +1,174 @@
+tesseract: <tess5-env>/bin/tesseract -> 5.5.5+por+oem1+psm6; variant=raw
+10/180 worlds; rows written=200 kept=0
+20/180 worlds; rows written=400 kept=0
+30/180 worlds; rows written=600 kept=0
+40/180 worlds; rows written=800 kept=0
+50/180 worlds; rows written=1000 kept=0
+60/180 worlds; rows written=1200 kept=0
+70/180 worlds; rows written=1400 kept=0
+80/180 worlds; rows written=1600 kept=0
+90/180 worlds; rows written=1800 kept=0
+100/180 worlds; rows written=2000 kept=0
+110/180 worlds; rows written=2200 kept=0
+120/180 worlds; rows written=2400 kept=0
+130/180 worlds; rows written=2600 kept=0
+140/180 worlds; rows written=2800 kept=0
+150/180 worlds; rows written=3000 kept=0
+160/180 worlds; rows written=3200 kept=0
+170/180 worlds; rows written=3400 kept=0
+180/180 worlds; rows written=3600 kept=0
+tesseract: <tess5-env>/bin/tesseract -> 5.5.5+por+oem1+psm6; variant=deskew
+10/180 worlds; rows written=200 kept=0
+20/180 worlds; rows written=400 kept=0
+30/180 worlds; rows written=600 kept=0
+40/180 worlds; rows written=800 kept=0
+50/180 worlds; rows written=1000 kept=0
+60/180 worlds; rows written=1200 kept=0
+70/180 worlds; rows written=1400 kept=0
+80/180 worlds; rows written=1600 kept=0
+90/180 worlds; rows written=1800 kept=0
+100/180 worlds; rows written=2000 kept=0
+110/180 worlds; rows written=2200 kept=0
+120/180 worlds; rows written=2400 kept=0
+130/180 worlds; rows written=2600 kept=0
+140/180 worlds; rows written=2800 kept=0
+150/180 worlds; rows written=3000 kept=0
+160/180 worlds; rows written=3200 kept=0
+170/180 worlds; rows written=3400 kept=0
+180/180 worlds; rows written=3600 kept=0
+v22 clean       tess_raw           worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 clean       tess_deskew        worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 clean       vlm_glm-5.3-flash  worlds=60 {'n_scans': 1200, 'n_ok': 0, 'missing': 1200, 'stale': 0, 'failed': 0}
+v22 mild_scan   tess_raw           worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 mild_scan   tess_deskew        worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 mild_scan   vlm_glm-5.3-flash  worlds=60 {'n_scans': 1200, 'n_ok': 0, 'missing': 1200, 'stale': 0, 'failed': 0}
+v22 noisy_scan  tess_raw           worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 noisy_scan  tess_deskew        worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 noisy_scan  vlm_glm-5.3-flash  worlds=60 {'n_scans': 1200, 'n_ok': 0, 'missing': 1200, 'stale': 0, 'failed': 0}
+eval [v22]: 1260 rows scored; 1260 rows in results/v22/floor_shards/external/episodes_v22.jsonl
+clean       pool_docs_ocr      docs=1200 missing=0 token=1.0 money=1.0 date=1.0
+clean       tess_raw           docs=1200 missing=0 token=0.9665 money=0.8896 date=1.0
+clean       tess_deskew        docs=1200 missing=0 token=0.9456 money=0.9447 date=1.0
+mild_scan   pool_docs_ocr      docs=1200 missing=0 token=0.9605 money=0.8935 date=1.0
+mild_scan   tess_raw           docs=1200 missing=0 token=0.9605 money=0.8935 date=1.0
+mild_scan   tess_deskew        docs=1200 missing=0 token=0.9616 money=0.9889 date=0.9993
+noisy_scan  pool_docs_ocr      docs=1200 missing=0 token=0.8418 money=0.8284 date=0.9187
+noisy_scan  tess_raw           docs=1200 missing=0 token=0.8418 money=0.8284 date=0.9187
+noisy_scan  tess_deskew        docs=1200 missing=0 token=0.9589 money=0.9817 date=0.9986
+malha_rules_book4|clean                n= 60 loss=  10711.95 tp=61 fp=7 fn=62
+malha_rules_book4|mild_scan            n= 60 loss=  10711.95 tp=61 fp=7 fn=62
+malha_rules_book4|noisy_scan           n= 60 loss=  10711.95 tp=61 fp=7 fn=62
+ocr_rules|clean                        n= 60 loss=   2737.90 tp=104 fp=7 fn=19
+ocr_rules|mild_scan                    n= 60 loss=   6202.44 tp=87 fp=7 fn=36
+ocr_rules|noisy_scan                   n= 60 loss=   6570.53 tp=84 fp=22 fn=39
+ocr_rules_book4|clean                  n= 60 loss=    681.85 tp=121 fp=7 fn=2
+ocr_rules_book4|mild_scan              n= 60 loss=   4146.39 tp=104 fp=7 fn=19
+ocr_rules_book4|noisy_scan             n= 60 loss=   4514.48 tp=101 fp=22 fn=22
+ocr_rules_book4_deskew|clean           n= 60 loss=   5283.32 tp=101 fp=7 fn=22
+ocr_rules_book4_deskew|mild_scan       n= 60 loss=   1751.22 tp=113 fp=7 fn=10
+ocr_rules_book4_deskew|noisy_scan      n= 60 loss=   2058.92 tp=113 fp=7 fn=10
+ocr_rules_book4_reocr|clean            n= 60 loss=   1755.69 tp=112 fp=7 fn=11
+ocr_rules_book4_reocr|mild_scan        n= 60 loss=   4146.39 tp=104 fp=7 fn=19
+ocr_rules_book4_reocr|noisy_scan       n= 60 loss=   4514.48 tp=101 fp=22 fn=22
+ocr_rules_deskew|clean                 n= 60 loss=   7339.37 tp=84 fp=7 fn=39
+ocr_rules_deskew|mild_scan             n= 60 loss=   3807.27 tp=96 fp=7 fn=27
+ocr_rules_deskew|noisy_scan            n= 60 loss=   4114.97 tp=96 fp=7 fn=27
+ocr_rules_reocr|clean                  n= 60 loss=   3811.73 tp=95 fp=7 fn=28
+ocr_rules_reocr|mild_scan              n= 60 loss=   6202.44 tp=87 fp=7 fn=36
+ocr_rules_reocr|noisy_scan             n= 60 loss=   6570.53 tp=84 fp=22 fn=39
+ocr_rules_book4_reocr_minus_ocr_rules_book4|clean: 1073.84 CI95 [408.39, 1863.45] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|clean: 3527.64 CI95 [1278.8, 6435.67] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|clean: 4601.47 CI95 [2215.39, 7644.01] (n=60)
+ocr_rules_book4_reocr_minus_ocr_rules_book4|mild_scan: 0.0 CI95 [0.0, 0.0] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|mild_scan: -2395.17 CI95 [-4610.71, -593.74] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|mild_scan: -2395.17 CI95 [-4610.71, -593.74] (n=60)
+ocr_rules_book4_reocr_minus_ocr_rules_book4|noisy_scan: 0.0 CI95 [0.0, 0.0] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|noisy_scan: -2455.56 CI95 [-4368.54, -918.58] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|noisy_scan: -2455.56 CI95 [-4368.54, -918.58] (n=60)
+tesseract: <tess5-env>/bin/tesseract -> 5.5.5+por+oem1+psm6; variant=raw
+10/180 worlds; rows written=0 kept=200
+20/180 worlds; rows written=0 kept=400
+30/180 worlds; rows written=0 kept=600
+40/180 worlds; rows written=0 kept=800
+50/180 worlds; rows written=0 kept=1000
+60/180 worlds; rows written=0 kept=1200
+70/180 worlds; rows written=0 kept=1400
+80/180 worlds; rows written=0 kept=1600
+90/180 worlds; rows written=0 kept=1800
+100/180 worlds; rows written=0 kept=2000
+110/180 worlds; rows written=0 kept=2200
+120/180 worlds; rows written=0 kept=2400
+130/180 worlds; rows written=0 kept=2600
+140/180 worlds; rows written=0 kept=2800
+150/180 worlds; rows written=0 kept=3000
+160/180 worlds; rows written=0 kept=3200
+170/180 worlds; rows written=0 kept=3400
+180/180 worlds; rows written=0 kept=3600
+tesseract: <tess5-env>/bin/tesseract -> 5.5.5+por+oem1+psm6; variant=deskew
+10/180 worlds; rows written=0 kept=200
+20/180 worlds; rows written=0 kept=400
+30/180 worlds; rows written=0 kept=600
+40/180 worlds; rows written=0 kept=800
+50/180 worlds; rows written=0 kept=1000
+60/180 worlds; rows written=0 kept=1200
+70/180 worlds; rows written=0 kept=1400
+80/180 worlds; rows written=0 kept=1600
+90/180 worlds; rows written=0 kept=1800
+100/180 worlds; rows written=0 kept=2000
+110/180 worlds; rows written=0 kept=2200
+120/180 worlds; rows written=0 kept=2400
+130/180 worlds; rows written=0 kept=2600
+140/180 worlds; rows written=0 kept=2800
+150/180 worlds; rows written=0 kept=3000
+160/180 worlds; rows written=0 kept=3200
+170/180 worlds; rows written=0 kept=3400
+180/180 worlds; rows written=0 kept=3600
+v22 clean       tess_raw           worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 clean       tess_deskew        worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 clean       vlm_glm-5.3-flash  worlds=60 {'n_scans': 1200, 'n_ok': 0, 'missing': 1200, 'stale': 0, 'failed': 0}
+v22 mild_scan   tess_raw           worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 mild_scan   tess_deskew        worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 mild_scan   vlm_glm-5.3-flash  worlds=60 {'n_scans': 1200, 'n_ok': 0, 'missing': 1200, 'stale': 0, 'failed': 0}
+v22 noisy_scan  tess_raw           worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 noisy_scan  tess_deskew        worlds=60 {'n_scans': 1200, 'n_ok': 1200, 'missing': 0, 'stale': 0, 'failed': 0}
+v22 noisy_scan  vlm_glm-5.3-flash  worlds=60 {'n_scans': 1200, 'n_ok': 0, 'missing': 1200, 'stale': 0, 'failed': 0}
+eval [v22]: 1260 rows scored; 1260 rows in results/v22/floor_shards/external/episodes_v22.jsonl
+clean       pool_docs_ocr      docs=1200 missing=0 token=1.0 money=1.0 date=1.0
+clean       tess_raw           docs=1200 missing=0 token=0.9665 money=0.8896 date=1.0
+clean       tess_deskew        docs=1200 missing=0 token=0.9456 money=0.9447 date=1.0
+mild_scan   pool_docs_ocr      docs=1200 missing=0 token=0.9605 money=0.8935 date=1.0
+mild_scan   tess_raw           docs=1200 missing=0 token=0.9605 money=0.8935 date=1.0
+mild_scan   tess_deskew        docs=1200 missing=0 token=0.9616 money=0.9889 date=0.9993
+noisy_scan  pool_docs_ocr      docs=1200 missing=0 token=0.8418 money=0.8284 date=0.9187
+noisy_scan  tess_raw           docs=1200 missing=0 token=0.8418 money=0.8284 date=0.9187
+noisy_scan  tess_deskew        docs=1200 missing=0 token=0.9589 money=0.9817 date=0.9986
+malha_rules_book4|clean                n= 60 loss=  10711.95 tp=61 fp=7 fn=62
+malha_rules_book4|mild_scan            n= 60 loss=  10711.95 tp=61 fp=7 fn=62
+malha_rules_book4|noisy_scan           n= 60 loss=  10711.95 tp=61 fp=7 fn=62
+ocr_rules|clean                        n= 60 loss=   2737.90 tp=104 fp=7 fn=19
+ocr_rules|mild_scan                    n= 60 loss=   6202.44 tp=87 fp=7 fn=36
+ocr_rules|noisy_scan                   n= 60 loss=   6570.53 tp=84 fp=22 fn=39
+ocr_rules_book4|clean                  n= 60 loss=    681.85 tp=121 fp=7 fn=2
+ocr_rules_book4|mild_scan              n= 60 loss=   4146.39 tp=104 fp=7 fn=19
+ocr_rules_book4|noisy_scan             n= 60 loss=   4514.48 tp=101 fp=22 fn=22
+ocr_rules_book4_deskew|clean           n= 60 loss=   5283.32 tp=101 fp=7 fn=22
+ocr_rules_book4_deskew|mild_scan       n= 60 loss=   1751.22 tp=113 fp=7 fn=10
+ocr_rules_book4_deskew|noisy_scan      n= 60 loss=   2058.92 tp=113 fp=7 fn=10
+ocr_rules_book4_reocr|clean            n= 60 loss=   1755.69 tp=112 fp=7 fn=11
+ocr_rules_book4_reocr|mild_scan        n= 60 loss=   4146.39 tp=104 fp=7 fn=19
+ocr_rules_book4_reocr|noisy_scan       n= 60 loss=   4514.48 tp=101 fp=22 fn=22
+ocr_rules_deskew|clean                 n= 60 loss=   7339.37 tp=84 fp=7 fn=39
+ocr_rules_deskew|mild_scan             n= 60 loss=   3807.27 tp=96 fp=7 fn=27
+ocr_rules_deskew|noisy_scan            n= 60 loss=   4114.97 tp=96 fp=7 fn=27
+ocr_rules_reocr|clean                  n= 60 loss=   3811.73 tp=95 fp=7 fn=28
+ocr_rules_reocr|mild_scan              n= 60 loss=   6202.44 tp=87 fp=7 fn=36
+ocr_rules_reocr|noisy_scan             n= 60 loss=   6570.53 tp=84 fp=22 fn=39
+ocr_rules_book4_reocr_minus_ocr_rules_book4|clean: 1073.84 CI95 [408.39, 1863.45] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|clean: 3527.64 CI95 [1278.8, 6435.67] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|clean: 4601.47 CI95 [2215.39, 7644.01] (n=60)
+ocr_rules_book4_reocr_minus_ocr_rules_book4|mild_scan: 0.0 CI95 [0.0, 0.0] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|mild_scan: -2395.17 CI95 [-4610.71, -593.74] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|mild_scan: -2395.17 CI95 [-4610.71, -593.74] (n=60)
+ocr_rules_book4_reocr_minus_ocr_rules_book4|noisy_scan: 0.0 CI95 [0.0, 0.0] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|noisy_scan: -2455.56 CI95 [-4368.54, -918.58] (n=60)
+ocr_rules_book4_deskew_minus_ocr_rules_book4|noisy_scan: -2455.56 CI95 [-4368.54, -918.58] (n=60)

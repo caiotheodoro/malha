@@ -1,0 +1,53 @@
+{
+ "out": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
+ "n_jobs": 30,
+ "jobs": [
+  {
+   "arm": "agent_v2_ledger+deepseek",
+   "noise": "noisy_scan",
+   "seed": 601,
+   "episode": 0
+  },
+  {
+   "arm": "agent_v2_ledger+deepseek",
+   "noise": "noisy_scan",
+   "seed": 603,
+   "episode": 0
+  },
+  {
+   "arm": "agent_v2_ledger+deepseek",
+   "noise": "noisy_scan",
+   "seed": 605,
+   "episode": 0
+  },
+  {
+   "arm": "agent_v2_ledger+deepseek",
+   "noise": "noisy_scan",
+   "seed": 607,
+   "episode": 0
+  },
+  {
+   "arm": "agent_v2_ledger+deepseek",
+   "noise": "noisy_scan",
+   "seed": 609,
+   "episode": 0
+  }
+ ],
+ "traj_dir": "results/v22/frontier_traj/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02"
+}
+api: 30 episodes to run with 2 workers -> results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl
+  [1/30] agent_v2_ledger+deepseek noisy_scan seed603 ep0: loss 4220.18 tp1 fp0 calls26
+  [2/30] agent_v2_ledger+deepseek noisy_scan seed605 ep0: loss 250.00 tp1 fp1 calls26
+  [3/30] agent_v2_ledger+deepseek noisy_scan seed601 ep0: loss 500.00 tp1 fp2 calls26
+  [4/30] agent_v2_ledger+deepseek noisy_scan seed607 ep0: loss 1377.91 tp0 fp3 calls26
+  [5/30] agent_v2_ledger+deepseek noisy_scan seed609 ep0: loss 694.19 tp2 fp1 calls25
+  [6/30] agent_v2_ledger+deepseek noisy_scan seed611 ep0: loss 171.95 tp1 fp0 calls26
+  [7/30] agent_v2_ledger+deepseek noisy_scan seed613 ep0: loss 0.00 tp1 fp0 calls25
+  [8/30] ERROR[quota] agent_v2_ledger+deepseek noisy_scan seed617: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+  [9/30] ERROR[quota] agent_v2_ledger+deepseek noisy_scan seed619: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+  [10/30] ERROR[quota] agent_v2_ledger+deepseek noisy_scan seed621: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+  [11/30] ERROR[quota] agent_v2_ledger+deepseek noisy_scan seed623: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+  [12/30] ERROR[quota] agent_v2_ledger+deepseek noisy_scan seed625: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+  [13/30] ERROR[quota] agent_v2_ledger+deepseek noisy_scan seed615: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+api: quota circuit breaker tripped after 4 consecutive 429s — exiting 75; rerun to resume
+api: 13 episodes written

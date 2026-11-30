@@ -1,0 +1,1125 @@
+{
+ "slice": "confirmatory",
+ "design_sha256": "92ddfc29620d166f2190de99f530eba7b52c45e52759ca560d72520ac010ab92",
+ "lexical_profile": "overt",
+ "clean": {
+  "n_worlds": 60,
+  "defects_total": 123,
+  "defects_found": 121,
+  "agreement": 0.983739837398374,
+  "missing_seeds": [],
+  "worlds": [
+   {
+    "seed": 601,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 602,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 603,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 604,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 605,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 606,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 607,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 608,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 609,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 610,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 611,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 612,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 613,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 614,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 615,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 616,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 617,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 618,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 619,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 620,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 621,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 622,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 623,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 624,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 625,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 626,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 627,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 628,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 629,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 630,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 631,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 632,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 633,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 634,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 635,
+    "total": 3,
+    "found": 2,
+    "missed": [
+     "j100_vs_i155_break"
+    ]
+   },
+   {
+    "seed": 636,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 637,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 638,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 639,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 640,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 641,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 642,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 643,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 644,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 645,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 646,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 647,
+    "total": 3,
+    "found": 2,
+    "missed": [
+     "j100_vs_i155_break"
+    ]
+   },
+   {
+    "seed": 648,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 649,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 650,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 651,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 652,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 653,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 654,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 655,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 656,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 657,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 658,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 659,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 660,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   }
+  ]
+ },
+ "mild_scan": {
+  "n_worlds": 60,
+  "defects_total": 123,
+  "defects_found": 121,
+  "agreement": 0.983739837398374,
+  "missing_seeds": [],
+  "worlds": [
+   {
+    "seed": 601,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 602,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 603,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 604,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 605,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 606,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 607,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 608,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 609,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 610,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 611,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 612,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 613,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 614,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 615,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 616,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 617,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 618,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 619,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 620,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 621,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 622,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 623,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 624,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 625,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 626,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 627,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 628,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 629,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 630,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 631,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 632,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 633,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 634,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 635,
+    "total": 3,
+    "found": 2,
+    "missed": [
+     "j100_vs_i155_break"
+    ]
+   },
+   {
+    "seed": 636,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 637,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 638,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 639,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 640,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 641,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 642,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 643,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 644,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 645,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 646,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 647,
+    "total": 3,
+    "found": 2,
+    "missed": [
+     "j100_vs_i155_break"
+    ]
+   },
+   {
+    "seed": 648,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 649,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 650,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 651,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 652,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 653,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 654,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 655,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 656,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 657,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 658,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 659,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 660,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   }
+  ]
+ },
+ "noisy_scan": {
+  "n_worlds": 60,
+  "defects_total": 123,
+  "defects_found": 121,
+  "agreement": 0.983739837398374,
+  "missing_seeds": [],
+  "worlds": [
+   {
+    "seed": 601,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 602,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 603,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 604,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 605,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 606,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 607,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 608,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 609,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 610,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 611,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 612,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 613,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 614,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 615,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 616,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 617,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 618,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 619,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 620,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 621,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 622,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 623,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 624,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 625,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 626,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 627,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 628,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 629,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 630,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 631,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 632,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 633,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 634,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 635,
+    "total": 3,
+    "found": 2,
+    "missed": [
+     "j100_vs_i155_break"
+    ]
+   },
+   {
+    "seed": 636,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 637,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 638,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 639,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 640,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 641,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 642,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 643,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 644,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 645,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 646,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 647,
+    "total": 3,
+    "found": 2,
+    "missed": [
+     "j100_vs_i155_break"
+    ]
+   },
+   {
+    "seed": 648,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 649,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 650,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 651,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 652,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 653,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 654,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 655,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 656,
+    "total": 2,
+    "found": 2,
+    "missed": []
+   },
+   {
+    "seed": 657,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 658,
+    "total": 3,
+    "found": 3,
+    "missed": []
+   },
+   {
+    "seed": 659,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   },
+   {
+    "seed": 660,
+    "total": 1,
+    "found": 1,
+    "missed": []
+   }
+  ]
+ },
+ "pass": false
+}

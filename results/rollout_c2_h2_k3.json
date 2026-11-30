@@ -1,0 +1,400 @@
+{
+ "arms": [
+  "malha_rules",
+  "file_as_is",
+  "flag_everything",
+  "gemini-hydrogen"
+ ],
+ "episodes_per_api_arm": 3,
+ "defect_mix": "1 substantive + 1 engine-detectable per world (seeds 101-105)",
+ "instrument": "TOOL_BUDGET=60",
+ "status": "complete",
+ "rows": [
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00101",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "508.98",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00101",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "32216.92",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00101",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "35966.92",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-hydrogen",
+   "world_id": "malha-2025-00101",
+   "episodes": 3,
+   "episode_losses": [
+    "0.00",
+    "0.00",
+    "0.00"
+   ],
+   "episode_calls": [
+    38,
+    33,
+    31
+   ],
+   "loss_spread_brl": "0.00",
+   "n_findings": 2,
+   "n_tool_calls": 34,
+   "tp": 2.0,
+   "fp": 0.0,
+   "fn": 0.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "expected_loss_brl": "0.00",
+   "matched_defects": [
+    0,
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00102",
+   "n_findings": 3,
+   "n_tool_calls": 5,
+   "tp": 1,
+   "fp": 2,
+   "fn": 1,
+   "precision": 0.3333333333333333,
+   "recall": 0.5,
+   "expected_loss_brl": "1889.30",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00102",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "14743.79",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00102",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "18493.79",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-hydrogen",
+   "world_id": "malha-2025-00102",
+   "episodes": 3,
+   "episode_losses": [
+    "0.00",
+    "14743.79",
+    "0.00"
+   ],
+   "episode_calls": [
+    48,
+    61,
+    48
+   ],
+   "loss_spread_brl": "14743.79",
+   "n_findings": 2,
+   "n_tool_calls": 52,
+   "tp": 1.3333333333333333,
+   "fp": 0.0,
+   "fn": 0.6666666666666666,
+   "precision": 1.0,
+   "recall": 0.6666666666666666,
+   "expected_loss_brl": "4914.60",
+   "matched_defects": [
+    0,
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00103",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "40863.36",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00103",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "74305.80",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00103",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "78055.80",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-hydrogen",
+   "world_id": "malha-2025-00103",
+   "episodes": 3,
+   "episode_losses": [
+    "0.00",
+    "0.00",
+    "0.00"
+   ],
+   "episode_calls": [
+    57,
+    31,
+    44
+   ],
+   "loss_spread_brl": "0.00",
+   "n_findings": 2,
+   "n_tool_calls": 44,
+   "tp": 2.0,
+   "fp": 0.0,
+   "fn": 0.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "expected_loss_brl": "0.00",
+   "matched_defects": [
+    0,
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00104",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "7451.54",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00104",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "38703.43",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00104",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "42453.43",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-hydrogen",
+   "world_id": "malha-2025-00104",
+   "episodes": 3,
+   "episode_losses": [
+    "0.00",
+    "0.00",
+    "0.00"
+   ],
+   "episode_calls": [
+    40,
+    46,
+    46
+   ],
+   "loss_spread_brl": "0.00",
+   "n_findings": 2,
+   "n_tool_calls": 44,
+   "tp": 2.0,
+   "fp": 0.0,
+   "fn": 0.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "expected_loss_brl": "0.00",
+   "matched_defects": [
+    0,
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00105",
+   "n_findings": 3,
+   "n_tool_calls": 5,
+   "tp": 1,
+   "fp": 2,
+   "fn": 1,
+   "precision": 0.3333333333333333,
+   "recall": 0.5,
+   "expected_loss_brl": "3721.21",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00105",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "5758.97",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00105",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "9508.97",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-hydrogen",
+   "world_id": "malha-2025-00105",
+   "episodes": 3,
+   "episode_losses": [
+    "0.00",
+    "0.00",
+    "0.00"
+   ],
+   "episode_calls": [
+    39,
+    43,
+    41
+   ],
+   "loss_spread_brl": "0.00",
+   "n_findings": 2,
+   "n_tool_calls": 41,
+   "tp": 2.0,
+   "fp": 0.0,
+   "fn": 0.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "expected_loss_brl": "0.00",
+   "matched_defects": [
+    0,
+    1
+   ]
+  }
+ ],
+ "vs_file_as_is": {
+  "error": "no paired worlds"
+ },
+ "vs_malha_rules": {
+  "error": "no paired worlds"
+ },
+ "bootstrap": {
+  "file_as_is": {
+   "primary": "gemini-hydrogen",
+   "baseline": "file_as_is",
+   "n_worlds": 5,
+   "mean_diff_brl": "-32162.862",
+   "ci95_brl": [
+    "-54290.004",
+    "-12678.648"
+   ],
+   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+  },
+  "malha_rules": {
+   "primary": "gemini-hydrogen",
+   "baseline": "malha_rules",
+   "n_worlds": 5,
+   "mean_diff_brl": "-9903.958",
+   "ci95_brl": [
+    "-26006.50",
+    "262.286"
+   ],
+   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+  },
+  "flag_everything": {
+   "primary": "gemini-hydrogen",
+   "baseline": "flag_everything",
+   "n_worlds": 5,
+   "mean_diff_brl": "-35912.862",
+   "ci95_brl": [
+    "-58040.004",
+    "-16428.648"
+   ],
+   "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+  }
+ }
+}

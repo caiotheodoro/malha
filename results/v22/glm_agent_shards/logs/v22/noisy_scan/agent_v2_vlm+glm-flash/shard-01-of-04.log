@@ -1,0 +1,31 @@
+api: 15 episodes to run with 2 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-04.jsonl
+  [1/15] agent_v2_vlm+glm-flash noisy_scan seed602 ep0: loss 4516.16 tp1 fp4 calls25
+  [2/15] agent_v2_vlm+glm-flash noisy_scan seed606 ep0: loss 500.00 tp2 fp2 calls24
+  [3/15] agent_v2_vlm+glm-flash noisy_scan seed610 ep0: loss 2275.21 tp0 fp1 calls26
+  [4/15] agent_v2_vlm+glm-flash noisy_scan seed614 ep0: loss 500.00 tp2 fp2 calls26
+  [5/15] ERROR[quota] agent_v2_vlm+glm-flash noisy_scan seed622: RateLimitError: Error code: 429 - The inference service is overloaded. Please tr
+  [6/15] agent_v2_vlm+glm-flash noisy_scan seed626 ep0: loss 4970.06 tp1 fp2 calls25
+  [7/15] agent_v2_vlm+glm-flash noisy_scan seed618 ep0: loss 14703.90 tp0 fp1 calls22
+  [8/15] agent_v2_vlm+glm-flash noisy_scan seed630 ep0: loss 6827.50 tp2 fp1 calls24
+  [9/15] agent_v2_vlm+glm-flash noisy_scan seed634 ep0: loss 30479.94 tp1 fp3 calls25
+  [10/15] agent_v2_vlm+glm-flash noisy_scan seed642 ep0: loss 0.00 tp3 fp0 calls24
+  [11/15] agent_v2_vlm+glm-flash noisy_scan seed638 ep0: loss 1000.00 tp3 fp4 calls23
+  [12/15] agent_v2_vlm+glm-flash noisy_scan seed646 ep0: loss 500.00 tp2 fp2 calls26
+  [13/15] agent_v2_vlm+glm-flash noisy_scan seed650 ep0: loss 12243.43 tp1 fp1 calls25
+  [14/15] agent_v2_vlm+glm-flash noisy_scan seed654 ep0: loss 14077.96 tp1 fp1 calls24
+  [15/15] agent_v2_vlm+glm-flash noisy_scan seed658 ep0: loss 12530.89 tp2 fp0 calls26
+api: 15 episodes written
+api: 1 episodes to run with 2 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-04.jsonl
+  [1/1] ERROR[quota] agent_v2_vlm+glm-flash noisy_scan seed622: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+api: 1 episodes written
+api: 1 episodes to run with 2 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-04.jsonl
+  [1/1] ERROR[quota] agent_v2_vlm+glm-flash noisy_scan seed622: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+api: 1 episodes written
+api: 1 episodes to run with 2 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-04.jsonl
+  [1/1] ERROR[quota] agent_v2_vlm+glm-flash noisy_scan seed622: RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, reset
+api: 1 episodes written
+
+=== continuation try 1 2026-11-30T10:58:25Z pending=[(622, 0)]
+api: 1 episodes to run with 3 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-04.jsonl
+  [1/1] agent_v2_vlm+glm-flash noisy_scan seed622 ep0: loss 17724.13 tp1 fp1 calls26
+api: 1 episodes written

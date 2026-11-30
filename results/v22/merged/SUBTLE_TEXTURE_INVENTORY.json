@@ -1,0 +1,868 @@
+{
+ "generated_by": "scripts/build_v22_h5.py inventory",
+ "kinds": {
+  "benign_canhoto_stamp": "scan_cutoff_delivery",
+  "benign_narration_suffix": "expense_personal_mixed",
+  "decoy_receipt": "scan_personal_expense",
+  "paraphrased_purchase_danfe": "scan_ineligible_credit_desc"
+ },
+ "schema": "malha-v22-subtle-texture-inventory-1",
+ "seeds": {
+  "701": {
+   "benign_canhoto_stamp": [
+    "NFE-000137-CANH",
+    "NFE-000140-CANH",
+    "NFE-000187-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000068",
+    "000098",
+    "000101",
+    "000105",
+    "000237",
+    "000240",
+    "000271",
+    "000321"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000052",
+    "TRAVEL-000053",
+    "TRAVEL-000097",
+    "TRAVEL-000114"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000091",
+    "NFE-000092",
+    "NFE-000121",
+    "NFE-000193"
+   ]
+  },
+  "702": {
+   "benign_canhoto_stamp": [
+    "NFE-000007-CANH",
+    "NFE-000156-CANH",
+    "NFE-000195-CANH",
+    "NFE-000196-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000025",
+    "000160",
+    "000240",
+    "000276",
+    "000352",
+    "000435",
+    "000440",
+    "000445"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000054",
+    "TRAVEL-000078",
+    "TRAVEL-000212"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000031",
+    "NFE-000046",
+    "NFE-000124",
+    "NFE-000145"
+   ]
+  },
+  "703": {
+   "benign_canhoto_stamp": [
+    "NFE-000010-CANH",
+    "NFE-000041-CANH",
+    "NFE-000189-CANH",
+    "NFE-000191-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000028",
+    "000048",
+    "000100",
+    "000136",
+    "000185",
+    "000331",
+    "000386",
+    "000454"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000024",
+    "TRAVEL-000053",
+    "TRAVEL-000138",
+    "TRAVEL-000152"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000050",
+    "NFE-000144",
+    "NFE-000158"
+   ]
+  },
+  "704": {
+   "benign_canhoto_stamp": [
+    "NFE-000025-CANH",
+    "NFE-000063-CANH",
+    "NFE-000185-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000035",
+    "000074",
+    "000152",
+    "000233",
+    "000266",
+    "000355",
+    "000386",
+    "000427"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000054",
+    "TRAVEL-000055",
+    "TRAVEL-000125",
+    "TRAVEL-000166"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000050",
+    "NFE-000159",
+    "NFE-000161",
+    "NFE-000174"
+   ]
+  },
+  "705": {
+   "benign_canhoto_stamp": [
+    "NFE-000111-CANH",
+    "NFE-000173-CANH",
+    "NFE-000189-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000107",
+    "000133",
+    "000138",
+    "000144",
+    "000154",
+    "000253",
+    "000363",
+    "000399"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000037",
+    "TRAVEL-000054",
+    "TRAVEL-000202",
+    "TRAVEL-000203"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000013",
+    "NFE-000068",
+    "NFE-000183"
+   ]
+  },
+  "706": {
+   "benign_canhoto_stamp": [
+    "NFE-000001-CANH",
+    "NFE-000070-CANH",
+    "NFE-000194-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000062",
+    "000182",
+    "000243",
+    "000370",
+    "000373",
+    "000406",
+    "000407",
+    "000437"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000047",
+    "TRAVEL-000102",
+    "TRAVEL-000156",
+    "TRAVEL-000204"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000092",
+    "NFE-000134",
+    "NFE-000164"
+   ]
+  },
+  "707": {
+   "benign_canhoto_stamp": [
+    "NFE-000115-CANH",
+    "NFE-000116-CANH",
+    "NFE-000200-CANH",
+    "NFE-000203-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000069",
+    "000100",
+    "000144",
+    "000156",
+    "000270",
+    "000317",
+    "000397",
+    "000452"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000021",
+    "TRAVEL-000162",
+    "TRAVEL-000198"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000016",
+    "NFE-000099",
+    "NFE-000154"
+   ]
+  },
+  "708": {
+   "benign_canhoto_stamp": [
+    "NFE-000041-CANH",
+    "NFE-000096-CANH",
+    "NFE-000184-CANH",
+    "NFE-000185-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000058",
+    "000065",
+    "000164",
+    "000169",
+    "000350",
+    "000389",
+    "000417",
+    "000419"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000093",
+    "TRAVEL-000110",
+    "TRAVEL-000162"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000048",
+    "NFE-000156",
+    "NFE-000175"
+   ]
+  },
+  "709": {
+   "benign_canhoto_stamp": [
+    "NFE-000044-CANH",
+    "NFE-000125-CANH",
+    "NFE-000192-CANH",
+    "NFE-000194-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000024",
+    "000107",
+    "000170",
+    "000226",
+    "000262",
+    "000349",
+    "000350",
+    "000373"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000021",
+    "TRAVEL-000060",
+    "TRAVEL-000061",
+    "TRAVEL-000124"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000032",
+    "NFE-000143",
+    "NFE-000179"
+   ]
+  },
+  "710": {
+   "benign_canhoto_stamp": [
+    "NFE-000024-CANH",
+    "NFE-000114-CANH",
+    "NFE-000176-CANH",
+    "NFE-000179-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000031",
+    "000074",
+    "000106",
+    "000137",
+    "000165",
+    "000174",
+    "000175",
+    "000203"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000053",
+    "TRAVEL-000084",
+    "TRAVEL-000126",
+    "TRAVEL-000187"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000015",
+    "NFE-000182",
+    "NFE-000183"
+   ]
+  },
+  "711": {
+   "benign_canhoto_stamp": [
+    "NFE-000008-CANH",
+    "NFE-000085-CANH",
+    "NFE-000189-CANH",
+    "NFE-000193-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000032",
+    "000069",
+    "000101",
+    "000131",
+    "000192",
+    "000240",
+    "000348",
+    "000352"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000048",
+    "TRAVEL-000094",
+    "TRAVEL-000133",
+    "TRAVEL-000206"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000105",
+    "NFE-000125",
+    "NFE-000197"
+   ]
+  },
+  "712": {
+   "benign_canhoto_stamp": [
+    "NFE-000109-CANH",
+    "NFE-000124-CANH",
+    "NFE-000189-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000069",
+    "000186",
+    "000196",
+    "000231",
+    "000266",
+    "000306",
+    "000327",
+    "000368"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000075",
+    "TRAVEL-000108",
+    "TRAVEL-000123",
+    "TRAVEL-000210"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000012",
+    "NFE-000071",
+    "NFE-000183"
+   ]
+  },
+  "713": {
+   "benign_canhoto_stamp": [
+    "NFE-000074-CANH",
+    "NFE-000126-CANH",
+    "NFE-000189-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000105",
+    "000133",
+    "000266",
+    "000268",
+    "000287",
+    "000305",
+    "000326",
+    "000453"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000050",
+    "TRAVEL-000105",
+    "TRAVEL-000187",
+    "TRAVEL-000207"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000099",
+    "NFE-000119",
+    "NFE-000129",
+    "NFE-000160"
+   ]
+  },
+  "714": {
+   "benign_canhoto_stamp": [
+    "NFE-000004-CANH",
+    "NFE-000088-CANH",
+    "NFE-000193-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000059",
+    "000116",
+    "000135",
+    "000212",
+    "000214",
+    "000255",
+    "000314",
+    "000371"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000046",
+    "TRAVEL-000065",
+    "TRAVEL-000154"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000027",
+    "NFE-000061",
+    "NFE-000094",
+    "NFE-000202"
+   ]
+  },
+  "715": {
+   "benign_canhoto_stamp": [
+    "NFE-000122-CANH",
+    "NFE-000149-CANH",
+    "NFE-000204-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000069",
+    "000118",
+    "000157",
+    "000184",
+    "000240",
+    "000245",
+    "000456",
+    "000479"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000023",
+    "TRAVEL-000044",
+    "TRAVEL-000116",
+    "TRAVEL-000160"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000191",
+    "NFE-000209",
+    "NFE-000214"
+   ]
+  },
+  "716": {
+   "benign_canhoto_stamp": [
+    "NFE-000006-CANH",
+    "NFE-000150-CANH",
+    "NFE-000192-CANH",
+    "NFE-000195-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000024",
+    "000098",
+    "000102",
+    "000138",
+    "000218",
+    "000230",
+    "000232",
+    "000304"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000126",
+    "TRAVEL-000159",
+    "TRAVEL-000205"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000009",
+    "NFE-000047",
+    "NFE-000196",
+    "NFE-000199"
+   ]
+  },
+  "717": {
+   "benign_canhoto_stamp": [
+    "NFE-000064-CANH",
+    "NFE-000176-CANH",
+    "NFE-000187-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000036",
+    "000075",
+    "000079",
+    "000103",
+    "000138",
+    "000182",
+    "000353",
+    "000439"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000038",
+    "TRAVEL-000120",
+    "TRAVEL-000150"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000012",
+    "NFE-000125",
+    "NFE-000160",
+    "NFE-000199"
+   ]
+  },
+  "718": {
+   "benign_canhoto_stamp": [
+    "NFE-000081-CANH",
+    "NFE-000102-CANH",
+    "NFE-000207-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000026",
+    "000074",
+    "000110",
+    "000245",
+    "000304",
+    "000308",
+    "000361",
+    "000480"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000054",
+    "TRAVEL-000115",
+    "TRAVEL-000202",
+    "TRAVEL-000227"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000070",
+    "NFE-000093",
+    "NFE-000140"
+   ]
+  },
+  "719": {
+   "benign_canhoto_stamp": [
+    "NFE-000003-CANH",
+    "NFE-000165-CANH",
+    "NFE-000193-CANH",
+    "NFE-000195-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000057",
+    "000306",
+    "000337",
+    "000365",
+    "000400",
+    "000404",
+    "000407",
+    "000430"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000142",
+    "TRAVEL-000157",
+    "TRAVEL-000175"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000089",
+    "NFE-000172",
+    "NFE-000197",
+    "NFE-000198"
+   ]
+  },
+  "720": {
+   "benign_canhoto_stamp": [
+    "NFE-000004-CANH",
+    "NFE-000068-CANH",
+    "NFE-000197-CANH",
+    "NFE-000200-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000084",
+    "000222",
+    "000233",
+    "000295",
+    "000338",
+    "000378",
+    "000414",
+    "000453"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000032",
+    "TRAVEL-000212",
+    "TRAVEL-000213"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000079",
+    "NFE-000132",
+    "NFE-000164"
+   ]
+  },
+  "721": {
+   "benign_canhoto_stamp": [
+    "NFE-000093-CANH",
+    "NFE-000172-CANH",
+    "NFE-000192-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000013",
+    "000056",
+    "000069",
+    "000138",
+    "000266",
+    "000334",
+    "000338",
+    "000446"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000107",
+    "TRAVEL-000134",
+    "TRAVEL-000204"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000026",
+    "NFE-000062",
+    "NFE-000103",
+    "NFE-000197"
+   ]
+  },
+  "722": {
+   "benign_canhoto_stamp": [
+    "NFE-000053-CANH",
+    "NFE-000184-CANH",
+    "NFE-000186-CANH",
+    "NFE-000188-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000109",
+    "000111",
+    "000161",
+    "000168",
+    "000194",
+    "000240",
+    "000261",
+    "000270"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000091",
+    "TRAVEL-000147",
+    "TRAVEL-000164"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000073",
+    "NFE-000138",
+    "NFE-000192"
+   ]
+  },
+  "723": {
+   "benign_canhoto_stamp": [
+    "NFE-000001-CANH",
+    "NFE-000155-CANH",
+    "NFE-000211-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000040",
+    "000071",
+    "000082",
+    "000096",
+    "000153",
+    "000163",
+    "000338",
+    "000426"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000020",
+    "TRAVEL-000057",
+    "TRAVEL-000222"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000131",
+    "NFE-000146",
+    "NFE-000184",
+    "NFE-000202"
+   ]
+  },
+  "724": {
+   "benign_canhoto_stamp": [
+    "NFE-000053-CANH",
+    "NFE-000055-CANH",
+    "NFE-000192-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000099",
+    "000145",
+    "000219",
+    "000338",
+    "000347",
+    "000370",
+    "000372",
+    "000433"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000051",
+    "TRAVEL-000157",
+    "TRAVEL-000173",
+    "TRAVEL-000186"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000009",
+    "NFE-000028",
+    "NFE-000147",
+    "NFE-000149"
+   ]
+  },
+  "725": {
+   "benign_canhoto_stamp": [
+    "NFE-000016-CANH",
+    "NFE-000151-CANH",
+    "NFE-000183-CANH",
+    "NFE-000189-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000017",
+    "000069",
+    "000095",
+    "000133",
+    "000176",
+    "000272",
+    "000309",
+    "000341"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000101",
+    "TRAVEL-000119",
+    "TRAVEL-000146"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000130",
+    "NFE-000191",
+    "NFE-000195",
+    "NFE-000197"
+   ]
+  },
+  "726": {
+   "benign_canhoto_stamp": [
+    "NFE-000062-CANH",
+    "NFE-000137-CANH",
+    "NFE-000188-CANH",
+    "NFE-000190-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000033",
+    "000114",
+    "000139",
+    "000228",
+    "000317",
+    "000354",
+    "000357",
+    "000391"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000019",
+    "TRAVEL-000099",
+    "TRAVEL-000197"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000048",
+    "NFE-000105",
+    "NFE-000127",
+    "NFE-000147"
+   ]
+  },
+  "727": {
+   "benign_canhoto_stamp": [
+    "NFE-000040-CANH",
+    "NFE-000179-CANH",
+    "NFE-000199-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000054",
+    "000084",
+    "000180",
+    "000217",
+    "000252",
+    "000257",
+    "000322",
+    "000342"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000030",
+    "TRAVEL-000053",
+    "TRAVEL-000111",
+    "TRAVEL-000209"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000102",
+    "NFE-000104",
+    "NFE-000118",
+    "NFE-000129"
+   ]
+  },
+  "728": {
+   "benign_canhoto_stamp": [
+    "NFE-000007-CANH",
+    "NFE-000092-CANH",
+    "NFE-000189-CANH",
+    "NFE-000191-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000068",
+    "000152",
+    "000159",
+    "000357",
+    "000363",
+    "000369",
+    "000400",
+    "000413"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000137",
+    "TRAVEL-000150",
+    "TRAVEL-000151"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000044",
+    "NFE-000164",
+    "NFE-000194"
+   ]
+  },
+  "729": {
+   "benign_canhoto_stamp": [
+    "NFE-000119-CANH",
+    "NFE-000146-CANH",
+    "NFE-000188-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000134",
+    "000163",
+    "000180",
+    "000183",
+    "000184",
+    "000204",
+    "000315",
+    "000411"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000015",
+    "TRAVEL-000052",
+    "TRAVEL-000069"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000045",
+    "NFE-000081",
+    "NFE-000100",
+    "NFE-000171"
+   ]
+  },
+  "730": {
+   "benign_canhoto_stamp": [
+    "NFE-000005-CANH",
+    "NFE-000121-CANH",
+    "NFE-000205-CANH",
+    "NFE-000208-CANH"
+   ],
+   "benign_narration_suffix": [
+    "000206",
+    "000212",
+    "000283",
+    "000366",
+    "000370",
+    "000396",
+    "000397",
+    "000439"
+   ],
+   "decoy_receipt": [
+    "TRAVEL-000017",
+    "TRAVEL-000040",
+    "TRAVEL-000104",
+    "TRAVEL-000219"
+   ],
+   "paraphrased_purchase_danfe": [
+    "NFE-000009",
+    "NFE-000079",
+    "NFE-000146"
+   ]
+  }
+ },
+ "what": "benign texture items per subtle world (scan ids; num_lcto for narrations), listed from truth/ocr_perfect and postings.jsonl of the clean worlds by lookup in src/malha/forge/lexicon.py, minus the anchors of injected defects of the class with the same shape; texture does not depend on scan noise"
+}

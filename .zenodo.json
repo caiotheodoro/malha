@@ -1,0 +1,114 @@
+{
+  "title": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Theodoro, Caio",
+      "affiliation": "Avenza Cloud",
+      "orcid": "0009-0005-7343-981X"
+    },
+    {
+      "name": "Theodoro, Matheus",
+      "affiliation": "Avenza Cloud",
+      "orcid": "0009-0001-4061-4117"
+    }
+  ],
+  "publication_date": "2026-11-30",
+  "license": "cc-by-4.0",
+  "description": "A SPED-native environment that prices agent audits in statutory fines. No result is confirmatory. v2.1 (legacy locked pool): deterministic-first architecture and pixel vision improve hybrid agents and beat the original rules floor, but the strengthened ocr_rules_book4 deterministic floor remains ahead of every measured agent. v2.2 (regenerated pool, prereg-v3) is exploratory: the oracle guard failed, although every registered cell was run in full. On the regenerated pool two v2.1 scan readings did not replicate (the pixel agent's advantage over the naive OCR floor and over the text agent changed sign, unresolved), the hybrid agent is dearer than its own floor in most worlds, and deskewed-OCR and VLM-transcript floors without an agent loop are cheaper than every measured agent. On a 30-world slice whose defect wording was written after the rules' keyword lists were frozen (H5), the registered contrast favours the text agent over every measured deterministic floor, with many more false positives; the whole margin is one class whose rewording is a delivery-stamp date format the floors' pattern does not parse, on the semantically reworded classes the agent finds fewer than half of the defects and, with the date-format class set aside (post hoc), is not cheaper; a rule written against the new wording recovers those defects. Legacy v1 and agent_v1 rows are exploratory because pre-correction filesystems exposed world.json defect metadata. 8B SFT/GRPO results are diagnostic only. Not peer reviewed. Code, pre-registrations, decision log, and artifacts: https://github.com/caiotheodoro/malha",
+  "notes": "Corrected draft after D042 anti-leakage and book4-floor correction; three pre-registration texts are frozen in the tree; the working repository carries the tag prereg-v3 only, and the tags prereg-v1 and prereg-v2 belong to an earlier development repository, with provenance documented in DECISIONS (no tag is an immutable public timestamp). v2.2 artifacts under results/v22 are exploratory; every registered cell is complete; see docs/DECISIONS.md D054-D058 and results/v22/SUMMARY.md. The public repository and any previously deposited package predate v2.2; this metadata describes the working tree and has not been deposited.",
+  "keywords": [
+    "AI agents",
+    "agentic evaluation",
+    "accounting audit",
+    "expected loss",
+    "RLVR",
+    "pre-registration"
+  ],
+  "language": "eng",
+  "references": [
+    "Xie, Tianbao et al. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments. NeurIPS Datasets and Benchmarks, 2024.",
+    "Drouin, Alexandre et al. WorkArena: Measuring Compositional Reasoning of Web Agents for Knowledge Work. ICML, 2024.",
+    "Yao, Shunyu et al.. tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045, 2024.",
+    "The Terminal-Bench Team. Terminal-Bench: A Benchmark for AI Agents in Terminal Environments. 2025.",
+    "OpenAI. GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks. 2025.",
+    "Zhou, Shuyan et al. WebArena: A Realistic Web Environment for Building Autonomous Agents. ICLR, 2024.",
+    "FinBalance Authors. FinBalance: Evaluating Accounting Agents on End-to-End Financial Bookkeeping. arXiv:2606.15949, 2026.",
+    "Mercor and Ramp. APEX-Accounting: Expert Accounting Benchmarks for Autonomous Agents. arXiv:2607.27189, 2026.",
+    "CAB Authors. CAB: Crypto Accounting Bench for Journal-Entry Reconstruction. arXiv:2609.14811, 2026.",
+    "Chen, Zhiyu et al. FinQA: A Dataset of Numerical Reasoning over Financial Data. EMNLP, 2021.",
+    "Loukas, Lefteris et al. FiNER: Financial Numeric Entity Recognition for XBRL Tagging. ACL, 2022.",
+    "Elkan, Charles. The Foundations of Cost-Sensitive Learning. IJCAI, 2001.",
+    "Shao, Zhihong et al. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. arXiv:2402.03300, 2024.",
+    "DeepSeek-AI. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv:2501.12948, 2025.",
+    "Yu, Qiying et al. DAPO: An Open-Source LLM Reinforcement Learning System at Scale. arXiv:2503.14476, 2025.",
+    "Liu, Zichen et al. Understanding R1-Zero-Like Training: A Critical Perspective. arXiv:2503.20783, 2025.",
+    "Chu, Tianzhe et al. SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-Training. arXiv:2501.17161, 2025.",
+    "Receita Federal do Brasil. Sistema Público de Escrituração Digital (SPED): layout da ECD e da EFD-Contribuições. 2024.",
+    "Presidência da República, Brasil. Lei nº 8.218, de 29 de agosto de 1991. 1991."
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementedBy",
+      "identifier": "https://github.com/caiotheodoro/malha",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2406.12045",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2606.15949",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2607.27189",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2609.14811",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2402.03300",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2501.12948",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2503.14476",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2503.20783",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2501.17161",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    }
+  ],
+  "version": "paper-v2.2-draft"
+}

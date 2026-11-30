@@ -1,0 +1,136 @@
+"""Contrast list for the v2.2 analysis: the frozen registered block, then post hoc.
+
+    uv run python scripts/build_v22_contrasts.py [--check]
+
+Writes results/v22/analysis_contrasts.json, the `--contrasts-json` input of
+scripts/build_v22_tables.py (see scripts/rebuild_v22.sh). The first block is
+results/v22/prereg_v3_contrasts.json copied entry for entry; the script fails
+if a post hoc entry repeats a registered pair, so nothing here can relabel or
+shadow a registered contrast. Everything after the first block carries
+`registered: false, post_hoc: true` and a `group`:
+
+  integration      the contrasts of docs/DECISIONS.md D054, order kept. One of
+                   the eleven listed there, `ocr_rules_book4` minus the text
+                   agent, is the registered H5 pair. Listing it twice gave two
+                   specs one key in analysis.json and the later, unregistered
+                   one replaced H5 in its own cell. It is now listed once, as
+                   H5; scripts/build_v22_tables.py still computes it in every
+                   cell and marks it registered only in the H5 cell.
+  v21_replication  the v2.1 headline contrasts, rerun on the regenerated pool
+                   (PRE-REGISTRATION-V3 §10: a sign change against the legacy
+                   pool makes the v3 rows primary)
+  floor_comparison each agent arm against the floors it was not registered
+                   against (AGENTS.md rule 4: the floor is always reported)
+
+`--check` compares the file on disk with what this script would write and
+exits 1 on any difference; it writes nothing.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+SCRIPT = "scripts/build_v22_contrasts.py"
+REGISTERED = Path("results/v22/prereg_v3_contrasts.json")
+OUT = Path("results/v22/analysis_contrasts.json")
+
+HYBRID = "agent_v2_vlm_book4+glm-flash"
+VLM = "agent_v2_vlm+glm-flash"
+FIXED = "agent_v2_fixed+glm-flash"
+FLOOR = "ocr_rules_book4"
+VLM_FLOOR = "ocr_rules_book4_vlm"
+DESKEW_FLOOR = "ocr_rules_book4_deskew"
+REOCR_FLOOR = "ocr_rules_book4_reocr"
+NAIVE_OCR = "ocr_rules"
+ENGINE = "malha_rules"
+
+# (a, b, label, group). Delta = EL(a) - EL(b); positive means b is cheaper.
+POST_HOC: list[tuple[str, str, str, str]] = [
+    (FLOOR, VLM, "Strong floor vs pixel-vision agent", "integration"),
+    (FLOOR, VLM_FLOOR, "Tesseract floor vs stateless VLM-OCR floor", "integration"),
+    (DESKEW_FLOOR, VLM_FLOOR, "Deskewed floor vs stateless VLM-OCR floor", "integration"),
+    (REOCR_FLOOR, FLOOR, "Binary drift: same-binary re-OCR vs in-world OCR", "integration"),
+    (DESKEW_FLOOR, HYBRID, "Deskewed floor vs maximized hybrid", "integration"),
+    (VLM_FLOOR, HYBRID, "Stateless VLM-OCR floor vs maximized hybrid", "integration"),
+    (VLM, HYBRID, "Pre-pass ablation: malha_rules vs book4 pre-pass", "integration"),
+    (ENGINE, FLOOR, "Original floor vs strong floor", "integration"),
+    (ENGINE, HYBRID, "Original floor vs maximized hybrid", "integration"),
+    ("malha_rules_book4", FLOOR, "Book-only floor vs strong floor", "integration"),
+    (NAIVE_OCR, VLM, "v2.1 replication: naive OCR floor vs pixel-vision agent",
+     "v21_replication"),
+    (NAIVE_OCR, FIXED, "v2.1 replication: naive OCR floor vs text agent", "v21_replication"),
+    (ENGINE, VLM, "v2.1 replication: original floor vs pixel-vision agent",
+     "v21_replication"),
+    (ENGINE, FIXED, "v2.1 replication: original floor vs text agent", "v21_replication"),
+    (NAIVE_OCR, HYBRID, "Naive OCR floor vs maximized hybrid", "floor_comparison"),
+    (DESKEW_FLOOR, VLM, "Deskewed floor vs pixel-vision agent", "floor_comparison"),
+    (DESKEW_FLOOR, FIXED, "Deskewed floor vs text agent", "floor_comparison"),
+    (VLM_FLOOR, FIXED, "Stateless VLM-OCR floor vs text agent", "floor_comparison"),
+]
+# (arm, comparator) pairs added to the registered `added_over` list: which
+# defects `arm` matched that `comparator` did not, and the reverse.
+ADDED_OVER_POST_HOC: list[tuple[str, str]] = [
+    (HYBRID, "malha_rules_book4"), (VLM_FLOOR, DESKEW_FLOOR),
+    (VLM, NAIVE_OCR), (FIXED, NAIVE_OCR), (FIXED, FLOOR), (HYBRID, DESKEW_FLOOR),
+]
+
+
+def build(registered: dict) -> dict:
+    reg = registered["contrasts"]
+    for c in reg:
+        if not c.get("registered"):
+            raise SystemExit(f"{REGISTERED}: entry without registered=true: {c}")
+    seen = {(c["a"], c["b"]) for c in reg}
+    contrasts = [dict(c) for c in reg]
+    for a, b, label, group in POST_HOC:
+        if (a, b) in seen or (b, a) in seen:
+            raise SystemExit(f"post hoc contrast {a} - {b} repeats an earlier pair")
+        seen.add((a, b))
+        contrasts.append({"a": a, "b": b, "label": label, "registered": False,
+                          "post_hoc": True, "group": group})
+    added = [list(x) for x in registered.get("added_over", [])]
+    for pair in ADDED_OVER_POST_HOC:
+        if list(pair) not in added:
+            added.append(list(pair))
+    return {
+        "note": (f"Generated by {SCRIPT}. The first {len(reg)} contrasts are "
+                 f"{REGISTERED.as_posix()} entry for entry; every contrast after them is "
+                 "post hoc (registered=false). Do not hand-edit."),
+        "generated_by": SCRIPT,
+        "source_registered": REGISTERED.as_posix(),
+        "n_registered": len(reg),
+        "contrasts": contrasts,
+        "added_over": added,
+    }
+
+
+def render(doc: dict) -> str:
+    return json.dumps(doc, indent=1) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--registered", default=str(REGISTERED))
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args(argv)
+    text = render(build(json.loads(Path(a.registered).read_text())))
+    out = Path(a.out)
+    if a.check:
+        if not out.exists() or out.read_text() != text:
+            print(f"{out} is stale: rerun {SCRIPT}")
+            return 1
+        print(f"{out} is current")
+        return 0
+    out.write_text(text)
+    doc = json.loads(text)
+    print(f"{out}: {doc['n_registered']} registered + "
+          f"{len(doc['contrasts']) - doc['n_registered']} post hoc contrasts, "
+          f"{len(doc['added_over'])} added-over pairs")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

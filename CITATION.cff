@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment"
+type: article
+authors:
+  - family-names: Theodoro
+    given-names: Caio
+    affiliation: "Avenza Cloud"
+    orcid: "https://orcid.org/0009-0005-7343-981X"
+  - family-names: Theodoro
+    given-names: Matheus
+    affiliation: "Avenza Cloud"
+    orcid: "https://orcid.org/0009-0001-4061-4117"
+date-released: 2026-11-30
+license: Apache-2.0
+repository-code: "https://github.com/caiotheodoro/malha"
+keywords:
+  - AI agents
+  - agentic evaluation
+  - accounting audit
+  - expected loss
+  - RLVR
+  - pre-registration
+abstract: >-
+  A SPED-native environment that prices agent audits in statutory fines.
+  Corrected v2.1 evidence shows hybrid architecture and pixel vision closing
+  much of the gap to deterministic verification, while a strengthened
+  deterministic floor remains ahead of every measured agent on that pool. Legacy v1 rows
+  are exploratory because of a pre-correction world.json metadata leak; 8B
+  training evidence is diagnostic only.
+  A v2.2 rerun on a regenerated pool (prereg-v3) is exploratory: its oracle
+  guard failed, although every registered cell was run in full.
+  On that pool two v2.1 scan readings (pixel agent ahead of the naive OCR
+  floor; pixel access ahead of text access) did not replicate, the hybrid
+  agent is dearer than its own floor in most worlds, and deskewed-OCR and
+  VLM-transcript floors without an agent loop are cheaper than every agent
+  measured. On a 30-world slice whose defect wording was written after the
+  rules' keyword lists were frozen, the registered contrast favours the text
+  agent over every measured deterministic floor, with many more false
+  positives; the whole margin is one class whose rewording is a
+  delivery-stamp date format the floors' pattern does not parse, on the
+  semantically reworded classes the agent finds fewer than half of the
+  defects and, with the date-format class set aside (post hoc), is not
+  cheaper; a rule written against the new wording recovers those defects. No result in this
+  work is confirmatory.

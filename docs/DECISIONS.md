@@ -1,0 +1,1464 @@
+# DECISIONS — append-only
+
+Format: **Dxxx — date — decision / rationale / evidence / alternatives rejected /
+reversal clause.**
+
+---
+
+**D001 — 2026-11-23 — Name: `malha`.**
+The Receita's cross-validation net turned into a training ground. Names the
+adversary, is one word, is Brazilian, fits the single-word-instrument
+convention. Alternatives rejected: `partida` (mechanism, weaker frame),
+`balancete` (artifact, narrower), `apuracao` (outcome, ambiguous).
+Reversal: rename before first public push only; after that, never.
+
+**D002 — 2026-11-23 — Lead task mode: `auditoria`.**
+Cleanest oracle, well-defined trivial floors, direct descendant of the
+assay/proctor pattern; fastest path to a priced number. `escrituracao` and
+`retificacao` ship later on the same worlds. Alternatives rejected:
+escrituracao-first (novel vs FinBalance but months of doc→entry semantics
+before a result); all-three-parallel (violates vertical-slice discipline).
+Reversal: none needed — ordering only.
+
+**D003 — 2026-11-23 — v1 scope: ECD + EFD-Contribuições, lucro_real only.**
+Both federal RFB, same penalty law (Lei 8.218 art. 12), PIS/COFINS credit
+chains are the highest-value real audit target, and cross-filing consistency
+is already the malha mechanism. Rejected: ECD-only (loses the cross-obligation
+novelty); +EFD-ICMS (state rules triple spec surface); +e-Social (later).
+Reversal: additive only — scope can grow, never shrink silently.
+
+**D004 — 2026-11-23 — Trained candidate on Tinker / Inkling-2-Mini; arms = deepseek + gemini + local qwen3-8b.**
+User decision. Inkling-2-Mini (26B MoE, Apache-2.0, agent/tool-use oriented)
+trains via Thinking Machines' Tinker LoRA/RL API — replaces the AWS lane from
+the plumb precedent; VMs orchestrate, never train. Rejected: frontier-API-only
+(weaker trained-story), open-weights-only (weak comparison row), Anthropic
+(no arm). Fallback: `Qwen3-8B` if the Tinker gate fails — trigger documented
+in HANDOFF Q1. Reversal: a DECISIONS entry + evidence if Inkling proves
+unusable for RL.
+
+**D005 — 2026-11-24 — Repo private until first priced results.**
+Matches the published-repo pattern: open at the floors table, not before.
+Reversal: none.
+
+**D006 — 2026-11-24 — Spec tables seeded from `sped-br/python-sped` encodings, not camelot re-extraction.**
+The vendored `registros.py` files encode the official leiaute field orders
+and are machine-readable now; re-extracting from the Guia Prático PDFs is
+duplicate work deferred to the verification task in `data/spec/EXTRACTION.md`.
+Rejected: hand-transcription (unverifiable), akretion extractor (correct
+approach but heavier; may still run as the cross-check). Reversal: if the
+cross-check shows drift >0 on any v1 record, the affected record is corrected
+and GEN_VERSION bumps — the test pool rotates.
+
+**D007 — 2026-11-24 — Findings match defects by citation, not by class alone.**
+A `flag_finding` only counts as recovering a defect when its citation hits the
+defect's anchor (same record, and same key when the anchor names one — num_doc,
+cod_part, num_lcto). Consequence, measured on `results/first_numbers.json`:
+`flag_everything` scores recall 0.0 even while naming every class, because a
+blanket citation carries no anchor. This is deliberate — "there is an error
+somewhere" is not an audit finding; the agent must point at the record.
+Reversal: if an anchor type proves unresolvable from the agent-visible
+surface, that class's anchor is redesigned and the change is logged here.
+
+**D008 — 2026-11-24 — Post-tag amendments logged before first code commit.**
+Three edits landed after `prereg-v1`, all corrections rather than scope change:
+(a) `CONTRACTS.md` CNPJ wording — "verifiably unassigned" overclaims; replaced
+by the declared `99.xxx.xxx` convention plus a stated residual-uncertainty
+note. (b) `taxonomy.json` — `coa_referencial_gap` cited C051 (not in v1
+coverage); corrected to I051. (c) `efd_contrib_v1.json` regenerated with
+documented OVERRIDES: vendored `python-sped` omits `CNPJ`/`TIPO_ESCRIT`/
+`IND_SIT_ESP` from EFD 0000, `CNPJ` from 0150, `CNPJ` from C010 vs the Guia
+Prático leiaute — corrections live in `scripts/extract_spec.py` where a
+reviewer can check them field-by-field. Reversal: if the official-spec
+cross-check (`data/spec/EXTRACTION.md`) shows any override is wrong, the
+record is corrected and GEN_VERSION bumps.
+
+**D009 — 2026-11-24 — Tinker smoke gate result: key valid, billing blocked.**
+`TINKER_API_KEY` authenticates against tinker 0.39.2 (org
+`org-email-redacted`); `get_server_capabilities` returns 402 — the org
+has no payment method/quota. C3 training arm stays blocked until billing is
+resolved by the user. Gemini arm verified the same session (50 models incl.
+gemini-2.5-pro/flash via the OpenAI-compatible v1beta surface). Deprecation
+noted: use `tinker.RestClient`, not `ServiceClient.get_server_capabilities`,
+in the real driver. Reversal: none — unblocking is an account action, not a
+repo change.
+
+**D010 — 2026-11-24 — Pilot caveat: current defect surface is rule-detectable only.**
+The 5-seed pilot (`results/rollout_pilot.json`, 8 injected defects) shows
+gemini-flash tying malha_rules at 0.00 loss. This validates plumbing — tools,
+env guardrails, scoring, intervals — but NOT C2: every implemented injector is
+recoverable by `run_check`, so an agent that calls it once inherits the
+engine's answers. The load-bearing test requires substantive classes
+(`pis_cofins_ineligible_credit`, `cutoff_violation`, `transitoria_parking`,
+`expense_personal_mixed`) before any capability claim. No headline is drawn
+from this table.
+
+## D011 — substantive injectors landed; rules arm is no longer the ceiling
+
+Four judgment classes implemented: `transitoria_parking`, `expense_personal_mixed`,
+`cutoff_violation`, `pis_cofins_ineligible_credit`. Post-injection the world is
+re-derived (balancetes/J100/J150/apuração recomputed) so artifacts stay
+self-consistent except the injected break — an honest requirement discovered
+when the first draft left M-block totals stale.
+
+Oracle gate for these classes verifies the injected *fact* by recomputing
+artifacts (posting lines, C170 CST/BC fields, doc-vs-posting month), not by
+matching engine findings — the engine must stay silent on them, which is C2's
+premise. Loss pricing: each carries `vl_doc` for the P(autuação)×(1+0.75)
+profile formula.
+
+First single-world probe (seed 77, two substantive defects): malha_rules and
+file_as_is tie at 20,806.46 (both blind); gemini-flash found both defects,
+0.00. A signal, not a result — the 5-seed mixed batch follows.
+
+## D012 — within-episode variance is a measurement problem, priced in
+
+5-seed substantive batch (1 judgment + 1 engine class per world, TOOL_BUDGET=60):
+gemini-flash scored 2/2 on three worlds and 0/2 on two. Diagnostics at
+budget 150 showed the mechanism is not the cap but path variance: seed103
+re-ran clean (both defects, call 31); seed102 submitted *clean* at call 41 —
+a true miss that even skipped an engine-detectable defect.
+
+Consequence: single episodes are not estimates. API-arm episodes run k≥3
+per world; the reported loss is the per-world mean and the run spread is
+published beside it (assay's same lesson: a deterministic arm never whiffs,
+an agent's variance is part of what you're measuring). TOOL_BUDGET=60 stays
+the registered instrument; MALHA_TOOL_BUDGET overrides it for diagnostics
+only — headline numbers always carry the budget.
+
+## D013 — first C2 verdict: agent capability yes, reliability no (k=3)
+
+5 worlds × 3 episodes at TOOL_BUDGET=60, mixed defect draws (1 substantive +
+1 engine-detectable each). Per-world means: gemini-flash hits 0.00 on two
+worlds and whiffs often enough elsewhere that the mean priced loss runs
++4,134.03 vs malha_rules, 95% CI [-2,346, +12,220] — NOT separated, trending
+against the agent. vs file_as_is -18,324.88 [-29,800, -6,850] separated.
+
+Within-world spreads are the mechanism: seed103 produced 74,305.80 / 0.00 /
+41,113.36 on three identical episodes. The engine deterministically pockets
+its class every world (tp=1, fn=1 on all five). Capability exists (0.00 is
+achievable); reliability doesn't (whiff probability ~1/3-1/2 at temp 0.0).
+
+C2 as registered — "an agentic LLM beats malha_rules on substantive classes,
+priced" — is currently contradicted, which is a publishable branch: the
+engine is the load-bearing component. Open follow-ups: does a stronger arm
+(gemini-pro) shrink the whiff rate; does k→5 tighten the interval; does the
+agent's hit rate scale with the number of injected defects.
+
+## D014 — C3 training path amended: qwen3-8b on Kaggle + Modal free tiers
+
+Tinker's free tier is checkpoint STORAGE only (100GB / 100 checkpoints —
+storage was never the constraint; compute was). Training is pay-as-you-go
+credits, billing still 402-blocked, and the owner declined to add a credit
+balance. C3's vehicle changes: Inkling-2-Mini × Tinker → **qwen3-8b ×
+Kaggle free GPU (30h/wk P100/T4) + Modal free credits ($30/mo)**.
+Modal covers SFT + smoke iterations; Kaggle's weekly quota covers GRPO.
+
+The claim is untouched: "a trained open model closes on/beats frontier API
+arms and malha_rules at mean−1SD across seeds." qwen3-8b was already the
+pre-registered local arm — the subject swap preserves arm comparability.
+Inkling-2-Mini stays in the arm table as zero-shot only (HF weights are
+Apache-2.0; local CPU inference is a documented maybe, not a gate).
+
+## D014 — C3 SFT smoke: PASS on free-tier Kaggle (2026-11-24)
+
+Kaggle kernel `caiotheodor/malha-sft-v1` v11, Tesla T4 (no bf16, plain
+bf16-emulated compute), unsloth Qwen3-8B-bnb-4bit + LoRA r=16.
+
+- 14 traces x 2 epochs, 4 optimizer steps, **340s train**, train_loss
+  0.5429, mean_token_accuracy 0.9068. Full wall clock ~14 min incl.
+  unsloth install + 5GB model download.
+- Output: `models/lora-qwen3-8b-v1/` (449MB, gitignored; kernel output
+  remains fetchable via `kaggle kernels output`).
+- Quota observed: ~0.25 GPU-h of the 30h/week T4 pool — the smoke is
+  cheap; a 100-trace run would still be <2h. GRPO (rollout-heavy) is
+  the budget question, not SFT.
+- T4 gotchas hit, all fixed in-tree: trl renamed `max_seq_length`,
+  `warmup_ratio`, `tokenizer`; transformers auto-enables bf16 (T4 has
+  none); fp16 + GradScaler can't unscale bf16 grads. Final config:
+  `bf16: False`, no fp16, adaptive signature filtering.
+- Reversal clause: if GRPO rollout compute blows the weekly pool, C3
+  falls back to SFT-only claims per the pre-reg amendment (D011).
+
+## D015 — C2: capability verdict is model-dependent (2026-11-24)
+
+gemini-4-hydrogen k=3 on the same 5 substantive worlds (same defects,
+same budget): 14/15 episodes at 0.00 loss, precision 1.0, mean 983 BRL.
+
+Margins (paired bootstrap, worlds resampled):
+- vs file_as_is -32.2k CI [-54.3k, -12.7k] SEPARATED
+- vs flag_everything -35.9k CI [-58.0k, -16.4k] SEPARATED (beats floor)
+- vs malha_rules -9.9k CI [-26.0k, +262] not separated (upper +262)
+
+D012's "capability yes, reliability no" refines: bimodal whiffs are a
+flash/pro property — flash [74.3k,0,41.1k] on seed103 where hydrogen
+went [0,0,0]; pro over-flags (precision 0.30-0.52) where hydrogen never
+raises a false finding. The C2 claim vs malha_rules is one world short
+of separation at n=5 — the ~30-world scale-up is the deciding run.
+
+## D016 — C2 verdict at n=30: hydrogen matches-or-loses to rules on mean loss (2026-11-24)
+
+30 worlds x k=3 episodes, mixed draws (1 judgment + 1 engine-detectable,
+all 15 classes in rotation), gemini-4-hydrogen, TOOL_BUDGET=60.
+Paired bootstrap over worlds:
+
+- vs file_as_is -12.0k CI [-17.9k, -6.8k] SEPARATED
+- vs flag_everything -15.8k CI [-21.7k, -10.5k] SEPARATED (beats floor)
+- vs malha_rules +3.2k CI [-1.5k, +8.3k] NOT separated, mean positive
+
+Hydrogen: 14/30 worlds fully clean, 10/30 deterministic misses (identical
+[X,X,X] across episodes — whole classes systematically invisible), mean
+12.3k. D015's n=5 lean (-9.9k vs rules) REVERSED at n=30 — small-n
+artifact, exactly what the scale-up was for. Pre-registered reading:
+capability confirmed (floor + file_as_is margins), superiority over the
+deterministic engine NOT established — the honest-negative branch stands
+until a stronger-arm or trained-arm run. Failure-mode taxonomy: flash =
+stochastic per-episode whiffs; pro = over-flagging (precision 0.3-0.5);
+hydrogen = deterministic per-class blindness.
+
+## D017 — SFT v2: 80-trace run green on Kaggle T4 (2026-11-25)
+
+Dataset v2 = 80 traces (5 rules-gold + 75 perfect hydrogen/flash episodes
+from the 30-world C2 pool). train_loss 0.390 (vs 0.543 on 14 traces),
+n_traces 80, kernel malha-sft-v2. Adapter at models/lora-qwen3-8b-v2/
+(gitignored). trajectory_to_messages tool-pairing made queue-based —
+hydrogen's uneven tool-result sequences broke the index arithmetic.
+
+## D018 — SFT-v2 behavioral negative: format-competent, task-incompetent (2026-11-25)
+
+qwen3-8b + SFT-v2 adapter evaluated on locked seeds 201-205 (k=1, protocol-
+matched, Kaggle kernel malha-qwen-eval): ZERO flag_finding calls on all 5
+seeds. Probe raw generations show perfect parseable tool-call format — the
+model opens episodes correctly (run_check, list_records) then loops the
+same list_records call until budget exhaustion, or submits early empty.
+Mean loss ~18k ≈ file_as_is. Base qwen3-8b by contrast is erratic (zero-
+flag on 3 seeds, 53-finding spam on seed202) — mean ~11.4k. SFT on 80
+imitation traces taught surface openings without task competence: exactly
+the iron-law-4 bad case. This raises the stakes on the GRPO stage rather
+than closing it — continuous expected-loss reward gives advantage signal
+wherever behavior varies, even without binary solves. Base rows committed
+at results/qwen_eval_base_rows.json. Reversal clause: if GRPO reward does
+not move within the first smoke iterations, the honest report is that 8B
+imitation on long-horizon audit traces is a dead end at this scale.
+
+## D019 — GRPO smoke: pipeline green, zero advantage variance from SFT init (2026-11-25)
+
+malha-grpo-smoke v5 completed seeds 301-302, k=4. Mechanics verified:
+rollouts, scoring, update loop all execute on T4. Cost measured at
+~4,100-4,300s/iteration (vs 30-40min estimated) — weekly pool yields
+~26 iterations, not 45; budget amendment. The decisive measurement:
+reward_std = 0.0 on both seeds — all 4 episodes produce byte-identical
+losses (degenerate loop is attractor-deep even at temperature 1.0), so
+episodes_trained = 0. Iron law 4 confirmed inverted: the SFT checkpoint
+is a WORSE RL init than base, because base qwen is erratic (variance
+exists: zero-flag vs 53-finding spam) while SFT collapsed it. Amendment:
+GRPO v2 initializes from BASE qwen3-8b, not the SFT adapter. Reversal
+clause: if base-init also shows reward_std ~0 across the first smoke
+seeds, 8B-scale RL on long-horizon audit is a dead end at this budget
+and the honest negative is the report.
+
+## D020 — 8B-scale RL dead-end confirmed: the negative is the report (2026-11-25)
+
+Seeds 303-304 (cutoff_violation, duplicate_posting — the latter pattern-
+visible) with BASE qwen3-8b init at temperature 1.2: reward_std = 0.0,
+episodes_trained = 0, identical losses across all k=4 episodes on both
+worlds. Combined with v6 (seeds 301-302, same result) the reversal clause
+of D019 is met: across 4 seeds spanning the taxonomy's hardness range,
+qwen3-8b produces zero outcome variance regardless of init (base or SFT)
+or temperature. Mechanism: the degenerate investigation loop is an
+attractor deep enough that sampling does not escape it — behavioral
+variance collapses before outcome variance can exist. RL cannot start
+because there is nothing to reinforce. C3 as pre-registered (free-tier
+SFT→GRPO on 8B) is a measured dead end, not an unattempted one: SFT
+smoke, adapter training, eval, and two GRPO init variants all ran; the
+pipeline is green end-to-end and the failure is in the model class, not
+the machinery. What remains live for C3-scale claims is outside the
+free-tier constraint (larger model class or paid compute) and is not
+pursued in this repo's current pass. Iteration cost measurement stands:
+~2,700-4,300s per k=4 iteration on T4, dominated by degenerate full-
+budget rollouts.
+
+## D021 — deepseek n=30: first separated verdict — agents can be decisively worse than rules (2026-11-25)
+
+deepseek-v4-pro (opencode-go), 30 worlds x k=3, same pool/protocol as D016.
+Paired bootstrap: vs file_as_is -10.4k CI [-15.2k, -5.9k] separated; vs
+flag_everything -14.2k CI [-18.9k, -9.7k] separated (beats floor); vs
+malha_rules +4.8k CI [+1.3k, +8.8k] — SEPARATED POSITIVE. The first arm
+whose interval against the deterministic engine excludes zero: deepseek
+is decisively WORSE than malha_rules on expected loss. Failure shape:
+stochastic bimodal episodes like flash (same world produces [0, 0, 55.8k]),
+but precision never collapses (0.67-1.0 across worlds) — when it engages
+it is careful; the losses come from episodes that never engage at all.
+C2 reading across both n=30 tables: no agent arm beats the deterministic
+engine; hydrogen trends worse without separating, deepseek separates in
+the negative. The pre-registered honest-negative branch is now supported
+by a statistically separated result, not merely absence of separation.
+
+## D022 — public artifacts: HF collection published (2026-11-25)
+
+Collection: https://huggingface.co/collections/caiotheodoro/malha-6b071d26ff68721ad0fcabb4
+- datasets/caiotheodoro/malha-benchmark — 30 worlds + taxonomy + both n=30 tables
+- datasets/caiotheodoro/malha-traces — 80 verified SFT traces, card carries the measured negative
+- caiotheodoro/malha-qwen3-8b-sft-v2 — adapter, card leads with the zero-findings result
+Negative results are in the cards, not the footnotes — the publish unit is the measurement, not the artifact alone.
+
+## D023 — class-conditional slice: capability is real, selectivity is the failure (2026-11-25)
+
+results/class_slice.json — findings re-scored per episode from trajectories,
+defect instances attributed by class (substantive vs engine-detectable),
+90 episodes per arm. Hydrogen recall 0.578 on BOTH slices; deepseek 0.289
+substantive vs 0.533 engine. malha_rules recall ~0.5 across mixed worlds
+by construction (catches engine class, blind on substantive). The
+publishable inversion: on the substantive slice hydrogen recall 0.578 vs
+rules 0.0 — agents add real capability exactly where the engine is
+blind — yet the engine wins overall because agent misses are NON-SELECTIVE:
+hydrogen loses more money to uncaught engine-detectable defects (7.1k/ep)
+than to substantive ones (4.7k/ep), defects the rules engine catches for
+free. The agent failure is not absence of judgment; it is absence of the
+boring reliability the engine has for free. Hydrogen fp cost exactly 0.00
+across 90 episodes — never once over-flags; pro's over-flagging is a
+model property, not an agent property.
+
+## D024 — loss-profile sensitivity: the verdict is a regime map, not a boolean (2026-11-25)
+
+results/loss_profile_sensitivity.json — every episode re-scored under
+conservative/neutral/aggressive P(autuacao) = 0.05/0.15/0.40, paired
+bootstrap vs malha_rules recomputed. (Caveat: small divergence from the
+headline n=30 numbers — sensitivity uses trajectory re-scoring; treat as
+regime shape, not point estimates.) Shape: conservative enforcement —
+BOTH agents decisively worse (hydrogen +5.1k CI [+1.1k, +9.7k], deepseek
++5.4k CI [+2.4k, +8.9k], both separated). Neutral — deepseek separated
+worse, hydrogen interval crosses zero. Aggressive — hydrogen flips sign
+(-3.3k, crosses zero): its substantive recall (0.578 vs 0) increasingly
+compensates the non-selective misses as the engine's blindness gets
+expensive. Mechanism: rules blindness is priced by enforcement intensity.
+The honest C2 framing is a regime map over a declared judgment parameter,
+not a single verdict — this directly answers the comparator-design critique.
+
+## D025 — v2 generator corrections and pre-registration freeze (2026-11-25)
+
+Three v1 defects in the generator/injectors corrected under GEN_VERSION 2.0
+(v1 frozen artifacts untouched; v1 numbers already published stand):
+
+1. `sequence_gap` injector renumbered the last lançamento +2, vacating TWO
+   sequence numbers per injected defect — one injected defect surfaced two
+   MALHA-SEQ-GAP findings, so an honest double-confirmation priced as a
+   false positive. v2 renumbers +1: exactly one gap per injection.
+2. `nfe_value_mismatch` scaled only the recognition posting. Economy texture
+   posts aux lançamentos (payment/CMV) sharing the doc_id; an unscaled aux
+   line at exact VL_DOC satisfied MALHA-DOC-VAL's any-citing-line test and
+   made the defect invisible on some seeds (seed 13 reproduced). v2 scales
+   every doc-linked posting: the books are consistently wrong against the
+   filed document, which is the defect's intent.
+3. Taxonomy extended to 19 classes (4 scan-substantive), `taxonomy.json`
+   version 2.0. v1's 15 entries unchanged.
+
+PRE-REGISTRATION-V2.md frozen at tag `prereg-v2` before any paid API or GPU
+evaluation on v2 worlds. Test pool seeds 501–530 locked there; smoke seeds
+101–105 produce no evidence.
+
+## D026 — v2 surface compression: the horizon gate was architecturally unreachable (2026-11-25)
+
+Smoke/curation measurement before any confirmatory analysis: fixed episode
+overhead (system prompt + brief) was ~3,050 tokens — the system prompt 555,
+the user brief ~2,494 (schema dump ~1,500, file listing ~800, duplicated
+tool docs ~850). Pre-reg §8 gates 8B evaluation on 95th-pct trajectories
+≤3,500 tokens; with 3,050 fixed, even a zero-call episode nearly breached
+the gate. Early curation rejections confirmed: seed301 ~9,807 tokens.
+
+This is an implementation bug against V2_PLAN's horizon-compression design,
+not a spec change: the compressed surface keeps every element the design
+requires (baseline lock-in, scan map, taxonomy, key-column schema) and drops
+what duplicated the API tool declarations or is one cheap SELECT away.
+Fixed overhead now ~897 tokens. Compressed: env instruction (tool docs
+dropped — the tool schemas already declare them), key-columns-only schema
+table, file listing dropped (SQL covers records; scan list already in the
+instruction), system prompt tightened. Observation format unchanged.
+
+Cost: 12 completed pilot-matrix episodes (verbose surface) scrapped before
+any analysis — they are not comparable to compressed-surface episodes and
+never entered a table. Matrix restarted on the compressed surface. The
+change predates all confirmatory measurement; pre-reg text itself is
+untouched (it never specified surface verbosity — correctly, as that is
+implementation).
+
+## D026 addendum — curation-time budget compression (2026-11-25)
+
+SFT trace curation runs with MALHA_TOOL_BUDGET_V2=15 (eval remains 25):
+frontier agents use the full 25-call budget by default, so unshaped episodes
+structurally exceed the 3,500-token horizon even on the compressed surface.
+Curation-time budget compression selects efficient behavior at the source;
+it is trace collection, not measurement — no eval number is affected.
+
+## D027 — citation schema was unlearnable; rejection messages now teach it (2026-11-25)
+
+Pre-matrix smoke on seed502: the agent correctly detected scan_cutoff_delivery
+and failed to flag it FIVE times — every attempt UNBACKED_CITATION because it
+put the scan id in `record` and a column name in `key`. Scan-defect flag rate
+was effectively 0% despite correct detection: the matrix would have measured
+schema friction, not capability. Fix: rejection messages now carry the exact
+well-formed citation format (record = SPED record type or OCR; key = the
+VALUE), the system prompt has three concrete examples, and agents are told
+never to repeat a malformed citation. Post-fix smoke: scan_cutoff_delivery
+flagged, zero rejections. 9 pre-fix matrix episodes purged pre-analysis;
+matrix restarted. This predates all confirmatory measurement.
+
+## D028 — scorer FP semantics, adjacency backing, expert synthesis (2026-11-25)
+
+Three coupled corrections, all pre-analysis (no confirmatory result exists yet),
+all offline-rescoreable because episodes store raw findings+defects:
+
+1. **Scorer FP semantics.** The v1-inherited scorer counted correct-but-redundant
+   findings as false positives: the deterministic pre-pass emits one finding per
+   anchor key, so a multi-anchor defect (e.g. coa_referencial_gap with two ghost
+   accounts) scored 1 TP + 1 FP. A false positive is a false accusation, not a
+   repeated true one: findings matching ANY defect in class+anchor now count as
+   `redundant` telemetry, never FP. Loss pricing uses the corrected FP count.
+   v1/v2 comparability is preserved by uniform offline rescoring.
+2. **Adjacency backing in the verifier.** sequence_gap's anchor is a MISSING
+   num_lcto — a record that exists nowhere, so no receipt could ever observe it
+   and the class was unflaggable under strict backing. Numeric-key citations are
+   now backed when the receipt observed the key's immediate numeric neighbours
+   in the same record type: absence evidence is inherently adjacency evidence.
+3. **Expert trace synthesis.** Live API-agent trace curation admitted ~0 traces
+   at the 3500-token gate (compressed-surface episodes run 5-7k tokens — this is
+   itself a horizon-compression finding for the paper). Stage-1 SFT traces are
+   instead synthesized by a scripted expert playing the REAL v2 environment —
+   genuine receipts, real hash chain, fail-closed verification enforced — with
+   oracle knowledge of the defect mixture, admitted under the same zero-FP +
+   length gate, tightened to zero-FN on defective worlds. GRPO shapes judgment
+   on top; Stage 1 only teaches format, citation discipline and commitment.
+   Reversal clause: if curated agent traces at the gate become available in
+   sufficient number, retrain Stage 1 on them and compare.
+
+Also discovered: schema_text in the episode brief shows renamed key columns
+(descr vs descr_compl, dc vs ind_dc) that do not match the real sqlite schema —
+agents recover via SQL error feedback at some budget cost. Documented as known
+friction; not worth a third matrix restart. Fixed for the expert.
+
+## D029 — API cost capture: exact where possible, estimated for early episodes (2026-11-25)
+
+Pre-reg §6 requires exact API cost per arm. Token-usage capture was added to
+the v2 driver after the clean-noise matrix was already running (episodes did
+carry home raw messages in results/v2/traj/*.messages.json). Cost reporting
+rule: episodes launched after the capture landed carry exact prompt/completion
+token counts in the episode row; earlier episodes are priced from the stored
+message transcripts with the provider's published per-token prices and a
+documented tokenizer estimate, flagged `cost_method: estimated` in the table.
+The sensitivity analysis uses exact-cost episodes wherever they exist.
+
+## D030 — deepseek arm is deepseek-v4.1-flash, not v4-pro (2026-11-25)
+
+Cost control decision by the investigator before any confirmatory analysis:
+v4-pro priced the deepseek matrix at ~$50-100 (reasoning tokens dominate and
+are invisible in transcripts); v4.1-flash is $0.12/1M in, $0.48/1M out —
+roughly 5-10x cheaper. The arm is renamed `+deepseek-flash` in all rows so it
+can never be confused with v4-pro measurements. The 7 diagnostic v4-pro
+episodes were purged. This changes what the deepseek cell measures (a cheaper,
+weaker model) — it is a family substitution, disclosed in the paper's arm
+specification, and the gemini-flash comparison is unaffected.
+
+## D031 — SFT degeneracy: instant-submit; expert traces gain mandatory depth (2026-11-25)
+
+First MLX SFT checkpoint (320 iters, loss 0.059) passed the literal behavioral
+gate but is degenerate on locked seeds: episodes end in 2 tool calls (6-8s),
+true positives attributable entirely to the deterministic baseline. Root cause
+is the expert-trace distribution: mean 5 calls with many 2-4 call traces, and
+clean-negative traces teaching survey→submit with no investigation. Fix:
+expert synthesis now mandates investigation depth on every world — scan
+inspection, a postings-vs-docs coverage cross-check, and a transitória probe
+before negative commitment — so investigation-before-commitment is the learned
+pattern. The v1 checkpoint and its eval rows are discarded; retraining on the
+regenerated distribution. This is exactly the failure the Stage-1 screen
+exists to catch; the gate probe is strengthened to require >=1 flag on EACH
+probe world of a defective world, not aggregate.
+
+## D032 — GRPO initialization reversed to base after reversal-clause firing (2026-11-26)
+
+*(Consolidated from stray root `DECISIONS.md`, which had duplicated the `D031`
+number.)* Stage-2 smoke (seeds 301–302, 2 samples, temp 0.9) initialized from
+the SFT v2 checkpoint produced `reward_std = 0.0` on every group: the SFT
+policy never flags at any sampled temperature (0/30 model-origin findings on
+locked seeds). Salvage: initialize GRPO from base `Qwen3-8B` with fresh LoRA
+(`--adapter none`). Base-init smoke (`training/grpo_report.json`) also produced
+`reward_std = 0.0` on all 3 iterations under unshaped terminal reward —
+confirming that terminal-only reward cannot bootstrap RL at 8B scale.
+
+## D033 — v2.1 harness audit fixes, true VLM vision arm, and ledger-shaped GRPO (2026-11-26)
+
+Post-v2.0 audit uncovered three implementation defects confounding the v2.0
+matrix, plus one missing component from `V2_PLAN.md`:
+
+1. **`adjudicate_warning` schema mismatch (228/243 calls errored).**
+   `TOOLS_V2` in `src/malha/model/api.py` declared `(warning_id, verdict:
+   "confirmed"|"benign")`, whereas `AuditoriaEnvV2._t_adjudicate` expected
+   `(finding_id, verdict: "confirm"|"dismiss")`. Every v2.0 agent arm therefore
+   scored 0/12 on `sequence_gap` while `malha_rules` scored 4/4. Fixed in both
+   `env.py` and `api.py` with regression test.
+2. **`schema_text` column-name mismatch.** `KEY_COLS` in `sql_index.py`
+   advertised nonexistent columns (`dc`, `descr`, `vl_tot_ap`, `nnf`, `vnf`,
+   `cnpj_dest`, `bbox`) across 6 tables. Fixed and regression-tested.
+3. **Text-only "multimodal" arm.** `inspect_scan` returned only cached
+   Tesseract text spans; no agent arm ever received scan PNG pixels. Added
+   `AuditoriaEnvV2.scan_image_b64()` and `vision=True` in `ApiArmV2` under the
+   distinct arm prefix `agent_v2_vlm+<model>` so VLM vision recovery under scan
+   noise is tested honestly alongside text-only `agent_v2_ledger`.
+4. **Prompt balance.** `SYSTEM_V2` previously listed a 4-bullet checklist only
+   for `scan_*` classes, starving book-substantive classes (`cutoff_violation`,
+   `pis_cofins_ineligible_credit`, `transitoria_parking`). Balanced to cover
+   both book-side and scan-side substantive checks.
+5. **Ledger-shaped warm-up GRPO (`V2_PLAN.md §5.3`).** `training/mlx_grpo.py`
+   had omitted the programmatic retrieval-hit + ledger-verified-flag warm-up
+   shaping designed to break `reward_std = 0.0`. Implemented deterministically
+   (zero LLM judge) for an unconfounded H4 test.
+
+**Governance:** Frozen v2.0 rows (`results/v2/episodes_api.jsonl`) are
+preserved untouched as the pre-fix baseline. All post-fix runs write to
+`results/v2/episodes_v21.jsonl` under distinct arm names (`agent_v2_fixed+*`,
+`agent_v2_vlm+*`) and are reported as the D033 amended analysis alongside the
+original pre-registered v2.0 rows. Reversal clause: if `agent_v2_vlm` still
+fails to beat `ocr_rules` on `noisy_scan`, or if ledger-shaped GRPO still fails
+to beat `qwen3-8b-base`, both negative results stand without further tuning.
+
+## D034 — template-prefill postmortem and corrected 8B locked-seed verdict (2026-11-27)
+
+All 8B eval rows before commit `eval: same template-prefill parsing fix` are
+corrupted and frozen out of analysis: Qwen3's chat template pre-fills the
+opening `<tool_call>` tag in the prompt, so the parser missed the first emitted
+call of every turn and the harness executed a later call instead. The correct
+post-fix measurement is `results/v2/qwen8b_postfix_analysis.json` (30/30 locked
+seeds for both arms, seeds 501–530).
+
+The decomposition matters: v2 episode scores are UNION scores — deterministic
+baseline findings are locked before the agent acts and must not be mistaken for
+model capability. Under the corrected harness:
+
+- Union expected loss: base R$17,787 vs SFT R$19,645 mean. Paired bootstrap
+  SFT−base = +R$1,857, CI95 [−R$142, +R$4,883]; not separated.
+- Base emitted 22 model-origin/adjudicated findings across 30 episodes, but
+  only 7 matched any injected defect and only 2 were marginal true positives
+  beyond the deterministic baseline (both `sequence_gap` adjudications);
+  18/30 episodes had zero model-origin findings.
+- SFT emitted zero model-origin findings in 30/30 episodes and therefore zero
+  marginal true positives beyond baseline.
+- Neither arm recovered any book-judgment or scan-substantive instance. The
+  high union recall on engine-detectable classes is baseline recall, not 8B
+  reasoning.
+
+Postmortem correction to the earlier imitation-ceiling language: the pre-fix
+numbers did not prove the ceiling. The corrected numbers do prove the narrower
+SFT result — imitation contributes no measured capability beyond the locked
+deterministic baseline — while base Qwen shows sparse but mostly non-marginal
+flag/adjudication behavior. The unresolved capability gap is substantive book
+judgment plus scan perception, not basic tool syntax.
+
+## D035 — GRPO shaping anneal floors at 0.2, not zero (2026-11-27)
+
+`training/mlx_grpo.py` implements the ledger-shaped warm-up coefficient as
+`max(0.2, 1.0 - 0.8 * iter/(iters-1))`, whereas the plan text described the
+shaping term as annealed to zero. Rationale: a nonzero floor preserves dense
+retrieval/flag-verification signal late enough to measure whether RL can start
+at all; annealing exactly to zero would collapse back to the terminal-reward
+case already shown to have zero variance. This is a training-design deviation,
+not an eval-harness change: locked evals are unscaffolded and comparable.
+Reversal clause: if the run validates, the final H4 eval comparison must be
+made against base at the same locked seeds and any residual shaping effect is
+excluded because shaping is training-time reward only.
+
+## D036 — GRPO MLX implementation amendments: bounded context, span minibatch, adapter-only checkpoints (2026-11-27)
+
+The first corrected MLX run reached backward only because shaped reward
+variance was nonzero, then exposed two implementation defects: plain
+`mx.value_and_grad` differentiated into frozen quantized weights
+(`QuantizedMatmul::vjp`), and MLX's inference attention kernel has no backward
+logsumexp at Qwen3 head-dim 128. The training path now differentiates only
+`model.trainable_parameters()` and dispatches attention through the
+backward-capable full kernel by padding q/k/v with two mathematically inert
+zero channels during training.
+
+Exact all-span MLX backward is not computationally feasible for v2 audit
+trajectories on this machine: the first k=4 group needed 2,675s for rollouts
+and produced 64 spans; measured backward cost rises from ~48s at 2,048 tokens
+to ~189s at 4,096 tokens per span. The implementation therefore restores the
+Kaggle kernel's already-specified `MAX_CTX=4096` / `MAX_NEW=512` bounds and
+uses a uniform random minibatch of 8 spans per update. This is standard
+stochastic policy-gradient optimization: the sampled mean is an unbiased
+estimator of the mean full-trajectory span loss up to a positive constant
+absorbed by the learning rate. Reward computation and locked evaluation are
+unchanged. Reversal clause: a positive H4 result is valid as bounded-context,
+minibatched RL training, not as proof of exact full-batch GRPO; a negative result is
+evidence at this compute/optimization budget, not proof that exact large-batch
+GRPO cannot work.
+
+Finally, GRPO checkpoints now save only LoRA `trainable_parameters()`. The
+earlier `model.save_weights` behavior serialized the frozen quantized base as a
+4.7GB pseudo-adapter; that artifact is invalid as an adapter, superseded before
+any successful update, and excluded from backup/analysis.
+
+## D037 — flash-class/model substitution confounds in v2.1 API arms (2026-11-27)
+
+D030 already substituted `deepseek-v4.1-flash` for `deepseek-v4-pro` for cost;
+those rows measure the cheaper reasoning-flash model, not the frontier pro
+model originally probed. v2.1 adds a second substitution: the true pixel-vision
+arm uses `glm-5.3-flash` through OpenCode because it is the available
+vision-capable tool-calling endpoint under the project quota, not because it is
+the same model as either v2.0 flash arm. Consequently, comparisons between
+`agent_v2_vlm+glm-flash` and `agent_v2_fixed+deepseek-flash` confound modality
+with model family/provider. They are valid arm-level measurements, not causal
+evidence that pixels alone caused the delta.
+
+The disentangling control is `agent_v2_fixed+glm-flash` versus
+`agent_v2_vlm+glm-flash` on identical worlds: same model, same harness, only
+OCR-text versus pixel-image access. The frontier-reasoning arm remains an owed
+separate experiment and is not smuggled into any claim. Reversal clause: if the
+same-model control does not separate, paper language must say only that the
+measured GLM vision arm beats the OCR/noisy baselines, not that vision in
+general or frontier reasoning caused the result; no v2.1 claim is extrapolated
+to deepseek-pro, gemini-pro, or frontier reasoning models without a new arm.
+
+## D038 — GRPO reward scaling corrected after observing flag-spam hacking (2026-11-27)
+
+The first bounded MLX run validated mechanically (`reward_std > 0`) but exposed
+a reward-design implementation error before H4 could be interpreted. Its loss
+term was normalized by `receita`, while the shaping terms were unnormalized
+constants: up to +0.15 per verified flag capped only by defect count, plus a
+submission bonus. With receita around R$200k, one verified-flag bonus was worth
+roughly R$30k of statutory loss — far outside the `V2_PLAN.md` §5.3 relative
+weighting of +R$500 against multi-thousand-BRL episode losses. The behavior
+immediately predicted by that error appeared in the run itself: mean reward
+rose 0.0025 → 0.1194 → 0.3734 over iterations 0–2 while false positives rose
+0 → 3 → 13 and `n_model_flags` rose 0 → 3 → 13. Those iterations are therefore
+evidence of reward hacking under a misspecified scaffold, not evidence of audit
+capability or of H4.
+
+The corrected implementation preserves the plan's relative BRL weighting while
+keeping the report's receita-normalized units: the +R$500 retrieval/verified-flag
+terms and −R$100 rejection penalty are divided by the same receita as the loss
+term; the verified-flag term is binary (crossing the ledger-verification
+threshold once), not per-flag; retrieval targets exclude defects already
+covered by the deterministic baseline, matching the function's non-baseline
+contract; and the undocumented submission bonus is removed.
+The pre-correction report is frozen as
+`training/grpo_report_reward_scaling_bug.json`; training restarts from the base
+LoRA rather than continuing a checkpoint already optimized toward the hack.
+Reversal clause: if the corrected run cannot sustain nonzero reward variance,
+that negative result is attributable to the corrected reward/compute budget,
+not to the invalidated first run; if it validates and trains, locked evaluation
+remains unscaffolded pure statutory loss exactly as pre-registered.
+
+## D039 — residual local-GRPO protocol simplifications (2026-11-27)
+
+Even after D036/D038, the Apple-Silicon MLX run is a bounded local implementation
+of the planned GRPO experiment, not a bit-exact execution of every training
+scaffold in `V2_PLAN.md` §5.3. The remaining simplifications are: no frozen
+reference-model KL term (the planned $\beta=0.01$ KL is omitted to avoid a second
+8B forward model in unified memory), no dynamic-sampling solve-rate band (the
+fixed train seeds 301–308 are cycled instead), training rollouts use 16 turns and
+512 new tokens per turn while locked evaluation uses 25 turns and 700 new tokens,
+and left-truncation at `MAX_CTX=4096` can remove early instructions on long
+histories. These choices bias toward a conservative compute-feasibility test:
+they can make training weaker or train/eval behaviour mismatched, but they do not
+scaffold the locked evaluation itself. Reversal clause: any H4 result must be
+reported with these exact simplifications; a negative result does not refute
+full-KL, dynamically sampled, longer-horizon GRPO at larger compute.
+
+## D040 — corrected-GRPO crash resume at iter14 (2026-11-28)
+
+The first corrected run reached iter13 and then crashed at iter14 when the model
+emitted the non-schema tool name `ocr_spans`; `Action` validation correctly
+rejected it, but the rollout harness treated that validation error as fatal.
+The harness now feeds invalid-tool errors back as tool output instead of
+crashing. Training was resumed from the iter13 LoRA checkpoint with the original
+seed schedule and shape anneal (`--start-iter 14`), but Adam optimizer state was
+not checkpointed and therefore restarted fresh. This is a small additional
+training deviation confined to the final two iterations; locked evaluation
+remains unaffected. Reversal clause: if the final H4 outcome is marginal, the
+fresh-optimizer resume is a conservative training-quality caveat, not evidence
+about the locked evaluation harness or about a fresh end-to-end GRPO run.
+
+## D041 — agent_v1 same-model contrast completed; v1 usage telemetry absent (2026-11-29)
+
+The owed `agent_v1+glm-flash` contrast completed all 90/90 clean locked episodes
+(seeds 501–530, k=3) through the same OpenCode `glm-5.3-flash` endpoint used by
+the v2.1 GLM arms. The run was executed on the Devin VM against an exact copy of
+the committed clean locked pool because session-scoped secrets are not injectable
+into the user's local shell; the world inputs, seeds, episode count, model,
+endpoint, and scoring path were unchanged.
+
+Result: the legacy fixed-query, pre-ledger v1 surface prices at mean
+R$23,986.62/world versus R$5,699.12 for `agent_v2_vlm+glm-flash`; the paired
+v1-minus-v2 delta is +R$18,287.50 [+12,020.21, +24,946.99], and
+`malha_rules` beats v1 by R$8,267.70 [+2,135.40, +14,987.27]. This removes
+model family as an explanation of the architectural reversal, but it is an
+arm-level surface contrast only: v1 differs from v2.1 in SQL access, the
+fail-closed ledger/pre-pass, and pixel access simultaneously, so the result
+does not allocate the delta among those components.
+
+Measurement limitation: the v1 `ApiArm` driver did not accumulate OpenAI usage
+objects for these 90 rows. Its zero token fields are therefore missing telemetry,
+not zero cost; the API-cost table omits the v1 row rather than reporting a false
+$0.00. The driver is patched for future runs, but exact v1 GLM token cost is not
+recoverable from the committed episodes. Reversal clause: if exact provider-side
+usage is later obtained, the cost table may be amended from that artifact; no
+paper capability or loss number depends on the missing cost telemetry.
+
+## D042 — anti-leakage harness correction and book-side deterministic floor (2026-11-29)
+
+The v1/v2 agent-visible filesystem now excludes `world.json` as well as
+`truth/` and `defects.json`; prior v1 and `agent_v1+glm-flash` rows that read
+`world.json` are therefore leak-contaminated telemetry and must be replaced or
+explicitly labeled before confirmatory use. Path containment now uses
+`Path.is_relative_to`, and scan document identifiers reject path separators.
+The CLI revenue fallback reads `receita_bruta_periodo` before the legacy key.
+
+The scorer retains the historical permissive matcher by default for artifact
+comparability, but now exposes `strict=True` exact record/key matching so
+sensitivity analysis can distinguish substantive matches from accidental
+substring/key-only citations.
+
+New committed deterministic floors `malha_rules_book4` and `ocr_rules_book4`
+implement four visible-artifact auditor checks (personal-expense markers,
+December transitory-account parking, document-versus-recognition-month cutoff,
+and PIS/COFINS credit on non-creditable input CFOPs) without reading
+`defects.json` or truth artifacts. Their first locked-pool regeneration covers
+90/90 noise×seed cells for each arm. Reversal clause: these are floors, not
+oracle replacements; any future world-generator change must revalidate them
+against the locked pool and report both permissive and strict scoring.
+
+## D043 — corrected interpretation: strong floor beats all measured agents (2026-11-29)
+
+After D042, generated tables now include `malha_rules_book4` and
+`ocr_rules_book4`. The combined `ocr_rules_book4` floor prices at R$108/R$1,858/
+R$4,937 across clean/mild/noisy scan regimes versus R$5,699/R$6,447/R$5,986 for
+`agent_v2_vlm+glm-flash`. Paired floor-minus-agent bootstrap intervals exclude
+zero against the agent on clean and mild scans and cross zero on noisy scans
+while remaining numerically favorable to the floor. The paper therefore retracts
+any reading that v2.1 agents exceed strong deterministic automation. H1/H3 are
+retained only as comparisons against the originally registered `malha_rules` and
+naive `ocr_rules` floors; the corrected claim is gap closure, not floor reversal.
+
+The pre-D042 exposure of `world.json` makes legacy v1 and `agent_v1` rows
+exploratory. A post-patch `agent_v1+glm-flash` clean rerun and completion of the
+`agent_v2_fixed+glm-flash` clean/mild same-model control cells were launched in
+separate resume-safe outputs/processes. Reversal clause: if those rows complete,
+the paper/tables must be regenerated before arXiv submission; until then, leak-free
+v1 architecture contrast and clean/mild same-model fixed-text control remain open
+measurements, not evidence.
+
+## D044 — strict-citation sensitivity exposed, not yet headline scoring (2026-11-29)
+
+`score(..., strict=True)` now requires exact record and exact key matching when the
+anchor names a key. `scripts/build_v2_tables.py` exposes a generated strict
+neutral/R$250 sensitivity grid in `results/v2/analysis.json`. This is a sensitivity
+artifact, not a retroactive change to the primary scoring path: primary tables remain
+on the pre-registered permissive matcher for comparability, while future pre-registrations
+should choose strict or permissive matching before measurement. Current strict-grid
+values must be interpreted only alongside per-class diagnostics because legacy citations
+often use looser key formatting than exact equality.
+
+## D045 — future 8B harness guards and local artifact hygiene (2026-11-29)
+
+Future 8B measurement code now makes historically implicit failure modes explicit:
+`mlx_gate_probe.py` applies the same template-prefill parsing correction as the
+fixed eval/GRPO harness; `mlx_eval.py` exposes `--use-tools`/`--no-use-tools`,
+records `use_tools` in rows, and warns when the historical asymmetric default is
+used; `mlx_sft.py` writes `training/mlx_truncation_report.json` and refuses to
+train when zero `flag_finding` or `submit` calls are inside the configured
+training window. These are forward-looking guards only; they do not retroactively
+repair the diagnostic-only status of the completed SFT/GRPO artifacts.
+
+The dirty reward-scaling-bug GRPO report was preserved as
+`training/grpo_report_reward_scaling_bug_full.json`; the tracked `grpo_report.json`
+and pre-correction adapter path were restored, and the final corrected adapter
+weights are ignored as local binary artifacts rather than committed. Reversal
+clause: a future release may publish corrected adapter weights through Hugging Face
+or another artifact store with hashes, but not by silently rewriting measurement
+artifacts in git.
+
+## D046 — forward SPED renderer correction; measured pool remains pre-correction (2026-11-29)
+
+The renderer now fixes several statutory-semantic errors in newly generated worlds:
+SPED block-opening indicators use `0` for blocks with data and `1` for empty blocks;
+A100/C100 operation direction uses input/acquisition `0` and output/supply `1`;
+Lucro Real EFD-Contribuições uses non-cumulative `COD_INC_TRIB=1` with inapplicable
+`IND_REG_CUM` blank; outbound C170/A170 rows use output CST `01` with nonzero
+non-cumulative PIS/COFINS bases/rates while input rows retain creditable `50` or
+non-creditable `70`; NF-e XML emitter/recipient now follow document direction; and
+block-9 `9900` counts include the control records themselves. Regression tests
+cover these semantics. Future `world.json` manifests no longer include defect-class
+metadata in `truth_fields`.
+
+These fixes are forward-looking and do **not** rewrite the committed locked pool or
+the already measured v2.1 episodes. Those measurements therefore remain results on
+the pre-correction synthetic filings. A confirmatory regeneration of worlds and
+rerun of all arms is required before treating the corrected renderer as part of the
+measured evidence. Remaining known statutory approximations include the annual
+single-file EFD-Contribuições representation rather than monthly filings, exact
+layout-version selection, and the deliberately non-schema-valid minimal NF-e XML.
+Reversal clause: if a regenerated pool changes any measured contrast, the paper must
+report regenerated-pool results as the primary evidence and retain the current rows
+only as historical exploratory artifacts.
+
+## D047 — within-world spread and incomplete-cell coverage exposed (2026-11-29)
+
+`scripts/build_v2_tables.py` now writes `within_world_spread_neutral_r250` to
+`results/v2/analysis.json`: for every arm×noise cell, mean/median/maximum
+episode-level SD and mean episode range before world averaging. The paper also
+states explicitly that provider error rows are excluded rather than imputed and
+quantifies the incomplete pre-fix Gemini cells (177 noisy-scan error rows, clean
+seed 512 absent, noisy seeds 513–516 below k=3). These additions correct analysis
+transparency only; they do not alter the primary complete v2.1 deepseek/GLM cells.
+Reversal clause: if missing provider episodes are later recovered, rows must be
+appended as raw episodes and tables regenerated rather than editing these coverage
+statements retroactively.
+
+## D048 — public lightweight prereg-v2 tag pushed (2026-11-29)
+
+The existing lightweight local tag `prereg-v2` at `9de307d0` was pushed to the
+public remote without rewriting it. This improves inspectability but does not
+upgrade it to a signed, annotated, timestamped, or immutable-archive registration.
+The paper must continue to describe v2 registration provenance as lightweight.
+Reversal clause: a future signed/annotated tag or immutable archive may be added,
+but the lightweight tag and its limitations must remain disclosed.
+
+## D049 — adversarial-review correction batch: polarity-independent floor, strict-anchor alias, scan-inventory confound, citation stuffing (2026-11-30)
+
+A post-correction adversarial review found four additional measurement-integrity
+issues. First, `ocr_rules_book4` originally depended on the legacy pool's reversed
+`IND_OPER` polarity. The floor now infers sale/purchase direction from ledger posting
+narration instead, making it polarity-independent; its means on the committed legacy
+pool remain unchanged (clean R$108.33, mild R$1,858.28, noisy R$4,937.26), and a
+regression test shows exact recovery of cutoff/ineligible-credit defects on a world
+generated by the corrected renderer. Second, strict scoring now treats same-key
+I200/I250 parent/child lançamento citations as equivalent only for strict sensitivity,
+because legacy defect anchors and verifier citations disagree about that record level;
+this does not loosen exact matching for unrelated records or keys. Third, the scan
+inventory is confounded: defect-carrying scans are appended to the baseline scan plan,
+so scan-presence/shape can cue defect existence independently of pixels. The paper now
+labels scan-modality results exploratory until the scan plan is defect-independent and
+cells are rerun. Fourth, citation stuffing is now measured explicitly in
+`results/v2/citation_stuffing.json`; `analysis.json` additionally reports cap-3/cap-1
+citation sensitivity and citations-per-finding telemetry. These corrections improve
+honesty and forward robustness but do not convert v2.1 post-hoc separations into
+confirmatory H1/H3 evidence. Reversal clause: a regenerated defect-independent scan
+pool and pre-registered rerun may replace the exploratory scan conclusions, but the
+legacy-pool rows must remain archived rather than rewritten.
+
+## D050 — post-D042 leak-free agent_v1 rerun integrated (2026-11-30)
+
+The post-D042 `agent_v1+glm-flash` clean locked-pool rerun completed 90/90 episodes
+(seeds 501–530 × 3). Raw output `results/v2/episodes_v21_leakfree.jsonl` is retained
+as provider/error measurement history; `scripts/filter_v21_leakfree.py` curated the
+successful rows into `results/v2/episodes_v21_leakfree_curated.jsonl` and renamed the
+arm to `agent_v1_postd042+glm-flash` so pre-D042 leak-exposed rows cannot be averaged
+with leak-free rows. Post-D042 trajectories are stored with the `_postd042` arm label;
+the overwrite collision with historical pre-D042 trajectory filenames was corrected and
+the historical tracked trajectories restored.
+
+Canonical rescoring now includes 2,181 scored rows. The leak-free legacy v1 surface
+prices at R$35,155/world on clean versus R$5,699 for `agent_v2_vlm+glm-flash`; the
+paired v1-minus-v2 contrast is +R$29,456 [+22,907, +36,019] in v2.1's favour. This is
+a same-model surface comparison, not a causal decomposition of SQL, ledger, and pixel
+effects. Pre-D042 v1 rows remain in tables only as leak-exposed measurement history.
+Reversal clause: if a future arm decomposes SQL/ledger/pixel factors independently,
+that factorial evidence should supersede causal language but not rewrite these rows.
+
+## D051 — generator version bumped after renderer/pool-semantics corrections (2026-11-30)
+
+`GEN_VERSION` is now `2.1` for newly generated worlds. The committed locked measurement
+pool remains legacy `2.0`; this is intentional and preserves the distinction between
+pre-D046 measured artifacts and worlds generated after the SPED renderer/control-flow
+corrections. Any future regenerated pool must record `gen_version=2.1` or later and
+must not be mixed with legacy rows without explicit labelling. Reversal clause: if a
+further generator-affecting correction lands before regeneration, bump the version
+again rather than reusing `2.1`.
+
+## D052 — complete fixed+glm control, scan-inventory artifact, and provenance corrections (2026-11-30)
+
+The missing same-model `agent_v2_fixed+glm-flash` control cells completed: 90/90
+locked episodes in each of `clean`, `mild_scan`, and `noisy_scan`. The clean/mild
+episodes were generated in disjoint seed shards and merged into
+`results/v2/episodes_v21.jsonl` with duplicate-key protection; temporary shard files
+were removed after merge. Canonical rescoring now covers 2,329 scored rows. The
+completed fixed+glm means are R$9,675/R$9,567/R$7,733 across clean/mild/noisy. The
+pre-existing noisy-scan scan-slice contrast is unchanged in substance: pixel vision
+remains lower-loss by R$2,163 [+157, +5,465] on the scan-class slice, still exploratory
+under the scan-inventory caveat.
+
+`results/v2/scan_inventory_shape.json` now records the shape confound directly:
+locked-pool worlds with zero, one, or two scan-class defects average 19.27, 20.0,
+and 22.0 visible scan PNGs respectively. Future episode rows written by
+`scripts/run_v2_ablation.py` also carry manifest provenance (`gen_version`,
+`scan_noise`, `ocr_backend`); existing rows were not retroactively edited.
+
+Correction to D048's wording: the `prereg-v2` lightweight tag was pushed to the
+development remote, but that repository remains private, so the tag is not publicly
+inspectable by arXiv readers. The paper now describes that limitation explicitly and
+relies on the public artifact bundle only for the frozen registration text, not as
+retroactive proof of tag timing. Reversal clause: if the development repository or a
+signed immutable registration archive becomes public, the provenance statement may be
+strengthened, but the lightweight-tag history must not be rewritten.
+
+## D053 — generator 2.2, prereg-v3 freeze, and the integration choices made at the freeze (2026-11-30)
+
+`GEN_VERSION` is now `2.2` (`docs/V22_GENERATOR.md`): the scan plan is a fixed
+inventory of 20 scans (4 receipts, 8 DANFEs, 4 NFS-e, 4 canhotos) decided before
+defect injection from a seed-only RNG; scan-class defects re-skin a planned scan and
+never append one; injector order is book classes, then scan classes; `world.json`
+gains `lexical_profile`, `scan_inventory` and `ocr_backend_used`; the economy tops up
+service documents so the inventory is always satisfiable. `lexical_profile="subtle"`
+rewrites the evidence wording of four classes from `src/malha/forge/lexicon.py`
+without changing the 19-class schema, anchors or priced params. Registered seed
+ranges are 601–660 (confirmatory, overt) and 701–730 (subtle); the stratified defect
+lists are `results/v22/design/*.json`. `CONTRACTS.md` is not edited: its 15-class
+table and seed list describe v1, and this entry is the record of the additions.
+
+`PRE-REGISTRATION-V3.md` is frozen at the commit tagged `prereg-v3`; hashes are in
+`results/v22/prereg_v3_provenance.json`. Choices made at the freeze that the draft
+left open:
+
+- **Hybrid pre-pass is `ocr_rules_book4`**, not `malha_rules_book4`.
+  `AuditoriaEnvV2` accepts `prepass=`; the hybrid driver uses `SYSTEM_V2_BOOK4`
+  (`SYSTEM_V2` plus one paragraph). With the stronger pre-pass, H1 measures what the
+  agent adds over the floor net of its false positives, rather than mixing that with
+  the floor's own scan rules.
+- **Subtle oracle gate.** `oracle.agreement(..., lexical_profile="subtle")` routes
+  the four lexical classes through a lookup in the lexical bank; the overt paths are
+  unchanged. It is a rendering check that shares its vocabulary with the injector.
+- **Noisy worlds fail closed without Tesseract.** The generator raises
+  `OcrBackendError` instead of silently writing perfect-layout OCR under a noisy
+  label (the legacy pool's manifests record the requested backend, not the one
+  used). OCR cache rows now carry the real binary version; `MALHA_TESSERACT_CMD`
+  selects the binary; registered slices require major version 5. The VM also has a
+  system Tesseract 4.1.1 on PATH, installed during this work, which must not be used
+  for the registered pools.
+- **H4 has no equivalence margin.** The draft's ±R$500 had no artifact behind it; H4
+  is a two-sided difference test of `_deskew` against the same-binary `_reocr`.
+- **Scorer.** Primary scoring stays the v2 default for continuity; a hypothesis is
+  called supported only if the decision also holds under strict citations capped at
+  three per finding.
+- **Arms added after `prereg-v2`**: `ocr_rules_book4_deskew`, `ocr_rules_book4_vlm`,
+  `ocr_rules_book4_reocr` (and non-book4 twins), `agent_v2_vlm_book4`. On the legacy
+  pool they are post hoc and exploratory; on the 2.2 pools they are registered.
+
+Not resolved here: a rerun of `malha_rules` on legacy seed 501 (clean) was reported
+not to reproduce the committed row in `results/v2/episodes_scripted.jsonl`. Until the
+cause is known, no legacy scripted floor is rerun into `results/v2/`.
+
+Reversal clause: if the hybrid is later run with another pre-pass, if the subtle gate
+is replaced by an independently written check, or if a pool is generated with a
+Tesseract build other than 5.x, the affected rows are exploratory and labelled so;
+the frozen text and the tagged commit are not rewritten.
+
+## D054 — v2.2 integration: failed oracle guard, incomplete agent cells, and the registered analysis as built (2026-11-30)
+
+Post-freeze entry. `PRE-REGISTRATION-V3.md` and the tagged commit are unchanged.
+Every figure named here is a field of a generated artifact; the artifact is cited
+instead of the value wherever a value could go stale.
+
+- **Guard §6.1 fails on the confirmatory pool.** `results/v22/design/oracle_gate_confirmatory.json`
+  has `pass: false`: two injected `j100_vs_i155_break` defects (seeds 635 and 647) sit
+  on aggregate J100 rows that the oracle's leaf-row invariant does not check
+  (`results/v22/generation_reports/pool_gates_static.json`, `j100_diagnostic`). The
+  oracle, the engine, the seeds and the pool were **not** changed. Consequence, as
+  frozen §6 states it: every claim on the confirmatory pool is reported as
+  **exploratory**, including H1–H4 and the confirmatory half of H5. The subtle
+  pool's gate passes. `scripts/build_v22_registered.py` reads the gate files and
+  applies this mechanically; it also reports each contrast with the two worlds
+  removed, labelled post hoc. No deterministic arm can find those two defects, so
+  they are priced as misses for every engine-based arm.
+- **Agent cells are incomplete (provider quota).** The shared provider key hit its
+  usage window during the confirmatory `noisy_scan` runs. World counts per cell are
+  in `results/v22/analysis.json` (`pools.v22.cells`) and the unresolved cells in
+  `results/v22/episodes_v22.jsonl.manifest.json` (`unresolved_errors`). Under §7 a
+  contrast with more than 3 of 60 worlds lost for an arm is exploratory; the script
+  counts lost worlds per arm and labels the contrast. The H5 cells (text agent on
+  `clean`, both slices), the subtle `noisy_scan` agent cells and the legacy hybrid
+  cell were never started: H5 is **untested**, and no branch of it is reported.
+- **Seed 621, `agent_v2_vlm+glm-flash`.** The episode ended on a model-emitted
+  invalid action kind and the runner stored an `error_kind: fatal` row. That is not
+  a provider error. Ruling: in the current analysis the world is a lost world for
+  that arm. If a later resume retries it, the retry is reported as a retry after a
+  model-caused failure, and the contrast is shown both with and without that world.
+- **Registered analysis lives in `scripts/build_v22_registered.py`.** The freeze
+  handoff recorded that `scripts/build_v22_tables.py` applied Holm over every
+  contrast in a pool × noise cell and ignored the `pool`, `noise`, `slice` and
+  `companion` fields of `results/v22/prereg_v3_contrasts.json`. The new script
+  tests each hypothesis only in its registered cell, Holm-corrects H2–H5 as one
+  family of four (a hypothesis without data keeps its slot), applies the
+  `strict_cap3` robustness rule, H5's two-pool condition, the §7 completeness
+  limit and the §6 guards. `build_v22_tables.py` now marks a contrast `registered`
+  only in its registered cell; its per-cell Holm value is renamed
+  `perm_p_holm_cell` and is descriptive. Contrasts are computed over worlds where
+  both arms have an episode (`--allow-incomplete`), as §7 prescribes, with the
+  world count printed in every table.
+- **Post hoc contrasts.** `results/v22/analysis_contrasts.json` is the frozen
+  contrast list followed by eleven unregistered contrasts (floor vs each agent,
+  VLM-OCR floor vs Tesseract and deskew floors, binary drift, pre-pass ablation).
+  They are labelled post hoc in every table.
+- **Shard layout.** Lanes wrote to `results/v22/{floor_shards,vlm_ocr_shards,glm_agent_shards,frontier_shards}`
+  rather than the campaign's `results/v22/shards`. `scripts/integrate_v22.py merge`
+  maps pool tags, drops re-scored copies of reference arms after checking they are
+  identical to the in-world rows, and ingests a `_vlm` row only from a cell whose
+  transcript cache it recounts as complete
+  (`results/v22/merged/INTEGRATION_CHECKS.json`). Three VLM-OCR cells are
+  incomplete and their arms are reported as not run.
+- **Non-registered lane.** `agent_v2_ledger+deepseek` (text-only, non-flash) stopped
+  on the same quota below its own completeness rule
+  (`results/v22/frontier_shards/SPEC.md`). It is kept in a separate episode file,
+  never pooled, and no reading is drawn. No closed-lab frontier model was run and
+  `agent_v2_sql+deepseek` has no rows, so `prereg-v2` H2 remains untested.
+- **Row field.** `ocr_backend` on runner rows copies the requested backend from
+  `world.json`; guard §6.5 is read from `ocr_backend_observed` and the pool
+  manifests' `tesseract_versions`.
+- **Legacy stored scores.** Ten rows of `results/v2/episodes_scripted.jsonl` carry a
+  stored `fp`/`neutral_loss` that the current scorer does not reproduce from the
+  same findings (`results/v22/floor_shards/FLOOR_SUMMARY.json`, `legacy_crosscheck`).
+  The file is not rewritten; all v2.2 tables rescore from findings, and the legacy
+  floor rows in the v2.2 tables come from the rerun in `results/v22/floor_shards`.
+- **Not committed.** OCR/VLM transcript caches and agent trajectories stay on the
+  VM (`.gitignore`); episode files, usage logs, summaries and manifests are
+  committed. The 270 worlds are regenerable from the design files and checked
+  against `POOL_MANIFEST.json`.
+
+Reversal clause: when the missing episodes are run, `scripts/integrate_v22.py merge`,
+`build_v22_tables.py`, `build_v22_registered.py` and `build_v22_paper.py` are rerun
+and every table, verdict sentence and figure is regenerated; a verdict that changes
+is reported as changed, with this entry kept. If a dated entry later adds an
+aggregate-row check to the oracle gate, it is a post-freeze guard change and the
+confirmatory-pool claims stay labelled as decided under the gate that failed.
+
+## D055 — hygiene: provider workspace ids and machine paths redacted; VLM transcripts of complete cells committed (2026-11-30)
+
+Post-freeze entry. No frozen file, no file under `src/` or `tests/`, and no
+score, finding, row or token count is changed by anything below.
+
+- **Workspace ids.** Quota errors returned by the provider embed a console URL
+  with the account's workspace id, and the runner stored the string verbatim in
+  error rows. `scripts/scrub_provider_ids.py` replaced every such id in tracked
+  files with `wrk_REDACTED` and rewrote absolute machine paths in committed logs
+  as repo-relative. Counts, the list of files and each file's digest before and
+  after are in `results/v22/hygiene/scrub_manifest.json`.
+- **Digest pins.** Manifests that pin the SHA-256 of a scrubbed file
+  (`results/v22/analysis.json`, the two `episodes_*.jsonl.manifest.json`,
+  `results/v22/frontier_shards/analysis.json`) had the pin replaced by the digest
+  of the scrubbed file. Two of the scrubbed files are pre-v2.2 artifacts
+  (`results/v2/episodes_v21.jsonl`, `results/v2/episodes_v21_leakfree.jsonl`);
+  a digest of either quoted outside this repository refers to the unredacted
+  bytes and will no longer match.
+- **Not removed.** The ids remain in this repository's history (baseline commit
+  and the v2.2 lane commits). History is not rewritten because that would change
+  the `prereg-v3` commit hash. Publishing the history publishes the ids; a
+  release that must not carry them has to be an export of the tree, not a push
+  of these commits. The runner (`src/`, frozen at the tag) still stores provider
+  error strings verbatim, so new error rows must be scrubbed before they are
+  committed; `make privacy-gate` now runs `scrub_provider_ids.py --check` and
+  fails on any tracked occurrence.
+- **VLM transcripts.** This supersedes the "Not committed" item of D054 for one
+  class of file. Tesseract caches are regenerable and stay untracked. VLM
+  transcripts are provider output and cannot be regenerated, so the transcripts
+  of the three complete cells are now tracked: `confirmatory/noisy_scan`,
+  `subtle/mild_scan` (`results/v22/vlm_ocr_shards/cache/`) and
+  `legacy_v21/mild_scan` (`results/v2/vlm_ocr/cache/`). Each row carries the
+  SHA-256 of the scan image it transcribed. In a fresh clone with the pool worlds
+  in place, `scripts/run_vlm_ocr_floor.py eval --arms ocr_rules_book4_vlm,ocr_rules_vlm`
+  rewrites the three committed `episodes_*.jsonl` files byte-for-byte with no
+  provider call. What this does and does not give: the *scoring* of the VLM
+  floor is reproducible from the repository; the *transcription* is not — it
+  is one run of a hosted model that may change or disappear, and a rerun is not
+  expected to return the same text. The three incomplete VLM cells
+  (`confirmatory/mild_scan`, `subtle/noisy_scan`, `legacy_v21/noisy_scan`) have
+  partial or no transcripts; those stay on the VM and their arms stay "not run".
+  Agent trajectories remain uncommitted.
+
+Reversal clause: if an incomplete cell is completed, its transcripts are
+committed under the same rule and the `.gitignore` line for that cell is removed.
+If the transcripts must be withdrawn (provider terms), the three cells' `_vlm`
+rows are relabelled as not reproducible from the repository, with this entry kept.
+
+## D056 — v2.2 closure: post hoc analysis, the fate of the failed oracle guard, v2.1 non-replication, and what the contract gained (2026-11-30)
+
+Post-freeze entry. `PRE-REGISTRATION-V3.md`, `results/v22/prereg_v3_contrasts.json`,
+`CONTRACTS.md`, `taxonomy.json` and every file under `src/` are unchanged from the
+`prereg-v3` commit. No measured row and no registered reading changed:
+`results/v22/registered_analysis.json` and `results/v22/episodes_v22.jsonl` are
+byte-identical before and after this entry's work. Figures are cited by artifact
+field, not typed.
+
+- **The regenerated pool stays exploratory. This is final for seeds 601–660.**
+  Guard §6.1 failed (D054). Three ways forward were considered.
+  (a) *Amend the oracle to check aggregate J100 rows and re-gate the same pool.*
+  Rejected. It is a guard change made after the outcomes were read, and D054's
+  reversal clause already rules that such a change leaves these claims "decided
+  under the gate that failed". The oracle also lives under `src/`, frozen at the tag.
+  (b) *Drop seeds 635 and 647 and call the remaining 58 worlds confirmatory.*
+  Rejected. Frozen §2 locks the seed list and allows no replacement seeds, and
+  choosing the kept worlds after seeing the gate is selection; the two-worlds-removed
+  contrasts stay in `registered_analysis.json` labelled post hoc.
+  (c) *A new registration (`prereg-v4`) on a new seed range.* This is the only valid
+  route to a confirmatory result. It is **not opened here**: there is no measurement
+  capacity to run it (the provider window that stopped v2.2 is still closed at the
+  time of this entry), and a tag without a runnable plan would be an empty
+  registration. If it is opened later it must, before any world of the new range is
+  generated: fix the aggregate-row oracle check in a dated entry and show the gate
+  at 100% on a smoke range; register seeds disjoint from 501–530, 601–660 and
+  701–730; keep the fixed inventory; register the strongest floors measured here
+  (`ocr_rules_book4_deskew`, `ocr_rules_book4_vlm`) as the H1 comparators, not only
+  `ocr_rules_book4`; state a completeness budget the provider quota can meet; and
+  be pushed to a public remote before generation so the tag is an inspectable
+  timestamp, which `prereg-v2` and `prereg-v3` are not.
+  Consequence for wording everywhere: seeds 601–660 are "the regenerated pool".
+  "Confirmatory" appears only as that pool's registered name in generated tables.
+- **Completing the missing cells does not change the status.** If the 13 missing
+  `noisy_scan` agent episodes or the H5 cells are run later, D054's reversal clause
+  applies (rebuild, report any changed verdict as changed), the seed-621 rule
+  applies, and the readings remain exploratory because of the guard. A registered
+  H1 verdict that moves to "supported" is not a headline: the post hoc floor table
+  (`results/v22/analysis_posthoc.json`, `floor_vs_agent`) has two no-agent pipelines
+  cheaper than the hybrid on the same worlds.
+- **v2.1 non-replication fires §10 and D046's reversal clause.** On the regenerated
+  pool under `noisy_scan` some legacy contrasts changed sign: the entries of
+  `results/v22/analysis_posthoc.json`, `replication_v21`, with `sign_changed: true`
+  (`ocr_rules` minus each non-hybrid agent, and the text-minus-pixel contrast on
+  the scan slice and on all classes). For those
+  contrasts the regenerated rows are primary and the legacy rows are historical.
+  The wording is "did not replicate, with the cells incomplete", not "reversed":
+  no regenerated interval excludes zero in the opposite direction. The pool
+  difference for the two `ocr_rules` contrasts is a two-sample bootstrap in the
+  same artifact. README, `CITATION.cff`, `.zenodo.json` and the paper's abstract,
+  results note, limitations and conclusion now say so.
+- **Post hoc analysis added after the verdicts were first read.**
+  `results/v22/analysis_contrasts.json` is generated by
+  `scripts/build_v22_contrasts.py`: the registered block is verbatim; the post hoc
+  list grows from the eleven of D054 to the entries with `registered: false` in the file
+  (v2.1 replication and floor-comparison groups added). The unregistered duplicate
+  of the H5 pair listed in D054 is removed: it overwrote H5's entry in
+  `analysis.json` (registered verdicts were not affected; they come from
+  `build_v22_registered.py`). `scripts/build_v22_posthoc.py` writes
+  `results/v22/analysis_posthoc.json`: per-world sign counts and TP/FP counts for the
+  registered pairs, each agent against every floor, the v2.1 replication table,
+  completeness, bounds for unrun worlds (a bound, never an imputed value; no interval
+  uses it), and cost. `paper/build_v22_prose.py` writes the macros the paper's
+  hand-written v2.2 prose uses and asserts its recomputation of H1–H4 equals the
+  registered artifact; `tests/test_v22_analysis_scripts.py` checks that it, the
+  post hoc artifact, the README's v2.2 section and the generated summary agree.
+  The descriptive per-cell Holm family in `analysis.json` (`perm_p_holm_cell`) grew
+  with the list; no table prints it and no decision uses it. Everything in this
+  item is post hoc and labelled so wherever it is printed.
+- **Paper.** The v2.2 section is retitled as an exploratory, incomplete rerun; the
+  "three regimes" framing and the regime-boundary figure are removed from the paper
+  (the generator still writes the figure file; it has agent data in one cell). The
+  abstract withdraws the two legacy scan readings as general claims.
+- **Merge manifests.** The two `episodes_*.jsonl.manifest.json` files are now exactly
+  what `scripts/integrate_v22.py merge` writes from the scrubbed shards. They differ
+  from the D055 versions only in the tail of quoted provider error strings (the
+  runner truncates the string at a fixed length, so the redacted URL keeps two more
+  characters of its path). No row, count or digest of an episode file moved.
+- **What the contract gained (CONTRACTS.md is not edited).** As in D053, this entry
+  is the record. Arms added by `prereg-v3` and measured in v2.2:
+  `malha_rules_book4`, `ocr_rules_book4_reocr`, `ocr_rules_reocr`,
+  `ocr_rules_book4_deskew`, `ocr_rules_deskew`, `ocr_rules_book4_vlm`,
+  `ocr_rules_vlm`, and the hybrid `agent_v2_vlm_book4+<model>`. Episode-row fields
+  added by the v2.2 runner: `pool`, `gen_version`, `scan_noise`, `ocr_backend`
+  (requested), `ocr_backend_observed`, `ocr_cache`, `prepass`, `runner_version`,
+  `n_scans`, `world_signature`. Pools: `legacy_v2` (501–530, gen 2.0), `v22`
+  (601–660), `v22_subtle` (701–730); rows of different pools are never pooled.
+  New generated artifacts under `results/v22/`: `analysis.json`,
+  `registered_analysis.json`, `analysis_posthoc.json`, `analysis_contrasts.json`,
+  `cost_summary.json`, `SUMMARY.md`, `tables/`. The CONTRACTS base-model list
+  (deepseek, gemini) and scripted-floor list describe v1 and are superseded for
+  v2.x by the decision entries from D037 onward.
+- **Measurement state at this entry.** No episode or transcript was added after the
+  D054 snapshot. The cells still missing, with reasons and seeds, are in
+  `results/v22/analysis_posthoc.json` (`completeness`) and
+  `results/v22/tables/v22_completeness.tex`. A resume script
+  (`results/v22/continuation/continue.py`) exists for them; it has made no model
+  call.
+- **Not done.** `scripts/package_arxiv.py` was not rerun and nothing was deposited or
+  pushed: `.zenodo.json` and `CITATION.cff` describe this working tree. The
+  workspace ids of D055 remain in git history. `paper/figures/fig1_pipeline.pdf`
+  still draws the v1 surface. False positives of the agent arms were not audited by
+  hand, so the possibility that some are reasonable flags on synthetic texture is
+  open.
+
+Reversal clause: a `prereg-v4` under the conditions above supersedes this entry's
+"not opened" for its own pool only; seeds 601–660 stay exploratory in every case.
+If the post hoc scripts are withdrawn, delete `build_v22_contrasts.py`,
+`build_v22_posthoc.py` and `paper/build_v22_prose.py`, restore the D054 contrast
+list, and remove the paper paragraphs that use the `\vtt` macros; the registered
+artifacts are unaffected either way.
+
+
+## D057 — v2.2 measurement completed: resumed cells merged, H5 read, two retried worlds shown both ways, rebuild no longer needs the pool worlds (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or
+`results/v22/prereg_v3_contrasts.json`, and no earlier entry of this file. The
+registered contrast list, scorer, bootstrap and decision rules are the ones of
+D054. Every number below is a pointer to a generated artifact; none is restated
+here beyond the verdict words.
+
+- **What was run.** The provider usage window reopened and
+  `results/v22/continuation/continue.py` completed the cells D054 left open
+  (`results/v22/continuation/STATUS.json`, state `complete`, zero missing
+  episodes): the remaining worlds of the three `noisy_scan` agent cells on the
+  regenerated pool, the text agent under `clean` on that pool (the H5 companion
+  cell), the text agent under `clean` on the subtle slice (the H5 cell), and the
+  VLM transcripts of `legacy_v21/noisy_scan`. The second window is about four
+  hours after the first; the model alias and prompt are the same, the provider's
+  serving state between windows is not observable. The H5 cells were run after
+  the H1–H4 readings had been seen; their arms, cells, slice, scorer and decision
+  rule were fixed at `prereg-v3` and are applied unchanged.
+- **Merge.** `scripts/merge_v22_shards.py` (unchanged since the tag) merged the
+  new shards with zero conflicts, duplicates, provenance problems or unresolved
+  errors in `results/v22/episodes_v22.jsonl` (see its `.manifest.json`).
+- **Completeness rule (registration §7).** Every registered cell now has one
+  successful episode for every world, so no hypothesis is exploratory for
+  incompleteness any more. Every hypothesis is still exploratory, for the reason
+  of D054/D056 alone: guard 6.1 failed on the pool registered as confirmatory.
+  H5's own pool passes its guards; its companion condition is measured on the
+  failed pool, and `build_v22_registered.py` therefore reports H5 as exploratory.
+  That rule is the script's as built at D054 and is not relaxed here.
+- **Verdicts, before and after** (`results/v22/registered_analysis.json`; the
+  earlier values are in the D054/D056 commits of the same file). H1: not
+  resolved, unchanged in word, now on all worlds. H2: supported, unchanged. H3:
+  not resolved, unchanged. H4: unchanged (floors only). **H5: from "not run" to
+  "supported"**, exploratory. This is a changed verdict under D054's reversal
+  clause and is reported as one. What it licenses is bounded by registration
+  §9.2: the floors' keyword lists were frozen before the subtle wording bank was
+  written; a rule written against that lexicon (the oracle is one) recovers every
+  injected defect of the slice. The paper and README say so next to the number,
+  and also print the per-world split, the true/false positive counts of both
+  arms and the false-positive price at which the mean advantage ends
+  (`analysis_posthoc.json`, `registered_per_world.H5`). The agent's false
+  positives were not audited by hand. Per D056, no verdict on this pool is a
+  confirmatory headline, and that includes H5.
+- **Seed 621 (D054's rule).** The resume retried world 621 of
+  `agent_v2_vlm+glm-flash` and the retry succeeded. It is a retry after a
+  model-caused failure (the first attempt ended on an action the model emitted
+  that failed validation), not a provider error. The world stays in the
+  registered contrasts, and H2 and H3 are reported with and without it:
+  `registered_analysis.json` → `hypotheses.H2.retry_sensitivity`,
+  `hypotheses.H3.retry_sensitivity`; printed in `results/v22/SUMMARY.md`
+  ("Completeness and retries"), `paper/tables/v22_verdicts.tex` and the paper's
+  limitations paragraph. No decision differs without the world.
+- **Seed 601 (new disclosure, same treatment).** World 601 of the hybrid
+  `agent_v2_vlm_book4+glm-flash` also has an error row followed by a success:
+  the first attempt died on a missing Python module in the runner environment
+  before any model call, and the original lane reran it minutes later. It was
+  already among the worlds counted at D054 and was not disclosed there. It is
+  now listed with seed 621 and H1 is reported with and without it
+  (`hypotheses.H1.retry_sensitivity`). No decision differs.
+- **How retries are found.** `scripts/integrate_v22.py merge` lists every cell
+  whose merged success follows an error row with `error_kind` other than `quota`
+  or `transient` (`results/v22/merged/INTEGRATION_CHECKS.json`,
+  `retried_after_non_provider_error`: error type and timestamps only, no error
+  text). `scripts/build_v22_registered.py` adds a post hoc `retry_sensitivity`
+  block to each hypothesis one of whose arms has such a world. The registered
+  point estimate, interval and decision are computed exactly as before, with the
+  world included.
+- **Rebuild without the pool worlds.** `scripts/rebuild_v22.sh` used to need the
+  generated worlds on disk only to list each world's scan documents for the
+  transcript completeness count; in a clone that listing was empty and the merge
+  dropped the transcript-floor rows. The lists are now committed in
+  `results/v22/merged/SCAN_INVENTORY.json` (written by
+  `integrate_v22.py inventory` from the worlds). With worlds on disk they are
+  used and must equal the inventory; without them the inventory is used; a cell
+  with neither is fatal. The completeness rule itself (every listed scan has a
+  non-empty transcript with no error status) is unchanged.
+- **Transcripts.** Under D055's reversal clause the completed
+  `legacy_v21/noisy_scan` transcripts are committed and their `.gitignore` line
+  is removed. This entry also supersedes D055's "incomplete cells stay on the
+  VM" for the two cells that remain partial (`confirmatory/mild_scan`,
+  `subtle/noisy_scan`): their partial transcripts are committed so that the
+  counts in `v22_completeness.tex` can be recomputed from a clone. They feed no
+  arm; a cell's rows are ingested only when the cell is complete.
+- **Generated-text changes.** `scripts/build_v22_paper.py`: the summary's closing
+  sentence about incomplete cells was a fixed string and is replaced by a
+  generated "Completeness and retries" section; the verdict sentences gain the
+  companion-cell reading and the retry reading; a new post hoc table
+  `v22_floor_matrix_subtle.tex` lists every floor against the text agent on the
+  subtle slice. `paper/build_v22_prose.py` writes H5 and retry macros and stops
+  if a decision differs without a retried world.
+- **Still not run.** Agent arms on the subtle slice under scan noise; the hybrid
+  on the subtle slice and on the legacy pool; the non-flash lane (below its
+  completeness rule, no reading); VLM transcripts of the two partial cells, so
+  the transcript floor has no row there. A confirmatory test of any v2.2
+  reading, H5 first, needs a new pool under a new registration (D056).
+- **arXiv source package.** `scripts/package_arxiv.py` now stages `malha.tex`,
+  `refs.bib` and only the table and figure files the uncommented source reads,
+  adds the `.bbl`, writes a deterministic tarball and compiles it in an empty
+  directory. On this VM the standalone compile was verified with tectonic only;
+  the installed pdfLaTeX lacks `lmodern`, so the pdfLaTeX path arXiv uses was
+  not exercised and the script says so when it runs. The tarball is not committed.
+- **Not done.** Nothing was pushed or deposited. The workspace ids of D055
+  remain in git history. `paper/figures/fig1_pipeline.pdf` still draws the v1
+  surface.
+
+Reversal clause: if a retried world is ruled inadmissible, drop its row from the
+shard, rerun `scripts/rebuild_v22.sh`, and report the affected hypotheses at one
+world fewer with this entry kept; the `retry_sensitivity` blocks already hold
+those numbers. If the subtle bank is found to have been visible to the floors'
+authors before the freeze, or the agent's false positives on the slice are
+audited and repriced, H5 is rewritten with the audit and this entry kept. If the
+committed partial transcripts must be withdrawn, restore the two `.gitignore`
+lines; the completeness counts of those two cells then come from the VM only.
+If `SCAN_INVENTORY.json` is withdrawn, the rebuild again requires the pool
+worlds (`docs/V22_GENERATOR.md`) and fails loudly without them.
+
+
+## D058 — H5 is reported by class: the registered reading stands, its margin is the date-format class, and it is not evidence about wording (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or
+`results/v22/prereg_v3_contrasts.json`, and no earlier entry of this file. No
+episode was run, rerun, dropped or rescored. The registered H5 contrast, its
+interval, its decision and its exploratory status are exactly those of D057.
+This entry corrects how D057, the paper, the README and the metadata described
+that result, and adds reporting that the registration required and the first
+complete build left out. Numbers are not repeated here; each bullet names the
+artifact that holds them.
+
+- **What was wrong.** D057 and the texts built on it said the text agent is
+  cheaper than the frozen floors on the subtle-wording slice and qualified that
+  only by the false-positive count, the sample and the freeze date of the rules.
+  The paper called it the one place where an agent beats every deterministic
+  floor and the regime where an agent could earn its cost. An adversarial review
+  after D057 took the contrast apart by defect class and found that the margin
+  is one class, `scan_cutoff_delivery`, and that this class is not a wording
+  change at all. The description was therefore a claim about semantics resting
+  on a date format.
+- **What the registration already required.** `PRE-REGISTRATION-V3.md` section 8
+  lists per-class recall and loss among the secondary analyses reported in full.
+  Section 9.1 says `scan_cutoff_delivery` on the subtle profile is a date-format
+  change, must be reported as its own row, and is excluded from any "semantic"
+  aggregate, which covers `scan_personal_expense`, `scan_ineligible_credit_desc`
+  and `expense_personal_mixed` only. Section 9.3 requires false positives on
+  benign texture as a separate count per arm. The first complete build had no
+  own row for the date-format class in the H5 reporting, no semantic aggregate,
+  no `expense_personal_mixed` column in the subtle table and no texture count.
+  These are omissions against the registration, not new analysis choices, and
+  they are filled in now.
+- **The artifact.** `scripts/build_v22_h5.py` writes
+  `results/v22/h5_decomposition.json` from `results/v22/episodes_v22.jsonl` and
+  `results/v22/registered_analysis.json`, through the same scoring function and
+  the same paired bootstrap as the registered contrasts. It holds, for the H5
+  cell: per class, the number of defects, the exposure per world, true and false
+  positives of both arms, and the class's share of the registered difference
+  (the shares are asserted to add up to the registered point estimate); the
+  date-format class as its own group and the three semantic classes as the
+  section 9.1 aggregate; the same classes on the companion cell; and the texture
+  count for every arm and noise level of the slice.
+- **What it shows, in words.** The floor's stamp pattern matches only the
+  slashed date form, so the floor finds none of the date-format defects and the
+  agent finds all of them; that class alone contributes more than the whole
+  registered difference. On the three semantic classes the agent finds fewer
+  than half of the defects, and what that recovers is smaller than what the
+  agent loses on the classes that were not reworded, where its pre-pass is
+  weaker than the strong floor's rules and its false positives are concentrated.
+  With the original wording the agent finds the date-format class no better than
+  on the subtle slice; the ranking inverts because the floor's pattern stops
+  matching, not because the agent reads more. In the registration's own words
+  for the outcome it did not expect, the agent mostly "did not read the
+  semantics either".
+- **Post hoc, and labelled so.** The following are not registered and were
+  chosen after the result and the review were seen: the H5 contrast recomputed
+  on class slices (the date-format class alone, every class but that one, the
+  three semantic classes, the classes that were not reworded); the split of the
+  30 worlds by whether they hold a date-format defect; the contrast without the
+  date-format class across the six registered price cells and under
+  `strict_cap3`. They carry `"status": "post_hoc"` in the artifact and "post
+  hoc" in every table and sentence. By section 9.4 per-class contrasts on this
+  slice are descriptive at 15 worlds per class. None of them is used to declare
+  H5 supported or not: the registered reading is unchanged. They are used to say
+  what the registered reading is evidence of.
+- **Texture false positives: the count is registered, the operational
+  definition is not.** Section 9.3 names the count but not how a false positive
+  is tied to a texture item. The definition used: a false positive (as the
+  scorer counts it) that cites a texture item, by scan file or ledger entry
+  number; reported once restricted to the reworded class the item imitates and
+  once for any class. Texture items are listed from the subtle worlds by lookup
+  in the generator's lexicon, minus the anchors of injected defects of the same
+  shape. Delivery stamps in the new format on documents without a defect are
+  counted as a fourth kind and shown separately, because the generator document
+  calls them texture and section 9.3 does not name them. The worlds are not
+  committed, so the list is committed as
+  `results/v22/merged/SUBTLE_TEXTURE_INVENTORY.json`
+  (`scripts/build_v22_h5.py inventory`) under the rule D057 set for the scan
+  inventory: worlds on disk are authoritative and must equal the list, the list
+  is used in a clone, and the build stops if neither exists. The agent's false
+  positives were still not audited by hand.
+- **Tables and generated text.** New: `v22_h5_classes.tex`,
+  `v22_h5_contrasts.tex`, `v22_h5_texture_fp.tex` (in `results/v22/tables/` and
+  `paper/tables/`). Changed: `v22_subtle.tex` gains the
+  `expense_personal_mixed` column and marks each recall column as date format,
+  semantic or unchanged wording (`scripts/build_v22_tables.py`, `tex_subtle`
+  only; no computation changed); the generated H5 verdict sentence gains the
+  by-class reading; `results/v22/SUMMARY.md` gains a section "H5 by defect
+  class"; `paper/build_v22_prose.py` writes the macros the prose uses and stops
+  the build if the date-format class no longer carries most of the difference or
+  if the contrast without it turns supported, so the wording cannot survive a
+  rebuild that contradicts it. `scripts/rebuild_v22.sh` runs the new script.
+  `tests/test_v22_analysis_scripts.py` checks that the artifact is current, that
+  the class shares and the slices reconcile with the registered point estimate,
+  that the semantic aggregate is the one of section 9.1, that only one row is
+  called registered, and that the superseded phrases are gone.
+- **Wording, everywhere H5 is described.** Paper: abstract, introduction,
+  the H5 paragraph and its heading, discussion, limitations, conclusion,
+  appendix. `README.md`, `paper/blog.md`, `CITATION.cff`, `.zenodo.json`,
+  `llms.txt`, `docs/HANDOFF.md`, `paper/V22_HOOKS.md`. The statement now made:
+  H5 is supported as registered and reported as exploratory; the whole measured
+  margin is the date-format class; on the semantically reworded classes the
+  agent's recall and its priced advantage do not support a claim that it reads
+  wording or meaning the rules miss; that question is open. The sentences of
+  D057 that describe H5 as the agent being cheaper than the frozen floors remain
+  true as arithmetic and are superseded as description by this entry; D057 is
+  not edited.
+- **Smaller corrections in the same pass.** The paper's conclusion said the
+  degradation comparison could not be re-checked on the regenerated pool because
+  no agent was run on clean scans there; the text agent was (D057), only the
+  pixel agent was not, and the sentence now says so. The closing sentence "on
+  every comparison measured so far a deterministic pipeline carries the floor"
+  could be read as true by definition; it now says that in every cell where an
+  agent was measured the cheapest arm is a pipeline with no agent loop (the
+  rules over OCR text or over one transcription call per page; grid in
+  `results/v22/analysis.json`), except the H5 cell, and what that exception
+  is. The introduction's range of decision entries is brought up to
+  this entry. The repository this revision is built from has one registration
+  tag, `prereg-v3`; `prereg-v1` and `prereg-v2` (and the commit the paper cites
+  for `prereg-v2`) belong to an earlier development repository and are not
+  present. The paper's introduction and registration appendix, `.zenodo.json`
+  and `llms.txt` now say that instead of implying all three tags can be checked
+  here. Frozen files and earlier entries that name those tags are left as they
+  are, as are the v2-era documents under `docs/`.
+- **pdfLaTeX.** D057 recorded that the standalone compile of the arXiv source
+  package had been verified with tectonic only, because the installed pdfLaTeX
+  lacks `lmodern`. The package built from this revision was also compiled with
+  pdfLaTeX: Ubuntu's `lmodern` package was unpacked into a scratch directory
+  used as `TEXMFHOME`, the tarball was extracted into an empty directory, and
+  `pdflatex` was run three times with the shipped `.bbl`, no bibtex, the Latin
+  Modern font map given on the command line. It exits 0 with no undefined
+  reference and the same page count as the tectonic build. This was done by
+  hand, outside `scripts/package_arxiv.py`, which still reports the pdfLaTeX
+  path as unverified on a machine without `lmodern`; nothing was installed
+  system-wide. The exact commands are in the working notes of this change, not
+  in the tree.
+- **Still missing.** A floor with a second date pattern was not written or run
+  (it would be a change under `src/`, after the freeze), so "without the
+  date-format class" is the nearest available reading of such a floor, not a
+  measurement of it. No slice exists whose margin cannot come from a surface
+  format; a confirmatory test of the wording question needs one, under a new
+  registration, with the texture count defined beforehand. The agent arms were
+  not run on the subtle slice under scan noise. Nothing was pushed or deposited.
+
+Reversal clause: if the by-class reporting is withdrawn, delete
+`scripts/build_v22_h5.py`, its line in `scripts/rebuild_v22.sh`, the three
+`v22_h5_*.tex` tables, `h5_decomposition.json`, `SUBTLE_TEXTURE_INVENTORY.json`
+and the H5 tests, restore `tex_subtle`, and remove the `\vttHfiveSurface…`,
+`Sem…`, `NoSurf…`, `With…`, `Without…` and `Texture…` macros with the sentences
+that use them; the registered artifacts are unaffected, but the registration's
+sections 8, 9.1 and 9.3 are then unmet again and the paper must say so. If a
+floor with a format-tolerant date rule is registered and run, or the agent's
+false positives on the slice are audited by hand, H5 is rewritten from that
+measurement and this entry is kept. If a rebuild finds the date-format class no
+longer carries most of the registered difference, the prose generator stops and
+the H5 wording is rewritten from the new artifact, not rebuilt.

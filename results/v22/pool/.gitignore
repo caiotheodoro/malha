@@ -1,0 +1,7 @@
+# gen 2.2 worlds (2.4 GB, ~62k files) are regenerated, not committed:
+#   scripts/generate_v22_pool.py generate --slice <slice>  (docs/V22_GENERATOR.md s.6)
+# POOL_MANIFEST.json (per-world sha256) is committed; determinism gate in
+# results/v22/generation_reports/determinism_regen.json
+/*/clean/
+/*/mild_scan/
+/*/noisy_scan/

@@ -1,0 +1,554 @@
+{
+ "clean": {
+  "n_worlds": 30,
+  "mean_visible_scans": 19.766666666666666,
+  "min_visible_scans": 14,
+  "max_visible_scans": 24,
+  "visible_scan_count_distribution": {
+   "14": 1,
+   "16": 1,
+   "17": 1,
+   "18": 2,
+   "19": 8,
+   "20": 7,
+   "21": 5,
+   "22": 3,
+   "23": 1,
+   "24": 1
+  },
+  "by_scan_defect_count": {
+   "0": {
+    "n_worlds": 15,
+    "mean_visible_scans": 19.266666666666666
+   },
+   "1": {
+    "n_worlds": 13,
+    "mean_visible_scans": 20
+   },
+   "2": {
+    "n_worlds": 2,
+    "mean_visible_scans": 22
+   }
+  },
+  "worlds": [
+   {
+    "seed": 501,
+    "visible_scan_count": 19,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 502,
+    "visible_scan_count": 21,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 503,
+    "visible_scan_count": 16,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 504,
+    "visible_scan_count": 20,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 505,
+    "visible_scan_count": 21,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 506,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 507,
+    "visible_scan_count": 18,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 508,
+    "visible_scan_count": 22,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 509,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 510,
+    "visible_scan_count": 20,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 511,
+    "visible_scan_count": 14,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 512,
+    "visible_scan_count": 17,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 513,
+    "visible_scan_count": 21,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 514,
+    "visible_scan_count": 19,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 515,
+    "visible_scan_count": 18,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 516,
+    "visible_scan_count": 20,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 517,
+    "visible_scan_count": 20,
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 518,
+    "visible_scan_count": 21,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 519,
+    "visible_scan_count": 19,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 520,
+    "visible_scan_count": 20,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 521,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 522,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 523,
+    "visible_scan_count": 23,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 524,
+    "visible_scan_count": 24,
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 525,
+    "visible_scan_count": 21,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 526,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 527,
+    "visible_scan_count": 22,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 528,
+    "visible_scan_count": 20,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 529,
+    "visible_scan_count": 22,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 530,
+    "visible_scan_count": 20,
+    "scan_defect_count": 1
+   }
+  ]
+ },
+ "mild_scan": {
+  "n_worlds": 30,
+  "mean_visible_scans": 19.766666666666666,
+  "min_visible_scans": 14,
+  "max_visible_scans": 24,
+  "visible_scan_count_distribution": {
+   "14": 1,
+   "16": 1,
+   "17": 1,
+   "18": 2,
+   "19": 8,
+   "20": 7,
+   "21": 5,
+   "22": 3,
+   "23": 1,
+   "24": 1
+  },
+  "by_scan_defect_count": {
+   "0": {
+    "n_worlds": 15,
+    "mean_visible_scans": 19.266666666666666
+   },
+   "1": {
+    "n_worlds": 13,
+    "mean_visible_scans": 20
+   },
+   "2": {
+    "n_worlds": 2,
+    "mean_visible_scans": 22
+   }
+  },
+  "worlds": [
+   {
+    "seed": 501,
+    "visible_scan_count": 19,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 502,
+    "visible_scan_count": 21,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 503,
+    "visible_scan_count": 16,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 504,
+    "visible_scan_count": 20,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 505,
+    "visible_scan_count": 21,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 506,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 507,
+    "visible_scan_count": 18,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 508,
+    "visible_scan_count": 22,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 509,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 510,
+    "visible_scan_count": 20,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 511,
+    "visible_scan_count": 14,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 512,
+    "visible_scan_count": 17,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 513,
+    "visible_scan_count": 21,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 514,
+    "visible_scan_count": 19,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 515,
+    "visible_scan_count": 18,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 516,
+    "visible_scan_count": 20,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 517,
+    "visible_scan_count": 20,
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 518,
+    "visible_scan_count": 21,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 519,
+    "visible_scan_count": 19,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 520,
+    "visible_scan_count": 20,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 521,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 522,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 523,
+    "visible_scan_count": 23,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 524,
+    "visible_scan_count": 24,
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 525,
+    "visible_scan_count": 21,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 526,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 527,
+    "visible_scan_count": 22,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 528,
+    "visible_scan_count": 20,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 529,
+    "visible_scan_count": 22,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 530,
+    "visible_scan_count": 20,
+    "scan_defect_count": 1
+   }
+  ]
+ },
+ "noisy_scan": {
+  "n_worlds": 30,
+  "mean_visible_scans": 19.766666666666666,
+  "min_visible_scans": 14,
+  "max_visible_scans": 24,
+  "visible_scan_count_distribution": {
+   "14": 1,
+   "16": 1,
+   "17": 1,
+   "18": 2,
+   "19": 8,
+   "20": 7,
+   "21": 5,
+   "22": 3,
+   "23": 1,
+   "24": 1
+  },
+  "by_scan_defect_count": {
+   "0": {
+    "n_worlds": 15,
+    "mean_visible_scans": 19.266666666666666
+   },
+   "1": {
+    "n_worlds": 13,
+    "mean_visible_scans": 20
+   },
+   "2": {
+    "n_worlds": 2,
+    "mean_visible_scans": 22
+   }
+  },
+  "worlds": [
+   {
+    "seed": 501,
+    "visible_scan_count": 19,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 502,
+    "visible_scan_count": 21,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 503,
+    "visible_scan_count": 16,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 504,
+    "visible_scan_count": 20,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 505,
+    "visible_scan_count": 21,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 506,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 507,
+    "visible_scan_count": 18,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 508,
+    "visible_scan_count": 22,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 509,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 510,
+    "visible_scan_count": 20,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 511,
+    "visible_scan_count": 14,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 512,
+    "visible_scan_count": 17,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 513,
+    "visible_scan_count": 21,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 514,
+    "visible_scan_count": 19,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 515,
+    "visible_scan_count": 18,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 516,
+    "visible_scan_count": 20,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 517,
+    "visible_scan_count": 20,
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 518,
+    "visible_scan_count": 21,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 519,
+    "visible_scan_count": 19,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 520,
+    "visible_scan_count": 20,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 521,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 522,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 523,
+    "visible_scan_count": 23,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 524,
+    "visible_scan_count": 24,
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 525,
+    "visible_scan_count": 21,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 526,
+    "visible_scan_count": 19,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 527,
+    "visible_scan_count": 22,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 528,
+    "visible_scan_count": 20,
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 529,
+    "visible_scan_count": 22,
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 530,
+    "visible_scan_count": 20,
+    "scan_defect_count": 1
+   }
+  ]
+ }
+}

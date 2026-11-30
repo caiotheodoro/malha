@@ -1,0 +1,83 @@
+{
+ "registration": "PRE-REGISTRATION-V3.md",
+ "tag": "prereg-v3",
+ "convention": "delta = EL(a) - EL(b); positive means b is cheaper",
+ "primary_scorer_mode": "permissive",
+ "robustness_scorer_mode": "strict_cap3",
+ "contrasts": [
+  {
+   "a": "ocr_rules_book4",
+   "b": "agent_v2_vlm_book4+glm-flash",
+   "label": "H1: strong floor vs maximized hybrid",
+   "registered": true,
+   "hypothesis": "H1",
+   "pool": "v22",
+   "noise": "noisy_scan",
+   "role": "primary"
+  },
+  {
+   "a": "agent_v2_vlm+glm-flash",
+   "b": "ocr_rules_book4_vlm",
+   "label": "H2: pixel-vision agent vs stateless VLM-OCR floor",
+   "registered": true,
+   "hypothesis": "H2",
+   "pool": "v22",
+   "noise": "noisy_scan",
+   "role": "secondary"
+  },
+  {
+   "a": "agent_v2_fixed+glm-flash",
+   "b": "agent_v2_vlm+glm-flash",
+   "label": "H3: text agent vs pixel-vision agent (scan-class slice)",
+   "registered": true,
+   "hypothesis": "H3",
+   "pool": "v22",
+   "noise": "noisy_scan",
+   "slice": "scan_classes",
+   "role": "secondary"
+  },
+  {
+   "a": "ocr_rules_book4_reocr",
+   "b": "ocr_rules_book4_deskew",
+   "label": "H4: same-binary re-OCR vs deskewed floor",
+   "registered": true,
+   "hypothesis": "H4",
+   "pool": "v22",
+   "noise": "noisy_scan",
+   "role": "secondary"
+  },
+  {
+   "a": "ocr_rules_book4",
+   "b": "agent_v2_fixed+glm-flash",
+   "label": "H5: strong floor vs text agent (subtle clean; confirmatory clean as point condition)",
+   "registered": true,
+   "hypothesis": "H5",
+   "pool": "v22_subtle",
+   "noise": "clean",
+   "role": "secondary",
+   "companion": {
+    "pool": "v22",
+    "noise": "clean",
+    "condition": "point estimate <= 0"
+   }
+  }
+ ],
+ "added_over": [
+  [
+   "agent_v2_vlm_book4+glm-flash",
+   "ocr_rules_book4"
+  ],
+  [
+   "agent_v2_vlm_book4+glm-flash",
+   "ocr_rules_book4_vlm"
+  ],
+  [
+   "agent_v2_vlm+glm-flash",
+   "ocr_rules_book4"
+  ],
+  [
+   "ocr_rules_book4_vlm",
+   "ocr_rules_book4"
+  ]
+ ]
+}

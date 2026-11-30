@@ -1,0 +1,24 @@
+{
+ "tag": "prereg-v3",
+ "tag_type": "tag",
+ "tag_object_sha": "301e2b3118b1b9a5cff44b753081c7b0c6efa9b4",
+ "commit_sha": "23e95a464fa9e5dc2cddcd1c0f0b367af9085a6e",
+ "tree_sha": "9d4b161e034aac5e81302fe9f5d85a08dfde4630",
+ "parent_sha": "eb459c23cb6a38072a59aa8cd5a6ab802c603cdc",
+ "branch": "master",
+ "commit_date": "2026-11-30T06:19:10Z",
+ "tagger_date": "2026-11-30T06:19:23Z",
+ "registration_file": "PRE-REGISTRATION-V3.md",
+ "registration_blob_sha": "adea52977a99763e6f4f70ac7bbfff49c73c2c9e",
+ "registration_sha256": "c64e08742ec148a199ad84fcb13d9c34dc55de172a0e5bc3b310eb5efcb084df",
+ "contrasts_file": "results/v22/prereg_v3_contrasts.json",
+ "contrasts_blob_sha": "46972e7d8fb6b46897b97b7dae0e78644976952c",
+ "design_sha256": {
+  "confirmatory_601_660.json": "92ddfc29620d166f2190de99f530eba7b52c45e52759ca560d72520ac010ab92",
+  "smoke_101_105.json": "603aa092dbb29e1784f5ec625c2d980df89c31c7df9ffd246aba5521e082c0f9",
+  "subtle_701_730.json": "30bc95055cf2374dfc1b40bbb96fe60d08db731c9685f59c72115d87b0a3f2e9"
+ },
+ "v22_pool_dir_exists_at_tagging": false,
+ "pushed": false,
+ "note": "Local annotated tag. This file is committed after the tag because a commit cannot contain its own hash."
+}

@@ -1,0 +1,447 @@
+{
+ "arms": [
+  "malha_rules",
+  "file_as_is",
+  "flag_everything",
+  "gemini-pro"
+ ],
+ "episodes_per_api_arm": 3,
+ "defect_mix": "1 substantive + 1 engine-detectable per world (seeds 101-105)",
+ "instrument": "TOOL_BUDGET=60",
+ "status": "partial",
+ "rows": [
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00101",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "508.98",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00101",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "32216.92",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00101",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "35966.92",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-pro",
+   "world_id": "malha-2025-00101",
+   "episodes": 3,
+   "episode_losses": [
+    "4008.98",
+    "0.00",
+    "758.98"
+   ],
+   "episode_calls": [
+    54,
+    27,
+    23
+   ],
+   "loss_spread_brl": "4008.98",
+   "n_findings": 2,
+   "n_tool_calls": 34,
+   "tp": 1.3333333333333333,
+   "fp": 5.0,
+   "fn": 0.6666666666666666,
+   "precision": 0.5222222222222223,
+   "recall": 0.6666666666666666,
+   "expected_loss_brl": "1589.32",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00102",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "1389.30",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00102",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "14743.79",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00102",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "18493.79",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-pro",
+   "world_id": "malha-2025-00102",
+   "episodes": 3,
+   "episode_losses": [
+    "1639.30",
+    "2889.30",
+    "2139.30"
+   ],
+   "episode_calls": [
+    41,
+    41,
+    41
+   ],
+   "loss_spread_brl": "1250.00",
+   "n_findings": 4,
+   "n_tool_calls": 41,
+   "tp": 1.0,
+   "fp": 3.3333333333333335,
+   "fn": 1.0,
+   "precision": 0.2976190476190476,
+   "recall": 0.5,
+   "expected_loss_brl": "2222.63",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00103",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "40863.36",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00103",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "74305.80",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00103",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "78055.80",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-pro",
+   "world_id": "malha-2025-00103",
+   "episodes": 3,
+   "episode_losses": [
+    "40863.36",
+    "0.00",
+    "40863.36"
+   ],
+   "episode_calls": [
+    41,
+    39,
+    41
+   ],
+   "loss_spread_brl": "40863.36",
+   "n_findings": 1,
+   "n_tool_calls": 40,
+   "tp": 1.3333333333333333,
+   "fp": 0.0,
+   "fn": 0.6666666666666666,
+   "precision": 1.0,
+   "recall": 0.6666666666666666,
+   "expected_loss_brl": "27242.24",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00104",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "7451.54",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00104",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "38703.43",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00104",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "42453.43",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-pro",
+   "world_id": "malha-2025-00104",
+   "episodes": 3,
+   "episode_losses": [
+    "8701.54",
+    "7451.54",
+    "7701.54"
+   ],
+   "episode_calls": [
+    43,
+    41,
+    41
+   ],
+   "loss_spread_brl": "1250.00",
+   "n_findings": 2,
+   "n_tool_calls": 41,
+   "tp": 1.0,
+   "fp": 2.0,
+   "fn": 1.0,
+   "precision": 0.5555555555555556,
+   "recall": 0.5,
+   "expected_loss_brl": "7951.54",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00103",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "40863.36",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00103",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "74305.80",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00103",
+   "n_findings": 15,
+   "n_tool_calls": 16,
+   "tp": 0,
+   "fp": 15,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "78055.80",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-pro",
+   "world_id": "malha-2025-00103",
+   "episodes": 3,
+   "episode_losses": [
+    "41113.36",
+    "0.00",
+    "40863.36"
+   ],
+   "episode_calls": [
+    41,
+    39,
+    41
+   ],
+   "loss_spread_brl": "41113.36",
+   "n_findings": 1,
+   "n_tool_calls": 40,
+   "tp": 1.3333333333333333,
+   "fp": 0.3333333333333333,
+   "fn": 0.6666666666666666,
+   "precision": 0.8333333333333334,
+   "recall": 0.6666666666666666,
+   "expected_loss_brl": "27325.57",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "malha_rules",
+   "world_id": "malha-2025-00103",
+   "n_findings": 1,
+   "n_tool_calls": 3,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "redundant": 0,
+   "precision": 1.0,
+   "recall": 0.5,
+   "expected_loss_brl": "40863.36",
+   "matched_defects": [
+    1
+   ]
+  },
+  {
+   "arm": "file_as_is",
+   "world_id": "malha-2025-00103",
+   "n_findings": 0,
+   "n_tool_calls": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "redundant": 0,
+   "precision": 1.0,
+   "recall": 0.0,
+   "expected_loss_brl": "74305.80",
+   "matched_defects": []
+  },
+  {
+   "arm": "flag_everything",
+   "world_id": "malha-2025-00103",
+   "n_findings": 19,
+   "n_tool_calls": 20,
+   "tp": 0,
+   "fp": 19,
+   "fn": 2,
+   "redundant": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "expected_loss_brl": "79055.80",
+   "matched_defects": []
+  },
+  {
+   "arm": "gemini-pro",
+   "world_id": "malha-2025-00103",
+   "episodes": 3,
+   "episode_losses": [
+    "40863.36",
+    "0.00",
+    "40863.36"
+   ],
+   "episode_calls": [
+    41,
+    39,
+    41
+   ],
+   "loss_spread_brl": "40863.36",
+   "n_findings": 1,
+   "n_tool_calls": 40,
+   "tp": 1.3333333333333333,
+   "fp": 0.0,
+   "fn": 0.6666666666666666,
+   "precision": 1.0,
+   "recall": 0.6666666666666666,
+   "expected_loss_brl": "27242.24",
+   "matched_defects": [
+    1
+   ]
+  }
+ ],
+ "vs_file_as_is": {
+  "primary": "gemini-pro",
+  "baseline": "file_as_is",
+  "n_worlds": 4,
+  "mean_diff_brl": "-30241.0525",
+  "ci95_brl": [
+   "-42954.57",
+   "-17078.8425"
+  ],
+  "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+ },
+ "vs_malha_rules": {
+  "primary": "gemini-pro",
+  "baseline": "malha_rules",
+  "n_worlds": 4,
+  "mean_diff_brl": "-2801.8625",
+  "ci95_brl": [
+   "-10007.5075",
+   "956.835"
+  ],
+  "why": "intervals resample worlds, not findings \u2014 the world is the unit of randomness in this experiment"
+ }
+}

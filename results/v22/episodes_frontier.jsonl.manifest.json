@@ -1,0 +1,108 @@
+{
+ "cells": {
+  "v22|noisy_scan|agent_v2_ledger+deepseek": {
+   "episodes_per_world_max": 1,
+   "episodes_per_world_min": 1,
+   "n_rows": 7,
+   "n_worlds": 7
+  }
+ },
+ "conflicts": [],
+ "gen_versions": {
+  "v22": {
+   "2.2": 7
+  }
+ },
+ "inputs": [
+  {
+   "n_corrupt_lines": 0,
+   "n_ok_rows": 7,
+   "n_rows": 13,
+   "path": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
+   "sha256": "2b83cbad6086715e6148c6d2f8fad7fa0ddaceb5c0a26484e68f4f4068b01b9b"
+  }
+ ],
+ "n_corrupt_lines": 0,
+ "n_duplicate_success_rows": 0,
+ "n_error_rows_seen": 6,
+ "n_input_files": 1,
+ "n_merged_rows": 7,
+ "out": "results/v22/episodes_frontier.jsonl",
+ "out_sha256": "c20b8599345d4b544b1a105e0ee43e931788c3bdce9ba46ffeb3bae7c94daecf",
+ "provenance_problems": [],
+ "schema": "malha-v22-merge-1",
+ "unresolved_errors": [
+  {
+   "cell": [
+    "v22",
+    "agent_v2_ledger+deepseek",
+    "noisy_scan",
+    615,
+    0
+   ],
+   "error": "RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, resets in 3h 26m). To keep going now, turn on Extra Usage or upgrade to Go Plus at https://opencode.ai/console/wrk_REDACTED/g",
+   "error_kind": "quota",
+   "where": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl#13"
+  },
+  {
+   "cell": [
+    "v22",
+    "agent_v2_ledger+deepseek",
+    "noisy_scan",
+    617,
+    0
+   ],
+   "error": "RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, resets in 3h 27m). To keep going now, turn on Extra Usage or upgrade to Go Plus at https://opencode.ai/console/wrk_REDACTED/g",
+   "error_kind": "quota",
+   "where": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl#8"
+  },
+  {
+   "cell": [
+    "v22",
+    "agent_v2_ledger+deepseek",
+    "noisy_scan",
+    619,
+    0
+   ],
+   "error": "RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, resets in 3h 27m). To keep going now, turn on Extra Usage or upgrade to Go Plus at https://opencode.ai/console/wrk_REDACTED/g",
+   "error_kind": "quota",
+   "where": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl#9"
+  },
+  {
+   "cell": [
+    "v22",
+    "agent_v2_ledger+deepseek",
+    "noisy_scan",
+    621,
+    0
+   ],
+   "error": "RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, resets in 3h 27m). To keep going now, turn on Extra Usage or upgrade to Go Plus at https://opencode.ai/console/wrk_REDACTED/g",
+   "error_kind": "quota",
+   "where": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl#10"
+  },
+  {
+   "cell": [
+    "v22",
+    "agent_v2_ledger+deepseek",
+    "noisy_scan",
+    623,
+    0
+   ],
+   "error": "RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, resets in 3h 27m). To keep going now, turn on Extra Usage or upgrade to Go Plus at https://opencode.ai/console/wrk_REDACTED/g",
+   "error_kind": "quota",
+   "where": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl#11"
+  },
+  {
+   "cell": [
+    "v22",
+    "agent_v2_ledger+deepseek",
+    "noisy_scan",
+    625,
+    0
+   ],
+   "error": "RateLimitError: Error code: 429 - OpenCode Go usage limit reached (5-hour, resets in 3h 27m). To keep going now, turn on Extra Usage or upgrade to Go Plus at https://opencode.ai/console/wrk_REDACTED/g",
+   "error_kind": "quota",
+   "where": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl#12"
+  }
+ ]
+}

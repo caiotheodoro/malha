@@ -1,0 +1,81 @@
+{
+ "note": "each seed rebuilt with defect_classes=[] (no defect) outside the pool; scan inventory compared with the registered world of the same seed",
+ "problems": [],
+ "confirmatory": {
+  "clean": {
+   "n_worlds": 60,
+   "counterfactual_worlds_with_zero_defects": 60,
+   "scan_count_pool_distribution": {
+    "20": 60
+   },
+   "scan_count_counterfactual_distribution": {
+    "20": 60
+   },
+   "worlds_scan_id_set_equal": 60,
+   "worlds_scan_type_map_equal": 60,
+   "scan_defects": 60,
+   "scan_defects_on_a_scan_of_the_defect_free_plan": 60,
+   "baseline_scans": 1140,
+   "baseline_scans_png_byte_identical": 1140,
+   "defect_scans_same_pixel_dimensions": 60,
+   "defect_scans_png_byte_identical": 0
+  },
+  "noisy_scan": {
+   "n_worlds": 60,
+   "counterfactual_worlds_with_zero_defects": 60,
+   "scan_count_pool_distribution": {
+    "20": 60
+   },
+   "scan_count_counterfactual_distribution": {
+    "20": 60
+   },
+   "worlds_scan_id_set_equal": 60,
+   "worlds_scan_type_map_equal": 60,
+   "scan_defects": 60,
+   "scan_defects_on_a_scan_of_the_defect_free_plan": 60,
+   "baseline_scans": 1140,
+   "baseline_scans_png_byte_identical": 1140,
+   "defect_scans_same_pixel_dimensions": 60,
+   "defect_scans_png_byte_identical": 0
+  }
+ },
+ "subtle": {
+  "clean": {
+   "n_worlds": 30,
+   "counterfactual_worlds_with_zero_defects": 30,
+   "scan_count_pool_distribution": {
+    "20": 30
+   },
+   "scan_count_counterfactual_distribution": {
+    "20": 30
+   },
+   "worlds_scan_id_set_equal": 30,
+   "worlds_scan_type_map_equal": 30,
+   "scan_defects": 46,
+   "scan_defects_on_a_scan_of_the_defect_free_plan": 46,
+   "baseline_scans": 554,
+   "baseline_scans_png_byte_identical": 554,
+   "defect_scans_same_pixel_dimensions": 46,
+   "defect_scans_png_byte_identical": 0
+  },
+  "noisy_scan": {
+   "n_worlds": 30,
+   "counterfactual_worlds_with_zero_defects": 30,
+   "scan_count_pool_distribution": {
+    "20": 30
+   },
+   "scan_count_counterfactual_distribution": {
+    "20": 30
+   },
+   "worlds_scan_id_set_equal": 30,
+   "worlds_scan_type_map_equal": 30,
+   "scan_defects": 46,
+   "scan_defects_on_a_scan_of_the_defect_free_plan": 46,
+   "baseline_scans": 554,
+   "baseline_scans_png_byte_identical": 554,
+   "defect_scans_same_pixel_dimensions": 46,
+   "defect_scans_png_byte_identical": 0
+  }
+ },
+ "pass": true
+}

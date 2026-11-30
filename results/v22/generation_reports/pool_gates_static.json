@@ -1,0 +1,1062 @@
+{
+ "problems": [],
+ "confirmatory": {
+  "design_sha256": "92ddfc29620d166f2190de99f530eba7b52c45e52759ca560d72520ac010ab92",
+  "design_sha256_matches_design_file": true,
+  "manifest_tesseract_versions": [
+   "5.5.5"
+  ],
+  "n_worlds_by_noise": {
+   "clean": 60,
+   "mild_scan": 60,
+   "noisy_scan": 60
+  },
+  "inplace_hash": {
+   "n_checked": 180,
+   "n_manifest": 180,
+   "mismatches": []
+  },
+  "gen_versions": {
+   "2.2": 180
+  },
+  "lexical_profiles": {
+   "overt": 180
+  },
+  "cross_noise_book_identity": {
+   "seeds": 60,
+   "artifacts_compared": [
+    "defects.json",
+    "docs/nfe",
+    "ecd.txt",
+    "efd_contrib.txt",
+    "postings.jsonl",
+    "truth/apuracao.json",
+    "truth/company.json",
+    "truth/ocr_perfect[full_text token multiset]",
+    "truth/postings.jsonl"
+   ],
+   "seeds_differing_by_artifact": {}
+  },
+  "ocr_backend": {
+   "clean": {
+    "scan_row_backends": {
+     "perfect_layout:1.0": 1200
+    },
+    "world_json_ocr_backend_used": {
+     "[\"perfect_layout:1.0\"]": 60
+    },
+    "image_sha256_mismatches": 0
+   },
+   "mild_scan": {
+    "scan_row_backends": {
+     "tesseract:5.5.5+por+oem1+psm6": 1200
+    },
+    "world_json_ocr_backend_used": {
+     "[\"tesseract:5.5.5+por+oem1+psm6\"]": 60
+    },
+    "image_sha256_mismatches": 0
+   },
+   "noisy_scan": {
+    "scan_row_backends": {
+     "tesseract:5.5.5+por+oem1+psm6": 1200
+    },
+    "world_json_ocr_backend_used": {
+     "[\"tesseract:5.5.5+por+oem1+psm6\"]": 60
+    },
+    "image_sha256_mismatches": 0
+   }
+  },
+  "emitted_worlds_per_class": {
+   "apuracao_vs_dre": 4,
+   "coa_referencial_gap": 4,
+   "control_total_forgery": 4,
+   "cutoff_violation": 4,
+   "duplicate_posting": 5,
+   "expense_personal_mixed": 4,
+   "j100_vs_i155_break": 4,
+   "layout_violation": 4,
+   "nfe_value_mismatch": 4,
+   "participant_master_break": 4,
+   "pis_cofins_ineligible_credit": 5,
+   "scan_cutoff_delivery": 15,
+   "scan_ineligible_credit_desc": 15,
+   "scan_personal_expense": 15,
+   "scan_value_alteration": 15,
+   "sequence_gap": 4,
+   "transitoria_parking": 4,
+   "unbalanced_entry": 5,
+   "unrecorded_nfe": 4
+  },
+  "emitted_worlds_per_scan_class": {
+   "scan_personal_expense": 15,
+   "scan_cutoff_delivery": 15,
+   "scan_value_alteration": 15,
+   "scan_ineligible_credit_desc": 15
+  },
+  "emitted_defects_total": 123,
+  "emitted_matches_design": true,
+  "scan_shape": {
+   "clean": {
+    "by_scan_defect_count": {
+     "0": {
+      "n_worlds": 10,
+      "scan_count_distribution": {
+       "20": 10
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 10
+      }
+     },
+     "1": {
+      "n_worlds": 40,
+      "scan_count_distribution": {
+       "20": 40
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 40
+      }
+     },
+     "2": {
+      "n_worlds": 10,
+      "scan_count_distribution": {
+       "20": 10
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 10
+      }
+     }
+    },
+    "by_scan_class_presence": {
+     "scan_personal_expense=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_personal_expense=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     },
+     "scan_cutoff_delivery=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_cutoff_delivery=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     },
+     "scan_value_alteration=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_value_alteration=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     },
+     "scan_ineligible_credit_desc=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_ineligible_credit_desc=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     }
+    },
+    "png_dimensions_by_type_and_defect_status": {
+     "canhoto|baseline": {
+      "1240x900": 225
+     },
+     "canhoto|defect": {
+      "1240x900": 15
+     },
+     "danfe|baseline": {
+      "1240x1754": 450
+     },
+     "danfe|defect": {
+      "1240x1754": 30
+     },
+     "nfse|baseline": {
+      "1240x1754": 240
+     },
+     "receipt|baseline": {
+      "640x1180": 225
+     },
+     "receipt|defect": {
+      "640x1180": 15
+     }
+    }
+   },
+   "mild_scan": {
+    "by_scan_defect_count": {
+     "0": {
+      "n_worlds": 10,
+      "scan_count_distribution": {
+       "20": 10
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 10
+      }
+     },
+     "1": {
+      "n_worlds": 40,
+      "scan_count_distribution": {
+       "20": 40
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 40
+      }
+     },
+     "2": {
+      "n_worlds": 10,
+      "scan_count_distribution": {
+       "20": 10
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 10
+      }
+     }
+    },
+    "by_scan_class_presence": {
+     "scan_personal_expense=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_personal_expense=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     },
+     "scan_cutoff_delivery=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_cutoff_delivery=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     },
+     "scan_value_alteration=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_value_alteration=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     },
+     "scan_ineligible_credit_desc=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_ineligible_credit_desc=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     }
+    },
+    "png_dimensions_by_type_and_defect_status": {
+     "canhoto|baseline": {
+      "1240x900": 225
+     },
+     "canhoto|defect": {
+      "1240x900": 15
+     },
+     "danfe|baseline": {
+      "1240x1754": 450
+     },
+     "danfe|defect": {
+      "1240x1754": 30
+     },
+     "nfse|baseline": {
+      "1240x1754": 240
+     },
+     "receipt|baseline": {
+      "640x1180": 225
+     },
+     "receipt|defect": {
+      "640x1180": 15
+     }
+    }
+   },
+   "noisy_scan": {
+    "by_scan_defect_count": {
+     "0": {
+      "n_worlds": 10,
+      "scan_count_distribution": {
+       "20": 10
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 10
+      }
+     },
+     "1": {
+      "n_worlds": 40,
+      "scan_count_distribution": {
+       "20": 40
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 40
+      }
+     },
+     "2": {
+      "n_worlds": 10,
+      "scan_count_distribution": {
+       "20": 10
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 10
+      }
+     }
+    },
+    "by_scan_class_presence": {
+     "scan_personal_expense=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_personal_expense=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     },
+     "scan_cutoff_delivery=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_cutoff_delivery=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     },
+     "scan_value_alteration=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_value_alteration=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     },
+     "scan_ineligible_credit_desc=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_ineligible_credit_desc=absent": {
+      "n_worlds": 45,
+      "scan_count_distribution": {
+       "20": 45
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 45
+      }
+     }
+    },
+    "png_dimensions_by_type_and_defect_status": {
+     "canhoto|baseline": {
+      "1240x900": 225
+     },
+     "canhoto|defect": {
+      "1240x900": 15
+     },
+     "danfe|baseline": {
+      "1240x1754": 450
+     },
+     "danfe|defect": {
+      "1240x1754": 30
+     },
+     "nfse|baseline": {
+      "1240x1754": 240
+     },
+     "receipt|baseline": {
+      "640x1180": 225
+     },
+     "receipt|defect": {
+      "640x1180": 15
+     }
+    }
+   }
+  },
+  "cnpj": {
+   "n": 60,
+   "unique": 60,
+   "check_digit_valid": 60
+  },
+  "j100_diagnostic": {
+   "note": "parent = signed sum of direct children, recomputed from ecd.txt; diagnostic only, not part of the frozen oracle",
+   "worlds_with_injected_j100_break": [
+    {
+     "seed": 604,
+     "injected_row": [
+      "2.01.01"
+     ],
+     "rollup_breaks": [
+      {
+       "cod_agl": "2.01",
+       "declared": "1397076.07",
+       "children_sum": "1321938.14"
+      }
+     ]
+    },
+    {
+     "seed": 616,
+     "injected_row": [
+      "1.01.03"
+     ],
+     "rollup_breaks": [
+      {
+       "cod_agl": "1.01",
+       "declared": "3906384.46",
+       "children_sum": "3871045.13"
+      }
+     ]
+    },
+    {
+     "seed": 635,
+     "injected_row": [
+      "1"
+     ],
+     "rollup_breaks": [
+      {
+       "cod_agl": "1",
+       "declared": "3642740.63",
+       "children_sum": "4003011.68"
+      }
+     ]
+    },
+    {
+     "seed": 647,
+     "injected_row": [
+      "1.01"
+     ],
+     "rollup_breaks": [
+      {
+       "cod_agl": "1",
+       "declared": "4699460.49",
+       "children_sum": "4276509.05"
+      },
+      {
+       "cod_agl": "1.01",
+       "declared": "4276509.05",
+       "children_sum": "4699460.49"
+      }
+     ]
+    }
+   ],
+   "worlds_without_j100_defect_showing_rollup_break": 0,
+   "n_worlds_checked": 60
+  }
+ },
+ "subtle": {
+  "design_sha256": "30bc95055cf2374dfc1b40bbb96fe60d08db731c9685f59c72115d87b0a3f2e9",
+  "design_sha256_matches_design_file": true,
+  "manifest_tesseract_versions": [
+   "5.5.5"
+  ],
+  "n_worlds_by_noise": {
+   "clean": 30,
+   "mild_scan": 30,
+   "noisy_scan": 30
+  },
+  "inplace_hash": {
+   "n_checked": 90,
+   "n_manifest": 90,
+   "mismatches": []
+  },
+  "gen_versions": {
+   "2.2": 90
+  },
+  "lexical_profiles": {
+   "subtle": 90
+  },
+  "cross_noise_book_identity": {
+   "seeds": 30,
+   "artifacts_compared": [
+    "defects.json",
+    "docs/nfe",
+    "ecd.txt",
+    "efd_contrib.txt",
+    "postings.jsonl",
+    "truth/apuracao.json",
+    "truth/company.json",
+    "truth/ocr_perfect[full_text token multiset]",
+    "truth/postings.jsonl"
+   ],
+   "seeds_differing_by_artifact": {}
+  },
+  "ocr_backend": {
+   "clean": {
+    "scan_row_backends": {
+     "perfect_layout:1.0": 600
+    },
+    "world_json_ocr_backend_used": {
+     "[\"perfect_layout:1.0\"]": 30
+    },
+    "image_sha256_mismatches": 0
+   },
+   "mild_scan": {
+    "scan_row_backends": {
+     "tesseract:5.5.5+por+oem1+psm6": 600
+    },
+    "world_json_ocr_backend_used": {
+     "[\"tesseract:5.5.5+por+oem1+psm6\"]": 30
+    },
+    "image_sha256_mismatches": 0
+   },
+   "noisy_scan": {
+    "scan_row_backends": {
+     "tesseract:5.5.5+por+oem1+psm6": 600
+    },
+    "world_json_ocr_backend_used": {
+     "[\"tesseract:5.5.5+por+oem1+psm6\"]": 30
+    },
+    "image_sha256_mismatches": 0
+   }
+  },
+  "emitted_worlds_per_class": {
+   "apuracao_vs_dre": 1,
+   "coa_referencial_gap": 1,
+   "control_total_forgery": 1,
+   "cutoff_violation": 1,
+   "duplicate_posting": 1,
+   "expense_personal_mixed": 15,
+   "j100_vs_i155_break": 1,
+   "layout_violation": 1,
+   "nfe_value_mismatch": 1,
+   "participant_master_break": 1,
+   "pis_cofins_ineligible_credit": 1,
+   "scan_cutoff_delivery": 15,
+   "scan_ineligible_credit_desc": 15,
+   "scan_personal_expense": 15,
+   "scan_value_alteration": 1,
+   "sequence_gap": 1,
+   "transitoria_parking": 1,
+   "unbalanced_entry": 1,
+   "unrecorded_nfe": 1
+  },
+  "emitted_worlds_per_scan_class": {
+   "scan_personal_expense": 15,
+   "scan_cutoff_delivery": 15,
+   "scan_value_alteration": 1,
+   "scan_ineligible_credit_desc": 15
+  },
+  "emitted_defects_total": 75,
+  "emitted_matches_design": true,
+  "scan_shape": {
+   "clean": {
+    "by_scan_defect_count": {
+     "1": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "2": {
+      "n_worlds": 14,
+      "scan_count_distribution": {
+       "20": 14
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 14
+      }
+     },
+     "3": {
+      "n_worlds": 1,
+      "scan_count_distribution": {
+       "20": 1
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 1
+      }
+     }
+    },
+    "by_scan_class_presence": {
+     "scan_personal_expense=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_personal_expense=absent": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_cutoff_delivery=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_cutoff_delivery=absent": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_value_alteration=present": {
+      "n_worlds": 1,
+      "scan_count_distribution": {
+       "20": 1
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 1
+      }
+     },
+     "scan_value_alteration=absent": {
+      "n_worlds": 29,
+      "scan_count_distribution": {
+       "20": 29
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 29
+      }
+     },
+     "scan_ineligible_credit_desc=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_ineligible_credit_desc=absent": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     }
+    },
+    "png_dimensions_by_type_and_defect_status": {
+     "canhoto|baseline": {
+      "1240x900": 105
+     },
+     "canhoto|defect": {
+      "1240x900": 15
+     },
+     "danfe|baseline": {
+      "1240x1754": 224
+     },
+     "danfe|defect": {
+      "1240x1754": 16
+     },
+     "nfse|baseline": {
+      "1240x1754": 120
+     },
+     "receipt|baseline": {
+      "640x1180": 105
+     },
+     "receipt|defect": {
+      "640x1180": 15
+     }
+    }
+   },
+   "mild_scan": {
+    "by_scan_defect_count": {
+     "1": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "2": {
+      "n_worlds": 14,
+      "scan_count_distribution": {
+       "20": 14
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 14
+      }
+     },
+     "3": {
+      "n_worlds": 1,
+      "scan_count_distribution": {
+       "20": 1
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 1
+      }
+     }
+    },
+    "by_scan_class_presence": {
+     "scan_personal_expense=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_personal_expense=absent": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_cutoff_delivery=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_cutoff_delivery=absent": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_value_alteration=present": {
+      "n_worlds": 1,
+      "scan_count_distribution": {
+       "20": 1
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 1
+      }
+     },
+     "scan_value_alteration=absent": {
+      "n_worlds": 29,
+      "scan_count_distribution": {
+       "20": 29
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 29
+      }
+     },
+     "scan_ineligible_credit_desc=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_ineligible_credit_desc=absent": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     }
+    },
+    "png_dimensions_by_type_and_defect_status": {
+     "canhoto|baseline": {
+      "1240x900": 105
+     },
+     "canhoto|defect": {
+      "1240x900": 15
+     },
+     "danfe|baseline": {
+      "1240x1754": 224
+     },
+     "danfe|defect": {
+      "1240x1754": 16
+     },
+     "nfse|baseline": {
+      "1240x1754": 120
+     },
+     "receipt|baseline": {
+      "640x1180": 105
+     },
+     "receipt|defect": {
+      "640x1180": 15
+     }
+    }
+   },
+   "noisy_scan": {
+    "by_scan_defect_count": {
+     "1": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "2": {
+      "n_worlds": 14,
+      "scan_count_distribution": {
+       "20": 14
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 14
+      }
+     },
+     "3": {
+      "n_worlds": 1,
+      "scan_count_distribution": {
+       "20": 1
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 1
+      }
+     }
+    },
+    "by_scan_class_presence": {
+     "scan_personal_expense=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_personal_expense=absent": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_cutoff_delivery=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_cutoff_delivery=absent": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_value_alteration=present": {
+      "n_worlds": 1,
+      "scan_count_distribution": {
+       "20": 1
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 1
+      }
+     },
+     "scan_value_alteration=absent": {
+      "n_worlds": 29,
+      "scan_count_distribution": {
+       "20": 29
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 29
+      }
+     },
+     "scan_ineligible_credit_desc=present": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     },
+     "scan_ineligible_credit_desc=absent": {
+      "n_worlds": 15,
+      "scan_count_distribution": {
+       "20": 15
+      },
+      "type_mix_distribution": {
+       "{\"canhoto\": 4, \"danfe\": 8, \"nfse\": 4, \"receipt\": 4}": 15
+      }
+     }
+    },
+    "png_dimensions_by_type_and_defect_status": {
+     "canhoto|baseline": {
+      "1240x900": 105
+     },
+     "canhoto|defect": {
+      "1240x900": 15
+     },
+     "danfe|baseline": {
+      "1240x1754": 224
+     },
+     "danfe|defect": {
+      "1240x1754": 16
+     },
+     "nfse|baseline": {
+      "1240x1754": 120
+     },
+     "receipt|baseline": {
+      "640x1180": 105
+     },
+     "receipt|defect": {
+      "640x1180": 15
+     }
+    }
+   }
+  },
+  "cnpj": {
+   "n": 30,
+   "unique": 30,
+   "check_digit_valid": 30
+  },
+  "j100_diagnostic": {
+   "note": "parent = signed sum of direct children, recomputed from ecd.txt; diagnostic only, not part of the frozen oracle",
+   "worlds_with_injected_j100_break": [
+    {
+     "seed": 730,
+     "injected_row": [
+      "2.01.01"
+     ],
+     "rollup_breaks": [
+      {
+       "cod_agl": "2.01",
+       "declared": "1352669.29",
+       "children_sum": "1277967.74"
+      }
+     ]
+    }
+   ],
+   "worlds_without_j100_defect_showing_rollup_break": 0,
+   "n_worlds_checked": 30
+  }
+ },
+ "pass": true
+}

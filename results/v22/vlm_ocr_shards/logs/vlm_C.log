@@ -1,0 +1,98 @@
+2026-11-30T07:06:21Z vlm legacy mild_scan pass 1
+vlm-ocr transcribe [legacy_v21]: 593 images to request
+20/593 {'ok': 20, 'failed': 0, 'error': 0, 'cached': 0}
+40/593 {'ok': 39, 'failed': 0, 'error': 1, 'cached': 0}
+60/593 {'ok': 57, 'failed': 0, 'error': 3, 'cached': 0}
+80/593 {'ok': 73, 'failed': 0, 'error': 7, 'cached': 0}
+100/593 {'ok': 93, 'failed': 0, 'error': 7, 'cached': 0}
+120/593 {'ok': 111, 'failed': 0, 'error': 9, 'cached': 0}
+140/593 {'ok': 127, 'failed': 0, 'error': 13, 'cached': 0}
+160/593 {'ok': 147, 'failed': 0, 'error': 13, 'cached': 0}
+180/593 {'ok': 159, 'failed': 0, 'error': 21, 'cached': 0}
+200/593 {'ok': 178, 'failed': 0, 'error': 22, 'cached': 0}
+220/593 {'ok': 194, 'failed': 0, 'error': 26, 'cached': 0}
+240/593 {'ok': 213, 'failed': 0, 'error': 27, 'cached': 0}
+260/593 {'ok': 233, 'failed': 0, 'error': 27, 'cached': 0}
+280/593 {'ok': 246, 'failed': 0, 'error': 34, 'cached': 0}
+300/593 {'ok': 262, 'failed': 0, 'error': 38, 'cached': 0}
+320/593 {'ok': 282, 'failed': 0, 'error': 38, 'cached': 0}
+340/593 {'ok': 292, 'failed': 0, 'error': 48, 'cached': 0}
+360/593 {'ok': 306, 'failed': 0, 'error': 54, 'cached': 0}
+380/593 {'ok': 325, 'failed': 0, 'error': 55, 'cached': 0}
+400/593 {'ok': 345, 'failed': 0, 'error': 55, 'cached': 0}
+420/593 {'ok': 356, 'failed': 0, 'error': 64, 'cached': 0}
+440/593 {'ok': 373, 'failed': 0, 'error': 67, 'cached': 0}
+460/593 {'ok': 390, 'failed': 0, 'error': 70, 'cached': 0}
+480/593 {'ok': 410, 'failed': 0, 'error': 70, 'cached': 0}
+500/593 {'ok': 430, 'failed': 0, 'error': 70, 'cached': 0}
+520/593 {'ok': 446, 'failed': 0, 'error': 74, 'cached': 0}
+540/593 {'ok': 466, 'failed': 0, 'error': 74, 'cached': 0}
+560/593 {'ok': 486, 'failed': 0, 'error': 74, 'cached': 0}
+580/593 {'ok': 502, 'failed': 0, 'error': 78, 'cached': 0}
+593/593 {'ok': 514, 'failed': 0, 'error': 79, 'cached': 0}
+79 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:16:20Z vlm legacy mild_scan pass 2
+vlm-ocr transcribe [legacy_v21]: 79 images to request
+20/79 {'ok': 20, 'failed': 0, 'error': 0, 'cached': 0}
+40/79 {'ok': 40, 'failed': 0, 'error': 0, 'cached': 0}
+60/79 {'ok': 60, 'failed': 0, 'error': 0, 'cached': 0}
+79/79 {'ok': 78, 'failed': 0, 'error': 1, 'cached': 0}
+1 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:19:28Z vlm legacy mild_scan pass 3
+vlm-ocr transcribe [legacy_v21]: 1 images to request
+1/1 {'ok': 1, 'failed': 0, 'error': 0, 'cached': 0}
+2026-11-30T07:19:32Z vlm legacy mild_scan COMPLETE
+2026-11-30T07:19:32Z vlm subtle noisy_scan pass 1
+vlm-ocr transcribe [subtle]: 600 images to request
+20/600 {'ok': 15, 'failed': 0, 'error': 5, 'cached': 0}
+40/600 {'ok': 25, 'failed': 0, 'error': 15, 'cached': 0}
+60/600 {'ok': 41, 'failed': 0, 'error': 19, 'cached': 0}
+80/600 {'ok': 54, 'failed': 0, 'error': 26, 'cached': 0}
+100/600 {'ok': 66, 'failed': 0, 'error': 34, 'cached': 0}
+120/600 {'ok': 85, 'failed': 0, 'error': 35, 'cached': 0}
+140/600 {'ok': 104, 'failed': 0, 'error': 36, 'cached': 0}
+160/600 {'ok': 123, 'failed': 0, 'error': 37, 'cached': 0}
+180/600 {'ok': 134, 'failed': 0, 'error': 46, 'cached': 0}
+200/600 {'ok': 151, 'failed': 0, 'error': 49, 'cached': 0}
+220/600 {'ok': 160, 'failed': 0, 'error': 60, 'cached': 0}
+240/600 {'ok': 180, 'failed': 0, 'error': 60, 'cached': 0}
+260/600 {'ok': 200, 'failed': 0, 'error': 60, 'cached': 0}
+280/600 {'ok': 217, 'failed': 0, 'error': 63, 'cached': 0}
+300/600 {'ok': 236, 'failed': 0, 'error': 64, 'cached': 0}
+320/600 {'ok': 256, 'failed': 0, 'error': 64, 'cached': 0}
+340/600 {'ok': 276, 'failed': 0, 'error': 64, 'cached': 0}
+360/600 {'ok': 295, 'failed': 0, 'error': 65, 'cached': 0}
+380/600 {'ok': 314, 'failed': 0, 'error': 66, 'cached': 0}
+400/600 {'ok': 332, 'failed': 0, 'error': 68, 'cached': 0}
+420/600 {'ok': 347, 'failed': 0, 'error': 73, 'cached': 0}
+440/600 {'ok': 366, 'failed': 0, 'error': 74, 'cached': 0}
+460/600 {'ok': 386, 'failed': 0, 'error': 74, 'cached': 0}
+480/600 {'ok': 405, 'failed': 0, 'error': 75, 'cached': 0}
+500/600 {'ok': 425, 'failed': 0, 'error': 75, 'cached': 0}
+520/600 {'ok': 443, 'failed': 0, 'error': 77, 'cached': 0}
+540/600 {'ok': 463, 'failed': 0, 'error': 77, 'cached': 0}
+560/600 {'ok': 483, 'failed': 0, 'error': 77, 'cached': 0}
+580/600 {'ok': 503, 'failed': 0, 'error': 77, 'cached': 0}
+600/600 {'ok': 523, 'failed': 0, 'error': 77, 'cached': 0}
+77 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:31:59Z vlm subtle noisy_scan pass 2
+vlm-ocr transcribe [subtle]: 77 images to request
+20/77 {'ok': 12, 'failed': 0, 'error': 8, 'cached': 0}
+40/77 {'ok': 12, 'failed': 0, 'error': 28, 'cached': 0}
+60/77 {'ok': 12, 'failed': 0, 'error': 48, 'cached': 0}
+77/77 {'ok': 12, 'failed': 0, 'error': 65, 'cached': 0}
+65 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:34:27Z vlm subtle noisy_scan pass 3
+vlm-ocr transcribe [subtle]: 65 images to request
+20/65 {'ok': 0, 'failed': 0, 'error': 20, 'cached': 0}
+40/65 {'ok': 0, 'failed': 0, 'error': 40, 'cached': 0}
+60/65 {'ok': 0, 'failed': 0, 'error': 60, 'cached': 0}
+65/65 {'ok': 0, 'failed': 0, 'error': 65, 'cached': 0}
+65 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:37:41Z vlm subtle noisy_scan pass 4
+vlm-ocr transcribe [subtle]: 65 images to request
+20/65 {'ok': 0, 'failed': 0, 'error': 20, 'cached': 0}
+40/65 {'ok': 0, 'failed': 0, 'error': 40, 'cached': 0}
+60/65 {'ok': 0, 'failed': 0, 'error': 60, 'cached': 0}
+65/65 {'ok': 0, 'failed': 0, 'error': 65, 'cached': 0}
+65 transport/quota errors; rerun to resume (completed images are cached)

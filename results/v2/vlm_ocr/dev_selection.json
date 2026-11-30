@@ -1,0 +1,283 @@
+{
+ "dev_seeds": [
+  7,
+  13,
+  42
+ ],
+ "n_scans_per_noise": 59,
+ "results": {
+  "deskew(full)+2x|mild_scan": {
+   "all": {
+    "hit": 2204,
+    "recall": 0.9714,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 65,
+    "recall": 1.0,
+    "ref": 65
+   },
+   "money": {
+    "hit": 171,
+    "recall": 0.9884,
+    "ref": 173
+   }
+  },
+  "deskew(full)+2x|noisy_scan": {
+   "all": {
+    "hit": 2195,
+    "recall": 0.9674,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 65,
+    "recall": 1.0,
+    "ref": 65
+   },
+   "money": {
+    "hit": 166,
+    "recall": 0.9595,
+    "ref": 173
+   }
+  },
+  "deskew(full)|mild_scan": {
+   "all": {
+    "hit": 2193,
+    "recall": 0.9665,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 65,
+    "recall": 1.0,
+    "ref": 65
+   },
+   "money": {
+    "hit": 173,
+    "recall": 1.0,
+    "ref": 173
+   }
+  },
+  "deskew(full)|noisy_scan": {
+   "all": {
+    "hit": 2193,
+    "recall": 0.9665,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 65,
+    "recall": 1.0,
+    "ref": 65
+   },
+   "money": {
+    "hit": 173,
+    "recall": 1.0,
+    "ref": 173
+   }
+  },
+  "deskew_bin|mild_scan": {
+   "all": {
+    "hit": 2093,
+    "recall": 0.9224,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 57,
+    "recall": 0.8769,
+    "ref": 65
+   },
+   "money": {
+    "hit": 133,
+    "recall": 0.7688,
+    "ref": 173
+   }
+  },
+  "deskew_bin|noisy_scan": {
+   "all": {
+    "hit": 2089,
+    "recall": 0.9207,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 59,
+    "recall": 0.9077,
+    "ref": 65
+   },
+   "money": {
+    "hit": 136,
+    "recall": 0.7861,
+    "ref": 173
+   }
+  },
+  "deskew_only+2x|mild_scan": {
+   "all": {
+    "hit": 2193,
+    "recall": 0.9665,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 65,
+    "recall": 1.0,
+    "ref": 65
+   },
+   "money": {
+    "hit": 156,
+    "recall": 0.9017,
+    "ref": 173
+   }
+  },
+  "deskew_only+2x|noisy_scan": {
+   "all": {
+    "hit": 929,
+    "recall": 0.4094,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 13,
+    "recall": 0.2,
+    "ref": 65
+   },
+   "money": {
+    "hit": 14,
+    "recall": 0.0809,
+    "ref": 173
+   }
+  },
+  "deskew_only|mild_scan": {
+   "all": {
+    "hit": 2197,
+    "recall": 0.9683,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 65,
+    "recall": 1.0,
+    "ref": 65
+   },
+   "money": {
+    "hit": 158,
+    "recall": 0.9133,
+    "ref": 173
+   }
+  },
+  "deskew_only|noisy_scan": {
+   "all": {
+    "hit": 1785,
+    "recall": 0.7867,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 58,
+    "recall": 0.8923,
+    "ref": 65
+   },
+   "money": {
+    "hit": 130,
+    "recall": 0.7514,
+    "ref": 173
+   }
+  },
+  "despeckle+deskew|mild_scan": {
+   "all": {
+    "hit": 2192,
+    "recall": 0.9661,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 65,
+    "recall": 1.0,
+    "ref": 65
+   },
+   "money": {
+    "hit": 173,
+    "recall": 1.0,
+    "ref": 173
+   }
+  },
+  "despeckle+deskew|noisy_scan": {
+   "all": {
+    "hit": 2187,
+    "recall": 0.9639,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 65,
+    "recall": 1.0,
+    "ref": 65
+   },
+   "money": {
+    "hit": 170,
+    "recall": 0.9827,
+    "ref": 173
+   }
+  },
+  "flatten_only_nodeskew|mild_scan": {
+   "all": {
+    "hit": 2190,
+    "recall": 0.9652,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 65,
+    "recall": 1.0,
+    "ref": 65
+   },
+   "money": {
+    "hit": 171,
+    "recall": 0.9884,
+    "ref": 173
+   }
+  },
+  "flatten_only_nodeskew|noisy_scan": {
+   "all": {
+    "hit": 2180,
+    "recall": 0.9608,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 65,
+    "recall": 1.0,
+    "ref": 65
+   },
+   "money": {
+    "hit": 172,
+    "recall": 0.9942,
+    "ref": 173
+   }
+  },
+  "raw|mild_scan": {
+   "all": {
+    "hit": 2206,
+    "recall": 0.9722,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 65,
+    "recall": 1.0,
+    "ref": 65
+   },
+   "money": {
+    "hit": 161,
+    "recall": 0.9306,
+    "ref": 173
+   }
+  },
+  "raw|noisy_scan": {
+   "all": {
+    "hit": 1906,
+    "recall": 0.84,
+    "ref": 2269
+   },
+   "date": {
+    "hit": 59,
+    "recall": 0.9077,
+    "ref": 65
+   },
+   "money": {
+    "hit": 152,
+    "recall": 0.8786,
+    "ref": 173
+   }
+  }
+ },
+ "tesseract": "5.5.5+por+oem1+psm6"
+}

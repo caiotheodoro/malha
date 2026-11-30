@@ -1,0 +1,1410 @@
+{
+ "alpha": 0.05,
+ "bootstrap": {
+  "n_resamples": 10000,
+  "seed": 11
+ },
+ "convention": "delta = EL(a) - EL(b); positive means b is cheaper",
+ "generated_by": "scripts/build_v22_registered.py",
+ "guards": {
+  "v22": {
+   "applies": true,
+   "inventory_file": "results/v22/design/scan_inventory_shape_confirmatory.json",
+   "inventory_pass": true,
+   "oracle_failed_seeds": [
+    635,
+    647
+   ],
+   "oracle_found_total": {
+    "clean": [
+     121,
+     123
+    ],
+    "mild_scan": [
+     121,
+     123
+    ],
+    "noisy_scan": [
+     121,
+     123
+    ]
+   },
+   "oracle_gate_file": "results/v22/design/oracle_gate_confirmatory.json",
+   "oracle_missed": [
+    [
+     635,
+     "[\"j100_vs_i155_break\"]"
+    ],
+    [
+     647,
+     "[\"j100_vs_i155_break\"]"
+    ]
+   ],
+   "oracle_pass": false
+  },
+  "v22_subtle": {
+   "applies": true,
+   "inventory_file": "results/v22/design/scan_inventory_shape_subtle.json",
+   "inventory_pass": true,
+   "oracle_failed_seeds": [],
+   "oracle_found_total": {
+    "clean": [
+     75,
+     75
+    ],
+    "mild_scan": [
+     75,
+     75
+    ],
+    "noisy_scan": [
+     75,
+     75
+    ]
+   },
+   "oracle_gate_file": "results/v22/design/oracle_gate_subtle.json",
+   "oracle_missed": [],
+   "oracle_pass": true
+  }
+ },
+ "hypotheses": {
+  "H1": {
+   "by_scorer_mode": {
+    "permissive": {
+     "ci95": [
+      -94.64516666666667,
+      1608.7123333333334
+     ],
+     "n_worlds": 60,
+     "perm_p": 0.12998700129987,
+     "point": 679.2691666666667,
+     "status": "ok"
+    },
+    "strict": {
+     "ci95": [
+      -94.64516666666667,
+      1608.7123333333334
+     ],
+     "n_worlds": 60,
+     "perm_p": 0.12998700129987,
+     "point": 679.2691666666667,
+     "status": "ok"
+    },
+    "strict_cap1": {
+     "ci95": [
+      -94.64516666666667,
+      1608.7123333333334
+     ],
+     "n_worlds": 60,
+     "perm_p": 0.12998700129987,
+     "point": 679.2691666666667,
+     "status": "ok"
+    },
+    "strict_cap3": {
+     "ci95": [
+      -94.64516666666667,
+      1608.7123333333334
+     ],
+     "n_worlds": 60,
+     "perm_p": 0.12998700129987,
+     "point": 679.2691666666667,
+     "status": "ok"
+    }
+   },
+   "completeness": {
+    "lost_a": 0,
+    "lost_b": 0,
+    "max_lost_allowed": 3,
+    "within_limit": true
+   },
+   "decision_bca": "supported_direction",
+   "decision_primary": "not_resolved",
+   "decision_strict_cap3": "not_resolved",
+   "evidential_status": "exploratory",
+   "excluding_oracle_failed_worlds": {
+    "ci95": [
+     -228.7556896551724,
+     1307.7287931034482
+    ],
+    "decision": "not_resolved",
+    "excluded_seeds": [
+     635,
+     647
+    ],
+    "n_worlds": 58,
+    "point": 466.18931034482756,
+    "post_hoc": true
+   },
+   "exploratory_reasons": [
+    "guard 6.1 failed (results/v22/design/oracle_gate_confirmatory.json)"
+   ],
+   "fragile": true,
+   "grid": {
+    "aggressive_r1500": {
+     "ci95": [
+      -2163.392,
+      2348.2015
+     ],
+     "decision": "not_resolved",
+     "point": -102.81033333333333
+    },
+    "aggressive_r250": {
+     "ci95": [
+      562.929,
+      4747.318666666667
+     ],
+     "decision": "supported_direction",
+     "point": 2459.6896666666667
+    },
+    "conservative_r1500": {
+     "ci95": [
+      -3308.353666666667,
+      -1860.5961666666667
+     ],
+     "decision": "opposite_direction",
+     "point": -2595.3991666666666
+    },
+    "conservative_r250": {
+     "ci95": [
+      -366.42966666666666,
+      365.37783333333334
+     ],
+     "decision": "not_resolved",
+     "point": -32.899166666666666
+    },
+    "neutral_r1500": {
+     "ci95": [
+      -2916.7315,
+      -724.621
+     ],
+     "decision": "opposite_direction",
+     "point": -1883.2308333333333
+    },
+    "neutral_r250": {
+     "ci95": [
+      -94.64516666666667,
+      1608.7123333333334
+     ],
+     "decision": "not_resolved",
+     "point": 679.2691666666667
+    }
+   },
+   "guards": {
+    "pool": {
+     "applies": true,
+     "inventory_file": "results/v22/design/scan_inventory_shape_confirmatory.json",
+     "inventory_pass": true,
+     "oracle_failed_seeds": [
+      635,
+      647
+     ],
+     "oracle_found_total": {
+      "clean": [
+       121,
+       123
+      ],
+      "mild_scan": [
+       121,
+       123
+      ],
+      "noisy_scan": [
+       121,
+       123
+      ]
+     },
+     "oracle_gate_file": "results/v22/design/oracle_gate_confirmatory.json",
+     "oracle_missed": [
+      [
+       635,
+       "[\"j100_vs_i155_break\"]"
+      ],
+      [
+       647,
+       "[\"j100_vs_i155_break\"]"
+      ]
+     ],
+     "oracle_pass": false
+    }
+   },
+   "hypothesis": "H1",
+   "label": "H1: strong floor vs maximized hybrid",
+   "loo_sign_change": false,
+   "primary": {
+    "a": "ocr_rules_book4",
+    "b": "agent_v2_vlm_book4+glm-flash",
+    "ci95": [
+     -94.64516666666667,
+     1608.7123333333334
+    ],
+    "ci95_bca": [
+     8.364666666666654,
+     1829.0165
+    ],
+    "ci95_stratified": [
+     -12.922166666666689,
+     1488.1284999999998
+    ],
+    "excludes_zero": false,
+    "expected_worlds": 60,
+    "loo_range": [
+     454.0505084745762,
+     720.443220338983
+    ],
+    "lost_worlds_a": [],
+    "lost_worlds_b": [],
+    "mean_a_shared": 4514.484333333334,
+    "mean_b_shared": 3835.215166666667,
+    "mode": "permissive",
+    "n_negative": 45,
+    "n_nonzero": 54,
+    "n_positive": 9,
+    "n_strata": 11,
+    "n_worlds": 60,
+    "n_worlds_a": 60,
+    "n_worlds_b": 60,
+    "noise": "noisy_scan",
+    "perm_p": 0.12998700129987,
+    "point": 679.2691666666667,
+    "pool": "v22",
+    "sd_delta": 3406.292451950441,
+    "sign_test_p": 7.288430776686283e-07,
+    "slice": "all",
+    "status": "ok",
+    "top3_abs_share": 0.3908
+   },
+   "retry_sensitivity": {
+    "decision_changes": false,
+    "post_hoc": true,
+    "retried": [
+     {
+      "arm": "agent_v2_vlm_book4+glm-flash",
+      "failed_attempts": [
+       {
+        "error_kind": "fatal",
+        "error_type": "ModuleNotFoundError",
+        "ts_utc": "2026-11-30T07:04:13Z",
+        "where": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl#1"
+       }
+      ],
+      "seed": 601,
+      "success_ts_utc": "2026-11-30T07:08:07Z"
+     }
+    ],
+    "rule": "the retried world stays in the registered contrast; the contrast is also shown without it (docs/DECISIONS.md D054, D057)",
+    "with_retried_worlds": {
+     "ci95": [
+      -94.64516666666667,
+      1608.7123333333334
+     ],
+     "decision": "not_resolved",
+     "excluded_seeds": [],
+     "n_worlds": 60,
+     "perm_p": 0.12998700129987,
+     "point": 679.2691666666667
+    },
+    "without": {
+     "601": {
+      "ci95": [
+       -84.46847457627119,
+       1649.936779661017
+      ],
+      "decision": "not_resolved",
+      "excluded_seeds": [
+       601
+      ],
+      "n_worlds": 59,
+      "perm_p": 0.12638736126387362,
+      "point": 703.4940677966101
+     }
+    }
+   },
+   "role": "primary",
+   "two_sided": false,
+   "verdict": "not_resolved"
+  },
+  "H2": {
+   "by_scorer_mode": {
+    "permissive": {
+     "ci95": [
+      4155.242166666667,
+      9850.609666666667
+     ],
+     "n_worlds": 60,
+     "perm_p": 9.999000099990002e-05,
+     "point": 6776.585333333333,
+     "status": "ok"
+    },
+    "strict": {
+     "ci95": [
+      4213.1315,
+      9916.681
+     ],
+     "n_worlds": 60,
+     "perm_p": 9.999000099990002e-05,
+     "point": 6825.651833333333,
+     "status": "ok"
+    },
+    "strict_cap1": {
+     "ci95": [
+      4279.557833333333,
+      9961.8655
+     ],
+     "n_worlds": 60,
+     "perm_p": 9.999000099990002e-05,
+     "point": 6881.220333333334,
+     "status": "ok"
+    },
+    "strict_cap3": {
+     "ci95": [
+      4213.1315,
+      9916.681
+     ],
+     "n_worlds": 60,
+     "perm_p": 9.999000099990002e-05,
+     "point": 6825.651833333333,
+     "status": "ok"
+    }
+   },
+   "completeness": {
+    "lost_a": 0,
+    "lost_b": 0,
+    "max_lost_allowed": 3,
+    "within_limit": true
+   },
+   "decision_bca": "supported_direction",
+   "decision_primary": "supported_direction",
+   "decision_strict_cap3": "supported_direction",
+   "evidential_status": "exploratory",
+   "excluding_oracle_failed_worlds": {
+    "ci95": [
+     4036.2718965517242,
+     9852.47051724138
+    ],
+    "decision": "supported_direction",
+    "excluded_seeds": [
+     635,
+     647
+    ],
+    "n_worlds": 58,
+    "point": 6747.895689655173,
+    "post_hoc": true
+   },
+   "exploratory_reasons": [
+    "guard 6.1 failed (results/v22/design/oracle_gate_confirmatory.json)"
+   ],
+   "fragile": false,
+   "grid": {
+    "aggressive_r1500": {
+     "ci95": [
+      12054.623,
+      26408.485333333334
+     ],
+     "decision": "supported_direction",
+     "point": 18668.464
+    },
+    "aggressive_r250": {
+     "ci95": [
+      10143.225333333334,
+      24421.92816666667
+     ],
+     "decision": "supported_direction",
+     "point": 16710.130666666668
+    },
+    "conservative_r1500": {
+     "ci95": [
+      3597.8686666666667,
+      6097.19
+     ],
+     "decision": "supported_direction",
+     "point": 4761.499666666667
+    },
+    "conservative_r250": {
+     "ci95": [
+      1754.214,
+      4062.556666666667
+     ],
+     "decision": "supported_direction",
+     "point": 2803.166333333333
+    },
+    "neutral_r1500": {
+     "ci95": [
+      6034.924,
+      11874.254833333332
+     ],
+     "decision": "supported_direction",
+     "point": 8734.918666666666
+    },
+    "neutral_r250": {
+     "ci95": [
+      4155.242166666667,
+      9850.609666666667
+     ],
+     "decision": "supported_direction",
+     "point": 6776.585333333333
+    }
+   },
+   "guards": {
+    "pool": {
+     "applies": true,
+     "inventory_file": "results/v22/design/scan_inventory_shape_confirmatory.json",
+     "inventory_pass": true,
+     "oracle_failed_seeds": [
+      635,
+      647
+     ],
+     "oracle_found_total": {
+      "clean": [
+       121,
+       123
+      ],
+      "mild_scan": [
+       121,
+       123
+      ],
+      "noisy_scan": [
+       121,
+       123
+      ]
+     },
+     "oracle_gate_file": "results/v22/design/oracle_gate_confirmatory.json",
+     "oracle_missed": [
+      [
+       635,
+       "[\"j100_vs_i155_break\"]"
+      ],
+      [
+       647,
+       "[\"j100_vs_i155_break\"]"
+      ]
+     ],
+     "oracle_pass": false
+    }
+   },
+   "holm": {
+    "family": [
+     "H2",
+     "H3",
+     "H4",
+     "H5"
+    ],
+    "family_size": 4,
+    "n_with_data": 4,
+    "perm_p": 9.999000099990002e-05,
+    "perm_p_holm": 0.00039996000399960006,
+    "rejects_at_0.05": true
+   },
+   "hypothesis": "H2",
+   "label": "H2: pixel-vision agent vs stateless VLM-OCR floor",
+   "loo_sign_change": false,
+   "primary": {
+    "a": "agent_v2_vlm+glm-flash",
+    "b": "ocr_rules_book4_vlm",
+    "ci95": [
+     4155.242166666667,
+     9850.609666666667
+    ],
+    "ci95_bca": [
+     4471.861999999999,
+     10563.279833333334
+    ],
+    "ci95_stratified": [
+     4541.0845,
+     9138.420166666667
+    ],
+    "excludes_zero": true,
+    "expected_worlds": 60,
+    "loo_range": [
+     5833.332033898305,
+     6891.442711864407
+    ],
+    "lost_worlds_a": [],
+    "lost_worlds_b": [],
+    "mean_a_shared": 7458.437333333333,
+    "mean_b_shared": 681.852,
+    "mode": "permissive",
+    "n_negative": 0,
+    "n_nonzero": 53,
+    "n_positive": 53,
+    "n_strata": 11,
+    "n_worlds": 60,
+    "n_worlds_a": 60,
+    "n_worlds_b": 60,
+    "noise": "noisy_scan",
+    "perm_p": 9.999000099990002e-05,
+    "point": 6776.585333333333,
+    "pool": "v22",
+    "sd_delta": 11320.170706716915,
+    "sign_test_p": 2.220446049250313e-16,
+    "slice": "all",
+    "status": "ok",
+    "top3_abs_share": 0.3193
+   },
+   "retry_sensitivity": {
+    "decision_changes": false,
+    "post_hoc": true,
+    "retried": [
+     {
+      "arm": "agent_v2_vlm+glm-flash",
+      "failed_attempts": [
+       {
+        "error_kind": "fatal",
+        "error_type": "ValidationError",
+        "ts_utc": "2026-11-30T07:18:50Z",
+        "where": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-00-of-04.jsonl#6"
+       }
+      ],
+      "seed": 621,
+      "success_ts_utc": "2026-11-30T11:00:19Z"
+     }
+    ],
+    "rule": "the retried world stays in the registered contrast; the contrast is also shown without it (docs/DECISIONS.md D054, D057)",
+    "with_retried_worlds": {
+     "ci95": [
+      4155.242166666667,
+      9850.609666666667
+     ],
+     "decision": "supported_direction",
+     "excluded_seeds": [],
+     "n_worlds": 60,
+     "perm_p": 9.999000099990002e-05,
+     "point": 6776.585333333333
+    },
+    "without": {
+     "621": {
+      "ci95": [
+       4268.768644067796,
+       10083.703050847458
+      ],
+      "decision": "supported_direction",
+      "excluded_seeds": [
+       621
+      ],
+      "n_worlds": 59,
+      "perm_p": 9.999000099990002e-05,
+      "point": 6882.968135593221
+     }
+    }
+   },
+   "role": "secondary",
+   "two_sided": false,
+   "verdict": "supported"
+  },
+  "H3": {
+   "by_scorer_mode": {
+    "permissive": {
+     "ci95": [
+      -1903.6941666666667,
+      2051.184333333333
+     ],
+     "n_worlds": 60,
+     "perm_p": 0.9984001599840016,
+     "point": -2.716666666666667,
+     "status": "ok"
+    },
+    "strict": {
+     "ci95": [
+      -1930.333,
+      2008.8888333333334
+     ],
+     "n_worlds": 60,
+     "perm_p": 0.9843015698430156,
+     "point": -22.642166666666668,
+     "status": "ok"
+    },
+    "strict_cap1": {
+     "ci95": [
+      -1910.7266666666667,
+      2034.95
+     ],
+     "n_worlds": 60,
+     "perm_p": 0.9939006099390061,
+     "point": -8.353833333333334,
+     "status": "ok"
+    },
+    "strict_cap3": {
+     "ci95": [
+      -1930.333,
+      2008.8888333333334
+     ],
+     "n_worlds": 60,
+     "perm_p": 0.9843015698430156,
+     "point": -22.642166666666668,
+     "status": "ok"
+    }
+   },
+   "completeness": {
+    "lost_a": 0,
+    "lost_b": 0,
+    "max_lost_allowed": 3,
+    "within_limit": true
+   },
+   "decision_bca": "not_resolved",
+   "decision_primary": "not_resolved",
+   "decision_strict_cap3": "not_resolved",
+   "evidential_status": "exploratory",
+   "excluding_oracle_failed_worlds": {
+    "ci95": [
+     -1933.200172413793,
+     2065.4629310344826
+    ],
+    "decision": "not_resolved",
+    "excluded_seeds": [
+     635,
+     647
+    ],
+    "n_worlds": 58,
+    "point": -2.810344827586207,
+    "post_hoc": true
+   },
+   "exploratory_reasons": [
+    "guard 6.1 failed (results/v22/design/oracle_gate_confirmatory.json)"
+   ],
+   "fragile": true,
+   "grid": {
+    "aggressive_r1500": {
+     "ci95": [
+      -5157.991333333333,
+      5010.480333333333
+     ],
+     "decision": "not_resolved",
+     "point": -190.33466666666666
+    },
+    "aggressive_r250": {
+     "ci95": [
+      -5091.154166666666,
+      4845.221833333333
+     ],
+     "decision": "not_resolved",
+     "point": -232.00133333333332
+    },
+    "conservative_r1500": {
+     "ci95": [
+      -778.7823333333333,
+      1149.0925
+     ],
+     "decision": "not_resolved",
+     "point": 130.66416666666666
+    },
+    "conservative_r250": {
+     "ci95": [
+      -639.1158333333333,
+      929.109
+     ],
+     "decision": "not_resolved",
+     "point": 88.9975
+    },
+    "neutral_r1500": {
+     "ci95": [
+      -1980.707,
+      2228.032166666667
+     ],
+     "decision": "not_resolved",
+     "point": 38.95
+    },
+    "neutral_r250": {
+     "ci95": [
+      -1903.6941666666667,
+      2051.184333333333
+     ],
+     "decision": "not_resolved",
+     "point": -2.716666666666667
+    }
+   },
+   "guards": {
+    "pool": {
+     "applies": true,
+     "inventory_file": "results/v22/design/scan_inventory_shape_confirmatory.json",
+     "inventory_pass": true,
+     "oracle_failed_seeds": [
+      635,
+      647
+     ],
+     "oracle_found_total": {
+      "clean": [
+       121,
+       123
+      ],
+      "mild_scan": [
+       121,
+       123
+      ],
+      "noisy_scan": [
+       121,
+       123
+      ]
+     },
+     "oracle_gate_file": "results/v22/design/oracle_gate_confirmatory.json",
+     "oracle_missed": [
+      [
+       635,
+       "[\"j100_vs_i155_break\"]"
+      ],
+      [
+       647,
+       "[\"j100_vs_i155_break\"]"
+      ]
+     ],
+     "oracle_pass": false
+    }
+   },
+   "holm": {
+    "family": [
+     "H2",
+     "H3",
+     "H4",
+     "H5"
+    ],
+    "family_size": 4,
+    "n_with_data": 4,
+    "perm_p": 0.9984001599840016,
+    "perm_p_holm": 0.9984001599840016,
+    "rejects_at_0.05": false
+   },
+   "hypothesis": "H3",
+   "label": "H3: text agent vs pixel-vision agent (scan-class slice)",
+   "loo_sign_change": true,
+   "primary": {
+    "a": "agent_v2_fixed+glm-flash",
+    "b": "agent_v2_vlm+glm-flash",
+    "ci95": [
+     -1903.6941666666667,
+     2051.184333333333
+    ],
+    "ci95_bca": [
+     -1879.9146666666668,
+     2081.5826666666667
+    ],
+    "ci95_stratified": [
+     -1766.9231666666667,
+     1697.9185
+    ],
+    "excludes_zero": false,
+    "expected_worlds": 60,
+    "loo_range": [
+     -575.6535593220339,
+     467.3747457627119
+    ],
+    "lost_worlds_a": [],
+    "lost_worlds_b": [],
+    "mean_a_shared": 5419.763,
+    "mean_b_shared": 5422.479666666667,
+    "mode": "permissive",
+    "n_negative": 21,
+    "n_nonzero": 41,
+    "n_positive": 20,
+    "n_strata": 11,
+    "n_worlds": 60,
+    "n_worlds_a": 60,
+    "n_worlds_b": 60,
+    "noise": "noisy_scan",
+    "perm_p": 0.9984001599840016,
+    "point": -2.716666666666667,
+    "pool": "v22",
+    "sd_delta": 7741.755052867024,
+    "sign_test_p": 1.0,
+    "slice": "scan_classes",
+    "status": "ok",
+    "top3_abs_share": 0.4842
+   },
+   "retry_sensitivity": {
+    "decision_changes": false,
+    "post_hoc": true,
+    "retried": [
+     {
+      "arm": "agent_v2_vlm+glm-flash",
+      "failed_attempts": [
+       {
+        "error_kind": "fatal",
+        "error_type": "ValidationError",
+        "ts_utc": "2026-11-30T07:18:50Z",
+        "where": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-00-of-04.jsonl#6"
+       }
+      ],
+      "seed": 621,
+      "success_ts_utc": "2026-11-30T11:00:19Z"
+     }
+    ],
+    "rule": "the retried world stays in the registered contrast; the contrast is also shown without it (docs/DECISIONS.md D054, D057)",
+    "with_retried_worlds": {
+     "ci95": [
+      -1903.6941666666667,
+      2051.184333333333
+     ],
+     "decision": "not_resolved",
+     "excluded_seeds": [],
+     "n_worlds": 60,
+     "perm_p": 0.9984001599840016,
+     "point": -2.716666666666667
+    },
+    "without": {
+     "621": {
+      "ci95": [
+       -1959.8601694915253,
+       1980.2750847457628
+      ],
+      "decision": "not_resolved",
+      "excluded_seeds": [
+       621
+      ],
+      "n_worlds": 59,
+      "perm_p": 0.9957004299570043,
+      "point": -10.325762711864407
+     }
+    }
+   },
+   "role": "secondary",
+   "two_sided": false,
+   "verdict": "not_resolved"
+  },
+  "H4": {
+   "by_scorer_mode": {
+    "permissive": {
+     "ci95": [
+      918.8795,
+      4369.835666666667
+     ],
+     "n_worlds": 60,
+     "perm_p": 9.999000099990002e-05,
+     "point": 2455.5598333333332,
+     "status": "ok"
+    },
+    "strict": {
+     "ci95": [
+      918.8795,
+      4369.835666666667
+     ],
+     "n_worlds": 60,
+     "perm_p": 9.999000099990002e-05,
+     "point": 2455.5598333333332,
+     "status": "ok"
+    },
+    "strict_cap1": {
+     "ci95": [
+      918.8795,
+      4369.835666666667
+     ],
+     "n_worlds": 60,
+     "perm_p": 9.999000099990002e-05,
+     "point": 2455.5598333333332,
+     "status": "ok"
+    },
+    "strict_cap3": {
+     "ci95": [
+      918.8795,
+      4369.835666666667
+     ],
+     "n_worlds": 60,
+     "perm_p": 9.999000099990002e-05,
+     "point": 2455.5598333333332,
+     "status": "ok"
+    }
+   },
+   "completeness": {
+    "lost_a": 0,
+    "lost_b": 0,
+    "max_lost_allowed": 3,
+    "within_limit": true
+   },
+   "decision_bca": "effect_detected",
+   "decision_primary": "effect_detected",
+   "decision_strict_cap3": "effect_detected",
+   "evidential_status": "exploratory",
+   "excluding_oracle_failed_worlds": {
+    "ci95": [
+     983.995,
+     4565.911034482759
+    ],
+    "decision": "effect_detected",
+    "excluded_seeds": [
+     635,
+     647
+    ],
+    "n_worlds": 58,
+    "point": 2540.2343103448275,
+    "post_hoc": true
+   },
+   "exploratory_reasons": [
+    "guard 6.1 failed (results/v22/design/oracle_gate_confirmatory.json)"
+   ],
+   "fragile": false,
+   "grid": {
+    "aggressive_r1500": {
+     "ci95": [
+      2463.3275,
+      10753.0735
+     ],
+     "decision": "effect_detected",
+     "point": 6173.811833333333
+    },
+    "aggressive_r250": {
+     "ci95": [
+      2169.7678333333333,
+      10461.406833333333
+     ],
+     "decision": "effect_detected",
+     "point": 5861.311833333333
+    },
+    "conservative_r1500": {
+     "ci95": [
+      699.0891666666666,
+      2263.4745
+     ],
+     "decision": "effect_detected",
+     "point": 1405.7586666666666
+    },
+    "conservative_r250": {
+     "ci95": [
+      419.84516666666667,
+      1934.3413333333333
+     ],
+     "decision": "effect_detected",
+     "point": 1093.2586666666666
+    },
+    "neutral_r1500": {
+     "ci95": [
+      1221.3503333333333,
+      4681.024666666666
+     ],
+     "decision": "effect_detected",
+     "point": 2768.0598333333332
+    },
+    "neutral_r250": {
+     "ci95": [
+      918.8795,
+      4369.835666666667
+     ],
+     "decision": "effect_detected",
+     "point": 2455.5598333333332
+    }
+   },
+   "guards": {
+    "pool": {
+     "applies": true,
+     "inventory_file": "results/v22/design/scan_inventory_shape_confirmatory.json",
+     "inventory_pass": true,
+     "oracle_failed_seeds": [
+      635,
+      647
+     ],
+     "oracle_found_total": {
+      "clean": [
+       121,
+       123
+      ],
+      "mild_scan": [
+       121,
+       123
+      ],
+      "noisy_scan": [
+       121,
+       123
+      ]
+     },
+     "oracle_gate_file": "results/v22/design/oracle_gate_confirmatory.json",
+     "oracle_missed": [
+      [
+       635,
+       "[\"j100_vs_i155_break\"]"
+      ],
+      [
+       647,
+       "[\"j100_vs_i155_break\"]"
+      ]
+     ],
+     "oracle_pass": false
+    }
+   },
+   "holm": {
+    "family": [
+     "H2",
+     "H3",
+     "H4",
+     "H5"
+    ],
+    "family_size": 4,
+    "n_with_data": 4,
+    "perm_p": 9.999000099990002e-05,
+    "perm_p_holm": 0.00039996000399960006,
+    "rejects_at_0.05": true
+   },
+   "hypothesis": "H4",
+   "label": "H4: same-binary re-OCR vs deskewed floor",
+   "loo_sign_change": false,
+   "primary": {
+    "a": "ocr_rules_book4_reocr",
+    "b": "ocr_rules_book4_deskew",
+    "ci95": [
+     918.8795,
+     4369.835666666667
+    ],
+    "ci95_bca": [
+     1167.7323333333334,
+     4978.888333333333
+    ],
+    "ci95_stratified": [
+     1192.6474999999998,
+     3936.771
+    ],
+    "excludes_zero": true,
+    "expected_worlds": 60,
+    "loo_range": [
+     1880.2320338983052,
+     2506.012372881356
+    ],
+    "lost_worlds_a": [],
+    "lost_worlds_b": [],
+    "mean_a_shared": 4514.484333333334,
+    "mean_b_shared": 2058.9245,
+    "mode": "permissive",
+    "n_negative": 1,
+    "n_nonzero": 21,
+    "n_positive": 20,
+    "n_strata": 11,
+    "n_worlds": 60,
+    "n_worlds_a": 60,
+    "n_worlds_b": 60,
+    "noise": "noisy_scan",
+    "perm_p": 9.999000099990002e-05,
+    "point": 2455.5598333333332,
+    "pool": "v22",
+    "sd_delta": 6965.309430417724,
+    "sign_test_p": 2.09808349609375e-05,
+    "slice": "all",
+    "status": "ok",
+    "top3_abs_share": 0.5724
+   },
+   "role": "secondary",
+   "two_sided": true,
+   "verdict": "supported"
+  },
+  "H5": {
+   "by_scorer_mode": {
+    "permissive": {
+     "ci95": [
+      3481.106333333333,
+      11841.461666666666
+     ],
+     "n_worlds": 30,
+     "perm_p": 0.000999900009999,
+     "point": 7513.774666666666,
+     "status": "ok"
+    },
+    "strict": {
+     "ci95": [
+      3076.2323333333334,
+      11486.328
+     ],
+     "n_worlds": 30,
+     "perm_p": 0.001999800019998,
+     "point": 7142.88,
+     "status": "ok"
+    },
+    "strict_cap1": {
+     "ci95": [
+      3004.1356666666666,
+      11437.7
+     ],
+     "n_worlds": 30,
+     "perm_p": 0.001999800019998,
+     "point": 7080.894,
+     "status": "ok"
+    },
+    "strict_cap3": {
+     "ci95": [
+      3076.2323333333334,
+      11486.328
+     ],
+     "n_worlds": 30,
+     "perm_p": 0.001999800019998,
+     "point": 7142.88,
+     "status": "ok"
+    }
+   },
+   "companion": {
+    "condition": "point estimate <= 0",
+    "contrast": {
+     "a": "ocr_rules_book4",
+     "b": "agent_v2_fixed+glm-flash",
+     "ci95": [
+      -9470.300166666666,
+      -3918.1433333333334
+     ],
+     "ci95_bca": [
+      -10087.4205,
+      -4248.134166666667
+     ],
+     "ci95_stratified": [
+      -8442.092666666667,
+      -4625.323833333333
+     ],
+     "excludes_zero": true,
+     "expected_worlds": 60,
+     "loo_range": [
+      -6561.630847457626,
+      -5576.554745762712
+     ],
+     "lost_worlds_a": [],
+     "lost_worlds_b": [],
+     "mean_a_shared": 681.852,
+     "mean_b_shared": 7134.122333333334,
+     "mode": "permissive",
+     "n_negative": 52,
+     "n_nonzero": 52,
+     "n_positive": 0,
+     "n_strata": 11,
+     "n_worlds": 60,
+     "n_worlds_a": 60,
+     "n_worlds_b": 60,
+     "noise": "clean",
+     "perm_p": 9.999000099990002e-05,
+     "point": -6452.270333333333,
+     "pool": "v22",
+     "sd_delta": 10944.720542480894,
+     "sign_test_p": 4.440892098500626e-16,
+     "slice": "all",
+     "status": "ok",
+     "top3_abs_share": 0.3315
+    },
+    "holds": true
+   },
+   "completeness": {
+    "lost_a": 0,
+    "lost_b": 0,
+    "max_lost_allowed": 2,
+    "within_limit": true
+   },
+   "decision_bca": "supported_direction",
+   "decision_primary": "supported_direction",
+   "decision_strict_cap3": "supported_direction",
+   "evidential_status": "exploratory",
+   "exploratory_reasons": [
+    "guard 6.1 failed (results/v22/design/oracle_gate_confirmatory.json)"
+   ],
+   "fragile": false,
+   "grid": {
+    "aggressive_r1500": {
+     "ci95": [
+      8053.736,
+      30506.407333333333
+     ],
+     "decision": "supported_direction",
+     "point": 18924.52566666667
+    },
+    "aggressive_r250": {
+     "ci95": [
+      10107.589666666667,
+      32239.997333333333
+     ],
+     "decision": "supported_direction",
+     "point": 20799.52566666667
+    },
+    "conservative_r1500": {
+     "ci95": [
+      -1332.3796666666667,
+      2011.66
+     ],
+     "decision": "not_resolved",
+     "point": 324.47633333333334
+    },
+    "conservative_r250": {
+     "ci95": [
+      811.8353333333333,
+      3682.0693333333334
+     ],
+     "decision": "supported_direction",
+     "point": 2199.4763333333335
+    },
+    "neutral_r1500": {
+     "ci95": [
+      1399.7003333333334,
+      10122.152333333333
+     ],
+     "decision": "supported_direction",
+     "point": 5638.774666666666
+    },
+    "neutral_r250": {
+     "ci95": [
+      3481.106333333333,
+      11841.461666666666
+     ],
+     "decision": "supported_direction",
+     "point": 7513.774666666666
+    }
+   },
+   "guards": {
+    "companion_pool": {
+     "applies": true,
+     "inventory_file": "results/v22/design/scan_inventory_shape_confirmatory.json",
+     "inventory_pass": true,
+     "oracle_failed_seeds": [
+      635,
+      647
+     ],
+     "oracle_found_total": {
+      "clean": [
+       121,
+       123
+      ],
+      "mild_scan": [
+       121,
+       123
+      ],
+      "noisy_scan": [
+       121,
+       123
+      ]
+     },
+     "oracle_gate_file": "results/v22/design/oracle_gate_confirmatory.json",
+     "oracle_missed": [
+      [
+       635,
+       "[\"j100_vs_i155_break\"]"
+      ],
+      [
+       647,
+       "[\"j100_vs_i155_break\"]"
+      ]
+     ],
+     "oracle_pass": false
+    },
+    "pool": {
+     "applies": true,
+     "inventory_file": "results/v22/design/scan_inventory_shape_subtle.json",
+     "inventory_pass": true,
+     "oracle_failed_seeds": [],
+     "oracle_found_total": {
+      "clean": [
+       75,
+       75
+      ],
+      "mild_scan": [
+       75,
+       75
+      ],
+      "noisy_scan": [
+       75,
+       75
+      ]
+     },
+     "oracle_gate_file": "results/v22/design/oracle_gate_subtle.json",
+     "oracle_missed": [],
+     "oracle_pass": true
+    }
+   },
+   "holm": {
+    "family": [
+     "H2",
+     "H3",
+     "H4",
+     "H5"
+    ],
+    "family_size": 4,
+    "n_with_data": 4,
+    "perm_p": 0.000999900009999,
+    "perm_p_holm": 0.001999800019998,
+    "rejects_at_0.05": true
+   },
+   "hypothesis": "H5",
+   "label": "H5: strong floor vs text agent (subtle clean; confirmatory clean as point condition)",
+   "loo_sign_change": false,
+   "primary": {
+    "a": "ocr_rules_book4",
+    "b": "agent_v2_fixed+glm-flash",
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "excludes_zero": true,
+    "expected_worlds": 30,
+    "loo_range": [
+     6608.379655172414,
+     8145.517931034482
+    ],
+    "lost_worlds_a": [],
+    "lost_worlds_b": [],
+    "mean_a_shared": 15425.645666666667,
+    "mean_b_shared": 7911.871,
+    "mode": "permissive",
+    "n_negative": 12,
+    "n_nonzero": 30,
+    "n_positive": 18,
+    "n_strata": 7,
+    "n_worlds": 30,
+    "n_worlds_a": 30,
+    "n_worlds_b": 30,
+    "noise": "clean",
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "pool": "v22_subtle",
+    "sd_delta": 11726.176328853186,
+    "sign_test_p": 0.361594608053565,
+    "slice": "all",
+    "status": "ok",
+    "top3_abs_share": 0.3333
+   },
+   "role": "secondary",
+   "two_sided": false,
+   "verdict": "supported"
+  }
+ },
+ "inputs": {
+  "contrasts": {
+   "path": "results/v22/prereg_v3_contrasts.json",
+   "sha256": "4990ea70bd2e223aa3ba07dd5403120a3a2f0797b8b2d26383aef994091a0c55"
+  },
+  "episodes": {
+   "path": "results/v22/episodes_v22.jsonl",
+   "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+  },
+  "integration_checks": {
+   "path": "results/v22/merged/INTEGRATION_CHECKS.json",
+   "sha256": "82392bad9cedec897a4184a081abccaf7a960f7ebf150ca97c8e1d813681b747"
+  }
+ },
+ "primary_scorer_mode": "permissive",
+ "registration": "PRE-REGISTRATION-V3.md",
+ "retried_after_non_provider_error": [
+  {
+   "arm": "agent_v2_vlm+glm-flash",
+   "episode": 0,
+   "failed_attempts": [
+    {
+     "error_kind": "fatal",
+     "error_type": "ValidationError",
+     "ts_utc": "2026-11-30T07:18:50Z",
+     "where": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-00-of-04.jsonl#6"
+    }
+   ],
+   "noise": "noisy_scan",
+   "pool": "v22",
+   "seed": 621,
+   "success_ts_utc": "2026-11-30T11:00:19Z"
+  },
+  {
+   "arm": "agent_v2_vlm_book4+glm-flash",
+   "episode": 0,
+   "failed_attempts": [
+    {
+     "error_kind": "fatal",
+     "error_type": "ModuleNotFoundError",
+     "ts_utc": "2026-11-30T07:04:13Z",
+     "where": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl#1"
+    }
+   ],
+   "noise": "noisy_scan",
+   "pool": "v22",
+   "seed": 601,
+   "success_ts_utc": "2026-11-30T07:08:07Z"
+  }
+ ],
+ "robustness_scorer_mode": "strict_cap3",
+ "schema": "malha-v22-registered-1",
+ "tag": "prereg-v3"
+}

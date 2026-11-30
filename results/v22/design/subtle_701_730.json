@@ -1,0 +1,668 @@
+{
+ "design_version": "v22-design-1",
+ "slice": "subtle",
+ "gen_version_required": "2.2",
+ "lexical_profile": "subtle",
+ "evidence": true,
+ "worlds": [
+  {
+   "seed": 701,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "expense_personal_mixed",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "expense_personal_mixed",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": [
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 702,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "layout_violation",
+    "scan_personal_expense",
+    "expense_personal_mixed"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "expense_personal_mixed"
+   ],
+   "other_classes": [
+    "layout_violation"
+   ],
+   "scan_classes": [
+    "scan_personal_expense"
+   ],
+   "book_classes": [
+    "layout_violation",
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 703,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "lexical_classes": [
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "book_classes": [
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 704,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "nfe_value_mismatch",
+    "expense_personal_mixed",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "expense_personal_mixed",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [
+    "nfe_value_mismatch"
+   ],
+   "scan_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": [
+    "nfe_value_mismatch",
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 705,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": []
+  },
+  {
+   "seed": 706,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "pis_cofins_ineligible_credit",
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [
+    "pis_cofins_ineligible_credit"
+   ],
+   "scan_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": [
+    "pis_cofins_ineligible_credit"
+   ]
+  },
+  {
+   "seed": 707,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "book_classes": []
+  },
+  {
+   "seed": 708,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "unbalanced_entry",
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "other_classes": [
+    "unbalanced_entry"
+   ],
+   "scan_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "book_classes": [
+    "unbalanced_entry"
+   ]
+  },
+  {
+   "seed": 709,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "lexical_classes": [
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "book_classes": [
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 710,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "apuracao_vs_dre",
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "lexical_classes": [
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "other_classes": [
+    "apuracao_vs_dre"
+   ],
+   "scan_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "book_classes": [
+    "apuracao_vs_dre",
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 711,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "lexical_classes": [
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "book_classes": [
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 712,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "coa_referencial_gap",
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [
+    "coa_referencial_gap"
+   ],
+   "scan_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": [
+    "coa_referencial_gap"
+   ]
+  },
+  {
+   "seed": 713,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "expense_personal_mixed",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "expense_personal_mixed",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": [
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 714,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_value_alteration",
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [
+    "scan_value_alteration"
+   ],
+   "scan_classes": [
+    "scan_value_alteration",
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": []
+  },
+  {
+   "seed": 715,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": []
+  },
+  {
+   "seed": 716,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "transitoria_parking",
+    "scan_personal_expense",
+    "expense_personal_mixed"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "expense_personal_mixed"
+   ],
+   "other_classes": [
+    "transitoria_parking"
+   ],
+   "scan_classes": [
+    "scan_personal_expense"
+   ],
+   "book_classes": [
+    "transitoria_parking",
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 717,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": []
+  },
+  {
+   "seed": 718,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "cutoff_violation",
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [
+    "cutoff_violation"
+   ],
+   "scan_classes": [
+    "scan_ineligible_credit_desc",
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": [
+    "cutoff_violation"
+   ]
+  },
+  {
+   "seed": 719,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_personal_expense",
+    "expense_personal_mixed"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "expense_personal_mixed"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_personal_expense"
+   ],
+   "book_classes": [
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 720,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "duplicate_posting",
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "other_classes": [
+    "duplicate_posting"
+   ],
+   "scan_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "book_classes": [
+    "duplicate_posting"
+   ]
+  },
+  {
+   "seed": 721,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": []
+  },
+  {
+   "seed": 722,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "unrecorded_nfe",
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "other_classes": [
+    "unrecorded_nfe"
+   ],
+   "scan_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "book_classes": [
+    "unrecorded_nfe"
+   ]
+  },
+  {
+   "seed": 723,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": []
+  },
+  {
+   "seed": 724,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "control_total_forgery",
+    "expense_personal_mixed",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "expense_personal_mixed",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [
+    "control_total_forgery"
+   ],
+   "scan_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": [
+    "control_total_forgery",
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 725,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_personal_expense",
+    "expense_personal_mixed"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "expense_personal_mixed"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_personal_expense"
+   ],
+   "book_classes": [
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 726,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "sequence_gap",
+    "scan_personal_expense",
+    "expense_personal_mixed"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "expense_personal_mixed"
+   ],
+   "other_classes": [
+    "sequence_gap"
+   ],
+   "scan_classes": [
+    "scan_personal_expense"
+   ],
+   "book_classes": [
+    "sequence_gap",
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 727,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "expense_personal_mixed",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "expense_personal_mixed",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": [
+    "expense_personal_mixed"
+   ]
+  },
+  {
+   "seed": 728,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "participant_master_break",
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "other_classes": [
+    "participant_master_break"
+   ],
+   "scan_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "book_classes": [
+    "participant_master_break"
+   ]
+  },
+  {
+   "seed": 729,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "lexical_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "other_classes": [],
+   "scan_classes": [
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": []
+  },
+  {
+   "seed": 730,
+   "lexical_profile": "subtle",
+   "defect_classes": [
+    "j100_vs_i155_break",
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "lexical_classes": [
+    "scan_ineligible_credit_desc",
+    "expense_personal_mixed"
+   ],
+   "other_classes": [
+    "j100_vs_i155_break"
+   ],
+   "scan_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "book_classes": [
+    "j100_vs_i155_break",
+    "expense_personal_mixed"
+   ]
+  }
+ ],
+ "summary": {
+  "n_worlds": 30,
+  "seed_min": 701,
+  "seed_max": 730,
+  "n_defects_total": 75,
+  "defects_per_world_distribution": {
+   "2": 15,
+   "3": 15
+  },
+  "scan_defects_per_world_distribution": {
+   "1": 15,
+   "2": 14,
+   "3": 1
+  },
+  "worlds_per_class": {
+   "unbalanced_entry": 1,
+   "coa_referencial_gap": 1,
+   "j100_vs_i155_break": 1,
+   "duplicate_posting": 1,
+   "unrecorded_nfe": 1,
+   "nfe_value_mismatch": 1,
+   "apuracao_vs_dre": 1,
+   "participant_master_break": 1,
+   "cutoff_violation": 1,
+   "pis_cofins_ineligible_credit": 1,
+   "transitoria_parking": 1,
+   "expense_personal_mixed": 15,
+   "layout_violation": 1,
+   "control_total_forgery": 1,
+   "sequence_gap": 1,
+   "scan_personal_expense": 15,
+   "scan_cutoff_delivery": 15,
+   "scan_value_alteration": 1,
+   "scan_ineligible_credit_desc": 15
+  }
+ },
+ "design_sha256": "30bc95055cf2374dfc1b40bbb96fe60d08db731c9685f59c72115d87b0a3f2e9"
+}

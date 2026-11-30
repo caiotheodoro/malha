@@ -1,0 +1,36 @@
+2026-11-30T07:38:37Z probe legacy noisy_scan
+vlm-ocr transcribe [legacy_v21]: 1 images to request
+1/1 {'ok': 0, 'failed': 0, 'error': 1, 'cached': 0}
+1 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:38:40Z probe failed (quota/transport); sleeping 600s
+2026-11-30T07:48:40Z probe legacy noisy_scan
+vlm-ocr transcribe [legacy_v21]: 1 images to request
+1/1 {'ok': 0, 'failed': 0, 'error': 1, 'cached': 0}
+1 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:48:41Z probe failed (quota/transport); sleeping 600s
+2026-11-30T07:58:41Z probe legacy noisy_scan
+vlm-ocr transcribe [legacy_v21]: 1 images to request
+1/1 {'ok': 0, 'failed': 0, 'error': 1, 'cached': 0}
+1 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:58:43Z probe failed (quota/transport); sleeping 600s
+2026-11-30T08:08:43Z probe legacy noisy_scan
+vlm-ocr transcribe [legacy_v21]: 1 images to request
+1/1 {'ok': 0, 'failed': 0, 'error': 1, 'cached': 0}
+1 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T08:08:45Z probe failed (quota/transport); sleeping 600s
+2026-11-30T08:18:45Z probe legacy noisy_scan
+vlm-ocr transcribe [legacy_v21]: 1 images to request
+1/1 {'ok': 0, 'failed': 0, 'error': 1, 'cached': 0}
+1 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T08:18:46Z probe failed (quota/transport); sleeping 600s
+2026-11-30T08:28:46Z probe legacy noisy_scan
+vlm-ocr transcribe [legacy_v21]: 1 images to request
+1/1 {'ok': 0, 'failed': 0, 'error': 1, 'cached': 0}
+1 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T08:28:49Z probe failed (quota/transport); sleeping 600s
+2026-11-30T08:38:49Z probe legacy noisy_scan
+vlm-ocr transcribe [legacy_v21]: 1 images to request
+1/1 {'ok': 0, 'failed': 0, 'error': 1, 'cached': 0}
+1 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T08:38:50Z probe failed (quota/transport); sleeping 600s
+2026-11-30T08:41:33Z resumer (pid 531773) and finalize watcher (pid 540177) stopped by measurement-continuation; VLM cells are now driven by results/v22/continuation/continue.py in priority order

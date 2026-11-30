@@ -1,0 +1,178 @@
+2026-11-30T07:06:21Z vlm subtle mild_scan pass 1
+vlm-ocr transcribe [subtle]: 600 images to request
+20/600 {'ok': 19, 'failed': 0, 'error': 1, 'cached': 0}
+40/600 {'ok': 38, 'failed': 0, 'error': 2, 'cached': 0}
+60/600 {'ok': 56, 'failed': 0, 'error': 4, 'cached': 0}
+80/600 {'ok': 75, 'failed': 0, 'error': 5, 'cached': 0}
+100/600 {'ok': 88, 'failed': 0, 'error': 12, 'cached': 0}
+120/600 {'ok': 106, 'failed': 0, 'error': 14, 'cached': 0}
+140/600 {'ok': 126, 'failed': 0, 'error': 14, 'cached': 0}
+160/600 {'ok': 143, 'failed': 0, 'error': 17, 'cached': 0}
+180/600 {'ok': 161, 'failed': 0, 'error': 19, 'cached': 0}
+200/600 {'ok': 167, 'failed': 0, 'error': 33, 'cached': 0}
+220/600 {'ok': 186, 'failed': 0, 'error': 34, 'cached': 0}
+240/600 {'ok': 206, 'failed': 0, 'error': 34, 'cached': 0}
+260/600 {'ok': 220, 'failed': 0, 'error': 40, 'cached': 0}
+280/600 {'ok': 232, 'failed': 0, 'error': 48, 'cached': 0}
+300/600 {'ok': 249, 'failed': 0, 'error': 51, 'cached': 0}
+320/600 {'ok': 263, 'failed': 0, 'error': 57, 'cached': 0}
+340/600 {'ok': 280, 'failed': 0, 'error': 60, 'cached': 0}
+360/600 {'ok': 300, 'failed': 0, 'error': 60, 'cached': 0}
+380/600 {'ok': 318, 'failed': 0, 'error': 62, 'cached': 0}
+400/600 {'ok': 330, 'failed': 0, 'error': 70, 'cached': 0}
+420/600 {'ok': 345, 'failed': 0, 'error': 75, 'cached': 0}
+440/600 {'ok': 365, 'failed': 0, 'error': 75, 'cached': 0}
+460/600 {'ok': 384, 'failed': 0, 'error': 76, 'cached': 0}
+480/600 {'ok': 404, 'failed': 0, 'error': 76, 'cached': 0}
+500/600 {'ok': 424, 'failed': 0, 'error': 76, 'cached': 0}
+520/600 {'ok': 435, 'failed': 0, 'error': 85, 'cached': 0}
+540/600 {'ok': 448, 'failed': 0, 'error': 92, 'cached': 0}
+560/600 {'ok': 468, 'failed': 0, 'error': 92, 'cached': 0}
+580/600 {'ok': 488, 'failed': 0, 'error': 92, 'cached': 0}
+600/600 {'ok': 507, 'failed': 0, 'error': 93, 'cached': 0}
+93 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:17:26Z vlm subtle mild_scan pass 2
+vlm-ocr transcribe [subtle]: 93 images to request
+20/93 {'ok': 20, 'failed': 0, 'error': 0, 'cached': 0}
+40/93 {'ok': 39, 'failed': 0, 'error': 1, 'cached': 0}
+60/93 {'ok': 53, 'failed': 0, 'error': 7, 'cached': 0}
+80/93 {'ok': 73, 'failed': 0, 'error': 7, 'cached': 0}
+93/93 {'ok': 86, 'failed': 0, 'error': 7, 'cached': 0}
+7 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:21:07Z vlm subtle mild_scan pass 3
+vlm-ocr transcribe [subtle]: 7 images to request
+7/7 {'ok': 7, 'failed': 0, 'error': 0, 'cached': 0}
+2026-11-30T07:21:15Z vlm subtle mild_scan COMPLETE
+2026-11-30T07:21:15Z vlm confirmatory mild_scan pass 1
+vlm-ocr transcribe [confirmatory]: 1200 images to request
+20/1200 {'ok': 17, 'failed': 0, 'error': 3, 'cached': 0}
+40/1200 {'ok': 34, 'failed': 0, 'error': 6, 'cached': 0}
+60/1200 {'ok': 47, 'failed': 0, 'error': 13, 'cached': 0}
+80/1200 {'ok': 63, 'failed': 0, 'error': 17, 'cached': 0}
+100/1200 {'ok': 75, 'failed': 0, 'error': 25, 'cached': 0}
+120/1200 {'ok': 86, 'failed': 0, 'error': 34, 'cached': 0}
+140/1200 {'ok': 106, 'failed': 0, 'error': 34, 'cached': 0}
+160/1200 {'ok': 126, 'failed': 0, 'error': 34, 'cached': 0}
+180/1200 {'ok': 145, 'failed': 0, 'error': 35, 'cached': 0}
+200/1200 {'ok': 160, 'failed': 0, 'error': 40, 'cached': 0}
+220/1200 {'ok': 180, 'failed': 0, 'error': 40, 'cached': 0}
+240/1200 {'ok': 200, 'failed': 0, 'error': 40, 'cached': 0}
+260/1200 {'ok': 218, 'failed': 0, 'error': 42, 'cached': 0}
+280/1200 {'ok': 238, 'failed': 0, 'error': 42, 'cached': 0}
+300/1200 {'ok': 258, 'failed': 0, 'error': 42, 'cached': 0}
+320/1200 {'ok': 278, 'failed': 0, 'error': 42, 'cached': 0}
+340/1200 {'ok': 298, 'failed': 0, 'error': 42, 'cached': 0}
+360/1200 {'ok': 315, 'failed': 0, 'error': 45, 'cached': 0}
+380/1200 {'ok': 335, 'failed': 0, 'error': 45, 'cached': 0}
+400/1200 {'ok': 355, 'failed': 0, 'error': 45, 'cached': 0}
+420/1200 {'ok': 375, 'failed': 0, 'error': 45, 'cached': 0}
+440/1200 {'ok': 393, 'failed': 0, 'error': 47, 'cached': 0}
+460/1200 {'ok': 409, 'failed': 0, 'error': 51, 'cached': 0}
+480/1200 {'ok': 429, 'failed': 0, 'error': 51, 'cached': 0}
+500/1200 {'ok': 449, 'failed': 0, 'error': 51, 'cached': 0}
+520/1200 {'ok': 468, 'failed': 0, 'error': 52, 'cached': 0}
+540/1200 {'ok': 486, 'failed': 0, 'error': 54, 'cached': 0}
+560/1200 {'ok': 506, 'failed': 0, 'error': 54, 'cached': 0}
+580/1200 {'ok': 526, 'failed': 0, 'error': 54, 'cached': 0}
+600/1200 {'ok': 546, 'failed': 0, 'error': 54, 'cached': 0}
+620/1200 {'ok': 566, 'failed': 0, 'error': 54, 'cached': 0}
+640/1200 {'ok': 569, 'failed': 0, 'error': 71, 'cached': 0}
+660/1200 {'ok': 569, 'failed': 0, 'error': 91, 'cached': 0}
+680/1200 {'ok': 569, 'failed': 0, 'error': 111, 'cached': 0}
+700/1200 {'ok': 569, 'failed': 0, 'error': 131, 'cached': 0}
+720/1200 {'ok': 569, 'failed': 0, 'error': 151, 'cached': 0}
+740/1200 {'ok': 569, 'failed': 0, 'error': 171, 'cached': 0}
+760/1200 {'ok': 569, 'failed': 0, 'error': 191, 'cached': 0}
+780/1200 {'ok': 569, 'failed': 0, 'error': 211, 'cached': 0}
+800/1200 {'ok': 569, 'failed': 0, 'error': 231, 'cached': 0}
+820/1200 {'ok': 569, 'failed': 0, 'error': 251, 'cached': 0}
+840/1200 {'ok': 569, 'failed': 0, 'error': 271, 'cached': 0}
+860/1200 {'ok': 569, 'failed': 0, 'error': 291, 'cached': 0}
+880/1200 {'ok': 569, 'failed': 0, 'error': 311, 'cached': 0}
+900/1200 {'ok': 569, 'failed': 0, 'error': 331, 'cached': 0}
+920/1200 {'ok': 569, 'failed': 0, 'error': 351, 'cached': 0}
+940/1200 {'ok': 569, 'failed': 0, 'error': 371, 'cached': 0}
+960/1200 {'ok': 569, 'failed': 0, 'error': 391, 'cached': 0}
+980/1200 {'ok': 569, 'failed': 0, 'error': 411, 'cached': 0}
+1000/1200 {'ok': 569, 'failed': 0, 'error': 431, 'cached': 0}
+1020/1200 {'ok': 569, 'failed': 0, 'error': 451, 'cached': 0}
+1040/1200 {'ok': 569, 'failed': 0, 'error': 471, 'cached': 0}
+1060/1200 {'ok': 569, 'failed': 0, 'error': 491, 'cached': 0}
+1080/1200 {'ok': 569, 'failed': 0, 'error': 511, 'cached': 0}
+1100/1200 {'ok': 569, 'failed': 0, 'error': 531, 'cached': 0}
+1120/1200 {'ok': 569, 'failed': 0, 'error': 551, 'cached': 0}
+1140/1200 {'ok': 569, 'failed': 0, 'error': 571, 'cached': 0}
+1160/1200 {'ok': 569, 'failed': 0, 'error': 591, 'cached': 0}
+1180/1200 {'ok': 569, 'failed': 0, 'error': 611, 'cached': 0}
+1200/1200 {'ok': 569, 'failed': 0, 'error': 631, 'cached': 0}
+631 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:34:48Z vlm confirmatory mild_scan pass 2
+vlm-ocr transcribe [confirmatory]: 631 images to request
+20/631 {'ok': 0, 'failed': 0, 'error': 20, 'cached': 0}
+40/631 {'ok': 0, 'failed': 0, 'error': 40, 'cached': 0}
+60/631 {'ok': 0, 'failed': 0, 'error': 60, 'cached': 0}
+80/631 {'ok': 0, 'failed': 0, 'error': 80, 'cached': 0}
+100/631 {'ok': 0, 'failed': 0, 'error': 100, 'cached': 0}
+120/631 {'ok': 0, 'failed': 0, 'error': 120, 'cached': 0}
+140/631 {'ok': 0, 'failed': 0, 'error': 140, 'cached': 0}
+160/631 {'ok': 0, 'failed': 0, 'error': 160, 'cached': 0}
+180/631 {'ok': 0, 'failed': 0, 'error': 180, 'cached': 0}
+200/631 {'ok': 0, 'failed': 0, 'error': 200, 'cached': 0}
+220/631 {'ok': 0, 'failed': 0, 'error': 220, 'cached': 0}
+240/631 {'ok': 0, 'failed': 0, 'error': 240, 'cached': 0}
+260/631 {'ok': 0, 'failed': 0, 'error': 260, 'cached': 0}
+280/631 {'ok': 0, 'failed': 0, 'error': 280, 'cached': 0}
+300/631 {'ok': 0, 'failed': 0, 'error': 300, 'cached': 0}
+320/631 {'ok': 0, 'failed': 0, 'error': 320, 'cached': 0}
+340/631 {'ok': 0, 'failed': 0, 'error': 340, 'cached': 0}
+360/631 {'ok': 0, 'failed': 0, 'error': 360, 'cached': 0}
+380/631 {'ok': 0, 'failed': 0, 'error': 380, 'cached': 0}
+400/631 {'ok': 0, 'failed': 0, 'error': 400, 'cached': 0}
+420/631 {'ok': 0, 'failed': 0, 'error': 420, 'cached': 0}
+440/631 {'ok': 0, 'failed': 0, 'error': 440, 'cached': 0}
+460/631 {'ok': 0, 'failed': 0, 'error': 460, 'cached': 0}
+480/631 {'ok': 0, 'failed': 0, 'error': 480, 'cached': 0}
+500/631 {'ok': 0, 'failed': 0, 'error': 500, 'cached': 0}
+520/631 {'ok': 0, 'failed': 0, 'error': 520, 'cached': 0}
+540/631 {'ok': 0, 'failed': 0, 'error': 540, 'cached': 0}
+560/631 {'ok': 0, 'failed': 0, 'error': 560, 'cached': 0}
+580/631 {'ok': 0, 'failed': 0, 'error': 580, 'cached': 0}
+600/631 {'ok': 0, 'failed': 0, 'error': 600, 'cached': 0}
+620/631 {'ok': 0, 'failed': 0, 'error': 620, 'cached': 0}
+631/631 {'ok': 0, 'failed': 0, 'error': 631, 'cached': 0}
+631 transport/quota errors; rerun to resume (completed images are cached)
+2026-11-30T07:38:33Z vlm confirmatory mild_scan pass 3
+vlm-ocr transcribe [confirmatory]: 631 images to request
+20/631 {'ok': 0, 'failed': 0, 'error': 20, 'cached': 0}
+40/631 {'ok': 0, 'failed': 0, 'error': 40, 'cached': 0}
+60/631 {'ok': 0, 'failed': 0, 'error': 60, 'cached': 0}
+80/631 {'ok': 0, 'failed': 0, 'error': 80, 'cached': 0}
+100/631 {'ok': 0, 'failed': 0, 'error': 100, 'cached': 0}
+120/631 {'ok': 0, 'failed': 0, 'error': 120, 'cached': 0}
+140/631 {'ok': 0, 'failed': 0, 'error': 140, 'cached': 0}
+160/631 {'ok': 0, 'failed': 0, 'error': 160, 'cached': 0}
+180/631 {'ok': 0, 'failed': 0, 'error': 180, 'cached': 0}
+200/631 {'ok': 0, 'failed': 0, 'error': 200, 'cached': 0}
+220/631 {'ok': 0, 'failed': 0, 'error': 220, 'cached': 0}
+240/631 {'ok': 0, 'failed': 0, 'error': 240, 'cached': 0}
+260/631 {'ok': 0, 'failed': 0, 'error': 260, 'cached': 0}
+280/631 {'ok': 0, 'failed': 0, 'error': 280, 'cached': 0}
+300/631 {'ok': 0, 'failed': 0, 'error': 300, 'cached': 0}
+320/631 {'ok': 0, 'failed': 0, 'error': 320, 'cached': 0}
+340/631 {'ok': 0, 'failed': 0, 'error': 340, 'cached': 0}
+360/631 {'ok': 0, 'failed': 0, 'error': 360, 'cached': 0}
+380/631 {'ok': 0, 'failed': 0, 'error': 380, 'cached': 0}
+400/631 {'ok': 0, 'failed': 0, 'error': 400, 'cached': 0}
+420/631 {'ok': 0, 'failed': 0, 'error': 420, 'cached': 0}
+440/631 {'ok': 0, 'failed': 0, 'error': 440, 'cached': 0}
+460/631 {'ok': 0, 'failed': 0, 'error': 460, 'cached': 0}
+480/631 {'ok': 0, 'failed': 0, 'error': 480, 'cached': 0}
+500/631 {'ok': 0, 'failed': 0, 'error': 500, 'cached': 0}
+520/631 {'ok': 0, 'failed': 0, 'error': 520, 'cached': 0}
+540/631 {'ok': 0, 'failed': 0, 'error': 540, 'cached': 0}
+560/631 {'ok': 0, 'failed': 0, 'error': 560, 'cached': 0}
+580/631 {'ok': 0, 'failed': 0, 'error': 580, 'cached': 0}
+600/631 {'ok': 0, 'failed': 0, 'error': 600, 'cached': 0}
+620/631 {'ok': 0, 'failed': 0, 'error': 620, 'cached': 0}
+631/631 {'ok': 0, 'failed': 0, 'error': 631, 'cached': 0}
+631 transport/quota errors; rerun to resume (completed images are cached)

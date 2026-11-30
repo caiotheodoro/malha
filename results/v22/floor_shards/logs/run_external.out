@@ -1,0 +1,9 @@
+v22 cache tess_raw done rc_all=0
+v22 cache tess_deskew done rc_all=0
+v22 eval done rc_all=0
+v22_subtle cache tess_raw done rc_all=0
+v22_subtle cache tess_deskew done rc_all=0
+v22_subtle eval done rc_all=0
+legacy_v2 cache tess_raw done rc_all=0
+legacy_v2 cache tess_deskew done rc_all=0
+legacy_v2 eval done rc_all=0

@@ -1,0 +1,45 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# secrets — never commit
+.env
+.env.*
+!.env.template
+
+# generated artifacts (worlds, trajectories, runs) — regenerated, not committed
+results/generated/
+worlds/
+artifacts/
+data/raw/
+*.parquet
+
+# local
+.DS_Store
+models/
+models/
+
+# local final RL adapter weights; publish through artifact release, not git
+training/mlx_adapter_grpo_corrected/adapters.safetensors
+
+# v2.2 lane outputs that stay on the VM (D054): transcript caches, trajectories, locks
+results/v22/floor_shards/external/cache/
+# Tesseract caches are regenerable (`run_vlm_ocr_floor.py ocr-cache`); VLM
+# transcripts are provider output and are NOT regenerable, so they are committed:
+# every complete cell (D055) and, since D057, the partial transcripts of the two
+# cells that are still incomplete, which feed no arm but are what the
+# completeness table counts.
+results/v22/vlm_ocr_shards/cache/*/tess_*/
+results/v2/vlm_ocr/cache/*/tess_*/
+results/v22/traj/
+results/v22/frontier_traj/
+results/v2/pool/
+*.jsonl.lock
+# live logs of the continuation orchestrator (appended while it waits/runs); a snapshot of the probe log is committed beside them
+results/v22/continuation/logs/

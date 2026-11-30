@@ -1,0 +1,4 @@
+wrote results/v22/design/scan_inventory_shape_confirmatory.json pass=True
+wrote results/v22/design/oracle_gate_confirmatory.json pass=False
+wrote results/v22/design/scan_inventory_shape_subtle.json pass=True
+wrote results/v22/design/oracle_gate_subtle.json pass=True

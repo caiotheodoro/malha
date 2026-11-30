@@ -1,0 +1,112 @@
+{
+ "design_version": "v22-design-1",
+ "slice": "smoke",
+ "gen_version_required": "2.2",
+ "lexical_profile": "overt",
+ "evidence": false,
+ "worlds": [
+  {
+   "seed": 101,
+   "lexical_profile": "overt",
+   "defect_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "scan_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "book_classes": []
+  },
+  {
+   "seed": 102,
+   "lexical_profile": "overt",
+   "defect_classes": [
+    "control_total_forgery",
+    "scan_ineligible_credit_desc"
+   ],
+   "scan_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "book_classes": [
+    "control_total_forgery"
+   ]
+  },
+  {
+   "seed": 103,
+   "lexical_profile": "overt",
+   "defect_classes": [
+    "scan_personal_expense",
+    "scan_value_alteration"
+   ],
+   "scan_classes": [
+    "scan_personal_expense",
+    "scan_value_alteration"
+   ],
+   "book_classes": []
+  },
+  {
+   "seed": 104,
+   "lexical_profile": "overt",
+   "defect_classes": [
+    "j100_vs_i155_break",
+    "pis_cofins_ineligible_credit",
+    "scan_value_alteration"
+   ],
+   "scan_classes": [
+    "scan_value_alteration"
+   ],
+   "book_classes": [
+    "j100_vs_i155_break",
+    "pis_cofins_ineligible_credit"
+   ]
+  },
+  {
+   "seed": 105,
+   "lexical_profile": "overt",
+   "defect_classes": [
+    "nfe_value_mismatch"
+   ],
+   "scan_classes": [],
+   "book_classes": [
+    "nfe_value_mismatch"
+   ]
+  }
+ ],
+ "summary": {
+  "n_worlds": 5,
+  "seed_min": 101,
+  "seed_max": 105,
+  "n_defects_total": 9,
+  "defects_per_world_distribution": {
+   "1": 2,
+   "2": 2,
+   "3": 1
+  },
+  "scan_defects_per_world_distribution": {
+   "0": 1,
+   "1": 3,
+   "2": 1
+  },
+  "worlds_per_class": {
+   "unbalanced_entry": 0,
+   "coa_referencial_gap": 0,
+   "j100_vs_i155_break": 1,
+   "duplicate_posting": 0,
+   "unrecorded_nfe": 0,
+   "nfe_value_mismatch": 1,
+   "apuracao_vs_dre": 0,
+   "participant_master_break": 0,
+   "cutoff_violation": 0,
+   "pis_cofins_ineligible_credit": 1,
+   "transitoria_parking": 0,
+   "expense_personal_mixed": 0,
+   "layout_violation": 0,
+   "control_total_forgery": 1,
+   "sequence_gap": 0,
+   "scan_personal_expense": 1,
+   "scan_cutoff_delivery": 1,
+   "scan_value_alteration": 2,
+   "scan_ineligible_credit_desc": 1
+  }
+ },
+ "design_sha256": "603aa092dbb29e1784f5ec625c2d980df89c31c7df9ffd246aba5521e082c0f9"
+}

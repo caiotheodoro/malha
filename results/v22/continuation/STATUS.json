@@ -1,0 +1,182 @@
+{
+ "agent_cells": {
+  "v22/clean/agent_v2_fixed+glm-flash": {
+   "complete": true,
+   "completion_tokens": 214544,
+   "duplicate_ok_rows": 0,
+   "error_rows_by_kind": {},
+   "gen_versions": [
+    "2.2"
+   ],
+   "hypotheses": "H5 companion",
+   "missing_episodes": [],
+   "non_provider_error_rows": [],
+   "ok_episodes": 60,
+   "ok_ts_utc_range": [
+    "2026-11-30T11:16:26Z",
+    "2026-11-30T11:25:07Z"
+   ],
+   "planned_episodes": 60,
+   "prompt_tokens": 11852773,
+   "response_models": [
+    "glm-5.3-flash"
+   ],
+   "worlds_without_success": []
+  },
+  "v22/noisy_scan/agent_v2_fixed+glm-flash": {
+   "complete": true,
+   "completion_tokens": 1015504,
+   "duplicate_ok_rows": 0,
+   "error_rows_by_kind": {
+    "quota": 20
+   },
+   "gen_versions": [
+    "2.2"
+   ],
+   "hypotheses": "H3",
+   "missing_episodes": [],
+   "non_provider_error_rows": [],
+   "ok_episodes": 60,
+   "ok_ts_utc_range": [
+    "2026-11-30T07:11:14Z",
+    "2026-11-30T11:02:21Z"
+   ],
+   "planned_episodes": 60,
+   "prompt_tokens": 11551398,
+   "response_models": [
+    "glm-5.3-flash"
+   ],
+   "worlds_without_success": []
+  },
+  "v22/noisy_scan/agent_v2_vlm+glm-flash": {
+   "complete": true,
+   "completion_tokens": 957579,
+   "duplicate_ok_rows": 0,
+   "error_rows_by_kind": {
+    "fatal": 1,
+    "quota": 19
+   },
+   "gen_versions": [
+    "2.2"
+   ],
+   "hypotheses": "H2, H3",
+   "missing_episodes": [],
+   "non_provider_error_rows": [
+    {
+     "episode": 0,
+     "error": "ValidationError: 1 validation error for Action\nkind\n  Input should be 'list_records', 'read_document', 'query_records', 'run_check', 'flag_finding', 'submit', 'sql_query', 'inspect_scan', 'ledger_summ",
+     "error_kind": "fatal",
+     "later_success": true,
+     "note": "retry after a non-provider failure; per DECISIONS D054 report the contrast with and without this world",
+     "seed": 621,
+     "ts_utc": "2026-11-30T07:18:50Z"
+    }
+   ],
+   "ok_episodes": 60,
+   "ok_ts_utc_range": [
+    "2026-11-30T07:11:03Z",
+    "2026-11-30T11:02:21Z"
+   ],
+   "planned_episodes": 60,
+   "prompt_tokens": 11235760,
+   "response_models": [
+    "glm-5.3-flash"
+   ],
+   "worlds_without_success": []
+  },
+  "v22/noisy_scan/agent_v2_vlm_book4+glm-flash": {
+   "complete": true,
+   "completion_tokens": 890967,
+   "duplicate_ok_rows": 0,
+   "error_rows_by_kind": {
+    "fatal": 1,
+    "quota": 12
+   },
+   "gen_versions": [
+    "2.2"
+   ],
+   "hypotheses": "H1",
+   "missing_episodes": [],
+   "non_provider_error_rows": [
+    {
+     "episode": 0,
+     "error": "ModuleNotFoundError: No module named 'openai'",
+     "error_kind": "fatal",
+     "later_success": true,
+     "note": "retry after a non-provider failure; per DECISIONS D054 report the contrast with and without this world",
+     "seed": 601,
+     "ts_utc": "2026-11-30T07:04:13Z"
+    }
+   ],
+   "ok_episodes": 60,
+   "ok_ts_utc_range": [
+    "2026-11-30T07:08:07Z",
+    "2026-11-30T11:01:39Z"
+   ],
+   "planned_episodes": 60,
+   "prompt_tokens": 14984973,
+   "response_models": [
+    "glm-5.3-flash"
+   ],
+   "worlds_without_success": []
+  },
+  "v22_subtle/clean/agent_v2_fixed+glm-flash": {
+   "complete": true,
+   "completion_tokens": 352708,
+   "duplicate_ok_rows": 0,
+   "error_rows_by_kind": {},
+   "gen_versions": [
+    "2.2"
+   ],
+   "hypotheses": "H5",
+   "missing_episodes": [],
+   "non_provider_error_rows": [],
+   "ok_episodes": 30,
+   "ok_ts_utc_range": [
+    "2026-11-30T11:04:30Z",
+    "2026-11-30T11:14:55Z"
+   ],
+   "planned_episodes": 30,
+   "prompt_tokens": 5133862,
+   "response_models": [
+    "glm-5.3-flash"
+   ],
+   "worlds_without_success": []
+  }
+ },
+ "artifact": "measurement-continuation status (counts only; no loss, no contrast)",
+ "downstream_not_run_here": "scripts/rebuild_v22.sh (merge, analysis, verdicts, tables, paper) is not run by this lane; committed tables are the 08:14Z snapshot",
+ "generated_utc": "2026-11-30T11:42:24Z",
+ "git_head": "d77631a",
+ "missing_episode_total": 0,
+ "not_in_scope_and_still_unrun": [
+  "v22_subtle/noisy_scan/agent_v2_{fixed,vlm,vlm_book4}+glm-flash (0/30 each)",
+  "legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash k=3 (0/90)",
+  "VLM transcripts: confirmatory mild_scan, subtle noisy_scan (incomplete caches)",
+  "agent_v2_ledger+deepseek / agent_v2_sql+deepseek (non-registered lane)"
+ ],
+ "orchestrator_pids": [
+  "560675"
+ ],
+ "quota_probes": {
+  "first_http_200_ts_utc": "2026-11-30T10:58:25Z",
+  "last": {
+   "body": "",
+   "http": 200,
+   "ts_utc": "2026-11-30T11:38:17Z"
+  },
+  "n_probes": 14
+ },
+ "state": "complete",
+ "vlm_legacy_noisy": {
+  "cell": "legacy_v21/noisy_scan transcripts (ocr_rules_vlm, ocr_rules_book4_vlm)",
+  "complete": true,
+  "failed": 0,
+  "missing": 0,
+  "n_ok": 593,
+  "n_scans": 593,
+  "scored": "only when complete: run_vlm_ocr_floor.py eval skips an incomplete cell",
+  "stale": 0,
+  "worlds": 30
+ }
+}

@@ -1,0 +1,103 @@
+# malha
+
+**A SPED-native, loss-priced audit environment for accounting agents.** `malha` generates a synthetic Brazilian company's fiscal year, injects defects, exposes statutory ECD/EFD-Contribuições artifacts and scan evidence, and prices audit quality in expected statutory loss rather than pass/fail.
+
+The name is the adversary: *cair na malha fina* is to be caught by the Receita Federal's cross-validation. The project asks a narrower question than “can an LLM do accounting?”: **what money does an agent lose or save relative to deterministic verification floors?**
+
+## Current corrected result
+
+No measured agent beats strong deterministic automation where the floor's rules can read the evidence, on either pool. On the 30 reworded worlds (clean scans) the text agent is cheaper than the frozen rules, and the whole margin is a delivery-stamp date format the rules' pattern does not parse; on the semantically reworded classes it finds 20 of 45 defects and is not cheaper. That reading is exploratory. Read the two blocks below in this order: the v2.1 block is the legacy locked pool (30 worlds, generator 2.0); the v2.2 block further down is a rerun on a regenerated pool, and it **did not replicate two of the v2.1 scan readings**. Neither block is a confirmatory result.
+
+### v2.1, legacy pool only
+
+The v2.1 evidence does **not** show agents beating strong deterministic automation. On the legacy pool, architecture and modality close much of the gap:
+
+- moving `malha_rules` into a mandatory pre-pass, adding a read-only SQL index, a fail-closed Trust Ledger, and real scan pixels substantially improves hybrid agents;
+- `agent_v2_vlm+glm-flash` beats the original `malha_rules` floor across clean/mild/noisy scan regimes and, on the legacy pool, beats the naive Tesseract-regex `ocr_rules` floor on noisy scans — **this reading changed sign on the regenerated v2.2 pool and is withdrawn as a general claim** (see the v2.2 section);
+- the corrected `ocr_rules_book4` floor — four auditor checks implemented only over agent-visible artifacts — prices at **R$108 / R$1,858 / R$4,937** across clean/mild/noisy versus **R$5,699 / R$6,447 / R$5,986** for the best pixel-vision agent;
+- therefore the honest headline is **gap closure, not deterministic-floor reversal**.
+
+The pre-D042 v1 filesystem exposed `world.json`, including defect-class metadata. Those legacy v1 rows remain exploratory measurement history. A completed post-D042 leak-free `agent_v1_postd042+glm-flash` rerun (90/90 clean episodes) prices the legacy surface at **R$35,155/world** versus **R$5,699** for `agent_v2_vlm+glm-flash` (v1-minus-v2 **+R$29,456 [+22,907, +36,019]**). Audited v2 `agent_v2_*` trajectories did not read `world.json`; the patched environment now hides and blocks it, with regression tests.
+
+## What is measured
+
+- v2.1: 30 locked v2 worlds (seeds 501–530), 3 noise regimes, repeated API episodes, paired bootstrap over worlds.
+- 19 defect classes: deterministic filing/journal defects, book-side judgment defects, and physical scan-substantive defects.
+- Raw findings, defects, revenue, trajectories, scoring inputs, generated tables, sensitivity grids, exact captured API token usage, and decision-log deviations.
+- Current Gate-4 analysis: **2,329 scored episodes** in `results/v2/analysis.json`.
+- v2.2: 60 regenerated worlds (seeds 601–660) and a 30-world subtle-wording slice (701–730) under `prereg-v3`, with a fixed scan inventory. Floors are complete on every pool and noise level. Every registered agent cell is complete: three agent arms under `noisy_scan` and the text agent under `clean` on the 60 worlds, and the text agent under `clean` on the subtle slice. Agent cells outside the registered contrasts were not run. Counts per cell: `results/v22/tables/v22_completeness.tex`.
+
+## Deterministic floors matter
+
+`malha_rules` is the original deterministic engine floor. `ocr_rules` adds simple Tesseract-regex scan checks. `ocr_rules_book4` adds four visible-artifact auditor checks:
+
+1. personal-expense narration markers;
+2. December expense parking in a transitory account;
+3. document competence versus recognition-posting month;
+4. PIS/COFINS credit claimed on non-creditable input CFOPs.
+
+These floors are part of the scientific result: an agent claim is meaningless unless the strongest deterministic floor is measured.
+
+## Release hygiene
+
+The canonical PDF is `paper/malha.pdf`. The stale duplicate previously kept under `docs/article/` is removed; historical duplicates and large training weights may remain in git history, but new release artifacts should be published through immutable artifact releases rather than committed binaries.
+
+## Reproduce
+
+```bash
+uv sync --extra dev
+make validate
+uv run python scripts/run_v2_ablation.py generate
+uv run python scripts/run_v2_ablation.py gate
+uv run python scripts/run_v2_ablation.py scripted
+uv run python scripts/build_v2_tables.py
+bash scripts/rebuild_v22.sh          # v2.2 analysis, tables, figures, prose macros; no API call
+```
+
+`make validate` is the exit condition: lint, tests, and the privacy gate.
+
+## Training evidence
+
+The 8B SFT/GRPO section is diagnostic, not confirmatory. Corrected shaped GRPO trains mechanically after harness fixes, but the locked-test policy emits zero model-origin findings in 30/30 episodes, exactly matches SFT priced loss, and fails the pre-registered shape gate. Known training limitations include seed overlap in v1 traces, oracle-telepathy trace synthesis, sequence truncation, eval asymmetry, and simplified local GRPO. See `docs/DECISIONS.md` and the paper limitation section.
+
+## Repository notes
+
+- `paper/malha.pdf` is the current corrected preprint draft.
+- `docs/DECISIONS.md` is the experiment decision log; frozen text is not edited.
+- `results/v2/` contains canonical v2/v2.1 measurement artifacts.
+- `results/v22/` contains the v2.2 study registered as `prereg-v3` (`PRE-REGISTRATION-V3.md`). Its generated summary is `results/v22/SUMMARY.md`; rebuild with `scripts/rebuild_v22.sh`.
+- Some local training checkpoints and invalid pre-correction GRPO artifacts are intentionally not release artifacts.
+- The repository history is large because experiment artifacts and binary training outputs were committed during development; a slim release export is still needed.
+
+## v2.2 status: exploratory, measurement complete
+
+v2.2 (`PRE-REGISTRATION-V3.md`, tag `prereg-v3`) regenerated the worlds with a fixed, defect-independent scan inventory and added a deskewed-OCR floor, a VLM-transcript floor and a hybrid agent whose pre-pass is the strong floor. It did not deliver a confirmatory result, and it will not: `docs/DECISIONS.md` D056 closes the status of this pool. D057 records the completed measurement.
+
+**Why nothing here is confirmatory**
+
+- The oracle guard failed on the pool registered as confirmatory (`results/v22/design/oracle_gate_confirmatory.json`). By the registration's own rule every claim on that pool is exploratory. No amended guard is applied after the fact; a confirmatory result needs a new pool under a new registration, which has not been opened. H5 is measured on the subtle slice, whose own guards pass, but its companion condition is measured on the failed pool, so H5 is exploratory too.
+- The provider's usage limit interrupted the agent runs; they were resumed in a later usage window. Every registered cell now has one successful episode per world (60 of 60; 30 of 30 for H5), so the registered completeness rule is met. That does not lift the exploratory status.
+- Two worlds entered after a retry that was not a provider error: world 621 of the pixel agent (the model's first attempt ended on an invalid action) and world 601 of the hybrid (a missing Python module in the runner environment, before any model call). Each affected contrast is printed with and without that world in `results/v22/SUMMARY.md`; no decision changes.
+- No closed-lab frontier model was run; the one non-flash lane stopped below its completeness rule and no reading is drawn from it.
+
+**What the numbers say** — BRL per world, neutral profile, FP rework R$250, 95% paired bootstrap over worlds; `noisy_scan` on the regenerated pool unless a line says otherwise; every figure below is printed in `results/v22/SUMMARY.md` and `tests/test_v22_analysis_scripts.py` fails if this section and that file disagree.
+
+- **Two v2.1 scan readings did not replicate.** `ocr_rules` minus the pixel agent is -888 [-3,896, +1,824] on the regenerated pool against +5,084 [+1,476, +9,531] on the legacy pool; the same-model text-minus-pixel contrast on the scan slice (H3) is -3 [-1,904, +2,051] against the legacy reading, and -10 [-1,960, +1,980] without the retried world 621. Both changed sign and neither is resolved, so this is a failure to replicate, not a demonstrated reversal. Under the registration's §10 the regenerated rows are primary and the legacy rows are history.
+- **H1 (strong floor minus hybrid agent): not resolved, and the mean is misleading alone.** +679 [-95, +1,609] over 60 of 60 worlds, but per world the hybrid is cheaper in 9, dearer in 45 and tied in 6. It adds a handful of true positives and many more false positives to its own pre-pass, and its mean advantage disappears once a false positive costs more than about R$581. Without the retried world 601: +703 [-84, +1,650].
+- **The registered H1 floor was not the strongest floor.** Two pipelines with no agent loop are cheaper than the hybrid: deskewed OCR plus the same rules (-1,776 [-3,728, -227]) and one VLM transcription call per page plus the same rules (-3,153 [-5,167, -1,513]).
+- **H2 and H4 are about reading the page, not auditing.** The VLM used once per page as a transcriber, feeding the rules, is cheaper than the same model run as an agent (+6,777 [+4,155, +9,851]; +6,883 [+4,269, +10,084] without the retried world 621); deskewing before OCR lowers the floor's loss (+2,456 [+919, +4,370]). The floor's rules and the defect injector share a keyword list, so this ceiling is partly the generator agreeing with itself.
+- **H5 (subtle-wording slice, clean scans): supported as registered, and the margin is a date format, not wording.** +7,514 [+3,481, +11,841] over 30 of 30 worlds, registered reading "supported", reported as exploratory. On the 60 worlds with the original wording the same contrast is -6,452 [-9,470, -3,918]: there the floor is cheaper. The registration (section 9.1) says one of the four reworded classes, `scan_cutoff_delivery`, changes a date format and not a meaning, and must be its own row. That row is the result: the floor's stamp pattern does not parse the new format (0/15), the agent reads it (15/15), and the class contributes +8,441 of the +7,514, more than all of it. On the three semantic classes the agent finds 20/45 (floor 0/45), worth +1,194, and on the classes that were not reworded it loses 2,121. Post hoc, without the date-format class the contrast is -927 [-3,455, +1,190] (agent cheaper in 11 worlds, floor in 18); in the 15 worlds with a date-format defect it is +14,985 [+8,999, +20,831], in the 15 without, +43 [-2,005, +2,180]. So this slice does not show an agent reading meaning the rules miss. Other qualifications: the agent is cheaper in 18 worlds and the floor in 12; the agent's true/false positive counts are 46/47 against the floor's 15/2, and the false positives were not audited by hand (4 of the 47 take a benign texture item for the defect it imitates, 13 cite one; no floor has any); the mean advantage holds until a false positive costs about R$5,259; it is one model, one prompt, one episode per world. The claim is about rules whose patterns and keyword lists were frozen before the subtle wording was written. A rule written against the new lexicon recovers all 75 injected defects (the oracle does), so this does not show that rules cannot handle such wording; a floor with a second date pattern was not run. The agent arms were not run on the subtle slice under scan noise. Per-class table, slices and texture counts: `results/v22/h5_decomposition.json`, `results/v22/SUMMARY.md` (`scripts/build_v22_h5.py`; `docs/DECISIONS.md` D058).
+- **The floors stay in every table.** `malha_rules`, `flag_everything`, `file_as_is` and the `ocr_rules*` ladder are arms, not footnotes; each agent against every floor is in `results/v22/tables/v22_floor_matrix.tex`, and for the subtle slice in `results/v22/tables/v22_floor_matrix_subtle.tex`.
+
+**What is and is not reproducible from the repository**
+
+- `scripts/rebuild_v22.sh` regenerates every v2.2 analysis artifact, table, figure and prose macro from the committed shards with no API call and without the pool worlds: the scan lists the transcript completeness check needs are committed in `results/v22/merged/SCAN_INVENTORY.json` (D057).
+- The VLM floor's *scoring* is reproducible from committed transcripts of the complete cells; the *transcription* is one run of a hosted model and is not (D055). Two transcript cells are still partial and feed no arm.
+- Agent trajectories and the pool worlds are not committed; the worlds are regenerable and hash-checked against `results/v22/pool/*/POOL_MANIFEST.json`.
+- Provider workspace ids are redacted in the tree but remain in this repository's git history (D055). A public release must be a tree export.
+
+`docs/DECISIONS.md` D054–D057 record how the failed guard, the interrupted and resumed cells, the retried worlds, the hygiene scrub and the post hoc analysis are handled.
+
+## License
+
+Code is Apache-2.0. The paper text is CC BY 4.0 unless otherwise stated.

@@ -1,0 +1,2077 @@
+{
+ "slice": "confirmatory",
+ "design_sha256": "92ddfc29620d166f2190de99f530eba7b52c45e52759ca560d72520ac010ab92",
+ "expected_inventory": {
+  "receipt": 4,
+  "danfe": 8,
+  "nfse": 4,
+  "canhoto": 4
+ },
+ "expected_n_scans": 20,
+ "clean": {
+  "n_worlds": 60,
+  "by_scan_defect_count": {
+   "0": {
+    "n_worlds": 10,
+    "mean_visible_scans": 20.0,
+    "min_visible_scans": 20,
+    "max_visible_scans": 20
+   },
+   "1": {
+    "n_worlds": 40,
+    "mean_visible_scans": 20.0,
+    "min_visible_scans": 20,
+    "max_visible_scans": 20
+   },
+   "2": {
+    "n_worlds": 10,
+    "mean_visible_scans": 20.0,
+    "min_visible_scans": 20,
+    "max_visible_scans": 20
+   }
+  },
+  "visible_scan_count_distribution": {
+   "20": 60
+  },
+  "worlds": [
+   {
+    "seed": 601,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 602,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 603,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 604,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 605,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 606,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 607,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 608,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 609,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 610,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 611,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 612,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 613,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 614,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 615,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 616,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 617,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 618,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 619,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 620,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 621,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 622,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 623,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 624,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 625,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 626,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 627,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 628,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 629,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 630,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 631,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 632,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 633,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 634,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 635,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 636,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 637,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 638,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 639,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 640,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 641,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 642,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 643,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 644,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 645,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 646,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 647,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 648,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 649,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 650,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 651,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 652,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 653,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 654,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 655,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 656,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 657,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 658,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 659,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 660,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   }
+  ]
+ },
+ "mild_scan": {
+  "n_worlds": 60,
+  "by_scan_defect_count": {
+   "0": {
+    "n_worlds": 10,
+    "mean_visible_scans": 20.0,
+    "min_visible_scans": 20,
+    "max_visible_scans": 20
+   },
+   "1": {
+    "n_worlds": 40,
+    "mean_visible_scans": 20.0,
+    "min_visible_scans": 20,
+    "max_visible_scans": 20
+   },
+   "2": {
+    "n_worlds": 10,
+    "mean_visible_scans": 20.0,
+    "min_visible_scans": 20,
+    "max_visible_scans": 20
+   }
+  },
+  "visible_scan_count_distribution": {
+   "20": 60
+  },
+  "worlds": [
+   {
+    "seed": 601,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 602,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 603,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 604,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 605,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 606,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 607,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 608,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 609,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 610,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 611,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 612,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 613,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 614,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 615,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 616,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 617,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 618,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 619,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 620,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 621,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 622,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 623,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 624,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 625,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 626,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 627,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 628,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 629,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 630,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 631,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 632,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 633,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 634,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 635,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 636,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 637,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 638,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 639,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 640,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 641,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 642,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 643,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 644,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 645,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 646,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 647,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 648,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 649,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 650,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 651,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 652,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 653,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 654,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 655,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 656,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 657,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 658,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 659,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 660,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   }
+  ]
+ },
+ "noisy_scan": {
+  "n_worlds": 60,
+  "by_scan_defect_count": {
+   "0": {
+    "n_worlds": 10,
+    "mean_visible_scans": 20.0,
+    "min_visible_scans": 20,
+    "max_visible_scans": 20
+   },
+   "1": {
+    "n_worlds": 40,
+    "mean_visible_scans": 20.0,
+    "min_visible_scans": 20,
+    "max_visible_scans": 20
+   },
+   "2": {
+    "n_worlds": 10,
+    "mean_visible_scans": 20.0,
+    "min_visible_scans": 20,
+    "max_visible_scans": 20
+   }
+  },
+  "visible_scan_count_distribution": {
+   "20": 60
+  },
+  "worlds": [
+   {
+    "seed": 601,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 602,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 603,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 604,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 605,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 606,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 607,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 608,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 609,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 610,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 611,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 612,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 613,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 614,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 615,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 616,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 617,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 618,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 619,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 620,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 621,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 622,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 623,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 624,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 625,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 626,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 627,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 628,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 629,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 630,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 631,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 632,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 633,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 634,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 635,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 636,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 637,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 638,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 639,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 640,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 641,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 642,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 643,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 644,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 645,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 646,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 647,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 648,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 649,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 650,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 651,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 652,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 653,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 654,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 655,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 656,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 657,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   },
+   {
+    "seed": 658,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 2
+   },
+   {
+    "seed": 659,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 0
+   },
+   {
+    "seed": 660,
+    "visible_scan_count": 20,
+    "by_type": {
+     "canhoto": 4,
+     "danfe": 8,
+     "nfse": 4,
+     "receipt": 4
+    },
+    "scan_defect_count": 1
+   }
+  ]
+ },
+ "problems": [],
+ "pass": true
+}

@@ -1,0 +1,18 @@
+INFO Waiting to acquire exclusive lock for `.venv` at `.venv/.lock`
+api: 15 episodes to run with 2 workers -> results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl
+  [1/15] agent_v2_fixed+glm-flash noisy_scan seed607 ep0: loss 627.91 tp0 fp0 calls26
+  [2/15] agent_v2_fixed+glm-flash noisy_scan seed603 ep0: loss 4470.18 tp1 fp1 calls24
+  [3/15] agent_v2_fixed+glm-flash noisy_scan seed611 ep0: loss 0.00 tp2 fp0 calls26
+  [4/15] agent_v2_fixed+glm-flash noisy_scan seed615 ep0: loss 250.00 tp3 fp1 calls25
+  [5/15] agent_v2_fixed+glm-flash noisy_scan seed623 ep0: loss 0.00 tp1 fp0 calls24
+  [6/15] agent_v2_fixed+glm-flash noisy_scan seed619 ep0: loss 250.00 tp2 fp1 calls24
+  [7/15] agent_v2_fixed+glm-flash noisy_scan seed631 ep0: loss 0.00 tp1 fp0 calls25
+  [8/15] agent_v2_fixed+glm-flash noisy_scan seed627 ep0: loss 3884.22 tp2 fp0 calls26
+  [9/15] agent_v2_fixed+glm-flash noisy_scan seed635 ep0: loss 18013.55 tp2 fp0 calls26
+  [10/15] agent_v2_fixed+glm-flash noisy_scan seed639 ep0: loss 6911.13 tp0 fp2 calls26
+  [11/15] agent_v2_fixed+glm-flash noisy_scan seed643 ep0: loss 15477.02 tp1 fp1 calls26
+  [12/15] agent_v2_fixed+glm-flash noisy_scan seed651 ep0: loss 500.00 tp2 fp2 calls25
+  [13/15] agent_v2_fixed+glm-flash noisy_scan seed647 ep0: loss 35614.74 tp1 fp2 calls24
+  [14/15] agent_v2_fixed+glm-flash noisy_scan seed655 ep0: loss 36649.90 tp0 fp1 calls24
+  [15/15] agent_v2_fixed+glm-flash noisy_scan seed659 ep0: loss 500.00 tp1 fp2 calls26
+api: 15 episodes written

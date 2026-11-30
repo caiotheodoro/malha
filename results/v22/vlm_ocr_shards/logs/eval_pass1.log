@@ -1,0 +1,12 @@
+eval [legacy_v21]: 270 rows scored; 270 rows in results/v22/vlm_ocr_shards/legacy_v21/episodes_legacy_v21.jsonl
+eval [confirmatory]: 420 rows scored; 420 rows in results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl
+  SKIPPED ocr_rules_book4_vlm|mild_scan: 43/60 worlds: OCR cache results/v22/vlm_ocr_shards/cache/confirmatory/vlm_glm-5.3-flash/mild_scan/seed601 invalid for results/v22/pool/confirmatory/mild_scan/seed601: 2 missing (e.g. TRAVEL-000101)
+  SKIPPED ocr_rules_vlm|mild_scan: 43/60 worlds: OCR cache results/v22/vlm_ocr_shards/cache/confirmatory/vlm_glm-5.3-flash/mild_scan/seed601 invalid for results/v22/pool/confirmatory/mild_scan/seed601: 2 missing (e.g. TRAVEL-000101)
+eval [subtle]: 270 rows scored; 270 rows in results/v22/vlm_ocr_shards/episodes_subtle.jsonl
+eval [legacy_v21]: 210 rows scored; 480 rows in results/v22/vlm_ocr_shards/legacy_v21/episodes_legacy_v21.jsonl
+  SKIPPED ocr_rules_book4_vlm|noisy_scan: 30/30 worlds: OCR cache results/v22/vlm_ocr_shards/legacy_v21/cache/legacy_v21/vlm_glm-5.3-flash/noisy_scan/seed501 invalid for results/v2/pool/noisy_scan/seed501: 19 missing (e.g. NFE-000101-CANH)
+  SKIPPED ocr_rules_vlm|noisy_scan: 30/30 worlds: OCR cache results/v22/vlm_ocr_shards/legacy_v21/cache/legacy_v21/vlm_glm-5.3-flash/noisy_scan/seed501 invalid for results/v2/pool/noisy_scan/seed501: 19 missing (e.g. NFE-000101-CANH)
+eval [confirmatory]: 540 rows scored; 960 rows in results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl
+eval [subtle]: 210 rows scored; 480 rows in results/v22/vlm_ocr_shards/episodes_subtle.jsonl
+  SKIPPED ocr_rules_book4_vlm|noisy_scan: 18/30 worlds: OCR cache results/v22/vlm_ocr_shards/cache/subtle/vlm_glm-5.3-flash/noisy_scan/seed702 invalid for results/v22/pool/subtle/noisy_scan/seed702: 3 missing (e.g. TRAVEL-000078)
+  SKIPPED ocr_rules_vlm|noisy_scan: 18/30 worlds: OCR cache results/v22/vlm_ocr_shards/cache/subtle/vlm_glm-5.3-flash/noisy_scan/seed702 invalid for results/v22/pool/subtle/noisy_scan/seed702: 3 missing (e.g. TRAVEL-000078)

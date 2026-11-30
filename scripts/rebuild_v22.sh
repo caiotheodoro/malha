@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Regenerate every v2.2 analysis artifact, table and figure from the lane outputs.
+# Run from the repo root. No API call, no world generation. See docs/DECISIONS.md D054.
+set -euo pipefail
+PY=${PY:-.venv/bin/python}
+$PY scripts/integrate_v22.py merge
+$PY scripts/build_v22_contrasts.py
+$PY scripts/build_v22_tables.py \
+  --episodes results/v22/episodes_v22.jsonl --episodes results/v2/episodes_v21.jsonl \
+  --default-pool legacy_v2 \
+  --expect-seeds v22=601-660 --expect-seeds v22_subtle=701-730 --expect-seeds legacy_v2=501-530 \
+  --contrasts-json results/v22/analysis_contrasts.json --allow-incomplete --out-dir results/v22
+$PY scripts/build_v22_registered.py
+$PY scripts/build_v22_posthoc.py
+# H5 by defect class, the date-format split and the texture false positives (D058)
+$PY scripts/build_v22_h5.py
+$PY scripts/build_v22_paper.py
+# prose macros and the two paper-side tables (reads the artifacts written above)
+$PY paper/build_v22_prose.py
+# then, for the PDF:  (cd paper && tectonic malha.tex && cp malha.pdf malha_v22_draft.pdf)

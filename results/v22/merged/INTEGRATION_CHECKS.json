@@ -1,0 +1,196 @@
+{
+ "dropped": {
+  "reference_arm_duplicate": 1800,
+  "tesseract_external_duplicate": 960
+ },
+ "external_rows_by_arm": {
+  "ocr_rules_book4_deskew": 360,
+  "ocr_rules_book4_reocr": 360,
+  "ocr_rules_book4_vlm": 150,
+  "ocr_rules_deskew": 360,
+  "ocr_rules_reocr": 360,
+  "ocr_rules_vlm": 150
+ },
+ "external_rows_kept": 1740,
+ "gen_version_by_pool": {
+  "legacy_v2": "2.0",
+  "v22": "2.2",
+  "v22_subtle": "2.2"
+ },
+ "generated_by": "scripts/integrate_v22.py merge",
+ "inputs": [
+  {
+   "path": "results/v22/floor_shards/external/episodes_legacy_v2.jsonl",
+   "sha256": "cbcc5037b1204f0613aa46d2022401904d3b84f1ecf6c6d65602086a5ea4d858"
+  },
+  {
+   "path": "results/v22/floor_shards/external/episodes_v22.jsonl",
+   "sha256": "9ba868af9976a9a68fc868d83e038fb053b6446c1336837447e7b6ecf2fd19d4"
+  },
+  {
+   "path": "results/v22/floor_shards/external/episodes_v22_subtle.jsonl",
+   "sha256": "5865ecf62a13322b20bee47402f16fd476af0af51329e8395cc20c8590a6c09d"
+  },
+  {
+   "path": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+   "sha256": "1cb4efbe7bd45b4684e045ccc1545b9b86edd6263ad7478a70fbf2e60795430e"
+  },
+  {
+   "path": "results/v22/vlm_ocr_shards/episodes_subtle.jsonl",
+   "sha256": "4b830c010e5cfc63c8c251bac7a9e704c703cbe84b582627210d01df83be381a"
+  },
+  {
+   "path": "results/v22/vlm_ocr_shards/legacy_v21/episodes_legacy_v21.jsonl",
+   "sha256": "2b4dd063b0390a60d4e8c601855ce863e93fd6992df5ccd3807f18befeab21de"
+  }
+ ],
+ "reference_arm_check": {
+  "results/v22/floor_shards/external/episodes_legacy_v2.jsonl": {
+   "compared": 270,
+   "identical": 270
+  },
+  "results/v22/floor_shards/external/episodes_v22.jsonl": {
+   "compared": 540,
+   "identical": 540
+  },
+  "results/v22/floor_shards/external/episodes_v22_subtle.jsonl": {
+   "compared": 270,
+   "identical": 270
+  },
+  "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl": {
+   "compared": 360,
+   "identical": 360
+  },
+  "results/v22/vlm_ocr_shards/episodes_subtle.jsonl": {
+   "compared": 180,
+   "identical": 180
+  },
+  "results/v22/vlm_ocr_shards/legacy_v21/episodes_legacy_v21.jsonl": {
+   "compared": 180,
+   "identical": 180
+  }
+ },
+ "retried_after_non_provider_error": [
+  {
+   "arm": "agent_v2_vlm+glm-flash",
+   "episode": 0,
+   "failed_attempts": [
+    {
+     "error_kind": "fatal",
+     "error_type": "ValidationError",
+     "ts_utc": "2026-11-30T07:18:50Z",
+     "where": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-00-of-04.jsonl#6"
+    }
+   ],
+   "noise": "noisy_scan",
+   "pool": "v22",
+   "seed": 621,
+   "success_ts_utc": "2026-11-30T11:00:19Z"
+  },
+  {
+   "arm": "agent_v2_vlm_book4+glm-flash",
+   "episode": 0,
+   "failed_attempts": [
+    {
+     "error_kind": "fatal",
+     "error_type": "ModuleNotFoundError",
+     "ts_utc": "2026-11-30T07:04:13Z",
+     "where": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl#1"
+    }
+   ],
+   "noise": "noisy_scan",
+   "pool": "v22",
+   "seed": 601,
+   "success_ts_utc": "2026-11-30T07:08:07Z"
+  }
+ ],
+ "schema": "malha-v22-integration-1",
+ "tess_copy_check": {
+  "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl": {
+   "compared": 480,
+   "identical": 480
+  },
+  "results/v22/vlm_ocr_shards/episodes_subtle.jsonl": {
+   "compared": 240,
+   "identical": 240
+  },
+  "results/v22/vlm_ocr_shards/legacy_v21/episodes_legacy_v21.jsonl": {
+   "compared": 240,
+   "identical": 240
+  }
+ },
+ "vlm_cells": {
+  "legacy_v2|mild_scan": {
+   "backend_dirs": [
+    "vlm_glm-5.3-flash"
+   ],
+   "complete": true,
+   "episodes_file": "results/v22/vlm_ocr_shards/legacy_v21/episodes_legacy_v21.jsonl",
+   "n_scans": 593,
+   "n_transcripts_bad": 0,
+   "n_transcripts_ok": 593,
+   "n_worlds": 30,
+   "rows_ingested": 60
+  },
+  "legacy_v2|noisy_scan": {
+   "backend_dirs": [
+    "vlm_glm-5.3-flash"
+   ],
+   "complete": true,
+   "episodes_file": "results/v22/vlm_ocr_shards/legacy_v21/episodes_legacy_v21.jsonl",
+   "n_scans": 593,
+   "n_transcripts_bad": 0,
+   "n_transcripts_ok": 593,
+   "n_worlds": 30,
+   "rows_ingested": 60
+  },
+  "v22_subtle|mild_scan": {
+   "backend_dirs": [
+    "vlm_glm-5.3-flash"
+   ],
+   "complete": true,
+   "episodes_file": "results/v22/vlm_ocr_shards/episodes_subtle.jsonl",
+   "n_scans": 600,
+   "n_transcripts_bad": 0,
+   "n_transcripts_ok": 600,
+   "n_worlds": 30,
+   "rows_ingested": 60
+  },
+  "v22_subtle|noisy_scan": {
+   "backend_dirs": [
+    "vlm_glm-5.3-flash"
+   ],
+   "complete": false,
+   "episodes_file": "results/v22/vlm_ocr_shards/episodes_subtle.jsonl",
+   "n_scans": 600,
+   "n_transcripts_bad": 0,
+   "n_transcripts_ok": 535,
+   "n_worlds": 30,
+   "rows_ingested": 0
+  },
+  "v22|mild_scan": {
+   "backend_dirs": [
+    "vlm_glm-5.3-flash"
+   ],
+   "complete": false,
+   "episodes_file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+   "n_scans": 1200,
+   "n_transcripts_bad": 0,
+   "n_transcripts_ok": 569,
+   "n_worlds": 60,
+   "rows_ingested": 0
+  },
+  "v22|noisy_scan": {
+   "backend_dirs": [
+    "vlm_glm-5.3-flash"
+   ],
+   "complete": true,
+   "episodes_file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+   "n_scans": 1200,
+   "n_transcripts_bad": 0,
+   "n_transcripts_ok": 1200,
+   "n_worlds": 60,
+   "rows_ingested": 120
+  }
+ }
+}

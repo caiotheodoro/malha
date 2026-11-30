@@ -1,0 +1,45 @@
+2026-11-30T07:08:23Z orchestrator start pid=499869 cap=45
+2026-11-30T07:08:23Z PHASE P1_v22_noisy start
+2026-11-30T07:29:46Z lane v22 noisy_scan agent_v2_fixed 2 4 try=1 rc=0 cost_so_far=5.8142
+2026-11-30T07:30:41Z lane v22 noisy_scan agent_v2_vlm_book4 2 4 try=1 rc=4 cost_so_far=6.1854
+2026-11-30T07:30:49Z lane v22 noisy_scan agent_v2_fixed 3 4 try=1 rc=4 cost_so_far=6.2532
+2026-11-30T07:30:51Z lane v22 noisy_scan agent_v2_vlm_book4 0 4 try=1 rc=4 cost_so_far=6.2885
+2026-11-30T07:31:26Z lane v22 noisy_scan agent_v2_vlm 1 4 try=1 rc=4 cost_so_far=6.3962
+2026-11-30T07:31:43Z lane v22 noisy_scan agent_v2_vlm_book4 3 4 try=1 rc=0 cost_so_far=6.4974
+2026-11-30T07:32:19Z lane v22 noisy_scan agent_v2_vlm_book4 2 4 try=2 rc=4 cost_so_far=6.5574
+2026-11-30T07:32:21Z lane v22 noisy_scan agent_v2_fixed 3 4 try=2 rc=4 cost_so_far=6.5574
+2026-11-30T07:32:23Z lane v22 noisy_scan agent_v2_vlm_book4 0 4 try=2 rc=4 cost_so_far=6.5574
+2026-11-30T07:32:25Z lane v22 noisy_scan agent_v2_vlm_book4 1 4 try=1 rc=4 cost_so_far=6.5574
+2026-11-30T07:32:26Z lane v22 noisy_scan agent_v2_vlm 3 4 try=1 rc=4 cost_so_far=6.5574
+2026-11-30T07:32:26Z lane v22 noisy_scan agent_v2_vlm 0 4 try=1 rc=4 cost_so_far=6.5574
+2026-11-30T07:32:31Z lane v22 noisy_scan agent_v2_fixed 0 4 try=1 rc=4 cost_so_far=6.5574
+2026-11-30T07:32:40Z lane v22 noisy_scan agent_v2_fixed 1 4 try=1 rc=4 cost_so_far=6.5574
+2026-11-30T07:32:58Z lane v22 noisy_scan agent_v2_vlm 1 4 try=2 rc=4 cost_so_far=6.5574
+2026-11-30T07:33:11Z lane v22 noisy_scan agent_v2_vlm 2 4 try=1 rc=4 cost_so_far=6.5574
+2026-11-30T07:33:51Z lane v22 noisy_scan agent_v2_vlm_book4 2 4 try=3 rc=4 cost_so_far=6.5574
+2026-11-30T07:33:52Z lane v22 noisy_scan agent_v2_fixed 3 4 try=3 rc=4 cost_so_far=6.5574
+2026-11-30T07:33:55Z lane v22 noisy_scan agent_v2_vlm_book4 0 4 try=3 rc=4 cost_so_far=6.5574
+2026-11-30T07:33:57Z lane v22 noisy_scan agent_v2_vlm 3 4 try=2 rc=4 cost_so_far=6.5574
+2026-11-30T07:33:57Z lane v22 noisy_scan agent_v2_vlm_book4 1 4 try=2 rc=4 cost_so_far=6.5574
+2026-11-30T07:33:58Z lane v22 noisy_scan agent_v2_vlm 0 4 try=2 rc=4 cost_so_far=6.5574
+2026-11-30T07:34:03Z lane v22 noisy_scan agent_v2_fixed 0 4 try=2 rc=4 cost_so_far=6.5574
+2026-11-30T07:34:12Z lane v22 noisy_scan agent_v2_fixed 1 4 try=2 rc=4 cost_so_far=6.5574
+2026-11-30T07:34:29Z lane v22 noisy_scan agent_v2_vlm 1 4 try=3 rc=4 cost_so_far=6.5574
+2026-11-30T07:34:42Z lane v22 noisy_scan agent_v2_vlm 2 4 try=2 rc=4 cost_so_far=6.5574
+2026-11-30T07:35:23Z lane v22 noisy_scan agent_v2_vlm_book4 2 4 try=4 rc=4 cost_so_far=6.5574
+2026-11-30T07:35:23Z lane v22 noisy_scan agent_v2_fixed 3 4 try=4 rc=4 cost_so_far=6.5574
+2026-11-30T07:35:27Z lane v22 noisy_scan agent_v2_vlm_book4 0 4 try=4 rc=4 cost_so_far=6.5574
+2026-11-30T07:35:29Z lane v22 noisy_scan agent_v2_vlm 3 4 try=3 rc=4 cost_so_far=6.5574
+2026-11-30T07:35:29Z lane v22 noisy_scan agent_v2_vlm_book4 1 4 try=3 rc=4 cost_so_far=6.5574
+2026-11-30T07:35:30Z lane v22 noisy_scan agent_v2_vlm 0 4 try=3 rc=4 cost_so_far=6.5574
+2026-11-30T07:35:34Z lane v22 noisy_scan agent_v2_fixed 0 4 try=3 rc=4 cost_so_far=6.5574
+2026-11-30T07:35:44Z lane v22 noisy_scan agent_v2_fixed 1 4 try=3 rc=4 cost_so_far=6.5574
+2026-11-30T07:36:01Z lane v22 noisy_scan agent_v2_vlm 1 4 try=4 rc=4 cost_so_far=6.5574
+2026-11-30T07:36:14Z lane v22 noisy_scan agent_v2_vlm 2 4 try=3 rc=4 cost_so_far=6.5574
+2026-11-30T07:37:00Z lane v22 noisy_scan agent_v2_vlm_book4 1 4 try=4 rc=4 cost_so_far=6.5574
+2026-11-30T07:37:00Z lane v22 noisy_scan agent_v2_vlm 3 4 try=4 rc=4 cost_so_far=6.5574
+2026-11-30T07:37:01Z lane v22 noisy_scan agent_v2_vlm 0 4 try=4 rc=4 cost_so_far=6.5574
+2026-11-30T07:37:06Z lane v22 noisy_scan agent_v2_fixed 0 4 try=4 rc=4 cost_so_far=6.5574
+2026-11-30T07:37:16Z lane v22 noisy_scan agent_v2_fixed 1 4 try=4 rc=4 cost_so_far=6.5574
+2026-11-30T07:37:45Z lane v22 noisy_scan agent_v2_vlm 2 4 try=4 rc=4 cost_so_far=6.5574
+2026-11-30T07:38:26Z STOPPED by measure-glm-agents: provider 5-hour usage limit (429 'OpenCode Go usage limit reached'); P2-P5 not started

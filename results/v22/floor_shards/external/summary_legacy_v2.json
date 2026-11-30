@@ -1,0 +1,690 @@
+{
+ "arms": {
+  "malha_rules_book4|clean": {
+   "completion_tokens": 0,
+   "fn": 17,
+   "fp": 13,
+   "mean_neutral_loss_brl": "9586.23",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 0,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 0,
+     "n": 6
+    }
+   },
+   "tp": 54,
+   "vlm_ocr_requests": 0
+  },
+  "malha_rules_book4|mild_scan": {
+   "completion_tokens": 0,
+   "fn": 17,
+   "fp": 13,
+   "mean_neutral_loss_brl": "9586.23",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 0,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 0,
+     "n": 6
+    }
+   },
+   "tp": 54,
+   "vlm_ocr_requests": 0
+  },
+  "malha_rules_book4|noisy_scan": {
+   "completion_tokens": 0,
+   "fn": 17,
+   "fp": 13,
+   "mean_neutral_loss_brl": "9586.23",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 0,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 0,
+     "n": 6
+    }
+   },
+   "tp": 54,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_book4_deskew|clean": {
+   "completion_tokens": 0,
+   "fn": 9,
+   "fp": 13,
+   "mean_neutral_loss_brl": "5862.29",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 0,
+     "n": 6
+    }
+   },
+   "tp": 62,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_book4_deskew|mild_scan": {
+   "completion_tokens": 0,
+   "fn": 5,
+   "fp": 13,
+   "mean_neutral_loss_brl": "3704.87",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 4,
+     "n": 6
+    }
+   },
+   "tp": 66,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_book4_deskew|noisy_scan": {
+   "completion_tokens": 0,
+   "fn": 5,
+   "fp": 13,
+   "mean_neutral_loss_brl": "3704.87",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 4,
+     "n": 6
+    }
+   },
+   "tp": 66,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_book4_reocr|clean": {
+   "completion_tokens": 0,
+   "fn": 3,
+   "fp": 13,
+   "mean_neutral_loss_brl": "1308.86",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 6,
+     "n": 6
+    }
+   },
+   "tp": 68,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_book4_reocr|mild_scan": {
+   "completion_tokens": 0,
+   "fn": 4,
+   "fp": 13,
+   "mean_neutral_loss_brl": "1858.28",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 5,
+     "n": 6
+    }
+   },
+   "tp": 67,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_book4_reocr|noisy_scan": {
+   "completion_tokens": 0,
+   "fn": 7,
+   "fp": 15,
+   "mean_neutral_loss_brl": "4928.93",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 2,
+     "n": 6
+    }
+   },
+   "tp": 64,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_book4|clean": {
+   "completion_tokens": 0,
+   "fn": 0,
+   "fp": 13,
+   "mean_neutral_loss_brl": "108.33",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 6,
+     "n": 6
+    }
+   },
+   "tp": 71,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_book4|mild_scan": {
+   "completion_tokens": 0,
+   "fn": 4,
+   "fp": 13,
+   "mean_neutral_loss_brl": "1858.28",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 5,
+     "n": 6
+    }
+   },
+   "tp": 67,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_book4|noisy_scan": {
+   "completion_tokens": 0,
+   "fn": 7,
+   "fp": 16,
+   "mean_neutral_loss_brl": "4937.26",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 2,
+     "n": 6
+    }
+   },
+   "tp": 64,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_deskew|clean": {
+   "completion_tokens": 0,
+   "fn": 25,
+   "fp": 13,
+   "mean_neutral_loss_brl": "11994.98",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 0,
+     "n": 6
+    }
+   },
+   "tp": 46,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_deskew|mild_scan": {
+   "completion_tokens": 0,
+   "fn": 21,
+   "fp": 13,
+   "mean_neutral_loss_brl": "9837.56",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 4,
+     "n": 6
+    }
+   },
+   "tp": 50,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_deskew|noisy_scan": {
+   "completion_tokens": 0,
+   "fn": 21,
+   "fp": 13,
+   "mean_neutral_loss_brl": "9837.56",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 4,
+     "n": 6
+    }
+   },
+   "tp": 50,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_reocr|clean": {
+   "completion_tokens": 0,
+   "fn": 19,
+   "fp": 13,
+   "mean_neutral_loss_brl": "7441.54",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 6,
+     "n": 6
+    }
+   },
+   "tp": 52,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_reocr|mild_scan": {
+   "completion_tokens": 0,
+   "fn": 20,
+   "fp": 13,
+   "mean_neutral_loss_brl": "7990.96",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 5,
+     "n": 6
+    }
+   },
+   "tp": 51,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules_reocr|noisy_scan": {
+   "completion_tokens": 0,
+   "fn": 23,
+   "fp": 15,
+   "mean_neutral_loss_brl": "11061.62",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 2,
+     "n": 6
+    }
+   },
+   "tp": 48,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules|clean": {
+   "completion_tokens": 0,
+   "fn": 16,
+   "fp": 13,
+   "mean_neutral_loss_brl": "6241.02",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 6,
+     "n": 6
+    }
+   },
+   "tp": 55,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules|mild_scan": {
+   "completion_tokens": 0,
+   "fn": 20,
+   "fp": 13,
+   "mean_neutral_loss_brl": "7990.96",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 5,
+     "n": 6
+    }
+   },
+   "tp": 51,
+   "vlm_ocr_requests": 0
+  },
+  "ocr_rules|noisy_scan": {
+   "completion_tokens": 0,
+   "fn": 23,
+   "fp": 16,
+   "mean_neutral_loss_brl": "11069.95",
+   "n_unread_scans": 0,
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "scan_class_recall": {
+    "scan_cutoff_delivery": {
+     "caught": 5,
+     "n": 5
+    },
+    "scan_ineligible_credit_desc": {
+     "caught": 0,
+     "n": 3
+    },
+    "scan_personal_expense": {
+     "caught": 3,
+     "n": 3
+    },
+    "scan_value_alteration": {
+     "caught": 2,
+     "n": 6
+    }
+   },
+   "tp": 48,
+   "vlm_ocr_requests": 0
+  }
+ },
+ "paired_contrasts": {
+  "ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|clean": {
+   "ci95_brl": [
+    951.76,
+    9784.63
+   ],
+   "mean_diff_brl": 4553.43,
+   "n_worlds": 30
+  },
+  "ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|mild_scan": {
+   "ci95_brl": [
+    -1137.26,
+    6677.05
+   ],
+   "mean_diff_brl": 1846.6,
+   "n_worlds": 30
+  },
+  "ocr_rules_book4_deskew_minus_ocr_rules_book4_reocr|noisy_scan": {
+   "ci95_brl": [
+    -3282.36,
+    293.15
+   ],
+   "mean_diff_brl": -1224.06,
+   "n_worlds": 30
+  },
+  "ocr_rules_book4_deskew_minus_ocr_rules_book4|clean": {
+   "ci95_brl": [
+    2010.48,
+    10934.86
+   ],
+   "mean_diff_brl": 5753.96,
+   "n_worlds": 30
+  },
+  "ocr_rules_book4_deskew_minus_ocr_rules_book4|mild_scan": {
+   "ci95_brl": [
+    -1137.26,
+    6677.05
+   ],
+   "mean_diff_brl": 1846.6,
+   "n_worlds": 30
+  },
+  "ocr_rules_book4_deskew_minus_ocr_rules_book4|noisy_scan": {
+   "ci95_brl": [
+    -3299.02,
+    293.15
+   ],
+   "mean_diff_brl": -1232.39,
+   "n_worlds": 30
+  },
+  "ocr_rules_book4_reocr_minus_ocr_rules_book4|clean": {
+   "ci95_brl": [
+    0.0,
+    2659.73
+   ],
+   "mean_diff_brl": 1200.52,
+   "n_worlds": 30
+  },
+  "ocr_rules_book4_reocr_minus_ocr_rules_book4|mild_scan": {
+   "ci95_brl": [
+    0.0,
+    0.0
+   ],
+   "mean_diff_brl": 0.0,
+   "n_worlds": 30
+  },
+  "ocr_rules_book4_reocr_minus_ocr_rules_book4|noisy_scan": {
+   "ci95_brl": [
+    -33.33,
+    16.67
+   ],
+   "mean_diff_brl": -8.33,
+   "n_worlds": 30
+  }
+ },
+ "pool_tag": "legacy_v2",
+ "source": "results/v22/floor_shards/external/episodes_legacy_v2.jsonl",
+ "why": "intervals resample worlds, not findings; loss profile = neutral; negative difference = first arm loses fewer reais"
+}

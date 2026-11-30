@@ -1,0 +1,66 @@
+{
+ "attribution_rule": "by claimed class only; no reading of finding text, no rule chosen after the rows exist",
+ "cell": {
+  "arm": "agent_v2_fixed+glm-flash",
+  "episodes_per_world": 1,
+  "noise": "clean",
+  "prompt_tools_budget": "those of the arm in src/ (frozen)",
+  "runner": "scripts/run_v2_ablation.py api, unchanged"
+ },
+ "conditions": {
+  "control": {
+   "gen_version": "2.2",
+   "pool": "v3ov_control"
+  },
+  "overlay": {
+   "gen_version": "2.2+v3ov1",
+   "pool": "v3ov_overlay"
+  }
+ },
+ "decision": "D078",
+ "eligibility": "both worlds built, both at oracle agreement 1.0, decided at generation (POOL_MANIFEST.json) before any agent row; no replacement seeds",
+ "limits": [
+  "one model family, one noise level, k=1: episode-to-episode variance is inside the pair difference and is not separated from it",
+  "the reference cell on seeds 601-660 was run earlier, under a possibly different provider build; it is not a control here and is not compared",
+  "the overlay's description/treatment split (C2) has had no fiscal review (D068)"
+ ],
+ "missing": "a pair is complete when both conditions have a scored row. Error rows are retried by rerunning, counted as incomplete, never imputed.",
+ "order": "seeds ascending, in blocks; both conditions of a block are launched together",
+ "primary": {
+  "also_reported": "two-sided exact sign test on non-zero differences",
+  "endpoint": "false positives per world as the frozen scorer counts them (row field fp)",
+  "interval": "95% percentile bootstrap over pairs, 10000 resamples, random.Random('malha-v3-overlay:bootstrap:1')",
+  "statistic": "mean over complete pairs of fp(overlay) - fp(control)",
+  "verdict": {
+   "fewer_false_positives_on_overlay": "interval entirely below 0",
+   "inconclusive": "interval contains 0",
+   "more_false_positives_on_overlay": "interval entirely above 0",
+   "not_evaluated": "fewer than 20 complete pairs"
+  }
+ },
+ "question": "On worlds that differ only by the v3 overlay, does the agent raise fewer false positives?",
+ "schema": "malha-v3-overlay-harness-1",
+ "secondary": {
+  "floors": "malha_rules and ocr_rules_book4 on the same worlds, from POOL_MANIFEST.json",
+  "other_fp": "the same difference on every other class (if the overlay acts through the texture, this one should not move)",
+  "texture_linked_classes": [
+   "cutoff_violation",
+   "nfe_value_mismatch",
+   "pis_cofins_ineligible_credit",
+   "scan_ineligible_credit_desc",
+   "scan_personal_expense",
+   "scan_value_alteration",
+   "sequence_gap",
+   "unbalanced_entry"
+  ],
+  "texture_linked_fp": "the same difference restricted to false positives whose claimed class is one D068 ties to a texture mechanism",
+  "tp_fn_loss": "paired differences in tp, fn and neutral expected loss, so a recall or price cost of the overlay is visible next to the false positives"
+ },
+ "seeds": [
+  801,
+  860
+ ],
+ "status": "POST HOC, exploratory pilot. Not a registration; fixed before the first agent row on these worlds by being committed first. It changes no registered hypothesis, pool, row or verdict.",
+ "stopping": "a run stops on the budget, on a provider usage window, or when every eligible pair is complete; never on a look at the result. A report on fewer pairs than are eligible is labelled interim.",
+ "unit": "the seed: one control world and one overlay world built from the same seed and the same defect list"
+}

@@ -2,7 +2,7 @@
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
         provenance-gate frozen-gate export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
-        hf-artifacts hf-check hf-plan
+        hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -38,6 +38,19 @@ realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay 
 
 realism-check:  ## D068: fail unless results/v22/realism is what the audit script writes now
 	uv run python scripts/audit_generator_realism.py --check
+
+overlay-pool:  ## D078: build the paired control/overlay pool for seeds 801-860 (minutes; no API)
+	uv run python scripts/v3_overlay_harness.py generate --workers $${WORKERS:-4}
+
+overlay-check:  ## D078: design, protocol, plan and analysis are current; a sample of the pool rebuilds to the committed hashes
+	uv run python scripts/v3_overlay_harness.py design --check
+	uv run python scripts/v3_overlay_harness.py protocol --check
+	uv run python scripts/v3_overlay_harness.py plan --check
+	uv run python scripts/v3_overlay_harness.py analyze --check
+	uv run python scripts/v3_overlay_harness.py generate --check --sample 4
+
+overlay-status:  ## D078: rows, pairs and spend recorded so far
+	uv run python scripts/v3_overlay_harness.py status
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

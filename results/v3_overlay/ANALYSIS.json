@@ -1,0 +1,169 @@
+{
+ "cell": {
+  "arm": "agent_v2_fixed+glm-flash",
+  "noise": "clean"
+ },
+ "decision": "D078",
+ "evidence": "post hoc, exploratory pilot (results/v3_overlay/PROTOCOL.json)",
+ "floors_on_complete_pairs": {
+  "control": {
+   "malha_rules": {
+    "fn": 0,
+    "fp": 0,
+    "tp": 0
+   },
+   "ocr_rules_book4": {
+    "fn": 0,
+    "fp": 0,
+    "tp": 0
+   }
+  },
+  "overlay": {
+   "malha_rules": {
+    "fn": 0,
+    "fp": 0,
+    "tp": 0
+   },
+   "ocr_rules_book4": {
+    "fn": 0,
+    "fp": 0,
+    "tp": 0
+   }
+  }
+ },
+ "inputs": {
+  "pool_manifest_sha256": "d71be202a9c1f16dd7b1207a598ae70c58e306490b528046e942c6b3e8adac2a",
+  "protocol_sha256": "8db1104b4e0a6a4d78f07b66216f0b2f5b87707825aa9e77328e0a3da8c19415",
+  "shard_control": {
+   "error_rows": 0,
+   "path": "results/v3_overlay/shards/v3ov_control/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl",
+   "rows": 0,
+   "sha256": null
+  },
+  "shard_overlay": {
+   "error_rows": 0,
+   "path": "results/v3_overlay/shards/v3ov_overlay/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl",
+   "rows": 0,
+   "sha256": null
+  }
+ },
+ "pairs": {
+  "complete": 0,
+  "eligible": 58,
+  "incomplete_seeds": [
+   801,
+   802,
+   803,
+   804,
+   805,
+   806,
+   807,
+   808,
+   809,
+   810,
+   811,
+   812,
+   813,
+   814,
+   815,
+   817,
+   818,
+   819,
+   820,
+   821,
+   822,
+   823,
+   824,
+   825,
+   826,
+   827,
+   828,
+   829,
+   830,
+   831,
+   832,
+   833,
+   834,
+   836,
+   837,
+   838,
+   839,
+   840,
+   841,
+   842,
+   843,
+   844,
+   845,
+   846,
+   847,
+   848,
+   849,
+   850,
+   851,
+   852,
+   853,
+   854,
+   855,
+   856,
+   857,
+   858,
+   859,
+   860
+  ],
+  "interim": true,
+  "seeds_in_design": 60
+ },
+ "per_pair": [],
+ "primary_fp_per_world": {
+  "n_pairs": 0
+ },
+ "problems": [],
+ "run": {
+  "first_row_utc": null,
+  "last_row_utc": null,
+  "models": [],
+  "recorded_list_price_usd": 0.0,
+  "recorded_tokens": 0,
+  "response_models": []
+ },
+ "schema": "malha-v3-overlay-harness-1",
+ "script": "scripts/v3_overlay_harness.py",
+ "secondary": {
+  "fn": {
+   "n_pairs": 0
+  },
+  "fp_other_classes": {
+   "n_pairs": 0
+  },
+  "fp_texture_linked": {
+   "n_pairs": 0
+  },
+  "neutral_loss_brl": {
+   "n_pairs": 0
+  },
+  "tp": {
+   "n_pairs": 0
+  }
+ },
+ "totals_on_complete_pairs": {
+  "control": {
+   "fn": 0,
+   "fp": 0,
+   "fp_classes": {},
+   "fp_other": 0,
+   "fp_texture": 0,
+   "tp": 0,
+   "worlds_with_fp": 0
+  },
+  "overlay": {
+   "fn": 0,
+   "fp": 0,
+   "fp_classes": {},
+   "fp_other": 0,
+   "fp_texture": 0,
+   "tp": 0,
+   "worlds_with_fp": 0
+  }
+ },
+ "verdict": "not_evaluated"
+}

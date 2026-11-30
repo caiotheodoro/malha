@@ -21,6 +21,10 @@ $PY scripts/build_v22_fp_audit.py
 $PY scripts/build_v22_paper.py
 # post hoc robustness: world-level deltas, jackknife, interval methods, price sensitivity (D062)
 $PY scripts/build_v22_robustness.py
+# post hoc date-tolerant floor: re-analyse its committed rows (D065; no world is read)
+$PY scripts/posthoc_date_floor.py build > /dev/null
+# D062-D065 carried into SUMMARY.md, the README block and the paper macros/tables (D068)
+$PY scripts/build_v22_posthoc_digest.py
 # prose macros and the two paper-side tables (reads the artifacts written above)
 $PY paper/build_v22_prose.py
 # then, for the PDF:  (cd paper && tectonic malha.tex && cp malha.pdf malha_v22_draft.pdf)

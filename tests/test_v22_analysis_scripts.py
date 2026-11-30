@@ -521,7 +521,9 @@ def test_generated_tables_are_single_tabulars_that_name_their_source():
     assert "pair, outside its registered cell or slice" in made["v22_contrasts.tex"]
     assert W.floor_matrix(post, pool="v22_subtle").count("not run") == 1
     summ = W.summary_md(an, reg, post, _committed("h5_decomposition.json"))
-    assert summ == (V22 / "SUMMARY.md").read_text()
+    # the rest of the file is the post hoc section of D068 (tests/test_v22_posthoc_digest.py)
+    digest = W._load("build_v22_posthoc_digest")
+    assert (V22 / "SUMMARY.md").read_text().split(digest.SUMMARY_HEAD)[0] == summ
     assert "## H5 by defect class" in summ
     assert "## v2.1 contrasts on the regenerated pool (post hoc)" in summ
 

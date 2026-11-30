@@ -2053,3 +2053,51 @@ point, interval, decision or status changes. Numbers are not repeated here.
 Reversal clause: any lane can be withdrawn by its own reversal clause; its
 number is then left unused, not reassigned. If the integration is abandoned,
 the worker branches are unchanged and carry their original numbering.
+
+## D068 — POST HOC: the missing-cells cost estimator is backtested on measured cells and the dry run reports what a cap admits; no cell was measured (2026-11-30)
+
+Post-freeze tooling addition outside the frozen files, continuing D066. Nothing
+under `src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, any
+`PRE-REGISTRATION*.md` or any committed result input is changed. No episode
+row, transcript or table is added, and no registered point, interval, decision
+or status changes.
+
+- **No cell was measured.** The lane was to run the cheap provider-backed
+  cells only if a credential already existed in the environment. None did
+  (`OPENCODE_API_KEY` unset, no `.env`), so nothing was run and no row was
+  written. The ledger counts of D066 are unchanged.
+- **Backtest added.** `scripts/v22_missing_cells_backtest.py` replays each
+  reference pattern the plan uses (same arm on another pool, another variant
+  of the same model, the first rows of the cell itself, the first share of a
+  transcript cell) on cells that are measured and committed, and compares the
+  plan's prediction with the measured total. It also replays the budget
+  guard's per-batch charge. Outputs, both generated:
+  `results/v22/missing_cells/ESTIMATE_BACKTEST.json` and
+  `docs/V22_MISSING_CELLS_BACKTEST.md`; `--check` and a test hold them to the
+  generator. The figures are in the generated files and are not repeated here.
+- **What it found, in words.** The mean estimate missed the measured total in
+  both directions, most for the cross-variant pattern. The guard's per-unit
+  worst case, taken from a short prefix of a cell, was exceeded by later units
+  of the same cell, and some replayed batches cost more than the guard had
+  charged. The earlier statement in the `Budget` docstring that a cap is
+  passed by at most rounding was therefore wrong and is corrected. The guard
+  logic itself is unchanged: it still stops before the next batch on measured
+  spend.
+- **Dry run.** `run --dry-run` now also prints, per command, how many units
+  the caps would admit at the reference maximum, charged across cells in run
+  order and stopping at the first batch that does not fit. It still launches
+  nothing and writes nothing; exit codes are as before. `plan` gained two
+  sentences in the generated ledger pointing at the above.
+- **Limits.** The backtests are analogues: none has the model, noise and pool
+  of the open cell it stands for; the cross-pool pattern has a single pair, at
+  clean noise; the deepseek cells are judged by glm-flash analogues; the
+  legacy-pool cell has no analogue and is not backtested. A ratio range over a
+  few backtests is a description, not an interval. Restated estimates remain
+  estimates and enter no episode file, table or the paper.
+
+Reversal clause: delete `scripts/v22_missing_cells_backtest.py`,
+`tests/test_v22_missing_cells_backtest.py`,
+`results/v22/missing_cells/ESTIMATE_BACKTEST.json` and
+`docs/V22_MISSING_CELLS_BACKTEST.md`, and revert `scripts/v22_missing_cells.py`
+and `tests/test_v22_missing_cells.py` to their D066 state, then rerun `plan`;
+no other artifact reads them. D066 is kept.

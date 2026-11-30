@@ -171,3 +171,11 @@ incomplete once v2.2 results exist. None should be edited before then.
 - The H5 paragraph must keep the registered caveat (PRE-REGISTRATION-V3 section 9.2):
   the claim is about rules frozen before the wording bank was written.
 
+## Tag state and decision range (2026-11-30, D068)
+
+- `tables/provenance_macros.tex` (`\prov...`) and `tables/provenance_tags.tex`
+  (`tab:provtags`) are written by `scripts/provenance_consistency.py build` from
+  `results/provenance/tag_audit.json`. The appendix paragraph "Tags: what was
+  observed", the tagged commits and the upper end of `D001--` in the introduction
+  are these macros. Do not type a tag's presence, a tagged commit or the last
+  decision number by hand; `make provenance-gate` fails if you do.

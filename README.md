@@ -68,7 +68,7 @@ The 8B SFT/GRPO section is diagnostic, not confirmatory. Corrected shaped GRPO t
 
 ## v2.2 status: exploratory, measurement complete
 
-v2.2 (`PRE-REGISTRATION-V3.md`, tag `prereg-v3`) regenerated the worlds with a fixed, defect-independent scan inventory and added a deskewed-OCR floor, a VLM-transcript floor and a hybrid agent whose pre-pass is the strong floor. It did not deliver a confirmatory result, and it will not: `docs/DECISIONS.md` D056 closes the status of this pool. D057 records the completed measurement.
+v2.2 (`PRE-REGISTRATION-V3.md`, registered as `prereg-v3`; which tags a clone holds is in `docs/PROVENANCE.md`) regenerated the worlds with a fixed, defect-independent scan inventory and added a deskewed-OCR floor, a VLM-transcript floor and a hybrid agent whose pre-pass is the strong floor. It did not deliver a confirmatory result, and it will not: `docs/DECISIONS.md` D056 closes the status of this pool. D057 records the completed measurement.
 
 **Why nothing here is confirmatory**
 

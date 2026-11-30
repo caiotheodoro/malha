@@ -2053,3 +2053,68 @@ point, interval, decision or status changes. Numbers are not repeated here.
 Reversal clause: any lane can be withdrawn by its own reversal clause; its
 number is then left unused, not reassigned. If the integration is abandoned,
 the worker branches are unchanged and carry their original numbering.
+
+## D068 (wave-2 lane `provenance-consistency`) — the paper and the deposit metadata state the tag situation the audit observed; one sentence of D058 is superseded (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
+sealed result input and no earlier entry of this file. No episode was run or
+rescored and no result number changes. Nothing was tagged, pushed to a tag,
+deposited or published.
+
+- **The contradiction.** D058, the paper's registration appendix and the
+  `.zenodo.json` notes said that the repository carries one registration tag,
+  `prereg-v3`, and that `prereg-v1` and `prereg-v2` are not present. The tag
+  audit of D060 (`results/provenance/tag_audit.json`) observed the reverse in
+  the clone and on the remote. D060 and D067 recorded the disagreement and left
+  it open. The audit was rerun at the wave-1 integrated revision with the
+  remote queried and gives the same statuses; the values are in the audit file
+  and in `docs/PROVENANCE.md`, not here.
+- **Which side is corrected.** The audit is a program's observation of what a
+  reader of the clone has; the three sentences were the authors' account of a
+  working repository the reader does not have. The sentences are corrected to
+  the observation. The authors' account of when each registration was written
+  is kept and labelled as their statement.
+- **What supersedes what.** The sentence of D058 beginning "The repository
+  this revision is built from has one registration tag" no longer describes
+  this repository and is superseded by `results/provenance/tag_audit.json`.
+  D058 is not edited. Everything else in D058 stands.
+- **How it is kept consistent.** `scripts/provenance_consistency.py build`
+  writes, from the audit alone, `results/provenance/tag_statement.json`,
+  `paper/tables/provenance_macros.tex` and `paper/tables/provenance_tags.tex`.
+  The paper's tag paragraph, its tag table, the tagged commits it names and
+  the upper end of its range of decision entries are those macros; the
+  `.zenodo.json` notes carry the generated statement verbatim. `check`, now
+  part of `make provenance-gate` and therefore of `make validate`, fails when a
+  generated file is stale, when the notes or the paper do not carry the
+  generated text, when the decision range is typed by hand, or when the paper,
+  `.zenodo.json`, `CITATION.cff`, `llms.txt`, `README.md`,
+  `docs/PROVENANCE.md`, `paper/blog.md` or the release README asserts a tag
+  state the audit contradicts. The forbidden sentences are derived from the
+  audit, so a sentence is refused only while the observation against it
+  stands. `tests/test_provenance_consistency.py` covers both directions.
+- **A test that required the contradicted sentence.**
+  `tests/test_v22_analysis_scripts.py` asserted that the paper contains "are
+  not present in this one". That assertion is replaced by its negation and by
+  a requirement that the paper use the generated tag text. No other assertion
+  of that test is changed and none is removed.
+- **Also changed.** `README.md` named `prereg-v3` as a tag; it now names it as
+  a registration and points to `docs/PROVENANCE.md`. Section 2 of that file no
+  longer tells the reader that the paper and the metadata differ from the
+  table. The PDFs were rebuilt.
+- **Limits.** The check matches sentence shapes; a differently worded false
+  claim passes. The audit observes one clone and one remote at one revision
+  and says nothing about the authors' development repository. No claim about
+  timing is strengthened: where the tag is absent the freeze is checkable by
+  content hash only, and where it is outside the history it shows the text is
+  unchanged and nothing else. v2-era documents under `docs/`, dated reports
+  and earlier entries that name tags are left as written. The audited revision
+  printed in the paper is the parent of the commit that carries the audit.
+
+Reversal clause: to withdraw, delete `scripts/provenance_consistency.py`, its
+test, the three generated files and the `Makefile` line, restore the paper
+paragraphs, `.zenodo.json`, `README.md` and `docs/PROVENANCE.md` from the
+previous revision, and keep this entry. If a tag's state changes (pushed,
+signed, deleted), rerun `release_gate.py tags --remote origin --write` and
+`provenance_consistency.py build`, rebuild the PDFs, and report the new state
+as new.

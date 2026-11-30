@@ -5,8 +5,12 @@ type: article
 authors:
   - family-names: Theodoro
     given-names: Caio
-    affiliation: "Avenza Labs"
+    affiliation: "Avenza Cloud"
     orcid: "https://orcid.org/0009-0005-7343-981X"
+  - family-names: Theodoro
+    given-names: Matheus
+    affiliation: "Avenza Cloud"
+    orcid: "https://orcid.org/0009-0001-4061-4117"
 date-released: 2026-11-29
 license: Apache-2.0
 repository-code: "https://github.com/caiotheodoro/malha"

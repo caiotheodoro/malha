@@ -1,6 +1,6 @@
 .PHONY: spec sync sync-all validate test lint generate verify privacy-gate \
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
-        provenance-gate frozen-gate export-check release release-check \
+        provenance-gate frozen-gate export-check release release-check release-index \
         realism-audit realism-check
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
@@ -76,7 +76,7 @@ provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, t
 frozen-gate:  ## frozen files and sealed inputs unchanged against BASE=<ref>
 	@uv run python scripts/release_gate.py frozen --sealed --base $(BASE)
 
-export-check:  ## plan the slim release archive and gate its bytes; writes nothing
+export-check:  ## plan the slim snapshot (same engine as `release`) and gate its bytes; writes nothing
 	@uv run python scripts/export_release_snapshot.py --check
 
 fresh-clone-check:  ## clone HEAD into a temp dir and run bootstrap, validate, repro-v22, repro-pool there
@@ -84,8 +84,11 @@ fresh-clone-check:  ## clone HEAD into a temp dir and run bootstrap, validate, r
 
 RELEASE_REF ?= HEAD
 RELEASE_LABEL ?= dev
-release:     ## deterministic public bundles + checksums + index from a commit; uploads nothing
+release:     ## deterministic public bundles + slim snapshot + checksums + index from a commit; uploads nothing
 	uv run python scripts/build_release.py build --ref $(RELEASE_REF) --label $(RELEASE_LABEL) --out dist/release
 
 release-check:  ## verify the release in dist/release against its own manifest
 	uv run python scripts/build_release.py verify --dir dist/release
+
+release-index:  ## rebuild the committed index release/$(RELEASE_LABEL)/ from RELEASE_REF; commit it afterwards
+	uv run python scripts/build_release.py build --ref $(RELEASE_REF) --label $(RELEASE_LABEL) --out dist/release --index release/$(RELEASE_LABEL)

@@ -1,6 +1,37 @@
 {
- "builder_sha256": "56b9a01ed50c806d602ceb0808f506b58b27e319f9113111b637ada43d52ec72",
+ "builder_sha256": {
+  "build_release.py": "f1ab7f09ede102905bcd79efb7bd2eaae76a4649953701ce950316538852d003",
+  "release_gate.py": "a0877ec1f5b591fefa46f401d79dbe9e00ed771ee7a51cf6cab0f2d30cc184d2",
+  "scrub_provider_ids.py": "265a06698236d5e8be436fac3a0e51cf415569207ad1d93e119a8d63c316cc06"
+ },
+ "note": "This file describes the machine and clone that built the release. It is the only index file that is not a function of the source commit. The tag rows are release_gate.py's audit of the clone's checked-out revision, which may differ from the source commit.",
  "platform": "linux-x86_64",
  "python": "3.12.16",
+ "tags_observed_at_head": "ef7087a431c1444716e24fe251dba1bc499f465c",
+ "tags_observed_in_build_clone": [
+  {
+   "commit_sha": "8a531f4d346ef300845828744dcf0dfd003b493d",
+   "present_in_this_clone": true,
+   "status": "tag_present_outside_history",
+   "tag": "prereg-v1"
+  },
+  {
+   "commit_sha": "9de307d04462dc33d93711a3ddf264432558d656",
+   "present_in_this_clone": true,
+   "status": "tag_present_outside_history",
+   "tag": "prereg-v2"
+  },
+  {
+   "present_in_this_clone": false,
+   "status": "tag_absent_content_hash_only",
+   "tag": "prereg-v3"
+  },
+  {
+   "commit_sha": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c",
+   "present_in_this_clone": true,
+   "status": "tag_present_outside_history",
+   "tag": "v2.1-corrected-artifacts"
+  }
+ ],
  "zlib": "1.2.11"
 }

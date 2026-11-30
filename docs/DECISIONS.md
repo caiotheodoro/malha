@@ -2443,3 +2443,75 @@ previous revision, and keep this entry. If a tag's state changes (pushed,
 signed, deleted), rerun `release_gate.py tags --remote origin --write` and
 `provenance_consistency.py build`, rebuild the PDFs, and report the new state
 as new.
+
+## D074 (wave-2 lane `release-index`) — one packaging engine; the committed release index is rebuilt from the integrated head; nothing uploaded (2026-11-30)
+
+Post-freeze change outside the frozen set. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json`, no sealed result input and no file under `results/`. No
+episode was run or rescored and no result number changes. Nothing was tagged,
+uploaded, deposited or published. This entry settles the overlap that D067
+left open and replaces the index that D067 lists as stale.
+
+- **The overlap, resolved.** D060 and D061 each wrote a tool that archives a
+  commit from the git object store: `export_release_snapshot.py` (one slim or
+  full archive, the D060 scanners, an allowlist, a tag observation) and
+  `build_release.py` (six bundles, its own checks, an index). They read the
+  tree twice, wrote tar and gzip twice, disagreed on symlinks (the exporter
+  dropped them without a record) and each ran only its own gate. Now
+  `scripts/build_release.py` is the only engine and
+  `scripts/export_release_snapshot.py` is a command-line front end to it. Its
+  flags, output names and the `make export-check` target are unchanged.
+- **Gates are a union, not a choice.** Every archive now passes both the D061
+  packaging checks and the D060 key-shape and privacy scanners over the bytes
+  to be archived. Nothing was relaxed and nothing was allowlisted. The
+  allowlist, when one exists, is read from the commit being packaged; before,
+  the exporter read it from the working directory, so an uncommitted
+  allowlist could have accepted a finding.
+- **Layout.** A build writes the six bundles (unchanged partition), one `slim`
+  snapshot archive with its manifest under `snapshot/`, `FILES.sha256`,
+  `RELEASE.json` (schema `malha-release/2`), `SHA256SUMS`, `README.md` and
+  `BUILDINFO.json`. `verify` additionally checks that the snapshot is exactly
+  the bundles minus the files its manifest lists as excluded. The slim rules
+  gained two: committed release indexes, and a symlink whose target another
+  rule excludes (one such link exists in the tree; it was silently absent from
+  the D060 archive and is now a listed exclusion).
+- **What is and is not a function of the commit.** The tag observation of
+  D060 describes the clone, not the commit. In the layout it is written to
+  `BUILDINFO.json`, which was already the one file outside the deterministic
+  output, and the snapshot manifest in the layout does not carry it; a test
+  builds the same commit with and without a tag and compares every other
+  byte. The standalone exporter still writes the observation into its
+  manifest, as D060 specified, so that archive is byte-stable per clone only;
+  its docstring now says so.
+- **The committed index.** `release/v22-exploratory/` described the packaging
+  commit of D061. It is replaced, under the same label, by an index of the
+  commit that carries this entry and the code above; the commit that adds the
+  index is its child, since an index cannot be inside what it describes. The
+  earlier index was never published and stays in git history. It could not
+  have been kept beside the new one: the D061 commit holds the test fixture
+  mailbox that D067 repaired, so under the union of gates that commit is
+  refused, which is the gate doing its work, not a regression. Sizes, counts
+  and digests are in `release/v22-exploratory/RELEASE.json` and are not
+  repeated here.
+- **Determinism, as measured.** Two builds of one commit are byte-identical
+  (tested). On this one machine the same commit was also built with three
+  CPython versions, one of them linked to a different zlib, and `RELEASE.json`
+  was identical in all three, compressed digests included. That is a one-time
+  observation, not a gate, and not a second machine: across machines the
+  uncompressed `tar_sha256` remains the stated invariant, as in D061.
+- **Not done.** No upload, tag, DOI or deposit. The index describes this
+  branch's parent-of-index commit and goes stale at the next commit, as any
+  committed index must; `make release-index RELEASE_LABEL=<label>` rebuilds
+  it. The gates still match shapes only and still do not scan git history
+  (D055, D060). `docs/W1_INTEGRATION_REPORT.md` is a dated report and is left
+  as written. The `full` profile of the standalone exporter still includes
+  `release/`.
+
+Reversal clause: restore `scripts/build_release.py`,
+`scripts/export_release_snapshot.py`, `tests/test_release_packaging.py`,
+`release/`, the `Makefile` targets and section 4 of `docs/PROVENANCE.md` from
+the parent of this change and keep this entry. If archives of this layout are
+published, keep the matching `release/<label>/` directory so the published
+digests stay checkable, and publish a later commit as a new build under a new
+label rather than by editing this one.

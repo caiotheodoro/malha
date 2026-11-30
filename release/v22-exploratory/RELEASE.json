@@ -3,109 +3,109 @@
  "bundles": [
   {
    "archive": "bundles/malha-v22-exploratory-results-v22.tar.gz",
-   "bytes": 4889537,
+   "bytes": 4889542,
    "description": "v2.2 exploratory measurement: episodes, shards, manifests, analysis, VLM transcripts",
    "files_sha256": "544ffe206dd3db27e933c9afe43db4472a0801ea030af30499eb8d9fa3e43482",
    "n_files": 3362,
    "n_symlinks": 2,
    "name": "results-v22",
-   "sha256": "15aa63e35ca2f76fe8cbd4a1c9cdc35fb7fdec12deb6e0415c1bc270c6ee48d2",
+   "sha256": "cbfe471d9bebb6abcee8029d927b3f270d43b6a1dc0a54305bd72ada9f798186",
    "tar_bytes": 45721600,
-   "tar_sha256": "a19748e5a30def83f53972946521a777235ff6779120e9605018089fa0fb5bbb",
+   "tar_sha256": "bc6932b7ff6deb66b1b67847ad27ebfc6135f7d5ee0a658d683172756a21a736",
    "uncompressed_bytes": 40020469
   },
   {
    "archive": "bundles/malha-v22-exploratory-results-v2.tar.gz",
-   "bytes": 1457554,
+   "bytes": 1457519,
    "description": "v2 / v2.1 measurement: episodes, analysis, expert traces, generated tables",
    "files_sha256": "f82201c26beb921aa6cbf65933c06cc8ef7c9b8b8c21b7f5895d22c930dda337",
    "n_files": 1231,
    "n_symlinks": 0,
    "name": "results-v2",
-   "sha256": "563dc42fa64c025d45cb0439dfceca18512ef874e418771a1261d8a8e1541e97",
+   "sha256": "8573df9cdd9795f225533e0ad281d36287793d7c1635cefc25861850c23b7ac2",
    "tar_bytes": 12748800,
-   "tar_sha256": "1480009968a71444d80579f78915037d5ae8c2669ebb4da2e4090ef52177c943",
+   "tar_sha256": "632d2632362513108c0bb88c1899de24ea83df7970b98c718861cee84e89c357",
    "uncompressed_bytes": 10516583
   },
   {
    "archive": "bundles/malha-v22-exploratory-results-v1.tar.gz",
-   "bytes": 27434,
+   "bytes": 27433,
    "description": "v1 rollout and probe reports (legacy, exploratory)",
    "files_sha256": "782bdefd680f6e0a812d3e89ab12f5d13fb56a0be941081becede86114b2e296",
    "n_files": 22,
    "n_symlinks": 0,
    "name": "results-v1",
-   "sha256": "ddec4c0327d581a43e9c10997c762bc8af8f706abe9726a558fff7482ce46130",
+   "sha256": "ef42512f54feb49f0db459e3d31436fc6119efd5209c678457723c0a32a526ee",
    "tar_bytes": 296960,
-   "tar_sha256": "ab6485525cb4fd2c13a6ea887f191ca2cc0d1efc5ebb8349249b9c5cc2ec9f9d",
+   "tar_sha256": "2da54a8a68998acb575782505d6c27432253532d10288662e2cf7c5024438d76",
    "uncompressed_bytes": 279200
   },
   {
    "archive": "bundles/malha-v22-exploratory-paper.tar.gz",
-   "bytes": 2254572,
+   "bytes": 2254581,
    "description": "LaTeX source of the paper with generated tables and figures",
    "files_sha256": "e6f89df92428491a03c5b39aa29392b967b3bd215a42a671897a4068c9c71a05",
    "n_files": 60,
    "n_symlinks": 0,
    "name": "paper",
-   "sha256": "d2fc2e3d2dbe47610c6d87816f6dc71187fbf7fa239a06444a9f6f7d91237a88",
+   "sha256": "d5d3223ee6dd57770d78ff15daaf91945081b0a9729d453cf509222111e5844c",
    "tar_bytes": 2611200,
-   "tar_sha256": "1fbc9fcbe2a1b7ff9d30947294552e37e42e3ccaaa18473c879801935e947ae6",
+   "tar_sha256": "9f61ced1fb352bc2d3a1a1dfa83611f933f1363552f646965d8c33705c469f48",
    "uncompressed_bytes": 2560147
   },
   {
    "archive": "bundles/malha-v22-exploratory-training.tar.gz",
-   "bytes": 11929,
+   "bytes": 11931,
    "description": "SFT/GRPO training scripts and diagnostic reports (no weights)",
    "files_sha256": "ffeeff06d5bc4785d9f2394ada6d6ae3d07b72f4a0196ae903c24d01d60b8a3c",
    "n_files": 11,
    "n_symlinks": 0,
    "name": "training",
-   "sha256": "517571a96f21693ed9f185c7334d637a4ea68710cf0b9514f48a7243fc0008f2",
+   "sha256": "a532fe5601aeb0fd968b9ed7f071441c4c62bd4ebf210d393333da7960995ef4",
    "tar_bytes": 61440,
-   "tar_sha256": "f957cb8d805f9b9695311eaa7f20b84eeb9884a5e6a61d078f7030e9a127c506",
+   "tar_sha256": "1aa016ec30ca0d89db4da987b359fd8c3eb06c77ca7d353caaca6f7e9e12ebff",
    "uncompressed_bytes": 44971
   },
   {
    "archive": "bundles/malha-v22-exploratory-source.tar.gz",
-   "bytes": 6524888,
+   "bytes": 6527967,
    "description": "code, tests, scripts, specs, frozen contract and pre-registrations, docs, decision log",
-   "files_sha256": "c9de2c6d891f2083c0492eee2cebad8710a54e1998e16cac75c04dc436c0f30d",
-   "n_files": 223,
+   "files_sha256": "edfd31c96f8aaad0c201a325831d9bd23c5e353a1fae1d4d9e68a3c93dfac545",
+   "n_files": 224,
    "n_symlinks": 0,
    "name": "source",
-   "sha256": "91b776876c1ea3716f34c50ebbb487e3295b1a706f08ab3b419a54345fa96e4f",
-   "tar_bytes": 15943680,
-   "tar_sha256": "ce2f95ed717ec269b4ca1c4e7c43b35bce1506cdf573fd8be643ca5346bd54f3",
-   "uncompressed_bytes": 15764592
+   "sha256": "f30d5bf8db909d7ec9e0d1af5e176b545c02f5ab3241e7ebea417882b3d4b7b3",
+   "tar_bytes": 15953920,
+   "tar_sha256": "c25c72e71b39764fe2f53bca91a11472316f29b1f820f92fab59c711ac9b4797",
+   "uncompressed_bytes": 15774677
   }
  ],
  "excluded_prefix": "release/",
  "files_listing": {
-  "bytes": 755931,
+  "bytes": 756027,
   "path": "FILES.sha256",
-  "sha256": "1725d684de800e7fec0a0aa930bb7e51ac3539a3733865521264ce08c05b08a5"
+  "sha256": "b54638e8f3253f718523d719927d2f46ea4e3672b07a322b9ac981652f557fd3"
  },
  "format": {
   "gzip_level": 9,
-  "member_mtime": 1796070558,
+  "member_mtime": 1796073357,
   "order": "path bytes ascending",
   "owner": "0:0",
   "tar": "pax"
  },
  "gates": {
   "builtin": {
-   "files_scanned": 4911,
+   "files_scanned": 4912,
    "problems": 0
   },
   "key_shape": {
    "allowlisted": 0,
-   "files_scanned": 4911,
+   "files_scanned": 4912,
    "findings": 0
   },
   "privacy": {
    "allowlisted": 0,
-   "files_scanned": 4911,
+   "files_scanned": 4912,
    "findings": 0
   }
  },
@@ -114,7 +114,7 @@
  "snapshot": {
   "archive": "snapshot/malha-v22-exploratory-slim.tar.gz",
   "archive_prefix": "malha-v22-exploratory-slim",
-  "bytes": 10621522,
+  "bytes": 10625989,
   "excluded": {
    "by_rule": {
     "built_pdf": {
@@ -138,7 +138,7 @@
      "why": "per-lane run logs"
     },
     "release_index": {
-     "bytes": 306375,
+     "bytes": 410659,
      "files": 11,
      "why": "committed indexes of earlier builds; an index is not part of what it describes"
     },
@@ -148,28 +148,28 @@
      "why": "provider transcripts; not regenerable, carried by the results bundles"
     }
    },
-   "bytes": 11217961,
+   "bytes": 11322245,
    "files": 4145
   },
   "manifest": {
-   "bytes": 1155107,
+   "bytes": 1155259,
    "member": "RELEASE_MANIFEST.json",
    "path": "snapshot/malha-v22-exploratory-slim.manifest.json",
-   "sha256": "d2e924b3572a055c7a11f2cf9e5d2e5828f10fa7c3ec8198e7f9673547bc5f20"
+   "sha256": "7c003862f683f49fb7c0813768b99745fa13eb4b427549ee5c9e29b8977b1ecb"
   },
-  "n_files": 776,
+  "n_files": 777,
   "n_symlinks": 1,
   "profile": "slim",
-  "sha256": "96b4efc3522e50c0c09f7e30ff3e2c3c6772f27dcb62a4c0ed3c143a7eb62baa",
-  "tar_bytes": 60088320,
-  "tar_sha256": "14dce113670ea028bd785ee37ab5739dbd5870207f9bf57d0321163f3aae7644",
-  "uncompressed_bytes": 58274401
+  "sha256": "285e492fef771bac2e01a90caec82e5a42be3dfb9806cf4cd16d8a0fba3c7a2d",
+  "tar_bytes": 60098560,
+  "tar_sha256": "4df16363fa915a243a16f25a1667485a387caab6b1ff60fd399c0b7934ee6e96",
+  "uncompressed_bytes": 58284486
  },
  "source": {
-  "commit": "154071a85215c6752e4218a15efd57b45bf8fbd3",
-  "commit_time": 1796070558,
+  "commit": "53dfda637989698e7ab0953efd1a4898c21d78c7",
+  "commit_time": 1796073357,
   "repository": "https://github.com/caiotheodoro/malha",
-  "tree": "4149a275babe22f2c30dc1f248f62daf6a9196fd"
+  "tree": "7de9625f7a1a6bbd24d303952f18792e41aae959"
  },
  "symlinks": [
   {
@@ -182,9 +182,9 @@
   }
  ],
  "totals": {
-  "archive_bytes": 15165914,
-  "n_files": 4909,
+  "archive_bytes": 15168973,
+  "n_files": 4910,
   "n_symlinks": 2,
-  "uncompressed_bytes": 69185962
+  "uncompressed_bytes": 69196047
  }
 }

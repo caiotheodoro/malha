@@ -2009,3 +2009,47 @@ Reversal clause: delete `scripts/v22_missing_cells.py`,
 `docs/V22_MISSING_CELLS.md`; no other artifact reads them. If a listed cell is
 later measured, rerun `plan`, then `scripts/rebuild_v22.sh`, and record the
 measurement in a new entry; this entry is kept.
+
+## D067 — wave-1 integration: nine lanes merged, entries renumbered, two cross-lane repairs (2026-11-30)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input (`make frozen-gate BASE=<snapshot>` passes with
+`--sealed`). No episode was run, rerun, dropped or rescored and no registered
+point, interval, decision or status changes. Numbers are not repeated here.
+
+- **What was merged.** The nine worker branches of the wave, each from the
+  v2.2 exploratory snapshot, as merge commits on `hillclimb/w1-integrated-malha`:
+  `repro`, `provenance`, `artifact-release`, `stats`, `texture-fp`, `fp-audit`,
+  `date-floor`, `missing-cells`, `paper-layout`.
+- **Renumbering.** Eight lanes each appended an entry numbered D059. They are
+  kept whole and numbered in merge order: D059 repro, D060 provenance, D061
+  artifact-release, D062 stats (was `D059-W1-STATS`), D063 texture-fp (was
+  `D059-texture-fp`), D064 fp-audit, D065 date-floor, D066 missing-cells. The
+  references inside each lane's own scripts, tests, docs and generated artifacts
+  were changed with the heading; every generator was rerun afterwards and
+  `make repro-v22` reports the tracked tree byte-identical, so the generated
+  files carry the new number because their generator writes it, not by hand.
+- **Repairs made by the integration.** (1) `tests/test_release_packaging.py`
+  (D061) held a fixture mailbox literal that the privacy gate of D060 reports;
+  the literal is now built by concatenation, as the D060 test does. The gate
+  was not changed and nothing was allowlisted. (2) The D064 bound table was
+  scaled below the floor that `scripts/check_paper_layout.py` enforces; it now
+  passes a wrapped column specification through the layout hook, columns
+  unchanged. The PDFs were rebuilt with pdfLaTeX after the merge and include
+  the two D064 tables.
+- **Overlap left in place.** D061 says `scripts/export_release_snapshot.py` is
+  left as it was; D060 rewrote it. Both tools now exist: `build_release.py`
+  (six bundles from a commit) and `export_release_snapshot.py` (one slim or
+  full archive, gated). Neither was removed; choosing one is not decided here.
+- **Not done.** The committed index `release/v22-exploratory/` still describes
+  the packaging commit of D061, not this branch. The paper text, `.zenodo.json`
+  and D058 still state the tag situation that D060 records as different in
+  this repository; D062, D063 and D065 are not cited from the paper, README or
+  SUMMARY. The hand audit of D064 is not done and no cell of D066 was
+  measured. The branch `hillclimb/w1/malha-generator-realism` exists on the
+  remote but was not among the reported checkpoints and is not merged.
+
+Reversal clause: any lane can be withdrawn by its own reversal clause; its
+number is then left unused, not reassigned. If the integration is abandoned,
+the worker branches are unchanged and carry their original numbering.

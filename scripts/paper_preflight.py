@@ -22,7 +22,7 @@ check by eye, from the files themselves:
               committed PDF; the committed release indexes are compared with
               the paper they were built from;
   layout      (built) the log has no error, warning, overfull box or undefined
-              reference; every font is embedded and none is Type 3; all pages
+              reference; every font is embedded (Type 3 fonts are listed); all pages
               have one size; the ink of every page stays inside a margin.
 
     uv run python scripts/paper_preflight.py            # build, check, write the report
@@ -55,7 +55,8 @@ MACRO_FILES = ("tables/v22_prose_macros.tex", "tables/v22_posthoc_macros.tex",
                "tables/provenance_macros.tex")
 MACRO_USE = re.compile(r"\\((?:vtt|vph|prov)[A-Za-z]+)")
 ARXIV_ABSTRACT_LIMIT = 1920   # characters, arXiv's metadata abstract field
-MIN_MARGIN_PT = 54            # 0.75in; the source sets 1in margins, page numbers sit lower
+MIN_MARGIN_PT = 54            # 0.75in at the sides and top; the source sets 1in margins
+MIN_FOOT_PT = 36              # 0.5in at the foot, where the page number sits
 RENDER_DPI = 36
 MONTHS = ("January February March April May June July August September October "
           "November December").split()
@@ -575,12 +576,15 @@ def check_built(c: Checks, tex: str, tmp: Path) -> dict:
     fonts = run(["pdffonts", str(PDF)]).stdout.splitlines()[2:]
     not_emb = [ln.split()[0] for ln in fonts if not re.search(r"\byes\s+(yes|no)\s+(yes|no)\s+\d+\s+\d+$", ln)]
     type3 = [ln.split()[0] for ln in fonts if "Type 3" in ln]
-    c.add(g, "fonts: all embedded, none Type 3", not not_emb and not type3,
-          {"fonts": len(fonts), "not_embedded": not_emb, "type3": type3})
+    c.add(g, "fonts: all embedded", not not_emb, {"fonts": len(fonts), "not_embedded": not_emb})
+    c.add(g, "fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded)",
+          None, type3)
 
     margins = ink_margins(PDF, tmp)
-    tight = [m for m in margins if min(m["left"], m["right"], m["top"], m["bottom"]) < MIN_MARGIN_PT]
-    c.add(g, f"ink of every page stays {MIN_MARGIN_PT}pt inside each edge "
+    tight = [m for m in margins if min(m["left"], m["right"], m["top"]) < MIN_MARGIN_PT
+             or m["bottom"] < MIN_FOOT_PT]
+    c.add(g, f"ink of every page stays {MIN_MARGIN_PT}pt inside the sides and top and "
+             f"{MIN_FOOT_PT}pt above the foot "
              f"(rendered at {RENDER_DPI} dpi)", not tight,
           {"pages": len(margins), "tight": tight,
            "smallest": {k: min(m[k] for m in margins) for k in ("left", "right", "top", "bottom")}})

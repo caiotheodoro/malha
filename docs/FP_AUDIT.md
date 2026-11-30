@@ -77,6 +77,18 @@ is upheld, which no one has shown. All rows are post hoc.
 | `real_defect_mislabelled` | describes a real irregularity under the wrong class or with citations that miss it | no |
 | `undecidable` | cannot be settled from the world's artifacts | yes (conservative) |
 
+## Evidence sheets, reviewer guide and sheet checker (D068)
+
+Added after D064, with no verdict entered. `results/v22/fp_audit/evidence/`
+holds one sheet per sampled item with the cited records, their context and the
+records linked by document number, read from the regenerated world by
+`scripts/build_v22_fp_evidence.py` (which never reads the key, the population
+file or a world's truth files); counts are in `EVIDENCE_MANIFEST.json`. The
+step-by-step guide for the person judging is `docs/FP_AUDIT_REVIEWER.md`.
+`scripts/check_v22_fp_verdicts.py` validates returned sheets and their
+attestations and lists warnings; it does not judge, and its string matches are
+not an estimate of anything.
+
 ## What the script does with verdicts
 
 It refuses ids outside the sample, codes outside the table, verdicts without an

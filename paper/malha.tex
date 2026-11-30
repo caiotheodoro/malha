@@ -1023,7 +1023,12 @@ cautions apply. The agent prompt, kept unchanged from v2.1, tells the model that
 rejected finding costs nothing, so the false-positive rate may be a property of that
 prompt. And the scorer counts as false any finding where nothing was injected; these
 findings were not audited by hand, so some may be reasonable flags on unrealistic
-synthetic texture.
+synthetic texture. Appendix~\ref{app:v22} bounds what such an audit could change:
+Table~\ref{tab:v22fpbound} recomputes the registered contrasts with a share $q$ of
+the false positives the agent itself originated left unpriced, and
+Table~\ref{tab:v22fpcells} describes them by program and gives the size of the
+seeded sample drawn for the audit. The $q>0$ columns are post hoc bounds, not
+measurements; no verdict of an auditor enters any number in this paper.
 
 \paragraph{The registered floor was not the strongest floor.} H1 compares the hybrid
 with \texttt{ocr\_rules\_book4} reading raw Tesseract text. Two pipelines without an
@@ -1848,6 +1853,37 @@ episode for each agent arm, beside what the arm adds to three floors.}
 floors (true and false positives, and the paired delta). Token counts times list
 price on a subscription key, not an invoice.}
 \label{tab:v22costdetail}
+\end{sidewaystable}
+
+\begin{sidewaystable}[p]
+\centering\footnotesize
+\vtwotwowidetable{tables/v22_fp_audit_cells}{False positives of every agent cell: count,
+rate per world, mechanical category, and the number sampled and judged for the hand
+audit.}
+\caption{Post hoc: the false positives of the agent arms, described by program from
+the committed episode rows. Categories are assigned in column order, the first that
+holds: handed over by the deterministic pre-pass; citing the anchor of an injected
+defect of another class; citing a benign texture item (subtle slice only); a defect
+of the claimed class is in the world but no citation reaches it; nothing injected in
+the claimed class or at the cited place. ``Sampled'' is the seeded stratified sample
+of the audit sheets; ``judged'' is how many of them a person has ruled on. The
+\texttt{deepseek} row is a partial cell.}
+\label{tab:v22fpcells}
+\end{sidewaystable}
+
+\begin{sidewaystable}[p]
+\centering\footnotesize
+\vtwotwowidetable{tables/v22_fp_audit_bound}{Registered contrasts with a share q of the
+agent-originated false positives unpriced, q from zero to one.}
+\caption{Post hoc bound on a hand audit of the agent's false positives. Each
+registered contrast with an agent arm is recomputed with a share $q$ of the false
+positives the agent originated (those not handed over by its pre-pass) left
+unpriced; $q=0$ is the registered number and $q=1$ would require an auditor to
+uphold every one of them. A forgiven false positive recovers no exposure. ``Reading
+changes at'' is the smallest tabulated $q$ at which the percentile interval gives a
+different registered reading. Delta is $\mathrm{EL}(a)-\mathrm{EL}(b)$, BRL per
+world, percentile 95\% interval.}
+\label{tab:v22fpbound}
 \end{sidewaystable}
 \fi
 % ===========================================================================

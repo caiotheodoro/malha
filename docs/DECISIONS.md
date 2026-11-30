@@ -2054,10 +2054,12 @@ Reversal clause: any lane can be withdrawn by its own reversal clause; its
 number is then left unused, not reassigned. If the integration is abandoned,
 the worker branches are unchanged and carry their original numbering.
 
-## D059-GR — generator realism audit: five texture mechanisms behind false positives, and a v3 overlay outside `src/` (2026-11-30)
+## D068 — generator realism audit: five texture mechanisms behind false positives, and a v3 overlay outside `src/` (2026-11-30)
 
-Lane entry of the hillclimb wave (suffix `-GR` so it cannot collide with
-another lane's D059). Post hoc, exploratory, additive.
+Wave-1 lane `generator-realism` (worker head f66a6347, written there as
+`D059-GR`), ported in wave 2. D067 records that this branch was on the remote
+but not merged; that sentence is superseded here and D067 is left as written.
+Post hoc, exploratory, additive.
 
 - **What was added.** `scripts/audit_generator_realism.py`,
   `scripts/v3_realism_overlay.py`, `results/v22/realism/GENERATOR_REALISM.{json,md}`
@@ -2083,7 +2085,23 @@ another lane's D059). Post hoc, exploratory, additive.
   was recomputed with texture-consistent false positives removed, and none
   should be under the current registration.
 
-Reversal clause: delete the five paths above and this entry; nothing else
+- **Integration (wave 2).** The two worker commits were cherry-picked onto
+  the D067 state; the only conflict was this file. The entry is renumbered
+  from `D059-GR` to D068 by the D067 rule, in the script, test, doc and, by
+  rerunning the script, the generated artifact. Before the renumbering,
+  `audit_generator_realism.py --check` on the integrated tree reported the
+  worker's artifact current, byte for byte; after it, the only difference in
+  the regenerated JSON and report is the decision reference
+  (`tests/test_generator_realism.py` holds the artifact to its input hashes).
+  Added: `make realism-audit` and `make realism-check` (minutes, 8 cores; not
+  part of `make validate`, whose tests check the committed artifact without
+  rebuilding it), and a cross-lane test that this audit and the D064
+  population, built by different code, count the same false positives per
+  agent cell and claimed class. The D064 cell `agent_v2_ledger+deepseek` is
+  not in `episodes_v22.jsonl` and so has no row here.
+
+Reversal clause: delete the five paths above, the two Makefile targets and
+this entry; nothing else
 depends on them. If a v3 generator is registered, the corrections move into
 `src/malha/forge` under that registration's decision, the overlay is deleted,
 and the attribution rule is fixed in the registration before any agent run.

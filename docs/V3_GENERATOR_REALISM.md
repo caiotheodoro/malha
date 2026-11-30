@@ -1,6 +1,6 @@
 # Generator realism: what the 2.2 texture invites, and what v3 should change
 
-Status: post hoc, exploratory, a proposal (docs/DECISIONS.md D059-GR). Nothing
+Status: post hoc, exploratory, a proposal (docs/DECISIONS.md D068). Nothing
 under `src/` changed; generator 2.2 and every registered number stand as they
 are. All figures are in the generated report
 [`results/v22/realism/GENERATOR_REALISM.md`](../results/v22/realism/GENERATOR_REALISM.md)

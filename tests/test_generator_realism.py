@@ -1,4 +1,4 @@
-"""Generator realism audit (D059-GR): the overlay is safe and leaves the
+"""Generator realism audit (D068): the overlay is safe and leaves the
 frozen generator alone; the committed artifact is internally consistent and
 bound to its inputs. The full rebuild (`--check`) takes minutes and is run by
 hand, not here."""
@@ -119,3 +119,17 @@ def test_artifact_overlay_gate():
         assert v3["build_errors"] == 0, cls
         # the overlay may not lose oracle agreement the frozen generator has
         assert v3["agree"] >= v22["agree"] and v3["worlds"] == v22["worlds"], cls
+
+
+def test_fp_counts_agree_with_the_fp_audit_population():
+    """Cross-lane: D064 (scripts/build_v22_fp_audit.py) and this audit count the
+    agent's false positives with different code; they must be the same findings."""
+    theirs = json.loads((audit.V22 / "fp_audit" / "fp_audit.json").read_text())["cells"]
+    ours = {f"{c['pool']}|{c['noise']}|{c['arm']}": c
+            for c in json.loads(audit.OUT.read_text())["fp_attribution"]["cells"]}
+    shared = sorted(set(theirs) & set(ours))
+    assert len(shared) >= 5
+    for key in shared:
+        assert ours[key]["fp_all"] == theirs[key]["fp"], key
+        assert ({k: v["fp"] for k, v in ours[key]["by_class"].items()}
+                == theirs[key]["by_claimed_class"]), key

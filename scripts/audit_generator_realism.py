@@ -3,7 +3,7 @@
     uv run python scripts/audit_generator_realism.py          # artifact + report
     uv run python scripts/audit_generator_realism.py --check  # artifact is current
 
-Post hoc and exploratory (docs/DECISIONS.md D059-GR). It reads the committed
+Post hoc and exploratory (docs/DECISIONS.md D068). It reads the committed
 episode rows and the frozen generator; it changes neither, makes no model call
 and recomputes no registered contrast.
 
@@ -569,7 +569,7 @@ def build() -> dict:
         v3 = [build_world(s, defect_classes=[]) for s in seeds]
     return {
         "schema": SCHEMA, "script": SCRIPT, "status": "post_hoc_exploratory",
-        "decision": "docs/DECISIONS.md D059-GR",
+        "decision": "docs/DECISIONS.md D068",
         "generator": {"gen_version": GEN_VERSION,
                       "overlay": "scripts/v3_realism_overlay.py (not a generator; nothing "
                                  "in src/ is changed)",

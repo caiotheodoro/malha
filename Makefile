@@ -1,4 +1,36 @@
-.PHONY: spec sync validate test lint generate verify privacy-gate
+.PHONY: spec sync sync-all validate test lint generate verify privacy-gate \
+        bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check
+
+# A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
+# caller already chose a binary. Without either, the binary on PATH is used.
+ifeq ($(origin MALHA_TESSERACT_CMD),undefined)
+ifneq ($(wildcard .tools/tesseract5/bin/tesseract),)
+export MALHA_TESSERACT_CMD := $(CURDIR)/.tools/tesseract5/bin/tesseract
+endif
+endif
+
+bootstrap:   ## fresh clone: locked env + report of what this machine can reproduce
+	bash scripts/bootstrap.sh
+
+doctor:      ## report only: python, lock, tesseract, tectonic, runnable tiers
+	bash scripts/bootstrap.sh --doctor
+
+tesseract5:  ## pinned user-space Tesseract 5.5.5 + por into .tools/ (linux-64, no sudo)
+	bash scripts/install_tesseract5.sh
+
+rebuild-v22: ## regenerate v2.2 analysis, tables, figures, prose macros (no API, no pool)
+	bash scripts/rebuild_v22.sh
+
+repro-v22:   ## rebuild-v22, then fail unless the tracked tree is byte-identical
+	bash scripts/repro_check.sh
+
+repro-pool:  ## regenerate 2 seeds per slice x 3 noises, compare with committed world hashes
+	uv run python scripts/verify_pool_repro.py --sample
+
+repro-pool-full:  ## regenerate all 270 v2.2 worlds and compare (minutes on 8 cores)
+	uv run python scripts/verify_pool_repro.py --workers $${WORKERS:-8} --out $${OUT:-results/generated/pool_repro_report.json}
+
+repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 
 spec:        ## extract spec tables from vendored sources
 	uv run python scripts/extract_spec.py
@@ -26,3 +58,6 @@ verify:      ## run the verifier stack on the last generated world
 privacy-gate:  ## fail if private material leaked outside docs/private
 	@test ! -d docs/private || (echo "docs/private must stay untracked" && git ls-files docs/private | grep -q . && exit 1 || exit 0)
 	@uv run python scripts/scrub_provider_ids.py --check
+
+fresh-clone-check:  ## clone HEAD into a temp dir and run bootstrap, validate, repro-v22, repro-pool there
+	bash scripts/fresh_clone_check.sh

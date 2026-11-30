@@ -1864,7 +1864,7 @@ entry under the reversal clauses of D057 and D058, with this entry kept. If the
 sampling rule must change after a verdict exists, the old sheets and verdicts
 are kept beside the new ones and both are reported.
 
-## D059 — POST HOC: the strong floor with a format-tolerant date rule is written outside `src/` and run on the H5 cell (2026-11-30)
+## D065 — POST HOC: the strong floor with a format-tolerant date rule is written outside `src/` and run on the H5 cell (2026-11-30)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`, no

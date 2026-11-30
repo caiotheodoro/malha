@@ -36,7 +36,7 @@
   },
   "what": "D058 offered the registered contrast without the date-format class as the nearest available reading of a format-tolerant floor; this is that proxy next to the measured counterfactual"
  },
- "decision_entry": "docs/DECISIONS.md D059",
+ "decision_entry": "docs/DECISIONS.md D065",
  "generated_by": "scripts/posthoc_date_floor.py",
  "inputs": {
   "episodes": {

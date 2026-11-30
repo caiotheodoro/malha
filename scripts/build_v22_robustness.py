@@ -1,4 +1,4 @@
-"""Statistical robustness of the registered v2.2 contrasts (post hoc; D059-W1-STATS).
+"""Statistical robustness of the registered v2.2 contrasts (post hoc; D062).
 
     uv run python scripts/build_v22_robustness.py [--check] [--no-figures]
 

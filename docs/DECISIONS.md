@@ -1675,7 +1675,7 @@ nothing else depends on them. If bundles built by this script have been
 published by then, keep the matching `release/<label>/` directory and this
 entry so the published digests stay checkable.
 
-## D059-W1-STATS — post hoc statistical robustness artifacts for the registered contrasts (2026-11-30)
+## D062 — post hoc statistical robustness artifacts for the registered contrasts (2026-11-30)
 
 - **What was added.** `scripts/build_v22_robustness.py` reads the committed
   `results/v22/episodes_v22.jsonl` and `results/v22/prereg_v3_contrasts.json`

@@ -15,7 +15,7 @@ $PY scripts/build_v22_posthoc.py
 # H5 by defect class, the date-format split and the texture false positives (D058)
 $PY scripts/build_v22_h5.py
 $PY scripts/build_v22_paper.py
-# post hoc robustness: world-level deltas, jackknife, interval methods, price sensitivity (D059-W1-STATS)
+# post hoc robustness: world-level deltas, jackknife, interval methods, price sensitivity (D062)
 $PY scripts/build_v22_robustness.py
 # prose macros and the two paper-side tables (reads the artifacts written above)
 $PY paper/build_v22_prose.py

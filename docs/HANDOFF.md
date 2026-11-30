@@ -13,8 +13,11 @@
 >   (`retry_sensitivity`).
 > - H5 is supported as registered and its margin is the date-format class
 >   `scan_cutoff_delivery`, not wording: `results/v22/h5_decomposition.json`
->   (`scripts/build_v22_h5.py`, D058). A floor with a second date pattern, and a
->   slice whose margin cannot come from a surface format, were not built.
+>   (`scripts/build_v22_h5.py`, D058). A floor with a second date pattern was written outside
+>   `src/` and run post hoc (D065, `results/v22/posthoc_date_floor/`): against it the
+>   registered direction is not resolved. It is not registered. A slice whose margin
+>   cannot come from a surface format, and a floor frozen before that slice is seen,
+>   were not built.
 > - Still not run, and outside the registered contrasts: agent arms on the subtle
 >   slice under scan noise, the hybrid on the legacy pool, the non-flash lane, and
 >   the VLM transcripts of two cells (`confirmatory/mild_scan`, `subtle/noisy_scan`;

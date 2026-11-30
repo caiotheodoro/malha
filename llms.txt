@@ -11,7 +11,7 @@ art. 12.
 - `CONTRACTS.md` — frozen schemas, defect taxonomy, fine table, split rules
 - `PRE-REGISTRATION.md` — hypotheses, endpoint, guards, outcome branches
 - `PRE-REGISTRATION-V2.md`, `PRE-REGISTRATION-V3.md` — later registrations (which registration tags a clone can verify, and what an absent tag leaves checkable, is recorded in `results/provenance/tag_audit.json` and explained in `docs/PROVENANCE.md`; no tag is an immutable public timestamp)
-- `results/v22/SUMMARY.md` — v2.2 readings (generated). v2.2 is exploratory: oracle guard failed; every registered cell is complete; two v2.1 scan readings did not replicate; on the subtle-wording slice (H5) the text agent is cheaper than the frozen floors, with many false positives, and the whole margin is a delivery-stamp date format the floors do not parse, not wording (`results/v22/h5_decomposition.json`). See `docs/DECISIONS.md` D054–D058
+- `results/v22/SUMMARY.md` — v2.2 readings (generated). v2.2 is exploratory: oracle guard failed; every registered cell is complete; two v2.1 scan readings did not replicate; on the subtle-wording slice (H5) the text agent is cheaper than the frozen floors, with many false positives, and the whole margin is a delivery-stamp date format the floors do not parse, not wording (`results/v22/h5_decomposition.json`); against the same floor with a format-tolerant date rule, written and run post hoc, the registered direction is not resolved (`results/v22/posthoc_date_floor/`, D065). See `docs/DECISIONS.md` D054–D058 and D065, D068
 - `docs/methodology.md` — the forge recipe this repo follows
 - `docs/COVERAGE.md` — what the verifier does NOT check
 

@@ -2053,3 +2053,78 @@ point, interval, decision or status changes. Numbers are not repeated here.
 Reversal clause: any lane can be withdrawn by its own reversal clause; its
 number is then left unused, not reassigned. If the integration is abandoned,
 the worker branches are unchanged and carry their original numbering.
+
+## D068 — the paper and README said a floor with a second date pattern "was not written or run"; it was (D065), and its post hoc reading now stands beside the registered H5 (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`, no sealed
+result input and no earlier entry of this file. No episode was run, rerun,
+dropped or rescored; no floor row was added. No registered point, interval,
+decision or status changes: H5 stays "supported as registered, reported as
+exploratory" (D057, D058). Numbers are not repeated here; each bullet names the
+artifact or generator that holds them.
+
+- **The finding, read as a hostile reviewer would.** After the wave-1
+  integration (D067) the tree held a measurement and three sentences denying
+  it. `results/v22/posthoc_date_floor/date_floor_counterfactual.json` (D065) is
+  the strong floor with a format-tolerant date rule, run on the H5 cell. The
+  paper said, in the H5 paragraph and again under limitations, that such a
+  floor "was not written or run" and that the contrast without the date-format
+  class was "the nearest available reading of it, not a measurement of it";
+  the README said the same. Abstract, contributions and conclusion reported
+  the favourable registered H5 with only the class-removal proxy beside it.
+  A reader of the PDF could not learn that the one-pattern counterfactual
+  exists and that against it the registered direction is not resolved. D067
+  lists this as open.
+- **Why this one.** H5 is the only cell of the study where an agent is ahead
+  of the strong floor, so it is the result most likely to be quoted without
+  its qualification. The unfavourable measurement was in the repository and
+  absent from every document a reader opens first.
+- **What changed.** (1) `paper/build_v22_prose.py` reads the D065 artifact and
+  writes the `\vttHfiveDateTol*` macros, the block `H5_date_tolerant_floor` of
+  `paper/tables/v22_prose_numbers.json` and the table
+  `paper/tables/v22_h5_date_floor.tex`. It asserts the artifact is marked post
+  hoc, that its registered row equals `registered_analysis.json`, and each
+  thing the prose says about the measurement (direction not resolved, point on
+  the floor's side, floor cheaper in more worlds, no price cell favouring the
+  agent, every date-format defect found with no false positive of the class or
+  on a benign stamp, original-wording findings identical, equality with the
+  D058 proxy, day-window sensitivity equal); a rebuild that disagrees stops
+  with "rewrite the prose". (2) `paper/malha.tex`: the two false sentences are
+  replaced; a paragraph and Table `tab:v22h5datefloor` report the measurement
+  with its limit stated in the same paragraph; abstract, contributions, the
+  "simplest reading" paragraph and the conclusion each gain one clause; the
+  decision range and the appendix list run to this entry. (3)
+  `scripts/build_v22_paper.py` adds a section to the generated
+  `results/v22/SUMMARY.md`; `scripts/rebuild_v22.sh` runs
+  `scripts/posthoc_date_floor.py build` (analysis from committed rows; no world
+  needed) so the cited artifact is part of the byte-identity check of
+  `make repro-v22`. D065 left the script out of the rebuild because nothing
+  cited it; that reason no longer holds. (4) README, `docs/HANDOFF.md`,
+  `llms.txt` and `paper/blog.md` no longer say the floor was not run.
+  (5) `tests/test_h5_date_floor_disclosure.py`.
+- **What the paper now says, in words.** The agent is cheaper than rules that
+  cannot parse the date and is not shown to be cheaper than rules that can.
+  The second half is post hoc: the rule was written by someone who had seen
+  the stamp format, so it is not evidence about a floor frozen beforehand, and
+  the paper says so next to the number. The measurement equals the proxy
+  already printed, so no figure a reader had seen moves; what moves is its
+  status, from "nearest available reading" to a run arm, and the false
+  statement that no such arm exists is gone.
+- **What this does not do.** It does not register the tolerant floor, does not
+  trigger D058's reversal clause and does not rewrite H5. It does not cite
+  D062 or D063 from the paper; they remain uncited. It does not correct the
+  tag statements that D060 contradicts. The tolerant floor is still not run
+  under scan noise and no rule exists for the semantic classes (D065).
+- **Checks.** The new test fails if any of the listed documents again says the
+  floor was not written or run while the artifact exists, if the paper drops
+  the post hoc label or the table, if a README figure differs from the
+  artifact, or if the generated table, macros or summary section are stale.
+  No existing test, gate or allowlist was changed.
+
+Reversal clause: if D065 is withdrawn, revert this entry's commits; the
+`\vttHfiveDateTol*` macros, the table, the summary section and the rebuild line
+disappear with the artifact (the generators skip them when the file is absent),
+and the three sentences return to "was not run", which is then true again. If
+a format-tolerant floor is registered and run on a new slice, this paragraph of
+the paper is replaced by that measurement under D058's clause.

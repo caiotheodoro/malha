@@ -186,7 +186,10 @@ of \vttHfiveSurfaceN{}; \vttHfiveSurfaceShare{} of the difference). On the three
 semantically reworded classes the agent finds \vttHfiveSemTP{} of \vttHfiveSemN{}
 defects, and without the date-format class the contrast is \vttHfiveNoSurfDelta{}
 \vttHfiveNoSurfCI{} (post hoc; floor cheaper in \vttHfiveNoSurfFloorCheaper{}
-worlds, agent in \vttHfiveNoSurfAgentCheaper{}). The slice therefore does not show
+worlds, agent in \vttHfiveNoSurfAgentCheaper{}). A floor that differs from the
+frozen one only in parsing that date format, written after the result was seen and
+run post hoc, finds \vttHfiveDateTolTP{} of \vttHfiveDateTolN{} and gives the same
+figure. The slice therefore does not show
 that the agent reads meaning the rules miss; a rule written against the new lexicon
 recovers all of these defects. malha does \emph{not} show agents exceeding strong deterministic
 automation; on these synthetic worlds scan noise breaks the reading step, and
@@ -219,7 +222,7 @@ parts under three registrations (\texttt{PRE-REGISTRATION.md},
 \texttt{PRE-REGISTRATION-V2.md} and \texttt{PRE-REGISTRATION-V3.md}; which of their
 tags exist in the repository this revision is built from, and what a reader can
 inspect, is stated in Appendix~\ref{app:registration}; every post-freeze amendment and harness audit
-logged in \texttt{docs/DECISIONS.md}, D001--D058). No part is a confirmatory
+logged in \texttt{docs/DECISIONS.md}, D001--D068). No part is a confirmatory
 result as it stands: the status of each is stated where it is reported.
 \begin{enumerate}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
@@ -250,7 +253,9 @@ result as it stands: the status of each is stated where it is reported.
   date format the floor's stamp pattern does not parse; on the semantically reworded
   classes the agent finds \vttHfiveSemTP{} of \vttHfiveSemN{} defects and, without
   the date-format class, is not cheaper (\vttHfiveNoSurfDelta{}
-  \vttHfiveNoSurfCI{}, post hoc). The oracle guard of this study failed, so every one of these
+  \vttHfiveNoSurfCI{}, post hoc); against a floor that parses that format, run
+  post hoc, the registered direction is not resolved
+  (\vttHfiveDateTolDelta{} \vttHfiveDateTolCI{}). The oracle guard of this study failed, so every one of these
   readings is exploratory.
 \item \textbf{Why 8B imitation and bounded local RL still fail (\S\ref{sec:trainability}).}
   Supervised fine-tuning on verified traces produces format-perfect policies that emit
@@ -1269,9 +1274,10 @@ reading holds in \vttHfiveGridSupported{} of the \vttHfiveGridCells{} registered
 price cells and is unresolved in the \texttt{conservative} profile at the R\$1{,}500
 false-positive price. The claim licensed is about rules \emph{frozen before
 the wording bank was written}; it is not that rules cannot handle such wording, and
-for the class that carries the margin the missing rule is a second date pattern. A
-floor with that pattern was not written or run, so the contrast without the class
-is the nearest available reading of it, not a measurement of it. The agent is also
+for the class that carries the margin the missing rule is a second date pattern.
+The frozen floor has no such pattern; a floor that has one was written and run
+after this result was seen, and is reported in the next paragraph as a post hoc
+measurement, not as a registered reading. The agent is also
 cheaper than every other deterministic floor measured in this cell
 (Table~\ref{tab:v22floormatrixsubtle}, post hoc), for the same reason: none of them
 parses the stamp. The agent arms were not run on the subtle slice under scan noise,
@@ -1279,6 +1285,39 @@ and the hybrid was not run on it at all, so this is one cell: text agent, clean
 scans, 30 worlds, one model, one episode per world. In the registration's own
 words for the alternative outcome, the measured agent mostly ``did not read the
 semantics either''.
+
+\emph{Against a floor that parses the date format, the registered direction is not
+resolved (post hoc).} The frozen files were not changed. Outside them, one rule was
+added to the strong floor's findings: the frozen predicate for the delivery stamp
+with a wider date parser (numeric dates with other separators, and day, Portuguese
+month name or abbreviation, year). It reads the same OCR text and filed records as
+the floor and nothing from the generator. On the \vttHfiveDateTolWorlds{} worlds
+this floor, \vttHfiveDateTolArm{}, finds \vttHfiveDateTolTP{} of the
+\vttHfiveDateTolN{} date-format defects with \vttHfiveDateTolClassFP{} false
+positives of that class and \vttHfiveDateTolBenignFP{} on the benign stamps of the
+same format, and costs R\$\vttHfiveDateTolFloorEL{} per world. Against it the
+agent's post hoc contrast is \vttHfiveDateTolDelta{} \vttHfiveDateTolCI{}: the floor is
+cheaper in \vttHfiveDateTolFloorCheaper{} worlds, the agent in
+\vttHfiveDateTolAgentCheaper{}, \vttHfiveDateTolTied{} tied. Of the
+\vttHfiveDateTolGridCells{} registered price cells, \vttHfiveDateTolGridSupported{}
+favour the agent, \vttHfiveDateTolGridUnresolved{} are unresolved and
+\vttHfiveDateTolGridOpposite{} favour the floor; under the strict citation reading
+it is \vttHfiveDateTolStrictDelta{} \vttHfiveDateTolStrictCI{}
+(Table~\ref{tab:v22h5datefloor}). The parser alone is worth
+\vttHfiveDateTolParserDelta{} \vttHfiveDateTolParserCI{} to the floor, and on the
+original wording the wider floor returns the frozen floor's findings in
+\vttHfiveDateTolOrigSame{} of \vttHfiveDateTolOrigN{} worlds, so no other cell
+moves. The point and interval equal the contrast without the date-format class
+above, as they must when both arms find every defect of the class and neither
+raises a false positive in it; the run replaces that proxy with a measurement and
+adds no new information about the semantic classes. Its limit is the reverse of the
+registered contrast's. The registered floor was frozen before the wording was
+written and so cannot have been fitted to it; this rule was written by someone who
+had seen the stamp format, so that it reads the format is not evidence about what a
+floor frozen beforehand would have done. What the two readings bracket is the claim
+a reader may take from H5: the agent is cheaper than rules that cannot parse the
+date, and is not shown to be cheaper than rules that can. H5 is not rewritten: it
+stays supported as registered and exploratory (D065, D068).
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -1300,6 +1339,16 @@ semantic total (registration \S9.1). Descriptive (\S9.4).}
 without the date-format class across the registered price cells. Only the first row
 is a registered reading; every other row is post hoc.}
 \label{tab:v22h5contrasts}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable[L{170pt}R{95pt}L{48pt}R{60pt}L{52pt}]{tables/v22_h5_date_floor}{H5 against the post hoc format-tolerant date floor.}
+\caption{The H5 cell against a floor whose date parser also reads the reworded
+stamp (subtle slice, \texttt{clean}). Only the first row is a registered reading.
+Every other row is post hoc: the rule was written after the registered result and
+the stamp format were known, and lives outside the frozen sources (D065).}
+\label{tab:v22h5datefloor}
 \end{table}
 
 \begin{table}[!htb]
@@ -1339,8 +1388,9 @@ the generator. All of that is true, and the H5 cell was built to show it. What t
 cell shows instead is narrower: the agent is cheaper than every frozen floor there
 because of a date format the floors' stamp pattern does not parse, and on the
 classes whose meaning was reworded it finds \vttHfiveSemTP{} of \vttHfiveSemN{}
-defects and is not cheaper once the date-format class is set aside
-(\vttHfiveNoSurfDelta{} \vttHfiveNoSurfCI{}, post hoc). The objection therefore
+defects and is not cheaper once the date-format class is set aside, or once the
+floor is given a parser for that format
+(\vttHfiveNoSurfDelta{} \vttHfiveNoSurfCI{} either way, post hoc). The objection therefore
 stands untested rather than answered in the registered design: the semantic-only
 slice is positive post hoc (\vttHfiveSemOnlyDelta{} \vttHfiveSemOnlyCI{}), but it
 does not pay for the agent's losses on unreworded classes and false positives, and a
@@ -1404,8 +1454,11 @@ agent alone. On the subtle slice only the text agent under \texttt{clean} was ru
 The H5 reading rests on 30 worlds, on a false-positive count that was not audited by
 hand, and on rules frozen before the subtle wording was written; its margin comes
 from the date-format class, and the contrast without that class, the split by
-world and the semantic-class slice are post hoc (D058). No floor with a second date
-pattern was run. The H1 mean depends
+world and the semantic-class slice are post hoc (D058). The floor with a second
+date pattern was written and run only after the result was seen (D065): its reading
+(\vttHfiveDateTolDelta{} \vttHfiveDateTolCI{}, not resolved) is post hoc, was not
+run under scan noise, and cannot stand in for a floor frozen before the wording was
+written. The H1 mean depends
 on the assumed false-positive price, and the false positives were not audited by
 hand. H2 compares two systems that differ in image resolution, call budget and
 pre-pass rules as well as in having a loop. The transcription floor depends on a
@@ -1543,7 +1596,8 @@ floor's \vttHfiveFloorFP{}), and it does not show what its name suggests. The wh
 margin is a delivery-stamp date format that the floor's pattern does not parse; on
 the semantically reworded classes the agent finds \vttHfiveSemTP{} of
 \vttHfiveSemN{} defects, and without the date-format class the contrast is
-\vttHfiveNoSurfDelta{} \vttHfiveNoSurfCI{} (post hoc). Whether an agent earns its
+\vttHfiveNoSurfDelta{} \vttHfiveNoSurfCI{} (post hoc), which is also what a floor
+given a parser for that format measures, post hoc. Whether an agent earns its
 cost where meaning, not format, leaves the rules' vocabulary is still open, and the
 rules' ceiling on these worlds is partly the generator agreeing with itself. The
 strongest defensible claim is therefore not that agents surpass deterministic
@@ -1684,7 +1738,12 @@ reported: the per-class rows, the separate row for the date-format class and the
 count of false positives on benign texture that \S8, \S9.1 and \S9.3 of the
 registration require were missing from the first complete build and are added, with
 post hoc contrasts on class slices, and the prose no longer describes the H5 margin
-as a result about wording or meaning. The per-world counts, the replication table in \S\ref{sec:v22} and
+as a result about wording or meaning. D059--D067 add tooling, audits and post hoc
+artifacts on the same rows without changing a registered number; of these the paper
+uses D064 (the false-positive audit frame and bound) and D065 (the format-tolerant
+date floor, written outside the frozen sources and run post hoc on the H5 cell).
+D068 corrects three statements in this paper and the README that such a floor had
+not been run, and cites the D065 measurement beside the registered H5. The per-world counts, the replication table in \S\ref{sec:v22} and
 Tables~\ref{tab:v22floormatrix}--\ref{tab:v22costdetail} are not part of the
 registered analysis.
 

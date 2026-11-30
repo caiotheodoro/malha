@@ -18,6 +18,8 @@ $PY scripts/build_v22_h5.py
 $PY scripts/build_v22_texture_fp.py
 # agent false positives: population, audit sheets, post hoc bound (D064)
 $PY scripts/build_v22_fp_audit.py
+$PY scripts/build_v22_fp_evidence.py --check   # offline; a rebuild needs --pool <scratch>
+$PY scripts/check_v22_fp_verdicts.py
 $PY scripts/build_v22_paper.py
 # post hoc robustness: world-level deltas, jackknife, interval methods, price sensitivity (D062)
 $PY scripts/build_v22_robustness.py

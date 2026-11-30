@@ -110,7 +110,7 @@ def _world_ctx(d: Path):
     defects = json.loads((d / "defects.json").read_text())
     manifest = json.loads((d / "world.json").read_text())
     receita = Decimal(manifest["truth_fields"]["receita_bruta"])
-    return defects, receita, manifest["world_id"]
+    return defects, receita, manifest["world_id"], manifest
 
 
 def _done_keys(path: Path) -> set:
@@ -139,7 +139,7 @@ def scripted() -> None:
     for noise in NOISES:
         for seed in SEEDS:
             d = world_dir(seed, noise)
-            defects, receita, wid = _world_ctx(d)
+            defects, receita, wid, manifest = _world_ctx(d)
             for arm in SCRIPTED_ARMS:
                 if (arm, noise, seed, 0) in done:
                     continue
@@ -151,6 +151,9 @@ def scripted() -> None:
                     "arm": arm, "noise": noise, "seed": seed, "episode": 0,
                     "world_id": wid, "findings": findings, "defects": defects,
                     "receita_bruta": str(receita),
+                    "gen_version": manifest.get("gen_version"),
+                    "scan_noise": manifest.get("scan_noise"),
+                    "ocr_backend": manifest.get("ocr_backend"),
                     "n_tool_calls": res.n_tool_calls, "n_rejected": 0,
                     "neutral_loss": s["expected_loss_brl"],
                     "tp": s["tp"], "fp": s["fp"], "fn": s["fn"]})
@@ -163,7 +166,7 @@ def _one_episode(job: dict) -> dict:
     from malha.env.env import AuditoriaEnv, AuditoriaEnvV2
     from malha.model.api import make_arm, make_arm_v2
     d = world_dir(job["seed"], job["noise"])
-    defects, receita, wid = _world_ctx(d)
+    defects, receita, wid, manifest = _world_ctx(d)
     arm_name = job["arm"]
     # env construction lives inside the runner closure: retry attempts must
     # get a FRESH env — reusing one re-runs reset() on a non-empty ledger and
@@ -199,13 +202,20 @@ def _one_episode(job: dict) -> dict:
             break
     if res is None:
         return {"arm": arm_name, "noise": job["noise"], "seed": job["seed"],
-                "episode": job["episode"], "world_id": wid, "error": err_txt}
+                "episode": job["episode"], "world_id": wid,
+                "gen_version": manifest.get("gen_version"),
+                "scan_noise": manifest.get("scan_noise"),
+                "ocr_backend": manifest.get("ocr_backend"),
+                "error": err_txt}
     s = score(defects, res["findings"], receita, "neutral")
     u = res.get("api_usage") or {}
     return {
         "arm": arm_name, "noise": job["noise"], "seed": job["seed"],
         "episode": job["episode"], "world_id": wid, "findings": res["findings"],
         "defects": defects, "receita_bruta": str(receita),
+        "gen_version": manifest.get("gen_version"),
+        "scan_noise": manifest.get("scan_noise"),
+        "ocr_backend": manifest.get("ocr_backend"),
         "n_tool_calls": res["n_tool_calls"], "n_rejected": res.get("n_rejected", 0),
         "wall_s": round(time.time() - t0, 1),
         "prompt_tokens": u.get("prompt_tokens", 0),

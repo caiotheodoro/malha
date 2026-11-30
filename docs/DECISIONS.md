@@ -871,3 +871,29 @@ corrections. Any future regenerated pool must record `gen_version=2.1` or later 
 must not be mixed with legacy rows without explicit labelling. Reversal clause: if a
 further generator-affecting correction lands before regeneration, bump the version
 again rather than reusing `2.1`.
+
+## D052 — complete fixed+glm control, scan-inventory artifact, and provenance corrections (2026-11-30)
+
+The missing same-model `agent_v2_fixed+glm-flash` control cells completed: 90/90
+locked episodes in each of `clean`, `mild_scan`, and `noisy_scan`. The clean/mild
+episodes were generated in disjoint seed shards and merged into
+`results/v2/episodes_v21.jsonl` with duplicate-key protection; temporary shard files
+were removed after merge. Canonical rescoring now covers 2,329 scored rows. The
+completed fixed+glm means are R$9,675/R$9,567/R$7,733 across clean/mild/noisy. The
+pre-existing noisy-scan scan-slice contrast is unchanged in substance: pixel vision
+remains lower-loss by R$2,163 [+157, +5,465] on the scan-class slice, still exploratory
+under the scan-inventory caveat.
+
+`results/v2/scan_inventory_shape.json` now records the shape confound directly:
+locked-pool worlds with zero, one, or two scan-class defects average 19.27, 20.0,
+and 22.0 visible scan PNGs respectively. Future episode rows written by
+`scripts/run_v2_ablation.py` also carry manifest provenance (`gen_version`,
+`scan_noise`, `ocr_backend`); existing rows were not retroactively edited.
+
+Correction to D048's wording: the `prereg-v2` lightweight tag was pushed to the
+development remote, but that repository remains private, so the tag is not publicly
+inspectable by arXiv readers. The paper now describes that limitation explicitly and
+relies on the public artifact bundle only for the frozen registration text, not as
+retroactive proof of tag timing. Reversal clause: if the development repository or a
+signed immutable registration archive becomes public, the provenance statement may be
+strengthened, but the lightweight-tag history must not be rewritten.

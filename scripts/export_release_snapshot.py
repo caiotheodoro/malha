@@ -33,7 +33,7 @@ def keep(p: Path) -> bool:
     if s.startswith("training/"):
         return p.suffix in {".py", ".json", ".md"} and "adapter" not in s
     if s.startswith("results/"):
-        if "/pool/" in s or "/traj/" in s or s.startswith("results/generated"):
+        if "/pool/" in s or s.startswith(("results/v2/traj/", "results/v2/train_pool/", "results/generated")):
             return False
         if s.startswith("results/v2/"):
             return p.suffix in {".json", ".jsonl", ".tex", ".png", ".pdf"}

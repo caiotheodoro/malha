@@ -20,7 +20,7 @@ The pre-D042 v1 filesystem exposed `world.json`, including defect-class metadata
 - 30 locked v2 worlds (seeds 501–530), 3 noise regimes, repeated API episodes, paired bootstrap over worlds.
 - 19 defect classes: deterministic filing/journal defects, book-side judgment defects, and physical scan-substantive defects.
 - Raw findings, defects, revenue, trajectories, scoring inputs, generated tables, sensitivity grids, exact captured API token usage, and decision-log deviations.
-- Current Gate-4 analysis: **2,181 scored episodes** in `results/v2/analysis.json`.
+- Current Gate-4 analysis: **2,329 scored episodes** in `results/v2/analysis.json`.
 
 ## Deterministic floors matter
 

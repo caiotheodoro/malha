@@ -1462,3 +1462,60 @@ false positives on the slice are audited by hand, H5 is rewritten from that
 measurement and this entry is kept. If a rebuild finds the date-format class no
 longer carries most of the registered difference, the prose generator stops and
 the H5 wording is rewritten from the new artifact, not rebuilt.
+
+
+## D059 — the agent's false positives get a reproducible audit frame and a bound; the hand audit itself is still not done (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md` or
+`results/v22/prereg_v3_contrasts.json`, no episode row, no shard, and no
+earlier entry of this file. No episode was run, rerun, dropped or rescored. No
+registered point, interval, decision or status changes. Numbers are not
+repeated here; each bullet names the artifact that holds them.
+
+- **What was open.** D056, D057 and D058 each record that the false positives
+  of the agent arms were not audited by hand, and D057 and D058 name such an
+  audit in their reversal clauses. Nothing in the tree said which findings
+  would be audited, how many, by what rule, or how much the answer could matter.
+- **What is added.** `scripts/build_v22_fp_audit.py`, run from
+  `scripts/rebuild_v22.sh`, reads the committed merged rows and writes
+  `results/v22/fp_audit/`: the full list of false positives of the API-agent
+  episodes under the primary scorer (`fp_population.jsonl`), a description of
+  each by program, a seeded stratified sample as blind sheets with a key and a
+  second-rater subsample (`sheets/`), statistics and the state of the audit
+  (`fp_audit.json`, `REPORT.md`), and two tables (`v22_fp_audit_cells.tex`,
+  `v22_fp_audit_bound.tex`). Method and verdict codes: `docs/FP_AUDIT.md`.
+- **Fixed by this entry, before any verdict exists.** The population rule (the
+  repo scorer, permissive mode, one finding at a time); the category rule and
+  its order; the strata (cell × category); the sampling constants and the seed
+  string `malha-v22-fp-audit-1`; the five verdict codes and which of them count
+  as "not a false accusation"; `undecidable` counted as a false accusation.
+  Changing any of these after a verdict is recorded needs a new entry.
+- **The bound is post hoc.** The registered contrasts with an agent arm are
+  recomputed with a share q of the agent-originated false positives unpriced.
+  The q = 0 row is asserted equal to `results/v22/registered_analysis.json`.
+  Every other row carries `"status": "post_hoc"` and is described as a bound:
+  q = 1 would require every such finding to be upheld. The bound is reported
+  because it shows which registered readings an audit could and could not
+  move; it is evidence about sensitivity, not about the agent.
+- **What this does not do.** No person judged any finding; `verdicts/` holds
+  only a README, the artifact says `not_done`, and the tables print "not
+  audited". The sheets carry model-written claim text copied from the
+  committed rows; it is the claim under audit, not evidence. A model's reading
+  of the sheets is not an audit (AGENTS.md rule 7) and must not be filed as
+  one. The worlds are not committed, so the sheets cannot be judged from the
+  clone alone; they are regenerated per `docs/V22_GENERATOR.md`.
+- **Paper.** One sentence in the H1 cautions and two appendix tables. The H1,
+  H5 and limitations wording is otherwise unchanged, including "not audited by
+  hand".
+
+Reversal clause: if this framing is withdrawn, delete
+`scripts/build_v22_fp_audit.py`, its line in `scripts/rebuild_v22.sh`,
+`results/v22/fp_audit/`, the two `v22_fp_audit_*.tex` tables in both table
+directories, `docs/FP_AUDIT.md`, `tests/test_v22_fp_audit.py`, and the sentence
+and two tables in `paper/malha.tex`; no registered artifact is affected. If
+completed sheets are filed under `verdicts/`, the estimates appear in the
+artifact on the next rebuild, and any repricing of H1 or H5 from them is a new
+entry under the reversal clauses of D057 and D058, with this entry kept. If the
+sampling rule must change after a verdict exists, the old sheets and verdicts
+are kept beside the new ones and both are reported.

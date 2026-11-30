@@ -25,3 +25,17 @@ def test_malha_rules_beats_flag_everything_on_loss(tmp_path):
     # flag_everything's FP bill is huge; file_as_is pays full exposure
     assert Decimal(nothing["expected_loss_brl"]) > Decimal(rules["expected_loss_brl"])
     assert everything["fp"] > rules["fp"]
+
+
+def test_book4_floor_is_polarity_independent(tmp_path):
+    # Direction is inferred from ledger postings, not IND_OPER, so the floor
+    # works on both the legacy measured pool and the corrected renderer.
+    w = build_world(601, defect_classes=["cutoff_violation", "pis_cofins_ineligible_credit"])
+    d = tmp_path / "w"
+    emit(w, d)
+    defects = json.loads((d / "defects.json").read_text())
+    receita = Decimal(str(w["stats"]["receita_bruta"]))
+    res = evaluate_world(d, defects, receita, "ocr_rules_book4")
+    assert res["tp"] == 2
+    assert res["fp"] == 0
+    assert res["fn"] == 0

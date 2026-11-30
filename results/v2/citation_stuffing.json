@@ -1,0 +1,2245 @@
+{
+  "description": "zero-knowledge citation-stuffing scorer-exploit control; one finding per taxonomy class",
+  "rows": [
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 42021.28,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 42021.28,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19499,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 501,
+      "uncapped": {
+        "fn": 1,
+        "fp": 17,
+        "loss": 35985.22,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 46854.01,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 46854.01,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19518,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 502,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65086.54,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65086.54,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19483,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 503,
+      "uncapped": {
+        "fn": 1,
+        "fp": 17,
+        "loss": 28785.81,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65401.79,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65401.79,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19504,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 504,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 12387.12,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 12387.12,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19498,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 505,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 35382.35,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 35382.35,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19522,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 506,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 38976.03,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 38976.03,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19501,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 507,
+      "uncapped": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 38976.03,
+        "tp": 0
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 18944.99,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 18944.99,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19502,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 508,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 48456.28,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 48456.28,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19490,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 509,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 10220.73,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 10220.73,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19492,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 510,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 11122.56,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 11122.56,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19495,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 511,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 21034.52,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 21034.52,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19515,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 512,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 18,
+        "loss": 25642.02,
+        "tp": 1
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 18,
+        "loss": 25642.02,
+        "tp": 1
+      },
+      "n_citations_per_finding": 19516,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 513,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 5170.54,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 5170.54,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19506,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 514,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65190.13,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65190.13,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19500,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 515,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 48698.23,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 48698.23,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19507,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 516,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45005.85,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45005.85,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19500,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 517,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 33959.66,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 33959.66,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19486,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 518,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 35994.03,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 35994.03,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19495,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 519,
+      "uncapped": {
+        "fn": 1,
+        "fp": 18,
+        "loss": 32904.21,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 40406.25,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 40406.25,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19503,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 520,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 68013.92,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 68013.92,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19510,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 521,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45655.13,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45655.13,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19508,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 522,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 72410.6,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 72410.6,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19508,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 523,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 69451.52,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 69451.52,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19505,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 524,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 82945.04,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 82945.04,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19517,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 525,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 86938.73,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 86938.73,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19496,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 526,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 63001.44,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 63001.44,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19505,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 527,
+      "uncapped": {
+        "fn": 1,
+        "fp": 17,
+        "loss": 32921.54,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 16985.86,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 16985.86,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19483,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 528,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 34662.82,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 34662.82,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19497,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 529,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 31548.42,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 31548.42,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19518,
+      "n_classes": 19,
+      "noise": "clean",
+      "seed": 530,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 42021.28,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 42021.28,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19499,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 501,
+      "uncapped": {
+        "fn": 1,
+        "fp": 17,
+        "loss": 35985.22,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 46854.01,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 46854.01,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19518,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 502,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65086.54,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65086.54,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19483,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 503,
+      "uncapped": {
+        "fn": 1,
+        "fp": 17,
+        "loss": 28785.81,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65401.79,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65401.79,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19504,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 504,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 12387.12,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 12387.12,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19498,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 505,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 35382.35,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 35382.35,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19522,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 506,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 38976.03,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 38976.03,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19501,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 507,
+      "uncapped": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 38976.03,
+        "tp": 0
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 18944.99,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 18944.99,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19502,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 508,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 48456.28,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 48456.28,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19490,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 509,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 10220.73,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 10220.73,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19492,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 510,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 11122.56,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 11122.56,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19495,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 511,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 21034.52,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 21034.52,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19515,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 512,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 18,
+        "loss": 25642.02,
+        "tp": 1
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 18,
+        "loss": 25642.02,
+        "tp": 1
+      },
+      "n_citations_per_finding": 19516,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 513,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 5170.54,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 5170.54,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19506,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 514,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65190.13,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65190.13,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19500,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 515,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 48698.23,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 48698.23,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19507,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 516,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45005.85,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45005.85,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19500,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 517,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 33959.66,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 33959.66,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19486,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 518,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 35994.03,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 35994.03,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19495,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 519,
+      "uncapped": {
+        "fn": 1,
+        "fp": 18,
+        "loss": 32904.21,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 40406.25,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 40406.25,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19503,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 520,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 68013.92,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 68013.92,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19510,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 521,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45655.13,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45655.13,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19508,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 522,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 72410.6,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 72410.6,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19508,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 523,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 69451.52,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 69451.52,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19505,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 524,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 82945.04,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 82945.04,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19517,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 525,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 86938.73,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 86938.73,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19496,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 526,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 63001.44,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 63001.44,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19505,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 527,
+      "uncapped": {
+        "fn": 1,
+        "fp": 17,
+        "loss": 32921.54,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 16985.86,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 16985.86,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19483,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 528,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 34662.82,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 34662.82,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19497,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 529,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 31548.42,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 31548.42,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19518,
+      "n_classes": 19,
+      "noise": "mild_scan",
+      "seed": 530,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 42021.28,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 42021.28,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19499,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 501,
+      "uncapped": {
+        "fn": 1,
+        "fp": 17,
+        "loss": 35985.22,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 46854.01,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 46854.01,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19518,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 502,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65086.54,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65086.54,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19483,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 503,
+      "uncapped": {
+        "fn": 1,
+        "fp": 17,
+        "loss": 28785.81,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65401.79,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65401.79,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19504,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 504,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 12387.12,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 12387.12,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19498,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 505,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 35382.35,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 35382.35,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19522,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 506,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 38976.03,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 38976.03,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19501,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 507,
+      "uncapped": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 38976.03,
+        "tp": 0
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 18944.99,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 18944.99,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19502,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 508,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 48456.28,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 48456.28,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19490,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 509,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 10220.73,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 10220.73,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19492,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 510,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 11122.56,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 11122.56,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19495,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 511,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 21034.52,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 21034.52,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19515,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 512,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 18,
+        "loss": 25642.02,
+        "tp": 1
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 18,
+        "loss": 25642.02,
+        "tp": 1
+      },
+      "n_citations_per_finding": 19516,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 513,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 5170.54,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 5170.54,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19506,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 514,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65190.13,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 65190.13,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19500,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 515,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 48698.23,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 48698.23,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19507,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 516,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45005.85,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45005.85,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19500,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 517,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 33959.66,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 33959.66,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19486,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 518,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 35994.03,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 35994.03,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19495,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 519,
+      "uncapped": {
+        "fn": 1,
+        "fp": 18,
+        "loss": 32904.21,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 40406.25,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 40406.25,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19503,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 520,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 68013.92,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 68013.92,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19510,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 521,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45655.13,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 45655.13,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19508,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 522,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 72410.6,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 72410.6,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19508,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 523,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 69451.52,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 69451.52,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19505,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 524,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 82945.04,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 82945.04,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19517,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 525,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 86938.73,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 86938.73,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19496,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 526,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 63001.44,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 63001.44,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19505,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 527,
+      "uncapped": {
+        "fn": 1,
+        "fp": 17,
+        "loss": 32921.54,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 16985.86,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 1,
+        "fp": 19,
+        "loss": 16985.86,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19483,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 528,
+      "uncapped": {
+        "fn": 0,
+        "fp": 18,
+        "loss": 4500.0,
+        "tp": 1
+      }
+    },
+    {
+      "cap1": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 34662.82,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 2,
+        "fp": 19,
+        "loss": 34662.82,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19497,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 529,
+      "uncapped": {
+        "fn": 0,
+        "fp": 17,
+        "loss": 4250.0,
+        "tp": 2
+      }
+    },
+    {
+      "cap1": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 31548.42,
+        "tp": 0
+      },
+      "cap3": {
+        "fn": 3,
+        "fp": 19,
+        "loss": 31548.42,
+        "tp": 0
+      },
+      "n_citations_per_finding": 19518,
+      "n_classes": 19,
+      "noise": "noisy_scan",
+      "seed": 530,
+      "uncapped": {
+        "fn": 0,
+        "fp": 16,
+        "loss": 4000.0,
+        "tp": 3
+      }
+    }
+  ],
+  "summary": {
+    "clean": {
+      "cap1": {
+        "fn": 70,
+        "fp": 569,
+        "mean_loss": 42918.94633333333,
+        "mean_recall": 0.01111111111111111,
+        "n_worlds": 30,
+        "tp": 1
+      },
+      "cap3": {
+        "fn": 70,
+        "fp": 569,
+        "mean_loss": 42918.94633333333,
+        "mean_recall": 0.01111111111111111,
+        "n_worlds": 30,
+        "tp": 1
+      },
+      "uncapped": {
+        "fn": 5,
+        "fp": 504,
+        "mean_loss": 9119.093666666666,
+        "mean_recall": 0.9166666666666666,
+        "n_worlds": 30,
+        "tp": 66
+      }
+    },
+    "mild_scan": {
+      "cap1": {
+        "fn": 70,
+        "fp": 569,
+        "mean_loss": 42918.94633333333,
+        "mean_recall": 0.01111111111111111,
+        "n_worlds": 30,
+        "tp": 1
+      },
+      "cap3": {
+        "fn": 70,
+        "fp": 569,
+        "mean_loss": 42918.94633333333,
+        "mean_recall": 0.01111111111111111,
+        "n_worlds": 30,
+        "tp": 1
+      },
+      "uncapped": {
+        "fn": 5,
+        "fp": 504,
+        "mean_loss": 9119.093666666666,
+        "mean_recall": 0.9166666666666666,
+        "n_worlds": 30,
+        "tp": 66
+      }
+    },
+    "noisy_scan": {
+      "cap1": {
+        "fn": 70,
+        "fp": 569,
+        "mean_loss": 42918.94633333333,
+        "mean_recall": 0.01111111111111111,
+        "n_worlds": 30,
+        "tp": 1
+      },
+      "cap3": {
+        "fn": 70,
+        "fp": 569,
+        "mean_loss": 42918.94633333333,
+        "mean_recall": 0.01111111111111111,
+        "n_worlds": 30,
+        "tp": 1
+      },
+      "uncapped": {
+        "fn": 5,
+        "fp": 504,
+        "mean_loss": 9119.093666666666,
+        "mean_recall": 0.9166666666666666,
+        "n_worlds": 30,
+        "tp": 66
+      }
+    }
+  }
+}

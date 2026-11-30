@@ -2053,3 +2053,55 @@ point, interval, decision or status changes. Numbers are not repeated here.
 Reversal clause: any lane can be withdrawn by its own reversal clause; its
 number is then left unused, not reassigned. If the integration is abandoned,
 the worker branches are unchanged and carry their original numbering.
+
+## D068 — arXiv source package: independent verifier and recorded hashes (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. The paper source, its tables, figures and PDFs are not
+changed. No episode was run and no number is added, changed or repeated here.
+Nothing was submitted to arXiv or to any other venue.
+
+- **What was added.** `scripts/verify_arxiv_package.py` checks the output of
+  `scripts/package_arxiv.py` with its own code instead of the packager's. It
+  builds the package twice and requires identical bytes; requires every member
+  other than the built `malha.bbl` to equal the file tracked under `paper/` at
+  HEAD; extracts the package into an empty directory without `refs.bib` and
+  compiles it with pdfLaTeX from the shipped `.bbl`; requires the files
+  pdfLaTeX read from that directory (its `-recorder` list) to be exactly the
+  files shipped; rejects a log with an error, an undefined or multiply-defined
+  reference or citation, a rerun request, a missing file or an overfull box,
+  and a PDF whose text has a PENDING box or `??`; requires bibtex on the
+  shipped `refs.bib` to reproduce the shipped `.bbl`; compiles with tectonic
+  when it is installed and requires the same page count; and requires the text
+  and page count of the committed `paper/malha.pdf` to equal the standalone
+  build. `make arxiv-package` writes the result to `paper/arxiv/MANIFEST.json`
+  (tarball hash and size, per-file hashes, page counts, engine versions);
+  `make arxiv-check` repeats the verification and fails if the package differs
+  from that manifest.
+- **What is gated.** `tests/test_arxiv_package.py` runs under `make validate`
+  without TeX: it fails when a paper source listed in the manifest no longer
+  has the recorded hash, so a change to the paper needs `make arxiv-package`
+  rerun, and it checks that the verifier rejects unsafe or stamped tar members
+  and each kind of bad log line. The compile itself is not part of
+  `make validate`, which stays runnable without a TeX installation.
+- **Result on this revision.** The verification passed with pdfLaTeX and
+  tectonic on the machine where this was written; the values are in the
+  manifest and are not copied here. The pdfLaTeX path that D057 and D058
+  recorded as unverified by the script, or verified by hand, is now verified
+  by the script, with `lmodern` installed from the distribution package.
+- **Not done, and limits.** The tarball is not committed, only its hashes. Its
+  bytes depend on `malha.bbl`, which bibtex writes from `refs.bib` with the
+  installed `plainnat.bst`; a TeX installation with a different `natbib` may
+  write a different `.bbl` and so a different tarball hash, in which case
+  `make arxiv-check` fails on the tarball hash while the per-file hashes of the
+  tracked sources still match. The engines here are older than the TeX Live
+  that arXiv currently runs; a compile on arXiv's own system was not done and
+  cannot be without a submission. `malha.tex` has no `\pdfoutput=1` line; the
+  compiler is chosen at submission. arXiv metadata (title, abstract text,
+  categories, licence) is not prepared or checked by this entry.
+
+Reversal clause: delete `scripts/verify_arxiv_package.py`,
+`tests/test_arxiv_package.py`, `paper/arxiv/` and the two Makefile targets and
+the row in `docs/REPRODUCTION.md`; `scripts/package_arxiv.py` is unchanged and
+no other artifact reads them.

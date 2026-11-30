@@ -1,6 +1,6 @@
 .PHONY: spec sync sync-all validate test lint generate verify privacy-gate \
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
-        provenance-gate frozen-gate export-check release release-check
+        provenance-gate frozen-gate export-check release release-check arxiv-package arxiv-check
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -81,3 +81,9 @@ release:     ## deterministic public bundles + checksums + index from a commit; 
 
 release-check:  ## verify the release in dist/release against its own manifest
 	uv run python scripts/build_release.py verify --dir dist/release
+
+arxiv-package:  ## build the arXiv source package twice, compile it standalone, write paper/arxiv/MANIFEST.json; submits nothing
+	uv run python scripts/verify_arxiv_package.py
+
+arxiv-check:  ## same verification, then fail unless the package equals the committed manifest
+	uv run python scripts/verify_arxiv_package.py --check

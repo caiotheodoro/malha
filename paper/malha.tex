@@ -113,6 +113,8 @@
 \ifvtwotwo\else\errmessage{malha.tex needs \string\malhavtwotwo: the abstract and
   conclusion depend on the v2.2 results}\fi
 \input{tables/v22_prose_macros}
+% post hoc figures of D062--D065, one macro each (scripts/build_v22_posthoc_digest.py)
+\input{tables/v22_posthoc_macros}
 % ---------------------------------------------------------------------------
 
 \title{Priced, not passed: what accounting agents actually lose\\in a SPED-native audit environment}
@@ -186,7 +188,9 @@ of \vttHfiveSurfaceN{}; \vttHfiveSurfaceShare{} of the difference). On the three
 semantically reworded classes the agent finds \vttHfiveSemTP{} of \vttHfiveSemN{}
 defects, and without the date-format class the contrast is \vttHfiveNoSurfDelta{}
 \vttHfiveNoSurfCI{} (post hoc; floor cheaper in \vttHfiveNoSurfFloorCheaper{}
-worlds, agent in \vttHfiveNoSurfAgentCheaper{}). The slice therefore does not show
+worlds, agent in \vttHfiveNoSurfAgentCheaper{}). A floor given a format-tolerant
+date rule after the fact finds all \vphDateTolDefects{} of those defects and gives
+the same \vphDateTolDelta{} \vphDateTolCI{} (post hoc, \vphDateTolVerdict{}). The slice therefore does not show
 that the agent reads meaning the rules miss; a rule written against the new lexicon
 recovers all of these defects. malha does \emph{not} show agents exceeding strong deterministic
 automation; on these synthetic worlds scan noise breaks the reading step, and
@@ -219,7 +223,7 @@ parts under three registrations (\texttt{PRE-REGISTRATION.md},
 \texttt{PRE-REGISTRATION-V2.md} and \texttt{PRE-REGISTRATION-V3.md}; which of their
 tags exist in the repository this revision is built from, and what a reader can
 inspect, is stated in Appendix~\ref{app:registration}; every post-freeze amendment and harness audit
-logged in \texttt{docs/DECISIONS.md}, D001--D058). No part is a confirmatory
+logged in \texttt{docs/DECISIONS.md}, D001--D072). No part is a confirmatory
 result as it stands: the status of each is stated where it is reported.
 \begin{enumerate}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
@@ -1098,6 +1102,22 @@ Table~\ref{tab:v22fpcells} describes them by program and gives the size of the
 seeded sample drawn for the audit. The $q>0$ columns are post hoc bounds, not
 measurements; no verdict of an auditor enters any number in this paper.
 
+\emph{How much the readings lean on the interval and on few worlds (post hoc,
+D062).} Table~\ref{tab:v22robust} sets the registered percentile interval of each
+hypothesis beside its registered BCa companion, the range of the mean with one
+world left out, and the number of most-supporting worlds that must be removed to
+change the sign or the reading. H1 is the one cell where the two intervals
+disagree: the percentile interval, which is the registered rule, includes zero and
+the BCa interval does not, and over repeated bootstrap seeds the BCa reading is
+``supported'' in only \vphHoneBCaSupportedPct{}\% of them. H1 is therefore reported
+as not resolved, and its mean changes sign once \vphHoneTrimSign{} worlds are
+removed. H3 has no stable sign: leaving one world out moves its mean from
+\vphHthreeLooLo{} to \vphHthreeLooHi{}. H5 keeps its reading with any one world
+left out (mean between \vphHfiveLooLo{} and \vphHfiveLooHi{}) and loses it after
+\vphHfiveTrimDecision{} of its \vttHfiveN{} worlds are removed. No single world
+changes a registered decision. These checks describe the sample; they were chosen
+after the results were seen and license no reading the registration does not.
+
 \paragraph{The registered floor was not the strongest floor.} H1 compares the hybrid
 with \texttt{ocr\_rules\_book4} reading raw Tesseract text. Two pipelines without an
 agent loop, both arms of the same registration, are lower-loss than the hybrid (post
@@ -1258,7 +1278,21 @@ wording of the same shape as a defect. Of the agent's \vttHfiveAgentFP{} false
 positives, \vttHfiveTextureFP{} name a reworded class and cite a texture item of
 that shape, and \vttHfiveTextureFPAny{} cite a texture item under any class; no
 deterministic floor has one (Table~\ref{tab:v22h5texture}). The false positives
-were not audited by hand.
+were not audited by hand. How far these two counts depend on their definition was
+checked afterwards (post hoc, D063; Table~\ref{tab:v22texturesens}). The same-class
+count is \vphTexSameMin{} to \vphTexSameMax{} under every citation rule and scorer
+mode tried, and none of \vphTexPlaceboShifts{} placebo inventories reaches it;
+counting a citation of the texture item's document as well as of its scan, and the
+class that states the same error on the other book, raises it to \vphTexWidest{} of
+\vphTexFP{} (\vphTexWidestPct{}\%, in \vphTexWidestWorlds{} worlds,
+\vphTexWidestDanfe{} of them on paraphrased purchase DANFEs), so the reported count
+is a lower bound and texture stays a minority of the false positives under the
+widest reading. The any-class count carries little: \vphTexTextureScans{} of the
+\vphTexScans{} scans of the slice are texture, and of the \vphTexCitedScans{} scans
+that false positives cite \vphTexCitedTexture{} are texture (\vphTexCitedPct{}\%),
+against \vphTexChancePct{}\% expected by chance. \vphTexNoScan{} of the
+\vphTexFP{} false positives cite no scan. All of this takes a citation as what a
+finding is about; no finding was read.
 
 The remaining qualifications are unchanged. The per-world split of the registered
 contrast is \vttHfiveAgentCheaper{} worlds for the agent and \vttHfiveFloorCheaper{}
@@ -1269,9 +1303,10 @@ reading holds in \vttHfiveGridSupported{} of the \vttHfiveGridCells{} registered
 price cells and is unresolved in the \texttt{conservative} profile at the R\$1{,}500
 false-positive price. The claim licensed is about rules \emph{frozen before
 the wording bank was written}; it is not that rules cannot handle such wording, and
-for the class that carries the margin the missing rule is a second date pattern. A
-floor with that pattern was not written or run, so the contrast without the class
-is the nearest available reading of it, not a measurement of it. The agent is also
+for the class that carries the margin the missing rule is a second date pattern. No
+floor with that pattern was registered or frozen before the wording was written; one
+was written and run afterwards, and is reported in the next paragraph as a post hoc
+measurement that changes no registered reading. The agent is also
 cheaper than every other deterministic floor measured in this cell
 (Table~\ref{tab:v22floormatrixsubtle}, post hoc), for the same reason: none of them
 parses the stamp. The agent arms were not run on the subtle slice under scan noise,
@@ -1279,6 +1314,47 @@ and the hybrid was not run on it at all, so this is one cell: text agent, clean
 scans, 30 worlds, one model, one episode per world. In the registration's own
 words for the alternative outcome, the measured agent mostly ``did not read the
 semantics either''.
+
+\emph{Against a floor that parses the date (post hoc, D065).} The contrast without
+the date-format class is a proxy for a floor that reads the new stamp. That floor
+was then written, outside the frozen source tree and after the registered result,
+the by-class review and the stamp format of the slice were known: the strong floor
+with a date parser that also accepts the reworded formats, and no other change. It
+finds \vphDateTolTP{} of the \vphDateTolDefects{} date-format defects (the frozen
+floor finds none) with \vphDateTolFP{} false positives of the class and
+\vphDateTolStampFP{} on the benign stamps of the same format, and on the
+\vphDateTolOrigN{} original-wording worlds its findings equal the frozen floor's in
+\vphDateTolOrigSame{}. Against it the H5 contrast is \vphDateTolDelta{}
+\vphDateTolCI{}, \vphDateTolVerdict{}: the floor is cheaper in
+\vphDateTolFloorCheaper{} of \vphDateTolN{} worlds, the agent in
+\vphDateTolAgentCheaper{}, \vphDateTolTied{} tied
+(Table~\ref{tab:v22datefloor}). The measurement equals the proxy, and a variant
+without the day-of-month window gives the same numbers. Across the six registered
+price cells it is unresolved in \vphDateTolGridUnresolved{} and favours the floor in
+\vphDateTolGridOpposite{} (neutral profile at the R\$1{,}500 false-positive price:
+\vphDateTolHighFPDelta{} \vphDateTolHighFPCI{}); in none does it favour the agent.
+The parser alone is worth \vphDateTolParserDelta{} \vphDateTolParserCI{} to the
+floor. On the three semantic classes the agent stays ahead of the tolerant floor by
+\vphDateTolSemDelta{} \vphDateTolSemCI{}, since no rule was added for them. This
+does not replace the registered H5, which is a statement about rules frozen in
+advance and stands as registered. It is also weaker evidence than a registered
+floor would be: the rule was written by someone who had seen the format it must
+parse, on one cell, clean scans, \vphDateTolN{} worlds and \vphDateTolDefects{}
+defects. What it shows is narrow: the registered margin is the price of one
+unparsed date format, and with that format parsed this slice does not separate the
+agent from the floor.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable[L{150pt}L{52pt}R{40pt}R{95pt}L{55pt}R{60pt}]{tables/v22_posthoc_date_floor}{The H5 contrast against the strong floor with a
+format-tolerant date rule, across the registered price cells.}
+\caption{Post hoc (D065): the H5 cell against the strong floor with a
+format-tolerant date rule written after the result. Only the first row is a
+registered reading. \texttt{datetol\_anyday} drops the day-of-month window of the
+rule. Delta is $\mathrm{EL}(\mathrm{floor})-\mathrm{EL}(\mathrm{agent})$, BRL per
+world, percentile 95\% interval; positive means the agent is cheaper.}
+\label{tab:v22datefloor}
+\end{table}
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -1405,9 +1481,14 @@ The H5 reading rests on 30 worlds, on a false-positive count that was not audite
 hand, and on rules frozen before the subtle wording was written; its margin comes
 from the date-format class, and the contrast without that class, the split by
 world and the semantic-class slice are post hoc (D058). No floor with a second date
-pattern was run. The H1 mean depends
-on the assumed false-positive price, and the false positives were not audited by
-hand. H2 compares two systems that differ in image resolution, call budget and
+pattern was registered; the one run afterwards (D065) was written knowing the format,
+and against it the contrast is \vphDateTolVerdict{} (\vphDateTolDelta{}
+\vphDateTolCI{}). The texture count rests on citations, not on reading the
+findings (D063). The H1 mean depends
+on the assumed false-positive price and its reading on the interval method (D062),
+and the false positives were not audited by
+hand: \vphFPAuditSampled{} of \vphFPAuditPopulation{} are sampled on audit sheets
+and \vphFPAuditJudged{} have been judged (D064). H2 compares two systems that differ in image resolution, call budget and
 pre-pass rules as well as in having a loop. The transcription floor depends on a
 provider model: its transcripts are provider output that cannot be regenerated. The
 transcripts of the complete cells are committed with the repository (D055), so the
@@ -1543,7 +1624,9 @@ floor's \vttHfiveFloorFP{}), and it does not show what its name suggests. The wh
 margin is a delivery-stamp date format that the floor's pattern does not parse; on
 the semantically reworded classes the agent finds \vttHfiveSemTP{} of
 \vttHfiveSemN{} defects, and without the date-format class the contrast is
-\vttHfiveNoSurfDelta{} \vttHfiveNoSurfCI{} (post hoc). Whether an agent earns its
+\vttHfiveNoSurfDelta{} \vttHfiveNoSurfCI{} (post hoc); a floor given a
+format-tolerant date rule after the fact measures the same \vphDateTolDelta{}
+\vphDateTolCI{}, \vphDateTolVerdict{} (post hoc). Whether an agent earns its
 cost where meaning, not format, leaves the rules' vocabulary is still open, and the
 rules' ceiling on these worlds is partly the generator agreeing with itself. The
 strongest defensible claim is therefore not that agents surpass deterministic
@@ -1612,6 +1695,8 @@ Table~\ref{tab:v22completeness} & worlds done over planned per cell, with the re
 Table~\ref{tab:v22floormatrixsubtle} & every floor against the text agent on the subtle slice (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22floormatrixsubtle} \\
 Table~\ref{tab:v22h5texture} & false positives on benign texture, subtle slice & \S\ref{sec:v22} & \pageref{tab:v22h5texture} \\
 Table~\ref{tab:v22costdetail} & cost per world beside what each agent arm adds to three floors (post hoc) & Appendix~\ref{app:registration} & \pageref{tab:v22costdetail} \\
+Table~\ref{tab:v22robust} & interval method, leave-one-out and trimming of the registered contrasts (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22robust} \\
+Table~\ref{tab:v22texturesens} & texture false-positive count by citation rule and class scope (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22texturesens} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1684,7 +1769,17 @@ reported: the per-class rows, the separate row for the date-format class and the
 count of false positives on benign texture that \S8, \S9.1 and \S9.3 of the
 registration require were missing from the first complete build and are added, with
 post hoc contrasts on class slices, and the prose no longer describes the H5 margin
-as a result about wording or meaning. The per-world counts, the replication table in \S\ref{sec:v22} and
+as a result about wording or meaning. D059--D061 concern reproduction from a
+fresh clone, the release gates and tag audit, and the public documentation. Four
+post hoc additions follow, none of which changes a registered number: D062 (interval
+methods, leave-one-out, trimming and price sensitivity of the registered
+contrasts), D063 (sensitivity of the texture false-positive count to its
+definition), D064 (the population, sample, sheets and bound for a hand audit of the
+false positives, which has not been done) and D065 (the strong floor with a
+format-tolerant date rule, written outside the frozen source and run on the H5
+cell). D066 lists the cells that were not measured and measures none; D067 records
+how these were merged; D072 carries D062--D065 into this text, the README and the
+generated summary. The per-world counts, the replication table in \S\ref{sec:v22} and
 Tables~\ref{tab:v22floormatrix}--\ref{tab:v22costdetail} are not part of the
 registered analysis.
 
@@ -2012,6 +2107,31 @@ different registered reading. Delta is $\mathrm{EL}(a)-\mathrm{EL}(b)$, BRL per
 world, percentile 95\% interval.}
 \label{tab:v22fpbound}
 \end{sidewaystable}
+
+\begin{sidewaystable}[p]
+\centering\footnotesize
+\vtwotwowidetable[lrL{95pt}L{95pt}L{62pt}R{40pt}R{40pt}R{48pt}L{120pt}]{tables/v22_posthoc_robustness}{Registered contrasts: percentile and BCa intervals,
+leave-one-out range, worlds removed to change sign or reading, and the price grid.}
+\caption{Post hoc (D062): how the registered contrasts depend on the interval
+method and on few worlds. The percentile interval is the registered decision rule
+and BCa its registered companion. ``Leave-one-out mean'' is the range of the mean
+with each world left out in turn. ``Removed'' counts worlds taken out one at a
+time, most-supporting first; for the reading, up to ten were tried. The last
+column is the share of a grid of false-positive price by $P(\mathrm{autua\c{c}\~ao})$
+on which the percentile interval gives each reading. BRL per world.}
+\label{tab:v22robust}
+\end{sidewaystable}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable{tables/v22_texture_fp_sensitivity}{The texture false-positive count under each citation
+rule and class scope.}
+\caption{Post hoc (D063): the agent's false positives tied to benign texture on the
+subtle slice, as findings / distinct items, under each rule for what counts as
+citing a texture item and each scope for the claimed class. The first reading is
+the one reported in Table~\ref{tab:v22h5texture}.}
+\label{tab:v22texturesens}
+\end{table}
 \fi
 % ===========================================================================
 

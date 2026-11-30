@@ -2332,3 +2332,49 @@ the guide, the test and the two lines in `scripts/rebuild_v22.sh`; D064 is
 then as it was. If a completed sheet shows the decision order or a warning
 steered verdicts, the affected rule is withdrawn by a dated entry and the
 sheet is reported with the rule it was judged under.
+
+## D072 — POST HOC: the checks of D062–D065 are carried into the paper, README and SUMMARY by one generator (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run, rerun, dropped or rescored. No
+registered point, interval, decision or status changes. Numbers are not
+repeated here; they are in the generated files named below.
+
+- **What was missing.** D067 records that D062, D063 and D065 were cited from
+  neither the paper, the README nor `results/v22/SUMMARY.md`, and the paper's
+  decision range ended at D058. Two sentences had also become false: the paper
+  and the README said no floor with a second date pattern was run, and D065 ran
+  one.
+- **What is added.** `scripts/build_v22_posthoc_digest.py` reads the four
+  committed artifacts (date-tolerant floor, texture sensitivity, robustness,
+  false-positive audit frame) and writes `results/v22/posthoc_digest.json` with
+  their SHA-256, two tables and a macro file under `results/v22/tables/` and
+  `paper/tables/`, a paper-side copy of the D063 table, the last section of
+  `results/v22/SUMMARY.md`, and the README block between the `v22-posthoc`
+  markers. It computes nothing: each figure is copied from one artifact.
+  `scripts/rebuild_v22.sh` now also re-runs `scripts/posthoc_date_floor.py
+  build` (analysis of committed rows; no world is read) and then this script.
+- **How the wording is held to the numbers.** The sentences around the figures
+  are hand-written. The generator lists each directional statement they make
+  (`prose_guards` in the digest) and stops if one no longer holds; tests check
+  that the committed digest, tables, SUMMARY section and README block equal a
+  fresh build and that the paper uses no macro the generator lacks.
+- **What the text now says, in words.** Registered H5 stands as registered.
+  Against the post hoc date-tolerant floor the contrast is not resolved, with
+  the point on the floor's side, and no registered price cell favours the
+  agent; the paper says this in the introduction, the H5 section, the
+  limitations and the conclusion, and says each time that the measurement is
+  post hoc. The same-class texture count is reported as a lower bound and the
+  any-class count as uninformative alone. H1 is reported as depending on the
+  interval method and stays not resolved under the registered rule; H3 as
+  having no stable sign. The hand audit is reported as not done, with the count
+  of verdicts.
+- **Not done.** The tag wording that D060 contradicts (paper appendix,
+  `.zenodo.json`, D058) is not touched. No cell of D066 was measured and no
+  audit sheet of D064 was judged.
+
+Reversal clause: delete the script, its outputs, the README block, the SUMMARY
+section and the paragraphs and tables that use `\vph` macros; the sentence
+about the second date pattern must then still say that D065 ran one. Withdrawing
+any of D062–D065 by its own clause requires removing its part here.

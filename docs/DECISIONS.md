@@ -1462,3 +1462,97 @@ false positives on the slice are audited by hand, H5 is rewritten from that
 measurement and this entry is kept. If a rebuild finds the date-format class no
 longer carries most of the registered difference, the prose generator stops and
 the H5 wording is rewritten from the new artifact, not rebuilt.
+
+## D059-texture-fp — the texture false-positive count is checked against its own definition; post hoc slices added, no reported number changed (2026-11-30)
+
+The suffix names the work lane: this entry was written in parallel with others
+that may also take the next number, and it is to be renumbered when they are
+merged, not reworded.
+
+- **Why.** D058 recorded that section 9.3 of `PRE-REGISTRATION-V3.md` registers
+  the count of false positives on benign texture but not the rule that ties a
+  false positive to a texture item, and that the rule was written after the
+  rows existed. A count whose definition was chosen post hoc should be shown
+  with the readings it could have had. This entry does that, on the committed
+  rows only. No model was run, no world generated, and nothing under `src/`,
+  no frozen file and no input artifact was changed.
+- **The artifact.** `scripts/build_v22_texture_fp.py` reads
+  `results/v22/episodes_v22.jsonl`, `results/v22/merged/SUBTLE_TEXTURE_INVENTORY.json`,
+  `results/v22/merged/SCAN_INVENTORY.json` and `results/v22/h5_decomposition.json`
+  and writes `results/v22/texture_fp_sensitivity.json`, the generated reading
+  `results/v22/TEXTURE_FP_SENSITIVITY.md` and
+  `results/v22/tables/v22_texture_fp_sensitivity.tex`. It first recomputes the
+  D058 counts for every arm and noise level of the slice and stops unless they
+  equal `h5_decomposition.json`. `scripts/rebuild_v22.sh` runs it after
+  `build_v22_h5.py`. The numbers are in the generated files and are not
+  repeated here.
+- **The definition, checked.** The build stops unless: the rows, the texture
+  inventory and the scan inventory list the same worlds; every texture scan is
+  a scan of its world; no scan is listed under two texture kinds; no texture
+  item is the anchor of an injected defect of the class it imitates (the D058
+  exclusion, verified from the defect lists in the rows, not from the worlds);
+  all arms carry the same defects for a world. They hold. A few texture items
+  do anchor a defect of a different class; the count is in the artifact, and a
+  slice drops every false positive that cites the anchor of an injected defect.
+- **What is varied.** (a) The citation rule: D058's; scan files only; the first
+  citation only; the first three; and a wider one that also accepts a citation
+  of the EFD or XML record of the document a texture scan depicts. (b) The
+  claimed class: the imitated class (D058 "same class"); that class or the
+  class that states the same error on the other book (for example an
+  ineligible-credit finding filed under the EFD class against a paraphrased
+  purchase); any reworded class; any class (D058 "any class"). (c) The scorer
+  mode that decides what a false positive is, over the four modes of
+  `build_v22_tables.SCORER_MODES`. (d) Dropping false positives that cite a
+  real defect's anchor. The sibling-class map and the wider citation rule are
+  this entry's choices, made after the rows were seen.
+- **Reference points.** The share of texture among the scans of the slice and
+  the rate at which a scan cited by a false positive is a texture scan, with a
+  seeded Monte Carlo reference that redraws each cited scan uniformly within
+  its world; a placebo that scores each world's false positives against every
+  other world's inventory in turn; per texture kind, false alarms per item with
+  a Wilson interval beside the agent's and the floor's recall on the imitated
+  class; the count by world, leave-one-world-out, and a seeded world bootstrap;
+  the rework cost at the registered prices.
+- **What it shows, in words.** The same-class count D058 reports is stable: it
+  moves by at most one finding across every citation rule and scorer mode, it
+  is zero under every placebo inventory, and it is a small share of the agent's
+  false positives, concentrated in a few worlds. The any-class count is not
+  informative as reported: more than half of the scans in a subtle world are
+  texture, and the false positives' scan citations land on texture at the
+  chance rate. The same-class count is a lower bound on "took benign texture
+  for the defect it imitates": counting the sibling class and the document's
+  EFD record roughly doubles it, still a minority of the false positives and
+  still above every placebo. Almost all of it is one kind, the paraphrased
+  purchase DANFE, the same shape on which the agent's recall is low; decoy
+  receipts and benign stamps draw almost none. Most of the agent's false
+  positives cite no texture item under any rule: texture is not what makes the
+  agent's false positives on this slice. The rule-based arms have none under
+  the same-class or sibling readings.
+- **What is not claimed.** None of this is registered and none of it is used to
+  read H5 or any hypothesis. It is one model, one run per world, clean scans.
+  Findings rejected by the ledger gate are not in the rows. No false positive
+  was read by hand: a citation is taken as what the finding is about, so a
+  texture-induced finding that cites nothing near the item is missed and a
+  finding that cites a texture document for another reason is counted.
+  Narrations have no chance reference because the number of ledger entries per
+  world is not in the committed files. The paper, `README.md` and
+  `results/v22/SUMMARY.md` are not changed by this entry; the D058 sentence and
+  table stand, and the any-class column should be read with the chance rate
+  beside it.
+- **Tests.** `tests/test_v22_texture_fp.py`: the artifact, the markdown and the
+  table are current; the D058 counts are reproduced for every arm; the readings
+  nest (narrower rules never count more, wider never fewer, same class within
+  sibling within any class); each citation rule on hand-built findings,
+  including that a ledger entry number never resolves to a document number; the
+  D058 rule agrees with `build_v22_h5.cited_texture` on every committed
+  finding; the definition checks stop the build on each kind of breach; the
+  reference points reconcile with `h5_decomposition.json`.
+
+Reversal clause: delete `scripts/build_v22_texture_fp.py`, its line in
+`scripts/rebuild_v22.sh`, `tests/test_v22_texture_fp.py` and the three generated
+files; nothing else depends on them and every reported number is unaffected. If
+a new registration fixes the texture rule beforehand (D058, "still missing"),
+the registered rule replaces the primary reading here and this entry is kept as
+the record of why the rule was needed. If the false positives are audited by
+hand, the audit supersedes the citation rules and the slices are kept as the
+comparison.

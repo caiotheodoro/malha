@@ -1,0 +1,4907 @@
+{
+ "base_rates": {
+  "counts": {
+   "creditable": 4645,
+   "creditable_descr_treatment": 4499,
+   "december": 1441,
+   "december_post_period": 419,
+   "inbound": 6986,
+   "inbound_gross_up": 4645,
+   "travel": 897,
+   "travel_issuer": 897
+  },
+  "denominators": {
+   "descr_treatment": "creditable inbound NF-e and service documents",
+   "gross_up": "inbound NF-e and service documents",
+   "post_period": "NF-e, service and travel documents dated in the last month",
+   "travel_issuer": "travel receipts"
+  },
+  "descr_treatment": 0.9685683530678149,
+  "gross_up": 0.6649012310334955,
+  "post_period": 0.2907702984038862,
+  "travel_issuer": 1.0,
+  "worlds": 90
+ },
+ "decision": "docs/DECISIONS.md D059-GR",
+ "fp_attribution": {
+  "cells": [
+   {
+    "arm": "agent_v2_fixed+glm-flash",
+    "by_class": {
+     "cutoff_violation": {
+      "fp": 6,
+      "texture_consistent": 3
+     },
+     "nfe_value_mismatch": {
+      "fp": 11,
+      "texture_consistent": 11
+     },
+     "pis_cofins_ineligible_credit": {
+      "fp": 28,
+      "texture_consistent": 21
+     },
+     "scan_ineligible_credit_desc": {
+      "fp": 9,
+      "texture_consistent": 8
+     },
+     "scan_personal_expense": {
+      "fp": 12,
+      "texture_consistent": 12
+     },
+     "scan_value_alteration": {
+      "fp": 28,
+      "texture_consistent": 27
+     },
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 5,
+      "fp": 29,
+      "worlds": 22
+     },
+     "gross_up": {
+      "detail_quoted": 10,
+      "fp": 38,
+      "worlds": 19
+     },
+     "post_period": {
+      "detail_quoted": 1,
+      "fp": 3,
+      "worlds": 3
+     },
+     "travel_issuer": {
+      "detail_quoted": 1,
+      "fp": 12,
+      "worlds": 7
+     }
+    },
+    "fp_all": 101,
+    "fp_texture_consistent": 89,
+    "fp_texture_detail_quoted": 24,
+    "fp_unattributed": 12,
+    "fp_with_detail": 27,
+    "noise": "clean",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "agent_v2_fixed+glm-flash",
+    "by_class": {
+     "cutoff_violation": {
+      "fp": 7,
+      "texture_consistent": 5
+     },
+     "nfe_value_mismatch": {
+      "fp": 8,
+      "texture_consistent": 8
+     },
+     "pis_cofins_ineligible_credit": {
+      "fp": 25,
+      "texture_consistent": 22
+     },
+     "scan_cutoff_delivery": {
+      "fp": 3,
+      "texture_consistent": 0
+     },
+     "scan_ineligible_credit_desc": {
+      "fp": 6,
+      "texture_consistent": 5
+     },
+     "scan_personal_expense": {
+      "fp": 11,
+      "texture_consistent": 10
+     },
+     "scan_value_alteration": {
+      "fp": 13,
+      "texture_consistent": 10
+     },
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     },
+     "transitoria_parking": {
+      "fp": 1,
+      "texture_consistent": 0
+     },
+     "unrecorded_nfe": {
+      "fp": 1,
+      "texture_consistent": 0
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 20,
+      "fp": 27,
+      "worlds": 26
+     },
+     "gross_up": {
+      "detail_quoted": 13,
+      "fp": 18,
+      "worlds": 17
+     },
+     "post_period": {
+      "detail_quoted": 4,
+      "fp": 5,
+      "worlds": 5
+     },
+     "travel_issuer": {
+      "detail_quoted": 7,
+      "fp": 10,
+      "worlds": 10
+     }
+    },
+    "fp_all": 82,
+    "fp_texture_consistent": 67,
+    "fp_texture_detail_quoted": 51,
+    "fp_unattributed": 15,
+    "fp_with_detail": 63,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "agent_v2_vlm+glm-flash",
+    "by_class": {
+     "cutoff_violation": {
+      "fp": 7,
+      "texture_consistent": 6
+     },
+     "duplicate_posting": {
+      "fp": 1,
+      "texture_consistent": 0
+     },
+     "j100_vs_i155_break": {
+      "fp": 1,
+      "texture_consistent": 0
+     },
+     "nfe_value_mismatch": {
+      "fp": 16,
+      "texture_consistent": 16
+     },
+     "participant_master_break": {
+      "fp": 1,
+      "texture_consistent": 0
+     },
+     "pis_cofins_ineligible_credit": {
+      "fp": 33,
+      "texture_consistent": 32
+     },
+     "scan_ineligible_credit_desc": {
+      "fp": 6,
+      "texture_consistent": 5
+     },
+     "scan_personal_expense": {
+      "fp": 18,
+      "texture_consistent": 18
+     },
+     "scan_value_alteration": {
+      "fp": 7,
+      "texture_consistent": 6
+     },
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     },
+     "transitoria_parking": {
+      "fp": 1,
+      "texture_consistent": 0
+     },
+     "unbalanced_entry": {
+      "fp": 2,
+      "texture_consistent": 2
+     },
+     "unrecorded_nfe": {
+      "fp": 1,
+      "texture_consistent": 0
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 23,
+      "fp": 37,
+      "worlds": 31
+     },
+     "gross_up": {
+      "detail_quoted": 14,
+      "fp": 24,
+      "worlds": 17
+     },
+     "post_period": {
+      "detail_quoted": 4,
+      "fp": 6,
+      "worlds": 6
+     },
+     "travel_issuer": {
+      "detail_quoted": 13,
+      "fp": 18,
+      "worlds": 12
+     }
+    },
+    "fp_all": 101,
+    "fp_texture_consistent": 92,
+    "fp_texture_detail_quoted": 61,
+    "fp_unattributed": 9,
+    "fp_with_detail": 71,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "agent_v2_vlm_book4+glm-flash",
+    "by_class": {
+     "duplicate_posting": {
+      "fp": 1,
+      "texture_consistent": 0
+     },
+     "nfe_value_mismatch": {
+      "fp": 17,
+      "texture_consistent": 17
+     },
+     "participant_master_break": {
+      "fp": 1,
+      "texture_consistent": 0
+     },
+     "pis_cofins_ineligible_credit": {
+      "fp": 23,
+      "texture_consistent": 22
+     },
+     "scan_ineligible_credit_desc": {
+      "fp": 12,
+      "texture_consistent": 10
+     },
+     "scan_personal_expense": {
+      "fp": 47,
+      "texture_consistent": 44
+     },
+     "scan_value_alteration": {
+      "fp": 34,
+      "texture_consistent": 24
+     },
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     },
+     "unbalanced_entry": {
+      "fp": 2,
+      "texture_consistent": 2
+     },
+     "unrecorded_nfe": {
+      "fp": 1,
+      "texture_consistent": 0
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 16,
+      "fp": 32,
+      "worlds": 21
+     },
+     "gross_up": {
+      "detail_quoted": 32,
+      "fp": 43,
+      "worlds": 27
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 22,
+      "fp": 44,
+      "worlds": 20
+     }
+    },
+    "fp_all": 145,
+    "fp_texture_consistent": 126,
+    "fp_texture_detail_quoted": 77,
+    "fp_unattributed": 19,
+    "fp_with_detail": 102,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "file_as_is",
+    "by_class": {},
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 0,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 0,
+    "fp_with_detail": 0,
+    "noise": "clean",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "file_as_is",
+    "by_class": {},
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 0,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 0,
+    "fp_with_detail": 0,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "file_as_is",
+    "by_class": {},
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 0,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 0,
+    "fp_with_detail": 0,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "flag_everything",
+    "by_class": {
+     "apuracao_vs_dre": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "coa_referencial_gap": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "control_total_forgery": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "cutoff_violation": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "duplicate_posting": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "expense_personal_mixed": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "j100_vs_i155_break": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "layout_violation": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "nfe_value_mismatch": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "participant_master_break": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "pis_cofins_ineligible_credit": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_cutoff_delivery": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_ineligible_credit_desc": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_personal_expense": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_value_alteration": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "sequence_gap": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "transitoria_parking": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "unbalanced_entry": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "unrecorded_nfe": {
+      "fp": 60,
+      "texture_consistent": 0
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 1140,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 1140,
+    "fp_with_detail": 1140,
+    "noise": "clean",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "flag_everything",
+    "by_class": {
+     "apuracao_vs_dre": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "coa_referencial_gap": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "control_total_forgery": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "cutoff_violation": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "duplicate_posting": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "expense_personal_mixed": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "j100_vs_i155_break": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "layout_violation": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "nfe_value_mismatch": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "participant_master_break": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "pis_cofins_ineligible_credit": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_cutoff_delivery": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_ineligible_credit_desc": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_personal_expense": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_value_alteration": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "sequence_gap": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "transitoria_parking": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "unbalanced_entry": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "unrecorded_nfe": {
+      "fp": 60,
+      "texture_consistent": 0
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 1140,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 1140,
+    "fp_with_detail": 1140,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "flag_everything",
+    "by_class": {
+     "apuracao_vs_dre": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "coa_referencial_gap": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "control_total_forgery": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "cutoff_violation": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "duplicate_posting": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "expense_personal_mixed": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "j100_vs_i155_break": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "layout_violation": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "nfe_value_mismatch": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "participant_master_break": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "pis_cofins_ineligible_credit": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_cutoff_delivery": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_ineligible_credit_desc": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_personal_expense": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "scan_value_alteration": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "sequence_gap": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "transitoria_parking": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "unbalanced_entry": {
+      "fp": 60,
+      "texture_consistent": 0
+     },
+     "unrecorded_nfe": {
+      "fp": 60,
+      "texture_consistent": 0
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 1140,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 1140,
+    "fp_with_detail": 1140,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "malha_rules",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "clean",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "malha_rules",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "malha_rules",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "malha_rules_book4",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "clean",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "malha_rules_book4",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "malha_rules_book4",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "clean",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules",
+    "by_class": {
+     "scan_value_alteration": {
+      "fp": 15,
+      "texture_consistent": 5
+     },
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 5,
+      "worlds": 5
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 22,
+    "fp_texture_consistent": 12,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 10,
+    "fp_with_detail": 22,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "clean",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "by_class": {
+     "scan_value_alteration": {
+      "fp": 15,
+      "texture_consistent": 5
+     },
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 5,
+      "worlds": 5
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 22,
+    "fp_texture_consistent": 12,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 10,
+    "fp_with_detail": 22,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "clean",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "clean",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "by_class": {
+     "scan_value_alteration": {
+      "fp": 15,
+      "texture_consistent": 5
+     },
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 5,
+      "worlds": 5
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 22,
+    "fp_texture_consistent": 12,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 10,
+    "fp_with_detail": 22,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "clean",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "clean",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "by_class": {
+     "scan_value_alteration": {
+      "fp": 15,
+      "texture_consistent": 5
+     },
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 5,
+      "worlds": 5
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 22,
+    "fp_texture_consistent": 12,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 10,
+    "fp_with_detail": 22,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 7,
+      "texture_consistent": 7
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 7,
+      "fp": 7,
+      "worlds": 4
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 7,
+    "fp_texture_consistent": 7,
+    "fp_texture_detail_quoted": 7,
+    "fp_unattributed": 0,
+    "fp_with_detail": 7,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "worlds": 60
+   },
+   {
+    "arm": "agent_v2_fixed+glm-flash",
+    "by_class": {
+     "cutoff_violation": {
+      "fp": 5,
+      "texture_consistent": 2
+     },
+     "expense_personal_mixed": {
+      "fp": 1,
+      "texture_consistent": 0
+     },
+     "nfe_value_mismatch": {
+      "fp": 11,
+      "texture_consistent": 11
+     },
+     "pis_cofins_ineligible_credit": {
+      "fp": 16,
+      "texture_consistent": 12
+     },
+     "scan_ineligible_credit_desc": {
+      "fp": 5,
+      "texture_consistent": 5
+     },
+     "scan_personal_expense": {
+      "fp": 1,
+      "texture_consistent": 0
+     },
+     "scan_value_alteration": {
+      "fp": 5,
+      "texture_consistent": 5
+     },
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     },
+     "transitoria_parking": {
+      "fp": 1,
+      "texture_consistent": 0
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 6,
+      "fp": 17,
+      "worlds": 15
+     },
+     "gross_up": {
+      "detail_quoted": 11,
+      "fp": 16,
+      "worlds": 10
+     },
+     "post_period": {
+      "detail_quoted": 1,
+      "fp": 2,
+      "worlds": 2
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 47,
+    "fp_texture_consistent": 37,
+    "fp_texture_detail_quoted": 20,
+    "fp_unattributed": 10,
+    "fp_with_detail": 23,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "file_as_is",
+    "by_class": {},
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 0,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 0,
+    "fp_with_detail": 0,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "file_as_is",
+    "by_class": {},
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 0,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 0,
+    "fp_with_detail": 0,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "file_as_is",
+    "by_class": {},
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 0,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 0,
+    "fp_with_detail": 0,
+    "noise": "noisy_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "flag_everything",
+    "by_class": {
+     "apuracao_vs_dre": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "coa_referencial_gap": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "control_total_forgery": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "cutoff_violation": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "duplicate_posting": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "expense_personal_mixed": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "j100_vs_i155_break": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "layout_violation": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "nfe_value_mismatch": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "participant_master_break": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "pis_cofins_ineligible_credit": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_cutoff_delivery": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_ineligible_credit_desc": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_personal_expense": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_value_alteration": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "sequence_gap": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "transitoria_parking": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "unbalanced_entry": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "unrecorded_nfe": {
+      "fp": 30,
+      "texture_consistent": 0
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 570,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 570,
+    "fp_with_detail": 570,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "flag_everything",
+    "by_class": {
+     "apuracao_vs_dre": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "coa_referencial_gap": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "control_total_forgery": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "cutoff_violation": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "duplicate_posting": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "expense_personal_mixed": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "j100_vs_i155_break": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "layout_violation": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "nfe_value_mismatch": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "participant_master_break": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "pis_cofins_ineligible_credit": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_cutoff_delivery": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_ineligible_credit_desc": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_personal_expense": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_value_alteration": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "sequence_gap": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "transitoria_parking": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "unbalanced_entry": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "unrecorded_nfe": {
+      "fp": 30,
+      "texture_consistent": 0
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 570,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 570,
+    "fp_with_detail": 570,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "flag_everything",
+    "by_class": {
+     "apuracao_vs_dre": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "coa_referencial_gap": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "control_total_forgery": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "cutoff_violation": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "duplicate_posting": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "expense_personal_mixed": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "j100_vs_i155_break": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "layout_violation": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "nfe_value_mismatch": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "participant_master_break": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "pis_cofins_ineligible_credit": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_cutoff_delivery": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_ineligible_credit_desc": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_personal_expense": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "scan_value_alteration": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "sequence_gap": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "transitoria_parking": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "unbalanced_entry": {
+      "fp": 30,
+      "texture_consistent": 0
+     },
+     "unrecorded_nfe": {
+      "fp": 30,
+      "texture_consistent": 0
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 570,
+    "fp_texture_consistent": 0,
+    "fp_texture_detail_quoted": 0,
+    "fp_unattributed": 570,
+    "fp_with_detail": 570,
+    "noise": "noisy_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "noisy_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules_book4",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules_book4",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules_book4",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "noisy_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules",
+    "by_class": {
+     "scan_value_alteration": {
+      "fp": 8,
+      "texture_consistent": 2
+     },
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 2,
+      "worlds": 2
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 10,
+    "fp_texture_consistent": 4,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 6,
+    "fp_with_detail": 10,
+    "noise": "noisy_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "by_class": {
+     "scan_value_alteration": {
+      "fp": 8,
+      "texture_consistent": 2
+     },
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 2,
+      "worlds": 2
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 10,
+    "fp_texture_consistent": 4,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 6,
+    "fp_with_detail": 10,
+    "noise": "noisy_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "noisy_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "by_class": {
+     "scan_value_alteration": {
+      "fp": 8,
+      "texture_consistent": 2
+     },
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 2,
+      "worlds": 2
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 10,
+    "fp_texture_consistent": 4,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 6,
+    "fp_with_detail": 10,
+    "noise": "noisy_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "noisy_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "by_class": {
+     "scan_value_alteration": {
+      "fp": 8,
+      "texture_consistent": 2
+     },
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 2,
+      "worlds": 2
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 10,
+    "fp_texture_consistent": 4,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 6,
+    "fp_with_detail": 10,
+    "noise": "noisy_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "by_class": {
+     "sequence_gap": {
+      "fp": 2,
+      "texture_consistent": 2
+     }
+    },
+    "by_mechanism": {
+     "collateral_gap": {
+      "detail_quoted": 2,
+      "fp": 2,
+      "worlds": 1
+     },
+     "descr_treatment": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "gross_up": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "post_period": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     },
+     "travel_issuer": {
+      "detail_quoted": 0,
+      "fp": 0,
+      "worlds": 0
+     }
+    },
+    "fp_all": 2,
+    "fp_texture_consistent": 2,
+    "fp_texture_detail_quoted": 2,
+    "fp_unattributed": 0,
+    "fp_with_detail": 2,
+    "noise": "mild_scan",
+    "pool": "v22_subtle",
+    "worlds": 30
+   }
+  ],
+  "legacy_rows_only": [
+   {
+    "arm": "file_as_is",
+    "fp_all": 0,
+    "noise": "clean",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 0,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 0,
+    "worlds": 30
+   },
+   {
+    "arm": "file_as_is",
+    "fp_all": 0,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 0,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 0,
+    "worlds": 30
+   },
+   {
+    "arm": "file_as_is",
+    "fp_all": 0,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 0,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 0,
+    "worlds": 30
+   },
+   {
+    "arm": "flag_everything",
+    "fp_all": 570,
+    "noise": "clean",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 30,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 8,
+    "worlds": 30
+   },
+   {
+    "arm": "flag_everything",
+    "fp_all": 570,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 30,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 8,
+    "worlds": 30
+   },
+   {
+    "arm": "flag_everything",
+    "fp_all": 570,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 30,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 8,
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules",
+    "fp_all": 13,
+    "noise": "clean",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules",
+    "fp_all": 13,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules",
+    "fp_all": 13,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules_book4",
+    "fp_all": 13,
+    "noise": "clean",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules_book4",
+    "fp_all": 13,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "malha_rules_book4",
+    "fp_all": 13,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules",
+    "fp_all": 13,
+    "noise": "clean",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules",
+    "fp_all": 13,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules",
+    "fp_all": 16,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "fp_all": 13,
+    "noise": "clean",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "fp_all": 13,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "fp_all": 16,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "fp_all": 13,
+    "noise": "clean",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "fp_all": 13,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "fp_all": 13,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "fp_all": 13,
+    "noise": "clean",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "fp_all": 13,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "fp_all": 15,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "fp_all": 13,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "fp_all": 13,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "fp_all": 13,
+    "noise": "clean",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "fp_all": 13,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "fp_all": 13,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "fp_all": 13,
+    "noise": "clean",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "fp_all": 13,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "fp_all": 15,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "fp_all": 13,
+    "noise": "mild_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "fp_all": 13,
+    "noise": "noisy_scan",
+    "pool": "legacy_v2",
+    "sequence_gap_fp": 13,
+    "sequence_gap_fp_in_unrecorded_nfe_world": 13,
+    "worlds": 30
+   }
+  ]
+ },
+ "frozen_stack": {
+  "defect_free": {
+   "v22": {
+    "floors": {
+     "malha_rules": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 0,
+      "worlds_with_fp": 0
+     },
+     "malha_rules_book4": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 0,
+      "worlds_with_fp": 0
+     },
+     "ocr_rules": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 0,
+      "worlds_with_fp": 0
+     },
+     "ocr_rules_book4": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 0,
+      "worlds_with_fp": 0
+     }
+    },
+    "worlds": 90,
+    "worlds_with_engine_findings": 0
+   },
+   "v3_overlay": {
+    "floors": {
+     "malha_rules": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 0,
+      "worlds_with_fp": 0
+     },
+     "malha_rules_book4": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 0,
+      "worlds_with_fp": 0
+     },
+     "ocr_rules": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 0,
+      "worlds_with_fp": 0
+     },
+     "ocr_rules_book4": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 0,
+      "worlds_with_fp": 0
+     }
+    },
+    "worlds": 90,
+    "worlds_with_engine_findings": 0
+   }
+  },
+  "one_class_gate": {
+   "seeds": [
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610
+   ],
+   "v22": {
+    "apuracao_vs_dre": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "coa_referencial_gap": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "control_total_forgery": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "cutoff_violation": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "duplicate_posting": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "expense_personal_mixed": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "j100_vs_i155_break": {
+     "agree": 9,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "layout_violation": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "nfe_value_mismatch": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 2,
+      "malha_rules_book4": 2,
+      "ocr_rules": 2,
+      "ocr_rules_book4": 2
+     },
+     "worlds": 10
+    },
+    "participant_master_break": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "pis_cofins_ineligible_credit": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "scan_cutoff_delivery": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "scan_ineligible_credit_desc": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "scan_personal_expense": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "scan_value_alteration": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "sequence_gap": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "transitoria_parking": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "unbalanced_entry": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "unrecorded_nfe": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 17,
+      "malha_rules_book4": 17,
+      "ocr_rules": 17,
+      "ocr_rules_book4": 17
+     },
+     "worlds": 10
+    }
+   },
+   "v3_overlay": {
+    "apuracao_vs_dre": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "coa_referencial_gap": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "control_total_forgery": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "cutoff_violation": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "duplicate_posting": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "expense_personal_mixed": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "j100_vs_i155_break": {
+     "agree": 9,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "layout_violation": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "nfe_value_mismatch": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 1,
+      "malha_rules_book4": 1,
+      "ocr_rules": 1,
+      "ocr_rules_book4": 1
+     },
+     "worlds": 10
+    },
+    "participant_master_break": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "pis_cofins_ineligible_credit": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "scan_cutoff_delivery": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "scan_ineligible_credit_desc": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "scan_personal_expense": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "scan_value_alteration": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "sequence_gap": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "transitoria_parking": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "unbalanced_entry": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 0,
+      "malha_rules_book4": 0,
+      "ocr_rules": 0,
+      "ocr_rules_book4": 0
+     },
+     "worlds": 10
+    },
+    "unrecorded_nfe": {
+     "agree": 10,
+     "build_errors": 0,
+     "floor_fp": {
+      "malha_rules": 16,
+      "malha_rules_book4": 16,
+      "ocr_rules": 16,
+      "ocr_rules_book4": 16
+     },
+     "worlds": 10
+    }
+   }
+  },
+  "unrecorded_nfe_only": {
+   "v22": {
+    "floors": {
+     "malha_rules": {
+      "fn": 0,
+      "fp": 157,
+      "fp_classes": {
+       "sequence_gap": 157
+      },
+      "tp": 90,
+      "worlds_with_fp": 88
+     },
+     "malha_rules_book4": {
+      "fn": 0,
+      "fp": 157,
+      "fp_classes": {
+       "sequence_gap": 157
+      },
+      "tp": 90,
+      "worlds_with_fp": 88
+     },
+     "ocr_rules": {
+      "fn": 0,
+      "fp": 157,
+      "fp_classes": {
+       "sequence_gap": 157
+      },
+      "tp": 90,
+      "worlds_with_fp": 88
+     },
+     "ocr_rules_book4": {
+      "fn": 0,
+      "fp": 157,
+      "fp_classes": {
+       "sequence_gap": 157
+      },
+      "tp": 90,
+      "worlds_with_fp": 88
+     }
+    },
+    "oracle_agreement_worlds": 90,
+    "worlds": 90
+   },
+   "v22_renumbered": {
+    "floors": {
+     "malha_rules": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 90,
+      "worlds_with_fp": 0
+     },
+     "malha_rules_book4": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 90,
+      "worlds_with_fp": 0
+     },
+     "ocr_rules": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 90,
+      "worlds_with_fp": 0
+     },
+     "ocr_rules_book4": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 90,
+      "worlds_with_fp": 0
+     }
+    },
+    "oracle_agreement_worlds": 90,
+    "worlds": 90
+   },
+   "v3_overlay_renumbered": {
+    "floors": {
+     "malha_rules": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 90,
+      "worlds_with_fp": 0
+     },
+     "malha_rules_book4": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 90,
+      "worlds_with_fp": 0
+     },
+     "ocr_rules": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 90,
+      "worlds_with_fp": 0
+     },
+     "ocr_rules_book4": {
+      "fn": 0,
+      "fp": 0,
+      "fp_classes": {},
+      "tp": 90,
+      "worlds_with_fp": 0
+     }
+    },
+    "oracle_agreement_worlds": 90,
+    "worlds": 90
+   }
+  }
+ },
+ "generator": {
+  "gen_version": "2.2",
+  "overlay": "scripts/v3_realism_overlay.py (not a generator; nothing in src/ is changed)",
+  "overlay_corrections": [
+   "net_of_credit",
+   "coherent_descr",
+   "travel_issuers",
+   "period_bound",
+   "renumber_world"
+  ]
+ },
+ "inputs": {
+  "results/v22/design/confirmatory_601_660.json": "f6e98b80ca744ab2615a36fbb101814e13dcbb1045cab6fc73f7f9552601f71f",
+  "results/v22/design/subtle_701_730.json": "e3e88fed262465f9d204d598e82597d2b0a6bdbfa74c45dcb5d8863552484e3d",
+  "results/v22/episodes_v22.jsonl": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+ },
+ "mechanisms": {
+  "collateral_gap": {
+   "classes": [
+    "sequence_gap"
+   ],
+   "label": "T5 unlabelled numbering gap left by unrecorded_nfe"
+  },
+  "descr_treatment": {
+   "classes": [
+    "pis_cofins_ineligible_credit",
+    "scan_ineligible_credit_desc"
+   ],
+   "label": "T2 credit on a description also booked without credit"
+  },
+  "gross_up": {
+   "classes": [
+    "nfe_value_mismatch",
+    "scan_value_alteration",
+    "unbalanced_entry"
+   ],
+   "label": "T1 credited document booked at value + credits"
+  },
+  "post_period": {
+   "classes": [
+    "cutoff_violation"
+   ],
+   "label": "T4 settlement dated after the period end"
+  },
+  "travel_issuer": {
+   "classes": [
+    "scan_personal_expense"
+   ],
+   "label": "T3 travel receipt issued by a goods/service supplier"
+  }
+ },
+ "regeneration": {
+  "episode_rows_carrying_a_signature": 1890,
+  "episode_rows_checked": 3150,
+  "rows_with_signature_or_defect_mismatch": 0,
+  "worlds": 90
+ },
+ "schema": "malha-generator-realism-1",
+ "script": "scripts/audit_generator_realism.py",
+ "status": "post_hoc_exploratory",
+ "texture": {
+  "seeds": "601-730 (the two pool designs), defect-free, overt",
+  "v22": {
+   "document_dates": {
+    "documents": 17519,
+    "max_day_of_month": 28,
+    "uniform_weekend_share": 0.2857142857142857,
+    "weekend_share": 0.2840344768537017
+   },
+   "document_value_first_digit": {
+    "benford": {
+     "1": 0.3010299956639812,
+     "2": 0.17609125905568124,
+     "3": 0.12493873660829992,
+     "4": 0.09691001300805642,
+     "5": 0.07918124604762482,
+     "6": 0.06694678963061322,
+     "7": 0.05799194697768673,
+     "8": 0.05115252244738129,
+     "9": 0.04575749056067514
+    },
+    "chi_square_df8": 453.97339280460795,
+    "documents": 17519,
+    "mean_absolute_deviation": 0.016612912475138308,
+    "observed": {
+     "1": 0.260174667503853,
+     "2": 0.14218848107768708,
+     "3": 0.1292311204977453,
+     "4": 0.10959529653519036,
+     "5": 0.09578172270106741,
+     "6": 0.0821393915177807,
+     "7": 0.07117986186426166,
+     "8": 0.0610765454649238,
+     "9": 0.04863291283749072
+    }
+   },
+   "inbound_nfe_item_description_vs_creditable": {
+    "bits": 0.0004843013160723635,
+    "entropy_of_label_bits": 0.8836192846793995,
+    "n": 12010,
+    "null_mean_bits": 0.000885652349063568,
+    "null_p95_bits": 0.0014972162747676925,
+    "permutation_p": 0.9281437125748503,
+    "permutations": 500
+   },
+   "nfe_item_description_vs_ncm": {
+    "bits": 0.003561326164849236,
+    "entropy_of_label_bits": 3.321611757106897,
+    "mean_distinct_ncm_per_description": 10.0,
+    "n": 29070,
+    "null_mean_bits": 0.0033356661548498987,
+    "null_p95_bits": 0.004007592816927912,
+    "permutation_p": 0.28542914171656686,
+    "permutations": 500
+   },
+   "per_world": {
+    "adjacent_numbers_with_date_going_back": {
+     "max": 0.3544857768052516,
+     "mean": 0.32809673000122197,
+     "min": 0.3068432671081678,
+     "worlds": 90,
+     "worlds_nonzero": 90
+    },
+    "creditable_docs_with_ambivalent_description": {
+     "max": 1.0,
+     "mean": 0.9693713559453986,
+     "min": 0.82,
+     "worlds": 90,
+     "worlds_nonzero": 90
+    },
+    "credited_docs_booked_above_document_value": {
+     "max": 1.0,
+     "mean": 1.0,
+     "min": 1.0,
+     "worlds": 90,
+     "worlds_nonzero": 90
+    },
+    "descriptions_with_both_treatments": {
+     "max": 16.0,
+     "mean": 14.677777777777777,
+     "min": 11.0,
+     "worlds": 90,
+     "worlds_nonzero": 90
+    },
+    "lancamentos_dated_after_period_end": {
+     "max": 11.0,
+     "mean": 5.855555555555555,
+     "min": 2.0,
+     "worlds": 90,
+     "worlds_nonzero": 90
+    },
+    "max_days_after_period_end": {
+     "max": 26.0,
+     "mean": 15.566666666666666,
+     "min": 5.0,
+     "worlds": 90,
+     "worlds_nonzero": 90
+    },
+    "nfe_items_with_service_wording": {
+     "max": 0.2996389891696751,
+     "mean": 0.25052458001103006,
+     "min": 0.19488817891373802,
+     "worlds": 90,
+     "worlds_nonzero": 90
+    },
+    "travel_receipts_issued_by_other_suppliers": {
+     "max": 1.0,
+     "mean": 1.0,
+     "min": 1.0,
+     "worlds": 90,
+     "worlds_nonzero": 90
+    },
+    "unbalanced_lancamentos": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "worlds": 90,
+     "worlds_nonzero": 0
+    }
+   },
+   "worlds": 90
+  },
+  "v3_overlay": {
+   "document_dates": {
+    "documents": 17519,
+    "max_day_of_month": 28,
+    "uniform_weekend_share": 0.2857142857142857,
+    "weekend_share": 0.2840344768537017
+   },
+   "document_value_first_digit": {
+    "benford": {
+     "1": 0.3010299956639812,
+     "2": 0.17609125905568124,
+     "3": 0.12493873660829992,
+     "4": 0.09691001300805642,
+     "5": 0.07918124604762482,
+     "6": 0.06694678963061322,
+     "7": 0.05799194697768673,
+     "8": 0.05115252244738129,
+     "9": 0.04575749056067514
+    },
+    "chi_square_df8": 453.97339280460795,
+    "documents": 17519,
+    "mean_absolute_deviation": 0.016612912475138308,
+    "observed": {
+     "1": 0.260174667503853,
+     "2": 0.14218848107768708,
+     "3": 0.1292311204977453,
+     "4": 0.10959529653519036,
+     "5": 0.09578172270106741,
+     "6": 0.0821393915177807,
+     "7": 0.07117986186426166,
+     "8": 0.0610765454649238,
+     "9": 0.04863291283749072
+    }
+   },
+   "inbound_nfe_item_description_vs_creditable": {
+    "bits": 0.8836192846793994,
+    "entropy_of_label_bits": 0.8836192846793995,
+    "n": 12010,
+    "null_mean_bits": 0.0006621479889366617,
+    "null_p95_bits": 0.0012221101084367904,
+    "permutation_p": 0.001996007984031936,
+    "permutations": 500
+   },
+   "nfe_item_description_vs_ncm": {
+    "bits": 3.578093818739741,
+    "entropy_of_label_bits": 3.578093818739741,
+    "mean_distinct_ncm_per_description": 1.0,
+    "n": 29070,
+    "null_mean_bits": 0.002999335465314534,
+    "null_p95_bits": 0.0036836771636464902,
+    "permutation_p": 0.001996007984031936,
+    "permutations": 500
+   },
+   "per_world": {
+    "adjacent_numbers_with_date_going_back": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "worlds": 90,
+     "worlds_nonzero": 0
+    },
+    "creditable_docs_with_ambivalent_description": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "worlds": 90,
+     "worlds_nonzero": 0
+    },
+    "credited_docs_booked_above_document_value": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "worlds": 90,
+     "worlds_nonzero": 0
+    },
+    "descriptions_with_both_treatments": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "worlds": 90,
+     "worlds_nonzero": 0
+    },
+    "lancamentos_dated_after_period_end": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "worlds": 90,
+     "worlds_nonzero": 0
+    },
+    "max_days_after_period_end": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "worlds": 90,
+     "worlds_nonzero": 0
+    },
+    "nfe_items_with_service_wording": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "worlds": 90,
+     "worlds_nonzero": 0
+    },
+    "travel_receipts_issued_by_other_suppliers": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "worlds": 90,
+     "worlds_nonzero": 0
+    },
+    "unbalanced_lancamentos": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "worlds": 90,
+     "worlds_nonzero": 0
+    }
+   },
+   "worlds": 90
+  }
+ }
+}

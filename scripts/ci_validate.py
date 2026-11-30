@@ -1,0 +1,405 @@
+"""Validation receipt and GitHub Actions observation (D078).
+
+`make validate` stops at its first failing step and prints the name of a
+failing test only to the terminal. At the wave-2 integrated head a full run
+ended "484 passed, 1 failed" and the name was lost (docs/W2_INTEGRATION_REPORT.md).
+This script runs the same gates as separate steps, never stops at a failure,
+and writes what happened to a file.
+
+    uv run python scripts/ci_validate.py run [--tier validate|repro|full]
+    uv run python scripts/ci_validate.py check        # is the committed receipt about this tree?
+    uv run python scripts/ci_validate.py observe      # what GitHub Actions was seen to run
+    uv run python scripts/ci_validate.py summary      # markdown of the receipt (CI job summary)
+
+Nothing here replaces or relaxes a gate. Every step is the command a person
+would type (`make lint`, `make privacy-gate`, ...); the test step is the
+`uv run pytest` of `make test` plus a JUnit report, which is where the names
+of failing and skipped tests come from. A step that cannot run because a tool
+is missing is recorded as `not_run` with the reason and counts against
+`all_steps_passed`. The script exits non-zero unless every step of the tier
+passed and the tracked tree is unchanged afterwards.
+
+The receipt names the commit it was run on. It is committed in a later
+commit, so `check` compares content, not commit ids: the receipt holds a hash
+of the tracked tree without `results/ci/`, and `check` recomputes it at HEAD.
+A receipt for another tree is reported as stale, never as a pass.
+
+`observe` reads the Actions runs of this repository through the GitHub REST
+API. The token is read from the environment, sent only in the request header,
+and never written. Without a token the observation says so; it does not guess.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CI_DIR = "results/ci"
+RECEIPT = f"{CI_DIR}/validation_receipt.json"
+OBSERVATION = f"{CI_DIR}/github_observation.json"
+REPO = "caiotheodoro/malha"
+WORKFLOW_FILE = ".github/workflows/repro.yml"
+DEFAULT_FROZEN_BASE = "origin/v22-exploratory-snapshot"
+TAIL_LINES = 15
+
+# name, command, tools the command needs beyond uv/make/git. The first four are
+# exactly the prerequisites of `make validate`, in its order.
+VALIDATE = [
+    ("lint", ["make", "lint"], []),
+    ("test", None, []),                       # built in run(): pytest + JUnit report
+    ("privacy_gate", ["make", "privacy-gate"], []),
+    ("provenance_gate", ["make", "provenance-gate"], []),
+]
+REPRO = [
+    ("frozen_gate", None, []),                # built in run(): needs the base ref
+    ("repro_v22", ["make", "repro-v22"], []),
+    ("repro_pool_sample", ["make", "repro-pool"], []),
+]
+EXTENDED = [
+    ("export_check", ["make", "export-check"], []),
+    ("realism_check", ["make", "realism-check"], []),
+    ("missing_cells_plan_check",
+     ["uv", "run", "python", "scripts/v22_missing_cells.py", "plan", "--check"], []),
+    ("missing_cells_backtest_check",
+     ["uv", "run", "python", "scripts/v22_missing_cells_backtest.py", "--check"], []),
+    ("arxiv_check", ["make", "arxiv-check"], ["pdflatex", "bibtex", "pdftotext", "pdfinfo"]),
+]
+TIERS = {"validate": VALIDATE, "repro": VALIDATE + REPRO, "full": VALIDATE + REPRO + EXTENDED}
+
+
+def git(*args: str, check: bool = True) -> str:
+    p = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=False)
+    if check and p.returncode != 0:
+        raise SystemExit(f"git {' '.join(args)}: {p.stderr.strip()}")
+    return p.stdout.strip()
+
+
+def content_tree_sha256(ref: str = "HEAD") -> str:
+    """SHA-256 over `git ls-tree -r` of the ref without results/ci/: mode, blob id
+    and path of every other tracked file. Equal hashes mean equal file contents."""
+    out = subprocess.run(["git", "ls-tree", "-r", "-z", ref], cwd=ROOT, capture_output=True,
+                         check=True).stdout
+    keep = [e for e in out.split(b"\0")
+            if e and not e.split(b"\t", 1)[1].startswith(CI_DIR.encode() + b"/")]
+    return hashlib.sha256(b"\0".join(keep)).hexdigest()
+
+
+def dirty() -> list[str]:
+    """Tracked or untracked-unignored changes outside results/ci/."""
+    lines = git("status", "--porcelain", "--untracked-files=all").splitlines()
+    return [ln for ln in lines if not ln[3:].strip('"').startswith(CI_DIR + "/")]
+
+
+def tool_version(*cmd: str) -> str | None:
+    if shutil.which(cmd[0]) is None and not Path(cmd[0]).exists():
+        return None
+    p = subprocess.run(cmd, capture_output=True, text=True, check=False, cwd=ROOT)
+    lines = (p.stdout or p.stderr).strip().splitlines()
+    return lines[0].strip() if lines else None
+
+
+def tesseract_cmd() -> str | None:
+    """Same resolution order as the Makefile."""
+    if os.environ.get("MALHA_TESSERACT_CMD"):
+        return os.environ["MALHA_TESSERACT_CMD"]
+    local = ROOT / ".tools/tesseract5/bin/tesseract"
+    return str(local) if local.exists() else shutil.which("tesseract")
+
+
+def parse_junit(path: Path) -> dict:
+    """Counts and names from a pytest JUnit file. Names are test ids, not messages."""
+    root = ET.parse(path).getroot()
+    out = {"collected": 0, "passed": 0, "failed": [], "errors": [], "skipped": []}
+    for case in root.iter("testcase"):
+        out["collected"] += 1
+        tid = f"{case.get('classname', '')}::{case.get('name', '')}"
+        kinds = {child.tag for child in case}
+        if "failure" in kinds:
+            out["failed"].append(tid)
+        elif "error" in kinds:
+            out["errors"].append(tid)
+        elif "skipped" in kinds:
+            reason = next(c.get("message", "") for c in case if c.tag == "skipped")
+            out["skipped"].append({"test": tid, "reason": reason[:200]})
+        else:
+            out["passed"] += 1
+    for key in ("failed", "errors"):
+        out[key].sort()
+    out["skipped"].sort(key=lambda s: s["test"])
+    return out
+
+
+def scrub(text: str) -> str:
+    """Log tails go into a committed file: no machine home path in them."""
+    return text.replace(str(ROOT), "<repo>").replace(str(Path.home()), "<home>")
+
+
+def run_step(name: str, cmd: list[str], needs: list[str], env: dict, logdir: Path) -> dict:
+    missing = [t for t in needs if shutil.which(t) is None]
+    rec: dict = {"step": name, "command": " ".join(cmd)}
+    if missing:
+        rec.update(status="not_run", exit_code=None, seconds=0,
+                   reason="missing tool(s): " + ", ".join(missing))
+        print(f"== {name}: NOT RUN ({rec['reason']})", flush=True)
+        return rec
+    print(f"== {name}: {rec['command']}", flush=True)
+    t0 = time.monotonic()
+    log = logdir / f"{name}.log"
+    with log.open("wb") as fh:
+        rc = subprocess.run(cmd, cwd=ROOT, env=env, stdout=fh, stderr=subprocess.STDOUT,
+                            check=False).returncode
+    tail = scrub(log.read_text(errors="replace")).splitlines()[-TAIL_LINES:]
+    rec.update(status="passed" if rc == 0 else "failed", exit_code=rc,
+               seconds=round(time.monotonic() - t0))
+    if rc != 0:
+        rec["log_tail"] = tail
+    print(f"   {rec['status']} (exit {rc}, {rec['seconds']}s)", flush=True)
+    return rec
+
+
+def cmd_run(a: argparse.Namespace) -> int:
+    start_dirty = dirty()
+    head = git("rev-parse", "HEAD")
+    logdir = Path(a.logdir) if a.logdir else ROOT / "results/generated/ci_logs"
+    logdir.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ)
+    tess = tesseract_cmd()
+    if tess:
+        env["MALHA_TESSERACT_CMD"] = tess
+    junit = logdir / "junit.xml"
+    junit.unlink(missing_ok=True)
+    have_base = subprocess.run(["git", "rev-parse", "--verify", "-q", f"{a.frozen_base}^{{commit}}"],
+                               cwd=ROOT, capture_output=True, check=False).returncode == 0
+    steps = []
+    for name, cmd, needs in TIERS[a.tier]:
+        if name == "test":
+            cmd = ["uv", "run", "pytest", f"--junitxml={junit}"]
+        if name == "frozen_gate":
+            cmd = ["make", "frozen-gate", f"BASE={a.frozen_base}"]
+            if not have_base:
+                steps.append({"step": name, "command": " ".join(cmd), "status": "not_run",
+                              "exit_code": None, "seconds": 0,
+                              "reason": f"base ref {a.frozen_base} is not in this clone"})
+                print(f"== {name}: NOT RUN (no {a.frozen_base})", flush=True)
+                continue
+        rec = run_step(name, cmd, needs, env, logdir)
+        if name == "test":
+            if junit.is_file():
+                rec["tests"] = parse_junit(junit)
+            else:
+                rec["tests"] = None
+                rec["status"] = "failed"
+                rec["reason"] = "pytest wrote no JUnit report"
+        steps.append(rec)
+    end_dirty = dirty()
+    tests = next((s.get("tests") for s in steps if s["step"] == "test"), None)
+    receipt = {
+        "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
+        "decision": "D078",
+        "tier": a.tier,
+        "commit": head,
+        "content_tree_sha256": content_tree_sha256("HEAD"),
+        "content_tree_excludes": CI_DIR + "/",
+        "tree_clean_before": not start_dirty,
+        "tree_clean_after": not end_dirty,
+        "changed_by_validation": sorted(set(end_dirty) - set(start_dirty))[:40],
+        "runner": "github-actions" if os.environ.get("GITHUB_ACTIONS") == "true" else "local",
+        "platform": scrub(platform.platform()),
+        "cpu_count": os.cpu_count(),
+        "tools": {
+            "uv": tool_version("uv", "--version"),
+            "python": tool_version(str(ROOT / ".venv/bin/python"), "-V"),
+            "tesseract": tool_version(tess, "--version") if tess else None,
+            "pdflatex": tool_version("pdflatex", "--version"),
+            "tectonic": tool_version("tectonic", "--version"),
+        },
+        "frozen_base": {"ref": a.frozen_base,
+                        "commit": git("rev-parse", f"{a.frozen_base}^{{commit}}")
+                        if have_base else None},
+        "steps": steps,
+        "failing_tests": (tests["failed"] + tests["errors"]) if tests else None,
+        "skipped_tests": tests["skipped"] if tests else None,
+        "steps_not_passed": [s["step"] for s in steps if s["status"] != "passed"],
+        "all_steps_passed": all(s["status"] == "passed" for s in steps)
+        and not start_dirty and not end_dirty,
+    }
+    out = ROOT / a.out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(receipt, indent=1) + "\n")
+    print(render_summary(receipt))
+    return 0 if receipt["all_steps_passed"] else 1
+
+
+def render_summary(r: dict) -> str:
+    lines = [f"### malha validation receipt ({r['tier']} tier)", "",
+             (f"commit `{r['commit']}`, runner `{r['runner']}`, "
+             f"all steps passed: **{str(r['all_steps_passed']).lower()}**"), "",
+             "| step | status | exit | seconds |", "|---|---|---|---|"]
+    for s in r["steps"]:
+        code = "" if s["exit_code"] is None else s["exit_code"]
+        lines.append(f"| `{s['step']}` | {s['status']} | {code} | {s['seconds']} |")
+    t = next((s.get("tests") for s in r["steps"] if s["step"] == "test"), None)
+    if t:
+        lines += ["", (f"tests: {t['collected']} collected, {t['passed']} passed, "
+                      f"{len(t['failed'])} failed, {len(t['errors'])} errors, "
+                      f"{len(t['skipped'])} skipped")]
+        lines += [f"- FAILED `{name}`" for name in t["failed"] + t["errors"]]
+        lines += [f"- skipped `{s['test']}`: {s['reason']}" for s in t["skipped"]]
+    for s in r["steps"]:
+        if s["status"] == "not_run":
+            lines.append(f"- not run `{s['step']}`: {s['reason']}")
+    if not r["tree_clean_before"]:
+        lines.append("- the tree was not clean when the run started")
+    if not r["tree_clean_after"]:
+        lines.append("- tracked tree not clean after the run: "
+                     + ", ".join(f"`{c}`" for c in r["changed_by_validation"][:10]))
+    return "\n".join(lines) + "\n"
+
+
+def cmd_summary(a: argparse.Namespace) -> int:
+    print(render_summary(json.loads((ROOT / a.receipt).read_text())), end="")
+    return 0
+
+
+def receipt_problems(r: dict, head_content: str) -> list[str]:
+    """Why a receipt is not evidence that the tree at HEAD validates."""
+    problems = []
+    if r.get("content_tree_sha256") != head_content:
+        problems.append("stale: the receipt was written for a tree with different contents")
+    if not r.get("tree_clean_before") or not r.get("tree_clean_after"):
+        problems.append("the tree was not clean before or after the recorded run")
+    for s in r.get("steps", []):
+        if s.get("status") != "passed":
+            problems.append(f"step {s.get('step')} is {s.get('status')}")
+    if r.get("failing_tests"):
+        problems.append(f"{len(r['failing_tests'])} failing test(s) recorded")
+    if not problems and not r.get("all_steps_passed"):
+        problems.append("the receipt records all_steps_passed false")
+    return problems
+
+
+def cmd_check(a: argparse.Namespace) -> int:
+    path = ROOT / a.receipt
+    if not path.is_file():
+        print(f"ci receipt: MISSING ({a.receipt})")
+        return 1
+    r = json.loads(path.read_text())
+    problems = receipt_problems(r, content_tree_sha256("HEAD"))
+    if dirty():
+        problems.append("the working tree has uncommitted changes; the receipt is about HEAD")
+    if problems:
+        print(f"ci receipt: NOT CURRENT/GREEN ({r.get('tier')} tier, run at {r.get('commit')})")
+        for p in problems:
+            print(f"  - {p}")
+        return 1
+    print(f"ci receipt: ok ({r['tier']} tier, {len(r['steps'])} steps passed, run at "
+          f"{r['commit'][:12]}; contents equal HEAD outside {CI_DIR}/)")
+    return 0
+
+
+# ------------------------------------------------------------- observation
+def api(path: str, token: str) -> dict:
+    req = urllib.request.Request(
+        f"https://api.github.com{path}",
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                 "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "malha-ci-observe"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read())
+
+
+RUN_KEYS = ("id", "name", "path", "event", "status", "conclusion", "head_branch", "head_sha",
+            "run_number", "run_attempt", "created_at", "updated_at", "html_url")
+
+
+def observe(token: str | None, branches: list[str], now: str) -> dict:
+    obs: dict = {"what": "GitHub Actions runs of this repository as returned by the REST API",
+                 "decision": "D078", "repository": REPO, "observed_at_utc": now,
+                 "workflow_file": WORKFLOW_FILE}
+    if not token:
+        obs.update(observed=False, reason="no GITHUB_TOKEN/GH_TOKEN in the environment; "
+                                          "nothing was queried and nothing is claimed")
+        return obs
+    try:
+        runs = api(f"/repos/{REPO}/actions/runs?per_page=100", token)
+        obs["observed"] = True
+        obs["total_runs_in_repository"] = runs["total_count"]
+        listed = [{k: r.get(k) for k in RUN_KEYS} for r in runs["workflow_runs"]]
+        obs["runs_listed"] = len(listed)
+        obs["runs"] = listed
+        obs["branches"] = []
+        for b in branches:
+            ref = subprocess.run(["git", "ls-remote", "origin", f"refs/heads/{b}"], cwd=ROOT,
+                                 capture_output=True, text=True, check=False).stdout.split()
+            head = ref[0] if ref else None
+            mine = [r for r in listed if r["head_branch"] == b]
+            at_head = [r for r in mine if r["head_sha"] == head]
+            obs["branches"].append({
+                "branch": b, "remote_head": head, "runs_on_branch": len(mine),
+                "runs_at_remote_head": [{k: r[k] for k in ("id", "event", "status", "conclusion",
+                                                           "html_url")} for r in at_head],
+                "verdict": ("branch_absent_on_remote" if head is None
+                            else "no_run_observed_at_head" if not at_head
+                            else "green_at_head" if all(r["conclusion"] == "success"
+                                                        for r in at_head)
+                            else "run_in_progress_at_head" if any(r["status"] != "completed"
+                                                                  for r in at_head)
+                            else "not_green_at_head")})
+    except (urllib.error.URLError, OSError, KeyError, ValueError) as exc:
+        obs.update(observed=False, reason=f"query failed: {type(exc).__name__}")
+    return obs
+
+
+def cmd_observe(a: argparse.Namespace) -> int:
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    branches = a.branch or [git("rev-parse", "--abbrev-ref", "HEAD")]
+    obs = observe(token, branches, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    out = ROOT / a.out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(obs, indent=1) + "\n")
+    if not obs["observed"]:
+        print(f"ci observe: not observed ({obs['reason']})")
+        return 0 if not a.require_green else 1
+    print(f"ci observe: {obs['total_runs_in_repository']} run(s) in {REPO}")
+    for b in obs["branches"]:
+        print(f"  {b['branch']} @ {str(b['remote_head'])[:12]}: {b['verdict']}")
+    green = all(b["verdict"] == "green_at_head" for b in obs["branches"])
+    return 1 if a.require_green and not green else 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--tier", choices=sorted(TIERS), default="validate")
+    r.add_argument("--out", default=RECEIPT)
+    r.add_argument("--logdir", default=None, help="default results/generated/ci_logs (gitignored)")
+    r.add_argument("--frozen-base", default=DEFAULT_FROZEN_BASE)
+    r.set_defaults(fn=cmd_run)
+    c = sub.add_parser("check")
+    c.add_argument("--receipt", default=RECEIPT)
+    c.set_defaults(fn=cmd_check)
+    s = sub.add_parser("summary")
+    s.add_argument("--receipt", default=RECEIPT)
+    s.set_defaults(fn=cmd_summary)
+    o = sub.add_parser("observe")
+    o.add_argument("--branch", action="append", help="repeatable; default: current branch")
+    o.add_argument("--out", default=OBSERVATION)
+    o.add_argument("--require-green", action="store_true")
+    o.set_defaults(fn=cmd_observe)
+    a = ap.parse_args()
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

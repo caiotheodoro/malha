@@ -2,7 +2,8 @@
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
         provenance-gate frozen-gate export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
-        hf-artifacts hf-check hf-plan
+        hf-artifacts hf-check hf-plan \
+        ci-receipt ci-receipt-check ci-observe
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -111,3 +112,14 @@ hf-check:    ## verify the built folder against its manifest and the committed i
 
 hf-plan:     ## dry-run upload plan against the public remote state; uploads nothing
 	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX)
+
+CI_TIER ?= full
+ci-receipt:  ## D078: run every step of CI_TIER (validate|repro|full) separately, never stop at a failure, write results/ci/validation_receipt.json
+	uv run python scripts/ci_validate.py run --tier $(CI_TIER)
+
+ci-receipt-check:  ## D078: fail unless the committed receipt is green and is about the contents of HEAD
+	@uv run python scripts/ci_validate.py check
+
+CI_BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
+ci-observe:  ## D078: record which GitHub Actions runs exist for CI_BRANCH (needs GITHUB_TOKEN; without one, records that nothing was observed)
+	@uv run python scripts/ci_validate.py observe --branch $(CI_BRANCH)

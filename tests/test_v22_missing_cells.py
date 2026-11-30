@@ -223,3 +223,21 @@ def test_dry_run_writes_nothing(tree, monkeypatch, capsys):
     assert M.cmd_run(_args(max_usd=1, dry_run=True), launch) == M.EXIT_OK
     assert "DRY-RUN" in capsys.readouterr().out
     assert not calls and not (tree / M.JOURNAL).exists()
+
+
+def test_dry_run_reports_what_the_caps_admit_and_spends_nothing(tree, monkeypatch, capsys):
+    monkeypatch.delenv(M.KEY_ENV, raising=False)
+    launch, calls = _stub(lambda s, k: OK)
+    # reference max is 0.10 USD and 1000 tokens per episode; 2 shards of 15
+    assert M.cmd_run(_args(max_usd=1, dry_run=True), launch) == M.EXIT_OK
+    out = capsys.readouterr().out
+    assert "admit 8 of 15 episodes in 2 launches" in out   # 0.8 spent, a third batch would be 1.2
+    assert "admit 0 of 15 episodes in 0 launches" in out   # the cap is shared across shards
+    assert "dry_run:cap_admits_8_of_15" in out and "dry_run_charged_at_reference_max" in out
+    assert M.cmd_run(_args(max_usd=100, max_tokens=30_000, dry_run=True), launch) == M.EXIT_OK
+    out = capsys.readouterr().out
+    assert out.count("admit 15 of 15 episodes in 4 launches") == 2
+    assert M.cmd_run(_args(max_tokens=5_000, dry_run=True), launch) == M.EXIT_OK
+    assert "admit 4 of 15 episodes in 1 launches" in capsys.readouterr().out
+    assert not calls and not (tree / M.JOURNAL).exists()
+    assert not list(tree.glob("results/v22/glm_agent_shards/v22_subtle/**/*.jsonl"))

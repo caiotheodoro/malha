@@ -37,8 +37,9 @@ world stays consistent, and prices an agent's audit in the fines the law charges
 agent output; injected defect metadata is used to target gate validation, not as a
 model-visible answer.
 
-Across two pre-registered studies ($n{=}30$ locked worlds $\times$ $k{=}3$ episodes
-per arm; paired bootstrap over worlds), the corrected evidence supports a narrower
+Across two registered studies ($n{=}30$ locked worlds; $k{=}3$ for the primary API
+cells and $k{=}1$ for deterministic and local 8B cells; paired bootstrap over worlds),
+the corrected evidence supports a narrower
 verdict than earlier drafts. First, standalone frontier agents in the v1 surface beat
 trivial floors yet fail to beat the deterministic rules engine; those v1 rows are now
 exploratory because the pre-correction filesystem exposed \texttt{world.json}, which
@@ -50,8 +51,9 @@ wiring real scan pixels into \texttt{inspect\_scan} substantially improves hybri
 floor across all three noise regimes, and pixel vision separates ahead of the naive
 Tesseract-regex \texttt{ocr\_rules} floor on \texttt{noisy\_scan} (+5{,}084 BRL
 [+1{,}476, +9{,}531]). A controlled same-model contrast isolates the pixel-access
-effect on noisy scans (+2{,}163 BRL [+157, +5{,}465] on the scan-class slice).
-The stronger deterministic floor correction is decisive for interpretation:
+effect on noisy scans (+2{,}163 BRL [+157, +5{,}465] on the scan-class slice), although
+that scan result is exploratory because the current generator's scan-inventory shape can
+itself cue defect presence. The stronger deterministic floor correction is decisive for interpretation:
 \texttt{ocr\_rules\_book4}, four visible-artifact auditor rules added to the OCR floor,
 prices at R\$108/R\$1{,}858/R\$4{,}937 across clean/mild/noisy versus
 R\$5{,}699/R\$6{,}447/R\$5{,}986 for the best agent. It beats the pixel-vision agent
@@ -62,7 +64,8 @@ Third (8B trainability), current SFT/GRPO evidence is diagnostic only: corrected
 ledger-shaped GRPO trains mechanically but its locked-test policy emits zero
 model-origin findings in 30/30 episodes, exactly matches SFT priced loss, and fails the
 pre-registered horizon-shape gate. All worlds, code, trajectories, and Gate-4 analysis
-artifacts (2{,}059 scored episodes) are public.
+artifacts (2{,}329 scored episodes) are prepared for release with the corrected
+submission package.
 \end{abstract}
 
 \section{Introduction}
@@ -79,10 +82,9 @@ standalone LLM, or a deterministic-first hybrid VLM needs that answer in currenc
 under declared enforcement and scan-noise regimes, with uncertainty attached.
 
 \textbf{malha} prices the audit in the fines the law charges. The study unfolds in
-three registered acts (public tag \texttt{prereg-v1}; local lightweight tag
-\texttt{prereg-v2} at \texttt{9de307d0}, with public-push provenance still owed; every
-post-freeze amendment and harness audit logged in \texttt{docs/DECISIONS.md},
-D001--D046):
+three registered acts (public lightweight tags \texttt{prereg-v1} and
+\texttt{prereg-v2}; every post-freeze amendment and harness audit logged in
+\texttt{docs/DECISIONS.md}, D001--D051):
 \begin{enumerate}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \item \textbf{Why standalone agents lose (v1, \S\ref{sec:capability}--\ref{sec:taxonomy}).}
@@ -484,7 +486,8 @@ committed v2.0 and v2.1 episodes ($n=30$ locked worlds, seeds 501--530, $k=3$
 for the primary API arms, neutral enforcement, R\$250 FP rework; generated directly from
 \texttt{results/v2/analysis.json} by \texttt{scripts/build\_v2\_tables.py}). Error rows are
 excluded before scoring rather than imputed. The pre-fix Gemini cell is incomplete:
-177 noisy-scan rows are provider-quota errors, clean seed 512 is absent (29/30 worlds),
+177 noisy-scan rows are unusable (80 provider-quota errors and 97 harness
+initialization errors), clean seed 512 is absent (29/30 worlds),
 and noisy seeds 513--516 have only one or two successful episodes each. Those pre-fix
 rows are retained as measurement history, not confirmatory v2.1 evidence; the two primary
 v2.1 arms are complete 270/270 across noise.
@@ -531,7 +534,7 @@ preserved untouched) transforms the outcome on the locked 30-world test pool.
 Evaluated on identical seeds 501--530 ($k=3$, 180 episodes across
 \texttt{clean} and \texttt{noisy\_scan}), \texttt{agent\_v2\_fixed+deepseek-flash}
 cuts mean neutral expected loss on \texttt{clean} by 46.3\% (R\$13{,}749
-$\to$ \textbf{R\$7{,}387}), \textbf{decisively separating H1} against
+$\to$ \textbf{R\$7{,}387}), \textbf{separating the exploratory v2.1 analogue of H1} against
 \texttt{malha\_rules} at \textbf{+8{,}332 BRL [+4{,}116, +13{,}235]}. The mean
 advantage remains positive across all six sensitivity cells
 (conservative/neutral/aggressive $\times$ R\$250/R\$1{,}500); paired bootstrap
@@ -565,8 +568,8 @@ comparison; the clean and mild endpoints do not exclude zero. Whereas
 \texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan}
 and text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades +18.0\%, true
 pixel vision degrades only \textbf{+5.0\%} (R\$5{,}699 $\to$ R\$5{,}986).
-Against \texttt{malha\_rules}, \texttt{agent\_v2\_vlm+glm-flash} separates H1
-at every noise level (\texttt{clean} \textbf{+10{,}020 [+5{,}106, +15{,}755]},
+Against \texttt{malha\_rules}, \texttt{agent\_v2\_vlm+glm-flash} separates the
+exploratory v2.1 analogue of H1 at every noise level (\texttt{clean} \textbf{+10{,}020 [+5{,}106, +15{,}755]},
 \texttt{mild\_scan} \textbf{+9{,}272 [+3{,}984, +15{,}498]},
 \texttt{noisy\_scan} \textbf{+9{,}733 [+5{,}020, +15{,}080]}), and on
 \texttt{noisy\_scan} it beats \texttt{ocr\_rules} by \textbf{+2{,}532 BRL [+9,
@@ -574,8 +577,9 @@ at every noise level (\texttt{clean} \textbf{+10{,}020 [+5{,}106, +15{,}755]},
 (95\% paired bootstrap CI excluding zero). H3 as pre-registered is therefore
 \textbf{not confirmed}: the scan-slice mild-scan contrast is $-$243 BRL
 [$-$1{,}199, +722], and the noisy-scan positive is thin --- the four scan classes have
-only 3--6 instanced worlds each in the locked pool, two of the four classes have zero
-instances, and exact-citation strict rescoring makes the noisy scan-slice interval
+only 3--6 instanced worlds each in the locked pool (5 for \texttt{scan\_cutoff\_delivery},
+3 for \texttt{scan\_ineligible\_credit\_desc}, 3 for \texttt{scan\_personal\_expense},
+and 6 for \texttt{scan\_value\_alteration}), and exact-citation strict rescoring makes the noisy scan-slice interval
 cross zero (D044). Pixel vision
 directly recovers OCR-garbled fields where Tesseract regex collapses: on
 \texttt{noisy\_scan}, a same-model controlled contrast holding \texttt{glm-5.3-flash}
@@ -587,8 +591,7 @@ from 28\% (5/18) to \textbf{56\%} (10/18) and \texttt{scan\_ineligible\_credit\_
 from 22\% (2/9) to \textbf{44\%} (4/9) --- separating decisively on the four-class
 scan slice at \textbf{+2{,}163 BRL [+157, +5{,}465]} (+1{,}748 BRL [$-$783, +5{,}294]
 overall), alongside 100\% on \texttt{sequence\_gap} (12/12) and 44\% on
-\texttt{cutoff\_violation} (8/18). 8B GPU runs (\texttt{scripts/modal\_v2.py}) remain
-ready to launch once Modal workspace billing is unpaused.
+\texttt{cutoff\_violation} (8/18).
 
 \paragraph{The stronger deterministic floor changes the headline.}
 A correction-pass floor, \texttt{ocr\_rules\_book4}, adds four auditor rules over
@@ -607,32 +610,49 @@ retained only as comparisons against the originally registered \texttt{malha\_ru
 and \texttt{ocr\_rules} floors, not as evidence that agents exceed strong deterministic
 automation.
 
+\paragraph{Scoring-exploit sensitivity.} The primary scorer permits multiple citations
+on a finding because a real audit finding may legitimately cite complementary records.
+That design is exploitable: a zero-knowledge control that emits one finding per taxonomy
+class with the union of visible record/key candidates recovers 66/71 clean-pool defect
+instances in the uncapped scorer (mean recall 0.917, mean loss R\$9{,}119), but collapses
+to 1/71 under one- or three-citation caps in the committed control artifact
+(\texttt{results/v2/citation\_stuffing.json}). This control is a scorer diagnostic, not
+an audit capability result. The measured agents do not depend on that exploit in the
+headline comparison: \texttt{agent\_v2\_vlm+glm-flash} averages 2.32 citations per
+finding on noisy scans; cap-3 and cap-1 rescoring move its mean loss only from R\$5{,}986
+to R\$6{,}083/R\$6{,}348, while \texttt{ocr\_rules\_book4} remains unchanged at
+R\$4{,}937 (\texttt{analysis.json}).
+
 \paragraph{The legacy v1 surface is pricedly inadequate under the same model.}
-The owed \texttt{agent\_v1} contrast completed 90/90 clean locked episodes
-through the same \texttt{glm-5.3-flash} endpoint, but it is exploratory rather than
-confirmatory: before D042, the v1 filesystem exposed \texttt{world.json}, including
-defect-class metadata, and most legacy v1/\texttt{agent\_v1} trajectories read it. The legacy fixed-query,
-pre-ledger interface prices at R\$23{,}987/world versus R\$5{,}699 for
+The post-D042 leak-free \texttt{agent\_v1\_postd042+glm-flash} contrast completed
+90/90 clean locked episodes through the same \texttt{glm-5.3-flash} endpoint. Without
+access to the pre-D042 \texttt{world.json} defect metadata, the legacy fixed-query,
+pre-ledger interface prices at R\$35{,}155/world versus R\$5{,}699 for
 \texttt{agent\_v2\_vlm+glm-flash}; the paired v1-minus-v2 delta is
-\textbf{+R\$18{,}287 [+12{,}020, +24{,}947]}, and v1 is also decisively worse
-than \texttt{malha\_rules} by \textbf{R\$8{,}268 [+2{,}135, +14{,}987]}.
-This is an arm-level surface comparison, not a decomposition of SQL, ledger,
-and pixel effects individually: v1 differs from v2.1 in all three, and the leak means
-even that surface contrast requires a post-D042 rerun before causal or confirmatory use.
+\textbf{+R\$29{,}456 [+22{,}907, +36{,}019]} in v2.1's favour. The leak-free v1
+surface is also decisively worse than \texttt{malha\_rules}: the rules-minus-v1
+contrast is $-$19{,}437 BRL [$-$26{,}257, $-$12{,}840]. The pre-D042 v1 rows
+(R\$23{,}987/world; v1-minus-v2 +R\$18{,}287 [+12{,}020, +24{,}947]) remain in the
+tables only as leak-exposed measurement history. This is still an arm-level surface
+comparison, not a decomposition of SQL, ledger, and pixel effects individually:
+v1 differs from v2.1 in all three.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figures/fig5_v21_noise_crossover.pdf}
 \caption{v2.1 noise crossover and paired bootstrap contrasts (neutral profile,
-R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 2{,}059
-scored episodes, complete $n=30$ worlds $\times$ $k=3$ episodes per cell). (a)
+R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 2{,}329
+scored episodes; API cells are $n=30$ worlds $\times$ $k=3$ where complete, while
+scripted and local 8B cells are deterministic/single-run $k=1$). (a)
 \texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan},
 while text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades +18.0\% and
 true pixel-vision \texttt{agent\_v2\_vlm+glm-flash} degrades only +5.0\%.
 The strong deterministic floor (purple) is lower-loss than every agent on clean and
 mild scans and numerically lower on noisy scans. (b) Paired 95\%
-bootstrap CIs: fixing the D033 harness separates H1 against the originally registered
-floors, while H3 is decisive only on the noisy-scan endpoint against naive OCR.}
+bootstrap CIs: the post-hoc v2.1 arms separate against the original \texttt{malha\_rules}
+floor, while the noisy-scan pixel advantage is decisive only against naive OCR. Registered
+H1 on the v2.0 \texttt{agent\_v2\_ledger} arms did not separate; v2.1 contrasts are
+exploratory amendments, not confirmatory H1 evidence.}
 \label{fig:v21crossover}
 \end{figure}
 
@@ -643,11 +663,11 @@ floors, while H3 is decisive only on the noisy-scan endpoint against naive OCR.}
 world, R\$250 FP rework, lower is better) on the locked test pool (seeds
 501--530, complete $n=30$ worlds $\times$ $k=3$ = 270/270 episodes each for
 \texttt{fixed+deepseek-flash} and \texttt{vlm+glm-flash} across all three noise
-levels, plus 90/90 episodes for the same-model text-only ablation
-\texttt{fixed+glm-flash} on \texttt{noisy\_scan} and 90/90 for the legacy
-\texttt{agent\_v1+glm-flash} clean-surface contrast; that v1 contrast is exploratory
-because pre-D042 v1 exposed \texttt{world.json}). Auto-generated from
-\texttt{results/v2/analysis.json} (2{,}059 scored episodes).}
+levels, plus 90/90 episodes per noise level for the same-model text-only ablation
+\texttt{fixed+glm-flash}, 90/90 for the post-D042 leak-free
+\texttt{agent\_v1\_postd042+glm-flash} clean-surface contrast, and 90/90 pre-D042
+legacy v1 rows retained only as leak-exposed measurement history). Auto-generated from
+\texttt{results/v2/analysis.json} (2{,}329 scored episodes).}
 \label{tab:v2grid}
 \end{table}
 
@@ -730,7 +750,8 @@ general 8B imitation ceiling.
 \section{Limitations}
 \label{sec:limitations}
 
-Each study evaluates 30 locked worlds with 3 episodes per arm; episode-level variance
+Each study evaluates 30 locked worlds; primary API cells use 3 episodes per arm while
+scripted and local 8B cells use one deterministic/single training-run episode. Episode-level variance
 is substantial, so paired-world bootstrap intervals are honest but wide. Only one task
 mode (\texttt{auditoria}) is measured to completion. Generated companies are synthetic
 \emph{lucro real} single-establishment entities covering a declared subset of SPED
@@ -746,6 +767,9 @@ reported separately rather than added to statutory exposure
 \$0.252 for \texttt{gemini-3.8-flash} where usage capture exists). The v2.1
 capability separation (D033) is a post-audit amended analysis after
 fixing three v2.0 harness defects, with all frozen v2.0 rows preserved alongside it.
+Because the v2.1 prompt rebalance and the \texttt{book4} floor rules were designed after
+inspecting failures on the same locked pool, those v2.1 separations are exploratory
+amended analyses rather than independent confirmatory tests.
 The pre-D042 v1 filesystem also exposed \texttt{world.json}; because that file
 contained defect-class metadata, v1 and \texttt{agent\_v1} measurements collected before
 the correction are exploratory. Audit of v2 \texttt{agent\_v2\_*} prompts and
@@ -763,9 +787,18 @@ renderer semantics only for newly generated worlds: the measured locked pool was
 generated before that correction, uses an annual single-file EFD-Contribui\c{c}\~oes
 representation, and remains a synthetic statutory approximation rather than a validated
 representation of production filings. A regenerated-pool rerun is required before
-claiming the corrected renderer as measured evidence.
+claiming the corrected renderer as measured evidence; newly generated worlds are now
+labelled \texttt{gen\_version=2.1} to keep them distinct from the measured legacy pool.
+The current scan generator also appends defect-carrying scans to a baseline scan plan,
+so scan inventory shape can itself cue the presence of a defect independent of pixel
+evidence. The locked-pool measurement artifact (\texttt{results/v2/scan\_inventory\_shape.json})
+quantifies the cue: worlds with zero, one, or two scan-class defects average 19.27,
+20.0, and 22.0 visible scan PNGs respectively. We found no evidence that the audited
+agents explicitly exploited this cue, but the scan-modality result must be read as a
+lower-bound-fidelity noise experiment until the scan plan is generated defect-independently
+and the cells are rerun.
 On H2, neither flash arm is an over-flagger, so fail-closed FP suppression remains
-untested on high-FP models. H1 is robust but not universal: under conservative
+untested on high-FP models. The v2.1 floor contrast is robust but not universal: under conservative
 enforcement with R\$1{,}500 false-positive rework, mean hybrid-agent advantages remain
 positive but paired bootstrap intervals cross zero. On H4, the corrected ledger-shaped
 8B MLX GRPO measurement is a single local training run with the compute simplifications
@@ -785,11 +818,13 @@ yet failed to beat the deterministic rules engine; those measurements are now ex
 because the pre-correction filesystem exposed defect metadata. In v2.1, moving the
 deterministic layer into a mandatory pre-pass outside the agent's budget, replacing
 pagination with a read-only SQL index and fail-closed Trust Ledger, and fixing the D033
-harness defects makes hybrid agents decisively better than the original
-\texttt{malha\_rules} floor. Adding a physical scan layer exposes a second boundary:
+harness defects makes the post-hoc hybrid agents decisively lower-loss than the original
+\texttt{malha\_rules} floor in exploratory contrasts. Adding a physical scan layer exposes a second boundary:
 20 lines of Tesseract regex match text-only agents on clean scans but degrade +77.4\%
 under physical scan noise, whereas true pixel-level vision degrades only +5.0\% and
-separates ahead of that naive OCR floor on noisy scans.
+separates ahead of that naive OCR floor on noisy scans. Because scan-inventory shape is
+not yet defect-independent, that pixel result is evidence of a mechanism to test, not a
+confirmatory modality claim.
 
 The corrected deterministic floor prevents overclaiming. Once four visible-artifact
 auditor rules are added, \texttt{ocr\_rules\_book4} prices lower than the best pixel-vision
@@ -810,11 +845,12 @@ have not maximized.}
 The code, the analysis scripts and the text were written with an AI coding assistant,
 under the author's direction and review. The author works on a commercial AI gateway;
 nothing from that product is used, every component is open source and all data is
-synthetic. The code, the frozen pre-registration, the decision log and every artifact a
-number here comes from are at \url{https://github.com/caiotheodoro/malha}. The 30
-benchmark worlds with result tables, the 80 verified traces and the failed adapter are
-in the Hugging Face collection \texttt{caiotheodoro/malha}. The paper is CC BY 4.0; the
-code is Apache-2.0.
+synthetic. The corrected public artifact package --- analysis tables and JSON, this
+PDF, the slim source/analysis snapshot, compressed locked-pool and trajectory archives,
+and SHA-256 checksums --- is under \texttt{corrected/} in the public Hugging Face dataset
+\url{https://huggingface.co/datasets/caiotheodoro/malha-benchmark/tree/main/corrected}.
+The broader Hugging Face collection \texttt{caiotheodoro/malha} contains the benchmark,
+traces, and diagnostic adapter repositories. The paper is CC BY 4.0; the code is Apache-2.0.
 
 \bibliographystyle{plainnat}
 {\footnotesize\setlength{\bibsep}{0pt}\bibliography{refs}}
@@ -825,18 +861,19 @@ code is Apache-2.0.
 \label{app:registration}
 
 \paragraph{The registration.} \texttt{PRE-REGISTRATION.md}, frozen at tag
-\texttt{prereg-v1} before the first measured run, fixes the hypotheses C1--C3 and the
+\texttt{prereg-v1} before the first measured run, fixes the hypotheses H1--H3 and the
 decision rules, including the honest-negative branch: if agents do not separate from
 the deterministic engine, that is the result and it is published. Both branches of
 each hypothesis were written before measurement.
 
-\paragraph{v2 registration provenance.} A local lightweight tag \texttt{prereg-v2}
-exists at \texttt{9de307d0} and predates the v2 measurement rows, but it is not an
-annotated public registration artifact and at correction time only \texttt{prereg-v1}
-was present on the public remote. v2 pre-registration provenance is therefore stronger
-than pure post hoc analysis but weaker than the paper's original wording implied;
-pushing a signed/annotated public tag or immutable archive remains required before
-submission. The v2.1 strong-floor correction (D042--D044) is explicitly post hoc and
+\paragraph{v2 registration provenance.} A lightweight tag \texttt{prereg-v2}
+exists at \texttt{9de307d0} in the development repository and predates the v2 measurement
+rows. Because the development repository is not yet public, that tag is not independently
+inspectable by arXiv readers; the frozen registration text is included in the public
+source snapshot, but the snapshot timestamp does not retroactively prove the tag date.
+v2 pre-registration provenance is therefore stronger than pure post hoc analysis inside
+the project history but weaker than a public signed/annotated or immutable-registration
+artifact. The v2.1 strong-floor correction (D042--D044) is explicitly post hoc and
 registered as such rather than retroactively treated as part of the original H1/H3
 decision rule.
 
@@ -873,7 +910,7 @@ publication.
 \section{8B training diagnostic detail}
 \label{app:trainability}
 
-\paragraph{The imitation ceiling, observed twice.} Stage-1 SFT on verified
+\paragraph{Behavioral failure in the diagnostic SFT checkpoint.} Stage-1 SFT on verified
 expert traces produces format without judgment, in both directions the
 distribution permits. The first checkpoint (shallow expert traces, mean five
 calls) learned \emph{instant-submit}: two-call episodes whose measured true
@@ -887,17 +924,17 @@ verbatim narration. Both checkpoints pass naive format checks; neither audits.
 The behavioral gate the pre-registration requires exists precisely because
 these are distinguishable only behaviorally: the strengthened gate (flags on
 \emph{each} probe world) fails the second checkpoint 0/3. The locked-seed
-measurement is confirmatory and total: across all thirty test worlds the
-depth-fixed checkpoint emits \emph{zero} model-origin findings in 25-call
+measurement of this checkpoint is internally consistent but diagnostic rather than
+confirmatory for 8B trainability in general: across all thirty test worlds it emits \emph{zero} model-origin findings in 25-call
 episodes whose every call is well-formed (mean 24.9/25) --- every true
 positive in its scored episodes is the deterministic pre-pass's, and its mean
 priced loss (R\$19{,}645) is higher than \texttt{malha\_rules} (R\$15{,}719)
 because \texttt{AuditoriaEnvV2} routes \texttt{sequence\_gap} into open
 warnings requiring adjudication, which the zero-action SFT policy never
-performs. Format-perfect, judgment-absent. Imitation over a templated expert
-distribution teaches the shape of audit actions without their decision
-structure; the corruption is invisible to the loss curve (0.059 at
-convergence). Subsequent Stage-2 GRPO smoke runs from both SFT and base
+performs. Format-perfect, judgment-absent in this diagnostic training setup. Because later
+inspection found truncation/provenance defects in the training data and harness, this
+must not be generalized into an imitation-ceiling claim; it shows only that the
+measured pipeline failed behaviorally despite a low loss curve (0.059 at convergence). Subsequent Stage-2 GRPO smoke runs from both SFT and base
 initialisations under unshaped terminal reward also recorded
 \texttt{reward\_std} $= 0.0$ on 3/3 iterations (D032); the D033 audit
 further identified that \texttt{training/mlx\_grpo.py} had omitted both
@@ -933,7 +970,7 @@ The free-tier training path was executed end to end on \texttt{unsloth/Qwen3-8B-
 with LoRA ($r{=}16$, $\alpha{=}32$, all attention and MLP projections) on a free Kaggle
 Tesla T4 and measured at each gate (decision trail D014, D017--D020).
 
-\paragraph{Imitation works mechanically and fails behaviourally.} 80 verified traces
+\paragraph{The archived v1 training pipeline also fails behaviourally.} 80 verified traces
 (5 rules-gold, 75 perfect frontier episodes from the C2 pool) were curated with
 queue-based tool-call pairing; SFT-v2 converged cleanly on a free T4 to final training
 loss 0.390. Protocol-matched behavioural evaluation on locked seeds 201--205 ($k{=}1$,

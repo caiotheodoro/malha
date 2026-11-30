@@ -1,0 +1,26 @@
+{
+ "gemini-hydrogen": {
+  "episodes": 90,
+  "recall_substantive": 0.578,
+  "recall_engine_detectable": 0.578,
+  "mean_loss_from_substantive_brl": "4722.84",
+  "mean_loss_from_engine_detectable_brl": "7099.20",
+  "mean_fp_cost_brl": "0.00",
+  "subs_instances": 90,
+  "eng_instances": 90
+ },
+ "deepseek": {
+  "episodes": 90,
+  "recall_substantive": 0.289,
+  "recall_engine_detectable": 0.533,
+  "mean_loss_from_substantive_brl": "6247.85",
+  "mean_loss_from_engine_detectable_brl": "7264.24",
+  "mean_fp_cost_brl": "66.67",
+  "subs_instances": 90,
+  "eng_instances": 90
+ },
+ "malha_rules_reference": {
+  "mean_recall": 0.467,
+  "note": "recall averages ~0.5 because every world is 1 substantive + 1 engine-detectable; engine class is always caught, substantive never"
+ }
+}

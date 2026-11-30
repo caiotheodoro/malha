@@ -12,10 +12,15 @@ from .loss import expected_loss
 
 def _anchor_match(citation: dict, anchor: dict, strict: bool) -> bool:
     if strict:
-        if citation.get("record") != anchor["record"]:
-            return False
         key = anchor.get("key")
-        return not key or citation.get("key") == key
+        key_ok = not key or citation.get("key") == key
+        if citation.get("record") == anchor["record"]:
+            return key_ok
+        # Legacy locked-pool defect anchors sometimes name the I250 posting
+        # line while the verifier cites the parent I200 lançamento for the
+        # same num_lcto. Treat that parent/child pair as equivalent in the
+        # strict sensitivity analysis; do not generalize beyond ECD entries.
+        return bool(key and key_ok and {citation.get("record"), anchor["record"]} == {"I200", "I250"})
     rec_ok = citation.get("record") == anchor["record"]
     key_ok = anchor.get("key") and anchor["key"] in (citation.get("key") or "")
     return (rec_ok and (not anchor.get("key") or key_ok)) or key_ok

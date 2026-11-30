@@ -26,10 +26,11 @@ TAXONOMY = [
 ]
 
 SCRIPTED = {"file_as_is", "flag_everything", "stratified_random", "malha_rules",
-            "direct_prompt", "ocr_rules", "malha_rules_book4", "ocr_rules_book4"}
+            "direct_prompt", "ocr_rules", "malha_rules_book4", "ocr_rules_book4",
+            "ocr_rules_vlm", "ocr_rules_book4_vlm"}
 
 
-def run_arm(arm: str, world_dir: str | Path, seed: int = 0):
+def run_arm(arm: str, world_dir: str | Path, seed: int = 0, ocr_cache: str | Path | None = None):
     env = AuditoriaEnv(world_dir, arm=arm)
     if arm == "file_as_is":
         return scripted_file_as_is(env)
@@ -41,12 +42,18 @@ def run_arm(arm: str, world_dir: str | Path, seed: int = 0):
         return scripted_malha_rules(env)
     if arm == "ocr_rules":
         return scripted_ocr_rules(env, world_dir)
+    if arm == "ocr_rules_vlm":
+        return scripted_ocr_rules(env, world_dir, ocr_dir=ocr_cache or "vlm_ocr")
     if arm == "malha_rules_book4":
         res = scripted_malha_rules(env)
         res.findings.extend(_book4_findings(world_dir))
         return res
     if arm == "ocr_rules_book4":
         res = scripted_ocr_rules(env, world_dir)
+        res.findings.extend(_book4_findings(world_dir))
+        return res
+    if arm == "ocr_rules_book4_vlm":
+        res = scripted_ocr_rules(env, world_dir, ocr_dir=ocr_cache or "vlm_ocr")
         res.findings.extend(_book4_findings(world_dir))
         return res
     if arm == "direct_prompt":
@@ -126,18 +133,26 @@ def _book4_findings(world_dir):
             continue
         num_doc = doc_id.rsplit("-", 1)[-1]
         head = c100.get(num_doc)
-        if not head or head["ind"] != "0" or num_doc in seen_cutoff:
+        if not head or num_doc in seen_cutoff:
             continue
         dt = head["dt"]
         if len(dt) == 8 and int(dt[2:4]) != int(lc.get("dt_lcto", "0000-00")[5:7]):
             seen_cutoff.add(num_doc)
             out.append(Finding(defect_class="cutoff_violation", detail="book4: document competence differs from posting month", citations=[{"file": "efd_contrib.txt", "record": "C100", "key": num_doc}]))
 
-    # PIS/COFINS credit claimed on non-creditable input CFOP.
+    # PIS/COFINS credit claimed on non-creditable input CFOP. Infer the
+    # purchase direction from the ledger posting rather than IND_OPER: the
+    # legacy measured pool rendered that field with reversed polarity, while
+    # the corrected renderer uses the statutory encoding.
     noncred = {"1556", "2556"}
+    purchase_nums = {
+        (lc.get("doc_id") or "").rsplit("-", 1)[-1]
+        for lc in postings
+        if (lc.get("doc_id") or "").startswith("NFE-")
+        and any("Compra NF" in ln.get("hist", "") for ln in lc.get("lines", []))
+    }
     for num_doc, rows in c170_by_doc.items():
-        head = c100.get(num_doc, {})
-        if head.get("ind") != "1":  # input purchase only
+        if num_doc not in purchase_nums:
             continue
         hit = False
         for parts in rows:
@@ -159,7 +174,7 @@ def _book4_findings(world_dir):
     return uniq
 
 
-def scripted_ocr_rules(env: AuditoriaEnv, world_dir):
+def scripted_ocr_rules(env: AuditoriaEnv, world_dir, ocr_dir: str | Path | None = None):
     """v2 deterministic floor: malha_rules plus naive regex heuristics over
     the OCR cache full_text. Exists so no one claims an LLM is needed where
     20 lines of regex over OCR text suffice (Report-the-floor rule)."""
@@ -171,7 +186,7 @@ def scripted_ocr_rules(env: AuditoriaEnv, world_dir):
     from ..env.schema import Finding
 
     res = scripted_malha_rules(env)
-    ocr_dir = _P(world_dir) / "docs" / "ocr"
+    ocr_dir = _P(ocr_dir) if ocr_dir and _P(ocr_dir).is_absolute() else _P(world_dir) / "docs" / (ocr_dir or "ocr")
     if not ocr_dir.is_dir():
         return res
     efd = (_P(world_dir) / "efd_contrib.txt").read_text()

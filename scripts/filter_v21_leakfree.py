@@ -28,7 +28,8 @@ def main() -> None:
 
     if len(good) != args.expected:
         raise SystemExit(f"incomplete curated rerun: {len(good)}/{args.expected} good rows")
-    bad = [r for r in good if r.get("noise") != "clean" or not r.get("findings") and "loss" not in r]
+    bad = [r for r in good if r.get("noise") != "clean"
+           or "findings" not in r or "defects" not in r or "receita_bruta" not in r]
     if bad:
         raise SystemExit(f"malformed curated rows: {len(bad)}")
     coverage = Counter((r["seed"], r["episode"]) for r in good)

@@ -13,14 +13,14 @@ The current v2.1 evidence does **not** show agents beating strong deterministic 
 - the corrected `ocr_rules_book4` floor — four auditor checks implemented only over agent-visible artifacts — prices at **R$108 / R$1,858 / R$4,937** across clean/mild/noisy versus **R$5,699 / R$6,447 / R$5,986** for the best pixel-vision agent;
 - therefore the honest headline is **gap closure, not deterministic-floor reversal**.
 
-The pre-D042 v1 filesystem exposed `world.json`, including defect-class metadata. Legacy v1 and `agent_v1` rows are exploratory; audited v2 `agent_v2_*` trajectories did not read that file. The patched environment now hides and blocks it, with regression tests.
+The pre-D042 v1 filesystem exposed `world.json`, including defect-class metadata. Those legacy v1 rows remain exploratory measurement history. A completed post-D042 leak-free `agent_v1_postd042+glm-flash` rerun (90/90 clean episodes) prices the legacy surface at **R$35,155/world** versus **R$5,699** for `agent_v2_vlm+glm-flash` (v1-minus-v2 **+R$29,456 [+22,907, +36,019]**). Audited v2 `agent_v2_*` trajectories did not read `world.json`; the patched environment now hides and blocks it, with regression tests.
 
 ## What is measured
 
 - 30 locked v2 worlds (seeds 501–530), 3 noise regimes, repeated API episodes, paired bootstrap over worlds.
 - 19 defect classes: deterministic filing/journal defects, book-side judgment defects, and physical scan-substantive defects.
 - Raw findings, defects, revenue, trajectories, scoring inputs, generated tables, sensitivity grids, exact captured API token usage, and decision-log deviations.
-- Current Gate-4 analysis: **2,059 scored episodes** in `results/v2/analysis.json`.
+- Current Gate-4 analysis: **2,329 scored episodes** in `results/v2/analysis.json`.
 
 ## Deterministic floors matter
 

@@ -61,7 +61,7 @@ def load_rows() -> list[dict]:
     rows = []
     for fn in ("episodes_scripted.jsonl", "episodes_api.jsonl",
                "episodes_8b.jsonl", "episodes_v21.jsonl",
-               "episodes_v21_leakfree_curated.jsonl"):
+               "episodes_v21_leakfree_curated.jsonl", "episodes_vlmocr.jsonl"):
         p = ROOT / fn
         if p.exists():
             for ln in p.read_text().splitlines():
@@ -73,9 +73,13 @@ def load_rows() -> list[dict]:
 
 
 def _score_row(row: dict, profile: str, rework: Decimal,
-               class_filter: set[str] | None = None, strict: bool = False) -> tuple[Decimal, dict]:
+               class_filter: set[str] | None = None, strict: bool = False,
+               citation_cap: int | None = None) -> tuple[Decimal, dict]:
     defects = row["defects"]
     findings = row["findings"]
+    if citation_cap is not None:
+        findings = [{**f, "citations": f.get("citations", [])[:citation_cap]}
+                    for f in findings]
     if class_filter is not None:
         defects = [d for d in defects if d["defect_class"] in class_filter]
         findings = [f for f in findings if f["defect_class"] in class_filter]
@@ -87,11 +91,13 @@ def _score_row(row: dict, profile: str, rework: Decimal,
 
 
 def world_means(rows: list[dict], profile: str, rework: Decimal,
-                class_filter: set[str] | None = None, strict: bool = False) -> dict[str, dict[int, Decimal]]:
+                class_filter: set[str] | None = None, strict: bool = False,
+                citation_cap: int | None = None) -> dict[str, dict[int, Decimal]]:
     """arm|noise -> seed -> mean loss across episodes (paired unit = world)."""
     cells: dict[tuple, list[Decimal]] = defaultdict(list)
     for r in rows:
-        loss, _ = _score_row(r, profile, rework, class_filter=class_filter, strict=strict)
+        loss, _ = _score_row(r, profile, rework, class_filter=class_filter,
+                             strict=strict, citation_cap=citation_cap)
         cells[(r["arm"], r["noise"], r["seed"])].append(loss)
     by_arm: dict[str, dict[int, Decimal]] = defaultdict(dict)
     for (arm, noise, seed), losses in cells.items():
@@ -177,6 +183,31 @@ def main() -> None:
         for arm_noise, sm in sorted(wm_strict.items())
     }
 
+    # Citation-stuffing sensitivity. The primary scorer intentionally allows
+    # multiple evidentiary citations per finding; these caps measure whether
+    # conclusions survive limiting that evidence to 3 or 1 citation(s).
+    analysis["citation_cap_grid_neutral_r250"] = {}
+    for cap in (None, 3, 1):
+        wm_cap = world_means(rows, "neutral", Decimal(250), citation_cap=cap)
+        label = "uncapped" if cap is None else f"cap{cap}"
+        analysis["citation_cap_grid_neutral_r250"][label] = {
+            arm_noise: {"mean_loss": float(sum(sm.values()) / len(sm)), "n_worlds": len(sm)}
+            for arm_noise, sm in sorted(wm_cap.items())
+        }
+    cite_stats = defaultdict(list)
+    for r in rows:
+        for f in r.get("findings", []):
+            cite_stats[f"{r['arm']}|{r['noise']}"].append(len(f.get("citations", [])))
+    analysis["citations_per_finding"] = {
+        key: {
+            "n_findings": len(vals),
+            "mean": sum(vals) / len(vals),
+            "max": max(vals),
+            "frac_gt3": sum(v > 3 for v in vals) / len(vals),
+        }
+        for key, vals in sorted(cite_stats.items()) if vals
+    }
+
     # 2. Contrasts on neutral / R$250
     episode_cells = episode_losses_by_world(rows, "neutral", Decimal(250))
     spread_acc: dict[str, list[tuple[float, float]]] = defaultdict(list)
@@ -198,6 +229,17 @@ def main() -> None:
 
     wm_primary = world_means(rows, "neutral", Decimal(250))
     wm_scan = world_means(rows, "neutral", Decimal(250), class_filter=set(SCAN_CLASSES))
+    wm_scan_strict = world_means(rows, "neutral", Decimal(250), class_filter=set(SCAN_CLASSES), strict=True)
+    analysis["strict_scan_slice_contrasts"] = {}
+    for noise in NOISES:
+        ocr_strict = wm_scan_strict.get(f"ocr_rules|{noise}", {})
+        for armkey, seed_map in sorted(wm_scan_strict.items()):
+            arm = armkey.split("|")[0]
+            if not armkey.endswith(f"|{noise}") or arm in ("ocr_rules", "malha_rules", "file_as_is", "flag_everything"):
+                continue
+            bt = paired_bootstrap(ocr_strict, seed_map)
+            if bt:
+                analysis["strict_scan_slice_contrasts"][f"ocr_minus_{armkey}"] = bt
 
     for noise in NOISES:
         rules = wm_primary.get(f"malha_rules|{noise}", {})
@@ -224,7 +266,8 @@ def main() -> None:
     for noise in NOISES:
         floor = wm_primary.get(f"ocr_rules_book4|{noise}", {})
         for arm in ("agent_v2_fixed+deepseek-flash", "agent_v2_fixed+glm-flash",
-                    "agent_v2_vlm+glm-flash", "agent_v1+glm-flash"):
+                    "agent_v2_vlm+glm-flash", "agent_v1+glm-flash",
+                    "agent_v1_postd042+glm-flash"):
             armkey = f"{arm}|{noise}"
             bt = paired_bootstrap(floor, wm_primary.get(armkey, {}))
             if bt:
@@ -249,6 +292,17 @@ def main() -> None:
         bt_s = paired_bootstrap(wm_scan.get(fx_k, {}), wm_scan.get(vlm_k, {}))
         if bt_s:
             analysis["scan_slice_contrasts"]["fixed_minus_vlm+glm-flash|noisy_scan"] = bt_s
+
+    # Direct same-model v1-surface vs v2.1 contrasts. Positive means v2.1 is
+    # lower-loss by that amount. The post-D042 cell is the leak-free measurement;
+    # the pre-D042 cell is retained only as leak-exposed measurement history.
+    for label, v1arm in (("agentv1postd042", "agent_v1_postd042+glm-flash"),
+                         ("agentv1_pred042", "agent_v1+glm-flash")):
+        v1 = wm_primary.get(f"{v1arm}|clean", {})
+        vlm = wm_primary.get("agent_v2_vlm+glm-flash|clean", {})
+        bt = paired_bootstrap(v1, vlm)
+        if bt:
+            analysis["contrasts"][f"{label}_minus_agent_v2_vlm+glm-flash|clean"] = bt
 
     # H1 sensitivity: paired bootstrap, not just mean ordering, across the full
     # enforcement x FP-rework grid for the v2.1 arms carrying the paper claim.
@@ -429,24 +483,25 @@ def main() -> None:
 
     # 5. LaTeX Table 2: key paired bootstrap contrasts (neutral, R$250)
     contrast_specs = [
-        ("H1 (v2.0): \\texttt{malha\\_rules} $-$ \\texttt{ledger+gemini-flash} (clean)", "rules_minus_agent_v2_ledger+gemini-flash|clean"),
-        ("H1 (v2.0): \\texttt{malha\\_rules} $-$ \\texttt{ledger+deepseek-flash} (clean)", "rules_minus_agent_v2_ledger+deepseek-flash|clean"),
-        ("H1 (v2.1): \\texttt{malha\\_rules} $-$ \\texttt{fixed+deepseek-flash} (clean)", "rules_minus_agent_v2_fixed+deepseek-flash|clean"),
-        ("H1 (v2.1 VLM): \\texttt{malha\\_rules} $-$ \\texttt{vlm+glm-flash} (clean)", "rules_minus_agent_v2_vlm+glm-flash|clean"),
-        ("H1 (v2.1 VLM): \\texttt{malha\\_rules} $-$ \\texttt{vlm+glm-flash} (noisy)", "rules_minus_agent_v2_vlm+glm-flash|noisy_scan"),
+        ("Registered H1 (v2.0): \\texttt{malha\\_rules} $-$ \\texttt{ledger+gemini-flash} (clean)", "rules_minus_agent_v2_ledger+gemini-flash|clean"),
+        ("Registered H1 (v2.0): \\texttt{malha\\_rules} $-$ \\texttt{ledger+deepseek-flash} (clean)", "rules_minus_agent_v2_ledger+deepseek-flash|clean"),
+        ("Exploratory H1 analogue (v2.1): \\texttt{malha\\_rules} $-$ \\texttt{fixed+deepseek-flash} (clean)", "rules_minus_agent_v2_fixed+deepseek-flash|clean"),
+        ("Exploratory H1 analogue (v2.1 VLM): \\texttt{malha\\_rules} $-$ \\texttt{vlm+glm-flash} (clean)", "rules_minus_agent_v2_vlm+glm-flash|clean"),
+        ("Exploratory H1 analogue (v2.1 VLM): \\texttt{malha\\_rules} $-$ \\texttt{vlm+glm-flash} (noisy)", "rules_minus_agent_v2_vlm+glm-flash|noisy_scan"),
         ("H2: \\texttt{sql} $-$ \\texttt{ledger} (gemini-flash, clean)", "sql_minus_ledger+gemini-flash|clean"),
         ("H2: \\texttt{sql} $-$ \\texttt{ledger} (deepseek-flash, clean)", "sql_minus_ledger+deepseek-flash|clean"),
-        ("H3 (v2.0): \\texttt{ocr\\_rules} $-$ \\texttt{ledger+gemini-flash} (clean)", "ocr_minus_agent_v2_ledger+gemini-flash|clean"),
-        ("H3 (v2.1): \\texttt{ocr\\_rules} $-$ \\texttt{fixed+deepseek-flash} (clean)", "ocr_minus_agent_v2_fixed+deepseek-flash|clean"),
+        ("Registered H3 (v2.0): \\texttt{ocr\\_rules} $-$ \\texttt{ledger+gemini-flash} (clean)", "ocr_minus_agent_v2_ledger+gemini-flash|clean"),
+        ("Exploratory H3 analogue (v2.1): \\texttt{ocr\\_rules} $-$ \\texttt{fixed+deepseek-flash} (clean)", "ocr_minus_agent_v2_fixed+deepseek-flash|clean"),
+        ("Leak-free v1 surface: \\texttt{agent\\_v1\\_postd042} $-$ \\texttt{vlm+glm-flash} (clean)", "agentv1postd042_minus_agent_v2_vlm+glm-flash|clean"),
         ("Strong floor: \\texttt{ocr\\_rules\\_book4} $-$ \\texttt{vlm+glm-flash} (clean)", "book4_minus_agent_v2_vlm+glm-flash|clean"),
         ("Strong floor: \\texttt{ocr\\_rules\\_book4} $-$ \\texttt{vlm+glm-flash} (mild)", "book4_minus_agent_v2_vlm+glm-flash|mild_scan"),
         ("Strong floor: \\texttt{ocr\\_rules\\_book4} $-$ \\texttt{vlm+glm-flash} (noisy)", "book4_minus_agent_v2_vlm+glm-flash|noisy_scan"),
-        ("H3 (v2.1 VLM): \\texttt{ocr\\_rules} $-$ \\texttt{vlm+glm-flash} (clean)", "ocr_minus_agent_v2_vlm+glm-flash|clean"),
-        ("H3 (v2.1 VLM): \\texttt{ocr\\_rules} $-$ \\texttt{vlm+glm-flash} (mild)", "ocr_minus_agent_v2_vlm+glm-flash|mild_scan"),
-        ("H3 (v2.0): \\texttt{ocr\\_rules} $-$ \\texttt{ledger+gemini-flash} (noisy)", "ocr_minus_agent_v2_ledger+gemini-flash|noisy_scan"),
-        ("H3 (v2.0): \\texttt{ocr\\_rules} $-$ \\texttt{ledger+deepseek-flash} (noisy)", "ocr_minus_agent_v2_ledger+deepseek-flash|noisy_scan"),
-        ("H3 (v2.1): \\texttt{ocr\\_rules} $-$ \\texttt{fixed+deepseek-flash} (noisy)", "ocr_minus_agent_v2_fixed+deepseek-flash|noisy_scan"),
-        ("H3 (v2.1 VLM): \\texttt{ocr\\_rules} $-$ \\texttt{vlm+glm-flash} (noisy)", "ocr_minus_agent_v2_vlm+glm-flash|noisy_scan"),
+        ("Exploratory H3 analogue (v2.1 VLM): \\texttt{ocr\\_rules} $-$ \\texttt{vlm+glm-flash} (clean)", "ocr_minus_agent_v2_vlm+glm-flash|clean"),
+        ("Exploratory H3 analogue (v2.1 VLM): \\texttt{ocr\\_rules} $-$ \\texttt{vlm+glm-flash} (mild)", "ocr_minus_agent_v2_vlm+glm-flash|mild_scan"),
+        ("Registered H3 (v2.0): \\texttt{ocr\\_rules} $-$ \\texttt{ledger+gemini-flash} (noisy)", "ocr_minus_agent_v2_ledger+gemini-flash|noisy_scan"),
+        ("Registered H3 (v2.0): \\texttt{ocr\\_rules} $-$ \\texttt{ledger+deepseek-flash} (noisy)", "ocr_minus_agent_v2_ledger+deepseek-flash|noisy_scan"),
+        ("Exploratory H3 analogue (v2.1): \\texttt{ocr\\_rules} $-$ \\texttt{fixed+deepseek-flash} (noisy)", "ocr_minus_agent_v2_fixed+deepseek-flash|noisy_scan"),
+        ("Exploratory H3 analogue (v2.1 VLM): \\texttt{ocr\\_rules} $-$ \\texttt{vlm+glm-flash} (noisy)", "ocr_minus_agent_v2_vlm+glm-flash|noisy_scan"),
         ("Vision ablation: \\texttt{fixed+glm-flash} $-$ \\texttt{vlm+glm-flash} (noisy)", "fixed_minus_vlm+glm-flash|noisy_scan"),
     ]
     clines = [

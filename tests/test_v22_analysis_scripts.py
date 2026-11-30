@@ -776,5 +776,7 @@ def test_h5_is_not_described_as_a_wording_result_anywhere():
     d58 = " ".join(decisions[decisions.index("\n## D058"):].split())
     assert "Reversal clause" in d58 and "post hoc" in d58 and "h5_decomposition.json" in d58
     assert not re.search(r"[+-]\d,\d{3} \[", d58)              # D058 points, it does not quote
-    # only the tag that exists in this tree is presented as present
-    assert "are not present in this one" in tex
+    # which tags are present is the tag audit's observation, not a typed sentence (D068);
+    # the sentence this test used to require is the one the audit contradicts
+    assert "are not present in this one" not in tex
+    assert "\\provTagState" in tex and "{tables/provenance_tags}" in tex

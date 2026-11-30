@@ -1,0 +1,749 @@
+{
+ "cell": {
+  "agent": "agent_v2_fixed+glm-flash",
+  "bootstrap": {
+   "n_resamples": 10000,
+   "seed": 11
+  },
+  "fp_rework_brl": "250",
+  "frozen_floor": "ocr_rules_book4",
+  "n_worlds": 30,
+  "noise": "clean",
+  "pool": "v22_subtle",
+  "primary_counterfactual_arm": "ocr_rules_book4_datetol",
+  "profile": "neutral",
+  "scorer_mode": "permissive",
+  "sensitivity_arm": "ocr_rules_book4_datetol_anyday"
+ },
+ "convention": "Delta = EL(a) - EL(b), BRL per world; in *_vs_agent blocks a is the floor and b the agent, so positive means the agent is cheaper",
+ "d058_proxy_vs_measurement": {
+  "measured_date_tolerant_floor": {
+   "ci95": [
+    -3454.811,
+    1189.8906666666667
+   ],
+   "decision": "not_resolved",
+   "point": -926.8493333333333
+  },
+  "point_difference": 0.0,
+  "proxy_without_date_class": {
+   "ci95": [
+    -3454.811,
+    1189.8906666666667
+   ],
+   "decision": "not_resolved",
+   "point": -926.8493333333333
+  },
+  "what": "D058 offered the registered contrast without the date-format class as the nearest available reading of a format-tolerant floor; this is that proxy next to the measured counterfactual"
+ },
+ "decision_entry": "docs/DECISIONS.md D059",
+ "generated_by": "scripts/posthoc_date_floor.py",
+ "inputs": {
+  "episodes": {
+   "path": "results/v22/episodes_v22.jsonl",
+   "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+  },
+  "h5_decomposition": {
+   "path": "results/v22/h5_decomposition.json",
+   "sha256": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0"
+  },
+  "post_hoc_rows": {
+   "path": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+   "sha256": "2f37c42bb6792db3caaa3ad66f676ffa46ebe9289a3e406f7af507f2ab730c4b"
+  },
+  "registered_analysis": {
+   "path": "results/v22/registered_analysis.json",
+   "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+  }
+ },
+ "limits": [
+  "post hoc: the rule was written knowing the stamp format of the slice",
+  "clean scans only: the agent was not run on this slice under scan noise",
+  "one agent arm, one episode per world, 30 worlds, 15 date-format defects",
+  "widens the date parser only; no rule was added for the semantic classes"
+ ],
+ "not_a_registered_reading": "H5 as registered is the frozen floor against the agent and is unchanged (registered_analysis.json). The arm here was written after that result, the by-class review (D058) and the generator's stamp format were known.",
+ "original_wording_pool_no_regression": {
+  "n_worlds": 60,
+  "noise": "clean",
+  "ocr_rules_book4_datetol": {
+   "n_added_findings": 0,
+   "worlds_with_identical_findings": 60
+  },
+  "ocr_rules_book4_datetol_anyday": {
+   "n_added_findings": 0,
+   "worlds_with_identical_findings": 60
+  },
+  "pool": "v22"
+ },
+ "registered_h5_frozen_floor_vs_agent": {
+  "ci95": [
+   3481.106333333333,
+   11841.461666666666
+  ],
+  "ci95_bca": [
+   3779.575,
+   12222.155333333332
+  ],
+  "decision": "supported_direction",
+  "mean_a": 15425.645666666667,
+  "mean_b": 7911.871,
+  "n_a_cheaper": 12,
+  "n_b_cheaper": 18,
+  "n_tied": 0,
+  "n_worlds": 30,
+  "perm_p": 0.000999900009999,
+  "point": 7513.774666666666,
+  "sign_test_p": 0.361594608053565,
+  "status": "registered (H5)"
+ },
+ "rule": {
+  "added_class": "scan_cutoff_delivery",
+  "formats": [
+   "DD/MM/YYYY",
+   "DD-MM-YYYY",
+   "DD.MM.YYYY",
+   "DD MM YYYY",
+   "DD <month name or 3-letter abbreviation> YYYY",
+   "DD de <month> de YYYY"
+  ],
+  "frozen_rule_untouched": "src/malha/eval/arms.py::scripted_ocr_rules",
+  "predicate": "delivery slip; a date in January, day inside day_window, year = document year + 1; document dated December in the filed C100",
+  "reads": [
+   "docs/ocr/*.json",
+   "efd_contrib.txt"
+  ]
+ },
+ "schema": "malha-v22-posthoc-date-floor-1",
+ "status": "post_hoc",
+ "texture_false_positives": {
+  "agent_v2_fixed+glm-flash": {
+   "fp_on_benign_canhoto_stamp": 0,
+   "fp_on_texture_any_class": 13,
+   "fp_on_texture_matched_class": 4,
+   "fp_total": 47,
+   "worlds": 30
+  },
+  "ocr_rules_book4": {
+   "fp_on_benign_canhoto_stamp": 0,
+   "fp_on_texture_any_class": 0,
+   "fp_on_texture_matched_class": 0,
+   "fp_total": 2,
+   "worlds": 30
+  },
+  "ocr_rules_book4_datetol": {
+   "fp_on_benign_canhoto_stamp": 0,
+   "fp_on_texture_any_class": 0,
+   "fp_on_texture_matched_class": 0,
+   "fp_total": 2,
+   "worlds": 30
+  },
+  "ocr_rules_book4_datetol_anyday": {
+   "fp_on_benign_canhoto_stamp": 0,
+   "fp_on_texture_any_class": 0,
+   "fp_on_texture_matched_class": 0,
+   "fp_total": 2,
+   "worlds": 30
+  }
+ },
+ "variants": {
+  "ocr_rules_book4_datetol": {
+   "contrasts_vs_agent": {
+    "all_classes": {
+     "ci95": [
+      -3454.811,
+      1189.8906666666667
+     ],
+     "ci95_bca": [
+      -4204.919666666667,
+      873.7773333333333
+     ],
+     "classes": "all",
+     "decision": "not_resolved",
+     "mean_a": 6985.0216666666665,
+     "mean_b": 7911.871,
+     "n_a_cheaper": 18,
+     "n_b_cheaper": 11,
+     "n_tied": 1,
+     "n_worlds": 30,
+     "perm_p": 0.5064493550644935,
+     "point": -926.8493333333333,
+     "sign_test_p": 0.26493089646101
+    },
+    "date_class_only": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci95_bca": null,
+     "classes": [
+      "scan_cutoff_delivery"
+     ],
+     "decision": "not_resolved",
+     "mean_a": 0.0,
+     "mean_b": 0.0,
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 0,
+     "n_tied": 30,
+     "n_worlds": 30,
+     "perm_p": 1.0,
+     "point": 0.0,
+     "sign_test_p": null
+    },
+    "semantic_classes_only": {
+     "ci95": [
+      298.27066666666667,
+      2325.9476666666665
+     ],
+     "ci95_bca": [
+      399.576,
+      2614.8936666666664
+     ],
+     "classes": [
+      "scan_personal_expense",
+      "scan_ineligible_credit_desc",
+      "expense_personal_mixed"
+     ],
+     "decision": "supported_direction",
+     "mean_a": 6968.355,
+     "mean_b": 5774.1866666666665,
+     "n_a_cheaper": 5,
+     "n_b_cheaper": 16,
+     "n_tied": 9,
+     "n_worlds": 30,
+     "perm_p": 0.0017998200179982,
+     "point": 1194.1683333333333,
+     "sign_test_p": 0.02660369873046875
+    },
+    "without_date_class": {
+     "ci95": [
+      -3454.811,
+      1189.8906666666667
+     ],
+     "ci95_bca": [
+      -4204.919666666667,
+      873.7773333333333
+     ],
+     "classes": "all but scan_cutoff_delivery",
+     "decision": "not_resolved",
+     "mean_a": 6985.0216666666665,
+     "mean_b": 7911.871,
+     "n_a_cheaper": 18,
+     "n_b_cheaper": 11,
+     "n_tied": 1,
+     "n_worlds": 30,
+     "perm_p": 0.5064493550644935,
+     "point": -926.8493333333333,
+     "sign_test_p": 0.26493089646101
+    }
+   },
+   "date_class": {
+    "agent": {
+     "defects": 15,
+     "fn": 0,
+     "fp": 0,
+     "miss_loss_per_world": 0.0,
+     "tp": 15
+    },
+    "date_tolerant_floor": {
+     "defects": 15,
+     "fn": 0,
+     "fp": 0,
+     "miss_loss_per_world": 0.0,
+     "tp": 15
+    },
+    "frozen_floor": {
+     "defects": 15,
+     "fn": 15,
+     "fp": 0,
+     "miss_loss_per_world": 8440.624,
+     "tp": 0
+    }
+   },
+   "day_window": [
+    1,
+    9
+   ],
+   "frozen_floor_minus_date_tolerant_floor": {
+    "ci95": [
+     4939.515,
+     12138.596
+    ],
+    "ci95_bca": [
+     5168.694666666666,
+     12442.320666666667
+    ],
+    "decision": "supported_direction",
+    "mean_a": 15425.645666666667,
+    "mean_b": 6985.0216666666665,
+    "n_a_cheaper": 0,
+    "n_b_cheaper": 15,
+    "n_tied": 15,
+    "n_worlds": 30,
+    "perm_p": 0.00019998000199980003,
+    "point": 8440.624,
+    "sign_test_p": 6.103515625e-05
+   },
+   "grid_decisions": {
+    "date_tolerant_floor": {
+     "not_resolved": 4,
+     "opposite_direction": 2
+    },
+    "frozen_floor": {
+     "not_resolved": 1,
+     "supported_direction": 5
+    }
+   },
+   "n_added_findings": 15,
+   "price_grid_vs_agent": {
+    "aggressive_r1500": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -10238.515666666666,
+       2060.3306666666667
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 22,
+      "n_b_cheaper": 7,
+      "n_tied": 1,
+      "point": -3583.8076666666666
+     },
+     "frozen_floor": {
+      "ci95": [
+       8053.736,
+       30506.407333333333
+      ],
+      "decision": "supported_direction",
+      "point": 18924.52566666667
+     }
+    },
+    "aggressive_r250": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -8303.064333333334,
+       3803.5016666666666
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 16,
+      "n_b_cheaper": 13,
+      "n_tied": 1,
+      "point": -1708.8076666666666
+     },
+     "frozen_floor": {
+      "ci95": [
+       10107.589666666667,
+       32239.997333333333
+      ],
+      "decision": "supported_direction",
+      "point": 20799.52566666667
+     }
+    },
+    "conservative_r1500": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -3610.6356666666666,
+       -1438.1086666666667
+      ],
+      "decision": "opposite_direction",
+      "n_a_cheaper": 22,
+      "n_b_cheaper": 7,
+      "n_tied": 1,
+      "point": -2489.065666666667
+     },
+     "frozen_floor": {
+      "ci95": [
+       -1332.3796666666667,
+       2011.66
+      ],
+      "decision": "not_resolved",
+      "point": 324.47633333333334
+     }
+    },
+    "conservative_r250": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -1513.4383333333333,
+       146.66966666666667
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 22,
+      "n_b_cheaper": 7,
+      "n_tied": 1,
+      "point": -614.0656666666666
+     },
+     "frozen_floor": {
+      "ci95": [
+       811.8353333333333,
+       3682.0693333333334
+      ],
+      "decision": "supported_direction",
+      "point": 2199.4763333333335
+     }
+    },
+    "neutral_r1500": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -5403.031666666667,
+       -488.9153333333333
+      ],
+      "decision": "opposite_direction",
+      "n_a_cheaper": 22,
+      "n_b_cheaper": 7,
+      "n_tied": 1,
+      "point": -2801.849333333333
+     },
+     "frozen_floor": {
+      "ci95": [
+       1399.7003333333334,
+       10122.152333333333
+      ],
+      "decision": "supported_direction",
+      "point": 5638.774666666666
+     }
+    },
+    "neutral_r250": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -3454.811,
+       1189.8906666666667
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 18,
+      "n_b_cheaper": 11,
+      "n_tied": 1,
+      "point": -926.8493333333333
+     },
+     "frozen_floor": {
+      "ci95": [
+       3481.106333333333,
+       11841.461666666666
+      ],
+      "decision": "supported_direction",
+      "point": 7513.774666666666
+     }
+    }
+   },
+   "reading_changes_vs_registered": true,
+   "status": "post_hoc",
+   "strict_cap3_vs_agent": {
+    "ci95": [
+     -3907.3016666666667,
+     925.3726666666666
+    ],
+    "ci95_bca": [
+     -4500.795,
+     630.2246666666666
+    ],
+    "decision": "not_resolved",
+    "mean_a": 6985.0216666666665,
+    "mean_b": 8282.765666666666,
+    "n_a_cheaper": 20,
+    "n_b_cheaper": 9,
+    "n_tied": 1,
+    "n_worlds": 30,
+    "perm_p": 0.34566543345665435,
+    "point": -1297.744,
+    "sign_test_p": 0.06142834573984146
+   }
+  },
+  "ocr_rules_book4_datetol_anyday": {
+   "contrasts_vs_agent": {
+    "all_classes": {
+     "ci95": [
+      -3454.811,
+      1189.8906666666667
+     ],
+     "ci95_bca": [
+      -4204.919666666667,
+      873.7773333333333
+     ],
+     "classes": "all",
+     "decision": "not_resolved",
+     "mean_a": 6985.0216666666665,
+     "mean_b": 7911.871,
+     "n_a_cheaper": 18,
+     "n_b_cheaper": 11,
+     "n_tied": 1,
+     "n_worlds": 30,
+     "perm_p": 0.5064493550644935,
+     "point": -926.8493333333333,
+     "sign_test_p": 0.26493089646101
+    },
+    "date_class_only": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci95_bca": null,
+     "classes": [
+      "scan_cutoff_delivery"
+     ],
+     "decision": "not_resolved",
+     "mean_a": 0.0,
+     "mean_b": 0.0,
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 0,
+     "n_tied": 30,
+     "n_worlds": 30,
+     "perm_p": 1.0,
+     "point": 0.0,
+     "sign_test_p": null
+    },
+    "semantic_classes_only": {
+     "ci95": [
+      298.27066666666667,
+      2325.9476666666665
+     ],
+     "ci95_bca": [
+      399.576,
+      2614.8936666666664
+     ],
+     "classes": [
+      "scan_personal_expense",
+      "scan_ineligible_credit_desc",
+      "expense_personal_mixed"
+     ],
+     "decision": "supported_direction",
+     "mean_a": 6968.355,
+     "mean_b": 5774.1866666666665,
+     "n_a_cheaper": 5,
+     "n_b_cheaper": 16,
+     "n_tied": 9,
+     "n_worlds": 30,
+     "perm_p": 0.0017998200179982,
+     "point": 1194.1683333333333,
+     "sign_test_p": 0.02660369873046875
+    },
+    "without_date_class": {
+     "ci95": [
+      -3454.811,
+      1189.8906666666667
+     ],
+     "ci95_bca": [
+      -4204.919666666667,
+      873.7773333333333
+     ],
+     "classes": "all but scan_cutoff_delivery",
+     "decision": "not_resolved",
+     "mean_a": 6985.0216666666665,
+     "mean_b": 7911.871,
+     "n_a_cheaper": 18,
+     "n_b_cheaper": 11,
+     "n_tied": 1,
+     "n_worlds": 30,
+     "perm_p": 0.5064493550644935,
+     "point": -926.8493333333333,
+     "sign_test_p": 0.26493089646101
+    }
+   },
+   "date_class": {
+    "agent": {
+     "defects": 15,
+     "fn": 0,
+     "fp": 0,
+     "miss_loss_per_world": 0.0,
+     "tp": 15
+    },
+    "date_tolerant_floor": {
+     "defects": 15,
+     "fn": 0,
+     "fp": 0,
+     "miss_loss_per_world": 0.0,
+     "tp": 15
+    },
+    "frozen_floor": {
+     "defects": 15,
+     "fn": 15,
+     "fp": 0,
+     "miss_loss_per_world": 8440.624,
+     "tp": 0
+    }
+   },
+   "day_window": [
+    1,
+    31
+   ],
+   "frozen_floor_minus_date_tolerant_floor": {
+    "ci95": [
+     4939.515,
+     12138.596
+    ],
+    "ci95_bca": [
+     5168.694666666666,
+     12442.320666666667
+    ],
+    "decision": "supported_direction",
+    "mean_a": 15425.645666666667,
+    "mean_b": 6985.0216666666665,
+    "n_a_cheaper": 0,
+    "n_b_cheaper": 15,
+    "n_tied": 15,
+    "n_worlds": 30,
+    "perm_p": 0.00019998000199980003,
+    "point": 8440.624,
+    "sign_test_p": 6.103515625e-05
+   },
+   "grid_decisions": {
+    "date_tolerant_floor": {
+     "not_resolved": 4,
+     "opposite_direction": 2
+    },
+    "frozen_floor": {
+     "not_resolved": 1,
+     "supported_direction": 5
+    }
+   },
+   "n_added_findings": 15,
+   "price_grid_vs_agent": {
+    "aggressive_r1500": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -10238.515666666666,
+       2060.3306666666667
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 22,
+      "n_b_cheaper": 7,
+      "n_tied": 1,
+      "point": -3583.8076666666666
+     },
+     "frozen_floor": {
+      "ci95": [
+       8053.736,
+       30506.407333333333
+      ],
+      "decision": "supported_direction",
+      "point": 18924.52566666667
+     }
+    },
+    "aggressive_r250": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -8303.064333333334,
+       3803.5016666666666
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 16,
+      "n_b_cheaper": 13,
+      "n_tied": 1,
+      "point": -1708.8076666666666
+     },
+     "frozen_floor": {
+      "ci95": [
+       10107.589666666667,
+       32239.997333333333
+      ],
+      "decision": "supported_direction",
+      "point": 20799.52566666667
+     }
+    },
+    "conservative_r1500": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -3610.6356666666666,
+       -1438.1086666666667
+      ],
+      "decision": "opposite_direction",
+      "n_a_cheaper": 22,
+      "n_b_cheaper": 7,
+      "n_tied": 1,
+      "point": -2489.065666666667
+     },
+     "frozen_floor": {
+      "ci95": [
+       -1332.3796666666667,
+       2011.66
+      ],
+      "decision": "not_resolved",
+      "point": 324.47633333333334
+     }
+    },
+    "conservative_r250": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -1513.4383333333333,
+       146.66966666666667
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 22,
+      "n_b_cheaper": 7,
+      "n_tied": 1,
+      "point": -614.0656666666666
+     },
+     "frozen_floor": {
+      "ci95": [
+       811.8353333333333,
+       3682.0693333333334
+      ],
+      "decision": "supported_direction",
+      "point": 2199.4763333333335
+     }
+    },
+    "neutral_r1500": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -5403.031666666667,
+       -488.9153333333333
+      ],
+      "decision": "opposite_direction",
+      "n_a_cheaper": 22,
+      "n_b_cheaper": 7,
+      "n_tied": 1,
+      "point": -2801.849333333333
+     },
+     "frozen_floor": {
+      "ci95": [
+       1399.7003333333334,
+       10122.152333333333
+      ],
+      "decision": "supported_direction",
+      "point": 5638.774666666666
+     }
+    },
+    "neutral_r250": {
+     "date_tolerant_floor": {
+      "ci95": [
+       -3454.811,
+       1189.8906666666667
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 18,
+      "n_b_cheaper": 11,
+      "n_tied": 1,
+      "point": -926.8493333333333
+     },
+     "frozen_floor": {
+      "ci95": [
+       3481.106333333333,
+       11841.461666666666
+      ],
+      "decision": "supported_direction",
+      "point": 7513.774666666666
+     }
+    }
+   },
+   "reading_changes_vs_registered": true,
+   "status": "post_hoc",
+   "strict_cap3_vs_agent": {
+    "ci95": [
+     -3907.3016666666667,
+     925.3726666666666
+    ],
+    "ci95_bca": [
+     -4500.795,
+     630.2246666666666
+    ],
+    "decision": "not_resolved",
+    "mean_a": 6985.0216666666665,
+    "mean_b": 8282.765666666666,
+    "n_a_cheaper": 20,
+    "n_b_cheaper": 9,
+    "n_tied": 1,
+    "n_worlds": 30,
+    "perm_p": 0.34566543345665435,
+    "point": -1297.744,
+    "sign_test_p": 0.06142834573984146
+   }
+  }
+ }
+}

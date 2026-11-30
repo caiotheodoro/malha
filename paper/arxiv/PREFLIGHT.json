@@ -406,7 +406,6 @@
         "release/hf-v2.2": {
           "paper_changed_since": [
             "paper/arxiv/MANIFEST.json",
-            "paper/arxiv/PREFLIGHT.json",
             "paper/malha.pdf",
             "paper/malha.tex",
             "paper/malha_v22_draft.pdf",
@@ -417,7 +416,6 @@
         "release/v22-exploratory": {
           "paper_changed_since": [
             "paper/arxiv/MANIFEST.json",
-            "paper/arxiv/PREFLIGHT.json",
             "paper/malha.pdf",
             "paper/malha.tex",
             "paper/malha_v22_draft.pdf",

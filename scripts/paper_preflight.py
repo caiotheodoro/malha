@@ -58,8 +58,7 @@ ARXIV_ABSTRACT_LIMIT = 1920   # characters, arXiv's metadata abstract field
 MIN_MARGIN_PT = 54            # 0.75in at the sides and top; the source sets 1in margins
 MIN_FOOT_PT = 36              # 0.5in at the foot, where the page number sits
 RENDER_DPI = 36
-MONTHS = ("January February March April May June July August September October "
-          "November December").split()
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
 def sha256(data: bytes) -> str:
@@ -167,7 +166,7 @@ def tex_metadata(tex: str) -> dict:
 
 def last_date(line: str) -> str | None:
     """ISO date of the last 'D Month YYYY' in the \\date line."""
-    hits = re.findall(r"(\d{1,2}) (%s) (\d{4})" % "|".join(MONTHS), line)
+    hits = re.findall(r"(\d{{1,2}}) ({}) (\d{{4}})".format("|".join(MONTHS)), line)
     if not hits:
         return None
     d, m, y = hits[-1]
@@ -416,7 +415,7 @@ def check_guide_static(c: Checks, tex: str) -> None:
     c.add(g, "the reading guide in the introduction points to the appendix guide by page",
           r"\pageref{app:guide}" in main, None)
     unread = [f for f in floats
-              if not re.search(r"\\ref\{%s\}" % re.escape(f), tex.replace(guide, ""))]
+              if not re.search(rf"\\ref\{{{re.escape(f)}\}}", tex.replace(guide, ""))]
     c.add(g, "every appendix table and figure is referred to from the text outside the guide",
           not unread, unread)
 
@@ -451,7 +450,8 @@ def check_package_static(c: Checks) -> dict:
             stale[name] = {"source_commit": commit, "paper_changed_since": None,
                            "why": "commit not in this clone"}
             continue
-        changed = run(["git", "diff", "--name-only", commit, "--", "paper"]).stdout.split()
+        changed = set(run(["git", "diff", "--name-only", commit, "--", "paper"]).stdout.split())
+        changed.discard(str(REPORT.relative_to(REPO)))   # this script's own output
         stale[name] = {"source_commit": commit, "paper_changed_since": sorted(changed)}
     c.add(g, "release indexes: files under paper/ that differ from the commit each index "
              "was built from (an index describes its own commit; a non-empty list means the "
@@ -610,7 +610,7 @@ def check_built(c: Checks, tex: str, tmp: Path) -> dict:
     for key, v in sorted(floats.items()):
         kind = "Table" if key.startswith("tab:") else "Figure"
         page = pages[v["page"] - 1] if 0 < v["page"] <= len(pages) else ""
-        if not re.search(r"%s\s+%s:" % (kind, re.escape(v["number"])), page):
+        if not re.search(r"{}\s+{}:".format(kind, re.escape(v["number"])), page):
             wrong.append({"label": key, "number": v["number"], "page": v["page"]})
     c.add(g, "every table and figure caption is on the page its \\pageref prints",
           not wrong, {"floats": len(floats), "wrong": wrong})
@@ -667,16 +667,16 @@ def render_doc(report: dict) -> str:
         "",
         f"- Source `paper/malha.tex`: sha256 `{report['facts']['package']['malha_tex_sha256']}`",
         f"- Committed `paper/malha.pdf`: sha256 `{report['facts']['package']['committed_pdf_sha256']}`",
-        f"- arXiv source package (`paper/arxiv/MANIFEST.json`): "
+        (f"- arXiv source package (`paper/arxiv/MANIFEST.json`): "
         f"{report['facts']['package']['arxiv_files']} files, tarball sha256 "
-        f"`{report['facts']['package']['arxiv_tarball_sha256']}`",
+        f"`{report['facts']['package']['arxiv_tarball_sha256']}`"),
     ]
     b = report["facts"].get("built")
     if b:
         out += [f"- Built: {b['arxiv_comments_field']}; page size {', '.join(b['page_size'])}",
                 f"- Engines: {b['engines']['pdflatex']}; {b['engines']['pdftotext']}"]
-    out += ["", f"Checks: {n['pass']} pass, {n['FAIL']} fail, {n['note']} observations "
-                "(an observation gates nothing).", ""]
+    out += ["", (f"Checks: {n['pass']} pass, {n['FAIL']} fail, {n['note']} observations "
+                "(an observation gates nothing)."), ""]
     group = None
     for r in rows:
         if r["group"] != group:

@@ -1462,3 +1462,37 @@ false positives on the slice are audited by hand, H5 is rewritten from that
 measurement and this entry is kept. If a rebuild finds the date-format class no
 longer carries most of the registered difference, the prose generator stops and
 the H5 wording is rewritten from the new artifact, not rebuilt.
+
+## D059-GR — generator realism audit: five texture mechanisms behind false positives, and a v3 overlay outside `src/` (2026-11-30)
+
+Lane entry of the hillclimb wave (suffix `-GR` so it cannot collide with
+another lane's D059). Post hoc, exploratory, additive.
+
+- **What was added.** `scripts/audit_generator_realism.py`,
+  `scripts/v3_realism_overlay.py`, `results/v22/realism/GENERATOR_REALISM.{json,md}`
+  (generated), `docs/V3_GENERATOR_REALISM.md`, `tests/test_generator_realism.py`.
+- **What was not touched.** Nothing under `src/`, no taxonomy, contract,
+  registration, episode row, design, registered analysis, table or paper
+  source. The overlay patches `forge.generator.simulate` on the imported module
+  inside a context manager, in the audit process only, and restores it; a test
+  checks that 2.2 output is identical before and after.
+- **What it reads.** D058 left the agent's false positives unaudited. This is
+  a programmatic audit, not the hand audit D058 asks for: it attributes false
+  positives to generator mechanisms by citation and by quoted evidence. The
+  attribution rule and the five mechanisms were chosen after reading the
+  episode rows, so every count is descriptive. "Consistent with texture" is
+  not "caused by texture"; the report prints base rates for that reason.
+- **Negative and unflattering parts kept.** The rules floors' own false
+  positives on the pool are the collateral numbering gap of `unrecorded_nfe`
+  (T5), a generator/label defect and not noise. One class misses oracle
+  agreement at one seed of the audit's gate under unmodified 2.2; it is
+  reported as found and not investigated here. The overlay leaves weekend
+  dating, the day-28 ceiling and the value distribution as they are.
+- **Not claimed.** No agent ran on overlay worlds; no loss, contrast or verdict
+  was recomputed with texture-consistent false positives removed, and none
+  should be under the current registration.
+
+Reversal clause: delete the five paths above and this entry; nothing else
+depends on them. If a v3 generator is registered, the corrections move into
+`src/malha/forge` under that registration's decision, the overlay is deleted,
+and the attribution rule is fixed in the registration before any agent run.

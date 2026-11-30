@@ -1462,3 +1462,41 @@ false positives on the slice are audited by hand, H5 is rewritten from that
 measurement and this entry is kept. If a rebuild finds the date-format class no
 longer carries most of the registered difference, the prose generator stops and
 the H5 wording is rewritten from the new artifact, not rebuilt.
+
+## D059-W1-STATS — post hoc statistical robustness artifacts for the registered contrasts (2026-11-30)
+
+- **What was added.** `scripts/build_v22_robustness.py` reads the committed
+  `results/v22/episodes_v22.jsonl` and `results/v22/prereg_v3_contrasts.json`
+  through the same scoring path as `scripts/build_v22_registered.py` and writes
+  `results/v22/robustness/` (`robustness.json`, `ROBUSTNESS.md` rendered from
+  it, and six figures): per-world paired differences, leave-one-world-out
+  influence, a comparison of interval methods (registered percentile, BCa and
+  stratified beside basic, studentized and normal/jackknife), a resampling
+  calibration of the percentile and BCa intervals, trimming paths, and the
+  dependence of each contrast on the false-positive rework price and on
+  P(autuacao).
+- **Status.** Post hoc and descriptive. No registered verdict, table or paper
+  sentence is changed, and nothing under `src/`, the registrations, the
+  contracts or the sealed result inputs is edited. The script refuses to write
+  if its recomputed registered point and intervals disagree with
+  `results/v22/registered_analysis.json`.
+- **Separate random stream.** The extra intervals use a numpy stream, not the
+  registered Python stream; the registered intervals are carried beside them
+  unchanged, so the two are never mixed in one number.
+- **Price curves are computed, not fitted.** The per-world difference is
+  checked to be affine in the rework price at the registered price points
+  before any curve is drawn; the P(autuacao) axis between the frozen profiles
+  is an interpolation and the artifact reports its residual at the neutral
+  profile.
+- **Unflattering readings kept.** Where the percentile and BCa intervals
+  disagree, where removing few worlds changes a sign or a decision, and where a
+  companion contrast points the other way, the artifact says so; every number
+  is in `robustness.json`, none is written here.
+- **Not done.** The artifacts are not cited from the paper source, and no new
+  episodes were run. The numbers are tied to the tesseract build that produced
+  the committed episodes, not to the machine that rebuilds them.
+
+Reversal clause: delete `scripts/build_v22_robustness.py`, its line in
+`scripts/rebuild_v22.sh`, `tests/test_v22_robustness.py` and
+`results/v22/robustness/`; the registered artifacts and the paper are
+unaffected.

@@ -665,7 +665,14 @@ def pool_drift(manifest: dict, seeds: list[int]) -> list[str]:
     return bad
 
 
-def cmd_run(a, launch=_launch_pair, probe_fn=probe, frozen_fn=protocol_is_frozen) -> int:
+def api_client_installed() -> bool:
+    """The runner imports `openai` inside each episode; without it every episode
+    becomes a fatal error row (seen on the first block of this lane, kept)."""
+    return importlib.util.find_spec("openai") is not None
+
+
+def cmd_run(a, launch=_launch_pair, probe_fn=probe, frozen_fn=protocol_is_frozen,
+            client_fn=None) -> int:
     def refuse(msg: str) -> int:
         print(f"{msg}\nnothing run, nothing written", file=sys.stderr)
         return EXIT_USAGE
@@ -704,6 +711,8 @@ def cmd_run(a, launch=_launch_pair, probe_fn=probe, frozen_fn=protocol_is_frozen
         return EXIT_OK
     if not os.environ.get(KEY_ENV):
         return refuse(f"{KEY_ENV} is not set")
+    if not (client_fn or api_client_installed)():
+        return refuse("the runner's API client is not installed (`uv sync --extra api`)")
     ok, why = frozen_fn()
     if not ok:
         return refuse(f"protocol not frozen: {why}")

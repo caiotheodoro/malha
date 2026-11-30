@@ -179,6 +179,7 @@ def test_no_unrecorded_nfe_means_no_renumbering():
 # ---------------------------------------------------------------- run (stub launcher)
 @pytest.fixture
 def tree(tmp_path, monkeypatch):
+    monkeypatch.setattr(H, "api_client_installed", lambda: True)
     """A temporary tree with a three-pair manifest and no shard file."""
     monkeypatch.setattr(H, "REPO", tmp_path)
     (tmp_path / H.OUT).mkdir(parents=True)
@@ -251,6 +252,8 @@ def test_run_refuses_without_budget_key_or_frozen_protocol(tree, monkeypatch):
     monkeypatch.setattr(H, "pool_drift", lambda m, seeds: ["control/seed801: missing"])
     assert H.cmd_run(_args(max_usd=5), _stub(tree, calls), frozen_fn=FROZEN) == H.EXIT_USAGE
     monkeypatch.setattr(H, "pool_drift", lambda m, seeds: [])
+    assert H.cmd_run(_args(max_usd=5), _stub(tree, calls), frozen_fn=FROZEN,
+                     client_fn=lambda: False) == H.EXIT_USAGE
     monkeypatch.delenv(H.KEY_ENV)
     assert H.cmd_run(_args(max_usd=5), _stub(tree, calls), frozen_fn=FROZEN) == H.EXIT_USAGE
     assert calls == [] and not (tree / H.OUT / "shards").exists()

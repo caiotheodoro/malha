@@ -1,0 +1,666 @@
+"""Assemble the v2.2 Hugging Face dataset folder: files, manifest, checksums, upload plan.
+
+The folder is a pure function of one git commit (files come from the git object
+store, as in `scripts/build_release.py`, which this script calls for the
+bundles). It is laid out as the root of the dataset repository it is meant for:
+
+    README.md                 dataset card, rendered from MANIFEST.json
+    VERSIONS.json             which version is current, which is stale, and where each lives
+    MANIFEST.json             schema `malha-hf/1`: commit, every file with size, sha256, git blob
+    SHA256SUMS                sha256 of every other file of the folder, `sha256sum -c` format
+    v2.2/<repository path>    verbatim copies of selected tracked files (viewer-readable)
+    v2.2/release/             the six deterministic bundles of the whole commit + their index
+
+Everything of v2.2 is under `v2.2/`. Nothing of v2.1 is in the folder and no
+remote v2.1 path is written, moved or deleted by the upload: the upload plan
+first tags the remote head as `v2.1`, then adds `v2.2/` and replaces the four
+root index files. The card states that every other path of the remote
+repository is v2.1 and stale.
+
+    uv run python scripts/build_hf_artifacts.py build  [--ref HEAD] [--out dist/hf/malha-v2.2] [--index release/hf-v2.2]
+    uv run python scripts/build_hf_artifacts.py verify [--dir dist/hf/malha-v2.2] [--index release/hf-v2.2]
+    uv run python scripts/build_hf_artifacts.py upload [--dir ...] [--index ...] [--offline] [--execute]
+
+`upload` is a dry run unless `--execute` is given, and `--execute` refuses to
+run without Hugging Face credentials already present on the machine. The dry
+run reads the public state of the remote repository (no token) and writes
+`UPLOAD_PLAN.md` and `REMOTE_STATE.json` with the exact commands. A token is
+never read into this process, printed or written.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_release as br
+import release_gate as G
+
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMA = "malha-hf/1"
+VERSION = "v2.2"
+RELEASE_LABEL = "v2.2"
+REPO_ID = "caiotheodoro/malha-benchmark"  # the dataset repository of DECISIONS D022
+REPO_TYPE = "dataset"
+STALE_TAG = "v2.1"
+NEW_TAG = "v2.2-exploratory"
+HF_CLI = "uvx --from huggingface_hub==2.5.0 hf"  # the CLI version whose syntax was checked
+ROOT_FILES = ("README.md", "VERSIONS.json", "MANIFEST.json", "SHA256SUMS")
+INDEX_FILES = ROOT_FILES  # committed under release/hf-v2.2/; the data stays in dist/
+
+# Loose (viewer-readable) copies. Everything else of the commit is in v2.2/release/bundles.
+LOOSE_PREFIX = "results/v22/"
+LOOSE_SKIP = ("results/v22/floor_shards/", "results/v22/vlm_ocr_shards/",
+              "results/v22/glm_agent_shards/", "results/v22/frontier_shards/")
+LOOSE_EXACT = (
+    "LICENSE", "CITATION.cff", "taxonomy.json", "CONTRACTS.md", "PRE-REGISTRATION-V3.md",
+    "docs/DECISIONS.md", "docs/REPRODUCTION.md", "docs/PROVENANCE.md", "docs/V22_GENERATOR.md",
+    "docs/V22_RUNNER.md", "docs/V22_MISSING_CELLS.md", "docs/FP_AUDIT.md",
+)
+CONFIGS = (  # dataset-viewer configs: name, repository path
+    ("episodes_v22", "results/v22/episodes_v22.jsonl"),
+    ("episodes_frontier", "results/v22/episodes_frontier.jsonl"),
+)
+SUMMARY = "results/v22/SUMMARY.md"
+SUMMARY_SECTIONS = ("Guards",)  # copied into the card after the summary's opening table
+
+
+def sha256(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def dumps(obj) -> bytes:
+    return (json.dumps(obj, indent=1, sort_keys=True) + "\n").encode()
+
+
+def is_loose(path: str) -> bool:
+    return path in LOOSE_EXACT or (path.startswith(LOOSE_PREFIX)
+                                   and not path.startswith(LOOSE_SKIP))
+
+
+def summary_excerpt(text: str) -> str:
+    """The generated summary's opening (title, convention, registered table) and
+    the named sections, byte for byte. No number is typed here."""
+    head, *sections = text.split("\n## ")
+    by_title = {s.split("\n", 1)[0].strip(): s for s in sections}
+    missing = [t for t in SUMMARY_SECTIONS if t not in by_title]
+    if missing or "| H |" not in head:
+        raise SystemExit(f"{SUMMARY}: expected an opening table and sections {SUMMARY_SECTIONS}")
+    body = head.split("\n", 1)[1].strip("\n")  # drop the '# title' line
+    return "\n\n".join([body] + ["### " + by_title[t].strip("\n") for t in SUMMARY_SECTIONS]) + "\n"
+
+
+def gate(files: list[tuple[str, bytes]], repo: Path) -> dict:
+    allow = G.load_allowlist(repo)
+    out = {}
+    for name, scanner in (("key_shape", G.scan_keys), ("privacy", G.scan_privacy)):
+        bad, accepted, n = G.run_scan(files, scanner, allow)
+        for f in bad:
+            print(f"FOUND {f['path']}:{f['line']} rule={f['rule']} sha256_12={f['sha256_12']}")
+        out[name] = {"files_scanned": n, "findings": len(bad), "allowlisted": len(accepted)}
+    return out
+
+
+def render_versions(m: dict) -> dict:
+    src = m["source"]
+    return {
+        "schema": "malha-hf-versions/1",
+        "repository": {"id": m["target"]["repo_id"], "type": m["target"]["repo_type"]},
+        "current": VERSION,
+        "versions": [
+            {"version": VERSION, "state": "current", "evidence_status": "exploratory",
+             "path": f"{VERSION}/", "tag_after_upload": NEW_TAG,
+             "source_commit": src["commit"], "manifest": "MANIFEST.json"},
+            {"version": "v2.1", "state": "stale", "evidence_status": "superseded, historical",
+             "path": f"every path of the repository outside {VERSION}/ and the root index files "
+                     f"({', '.join(ROOT_FILES)})",
+             "tag": STALE_TAG,
+             "note": "not rebuilt, not re-verified and not modified by this release; its own "
+                     f"card is the README.md at tag {STALE_TAG}"},
+        ],
+    }
+
+
+def render_readme(m: dict) -> str:
+    src, tgt, rel = m["source"], m["target"], m["release"]
+    cfg_yaml = "".join(
+        f"- config_name: {c['name']}\n  data_files:\n  - split: train\n    path: {c['path']}\n"
+        + ("  default: true\n" if i == 0 else "") for i, c in enumerate(m["configs"]))
+    cfg_rows = "\n".join(f"| `{c['name']}` | `{c['path']}` | {c['rows']:,} | `{c['sha256']}` |"
+                         for c in m["configs"])
+    bundle_rows = "\n".join(
+        f"| `{VERSION}/release/{b['archive']}` | {b['n_files']} | {b['bytes']:,} | `{b['sha256']}` | "
+        f"{b['description']} |" for b in rel["bundles"])
+    skipped = "\n".join(f"| `{s['prefix']}` | {s['n_files']} | {s['bytes']:,} | `{s['bundle']}` |"
+                        for s in m["loose"]["not_copied"])
+    loose, g = m["loose"], m["gates"]
+    return f"""---
+license: apache-2.0
+language:
+- pt
+- en
+pretty_name: malha v2.2 (exploratory)
+tags:
+- synthetic
+- accounting
+- audit
+- agents
+- benchmark
+- sped
+- negative-result
+configs:
+{cfg_yaml}---
+
+# malha — v2.2 artifacts (exploratory)
+
+Generated by `scripts/build_hf_artifacts.py` from one git commit; do not edit by
+hand. Every number on this page is read from `MANIFEST.json` or copied by the
+script from a generated file of that commit.
+
+| | |
+|---|---|
+| source repository | {src['repository']} |
+| source commit | `{src['commit']}` |
+| source tree | `{src['tree']}` |
+| committer time (UTC epoch) | {src['commit_time']} |
+| loose files under `{VERSION}/` | {loose['n_files']} ({loose['bytes']:,} bytes) |
+| bundles under `{VERSION}/release/bundles/` | {len(rel['bundles'])} ({rel['archive_bytes']:,} bytes; {rel['n_files']} files + {rel['n_symlinks']} symlinks of the commit) |
+| files in this folder | {m['totals']['n_files']} ({m['totals']['bytes']:,} bytes) |
+
+## Versions in this repository
+
+| version | state | where | evidence status |
+|---|---|---|---|
+| **v2.2** | current | `{VERSION}/` (tag `{NEW_TAG}` once uploaded) | exploratory |
+| v2.1 | **stale** | every path outside `{VERSION}/` and the root index files (tag `{STALE_TAG}`) | superseded, historical |
+
+The v2.1 files of the earlier revisions are left in place so that links to them
+keep working. They
+were not rebuilt, re-verified or changed by this release, and their card is the
+`README.md` at tag `{STALE_TAG}`, not this page. Do not quote a v2.1 number as a
+v2.2 result. The viewer configs of this page read v2.2 files only.
+`VERSIONS.json` says the same in machine-readable form.
+
+## Status of v2.2
+
+No v2.2 result is confirmatory. The text below is copied from
+`{VERSION}/{SUMMARY}` (sha256 `{m['summary']['sha256']}`), which the repository
+generates from its registered analysis; read that file, `{VERSION}/docs/DECISIONS.md`
+and `{VERSION}/PRE-REGISTRATION-V3.md` before quoting anything. Negative and
+unresolved results are in the files, not filtered out.
+
+{m['summary']['excerpt']}
+## Viewer configs
+
+| config | file | rows | sha256 |
+|---|---|---|---|
+{cfg_rows}
+
+```python
+from datasets import load_dataset
+ds = load_dataset("{tgt['repo_id']}", "{m['configs'][0]['name']}", revision="{NEW_TAG}")
+```
+
+## Layout
+
+`{VERSION}/<path>` is a verbatim copy of `<path>` of the source commit: all of
+`{LOOSE_PREFIX}` except the shard directories listed below, plus the frozen
+contract, the taxonomy, the v3 pre-registration, the decision log and the
+reproduction notes. `MANIFEST.json` lists each copy with its size, sha256 and
+git blob id.
+
+Not copied loose, but inside a bundle:
+
+| repository prefix | files | bytes | bundle |
+|---|---|---|---|
+{skipped}
+
+Symlinks are never copied loose ({len(loose['symlinks_not_copied'])} under the loose rule in this commit); the
+bundles keep them as symlinks.
+
+`{VERSION}/release/` holds the whole commit as deterministic archives, built by
+`scripts/build_release.py` (index: `{VERSION}/release/RELEASE.json`,
+`FILES.sha256`, `SHA256SUMS`, `README.md`):
+
+| archive | files | bytes | sha256 | contents |
+|---|---|---|---|---|
+{bundle_rows}
+
+Not in this folder, because they are not tracked in git: the generated world
+pools, agent trajectories, Tesseract caches and model weights. The clean worlds
+regenerate from the code in the `source` bundle; `{VERSION}/docs/REPRODUCTION.md`
+says how and what was checked.
+
+## Verify
+
+```bash
+sha256sum -c --quiet SHA256SUMS                       # every file of this folder
+(cd {VERSION}/release && sha256sum -c --quiet SHA256SUMS) # the archives and their index
+```
+
+From a checkout of the repository at the source commit:
+
+```bash
+uv run python scripts/build_hf_artifacts.py verify --dir <this directory>
+uv run python scripts/build_hf_artifacts.py build --ref {src['commit']} --out /tmp/hf-rebuild
+diff /tmp/hf-rebuild/MANIFEST.json <this directory>/MANIFEST.json
+```
+
+`verify` also checks that each loose copy has the digest the bundles carry for
+the same path. The `.tar.gz` digests depend on the zlib build
+(`{VERSION}/release/BUILDINFO.json`); the `tar_sha256` values in `RELEASE.json` do not.
+
+## Checks run at build time
+
+Key-shape gate: {g['key_shape']['files_scanned']} files, {g['key_shape']['findings']} findings, {g['key_shape']['allowlisted']} allowlisted.
+Privacy gate: {g['privacy']['files_scanned']} files, {g['privacy']['findings']} findings, {g['privacy']['allowlisted']} allowlisted.
+The bundle build refuses `.env` files, weights, provider workspace ids, machine
+paths and credential-shaped strings ({rel['privacy_files_scanned']} files scanned, {rel['privacy_problems']} problems).
+
+## License
+
+Code and synthetic data: Apache-2.0 (`{VERSION}/LICENSE`). All company identities
+are synthetic.
+"""
+
+
+def build(ref: str, out: Path, repo: Path = ROOT, repo_id: str = REPO_ID) -> dict:
+    commit = br.git("rev-parse", "--verify", f"{ref}^{{commit}}", repo=repo).decode().strip()
+    entries = br.read_tree(commit, repo)
+    by_path = {e["path"]: e for e in entries}
+    need = [p for p in (SUMMARY, *(c[1] for c in CONFIGS)) if p not in by_path]
+    if need:
+        raise SystemExit(f"commit {commit[:12]} lacks {need}")
+    links = [e["path"] for e in entries if is_loose(e["path"]) and e["mode"] == "120000"]
+    loose = [e for e in entries if is_loose(e["path"]) and e["mode"] != "120000"]
+    gates = gate([(e["path"], e["data"]) for e in loose], repo)
+    if gates["key_shape"]["findings"] or gates["privacy"]["findings"]:
+        raise SystemExit("release gate failed on the loose files; nothing written")
+
+    tmp = out.with_name(out.name + ".building")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    base = tmp / VERSION
+    rel = br.build(commit, base / "release", RELEASE_LABEL, repo=repo)  # privacy-checks the tree
+    bad = br.verify(base / "release")
+    if bad:
+        raise SystemExit("bundles do not verify:\n" + "\n".join(bad))
+    for e in loose:
+        p = base / e["path"]
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(e["data"])
+
+    files = [{"path": f"{VERSION}/{e['path']}", "source_path": e["path"], "git_blob": e["oid"],
+              "bytes": len(e["data"]), "sha256": sha256(e["data"])} for e in loose]
+    not_copied = []
+    for prefix in LOOSE_SKIP:
+        members = [e for e in entries if e["path"].startswith(prefix) and e["mode"] != "120000"]
+        not_copied.append({"prefix": prefix, "n_files": len(members),
+                           "bytes": sum(len(e["data"]) for e in members),
+                           "bundle": br.bundle_of(prefix)})
+    configs = []
+    for name, path in CONFIGS:
+        data = by_path[path]["data"]
+        rows = [json.loads(ln) for ln in data.decode().splitlines() if ln.strip()]
+        if not rows or not all(isinstance(r, dict) for r in rows):
+            raise SystemExit(f"{path}: not a JSONL file of objects")
+        configs.append({"name": name, "path": f"{VERSION}/{path}", "rows": len(rows),
+                        "bytes": len(data), "sha256": sha256(data)})
+    release_files = sorted(p.relative_to(tmp).as_posix() for p in (base / "release").rglob("*")
+                           if p.is_file())
+    summary = by_path[SUMMARY]["data"]
+    manifest = {
+        "schema": SCHEMA, "version": VERSION, "evidence_status": "exploratory",
+        "source": rel["source"],
+        "target": {"repo_id": repo_id, "repo_type": REPO_TYPE, "path_in_repo": ".",
+                   "stale_tag": STALE_TAG, "new_tag": NEW_TAG},
+        "configs": configs,
+        "summary": {"path": f"{VERSION}/{SUMMARY}", "sha256": sha256(summary),
+                    "excerpt": summary_excerpt(summary.decode())},
+        "loose": {"n_files": len(files), "bytes": sum(f["bytes"] for f in files),
+                  "rule": {"prefix": LOOSE_PREFIX, "skip": list(LOOSE_SKIP),
+                           "exact": list(LOOSE_EXACT)},
+                  "not_copied": not_copied, "symlinks_not_copied": links, "files": files},
+        "release": {
+            "path": f"{VERSION}/release/", "label": rel["label"],
+            "release_json_sha256": sha256((base / "release/RELEASE.json").read_bytes()),
+            "files_listing_sha256": rel["files_listing"]["sha256"],
+            "n_files": rel["totals"]["n_files"], "n_symlinks": rel["totals"]["n_symlinks"],
+            "archive_bytes": rel["totals"]["archive_bytes"],
+            "privacy_files_scanned": rel["privacy_checks"]["files_scanned"],
+            "privacy_problems": rel["privacy_checks"]["problems"],
+            "bundles": [{k: b[k] for k in ("name", "archive", "description", "n_files", "bytes",
+                                           "sha256", "tar_sha256")} for b in rel["bundles"]],
+            "files": [{"path": p, "bytes": (tmp / p).stat().st_size,
+                       "sha256": sha256((tmp / p).read_bytes())} for p in release_files],
+        },
+        "gates": gates,
+        "stale": {"version": "v2.1", "tag": STALE_TAG, "in_this_folder": False,
+                  "remote_paths_written": list(ROOT_FILES)},
+    }
+    manifest["totals"] = {
+        "n_files": len(files) + len(release_files) + len(ROOT_FILES),
+        "bytes": manifest["loose"]["bytes"] + sum(f["bytes"] for f in manifest["release"]["files"]),
+        "bytes_note": "loose files and release files; the four root index files are not counted",
+    }
+    (tmp / "MANIFEST.json").write_bytes(dumps(manifest))
+    (tmp / "VERSIONS.json").write_bytes(dumps(render_versions(manifest)))
+    (tmp / "README.md").write_text(render_readme(manifest))
+    generated = [(n, (tmp / n).read_bytes()) for n in ROOT_FILES[:3]]
+    g2 = gate(generated, repo)
+    if g2["key_shape"]["findings"] or g2["privacy"]["findings"]:
+        raise SystemExit("release gate failed on the generated index files")
+    paths = sorted((p.relative_to(tmp).as_posix() for p in tmp.rglob("*") if p.is_file()),
+                   key=str.encode)
+    (tmp / "SHA256SUMS").write_text(
+        "".join(f"{sha256((tmp / p).read_bytes())}  {p}\n" for p in paths))
+    if out.exists():
+        shutil.rmtree(out)
+    tmp.rename(out)
+    return manifest
+
+
+def verify(d: Path, index: Path | None = None) -> list[str]:
+    """Problems found in a built folder; an empty list means it holds."""
+    bad: list[str] = []
+    m = json.loads((d / "MANIFEST.json").read_text())
+    if m.get("schema") != SCHEMA:
+        return [f"MANIFEST.json schema is {m.get('schema')!r}, expected {SCHEMA!r}"]
+    on_disk = {p.relative_to(d).as_posix() for p in d.rglob("*") if p.is_file()}
+    if any(p.is_symlink() for p in d.rglob("*")):
+        bad.append("the folder holds a symlink")
+    sums = dict(reversed(ln.split("  ", 1)) for ln in (d / "SHA256SUMS").read_text().splitlines())
+    if set(sums) != on_disk - {"SHA256SUMS"}:
+        bad.append(f"SHA256SUMS and the folder differ on {sorted(set(sums) ^ (on_disk - {'SHA256SUMS'}))[:5]}")
+    for p, h in sums.items():
+        if (d / p).is_file() and sha256((d / p).read_bytes()) != h:
+            bad.append(f"{p}: sha256 differs from SHA256SUMS")
+    listed = {f["path"]: f for f in m["loose"]["files"] + m["release"]["files"]}
+    if set(listed) | set(ROOT_FILES) != on_disk:
+        bad.append(f"MANIFEST.json and the folder differ on "
+                   f"{sorted((set(listed) | set(ROOT_FILES)) ^ on_disk)[:5]}")
+    for p, f in listed.items():
+        if (d / p).is_file() and (f["bytes"], f["sha256"]) != (
+                (d / p).stat().st_size, sha256((d / p).read_bytes())):
+            bad.append(f"{p}: size or sha256 differs from MANIFEST.json")
+    outside = sorted(p for p in on_disk if p not in ROOT_FILES and not p.startswith(VERSION + "/"))
+    if outside:
+        bad.append(f"paths outside {VERSION}/: {outside[:5]}")
+    for f in m["loose"]["files"]:
+        if f["path"] != f"{VERSION}/{f['source_path']}" or not is_loose(f["source_path"]):
+            bad.append(f"{f['path']}: not a loose copy the rule allows")
+
+    rel_dir = d / VERSION / "release"
+    if not (rel_dir / "RELEASE.json").is_file():
+        return bad + ["v2.2/release/RELEASE.json is missing"]
+    bad += [f"release: {p}" for p in br.verify(rel_dir)]
+    rel = json.loads((rel_dir / "RELEASE.json").read_text())
+    if rel["source"] != m["source"] or \
+            sha256((rel_dir / "RELEASE.json").read_bytes()) != m["release"]["release_json_sha256"]:
+        bad.append("MANIFEST.json and v2.2/release/RELEASE.json name different builds")
+    in_bundles = dict(reversed(ln.split("  ", 1))
+                      for ln in (rel_dir / "FILES.sha256").read_text().splitlines())
+    for f in m["loose"]["files"]:
+        on = d / f["path"]
+        if on.is_file() and in_bundles.get(f["source_path"]) != sha256(on.read_bytes()):
+            bad.append(f"{f['path']}: differs from the copy in the bundles")
+    for c in m["configs"]:
+        p = d / c["path"]
+        if not p.is_file():
+            bad.append(f"{c['path']}: config file missing")
+            continue
+        data = p.read_bytes()
+        try:
+            n = sum(isinstance(json.loads(ln), dict) for ln in data.decode().splitlines()
+                    if ln.strip())
+        except ValueError:
+            n = -1
+        if (n, sha256(data)) != (c["rows"], c["sha256"]):
+            bad.append(f"{c['path']}: rows or sha256 differ from MANIFEST.json")
+    sp = d / m["summary"]["path"]
+    if not sp.is_file() or sha256(sp.read_bytes()) != m["summary"]["sha256"] or \
+            summary_excerpt(sp.read_text()) != m["summary"]["excerpt"]:
+        bad.append("the status excerpt is not what the copied SUMMARY.md gives")
+    if (d / "README.md").read_text() != render_readme(m):
+        bad.append("README.md is not what MANIFEST.json renders to")
+    if (d / "VERSIONS.json").read_bytes() != dumps(render_versions(m)):
+        bad.append("VERSIONS.json is not what MANIFEST.json renders to")
+    if index is not None:
+        for name in INDEX_FILES:
+            if not (index / name).is_file():
+                bad.append(f"{index / name} is missing")
+            elif (index / name).read_bytes() != (d / name).read_bytes():
+                bad.append(f"{index / name} differs from the built {name}")
+    return bad
+
+
+# ------------------------------------------------------------------ upload plan
+def credentials_present(env=os.environ) -> dict:
+    """Whether a token is available, and from where. The token itself is never read."""
+    home = Path(env.get("HF_HOME") or Path.home() / ".cache" / "huggingface")
+    token_file = Path(env.get("HF_TOKEN_PATH") or home / "token")
+    sources = [n for n in ("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN") if env.get(n)]
+    if token_file.is_file() and token_file.stat().st_size:
+        sources.append("token file")
+    return {"present": bool(sources), "sources": sources}
+
+
+def _get(url: str):
+    req = urllib.request.Request(url, headers={"User-Agent": "malha-build-hf-artifacts"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read()), r.headers.get("Link", "")
+
+
+def remote_state(repo_id: str, repo_type: str = REPO_TYPE) -> dict:
+    """Public, unauthenticated read of the target repository as it is now."""
+    api = f"https://huggingface.co/api/{repo_type}s/{repo_id}"
+    try:
+        info, _ = _get(api)
+    except urllib.error.HTTPError as e:
+        return {"observed": True, "exists": False, "http_status": e.code}
+    refs, _ = _get(api + "/refs")
+    paths: dict[str, int] = {}
+    url = api + f"/tree/{info['sha']}?recursive=true"
+    while url:
+        page, link = _get(url)
+        paths.update({x["path"]: x.get("size", 0) for x in page if x["type"] == "file"})
+        url = next((part.split(";")[0].strip(" <>") for part in link.split(",")
+                    if 'rel="next"' in part), None)
+    top: dict[str, int] = {}
+    for p in paths:
+        top[p.split("/")[0]] = top.get(p.split("/")[0], 0) + 1
+    return {"observed": True, "exists": True, "repo_id": repo_id, "repo_type": repo_type,
+            "sha": info["sha"], "last_modified": info.get("lastModified"),
+            "private": info.get("private"), "tags": sorted(t["name"] for t in refs.get("tags", [])),
+            "n_files": len(paths), "top_level": dict(sorted(top.items())), "paths": sorted(paths)}
+
+
+def plan(d: Path, remote: dict | None, creds: dict) -> dict:
+    m = json.loads((d / "MANIFEST.json").read_text())
+    tgt, commit = m["target"], m["source"]["commit"]
+    ours = {p.relative_to(d).as_posix() for p in d.rglob("*") if p.is_file()}
+    known = bool(remote and remote.get("exists"))
+    theirs = set(remote["paths"]) if known else set()
+    overwritten = sorted(ours & theirs)
+    blockers = []
+    if any(p.startswith(VERSION + "/") for p in theirs):
+        blockers.append(f"the remote already has paths under {VERSION}/; decide what to do with them first")
+    unexpected = [p for p in overwritten if p not in ROOT_FILES]
+    if unexpected:
+        blockers.append(f"the upload would overwrite remote paths that are not root index files: {unexpected[:5]}")
+    if known and NEW_TAG in remote["tags"]:
+        blockers.append(f"the remote tag {NEW_TAG} already exists")
+    rid, typ = tgt["repo_id"], f"--repo-type {tgt['repo_type']}"
+    steps = [("confirm the account that will write", f"{HF_CLI} auth whoami")]
+    if not known:
+        steps.append((f"IF the repository has a history: freeze its head as tag {STALE_TAG} first",
+                      f"{HF_CLI} repos tag create {rid} {STALE_TAG} {typ} -m "
+                      + shlex.quote(f"v2.1 artifacts, stale since {VERSION}")))
+    elif STALE_TAG not in remote["tags"]:
+        steps.append((f"freeze the present v2.1 head as tag {STALE_TAG} (its card stays readable there)",
+                      f"{HF_CLI} repos tag create {rid} {STALE_TAG} {typ} --revision {remote['sha']} -m "
+                      + shlex.quote(f"v2.1 artifacts, stale since {VERSION}")))
+    steps += [
+        (f"add {VERSION}/ and replace the root index files; no remote path is deleted",
+         f"{HF_CLI} upload {rid} . . {typ} --commit-message "
+         + shlex.quote(f"{VERSION} exploratory artifacts from malha@{commit[:12]}")),
+        ("tag the new head", f"{HF_CLI} repos tag create {rid} {NEW_TAG} {typ} -m "
+         + shlex.quote(f"malha {VERSION} exploratory artifacts, source commit {commit}")),
+        ("download what was published and check it against the local checksums",
+         f"{HF_CLI} download {rid} {typ} --revision {NEW_TAG} --include '{VERSION}/*' "
+         + " ".join(f"--include {n}" for n in ROOT_FILES) + " --local-dir ../hf-roundtrip"
+         + " && (cd ../hf-roundtrip && sha256sum -c --quiet SHA256SUMS)"),
+    ]
+    return {
+        "schema": "malha-hf-upload-plan/1", "mode": "dry-run", "uploaded": False,
+        "source_commit": commit, "target": tgt,
+        "manifest_sha256": sha256((d / "MANIFEST.json").read_bytes()),
+        "sha256sums_sha256": sha256((d / "SHA256SUMS").read_bytes()),
+        "local": {"n_files": len(ours), "bytes": sum((d / p).stat().st_size for p in ours)},
+        "credentials": creds, "remote_observed": known,
+        "remote": ({k: v for k, v in remote.items() if k != "paths"} if remote else None),
+        "effect": {"added": len(ours - theirs), "overwritten": overwritten, "deleted": 0,
+                   "remote_paths_left_untouched": len(theirs - ours)} if known else None,
+        "blockers": blockers,
+        "run_from": "the built folder (the directory that holds MANIFEST.json)",
+        "steps": [{"what": w, "command": c} for w, c in steps],
+    }
+
+
+def render_plan(p: dict) -> str:
+    r, e, t = p["remote"], p["effect"], p["target"]
+    cred = ("present (" + ", ".join(p["credentials"]["sources"]) + ")"
+            if p["credentials"]["present"] else "none on this machine")
+    lines = [
+        "# Upload plan — malha v2.2 Hugging Face artifacts", "",
+        "Generated by `scripts/build_hf_artifacts.py upload`; do not edit by hand.", "",
+        f"**Nothing was uploaded.** Mode: {p['mode']}. Hugging Face credentials: {cred}.", "",
+        "| | |", "|---|---|",
+        f"| target | `{t['repo_type']}s/{t['repo_id']}` |",
+        f"| source commit | `{p['source_commit']}` |",
+        f"| local folder | {p['local']['n_files']} files, {p['local']['bytes']:,} bytes |",
+        f"| `MANIFEST.json` sha256 | `{p['manifest_sha256']}` |",
+        f"| `SHA256SUMS` sha256 | `{p['sha256sums_sha256']}` |", "",
+    ]
+    if p["remote_observed"]:
+        lines += [
+            f"## Remote as observed (public API, no token) at {r['observed_at']}", "",
+            "| | |", "|---|---|",
+            f"| head | `{r['sha']}` (last modified {r['last_modified']}) |",
+            f"| files | {r['n_files']} |",
+            f"| top level | {', '.join(f'`{k}` ({v})' for k, v in r['top_level'].items())} |",
+            f"| tags | {', '.join(f'`{x}`' for x in r['tags']) or 'none'} |", "",
+            "## Effect of the upload", "",
+            f"- added: {e['added']} paths",
+            (f"- overwritten: {len(e['overwritten'])} "
+            f"({', '.join(f'`{x}`' for x in e['overwritten']) or 'none'})"),
+            f"- deleted: {e['deleted']}",
+            f"- remote paths left untouched (v2.1, stale): {e['remote_paths_left_untouched']}", "",
+        ]
+    else:
+        lines += ["## Remote", "", ("The remote repository was not read (offline run or it does "
+                  "not exist); rerun without `--offline` before uploading."), ""]
+    lines += ["## Blockers", ""] + ([f"- {b}" for b in p["blockers"]] or ["None found."]) + [""]
+    lines += ["## Commands", "", (f"Run from {p['run_from']}, after "
+              "`uv run python scripts/build_hf_artifacts.py verify --dir <folder> --index release/hf-v2.2`"
+              " passes. `hf auth login` once if step 1 fails."), ""]
+    for i, s in enumerate(p["steps"], 1):
+        lines += [f"{i}. {s['what']}", "", "```bash", s["command"], "```", ""]
+    lines += [
+        "Or, on a machine that has credentials, the same steps in one call:", "", "```bash",
+        "uv run python scripts/build_hf_artifacts.py upload --dir <folder> --index release/hf-v2.2 --execute",
+        "```", "",
+        "## Not covered", "",
+        ("- The other repositories of the D022 collection (`malha-traces`, the 8B adapter) are "
+        "v2.1 and get no v2.2 content; they are not touched."),
+        "- The collection page and its description are edited by hand on the website.",
+        f"- After the upload, `README.md` at `main` is the v2.2 card; the v2.1 card is at tag `{t['stale_tag']}`.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def cmd_upload(a) -> int:
+    d = Path(a.dir)
+    bad = verify(d, Path(a.index) if a.index else None)
+    if bad:
+        print("\n".join(bad))
+        raise SystemExit("the folder does not verify; no plan written")
+    creds = credentials_present()
+    remote = None
+    if not a.offline:
+        remote = remote_state(json.loads((d / "MANIFEST.json").read_text())["target"]["repo_id"])
+        remote["observed_at"] = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    p = plan(d, remote, creds)
+    dest = Path(a.index) if a.index else d.parent
+    if not a.execute:
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / "UPLOAD_PLAN.md").write_text(render_plan(p))
+        (dest / "UPLOAD_PLAN.json").write_bytes(dumps(p))
+        if remote:
+            (dest / "REMOTE_STATE.json").write_bytes(dumps(remote))
+        print(f"dry run: nothing uploaded; credentials {'present' if creds['present'] else 'absent'}; "
+              f"{len(p['blockers'])} blockers; plan in {dest / 'UPLOAD_PLAN.md'}")
+        return 0
+    if not creds["present"]:
+        raise SystemExit("--execute needs Hugging Face credentials already on this machine "
+                         "(HF_TOKEN or `hf auth login`); none found, nothing uploaded")
+    if not p["remote_observed"] or p["blockers"]:
+        raise SystemExit("--execute needs an observed remote and no blockers:\n"
+                         + "\n".join(p["blockers"]))
+    for s in p["steps"]:
+        print("+ " + s["command"])
+        subprocess.run(s["command"], shell=True, check=True, cwd=d)
+    print(f"uploaded {p['local']['n_files']} files to {p['target']['repo_id']} and verified the round trip")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build", help="assemble the folder from a git commit")
+    b.add_argument("--ref", default="HEAD")
+    b.add_argument("--out", default="dist/hf/malha-v2.2")
+    b.add_argument("--repo-id", default=REPO_ID)
+    b.add_argument("--index", default=None, help="also copy the four root index files here (to commit)")
+    v = sub.add_parser("verify", help="check a built folder against itself")
+    u = sub.add_parser("upload", help="dry-run upload plan; --execute only with credentials present")
+    u.add_argument("--offline", action="store_true", help="do not read the public remote state")
+    u.add_argument("--execute", action="store_true")
+    for s in (v, u):
+        s.add_argument("--dir", default="dist/hf/malha-v2.2")
+        s.add_argument("--index", default=None, help="committed index that must match the folder")
+    a = ap.parse_args(argv)
+    if a.cmd == "build":
+        out = Path(a.out)
+        m = build(a.ref, out, repo_id=a.repo_id)
+        bad = verify(out)
+        if bad:
+            print("\n".join(bad))
+            raise SystemExit("the folder just built does not verify")
+        if a.index:
+            Path(a.index).mkdir(parents=True, exist_ok=True)
+            for name in INDEX_FILES:
+                (Path(a.index) / name).write_bytes((out / name).read_bytes())
+        print(f"hf folder {VERSION} of {m['source']['commit'][:12]}: {m['totals']['n_files']} files, "
+              f"{m['totals']['bytes']:,} bytes -> {out}")
+        return 0
+    if a.cmd == "verify":
+        bad = verify(Path(a.dir), Path(a.index) if a.index else None)
+        print("\n".join(bad) if bad else f"{a.dir}: holds")
+        return 1 if bad else 0
+    return cmd_upload(a)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

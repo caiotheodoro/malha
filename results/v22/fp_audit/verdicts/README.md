@@ -11,3 +11,8 @@ ignored. The codes and the procedure are in `docs/FP_AUDIT.md`. Do not open
 
 A model's judgment is not a hand audit (AGENTS.md rule 7). Do not place
 model-produced verdicts here.
+
+Reviewer guide: `docs/FP_AUDIT_REVIEWER.md`. Evidence sheets for the sampled
+items: `../evidence/INDEX.md`. `uv run python scripts/check_v22_fp_verdicts.py
+--template <id>` starts a sheet with its attestation, and the same script
+without arguments checks every sheet filed here (D071).

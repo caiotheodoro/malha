@@ -2258,3 +2258,77 @@ Reversal clause: delete `scripts/v22_missing_cells_backtest.py`,
 `docs/V22_MISSING_CELLS_BACKTEST.md`, and revert `scripts/v22_missing_cells.py`
 and `tests/test_v22_missing_cells.py` to their D066 state, then rerun `plan`;
 no other artifact reads them. D066 is kept.
+
+## D071 — POST HOC: the false-positive hand audit gets evidence sheets, a reviewer guide and a sheet checker; still no human verdict (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no shard, no sealed result input and no earlier entry of this
+file. `scripts/build_v22_fp_audit.py`, the D064 sample, sheets, key, report
+and tables are byte-identical to before. No episode was run or rescored and
+no reported number changes. Numbers are not repeated here; each bullet names
+the artifact that holds them.
+
+- **What was open.** D064 issued blind sheets that give, per sampled false
+  positive, the class, the citation strings and the agent's text. To judge a
+  row a person had to regenerate the world, find each cited record by hand and
+  find the ledger lines behind a cited document. Nothing checked a returned
+  sheet beyond the code being in the codebook, and nothing recorded whether a
+  person had judged it.
+- **What is added, for the reviewer.** `scripts/build_v22_fp_evidence.py`
+  regenerates the worlds of the sample into a scratch directory, stops unless
+  every `world_hash` equals the committed `POOL_MANIFEST.json`, and writes
+  `results/v22/fp_audit/evidence/`: one Markdown sheet per sampled item, an
+  index, `evidence.jsonl` and `EVIDENCE_MANIFEST.json`. A sheet holds the
+  cited records with their file line numbers and parent/child lines, the
+  participant and account lines they refer to, the records linked by document
+  number (ledger postings, ECD lançamentos, EFD documents, NF-e XML fields,
+  scan and OCR text), the two class descriptions, the regeneration command and
+  a table of where each checkable token of the claim occurs. `--packet` writes
+  a local HTML copy with the scan images; it is not committed.
+  `docs/FP_AUDIT_REVIEWER.md` is the reviewer guide: who may judge, what may
+  be opened, the decision order for the five codes, and how to finish.
+- **What is added, for intake.** `scripts/check_v22_fp_verdicts.py` checks
+  every sheet under `verdicts/`: rows and issued columns equal the issued
+  sheet, code, date, auditor and `evidence_checked` are present and well
+  formed, the auditor id does not name a model or program, and a judged sheet
+  has an attestation file stating that a person judged it, whether the key or
+  truth was opened first, and any model assistance. It warns (W01–W09, listed
+  in the guide) where a verdict and the program's record lookup point in
+  different directions or a required note is missing, and writes a two-rater
+  disagreement worksheet with blank resolution columns. Both scripts run from
+  `scripts/rebuild_v22.sh` (the evidence in its offline `--check` mode).
+  `tests/test_v22_fp_evidence.py` covers both.
+- **Blinding.** The evidence builder reads the blind primary sheet, the
+  committed pool designs and manifests, `taxonomy.json`, and six kinds of
+  world file through an allow-list (the files the agent had). It does not
+  read `sheets/key.csv`, `fp_population.jsonl`, or a world's `defects.json`,
+  `truth/` or `world.json`; a test observes the files opened while a record
+  is built. The sheets therefore carry no arm, model, mechanical category or
+  injected-defect information.
+- **What this is not.** No verdict was entered: `verdicts/` still holds only
+  its README, `REPORT.md` still says the audit is not done, and the D064 bound
+  is unchanged. The token table and the citation status are string lookups by
+  a program; they are counted in `EVIDENCE_MANIFEST.json` over all sampled
+  items together, are not broken down by arm, and are not an estimate of how
+  many claims are true. A citation marked not found is not evidence that the
+  claim is false (a claim about a missing lançamento number cites a record
+  that is rightly absent; the sheet then shows the neighbouring numbers). The
+  checker's warnings never set or change a verdict, and an auditor id or an
+  attestation is a statement by the person filing it, not something a program
+  can verify.
+- **Limits.** The evidence depends on the OCR engine: the noisy worlds need
+  Tesseract 5.x and the manifest records the version used; the world hash
+  check is what ties a sheet to the committed pool. OCR words are regrouped
+  into lines by their boxes for reading, which can misplace a word; the image
+  is the evidence. Linked records are found by document number only, capped
+  per item as the manifest states. The reviewer guide's decision order is new
+  wording for the D064 codebook, written after the results were known and
+  before any verdict exists; it does not change the codes or which codes count
+  as defensible.
+
+Reversal clause: delete `results/v22/fp_audit/evidence/`, the two scripts,
+the guide, the test and the two lines in `scripts/rebuild_v22.sh`; D064 is
+then as it was. If a completed sheet shows the decision order or a warning
+steered verdicts, the affected rule is withdrawn by a dated entry and the
+sheet is reported with the rule it was judged under.

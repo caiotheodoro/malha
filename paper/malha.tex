@@ -254,7 +254,9 @@ result as it stands: the status of each is stated where it is reported.
   date format the floor's stamp pattern does not parse; on the semantically reworded
   classes the agent finds \vttHfiveSemTP{} of \vttHfiveSemN{} defects and, without
   the date-format class, is not cheaper (\vttHfiveNoSurfDelta{}
-  \vttHfiveNoSurfCI{}, post hoc). The oracle guard of this study failed, so every one of these
+  \vttHfiveNoSurfCI{}, post hoc); against a floor that parses that format, run
+  post hoc, the registered direction is not resolved
+  (\vphDateTolDelta{} \vphDateTolCI{}). The oracle guard of this study failed, so every one of these
   readings is exploratory.
 \item \textbf{Why 8B imitation and bounded local RL still fail (\S\ref{sec:trainability}).}
   Supervised fine-tuning on verified traces produces format-perfect policies that emit
@@ -1415,8 +1417,9 @@ the generator. All of that is true, and the H5 cell was built to show it. What t
 cell shows instead is narrower: the agent is cheaper than every frozen floor there
 because of a date format the floors' stamp pattern does not parse, and on the
 classes whose meaning was reworded it finds \vttHfiveSemTP{} of \vttHfiveSemN{}
-defects and is not cheaper once the date-format class is set aside
-(\vttHfiveNoSurfDelta{} \vttHfiveNoSurfCI{}, post hoc). The objection therefore
+defects and is not cheaper once the date-format class is set aside, or once the
+floor is given a parser for that format
+(\vttHfiveNoSurfDelta{} \vttHfiveNoSurfCI{} either way, post hoc). The objection therefore
 stands untested rather than answered in the registered design: the semantic-only
 slice is positive post hoc (\vttHfiveSemOnlyDelta{} \vttHfiveSemOnlyCI{}), but it
 does not pay for the agent's losses on unreworded classes and false positives, and a

@@ -14,7 +14,7 @@ $PY scripts/build_v22_registered.py
 $PY scripts/build_v22_posthoc.py
 # H5 by defect class, the date-format split and the texture false positives (D058)
 $PY scripts/build_v22_h5.py
-# post hoc sensitivity of the s.9.3 texture count to its definition (D059-texture-fp)
+# post hoc sensitivity of the s.9.3 texture count to its definition (D063)
 $PY scripts/build_v22_texture_fp.py
 $PY scripts/build_v22_paper.py
 # post hoc robustness: world-level deltas, jackknife, interval methods, price sensitivity (D062)

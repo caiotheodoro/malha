@@ -1713,7 +1713,7 @@ Reversal clause: delete `scripts/build_v22_robustness.py`, its line in
 `results/v22/robustness/`; the registered artifacts and the paper are
 unaffected.
 
-## D059-texture-fp — the texture false-positive count is checked against its own definition; post hoc slices added, no reported number changed (2026-11-30)
+## D063 — the texture false-positive count is checked against its own definition; post hoc slices added, no reported number changed (2026-11-30)
 
 The suffix names the work lane: this entry was written in parallel with others
 that may also take the next number, and it is to be renumbered when they are

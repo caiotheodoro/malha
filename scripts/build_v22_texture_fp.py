@@ -2,7 +2,7 @@
 
     uv run python scripts/build_v22_texture_fp.py
 
-docs/DECISIONS.md D059-texture-fp. Section 9.3 registers the count; the rule
+docs/DECISIONS.md D063. Section 9.3 registers the count; the rule
 that ties a false positive to a texture item was written after the rows existed
 (D058). This script asks how much of the reported count is that rule. It reads
 only committed files: the episode rows, the texture inventory, the scan
@@ -380,7 +380,7 @@ def analyse(episodes: Path = V22 / "episodes_v22.jsonl", h5_path: Path = H5,
 
     return {
         "schema": SCHEMA, "generated_by": SCRIPT, "status": "post_hoc",
-        "decision": "docs/DECISIONS.md D059-texture-fp",
+        "decision": "docs/DECISIONS.md D063",
         "inputs": {"episodes": H.rel(episodes), "texture_inventory": H.rel(texture),
                    "scan_inventory": H.rel(scans_path), "h5_decomposition": H.rel(h5_path)},
         "convention": ("counts over the cell; nothing here is registered beyond the existence of "
@@ -600,7 +600,7 @@ def table(h: dict) -> str:
             "any reworded class", "any class"]
     return T.tabular("llrrrr", head, body, H.rel(OUT),
                      "agent false positives tied to benign texture, findings / distinct items; "
-                     "post hoc sensitivity of the s.9.3 count, D059-texture-fp"
+                     "post hoc sensitivity of the s.9.3 count, D063"
                      ).replace(T.SCRIPT, SCRIPT, 1)
 
 

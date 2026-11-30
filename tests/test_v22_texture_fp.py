@@ -1,4 +1,4 @@
-"""Sensitivity of the benign-texture false-positive count (D059-texture-fp).
+"""Sensitivity of the benign-texture false-positive count (D063).
 
 Committed rows and inventories only: no world, no model. The D058 reading is
 the fixed point; every other reading must nest around it."""
@@ -288,4 +288,4 @@ def test_the_build_is_wired_and_touches_no_input():
         assert f'"{frozen}").write' not in src
     assert src.count("write_text") == 3                                   # artifact, markdown, table
     dec = (REPO / "docs" / "DECISIONS.md").read_text()
-    assert "## D059-texture-fp" in dec and "Reversal clause" in dec.split("## D059-texture-fp")[1]
+    assert "## D063" in dec and "Reversal clause" in dec.split("## D063")[1]

@@ -2267,7 +2267,7 @@
   "pool": "v22_subtle"
  },
  "convention": "counts over the cell; nothing here is registered beyond the existence of the s.9.3 count; the primary reading is D058's and is reproduced exactly",
- "decision": "docs/DECISIONS.md D059-texture-fp",
+ "decision": "docs/DECISIONS.md D063",
  "definition_checks": {
   "arms_agree_on_injected_defects": true,
   "scans_listed_under_two_kinds": 0,

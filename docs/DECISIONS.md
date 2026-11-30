@@ -2603,3 +2603,78 @@ no other artifact reads them.
 Reversal clause: delete `scripts/build_hf_artifacts.py`,
 `tests/test_hf_artifacts.py`, `release/hf-v2.2/` and the three Makefile
 targets; nothing else depends on them and no remote state was changed.
+
+## D077 — wave-2 integration: nine lanes merged whole, one ported in part, entries renumbered (2026-11-30)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input (`make frozen-gate BASE=<wave-1 head>` and
+`BASE=<snapshot>` pass with sealed inputs). No episode was run, rerun, dropped
+or rescored and no registered point, interval, decision or status changes.
+Numbers are not repeated here. Nothing was tagged, uploaded, deposited,
+submitted or opened as a pull request.
+
+- **What was merged.** As merge commits on `hillclimb/w2-integrated-malha`,
+  each from the wave-1 head: `generator-integration`, `seed521`,
+  `missing-cells-measure`, `fp-adjudication`, `h5-prose-integration`,
+  `provenance-consistency`, `release-index`, `arxiv-package`,
+  `hf-v22-artifacts`.
+- **Renumbering.** All ten lanes appended an entry numbered D068; none edited
+  an earlier entry (each lane's file begins with the wave-1 file, byte for
+  byte). They are kept whole and numbered in merge order by the D067 rule:
+  D068 generator-integration (unchanged), D069 seed521, D070
+  missing-cells-measure, D071 fp-adjudication, D072 h5-prose-integration, D073
+  provenance-consistency, D074 release-index, D075 arxiv-package, D076
+  hf-v22-artifacts. The references in each lane's own scripts, tests and docs
+  were changed with the heading and the generators rerun, so generated files
+  carry the number their generator writes.
+- **Ported in part: `adversarial-readiness` (worker head f92c5993).** That lane
+  and `h5-prose-integration` both carried the D065 measurement into the paper,
+  each with its own macros, paragraph, table and SUMMARY section. Merging both
+  would print the same measurement twice from two generators. The D072 digest
+  is kept as the one mechanism because it also carries D062, D063 and D064.
+  From `adversarial-readiness` the integration took what D072 lacked: the
+  corrected sentences in `docs/HANDOFF.md`, `llms.txt`, `paper/blog.md` and the
+  README lead; the clause in the paper's contribution list and in the
+  discussion (written with the D072 macros); and its regression test, reduced
+  to the stale-denial, artifact and front-matter checks
+  (`tests/test_h5_date_floor_disclosure.py`). Not taken: its changes to
+  `paper/build_v22_prose.py` and `scripts/build_v22_paper.py`, its table
+  `v22_h5_date_floor`, its `\vttHfiveDateTol*` macros, its PDFs and its
+  decision entry, whose text describes those files. The finding it recorded is
+  this: after D067 the paper, README, HANDOFF, `llms.txt` and blog denied a
+  measurement the repository held, and that measurement is unfavourable to the
+  only cell where an agent is ahead of the strong floor.
+- **Conflicts.** `Makefile` (four lanes; targets combined, `validate` keeps
+  every gate). `paper/malha.tex` and `paper/V22_HOOKS.md` (D072 and D073; both
+  sides kept, the decision range is the generated macro of D073).
+  `scripts/rebuild_v22.sh` merged without conflict and runs the steps of D071
+  and D072.
+- **Regenerated at the integrated head.** The tag audit and its generated
+  statement (D073), the PDFs, the arXiv manifest (D075), the release index
+  (D074) and the Hugging Face index (D076). The last three name the commit they
+  were built from, which is the parent of the commit that stores them.
+- **A pre-existing test assertion was changed by D073** and is kept changed:
+  it required a sentence the tag audit contradicts. **D072 changed one
+  assertion** of `tests/test_v22_analysis_scripts.py` from whole-file equality
+  of `SUMMARY.md` to equality of the part before the digest section; the digest
+  section has its own test.
+- **Wave-1 open items (docs/W1_INTEGRATION_REPORT.md) and where they stand.**
+  Closed: D062, D063, D065 cited from paper, README and SUMMARY (D072); tag
+  statements in the paper appendix, `.zenodo.json` and README corrected and the
+  decision range generated (D073; D058 itself is not edited, one sentence is
+  superseded); release index regenerated from this branch and the two release
+  tools reduced to one engine (D074); legacy seed-521 gate failure diagnosed,
+  not fixed (D069); tectonic build exercised (D075); generator-realism lane
+  evaluated and merged (D068). Still open: the hand audit of the sampled false
+  positives is not done (D064, D071 give the frame and the evidence, a person
+  has to judge); no missing cell was measured (D066, D070: no provider
+  credential); the GitHub Actions workflow has not been observed running;
+  `prereg-v3` is absent from the remote, so the v2.2 freeze is checkable by
+  content hash only.
+
+Reversal clause: any lane can be withdrawn by its own reversal clause; its
+number is then left unused, not reassigned. Withdrawing D072 also withdraws
+the ported clauses and test above, which use its macros. If the integration is
+abandoned, the worker branches are unchanged and carry their original
+numbering.

@@ -1,0 +1,741 @@
+{
+ "backtests": [
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 8,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 60,
+   "n_target_units": 30,
+   "note": "clean noise; the open cells are noisy_scan",
+   "pattern": "cross_pool",
+   "reference": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash",
+   "target": "results/v22/glm_agent_shards/v22_subtle/clean/agent_v2_fixed+glm-flash",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 0.7474,
+    "measured_over_predicted_mean": 0.9093,
+    "measured_total": 5486570,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 12470430,
+    "predicted_total_at_reference_mean": 6033658.0,
+    "target_units_above_reference_max": 0
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 0.765,
+    "measured_over_predicted_mean": 1.0041,
+    "measured_total": 0.9464,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 1.8843,
+    "predicted_total_at_reference_mean": 0.9426,
+    "target_units_above_reference_max": 0
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 15,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 60,
+   "n_target_units": 60,
+   "note": "glm-flash variants; the open cell is deepseek ledger -> sql",
+   "pattern": "cross_variant",
+   "reference": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash",
+   "target": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 0.4851,
+    "measured_over_predicted_mean": 0.9703,
+    "measured_total": 12193339,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 44432940,
+    "predicted_total_at_reference_mean": 12566902.0,
+    "target_units_above_reference_max": 0
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 0.5539,
+    "measured_over_predicted_mean": 0.9659,
+    "measured_total": 2.1642,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 7.2545,
+    "predicted_total_at_reference_mean": 2.2405,
+    "target_units_above_reference_max": 0
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 15,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 60,
+   "n_target_units": 60,
+   "note": "glm-flash variants; the open cell is deepseek ledger -> sql",
+   "pattern": "cross_variant",
+   "reference": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash",
+   "target": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 0.658,
+    "measured_over_predicted_mean": 1.2633,
+    "measured_total": 15875940,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 44432940,
+    "predicted_total_at_reference_mean": 12566902.0,
+    "target_units_above_reference_max": 0
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 0.6883,
+    "measured_over_predicted_mean": 1.2021,
+    "measured_total": 2.6932,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 7.2545,
+    "predicted_total_at_reference_mean": 2.2405,
+    "target_units_above_reference_max": 0
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 15,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 60,
+   "n_target_units": 60,
+   "note": "glm-flash variants; the open cell is deepseek ledger -> sql",
+   "pattern": "cross_variant",
+   "reference": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash",
+   "target": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 2.0614,
+    "measured_over_predicted_mean": 1.0306,
+    "measured_total": 12566902,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 21554700,
+    "predicted_total_at_reference_mean": 12193339.0,
+    "target_units_above_reference_max": 2
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 1.8055,
+    "measured_over_predicted_mean": 1.0353,
+    "measured_total": 2.2405,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 4.018,
+    "predicted_total_at_reference_mean": 2.1642,
+    "target_units_above_reference_max": 2
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 15,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 60,
+   "n_target_units": 60,
+   "note": "glm-flash variants; the open cell is deepseek ledger -> sql",
+   "pattern": "cross_variant",
+   "reference": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash",
+   "target": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 1.3564,
+    "measured_over_predicted_mean": 1.302,
+    "measured_total": 15875940,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 21554700,
+    "predicted_total_at_reference_mean": 12193339.0,
+    "target_units_above_reference_max": 7
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 1.2426,
+    "measured_over_predicted_mean": 1.2445,
+    "measured_total": 2.6932,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 4.018,
+    "predicted_total_at_reference_mean": 2.1642,
+    "target_units_above_reference_max": 3
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 15,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 60,
+   "n_target_units": 60,
+   "note": "glm-flash variants; the open cell is deepseek ledger -> sql",
+   "pattern": "cross_variant",
+   "reference": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash",
+   "target": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 1.5197,
+    "measured_over_predicted_mean": 0.7916,
+    "measured_total": 12566902,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 29237460,
+    "predicted_total_at_reference_mean": 15875940.0,
+    "target_units_above_reference_max": 2
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 1.453,
+    "measured_over_predicted_mean": 0.8319,
+    "measured_total": 2.2405,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 4.9929,
+    "predicted_total_at_reference_mean": 2.6932,
+    "target_units_above_reference_max": 2
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 15,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 60,
+   "n_target_units": 60,
+   "note": "glm-flash variants; the open cell is deepseek ledger -> sql",
+   "pattern": "cross_variant",
+   "reference": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash",
+   "target": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 0.7372,
+    "measured_over_predicted_mean": 0.768,
+    "measured_total": 12193339,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 29237460,
+    "predicted_total_at_reference_mean": 15875940.0,
+    "target_units_above_reference_max": 0
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 0.8047,
+    "measured_over_predicted_mean": 0.8036,
+    "measured_total": 2.1642,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 4.9929,
+    "predicted_total_at_reference_mean": 2.6932,
+    "target_units_above_reference_max": 0
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 14,
+    "batches_above_guard_charge": 1,
+    "largest_overshoot_in_reference_max_units": 0.013,
+    "largest_overshoot_tokens": 3039
+   },
+   "n_reference_units": 7,
+   "n_target_units": 53,
+   "note": "glm-flash cells; the open cell is deepseek",
+   "pattern": "own_prefix",
+   "prefix_units": 7,
+   "reference": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash [first 7 in seed order]",
+   "target": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash [the rest]",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 1.7762,
+    "measured_over_predicted_mean": 1.0691,
+    "measured_total": 10740485,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 12403166,
+    "predicted_total_at_reference_mean": 10046014.0,
+    "target_units_above_reference_max": 10
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 1.7198,
+    "measured_over_predicted_mean": 1.0614,
+    "measured_total": 1.6766,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 1.9356,
+    "predicted_total_at_reference_mean": 1.5796,
+    "target_units_above_reference_max": 9
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 6,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 7,
+   "n_target_units": 23,
+   "note": "glm-flash cells; the open cell is deepseek",
+   "pattern": "own_prefix",
+   "prefix_units": 7,
+   "reference": "results/v22/glm_agent_shards/v22_subtle/clean/agent_v2_fixed+glm-flash [first 7 in seed order]",
+   "target": "results/v22/glm_agent_shards/v22_subtle/clean/agent_v2_fixed+glm-flash [the rest]",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 1.1449,
+    "measured_over_predicted_mean": 1.0826,
+    "measured_total": 4282606,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 6241096,
+    "predicted_total_at_reference_mean": 3955882.0,
+    "target_units_above_reference_max": 1
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 1.0106,
+    "measured_over_predicted_mean": 0.968,
+    "measured_total": 0.72,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 1.0936,
+    "predicted_total_at_reference_mean": 0.7438,
+    "target_units_above_reference_max": 1
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 14,
+    "batches_above_guard_charge": 2,
+    "largest_overshoot_in_reference_max_units": 1.816,
+    "largest_overshoot_tokens": 416078
+   },
+   "n_reference_units": 7,
+   "n_target_units": 53,
+   "note": "glm-flash cells; the open cell is deepseek",
+   "pattern": "own_prefix",
+   "prefix_units": 7,
+   "reference": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash [first 7 in seed order]",
+   "target": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash [the rest]",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 3.2319,
+    "measured_over_predicted_mean": 0.9944,
+    "measured_total": 11093451,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 12144420,
+    "predicted_total_at_reference_mean": 11156129.0,
+    "target_units_above_reference_max": 14
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 3.4459,
+    "measured_over_predicted_mean": 1.1659,
+    "measured_total": 2.0125,
+    "measured_within_reference_max_total": false,
+    "predicted_total_at_reference_max": 1.8597,
+    "predicted_total_at_reference_mean": 1.7262,
+    "target_units_above_reference_max": 27
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 14,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 7,
+   "n_target_units": 53,
+   "note": "glm-flash cells; the open cell is deepseek",
+   "pattern": "own_prefix",
+   "prefix_units": 7,
+   "reference": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash [first 7 in seed order]",
+   "target": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash [the rest]",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 1.3608,
+    "measured_over_predicted_mean": 0.8857,
+    "measured_total": 10611020,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 13991735,
+    "predicted_total_at_reference_mean": 11980415.0,
+    "target_units_above_reference_max": 6
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 1.6121,
+    "measured_over_predicted_mean": 1.0264,
+    "measured_total": 1.9174,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 2.2016,
+    "predicted_total_at_reference_mean": 1.8681,
+    "target_units_above_reference_max": 11
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 4,
+    "batches": 14,
+    "batches_above_guard_charge": 2,
+    "largest_overshoot_in_reference_max_units": 0.368,
+    "largest_overshoot_tokens": 112458
+   },
+   "n_reference_units": 7,
+   "n_target_units": 53,
+   "note": "glm-flash cells; the open cell is deepseek",
+   "pattern": "own_prefix",
+   "prefix_units": 7,
+   "reference": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash [first 7 in seed order]",
+   "target": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash [the rest]",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 1.5958,
+    "measured_over_predicted_mean": 1.0732,
+    "measured_total": 14136202,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 16183974,
+    "predicted_total_at_reference_mean": 13172302.0,
+    "target_units_above_reference_max": 14
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 1.7717,
+    "measured_over_predicted_mean": 1.1873,
+    "measured_total": 2.4236,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 2.4893,
+    "predicted_total_at_reference_mean": 2.0414,
+    "target_units_above_reference_max": 19
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 20,
+    "batches": 16,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 284,
+   "n_target_units": 316,
+   "note": "prefix share 569/1200, as in open cell `vlm/v22/mild_scan`",
+   "pattern": "vlm_own_prefix",
+   "prefix_units": 284,
+   "reference": "vlm/subtle/mild_scan [first 284 ok requests]",
+   "target": "vlm/subtle/mild_scan [the rest]",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 0.9989,
+    "measured_over_predicted_mean": 0.9865,
+    "measured_total": 834584,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 1148976,
+    "predicted_total_at_reference_mean": 846019.0,
+    "target_units_above_reference_max": 0
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 0.9975,
+    "measured_over_predicted_mean": 0.9877,
+    "measured_total": 0.1682,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 0.253,
+    "predicted_total_at_reference_mean": 0.1703,
+    "target_units_above_reference_max": 0
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 20,
+    "batches": 4,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 535,
+   "n_target_units": 65,
+   "note": "prefix share 535/600, as in open cell `vlm/v22_subtle/noisy_scan`",
+   "pattern": "vlm_own_prefix",
+   "prefix_units": 535,
+   "reference": "vlm/subtle/mild_scan [first 535 ok requests]",
+   "target": "vlm/subtle/mild_scan [the rest]",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 0.9989,
+    "measured_over_predicted_mean": 1.0274,
+    "measured_total": 176993,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 236340,
+    "predicted_total_at_reference_mean": 172273.0,
+    "target_units_above_reference_max": 0
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 0.9975,
+    "measured_over_predicted_mean": 1.011,
+    "measured_total": 0.0351,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 0.052,
+    "predicted_total_at_reference_mean": 0.0348,
+    "target_units_above_reference_max": 0
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 20,
+    "batches": 32,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 569,
+   "n_target_units": 631,
+   "note": "prefix share 569/1200, as in open cell `vlm/v22/mild_scan`",
+   "pattern": "vlm_own_prefix",
+   "prefix_units": 569,
+   "reference": "vlm/confirmatory/noisy_scan [first 569 ok requests]",
+   "target": "vlm/confirmatory/noisy_scan [the rest]",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 1.0036,
+    "measured_over_predicted_mean": 0.9899,
+    "measured_total": 1653596,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 2292423,
+    "predicted_total_at_reference_mean": 1670460.0,
+    "target_units_above_reference_max": 2
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 1.0081,
+    "measured_over_predicted_mean": 0.988,
+    "measured_total": 0.3281,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 0.5042,
+    "predicted_total_at_reference_mean": 0.332,
+    "target_units_above_reference_max": 2
+   }
+  },
+  {
+   "guard_replay": {
+    "batch_units": 20,
+    "batches": 7,
+    "batches_above_guard_charge": 0,
+    "largest_overshoot_in_reference_max_units": 0.0,
+    "largest_overshoot_tokens": 0
+   },
+   "n_reference_units": 1070,
+   "n_target_units": 130,
+   "note": "prefix share 535/600, as in open cell `vlm/v22_subtle/noisy_scan`",
+   "pattern": "vlm_own_prefix",
+   "prefix_units": 1070,
+   "reference": "vlm/confirmatory/noisy_scan [first 1070 ok requests]",
+   "target": "vlm/confirmatory/noisy_scan [the rest]",
+   "tokens": {
+    "largest_target_unit_over_reference_max": 1.0036,
+    "measured_over_predicted_mean": 1.0264,
+    "measured_total": 350364,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 472290,
+    "predicted_total_at_reference_mean": 341348.0,
+    "target_units_above_reference_max": 2
+   },
+   "usd": {
+    "largest_target_unit_over_reference_max": 1.0081,
+    "measured_over_predicted_mean": 1.0402,
+    "measured_total": 0.0704,
+    "measured_within_reference_max_total": true,
+    "predicted_total_at_reference_max": 0.1039,
+    "predicted_total_at_reference_mean": 0.0677,
+    "target_units_above_reference_max": 2
+   }
+  }
+ ],
+ "by_pattern": {
+  "cross_pool": {
+   "batches": 8,
+   "batches_above_guard_charge": 0,
+   "largest_overshoot_in_reference_max_units": 0.0,
+   "n_backtests": 1,
+   "tokens": {
+    "max_total_exceeded": 0,
+    "max_total_held": 1,
+    "ratio_max": 0.9093,
+    "ratio_min": 0.9093,
+    "target_units": 30,
+    "target_units_above_reference_max": 0
+   },
+   "usd": {
+    "max_total_exceeded": 0,
+    "max_total_held": 1,
+    "ratio_max": 1.0041,
+    "ratio_min": 1.0041,
+    "target_units": 30,
+    "target_units_above_reference_max": 0
+   }
+  },
+  "cross_variant": {
+   "batches": 90,
+   "batches_above_guard_charge": 0,
+   "largest_overshoot_in_reference_max_units": 0.0,
+   "n_backtests": 6,
+   "tokens": {
+    "max_total_exceeded": 0,
+    "max_total_held": 6,
+    "ratio_max": 1.302,
+    "ratio_min": 0.768,
+    "target_units": 360,
+    "target_units_above_reference_max": 11
+   },
+   "usd": {
+    "max_total_exceeded": 0,
+    "max_total_held": 6,
+    "ratio_max": 1.2445,
+    "ratio_min": 0.8036,
+    "target_units": 360,
+    "target_units_above_reference_max": 7
+   }
+  },
+  "own_prefix": {
+   "batches": 62,
+   "batches_above_guard_charge": 5,
+   "largest_overshoot_in_reference_max_units": 1.816,
+   "n_backtests": 5,
+   "tokens": {
+    "max_total_exceeded": 0,
+    "max_total_held": 5,
+    "ratio_max": 1.0826,
+    "ratio_min": 0.8857,
+    "target_units": 235,
+    "target_units_above_reference_max": 45
+   },
+   "usd": {
+    "max_total_exceeded": 1,
+    "max_total_held": 4,
+    "ratio_max": 1.1873,
+    "ratio_min": 0.968,
+    "target_units": 235,
+    "target_units_above_reference_max": 67
+   }
+  },
+  "vlm_own_prefix": {
+   "batches": 59,
+   "batches_above_guard_charge": 0,
+   "largest_overshoot_in_reference_max_units": 0.0,
+   "n_backtests": 4,
+   "tokens": {
+    "max_total_exceeded": 0,
+    "max_total_held": 4,
+    "ratio_max": 1.0274,
+    "ratio_min": 0.9865,
+    "target_units": 1142,
+    "target_units_above_reference_max": 4
+   },
+   "usd": {
+    "max_total_exceeded": 0,
+    "max_total_held": 4,
+    "ratio_max": 1.0402,
+    "ratio_min": 0.9877,
+    "target_units": 1142,
+    "target_units_above_reference_max": 4
+   }
+  }
+ },
+ "generated_by": "scripts/v22_missing_cells_backtest.py",
+ "limits": [
+  "analogue cells only: no backtest uses the model, noise and pool of the open cell it stands for, except the transcript prefixes (same model, another cell)",
+  "cross_pool has one analogue pair, at clean noise",
+  "own_prefix and cross_variant analogues are glm-flash; the open cells are deepseek",
+  "the legacy-pool k=3 cell has no analogue and is not backtested",
+  "a ratio range over a handful of backtests is a description, not an interval",
+  "list price is a comparison figure; the key used so far is a subscription allowance"
+ ],
+ "open_cells": [
+  {
+   "id": "vlm/v22_subtle/noisy_scan",
+   "list_price_usd_at_backtest_ratio_range": [
+    0.0348,
+    0.0366
+   ],
+   "pattern": "vlm_own_prefix",
+   "plan_list_price_usd_mean": 0.0352,
+   "plan_tokens_mean": 174129,
+   "tokens_at_backtest_ratio_range": [
+    171778,
+    178900
+   ]
+  },
+  {
+   "id": "vlm/v22/mild_scan",
+   "list_price_usd_at_backtest_ratio_range": [
+    0.3308,
+    0.3484
+   ],
+   "pattern": "vlm_own_prefix",
+   "plan_list_price_usd_mean": 0.3349,
+   "plan_tokens_mean": 1674981,
+   "tokens_at_backtest_ratio_range": [
+    1652369,
+    1720875
+   ]
+  },
+  {
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash",
+   "list_price_usd_at_backtest_ratio_range": [
+    1.1248,
+    1.1248
+   ],
+   "pattern": "cross_pool",
+   "plan_list_price_usd_mean": 1.1202,
+   "plan_tokens_mean": 6283451,
+   "tokens_at_backtest_ratio_range": [
+    5713542,
+    5713542
+   ]
+  },
+  {
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash",
+   "list_price_usd_at_backtest_ratio_range": [
+    1.0865,
+    1.0865
+   ],
+   "pattern": "cross_pool",
+   "plan_list_price_usd_mean": 1.0821,
+   "plan_tokens_mean": 6096670,
+   "tokens_at_backtest_ratio_range": [
+    5543702,
+    5543702
+   ]
+  },
+  {
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash",
+   "list_price_usd_at_backtest_ratio_range": [
+    1.3521,
+    1.3521
+   ],
+   "pattern": "cross_pool",
+   "plan_list_price_usd_mean": 1.3466,
+   "plan_tokens_mean": 7937970,
+   "tokens_at_backtest_ratio_range": [
+    7217996,
+    7217996
+   ]
+  },
+  {
+   "id": "agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash",
+   "not_backtested": "no measured cell pairs a k=1 reference on the regenerated pool with a k=3 target on the legacy pool",
+   "pattern": null,
+   "plan_list_price_usd_mean": 4.0398,
+   "plan_tokens_mean": 23813910
+  },
+  {
+   "id": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
+   "pattern": "own_prefix",
+   "plan_list_price_usd_mean": null,
+   "plan_tokens_mean": 6258359,
+   "tokens_at_backtest_ratio_range": [
+    5543029,
+    6775299
+   ]
+  },
+  {
+   "id": "agent/v22/noisy_scan/agent_v2_sql+deepseek",
+   "pattern": "cross_variant",
+   "plan_list_price_usd_mean": null,
+   "plan_tokens_mean": 8163077,
+   "tokens_at_backtest_ratio_range": [
+    6269243,
+    10628326
+   ]
+  }
+ ],
+ "schema": "malha.v22.missing_cells.estimate_backtest/1",
+ "what": "replay of the plan's estimator on measured, committed cells; estimates of missing cells stay estimates and enter no table"
+}

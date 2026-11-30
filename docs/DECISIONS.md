@@ -1462,3 +1462,51 @@ false positives on the slice are audited by hand, H5 is rewritten from that
 measurement and this entry is kept. If a rebuild finds the date-format class no
 longer carries most of the registered difference, the prose generator stops and
 the H5 wording is rewritten from the new artifact, not rebuilt.
+
+## D059 — the unmeasured v2.2 cells get a ledger and a budget-guarded resume; no cell was measured (2026-11-30)
+
+Post-freeze tooling addition outside the frozen files. Nothing under `src/`,
+`taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, any `PRE-REGISTRATION*.md` or any
+committed result input is changed, and no episode row, transcript or table is
+added.
+
+- **What was added.** `scripts/v22_missing_cells.py`, its tests
+  (`tests/test_v22_missing_cells.py`), and two generated files:
+  `results/v22/missing_cells/PLAN.json` and `docs/V22_MISSING_CELLS.md`. `plan`
+  makes no model call and needs no pool world: it counts each cell that D057 and
+  D058 list as still missing (and `results/v22/continuation/STATUS.json`
+  `not_in_scope_and_still_unrun`) from the committed shard files and transcript
+  caches. `plan --check` fails when either generated file is stale; a test
+  holds the committed files to the generator's output. The counts are in the
+  generated files and are not repeated here.
+- **Cost and quota figures are estimates, and are labelled as such.** Tokens
+  per episode come from the successful rows of a named, already measured
+  reference cell; prices are `TOKEN_PRICES` in `scripts/build_v2_tables.py`. A
+  family without a price in that table gets no dollar figure and must be run
+  under a token cap. The provider-window figure is derived from timestamps of
+  committed rows between quota errors; it is a lower bound on what one window
+  allowed, so the window count is an upper estimate, and it does not cover the
+  untimed transcript requests. None of these figures is a measurement of a
+  missing cell, and none enters an episode file, a table or the paper.
+- **Resume rules, unchanged from D054/D057.** `run` launches the existing
+  runners, unmodified, in small batches. It refuses to start without an
+  explicit `--max-usd` and/or `--max-tokens`, without the credential, or
+  without the pool worlds, and writes nothing in those cases. It stops, without
+  looping, on a provider usage-window error and on the budget. A world whose
+  last row is a non-provider error is left pending and is retried only with
+  `--retry-nonprovider`, which is recorded in the run journal so the retry can
+  be disclosed as in D057. Every episode row is written by the runner; error
+  rows are never counted as done.
+- **Not done.** No credential was available where this was written, so no
+  missing cell was measured and the `run` path was exercised only against a
+  stub launcher in the tests and with `--dry-run`. The legacy v2 pool worlds
+  are not in this tree; the cell that needs them cannot be resumed from it
+  until they are restored. All listed cells are secondary or exploratory under
+  the registration; the registered reading does not depend on them, and a
+  later measurement of any of them is reported as a post hoc addition.
+
+Reversal clause: delete `scripts/v22_missing_cells.py`,
+`tests/test_v22_missing_cells.py`, `results/v22/missing_cells/` and
+`docs/V22_MISSING_CELLS.md`; no other artifact reads them. If a listed cell is
+later measured, rerun `plan`, then `scripts/rebuild_v22.sh`, and record the
+measurement in a new entry; this entry is kept.

@@ -1,0 +1,1676 @@
+{
+ "cells": [
+  {
+   "bad_cache_rows": 0,
+   "complete": false,
+   "direct_commands": [
+    "uv run python -u scripts/run_vlm_ocr_floor.py transcribe --noise noisy_scan --pool-root results/v22/pool/subtle --pool-tag subtle --out-root results/v22/vlm_ocr_shards --seeds 701-730 --workers 3"
+   ],
+   "estimate": {
+    "list_price_usd_mean": 0.0352,
+    "list_price_usd_worst": 0.0573,
+    "provider_windows_upper_estimate": 1,
+    "requests": 65,
+    "tokens_mean": 174129,
+    "tokens_worst": 238940,
+    "unpriced_reason": null
+   },
+   "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells vlm/v22_subtle/noisy_scan --max-usd <USD>",
+   "id": "vlm/v22_subtle/noisy_scan",
+   "kind": "vlm",
+   "missing": 65,
+   "noise": "noisy_scan",
+   "ok": 535,
+   "planned": 600,
+   "pool": "v22_subtle",
+   "prerequisites": {
+    "credential_env": "OPENCODE_API_KEY",
+    "pool_command": "uv run python scripts/generate_v22_pool.py generate --slice subtle --noise noisy_scan --workers 8",
+    "pool_dir": "results/v22/pool/subtle/noisy_scan"
+   },
+   "reference": {
+    "caveat": "the cell's own successful requests; one request per image, error rows are transport/quota failures and carry no usage",
+    "max_cost_usd_per_request": 0.000881,
+    "max_tokens_per_request": 3676,
+    "n_ok_rows": 535,
+    "reference_cell": "vlm/v22_subtle/noisy_scan",
+    "source": "results/v22/vlm_ocr_shards/usage_subtle.jsonl"
+   },
+   "role": "transcripts for ocr_rules_vlm / ocr_rules_book4_vlm on the subtle slice under noisy_scan; the floors are scored only from a complete cache",
+   "usage_rows": {
+    "error": 272,
+    "ok": 535
+   },
+   "worlds_with_missing_scans": {
+    "702": 3,
+    "703": 4,
+    "704": 5,
+    "705": 10,
+    "706": 1,
+    "707": 1,
+    "709": 10,
+    "710": 1,
+    "711": 13,
+    "714": 3,
+    "715": 1,
+    "718": 1,
+    "719": 1,
+    "720": 2,
+    "721": 4,
+    "722": 2,
+    "724": 1,
+    "726": 2
+   }
+  },
+  {
+   "bad_cache_rows": 0,
+   "complete": false,
+   "direct_commands": [
+    "uv run python -u scripts/run_vlm_ocr_floor.py transcribe --noise mild_scan --pool-root results/v22/pool/confirmatory --pool-tag confirmatory --out-root results/v22/vlm_ocr_shards --seeds 601-660 --workers 3"
+   ],
+   "estimate": {
+    "list_price_usd_mean": 0.3349,
+    "list_price_usd_worst": 0.5165,
+    "provider_windows_upper_estimate": 1,
+    "requests": 631,
+    "tokens_mean": 1674981,
+    "tokens_worst": 2317032,
+    "unpriced_reason": null
+   },
+   "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells vlm/v22/mild_scan --max-usd <USD>",
+   "id": "vlm/v22/mild_scan",
+   "kind": "vlm",
+   "missing": 631,
+   "noise": "mild_scan",
+   "ok": 569,
+   "planned": 1200,
+   "pool": "v22",
+   "prerequisites": {
+    "credential_env": "OPENCODE_API_KEY",
+    "pool_command": "uv run python scripts/generate_v22_pool.py generate --slice confirmatory --noise mild_scan --workers 8",
+    "pool_dir": "results/v22/pool/confirmatory/mild_scan"
+   },
+   "reference": {
+    "caveat": "the cell's own successful requests; one request per image, error rows are transport/quota failures and carry no usage",
+    "max_cost_usd_per_request": 0.000819,
+    "max_tokens_per_request": 3672,
+    "n_ok_rows": 569,
+    "reference_cell": "vlm/v22/mild_scan",
+    "source": "results/v22/vlm_ocr_shards/usage_confirmatory.jsonl"
+   },
+   "role": "transcripts for ocr_rules_vlm / ocr_rules_book4_vlm on the regenerated pool under mild_scan; the floors are scored only from a complete cache",
+   "usage_rows": {
+    "error": 1893,
+    "ok": 569
+   },
+   "worlds_with_missing_scans": {
+    "601": 2,
+    "602": 4,
+    "603": 6,
+    "604": 5,
+    "605": 8,
+    "606": 7,
+    "607": 2,
+    "609": 1,
+    "610": 5,
+    "613": 2,
+    "618": 3,
+    "622": 1,
+    "623": 5,
+    "627": 3,
+    "632": 17,
+    "633": 20,
+    "634": 20,
+    "635": 20,
+    "636": 20,
+    "637": 20,
+    "638": 20,
+    "639": 20,
+    "640": 20,
+    "641": 20,
+    "642": 20,
+    "643": 20,
+    "644": 20,
+    "645": 20,
+    "646": 20,
+    "647": 20,
+    "648": 20,
+    "649": 20,
+    "650": 20,
+    "651": 20,
+    "652": 20,
+    "653": 20,
+    "654": 20,
+    "655": 20,
+    "656": 20,
+    "657": 20,
+    "658": 20,
+    "659": 20,
+    "660": 20
+   }
+  },
+  {
+   "arm": "agent_v2_fixed+glm-flash",
+   "complete": false,
+   "direct_commands": [
+    "uv run python scripts/run_v2_ablation.py api --pool-root results/v22/pool/subtle --pool-label v22_subtle --seeds 701-730 --shard 0/2 --noises noisy_scan --out results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/shard-00-of-02.jsonl --traj-dir results/v22/traj/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/shard-00-of-02 --workers 2 --expect-gen-version 2.2 --expect-ocr-backend tesseract --family glm-flash --variants agent_v2_fixed --episodes 1 --all-noises --quota-breaker 2",
+    "uv run python scripts/run_v2_ablation.py api --pool-root results/v22/pool/subtle --pool-label v22_subtle --seeds 701-730 --shard 1/2 --noises noisy_scan --out results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-02.jsonl --traj-dir results/v22/traj/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-02 --workers 2 --expect-gen-version 2.2 --expect-ocr-backend tesseract --family glm-flash --variants agent_v2_fixed --episodes 1 --all-noises --quota-breaker 2"
+   ],
+   "episodes_per_world": 1,
+   "estimate": {
+    "episodes": 30,
+    "list_price_usd_mean": 1.1202,
+    "list_price_usd_worst": 3.6272,
+    "provider_windows_upper_estimate": 1,
+    "tokens_mean": 6283451,
+    "tokens_worst": 22216470,
+    "unpriced_reason": null
+   },
+   "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells agent/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash --max-usd <USD>",
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash",
+   "kind": "agent",
+   "missing": 30,
+   "noise": "noisy_scan",
+   "ok": 0,
+   "planned": 30,
+   "pool": "v22_subtle",
+   "prerequisites": {
+    "credential_env": "OPENCODE_API_KEY",
+    "pool_command": "uv run python scripts/generate_v22_pool.py generate --slice subtle --noise noisy_scan --workers 8",
+    "pool_dir": "results/v22/pool/subtle/noisy_scan"
+   },
+   "reference": {
+    "api_base_urls": [
+     "https://opencode.ai/zen/v1"
+    ],
+    "caveat": "same arm and noise on the regenerated pool, not the subtle slice",
+    "completion_tokens_per_episode": {
+     "max": 102513.0,
+     "mean": 16925.066667
+    },
+    "cost_usd_per_episode": {
+     "max": 0.120908,
+     "mean": 0.037341
+    },
+    "models": [
+     "opencode-go/glm-5.3-flash"
+    ],
+    "n_ok_rows": 60,
+    "prompt_tokens_per_episode": {
+     "max": 712475.0,
+     "mean": 192523.3
+    },
+    "reference_cell": "agent/v22/noisy_scan/agent_v2_fixed+glm-flash",
+    "source": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash",
+    "tokens_per_episode": {
+     "max": 740549.0,
+     "mean": 209448.366667
+    }
+   },
+   "role": "PRE-REGISTRATION-V3 s.3 table: subtle / noisy_scan, secondary (s.8); never used to declare support",
+   "shards": [
+    {
+     "error_rows_by_kind": {},
+     "file": "results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/shard-00-of-02.jsonl",
+     "never_started": 15,
+     "ok": 0,
+     "ok_after_error": [],
+     "pending": [
+      [
+       701,
+       0
+      ],
+      [
+       703,
+       0
+      ],
+      [
+       705,
+       0
+      ],
+      [
+       707,
+       0
+      ],
+      [
+       709,
+       0
+      ],
+      [
+       711,
+       0
+      ],
+      [
+       713,
+       0
+      ],
+      [
+       715,
+       0
+      ],
+      [
+       717,
+       0
+      ],
+      [
+       719,
+       0
+      ],
+      [
+       721,
+       0
+      ],
+      [
+       723,
+       0
+      ],
+      [
+       725,
+       0
+      ],
+      [
+       727,
+       0
+      ],
+      [
+       729,
+       0
+      ]
+     ],
+     "pending_after_non_provider_error": [],
+     "pending_after_provider_error": [],
+     "planned": 15,
+     "shard": "0/2"
+    },
+    {
+     "error_rows_by_kind": {},
+     "file": "results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-02.jsonl",
+     "never_started": 15,
+     "ok": 0,
+     "ok_after_error": [],
+     "pending": [
+      [
+       702,
+       0
+      ],
+      [
+       704,
+       0
+      ],
+      [
+       706,
+       0
+      ],
+      [
+       708,
+       0
+      ],
+      [
+       710,
+       0
+      ],
+      [
+       712,
+       0
+      ],
+      [
+       714,
+       0
+      ],
+      [
+       716,
+       0
+      ],
+      [
+       718,
+       0
+      ],
+      [
+       720,
+       0
+      ],
+      [
+       722,
+       0
+      ],
+      [
+       724,
+       0
+      ],
+      [
+       726,
+       0
+      ],
+      [
+       728,
+       0
+      ],
+      [
+       730,
+       0
+      ]
+     ],
+     "pending_after_non_provider_error": [],
+     "pending_after_provider_error": [],
+     "planned": 15,
+     "shard": "1/2"
+    }
+   ]
+  },
+  {
+   "arm": "agent_v2_vlm+glm-flash",
+   "complete": false,
+   "direct_commands": [
+    "uv run python scripts/run_v2_ablation.py api --pool-root results/v22/pool/subtle --pool-label v22_subtle --seeds 701-730 --shard 0/2 --noises noisy_scan --out results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash/shard-00-of-02.jsonl --traj-dir results/v22/traj/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash/shard-00-of-02 --workers 2 --expect-gen-version 2.2 --expect-ocr-backend tesseract --family glm-flash --variants agent_v2_vlm --episodes 1 --all-noises --quota-breaker 2",
+    "uv run python scripts/run_v2_ablation.py api --pool-root results/v22/pool/subtle --pool-label v22_subtle --seeds 701-730 --shard 1/2 --noises noisy_scan --out results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-02.jsonl --traj-dir results/v22/traj/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-02 --workers 2 --expect-gen-version 2.2 --expect-ocr-backend tesseract --family glm-flash --variants agent_v2_vlm --episodes 1 --all-noises --quota-breaker 2"
+   ],
+   "episodes_per_world": 1,
+   "estimate": {
+    "episodes": 30,
+    "list_price_usd_mean": 1.0821,
+    "list_price_usd_worst": 2.009,
+    "provider_windows_upper_estimate": 1,
+    "tokens_mean": 6096670,
+    "tokens_worst": 10777350,
+    "unpriced_reason": null
+   },
+   "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash --max-usd <USD>",
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash",
+   "kind": "agent",
+   "missing": 30,
+   "noise": "noisy_scan",
+   "ok": 0,
+   "planned": 30,
+   "pool": "v22_subtle",
+   "prerequisites": {
+    "credential_env": "OPENCODE_API_KEY",
+    "pool_command": "uv run python scripts/generate_v22_pool.py generate --slice subtle --noise noisy_scan --workers 8",
+    "pool_dir": "results/v22/pool/subtle/noisy_scan"
+   },
+   "reference": {
+    "api_base_urls": [
+     "https://opencode.ai/zen/v1"
+    ],
+    "caveat": "same arm and noise on the regenerated pool, not the subtle slice",
+    "completion_tokens_per_episode": {
+     "max": 37368.0,
+     "mean": 15959.65
+    },
+    "cost_usd_per_episode": {
+     "max": 0.066966,
+     "mean": 0.036069
+    },
+    "models": [
+     "opencode-go/glm-5.3-flash"
+    ],
+    "n_ok_rows": 60,
+    "prompt_tokens_per_episode": {
+     "max": 321877.0,
+     "mean": 187262.666667
+    },
+    "reference_cell": "agent/v22/noisy_scan/agent_v2_vlm+glm-flash",
+    "source": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash",
+    "tokens_per_episode": {
+     "max": 359245.0,
+     "mean": 203222.316667
+    }
+   },
+   "role": "PRE-REGISTRATION-V3 s.3 table: subtle / noisy_scan, secondary (s.8); never used to declare support",
+   "shards": [
+    {
+     "error_rows_by_kind": {},
+     "file": "results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash/shard-00-of-02.jsonl",
+     "never_started": 15,
+     "ok": 0,
+     "ok_after_error": [],
+     "pending": [
+      [
+       701,
+       0
+      ],
+      [
+       703,
+       0
+      ],
+      [
+       705,
+       0
+      ],
+      [
+       707,
+       0
+      ],
+      [
+       709,
+       0
+      ],
+      [
+       711,
+       0
+      ],
+      [
+       713,
+       0
+      ],
+      [
+       715,
+       0
+      ],
+      [
+       717,
+       0
+      ],
+      [
+       719,
+       0
+      ],
+      [
+       721,
+       0
+      ],
+      [
+       723,
+       0
+      ],
+      [
+       725,
+       0
+      ],
+      [
+       727,
+       0
+      ],
+      [
+       729,
+       0
+      ]
+     ],
+     "pending_after_non_provider_error": [],
+     "pending_after_provider_error": [],
+     "planned": 15,
+     "shard": "0/2"
+    },
+    {
+     "error_rows_by_kind": {},
+     "file": "results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-02.jsonl",
+     "never_started": 15,
+     "ok": 0,
+     "ok_after_error": [],
+     "pending": [
+      [
+       702,
+       0
+      ],
+      [
+       704,
+       0
+      ],
+      [
+       706,
+       0
+      ],
+      [
+       708,
+       0
+      ],
+      [
+       710,
+       0
+      ],
+      [
+       712,
+       0
+      ],
+      [
+       714,
+       0
+      ],
+      [
+       716,
+       0
+      ],
+      [
+       718,
+       0
+      ],
+      [
+       720,
+       0
+      ],
+      [
+       722,
+       0
+      ],
+      [
+       724,
+       0
+      ],
+      [
+       726,
+       0
+      ],
+      [
+       728,
+       0
+      ],
+      [
+       730,
+       0
+      ]
+     ],
+     "pending_after_non_provider_error": [],
+     "pending_after_provider_error": [],
+     "planned": 15,
+     "shard": "1/2"
+    }
+   ]
+  },
+  {
+   "arm": "agent_v2_vlm_book4+glm-flash",
+   "complete": false,
+   "direct_commands": [
+    "uv run python scripts/run_v2_ablation.py api --pool-root results/v22/pool/subtle --pool-label v22_subtle --seeds 701-730 --shard 0/2 --noises noisy_scan --out results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-02.jsonl --traj-dir results/v22/traj/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-02 --workers 2 --expect-gen-version 2.2 --expect-ocr-backend tesseract --family glm-flash --variants agent_v2_vlm_book4 --episodes 1 --all-noises --quota-breaker 2",
+    "uv run python scripts/run_v2_ablation.py api --pool-root results/v22/pool/subtle --pool-label v22_subtle --seeds 701-730 --shard 1/2 --noises noisy_scan --out results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-01-of-02.jsonl --traj-dir results/v22/traj/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-01-of-02 --workers 2 --expect-gen-version 2.2 --expect-ocr-backend tesseract --family glm-flash --variants agent_v2_vlm_book4 --episodes 1 --all-noises --quota-breaker 2"
+   ],
+   "episodes_per_world": 1,
+   "estimate": {
+    "episodes": 30,
+    "list_price_usd_mean": 1.3466,
+    "list_price_usd_worst": 2.4964,
+    "provider_windows_upper_estimate": 1,
+    "tokens_mean": 7937970,
+    "tokens_worst": 14618730,
+    "unpriced_reason": null
+   },
+   "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash --max-usd <USD>",
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash",
+   "kind": "agent",
+   "missing": 30,
+   "noise": "noisy_scan",
+   "ok": 0,
+   "planned": 30,
+   "pool": "v22_subtle",
+   "prerequisites": {
+    "credential_env": "OPENCODE_API_KEY",
+    "pool_command": "uv run python scripts/generate_v22_pool.py generate --slice subtle --noise noisy_scan --workers 8",
+    "pool_dir": "results/v22/pool/subtle/noisy_scan"
+   },
+   "reference": {
+    "api_base_urls": [
+     "https://opencode.ai/zen/v1"
+    ],
+    "caveat": "same arm and noise on the regenerated pool, not the subtle slice",
+    "completion_tokens_per_episode": {
+     "max": 33666.0,
+     "mean": 14849.45
+    },
+    "cost_usd_per_episode": {
+     "max": 0.083215,
+     "mean": 0.044887
+    },
+    "models": [
+     "opencode-go/glm-5.3-flash"
+    ],
+    "n_ok_rows": 60,
+    "prompt_tokens_per_episode": {
+     "max": 458374.0,
+     "mean": 249749.55
+    },
+    "reference_cell": "agent/v22/noisy_scan/agent_v2_vlm_book4+glm-flash",
+    "source": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash",
+    "tokens_per_episode": {
+     "max": 487291.0,
+     "mean": 264599.0
+    }
+   },
+   "role": "PRE-REGISTRATION-V3 s.3 table: subtle / noisy_scan, secondary (s.8); never used to declare support",
+   "shards": [
+    {
+     "error_rows_by_kind": {},
+     "file": "results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-02.jsonl",
+     "never_started": 15,
+     "ok": 0,
+     "ok_after_error": [],
+     "pending": [
+      [
+       701,
+       0
+      ],
+      [
+       703,
+       0
+      ],
+      [
+       705,
+       0
+      ],
+      [
+       707,
+       0
+      ],
+      [
+       709,
+       0
+      ],
+      [
+       711,
+       0
+      ],
+      [
+       713,
+       0
+      ],
+      [
+       715,
+       0
+      ],
+      [
+       717,
+       0
+      ],
+      [
+       719,
+       0
+      ],
+      [
+       721,
+       0
+      ],
+      [
+       723,
+       0
+      ],
+      [
+       725,
+       0
+      ],
+      [
+       727,
+       0
+      ],
+      [
+       729,
+       0
+      ]
+     ],
+     "pending_after_non_provider_error": [],
+     "pending_after_provider_error": [],
+     "planned": 15,
+     "shard": "0/2"
+    },
+    {
+     "error_rows_by_kind": {},
+     "file": "results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-01-of-02.jsonl",
+     "never_started": 15,
+     "ok": 0,
+     "ok_after_error": [],
+     "pending": [
+      [
+       702,
+       0
+      ],
+      [
+       704,
+       0
+      ],
+      [
+       706,
+       0
+      ],
+      [
+       708,
+       0
+      ],
+      [
+       710,
+       0
+      ],
+      [
+       712,
+       0
+      ],
+      [
+       714,
+       0
+      ],
+      [
+       716,
+       0
+      ],
+      [
+       718,
+       0
+      ],
+      [
+       720,
+       0
+      ],
+      [
+       722,
+       0
+      ],
+      [
+       724,
+       0
+      ],
+      [
+       726,
+       0
+      ],
+      [
+       728,
+       0
+      ],
+      [
+       730,
+       0
+      ]
+     ],
+     "pending_after_non_provider_error": [],
+     "pending_after_provider_error": [],
+     "planned": 15,
+     "shard": "1/2"
+    }
+   ]
+  },
+  {
+   "arm": "agent_v2_vlm_book4+glm-flash",
+   "complete": false,
+   "direct_commands": [
+    "uv run python scripts/run_v2_ablation.py api --pool-root results/v2/pool --pool-label legacy_v2 --seeds 501-530 --shard 0/3 --noises noisy_scan --out results/v22/glm_agent_shards/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-03.jsonl --traj-dir results/v22/traj/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-03 --workers 2 --family glm-flash --variants agent_v2_vlm_book4 --episodes 3 --all-noises --quota-breaker 2",
+    "uv run python scripts/run_v2_ablation.py api --pool-root results/v2/pool --pool-label legacy_v2 --seeds 501-530 --shard 1/3 --noises noisy_scan --out results/v22/glm_agent_shards/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-01-of-03.jsonl --traj-dir results/v22/traj/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-01-of-03 --workers 2 --family glm-flash --variants agent_v2_vlm_book4 --episodes 3 --all-noises --quota-breaker 2",
+    "uv run python scripts/run_v2_ablation.py api --pool-root results/v2/pool --pool-label legacy_v2 --seeds 501-530 --shard 2/3 --noises noisy_scan --out results/v22/glm_agent_shards/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-02-of-03.jsonl --traj-dir results/v22/traj/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-02-of-03 --workers 2 --family glm-flash --variants agent_v2_vlm_book4 --episodes 3 --all-noises --quota-breaker 2"
+   ],
+   "episodes_per_world": 3,
+   "estimate": {
+    "episodes": 90,
+    "list_price_usd_mean": 4.0398,
+    "list_price_usd_worst": 7.4893,
+    "provider_windows_upper_estimate": 2,
+    "tokens_mean": 23813910,
+    "tokens_worst": 43856190,
+    "unpriced_reason": null
+   },
+   "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash --max-usd <USD>",
+   "id": "agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash",
+   "kind": "agent",
+   "missing": 90,
+   "noise": "noisy_scan",
+   "ok": 0,
+   "planned": 90,
+   "pool": "legacy_v2",
+   "prerequisites": {
+    "credential_env": "OPENCODE_API_KEY",
+    "pool_command": "not regenerable from this tree (gen 2.0 locked pool, docs/V22_GENERATOR.md s.7): restore results/v2/pool from the release archive",
+    "pool_dir": "results/v2/pool/noisy_scan"
+   },
+   "reference": {
+    "api_base_urls": [
+     "https://opencode.ai/zen/v1"
+    ],
+    "caveat": "same arm and noise on the regenerated pool (gen 2.2), k=1 there",
+    "completion_tokens_per_episode": {
+     "max": 33666.0,
+     "mean": 14849.45
+    },
+    "cost_usd_per_episode": {
+     "max": 0.083215,
+     "mean": 0.044887
+    },
+    "models": [
+     "opencode-go/glm-5.3-flash"
+    ],
+    "n_ok_rows": 60,
+    "prompt_tokens_per_episode": {
+     "max": 458374.0,
+     "mean": 249749.55
+    },
+    "reference_cell": "agent/v22/noisy_scan/agent_v2_vlm_book4+glm-flash",
+    "source": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash",
+    "tokens_per_episode": {
+     "max": 487291.0,
+     "mean": 264599.0
+    }
+   },
+   "role": "hybrid arm on the locked legacy pool, exploratory (glm_agent_shards/resume.sh phase P2)",
+   "shards": [
+    {
+     "error_rows_by_kind": {},
+     "file": "results/v22/glm_agent_shards/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-03.jsonl",
+     "never_started": 30,
+     "ok": 0,
+     "ok_after_error": [],
+     "pending": [
+      [
+       501,
+       0
+      ],
+      [
+       501,
+       1
+      ],
+      [
+       501,
+       2
+      ],
+      [
+       504,
+       0
+      ],
+      [
+       504,
+       1
+      ],
+      [
+       504,
+       2
+      ],
+      [
+       507,
+       0
+      ],
+      [
+       507,
+       1
+      ],
+      [
+       507,
+       2
+      ],
+      [
+       510,
+       0
+      ],
+      [
+       510,
+       1
+      ],
+      [
+       510,
+       2
+      ],
+      [
+       513,
+       0
+      ],
+      [
+       513,
+       1
+      ],
+      [
+       513,
+       2
+      ],
+      [
+       516,
+       0
+      ],
+      [
+       516,
+       1
+      ],
+      [
+       516,
+       2
+      ],
+      [
+       519,
+       0
+      ],
+      [
+       519,
+       1
+      ],
+      [
+       519,
+       2
+      ],
+      [
+       522,
+       0
+      ],
+      [
+       522,
+       1
+      ],
+      [
+       522,
+       2
+      ],
+      [
+       525,
+       0
+      ],
+      [
+       525,
+       1
+      ],
+      [
+       525,
+       2
+      ],
+      [
+       528,
+       0
+      ],
+      [
+       528,
+       1
+      ],
+      [
+       528,
+       2
+      ]
+     ],
+     "pending_after_non_provider_error": [],
+     "pending_after_provider_error": [],
+     "planned": 30,
+     "shard": "0/3"
+    },
+    {
+     "error_rows_by_kind": {},
+     "file": "results/v22/glm_agent_shards/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-01-of-03.jsonl",
+     "never_started": 30,
+     "ok": 0,
+     "ok_after_error": [],
+     "pending": [
+      [
+       502,
+       0
+      ],
+      [
+       502,
+       1
+      ],
+      [
+       502,
+       2
+      ],
+      [
+       505,
+       0
+      ],
+      [
+       505,
+       1
+      ],
+      [
+       505,
+       2
+      ],
+      [
+       508,
+       0
+      ],
+      [
+       508,
+       1
+      ],
+      [
+       508,
+       2
+      ],
+      [
+       511,
+       0
+      ],
+      [
+       511,
+       1
+      ],
+      [
+       511,
+       2
+      ],
+      [
+       514,
+       0
+      ],
+      [
+       514,
+       1
+      ],
+      [
+       514,
+       2
+      ],
+      [
+       517,
+       0
+      ],
+      [
+       517,
+       1
+      ],
+      [
+       517,
+       2
+      ],
+      [
+       520,
+       0
+      ],
+      [
+       520,
+       1
+      ],
+      [
+       520,
+       2
+      ],
+      [
+       523,
+       0
+      ],
+      [
+       523,
+       1
+      ],
+      [
+       523,
+       2
+      ],
+      [
+       526,
+       0
+      ],
+      [
+       526,
+       1
+      ],
+      [
+       526,
+       2
+      ],
+      [
+       529,
+       0
+      ],
+      [
+       529,
+       1
+      ],
+      [
+       529,
+       2
+      ]
+     ],
+     "pending_after_non_provider_error": [],
+     "pending_after_provider_error": [],
+     "planned": 30,
+     "shard": "1/3"
+    },
+    {
+     "error_rows_by_kind": {},
+     "file": "results/v22/glm_agent_shards/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-02-of-03.jsonl",
+     "never_started": 30,
+     "ok": 0,
+     "ok_after_error": [],
+     "pending": [
+      [
+       503,
+       0
+      ],
+      [
+       503,
+       1
+      ],
+      [
+       503,
+       2
+      ],
+      [
+       506,
+       0
+      ],
+      [
+       506,
+       1
+      ],
+      [
+       506,
+       2
+      ],
+      [
+       509,
+       0
+      ],
+      [
+       509,
+       1
+      ],
+      [
+       509,
+       2
+      ],
+      [
+       512,
+       0
+      ],
+      [
+       512,
+       1
+      ],
+      [
+       512,
+       2
+      ],
+      [
+       515,
+       0
+      ],
+      [
+       515,
+       1
+      ],
+      [
+       515,
+       2
+      ],
+      [
+       518,
+       0
+      ],
+      [
+       518,
+       1
+      ],
+      [
+       518,
+       2
+      ],
+      [
+       521,
+       0
+      ],
+      [
+       521,
+       1
+      ],
+      [
+       521,
+       2
+      ],
+      [
+       524,
+       0
+      ],
+      [
+       524,
+       1
+      ],
+      [
+       524,
+       2
+      ],
+      [
+       527,
+       0
+      ],
+      [
+       527,
+       1
+      ],
+      [
+       527,
+       2
+      ],
+      [
+       530,
+       0
+      ],
+      [
+       530,
+       1
+      ],
+      [
+       530,
+       2
+      ]
+     ],
+     "pending_after_non_provider_error": [],
+     "pending_after_provider_error": [],
+     "planned": 30,
+     "shard": "2/3"
+    }
+   ]
+  },
+  {
+   "arm": "agent_v2_ledger+deepseek",
+   "complete": false,
+   "direct_commands": [
+    "uv run python scripts/run_v2_ablation.py api --pool-root results/v22/pool/confirmatory --pool-label v22 --seeds 601-660 --shard 0/2 --noises noisy_scan --out results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl --traj-dir results/v22/frontier_traj/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02 --workers 2 --expect-gen-version 2.2 --expect-ocr-backend tesseract --family deepseek --variants agent_v2_ledger --episodes 1 --all-noises --quota-breaker 2"
+   ],
+   "episodes_per_world": 1,
+   "estimate": {
+    "episodes": 23,
+    "list_price_usd_mean": null,
+    "list_price_usd_worst": null,
+    "provider_windows_upper_estimate": 1,
+    "tokens_mean": 6258359,
+    "tokens_worst": 9299636,
+    "unpriced_reason": "family `deepseek` has no entry in scripts/build_v2_tables.py::TOKEN_PRICES; rows carry cost_usd null"
+   },
+   "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells agent/v22/noisy_scan/agent_v2_ledger+deepseek --max-tokens <TOKENS>",
+   "id": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
+   "kind": "agent",
+   "missing": 23,
+   "noise": "noisy_scan",
+   "ok": 7,
+   "planned": 30,
+   "pool": "v22",
+   "prerequisites": {
+    "credential_env": "OPENCODE_API_KEY",
+    "pool_command": "uv run python scripts/generate_v22_pool.py generate --slice confirmatory --noise noisy_scan --workers 8",
+    "pool_dir": "results/v22/pool/confirmatory/noisy_scan"
+   },
+   "reference": {
+    "api_base_urls": [
+     "https://opencode.ai/zen/v1"
+    ],
+    "caveat": "the cell's own successful rows (the first worlds in seed order)",
+    "completion_tokens_per_episode": {
+     "max": 31814.0,
+     "mean": 18813.142857
+    },
+    "cost_usd_per_episode": null,
+    "models": [
+     "opencode-go/deepseek-v4-pro"
+    ],
+    "n_ok_rows": 7,
+    "prompt_tokens_per_episode": {
+     "max": 386114.0,
+     "mean": 253289.428571
+    },
+    "reference_cell": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
+    "source": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek",
+    "tokens_per_episode": {
+     "max": 404332.0,
+     "mean": 272102.571429
+    }
+   },
+   "role": "non-registered frontier lane (frontier_shards/SPEC.md); incomplete below its own rule, no reading drawn",
+   "shards": [
+    {
+     "error_rows_by_kind": {
+      "quota": 6
+     },
+     "file": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
+     "never_started": 17,
+     "ok": 7,
+     "ok_after_error": [],
+     "pending": [
+      [
+       615,
+       0
+      ],
+      [
+       617,
+       0
+      ],
+      [
+       619,
+       0
+      ],
+      [
+       621,
+       0
+      ],
+      [
+       623,
+       0
+      ],
+      [
+       625,
+       0
+      ],
+      [
+       627,
+       0
+      ],
+      [
+       629,
+       0
+      ],
+      [
+       631,
+       0
+      ],
+      [
+       633,
+       0
+      ],
+      [
+       635,
+       0
+      ],
+      [
+       637,
+       0
+      ],
+      [
+       639,
+       0
+      ],
+      [
+       641,
+       0
+      ],
+      [
+       643,
+       0
+      ],
+      [
+       645,
+       0
+      ],
+      [
+       647,
+       0
+      ],
+      [
+       649,
+       0
+      ],
+      [
+       651,
+       0
+      ],
+      [
+       653,
+       0
+      ],
+      [
+       655,
+       0
+      ],
+      [
+       657,
+       0
+      ],
+      [
+       659,
+       0
+      ]
+     ],
+     "pending_after_non_provider_error": [],
+     "pending_after_provider_error": [
+      [
+       615,
+       0
+      ],
+      [
+       617,
+       0
+      ],
+      [
+       619,
+       0
+      ],
+      [
+       621,
+       0
+      ],
+      [
+       623,
+       0
+      ],
+      [
+       625,
+       0
+      ]
+     ],
+     "planned": 30,
+     "shard": "0/2"
+    }
+   ]
+  },
+  {
+   "arm": "agent_v2_sql+deepseek",
+   "complete": false,
+   "direct_commands": [
+    "uv run python scripts/run_v2_ablation.py api --pool-root results/v22/pool/confirmatory --pool-label v22 --seeds 601-660 --shard 0/2 --noises noisy_scan --out results/v22/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl --traj-dir results/v22/frontier_traj/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02 --workers 2 --expect-gen-version 2.2 --expect-ocr-backend tesseract --family deepseek --variants agent_v2_sql --episodes 1 --all-noises --quota-breaker 2"
+   ],
+   "episodes_per_world": 1,
+   "estimate": {
+    "episodes": 30,
+    "list_price_usd_mean": null,
+    "list_price_usd_worst": null,
+    "provider_windows_upper_estimate": 1,
+    "tokens_mean": 8163077,
+    "tokens_worst": 12129960,
+    "unpriced_reason": "family `deepseek` has no entry in scripts/build_v2_tables.py::TOKEN_PRICES; rows carry cost_usd null"
+   },
+   "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells agent/v22/noisy_scan/agent_v2_sql+deepseek --max-tokens <TOKENS>",
+   "id": "agent/v22/noisy_scan/agent_v2_sql+deepseek",
+   "kind": "agent",
+   "missing": 30,
+   "noise": "noisy_scan",
+   "ok": 0,
+   "planned": 30,
+   "pool": "v22",
+   "prerequisites": {
+    "credential_env": "OPENCODE_API_KEY",
+    "pool_command": "uv run python scripts/generate_v22_pool.py generate --slice confirmatory --noise noisy_scan --workers 8",
+    "pool_dir": "results/v22/pool/confirmatory/noisy_scan"
+   },
+   "reference": {
+    "api_base_urls": [
+     "https://opencode.ai/zen/v1"
+    ],
+    "caveat": "a different variant (ledger) of the same model; weak reference",
+    "completion_tokens_per_episode": {
+     "max": 31814.0,
+     "mean": 18813.142857
+    },
+    "cost_usd_per_episode": null,
+    "models": [
+     "opencode-go/deepseek-v4-pro"
+    ],
+    "n_ok_rows": 7,
+    "prompt_tokens_per_episode": {
+     "max": 386114.0,
+     "mean": 253289.428571
+    },
+    "reference_cell": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
+    "source": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek",
+    "tokens_per_episode": {
+     "max": 404332.0,
+     "mean": 272102.571429
+    }
+   },
+   "role": "non-registered frontier lane (frontier_shards/SPEC.md); never started",
+   "shards": [
+    {
+     "error_rows_by_kind": {},
+     "file": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_sql+deepseek/shard-00-of-02.jsonl",
+     "never_started": 30,
+     "ok": 0,
+     "ok_after_error": [],
+     "pending": [
+      [
+       601,
+       0
+      ],
+      [
+       603,
+       0
+      ],
+      [
+       605,
+       0
+      ],
+      [
+       607,
+       0
+      ],
+      [
+       609,
+       0
+      ],
+      [
+       611,
+       0
+      ],
+      [
+       613,
+       0
+      ],
+      [
+       615,
+       0
+      ],
+      [
+       617,
+       0
+      ],
+      [
+       619,
+       0
+      ],
+      [
+       621,
+       0
+      ],
+      [
+       623,
+       0
+      ],
+      [
+       625,
+       0
+      ],
+      [
+       627,
+       0
+      ],
+      [
+       629,
+       0
+      ],
+      [
+       631,
+       0
+      ],
+      [
+       633,
+       0
+      ],
+      [
+       635,
+       0
+      ],
+      [
+       637,
+       0
+      ],
+      [
+       639,
+       0
+      ],
+      [
+       641,
+       0
+      ],
+      [
+       643,
+       0
+      ],
+      [
+       645,
+       0
+      ],
+      [
+       647,
+       0
+      ],
+      [
+       649,
+       0
+      ],
+      [
+       651,
+       0
+      ],
+      [
+       653,
+       0
+      ],
+      [
+       655,
+       0
+      ],
+      [
+       657,
+       0
+      ],
+      [
+       659,
+       0
+      ]
+     ],
+     "pending_after_non_provider_error": [],
+     "pending_after_provider_error": [],
+     "planned": 30,
+     "shard": "0/2"
+    }
+   ]
+  }
+ ],
+ "generated_by": "scripts/v22_missing_cells.py plan",
+ "prices_usd_per_1m_in_out": {
+  "deepseek-flash": [
+   0.12,
+   0.48
+  ],
+  "gemini-flash": [
+   0.75,
+   3.75
+  ],
+  "glm-flash": [
+   0.15,
+   0.5
+  ]
+ },
+ "provider_window_history": {
+  "caveats": [
+   "timestamped agent rows only (glm_agent_shards, frontier_shards); VLM transcript requests on the same key are untimed and excluded, so each segment undercounts",
+   "the segment after the last quota error ended because the work ended, not on a 429: it is a lower bound of one window, not its size",
+   "the provider's accounting unit is not observable; a token count across models (glm-5.3-flash, deepseek-v4-pro) is a proxy, and the allowance can change",
+   "the window is shared by every lane on the key"
+  ],
+  "first_quota_error_ts_utc": "2026-11-30T07:15:27Z",
+  "last_quota_error_ts_utc": "2026-11-30T07:37:45Z",
+  "quota_error_rows": 57,
+  "segments": {
+   "after_last_quota_error": {
+    "first_ts_utc": "2026-11-30T11:00:19Z",
+    "last_ts_utc": "2026-11-30T11:25:07Z",
+    "ok_episodes": 103,
+    "tokens": 20504528
+   },
+   "before_first_quota_error": {
+    "first_ts_utc": "2026-11-30T07:08:07Z",
+    "last_ts_utc": "2026-11-30T07:15:25Z",
+    "ok_episodes": 47,
+    "tokens": 10536423
+   }
+  },
+  "tokens_per_window_lower_bound": 20504528
+ },
+ "schema": "malha-v22-missing-cells-1",
+ "totals": {
+  "cells_without_list_price": [
+   "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
+   "agent/v22/noisy_scan/agent_v2_sql+deepseek"
+  ],
+  "list_price_usd_mean_priced_cells": 7.9588,
+  "list_price_usd_worst_priced_cells": 16.1957,
+  "missing_agent_episodes": 233,
+  "missing_vlm_requests": 696,
+  "open_cells": 8,
+  "provider_windows_upper_estimate": 3,
+  "tokens_mean_estimate": 60402547
+ },
+ "what": "cells of the v2.2 measurement that are not complete: counts from committed shards and transcript caches; cost and provider-window figures are estimates from named reference cells, not measurements of the missing cells"
+}

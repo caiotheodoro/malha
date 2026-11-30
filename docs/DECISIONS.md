@@ -1570,3 +1570,57 @@ claiming tier 1–3. If the legacy gate failure is traced, add a dated entry;
 `results/repro/legacy_v2_gate_rerun.json` stays. Removing this entry's scripts,
 workflow, lock, tests and `results/repro/` restores the snapshot; no registered
 artifact depends on them.
+
+## D059 — release hygiene: tag audit as observed, key-shape and privacy gates, archive built from git blobs (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
+sealed result input (registered contrasts, designs, episode files) and no
+earlier entry of this file. No episode was run or rescored and no result
+number changes. Nothing was tagged, pushed to a tag, deposited or published.
+
+- **Tag state is now an observation, not a sentence.**
+  `scripts/release_gate.py tags` records which registration tags a clone
+  holds, whether each tagged commit is an ancestor of the revision, whether
+  the registration text at the tag is the same blob as in the revision, and,
+  for a tag that is absent, whether the hashes recorded in
+  `results/v22/prereg_v3_provenance.json` still match the tree. The record is
+  `results/provenance/tag_audit.json`; `docs/PROVENANCE.md` renders it and
+  states what each case does and does not establish. The values are in those
+  two files and are not repeated here.
+- **Why.** D058 and the paper describe the working repository ("one
+  registration tag, `prereg-v3`"). The audit of the snapshot branch on the
+  remote found a different state, recorded in the audit file. Both can be
+  true of different repositories; a reader has only the clone. The earlier
+  wording is left as written (D058 is not edited; the paper is not rebuilt in
+  this change) and `docs/PROVENANCE.md` section 2 says which to trust for
+  what. `llms.txt` now points to the audit instead of asserting a tag state.
+- **Consequence for claims.** Where a tag is absent, "frozen before
+  generation" is the authors' statement plus a content-hash match, not an
+  inspectable timestamp. Where a tag is outside the revision's history, it
+  shows the frozen text is unchanged, not when the revision's other files
+  were written. This restates D048, D052 and D056; it does not weaken or
+  strengthen any result, all of which were already exploratory.
+- **Key-shaped-string and privacy gates.** `release_gate.py keys` and
+  `release_gate.py privacy` join `make privacy-gate`; the D055 check stays.
+  They report location, rule, length and a short digest, never the matched
+  text. The existing gates are unchanged and none was relaxed.
+- **Release archive.** `scripts/export_release_snapshot.py` previously walked
+  the working directory, so an untracked file under an included directory
+  (for example `docs/private/`) would have been archived, and it carried
+  v2.1 paths only. It now reads the blobs of one commit, runs both gates over
+  the bytes to be archived, writes a deterministic archive with a manifest of
+  included and excluded files, and re-reads the archive against the manifest.
+- **Not done.** No signed or public tag was created; that is the author's
+  act, not a script's. The paper appendix and `.zenodo.json` still carry the
+  working-repository wording, and the paper's range of decision entries ends
+  at D058. Git history was not scanned for removed secrets.
+
+Reversal clause: to withdraw, delete `scripts/release_gate.py`,
+`tests/test_release_gate.py`, `docs/PROVENANCE.md` and
+`results/provenance/`, restore `scripts/export_release_snapshot.py`, the
+`Makefile` targets and the `llms.txt` line from the previous revision, and
+keep this entry. If a tag that is absent is later pushed, or a signed tag or
+immutable deposit is made, rerun the audit with `--write` and report the new
+state as new; the earlier audit stays in history and the period during which
+the tag was not inspectable must remain disclosed.

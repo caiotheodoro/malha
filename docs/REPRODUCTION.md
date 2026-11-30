@@ -111,6 +111,7 @@ diff -r /tmp/w_a /tmp/w_b    # must print nothing
 | README v2.2 figures | `uv run pytest tests/test_v22_analysis_scripts.py` | README and `SUMMARY.md` agree |
 | paper PDF | `cd paper && tectonic malha.tex` | needs `tectonic`; not part of any gate above |
 | arXiv source package | `uv run python scripts/package_arxiv.py` | standalone compile with each engine found |
+| arXiv package, independent check | `make arxiv-check` | needs `pdflatex`, `bibtex`, `lmodern`, `pdftotext`, `pdfinfo`; two builds byte-identical, sources equal HEAD, files read equal files shipped, no undefined reference or PENDING box, hashes equal `paper/arxiv/MANIFEST.json` |
 
 ## Known gaps
 

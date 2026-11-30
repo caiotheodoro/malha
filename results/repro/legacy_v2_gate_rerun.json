@@ -1,0 +1,64 @@
+{
+ "n_worlds": 90,
+ "n_fail": 3,
+ "failures": [
+  [
+   "clean",
+   521,
+   "agreement 0.67"
+  ],
+  [
+   "mild_scan",
+   521,
+   "agreement 0.67"
+  ],
+  [
+   "noisy_scan",
+   521,
+   "agreement 0.67"
+  ]
+ ],
+ "pool_root": "results/v2/pool",
+ "pool_label": "legacy_v2",
+ "seeds": [
+  501,
+  502,
+  503,
+  504,
+  505,
+  506,
+  507,
+  508,
+  509,
+  510,
+  511,
+  512,
+  513,
+  514,
+  515,
+  516,
+  517,
+  518,
+  519,
+  520,
+  521,
+  522,
+  523,
+  524,
+  525,
+  526,
+  527,
+  528,
+  529,
+  530
+ ],
+ "noises": [
+  "clean",
+  "mild_scan",
+  "noisy_scan"
+ ],
+ "gen_versions": {
+  "2.2": 90
+ },
+ "expect_gen_version": null
+}

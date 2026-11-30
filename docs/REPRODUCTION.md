@@ -1,47 +1,138 @@
 # REPRODUCTION
 
-Every number in this repo traces to a command here. No GPU, no API key needed
-for the deterministic path.
+What a fresh clone can check, in the order it should be checked, and what it
+cannot. Every command below was run from an empty directory by
+`scripts/fresh_clone_check.sh`; its report is `results/repro/fresh_clone_check.json`
+and the full pool comparison is `results/repro/pool_repro_report.json`. If a
+command here stops working, those two files are the claim that broke.
 
-## Cold path
+## Quick start
 
 ```bash
-git clone <repo> && cd malha
-uv sync --extra dev
-uv run pytest                                # gate: lint-level green, ~seconds
-python3 scripts/extract_spec.py              # regenerate spec tables (stdlib only)
-uv run malha generate --seed 42 --out results/generated/seed42
-uv run malha verify results/generated/seed42
-uv run malha eval --arm file_as_is    --world results/generated/seed42
-uv run malha eval --arm flag_everything --world results/generated/seed42
-uv run malha eval --arm malha_rules   --world results/generated/seed42
+git clone https://github.com/caiotheodoro/malha && cd malha
+bash scripts/bootstrap.sh --with-tesseract   # locked uv env + pinned Tesseract 5 (linux-64, no sudo)
+make repro                                   # validate + rebuild byte-identity + pool hash sample
 ```
 
-Determinism check (the property, not a promise):
+`make bootstrap` is the same without the Tesseract install; `make doctor`
+reports the toolchain and installs nothing. Requirements: `git`, `curl`, and
+[uv](https://docs.astral.sh/uv/). uv downloads the interpreter named in
+`.python-version`; no system Python is used.
+
+## The four tiers
+
+| Tier | Command | Needs | Passes when |
+|---|---|---|---|
+| 1. Analysis rebuild | `make repro-v22` | uv | `scripts/rebuild_v22.sh` exits 0 **and** `git status` shows no change under `results/`, `paper/`, `docs/`, `README.md` |
+| 2. Exit condition | `make validate` | uv, Tesseract + `por` | lint, the test suite and the privacy gate pass; no test is skipped for a missing binary |
+| 3. Pool regeneration | `make repro-pool` (sample) / `make repro-pool-full` (all 270 worlds) | uv, Tesseract **5.x** + `por` | every regenerated `world_hash` equals the one in `results/v22/pool/<slice>/POOL_MANIFEST.json` |
+| 4. Model arms | not reproducible bit for bit | provider API keys | — the committed rows under `results/v22/` and `results/v2/` are the record |
+
+Tier 1 needs no Tesseract, no pool worlds and no API key: the rebuild reads the
+committed shards, the committed scan lists (`results/v22/merged/SCAN_INVENTORY.json`,
+D057) and nothing else. It regenerates every v2.2 table, figure, summary and
+prose macro. "Exits 0" is not the gate; byte identity of the tracked tree is.
+
+Tier 2 fails on a machine without Tesseract: six scan tests generate
+`mild_scan`/`noisy_scan` worlds, and the generator refuses to write
+perfect-layout OCR under a noisy label (D053). That refusal is deliberate and
+is not relaxed here; `scripts/bootstrap.sh` exits non-zero and says what to
+install instead.
+
+Tier 3 regenerates worlds into `results/generated/repro_pool/` (gitignored),
+hashes every file of each world, compares with the committed manifest and
+deletes the world. It refuses to write into `results/v22/pool/`, refuses a
+Tesseract that is not 5.x, and its report states how much of each slice it
+covered, so the two-seed sample cannot be mistaken for the full check. The
+regenerated worlds are scratch, never evidence.
+
+Tier 4: provider sampling is not deterministic. The runner is resume-safe
+(`docs/V22_RUNNER.md`), so the campaign can be re-run with keys, but new rows
+would be a new measurement, not a reproduction of the committed one.
+
+## Tesseract
+
+| Platform | Command | Notes |
+|---|---|---|
+| linux-64 | `bash scripts/install_tesseract5.sh` | conda-forge packages pinned by URL and md5 in `tools/tesseract5-linux-64.lock`, installed under `.tools/` (gitignored); `make` targets use it automatically |
+| Ubuntu ≥ 24.04 | `sudo apt-get install tesseract-ocr tesseract-ocr-por` | 5.x; not exercised by the fresh-clone check |
+| Ubuntu 22.04 | apt ships 4.1.1 | passes nothing registered: the pool generator refuses it; use the first row |
+| macOS | `brew install tesseract tesseract-lang` | not exercised by the fresh-clone check |
+
+Resolution order is `$MALHA_TESSERACT_CMD`, then (inside `make` only)
+`.tools/tesseract5/bin/tesseract`, then `tesseract` on `PATH`. Outside `make`:
+
+```bash
+export MALHA_TESSERACT_CMD=$(bash scripts/install_tesseract5.sh --print)
+```
+
+The committed pool manifests record the Tesseract build that wrote the pools
+(`tesseract_versions`); `results/repro/pool_repro_report.json` records the
+build that regenerated them and the count of matching worlds. A different 5.x
+build is allowed by the registration but is not known to reproduce the hashes;
+`make repro-pool` is the test.
+
+When several generator processes run at once, an OpenMP build of Tesseract
+oversubscribes the machine. `scripts/verify_pool_repro.py` sets
+`OMP_THREAD_LIMIT=1` unless the caller set it; for other parallel generation
+(`generate_v22_pool.py --workers`, `run_v2_ablation.py generate --workers`)
+export it yourself.
+
+## One world by hand
+
+```bash
+uv run malha generate --seed 42 --out results/generated/seed42
+uv run malha verify results/generated/seed42
+uv run malha eval results/generated/seed42 --arms file_as_is,flag_everything,malha_rules
+```
+
+`AGENTS.md` and earlier versions of this file spell the last command
+`malha eval --arm <arm> --world <dir>`. The CLI does not accept that form
+(`uv run malha eval --help`); `AGENTS.md` is frozen and keeps the old spelling
+(D059).
+
+Determinism, as a property rather than a promise:
 
 ```bash
 uv run malha generate --seed 42 --out /tmp/w_a
 uv run malha generate --seed 42 --out /tmp/w_b
-diff -r /tmp/w_a /tmp/w_b    # must be identical
+diff -r /tmp/w_a /tmp/w_b    # must print nothing
 ```
 
 ## What reproduces what
 
 | Artifact | Command | Gate |
 |---|---|---|
-| spec tables | `python3 scripts/extract_spec.py` | extraction exit 0, coverage lists complete |
-| clean world | `malha generate --seed N` | `malha verify` → zero L1/L2/L3 findings |
-| defective world | `malha generate --seed N --defects <ids>` | oracle agreement = 1.0 |
-| floors table | `malha eval --arm <arm> --pool <pool>` | `results/floors.json` |
+| spec tables `data/spec/*.json` | `make spec` | extraction exits 0; `git diff data/spec` empty |
+| one world | `malha generate --seed N [--defects ids]` | `tests/test_determinism.py`; `malha verify` |
+| v2.2 pool design | `uv run python scripts/generate_v22_pool.py design --check` | committed design files re-derived |
+| v2.2 pool worlds | `make repro-pool-full` | all world hashes equal the committed manifests |
+| v2.2 analysis, tables, figures, `results/v22/SUMMARY.md`, prose macros | `make repro-v22` | byte-identical tracked tree |
+| README v2.2 figures | `uv run pytest tests/test_v22_analysis_scripts.py` | README and `SUMMARY.md` agree |
+| paper PDF | `cd paper && tectonic malha.tex` | needs `tectonic`; not part of any gate above |
+| arXiv source package | `uv run python scripts/package_arxiv.py` | standalone compile with each engine found |
 
-## Non-deterministic paths (declared)
+## Known gaps
 
-- API arms (`deepseek`, `gemini-2.5-*`): provider-side sampling; k=3 per
-  world, median reported; trajectories committed.
-- Tinker runs: job IDs + sampling params logged in `results/runs/`; the
-  renderer config is committed in `src/malha/model/`.
+- **Legacy v2 pool (seeds 501–530).** `scripts/run_v2_ablation.py generate`
+  rebuilds it under `results/v2/pool/` (gitignored), but no committed manifest
+  carries its world hashes, its manifests record the requested OCR backend
+  rather than the one used, and D053 records a scripted row on seed 501 that
+  did not reproduce. There is no byte-level check for this pool. Do not rerun
+  the legacy scripted arms into `results/v2/` (D053).
+- **Model arms** — tier 4 above.
+- **Training runs** (`training/`, SFT/GRPO) are diagnostic, GPU-bound and not
+  covered by any command here.
+- **Platforms.** The fresh-clone check has been run on linux-64 only.
+- **Registration tags.** A shallow or fresh clone may not carry `prereg-v3`;
+  `generate_v22_pool.py generate` then refuses the registered slices. Tier 3
+  does not need the tag because it never writes a registered pool.
 
 ## Version pins
 
+- `uv.lock` — Python dependencies; `scripts/bootstrap.sh` syncs with `--locked`
+  and fails on a stale lock.
+- `.python-version` — the interpreter uv selects.
+- `tools/tesseract5-linux-64.lock` — Tesseract, Leptonica and traineddata.
 - `GEN_VERSION` in `src/malha/forge/__init__.py` — cite it with any number.
-- Spec tables carry `source_sha256`; `make spec` re-derives and diffs.
+- Spec tables carry `source_sha256`.

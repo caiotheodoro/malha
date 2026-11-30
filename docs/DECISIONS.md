@@ -1462,3 +1462,111 @@ false positives on the slice are audited by hand, H5 is rewritten from that
 measurement and this entry is kept. If a rebuild finds the date-format class no
 longer carries most of the registered difference, the prose generator stops and
 the H5 wording is rewritten from the new artifact, not rebuilt.
+
+
+## D059 — fresh-clone reproduction: bootstrap, pinned Tesseract 5, byte-identity checks; a legacy gate rerun that fails (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md` or `taxonomy.json`; no
+committed episode row, shard, manifest, table or figure is changed. Every count
+named here is a field of a generated artifact under `results/repro/`.
+
+What a clone of the snapshot did before this entry, on a linux-64 machine with
+`uv` and nothing else:
+
+- `uv sync --extra dev && make validate` failed: six scan tests generate noisy
+  worlds and the generator fails closed without Tesseract (D053). No document
+  said the exit condition needs a system binary, and Ubuntu 22.04's package is
+  4.1.1, which the pool generator refuses for registered slices.
+- With no `.python-version`, uv picked the newest interpreter it knew rather
+  than a stated one.
+- `docs/REPRODUCTION.md` described the v1 layout: files that do not exist
+  (`results/floors.json`, `results/runs/`) and a CLI spelling
+  (`malha eval --arm … --world …`) that `malha eval` rejects.
+- `scripts/rebuild_v22.sh` did run to completion and left the tracked tree
+  unchanged, but nothing checked the second half of that sentence.
+
+What was added, all outside the frozen files:
+
+- **`scripts/bootstrap.sh`** (`make bootstrap`, `make doctor`): `uv sync
+  --locked --extra dev`, then a report of interpreter, lock state, Tesseract
+  build and `por` data, and which reproduction tiers the machine can run. It
+  exits non-zero when `make validate` cannot pass. It does not skip, mark or
+  relax any test.
+- **`scripts/install_tesseract5.sh`** + `tools/tesseract5-linux-64.lock`: a
+  user-space Tesseract 5 with `por`, every package pinned by URL and md5,
+  installed under `.tools/` (gitignored). `make` exports it as
+  `MALHA_TESSERACT_CMD` only when the caller has not set one.
+- **`.python-version`**: 3.12, the floor of `requires-python`.
+- **`scripts/repro_check.sh`** (`make repro-v22`): runs the v2.2 rebuild and
+  fails unless `git status` is empty under `results/`, `paper/`, `docs/` and
+  `README.md`. A rebuild that exits 0 with a drifted table is now a failure.
+- **`scripts/verify_pool_repro.py`** (`make repro-pool`, `make
+  repro-pool-full`): regenerates v2.2 pool worlds in a scratch directory and
+  compares each `world_hash` with the committed `POOL_MANIFEST.json`. It
+  refuses to write under `results/v22/pool`, refuses a Tesseract that is not
+  5.x, and reports how much of each slice it covered. It calls the generator's
+  `_emit_one` directly, so the `prereg-v3` tag guard of
+  `generate_v22_pool.py generate` is neither used nor bypassed for a registered
+  pool directory; the scratch worlds are deleted and are not evidence.
+- **`scripts/fresh_clone_check.sh`** (`make fresh-clone-check`): fetches one
+  commit into an empty directory and runs bootstrap, `make validate`,
+  `make repro-v22` and the pool check there.
+- **`.github/workflows/repro.yml`**: the same four steps on a hosted runner.
+- **`tests/test_repro_tooling.py`**: the lock is fully pinned; the pool check
+  refuses the committed pool directory and a missing Tesseract 5; one `clean`
+  world of each slice regenerates to its committed hash inside the test suite;
+  a forged hash is reported as a mismatch; the committed pool report covers
+  every world of both manifests.
+- `docs/REPRODUCTION.md` rewritten around four tiers; the README's Reproduce
+  section now points at them.
+
+What was measured:
+
+- **v2.2 pools regenerate byte for byte.** `results/repro/pool_repro_report.json`:
+  every world of both registered slices, all three noise regimes, regenerated
+  on a machine that did not generate the originals, with the Tesseract build
+  named in the committed manifests; `worlds_matching` equals
+  `worlds_regenerated` equals the manifest size for both slices. The report
+  names the interpreter, platform and commit. This is a statement about the
+  generator and the pinned OCR binary. It says nothing about the model arms.
+- **The v2.2 rebuild is byte-identical** from the committed shards, under the
+  pinned interpreter and under a newer one, without Tesseract and without the
+  pool worlds. `results/repro/fresh_clone_check.json` is the end-to-end run.
+- **Negative: the legacy v2 oracle gate does not reproduce.** The README used
+  to list `run_v2_ablation.py generate` and `gate` as reproduction steps. Run
+  on this tree, `generate` emits the 501–530 worlds with the current generator
+  (`gen_version` 2.2 in their `world.json`), and `gate` then fails:
+  `results/repro/legacy_v2_gate_rerun.json` has `n_fail` 3 — seed 521 in each
+  noise regime, where the injected `j100_vs_i155_break` is not recovered —
+  while the committed `results/v2/oracle_gate.json` has `n_fail` 0. The class
+  is the one D054 reports for two confirmatory seeds; whether the mechanism is
+  the same was not established here. `gate` also overwrites the tracked
+  `results/v2/oracle_gate.json`; the rerun was written elsewhere with
+  `--gate-out` and the committed file is untouched. The defect-class list of
+  every regenerated legacy world equals the one in the committed scripted rows,
+  but there is no committed hash for the legacy worlds, so "the legacy pool
+  regenerates" is **not** claimed. This is in line with D053's unresolved note
+  on seed 501. The two commands were removed from the README's reproduction
+  list and the gap is stated in `docs/REPRODUCTION.md`.
+
+Not done, and not claimed:
+
+- `AGENTS.md` still prints the `malha eval --arm … --world …` spelling. It is
+  frozen; the working spelling is in `docs/REPRODUCTION.md`.
+- The fresh-clone check ran on linux-64 only. The macOS and apt rows of the
+  Tesseract table are instructions, not results.
+- No model arm was rerun. The paper PDF was not compiled (no `tectonic` on the
+  machine).
+- The cause of the legacy gate failure, and whether the committed legacy rows
+  were measured on worlds this tree can still produce, are open.
+
+Reversal clause: if the pinned conda packages disappear upstream, replace the
+lock with another Tesseract 5 build and rerun `make repro-pool-full`; if the
+hashes then differ, the pool is reproducible only with the build named in the
+manifests and `docs/REPRODUCTION.md` must say so. If `.python-version` is
+withdrawn, rerun `make repro` under the interpreter uv then selects before
+claiming tier 1–3. If the legacy gate failure is traced, add a dated entry;
+`results/repro/legacy_v2_gate_rerun.json` stays. Removing this entry's scripts,
+workflow, lock, tests and `results/repro/` restores the snapshot; no registered
+artifact depends on them.

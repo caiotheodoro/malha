@@ -1,4 +1,4 @@
-"""Release hygiene gates and tag provenance audit (D059).
+"""Release hygiene gates and tag provenance audit (D060).
 
 Four checks, each a program with an exit code; none reads or prints a secret.
 

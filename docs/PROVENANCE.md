@@ -3,7 +3,7 @@
 This file is about the release mechanics, not the results: which registration
 tags exist where, how a release archive is cut, and which gates run before
 anything leaves the tree. It was added after the freeze (`docs/DECISIONS.md`
-D059) and edits no frozen file. The block between the `GENERATED` markers is
+D060) and edits no frozen file. The block between the `GENERATED` markers is
 written by `scripts/release_gate.py tags --write` from
 `results/provenance/tag_audit.json`; the rest is prose and makes no numeric
 claim about results.

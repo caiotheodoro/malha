@@ -1,4 +1,4 @@
-"""Release hygiene gates, tag audit and the archive exporter (docs/DECISIONS.md D059).
+"""Release hygiene gates, tag audit and the archive exporter (docs/DECISIONS.md D060).
 
 Key-shaped fixtures are assembled at run time so this file holds no such string.
 """
@@ -168,8 +168,8 @@ def test_docs_do_not_assert_a_tag_the_audit_records_as_absent():
     llms = (REPO / "llms.txt").read_text()
     assert "results/provenance/tag_audit.json" in llms
     assert "tag `prereg-v3` in this repository" not in llms
-    d59 = (REPO / "docs/DECISIONS.md").read_text().split("\n## D059")[1]
-    assert "Reversal clause" in d59 and "Not done" in d59
+    d60 = (REPO / "docs/DECISIONS.md").read_text().split("\n## D060")[1]
+    assert "Reversal clause" in d60 and "Not done" in d60
 
 
 # --------------------------------------------------- tag audit on a toy repo

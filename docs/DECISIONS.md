@@ -1571,7 +1571,7 @@ claiming tier 1–3. If the legacy gate failure is traced, add a dated entry;
 workflow, lock, tests and `results/repro/` restores the snapshot; no registered
 artifact depends on them.
 
-## D059 — release hygiene: tag audit as observed, key-shape and privacy gates, archive built from git blobs (2026-11-30)
+## D060 — release hygiene: tag audit as observed, key-shape and privacy gates, archive built from git blobs (2026-11-30)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no

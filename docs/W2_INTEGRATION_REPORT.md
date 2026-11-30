@@ -75,24 +75,38 @@ audit contradicts; D072: SUMMARY equality split into two tests).
 Run on this branch with the pinned Tesseract 5.5.5 (`make tesseract5`),
 Python 3.12, 8 cores:
 
-- `make validate`: exit 0 (ruff clean, 485 tests passed, hygiene, key-shape
-  and privacy gates with 0 findings, tag audit ok, provenance consistency ok).
-  The first full run on the merged tree had 2 failures, both between lanes;
-  they are the two test edits listed above.
+- `make validate`: **not green at the pushed head.** Three full runs:
+  (1) on the merged tree before the wiring edits: 483 passed, 2 failed (both
+  between lanes; they are the two test edits listed above). (2) at `93d8cc60`:
+  exit 0, ruff clean, 485 passed, hygiene, key-shape and privacy gates with 0
+  findings, tag audit ok, provenance consistency ok; that tree held the three
+  half-rebuilt tables described below. (3) at `952a3153`, after the tables
+  were restored and the indexes regenerated: ruff clean, **484 passed, 1
+  failed**; `make` stopped at the test step, so the privacy and provenance
+  gates did not run in that invocation. The name of the failing test was not
+  captured (the log was overwritten). At that commit the committed Hugging
+  Face upload plan named an older source commit than the regenerated index;
+  the plan was regenerated in the following commit. Whether that was the
+  failing test is an inference and was not confirmed: no full run was
+  completed after it.
 - `make frozen-gate BASE=origin/hillclimb/w1-integrated-malha` and
   `BASE=origin/v22-exploratory-snapshot`: ok, 14 paths, sealed inputs included.
-- `make repro-v22`: rebuild byte-identical to the committed artifacts.
+- `make repro-v22` at `952a3153`: rebuild byte-identical to the committed artifacts.
 - `make realism-check` (full audit rebuild): current.
 - `make export-check`, `make release-check`: ok.
 - `make arxiv-check`: package equals the committed manifest; compiles
   standalone with pdfLaTeX and tectonic 0.15.0.
 - `make hf-check`: folder holds against manifest and index. `make hf-plan`:
   dry run, credentials absent, nothing uploaded.
-- `scripts/v22_missing_cells.py plan --check`,
+- `scripts/v22_missing_cells.py plan --check`: current at `952a3153`.
   `scripts/v22_missing_cells_backtest.py --check`,
   `scripts/build_v22_fp_evidence.py --check` (offline),
-  `scripts/build_v22_fp_audit.py --check`: current.
+  `scripts/build_v22_fp_audit.py --check`: current when run after each
+  lane's merge; the last two also run inside `rebuild_v22.sh`.
   `scripts/check_v22_fp_verdicts.py` reports the hand audit is not done.
+- The packaging, frozen, export and realism checks above were last run at
+  `952a3153` (realism at `154071a8`). Commits after `952a3153` change only
+  `release/hf-v2.2/` plan files and this report.
 - `latexmk -pdf` on `malha.tex` and `malha_v22_draft.tex`: exit 0;
   `scripts/check_paper_layout.py --log`: 0 layout problems, no overfull box or
   undefined reference in the log.

@@ -45,16 +45,13 @@ The canonical PDF is `paper/malha.pdf`. The stale duplicate previously kept unde
 ## Reproduce
 
 ```bash
-uv sync --extra dev
-make validate
-uv run python scripts/run_v2_ablation.py generate
-uv run python scripts/run_v2_ablation.py gate
-uv run python scripts/run_v2_ablation.py scripted
-uv run python scripts/build_v2_tables.py
-bash scripts/rebuild_v22.sh          # v2.2 analysis, tables, figures, prose macros; no API call
+bash scripts/bootstrap.sh --with-tesseract   # locked uv env + pinned Tesseract 5 (linux-64, no sudo)
+make repro                                   # validate + v2.2 rebuild byte-identity + pool hash sample
 ```
 
-`make validate` is the exit condition: lint, tests, and the privacy gate.
+`make validate` is the exit condition: lint, tests, and the privacy gate. It needs Tesseract with `por` traineddata; `make doctor` says what this machine has. `make repro-v22` reruns `scripts/rebuild_v22.sh` (v2.2 analysis, tables, figures, prose macros; no API call, no Tesseract) and fails unless the tracked tree is byte-identical afterwards. `make repro-pool` regenerates pool worlds in a scratch directory and compares their hashes with the committed manifests; `make repro-pool-full` does every world, and `results/repro/pool_repro_report.json` is the report of one such run. Model-arm rows are provider output and are not regenerated. Tiers, platforms and known gaps: `docs/REPRODUCTION.md`.
+
+The legacy v2 tables are rebuilt from committed rows with `uv run python scripts/build_v2_tables.py`. The legacy pool itself (`scripts/run_v2_ablation.py generate`, then `gate`) has no committed hashes to check against, and the legacy scripted floors are not rerun into `results/v2/` (D053).
 
 ## Training evidence
 

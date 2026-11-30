@@ -43,3 +43,6 @@ results/v2/pool/
 *.jsonl.lock
 # live logs of the continuation orchestrator (appended while it waits/runs); a snapshot of the probe log is committed beside them
 results/v22/continuation/logs/
+
+# user-space toolchain installed by scripts/install_tesseract5.sh (regenerable)
+.tools/

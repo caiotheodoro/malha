@@ -2691,3 +2691,63 @@ number is then left unused, not reassigned. Withdrawing D072 also withdraws
 the ported clauses and test above, which use its macros. If the integration is
 abandoned, the worker branches are unchanged and carry their original
 numbering.
+
+## D078 (wave-3 lane `hf-release-execute`) — indexes rebuilt from the integrated head; the upload is one command and has still not run (2026-11-30)
+
+Post-freeze entry. Nothing under `src/`, no `PRE-REGISTRATION*.md`,
+`CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed result input is
+edited. No episode was run or rescored and no number of the paper changes.
+**Nothing was uploaded, tagged or released**: the machine holds no Hugging
+Face credential. Numbers are not repeated here; they are in the generated
+files under `release/`.
+
+- **What was stale.** The committed indexes of D074 and D076 named a commit
+  two index commits and one documentation commit behind the integrated head.
+  `make hf-fresh` now reports this: an index is fresh when every path changed
+  between the commit it names and HEAD is under `release/`. An index describes
+  its parent at best, so the check cannot ask for equality. Both indexes were
+  rebuilt (`make release-refresh`) from the commit that carries this entry.
+- **One command.** `make hf-publish` rebuilds the folder from the commit the
+  committed index names, with that commit's own scripts in a detached
+  worktree, so the result does not depend on where the publishing clone's
+  HEAD is; requires it to equal the committed index; reads the Hugging Face
+  repository and the GitHub repository without a token; runs the pinned CLI
+  over every planned command against an endpoint where nothing listens; and
+  then uploads, tags, downloads and compares. It writes
+  `release/hf-v2.2/UPLOAD_RECEIPT.json` from what the remote lists afterwards.
+  Without credentials it stops after the dry run and exits 3.
+- **Machine-dependent bytes.** On another zlib or Python the archives and
+  `BUILDINFO.json` differ while loose files, tar streams and counts do not.
+  `hf-publish` then refuses unless `--accept-machine-bytes` is given, in which
+  case it rewrites the index from that build so that what is committed is what
+  is published. A difference in content is never accepted.
+- **Rerun after an interruption.** The plan compares each local file with the
+  remote listing (git blob id, or sha256 for files the hub keeps in LFS). If
+  the folder is already there byte for byte, remote paths under `v2.2/` are
+  not a blocker and only the missing steps run. Any other content under
+  `v2.2/` still blocks.
+- **Two new blockers.** The source commit must be reachable from a branch or
+  tag of the public GitHub repository (the card links to it), and the pinned
+  CLI must accept every planned command.
+- **A defect in the D076 plan, fixed.** Its last step checked the downloaded
+  files against the downloaded `SHA256SUMS`; it now also requires that file to
+  equal the local one, so the round trip is against the local checksums as
+  the step always said.
+- **What the evidence is and is not.** The execute path is exercised end to
+  end in `tests/test_hf_artifacts.py` against a stand-in CLI that keeps a hub
+  in a directory: first run, rerun, resume without the tag, a changed remote
+  file. The real CLI was run only against the dead endpoint, which shows that
+  it parses the commands. No command of the plan has been accepted by the
+  real hub. The remote listing in `REMOTE_STATE.json` is a public,
+  unauthenticated read at the time it records.
+- **Not done.** `malha-traces` and the 8B adapter repository are not touched;
+  no GitHub release or tag is created; `prereg-v3` is still absent from the
+  remote.
+- **Frozen inputs.** Unchanged; `make frozen-gate` against the wave-2 head
+  passes with sealed inputs.
+
+Reversal clause: remove the `fresh` and `publish` commands, `check_cli`,
+`github_state` and the resume logic from `scripts/build_hf_artifacts.py`,
+their tests, and the three Makefile targets; the D076 builder and plan remain.
+If an upload made with this command has to be withdrawn, the remote tag
+`v2.1` holds the head as it was before, and no v2.1 path was written.

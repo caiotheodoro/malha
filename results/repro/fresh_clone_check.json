@@ -1,0 +1,35 @@
+{
+ "what": "fresh clone -> bootstrap -> validate -> rebuild byte-identity -> pool hash check",
+ "commit": "4c0e4f15c2712f37d473e025e3602531a8863b84",
+ "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+ "uv": "uv 0.13.10 (x86_64-unknown-linux-gnu)",
+ "python": "Python 3.12.16",
+ "tesseract": "tesseract 5.5.5",
+ "steps": [
+  {
+   "step": "bootstrap",
+   "command": "bash scripts/bootstrap.sh --with-tesseract",
+   "exit_code": 0,
+   "seconds": 5
+  },
+  {
+   "step": "validate",
+   "command": "make validate",
+   "exit_code": 0,
+   "seconds": 216
+  },
+  {
+   "step": "repro_v22",
+   "command": "make repro-v22",
+   "exit_code": 0,
+   "seconds": 266
+  },
+  {
+   "step": "repro_pool_full",
+   "command": "make repro-pool-full",
+   "exit_code": 0,
+   "seconds": 212
+  }
+ ],
+ "all_steps_passed": true
+}

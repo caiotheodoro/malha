@@ -2659,6 +2659,19 @@ submitted or opened as a pull request.
   assertion** of `tests/test_v22_analysis_scripts.py` from whole-file equality
   of `SUMMARY.md` to equality of the part before the digest section; the digest
   section has its own test.
+- **Wiring between lanes, found by the full test run on the merged tree.**
+  (a) `scripts/build_hf_artifacts.py` (D076) read the built-in gate counts
+  under the key of the release manifest it was written against; D074 moved
+  them to `gates.builtin`. The builder now reads the new key; the counts are
+  the same quantities. (b) `tests/test_hf_artifacts.py` compared the rebuilt
+  `MANIFEST.json` byte for byte; D074 added `BUILDINFO.json`, which records the
+  building clone's checked-out revision, so its hash differs on any later
+  checkout. The test now compares the manifest in full except that one entry's
+  size and hash, and still requires the entry to be listed. (c)
+  `tests/test_v22_posthoc_digest.py` (D072) required the typed range
+  `D001--D<last>` in the paper; D073 forbids a typed range. The test now
+  requires the D073 macro, no typed range, and that the generated macro equals
+  the last entry of this log.
 - **Wave-1 open items (docs/W1_INTEGRATION_REPORT.md) and where they stand.**
   Closed: D062, D063, D065 cited from paper, README and SUMMARY (D072); tag
   statements in the paper appendix, `.zenodo.json` and README corrected and the

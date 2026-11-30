@@ -210,9 +210,19 @@ def test_committed_index_rebuilds_from_its_commit(tmp_path):
         assert got["release"]["files_listing_sha256"] == want["release"]["files_listing_sha256"]
         if [b["sha256"] for b in got["release"]["bundles"]] == \
                 [b["sha256"] for b in want["release"]["bundles"]]:
-            for name in ("MANIFEST.json", "README.md", "VERSIONS.json"):
+            for name in ("README.md", "VERSIONS.json"):
                 assert (out / name).read_bytes() == (d / name).read_bytes()
+            # BUILDINFO.json (D074) records the building clone's checked-out revision, so
+            # its size and hash are the one manifest entry that is not a function of the commit
+            build_only = "v2.2/release/BUILDINFO.json"
+            g = json.loads((out / "MANIFEST.json").read_text())
+            assert [f["path"] for f in g["release"]["files"]] == \
+                   [f["path"] for f in want["release"]["files"]]
+            assert build_only in [f["path"] for f in g["release"]["files"]]
+            for m in (g, want):
+                m["release"]["files"] = [f for f in m["release"]["files"] if f["path"] != build_only]
+            assert g == want
             got_sums = (out / "SHA256SUMS").read_text().splitlines()
             want_sums = (d / "SHA256SUMS").read_text().splitlines()
             differ = {ln.split("  ", 1)[1] for ln in set(got_sums) ^ set(want_sums)}
-            assert differ <= {"v2.2/release/BUILDINFO.json"}
+            assert differ <= {build_only, "MANIFEST.json"}       # the manifest carries that hash

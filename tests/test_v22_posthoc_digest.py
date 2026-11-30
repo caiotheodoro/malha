@@ -141,7 +141,10 @@ def test_paper_and_readme_carry_the_post_hoc_checks_and_no_stale_sentence():
         assert entry in tex, entry
     last = max(int(m) for m in re.findall(r"^## D(\d{3}) ", (REPO / "docs/DECISIONS.md").read_text(),
                                           flags=re.MULTILINE))
-    assert f"D001--D{last:03d}" in tex                         # the range ends where the log does
+    # the range ends where the log does: the endpoint is the generated provenance macro (D073)
+    assert "D001--\\provDecisionLast" in tex and not re.search(r"D001--D\d{3}", tex)
+    assert f"\\newcommand{{\\provDecisionLast}}{{D{last:03d}}}" in \
+        (REPO / "paper/tables/provenance_macros.tex").read_text()
     readme = " ".join((REPO / "README.md").read_text().split())
     for stale in ("floor with that pattern was not written or run",
                   "No floor with a second date pattern was run",

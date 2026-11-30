@@ -108,32 +108,52 @@ here; `CONTRACTS.md` and the generator own that property.
 
 ## 4. Release archive
 
+One engine, `scripts/build_release.py`, cuts every archive (D068).
+`scripts/export_release_snapshot.py` is a command-line front end to its
+snapshot half and holds no packaging logic.
+
 ```bash
-uv run python scripts/export_release_snapshot.py --check            # plan and gate only
-uv run python scripts/export_release_snapshot.py --out dist         # slim
+make release RELEASE_LABEL=<label>                                   # full layout in dist/release
+make release-check                                                  # verify it against itself
+uv run python scripts/export_release_snapshot.py --check            # plan and gate one snapshot
+uv run python scripts/export_release_snapshot.py --out dist         # one slim archive, no layout
 uv run python scripts/export_release_snapshot.py --profile full
 ```
 
-- Built from the git blobs of one commit (`--rev`, default `HEAD`). The
-  working directory is never read, so untracked, ignored or uncommitted
-  content cannot enter the archive.
-- Deterministic: sorted members, the commit time as every mtime, no owner, a
-  zeroed gzip header. The same commit and profile give the same bytes.
-- The key-shape and privacy gates run over exactly the bytes to be archived;
-  any finding aborts before a file is written.
-- `RELEASE_MANIFEST.json` inside the archive (and beside it) lists commit,
-  tree, every included file with size and SHA-256, every excluded file with
-  size, SHA-256 and the rule that excluded it, the gate counts, and the tags
-  as observed at export, absent ones included.
-- After writing, the archive is re-read and compared member by member with
-  the manifest.
+- Built from the git blobs of one commit (`--ref` / `--rev`, default `HEAD`).
+  The working directory is never read, so untracked, ignored or uncommitted
+  content cannot enter an archive. The gate allowlist is read from that commit
+  too.
+- Deterministic: members sorted by path, the commit time as every mtime, no
+  owner, a zeroed gzip header. The same commit and label give the same bytes.
+- Two gate sets run over exactly the bytes to be archived and both must pass:
+  the packaging checks of `build_release.py` (D061) and the key-shape and
+  privacy scanners of section 3 (D060). Any finding aborts before a file is
+  written.
+- The layout holds the bundles (every tracked file outside `release/`, each in
+  exactly one), one `slim` snapshot archive, and the index: `RELEASE.json`,
+  `FILES.sha256`, `SHA256SUMS`, `README.md`, `BUILDINFO.json`.
+- `RELEASE_MANIFEST.json` inside a snapshot archive (and beside it) lists
+  commit, tree, every included file with size and SHA-256, every excluded file
+  with size, SHA-256 and the rule that excluded it, and the gate counts.
+- The tags as observed (section 2) depend on the clone, not on the commit. In
+  the layout they are written to `BUILDINFO.json`, the one file outside the
+  deterministic output; the standalone exporter writes them into its manifest,
+  so its archive is byte-stable per clone, not across clones with different
+  tags.
+- After writing, every archive is re-read and compared member by member with
+  its manifest, and the snapshot is checked to be the bundles minus its
+  excluded files.
 
-The `slim` profile drops provider transcript caches, per-lane logs, the
-duplicate trace file and the built paper PDFs. It is a reading and audit
-copy. The test suite other than `tests/test_release_gate.py` (which needs a
-git checkout) was run on an extracted slim archive when this was written and
-passed; that is a one-time check, not a gate. Rebuild steps that read the
-transcript caches need the `full` profile or the separately released archive,
-whose files can be checked against the `excluded_files` hashes.
+The `slim` profile drops committed release indexes, provider transcript
+caches, per-lane logs, the duplicate trace file, the built paper PDFs and any
+symlink left without a target. It is a reading and audit copy. Rebuild steps
+that read the transcript caches need the results bundles or the `full`
+profile; the files can be checked against the `excluded_files` hashes.
+
+The committed index under `release/<label>/` is the small part of a layout
+(`RELEASE.json`, `SHA256SUMS`, `README.md`, `BUILDINFO.json`). It names the
+commit it was built from, which is always an ancestor of the commit that
+carries it. `tests/test_release_packaging.py` rebuilds it from that commit.
 
 The exporter writes a local file. It does not tag, push, upload or deposit.

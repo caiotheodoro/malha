@@ -1,6 +1,7 @@
 .PHONY: spec sync sync-all validate test lint generate verify privacy-gate \
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
-        provenance-gate frozen-gate export-check release release-check
+        provenance-gate frozen-gate export-check release release-check \
+        realism-audit realism-check
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -30,6 +31,12 @@ repro-pool:  ## regenerate 2 seeds per slice x 3 noises, compare with committed 
 
 repro-pool-full:  ## regenerate all 270 v2.2 worlds and compare (minutes on 8 cores)
 	uv run python scripts/verify_pool_repro.py --workers $${WORKERS:-8} --out $${OUT:-results/generated/pool_repro_report.json}
+
+realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
+	uv run python scripts/audit_generator_realism.py
+
+realism-check:  ## D068: fail unless results/v22/realism is what the audit script writes now
+	uv run python scripts/audit_generator_realism.py --check
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

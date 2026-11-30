@@ -2053,3 +2053,55 @@ point, interval, decision or status changes. Numbers are not repeated here.
 Reversal clause: any lane can be withdrawn by its own reversal clause; its
 number is then left unused, not reassigned. If the integration is abandoned,
 the worker branches are unchanged and carry their original numbering.
+
+## D068 — generator realism audit: five texture mechanisms behind false positives, and a v3 overlay outside `src/` (2026-11-30)
+
+Wave-1 lane `generator-realism` (worker head f66a6347, written there as
+`D059-GR`), ported in wave 2. D067 records that this branch was on the remote
+but not merged; that sentence is superseded here and D067 is left as written.
+Post hoc, exploratory, additive.
+
+- **What was added.** `scripts/audit_generator_realism.py`,
+  `scripts/v3_realism_overlay.py`, `results/v22/realism/GENERATOR_REALISM.{json,md}`
+  (generated), `docs/V3_GENERATOR_REALISM.md`, `tests/test_generator_realism.py`.
+- **What was not touched.** Nothing under `src/`, no taxonomy, contract,
+  registration, episode row, design, registered analysis, table or paper
+  source. The overlay patches `forge.generator.simulate` on the imported module
+  inside a context manager, in the audit process only, and restores it; a test
+  checks that 2.2 output is identical before and after.
+- **What it reads.** D058 left the agent's false positives unaudited. This is
+  a programmatic audit, not the hand audit D058 asks for: it attributes false
+  positives to generator mechanisms by citation and by quoted evidence. The
+  attribution rule and the five mechanisms were chosen after reading the
+  episode rows, so every count is descriptive. "Consistent with texture" is
+  not "caused by texture"; the report prints base rates for that reason.
+- **Negative and unflattering parts kept.** The rules floors' own false
+  positives on the pool are the collateral numbering gap of `unrecorded_nfe`
+  (T5), a generator/label defect and not noise. One class misses oracle
+  agreement at one seed of the audit's gate under unmodified 2.2; it is
+  reported as found and not investigated here. The overlay leaves weekend
+  dating, the day-28 ceiling and the value distribution as they are.
+- **Not claimed.** No agent ran on overlay worlds; no loss, contrast or verdict
+  was recomputed with texture-consistent false positives removed, and none
+  should be under the current registration.
+
+- **Integration (wave 2).** The two worker commits were cherry-picked onto
+  the D067 state; the only conflict was this file. The entry is renumbered
+  from `D059-GR` to D068 by the D067 rule, in the script, test, doc and, by
+  rerunning the script, the generated artifact. Before the renumbering,
+  `audit_generator_realism.py --check` on the integrated tree reported the
+  worker's artifact current, byte for byte; after it, the only difference in
+  the regenerated JSON and report is the decision reference
+  (`tests/test_generator_realism.py` holds the artifact to its input hashes).
+  Added: `make realism-audit` and `make realism-check` (minutes, 8 cores; not
+  part of `make validate`, whose tests check the committed artifact without
+  rebuilding it), and a cross-lane test that this audit and the D064
+  population, built by different code, count the same false positives per
+  agent cell and claimed class. The D064 cell `agent_v2_ledger+deepseek` is
+  not in `episodes_v22.jsonl` and so has no row here.
+
+Reversal clause: delete the five paths above, the two Makefile targets and
+this entry; nothing else
+depends on them. If a v3 generator is registered, the corrections move into
+`src/malha/forge` under that registration's decision, the overlay is deleted,
+and the attribution rule is fixed in the registration before any agent run.

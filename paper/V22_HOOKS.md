@@ -171,3 +171,22 @@ incomplete once v2.2 results exist. None should be edited before then.
 - The H5 paragraph must keep the registered caveat (PRE-REGISTRATION-V3 section 9.2):
   the claim is about rules frozen before the wording bank was written.
 
+
+## Post hoc checks carried into the text (2026-11-30, D068)
+
+- `scripts/build_v22_posthoc_digest.py` (run by `scripts/rebuild_v22.sh` after the
+  robustness build) reads the four post hoc artifacts of D062–D065 and writes
+  `results/v22/posthoc_digest.json`, `tables/v22_posthoc_macros.tex` (`\vph...`
+  macros, input once in the preamble after `v22_prose_macros`),
+  `tables/v22_posthoc_date_floor.tex`, `tables/v22_posthoc_robustness.tex`, a copy of
+  `tables/v22_texture_fp_sensitivity.tex`, the last section of
+  `results/v22/SUMMARY.md` and the block of `README.md` between the
+  `v22-posthoc` markers. It computes nothing.
+- Every `\vph` macro is post hoc. Use one only in a sentence that says so and names
+  its decision entry.
+- The words around the macros (`not resolved`, "the same numbers", "in none does it
+  favour the agent", "H1 is the one cell where the two intervals disagree", ...) are
+  hand-written. `guards()` in the script lists each such statement and stops the
+  build if one no longer holds; the prose then has to be rewritten, not rebuilt.
+- "No floor with a second date pattern was run" is no longer true and must not come
+  back. What stays true: no such floor was *registered or frozen before the wording*.

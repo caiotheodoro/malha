@@ -130,8 +130,10 @@ uv run python scripts/export_release_snapshot.py --profile full
 
 The `slim` profile drops provider transcript caches, per-lane logs, the
 duplicate trace file and the built paper PDFs. It is a reading and audit
-copy: tests and rebuild steps that read the transcript caches need the `full`
-profile or the separately released archive, whose files can be checked
-against the `excluded_files` hashes.
+copy. The test suite other than `tests/test_release_gate.py` (which needs a
+git checkout) was run on an extracted slim archive when this was written and
+passed; that is a one-time check, not a gate. Rebuild steps that read the
+transcript caches need the `full` profile or the separately released archive,
+whose files can be checked against the `excluded_files` hashes.
 
 The exporter writes a local file. It does not tag, push, upload or deposit.

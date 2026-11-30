@@ -2691,3 +2691,79 @@ number is then left unused, not reassigned. Withdrawing D072 also withdraws
 the ported clauses and test above, which use its macros. If the integration is
 abandoned, the worker branches are unchanged and carry their original
 numbering.
+
+## D078 (wave-3 lane `hf-determinism-fix`) — the Hugging Face folder holds no build metadata; its bytes are a function of the commit and of gzip's output only (2026-11-30)
+
+Post-freeze change outside the frozen set. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. The one file under `results/`
+that changes is the generated `results/provenance/tag_statement.json`, whose
+decision-range endpoint follows this log (D073), with its macro in
+`paper/tables/provenance_macros.tex`. No episode was run or rescored and no
+result number changes. Nothing was uploaded, tagged, deposited or published.
+This entry corrects D076 and withdraws one tolerance that D077 added.
+
+- **The defect.** D074 made `build_release.py` write `BUILDINFO.json`, the one
+  file it states is not a function of the commit: Python version, zlib version
+  string, the checked-out revision and the tag audit of the building clone.
+  D076's Hugging Face builder copied the whole release directory, so that file
+  was inside the folder: listed in `MANIFEST.json` with its size and digest,
+  hashed in `SHA256SUMS`, and summed into `totals.bytes`, which the generated
+  card prints. The card, the manifest and the checksum list therefore changed
+  with the clone and the interpreter. D077 (b) loosened the rebuild test to
+  skip that manifest entry, but the test compared the card first, so on any
+  clone whose tags, checked-out revision or zlib version string differed from
+  the building one, `tests/test_hf_artifacts.py::test_committed_index_rebuilds_from_its_commit`
+  failed and `make validate` stopped at the test step. Reproduced on this
+  lane's clone before the change: the archives rebuilt to the committed
+  digests and the card still differed.
+- **The rule chosen: the stricter one.** The folder is a function of the
+  source commit and of the bytes gzip writes for the tar streams, and of
+  nothing else. `BUILDINFO.json` is moved out of the folder before anything is
+  counted or hashed, written beside it as `<folder>.BUILDINFO.json`, and, with
+  `--index`, copied into the committed index, where no check reads it as an
+  input. `verify` refuses a folder that holds a `BUILDINFO.json` even if the
+  manifest, card and checksums were rewritten to agree with it, and now also
+  checks that the byte and file totals are the sums of the listed files. The
+  alternative, keeping a normalised copy in the folder, was not taken: any
+  field worth keeping (Python, zlib string) varies between machines that write
+  identical archives.
+- **The remaining machine dependence is named, not hidden.** The `.tar.gz`
+  bytes follow gzip's implementation, and with them the sizes and digests that
+  quote an archive. `MANIFEST.json` lists those files and manifest fields
+  under `determinism`, and carries `commit_invariant_sha256`: the digest of the
+  manifest with exactly those fields removed. It is the value to compare
+  between machines whose gzip output differs; `verify` recomputes it.
+- **No tolerance left in the tests, and `hf-check` is not weakened.** The
+  rebuild test compares the commit-invariant view on every machine with no
+  entry excepted, and all four index files byte for byte whenever the archives
+  agree. `verify --index` still fails on any byte difference from the committed
+  index; it now adds one line saying whether the difference is confined to the
+  gzip-dependent fields or reaches commit-determined content. Mutation tests
+  (`tests/test_hf_artifacts.py`): a tag added to the building clone, a later
+  revision checked out, and another reported Python and zlib version string
+  change no byte of the folder; another gzip level changes exactly the
+  declared files and leaves the invariant digest; a one-byte change to a
+  committed file, loose or bundled only, changes the invariant digest;
+  single-field manifest mutations each change it; a re-inserted
+  `BUILDINFO.json`, a stale invariant digest, a wrong byte total and the old
+  schema are each refused.
+- **Schema and index.** The manifest schema is `malha-hf/2`; a `malha-hf/1`
+  folder no longer verifies. `release/hf-v2.2/` is rebuilt under the new
+  schema from the commit that carries this entry; the commit that stores the
+  index is its child. Sizes, counts and digests are in that index and are not
+  repeated here. The dry-run plan files are regenerated against it.
+- **Limits.** Agreement of archives across gzip implementations is not
+  claimed and was not measured on a second machine; the gzip-differs branch is
+  exercised only by changing the compression level on one machine.
+  `v2.2/release/README.md`, written by `build_release.py`, still names
+  `BUILDINFO.json` in its file table although the Hugging Face folder does not
+  carry it; the card says so. `release/v22-exploratory/` (D074) is unchanged
+  and still describes the earlier commit, and `build_release.py` is unchanged.
+  The upload has still never been executed.
+
+Reversal clause: restore `scripts/build_hf_artifacts.py`,
+`tests/test_hf_artifacts.py` and `release/hf-v2.2/` from the parent of this
+change and keep this entry; the D077 (b) tolerance then returns with the
+fresh-clone failure it does not prevent. If a folder of schema `malha-hf/1`
+was ever published, keep its index beside the new one rather than rewriting it.

@@ -5,9 +5,20 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\definecolor{malhalink}{rgb}{0.05,0.20,0.50}
+\usepackage[colorlinks=true,allcolors=malhalink,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Priced, not passed: what accounting agents actually lose in a SPED-native audit environment},
+  pdfauthor={Caio Theodoro, Matheus Theodoro}}
 \usepackage{graphicx}
 \usepackage{rotating}
+\usepackage{pdflscape}
+\usepackage{placeins}
+% Wrapping column types for dense generated tables: L left-ragged, R right-ragged.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash\hspace{0pt}}p{#1}}
 \usepackage[font=footnotesize,skip=3pt]{caption}
 \sloppy
 \makeatletter
@@ -37,14 +48,60 @@
   \footnotesize\textbf{PENDING --- not yet generated.} Expected file:
   \texttt{\detokenize{#1}}. #2 No value is reported until this file is written
   by its generator from a committed artifact.}}\smallskip\par}
-% \vtwotwotable{tables/v22_x}{what the generator must produce}
-\newcommand{\vtwotwotable}[2]{%
-  \IfFileExists{#1.tex}{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{#1}}}%
-  {\vtwotwopending{#1.tex}{#2}}}
+% Generated tables are typeset from the file as written: the hook never edits a
+% cell. What the hook may change is layout only -- an optional column
+% specification that replaces the one in the generated file (same number of
+% columns, wrapping L{..}/R{..} in place of l/r), a tighter \tabcolsep, and a
+% break opportunity after each underscore of a \texttt name. A table still
+% wider than the space available is scaled down, and every table reports its
+% natural width and the space available to the log as a MALHA-TABLE line, which
+% scripts/check_paper_layout.py turns into a minimum-type-size check.
+\makeatletter
+\newsavebox\malha@tbox
+\let\malha@us\_
+% \malha@gentable{available width}{column spec or empty}{file}
+\newcommand{\malha@gentable}[3]{%
+  \begingroup
+  \setlength{\tabcolsep}{4pt}%
+  \def\_{\malha@us\allowbreak}%
+  \def\malha@spec{#2}%
+  \ifx\malha@spec\@empty\else
+    \let\malha@tabular\tabular
+    \def\tabular##1{\malha@tabular{#2}}%
+  \fi
+  \sbox\malha@tbox{\input{#3}}%
+  \typeout{MALHA-TABLE #3 natural=\the\wd\malha@tbox\space avail=\the\dimexpr#1\relax}%
+  \ifdim\wd\malha@tbox>\dimexpr#1\relax
+    \resizebox{#1}{!}{\usebox\malha@tbox}%
+  \else\usebox\malha@tbox\fi
+  \endgroup}
+% \vtwotwotable[column spec]{tables/v22_x}{what the generator must produce}
+\newcommand{\vtwotwotable}[3][]{%
+  \IfFileExists{#2.tex}{\malha@gentable{\linewidth}{#1}{#2}}%
+  {\vtwotwopending{#2.tex}{#3}}}
 % wide generated tables in a sidewaystable: same macro, scaled to the rotated width
-\newcommand{\vtwotwowidetable}[2]{%
-  \IfFileExists{#1.tex}{\resizebox{\ifdim\width>\textheight\textheight\else\width\fi}{!}{\input{#1}}}%
-  {\vtwotwopending{#1.tex}{#2}}}
+\newcommand{\vtwotwowidetable}[3][]{%
+  \IfFileExists{#2.tex}{\malha@gentable{\textheight}{#1}{#2}}%
+  {\vtwotwopending{#2.tex}{#3}}}
+% \vtwotwolongtable{tables/v22_x}{column spec}{caption}{label}{pending text}
+% A generated table too long for one page: the tabular in the file is typeset
+% as a longtable in \scriptsize, unscaled, with its caption and header row repeated on
+% each page. The label is set once, in the first body row.
+\newcommand{\malha@longtable}[4]{%
+  \begingroup\scriptsize
+  \setlength{\tabcolsep}{3pt}\setlength{\LTcapwidth}{\linewidth}%
+  \def\_{\malha@us\allowbreak}%
+  \let\malha@midrule\midrule
+  \def\midrule{\noalign{\global\let\midrule\malha@midrule}\malha@midrule\endhead\label{#4}}%
+  \def\tabular##1{\longtable{#2}\caption{#3}\\}%
+  \def\endtabular{\endlongtable}%
+  \typeout{MALHA-TABLE #1 natural=0pt avail=\the\linewidth\space (longtable)}%
+  \input{#1}%
+  \endgroup}
+\newcommand{\vtwotwolongtable}[5]{%
+  \IfFileExists{#1.tex}{\malha@longtable{#1}{#2}{#3}{#4}}%
+  {\vtwotwopending{#1.tex}{#5}}}
+\makeatother
 % \vtwotwofigure{figures/fig6_x}{what the generator must produce}
 \newcommand{\vtwotwofigure}[2]{%
   \IfFileExists{#1.pdf}{\includegraphics[width=\textwidth]{#1.pdf}}%
@@ -201,6 +258,16 @@ result as it stands: the status of each is stated where it is reported.
   zero-variance wall but not the behavioural one: its locked-test policy still emits
   zero model-origin findings, exactly matches SFT priced loss, and fails the shape gate.
 \end{enumerate}
+
+\paragraph{Reading guide.} \S\ref{sec:related} places the work, \S\ref{sec:env}
+specifies the environment and the loss model (Figure~\ref{fig:pipeline},
+Equation~\ref{eq:loss}), and the four items above are reported in the sections they
+name. \S\ref{sec:limitations} states what the evidence does not support and
+\S\ref{sec:conclusion} concludes. The appendices hold the registration record
+(Appendix~\ref{app:registration}), the training detail
+(Appendix~\ref{app:trainability}), the taxonomy (Appendix~\ref{app:spec}) and the
+remaining generated v2.2 tables (Appendix~\ref{app:v22}); the guide on
+page~\pageref{app:guide} lists every appendix table and figure with its page.
 
 \section{Related work}
 \label{sec:related}
@@ -650,7 +717,8 @@ cuts mean neutral expected loss on \texttt{clean} by 46.3\% (R\$13{,}749
 $\to$ \textbf{R\$7{,}387}), \textbf{separating the exploratory v2.1 analogue of H1} against
 \texttt{malha\_rules} at \textbf{+8{,}332 BRL [+4{,}116, +13{,}235]}. The mean
 advantage remains positive across all six sensitivity cells
-(conservative/neutral/aggressive $\times$ R\$250/R\$1{,}500); paired bootstrap
+(conservative/neutral/aggressive $\times$ R\$250/R\$1{,}500;
+Table~\ref{tab:v2sensitivity}); paired bootstrap
 separation holds in five of six, with only conservative enforcement at
 R\$1{,}500 FP cost crossing zero. Per-class recall unlocks across every book-side
 judgment class where \texttt{ocr\_rules} is 0\% by construction:
@@ -904,7 +972,7 @@ registration and the pool manifests rather than restated here
 
 \begin{table}[!htb]
 \centering\footnotesize
-\vtwotwotable{tables/v22_design}{One row per regime (fresh confirmatory pool; subtle
+\vtwotwotable[L{58pt}llL{36pt}lL{50pt}L{40pt}L{135pt}L{70pt}]{tables/v22_design}{One row per regime (fresh confirmatory pool; subtle
 stress slice; legacy locked pool, new arms only): registration tag and commit, seed
 range, worlds, episodes per world, \texttt{gen\_version}, arms run, and status
 (confirmatory or exploratory).}
@@ -928,7 +996,7 @@ binary and its consequence is not negotiable after the fact.
 
 \begin{table}[!htb]
 \centering\footnotesize
-\vtwotwotable{tables/v22_scan_inventory}{Visible scan PNG count and document-type mix by
+\vtwotwotable[llL{170pt}R{92pt}l]{tables/v22_scan_inventory}{Visible scan PNG count and document-type mix by
 number of scan-class defects per world, the instanced-world count per scan class, and
 the oracle-gate agreement on the regenerated pool.}
 \caption{Scan-inventory shape, class strata and oracle gate on the regenerated pool.}
@@ -947,21 +1015,21 @@ registered hypothesis is generated with the tables and printed next; the paragra
 after it say what those verdicts do and do not mean.
 
 \begin{table}[!htb]
-\centering\small
-\vtwotwotable{tables/v22_primary_grid}{Mean neutral-profile expected loss per world, arm
+\centering\footnotesize
+\vtwotwotable[L{100pt}R{91pt}rR{91pt}rR{91pt}r]{tables/v22_primary_grid}{Mean neutral-profile expected loss per world, arm
 by scan-noise regime, with episodes completed per cell.}
 \caption{v2.2 primary grid on the regenerated pool (BRL per world, lower is better).}
 \label{tab:v22grid}
 \end{table}
 
-\begin{table}[!htb]
+\begin{sidewaystable}[p]
 \centering\footnotesize
-\vtwotwotable{tables/v22_contrasts}{Registered paired contrasts with 95\% paired-bootstrap
+\vtwotwowidetable[L{215pt}R{103pt}R{72pt}R{103pt}rR{90pt}rL{75pt}]{tables/v22_contrasts}{Registered paired contrasts with 95\% paired-bootstrap
 intervals and world counts, sign convention stated in the header row, confirmatory and
 exploratory rows labelled.}
 \caption{v2.2 paired contrasts over shared worlds. All rows are exploratory.}
 \label{tab:v22contrasts}
-\end{table}
+\end{sidewaystable}
 
 \begin{figure}[!htb]
 \centering
@@ -978,7 +1046,7 @@ contrast it rests on.}
 
 \begin{table}[!htb]
 \centering\footnotesize
-\vtwotwotable{tables/v22_perworld}{Per-world split of the registered and post hoc
+\vtwotwotable[L{160pt}rrR{32pt}R{32pt}rL{60pt}]{tables/v22_perworld}{Per-world split of the registered and post hoc
 contrasts under noisy scans: worlds in which each arm is cheaper, and the hybrid's
 added true and false positives.}
 \caption{The same contrasts counted per world (regenerated pool, \texttt{noisy\_scan},
@@ -1107,7 +1175,7 @@ every legacy-pool caveat in \S\ref{sec:limitations} and are exploratory.
 
 \begin{table}[!htb]
 \centering\footnotesize
-\vtwotwotable{tables/v22_legacy_new_arms}{Mean expected loss per world for the arms added
+\vtwotwotable[L{100pt}llR{34pt}rrR{114pt}]{tables/v22_legacy_new_arms}{Mean expected loss per world for the arms added
 in v2.2, on the legacy locked pool, by scan-noise regime, with paired contrasts against
 \texttt{ocr\_rules\_book4} and \texttt{agent\_v2\_vlm+glm-flash}.}
 \caption{Arms added in v2.2, measured on the legacy locked pool (exploratory).}
@@ -1209,7 +1277,7 @@ semantics either''.
 
 \begin{table}[!htb]
 \centering\footnotesize
-\vtwotwotable{tables/v22_h5_classes}{H5 by defect class: exposure, true and false positives of
+\vtwotwotable[L{95pt}L{60pt}rrR{28pt}R{28pt}R{28pt}R{28pt}R{45pt}rr]{tables/v22_h5_classes}{H5 by defect class: exposure, true and false positives of
 both arms and each class's share of the registered difference.}
 \caption{H5 by defect class (subtle slice, \texttt{clean}; strong floor against the
 text agent). BRL per world over the 30 worlds. ``Recovered by agent'' is the
@@ -1222,7 +1290,7 @@ semantic total (registration \S9.1). Descriptive (\S9.4).}
 
 \begin{table}[!htb]
 \centering\footnotesize
-\vtwotwotable{tables/v22_h5_contrasts}{The H5 contrast on class slices and world splits.}
+\vtwotwotable[L{190pt}rrR{60pt}l]{tables/v22_h5_contrasts}{The H5 contrast on class slices and world splits.}
 \caption{The H5 contrast on class slices, by presence of a date-format defect, and
 without the date-format class across the registered price cells. Only the first row
 is a registered reading; every other row is post hoc.}
@@ -1231,7 +1299,7 @@ is a registered reading; every other row is post hoc.}
 
 \begin{table}[!htb]
 \centering\footnotesize
-\vtwotwotable{tables/v22_subtle}{Mean expected loss per world and per-class recall on the
+\vtwotwotable[L{100pt}lR{34pt}R{62pt}R{48pt}R{48pt}R{53pt}R{48pt}R{48pt}]{tables/v22_subtle}{Mean expected loss per world and per-class recall on the
 subtle slice for the deterministic floors and the agent arms, with paired
 floor-minus-agent contrasts.}
 \caption{The subtle-wording stress slice (exploratory): deterministic floors in every noise level, the text agent under \texttt{clean} only. Recall columns: the class whose rewording is a date format (date), the three semantically reworded classes (sem.), and the scan class whose wording is unchanged (orig.).}
@@ -1275,8 +1343,11 @@ confirmatory test needs a slice whose margin cannot come from a surface format.
 
 \paragraph{What v2.2 does not change.} The 8B evidence (\S\ref{sec:trainability}), the
 absence of a human accountant baseline, the single task mode and the synthetic,
-single-establishment scope are untouched by v2.2. Per-class recall, the sensitivity
-grid, strict-citation rescoring and API cost for v2.2 are in Appendix~\ref{app:v22}.
+single-establishment scope are untouched by v2.2. Per-class recall
+(Table~\ref{tab:v22scan}), the sensitivity grid (Table~\ref{tab:v22sensitivity}),
+strict-citation rescoring (Table~\ref{tab:v22strict}), API cost
+(Table~\ref{tab:v22costs}) and the completeness of every cell
+(Table~\ref{tab:v22completeness}) for v2.2 are in Appendix~\ref{app:v22}.
 \clearpage % flush v2.2 floats before the next section
 \fi
 % ===========================================================================
@@ -1502,6 +1573,44 @@ development repository and are not yet part of it. The paper is CC BY 4.0; the c
 
 \appendix
 
+\clearpage
+\phantomsection
+\section*{Appendix guide}
+\label{app:guide}
+\pdfbookmark[1]{Appendix guide}{app:guide}
+
+The appendices are reference material; this guide says where each item is and
+which section reads it. Table and figure numbers run on from the main text.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lL{250pt}L{100pt}r@{}}
+\toprule
+item & content & read in & page \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Appendix~\ref{app:registration}: registrations and deviations}} \\
+text & registration tags and provenance, post-freeze decision entries by topic, deviations, codenames & \S\ref{sec:intro}, \S\ref{sec:env} & \pageref{app:registration} \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Appendix~\ref{app:trainability}: 8B training diagnostic detail}} \\
+Table~\ref{tab:qwen_eval} & base against SFT behavioural evaluation & \S\ref{sec:trainability} & \pageref{tab:qwen_eval} \\
+Figure~\ref{fig:collapse} & the 8B collapse & \S\ref{sec:trainability} & \pageref{fig:collapse} \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Appendix~\ref{app:spec}: taxonomy and environment specification}} \\
+Table~\ref{tab:taxonomy} & the frozen defect taxonomy with layer, detectability and pricing basis & \S\ref{sec:env} & \pageref{tab:taxonomy} \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Appendix~\ref{app:v22}: v2.2 generated detail (all exploratory)}} \\
+Table~\ref{tab:v22scan} & scan-class recall by noise regime and arm & \S\ref{sec:results}, \S\ref{sec:v22} & \pageref{tab:v22scan} \\
+Table~\ref{tab:v22sensitivity} & paired contrasts across enforcement probability and false-positive rework cost & \S\ref{sec:v22} & \pageref{tab:v22sensitivity} \\
+Table~\ref{tab:v22strict} & strict-citation and citation-cap rescoring & \S\ref{sec:v22} & \pageref{tab:v22strict} \\
+Table~\ref{tab:v22costs} & measured API-token cost & \S\ref{sec:v22} & \pageref{tab:v22costs} \\
+Table~\ref{tab:v22floormatrix} & every floor against every agent arm, noisy scans (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22floormatrix} \\
+Table~\ref{tab:v22completeness} & worlds done over planned per cell, with the reason for each missing world & \S\ref{sec:v22} & \pageref{tab:v22completeness} \\
+Table~\ref{tab:v22floormatrixsubtle} & every floor against the text agent on the subtle slice (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22floormatrixsubtle} \\
+Table~\ref{tab:v22h5texture} & false positives on benign texture, subtle slice & \S\ref{sec:v22} & \pageref{tab:v22h5texture} \\
+Table~\ref{tab:v22costdetail} & cost per world beside what each agent arm adds to three floors (post hoc) & Appendix~\ref{app:registration} & \pageref{tab:v22costdetail} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \section{Registrations and deviations}
 \label{app:registration}
 
@@ -1608,6 +1717,7 @@ arms, not renamings of the v1 arms (D030). The measurement dates and exact versi
 strings are in the repository's decision log; the models are named openly at
 publication.
 
+\FloatBarrier
 \section{8B training diagnostic detail}
 \label{app:trainability}
 
@@ -1730,6 +1840,7 @@ initialisations, temperatures to 1.2, within-group outcome variance is exactly z
 \label{fig:collapse}
 \end{figure}
 
+\FloatBarrier
 \section{Taxonomy and environment specification}
 \label{app:spec}
 
@@ -1757,13 +1868,24 @@ scan layer. Pricing bases map to Equation~\ref{eq:loss} and Lei 8.218/1991, art.
 % v2.2 APPENDIX -- compiled only when \malhavtwotwo is defined.
 % ===========================================================================
 \ifvtwotwo
+\FloatBarrier
 \clearpage
 \section{v2.2 generated detail}
 \label{app:v22}
 
 Every table in this appendix is generated; see \S\ref{sec:v22} for how to read them.
 All of it is exploratory; agent rows exist under \texttt{noisy\_scan}, and under
-\texttt{clean} for the text agent only.
+\texttt{clean} for the text agent only. The tables are in two groups: detail behind
+the grid and contrasts of \S\ref{sec:v22}, and tables that are not part of the
+registered analysis (Appendix~\ref{app:registration}).
+
+\subsection{Per-class recall, sensitivity, rescoring and cost}
+
+Table~\ref{tab:v22scan} gives recall on the four scan-substantive classes by noise
+regime and arm. Table~\ref{tab:v22sensitivity} repeats the paired contrasts across
+enforcement probability and false-positive rework cost. Table~\ref{tab:v22strict}
+rescores each arm under exact-citation strict scoring and under citation caps.
+Table~\ref{tab:v22costs} is the measured API-token cost.
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -1773,13 +1895,9 @@ classes by scan-noise regime and arm, with instance counts.}
 \label{tab:v22scan}
 \end{table}
 
-\begin{table}[!htb]
-\centering\footnotesize
-\vtwotwotable{tables/v22_sensitivity}{Floor-minus-agent paired deltas across enforcement
-probability and false-positive rework cost, separated cells marked.}
-\caption{v2.2 sensitivity grid.}
-\label{tab:v22sensitivity}
-\end{table}
+\vtwotwolongtable{tables/v22_sensitivity}{L{158pt}R{45pt}R{45pt}R{45pt}R{45pt}R{45pt}R{45pt}}%
+{v2.2 sensitivity grid.}{tab:v22sensitivity}{Floor-minus-agent paired deltas
+across enforcement probability and false-positive rework cost, separated cells marked.}
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -1798,6 +1916,15 @@ total and mean cost per episode, per arm and noise regime, with the price list u
 \label{tab:v22costs}
 \end{table}
 
+\subsection{Tables outside the registered analysis}
+
+Tables~\ref{tab:v22floormatrix} and~\ref{tab:v22floormatrixsubtle} set every
+deterministic floor against the agent arms, on the regenerated pool and on the subtle
+slice. Table~\ref{tab:v22completeness} lists the worlds done over planned for each
+cell. Table~\ref{tab:v22h5texture} counts false positives on benign texture on the
+subtle slice, and Table~\ref{tab:v22costdetail} sets measured cost beside what each
+agent arm adds to three floors.
+
 \begin{sidewaystable}[p]
 \centering\footnotesize
 \vtwotwowidetable{tables/v22_floor_matrix}{Each agent arm against every deterministic floor
@@ -1811,7 +1938,7 @@ excludes zero. Each cell uses the worlds on which both arms have an episode.}
 
 \begin{table}[!htb]
 \centering\footnotesize
-\vtwotwotable{tables/v22_completeness}{Worlds done over planned for every agent cell and
+\vtwotwotable[lL{105pt}lR{56pt}rL{84pt}L{50pt}]{tables/v22_completeness}{Worlds done over planned for every agent cell and
 every incomplete cell, with the reason and the missing seeds.}
 \caption{Completeness of the agent cells and of the transcription caches, with the
 reason each world is missing.}
@@ -1830,7 +1957,7 @@ written.}
 
 \begin{table}[!htb]
 \centering\footnotesize
-\vtwotwotable{tables/v22_h5_texture_fp}{False positives on benign texture per arm and noise
+\vtwotwotable[L{92pt}lrR{20pt}R{36pt}R{52pt}R{42pt}R{32pt}R{48pt}R{50pt}]{tables/v22_h5_texture_fp}{False positives on benign texture per arm and noise
 level on the subtle slice.}
 \caption{Subtle slice: false positives on benign texture, per arm and noise level
 (registration \S9.3). ``Same class'': a false positive of the reworded class a
@@ -1842,7 +1969,7 @@ definition.}
 
 \begin{sidewaystable}[p]
 \centering\footnotesize
-\vtwotwowidetable{tables/v22_cost_detail}{List-price cost, tokens, requests and wall time per
+\vtwotwowidetable[lL{105pt}lrR{47pt}R{83pt}R{76pt}R{39pt}lR{44pt}R{70pt}]{tables/v22_cost_detail}{List-price cost, tokens, requests and wall time per
 episode for each agent arm, beside what the arm adds to three floors.}
 \caption{Post hoc: measured cost per world beside what each agent arm adds to three
 floors (true and false positives, and the paired delta). Token counts times list

@@ -123,6 +123,24 @@ incomplete once v2.2 results exist. None should be edited before then.
 - `v22_floor_matrix` and `v22_cost_detail` are set in `sidewaystable` (package
   `rotating`) through `\vtwotwowidetable`; the other wide tables are still scaled
   to the line width and small.
+- Layout hooks (2026-11-30). None of them reads or writes a number; the generated
+  files are `\input` unchanged.
+  - `\vtwotwotable[spec]{file}{desc}` and `\vtwotwowidetable[spec]{file}{desc}`:
+    the optional `spec` replaces the column specification of the generated
+    `tabular` (`L{w}`/`R{w}` are ragged wrapped columns), so a dense table wraps
+    instead of being shrunk. The table is scaled only if it is still wider than
+    the line, and underscores in `\texttt` identifiers may break.
+  - `\vtwotwolongtable{file}{spec}{caption}{label}{desc}` sets a generated table
+    as a `longtable` that breaks across pages with a repeated header
+    (`v22_sensitivity`). It is used outside a float.
+  - Every hook writes `MALHA-TABLE <file> natural=<w> avail=<w>` to the log.
+    `scripts/check_paper_layout.py --log <build>/malha.log` fails on an overfull
+    box, an undefined or duplicate reference, a table scaled below 0.8, an
+    unreferenced label, or a `spec` whose column count differs from the generated
+    file. The static part runs in `tests/test_paper_layout.py`.
+  - The appendix opens with a guide (`app:guide`) listing each appendix table and
+    figure with the section that reads it and its page; add a row when a table is
+    added.
 - Status wording is fixed by D056: seeds 601–660 are "the regenerated pool" and
   exploratory in every case. Do not write "confirmatory" for them except as the
   pool's registered name in a generated table.

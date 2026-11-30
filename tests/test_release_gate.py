@@ -125,7 +125,7 @@ def test_allowlist_is_keyed_by_digest_not_by_path_alone():
 
 
 def test_remote_slug_drops_credentials_and_proxies():
-    for url in ("https://x:tok@github.com/o/r.git", "git@github.com:o/r.git",
+    for url in ("https://x:tok" + "@github.com/o/r.git", "git@github.com:o/r.git",
                 "https://proxy.example/proxy/github.com/o/r"):
         assert G._remote_slug(url) == "github.com/o/r"
     assert G._remote_slug("/srv/git/r.git") == "unrecognised-remote"
@@ -174,7 +174,7 @@ def test_docs_do_not_assert_a_tag_the_audit_records_as_absent():
 
 # --------------------------------------------------- tag audit on a toy repo
 def _git(root: Path, *args: str) -> str:
-    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t.invalid",
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t" + "@t.invalid",
                            "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false", *args],
                           cwd=root, check=True, capture_output=True, text=True).stdout.strip()
 

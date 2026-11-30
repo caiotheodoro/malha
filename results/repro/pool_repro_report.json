@@ -1,0 +1,44 @@
+{
+ "what": "regenerated world_hash vs committed results/v22/pool/<slice>/POOL_MANIFEST.json",
+ "evidence_status": "reproduction check only; regenerated worlds are scratch, not evidence",
+ "git_commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916",
+ "git_dirty_src": false,
+ "gen_version": "2.2",
+ "python": "3.12.16",
+ "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+ "tesseract_version": "5.5.5",
+ "omp_thread_limit": "1",
+ "noises": [
+  "clean",
+  "mild_scan",
+  "noisy_scan"
+ ],
+ "slices": {
+  "confirmatory": {
+   "design_sha256": "92ddfc29620d166f2190de99f530eba7b52c45e52759ca560d72520ac010ab92",
+   "committed_tesseract_versions": [
+    "5.5.5"
+   ],
+   "worlds_in_committed_manifest": 180,
+   "worlds_regenerated": 180,
+   "worlds_matching": 180,
+   "covers_whole_slice": true
+  },
+  "subtle": {
+   "design_sha256": "30bc95055cf2374dfc1b40bbb96fe60d08db731c9685f59c72115d87b0a3f2e9",
+   "committed_tesseract_versions": [
+    "5.5.5"
+   ],
+   "worlds_in_committed_manifest": 90,
+   "worlds_regenerated": 90,
+   "worlds_matching": 90,
+   "covers_whole_slice": true
+  }
+ },
+ "worlds_regenerated": 270,
+ "worlds_matching": 270,
+ "all_selected_match": true,
+ "covers_all_selected_slices_in_full": true,
+ "mismatches": [],
+ "seconds": 213
+}

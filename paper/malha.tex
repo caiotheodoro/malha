@@ -115,6 +115,8 @@
 \input{tables/v22_prose_macros}
 % post hoc figures of D062--D065, one macro each (scripts/build_v22_posthoc_digest.py)
 \input{tables/v22_posthoc_macros}
+% tag state and decision range: generated from results/provenance/tag_audit.json
+\input{tables/provenance_macros}
 % ---------------------------------------------------------------------------
 
 \title{Priced, not passed: what accounting agents actually lose\\in a SPED-native audit environment}
@@ -221,9 +223,9 @@ under declared enforcement and scan-noise regimes, with uncertainty attached.
 \textbf{malha} prices the audit in the fines the law charges. The study has four
 parts under three registrations (\texttt{PRE-REGISTRATION.md},
 \texttt{PRE-REGISTRATION-V2.md} and \texttt{PRE-REGISTRATION-V3.md}; which of their
-tags exist in the repository this revision is built from, and what a reader can
-inspect, is stated in Appendix~\ref{app:registration}; every post-freeze amendment and harness audit
-logged in \texttt{docs/DECISIONS.md}, D001--D072). No part is a confirmatory
+tags a clone holds, and what a reader can
+inspect, is recorded by a tag audit and printed in Appendix~\ref{app:registration}; every post-freeze amendment and harness audit
+logged in \texttt{docs/DECISIONS.md}, D001--\provDecisionLast). No part is a confirmatory
 result as it stands: the status of each is stated where it is reported.
 \begin{enumerate}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
@@ -1707,25 +1709,44 @@ Table~\ref{tab:v22texturesens} & texture false-positive count by citation rule a
 \section{Registrations and deviations}
 \label{app:registration}
 
-\paragraph{Tags in this repository.} The repository this revision is built from
-carries one registration tag, \texttt{prereg-v3}. The tags \texttt{prereg-v1} and
-\texttt{prereg-v2} named below were made in an earlier development repository and
-are not present in this one; the three frozen registration texts are. A reader of
-this tree can therefore check the v2.2 freeze against a tag and the two earlier
-freezes only against the file contents and the decision log.
+\paragraph{Tags: what was observed.} This paragraph and Table~\ref{tab:provtags}
+are generated from the committed tag audit
+(\path{results/provenance/tag_audit.json}, written by
+\path{scripts/release_gate.py}), observed at revision \provAuditHead{} with the
+remote \provAuditRemote{} queried; they are not typed by hand, and
+\texttt{make validate} fails if this text, the deposit metadata and the audit
+disagree. \provTagState{} A clone fetched without tags holds fewer than the table
+lists; \path{docs/PROVENANCE.md} says what each case does and does not establish.
+Earlier revisions of this appendix and decision entry D058 described the authors'
+working repository instead and said the opposite about which tags were present;
+\provDecisionThis{} records the correction, and D058 is left as written.
 
-\paragraph{The registration.} \texttt{PRE-REGISTRATION.md}, frozen at tag
-\texttt{prereg-v1} before the first measured run, fixes the hypotheses H1--H3 and the
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable[lllllL{62pt}L{62pt}]{tables/provenance_tags}{One row per tag the
+audit looks for: whether it is in the audited clone and on the remote, its kind, the
+tagged commit, whether that commit is an ancestor of the audited revision, and
+whether the registration text at the tag is the same git blob as in the tree.}
+\caption{Tags as observed by the tag audit; generated from
+\texttt{results/provenance/tag\_audit.json}. A dash means the check does not
+apply (the tag is absent, or it has no registration file).}
+\label{tab:provtags}
+\end{table}
+
+\paragraph{The registration.} \texttt{PRE-REGISTRATION.md}, registered as
+\texttt{prereg-v1} before the first measured run (the authors' statement; the tag
+is \provKindOne{} at \provCommitOne{}, Table~\ref{tab:provtags}), fixes the hypotheses H1--H3 and the
 decision rules, including the honest-negative branch: if agents do not separate from
 the deterministic engine, that is the result and it is published. Both branches of
 each hypothesis were written before measurement.
 
-\paragraph{v2 registration provenance.} A lightweight tag \texttt{prereg-v2}
-exists at \texttt{9de307d0} in the earlier development repository (neither the tag
-nor that commit is in the repository this revision is built from) and predates the v2
-measurement rows. Because the development repository is not yet public, that tag is not independently
-inspectable by arXiv readers; the frozen registration text is included in the public
-source snapshot, but the snapshot timestamp does not retroactively prove the tag date.
+\paragraph{v2 registration provenance.} The tag \texttt{prereg-v2} is \provKindTwo{}
+at \provCommitTwo{} (Table~\ref{tab:provtags}); the authors' account is that it
+predates the v2 measurement rows. What a reader can check is narrower: the
+registration text at the tag is the same blob as the text in the tree, and the
+tagged commit is not in the history of the audited revision, so the tag does not
+order this revision's measurement files in time. A lightweight tag can be moved, and
+the snapshot timestamp does not retroactively prove the tag date.
 v2 pre-registration provenance is therefore stronger than pure post hoc analysis inside
 the project history but weaker than a public signed/annotated or immutable-registration
 artifact. The v2.1 strong-floor correction (D042--D044) is explicitly post hoc and
@@ -1749,11 +1770,13 @@ it); D024 (the loss-profile sensitivity scan, with the caveat that trajectory
 re-scoring diverges slightly from the committed pipeline's point values, so it carries
 the regime shape while Table~\ref{tab:headline} carries the headline estimates).
 
-\paragraph{v2.2 registration provenance.} \texttt{PRE-REGISTRATION-V3.md} is frozen at
-tag \texttt{prereg-v3}; the commit, tag time and file hash are printed with
-Table~\ref{tab:v22design}. The tag was made before the regenerated pools were built,
-in the private development repository, and had not been pushed when it was made, so
-like \texttt{prereg-v2} it is not an immutable public timestamp. Two decision entries
+\paragraph{v2.2 registration provenance.} \texttt{PRE-REGISTRATION-V3.md} was registered as
+\texttt{prereg-v3}; the recorded commit (\provCommitThree{}), tag time and file hash
+are printed with Table~\ref{tab:v22design}. By the authors' account the tag was made
+before the regenerated pools were built, in the private development repository, and
+it had not been pushed when it was made. The audit finds the tag itself as
+Table~\ref{tab:provtags} states, so a reader checks the freeze by content hash and
+not by date; like \texttt{prereg-v2} it is not an immutable public timestamp. Two decision entries
 follow the freeze: D053 (generator 2.2 and the integration choices made at the
 freeze) and D054 (the failed oracle guard, the agent cells as they stood when the provider limit
 first stopped them, the ruling

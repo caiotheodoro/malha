@@ -12,7 +12,7 @@ claim about results.
 
 <!-- BEGIN GENERATED: tag_audit -->
 
-Observed at `a2895a5a8d86` (2 commits reachable, full clone), remote `github.com/caiotheodoro/malha`.
+Observed at `3b2df2f7225f` (47 commits reachable, full clone), remote `github.com/caiotheodoro/malha`.
 
 | Tag | In this clone | On the remote | Kind | Tagged commit | Ancestor of this revision | Frozen text identical at tag |
 |---|---|---|---|---|---|---|
@@ -57,13 +57,18 @@ Read the table before any sentence elsewhere that names a tag.
   moved, annotated tags can be deleted and recreated, and a private remote is
   not inspectable. D048, D052 and D056 already say this for `prereg-v2` and
   `prereg-v3`; this file only makes the state machine-checked.
-- **Statements elsewhere that differ from the table.** The paper appendix,
-  `.zenodo.json` and D058 describe the working repository the revision was
-  built in ("carries one registration tag, `prereg-v3`; `prereg-v1` and
-  `prereg-v2` are not present"). A clone of the snapshot branch may show the
-  opposite, as the generated block records. Where they differ, the block is
-  what a reader of that clone can verify; the prose is the authors' account of
-  a repository the reader may not have.
+- **Statements elsewhere are generated from the table, or superseded by it.**
+  The tag paragraph and table in the paper appendix and the tag sentence in the
+  `.zenodo.json` notes are written by `scripts/provenance_consistency.py build`
+  from `results/provenance/tag_audit.json` (statement in
+  `results/provenance/tag_statement.json`); `make provenance-gate` fails if they
+  drift or if a scanned file asserts a tag state the audit contradicts. D058
+  described the authors' working repository and said the opposite about which
+  tags were present; it is an earlier decision entry and is left as written. The
+  later entry of `docs/DECISIONS.md` whose heading names the lane
+  `provenance-consistency` supersedes that one sentence. Where D058 or any
+  frozen file differs from the generated block, the block is what a reader of
+  the clone can verify.
 
 To re-observe, with the remote queried:
 
@@ -71,6 +76,7 @@ To re-observe, with the remote queried:
 git fetch --tags origin
 uv run python scripts/release_gate.py tags --remote origin          # print
 uv run python scripts/release_gate.py tags --remote origin --write  # record
+uv run python scripts/provenance_consistency.py build               # paper fragments, deposit statement
 ```
 
 `make provenance-gate` (part of `make validate`) fails if the registration

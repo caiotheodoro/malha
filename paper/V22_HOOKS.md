@@ -190,3 +190,12 @@ incomplete once v2.2 results exist. None should be edited before then.
   build if one no longer holds; the prose then has to be rewritten, not rebuilt.
 - "No floor with a second date pattern was run" is no longer true and must not come
   back. What stays true: no such floor was *registered or frozen before the wording*.
+
+## Tag state and decision range (2026-11-30, D073)
+
+- `tables/provenance_macros.tex` (`\prov...`) and `tables/provenance_tags.tex`
+  (`tab:provtags`) are written by `scripts/provenance_consistency.py build` from
+  `results/provenance/tag_audit.json`. The appendix paragraph "Tags: what was
+  observed", the tagged commits and the upper end of `D001--` in the introduction
+  are these macros. Do not type a tag's presence, a tagged commit or the last
+  decision number by hand; `make provenance-gate` fails if you do.

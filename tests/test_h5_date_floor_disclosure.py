@@ -55,11 +55,11 @@ def test_paper_front_matter_carries_the_post_hoc_reading():
     flat = _flat("paper/malha.tex")
     abstract = flat[flat.index("\\begin{abstract}"):flat.index("\\end{abstract}")]
     assert "\\vphDateTolDelta" in abstract and "post hoc" in abstract
-    contrib = flat[flat.index("\\end{abstract}"):flat.index("\\section", flat.index("\\end{abstract}") + 1)]
     for m in re.finditer(r"\\vphDateTolDelta", flat):
         window = flat[max(0, m.start() - 1500):m.end() + 300]
         assert "post hoc" in window, window[-200:]
-    assert "\\vphDateTolDelta" in contrib
+    assert ("against a floor that parses that format, run post hoc, the registered "
+            "direction is not resolved (\\vphDateTolDelta{}") in flat   # contribution list
     assert "H5 is supported as registered" in flat
 
 

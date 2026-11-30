@@ -1,0 +1,1005 @@
+{
+  "provenance": {
+    "source_url": "https://github.com/sped-br/python-sped/blob/master/sped/ecd_registros.py",
+    "source_sha256": "627dd8d43ff2ae91ae5db3661a179640dd1db674190300719dca4dfe1cd8dc2b",
+    "extracted_at": "2026-11-24",
+    "note": "Seed spec transcoded from python-sped encodings of the official leiaute. See data/spec/EXTRACTION.md for the verification trigger against the official Guia Pratico."
+  },
+  "coverage": [
+    "0000",
+    "0001",
+    "0150",
+    "0990",
+    "I001",
+    "I010",
+    "I050",
+    "I051",
+    "I075",
+    "I100",
+    "I150",
+    "I155",
+    "I200",
+    "I250",
+    "I350",
+    "I355",
+    "I990",
+    "J001",
+    "J005",
+    "J100",
+    "J150",
+    "J990",
+    "9001",
+    "9900",
+    "9990",
+    "9999"
+  ],
+  "records": {
+    "0000": {
+      "description": "ABERTURA DO ARQUIVO DIGITAL E IDENTIFICAÇÃO DO EMPRESÁRIO OU DA SOCIEDADE EMPRESÁRIA",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0000",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "LECD",
+          "fixed": "LECD",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 3,
+          "code": "DT_INI",
+          "kind": "date",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "DT_FIN",
+          "kind": "date",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "NOME",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "CNPJ",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "UF",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "IE",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "COD_MUN",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 10,
+          "code": "IM",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 11,
+          "code": "IND_SIT_ESP",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 12,
+          "code": "IND_SIT_INI_PER",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 13,
+          "code": "IND_NIRE",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 14,
+          "code": "IND_FIN_ESC",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 15,
+          "code": "COD_HASH_SUB",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 16,
+          "code": "IND_GRANDE_PORTE",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 17,
+          "code": "TIP_ECD",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 18,
+          "code": "COD_SCP",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 19,
+          "code": "IDENT_MF",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 20,
+          "code": "IND_ESC_CONS",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "0001": {
+      "description": "ABERTURA DO BLOCO 0",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0001",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_DAD",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "0150": {
+      "description": "TABELA DE CADASTRO DO PARTICIPANTE",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0150",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_PART",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "NOME",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "COD_PAIS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "CNPJ",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "CPF",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "NIT",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "UF",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "IE",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 10,
+          "code": "IE_ST",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 11,
+          "code": "COD_MUN",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 12,
+          "code": "IM",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 13,
+          "code": "SUFRAMA",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "0990": {
+      "description": "ENCERRAMENTO DO BLOCO 0",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "0990",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "QTD_LIN_0",
+          "kind": "numeric",
+          "required": false
+        }
+      ]
+    },
+    "I001": {
+      "description": "ABERTURA DO BLOCO I",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I001",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_DAD",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "I010": {
+      "description": "IDENTIFICAÇÃO DA ESCRITURAÇÃO CONTÁBIL",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I010",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_ESC",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "COD_VER_LC",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "I050": {
+      "description": "PLANO DE CONTAS",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I050",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "DT_ALT",
+          "kind": "date",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "COD_NAT",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "IND_CTA",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "NIVEL",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "COD_CTA",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "COD_CTA_SUP",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "CTA",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "I051": {
+      "description": "PLANO DE CONTAS REFERENCIAL",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I051",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_ENT_REF",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "COD_CCUS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "COD_CTA_REF",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "I075": {
+      "description": "TABELA DE HISTÓRICO PADRONIZADO",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I075",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_HIST",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "DESCR_HIST",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "I100": {
+      "description": "CENTRO DE CUSTOS",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I100",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "DT_ALT",
+          "kind": "date",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "COD_CCUS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "CCUS",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "I150": {
+      "description": "SALDOS PERIÓDICOS – IDENTIFICAÇÃO DO PERÍODO",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I150",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "DT_INI",
+          "kind": "date",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "DT_FIN",
+          "kind": "date",
+          "required": false
+        }
+      ]
+    },
+    "I155": {
+      "description": "DETALHE DOS SALDOS PERIÓDICOS",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I155",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_CTA",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "COD_CCUS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "VL_SLD_INI",
+          "precision": 2,
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "IND_DC_INI",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "VL_DEB",
+          "precision": 2,
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "VL_CRED",
+          "precision": 2,
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "VL_SLD_FIN",
+          "precision": 2,
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "IND_DC_FIN",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "I200": {
+      "description": "LANÇAMENTO CONTÁBIL",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I200",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "NUM_LCTO",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "DT_LCTO",
+          "kind": "date",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "VL_LCTO",
+          "precision": 2,
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "IND_LCTO",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "I250": {
+      "description": "PARTIDAS DO LANÇAMENTO",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I250",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_CTA",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "COD_CCUS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "VL_DC",
+          "precision": 2,
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "IND_DC",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "NUM_ARQ",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "COD_HIST_PAD",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "HIST",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "COD_PART",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "I350": {
+      "description": "SALDOS DAS CONTAS DE RESULTADO ANTES DO ENCERRAMENTO - IDENTIFICAÇÃO DA DATA",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I350",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "DT_RES",
+          "kind": "date",
+          "required": false
+        }
+      ]
+    },
+    "I355": {
+      "description": "DETALHES DOS SALDOS DAS CONTAS DE RESULTADO ANTES DO ENCERRAMENTO",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I355",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_CTA",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "COD_CCUS",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "VL_CTA",
+          "precision": 2,
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "IND_DC",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "I990": {
+      "description": "ENCERRAMENTO DO BLOCO I",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "I990",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "QTD_LIN_I",
+          "kind": "numeric",
+          "required": false
+        }
+      ]
+    },
+    "J001": {
+      "description": "ABERTURA DO BLOCO J",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "J001",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_DAD",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "J005": {
+      "description": "DEMONSTRAÇÕES CONTÁBEIS",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "J005",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "DT_INI",
+          "kind": "date",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "DT_FIN",
+          "kind": "date",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "ID_DEM",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "CAB_DEM",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "J100": {
+      "description": "BALANÇO PATRIMONIAL",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "J100",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_AGL",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "NIVEL_AGL",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "IND_GRP_BAL",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "DESCR_COD_AGL",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "VL_CTA",
+          "precision": 2,
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "IND_DC_BAL",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "VL_CTA_INI",
+          "precision": 2,
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "IND_DC_BAL_INI",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 10,
+          "code": "NOTA_EXP_REF",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "J150": {
+      "description": "DEMONSTRAÇÃO DO RESULTADO DO EXERCÍCIO",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "J150",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "COD_AGL",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "NIVEL_AGL",
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 4,
+          "code": "DESCR_COD_AGL",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 5,
+          "code": "VL_CTA",
+          "precision": 2,
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 6,
+          "code": "IND_VL",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 7,
+          "code": "VL_CTA_ULT_DRE",
+          "precision": 2,
+          "kind": "numeric",
+          "required": false
+        },
+        {
+          "index": 8,
+          "code": "IND_VL_ULT_DRE",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 9,
+          "code": "NOTA_EXP_REF",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "J990": {
+      "description": "ENCERRAMENTO DO BLOCO J",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "J990",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "QTD_LIN_J",
+          "kind": "numeric",
+          "required": false
+        }
+      ]
+    },
+    "9001": {
+      "description": "ABERTURA DO BLOCO 9",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "9001",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "IND_DAD",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    "9900": {
+      "description": "REGISTROS DO ARQUIVO",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "9900",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "REG_BLC",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "index": 3,
+          "code": "QTD_REG_BLC",
+          "kind": "numeric",
+          "required": false
+        }
+      ]
+    },
+    "9990": {
+      "description": "ENCERRAMENTO DO BLOCO 9",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "9990",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "QTD_LIN_9",
+          "kind": "numeric",
+          "required": false
+        }
+      ]
+    },
+    "9999": {
+      "description": "ENCERRAMENTO DO ARQUIVO DIGITAL",
+      "fields": [
+        {
+          "index": 1,
+          "code": "REG",
+          "fixed": "9999",
+          "kind": "fixed",
+          "required": true
+        },
+        {
+          "index": 2,
+          "code": "QTD_LIN",
+          "kind": "numeric",
+          "required": false
+        }
+      ]
+    }
+  },
+  "missing_from_source": []
+}

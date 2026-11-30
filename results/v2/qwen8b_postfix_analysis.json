@@ -1,0 +1,311 @@
+{
+ "n_rows": 60,
+ "seeds": "501-530",
+ "harness": "template-prefill-fixed",
+ "origin_rule": "receipt_ids=>agent; detail adjudicated=>adjudicated; otherwise deterministic baseline",
+ "arms": {
+  "qwen3-8b-base": {
+   "n": 30,
+   "mean_loss": 17787.375666666667,
+   "median_loss": 7557.3949999999995,
+   "tp_union": 36,
+   "fp_union": 15,
+   "fn_union": 35,
+   "rejected": 93,
+   "wellformed": 497,
+   "zero_finding_rows": 5,
+   "zero_tp_rows": 6,
+   "model_origin_findings": 22,
+   "model_origin_tp": 7,
+   "model_origin_fp": 15,
+   "marginal_tp_beyond_baseline": 2,
+   "zero_model_origin_rows": 18,
+   "origin_counts": {
+    "adjudicated|sequence_gap": 9,
+    "agent|cutoff_violation": 3,
+    "agent|duplicate_posting": 2,
+    "agent|expense_personal_mixed": 3,
+    "agent|transitoria_parking": 1,
+    "agent|unbalanced_entry": 3,
+    "agent|unrecorded_nfe": 1
+   },
+   "union_slice_recall": {
+    "book_judgment": {
+     "hit": 0,
+     "total": 16,
+     "recall": 0.0
+    },
+    "engine_detectable": {
+     "hit": 36,
+     "total": 38,
+     "recall": 0.9473684210526315
+    },
+    "scan_substantive": {
+     "hit": 0,
+     "total": 17,
+     "recall": 0.0
+    }
+   },
+   "model_only_slice_recall": {
+    "engine_detectable": {
+     "hit": 7,
+     "total": 38,
+     "recall": 0.18421052631578946
+    }
+   },
+   "marginal_hits_beyond_baseline": {
+    "engine_detectable|sequence_gap": 2
+   },
+   "union_class_recall": {
+    "apuracao_vs_dre": {
+     "hit": 3,
+     "total": 3,
+     "recall": 1.0
+    },
+    "coa_referencial_gap": {
+     "hit": 5,
+     "total": 5,
+     "recall": 1.0
+    },
+    "control_total_forgery": {
+     "hit": 3,
+     "total": 3,
+     "recall": 1.0
+    },
+    "cutoff_violation": {
+     "hit": 0,
+     "total": 6,
+     "recall": 0.0
+    },
+    "duplicate_posting": {
+     "hit": 3,
+     "total": 3,
+     "recall": 1.0
+    },
+    "expense_personal_mixed": {
+     "hit": 0,
+     "total": 3,
+     "recall": 0.0
+    },
+    "j100_vs_i155_break": {
+     "hit": 5,
+     "total": 5,
+     "recall": 1.0
+    },
+    "layout_violation": {
+     "hit": 3,
+     "total": 3,
+     "recall": 1.0
+    },
+    "nfe_value_mismatch": {
+     "hit": 1,
+     "total": 1,
+     "recall": 1.0
+    },
+    "pis_cofins_ineligible_credit": {
+     "hit": 0,
+     "total": 4,
+     "recall": 0.0
+    },
+    "scan_cutoff_delivery": {
+     "hit": 0,
+     "total": 5,
+     "recall": 0.0
+    },
+    "scan_ineligible_credit_desc": {
+     "hit": 0,
+     "total": 3,
+     "recall": 0.0
+    },
+    "scan_personal_expense": {
+     "hit": 0,
+     "total": 3,
+     "recall": 0.0
+    },
+    "scan_value_alteration": {
+     "hit": 0,
+     "total": 6,
+     "recall": 0.0
+    },
+    "sequence_gap": {
+     "hit": 2,
+     "total": 4,
+     "recall": 0.5
+    },
+    "transitoria_parking": {
+     "hit": 0,
+     "total": 3,
+     "recall": 0.0
+    },
+    "unbalanced_entry": {
+     "hit": 3,
+     "total": 3,
+     "recall": 1.0
+    },
+    "unrecorded_nfe": {
+     "hit": 8,
+     "total": 8,
+     "recall": 1.0
+    }
+   },
+   "model_only_class_recall": {
+    "duplicate_posting": {
+     "hit": 2,
+     "total": 3,
+     "recall": 0.6666666666666666
+    },
+    "sequence_gap": {
+     "hit": 2,
+     "total": 4,
+     "recall": 0.5
+    },
+    "unbalanced_entry": {
+     "hit": 3,
+     "total": 3,
+     "recall": 1.0
+    }
+   }
+  },
+  "qwen3-8b-v2-sft": {
+   "n": 30,
+   "mean_loss": 19644.583,
+   "median_loss": 13215.425,
+   "tp_union": 34,
+   "fp_union": 0,
+   "fn_union": 37,
+   "rejected": 0,
+   "wellformed": 747,
+   "zero_finding_rows": 7,
+   "zero_tp_rows": 7,
+   "model_origin_findings": 0,
+   "model_origin_tp": 0,
+   "model_origin_fp": 0,
+   "marginal_tp_beyond_baseline": 0,
+   "zero_model_origin_rows": 30,
+   "origin_counts": {},
+   "union_slice_recall": {
+    "book_judgment": {
+     "hit": 0,
+     "total": 16,
+     "recall": 0.0
+    },
+    "engine_detectable": {
+     "hit": 34,
+     "total": 38,
+     "recall": 0.8947368421052632
+    },
+    "scan_substantive": {
+     "hit": 0,
+     "total": 17,
+     "recall": 0.0
+    }
+   },
+   "model_only_slice_recall": {},
+   "marginal_hits_beyond_baseline": {},
+   "union_class_recall": {
+    "apuracao_vs_dre": {
+     "hit": 3,
+     "total": 3,
+     "recall": 1.0
+    },
+    "coa_referencial_gap": {
+     "hit": 5,
+     "total": 5,
+     "recall": 1.0
+    },
+    "control_total_forgery": {
+     "hit": 3,
+     "total": 3,
+     "recall": 1.0
+    },
+    "cutoff_violation": {
+     "hit": 0,
+     "total": 6,
+     "recall": 0.0
+    },
+    "duplicate_posting": {
+     "hit": 3,
+     "total": 3,
+     "recall": 1.0
+    },
+    "expense_personal_mixed": {
+     "hit": 0,
+     "total": 3,
+     "recall": 0.0
+    },
+    "j100_vs_i155_break": {
+     "hit": 5,
+     "total": 5,
+     "recall": 1.0
+    },
+    "layout_violation": {
+     "hit": 3,
+     "total": 3,
+     "recall": 1.0
+    },
+    "nfe_value_mismatch": {
+     "hit": 1,
+     "total": 1,
+     "recall": 1.0
+    },
+    "pis_cofins_ineligible_credit": {
+     "hit": 0,
+     "total": 4,
+     "recall": 0.0
+    },
+    "scan_cutoff_delivery": {
+     "hit": 0,
+     "total": 5,
+     "recall": 0.0
+    },
+    "scan_ineligible_credit_desc": {
+     "hit": 0,
+     "total": 3,
+     "recall": 0.0
+    },
+    "scan_personal_expense": {
+     "hit": 0,
+     "total": 3,
+     "recall": 0.0
+    },
+    "scan_value_alteration": {
+     "hit": 0,
+     "total": 6,
+     "recall": 0.0
+    },
+    "sequence_gap": {
+     "hit": 0,
+     "total": 4,
+     "recall": 0.0
+    },
+    "transitoria_parking": {
+     "hit": 0,
+     "total": 3,
+     "recall": 0.0
+    },
+    "unbalanced_entry": {
+     "hit": 3,
+     "total": 3,
+     "recall": 1.0
+    },
+    "unrecorded_nfe": {
+     "hit": 8,
+     "total": 8,
+     "recall": 1.0
+    }
+   },
+   "model_only_class_recall": {}
+  }
+ },
+ "paired_bootstrap": {
+  "sft_minus_base_union_loss": {
+   "point": 1857.2073333333333,
+   "ci95": [
+    -141.66666666666666,
+    4883.438666666667
+   ],
+   "n_worlds": 30,
+   "excludes_zero": false
+  }
+ }
+}

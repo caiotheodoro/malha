@@ -1,0 +1,1 @@
+data/spec is the editing source; src/malha/spec_data is the packaged copy — keep in sync when spec changes

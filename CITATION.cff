@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment"
+type: article
+authors:
+  - family-names: Theodoro
+    given-names: Caio
+    affiliation: "Avenza Labs"
+    orcid: "https://orcid.org/0009-0005-7343-981X"
+date-released: 2026-11-29
+license: Apache-2.0
+repository-code: "https://github.com/caiotheodoro/malha"
+keywords:
+  - AI agents
+  - agentic evaluation
+  - accounting audit
+  - expected loss
+  - RLVR
+  - pre-registration
+abstract: >-
+  A SPED-native environment that prices agent audits in statutory fines.
+  Corrected v2.1 evidence shows hybrid architecture and pixel vision closing
+  much of the gap to deterministic verification, while a strengthened
+  deterministic floor remains ahead of every measured agent. Legacy v1 rows
+  are exploratory because of a pre-correction world.json metadata leak; 8B
+  training evidence is diagnostic only.

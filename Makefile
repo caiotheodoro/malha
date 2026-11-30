@@ -114,7 +114,7 @@ hf-plan:     ## dry-run upload plan against the public remote state; uploads not
 	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX)
 
 CI_TIER ?= full
-ci-receipt:  ## D078: run every step of CI_TIER (validate|repro|full) separately, never stop at a failure, write results/ci/validation_receipt.json
+ci-receipt:  ## D078: run every step of CI_TIER (validate|repro|extended|full) separately, never stop at a failure, write results/ci/validation_receipt.json
 	uv run python scripts/ci_validate.py run --tier $(CI_TIER)
 
 ci-receipt-check:  ## D078: fail unless the committed receipt is green and is about the contents of HEAD

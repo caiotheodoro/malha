@@ -3,6 +3,7 @@ including when what happened is a failure, a skip or nothing at all."""
 from __future__ import annotations
 
 import importlib.util
+import itertools
 import json
 import re
 import sys
@@ -40,6 +41,7 @@ def test_junit_names_every_test_that_did_not_pass(tmp_path):
     assert (t["collected"], t["passed"]) == (4, 1)
     assert t["failed"] == ["tests.test_a::test_bad"]
     assert t["errors"] == ["tests.test_b::test_err"]
+    assert t["messages"] == {"tests.test_a::test_bad": "boom", "tests.test_b::test_err": "setup"}
     assert t["skipped"] == [{"test": "tests.test_b::test_skip", "reason": "shallow clone"}]
 
 
@@ -57,9 +59,18 @@ def test_validate_tier_is_exactly_the_prerequisites_of_make_validate():
 
 
 def test_wider_tiers_only_add_steps():
-    names = {t: [s[0] for s in steps] for t, steps in ci.TIERS.items()}
-    assert names["repro"][:len(names["validate"])] == names["validate"]
-    assert names["full"][:len(names["repro"])] == names["repro"]
+    names = [[s[0] for s in ci.TIERS[t]] for t in ci.TIER_ORDER]
+    assert set(ci.TIER_ORDER) == set(ci.TIERS)
+    for narrow, wide in itertools.pairwise(names):
+        assert wide[:len(narrow)] == narrow and len(wide) > len(narrow)
+
+
+def test_the_workflow_runs_a_tier_that_holds_every_gate_of_make_validate():
+    wf = (ROOT / ".github/workflows/repro.yml").read_text()
+    tier = re.search(r"ci_validate\.py run --tier (\w+)", wf).group(1)
+    assert [s[0] for s in ci.TIERS[tier]][:len(ci.VALIDATE)] == [s[0] for s in ci.VALIDATE]
+    assert "continue-on-error" not in wf and "|| true" not in wf.split("Job summary")[0]
+    assert "fetch-depth: 0" in wf        # index-rebuild tests skip in a shallow clone
 
 
 def test_a_green_receipt_for_this_tree_has_no_problem():
@@ -128,6 +139,7 @@ def test_observation_verdicts(monkeypatch):
         {"id": 3, "head_branch": "b-old", "head_sha": "b" * 40, "status": "completed",
          "conclusion": "success", "event": "push", "html_url": "u3"}]}
     monkeypatch.setattr(ci, "api", lambda path, token: runs)
+    monkeypatch.setattr(ci, "run_detail", lambda run_id, token: {"jobs": [], "artifacts": []})
 
     class P:
         def __init__(self, out):
@@ -147,17 +159,20 @@ def test_observation_verdicts(monkeypatch):
     assert "Bearer" not in json.dumps(obs)
 
 
-def test_committed_receipt_and_observation_are_well_formed_and_carry_no_token():
-    """Whatever the committed files say, they say it in the shape `check` reads,
-    and a red or stale receipt is allowed to exist: it is reported, not hidden."""
-    rp, op = ROOT / ci.RECEIPT, ROOT / ci.OBSERVATION
-    if rp.is_file():
+def test_committed_receipts_and_observation_are_well_formed_and_carry_no_token():
+    """Whatever the committed files say, they say it in the shape `check` reads.
+    A red or stale receipt is allowed to exist: it is reported, not hidden."""
+    for rel in ci.RECEIPTS:
+        rp = ROOT / rel
+        if not rp.is_file():
+            continue
         r = json.loads(rp.read_text())
         assert r["tier"] in ci.TIERS and re.fullmatch(r"[0-9a-f]{40}", r["commit"])
         assert [s["step"] for s in r["steps"]] == [s[0] for s in ci.TIERS[r["tier"]]]
         assert r["all_steps_passed"] == (all(s["status"] == "passed" for s in r["steps"])
                                          and r["tree_clean_before"] and r["tree_clean_after"])
         assert str(Path.home()) not in rp.read_text()
+    op = ROOT / ci.OBSERVATION
     if op.is_file():
         text = op.read_text()
         assert not re.search(r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_", text)

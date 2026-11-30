@@ -30,9 +30,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: Bootstrap (locked env + pinned Tesseract 5)
         run: bash scripts/bootstrap.sh --with-tesseract
-      - name: lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample
+      - name: lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks
         run: >
-          uv run python scripts/ci_validate.py run --tier repro
+          uv run python scripts/ci_validate.py run --tier extended
           --out results/generated/ci/validation_receipt.json
           --logdir results/generated/ci/logs
       - name: Job summary (step table, failing and skipped tests by name)

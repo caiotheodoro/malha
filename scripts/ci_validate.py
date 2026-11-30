@@ -6,7 +6,7 @@ ended "484 passed, 1 failed" and the name was lost (docs/W2_INTEGRATION_REPORT.m
 This script runs the same gates as separate steps, never stops at a failure,
 and writes what happened to a file.
 
-    uv run python scripts/ci_validate.py run [--tier validate|repro|full]
+    uv run python scripts/ci_validate.py run [--tier validate|repro|extended|full]
     uv run python scripts/ci_validate.py check        # is the committed receipt about this tree?
     uv run python scripts/ci_validate.py observe      # what GitHub Actions was seen to run
     uv run python scripts/ci_validate.py summary      # markdown of the receipt (CI job summary)
@@ -22,7 +22,11 @@ passed and the tracked tree is unchanged afterwards.
 The receipt names the commit it was run on. It is committed in a later
 commit, so `check` compares content, not commit ids: the receipt holds a hash
 of the tracked tree without `results/ci/`, and `check` recomputes it at HEAD.
-A receipt for another tree is reported as stale, never as a pass.
+A receipt for another tree is reported as stale, never as a pass. Two receipts
+can be committed: `validation_receipt.json`, written by `run` on this machine,
+and `github_actions_receipt.json`, the file the workflow uploaded, fetched
+byte for byte by `observe --fetch-receipt`. `check` requires every one present
+to be green and current.
 
 `observe` reads the Actions runs of this repository through the GitHub REST
 API. The token is read from the environment, sent only in the request header,
@@ -32,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import platform
@@ -42,16 +47,19 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CI_DIR = "results/ci"
 RECEIPT = f"{CI_DIR}/validation_receipt.json"
 OBSERVATION = f"{CI_DIR}/github_observation.json"
+ACTIONS_RECEIPT = f"{CI_DIR}/github_actions_receipt.json"
 REPO = "caiotheodoro/malha"
 WORKFLOW_FILE = ".github/workflows/repro.yml"
 DEFAULT_FROZEN_BASE = "origin/v22-exploratory-snapshot"
 TAIL_LINES = 15
+MESSAGE_CHARS = 400
 
 # name, command, tools the command needs beyond uv/make/git. The first four are
 # exactly the prerequisites of `make validate`, in its order.
@@ -73,9 +81,17 @@ EXTENDED = [
      ["uv", "run", "python", "scripts/v22_missing_cells.py", "plan", "--check"], []),
     ("missing_cells_backtest_check",
      ["uv", "run", "python", "scripts/v22_missing_cells_backtest.py", "--check"], []),
+]
+# needs a TeX installation, and the package hash depends on the installed plainnat.bst
+# (D075), so it is its own tier and not part of what the hosted runner is asked to pass
+TEX = [
     ("arxiv_check", ["make", "arxiv-check"], ["pdflatex", "bibtex", "pdftotext", "pdfinfo"]),
 ]
-TIERS = {"validate": VALIDATE, "repro": VALIDATE + REPRO, "full": VALIDATE + REPRO + EXTENDED}
+TIERS = {"validate": VALIDATE, "repro": VALIDATE + REPRO,
+         "extended": VALIDATE + REPRO + EXTENDED,
+         "full": VALIDATE + REPRO + EXTENDED + TEX}
+TIER_ORDER = ("validate", "repro", "extended", "full")
+RECEIPTS = (RECEIPT, ACTIONS_RECEIPT)
 
 
 def git(*args: str, check: bool = True) -> str:
@@ -120,15 +136,17 @@ def tesseract_cmd() -> str | None:
 def parse_junit(path: Path) -> dict:
     """Counts and names from a pytest JUnit file. Names are test ids, not messages."""
     root = ET.parse(path).getroot()
-    out = {"collected": 0, "passed": 0, "failed": [], "errors": [], "skipped": []}
+    out = {"collected": 0, "passed": 0, "failed": [], "errors": [], "skipped": [], "messages": {}}
     for case in root.iter("testcase"):
         out["collected"] += 1
         tid = f"{case.get('classname', '')}::{case.get('name', '')}"
         kinds = {child.tag for child in case}
-        if "failure" in kinds:
-            out["failed"].append(tid)
-        elif "error" in kinds:
-            out["errors"].append(tid)
+        if kinds & {"failure", "error"}:
+            out["failed" if "failure" in kinds else "errors"].append(tid)
+            bad = next(c for c in case if c.tag in ("failure", "error"))
+            # the head of the assertion, enough to tell failures apart; the full
+            # text is in the step log and the JUnit file
+            out["messages"][tid] = scrub(bad.get("message", ""))[:MESSAGE_CHARS]
         elif "skipped" in kinds:
             reason = next(c.get("message", "") for c in case if c.tag == "skipped")
             out["skipped"].append({"test": tid, "reason": reason[:200]})
@@ -290,22 +308,27 @@ def receipt_problems(r: dict, head_content: str) -> list[str]:
 
 
 def cmd_check(a: argparse.Namespace) -> int:
-    path = ROOT / a.receipt
-    if not path.is_file():
-        print(f"ci receipt: MISSING ({a.receipt})")
+    """Every committed receipt must be green and about the contents of HEAD."""
+    paths = [a.receipt] if a.receipt else [p for p in RECEIPTS if (ROOT / p).is_file()]
+    if not paths or not all((ROOT / p).is_file() for p in paths):
+        print(f"ci receipt: MISSING ({a.receipt or ' and '.join(RECEIPTS)})")
         return 1
-    r = json.loads(path.read_text())
-    problems = receipt_problems(r, content_tree_sha256("HEAD"))
-    if dirty():
-        problems.append("the working tree has uncommitted changes; the receipt is about HEAD")
-    if problems:
-        print(f"ci receipt: NOT CURRENT/GREEN ({r.get('tier')} tier, run at {r.get('commit')})")
-        for p in problems:
-            print(f"  - {p}")
-        return 1
-    print(f"ci receipt: ok ({r['tier']} tier, {len(r['steps'])} steps passed, run at "
-          f"{r['commit'][:12]}; contents equal HEAD outside {CI_DIR}/)")
-    return 0
+    head_content, is_dirty, rc = content_tree_sha256("HEAD"), bool(dirty()), 0
+    for p in paths:
+        r = json.loads((ROOT / p).read_text())
+        problems = receipt_problems(r, head_content)
+        if is_dirty:
+            problems.append("the working tree has uncommitted changes; a receipt is about HEAD")
+        what = f"{p}: {r.get('tier')} tier on {r.get('runner')}, run at {str(r.get('commit'))[:12]}"
+        if problems:
+            rc = 1
+            print(f"ci receipt: NOT CURRENT/GREEN ({what})")
+            for line in problems:
+                print(f"  - {line}")
+        else:
+            print(f"ci receipt: ok ({what}; {len(r['steps'])} steps passed; contents equal "
+                  f"HEAD outside {CI_DIR}/)")
+    return rc
 
 
 # ------------------------------------------------------------- observation
@@ -316,6 +339,43 @@ def api(path: str, token: str) -> dict:
                  "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "malha-ci-observe"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read())
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def download_artifact(artifact_id: int, token: str) -> bytes:
+    """The zip of one artifact. The API answers with a redirect to a signed URL;
+    the token goes to api.github.com only, the redirect is followed without it."""
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{REPO}/actions/artifacts/{artifact_id}/zip",
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                 "User-Agent": "malha-ci-observe"})
+    try:
+        with urllib.request.build_opener(_NoRedirect).open(req, timeout=60) as resp:
+            return resp.read()
+    except urllib.error.HTTPError as exc:
+        if exc.code not in (301, 302, 303, 307) or not exc.headers.get("Location"):
+            raise
+        with urllib.request.urlopen(exc.headers["Location"], timeout=120) as resp:
+            return resp.read()
+
+
+def run_detail(run_id: int, token: str) -> dict:
+    """Jobs with their steps, and the artifacts, of one run."""
+    jobs = api(f"/repos/{REPO}/actions/runs/{run_id}/jobs?per_page=100", token)["jobs"]
+    arts = api(f"/repos/{REPO}/actions/runs/{run_id}/artifacts?per_page=100", token)["artifacts"]
+    return {
+        "jobs": [{"name": j["name"], "status": j["status"], "conclusion": j["conclusion"],
+                  "started_at": j.get("started_at"), "completed_at": j.get("completed_at"),
+                  "runner_os_label": (j.get("labels") or [None])[0],
+                  "steps": [{"name": st["name"], "status": st["status"],
+                             "conclusion": st["conclusion"]} for st in j.get("steps", [])]}
+                 for j in jobs],
+        "artifacts": [{"id": x["id"], "name": x["name"], "size_in_bytes": x["size_in_bytes"],
+                       "expired": x["expired"], "digest": x.get("digest")} for x in arts]}
 
 
 RUN_KEYS = ("id", "name", "path", "event", "status", "conclusion", "head_branch", "head_sha",
@@ -346,8 +406,9 @@ def observe(token: str | None, branches: list[str], now: str) -> dict:
             at_head = [r for r in mine if r["head_sha"] == head]
             obs["branches"].append({
                 "branch": b, "remote_head": head, "runs_on_branch": len(mine),
-                "runs_at_remote_head": [{k: r[k] for k in ("id", "event", "status", "conclusion",
-                                                           "html_url")} for r in at_head],
+                "runs_at_remote_head": [{**{k: r[k] for k in ("id", "event", "status",
+                                                              "conclusion", "html_url")},
+                                         **run_detail(r["id"], token)} for r in at_head],
                 "verdict": ("branch_absent_on_remote" if head is None
                             else "no_run_observed_at_head" if not at_head
                             else "green_at_head" if all(r["conclusion"] == "success"
@@ -358,6 +419,33 @@ def observe(token: str | None, branches: list[str], now: str) -> dict:
     except (urllib.error.URLError, OSError, KeyError, ValueError) as exc:
         obs.update(observed=False, reason=f"query failed: {type(exc).__name__}")
     return obs
+
+
+def fetch_actions_receipt(obs: dict, token: str) -> str:
+    """Store the receipt the workflow uploaded for the first listed branch's head, byte for
+    byte, as results/ci/github_actions_receipt.json. Only a completed run is read."""
+    b = obs["branches"][0]
+    for run in b["runs_at_remote_head"]:
+        if run["status"] != "completed":
+            continue
+        for art in run["artifacts"]:
+            if not art["name"].startswith("validation-receipt-") or art["expired"]:
+                continue
+            blob = download_artifact(art["id"], token)
+            with zipfile.ZipFile(io.BytesIO(blob)) as z:
+                name = next((n for n in z.namelist()
+                             if n.endswith("validation_receipt.json")), None)
+                if name is None:
+                    continue
+                data = z.read(name)
+            if json.loads(data).get("commit") != b["remote_head"]:
+                return "artifact receipt names another commit; not stored"
+            (ROOT / ACTIONS_RECEIPT).write_bytes(data)
+            obs["actions_receipt"] = {"path": ACTIONS_RECEIPT, "run_id": run["id"],
+                                      "artifact": art["name"], "artifact_zip_digest": art["digest"],
+                                      "sha256": hashlib.sha256(data).hexdigest()}
+            return f"stored {ACTIONS_RECEIPT} from run {run['id']}"
+    return "no completed run with a receipt artifact at the branch head; nothing stored"
 
 
 def cmd_observe(a: argparse.Namespace) -> int:
@@ -374,6 +462,10 @@ def cmd_observe(a: argparse.Namespace) -> int:
     for b in obs["branches"]:
         print(f"  {b['branch']} @ {str(b['remote_head'])[:12]}: {b['verdict']}")
     green = all(b["verdict"] == "green_at_head" for b in obs["branches"])
+    if a.fetch_receipt:
+        fetched = fetch_actions_receipt(obs, token)
+        (ROOT / a.out).write_text(json.dumps(obs, indent=1) + "\n")
+        print(f"ci observe: receipt of the Actions run: {fetched}")
     return 1 if a.require_green and not green else 0
 
 
@@ -381,13 +473,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("--tier", choices=sorted(TIERS), default="validate")
+    r.add_argument("--tier", choices=TIER_ORDER, default="validate")
     r.add_argument("--out", default=RECEIPT)
     r.add_argument("--logdir", default=None, help="default results/generated/ci_logs (gitignored)")
     r.add_argument("--frozen-base", default=DEFAULT_FROZEN_BASE)
     r.set_defaults(fn=cmd_run)
     c = sub.add_parser("check")
-    c.add_argument("--receipt", default=RECEIPT)
+    c.add_argument("--receipt", default=None, help="default: every receipt under results/ci/")
     c.set_defaults(fn=cmd_check)
     s = sub.add_parser("summary")
     s.add_argument("--receipt", default=RECEIPT)
@@ -396,6 +488,8 @@ def main() -> int:
     o.add_argument("--branch", action="append", help="repeatable; default: current branch")
     o.add_argument("--out", default=OBSERVATION)
     o.add_argument("--require-green", action="store_true")
+    o.add_argument("--fetch-receipt", action="store_true",
+                   help="also store the receipt uploaded by the run at the first branch's head")
     o.set_defaults(fn=cmd_observe)
     a = ap.parse_args()
     return a.fn(a)

@@ -112,6 +112,8 @@ diff -r /tmp/w_a /tmp/w_b    # must print nothing
 | paper PDF | `cd paper && tectonic malha.tex` | needs `tectonic`; not part of any gate above |
 | arXiv source package | `uv run python scripts/package_arxiv.py` | standalone compile with each engine found |
 | arXiv package, independent check | `make arxiv-check` | needs `pdflatex`, `bibtex`, `lmodern`, `pdftotext`, `pdfinfo`; two builds byte-identical, sources equal HEAD, files read equal files shipped, no undefined reference or PENDING box, hashes equal `paper/arxiv/MANIFEST.json` |
+| release index `release/v22-exploratory/`, Hugging Face index `release/hf-v2.2/` | `make release-refresh`, then commit `release/` | built from HEAD's git objects; `make hf-fresh` says whether the committed indexes still describe HEAD; `tests/test_release_packaging.py`, `tests/test_hf_artifacts.py` rebuild each index from the commit it names |
+| Hugging Face upload | `make hf-publish` | needs a token already on the machine (`HF_TOKEN` or `hf auth login`), otherwise exits 3 after the dry run; rebuilds from the index's commit, requires equality with the index, no blocker in `release/hf-v2.2/UPLOAD_PLAN.md`; writes `UPLOAD_RECEIPT.json`. Never run against the real hub (D078) |
 
 ## Known gaps
 

@@ -13,7 +13,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_hf_artifacts as hf
-from test_release_packaging import make_repo, tree_bytes
+from test_release_packaging import g, make_repo, tree_bytes
 
 SUMMARY = ("# v2.2 results summary (generated)\n\nconvention line\n\n"
            "| H | verdict |\n|---|---|\n| H1 | not resolved |\n\n"
@@ -138,7 +138,7 @@ def test_plan_blocks_on_remote_v22_paths_and_foreign_overwrites(built):
     _, out, _ = built
     p = hf.plan(out, remote(["v2.2/LICENSE", "v2.2/old.json"], tags=["v2.2-exploratory"]),
                 {"present": True, "sources": ["HF_TOKEN"]})
-    assert len(p["blockers"]) == 3
+    assert len(p["blockers"]) == 3 and p["remote_state"] == "blocked"
 
 
 def test_execute_refuses_without_credentials_and_dry_run_runs_no_command(built, tmp_path,
@@ -147,7 +147,7 @@ def test_execute_refuses_without_credentials_and_dry_run_runs_no_command(built, 
     called = []
     monkeypatch.setattr(hf.subprocess, "run", lambda *a, **k: called.append(a))
     monkeypatch.setattr(hf, "credentials_present", lambda: {"present": False, "sources": []})
-    args = SimpleNamespace(dir=str(out), index=None, offline=True, execute=True)
+    args = SimpleNamespace(dir=str(out), index=None, offline=True, execute=True, check_cli=False)
     with pytest.raises(SystemExit, match="none found, nothing uploaded"):
         hf.cmd_upload(args)
     args.execute = False
@@ -185,6 +185,18 @@ def test_committed_index_is_internally_consistent():
         assert m["evidence_status"] == "exploratory" and m["stale"]["in_this_folder"] is False
         plan = json.loads((d / "UPLOAD_PLAN.json").read_text())
         assert plan["uploaded"] is False
+        assert plan["source_commit"] == m["source"]["commit"]
+        assert plan["remote_observed"] and plan["github"]["observed"]      # read, not assumed
+        assert plan["cli_check"]["checked"]
+        listing = json.loads((d / "REMOTE_STATE.json").read_text())
+        assert listing["sha"] == plan["remote"]["sha"] and listing["n_files"] == len(listing["paths"])
+        receipt = d / hf.RECEIPT
+        if receipt.is_file():   # only a run that reached the hub writes one
+            r = json.loads(receipt.read_text())
+            assert r["uploaded"] is True and r["state_after"] == "complete"
+            assert r["manifest_sha256"] == sums["MANIFEST.json"]
+        else:
+            assert plan["remote_state"] in ("not_started", "blocked")
         assert plan["manifest_sha256"] == sums["MANIFEST.json"]
         assert plan["sha256sums_sha256"] == hf.sha256((d / "SHA256SUMS").read_bytes())
         assert (d / "UPLOAD_PLAN.md").read_text() == hf.render_plan(plan)
@@ -226,3 +238,229 @@ def test_committed_index_rebuilds_from_its_commit(tmp_path):
             want_sums = (d / "SHA256SUMS").read_text().splitlines()
             differ = {ln.split("  ", 1)[1] for ln in set(got_sums) ^ set(want_sums)}
             assert differ <= {build_only, "MANIFEST.json"}       # the manifest carries that hash
+
+
+# ----------------------------------------------------------------- D078: executing the plan
+FAKE_HF = r"""#!/usr/bin/env python3
+# A stand-in for the `hf` CLI that keeps a "hub" in a directory: enough of auth whoami,
+# repos tag create, upload and download to run the plan's commands unchanged.
+import json, os, shutil, sys
+from pathlib import Path
+hub = Path(os.environ["FAKE_HUB"]); a = sys.argv[1:]
+log = hub / "calls.jsonl"
+log.open("a").write(json.dumps(a) + "\n")
+if os.environ.get("FAKE_FAIL") and a[:1] == [os.environ["FAKE_FAIL"]]:
+    sys.exit("fake hub: connection lost")
+state = json.loads((hub / "state.json").read_text())
+def opt(name, default=None):
+    return a[a.index(name) + 1] if name in a else default
+if a[:2] == ["auth", "whoami"]:
+    print("user=fake")
+elif a[:3] == ["repos", "tag", "create"]:
+    if a[4] in state["tags"]:
+        sys.exit("fake hub: tag exists")
+    state["tags"][a[4]] = opt("--revision", state["sha"])
+elif a[0] == "upload":
+    assert a[2:4] == [".", "."] and "--delete" not in a
+    for p in Path(".").rglob("*"):
+        if p.is_file():
+            (hub / "files" / p).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(p, hub / "files" / p)
+    state["sha"] = "%040x" % (int(state["sha"], 16) + 1)
+elif a[0] == "download":
+    assert opt("--revision") in state["tags"]
+    shutil.copytree(hub / "files", opt("--local-dir"))
+else:
+    sys.exit(2)
+(hub / "state.json").write_text(json.dumps(state))
+"""
+
+
+def fake_hub(tmp_path, monkeypatch, v21=("README.md", "worlds/w1/ecd.txt")):
+    """A directory that plays the hub, a CLI that writes to it, and a remote_state that reads it."""
+    hub = tmp_path / "hub"
+    for p in v21:
+        (hub / "files" / p).parent.mkdir(parents=True, exist_ok=True)
+        (hub / "files" / p).write_text(f"v2.1 {p}\n")
+    (hub / "state.json").write_text(json.dumps({"sha": "0" * 39 + "1", "tags": {}}))
+    cli = tmp_path / "bin" / "hf"
+    cli.parent.mkdir()
+    cli.write_text(FAKE_HF)
+    cli.chmod(0o755)
+
+    def state(repo_id, repo_type="dataset"):
+        st = json.loads((hub / "state.json").read_text())
+        files = {p.relative_to(hub / "files").as_posix(): p.read_bytes()
+                 for p in (hub / "files").rglob("*") if p.is_file()}
+        ours = {k: ({"sha256": hf.sha256(b)} if k.endswith((".gz", ".jsonl")) else
+                    {"git_blob": hf.git_blob(b)})        # the hub keeps large files in LFS
+                for k, b in files.items() if k in hf.ROOT_FILES or k.startswith("v2.2/")}
+        return {"observed": True, "exists": True, "repo_id": repo_id, "repo_type": repo_type,
+                "sha": st["sha"], "last_modified": "t", "private": False,
+                "tags": sorted(st["tags"]), "tag_targets": st["tags"], "release_entries": ours,
+                "n_files": len(files), "top_level": {}, "paths": sorted(files)}
+
+    monkeypatch.setenv("FAKE_HUB", str(hub))
+    monkeypatch.setattr(hf, "HF_CLI", str(cli))
+    monkeypatch.setattr(hf, "remote_state", state)
+    monkeypatch.setattr(hf, "github_state", lambda commit, **k: {
+        "observed": True, "url": "u", "source_commit": commit, "n_branches": 1, "tags": [],
+        "source_commit_reachable_from": ["refs/heads/main"], "refs_not_in_this_clone": []})
+    monkeypatch.setattr(hf, "credentials_present", lambda: {"present": True, "sources": ["HF_TOKEN"]})
+    return hub
+
+
+def calls(hub):
+    return [json.loads(ln)[:3] for ln in (hub / "calls.jsonl").read_text().splitlines()]
+
+
+def test_execute_runs_the_plan_end_to_end_against_a_stand_in_hub(built, tmp_path, monkeypatch):
+    _, out, _ = built
+    hub = fake_hub(tmp_path, monkeypatch)
+    v21_card = (hub / "files/README.md").read_bytes()
+    args = SimpleNamespace(dir=str(out), index=None, offline=False, execute=True, check_cli=False)
+    assert hf.cmd_upload(args) == 0
+    st = json.loads((hub / "state.json").read_text())
+    assert st["tags"] == {"v2.1": "0" * 39 + "1", "v2.2-exploratory": "0" * 39 + "2"}
+    assert [c[0] for c in calls(hub)] == ["auth", "repos", "upload", "repos", "download"]
+    # v2.1 is still there, the card is the new one, and the hub holds the folder byte for byte
+    assert (hub / "files/worlds/w1/ecd.txt").read_text() == "v2.1 worlds/w1/ecd.txt\n"
+    assert (hub / "files/README.md").read_bytes() == (out / "README.md").read_bytes() != v21_card
+    for p in out.rglob("*"):
+        if p.is_file():
+            assert (hub / "files" / p.relative_to(out)).read_bytes() == p.read_bytes()
+    r = json.loads((out.parent / hf.RECEIPT).read_text())
+    assert r["uploaded"] is True and r["round_trip_checked"] is True
+    assert (r["state_before"], r["state_after"]) == ("not_started", "complete")
+    assert r["remote_after"]["sha"] == "0" * 39 + "2" and len(r["commands_run"]) == 5
+    assert hf.sha256((out / "MANIFEST.json").read_bytes()) == r["manifest_sha256"]
+
+    # a second run finds the release complete: it writes nothing and only re-checks the round trip
+    (hub / "calls.jsonl").unlink()
+    assert hf.cmd_upload(args) == 0
+    assert [c[0] for c in calls(hub)] == ["auth", "download"]
+    assert json.loads((hub / "state.json").read_text()) == st
+
+
+def test_execute_resumes_after_an_upload_that_was_not_tagged(built, tmp_path, monkeypatch):
+    _, out, _ = built
+    hub = fake_hub(tmp_path, monkeypatch)
+    args = SimpleNamespace(dir=str(out), index=None, offline=False, execute=True, check_cli=False)
+    monkeypatch.setenv("FAKE_FAIL", "download")      # upload and tag pass, the round trip does not
+    with pytest.raises(subprocess.CalledProcessError):
+        hf.cmd_upload(args)
+    assert not (out.parent / hf.RECEIPT).exists()    # no receipt without a verified round trip
+    monkeypatch.delenv("FAKE_FAIL")
+    st = json.loads((hub / "state.json").read_text())
+    del st["tags"]["v2.2-exploratory"]               # as if the tag step had been the one to fail
+    (hub / "state.json").write_text(json.dumps(st))
+    args.execute = False
+    assert hf.cmd_upload(args) == 0
+    p = json.loads((out.parent / "UPLOAD_PLAN.json").read_text())
+    assert p["remote_state"] == "uploaded_untagged" and p["blockers"] == []
+    assert p["effect"]["already_identical"] == p["local"]["n_files"]
+    assert not any(" upload " in s["command"] or " v2.1 " in s["command"] for s in p["steps"])
+    args.execute = True
+    (hub / "calls.jsonl").unlink()
+    assert hf.cmd_upload(args) == 0
+    assert [c[0] for c in calls(hub)] == ["auth", "repos", "download"]
+    assert json.loads((out.parent / hf.RECEIPT).read_text())["state_before"] == "uploaded_untagged"
+
+
+def test_a_different_folder_on_the_remote_blocks_and_the_round_trip_catches_a_changed_file(
+        built, tmp_path, monkeypatch):
+    _, out, _ = built
+    hub = fake_hub(tmp_path, monkeypatch)
+    args = SimpleNamespace(dir=str(out), index=None, offline=False, execute=True, check_cli=False)
+    assert hf.cmd_upload(args) == 0
+    row = hub / "files/v2.2/results/v22/episodes_v22.jsonl"
+    row.write_bytes(row.read_bytes().replace(b'"seed": 2', b'"seed": 3'))   # the hub's copy changes
+    with pytest.raises(SystemExit, match="not this folder"):
+        hf.cmd_upload(args)
+    p = hf.plan(out, hf.remote_state(hf.REPO_ID), {"present": True, "sources": ["HF_TOKEN"]})
+    assert p["remote_state"] == "blocked" and len(p["blockers"]) == 3
+    # the last step alone, as the plan writes it, fails on the changed copy
+    last = hf.plan(out, None, {"present": True, "sources": []})["steps"][-1]["command"]
+    assert subprocess.run(last, shell=True, cwd=out, check=False, capture_output=True).returncode != 0
+
+
+def test_plan_blocks_when_the_source_commit_is_not_on_github_or_the_cli_rejects(built):
+    _, out, _ = built
+    gh = {"observed": True, "url": "u", "source_commit": "c", "n_branches": 2, "tags": [],
+          "source_commit_reachable_from": [], "refs_not_in_this_clone": ["refs/heads/x"]}
+    cli = {"checked": True, "cli": "hf", "endpoint": "e", "cli_version": "v", "all_accepted": False,
+           "commands": [{"command": "hf nope", "exit": 2, "arguments_accepted": False}], "note": ""}
+    p = hf.plan(out, remote(["README.md"]), {"present": False, "sources": []}, gh, cli)
+    assert len(p["blockers"]) == 2 and "push it first" in p["blockers"][0]
+    text = hf.render_plan(p)
+    assert "**not reachable**" in text and "rejected at least one command" in text
+
+
+def test_github_state_reads_reachability_from_the_clone(built, tmp_path):
+    repo, _, m = built
+    bare = tmp_path / "remote.git"
+    subprocess.run(["git", "clone", "-q", "--bare", str(repo), str(bare)], check=True)
+    seen = hf.github_state(m["source"]["commit"], repo=repo, url=str(bare))
+    assert seen["observed"] and seen["source_commit_reachable_from"]
+    (repo / "later.txt").write_text("x\n")
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "later")
+    later = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True,
+                           capture_output=True, text=True).stdout.strip()
+    assert hf.github_state(later, repo=repo, url=str(bare))["source_commit_reachable_from"] == []
+    assert hf.github_state(later, repo=repo, url=str(tmp_path / "absent"))["observed"] is False
+
+
+def test_check_cli_tells_a_usage_error_from_a_parsed_command(tmp_path):
+    cli = tmp_path / "hf-stub"
+    cli.write_text("#!/bin/sh\n[ \"$1\" = bad ] && { echo 'Usage: hf' >&2; exit 2; }\n"
+                   "[ -n \"$HF_TOKEN\" ] && exit 9\n[ \"$1\" = version ] && { echo v1; exit 0; }\nexit 1\n")
+    cli.chmod(0o755)
+    got = hf.check_cli([{"command": f"{cli} upload x . ."},
+                        {"command": f"rm -rf y && {cli} bad && cmp a b"}], cli=str(cli))
+    assert [c["arguments_accepted"] for c in got["commands"]] == [True, False]
+    assert got["all_accepted"] is False and got["cli_version"] == "v1"
+    assert got["commands"][1]["command"] == f"{cli} bad"     # only the CLI call is run
+
+
+def test_freshness_counts_only_commits_outside_release(built, tmp_path):
+    repo, out, m = built
+    index = repo / "release/hf-v2.2"
+    index.mkdir(parents=True)
+    for name in hf.INDEX_FILES:
+        (index / name).write_bytes((out / name).read_bytes())
+
+    def commit(msg):
+        g(repo, "add", "-A")
+        g(repo, "commit", "-qm", msg)
+
+    commit("index")
+    f = hf.freshness(index, repo=repo)
+    assert f["fresh"] and f["source_commit"] == m["source"]["commit"] != f["head"]
+    (repo / "docs/DECISIONS.md").write_text("# log\n\nlater\n")
+    commit("docs")
+    f = hf.freshness(index, repo=repo)
+    assert not f["fresh"] and f["paths_changed_outside_release"] == ["docs/DECISIONS.md"]
+
+
+def test_build_as_of_gives_the_same_folder_whatever_head_is(built, tmp_path):
+    """The one-command path builds with the commit's own scripts in a detached worktree, so
+    the result does not depend on where the publishing clone's HEAD is."""
+    repo, _, _ = built
+    scripts = repo / "scripts"
+    scripts.mkdir(exist_ok=True)
+    for n in ("build_hf_artifacts.py", "build_release.py", "release_gate.py", "scrub_provider_ids.py"):
+        (scripts / n).write_bytes((ROOT / "scripts" / n).read_bytes())
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "scripts")
+    src = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True,
+                         text=True).stdout.strip()
+    hf.build_as_of(src, tmp_path / "at-src", repo=repo)
+    (repo / "docs/DECISIONS.md").write_text("# log\n\nmoved on\n")
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "later")
+    hf.build_as_of(src, tmp_path / "at-later", repo=repo)
+    assert tree_bytes(tmp_path / "at-src") == tree_bytes(tmp_path / "at-later")
+    assert hf.verify(tmp_path / "at-later") == []
+    assert not (tmp_path / "at-later.src").exists()          # the worktree is removed
+    assert hf.content_differences(tmp_path / "at-later", tmp_path / "at-src") == []

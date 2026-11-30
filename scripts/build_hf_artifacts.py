@@ -19,13 +19,26 @@ repository is v2.1 and stale.
 
     uv run python scripts/build_hf_artifacts.py build  [--ref HEAD] [--out dist/hf/malha-v2.2] [--index release/hf-v2.2]
     uv run python scripts/build_hf_artifacts.py verify [--dir dist/hf/malha-v2.2] [--index release/hf-v2.2]
-    uv run python scripts/build_hf_artifacts.py upload [--dir ...] [--index ...] [--offline] [--execute]
+    uv run python scripts/build_hf_artifacts.py upload [--dir ...] [--index ...] [--offline] [--check-cli] [--execute]
+    uv run python scripts/build_hf_artifacts.py fresh  [--index release/hf-v2.2]
+    uv run python scripts/build_hf_artifacts.py publish [--index release/hf-v2.2] [--dry-run]
 
 `upload` is a dry run unless `--execute` is given, and `--execute` refuses to
 run without Hugging Face credentials already present on the machine. The dry
-run reads the public state of the remote repository (no token) and writes
-`UPLOAD_PLAN.md` and `REMOTE_STATE.json` with the exact commands. A token is
-never read into this process, printed or written.
+run reads the public state of the remote repository (no token) and of the
+source repository on GitHub (`git ls-remote`, no token) and writes
+`UPLOAD_PLAN.md` and `REMOTE_STATE.json` with the exact commands. `--check-cli`
+also runs every planned command through the pinned CLI against an endpoint
+that cannot answer, which shows that the CLI accepts the arguments and nothing
+more. A token is never read into this process, printed or written.
+
+`publish` is the one command for a machine that holds credentials (D078): it
+rebuilds the folder from the commit the committed index names, using that
+commit's own scripts in a detached worktree, requires the result to equal the
+committed index, reads both remotes, and then runs the plan and writes
+`UPLOAD_RECEIPT.json`. Without credentials it stops after the dry run and
+exits 3. A rerun after a half-finished upload continues: paths that are
+already on the remote with identical content are not a blocker.
 """
 from __future__ import annotations
 
@@ -57,6 +70,14 @@ NEW_TAG = "v2.2-exploratory"
 HF_CLI = "uvx --from huggingface_hub==2.5.0 hf"  # the CLI version whose syntax was checked
 ROOT_FILES = ("README.md", "VERSIONS.json", "MANIFEST.json", "SHA256SUMS")
 INDEX_FILES = ROOT_FILES  # committed under release/hf-v2.2/; the data stays in dist/
+RECEIPT = "UPLOAD_RECEIPT.json"
+ROUNDTRIP = "../hf-roundtrip"  # beside the built folder, never inside it
+INDEX_ONLY_PREFIX = "release/"  # a commit that changes only this is an index commit
+GITHUB_URL = "https://github.com/caiotheodoro/malha.git"
+DEAD_ENDPOINT = "http://127.0.0.1:9"  # discard port; the CLI syntax check must not reach a hub
+# what `build` makes that is the same on every machine (the rest depends on zlib, Python, clone)
+CONTENT_KEYS = ("schema", "version", "source", "target", "configs", "summary", "loose", "gates",
+                "stale")
 
 # Loose (viewer-readable) copies. Everything else of the commit is in v2.2/release/bundles.
 LOOSE_PREFIX = "results/v22/"
@@ -77,6 +98,11 @@ SUMMARY_SECTIONS = ("Guards",)  # copied into the card after the summary's openi
 
 def sha256(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
+
+
+def git_blob(b: bytes) -> str:
+    """The git blob id of the bytes, which is what the hub lists for a file it stores in git."""
+    return hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
 
 
 def dumps(obj) -> bytes:
@@ -470,10 +496,15 @@ def remote_state(repo_id: str, repo_type: str = REPO_TYPE) -> dict:
         return {"observed": True, "exists": False, "http_status": e.code}
     refs, _ = _get(api + "/refs")
     paths: dict[str, int] = {}
+    ours: dict[str, dict] = {}
     url = api + f"/tree/{info['sha']}?recursive=true"
     while url:
         page, link = _get(url)
         paths.update({x["path"]: x.get("size", 0) for x in page if x["type"] == "file"})
+        ours.update({x["path"]: ({"sha256": x["lfs"]["oid"]} if x.get("lfs") else
+                                 {"git_blob": x["oid"]})
+                     for x in page if x["type"] == "file"
+                     and (x["path"] in ROOT_FILES or x["path"].startswith(VERSION + "/"))})
         url = next((part.split(";")[0].strip(" <>") for part in link.split(",")
                     if 'rel="next"' in part), None)
     top: dict[str, int] = {}
@@ -482,24 +513,107 @@ def remote_state(repo_id: str, repo_type: str = REPO_TYPE) -> dict:
     return {"observed": True, "exists": True, "repo_id": repo_id, "repo_type": repo_type,
             "sha": info["sha"], "last_modified": info.get("lastModified"),
             "private": info.get("private"), "tags": sorted(t["name"] for t in refs.get("tags", [])),
+            "tag_targets": {t["name"]: t.get("targetCommit") for t in refs.get("tags", [])},
+            "release_entries": dict(sorted(ours.items())),
             "n_files": len(paths), "top_level": dict(sorted(top.items())), "paths": sorted(paths)}
 
 
-def plan(d: Path, remote: dict | None, creds: dict) -> dict:
+def github_state(commit: str, repo: Path = ROOT, url: str = GITHUB_URL) -> dict:
+    """Is the source commit on the public source repository? `git ls-remote`, no token.
+    Reachability is decided with the objects of this clone, so a remote tip this clone
+    does not hold counts as unknown, not as absent."""
+    r = subprocess.run(["git", "ls-remote", url], cwd=repo, capture_output=True, text=True,
+                       check=False, timeout=120,
+                       env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    if r.returncode != 0:
+        return {"observed": False, "url": url}
+    refs = dict(reversed(ln.split("\t", 1)) for ln in r.stdout.splitlines() if "\t" in ln)
+    reach, unknown = [], []
+    for name, sha in sorted(refs.items()):
+        if not name.startswith(("refs/heads/", "refs/tags/")) or name.endswith("^{}"):
+            continue
+        a = subprocess.run(["git", "merge-base", "--is-ancestor", commit, sha], cwd=repo,
+                           capture_output=True, check=False).returncode
+        (reach if a == 0 else unknown if a not in (0, 1) else []).append(name)
+    return {"observed": True, "url": url, "source_commit": commit,
+            "n_branches": sum(n.startswith("refs/heads/") for n in refs),
+            "tags": sorted(n[len("refs/tags/"):] for n in refs
+                           if n.startswith("refs/tags/") and not n.endswith("^{}")),
+            "source_commit_reachable_from": reach, "refs_not_in_this_clone": unknown}
+
+
+def check_cli(steps: list[dict], cli: str | None = None) -> dict:
+    """Run each planned command through the CLI with no token, an empty home and an
+    endpoint nothing listens on. A usage error (exit 2) means the CLI rejects the
+    arguments; any other outcome means they were parsed. Nothing can be written."""
+    import tempfile
+    cli = cli or HF_CLI
+    out = []
+    with tempfile.TemporaryDirectory() as home, tempfile.TemporaryDirectory() as cwd:
+        env = {k: v for k, v in os.environ.items()
+               if not k.startswith(("HF_", "HUGGING_FACE_", "HUGGINGFACE_"))}
+        env.update(HF_HOME=home, HF_ENDPOINT=DEAD_ENDPOINT, HF_HUB_DISABLE_TELEMETRY="1",
+                   HF_HUB_DISABLE_PROGRESS_BARS="1", NO_COLOR="1")
+        (Path(cwd) / "probe.txt").write_text("syntax probe\n")
+        v = subprocess.run(f"{cli} version", shell=True, cwd=cwd, env=env, capture_output=True,
+                           text=True, check=False, timeout=600)
+        for s in steps:
+            one = next(c for c in s["command"].split(" && ") if c.startswith(cli))
+            r = subprocess.run(one, shell=True, cwd=cwd, env=env, capture_output=True, text=True,
+                               check=False, timeout=600)
+            out.append({"command": one, "exit": r.returncode,
+                        "arguments_accepted": r.returncode != 2 and "Usage:" not in r.stderr})
+    return {"checked": True, "cli": cli, "endpoint": DEAD_ENDPOINT,
+            "cli_version": v.stdout.strip() if v.returncode == 0 else None,
+            "all_accepted": v.returncode == 0 and all(c["arguments_accepted"] for c in out),
+            "commands": out,
+            "note": "shows that the CLI parses each command; no hub was contacted, so it does "
+                    "not show that the hub accepts it"}
+
+
+def same_on_remote(d: Path, path: str, entry: dict | None) -> bool:
+    """Does the remote hold exactly the local bytes at this path?"""
+    if not entry:
+        return False
+    data = (d / path).read_bytes()
+    return entry.get("sha256") == sha256(data) if "sha256" in entry else \
+        entry.get("git_blob") == git_blob(data)
+
+
+def plan(d: Path, remote: dict | None, creds: dict, github: dict | None = None,
+         cli: dict | None = None) -> dict:
     m = json.loads((d / "MANIFEST.json").read_text())
     tgt, commit = m["target"], m["source"]["commit"]
     ours = {p.relative_to(d).as_posix() for p in d.rglob("*") if p.is_file()}
     known = bool(remote and remote.get("exists"))
     theirs = set(remote["paths"]) if known else set()
     overwritten = sorted(ours & theirs)
+    entries = (remote.get("release_entries") or {}) if known else {}
+    theirs_v = {p for p in theirs if p.startswith(VERSION + "/")}
+    # the folder is already there, byte for byte: a rerun after an interrupted publish
+    published = bool(known and theirs_v and theirs_v == {p for p in ours if p not in ROOT_FILES}
+                     and all(same_on_remote(d, p, entries.get(p)) for p in ours))
+    tag_at = (remote.get("tag_targets") or {}).get(NEW_TAG) if known else None
     blockers = []
-    if any(p.startswith(VERSION + "/") for p in theirs):
-        blockers.append(f"the remote already has paths under {VERSION}/; decide what to do with them first")
-    unexpected = [p for p in overwritten if p not in ROOT_FILES]
+    if theirs_v and not published:
+        blockers.append(f"the remote already has paths under {VERSION}/ that are not this folder; "
+                        "decide what to do with them first")
+    unexpected = [p for p in overwritten if p not in ROOT_FILES and not published]
     if unexpected:
         blockers.append(f"the upload would overwrite remote paths that are not root index files: {unexpected[:5]}")
-    if known and NEW_TAG in remote["tags"]:
-        blockers.append(f"the remote tag {NEW_TAG} already exists")
+    if known and NEW_TAG in remote["tags"] and not (published and tag_at == remote["sha"]):
+        blockers.append(f"the remote tag {NEW_TAG} already exists"
+                        + (" and is not at the head that holds this folder" if published else ""))
+    if github and github.get("observed") and not github["source_commit_reachable_from"]:
+        blockers.append(f"source commit {commit[:12]} is not reachable from any branch or tag of "
+                        f"{github['url']} that this clone holds; push it first, the card links to it")
+    if cli and not cli["all_accepted"]:
+        blockers.append("the pinned CLI rejects a planned command: " + "; ".join(
+            c["command"] for c in cli["commands"] if not c["arguments_accepted"])[:300])
+    state = ("not_observed" if not known else
+             "complete" if published and tag_at == remote["sha"] else
+             "uploaded_untagged" if published else
+             "blocked" if blockers else "not_started")
     rid, typ = tgt["repo_id"], f"--repo-type {tgt['repo_type']}"
     steps = [("confirm the account that will write", f"{HF_CLI} auth whoami")]
     if not known:
@@ -510,31 +624,46 @@ def plan(d: Path, remote: dict | None, creds: dict) -> dict:
         steps.append((f"freeze the present v2.1 head as tag {STALE_TAG} (its card stays readable there)",
                       f"{HF_CLI} repos tag create {rid} {STALE_TAG} {typ} --revision {remote['sha']} -m "
                       + shlex.quote(f"v2.1 artifacts, stale since {VERSION}")))
-    steps += [
-        (f"add {VERSION}/ and replace the root index files; no remote path is deleted",
-         f"{HF_CLI} upload {rid} . . {typ} --commit-message "
-         + shlex.quote(f"{VERSION} exploratory artifacts from malha@{commit[:12]}")),
-        ("tag the new head", f"{HF_CLI} repos tag create {rid} {NEW_TAG} {typ} -m "
-         + shlex.quote(f"malha {VERSION} exploratory artifacts, source commit {commit}")),
+    if not published:
+        steps.append((f"add {VERSION}/ and replace the root index files; no remote path is deleted",
+                      f"{HF_CLI} upload {rid} . . {typ} --commit-message "
+                      + shlex.quote(f"{VERSION} exploratory artifacts from malha@{commit[:12]}")))
+    if state != "complete":
+        steps.append(("tag the new head", f"{HF_CLI} repos tag create {rid} {NEW_TAG} {typ} -m "
+                      + shlex.quote(f"malha {VERSION} exploratory artifacts, source commit {commit}")))
+    steps.append(
         ("download what was published and check it against the local checksums",
-         f"{HF_CLI} download {rid} {typ} --revision {NEW_TAG} --include '{VERSION}/*' "
-         + " ".join(f"--include {n}" for n in ROOT_FILES) + " --local-dir ../hf-roundtrip"
-         + " && (cd ../hf-roundtrip && sha256sum -c --quiet SHA256SUMS)"),
-    ]
+         f"rm -rf {ROUNDTRIP} && {HF_CLI} download {rid} {typ} --revision {NEW_TAG} "
+         f"--include '{VERSION}/*' " + " ".join(f"--include {n}" for n in ROOT_FILES)
+         + f" --local-dir {ROUNDTRIP} && cmp SHA256SUMS {ROUNDTRIP}/SHA256SUMS"
+         + f" && (cd {ROUNDTRIP} && sha256sum -c --quiet SHA256SUMS)"))
     return {
-        "schema": "malha-hf-upload-plan/1", "mode": "dry-run", "uploaded": False,
+        "schema": "malha-hf-upload-plan/2", "mode": "dry-run", "uploaded": False,
+        "remote_state": state, "github": github, "cli_check": cli,
         "source_commit": commit, "target": tgt,
         "manifest_sha256": sha256((d / "MANIFEST.json").read_bytes()),
         "sha256sums_sha256": sha256((d / "SHA256SUMS").read_bytes()),
         "local": {"n_files": len(ours), "bytes": sum((d / p).stat().st_size for p in ours)},
         "credentials": creds, "remote_observed": known,
-        "remote": ({k: v for k, v in remote.items() if k != "paths"} if remote else None),
+        "remote": ({k: v for k, v in remote.items() if k not in ("paths", "release_entries")}
+                   if remote else None),
         "effect": {"added": len(ours - theirs), "overwritten": overwritten, "deleted": 0,
+                   "already_identical": sum(same_on_remote(d, p, entries.get(p))
+                                            for p in overwritten),
                    "remote_paths_left_untouched": len(theirs - ours)} if known else None,
         "blockers": blockers,
         "run_from": "the built folder (the directory that holds MANIFEST.json)",
         "steps": [{"what": w, "command": c} for w, c in steps],
     }
+
+
+STATES = {
+    "not_observed": "the remote was not read",
+    "not_started": "nothing of this release is on the remote",
+    "uploaded_untagged": "the folder is on the remote byte for byte; the tag is missing",
+    "complete": "the folder is on the remote byte for byte and the tag is at that head",
+    "blocked": "see the blockers",
+}
 
 
 def render_plan(p: dict) -> str:
@@ -561,15 +690,45 @@ def render_plan(p: dict) -> str:
             f"| top level | {', '.join(f'`{k}` ({v})' for k, v in r['top_level'].items())} |",
             f"| tags | {', '.join(f'`{x}`' for x in r['tags']) or 'none'} |", "",
             "## Effect of the upload", "",
+            (f"State of the release on the remote: **{p['remote_state']}** "
+            f"({STATES[p['remote_state']]})."), "",
             f"- added: {e['added']} paths",
             (f"- overwritten: {len(e['overwritten'])} "
-            f"({', '.join(f'`{x}`' for x in e['overwritten']) or 'none'})"),
+            + (f"({', '.join(f'`{x}`' for x in e['overwritten']) or 'none'})"
+               if len(e['overwritten']) <= len(ROOT_FILES) else "(the folder itself)")),
+            f"- of those, already identical on the remote: {e['already_identical']}",
             f"- deleted: {e['deleted']}",
             f"- remote paths left untouched (v2.1, stale): {e['remote_paths_left_untouched']}", "",
         ]
     else:
         lines += ["## Remote", "", ("The remote repository was not read (offline run or it does "
                   "not exist); rerun without `--offline` before uploading."), ""]
+    g, c = p["github"], p["cli_check"]
+    lines += ["## Source repository", ""]
+    if g and g["observed"]:
+        reach = g["source_commit_reachable_from"]
+        lines += [f"`git ls-remote {g['url']}` (no token): {g['n_branches']} branches, tags "
+                  f"{', '.join(f'`{x}`' for x in g['tags']) or 'none'}. The source commit is "
+                  + (f"reachable from {', '.join(f'`{x}`' for x in reach)}." if reach else
+                     "**not reachable** from any ref this clone holds.")
+                  + (f" {len(g['refs_not_in_this_clone'])} remote refs point at commits this clone "
+                     "does not hold and were not checked." if g["refs_not_in_this_clone"] else ""), ""]
+    else:
+        lines += ["Not read in this run.", ""]
+    lines += ["## CLI syntax check", ""]
+    if c:
+        lines += [f"Each command below was run through `{c['cli']}` (reported version: "
+                  f"{c['cli_version']}) with no token, an empty home and the endpoint "
+                  f"`{c['endpoint']}`, where nothing listens. "
+                  + ("The CLI accepted the arguments of every command."
+                     if c["all_accepted"] else "**The CLI rejected at least one command.**")
+                  + " This shows the commands parse; it does not show that the hub accepts them.", "",
+                  "| command | exit | arguments accepted |", "|---|---|---|"]
+        lines += [f"| `{x['command'].split(' hf ', 1)[-1][:60]}` | {x['exit']} | "
+                  f"{'yes' if x['arguments_accepted'] else '**no**'} |" for x in c["commands"]]
+        lines += [""]
+    else:
+        lines += ["Not run (`--check-cli` not given).", ""]
     lines += ["## Blockers", ""] + ([f"- {b}" for b in p["blockers"]] or ["None found."]) + [""]
     lines += ["## Commands", "", (f"Run from {p['run_from']}, after "
               "`uv run python scripts/build_hf_artifacts.py verify --dir <folder> --index release/hf-v2.2`"
@@ -577,9 +736,12 @@ def render_plan(p: dict) -> str:
     for i, s in enumerate(p["steps"], 1):
         lines += [f"{i}. {s['what']}", "", "```bash", s["command"], "```", ""]
     lines += [
-        "Or, on a machine that has credentials, the same steps in one call:", "", "```bash",
-        "uv run python scripts/build_hf_artifacts.py upload --dir <folder> --index release/hf-v2.2 --execute",
-        "```", "",
+        ("Or, on a machine that has credentials, everything in one call (rebuild from the "
+        "source commit, compare with this index, read the remotes, run the steps above, write "
+        f"`{RECEIPT}`):"), "", "```bash",
+        "make hf-publish", "```", "",
+        ("It exits 3 and uploads nothing when it finds no credentials. A rerun after an "
+        "interruption continues from the state the remote is in."), "",
         "## Not covered", "",
         ("- The other repositories of the D022 collection (`malha-traces`, the 8B adapter) are "
         "v2.1 and get no v2.2 content; they are not touched."),
@@ -590,18 +752,29 @@ def render_plan(p: dict) -> str:
     return "\n".join(lines)
 
 
+def observe(d: Path, a) -> tuple[dict, dict | None]:
+    """Read both remotes (unless offline), and return the plan and the remote listing."""
+    creds = credentials_present()
+    remote = github = None
+    m = json.loads((d / "MANIFEST.json").read_text())
+    if not a.offline:
+        remote = remote_state(m["target"]["repo_id"])
+        remote["observed_at"] = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        github = github_state(m["source"]["commit"])
+    p = plan(d, remote, creds, github)
+    if getattr(a, "check_cli", False):
+        p = plan(d, remote, creds, github, check_cli(p["steps"]))
+    return p, remote
+
+
 def cmd_upload(a) -> int:
     d = Path(a.dir)
     bad = verify(d, Path(a.index) if a.index else None)
     if bad:
         print("\n".join(bad))
         raise SystemExit("the folder does not verify; no plan written")
-    creds = credentials_present()
-    remote = None
-    if not a.offline:
-        remote = remote_state(json.loads((d / "MANIFEST.json").read_text())["target"]["repo_id"])
-        remote["observed_at"] = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-    p = plan(d, remote, creds)
+    p, remote = observe(d, a)
+    creds = p["credentials"]
     dest = Path(a.index) if a.index else d.parent
     if not a.execute:
         dest.mkdir(parents=True, exist_ok=True)
@@ -610,7 +783,8 @@ def cmd_upload(a) -> int:
         if remote:
             (dest / "REMOTE_STATE.json").write_bytes(dumps(remote))
         print(f"dry run: nothing uploaded; credentials {'present' if creds['present'] else 'absent'}; "
-              f"{len(p['blockers'])} blockers; plan in {dest / 'UPLOAD_PLAN.md'}")
+              f"remote state {p['remote_state']}; {len(p['blockers'])} blockers; "
+              f"plan in {dest / 'UPLOAD_PLAN.md'}")
         return 0
     if not creds["present"]:
         raise SystemExit("--execute needs Hugging Face credentials already on this machine "
@@ -618,11 +792,147 @@ def cmd_upload(a) -> int:
     if not p["remote_observed"] or p["blockers"]:
         raise SystemExit("--execute needs an observed remote and no blockers:\n"
                          + "\n".join(p["blockers"]))
+    ran = []
     for s in p["steps"]:
-        print("+ " + s["command"])
+        print("+ " + s["command"], flush=True)
         subprocess.run(s["command"], shell=True, check=True, cwd=d)
-    print(f"uploaded {p['local']['n_files']} files to {p['target']['repo_id']} and verified the round trip")
+        ran.append(s["command"])
+    # the receipt is what the remote says afterwards, not what the commands printed
+    after = remote_state(p["target"]["repo_id"])
+    after["observed_at"] = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    final = plan(d, after, creds, p["github"])
+    receipt = {
+        "schema": "malha-hf-upload-receipt/1", "source_commit": p["source_commit"],
+        "target": p["target"], "manifest_sha256": p["manifest_sha256"],
+        "sha256sums_sha256": p["sha256sums_sha256"], "local": p["local"],
+        "state_before": p["remote_state"], "remote_before": p["remote"],
+        "commands_run": ran, "round_trip_checked": True,
+        "state_after": final["remote_state"], "remote_after": final["remote"],
+        "uploaded": final["remote_state"] == "complete",
+    }
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / RECEIPT).write_bytes(dumps(receipt))
+    if not receipt["uploaded"]:
+        raise SystemExit(f"the commands ran but the remote reads as {final['remote_state']}, "
+                         f"not complete; see {dest / RECEIPT}")
+    print(f"published {p['local']['n_files']} files to {p['target']['repo_id']} at "
+          f"{after['sha']}, tag {NEW_TAG}; round trip verified; receipt in {dest / RECEIPT}")
     return 0
+
+
+def freshness(index: Path, repo: Path = ROOT, key: str = "MANIFEST.json") -> dict:
+    """How far HEAD has moved from the commit the committed index describes. An index
+    describes its parent at best, so commits that change only release/ do not count."""
+    src = json.loads((index / key).read_text())["source"]["commit"]
+    head = br.git("rev-parse", "HEAD", repo=repo).decode().strip()
+    known = subprocess.run(["git", "cat-file", "-e", f"{src}^{{commit}}"], cwd=repo,
+                           check=False, capture_output=True).returncode == 0
+    anc = known and subprocess.run(["git", "merge-base", "--is-ancestor", src, head], cwd=repo,
+                                   check=False, capture_output=True).returncode == 0
+    changed = (br.git("diff", "--name-only", src, head, repo=repo).decode().splitlines()
+               if anc else [])
+    outside = [p for p in changed if not p.startswith(INDEX_ONLY_PREFIX)]
+    return {"index": index.as_posix(), "source_commit": src, "head": head,
+            "source_is_ancestor_of_head": bool(anc), "paths_changed_since": len(changed),
+            "paths_changed_outside_release": outside,
+            "fresh": bool(anc) and not outside}
+
+
+def cmd_fresh(a) -> int:
+    rows = [freshness(Path(a.index))]
+    if a.release_index:
+        rows.append(freshness(Path(a.release_index), key="RELEASE.json"))
+    for r in rows:
+        if r["fresh"]:
+            print(f"{r['index']}: fresh; describes {r['source_commit'][:12]}, and HEAD "
+                  f"{r['head'][:12]} differs from it only under {INDEX_ONLY_PREFIX}")
+        elif not r["source_is_ancestor_of_head"]:
+            print(f"{r['index']}: STALE; its commit {r['source_commit'][:12]} is not an ancestor of HEAD")
+        else:
+            out = r["paths_changed_outside_release"]
+            print(f"{r['index']}: STALE; {len(out)} paths outside {INDEX_ONLY_PREFIX} changed since "
+                  f"{r['source_commit'][:12]}: {', '.join(out[:5])}{' ...' if len(out) > 5 else ''}")
+    return 0 if all(r["fresh"] for r in rows) else 1
+
+
+def build_as_of(commit: str, out: Path, repo: Path = ROOT) -> None:
+    """Build the folder with the scripts of the commit itself, in a detached worktree, so
+    that BUILDINFO.json (builder hashes, checked-out revision) is the same whatever HEAD is."""
+    wt = out.with_name(out.name + ".src")
+    subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=repo, check=False,
+                   capture_output=True)
+    if wt.exists():
+        shutil.rmtree(wt)
+    wt.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "worktree", "add", "--detach", str(wt.resolve()), commit], cwd=repo,
+                   check=True, capture_output=True)
+    try:
+        subprocess.run([sys.executable, "scripts/build_hf_artifacts.py", "build", "--ref", commit,
+                        "--out", str(out.resolve())], cwd=wt, check=True)
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=repo, check=False,
+                       capture_output=True)
+
+
+def content_differences(d: Path, index: Path) -> list[str]:
+    """Differences in what is the same on every machine: loose files, tar streams, counts."""
+    got = json.loads((d / "MANIFEST.json").read_text())
+    want = json.loads((index / "MANIFEST.json").read_text())
+    bad = [f"MANIFEST.json: {k} differs" for k in CONTENT_KEYS if got.get(k) != want.get(k)]
+    for k in ("files_listing_sha256", "n_files", "n_symlinks"):
+        if got["release"][k] != want["release"][k]:
+            bad.append(f"MANIFEST.json: release.{k} differs")
+    if [(b["name"], b["n_files"], b["tar_sha256"]) for b in got["release"]["bundles"]] != \
+            [(b["name"], b["n_files"], b["tar_sha256"]) for b in want["release"]["bundles"]]:
+        bad.append("MANIFEST.json: the tar streams of the bundles differ")
+    return bad
+
+
+def cmd_publish(a) -> int:
+    index, d = Path(a.index), Path(a.dir)
+    fr = freshness(index)
+    if not fr["fresh"] and not a.allow_stale:
+        raise SystemExit(
+            f"{index} describes {fr['source_commit'][:12]} and HEAD has moved outside "
+            f"{INDEX_ONLY_PREFIX} since ({len(fr['paths_changed_outside_release'])} paths). "
+            "Run `make release-refresh`, commit the index, and rerun; or pass --allow-stale to "
+            "publish the commit the index names. Nothing uploaded.")
+    build_as_of(fr["source_commit"], d)
+    bad = verify(d, index)
+    if bad:
+        content = verify(d) + content_differences(d, index)
+        print("\n".join(bad))
+        if content:
+            print("\n".join(content))
+            raise SystemExit("the rebuilt folder differs from the committed index in content; "
+                             "nothing uploaded")
+        if not a.accept_machine_bytes:
+            raise SystemExit(
+                "the rebuilt folder has the content of the committed index (loose files, tar "
+                "streams, counts) but not its bytes: zlib, Python or the tags of this clone differ "
+                "from the machine that wrote the index (v2.2/release/BUILDINFO.json). Rerun with "
+                "--accept-machine-bytes to rewrite the index from this build and publish that; "
+                "commit the rewritten index afterwards. Nothing uploaded.")
+        for name in INDEX_FILES:
+            (index / name).write_bytes((d / name).read_bytes())
+        print(f"{index}: rewritten from this machine's build; commit it")
+    args = argparse.Namespace(dir=str(d), index=str(index), offline=False, check_cli=True,
+                              execute=False)
+    cmd_upload(args)  # always leaves the plan and the remote listing behind
+    p = json.loads((index / "UPLOAD_PLAN.json").read_text())
+    if p["blockers"]:
+        print("\n".join("blocker: " + b for b in p["blockers"]))
+        raise SystemExit("blocked; nothing uploaded")
+    if a.dry_run:
+        print("--dry-run: stopped before the upload")
+        return 0
+    if not p["credentials"]["present"]:
+        print("No Hugging Face credentials on this machine, so nothing was uploaded. Everything "
+              "else passed. To publish:\n\n    export HF_TOKEN=<a token with write access to "
+              f"{p['target']['repo_id']}>   # or: {HF_CLI} auth login\n    make hf-publish\n")
+        return 3
+    args.execute = True
+    return cmd_upload(args)
 
 
 def main(argv=None) -> int:
@@ -637,6 +947,20 @@ def main(argv=None) -> int:
     u = sub.add_parser("upload", help="dry-run upload plan; --execute only with credentials present")
     u.add_argument("--offline", action="store_true", help="do not read the public remote state")
     u.add_argument("--execute", action="store_true")
+    u.add_argument("--check-cli", action="store_true",
+                   help="run each planned command through the pinned CLI against a dead endpoint")
+    f = sub.add_parser("fresh", help="does the committed index describe HEAD (release/ aside)?")
+    f.add_argument("--index", default="release/hf-v2.2")
+    f.add_argument("--release-index", default=None, help="also check this build_release.py index")
+    pb = sub.add_parser("publish", help="rebuild from the index's commit, check, plan, upload if "
+                                        "credentials are present")
+    pb.add_argument("--index", default="release/hf-v2.2")
+    pb.add_argument("--dir", default="dist/hf/malha-v2.2")
+    pb.add_argument("--dry-run", action="store_true", help="stop before the upload")
+    pb.add_argument("--allow-stale", action="store_true",
+                    help="publish the index's commit although HEAD moved outside release/")
+    pb.add_argument("--accept-machine-bytes", action="store_true",
+                    help="content equal, bytes not: rewrite the index from this build")
     for s in (v, u):
         s.add_argument("--dir", default="dist/hf/malha-v2.2")
         s.add_argument("--index", default=None, help="committed index that must match the folder")
@@ -659,6 +983,10 @@ def main(argv=None) -> int:
         bad = verify(Path(a.dir), Path(a.index) if a.index else None)
         print("\n".join(bad) if bad else f"{a.dir}: holds")
         return 1 if bad else 0
+    if a.cmd == "fresh":
+        return cmd_fresh(a)
+    if a.cmd == "publish":
+        return cmd_publish(a)
     return cmd_upload(a)
 
 

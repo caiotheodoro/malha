@@ -1808,7 +1808,7 @@ hand, the audit supersedes the citation rules and the slices are kept as the
 comparison.
 
 
-## D059 — the agent's false positives get a reproducible audit frame and a bound; the hand audit itself is still not done (2026-11-30)
+## D064 — the agent's false positives get a reproducible audit frame and a bound; the hand audit itself is still not done (2026-11-30)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md` or

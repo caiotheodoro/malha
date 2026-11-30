@@ -2,7 +2,7 @@
 
 Status and numbers are generated: `results/v22/fp_audit/REPORT.md`
 (from `results/v22/fp_audit/fp_audit.json`, by `scripts/build_v22_fp_audit.py`).
-This file is the method and holds no result. Decision entry: D059.
+This file is the method and holds no result. Decision entry: D064.
 
 ## The question
 
@@ -47,7 +47,7 @@ ones at a fixed fraction with a floor; the constants are at the top of the
 script and in `fp_audit.json`. Selection and sheet order are ranks of SHA-256
 over a fixed seed string and the item id, so the draw does not depend on row
 order and cannot be tuned after the fact without changing the seed string, which
-D059 fixes.
+D064 fixes.
 
 **Bound.** Each registered contrast with an agent arm is recomputed with a share
 q of the agent-originated false positives unpriced. The loss is exposure of

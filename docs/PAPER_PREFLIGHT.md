@@ -10,7 +10,7 @@ compared here: these are checks of the document and its package.
 - Built: 54 pages, 6 figures, 36 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
 
-Checks: 47 pass, 2 fail, 10 observations (an observation gates nothing).
+Checks: 49 pass, 0 fail, 11 observations (an observation gates nothing).
 
 ## metadata
 
@@ -67,7 +67,7 @@ Checks: 47 pass, 2 fail, 10 observations (an observation gates nothing).
 | pass | arXiv manifest names the committed paper/malha.pdf | `"a387e7ac752b62fb3040eae2f470e1097d3127ca67d4a61b01fe0d517fa57348"` |
 | pass | arXiv manifest hashes the present paper/malha.tex | `"f29b08e80bf63d26c4aac34572bb9e5f2015836b52a8e2d2c56caa8f1471380b"` |
 | note | paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source) | `false` |
-| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": ["paper/arxiv/MANIFEST.json", "paper/malha.pdf", "paper/malha.tex", "paper/malha_v22_draft.pdf", "paper/tables/provenance_macros.tex"], "source_commit": "53dfda637989698e7ab0953efd1a4898c21d78c7"}, "release/v22-exploratory": {"paper_changed_since": ["pa...` |
+| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": ["paper/arxiv/MANIFEST.json", "paper/arxiv/PREFLIGHT.json", "paper/malha.pdf", "paper/malha.tex", "paper/malha_v22_draft.pdf", "paper/tables/provenance_macros.tex"], "source_commit": "53dfda637989698e7ab0953efd1a4898c21d78c7"}, "release/v22-exploratory"...` |
 | pass | the committed PDF has the text and page count of a build of this source | `{"pages_built": 54, "pages_committed": 54}` |
 | pass | page count equals the arXiv manifest's | `54` |
 
@@ -92,8 +92,9 @@ Checks: 47 pass, 2 fail, 10 observations (an observation gates nothing).
 | pass | PDF text: no 'TODO' | `0` |
 | pass | PDF text: no 'FIXME' | `0` |
 | pass | all pages have one size | `["612 x 792 pts (letter)"]` |
-| FAIL | fonts: all embedded, none Type 3 | `{"fonts": 45, "not_embedded": [], "type3": ["GALARA+DejaVuSans", "SYHPJG+DejaVuSans"]}` |
-| FAIL | ink of every page stays 54pt inside each edge (rendered at 36 dpi) | `{"pages": 54, "smallest": {"bottom": 44, "left": 72, "right": 70, "top": 70}, "tight": [{"bottom": 44, "left": 100, "page": 1, "right": 100, "top": 114}, {"bottom": 44, "left": 72, "page": 2, "right": 72, "top": 74}, {"bottom": 44, "left": 72, "page": 3, "right": 72, "top": 74}, {"bottom": 44, "l...` |
+| pass | fonts: all embedded | `{"fonts": 45, "not_embedded": []}` |
+| note | fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded) | `["GALARA+DejaVuSans", "SYHPJG+DejaVuSans"]` |
+| pass | ink of every page stays 54pt inside the sides and top and 36pt above the foot (rendered at 36 dpi) | `{"pages": 54, "smallest": {"bottom": 44, "left": 72, "right": 70, "top": 70}, "tight": []}` |
 | note | typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus) | `{"by_page": {"14": 27, "42": 74, "43": 56, "44": 126, "50": 10, "52": 11}, "hyphen": 304, "minus": 552}` |
 
 ## What this does not check

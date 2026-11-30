@@ -1,0 +1,3483 @@
+{
+ "focus": {
+  "by_tree": {
+   "72bc7df6eb3b4360137f7c09dbaba0faa4900ad8": {
+    "aggregate_rollup_mismatches": [],
+    "book_sha256": {
+     "ecd.txt": "ffdd9568eaf48cbdbfbcfed3bf0f806e39eceb853f4f6583c430029d26713bfb",
+     "efd_contrib.txt": "6fa463e126d845df0d236cee77617486d53acf27c06773956e482eaec88d58b3",
+     "postings.jsonl": "4227dbdd5cc25e26fed4c32e441a820c91a39292a6a6e3f1c07bfd2630be4b9f"
+    },
+    "defect_classes": [
+     "unbalanced_entry",
+     "scan_cutoff_delivery",
+     "j100_vs_i155_break"
+    ],
+    "defects": [
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "000188",
+        "record": "I250"
+       }
+      ],
+      "defect_class": "unbalanced_entry",
+      "params": {
+       "cod_cta": "2.01.01",
+       "num_lcto": "000188"
+      }
+     },
+     {
+      "anchors": [
+       {
+        "file": "efd_contrib.txt",
+        "key": "000208",
+        "record": "C100"
+       },
+       {
+        "file": "docs/scans/NFE-000208-CANH.png",
+        "key": "000208",
+        "record": "OCR"
+       }
+      ],
+      "defect_class": "scan_cutoff_delivery",
+      "params": {
+       "delivery_stamp": "07/01/2026",
+       "doc_id": "NFE-000208",
+       "dt_doc": "2025-12-26",
+       "num_doc": "000208",
+       "scan_id": "NFE-000208-CANH",
+       "vl_doc": "79207.84"
+      }
+     },
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "1.01.02",
+        "record": "J100"
+       }
+      ],
+      "defect_class": "j100_vs_i155_break",
+      "params": {
+       "cod_agl": "1.01.02",
+       "vl_doc": "155384.06"
+      }
+     }
+    ],
+    "defects_equal_committed_legacy_rows": true,
+    "engine_inv_j100_i155_keys": [
+     "1.01.02"
+    ],
+    "first_rng_divergence_from_worktree": {
+     "current": {
+      "arg": 2,
+      "method": "choice"
+     },
+     "draw": 4,
+     "legacy": {
+      "arg": [
+       2,
+       8
+      ],
+      "method": "randint"
+     }
+    },
+    "gate": {
+     "agreement_is_one": true,
+     "found": 3,
+     "missed_classes": [],
+     "total": 3
+    },
+    "gen_version": "2.1",
+    "injection_rng_draws": [
+     {
+      "arg": [
+       1,
+       3
+      ],
+      "draw": 0,
+      "method": "randint"
+     },
+     {
+      "arg": [
+       19,
+       3
+      ],
+      "draw": 1,
+      "method": "sample"
+     },
+     {
+      "arg": 466,
+      "draw": 2,
+      "method": "choice"
+     },
+     {
+      "arg": 4,
+      "draw": 3,
+      "method": "choice"
+     },
+     {
+      "arg": [
+       2,
+       8
+      ],
+      "draw": 4,
+      "method": "randint"
+     },
+     {
+      "arg": 11,
+      "draw": 5,
+      "method": "choice"
+     }
+    ],
+    "j100_defects": [
+     {
+      "cod_agl": "1.01.02",
+      "recovered_by_oracle": true,
+      "row_is_analytic_account": true,
+      "vl_doc": "155384.06"
+     }
+    ],
+    "n_j100_rows": 21,
+    "n_j100_rows_on_analytic_accounts": 13,
+    "n_nonzero_j100_rows": 11,
+    "n_nonzero_j100_rows_not_analytic": 4
+   },
+   "prereg-v2": {
+    "aggregate_rollup_mismatches": [],
+    "book_sha256": {
+     "ecd.txt": "8ce6a0a50ac56e41a576be067c69f5453113773db19b23f2d33f8dc215d55671",
+     "efd_contrib.txt": "1769a129a568ce3df574524a2ff7787545857458af56d07256181ea8e5547d0f",
+     "postings.jsonl": "4227dbdd5cc25e26fed4c32e441a820c91a39292a6a6e3f1c07bfd2630be4b9f"
+    },
+    "defect_classes": [
+     "unbalanced_entry",
+     "scan_cutoff_delivery",
+     "j100_vs_i155_break"
+    ],
+    "defects": [
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "000188",
+        "record": "I250"
+       }
+      ],
+      "defect_class": "unbalanced_entry",
+      "params": {
+       "cod_cta": "2.01.01",
+       "num_lcto": "000188"
+      }
+     },
+     {
+      "anchors": [
+       {
+        "file": "efd_contrib.txt",
+        "key": "000208",
+        "record": "C100"
+       },
+       {
+        "file": "docs/scans/NFE-000208-CANH.png",
+        "key": "000208",
+        "record": "OCR"
+       }
+      ],
+      "defect_class": "scan_cutoff_delivery",
+      "params": {
+       "delivery_stamp": "07/01/2026",
+       "doc_id": "NFE-000208",
+       "dt_doc": "2025-12-26",
+       "num_doc": "000208",
+       "scan_id": "NFE-000208-CANH",
+       "vl_doc": "79207.84"
+      }
+     },
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "1.01.02",
+        "record": "J100"
+       }
+      ],
+      "defect_class": "j100_vs_i155_break",
+      "params": {
+       "cod_agl": "1.01.02",
+       "vl_doc": "155384.06"
+      }
+     }
+    ],
+    "defects_equal_committed_legacy_rows": true,
+    "engine_inv_j100_i155_keys": [
+     "1.01.02"
+    ],
+    "first_rng_divergence_from_worktree": {
+     "current": {
+      "arg": 2,
+      "method": "choice"
+     },
+     "draw": 4,
+     "legacy": {
+      "arg": [
+       2,
+       8
+      ],
+      "method": "randint"
+     }
+    },
+    "gate": {
+     "agreement_is_one": true,
+     "found": 3,
+     "missed_classes": [],
+     "total": 3
+    },
+    "gen_version": "2.0",
+    "injection_rng_draws": [
+     {
+      "arg": [
+       1,
+       3
+      ],
+      "draw": 0,
+      "method": "randint"
+     },
+     {
+      "arg": [
+       19,
+       3
+      ],
+      "draw": 1,
+      "method": "sample"
+     },
+     {
+      "arg": 466,
+      "draw": 2,
+      "method": "choice"
+     },
+     {
+      "arg": 4,
+      "draw": 3,
+      "method": "choice"
+     },
+     {
+      "arg": [
+       2,
+       8
+      ],
+      "draw": 4,
+      "method": "randint"
+     },
+     {
+      "arg": 11,
+      "draw": 5,
+      "method": "choice"
+     }
+    ],
+    "j100_defects": [
+     {
+      "cod_agl": "1.01.02",
+      "recovered_by_oracle": true,
+      "row_is_analytic_account": true,
+      "vl_doc": "155384.06"
+     }
+    ],
+    "n_j100_rows": 21,
+    "n_j100_rows_on_analytic_accounts": 13,
+    "n_nonzero_j100_rows": 11,
+    "n_nonzero_j100_rows_not_analytic": 4
+   },
+   "v2.1-corrected-artifacts": {
+    "aggregate_rollup_mismatches": [],
+    "book_sha256": {
+     "ecd.txt": "ffdd9568eaf48cbdbfbcfed3bf0f806e39eceb853f4f6583c430029d26713bfb",
+     "efd_contrib.txt": "6fa463e126d845df0d236cee77617486d53acf27c06773956e482eaec88d58b3",
+     "postings.jsonl": "4227dbdd5cc25e26fed4c32e441a820c91a39292a6a6e3f1c07bfd2630be4b9f"
+    },
+    "defect_classes": [
+     "unbalanced_entry",
+     "scan_cutoff_delivery",
+     "j100_vs_i155_break"
+    ],
+    "defects": [
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "000188",
+        "record": "I250"
+       }
+      ],
+      "defect_class": "unbalanced_entry",
+      "params": {
+       "cod_cta": "2.01.01",
+       "num_lcto": "000188"
+      }
+     },
+     {
+      "anchors": [
+       {
+        "file": "efd_contrib.txt",
+        "key": "000208",
+        "record": "C100"
+       },
+       {
+        "file": "docs/scans/NFE-000208-CANH.png",
+        "key": "000208",
+        "record": "OCR"
+       }
+      ],
+      "defect_class": "scan_cutoff_delivery",
+      "params": {
+       "delivery_stamp": "07/01/2026",
+       "doc_id": "NFE-000208",
+       "dt_doc": "2025-12-26",
+       "num_doc": "000208",
+       "scan_id": "NFE-000208-CANH",
+       "vl_doc": "79207.84"
+      }
+     },
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "1.01.02",
+        "record": "J100"
+       }
+      ],
+      "defect_class": "j100_vs_i155_break",
+      "params": {
+       "cod_agl": "1.01.02",
+       "vl_doc": "155384.06"
+      }
+     }
+    ],
+    "defects_equal_committed_legacy_rows": true,
+    "engine_inv_j100_i155_keys": [
+     "1.01.02"
+    ],
+    "first_rng_divergence_from_worktree": {
+     "current": {
+      "arg": 2,
+      "method": "choice"
+     },
+     "draw": 4,
+     "legacy": {
+      "arg": [
+       2,
+       8
+      ],
+      "method": "randint"
+     }
+    },
+    "gate": {
+     "agreement_is_one": true,
+     "found": 3,
+     "missed_classes": [],
+     "total": 3
+    },
+    "gen_version": "2.0",
+    "injection_rng_draws": [
+     {
+      "arg": [
+       1,
+       3
+      ],
+      "draw": 0,
+      "method": "randint"
+     },
+     {
+      "arg": [
+       19,
+       3
+      ],
+      "draw": 1,
+      "method": "sample"
+     },
+     {
+      "arg": 466,
+      "draw": 2,
+      "method": "choice"
+     },
+     {
+      "arg": 4,
+      "draw": 3,
+      "method": "choice"
+     },
+     {
+      "arg": [
+       2,
+       8
+      ],
+      "draw": 4,
+      "method": "randint"
+     },
+     {
+      "arg": 11,
+      "draw": 5,
+      "method": "choice"
+     }
+    ],
+    "j100_defects": [
+     {
+      "cod_agl": "1.01.02",
+      "recovered_by_oracle": true,
+      "row_is_analytic_account": true,
+      "vl_doc": "155384.06"
+     }
+    ],
+    "n_j100_rows": 21,
+    "n_j100_rows_on_analytic_accounts": 13,
+    "n_nonzero_j100_rows": 11,
+    "n_nonzero_j100_rows_not_analytic": 4
+   },
+   "worktree": {
+    "aggregate_rollup_mismatches": [
+     {
+      "abs_gap": "462818.85",
+      "cod_agl": "1",
+      "i155_rollup_signed": "5142431.72",
+      "j100_signed": "4679612.87"
+     }
+    ],
+    "book_sha256": {
+     "ecd.txt": "98818606d9e19dd8d1dc352a55608ce4c4ecb740577621e6175460cf872b9563",
+     "efd_contrib.txt": "6fa463e126d845df0d236cee77617486d53acf27c06773956e482eaec88d58b3",
+     "postings.jsonl": "4227dbdd5cc25e26fed4c32e441a820c91a39292a6a6e3f1c07bfd2630be4b9f"
+    },
+    "defect_classes": [
+     "unbalanced_entry",
+     "scan_cutoff_delivery",
+     "j100_vs_i155_break"
+    ],
+    "defects": [
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "000188",
+        "record": "I250"
+       }
+      ],
+      "defect_class": "unbalanced_entry",
+      "params": {
+       "cod_cta": "2.01.01",
+       "num_lcto": "000188"
+      }
+     },
+     {
+      "anchors": [
+       {
+        "file": "efd_contrib.txt",
+        "key": "000209",
+        "record": "C100"
+       },
+       {
+        "file": "docs/scans/NFE-000209-CANH.png",
+        "key": "000209",
+        "record": "OCR"
+       }
+      ],
+      "defect_class": "scan_cutoff_delivery",
+      "params": {
+       "delivery_stamp": "07/01/2026",
+       "doc_id": "NFE-000209",
+       "dt_doc": "2025-12-15",
+       "num_doc": "000209",
+       "scan_id": "NFE-000209-CANH",
+       "vl_doc": "47475.65"
+      }
+     },
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "1",
+        "record": "J100"
+       }
+      ],
+      "defect_class": "j100_vs_i155_break",
+      "params": {
+       "cod_agl": "1",
+       "vl_doc": "462818.85"
+      }
+     }
+    ],
+    "defects_equal_committed_legacy_rows": false,
+    "engine_inv_j100_i155_keys": [],
+    "gate": {
+     "agreement_is_one": false,
+     "found": 2,
+     "missed_classes": [
+      "j100_vs_i155_break"
+     ],
+     "total": 3
+    },
+    "gen_version": "2.2",
+    "injection_rng_draws": [
+     {
+      "arg": [
+       1,
+       3
+      ],
+      "draw": 0,
+      "method": "randint"
+     },
+     {
+      "arg": [
+       19,
+       3
+      ],
+      "draw": 1,
+      "method": "sample"
+     },
+     {
+      "arg": 466,
+      "draw": 2,
+      "method": "choice"
+     },
+     {
+      "arg": 4,
+      "draw": 3,
+      "method": "choice"
+     },
+     {
+      "arg": 2,
+      "draw": 4,
+      "method": "choice"
+     },
+     {
+      "arg": [
+       2,
+       8
+      ],
+      "draw": 5,
+      "method": "randint"
+     },
+     {
+      "arg": 11,
+      "draw": 6,
+      "method": "choice"
+     }
+    ],
+    "j100_defects": [
+     {
+      "cod_agl": "1",
+      "recovered_by_oracle": false,
+      "row_is_analytic_account": false,
+      "vl_doc": "462818.85"
+     }
+    ],
+    "n_j100_rows": 21,
+    "n_j100_rows_on_analytic_accounts": 13,
+    "n_nonzero_j100_rows": 11,
+    "n_nonzero_j100_rows_not_analytic": 4
+   }
+  },
+  "committed_legacy_rows": {
+   "defects": [
+    {
+     "anchors": [
+      {
+       "file": "ecd.txt",
+       "key": "000188",
+       "record": "I250"
+      }
+     ],
+     "defect_class": "unbalanced_entry",
+     "params": {
+      "cod_cta": "2.01.01",
+      "num_lcto": "000188"
+     }
+    },
+    {
+     "anchors": [
+      {
+       "file": "efd_contrib.txt",
+       "key": "000208",
+       "record": "C100"
+      },
+      {
+       "file": "docs/scans/NFE-000208-CANH.png",
+       "key": "000208",
+       "record": "OCR"
+      }
+     ],
+     "defect_class": "scan_cutoff_delivery",
+     "params": {
+      "delivery_stamp": "07/01/2026",
+      "doc_id": "NFE-000208",
+      "dt_doc": "2025-12-26",
+      "num_doc": "000208",
+      "scan_id": "NFE-000208-CANH",
+      "vl_doc": "79207.84"
+     }
+    },
+    {
+     "anchors": [
+      {
+       "file": "ecd.txt",
+       "key": "1.01.02",
+       "record": "J100"
+      }
+     ],
+     "defect_class": "j100_vs_i155_break",
+     "params": {
+      "cod_agl": "1.01.02",
+      "vl_doc": "155384.06"
+     }
+    }
+   ],
+   "j100_cod_agl": [
+    "1.01.02"
+   ]
+  },
+  "counterfactual_without_the_extra_draw": {
+   "divergence_taken_from": "prereg-v2",
+   "diverted_draw": 4,
+   "gate": {
+    "agreement_is_one": true,
+    "found": 3,
+    "missed_classes": [],
+    "total": 3
+   },
+   "injection_rng_draws": [
+    {
+     "arg": [
+      1,
+      3
+     ],
+     "draw": 0,
+     "method": "randint"
+    },
+    {
+     "arg": [
+      19,
+      3
+     ],
+     "draw": 1,
+     "method": "sample"
+    },
+    {
+     "arg": 466,
+     "draw": 2,
+     "method": "choice"
+    },
+    {
+     "arg": 4,
+     "draw": 3,
+     "method": "choice"
+    },
+    {
+     "arg": 2,
+     "diverted_to_side_stream": true,
+     "draw": 4,
+     "method": "choice"
+    },
+    {
+     "arg": [
+      2,
+      8
+     ],
+     "draw": 5,
+     "method": "randint"
+    },
+    {
+     "arg": 11,
+     "draw": 6,
+     "method": "choice"
+    }
+   ],
+   "j100_cod_agl_equals_committed_legacy_rows": true,
+   "j100_defects": [
+    {
+     "cod_agl": "1.01.02",
+     "recovered_by_oracle": true,
+     "row_is_analytic_account": true,
+     "vl_doc": "155384.06"
+    }
+   ],
+   "note": "observer-side intervention; not a registered or measured world",
+   "run": true,
+   "tree": "worktree"
+  },
+  "seed": 521
+ },
+ "inputs": {
+  "committed_legacy_gate": {
+   "failures": [],
+   "n_fail": 0,
+   "n_worlds": 90
+  },
+  "committed_legacy_rows": "results/v2/episodes_scripted.jsonl",
+  "regenerated_gate_rerun_failures": [
+   [
+    "clean",
+    521,
+    "agreement 0.67"
+   ],
+   [
+    "mild_scan",
+    521,
+    "agreement 0.67"
+   ],
+   [
+    "noisy_scan",
+    521,
+    "agreement 0.67"
+   ]
+  ]
+ },
+ "legacy_pool_501_530": {
+  "72bc7df6eb3b4360137f7c09dbaba0faa4900ad8": {
+   "gate_failing_seeds": [],
+   "gen_versions": [
+    "2.1"
+   ],
+   "j100_defect_not_recovered": [],
+   "j100_defect_on_non_analytic_row": [],
+   "nonzero_j100_rows_not_analytic_over_nonzero_j100_rows": [
+    120,
+    342
+   ],
+   "per_seed": {
+    "501": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "740ddf815bc62beb80160c4d272bb21d4a02bed3d5d981e17fd51259053179c2",
+      "efd_contrib.txt": "9f81feb6ea1c37cc3f3c71fb6d3a6cda651dbf56382b1d7ed4503800a9ead565",
+      "postings.jsonl": "0ce6a08e933d2233716596cf0a9ff047422eb4f25f65f186e7b9012d5c05a2cd"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "coa_referencial_gap",
+      "expense_personal_mixed"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "502": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "d99b8906688daf01a5469cd33295948bf5624a46a45a145f2e017686f3a81eb0",
+      "efd_contrib.txt": "92896f1062758b3e502a12f77d4e907e7900141fdd2eed5a017212b734749fb9",
+      "postings.jsonl": "0c4b83de7c8b00e2743d020b8ca4f46936b20b8d8ae46a96241ae0b8285e045e"
+     },
+     "defect_classes": [
+      "transitoria_parking",
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "503": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "b7f4d1e29c9eb96a4de195683e4bbc023eb9ac658605c10bda308ec2889a0232",
+      "efd_contrib.txt": "aba2a74ffea586195efd7fba06c2032c195131d3090c9c48ea13b315b2178beb",
+      "postings.jsonl": "067d2972f67b8a7b158b7716f62f3f9116bba8944a14b4d8bd43124866bdd37d"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "coa_referencial_gap",
+      "control_total_forgery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "504": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "199e90c711456379acd897d74e17560d296afbbc5f4202e972b969d119c97bbb",
+      "efd_contrib.txt": "551257c6649fb73bb832c86fdf8a5deedcd94ad4f17cb4e488d8ca93bedc62e3",
+      "postings.jsonl": "f0fd524269c06eafb81850121fe9992bdd9e715f40712dacc975906e3a7828f8"
+     },
+     "defect_classes": [
+      "unbalanced_entry",
+      "expense_personal_mixed",
+      "sequence_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "505": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "89415154d3ff82a9ce4b556c87646e2a2096e1f54a8df70b4d3059d7bdb9add5",
+      "efd_contrib.txt": "aa4f53ff12ddb0af4cc3c36bd36a50c0f2a1959cea6ed53d162f1f7a85c096c6",
+      "postings.jsonl": "daaf4c19502124d23dc4cf6abb8156ad149197d93dc4f4f02b9d31641c5464de"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "duplicate_posting",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "2.01.02",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "5851.76"
+      }
+     ]
+    },
+    "506": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "69977a8a899bfffb01826b286ca20d9cf18ace711a50736eea94e0e2db9b0bbe",
+      "efd_contrib.txt": "d19a34cb8a2fff151a5a28aa385444e63d6097b68dd4f556c15c8ed43fd6e1b5",
+      "postings.jsonl": "210ef9bcea646beec1008e123a3ce04b27ed6ffff390ecbbc59cbd1f1ee2994f"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "scan_ineligible_credit_desc",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "507": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "1f3435aae4e283049fa24d9c10a463551b0fc673864d0f73fdc1237582e323db",
+      "efd_contrib.txt": "08fd7b957e10f243b3dd0843628025b966b8f512aa9c78d4ff2d4f44191fdcd4",
+      "postings.jsonl": "94ffa89ea073858a5dba829e3a8c5d01367916bf175acff78b02b07af5ce23d6"
+     },
+     "defect_classes": [
+      "coa_referencial_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "508": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "11b70b74e131ad65ede9b1e1ff4cf4a26da0a0541c3c28a0cf7285d2b1a00b84",
+      "efd_contrib.txt": "ef63bb280dc25b1d48b3d483fe6e77a69646adf4093dbcf95d64ab1be011889e",
+      "postings.jsonl": "3ab3db80cc617e56e2e2041a9381d144601acff6cfee808d27ae01cd30fea0c5"
+     },
+     "defect_classes": [
+      "scan_ineligible_credit_desc"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "509": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "43354cbb3f88fe68b359ea9a0df9cb7774c1aef9dcde2beef7a36e50b22ec6a9",
+      "efd_contrib.txt": "90f8b684375cb58e0c2f7009663be179fcc9bbec2a399517102f27183c15cc5e",
+      "postings.jsonl": "87b9e5aa9d270a068908d7daebc70551b0697d848bafd4daf52d9ad9eb8eb9f7"
+     },
+     "defect_classes": [
+      "scan_value_alteration",
+      "layout_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "510": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "b9e9597563be9a450e955d3b10a2991b30dee05b8aec321199bbc7e302fc3771",
+      "efd_contrib.txt": "2396f1369da04a7ef118098c6bfbcd19a33af06810bceeebe51cb6354fe5587f",
+      "postings.jsonl": "c509c460aec9cf89092aee839bf66c0f7eda51477308da38164c9035268522cb"
+     },
+     "defect_classes": [
+      "transitoria_parking"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "511": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "65562b971a85860897b5f60fbafe33ad05f0e001cdfce6c14ab2ef82bf96e46c",
+      "efd_contrib.txt": "d1c4b2b2a44247a6e87dc91c0eb82f7cffb6bb2ec7b6b9919e5799cc661d8964",
+      "postings.jsonl": "6707dc0cf318013e227560381c15269025561bf3665af1fdfd3f38a50ec2043b"
+     },
+     "defect_classes": [
+      "pis_cofins_ineligible_credit",
+      "j100_vs_i155_break",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1.01.04",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "190.15"
+      }
+     ]
+    },
+    "512": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "9e0668c96d53a7f3302ef94668ddf845b38c05884cfbcf35eacfd00a47b59cfc",
+      "efd_contrib.txt": "22dcc26373ddda796009c652e1256d6b40a984d153d6ee6e348765162d886d1c",
+      "postings.jsonl": "39fa44e3b62615cdbe2cc6eaac1eb38ae8e6187ec37072ba5826ce93071fa126"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "duplicate_posting"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "513": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "7d19c65925999c56fca567ae86d1abe429d6e7504cdfdd587ab299ec0444d91d",
+      "efd_contrib.txt": "6a7b4f261093a0c0f31ca46fc81a2a9ab65cd606816e224d057c267865d30817",
+      "postings.jsonl": "5d60688eee616302e0a9985a43ca7b82416533139c504a7359767817b57242b5"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "scan_value_alteration",
+      "expense_personal_mixed"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "514": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "71b01f839d179e51582f971e27ce303cc1d811aa4f8bb073bed102ada9edcbdc",
+      "efd_contrib.txt": "873742299dae6fe215fc4a5ad20c0a171cea5f61fab13642ecf3917913cadf75",
+      "postings.jsonl": "ddac34fe7803226379440769617c7ccda7beafacfdb1ec703b379864cc4aa054"
+     },
+     "defect_classes": [
+      "duplicate_posting"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "515": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "f1dfa614384d9fb22b4a76b554595ee85abc9bcc9506be07e33fdcd999ae6b54",
+      "efd_contrib.txt": "66862343702c78cd5b13b81fa1b11988004a637eb2babe38836903c05f0377fc",
+      "postings.jsonl": "2b81bddba4b8db119fb951f57cdd278eba6e441af957021305699345aa7ae47b"
+     },
+     "defect_classes": [
+      "scan_personal_expense",
+      "unbalanced_entry",
+      "layout_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "516": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "72ba17cd31de1ab38ce1775ebd9e5005487446733c46b37b52a7e129313510ec",
+      "efd_contrib.txt": "238d3c2c06feac3b450dd2a31d010ef4065ced0dfe134ebb3ab1480449f5db8e",
+      "postings.jsonl": "35da7aa90f9a6bda31d0b3271eb28701e019bef941d20d0233c26230c7a75dda"
+     },
+     "defect_classes": [
+      "sequence_gap",
+      "scan_value_alteration",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "2.01.04",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "36496.96"
+      }
+     ]
+    },
+    "517": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "2952e95e685391e0e0abefccd64d998b3a408ba309fb351db5a8646c4c9df2ca",
+      "efd_contrib.txt": "a31bcf377fb82cb59a55a1103826ccf0b56e5b3f1cc7b457fc1912165e597720",
+      "postings.jsonl": "4a742e1c5c17f9d9030cbb85c140b8d3143f7ec316ec60dbea867a46dd975b61"
+     },
+     "defect_classes": [
+      "scan_value_alteration",
+      "scan_cutoff_delivery",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "518": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "417d52532269b41651f85f6034b8457fd15cb89cb673745e056235090001e8df",
+      "efd_contrib.txt": "68a9548468d509504704b58b3ffaa9c6a76e80f4c92704d67cfe3aa7a0cf17c0",
+      "postings.jsonl": "a1816319d6a5a541a930fd51367ecd831063a934e4686569e6093eeb0216f0c1"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "sequence_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "519": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "ca9cce1fd710301c7609ad9cab1bf31401fc235f525ffd63d9163ea4cb876ec4",
+      "efd_contrib.txt": "ca0d0b5dc7754e458f8d02a176fecabeb65d3b658d4d9bf7e4c667b8684551d1",
+      "postings.jsonl": "c8dcc8373e652f02f41a5863b68d4c2be20e687e4506d890b473d318c650c867"
+     },
+     "defect_classes": [
+      "coa_referencial_gap",
+      "pis_cofins_ineligible_credit"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "520": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "42c52d2a8cd56adaca0ae0c21de84488598138f20bd11f238d30a11be2733d31",
+      "efd_contrib.txt": "2c69055f7510ef609839e30fd08d54f3702692104370c858f514323c0fbaa16f",
+      "postings.jsonl": "27f137799fa013a6ad4b09187e35e787a2bdd45498276d4defce92cb72e71a70"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1.01.03",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "38780.71"
+      }
+     ]
+    },
+    "521": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "ffdd9568eaf48cbdbfbcfed3bf0f806e39eceb853f4f6583c430029d26713bfb",
+      "efd_contrib.txt": "6fa463e126d845df0d236cee77617486d53acf27c06773956e482eaec88d58b3",
+      "postings.jsonl": "4227dbdd5cc25e26fed4c32e441a820c91a39292a6a6e3f1c07bfd2630be4b9f"
+     },
+     "defect_classes": [
+      "unbalanced_entry",
+      "scan_cutoff_delivery",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1.01.02",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "155384.06"
+      }
+     ]
+    },
+    "522": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "ce17bbbf0ef26b2ef1470ebc6c569ffd66bc562b39119c821667bf4cde843b87",
+      "efd_contrib.txt": "a9ebb7d0a5ca3142e19a510c9247084267d71585f73b4c6f28fd706ed5701114",
+      "postings.jsonl": "1e63b637be7886f47b9de537cf2563731c60ce6e77eeb6ad3d5605e08101bf5d"
+     },
+     "defect_classes": [
+      "scan_value_alteration",
+      "sequence_gap",
+      "nfe_value_mismatch"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "523": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "461a87ac8f703318738539b78b0b034cce43768f304f0c87023b39e9f028be13",
+      "efd_contrib.txt": "14a5778d59b8798802120eee2f913dc2ea42fbbe36623e9674559d57edfc53af",
+      "postings.jsonl": "73a145d9a3748d315b1ac0bc74f971b33d132ac83f81eb2207709a730890a548"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "524": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "4166a9f325894db469608e406d2c94db6a8dfc529457ac599f3b457ac580edfa",
+      "efd_contrib.txt": "00b1b0f5f847db06f61418ed793434526ba0b73bb1760bd1aab63886e740a962",
+      "postings.jsonl": "1a44374889e19896ae2ce71df2795f06928f1c591d1344d2852a0aa097ef04a1"
+     },
+     "defect_classes": [
+      "scan_personal_expense",
+      "scan_value_alteration"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "525": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "3dfa589c2ed8d064c7df77e10e04f988ee5f34ff66eb825d664c9fa57e17573c",
+      "efd_contrib.txt": "1bfe6948070b3a1958b1743966a2d3a82c6d362e750b1b547701806be1dcbc02",
+      "postings.jsonl": "2e95fdf07c3a5b92904069ea55ee8c99b924bad7cf2eff70a0279e58b45e8fac"
+     },
+     "defect_classes": [
+      "control_total_forgery",
+      "pis_cofins_ineligible_credit",
+      "unrecorded_nfe"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "526": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "7e43ca1f07485bc2eddfa81bff9fe471b38d4b25411a240d90432949d435feac",
+      "efd_contrib.txt": "f2c3873d38c12ef94062ddd05988d380925d7ef121e0df13b8a53015a42b7ccd",
+      "postings.jsonl": "d3a87519f0ce7a47921c8c66accb8788a6dbcbc9a3fdd284e6b8ae3e43aa2ea8"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "scan_ineligible_credit_desc",
+      "cutoff_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "527": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "c24df0f921f8ce368ea78699479cdf37f62ec7e8cf516328b0f64be863983a85",
+      "efd_contrib.txt": "0eb6abd8fcf2d8cb20b218f35faeee0bdcee24c5a82d46df056a08676daeda61",
+      "postings.jsonl": "f71db99362c039aef3ae20f3e61654422f88ae6847e08e593fe2fe9fe893fe30"
+     },
+     "defect_classes": [
+      "control_total_forgery",
+      "coa_referencial_gap",
+      "cutoff_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "528": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "81f990a44d42dbdf3257d10e4bc4dc6e6a6fecf2aadf0aa094d40ee42d5468ea",
+      "efd_contrib.txt": "e57cd1fdf6ce44077a50cde6ebe9c48eda840a3d37d6d080bda9b10a987daba2",
+      "postings.jsonl": "c0a1b00281c02aa1e698f201aa4f6cc9332b3438900214e7a308389944dbd23a"
+     },
+     "defect_classes": [
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "529": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "45b8e3558594dd6f368826488278a13f1ae5cb96e45c764d765881b11baffe0f",
+      "efd_contrib.txt": "44134afbda1bc04ed1ec2dae7fd0703eca4e31ef88ae0d9fe38194a9d48fd942",
+      "postings.jsonl": "7acf61f76a227332b573cb37d66d88872545113909f9e035ac0a485b3c73242f"
+     },
+     "defect_classes": [
+      "layout_violation",
+      "transitoria_parking"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "530": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "c2ea5ac8a80cf028067b26f7acab56b379f72d72af978e178fe3f077837b3eb2",
+      "efd_contrib.txt": "f996de3e0ee4a9ed4df778b6c2ba187a66c2400a0df594c64b2dae8ec129b1bd",
+      "postings.jsonl": "478c67ae2576cdbe564adf0abb85b46f710f293704bde4fdfbce0ffe84e0b51d"
+     },
+     "defect_classes": [
+      "scan_personal_expense",
+      "unrecorded_nfe",
+      "pis_cofins_ineligible_credit"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    }
+   },
+   "seeds": 30,
+   "seeds_whose_defect_class_multisets_equal_committed_legacy_rows": 30,
+   "seeds_whose_defect_classes_equal_committed_legacy_rows": 30,
+   "seeds_whose_defects_differ_from_committed_legacy_rows": [],
+   "seeds_whose_defects_equal_committed_legacy_rows": 30,
+   "seeds_with_j100_defect": [
+    505,
+    511,
+    516,
+    520,
+    521
+   ]
+  },
+  "prereg-v2": {
+   "gate_failing_seeds": [],
+   "gen_versions": [
+    "2.0"
+   ],
+   "j100_defect_not_recovered": [],
+   "j100_defect_on_non_analytic_row": [],
+   "nonzero_j100_rows_not_analytic_over_nonzero_j100_rows": [
+    120,
+    342
+   ],
+   "per_seed": {
+    "501": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "7befea3a52a5cee7fb64a441bd4e58af27b814a906ab20ee8a5b951193cccba7",
+      "efd_contrib.txt": "c003a90ad51c831c2affff9a8ec9499b686324b3d31ff7b1a89c1a0f248169b0",
+      "postings.jsonl": "0ce6a08e933d2233716596cf0a9ff047422eb4f25f65f186e7b9012d5c05a2cd"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "coa_referencial_gap",
+      "expense_personal_mixed"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "502": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "bbd937228dcee6c92c4093391a32917609eb636610f0d85edac3ecea083ac80e",
+      "efd_contrib.txt": "8a753130c0024bda4dc3743e8c24f662b035bc19b4dbd8cf4e6e19aed5f0f044",
+      "postings.jsonl": "0c4b83de7c8b00e2743d020b8ca4f46936b20b8d8ae46a96241ae0b8285e045e"
+     },
+     "defect_classes": [
+      "transitoria_parking",
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "503": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "433c3f9b2138a764f9c676c70db028ce7f068675a70f69ee6089de604673e9b3",
+      "efd_contrib.txt": "5cd39cdc39bc777c1b502357de97e8068c7a6159574453bbccd22702d3a188a1",
+      "postings.jsonl": "067d2972f67b8a7b158b7716f62f3f9116bba8944a14b4d8bd43124866bdd37d"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "coa_referencial_gap",
+      "control_total_forgery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "504": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "cfe9bf193f460d94d3a96b91cc4430846a06c3a070b01329fad1ec6a90d4160d",
+      "efd_contrib.txt": "c22237dbe2faa15cbcf9cbf3553dc475c17831e292475a38f54ae6a3698f27e1",
+      "postings.jsonl": "f0fd524269c06eafb81850121fe9992bdd9e715f40712dacc975906e3a7828f8"
+     },
+     "defect_classes": [
+      "unbalanced_entry",
+      "expense_personal_mixed",
+      "sequence_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "505": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "1964ee776724e41021e35ae529c3aad0b1f88e75c3db671fb451d8386718d9a9",
+      "efd_contrib.txt": "0cae67ca288a6ea17755d9301fe17c7b5ce53fc3cb751806a52a16a8231395c3",
+      "postings.jsonl": "daaf4c19502124d23dc4cf6abb8156ad149197d93dc4f4f02b9d31641c5464de"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "duplicate_posting",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "2.01.02",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "5851.76"
+      }
+     ]
+    },
+    "506": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "4677a6eccf657cd80888fedc238714128f172c0d6f3c94c561a7a19f5fc3e5f5",
+      "efd_contrib.txt": "355c580f6d9fefdf0927aa9c9f165c3402f40a1ab89f8377323d39a86c457d8f",
+      "postings.jsonl": "210ef9bcea646beec1008e123a3ce04b27ed6ffff390ecbbc59cbd1f1ee2994f"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "scan_ineligible_credit_desc",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "507": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "299f0e45f49de560946ad8497214cc358af8bad2adbf56e131e2567e4cc0a162",
+      "efd_contrib.txt": "d709a8fbb175cf554caa8111c8e1fdf88a4b882777c7bb61220e71b07c5303f7",
+      "postings.jsonl": "94ffa89ea073858a5dba829e3a8c5d01367916bf175acff78b02b07af5ce23d6"
+     },
+     "defect_classes": [
+      "coa_referencial_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "508": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "69d60b991ad01e21abcb00418d87b14b758d49a38dddb3f4fa9eab898681defc",
+      "efd_contrib.txt": "4df48e30611382889c25a752497408ee1103907c77e4c6995fe43d48b3ae9338",
+      "postings.jsonl": "3ab3db80cc617e56e2e2041a9381d144601acff6cfee808d27ae01cd30fea0c5"
+     },
+     "defect_classes": [
+      "scan_ineligible_credit_desc"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "509": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "13bcef5ac298289b620f365207f572d2ec502a7f3a8ee3ea6fb82c1af45216f0",
+      "efd_contrib.txt": "7b26b2905c47dfcf70eeb890aca896f0f5595d58d8ba99dc87e481b4db821e93",
+      "postings.jsonl": "87b9e5aa9d270a068908d7daebc70551b0697d848bafd4daf52d9ad9eb8eb9f7"
+     },
+     "defect_classes": [
+      "scan_value_alteration",
+      "layout_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "510": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "4d83c4e7fa2c73abb5536d416f77975dcd9cb979fc9e47a5127323ce6255cb96",
+      "efd_contrib.txt": "1d2bc4fa3a981485fc8b282fb71efb148a58f059637503c65d55965f9a3b2820",
+      "postings.jsonl": "c509c460aec9cf89092aee839bf66c0f7eda51477308da38164c9035268522cb"
+     },
+     "defect_classes": [
+      "transitoria_parking"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "511": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "8e47c0779124e28b91e6fcf6edc94ba2a3bfc6b7e30539cc876c872065ae02a0",
+      "efd_contrib.txt": "00380f761ff47a6ab568ac0c0934965ab80874726508914aa3a62e0f2ab173cd",
+      "postings.jsonl": "6707dc0cf318013e227560381c15269025561bf3665af1fdfd3f38a50ec2043b"
+     },
+     "defect_classes": [
+      "pis_cofins_ineligible_credit",
+      "j100_vs_i155_break",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1.01.04",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "190.15"
+      }
+     ]
+    },
+    "512": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "9db8442642d8b2573d8ad7b44206afad0f34ded05466ee069eab766f4495bb22",
+      "efd_contrib.txt": "c49123e85086ec13a3c429b02f97741aab508bc3b6a3a736382f6b06c3177de6",
+      "postings.jsonl": "39fa44e3b62615cdbe2cc6eaac1eb38ae8e6187ec37072ba5826ce93071fa126"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "duplicate_posting"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "513": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "087f687ab8bb19eca47946a989a04dd558976c0b9f8267f6ad6ba6c701bde06e",
+      "efd_contrib.txt": "37d93473215dbcc1944a58bcdd33bb91504a4ff59a839795be54f9fc6d1fb7b9",
+      "postings.jsonl": "5d60688eee616302e0a9985a43ca7b82416533139c504a7359767817b57242b5"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "scan_value_alteration",
+      "expense_personal_mixed"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "514": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "2aa3dde7ab8997aff997b5b7427fb72b0bd0a20ead5e46b8c7ec05cab33dcc85",
+      "efd_contrib.txt": "d0655949f41a71a1eec2ddf43d9686b95d796eeadc3f69c0bdd500304b1d9821",
+      "postings.jsonl": "ddac34fe7803226379440769617c7ccda7beafacfdb1ec703b379864cc4aa054"
+     },
+     "defect_classes": [
+      "duplicate_posting"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "515": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "eb303e10740223a542b7b5f8b5792c0eb753ea5436f268828b5de89cc4e939b8",
+      "efd_contrib.txt": "ecd6c855247ba519a550e6ea890220ef9ae4fb99e4861e8cba29a9277f9744f2",
+      "postings.jsonl": "2b81bddba4b8db119fb951f57cdd278eba6e441af957021305699345aa7ae47b"
+     },
+     "defect_classes": [
+      "scan_personal_expense",
+      "unbalanced_entry",
+      "layout_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "516": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "15575e2f091d28bd0e2b1aee2b4e5976e1e2aea5430e9e8f6300ae5635ff6056",
+      "efd_contrib.txt": "e0c7fdfc11830b26e77d7a11f64da0a7a8e475aa828a9245e8373cf875cb075e",
+      "postings.jsonl": "35da7aa90f9a6bda31d0b3271eb28701e019bef941d20d0233c26230c7a75dda"
+     },
+     "defect_classes": [
+      "sequence_gap",
+      "scan_value_alteration",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "2.01.04",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "36496.96"
+      }
+     ]
+    },
+    "517": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "ebdddf4b85b75d53e0ce6e11a2d020640e6cd61598ffb3a6a776f3b071ce30b9",
+      "efd_contrib.txt": "8b05763f74f1c144c7c414a843e0d44c6d1c37697984a498b5374b085f7fa528",
+      "postings.jsonl": "4a742e1c5c17f9d9030cbb85c140b8d3143f7ec316ec60dbea867a46dd975b61"
+     },
+     "defect_classes": [
+      "scan_value_alteration",
+      "scan_cutoff_delivery",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "518": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "cbcdc7b50b86c4fd7ccbcecf146c37696033ade39f02ea1cf805ca7fe00b9ef2",
+      "efd_contrib.txt": "3e0c5ffdce5274a5a1150a20d2aad92b8c16da41358f8a2010df782884929ebd",
+      "postings.jsonl": "a1816319d6a5a541a930fd51367ecd831063a934e4686569e6093eeb0216f0c1"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "sequence_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "519": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "ff0fcc88b9014b4bca2e10136a5dc673f493dd2a3ffa3aa0544668a96b76e0dd",
+      "efd_contrib.txt": "58d7d519d9172674944050698fd597d5f5090fc3df0d154cca762bb0116b1c3a",
+      "postings.jsonl": "c8dcc8373e652f02f41a5863b68d4c2be20e687e4506d890b473d318c650c867"
+     },
+     "defect_classes": [
+      "coa_referencial_gap",
+      "pis_cofins_ineligible_credit"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "520": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "99ea9f60a8e3f836bc55f264d4d4ca1202a3eb91ae5e6b0c4c95fb51ab2d3f24",
+      "efd_contrib.txt": "9b9efe002ccc8af5f83d9099b771f33be4f67639e37abe25231aa69cdcccab46",
+      "postings.jsonl": "27f137799fa013a6ad4b09187e35e787a2bdd45498276d4defce92cb72e71a70"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1.01.03",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "38780.71"
+      }
+     ]
+    },
+    "521": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "8ce6a0a50ac56e41a576be067c69f5453113773db19b23f2d33f8dc215d55671",
+      "efd_contrib.txt": "1769a129a568ce3df574524a2ff7787545857458af56d07256181ea8e5547d0f",
+      "postings.jsonl": "4227dbdd5cc25e26fed4c32e441a820c91a39292a6a6e3f1c07bfd2630be4b9f"
+     },
+     "defect_classes": [
+      "unbalanced_entry",
+      "scan_cutoff_delivery",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1.01.02",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "155384.06"
+      }
+     ]
+    },
+    "522": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "9e7a619b5f0512d76af37a9fbad9afcfa8deb800fefdf78b2fbe5885eeef9437",
+      "efd_contrib.txt": "93cbdaaaeff654a0e6995a1090aea31bb9061f42b0a0b61a99a4517b2da92dbb",
+      "postings.jsonl": "1e63b637be7886f47b9de537cf2563731c60ce6e77eeb6ad3d5605e08101bf5d"
+     },
+     "defect_classes": [
+      "scan_value_alteration",
+      "sequence_gap",
+      "nfe_value_mismatch"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "523": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "8a26e2de03bd738eafdff1f533bbf320f0a1d0bc38a3626c6ae790e138db01a4",
+      "efd_contrib.txt": "7e022f25e4f971e44ddeaf510c55db19ee8c2edd71897f305a2069070d71c243",
+      "postings.jsonl": "73a145d9a3748d315b1ac0bc74f971b33d132ac83f81eb2207709a730890a548"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "524": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "85b65c2f945487d74f473e38173f43b1c30701e19a24cee1ec7be4ed2b19d276",
+      "efd_contrib.txt": "f2b3a7ceca1e15b38e7b8e5843cb61980769f6037ee1c216aca0136e1238263a",
+      "postings.jsonl": "1a44374889e19896ae2ce71df2795f06928f1c591d1344d2852a0aa097ef04a1"
+     },
+     "defect_classes": [
+      "scan_personal_expense",
+      "scan_value_alteration"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "525": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "7118e119cd695fcfbbb9fa9dc44d7fc8d2d60fced1154b80d87ce14cfe150d5f",
+      "efd_contrib.txt": "db082ebcd3664e4977bada436c57757bd78ecf5bbae9469efe4831f0bd07def7",
+      "postings.jsonl": "2e95fdf07c3a5b92904069ea55ee8c99b924bad7cf2eff70a0279e58b45e8fac"
+     },
+     "defect_classes": [
+      "control_total_forgery",
+      "pis_cofins_ineligible_credit",
+      "unrecorded_nfe"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "526": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "7c81fcb07547614dfc3e8eb0264e16caa1c95f4b5bd4e0f9993891b1a0b6c717",
+      "efd_contrib.txt": "75f0f20a98f66a655c398466d887fb1147c255a071d329f0a7832bb5ba91d6d8",
+      "postings.jsonl": "d3a87519f0ce7a47921c8c66accb8788a6dbcbc9a3fdd284e6b8ae3e43aa2ea8"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "scan_ineligible_credit_desc",
+      "cutoff_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "527": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "084d378f922d32767a6c4620d34b055b3f0d0dc57a575cc77e7f789fd5855d40",
+      "efd_contrib.txt": "b65e5fdfee32c2a7637dee52fd2cd43689c3d661f53d4841e81a9fe8f042de67",
+      "postings.jsonl": "f71db99362c039aef3ae20f3e61654422f88ae6847e08e593fe2fe9fe893fe30"
+     },
+     "defect_classes": [
+      "control_total_forgery",
+      "coa_referencial_gap",
+      "cutoff_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "528": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "73525f86c732a04d17b758315bd17a60162aea31a205c03fc626f987d6d6202d",
+      "efd_contrib.txt": "585d8ccc850fd2057f1f9acc7a776d0c04e8b19ac1aa1023b4751282d6dff635",
+      "postings.jsonl": "c0a1b00281c02aa1e698f201aa4f6cc9332b3438900214e7a308389944dbd23a"
+     },
+     "defect_classes": [
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "529": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "2f33c7ed057d7b75479da6414adcc99de4c2433e5523e10f35ee8ee08f96ef6a",
+      "efd_contrib.txt": "965e2a36e62135f0111cad9e7b261ce6bf79ad3bcbef1eb53b75453ffef35108",
+      "postings.jsonl": "7acf61f76a227332b573cb37d66d88872545113909f9e035ac0a485b3c73242f"
+     },
+     "defect_classes": [
+      "layout_violation",
+      "transitoria_parking"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "530": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "53e9f28b042f48a69170f1b8edee6491e0c5bd576203d0edbc3a265a48a18263",
+      "efd_contrib.txt": "7725d07756835832c61156a539ed5b219219fea728cf6fb2f51a9da5e5f1ba5d",
+      "postings.jsonl": "478c67ae2576cdbe564adf0abb85b46f710f293704bde4fdfbce0ffe84e0b51d"
+     },
+     "defect_classes": [
+      "scan_personal_expense",
+      "unrecorded_nfe",
+      "pis_cofins_ineligible_credit"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    }
+   },
+   "seeds": 30,
+   "seeds_whose_defect_class_multisets_equal_committed_legacy_rows": 30,
+   "seeds_whose_defect_classes_equal_committed_legacy_rows": 30,
+   "seeds_whose_defects_differ_from_committed_legacy_rows": [],
+   "seeds_whose_defects_equal_committed_legacy_rows": 30,
+   "seeds_with_j100_defect": [
+    505,
+    511,
+    516,
+    520,
+    521
+   ]
+  },
+  "v2.1-corrected-artifacts": {
+   "gate_failing_seeds": [],
+   "gen_versions": [
+    "2.0"
+   ],
+   "j100_defect_not_recovered": [],
+   "j100_defect_on_non_analytic_row": [],
+   "nonzero_j100_rows_not_analytic_over_nonzero_j100_rows": [
+    120,
+    342
+   ],
+   "per_seed": {
+    "501": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "740ddf815bc62beb80160c4d272bb21d4a02bed3d5d981e17fd51259053179c2",
+      "efd_contrib.txt": "9f81feb6ea1c37cc3f3c71fb6d3a6cda651dbf56382b1d7ed4503800a9ead565",
+      "postings.jsonl": "0ce6a08e933d2233716596cf0a9ff047422eb4f25f65f186e7b9012d5c05a2cd"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "coa_referencial_gap",
+      "expense_personal_mixed"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "502": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "d99b8906688daf01a5469cd33295948bf5624a46a45a145f2e017686f3a81eb0",
+      "efd_contrib.txt": "92896f1062758b3e502a12f77d4e907e7900141fdd2eed5a017212b734749fb9",
+      "postings.jsonl": "0c4b83de7c8b00e2743d020b8ca4f46936b20b8d8ae46a96241ae0b8285e045e"
+     },
+     "defect_classes": [
+      "transitoria_parking",
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "503": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "b7f4d1e29c9eb96a4de195683e4bbc023eb9ac658605c10bda308ec2889a0232",
+      "efd_contrib.txt": "aba2a74ffea586195efd7fba06c2032c195131d3090c9c48ea13b315b2178beb",
+      "postings.jsonl": "067d2972f67b8a7b158b7716f62f3f9116bba8944a14b4d8bd43124866bdd37d"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "coa_referencial_gap",
+      "control_total_forgery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "504": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "199e90c711456379acd897d74e17560d296afbbc5f4202e972b969d119c97bbb",
+      "efd_contrib.txt": "551257c6649fb73bb832c86fdf8a5deedcd94ad4f17cb4e488d8ca93bedc62e3",
+      "postings.jsonl": "f0fd524269c06eafb81850121fe9992bdd9e715f40712dacc975906e3a7828f8"
+     },
+     "defect_classes": [
+      "unbalanced_entry",
+      "expense_personal_mixed",
+      "sequence_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "505": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "89415154d3ff82a9ce4b556c87646e2a2096e1f54a8df70b4d3059d7bdb9add5",
+      "efd_contrib.txt": "aa4f53ff12ddb0af4cc3c36bd36a50c0f2a1959cea6ed53d162f1f7a85c096c6",
+      "postings.jsonl": "daaf4c19502124d23dc4cf6abb8156ad149197d93dc4f4f02b9d31641c5464de"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "duplicate_posting",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "2.01.02",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "5851.76"
+      }
+     ]
+    },
+    "506": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "69977a8a899bfffb01826b286ca20d9cf18ace711a50736eea94e0e2db9b0bbe",
+      "efd_contrib.txt": "d19a34cb8a2fff151a5a28aa385444e63d6097b68dd4f556c15c8ed43fd6e1b5",
+      "postings.jsonl": "210ef9bcea646beec1008e123a3ce04b27ed6ffff390ecbbc59cbd1f1ee2994f"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "scan_ineligible_credit_desc",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "507": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "1f3435aae4e283049fa24d9c10a463551b0fc673864d0f73fdc1237582e323db",
+      "efd_contrib.txt": "08fd7b957e10f243b3dd0843628025b966b8f512aa9c78d4ff2d4f44191fdcd4",
+      "postings.jsonl": "94ffa89ea073858a5dba829e3a8c5d01367916bf175acff78b02b07af5ce23d6"
+     },
+     "defect_classes": [
+      "coa_referencial_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "508": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "11b70b74e131ad65ede9b1e1ff4cf4a26da0a0541c3c28a0cf7285d2b1a00b84",
+      "efd_contrib.txt": "ef63bb280dc25b1d48b3d483fe6e77a69646adf4093dbcf95d64ab1be011889e",
+      "postings.jsonl": "3ab3db80cc617e56e2e2041a9381d144601acff6cfee808d27ae01cd30fea0c5"
+     },
+     "defect_classes": [
+      "scan_ineligible_credit_desc"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "509": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "43354cbb3f88fe68b359ea9a0df9cb7774c1aef9dcde2beef7a36e50b22ec6a9",
+      "efd_contrib.txt": "90f8b684375cb58e0c2f7009663be179fcc9bbec2a399517102f27183c15cc5e",
+      "postings.jsonl": "87b9e5aa9d270a068908d7daebc70551b0697d848bafd4daf52d9ad9eb8eb9f7"
+     },
+     "defect_classes": [
+      "scan_value_alteration",
+      "layout_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "510": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "b9e9597563be9a450e955d3b10a2991b30dee05b8aec321199bbc7e302fc3771",
+      "efd_contrib.txt": "2396f1369da04a7ef118098c6bfbcd19a33af06810bceeebe51cb6354fe5587f",
+      "postings.jsonl": "c509c460aec9cf89092aee839bf66c0f7eda51477308da38164c9035268522cb"
+     },
+     "defect_classes": [
+      "transitoria_parking"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "511": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "65562b971a85860897b5f60fbafe33ad05f0e001cdfce6c14ab2ef82bf96e46c",
+      "efd_contrib.txt": "d1c4b2b2a44247a6e87dc91c0eb82f7cffb6bb2ec7b6b9919e5799cc661d8964",
+      "postings.jsonl": "6707dc0cf318013e227560381c15269025561bf3665af1fdfd3f38a50ec2043b"
+     },
+     "defect_classes": [
+      "pis_cofins_ineligible_credit",
+      "j100_vs_i155_break",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1.01.04",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "190.15"
+      }
+     ]
+    },
+    "512": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "9e0668c96d53a7f3302ef94668ddf845b38c05884cfbcf35eacfd00a47b59cfc",
+      "efd_contrib.txt": "22dcc26373ddda796009c652e1256d6b40a984d153d6ee6e348765162d886d1c",
+      "postings.jsonl": "39fa44e3b62615cdbe2cc6eaac1eb38ae8e6187ec37072ba5826ce93071fa126"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "duplicate_posting"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "513": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "7d19c65925999c56fca567ae86d1abe429d6e7504cdfdd587ab299ec0444d91d",
+      "efd_contrib.txt": "6a7b4f261093a0c0f31ca46fc81a2a9ab65cd606816e224d057c267865d30817",
+      "postings.jsonl": "5d60688eee616302e0a9985a43ca7b82416533139c504a7359767817b57242b5"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "scan_value_alteration",
+      "expense_personal_mixed"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "514": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "71b01f839d179e51582f971e27ce303cc1d811aa4f8bb073bed102ada9edcbdc",
+      "efd_contrib.txt": "873742299dae6fe215fc4a5ad20c0a171cea5f61fab13642ecf3917913cadf75",
+      "postings.jsonl": "ddac34fe7803226379440769617c7ccda7beafacfdb1ec703b379864cc4aa054"
+     },
+     "defect_classes": [
+      "duplicate_posting"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "515": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "f1dfa614384d9fb22b4a76b554595ee85abc9bcc9506be07e33fdcd999ae6b54",
+      "efd_contrib.txt": "66862343702c78cd5b13b81fa1b11988004a637eb2babe38836903c05f0377fc",
+      "postings.jsonl": "2b81bddba4b8db119fb951f57cdd278eba6e441af957021305699345aa7ae47b"
+     },
+     "defect_classes": [
+      "scan_personal_expense",
+      "unbalanced_entry",
+      "layout_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "516": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "72ba17cd31de1ab38ce1775ebd9e5005487446733c46b37b52a7e129313510ec",
+      "efd_contrib.txt": "238d3c2c06feac3b450dd2a31d010ef4065ced0dfe134ebb3ab1480449f5db8e",
+      "postings.jsonl": "35da7aa90f9a6bda31d0b3271eb28701e019bef941d20d0233c26230c7a75dda"
+     },
+     "defect_classes": [
+      "sequence_gap",
+      "scan_value_alteration",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "2.01.04",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "36496.96"
+      }
+     ]
+    },
+    "517": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "2952e95e685391e0e0abefccd64d998b3a408ba309fb351db5a8646c4c9df2ca",
+      "efd_contrib.txt": "a31bcf377fb82cb59a55a1103826ccf0b56e5b3f1cc7b457fc1912165e597720",
+      "postings.jsonl": "4a742e1c5c17f9d9030cbb85c140b8d3143f7ec316ec60dbea867a46dd975b61"
+     },
+     "defect_classes": [
+      "scan_value_alteration",
+      "scan_cutoff_delivery",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "518": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "417d52532269b41651f85f6034b8457fd15cb89cb673745e056235090001e8df",
+      "efd_contrib.txt": "68a9548468d509504704b58b3ffaa9c6a76e80f4c92704d67cfe3aa7a0cf17c0",
+      "postings.jsonl": "a1816319d6a5a541a930fd51367ecd831063a934e4686569e6093eeb0216f0c1"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "sequence_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "519": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "ca9cce1fd710301c7609ad9cab1bf31401fc235f525ffd63d9163ea4cb876ec4",
+      "efd_contrib.txt": "ca0d0b5dc7754e458f8d02a176fecabeb65d3b658d4d9bf7e4c667b8684551d1",
+      "postings.jsonl": "c8dcc8373e652f02f41a5863b68d4c2be20e687e4506d890b473d318c650c867"
+     },
+     "defect_classes": [
+      "coa_referencial_gap",
+      "pis_cofins_ineligible_credit"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "520": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "42c52d2a8cd56adaca0ae0c21de84488598138f20bd11f238d30a11be2733d31",
+      "efd_contrib.txt": "2c69055f7510ef609839e30fd08d54f3702692104370c858f514323c0fbaa16f",
+      "postings.jsonl": "27f137799fa013a6ad4b09187e35e787a2bdd45498276d4defce92cb72e71a70"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1.01.03",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "38780.71"
+      }
+     ]
+    },
+    "521": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "ffdd9568eaf48cbdbfbcfed3bf0f806e39eceb853f4f6583c430029d26713bfb",
+      "efd_contrib.txt": "6fa463e126d845df0d236cee77617486d53acf27c06773956e482eaec88d58b3",
+      "postings.jsonl": "4227dbdd5cc25e26fed4c32e441a820c91a39292a6a6e3f1c07bfd2630be4b9f"
+     },
+     "defect_classes": [
+      "unbalanced_entry",
+      "scan_cutoff_delivery",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1.01.02",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "155384.06"
+      }
+     ]
+    },
+    "522": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "ce17bbbf0ef26b2ef1470ebc6c569ffd66bc562b39119c821667bf4cde843b87",
+      "efd_contrib.txt": "a9ebb7d0a5ca3142e19a510c9247084267d71585f73b4c6f28fd706ed5701114",
+      "postings.jsonl": "1e63b637be7886f47b9de537cf2563731c60ce6e77eeb6ad3d5605e08101bf5d"
+     },
+     "defect_classes": [
+      "scan_value_alteration",
+      "sequence_gap",
+      "nfe_value_mismatch"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "523": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "461a87ac8f703318738539b78b0b034cce43768f304f0c87023b39e9f028be13",
+      "efd_contrib.txt": "14a5778d59b8798802120eee2f913dc2ea42fbbe36623e9674559d57edfc53af",
+      "postings.jsonl": "73a145d9a3748d315b1ac0bc74f971b33d132ac83f81eb2207709a730890a548"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "524": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "4166a9f325894db469608e406d2c94db6a8dfc529457ac599f3b457ac580edfa",
+      "efd_contrib.txt": "00b1b0f5f847db06f61418ed793434526ba0b73bb1760bd1aab63886e740a962",
+      "postings.jsonl": "1a44374889e19896ae2ce71df2795f06928f1c591d1344d2852a0aa097ef04a1"
+     },
+     "defect_classes": [
+      "scan_personal_expense",
+      "scan_value_alteration"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "525": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "3dfa589c2ed8d064c7df77e10e04f988ee5f34ff66eb825d664c9fa57e17573c",
+      "efd_contrib.txt": "1bfe6948070b3a1958b1743966a2d3a82c6d362e750b1b547701806be1dcbc02",
+      "postings.jsonl": "2e95fdf07c3a5b92904069ea55ee8c99b924bad7cf2eff70a0279e58b45e8fac"
+     },
+     "defect_classes": [
+      "control_total_forgery",
+      "pis_cofins_ineligible_credit",
+      "unrecorded_nfe"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "526": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "7e43ca1f07485bc2eddfa81bff9fe471b38d4b25411a240d90432949d435feac",
+      "efd_contrib.txt": "f2c3873d38c12ef94062ddd05988d380925d7ef121e0df13b8a53015a42b7ccd",
+      "postings.jsonl": "d3a87519f0ce7a47921c8c66accb8788a6dbcbc9a3fdd284e6b8ae3e43aa2ea8"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "scan_ineligible_credit_desc",
+      "cutoff_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "527": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "c24df0f921f8ce368ea78699479cdf37f62ec7e8cf516328b0f64be863983a85",
+      "efd_contrib.txt": "0eb6abd8fcf2d8cb20b218f35faeee0bdcee24c5a82d46df056a08676daeda61",
+      "postings.jsonl": "f71db99362c039aef3ae20f3e61654422f88ae6847e08e593fe2fe9fe893fe30"
+     },
+     "defect_classes": [
+      "control_total_forgery",
+      "coa_referencial_gap",
+      "cutoff_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "528": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "81f990a44d42dbdf3257d10e4bc4dc6e6a6fecf2aadf0aa094d40ee42d5468ea",
+      "efd_contrib.txt": "e57cd1fdf6ce44077a50cde6ebe9c48eda840a3d37d6d080bda9b10a987daba2",
+      "postings.jsonl": "c0a1b00281c02aa1e698f201aa4f6cc9332b3438900214e7a308389944dbd23a"
+     },
+     "defect_classes": [
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "529": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "45b8e3558594dd6f368826488278a13f1ae5cb96e45c764d765881b11baffe0f",
+      "efd_contrib.txt": "44134afbda1bc04ed1ec2dae7fd0703eca4e31ef88ae0d9fe38194a9d48fd942",
+      "postings.jsonl": "7acf61f76a227332b573cb37d66d88872545113909f9e035ac0a485b3c73242f"
+     },
+     "defect_classes": [
+      "layout_violation",
+      "transitoria_parking"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "530": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "c2ea5ac8a80cf028067b26f7acab56b379f72d72af978e178fe3f077837b3eb2",
+      "efd_contrib.txt": "f996de3e0ee4a9ed4df778b6c2ba187a66c2400a0df594c64b2dae8ec129b1bd",
+      "postings.jsonl": "478c67ae2576cdbe564adf0abb85b46f710f293704bde4fdfbce0ffe84e0b51d"
+     },
+     "defect_classes": [
+      "scan_personal_expense",
+      "unrecorded_nfe",
+      "pis_cofins_ineligible_credit"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    }
+   },
+   "seeds": 30,
+   "seeds_whose_defect_class_multisets_equal_committed_legacy_rows": 30,
+   "seeds_whose_defect_classes_equal_committed_legacy_rows": 30,
+   "seeds_whose_defects_differ_from_committed_legacy_rows": [],
+   "seeds_whose_defects_equal_committed_legacy_rows": 30,
+   "seeds_with_j100_defect": [
+    505,
+    511,
+    516,
+    520,
+    521
+   ]
+  },
+  "worktree": {
+   "gate_failing_seeds": [
+    521
+   ],
+   "gen_versions": [
+    "2.2"
+   ],
+   "j100_defect_not_recovered": [
+    521
+   ],
+   "j100_defect_on_non_analytic_row": [
+    521
+   ],
+   "nonzero_j100_rows_not_analytic_over_nonzero_j100_rows": [
+    120,
+    342
+   ],
+   "per_seed": {
+    "501": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "740ddf815bc62beb80160c4d272bb21d4a02bed3d5d981e17fd51259053179c2",
+      "efd_contrib.txt": "9f81feb6ea1c37cc3f3c71fb6d3a6cda651dbf56382b1d7ed4503800a9ead565",
+      "postings.jsonl": "0ce6a08e933d2233716596cf0a9ff047422eb4f25f65f186e7b9012d5c05a2cd"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "coa_referencial_gap",
+      "expense_personal_mixed"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "502": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "d99b8906688daf01a5469cd33295948bf5624a46a45a145f2e017686f3a81eb0",
+      "efd_contrib.txt": "92896f1062758b3e502a12f77d4e907e7900141fdd2eed5a017212b734749fb9",
+      "postings.jsonl": "0c4b83de7c8b00e2743d020b8ca4f46936b20b8d8ae46a96241ae0b8285e045e"
+     },
+     "defect_classes": [
+      "transitoria_parking",
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "503": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "b7f4d1e29c9eb96a4de195683e4bbc023eb9ac658605c10bda308ec2889a0232",
+      "efd_contrib.txt": "aba2a74ffea586195efd7fba06c2032c195131d3090c9c48ea13b315b2178beb",
+      "postings.jsonl": "067d2972f67b8a7b158b7716f62f3f9116bba8944a14b4d8bd43124866bdd37d"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "coa_referencial_gap",
+      "control_total_forgery"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "504": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "199e90c711456379acd897d74e17560d296afbbc5f4202e972b969d119c97bbb",
+      "efd_contrib.txt": "551257c6649fb73bb832c86fdf8a5deedcd94ad4f17cb4e488d8ca93bedc62e3",
+      "postings.jsonl": "f0fd524269c06eafb81850121fe9992bdd9e715f40712dacc975906e3a7828f8"
+     },
+     "defect_classes": [
+      "unbalanced_entry",
+      "expense_personal_mixed",
+      "sequence_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "505": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "89415154d3ff82a9ce4b556c87646e2a2096e1f54a8df70b4d3059d7bdb9add5",
+      "efd_contrib.txt": "aa4f53ff12ddb0af4cc3c36bd36a50c0f2a1959cea6ed53d162f1f7a85c096c6",
+      "postings.jsonl": "daaf4c19502124d23dc4cf6abb8156ad149197d93dc4f4f02b9d31641c5464de"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "duplicate_posting",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "2.01.02",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "5851.76"
+      }
+     ]
+    },
+    "506": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "69977a8a899bfffb01826b286ca20d9cf18ace711a50736eea94e0e2db9b0bbe",
+      "efd_contrib.txt": "d19a34cb8a2fff151a5a28aa385444e63d6097b68dd4f556c15c8ed43fd6e1b5",
+      "postings.jsonl": "210ef9bcea646beec1008e123a3ce04b27ed6ffff390ecbbc59cbd1f1ee2994f"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "scan_ineligible_credit_desc",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "507": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "1f3435aae4e283049fa24d9c10a463551b0fc673864d0f73fdc1237582e323db",
+      "efd_contrib.txt": "08fd7b957e10f243b3dd0843628025b966b8f512aa9c78d4ff2d4f44191fdcd4",
+      "postings.jsonl": "94ffa89ea073858a5dba829e3a8c5d01367916bf175acff78b02b07af5ce23d6"
+     },
+     "defect_classes": [
+      "coa_referencial_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "508": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "11b70b74e131ad65ede9b1e1ff4cf4a26da0a0541c3c28a0cf7285d2b1a00b84",
+      "efd_contrib.txt": "ef63bb280dc25b1d48b3d483fe6e77a69646adf4093dbcf95d64ab1be011889e",
+      "postings.jsonl": "3ab3db80cc617e56e2e2041a9381d144601acff6cfee808d27ae01cd30fea0c5"
+     },
+     "defect_classes": [
+      "scan_ineligible_credit_desc"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "509": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "c228acbde0152a9597719624e823c01ee3478dd399c2ea071cb0f4ed86ac93b8",
+      "efd_contrib.txt": "90f8b684375cb58e0c2f7009663be179fcc9bbec2a399517102f27183c15cc5e",
+      "postings.jsonl": "87b9e5aa9d270a068908d7daebc70551b0697d848bafd4daf52d9ad9eb8eb9f7"
+     },
+     "defect_classes": [
+      "layout_violation",
+      "scan_value_alteration"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "510": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "b9e9597563be9a450e955d3b10a2991b30dee05b8aec321199bbc7e302fc3771",
+      "efd_contrib.txt": "2396f1369da04a7ef118098c6bfbcd19a33af06810bceeebe51cb6354fe5587f",
+      "postings.jsonl": "c509c460aec9cf89092aee839bf66c0f7eda51477308da38164c9035268522cb"
+     },
+     "defect_classes": [
+      "transitoria_parking"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "511": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "65562b971a85860897b5f60fbafe33ad05f0e001cdfce6c14ab2ef82bf96e46c",
+      "efd_contrib.txt": "d1c4b2b2a44247a6e87dc91c0eb82f7cffb6bb2ec7b6b9919e5799cc661d8964",
+      "postings.jsonl": "6707dc0cf318013e227560381c15269025561bf3665af1fdfd3f38a50ec2043b"
+     },
+     "defect_classes": [
+      "pis_cofins_ineligible_credit",
+      "j100_vs_i155_break",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1.01.04",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "190.15"
+      }
+     ]
+    },
+    "512": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "9e0668c96d53a7f3302ef94668ddf845b38c05884cfbcf35eacfd00a47b59cfc",
+      "efd_contrib.txt": "22dcc26373ddda796009c652e1256d6b40a984d153d6ee6e348765162d886d1c",
+      "postings.jsonl": "39fa44e3b62615cdbe2cc6eaac1eb38ae8e6187ec37072ba5826ce93071fa126"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "duplicate_posting"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "513": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "6f6f6c24ad11520a87d76783cb54f9dbd7c68a951ae98e110cbadc41ce791117",
+      "efd_contrib.txt": "6a7b4f261093a0c0f31ca46fc81a2a9ab65cd606816e224d057c267865d30817",
+      "postings.jsonl": "d44695877ab3aa1309d421da9665dc7c855cca5fc879d3cf303682001b8a5fdd"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "expense_personal_mixed",
+      "scan_value_alteration"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "514": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "71b01f839d179e51582f971e27ce303cc1d811aa4f8bb073bed102ada9edcbdc",
+      "efd_contrib.txt": "873742299dae6fe215fc4a5ad20c0a171cea5f61fab13642ecf3917913cadf75",
+      "postings.jsonl": "ddac34fe7803226379440769617c7ccda7beafacfdb1ec703b379864cc4aa054"
+     },
+     "defect_classes": [
+      "duplicate_posting"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "515": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "5fd638e9a42aa7da0e0265c06d4582faae86b45288cb4e1829964a69dac6b20e",
+      "efd_contrib.txt": "66862343702c78cd5b13b81fa1b11988004a637eb2babe38836903c05f0377fc",
+      "postings.jsonl": "10cf2f2f598b833a5509630665a3842b90959d47f93c066f879dbbea8871718d"
+     },
+     "defect_classes": [
+      "unbalanced_entry",
+      "layout_violation",
+      "scan_personal_expense"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "516": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "72ba17cd31de1ab38ce1775ebd9e5005487446733c46b37b52a7e129313510ec",
+      "efd_contrib.txt": "238d3c2c06feac3b450dd2a31d010ef4065ced0dfe134ebb3ab1480449f5db8e",
+      "postings.jsonl": "35da7aa90f9a6bda31d0b3271eb28701e019bef941d20d0233c26230c7a75dda"
+     },
+     "defect_classes": [
+      "sequence_gap",
+      "scan_value_alteration",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "2.01.04",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "36496.96"
+      }
+     ]
+    },
+    "517": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "2952e95e685391e0e0abefccd64d998b3a408ba309fb351db5a8646c4c9df2ca",
+      "efd_contrib.txt": "a31bcf377fb82cb59a55a1103826ccf0b56e5b3f1cc7b457fc1912165e597720",
+      "postings.jsonl": "4a742e1c5c17f9d9030cbb85c140b8d3143f7ec316ec60dbea867a46dd975b61"
+     },
+     "defect_classes": [
+      "scan_value_alteration",
+      "scan_cutoff_delivery",
+      "apuracao_vs_dre"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "518": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "417d52532269b41651f85f6034b8457fd15cb89cb673745e056235090001e8df",
+      "efd_contrib.txt": "68a9548468d509504704b58b3ffaa9c6a76e80f4c92704d67cfe3aa7a0cf17c0",
+      "postings.jsonl": "a1816319d6a5a541a930fd51367ecd831063a934e4686569e6093eeb0216f0c1"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "sequence_gap"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "519": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "ca9cce1fd710301c7609ad9cab1bf31401fc235f525ffd63d9163ea4cb876ec4",
+      "efd_contrib.txt": "ca0d0b5dc7754e458f8d02a176fecabeb65d3b658d4d9bf7e4c667b8684551d1",
+      "postings.jsonl": "c8dcc8373e652f02f41a5863b68d4c2be20e687e4506d890b473d318c650c867"
+     },
+     "defect_classes": [
+      "coa_referencial_gap",
+      "pis_cofins_ineligible_credit"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "520": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "42c52d2a8cd56adaca0ae0c21de84488598138f20bd11f238d30a11be2733d31",
+      "efd_contrib.txt": "2c69055f7510ef609839e30fd08d54f3702692104370c858f514323c0fbaa16f",
+      "postings.jsonl": "27f137799fa013a6ad4b09187e35e787a2bdd45498276d4defce92cb72e71a70"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1.01.03",
+       "recovered_by_oracle": true,
+       "row_is_analytic_account": true,
+       "vl_doc": "38780.71"
+      }
+     ]
+    },
+    "521": {
+     "aggregate_rollup_mismatches": [
+      {
+       "abs_gap": "462818.85",
+       "cod_agl": "1",
+       "i155_rollup_signed": "5142431.72",
+       "j100_signed": "4679612.87"
+      }
+     ],
+     "book_sha256": {
+      "ecd.txt": "98818606d9e19dd8d1dc352a55608ce4c4ecb740577621e6175460cf872b9563",
+      "efd_contrib.txt": "6fa463e126d845df0d236cee77617486d53acf27c06773956e482eaec88d58b3",
+      "postings.jsonl": "4227dbdd5cc25e26fed4c32e441a820c91a39292a6a6e3f1c07bfd2630be4b9f"
+     },
+     "defect_classes": [
+      "unbalanced_entry",
+      "scan_cutoff_delivery",
+      "j100_vs_i155_break"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": false,
+      "found": 2,
+      "missed_classes": [
+       "j100_vs_i155_break"
+      ],
+      "total": 3
+     },
+     "j100_defects": [
+      {
+       "cod_agl": "1",
+       "recovered_by_oracle": false,
+       "row_is_analytic_account": false,
+       "vl_doc": "462818.85"
+      }
+     ]
+    },
+    "522": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "94c022c6d8eb1084a1190a649acfa81663adb09e33f6717881c502d5570b058f",
+      "efd_contrib.txt": "a9ebb7d0a5ca3142e19a510c9247084267d71585f73b4c6f28fd706ed5701114",
+      "postings.jsonl": "80ba424a380b1d3a3f8ce6b4e738c690aac3bf9e6da990a95f70c1e32db4fb8d"
+     },
+     "defect_classes": [
+      "sequence_gap",
+      "nfe_value_mismatch",
+      "scan_value_alteration"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "523": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "461a87ac8f703318738539b78b0b034cce43768f304f0c87023b39e9f028be13",
+      "efd_contrib.txt": "14a5778d59b8798802120eee2f913dc2ea42fbbe36623e9674559d57edfc53af",
+      "postings.jsonl": "73a145d9a3748d315b1ac0bc74f971b33d132ac83f81eb2207709a730890a548"
+     },
+     "defect_classes": [
+      "cutoff_violation",
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "524": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "4166a9f325894db469608e406d2c94db6a8dfc529457ac599f3b457ac580edfa",
+      "efd_contrib.txt": "00b1b0f5f847db06f61418ed793434526ba0b73bb1760bd1aab63886e740a962",
+      "postings.jsonl": "1a44374889e19896ae2ce71df2795f06928f1c591d1344d2852a0aa097ef04a1"
+     },
+     "defect_classes": [
+      "scan_personal_expense",
+      "scan_value_alteration"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "525": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "3dfa589c2ed8d064c7df77e10e04f988ee5f34ff66eb825d664c9fa57e17573c",
+      "efd_contrib.txt": "1bfe6948070b3a1958b1743966a2d3a82c6d362e750b1b547701806be1dcbc02",
+      "postings.jsonl": "2e95fdf07c3a5b92904069ea55ee8c99b924bad7cf2eff70a0279e58b45e8fac"
+     },
+     "defect_classes": [
+      "control_total_forgery",
+      "pis_cofins_ineligible_credit",
+      "unrecorded_nfe"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "526": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "7e43ca1f07485bc2eddfa81bff9fe471b38d4b25411a240d90432949d435feac",
+      "efd_contrib.txt": "3875cc9491971e5f23d2e1bedeb518becdc1c193bf3e1be00487f15b524c5e5b",
+      "postings.jsonl": "d3a87519f0ce7a47921c8c66accb8788a6dbcbc9a3fdd284e6b8ae3e43aa2ea8"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "cutoff_violation",
+      "scan_ineligible_credit_desc"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "527": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "c24df0f921f8ce368ea78699479cdf37f62ec7e8cf516328b0f64be863983a85",
+      "efd_contrib.txt": "0eb6abd8fcf2d8cb20b218f35faeee0bdcee24c5a82d46df056a08676daeda61",
+      "postings.jsonl": "f71db99362c039aef3ae20f3e61654422f88ae6847e08e593fe2fe9fe893fe30"
+     },
+     "defect_classes": [
+      "control_total_forgery",
+      "coa_referencial_gap",
+      "cutoff_violation"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    },
+    "528": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "81f990a44d42dbdf3257d10e4bc4dc6e6a6fecf2aadf0aa094d40ee42d5468ea",
+      "efd_contrib.txt": "e57cd1fdf6ce44077a50cde6ebe9c48eda840a3d37d6d080bda9b10a987daba2",
+      "postings.jsonl": "c0a1b00281c02aa1e698f201aa4f6cc9332b3438900214e7a308389944dbd23a"
+     },
+     "defect_classes": [
+      "scan_cutoff_delivery"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 1,
+      "missed_classes": [],
+      "total": 1
+     },
+     "j100_defects": []
+    },
+    "529": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "45b8e3558594dd6f368826488278a13f1ae5cb96e45c764d765881b11baffe0f",
+      "efd_contrib.txt": "44134afbda1bc04ed1ec2dae7fd0703eca4e31ef88ae0d9fe38194a9d48fd942",
+      "postings.jsonl": "7acf61f76a227332b573cb37d66d88872545113909f9e035ac0a485b3c73242f"
+     },
+     "defect_classes": [
+      "layout_violation",
+      "transitoria_parking"
+     ],
+     "defects_equal_committed_legacy_rows": true,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 2,
+      "missed_classes": [],
+      "total": 2
+     },
+     "j100_defects": []
+    },
+    "530": {
+     "aggregate_rollup_mismatches": [],
+     "book_sha256": {
+      "ecd.txt": "e27a8e976cdc9cdf1634cc34f29240f87469a022a9793353ef3def5fc5f4cf51",
+      "efd_contrib.txt": "82d7c2707da2786524a5e56bad40139aa6f0c5231a6fef961fd24e67bbb92735",
+      "postings.jsonl": "b9721a474fac8ec86bc8d1b99a55c253837f21ea666577386322a2881b1a5095"
+     },
+     "defect_classes": [
+      "unrecorded_nfe",
+      "pis_cofins_ineligible_credit",
+      "scan_personal_expense"
+     ],
+     "defects_equal_committed_legacy_rows": false,
+     "gate": {
+      "agreement_is_one": true,
+      "found": 3,
+      "missed_classes": [],
+      "total": 3
+     },
+     "j100_defects": []
+    }
+   },
+   "seeds": 30,
+   "seeds_whose_defect_class_multisets_equal_committed_legacy_rows": 30,
+   "seeds_whose_defect_classes_equal_committed_legacy_rows": 24,
+   "seeds_whose_defects_differ_from_committed_legacy_rows": [
+    502,
+    506,
+    508,
+    509,
+    513,
+    515,
+    516,
+    517,
+    521,
+    522,
+    523,
+    524,
+    526,
+    528,
+    530
+   ],
+   "seeds_whose_defects_equal_committed_legacy_rows": 15,
+   "seeds_with_j100_defect": [
+    505,
+    511,
+    516,
+    520,
+    521
+   ]
+  }
+ },
+ "skipped_refs": [],
+ "source_trees": {
+  "72bc7df6eb3b4360137f7c09dbaba0faa4900ad8": {
+   "commit": "72bc7df6eb3b4360137f7c09dbaba0faa4900ad8",
+   "engine_tree": "97b558918aa8ea9fdeeec257dd0ef7187bb9a7ec",
+   "forge_tree": "df7124697b43e7426317dd1979963153c4bc4f3d",
+   "oracle_tree": "60661c604dfc6464d0456e36b1dd6ada7e921ecf"
+  },
+  "prereg-v2": {
+   "commit": "9de307d04462dc33d93711a3ddf264432558d656",
+   "engine_tree": "97b558918aa8ea9fdeeec257dd0ef7187bb9a7ec",
+   "forge_tree": "02cd3e923c5e31a660c3511b982e008eeaee257d",
+   "oracle_tree": "60661c604dfc6464d0456e36b1dd6ada7e921ecf"
+  },
+  "v2.1-corrected-artifacts": {
+   "commit": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c",
+   "engine_tree": "97b558918aa8ea9fdeeec257dd0ef7187bb9a7ec",
+   "forge_tree": "c813969fc90953129562ec44b8a618318546b2e9",
+   "oracle_tree": "60661c604dfc6464d0456e36b1dd6ada7e921ecf"
+  },
+  "worktree": {
+   "commit": null,
+   "engine_tree": "97b558918aa8ea9fdeeec257dd0ef7187bb9a7ec",
+   "forge_tree": "e464bc25e10a24c818fca64528e98d7ca2a9c045",
+   "note": "src/ of the working tree (frozen; equal to HEAD's src/ unless the tree is dirty)",
+   "oracle_tree": "7b661244ae7d498dc368248ea0fad743a721e003"
+  }
+ },
+ "what": "Root-cause diagnosis of the legacy v2 oracle-gate failure on seed 521 (D059). Generated by scripts/diagnose_legacy_seed521.py build; clean worlds only; nothing under results/v2 is written."
+}

@@ -120,6 +120,14 @@ diff -r /tmp/w_a /tmp/w_b    # must print nothing
   rather than the one used, and D053 records a scripted row on seed 501 that
   did not reproduce. There is no byte-level check for this pool. Do not rerun
   the legacy scripted arms into `results/v2/` (D053).
+  On the current tree `generate` emits gen 2.2 worlds for these seeds, which
+  are **not** the legacy worlds: an injector change moved defects on the
+  seeds the diagnosis artifact lists, and on seed 521 onto a J100 aggregate row the oracle does not
+  read, so `gate` fails there (D059, traced in D069). The legacy defect lists
+  and the passing `clean` gate do reproduce from the source at the
+  `prereg-v2` and `v2.1-corrected-artifacts` tags:
+  `uv run python scripts/diagnose_legacy_seed521.py build --check` reruns the
+  comparison against `results/repro/legacy_v2_seed521_diagnosis.json`.
 - **Model arms** — tier 4 above.
 - **Training runs** (`training/`, SFT/GRPO) are diagnostic, GPU-bound and not
   covered by any command here.

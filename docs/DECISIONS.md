@@ -2105,3 +2105,108 @@ this entry; nothing else
 depends on them. If a v3 generator is registered, the corrections move into
 `src/malha/forge` under that registration's decision, the overlay is deleted,
 and the attribution rule is fixed in the registration before any agent run.
+
+## D069 (wave-2 lane `seed521`) — the legacy v2 gate failure on seed 521 is traced: generator drift moved the break onto a row the oracle does not read (2026-11-30)
+
+Post-freeze entry, diagnosis only. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. The oracle, the engine and the generator are not
+patched, the gate is not relaxed, and both gate files stay as committed:
+`results/v2/oracle_gate.json` (passing, legacy) and
+`results/repro/legacy_v2_gate_rerun.json` (failing, D059). No episode was run
+or rescored and no reported number changes. Every figure below is a field of
+`results/repro/legacy_v2_seed521_diagnosis.json`, written by
+`scripts/diagnose_legacy_seed521.py build`; the artifact is cited instead of
+the value wherever a value could go stale.
+
+D059 left open why `run_v2_ablation.py generate` + `gate` fails on seed 521
+with the current tree. The cause has two parts, and both are needed.
+
+- **Part 1: the current generator does not rebuild the legacy world.** All
+  defect injectors of a world share one stream, `Random(seed ^ 0xDEFE)`. In
+  the gen 2.0 and 2.1 trees `_inj_scan_cutoff_delivery` took the latest
+  December sale without a draw; in gen 2.2 it draws one of the planned
+  canhotos from that stream. On seed 521 the class list is the same but the
+  stream is one draw longer (`focus.by_tree.*.injection_rng_draws`,
+  `first_rng_divergence_from_worktree`), so the last draw, the J100 row of
+  `_post_j100_break`, lands elsewhere: the committed legacy rows carry the
+  break on `focus.committed_legacy_rows.j100_cod_agl`, the current tree puts
+  it on `focus.by_tree.worktree.j100_defects[0].cod_agl`. The candidate rows
+  are the same in every tree (`n_nonzero_j100_rows`).
+- **Part 2: the row it lands on is one the oracle does not read.**
+  `INV-J100-I155` compares a J100 row only when its code is an analytic I050
+  account. The new row is an aggregate (`row_is_analytic_account: false`), the
+  engine emits no `INV-J100-I155` finding (`engine_inv_j100_i155_keys`), and
+  the defect is counted as not recovered. The break is in the rendered file:
+  the aggregate differs from the December I155 closings below it by exactly
+  the injected amount (`aggregate_rollup_mismatches`, a diagnostic
+  recomputation made by the script, not an oracle verdict). This is the blind
+  spot D054 recorded for seeds 635 and 647; those two worlds were not
+  re-examined here.
+- **Causal check.** With nothing changed under `src/`, the script answers that
+  one extra draw from a side stream so the shared stream is consumed as the
+  legacy trees consume it. The current tree then picks the legacy row and the
+  gate recovers it (`focus.counterfactual_without_the_extra_draw`). That world
+  is a counterfactual and was never measured.
+- **The legacy gate itself reproduces from legacy source.** `src/` of
+  `prereg-v2`, of `v2.1-corrected-artifacts` and of the gen 2.1 snapshot
+  commit named in `source_trees` was exported with `git archive` and run
+  unmodified on seeds 501–530, `clean`. In each of them the defect list of
+  every seed equals the one in `results/v2/episodes_scripted.jsonl`
+  (`legacy_pool_501_530.<tree>.seeds_whose_defects_equal_committed_legacy_rows`)
+  and no seed fails the gate (`gate_failing_seeds`). The engine tree is
+  identical in all four source trees (`source_trees.*.engine_tree`): the
+  failure is not an oracle or engine regression.
+- **Answer to D059's second open question.** The current tree does not produce
+  the worlds the committed legacy rows were measured on. Under gen 2.2 the
+  defect list differs from the committed rows on the seeds listed in
+  `legacy_pool_501_530.worktree.seeds_whose_defects_differ_from_committed_legacy_rows`;
+  the class multiset is unchanged on every seed, which is why D059's
+  class-list comparison did not see it. Seed 521 is the only one where the
+  moved defect also falls outside what the oracle reads.
+- **The legacy pass was not a property of the generator.** The injector has
+  always drawn among all non-zero J100 rows, aggregates included
+  (`nonzero_j100_rows_not_analytic_over_nonzero_j100_rows`). The legacy pool's
+  J100 breaks (`seeds_with_j100_defect`) all landed on analytic rows. The
+  committed `n_fail: 0` is true of those worlds; it is not evidence that the
+  class is always recoverable.
+
+Decisions:
+
+- The legacy v2 pool is reproducible **from the legacy tags only**, and only
+  as far as the defect lists and the `clean` book-side gate were compared
+  here. `run_v2_ablation.py generate` on the current tree yields gen 2.2
+  worlds on seeds 501–530; they are not the legacy pool and must not be
+  reported under its name. `docs/REPRODUCTION.md` says so.
+- The oracle is not amended and the failing rerun is kept. D056 already
+  requires the aggregate-row check to be fixed, in a dated entry, before any
+  world of a new registration is generated. Added here for that entry: give
+  each injector its own stream derived from the seed and the class, so that a
+  change to one injector cannot move another class's defect.
+
+Not done, and not claimed:
+
+- Byte identity of the legacy worlds. No committed hash exists for them; only
+  defect lists and gate results were compared, on `clean` worlds. The
+  `mild_scan` and `noisy_scan` rows of the failing rerun were not regenerated
+  (no Tesseract on the machine); the gate reads only the book files and the
+  perfect OCR cache, so the three failures are read as one world under three
+  labels, which is an inference from the gate's inputs, not a rerun.
+- D053's note on a scripted row of seed 501 is not addressed.
+- Whether any legacy *score* would change on the gen 2.2 worlds. No arm was
+  run on them.
+
+Tests: `tests/test_legacy_seed521_diagnosis.py` pins the failure as it is
+(the gate misses exactly the J100 break; the row is not analytic; the break is
+in the file), the one-draw divergence, the counterfactual, the agreement of
+the artifact with a fresh probe, and — when the `prereg-v2` tag is present —
+the gen 2.0 tree regenerating the committed defects.
+
+Reversal clause: if a later probe finds a seed where a legacy tree does not
+reproduce the committed defect list, or a clone where the artifact does not
+rebuild (`build --check`), the "reproduces from legacy source" statement is
+withdrawn for that tree and this entry is amended by a dated entry. If the
+snapshot commit is not present in a clone, `build` records it under
+`skipped_refs` and `--check` reports drift there; the tags suffice for the
+tests. Removing the script, the test and the artifact restores the previous
+state; no registered artifact depends on them.

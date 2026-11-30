@@ -2,7 +2,7 @@
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
         provenance-gate frozen-gate export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
-        hf-artifacts hf-check hf-plan
+        hf-artifacts hf-check hf-plan paper-preflight paper-preflight-check
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -99,6 +99,12 @@ arxiv-package:  ## build the arXiv source package twice, compile it standalone, 
 
 arxiv-check:  ## same verification, then fail unless the package equals the committed manifest
 	uv run python scripts/verify_arxiv_package.py --check
+
+paper-preflight:  ## D078: build the paper, check metadata, macros, navigation, package and layout; write paper/arxiv/PREFLIGHT.json
+	uv run python scripts/paper_preflight.py
+
+paper-preflight-check:  ## D078: same checks, then fail unless the report equals the committed one
+	uv run python scripts/paper_preflight.py --check
 
 HF_REF ?= HEAD
 HF_OUT ?= dist/hf/malha-v2.2

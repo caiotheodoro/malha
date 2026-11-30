@@ -30,13 +30,13 @@
   "references": [
     "Xie, Tianbao et al. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments. NeurIPS Datasets and Benchmarks, 2024.",
     "Drouin, Alexandre et al. WorkArena: Measuring Compositional Reasoning of Web Agents for Knowledge Work. ICML, 2024.",
-    "Yao, Shunyu et al.. tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045, 2024.",
-    "The Terminal-Bench Team. Terminal-Bench: A Benchmark for AI Agents in Terminal Environments. 2025.",
-    "OpenAI. GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks. 2025.",
+    "Yao, Shunyu et al. tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045, 2024.",
+    "Merrill, Mike A. et al. Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces. arXiv:2601.11868, 2026.",
+    "Patwardhan, Tejal et al. GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks. arXiv:2510.04374, 2025.",
     "Zhou, Shuyan et al. WebArena: A Realistic Web Environment for Building Autonomous Agents. ICLR, 2024.",
-    "FinBalance Authors. FinBalance: Evaluating Accounting Agents on End-to-End Financial Bookkeeping. arXiv:2606.15949, 2026.",
-    "Mercor and Ramp. APEX-Accounting: Expert Accounting Benchmarks for Autonomous Agents. arXiv:2607.27189, 2026.",
-    "CAB Authors. CAB: Crypto Accounting Bench for Journal-Entry Reconstruction. arXiv:2609.14811, 2026.",
+    "Tumpati, Sasank et al. FinBalance: A Multi-Document Accounting Reconciliation Benchmark. arXiv:2606.15949, 2026.",
+    "Benchek, Julien et al. APEX-Accounting. arXiv:2607.27189, 2026.",
+    "Khattab, Kareem et al. Crypto Accounting Bench: Evaluating Frontier and Open-Weight Models on Crypto-Asset Accounting Tasks. arXiv:2609.14811, 2026.",
     "Chen, Zhiyu et al. FinQA: A Dataset of Numerical Reasoning over Financial Data. EMNLP, 2021.",
     "Loukas, Lefteris et al. FiNER: Financial Numeric Entity Recognition for XBRL Tagging. ACL, 2022.",
     "Elkan, Charles. The Foundations of Cost-Sensitive Learning. IJCAI, 2001.",
@@ -58,6 +58,18 @@
     {
       "relation": "cites",
       "identifier": "arXiv:2406.12045",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2601.11868",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2510.04374",
       "resource_type": "publication-preprint",
       "scheme": "arxiv"
     },

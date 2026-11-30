@@ -2691,3 +2691,59 @@ number is then left unused, not reassigned. Withdrawing D072 also withdraws
 the ported clauses and test above, which use its macros. If the integration is
 abandoned, the worker branches are unchanged and carry their original
 numbering.
+
+## D078 — paper preflight: a generated report, three navigation corrections, deposit references regenerated (2026-11-30)
+
+A final read of `paper/malha.tex` and `paper/malha.pdf` was done as a program
+plus a look at every rendered page. Nothing was submitted, uploaded, deposited
+or tagged. No result, interval, decision, status or sentence about a result
+changed; no file under `src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`,
+`PRE-REGISTRATION*` or the sealed result inputs was touched. Under `results/`
+one generated line changed: `results/provenance/tag_statement.json` records the
+last entry of this log, which is now this one.
+
+- **The check.** `scripts/paper_preflight.py` writes `paper/arxiv/PREFLIGHT.json`
+  and, from it, `docs/PAPER_PREFLIGHT.md` (`make paper-preflight`,
+  `make paper-preflight-check`). It compares title, authors, ORCIDs, date,
+  licences, keywords and references between the source, the PDF, `CITATION.cff`
+  and `.zenodo.json`; checks that every generated macro used is defined once in
+  a generated file and that every generated table the source reads equals its
+  copy under `results/`; checks the appendix guide against the floats of the
+  appendices and, after a build, every caption against the page its reference
+  prints; reads the build log, the fonts, the page sizes and the rendered
+  margins; and compares the arXiv manifest and the release indexes with the
+  paper in the tree. Its static part runs in `make validate` through
+  `tests/test_paper_preflight.py`. It reads no result number.
+- **What it found and what was changed.**
+  (1) The appendix guide said it lists every appendix table and figure and
+  omitted three tables (`tab:provtags`, `tab:v22fpcells`, `tab:v22fpbound`);
+  three rows were added. (2) Two unnumbered headings, the disclosures section
+  and the reference list, had no PDF bookmark; both now have one. (3) One
+  caption set accented text inside `\mathrm`, which LaTeX warns about; it now
+  uses `\text`, as the other occurrences do. (4) The `references` of
+  `.zenodo.json` named authors and titles for five entries that differ from
+  `paper/refs.bib`, whose header says those five were re-checked against
+  arxiv.org, and two arXiv identifiers were missing from
+  `related_identifiers`; both fields are now written from `refs.bib` by
+  `scripts/paper_preflight.py --write-zenodo` and checked against it.
+  The PDFs, the arXiv manifest and the provenance macros (the decision range
+  now ends at this entry) were rebuilt.
+- **What it found and what was not changed.** The paper's own abstract is longer
+  than arXiv's abstract field accepts; the report measures it and measures the
+  shorter abstract already in `CITATION.cff`, which fits. Which text goes in
+  the field is the authors' choice and none was written here. Negative numbers
+  in several generated tables are set with a hyphen where the prose macros use
+  a minus sign; changing that would change generated table files that the
+  reproduction check and the release indexes hash, for no change in content,
+  so it is reported per page and left. Macros that are generated and unused,
+  and three generated files the source does not read, are listed.
+- **Limits.** The release index and the Hugging Face index name the commit they
+  were built from; `paper/` has changed since, and the report lists the files.
+  They were not regenerated in this entry. Compilation on arXiv's TeX Live was
+  not run. The margin check renders at low resolution and bounds ink, not
+  legibility. The v1 tables with no generator header are not re-derived.
+
+Reversal clause: revert the five edits to `paper/malha.tex` and the two fields
+of `.zenodo.json`, rebuild the PDFs and `paper/arxiv/MANIFEST.json`, and remove
+the script, its test, its two outputs and the two Makefile targets. No result
+depends on any of it.

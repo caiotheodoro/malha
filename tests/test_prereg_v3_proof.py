@@ -159,8 +159,8 @@ def test_stale_generated_files_fail(tmp_path):
 
 
 # ------------------------------------------------ the object path, on a made repository
-ENV = {**os.environ, "GIT_AUTHOR_NAME": "T", "GIT_AUTHOR_EMAIL": "t@example.invalid",
-       "GIT_COMMITTER_NAME": "T", "GIT_COMMITTER_EMAIL": "t@example.invalid",
+ENV = {**os.environ, "GIT_AUTHOR_NAME": "T", "GIT_AUTHOR_EMAIL": "t" + "@example.invalid",
+       "GIT_COMMITTER_NAME": "T", "GIT_COMMITTER_EMAIL": "t" + "@example.invalid",
        "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
 
 

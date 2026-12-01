@@ -65,12 +65,88 @@ def test_wider_tiers_only_add_steps():
         assert wide[:len(narrow)] == narrow and len(wide) > len(narrow)
 
 
-def test_the_workflow_runs_a_tier_that_holds_every_gate_of_make_validate():
+def test_every_workflow_job_runs_a_tier_that_holds_every_gate_of_make_validate():
     wf = (ROOT / ".github/workflows/repro.yml").read_text()
-    tier = re.search(r"ci_validate\.py run --tier (\w+)", wf).group(1)
-    assert [s[0] for s in ci.TIERS[tier]][:len(ci.VALIDATE)] == [s[0] for s in ci.VALIDATE]
-    assert "continue-on-error" not in wf and "|| true" not in wf.split("Job summary")[0]
-    assert "fetch-depth: 0" in wf        # index-rebuild tests skip in a shallow clone
+    tiers = re.findall(r"ci_validate\.py run --tier (\w+)", wf)
+    # one job per committed hosted receipt, and one of them runs the widest tier
+    assert sorted(tiers) == sorted(ci.ACTIONS_RECEIPTS) and ci.TIER_ORDER[-1] in tiers
+    for tier in tiers:
+        assert [s[0] for s in ci.TIERS[tier]][:len(ci.VALIDATE)] == [s[0] for s in ci.VALIDATE]
+    assert "continue-on-error" not in wf
+    for job in re.split(r"\n  (?=[\w-]+:\n    runs-on:)", wf)[1:]:
+        assert "|| true" not in job.split("Job summary")[0]
+        assert "fetch-depth: 0" in job   # index-rebuild tests skip in a shallow clone
+        assert "if-no-files-found" in job
+    names = re.findall(r"name: (validation-receipt-\S*)\$\{\{ github\.sha \}\}", wf)
+    assert len(names) == len(set(names)) == len(tiers)   # artifact names are unique in a run
+
+
+def test_the_full_tier_compiles_the_paper_twice_over():
+    """`make arxiv-check` and `make paper-preflight-check` are the two gates that need TeX.
+    Neither is in `make validate`; the full tier is the only place a receipt records them."""
+    mk = (ROOT / "Makefile").read_text()
+    tex = [s for s in ci.TIERS["full"] if s not in ci.TIERS["extended"]]
+    assert [s[0] for s in tex] == ["arxiv_check", "paper_preflight_check"]
+    for name, cmd, needs in tex:
+        target = name.replace("_", "-")
+        assert cmd == ["make", target] and re.search(rf"^{target}:", mk, re.MULTILINE)
+        assert "pdflatex" in needs
+
+
+def test_an_uploaded_receipt_is_stored_only_for_the_head_and_a_tier_a_job_runs():
+    head = "a" * 40
+    assert ci.receipt_destination({"commit": head, "tier": "extended"}, head) == ci.ACTIONS_RECEIPT
+    full = ci.receipt_destination({"commit": head, "tier": "full"}, head)
+    assert full in ci.RECEIPTS and full != ci.ACTIONS_RECEIPT
+    assert ci.receipt_destination({"commit": "b" * 40, "tier": "full"}, head) is None
+    assert ci.receipt_destination({"commit": head, "tier": "validate"}, head) is None
+    assert ci.receipt_destination({"commit": head, "tier": "full"}, None) is None
+
+
+def test_fetch_stores_one_receipt_per_job_and_names_the_one_it_did_not_get(monkeypatch, tmp_path):
+    import io
+    import zipfile
+    head = "a" * 40
+
+    def zipped(tier, commit=head):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("validation_receipt.json", json.dumps({"commit": commit, "tier": tier}))
+            z.writestr("logs/lint.log", "x")
+        return buf.getvalue()
+
+    blobs = {1: zipped("extended"), 2: zipped("full", "b" * 40), 3: zipped("extended")}
+    monkeypatch.setattr(ci, "download_artifact", lambda art_id, token: blobs[art_id])
+    monkeypatch.setattr(ci, "ROOT", tmp_path)
+    (tmp_path / ci.CI_DIR).mkdir(parents=True)
+    arts = [{"id": i, "name": f"validation-receipt-{i}", "expired": False, "digest": f"d{i}"}
+            for i in blobs]
+    obs = {"branches": [{"remote_head": head, "runs_at_remote_head": [
+        {"id": 7, "status": "in_progress", "artifacts": arts},
+        {"id": 8, "status": "completed", "artifacts": arts}]}]}
+    msg = ci.fetch_actions_receipt(obs, "t")
+    assert [s["path"] for s in obs["actions_receipts"]] == [ci.ACTIONS_RECEIPT]
+    assert obs["actions_receipts"][0]["run_id"] == 8
+    assert obs["actions_receipts_missing"] == [ci.ACTIONS_RECEIPTS["full"]]
+    assert "not stored" in msg and (tmp_path / ci.ACTIONS_RECEIPT).is_file()
+    assert not (tmp_path / ci.ACTIONS_RECEIPTS["full"]).exists()
+
+
+def test_check_require_all_fails_when_a_receipt_is_absent(monkeypatch, tmp_path, capsys):
+    import argparse
+    monkeypatch.setattr(ci, "ROOT", tmp_path)
+    monkeypatch.setattr(ci, "content_tree_sha256", lambda ref="HEAD": "abc")
+    monkeypatch.setattr(ci, "dirty", list)
+    (tmp_path / ci.CI_DIR).mkdir(parents=True)
+    (tmp_path / ci.RECEIPT).write_text(json.dumps(receipt()))
+    assert ci.cmd_check(argparse.Namespace(receipt=None, require_all=False)) == 0
+    assert ci.cmd_check(argparse.Namespace(receipt=None, require_all=True)) == 1
+    assert f"MISSING ({ci.ACTIONS_RECEIPTS['full']})" in capsys.readouterr().out
+    for rel in ci.ACTIONS_RECEIPTS.values():
+        (tmp_path / rel).write_text(json.dumps(receipt()))
+    assert ci.cmd_check(argparse.Namespace(receipt=None, require_all=True)) == 0
+    (tmp_path / ci.ACTIONS_RECEIPT).write_text(json.dumps(receipt(content_tree_sha256="old")))
+    assert ci.cmd_check(argparse.Namespace(receipt=None, require_all=True)) == 1
 
 
 def test_a_green_receipt_for_this_tree_has_no_problem():

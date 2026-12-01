@@ -1557,7 +1557,7 @@
       "point": -926.8493333333333
     }
   },
-  "decision_entry": "docs/DECISIONS.md D078",
+  "decision_entry": "docs/DECISIONS.md D086",
   "generated_by": "scripts/posthoc_positional_guess.py",
   "h5_agent": "agent_v2_fixed+glm-flash",
   "inputs": {

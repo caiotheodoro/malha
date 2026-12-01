@@ -2692,7 +2692,7 @@ the ported clauses and test above, which use its macros. If the integration is
 abandoned, the worker branches are unchanged and carry their original
 numbering.
 
-## D078 (wave-3 lane `adversarial-v22`) — POST HOC: a rule that opens no scan is scored on the delivery-cutoff class; the registered H5 margin is matched by a positional guess (2026-11-30)
+## D086 (wave-3 lane `adversarial-v22`) — POST HOC: a rule that opens no scan is scored on the delivery-cutoff class; the registered H5 margin is matched by a positional guess (2026-11-30)
 
 Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`, and no

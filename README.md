@@ -95,7 +95,7 @@ v2.2 (`PRE-REGISTRATION-V3.md`, registered as `prereg-v3`; which tags a clone ho
 - **The false positives are still not audited by hand (D064).** 483 agent false positives are listed, 218 are sampled on blind sheets, 0 have been judged. As a bound only: if an auditor upheld every agent-originated one, H1 would read +1,192 [+438, +2,101] and H5 +7,889 [+3,885, +12,175].
 <!-- END GENERATED: v22-posthoc -->
 
-**H5 is also matched by a guess (post hoc, D078).** In the regenerated worlds the delivery-cutoff defect is always on one of the last two delivery slips by file name. A rule that opens no scan and flags those slips, added to the strong floor, leaves the H5 contrast unresolved, and at the registered prices the guess pays. No agent arm scored that way; the finding is about the instrument. Figures, generated: `results/v22/posthoc_positional/SUMMARY.md`.
+**H5 is also matched by a guess (post hoc, D086).** In the regenerated worlds the delivery-cutoff defect is always on one of the last two delivery slips by file name. A rule that opens no scan and flags those slips, added to the strong floor, leaves the H5 contrast unresolved, and at the registered prices the guess pays. No agent arm scored that way; the finding is about the instrument. Figures, generated: `results/v22/posthoc_positional/SUMMARY.md`.
 
 **What is and is not reproducible from the repository**
 

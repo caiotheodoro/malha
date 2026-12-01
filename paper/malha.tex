@@ -115,7 +115,7 @@
 \input{tables/v22_prose_macros}
 % post hoc figures of D062--D065, one macro each (scripts/build_v22_posthoc_digest.py)
 \input{tables/v22_posthoc_macros}
-% post hoc positional guess on the delivery-cutoff class (scripts/posthoc_positional_guess.py, D078)
+% post hoc positional guess on the delivery-cutoff class (scripts/posthoc_positional_guess.py, D086)
 \input{tables/v22_positional_macros}
 % tag state and decision range: generated from results/provenance/tag_audit.json
 \input{tables/provenance_macros}
@@ -1365,7 +1365,7 @@ world, percentile 95\% interval; positive means the agent is cheaper.}
 \label{tab:v22datefloor}
 \end{table}
 
-\emph{Against a rule that opens no scan (post hoc, D078).} The scan plan gives
+\emph{Against a rule that opens no scan (post hoc, D086).} The scan plan gives
 every regenerated world \vppSlips{} delivery slips, two of them drawn from December
 sales, and the injector places the delivery-cutoff defect on a December slip. By
 file name the defect slip is therefore one of the last two in all
@@ -1409,7 +1409,7 @@ registered as a floor.
 \centering\footnotesize
 \vtwotwotable[L{62pt}L{58pt}R{30pt}R{30pt}R{92pt}L{48pt}R{92pt}R{52pt}]{tables/v22_posthoc_positional}{The strong floor plus a positional guess that opens no scan,
 against the agents, in the three cells where an agent was measured.}
-\caption{Post hoc (D078): the strong floor (\texttt{ocr\_rules\_book4}) with a
+\caption{Post hoc (D086): the strong floor (\texttt{ocr\_rules\_book4}) with a
 guess of \texttt{scan\_cutoff\_delivery} on the last one (\texttt{+last1}) or last
 two (\texttt{+last2}) delivery slips by file name; no scan is opened. Only the
 first row is a registered reading. ``Value'' is
@@ -1565,7 +1565,7 @@ hold on real scans. The deskew recipe was chosen on development seeds and raises
 on clean images. In the regenerated worlds the delivery-cutoff defect always sits on
 one of the later delivery receipts by document number (found in an independent check
 of the pools), a positional prior an agent could use without reading the scan.
-Tested post hoc (D078, Table~\ref{tab:v22positional}): a rule that flags the last
+Tested post hoc (D086, Table~\ref{tab:v22positional}): a rule that flags the last
 two slips by file name and opens nothing finds all \vppTwoTP{} defects of the H5
 cell at \vppTwoFP{} false positives and, added to the strong floor, leaves the H5
 contrast \vppTwoVerdict{} (\vppTwoDelta{} \vppTwoCI{}). No agent arm in the cells
@@ -1880,7 +1880,7 @@ this paper does not use: a post hoc audit of generator texture, the diagnosis of
 legacy gate failure, a backtest of the cost estimates for the unmeasured cells,
 evidence sheets for the hand audit that is still not done, and release packaging.
 D073 replaces the tag statement of this appendix with what the tag audit observed,
-and D077 records how these were merged. D078 is post hoc: a rule that opens no scan,
+and D077 records how these were merged. D086 is post hoc: a rule that opens no scan,
 scored on the delivery-cutoff class (\S\ref{sec:v22}). The per-world counts, the replication table in \S\ref{sec:v22} and
 Tables~\ref{tab:v22floormatrix}--\ref{tab:v22costdetail} are not part of the
 registered analysis.

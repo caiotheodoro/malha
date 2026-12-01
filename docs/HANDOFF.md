@@ -19,7 +19,7 @@
 >   cannot come from a surface format, and a floor frozen before that slice is seen,
 >   were not built.
 >   A rule that opens no scan and flags the last two delivery slips by file name
->   also leaves that contrast unresolved (post hoc, D078,
+>   also leaves that contrast unresolved (post hoc, D086,
 >   `results/v22/posthoc_positional/SUMMARY.md`): the generator's scan plan gives the
 >   class a positional prior, and at the registered prices a guess on it pays. No
 >   agent arm scored that way. A new pool must remove the prior or register the guess

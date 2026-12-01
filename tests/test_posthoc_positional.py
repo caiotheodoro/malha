@@ -1,4 +1,4 @@
-"""D078: the post hoc positional guess on the delivery-cutoff class.
+"""D086: the post hoc positional guess on the delivery-cutoff class.
 
 The slow part (a fresh build compared with the committed outputs) is one test;
 the others read the committed artifact."""
@@ -63,7 +63,7 @@ def test_registered_h5_is_unchanged_and_everything_else_is_post_hoc(art):
     p = reg["hypotheses"]["H5"]["primary"]
     r = art["cells"]["v22_subtle|clean"]["registered_h5_frozen_floor_vs_agent"]
     assert r["point"] == pytest.approx(p["point"]) and r["ci95"] == p["ci95"]
-    assert art["status"] == "post_hoc" and "D078" in art["decision_entry"]
+    assert art["status"] == "post_hoc" and "D086" in art["decision_entry"]
     for c in art["cells"].values():
         for v in c["guess"].values():
             for base in (art["strong_floor"], art["no_scan_floor"]):
@@ -112,7 +112,7 @@ def test_paper_uses_generated_macros_and_no_longer_says_untested(art):
     flat = " ".join(tex.split())
     assert "\\input{tables/v22_positional_macros}" in tex
     assert "whether any arm does was not tested" not in flat
-    assert "tab:v22positional" in tex and "D078" in tex
+    assert "tab:v22positional" in tex and "D086" in tex
     macros = (REPO / "paper/tables/v22_positional_macros.tex").read_text()
     assert macros == P.macros_tex(art)
     defined = set(re.findall(r"\\newcommand\{\\(vpp\w+)\}", macros))
@@ -122,9 +122,9 @@ def test_paper_uses_generated_macros_and_no_longer_says_untested(art):
     abstract = flat.split("\\begin{abstract}")[1].split("\\end{abstract}")[0]
     assert "\\vppTwoDelta{} \\vppTwoCI{} against the agent (post hoc" in abstract
     lim = flat.split("\\section{Limitations}")[1].split("\\section{Conclusion}")[0]
-    assert "Tested post hoc (D078" in lim
+    assert "Tested post hoc (D086" in lim
     for doc in ("README.md", "docs/HANDOFF.md", "docs/RED-TEAM.md", "docs/DECISIONS.md"):
-        assert "D078" in (REPO / doc).read_text(), doc
+        assert "D086" in (REPO / doc).read_text(), doc
     assert "posthoc_positional_guess.py" in (REPO / "scripts/rebuild_v22.sh").read_text()
 
 

@@ -174,19 +174,19 @@ release-refresh:  ## rebuild both committed indexes from HEAD and re-plan agains
 	$(MAKE) hf-artifacts HF_REF=HEAD
 	$(MAKE) hf-check hf-plan
 
-hf-publish:  ## the one command (D095, D099): refuses a head that is not closed (make release-order); then rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them
+hf-publish:  ## the one command (D095, D107): refuses a head that is not closed (make release-order); then rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them
 	uv run python scripts/release_ordering.py publish --dir $(HF_OUT) --index $(HF_INDEX) $(HF_PUBLISH_FLAGS)
 
-release-order:  ## D099: where HEAD stands in the closing order (index, preflight, cross-gzip receipt, CI receipts) and the next command; exit 0 only when closed
+release-order:  ## D107: where HEAD stands in the closing order (index, preflight, cross-gzip receipt, CI receipts) and the next command; exit 0 only when closed
 	@uv run python scripts/release_ordering.py status
 
-release-order-check:  ## D099: what holds on any branch: the layers are disjoint, the layer files name one commit, no prose claims a publish (also in the test suite)
+release-order-check:  ## D107: what holds on any branch: the layers are disjoint, the layer files name one commit, no prose claims a publish (also in the test suite)
 	@uv run python scripts/release_ordering.py invariants
 
-release-close:  ## D099: at a head where every layer holds, dry-run the publish against the public remotes and write results/ci/RELEASE_CLOSURE.json; uploads nothing; commit results/ci/ afterwards
+release-close:  ## D107: at a head where every layer holds, dry-run the publish against the public remotes and write results/ci/RELEASE_CLOSURE.json; uploads nothing; commit results/ci/ afterwards
 	uv run python scripts/release_ordering.py close $(RELEASE_CLOSE_FLAGS)
 
-release-closure-check:  ## D099: fail unless HEAD is closed and the committed closure record is about its contents
+release-closure-check:  ## D107: fail unless HEAD is closed and the committed closure record is about its contents
 	@uv run python scripts/release_ordering.py check
 
 HF_OTHER_PYTHON ?=

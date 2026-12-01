@@ -1,4 +1,4 @@
-"""D099: the order in which a release head is closed is fixed, every check in it compares
+"""D107: the order in which a release head is closed is fixed, every check in it compares
 contents, and a head is `closed` only when all of them hold at one commit."""
 from __future__ import annotations
 
@@ -283,7 +283,7 @@ def test_prose_cannot_say_the_folder_is_published_without_an_upload_receipt(clos
 
 def test_publish_refuses_a_head_that_is_not_closed_before_anything_is_built(monkeypatch, capsys):
     calls = []
-    monkeypatch.setattr(ro, "check", lambda: ["release ordering (D099): OPEN; next: make x"])
+    monkeypatch.setattr(ro, "check", lambda: ["release ordering (D107): OPEN; next: make x"])
     monkeypatch.setattr(ro.subprocess, "run", lambda cmd, **kw: calls.append(cmd) or
                         subprocess.CompletedProcess(cmd, 3))
     with pytest.raises(SystemExit, match="not a closed release head"):

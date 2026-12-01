@@ -1,4 +1,4 @@
-"""The order in which a release head is closed, and whether HEAD is closed (D099).
+"""The order in which a release head is closed, and whether HEAD is closed (D107).
 
 Five kinds of committed file are written about a commit and so cannot be part
 of it: the release indexes, the paper preflight that quotes them, the
@@ -66,7 +66,7 @@ import hf_cross_gzip as cg
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-release-closure/1"
-DECISION = "D099"
+DECISION = "D107"
 HF_INDEX = "release/hf-v2.2"
 GH_INDEX = "release/v22-exploratory"
 INDEXES = {HF_INDEX: "MANIFEST.json", GH_INDEX: "RELEASE.json"}
@@ -579,7 +579,7 @@ def cmd_publish(a) -> int:
         raise SystemExit(
             "HEAD is not a closed release head, so nothing was rebuilt, planned or uploaded. "
             "Follow docs/RELEASE_ORDERING.md from the step named above. --allow-stale skips this "
-            "check and publishes the commit the index names, as before D099.")
+            "check and publishes the commit the index names, as before D107.")
     cmd = [sys.executable, "scripts/build_hf_artifacts.py", "publish", "--index", a.index,
            "--dir", a.dir, "--allow-stale"] + (["--dry-run"] if a.dry_run else [])
     return subprocess.run(cmd, cwd=ROOT, check=False).returncode

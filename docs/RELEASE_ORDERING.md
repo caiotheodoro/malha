@@ -1,6 +1,6 @@
 # Closing a release head: the order, and what each step may name
 
-`docs/DECISIONS.md` D099. The script is `scripts/release_ordering.py`; its tests are
+`docs/DECISIONS.md` D107. The script is `scripts/release_ordering.py`; its tests are
 `tests/test_release_ordering.py`. No count, size or digest is typed here: they are in
 the generated files this page names.
 

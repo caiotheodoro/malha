@@ -4297,7 +4297,7 @@ upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
 stale until it is rerun. If the integration is abandoned, the worker
 branches are unchanged and carry their original numbering.
 
-## D099 (wave-5 lane `hf-ordering-release`) — the order in which a release head is closed; a closure verdict that can hold at one commit; `make hf-publish` asks for it (2026-12-01)
+## D107 (wave-5 lane `hf-ordering-release`) — the order in which a release head is closed; a closure verdict that can hold at one commit; `make hf-publish` asks for it (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

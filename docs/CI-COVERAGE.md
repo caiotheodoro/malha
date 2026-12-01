@@ -55,7 +55,7 @@ keeps the receipts current:
    that commit and at no later one that changes another file.
 
 When the head also carries release indexes, these four steps are step 4 of
-`docs/RELEASE_ORDERING.md` (D099): the indexes, the paper preflight and the
+`docs/RELEASE_ORDERING.md` (D107): the indexes, the paper preflight and the
 cross-gzip receipt are committed before C, and `make release-order` says which
 of them C is missing.
 

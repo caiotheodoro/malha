@@ -3444,3 +3444,81 @@ number is then left unused, not reassigned. Withdrawing D079 returns the
 Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
+
+## D088 (wave-4 lane `hf-determinism-fix`) — POST HOC: the Hugging Face folder is built with other gzip implementations and the D079 statement is measured, not only asserted (2026-12-01)
+
+Post-freeze entry outside the frozen set. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. `scripts/build_release.py`,
+`scripts/build_hf_artifacts.py`, `tests/test_hf_artifacts.py` and the committed
+indexes under `release/` are not changed, so `hf-check` and the rebuild test
+are exactly as D079 left them. No episode was run or rescored and no result
+number changes. Nothing was uploaded, tagged, deposited or published. This is
+an engineering measurement of the release packaging; it is not evidence about
+any hypothesis.
+
+- **Why.** The wave-3 verifier found the D079 blocker closed and listed, as
+  still open, that archive equality across gzip implementations was
+  unmeasured. D079 says so itself under Limits: the branch in which gzip
+  writes other bytes was exercised only by changing the compression level of
+  one zlib, on a small test repository. The statement that the folder is a
+  function of the commit and of gzip's bytes, with the gzip-dependent files
+  declared, had never met a second implementation or the real commit.
+- **What was done.** `scripts/hf_cross_gzip.py measure` builds the folder from
+  the commit the committed index names, once per compressor, by replacing
+  only `build_release.gz_bytes`: the release call, another level of the
+  standard library, and the other implementations the machine had (the
+  `gzip` program, zlib-ng, ISA-L, and the release call under a second Python
+  with another zlib). The two extra Python packages were installed into a
+  scratch directory for the run and are not project dependencies; a machine
+  without them measures the rest and lists them as not measured. For each
+  build it records whether `verify` accepts the folder, whether every tar
+  digest and the commit-invariant digest equal the reference build's, whether
+  the `gzip` program decompresses every archive to its `tar_sha256`, which
+  files differ, which fields of `RELEASE.json` differ, whether the text files
+  that quote an archive differ in digits and digests only, and how
+  `verify --index` names the difference from the reference build. The
+  receipt is `results/release/hf_cross_gzip.json`; the generated note is
+  `docs/HF_CROSS_GZIP.md`. Which compressors wrote other bytes, which wrote
+  the reference's bytes, and every count are in those two files and are not
+  repeated here.
+- **What the measurement corrected.** The D079 test asserts that another gzip
+  output changes exactly the declared files. That holds for another level.
+  It is not the general rule: on the test repository zlib-ng wrote some
+  archives with the reference's bytes and others not, so the files that
+  differ are a subset of the declared list. The rule the receipt checks is
+  the stricter correct one: no file outside the declared list differs; the
+  declared files that quote an archive all differ exactly when an archive
+  does; the archives counted as differing are the archives listed. The D079
+  test is left as it is, because its level-1 case does change every archive.
+- **Receipt semantics.** The receipt keeps apart what is a function of the
+  commit (the invariant digest, the tar digests, the declared list) and what
+  was observed on one machine (compressor versions, archive sizes and
+  digests). Nothing observed is compared on another machine, which is the
+  mistake D079 removed and this entry does not repeat. `make
+  hf-cross-gzip-check`, and the test that runs it, re-derive every verdict
+  from the recorded rows, require the note to be what the receipt renders to,
+  require that at least one build wrote other archive bytes, and fail when
+  `build_release.py`, `build_hf_artifacts.py` or the measuring script is no
+  longer the file that was measured. They do not fail when the index is
+  rebuilt from a later commit with the same builders: the property belongs to
+  the builders, and the receipt names the commit it used. On every machine
+  the test suite repeats the measurement on a small repository with whatever
+  compressors are present.
+- **Mutation tests** (`tests/test_hf_cross_gzip.py`). A gzip-dependent value
+  written into `VERSIONS.json`, a file outside the declared list, yields a
+  folder that `verify` accepts and a row that fails. A compressor that
+  changes one byte of the stream, or stamps the gzip header, stops the build.
+  Each recorded failure, set alone, fails the row and the check. A forged
+  summary, a changed builder digest, a receipt in which no archive differs
+  and a commit-determined value that differs between rows are each refused.
+- **Limits.** One machine and the compressors it had. Steps that read only
+  the commit (reading the tree and the gates) run once per measurement and
+  are reused for each build. Two zlib builds writing equal archives is an
+  observation about those two builds. No claim is made about a compressor
+  that was not run. The upload has still never been executed.
+
+Reversal clause: delete `scripts/hf_cross_gzip.py`,
+`tests/test_hf_cross_gzip.py`, `results/release/hf_cross_gzip.json`,
+`docs/HF_CROSS_GZIP.md` and the two Makefile targets, and keep this entry; the
+D079 limit then stands as written.

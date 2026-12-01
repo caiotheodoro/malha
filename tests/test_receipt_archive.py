@@ -125,8 +125,15 @@ def test_the_run_on_the_pushed_wave_5_head_is_stored_and_kept_apart_from_the_rec
 
 
 def test_no_archived_record_is_rendered_against_head_or_from_the_slot(monkeypatch):
+    assert cr.ARCHIVED == set(ri.ARCHIVE)
     for wave, (src, ref, out) in cr.WAVES.items():
-        assert wave in cr.ARCHIVED and wave in ri.ARCHIVE
+        if wave not in cr.ARCHIVED:
+            # the wave whose receipts are the top-level slot (D120): about HEAD, from the slot,
+            # and in no archive directory until a later wave archives it
+            assert ref == "HEAD" and src == CI and out.parent == CI
+            assert not (CI / wave).exists()
+            continue
+        assert wave in ri.ARCHIVE
         assert re.fullmatch(r"[0-9a-f]{40}", ref), "an archived record names a commit, not HEAD"
         assert src == CI / wave and out.parent == CI
     if not all(_has(c) for c in COMMITS):

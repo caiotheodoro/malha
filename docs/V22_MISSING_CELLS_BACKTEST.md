@@ -42,9 +42,8 @@ The plan's mean figure multiplied by the smallest and largest backtest ratio of 
 
 | open cell | pattern | plan tokens (mean) | tokens at the backtest ratio range | plan list price (mean) | list price at the backtest ratio range |
 |---|---|---|---|---|---|
-| `vlm/v22/mild_scan` | `vlm_own_prefix` | 745,911 | 735,841 to 766,349 | $0.15 | $0.15 to $0.16 |
 | `agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash` | none | 23,813,910 | not backtested: no measured cell pairs a k=1 reference on the regenerated pool with a k=3 target on the legacy pool | $4.04 | not backtested |
-| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | `own_prefix` | 5,714,154 | 5,061,026 to 6,186,143 | no list price | no list price |
+| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | `own_prefix` | 2,993,128 | 2,651,013 to 3,240,360 | no list price | no list price |
 | `agent/v22/noisy_scan/agent_v2_sql+deepseek` | `cross_variant` | 8,163,077 | 6,269,243 to 10,628,326 | no list price | no list price |
 
 ## Limits

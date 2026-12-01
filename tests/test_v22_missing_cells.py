@@ -483,6 +483,81 @@ def test_journal_summary_shows_a_killed_run_and_what_it_had_spent(tree, monkeypa
     assert runs[1]["new_ok"] == 26
 
 
+# ------------------------------------------------------------------- D104
+class _Clock:
+    """A clock the stub launcher advances: no test sleeps."""
+
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+
+def _timed_stub(clock, seconds, rows_for=lambda s, k: OK):
+    inner, calls = _stub(rows_for)
+
+    def launch(argv):
+        clock.t += seconds
+        return inner(argv)
+    return launch, calls
+
+
+def test_wall_limit_stops_between_launches_and_keeps_every_row(tree, monkeypatch):
+    """Launches take 60 s. A 2.5 minute limit admits the first (elapsed 0),
+    the second (60 + 60 <= 150) and refuses the third (120 + 60 > 150): the
+    stop comes before a launch, never inside one."""
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    clock = _Clock()
+    launch, calls = _timed_stub(clock, 60.0)
+    assert M.cmd_run(_args(max_usd=10.0, max_wall_min=2.5, clock=clock), launch) == M.EXIT_STOP
+    assert len(calls) == 2 and M.shard_status(SUBTLE, 0, 2)["ok"] == 8
+    jr = M.read_rows(tree / M.JOURNAL)
+    assert jr[0]["max_wall_min"] == 2.5
+    assert [b["launch_wall_s"] for b in jr if "batch" in b] == [60.0, 60.0]
+    end = jr[-1]
+    assert end["event"] == "end" and end["exit"] == M.EXIT_STOP
+    assert end["outcomes"] == {SUBTLE["id"]: "wall"} and end["wall_s"] == 120.0
+    # every row the launches wrote is in the measured spend of the end row
+    assert end["spent_usd"] == pytest.approx(0.8)
+    assert M.journal_summary(jr)[0]["finished"]
+    # the same command without the limit finishes and repeats no world
+    assert M.cmd_run(_args(max_usd=10.0), launch) == M.EXIT_OK
+    for i in (0, 1):
+        rows = M.read_rows(tree / M.shard_file(SUBTLE, i, 2))
+        assert sorted(r["seed"] for r in rows) == M.shard_seeds(list(range(701, 731)), i, 2)
+
+
+def test_stop_file_stops_before_the_next_launch_and_is_left_alone(tree, monkeypatch):
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    stop = tree / M.STOP_FILE
+    inner, calls = _stub(lambda s, k: OK)
+
+    def launch(argv):
+        rc = inner(argv)
+        if len(calls) == 1:  # the operator asks for a stop while the first launch runs
+            stop.parent.mkdir(parents=True, exist_ok=True)
+            stop.write_text("")
+        return rc
+    assert M.cmd_run(_args(max_usd=10.0), launch) == M.EXIT_STOP
+    assert len(calls) == 1 and M.shard_status(SUBTLE, 0, 2)["ok"] == 4
+    end = M.read_rows(tree / M.JOURNAL)[-1]
+    assert end["outcomes"] == {SUBTLE["id"]: "stop_file"} and end["spent_usd"] == pytest.approx(0.4)
+    # the file is the operator's: the guard neither removes it nor runs past it
+    assert stop.exists()
+    assert M.cmd_run(_args(max_usd=10.0), launch) == M.EXIT_STOP and len(calls) == 1
+    stop.unlink()
+    assert M.cmd_run(_args(max_usd=10.0), launch) == M.EXIT_OK
+    assert M.agent_cell(SUBTLE)["complete"]
+
+
+def test_wall_limit_must_be_positive_and_writes_nothing(tree, monkeypatch, capsys):
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    launch, calls = _stub(lambda s, k: OK)
+    assert M.cmd_run(_args(max_usd=10.0, max_wall_min=0), launch) == M.EXIT_USAGE
+    assert not calls and not (tree / M.JOURNAL).exists()
+
+
 def test_committed_journal_has_no_unfinished_run_and_no_passed_cap():
     """The runs that produced the committed post hoc rows: every invocation has
     its `end` row and none measured more than a cap it was given."""

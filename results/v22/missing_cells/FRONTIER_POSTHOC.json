@@ -31,23 +31,13 @@
    "worlds_with_fp": 21
   },
   "agent_v2_ledger+deepseek": {
-   "completion_tokens": 176191,
-   "fn": 6,
-   "fp": 9,
-   "fp_per_episode": 1.0,
-   "mean_neutral_loss": "1388.85",
-   "mean_tool_calls": 25.78,
+   "completion_tokens": 360388,
+   "fn": 14,
+   "fp": 23,
+   "fp_per_episode": 1.2105,
+   "mean_neutral_loss": "3752.06",
+   "mean_tool_calls": 25.53,
    "missing_seeds": [
-    617,
-    621,
-    623,
-    625,
-    627,
-    629,
-    631,
-    633,
-    635,
-    637,
     639,
     641,
     643,
@@ -60,11 +50,11 @@
     657,
     659
    ],
-   "n_worlds": 9,
-   "prompt_tokens": 2369223,
-   "recall_pooled": 0.625,
-   "tp": 10,
-   "worlds_with_fp": 5
+   "n_worlds": 19,
+   "prompt_tokens": 4789622,
+   "recall_pooled": 0.6316,
+   "tp": 24,
+   "worlds_with_fp": 12
   },
   "agent_v2_sql+deepseek": {
    "n_worlds": 0
@@ -101,7 +91,7 @@
  "completeness": {
   "agent_v2_ledger+deepseek": {
    "complete": false,
-   "ok": 9,
+   "ok": 19,
    "planned": 30
   },
   "agent_v2_sql+deepseek": {
@@ -113,27 +103,27 @@
  "contrasts": {
   "F1_book4_minus_ledger_deepseek": {
    "ci95": [
-    -2417.4,
-    -177.6
+    -4922.46,
+    -591.63
    ],
    "complete": false,
-   "mean_diff": -1148.6,
-   "n_paired": 9,
+   "mean_diff": -2419.96,
+   "n_paired": 19,
    "reading": "incomplete: fewer than 27 paired worlds; no reading",
    "worlds_a_gt_b": 2,
-   "worlds_a_lt_b": 6
+   "worlds_a_lt_b": 15
   },
   "F2_glmflash_fixed_minus_ledger_deepseek": {
    "ci95": [
-    -1609.09,
-    -81.36
+    -4680.23,
+    -353.64
    ],
    "complete": false,
-   "mean_diff": -683.51,
-   "n_paired": 9,
+   "mean_diff": -2136.69,
+   "n_paired": 19,
    "reading": "incomplete: fewer than 27 paired worlds; no reading",
-   "worlds_a_gt_b": 2,
-   "worlds_a_lt_b": 6
+   "worlds_a_gt_b": 3,
+   "worlds_a_lt_b": 13
   },
   "H2v2_sql_minus_ledger_fp": {
    "n_paired": 0,
@@ -145,27 +135,27 @@
   },
   "context_malha_rules_minus_ledger_deepseek": {
    "ci95": [
-    681.79,
-    15976.27
+    43.94,
+    7956.79
    ],
    "complete": false,
-   "mean_diff": 8151.56,
-   "n_paired": 9,
+   "mean_diff": 3779.33,
+   "n_paired": 19,
    "reading": "incomplete: fewer than 27 paired worlds; no reading",
-   "worlds_a_gt_b": 5,
-   "worlds_a_lt_b": 3
+   "worlds_a_gt_b": 9,
+   "worlds_a_lt_b": 8
   }
  },
  "error_rows": {
   "agent_v2_ledger+deepseek": {
-   "quota": 6
+   "quota": 9
   }
  },
  "generated_by": "scripts/build_v22_frontier_posthoc.py",
  "inputs": [
   {
    "path": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
-   "sha256": "9765d8fc033638aea9dc604c8314702f97139fec2c2d3d6215fffcb46173071c"
+   "sha256": "5f2e07fea41960b927a06b4fb12eac2b627064c5c1b033aa1733e2395f3b8af9"
   },
   {
    "path": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",

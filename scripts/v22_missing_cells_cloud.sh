@@ -16,8 +16,9 @@
 #      matches (no model call);
 #   4. `run --dry-run`: the commands and what the caps admit (no model call);
 #   5. `run`: the budget-guarded resume. Exit 75 = provider usage window
-#      closed, exit 5 = budget reached; in both cases run the same command
-#      again later, finished units are skipped.
+#      closed, exit 5 = budget reached, exit 6 = stopped between launches by
+#      --max-wall-min or the stop file (D104); in each case run the same
+#      command again later, finished units are skipped.
 #      With `--canary` (D091) each cell starts one unit at a time until one
 #      unit of it has been measured in this invocation.
 #   6. `plan`: recount from the files on disk and rewrite the ledger.
@@ -69,6 +70,7 @@ $PY scripts/v22_missing_cells.py plan
 case $rc in
   0)  echo "run finished: every chosen cell is complete or was already" ;;
   5)  echo "budget reached (exit 5): rerun with a new budget; finished units are skipped" ;;
+  6)  echo "stopped between launches (exit 6, --max-wall-min or stop file): rerun the same command; finished units are skipped" ;;
   75) echo "provider usage window closed (exit 75): rerun the same command after the reset" ;;
   *)  echo "run stopped with exit $rc: see results/v22/missing_cells/run_journal.jsonl" ;;
 esac

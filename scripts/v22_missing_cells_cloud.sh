@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Operator-free run of open v2.2 cells on a fresh machine (docs/DECISIONS.md D078).
+# Operator-free run of open v2.2 cells on a fresh machine (docs/DECISIONS.md D081).
 #
 #   OPENCODE_API_KEY=... bash scripts/v22_missing_cells_cloud.sh \
 #       --cells <id>[,<id>...] --max-usd <USD> [--max-tokens <N>] [--headroom 1.5] [...]

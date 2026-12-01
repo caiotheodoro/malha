@@ -55,7 +55,7 @@ def test_shard_partition_and_arguments_match_the_runner():
         "results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/"
         "shard-00-of-02.jsonl")
     assert (REPO / M.lane_file(FRONTIER, 0, 2)).exists()
-    # D078: the resume writes under the post hoc root, never into the lane directories
+    # D081: the resume writes under the post hoc root, never into the lane directories
     assert str(M.shard_file(SUBTLE, 0, 2)) == (
         "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/"
         "agent_v2_fixed+glm-flash/shard-00-of-02.jsonl")
@@ -248,7 +248,7 @@ def test_dry_run_reports_what_the_caps_admit_and_spends_nothing(tree, monkeypatc
     assert not list(tree.glob("results/v22/**/v22_subtle/**/*.jsonl"))
 
 
-# ------------------------------------------------- D078: overshoot, journal, prepare
+# ------------------------------------------------- D081: overshoot, journal, prepare
 def test_guard_charge_follows_the_largest_unit_seen_in_this_run(tree, monkeypatch):
     """Reference maximum is 0.10 USD / 1000 tokens. The first batch costs three
     times that per episode. Charged at the reference alone, a cap of 2.0 would

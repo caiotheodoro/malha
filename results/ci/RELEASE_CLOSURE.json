@@ -1,0 +1,166 @@
+{
+ "decision": "D107",
+ "layer_files_sha256": {
+  "ci": {
+   "results/ci/W4_CLOSING.md": "dc7f987380290c2886db600e5e7363bf8f92e96149f0d2d83650fea8c0e9cc27",
+   "results/ci/W5_CLOSING.md": "fa44d0ae7dbe03bdb23d51df19561657268e61f6328257039a0ad9656bb482d9",
+   "results/ci/closing_record.py": "4aab79553bf2ec4600f9cc0c7d05dd3c44b793730a131106d202e8c816f4a971",
+   "results/ci/fresh_clone_run.json": "28a665e1ddb21d15267dd2c21a8d7434df4d8d42f2c0b5800f4aaee020eeeb97",
+   "results/ci/github_actions_full_receipt.json": "9a55f6fd57e552f26c9f95b5bdfdfc5c0d7850de32d8cda053829bd3f93066c2",
+   "results/ci/github_actions_receipt.json": "4cd463a34d9e80682b45801f6837c4c6e38eb28938a2f1f3fd6d851267b1b922",
+   "results/ci/github_observation.json": "f311d5d06655ebe571c95cd0b5b6af73e0536ef00ab75f7621547b8b23b0063d",
+   "results/ci/validation_receipt.json": "fcafaa87ff9fee31e4dc1826a24e96599e6c3eec6acb2ea74b4ed60dc3a0dec9",
+   "results/ci/w4/github_actions_full_receipt.json": "666610788b4d78a862af59bcf815e1bb37d687403d72439b8ba47d6944b27466",
+   "results/ci/w4/github_actions_receipt.json": "aa44052f5afe73de5ec86b2a40c24a3d0592bf6b433c51fa47ddf044d3339cb7",
+   "results/ci/w4/github_observation.json": "fc5de016be160802391756164c9d4ded1c7d61d1bbab5bcc822e7df5fdedf28e"
+  },
+  "cross_gzip": {
+   "docs/HF_CROSS_GZIP.md": "b2c2593e539c3402f54aba4064251cdf3ab3eee304a2cc67282a5dec6f4f93ac",
+   "results/release/hf_cross_gzip.json": "163c464cd770f1b8ad2f6e95e74638cb2fca3427b48a28bda2b7048fb9ffc0c7"
+  },
+  "index": {
+   "release/hf-v2.2/BUILDINFO.json": "0f46a3defe5235ceb3cfe78ccdf26f859dcbade6fca442d448e9ae7c326fc3f7",
+   "release/hf-v2.2/MANIFEST.json": "880a0defc03492016b611678f3dc06d4b6e30e188c5abce3ad84145e14e076a4",
+   "release/hf-v2.2/README.md": "f9db67404b717905287967477add987db9547073624c93caf365d4df901f0fdc",
+   "release/hf-v2.2/SHA256SUMS": "94165d7d1e6d32a166e1297b3be0b48df7a45bb3eca777d6e792485f9ca17cda",
+   "release/hf-v2.2/VERSIONS.json": "e5db9820765c81cff28891f8b1d71b8e34727178bd7389768ca42f2559440f08",
+   "release/v22-exploratory/BUILDINFO.json": "0f46a3defe5235ceb3cfe78ccdf26f859dcbade6fca442d448e9ae7c326fc3f7",
+   "release/v22-exploratory/README.md": "02d74de21ff8a643b515977a98378fed3ec78cfd94a5b460f02beb30d6226814",
+   "release/v22-exploratory/RELEASE.json": "fdf17ea40c8c5d89bf2b0c17468536826d9d0ca6dd49f0fdf7b5f4fbc153fdca",
+   "release/v22-exploratory/SHA256SUMS": "4ce450f3633ccc9423b36ddfb1f05117ba239234683cf66f26f31dc776a3aa2c"
+  },
+  "preflight": {
+   "docs/PAPER_PREFLIGHT.md": "f7a61a2bf487cafb6c5c90e1767cdf466ff4573635db967aa2077db8b3d8327a",
+   "paper/arxiv/PREFLIGHT.json": "6babd0a857f3be73b83d9a1a14239612cbe9219ed72b3d2702a49905906fc2a1"
+  }
+ },
+ "layers_hold": {
+  "ci": true,
+  "cross_gzip": true,
+  "index": true,
+  "preflight": true
+ },
+ "order": [
+  {
+   "layer": "index",
+   "may_name": "the source commit",
+   "written_by": "make release-refresh"
+  },
+  {
+   "layer": "preflight",
+   "may_name": "the source commit, as each index quotes it",
+   "written_by": "make paper-preflight"
+  },
+  {
+   "layer": "cross_gzip",
+   "may_name": "the source commit and the hashes of the builder scripts",
+   "written_by": "make hf-cross-gzip"
+  },
+  {
+   "layer": "ci",
+   "may_name": "the hash of the tree without results/ci/",
+   "written_by": "make ci-receipt CI_TIER=full && make ci-fetch"
+  }
+ ],
+ "paths_that_differ_from_the_published_commit": {
+  "ci": [
+   "results/ci/W5_CLOSING.md",
+   "results/ci/closing_record.py",
+   "results/ci/fresh_clone_run.json",
+   "results/ci/github_actions_full_receipt.json",
+   "results/ci/github_actions_receipt.json",
+   "results/ci/github_observation.json",
+   "results/ci/validation_receipt.json",
+   "results/ci/w4/github_actions_full_receipt.json",
+   "results/ci/w4/github_actions_receipt.json",
+   "results/ci/w4/github_observation.json"
+  ],
+  "cross_gzip": [
+   "docs/HF_CROSS_GZIP.md",
+   "results/release/hf_cross_gzip.json"
+  ],
+  "index": [
+   "release/hf-v2.2/BUILDINFO.json",
+   "release/hf-v2.2/MANIFEST.json",
+   "release/hf-v2.2/README.md",
+   "release/hf-v2.2/SHA256SUMS",
+   "release/hf-v2.2/VERSIONS.json",
+   "release/v22-exploratory/BUILDINFO.json",
+   "release/v22-exploratory/README.md",
+   "release/v22-exploratory/RELEASE.json",
+   "release/v22-exploratory/SHA256SUMS"
+  ],
+  "preflight": [
+   "docs/PAPER_PREFLIGHT.md",
+   "paper/arxiv/PREFLIGHT.json"
+  ]
+ },
+ "publish_dry_run": {
+  "blockers": [],
+  "cli_arguments_accepted": true,
+  "command": "build_hf_artifacts.py publish --allow-stale --dry-run, on a scratch copy of the index",
+  "credentials_present": false,
+  "effect": {
+   "added": 385,
+   "already_identical": 0,
+   "deleted": 0,
+   "overwritten": [
+    "README.md"
+   ],
+   "remote_paths_left_untouched": 5113
+  },
+  "fields_that_differ_from_the_committed_plan": [],
+  "github": {
+   "source_commit_reachable_from": [
+    "refs/heads/hillclimb/w5-integrated-malha"
+   ],
+   "tags": [
+    "prereg-v1",
+    "prereg-v2",
+    "v2.1-corrected-artifacts"
+   ],
+   "url": "https://github.com/caiotheodoro/malha.git"
+  },
+  "local": {
+   "bytes": 58346917,
+   "n_files": 386
+  },
+  "manifest_sha256": "880a0defc03492016b611678f3dc06d4b6e30e188c5abce3ad84145e14e076a4",
+  "note": "the remotes were read without a token at observed_at; the CLI check shows the pinned CLI parses each command and nothing about what the hub accepts",
+  "observed": true,
+  "rebuilt_folder_equals_committed_index": true,
+  "remote": {
+   "last_modified": "2026-11-30T05:05:14.000Z",
+   "n_files": 5114,
+   "observed_at": "2026-12-01T08:54:34Z",
+   "private": false,
+   "repo_id": "caiotheodoro/malha-benchmark",
+   "sha": "f862c83141bb74d348ee811998b80ab2331444e1",
+   "tags": []
+  },
+  "remote_state": "not_started",
+  "sha256sums_sha256": "94165d7d1e6d32a166e1297b3be0b48df7a45bb3eca777d6e792485f9ca17cda",
+  "source_commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
+  "target": {
+   "new_tag": "v2.2-exploratory",
+   "path_in_repo": ".",
+   "repo_id": "caiotheodoro/malha-benchmark",
+   "repo_type": "dataset",
+   "stale_tag": "v2.1"
+  },
+  "uploaded": false
+ },
+ "publish_run_files": [
+  "release/hf-v2.2/UPLOAD_PLAN.json",
+  "release/hf-v2.2/UPLOAD_PLAN.md",
+  "release/hf-v2.2/REMOTE_STATE.json",
+  "release/hf-v2.2/UPLOAD_RECEIPT.json"
+ ],
+ "schema": "malha-release-closure/1",
+ "source_commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
+ "source_digest": "3afcde2bf8ee6b43a2107b387dbf2ecf9c17ff392154c748eb158b0724420fcd",
+ "validated_tree_is": "the tree without results/ci/ and without the files a publish run writes; before a publish the CI receipts name a hash of the same contents plus those files",
+ "validated_tree_sha256": "2159a28241736c5f6da6b92204433ff009398c4afc63d754ba3530c61b8cef8e",
+ "verdict": "closed",
+ "what_the_published_bundles_hold": "the tree of source_commit: every path listed above is absent from the bundles or is there as it was at that commit"
+}

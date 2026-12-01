@@ -8,13 +8,20 @@ extracted into an empty directory and compiled there with every engine found
 (pdflatex + bibtex, which is what arXiv runs, and tectonic); a compile that
 leaves an undefined reference or a PENDING box fails.
 
-    uv run python scripts/package_arxiv.py [--out /tmp/malha-arxiv-src.tar.gz]
+    uv run python scripts/package_arxiv.py [--out <file>]
+
+Without --out the tarball goes to results/generated/arxiv/malha-arxiv-src.tar.gz
+inside this checkout (ignored by git), not to a fixed path under /tmp that every
+checkout and every user of the machine would share (docs/DECISIONS.md D106). The
+file is written under a unique temporary name next to its destination and
+renamed into place, so two runs at once cannot leave a mixed or truncated file.
 """
 from __future__ import annotations
 
 import argparse
 import gzip
 import io
+import os
 import re
 import shutil
 import subprocess
@@ -25,6 +32,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 ROOT = REPO / "paper"
 MAIN = "malha.tex"
+DEFAULT_OUT = REPO / "results" / "generated" / "arxiv" / "malha-arxiv-src.tar.gz"
 REF = re.compile(r"\{((?:tables|figures)/[A-Za-z0-9_.\-]+)\}")
 EXT = {"tables": (".tex",), "figures": (".pdf", ".png", ".jpg")}
 
@@ -104,13 +112,23 @@ def write_tar(src: Path, files: list[str], out: Path) -> None:
             info.uid = info.gid = 0
             info.uname = info.gname = ""
             tar.addfile(info, io.BytesIO(data))
-    with open(out, "wb") as fh, gzip.GzipFile(fileobj=fh, mode="wb", mtime=0, filename="") as gz:
-        gz.write(buf.getvalue())
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fd, part = tempfile.mkstemp(prefix=out.name + ".", suffix=".part", dir=out.parent)
+    try:
+        with os.fdopen(fd, "wb") as fh, \
+                gzip.GzipFile(fileobj=fh, mode="wb", mtime=0, filename="") as gz:
+            gz.write(buf.getvalue())
+        os.chmod(part, 0o644)
+        os.replace(part, out)                     # atomic on one filesystem
+    finally:
+        if os.path.exists(part):
+            os.unlink(part)
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", default="/tmp/malha-arxiv-src.tar.gz")
+    ap.add_argument("--out", default=str(DEFAULT_OUT),
+                    help="default: results/generated/arxiv/ in this checkout")
     ap.add_argument("--keep", default=None, help="directory to leave the verified compile in")
     a = ap.parse_args(argv)
     out = Path(a.out)

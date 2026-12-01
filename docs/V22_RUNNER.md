@@ -8,7 +8,7 @@ would need comes from the artifacts the scripts write.
 | `scripts/run_v2_ablation.py` | one LANE: `generate`, `gate`, `scripted`, `api` |
 | `scripts/run_v22_campaign.py` | plan / launch / audit many lanes (`plan`, `run`, `status`) |
 | `scripts/merge_v22_shards.py` | shards → one deterministic, provenance-checked JSONL + manifest |
-| `scripts/build_v22_tables.py` | merged JSONL → `analysis.json` + `v22_*.tex` |
+| `scripts/build_v22_tables.py` | merged JSONL → `analysis.json` + the six `v22_*.tex` it owns (D106) |
 
 Tests: `tests/test_v22_runner.py` (no network, no key).
 
@@ -196,13 +196,26 @@ Rules built in:
 - Sign convention: `A_minus_B = EL(A) − EL(B)`, positive = B better.
 
 Tables go to `<out-dir>/tables/` and, only with `--paper-tables-dir`, to the
-paper: `v22_primary_grid`, `v22_contrasts`, `v22_scan_noise`,
-`v22_sensitivity`, `v22_strict_citation`, `v22_subtle`,
-`v22_legacy_new_arms`, `v22_api_costs`, `v22_frontier`. Each is a single
-`tabular` whose first line names this script and the analysis file; unrun arms
-and pools are written as "not run" rows. Not produced here: `v22_design`,
-`v22_scan_inventory`, `v22_verdicts` and the two figures in
-`paper/V22_HOOKS.md`.
+paper: `v22_primary_grid`, `v22_scan_noise`, `v22_sensitivity`,
+`v22_strict_citation`, `v22_subtle`, `v22_legacy_new_arms` (the tuple `TABLES`
+in the script). Each is a single `tabular` whose first line names this script
+and the analysis file; unrun arms and pools are written as "not run" rows. Not
+produced here: `v22_design`, `v22_scan_inventory`, `v22_verdicts` and the two
+figures in `paper/V22_HOOKS.md`.
+
+One writer per table file (`docs/DECISIONS.md` D106). `v22_contrasts`,
+`v22_api_costs` and `v22_frontier` are written by `scripts/build_v22_paper.py`
+and by nothing else. This script used to write its own, different version of
+each under the same name, so the file on disk depended on which script ran
+last. It still has those versions, built from `analysis.json` alone, for
+watching a run before the registered analysis, the transcription usage report
+and the frontier lane exist: `--draft-tables` writes them to
+`<out-dir>/tables/draft/`, never under the paper builder's names and never to
+`--paper-tables-dir`. `scripts/rebuild_v22.sh` does not pass the flag and no
+draft is committed. `make writers-audit` runs each rebuild step alone in a
+scratch copy and records, in `results/v22/WRITERS.json`, which step writes
+which file and whether any file is left short of the committed one in between;
+`tests/test_v22_table_writers.py` holds the split.
 
 ## As integrated (D054–D057)
 

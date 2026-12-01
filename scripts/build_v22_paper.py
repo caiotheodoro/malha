@@ -24,8 +24,14 @@ SCRIPT = "scripts/build_v22_paper.py"
 V22 = Path("results/v22")
 PT = Path("paper/tables")
 PF = Path("paper/figures")
-COPY = ["v22_primary_grid.tex", "v22_scan_noise.tex", "v22_sensitivity.tex",
-        "v22_strict_citation.tex", "v22_subtle.tex", "v22_legacy_new_arms.tex"]
+# One writer per table file (docs/DECISIONS.md D106). TABLES are written here, to
+# results/v22/tables/ and paper/tables/, and by no other script. Three of them
+# (v22_contrasts, v22_api_costs, v22_frontier) have an analysis-only draft in
+# scripts/build_v22_tables.py, which no longer writes under these names.
+TABLES = ("v22_design.tex", "v22_scan_inventory.tex", "v22_contrasts.tex", "v22_verdicts.tex",
+          "v22_frontier.tex", "v22_api_costs.tex", "v22_signs.tex", "v22_floor_matrix.tex",
+          "v22_floor_matrix_subtle.tex", "v22_repl_v21.tex", "v22_completeness.tex",
+          "v22_cost_detail.tex")
 
 
 def _load(name: str):
@@ -41,6 +47,10 @@ def _load(name: str):
 
 T = _load("build_v22_tables")
 esc, tt = T.esc, T.tt
+COPY = list(T.TABLES)        # the builder's own tables, copied to the paper byte for byte
+if set(TABLES) & set(COPY) or not set(T.DRAFT_TABLES) <= set(TABLES):
+    raise SystemExit(f"{SCRIPT}: table ownership overlaps with {T.SCRIPT} "
+                     "(docs/DECISIONS.md D106)")
 
 
 def J(p: str | Path) -> dict:
@@ -892,6 +902,9 @@ def main() -> int:
              "v22_repl_v21.tex": replication_table(post),
              "v22_completeness.tex": completeness_table(post),
              "v22_cost_detail.tex": cost_detail(post)}
+    if set(files) != set(TABLES):
+        raise SystemExit(f"{SCRIPT}: tables built {sorted(files)} do not match TABLES "
+                         "(docs/DECISIONS.md D106)")
     for name, text in files.items():
         (PT / name).write_text(text)
         (V22 / "tables" / name).write_text(text)

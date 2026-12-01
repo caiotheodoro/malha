@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D085",
-        "paper": "D085"
+        "decisions_md": "D087",
+        "paper": "D087"
       },
       "group": "metadata",
       "status": "pass"
@@ -115,7 +115,7 @@
     {
       "check": "arXiv abstract field: the paper's own abstract, measured against 1920 characters (it does not fit; the field needs the shorter abstract)",
       "detail": {
-        "characters_about": 5123,
+        "characters_about": 5360,
         "fits": false
       },
       "group": "metadata",
@@ -229,7 +229,7 @@
       "detail": {
         "figures": 6,
         "missing": [],
-        "tables": 40
+        "tables": 43
       },
       "group": "macros",
       "status": "pass"
@@ -241,6 +241,7 @@
         "identical": 25,
         "no_copy_under_results": [
           "headline.tex",
+          "prereg_v3_proof_macros.tex",
           "provenance_macros.tex",
           "provenance_tags.tex",
           "qwen_eval.tex",
@@ -248,6 +249,8 @@
           "slice.tex",
           "taxonomy.tex",
           "v22_perworld.tex",
+          "v22_positional_macros.tex",
+          "v22_posthoc_positional.tex",
           "v22_prose_macros.tex",
           "v22_replication.tex",
           "v2_api_costs.tex",
@@ -326,7 +329,7 @@
     {
       "check": "every table and figure caption is on the page its \\pageref prints",
       "detail": {
-        "floats": 42,
+        "floats": 43,
         "wrong": []
       },
       "group": "navigation",
@@ -335,7 +338,7 @@
     {
       "check": "tables are numbered 1..n with no gap and no repeat",
       "detail": {
-        "n": 36
+        "n": 37
       },
       "group": "navigation",
       "status": "pass"
@@ -350,7 +353,7 @@
     },
     {
       "check": "the appendix guide is on the page the introduction names",
-      "detail": 34,
+      "detail": 35,
       "group": "navigation",
       "status": "pass"
     },
@@ -384,19 +387,19 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "a387e7ac752b62fb3040eae2f470e1097d3127ca67d4a61b01fe0d517fa57348",
+      "detail": "3f158446227b4daef4945bd193669dc46740e352c932b621276741324e0d4b98",
       "group": "package",
       "status": "pass"
     },
     {
       "check": "arXiv manifest hashes the present paper/malha.tex",
-      "detail": "f29b08e80bf63d26c4aac34572bb9e5f2015836b52a8e2d2c56caa8f1471380b",
+      "detail": "edec0dbb60caa19380e9635dd3129742099a0e355a67e74e239db0a5262c0134",
       "group": "package",
       "status": "pass"
     },
     {
       "check": "paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source)",
-      "detail": false,
+      "detail": true,
       "group": "package",
       "status": "note"
     },
@@ -409,9 +412,12 @@
             "paper/malha.pdf",
             "paper/malha.tex",
             "paper/malha_v22_draft.pdf",
-            "paper/tables/provenance_macros.tex"
+            "paper/tables/prereg_v3_proof_macros.tex",
+            "paper/tables/provenance_macros.tex",
+            "paper/tables/v22_positional_macros.tex",
+            "paper/tables/v22_posthoc_positional.tex"
           ],
-          "source_commit": "53dfda637989698e7ab0953efd1a4898c21d78c7"
+          "source_commit": "7443f3db1d61f7003bbedde49a1be189034e67fe"
         },
         "release/v22-exploratory": {
           "paper_changed_since": [
@@ -419,7 +425,10 @@
             "paper/malha.pdf",
             "paper/malha.tex",
             "paper/malha_v22_draft.pdf",
-            "paper/tables/provenance_macros.tex"
+            "paper/tables/prereg_v3_proof_macros.tex",
+            "paper/tables/provenance_macros.tex",
+            "paper/tables/v22_positional_macros.tex",
+            "paper/tables/v22_posthoc_positional.tex"
           ],
           "source_commit": "53dfda637989698e7ab0953efd1a4898c21d78c7"
         }
@@ -430,15 +439,15 @@
     {
       "check": "the committed PDF has the text and page count of a build of this source",
       "detail": {
-        "pages_built": 54,
-        "pages_committed": 54
+        "pages_built": 55,
+        "pages_committed": 55
       },
       "group": "package",
       "status": "pass"
     },
     {
       "check": "page count equals the arXiv manifest's",
-      "detail": 54,
+      "detail": 55,
       "group": "package",
       "status": "pass"
     },
@@ -570,7 +579,7 @@
     {
       "check": "ink of every page stays 54pt inside the sides and top and 36pt above the foot (rendered at 36 dpi)",
       "detail": {
-        "pages": 54,
+        "pages": 55,
         "smallest": {
           "bottom": 44,
           "left": 72,
@@ -587,14 +596,14 @@
       "detail": {
         "by_page": {
           "14": 27,
-          "42": 74,
-          "43": 56,
-          "44": 126,
-          "50": 10,
-          "52": 11
+          "43": 74,
+          "44": 56,
+          "45": 126,
+          "51": 10,
+          "53": 11
         },
         "hyphen": 304,
-        "minus": 552
+        "minus": 600
       },
       "group": "layout",
       "status": "note"
@@ -602,7 +611,7 @@
   ],
   "facts": {
     "built": {
-      "arxiv_comments_field": "54 pages, 6 figures, 36 tables",
+      "arxiv_comments_field": "55 pages, 6 figures, 37 tables",
       "engines": {
         "pdflatex": "pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)",
         "pdftotext": "pdftotext version 22.02.0"
@@ -611,8 +620,8 @@
       "page_size": [
         "612 x 792 pts (letter)"
       ],
-      "pages": 54,
-      "tables": 36
+      "pages": 55,
+      "tables": 37
     },
     "metadata": {
       "citation_abstract_chars": 1434,
@@ -636,10 +645,10 @@
       }
     },
     "package": {
-      "arxiv_files": 49,
-      "arxiv_tarball_sha256": "46329c27950d927a554b3907a275d6383a9f46818a878e9051a71f58fb4969b6",
-      "committed_pdf_sha256": "a387e7ac752b62fb3040eae2f470e1097d3127ca67d4a61b01fe0d517fa57348",
-      "malha_tex_sha256": "f29b08e80bf63d26c4aac34572bb9e5f2015836b52a8e2d2c56caa8f1471380b"
+      "arxiv_files": 52,
+      "arxiv_tarball_sha256": "f3d8ab9874d4e69793aac7196e080a22dcbd6cc354335acecd31fd3b6a6c0c78",
+      "committed_pdf_sha256": "3f158446227b4daef4945bd193669dc46740e352c932b621276741324e0d4b98",
+      "malha_tex_sha256": "edec0dbb60caa19380e9635dd3129742099a0e355a67e74e239db0a5262c0134"
     }
   },
   "note": "Generated by scripts/paper_preflight.py. Checks of the document and its package, compiled locally; no result is read and nothing was submitted.",

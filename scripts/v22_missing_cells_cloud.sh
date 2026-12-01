@@ -17,7 +17,7 @@
 #   4. `run --dry-run`: the commands and what the caps admit (no model call);
 #   5. `run`: the budget-guarded resume. Exit 75 = provider usage window
 #      closed, exit 5 = budget reached, exit 6 = stopped between launches by
-#      --max-wall-min or the stop file (D099); in each case run the same
+#      --max-wall-min or the stop file (D104); in each case run the same
 #      command again later, finished units are skipped.
 #      With `--canary` (D091) each cell starts one unit at a time until one
 #      unit of it has been measured in this invocation.

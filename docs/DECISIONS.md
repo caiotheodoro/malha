@@ -4297,7 +4297,7 @@ upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
 stale until it is rerun. If the integration is abandoned, the worker
 branches are unchanged and carry their original numbering.
 
-## D099 (wave-5 lane `missing-cells-measurement`) — POST HOC: the `vlm/v22/mild_scan` transcript cell is completed and its two floors are scored outside the sealed inputs; the guard gains a stop between launches (2026-12-01)
+## D104 (wave-5 lane `missing-cells-measurement`) — POST HOC: the `vlm/v22/mild_scan` transcript cell is completed and its two floors are scored outside the sealed inputs; the guard gains a stop between launches (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`. No sealed
@@ -4383,7 +4383,7 @@ The guard change can be withdrawn separately by reverting
 their D091 state; both options are off by default and the stop file does not
 exist unless an operator creates it.
 
-## D100 (wave-5 lane `missing-cells-measurement`) — POST HOC: the `agent_v2_ledger+deepseek` cell is advanced and not completed; the provider's weekly usage limit closed the run (2026-12-01)
+## D105 (wave-5 lane `missing-cells-measurement`) — POST HOC: the `agent_v2_ledger+deepseek` cell is advanced and not completed; the provider's weekly usage limit closed the run (2026-12-01)
 
 Post-freeze entry. No frozen file and no sealed result input is edited; no
 file under `results/v22/frontier_shards` is written. No registered point,
@@ -4395,7 +4395,7 @@ cites the new rows. Numbers are not repeated here.
   `noisy_scan` pool and every world matched its committed hash, one
   invocation of `scripts/v22_missing_cells.py run` on the two `deepseek`
   frontier cells, with a token cap, `--headroom 1.5`, `--canary` and
-  `--max-wall-min` (D099), started from the commit its `start` row names.
+  `--max-wall-min` (D104), started from the commit its `start` row names.
   It added successful episodes to
   `agent/v22/noisy_scan/agent_v2_ledger+deepseek` and then stopped with exit
   75 and an `end` row: the provider answered HTTP 429 with a message saying

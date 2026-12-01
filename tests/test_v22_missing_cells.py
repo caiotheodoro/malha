@@ -483,7 +483,7 @@ def test_journal_summary_shows_a_killed_run_and_what_it_had_spent(tree, monkeypa
     assert runs[1]["new_ok"] == 26
 
 
-# ------------------------------------------------------------------- D099
+# ------------------------------------------------------------------- D104
 class _Clock:
     """A clock the stub launcher advances: no test sleeps."""
 

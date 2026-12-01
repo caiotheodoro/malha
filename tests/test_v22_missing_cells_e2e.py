@@ -218,7 +218,7 @@ def test_token_cap_is_exit_5_with_spend_under_the_cap_then_resumes(cloud):
 
 
 def test_stop_file_is_exit_6_with_an_end_row_then_the_same_command_resumes(cloud):
-    """D099: the stop the D091 runs lacked. The wrapper still recounts."""
+    """D104: the stop the D091 runs lacked. The wrapper still recounts."""
     t, run = cloud
     stop = t / "results/generated/missing_cells.STOP"
     stop.parent.mkdir(parents=True, exist_ok=True)

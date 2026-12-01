@@ -1,0 +1,726 @@
+{
+ "_note": "Design measurements, post hoc (D094). Nothing under src/ is edited; no pool world, episode row or registered result is produced or changed. The sweep samples targets (cap per world) on scratch seeds; a class with no miss here is not thereby proved to have none.",
+ "_schema": "malha-v3-coverage-design/1",
+ "inputs": {
+  "d084_prototype_sha256": "020ea718630151370e3db2d80e5d31f58d513174f9ac2b79b7bf6ecfa0cee242",
+  "frozen_sources_sha256": {
+   "src/malha/engine/invariants.py": "dd9e840b57b7d44538f143f3bd3b2f05224eab83780311f3199f2829d9b11da2",
+   "src/malha/engine/layout.py": "0975dbdb20f041f83d58a20870969f5e5a16b3aecd1ba64e9d1891840088cde7",
+   "src/malha/engine/malha.py": "0af340797e1d064cc2a75bc75b7ebe7b7ecba5d681a2315ba300ccaf6ffaf33b",
+   "src/malha/forge/defects.py": "2ea9d4c289ead1bb078d8f8a9428d7b48f0d6677897fc8329dbfed7979ebad4e",
+   "src/malha/forge/generator.py": "e860d1e09e6fd4dbf24a685defcf879c6ee0588eed15e8333c30a83391fabaa1",
+   "src/malha/forge/ledger.py": "8758a9e8c776c6e199d4aa43593aa19b68b7f1a130e0553be9e6512bded2077d",
+   "src/malha/oracle/oracle.py": "2e3f5a1009a82e58f2ed619ef8511857eab85cf5377dc752dd6051c6d78161d5"
+  },
+  "gen_version_of_frozen_src": "2.2",
+  "new_seeds_spent": [],
+  "scratch_seed_range_already_spent_by_d084": [
+   8001,
+   8060
+  ]
+ },
+ "j100_noop_guard": {
+  "candidate_rows": 674,
+  "candidate_rows_the_break_would_not_move": 0,
+  "codes_of_such_rows": [],
+  "guarded_every_candidate_broken_in_turn": {
+   "breaks": 674,
+   "breaks_that_change_nothing": 0
+  },
+  "n_worlds": 60,
+  "picks_that_change_nothing": {
+   "frozen_candidate_list": 0,
+   "guarded_candidate_list": 0
+  },
+  "same_stream_same_pick": {
+   "worlds_with_such_a_row": [
+    0,
+    0
+   ],
+   "worlds_without_such_a_row": [
+    60,
+    60
+   ]
+  },
+  "seeds": [
+   8001,
+   8060
+  ],
+  "worlds_with_such_a_row": 0
+ },
+ "ledger_debit_positive_aggregates": {
+  "books_under_proposed_ledger_vs_frozen": {
+   "confirmatory_601_660": {
+    "n_worlds": 60,
+    "worlds_whose_books_differ": [],
+    "worlds_whose_defects_differ": []
+   },
+   "design_8001_8060": {
+    "n_worlds": 60,
+    "worlds_whose_books_differ": [],
+    "worlds_whose_defects_differ": []
+   },
+   "design_8001_8060_class_draw": {
+    "n_worlds": 60,
+    "worlds_whose_books_differ": [],
+    "worlds_whose_defects_differ": []
+   },
+   "legacy_501_530": {
+    "n_worlds": 30,
+    "worlds_whose_books_differ": [],
+    "worlds_whose_defects_differ": []
+   },
+   "subtle_701_730": {
+    "n_worlds": 30,
+    "worlds_whose_books_differ": [],
+    "worlds_whose_defects_differ": []
+   }
+  },
+  "contra_account_counterfactual": {
+   "entry": {
+    "credit": "1.02.02",
+    "debit": "4.02.05",
+    "vl": "1000.00"
+   },
+   "frozen_ledger": {
+    "frozen_engine_l1_l2_l3_findings": 0,
+    "inv_j100_agg_findings": [
+     {
+      "gap": "2000.00",
+      "key": "1"
+     },
+     {
+      "gap": "2000.00",
+      "key": "1.02"
+     }
+    ],
+    "j100_rows_debit_positive": {
+     "1": "4660551.54",
+     "1.02": "1000.00",
+     "1.02.02": "-1000.00"
+    }
+   },
+   "proposed_ledger": {
+    "frozen_engine_l1_l2_l3_findings": 0,
+    "inv_j100_agg_findings": [],
+    "j100_rows_debit_positive": {
+     "1": "4658551.54",
+     "1.02": "-1000.00",
+     "1.02.02": "-1000.00"
+    }
+   },
+   "seed": 8001
+  },
+  "no_world_changes": true,
+  "proposal": "aggregate = sum of debit-positive balances below it, stated in its own nature"
+ },
+ "target_coverage_sweep": {
+  "by_class": {
+   "apuracao_vs_dre": {
+    "candidates_per_world": null,
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 6,
+    "first_draw": [
+     "None"
+    ],
+    "injections_that_changed_something": 24,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 24,
+    "recovered_by_frozen_plus_inv_j100_agg": 24,
+    "refused_by_injector": {},
+    "runs": 24,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 0,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "coa_referencial_gap": {
+    "candidates_per_world": null,
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 24,
+    "first_draw": [
+     "other"
+    ],
+    "injections_that_changed_something": 24,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 24,
+    "recovered_by_frozen_plus_inv_j100_agg": 24,
+    "refused_by_injector": {},
+    "runs": 24,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 0,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "control_total_forgery": {
+    "candidates_per_world": null,
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 6,
+    "first_draw": [
+     "None"
+    ],
+    "injections_that_changed_something": 24,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 24,
+    "recovered_by_frozen_plus_inv_j100_agg": 24,
+    "refused_by_injector": {},
+    "runs": 24,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 0,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "cutoff_violation": {
+    "candidates_per_world": [
+     79,
+     101
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 72,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 72,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 72,
+    "recovered_by_frozen_plus_inv_j100_agg": 72,
+    "refused_by_injector": {},
+    "runs": 72,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 72,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "duplicate_posting": {
+    "candidates_per_world": [
+     384,
+     443
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 72,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 72,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 72,
+    "recovered_by_frozen_plus_inv_j100_agg": 72,
+    "refused_by_injector": {},
+    "runs": 72,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 0,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "expense_personal_mixed": {
+    "candidates_per_world": [
+     97,
+     115
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 72,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 72,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 72,
+    "recovered_by_frozen_plus_inv_j100_agg": 72,
+    "refused_by_injector": {},
+    "runs": 72,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 72,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "j100_vs_i155_break": {
+    "candidates_per_world": [
+     11,
+     12
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 68,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 68,
+    "missed_by_frozen_gate": 24,
+    "missed_examples": [
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "1",
+        "record": "J100"
+       }
+      ],
+      "index": 0,
+      "params": {
+       "cod_agl": "1",
+       "vl_doc": "419359.64"
+      },
+      "seed": 8001
+     },
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "1.01",
+        "record": "J100"
+       }
+      ],
+      "index": 1,
+      "params": {
+       "cod_agl": "1.01",
+       "vl_doc": "419359.64"
+      },
+      "seed": 8001
+     },
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "2",
+        "record": "J100"
+       }
+      ],
+      "index": 5,
+      "params": {
+       "cod_agl": "2",
+       "vl_doc": "87629.19"
+      },
+      "seed": 8001
+     },
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "2.01",
+        "record": "J100"
+       }
+      ],
+      "index": 6,
+      "params": {
+       "cod_agl": "2.01",
+       "vl_doc": "87629.19"
+      },
+      "seed": 8001
+     },
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "1",
+        "record": "J100"
+       }
+      ],
+      "index": 0,
+      "params": {
+       "cod_agl": "1",
+       "vl_doc": "352111.73"
+      },
+      "seed": 8002
+     },
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "1.01",
+        "record": "J100"
+       }
+      ],
+      "index": 1,
+      "params": {
+       "cod_agl": "1.01",
+       "vl_doc": "352111.73"
+      },
+      "seed": 8002
+     },
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "2",
+        "record": "J100"
+       }
+      ],
+      "index": 5,
+      "params": {
+       "cod_agl": "2",
+       "vl_doc": "87605.97"
+      },
+      "seed": 8002
+     },
+     {
+      "anchors": [
+       {
+        "file": "ecd.txt",
+        "key": "2.01",
+        "record": "J100"
+       }
+      ],
+      "index": 6,
+      "params": {
+       "cod_agl": "2.01",
+       "vl_doc": "87605.97"
+      },
+      "seed": 8002
+     }
+    ],
+    "recovered_by_frozen_gate": 44,
+    "recovered_by_frozen_plus_inv_j100_agg": 68,
+    "refused_by_injector": {},
+    "runs": 68,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 24,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "layout_violation": {
+    "candidates_per_world": [
+     432,
+     491
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 72,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 72,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 72,
+    "recovered_by_frozen_plus_inv_j100_agg": 72,
+    "refused_by_injector": {},
+    "runs": 72,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 0,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "nfe_value_mismatch": {
+    "candidates_per_world": [
+     152,
+     182
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {
+     "unbalanced_entry": 11
+    },
+    "distinct_defects_by_anchor_and_params": 72,
+    "first_draw": [
+     "shuffle"
+    ],
+    "injections_that_changed_something": 72,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 72,
+    "recovered_by_frozen_plus_inv_j100_agg": 72,
+    "refused_by_injector": {},
+    "runs": 72,
+    "runs_where_engine_cites_a_class_not_injected": 11,
+    "runs_with_no_engine_finding_of_the_injected_class": 0,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "participant_master_break": {
+    "candidates_per_world": [
+     18,
+     18
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 72,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 72,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 72,
+    "recovered_by_frozen_plus_inv_j100_agg": 72,
+    "refused_by_injector": {},
+    "runs": 72,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 0,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "pis_cofins_ineligible_credit": {
+    "candidates_per_world": [
+     6,
+     25
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 66,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 66,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 66,
+    "recovered_by_frozen_plus_inv_j100_agg": 66,
+    "refused_by_injector": {},
+    "runs": 66,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 66,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "scan_cutoff_delivery": {
+    "candidates_per_world": [
+     2,
+     2
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 6,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 6,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 6,
+    "recovered_by_frozen_plus_inv_j100_agg": 6,
+    "refused_by_injector": {},
+    "runs": 6,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 6,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 3
+   },
+   "scan_ineligible_credit_desc": {
+    "candidates_per_world": [
+     3,
+     4
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 10,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 10,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 10,
+    "recovered_by_frozen_plus_inv_j100_agg": 10,
+    "refused_by_injector": {},
+    "runs": 10,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 10,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 3
+   },
+   "scan_personal_expense": {
+    "candidates_per_world": [
+     2,
+     3
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 8,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 8,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 8,
+    "recovered_by_frozen_plus_inv_j100_agg": 8,
+    "refused_by_injector": {},
+    "runs": 8,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 8,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 3
+   },
+   "scan_value_alteration": {
+    "candidates_per_world": [
+     8,
+     8
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 12,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 12,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 12,
+    "recovered_by_frozen_plus_inv_j100_agg": 12,
+    "refused_by_injector": {},
+    "runs": 12,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 12,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 3
+   },
+   "sequence_gap": {
+    "candidates_per_world": null,
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 6,
+    "first_draw": [
+     "None"
+    ],
+    "injections_that_changed_something": 24,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 24,
+    "recovered_by_frozen_plus_inv_j100_agg": 24,
+    "refused_by_injector": {},
+    "runs": 24,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 0,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "transitoria_parking": {
+    "candidates_per_world": [
+     27,
+     52
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {},
+    "distinct_defects_by_anchor_and_params": 24,
+    "first_draw": [
+     "shuffle"
+    ],
+    "injections_that_changed_something": 72,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 72,
+    "recovered_by_frozen_plus_inv_j100_agg": 72,
+    "refused_by_injector": {},
+    "runs": 72,
+    "runs_where_engine_cites_a_class_not_injected": 0,
+    "runs_with_no_engine_finding_of_the_injected_class": 72,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "unbalanced_entry": {
+    "candidates_per_world": [
+     432,
+     491
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {
+     "nfe_value_mismatch": 1
+    },
+    "distinct_defects_by_anchor_and_params": 72,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 72,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 72,
+    "recovered_by_frozen_plus_inv_j100_agg": 72,
+    "refused_by_injector": {},
+    "runs": 72,
+    "runs_where_engine_cites_a_class_not_injected": 1,
+    "runs_with_no_engine_finding_of_the_injected_class": 0,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   },
+   "unrecorded_nfe": {
+    "candidates_per_world": [
+     87,
+     111
+    ],
+    "changed_nothing_the_gate_reads": 0,
+    "classes_cited_without_being_injected": {
+     "sequence_gap": 66
+    },
+    "distinct_defects_by_anchor_and_params": 72,
+    "first_draw": [
+     "choice"
+    ],
+    "injections_that_changed_something": 72,
+    "missed_by_frozen_gate": 0,
+    "missed_examples": [],
+    "recovered_by_frozen_gate": 72,
+    "recovered_by_frozen_plus_inv_j100_agg": 72,
+    "refused_by_injector": {},
+    "runs": 72,
+    "runs_where_engine_cites_a_class_not_injected": 66,
+    "runs_with_no_engine_finding_of_the_injected_class": 0,
+    "runs_with_unmapped_engine_findings": 0,
+    "worlds": 6
+   }
+  },
+  "classes": 19,
+  "classes_still_missed_with_inv_j100_agg": [],
+  "classes_whose_injection_makes_the_engine_cite_another_class": [
+   "nfe_value_mismatch",
+   "unbalanced_entry",
+   "unrecorded_nfe"
+  ],
+  "classes_whose_injector_refused_a_target": [],
+  "classes_with_a_target_the_frozen_gate_misses": [
+   "j100_vs_i155_break"
+  ],
+  "classes_with_an_injection_that_changed_nothing": [],
+  "method": {
+   "book_seeds": [
+    8001,
+    8006
+   ],
+   "forced_draw": "first choice()/shuffle() of the injector's stream",
+   "forced_targets_cap_per_world": {
+    "book": 12,
+    "scan": 4
+   },
+   "gate": "oracle.agreement over oracle.recompute, as the committed gates",
+   "gate_path_by_class": {
+    "apuracao_vs_dre": "engine finding on an anchor",
+    "coa_referencial_gap": "engine finding on an anchor",
+    "control_total_forgery": "engine finding on an anchor",
+    "cutoff_violation": "oracle_check",
+    "duplicate_posting": "engine finding on an anchor",
+    "expense_personal_mixed": "oracle_check",
+    "j100_vs_i155_break": "engine finding on an anchor",
+    "layout_violation": "engine finding on an anchor",
+    "nfe_value_mismatch": "engine finding on an anchor",
+    "participant_master_break": "engine finding on an anchor",
+    "pis_cofins_ineligible_credit": "oracle_check",
+    "scan_cutoff_delivery": "oracle_check_scan",
+    "scan_ineligible_credit_desc": "oracle_check_scan",
+    "scan_personal_expense": "oracle_check_scan",
+    "scan_value_alteration": "oracle_check_scan",
+    "sequence_gap": "engine finding on an anchor",
+    "transitoria_parking": "oracle_check",
+    "unbalanced_entry": "engine finding on an anchor",
+    "unrecorded_nfe": "engine finding on an anchor"
+   },
+   "profile": "overt",
+   "scan_noise": "clean",
+   "scan_seeds": [
+    8001,
+    8003
+   ],
+   "streams_per_world_when_no_target_draw": 4
+  },
+  "runs": 914
+ }
+}

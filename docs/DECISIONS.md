@@ -4296,3 +4296,91 @@ number is then left unused, not reassigned. Withdrawing D095 returns the
 upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
 stale until it is rerun. If the integration is abandoned, the worker
 branches are unchanged and carry their original numbering.
+
+## D099 (wave-5 lane `seed521-overlay-implementation`) — POST HOC: the D084/D094 design is composed into one exploratory generation path outside `src/` with the gate inside it; a held-out smoke range; a draft patch checked on a scratch copy; the J150 top row of every frozen world is revenue plus costs; nothing is adopted (2026-12-01)
+
+Post-freeze entry, exploratory, continuing D084 and D094. No frozen file is
+edited: nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`,
+`AGENTS.md`, `taxonomy.json` and no sealed result input. No gate file is
+rewritten, no episode was run, read or rescored and no reported number
+changes. Every reading below is a field of `results/v3x_seed521/REPORT.json`,
+written by `scripts/v3x_overlay_report.py build`; the artifact is cited
+instead of the value. The note is `docs/V3X_SEED521_OVERLAY.md`. If the
+integration renumbers this entry, the lane number is the one in the worker
+branch.
+
+D084 and D094 measured four proposed changes one at a time and named two
+more. This entry authorises one addition outside the frozen paths: an
+overlay that composes them and can build and gate a world.
+
+- **The overlay** (`scripts/v3x_overlay.py`, id `x521.1`). Four switches:
+  `INV-J100-AGG` with a new `INV-J150-I355` (findings added to the frozen
+  `recompute`), one stream per injector, debit-positive J100 and J150
+  aggregates, and the J100 no-op guard. Module attributes of the frozen
+  generator are swapped in memory and restored; with no switch the result is
+  the frozen generator's
+  (`development_range_8001_8060.each_switch_alone_against_the_frozen_generator`).
+  A world it writes carries a label that is not a generator version
+  (`overlay.gen_label`).
+- **The gate is inside generation.** `generate()` first checks, on the
+  seed's defect-free world, that every J100 and J150 row is read by a named
+  rule and that the overlay oracle is silent; then builds, emits, gates, and
+  deletes the world on a miss. This is the guard D084 §6 asked a later
+  registration to have. A test runs the overlay generator with the frozen
+  oracle as its gate, forces the break onto an aggregate row, and checks
+  that the D054/D069 miss is raised and nothing is left on disk.
+- **A held-out range, named before it was built.** `PROTOCOL.json` (seeds
+  8101–8160, seven pass rules, the readings without a rule, hashes of the
+  code) was committed before any script built a world of that range; `build`
+  refuses otherwise. The verdict per rule is `protocol.verdict`, and files
+  changed after the protocol are
+  `protocol.hashed_files_changed_since_the_protocol`. A pass confers
+  nothing: the overlay is not the engine and D056's condition is a fix under
+  `src/` in a dated entry, which this is not. Where no break lands on a
+  synthetic row the frozen oracle passes the same worlds
+  (`held_out_range_8101_8160.generation.*.frozen_oracle_on_the_same_worlds`,
+  `j100_breaks_on_synthetic_rows`); the reading that does not depend on the
+  draw is `every_candidate_row_broken_in_turn`.
+- **A draft patch, not applied.** `migration/gen3_draft/src.patch` is D084
+  §5 written out. It is applied to a scratch copy of `src/`; an interpreter
+  importing only that copy writes worlds that are compared with the
+  overlay's (`held_out_range_8101_8160.patched_src`). The frozen suite was
+  not run against the copy.
+- **Found on the way, not fixed: the J150 top row.** `forge.ledger.j150_rows`
+  adds nature-signed balances, so row `4` over revenue and cost accounts is
+  their sum. Unlike the J100 contra-account case of D084 this is not latent:
+  it holds in every defect-free world rebuilt from the four ranges tried
+  (`frozen_generator_j150`). No frozen rule reads J150 and no injector
+  targets it, so no gate, defect or deterministic floor depends on it. The
+  row is in the ECD every agent arm read; whether an agent flagged it and
+  was priced a false positive for it was not examined. D094's "no 2.2
+  world's books change" holds for `j100_rows` only: with the J150 change
+  every world's books differ in that row.
+- **Seeds 8101–8160 are spent**, with 8001–8060. A later registration must
+  not draw confirmatory seeds from either.
+- **Status of seeds 601–660 and of every reported result: unchanged.** Their
+  defect-free rebuilds were read for J150 and I355 only, and the three
+  D054/D069 worlds for the J100 row (`d054_d069_seeds_design_check`); both
+  are design checks (D056).
+
+Not done, and not claimed:
+
+- The fix. `src/` is as it was; `make validate` gates the frozen oracle.
+- Any arm, floor or agent on an overlay world; any scoring. The change in
+  the `malha_rules` floor that D084 predicts is unmeasured.
+- Any reading of committed episodes for flags on the J150 top row.
+- `mild_scan`, `noisy_scan`.
+- The gate-at-generation code for `src/` (the patch holds the engine and
+  generator edits only), and the list of 2.2-pinned tests the patch breaks.
+
+Tests: `tests/test_v3x_seed521_overlay.py`. `make seed521-overlay-check`
+rebuilds the report and fails on drift (minutes).
+
+Reversal clause: if a clone does not rebuild the report (`build --check`),
+the readings are withdrawn for that clone's platform. If a world of
+8101–8160 is shown to have been built before the protocol commit, the
+held-out claim is withdrawn and the range is read as development. If the
+J150 reading is shown wrong for a committed world, it is withdrawn by a
+dated entry. Removing the two scripts, the test, the note, the patch, the
+report directory and the three Makefile targets restores the previous state;
+no registered artifact depends on them.

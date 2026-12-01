@@ -1,0 +1,54 @@
+{
+ "_schema": "malha-v3x-seed521-protocol/1",
+ "decision": "D099",
+ "development_seeds": [
+  8001,
+  8060
+ ],
+ "gen_label": "2.2+x521.1",
+ "held_out_claim": "no script in this repository built a world of these seeds before this file was committed; the overlay was developed on 8001-8060 and on the D054/D069 seeds",
+ "held_out_seeds": [
+  8101,
+  8160
+ ],
+ "if_a_rule_fails": "it is reported as failed in REPORT.json and in the decision entry; the range is not replaced and the rule is not reworded",
+ "if_the_code_changes_after_this_file": "REPORT.json lists every hashed file whose sha256 differs from the one below",
+ "overlay": "x521.1",
+ "pass_rules": {
+  "R1_generation_gate": "every held-out world (60 overt, 30 subtle; the overlay's class draw; clean) passes the precheck and the gate inside generate()",
+  "R2_nothing_extra": "in those worlds: no J100 finding on a row nobody broke, no J150 finding, no J100 break that changed nothing",
+  "R3_every_row_once": "every candidate J100 row of every held-out defect-free world, broken in turn, is cited by exactly one J100 finding",
+  "R4_silence": "no INV-J100-AGG and no INV-J150-I355 finding on a held-out defect-free world, on every other class injected alone (first 20 seeds), or on the contra-account world",
+  "R5_draw_isolation": "on the held-out seeds, one more draw taken by an injector after its work moves no other class's defect",
+  "R6_determinism": "the first 6 held-out worlds generated twice have equal world hashes",
+  "R7_patched_src": "the draft patch applied to a scratch copy of src/ writes the first 6 held-out worlds byte for byte, the gen_version label aside, and recovers the same defects with the same J100/J150 findings"
+ },
+ "profile_and_noise": {
+  "overt": 60,
+  "scan_noise": "clean",
+  "subtle": 30
+ },
+ "reported_without_a_rule": [
+  "the frozen oracle's gate on the same overlay worlds",
+  "how many breaks landed on a synthetic row",
+  "other-class defects moved by a leading draw and by removing a class (state coupling)",
+  "how each switch alone changes 8001-8060 worlds",
+  "the J150 top row in worlds of the frozen generator"
+ ],
+ "sha256": {
+  "migration/gen3_draft/src.patch": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+  "scripts/v3_coverage_design.py": "b798b86970591a7e7d27bda6068ff19a7cc0275bafcd054be91385d1496929d8",
+  "scripts/v3_seed521_design.py": "020ea718630151370e3db2d80e5d31f58d513174f9ac2b79b7bf6ecfa0cee242",
+  "scripts/v3x_overlay.py": "ee066dc5949f08c43aa5069aa79df3bc41a316f94a038ce200ba847a457deb20",
+  "scripts/v3x_overlay_report.py": "78f4d14540791c888cbe98ed8cc144edcb4814b6fa35f18a750b1fedc73add0c",
+  "src/malha/engine/invariants.py": "dd9e840b57b7d44538f143f3bd3b2f05224eab83780311f3199f2829d9b11da2",
+  "src/malha/engine/layout.py": "0975dbdb20f041f83d58a20870969f5e5a16b3aecd1ba64e9d1891840088cde7",
+  "src/malha/engine/malha.py": "0af340797e1d064cc2a75bc75b7ebe7b7ecba5d681a2315ba300ccaf6ffaf33b",
+  "src/malha/forge/__init__.py": "38571b38f1f3d521d4377a0a4867e6e79c16f5a831df5f91a396967cb39e66da",
+  "src/malha/forge/defects.py": "2ea9d4c289ead1bb078d8f8a9428d7b48f0d6677897fc8329dbfed7979ebad4e",
+  "src/malha/forge/generator.py": "e860d1e09e6fd4dbf24a685defcf879c6ee0588eed15e8333c30a83391fabaa1",
+  "src/malha/forge/ledger.py": "8758a9e8c776c6e199d4aa43593aa19b68b7f1a130e0553be9e6512bded2077d",
+  "src/malha/oracle/oracle.py": "2e3f5a1009a82e58f2ed619ef8511857eab85cf5377dc752dd6051c6d78161d5"
+ },
+ "status": "exploratory, post hoc, not confirmatory"
+}

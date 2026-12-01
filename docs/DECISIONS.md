@@ -5370,12 +5370,13 @@ Not done, and not claimed:
   `malha generate` and `generate_pool`; the registered-pool script is
   outside `src/` and is not drafted.
 - No new seed range was drawn. 8001–8060 and 8101–8160 remain spent.
-- The decision-range macro and tag statement (D073), the PDFs and the arXiv
-  manifest are not regenerated in this lane. Until they are, at the
-  integrated head, `make provenance-gate` reports the two generated files
-  stale against this file, and so `make validate` stops there. Regenerating
-  the two files alone was tried: the gate then passes and the suite fails on
-  the PDF and the manifest instead, so it was reverted in the branch.
+- The release indexes, the cross-gzip receipt, the release closure record
+  and the CI receipts (D107 order) are not regenerated in this lane. The
+  decision-range macro and tag statement (D073), the PDFs (pdfLaTeX; the
+  text differs from the previous build in the decision range only), the
+  arXiv manifest (D075) and the paper preflight (D085) are, because the
+  suite and `make provenance-gate` fail without them once this entry
+  exists; the integrated head repeats them.
 
 Reversal clause: delete `scripts/v3x_migration_check.py`,
 `tests/test_v3x_migration_check.py`, `migration/gen3_draft/gate.patch`,

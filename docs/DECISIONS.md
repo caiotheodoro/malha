@@ -3444,3 +3444,85 @@ number is then left unused, not reassigned. Withdrawing D079 returns the
 Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
+
+## D088 (wave-4 lane `seed521-v3-design`) — POST HOC: every class's injector targets are swept against the frozen gate; the ledger and no-op changes D084 named are prototyped outside `src/`; none is adopted (2026-12-01)
+
+Post-freeze entry, design only, continuing D084. No frozen file is edited:
+nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No gate file is rewritten, no
+episode was run or rescored and no reported number changes. Every reading
+below is a field of `results/v3_design/coverage_sweep.json`, written by
+`scripts/v3_coverage_design.py build`; the artifact is cited instead of the
+value. The note is `docs/V3_COVERAGE_DESIGN.md`. If the integration renumbers
+this entry, the lane number is the one in the worker branch.
+
+D084 found one class whose injector can pick a target the frozen oracle does
+not read, asked a later registration to state target coverage for every
+class, and left three items "named, not prototyped". This entry measures the
+first and prototypes two of the three.
+
+- **Target-coverage sweep.** Each implemented class's frozen injector is run
+  alone on defect-free scratch worlds with the first target draw of its
+  stream forced to each candidate in turn (a capped, evenly spaced subset
+  when the list is long; several streams when the injector draws no target),
+  and the frozen gate is asked whether the defect is recovered
+  (`target_coverage_sweep.method`). On the targets tried, the only class with
+  a miss is `j100_vs_i155_break`, on aggregate rows, and frozen plus D084's
+  `INV-J100-AGG` recovers them
+  (`classes_with_a_target_the_frozen_gate_misses`,
+  `classes_still_missed_with_inv_j100_agg`). No injection changed nothing the
+  gate reads and no injector refused a forced target
+  (`classes_with_an_injection_that_changed_nothing`,
+  `classes_whose_injector_refused_a_target`). This is a sample: one forced
+  draw, one defect per world, `overt`, `clean`, few worlds for the scan
+  classes. It does not show that no other blind spot exists.
+- **Recorded on the way: cross-class citations.** Injected alone, three
+  classes make the frozen engine emit a finding mapped to a class the world
+  does not contain
+  (`classes_whose_injection_makes_the_engine_cite_another_class`,
+  `by_class.*.classes_cited_without_being_injected`). The `unrecorded_nfe`
+  numbering hole was known (D068 C5, D078); the two between
+  `nfe_value_mismatch` and `unbalanced_entry` were not recorded before. The
+  gate is unaffected. How the frozen scorer prices such a finding for an
+  engine arm was not examined and no arm was run; no reported floor is
+  restated.
+- **Also recorded: the gate has two paths.** For the eight classes recovered
+  through `oracle_check` / `oracle_check_scan` the gate reads the injected
+  defect's own parameters, so a pass confirms presence in the artifacts, not
+  that a rule finds it unprompted (`method.gate_path_by_class`). This is how
+  the gate is specified, not a new fault; it limits what the sweep can say
+  about those classes.
+- **Proposed ledger aggregates.** An aggregate J100 row adds the
+  debit-positive balances below it and states the sum in its own nature. With
+  it swapped in memory, the books and defect lists of the 2.2 worlds rebuilt
+  here do not change
+  (`ledger_debit_positive_aggregates.no_world_changes`, per pool in
+  `books_under_proposed_ledger_vs_frozen`), and D084's contra-account entry
+  no longer makes `INV-J100-AGG` fire (`contra_account_counterfactual`).
+  `j150_rows` is not prototyped.
+- **Proposed no-op guard.** The J100 break's candidate list excludes rows the
+  0.91 scaling would not move. The scratch range holds no such row
+  (`j100_noop_guard.candidate_rows_the_break_would_not_move`), so on
+  generated worlds the guard is shown only to change nothing
+  (`same_stream_same_pick`); a test plants a row to exercise it.
+- **No new seed is spent.** Only 8001–8060, already spent by D084
+  (`inputs.new_seeds_spent`).
+- **Status of seeds 601–660 and of every reported result: unchanged.**
+
+Not done, and not claimed:
+
+- The fix. `src/` is as it was; `make validate` gates the frozen oracle.
+- Any arm, floor or agent run; any scoring.
+- `mild_scan`, `noisy_scan`, the `subtle` profile, multi-defect worlds.
+- `j150_rows` and a J150 rule.
+
+Tests: `tests/test_v3_coverage_design.py`. `make coverage-design-check`
+rebuilds the artifact and fails on drift (minutes).
+
+Reversal clause: if a clone does not rebuild the artifact (`build --check`),
+the readings are withdrawn for that clone's platform. If a target the sweep
+tried is later shown to be missed by the frozen gate, or the proposed ledger
+is shown to change a 2.2 world's books, the corresponding reading is
+withdrawn by a dated entry. Removing the script, the test, the note, the
+artifact and the two Makefile targets restores the previous state; no
+registered artifact depends on them.

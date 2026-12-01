@@ -801,20 +801,20 @@
    ],
    "episodes_per_world": 1,
    "estimate": {
-    "episodes": 21,
+    "episodes": 11,
     "list_price_usd_mean": null,
     "list_price_usd_worst": null,
     "provider_windows_upper_estimate": 1,
-    "tokens_mean": 5714154,
-    "tokens_worst": 8490972,
+    "tokens_mean": 2993128,
+    "tokens_worst": 4447652,
     "unpriced_reason": "family `deepseek` has no entry in scripts/build_v2_tables.py::TOKEN_PRICES; rows carry cost_usd null"
    },
    "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells agent/v22/noisy_scan/agent_v2_ledger+deepseek --max-tokens <TOKENS>",
    "id": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
    "kind": "agent",
-   "missing": 21,
+   "missing": 11,
    "noise": "noisy_scan",
-   "ok": 9,
+   "ok": 19,
    "planned": 30,
    "pool": "v22",
    "prerequisites": {
@@ -851,24 +851,22 @@
    "shards": [
     {
      "error_rows_by_kind": {
-      "quota": 6
+      "quota": 9
      },
      "file": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
-     "never_started": 17,
-     "ok": 9,
+     "never_started": 8,
+     "ok": 19,
      "ok_after_error": [
       [
        615,
        0
       ],
       [
-       619,
-       0
-      ]
-     ],
-     "pending": [
-      [
        617,
+       0
+      ],
+      [
+       619,
        0
       ],
       [
@@ -882,31 +880,9 @@
       [
        625,
        0
-      ],
-      [
-       627,
-       0
-      ],
-      [
-       629,
-       0
-      ],
-      [
-       631,
-       0
-      ],
-      [
-       633,
-       0
-      ],
-      [
-       635,
-       0
-      ],
-      [
-       637,
-       0
-      ],
+      ]
+     ],
+     "pending": [
       [
        639,
        0
@@ -955,19 +931,15 @@
      "pending_after_non_provider_error": [],
      "pending_after_provider_error": [
       [
-       617,
+       639,
        0
       ],
       [
-       621,
+       641,
        0
       ],
       [
-       623,
-       0
-      ],
-      [
-       625,
+       643,
        0
       ]
      ],
@@ -1217,11 +1189,11 @@
   ],
   "list_price_usd_mean_priced_cells": 4.0398,
   "list_price_usd_worst_priced_cells": 7.4893,
-  "missing_agent_episodes": 141,
+  "missing_agent_episodes": 131,
   "missing_vlm_requests": 0,
   "open_cells": 3,
   "provider_windows_upper_estimate": 2,
-  "tokens_mean_estimate": 37691141
+  "tokens_mean_estimate": 34970115
  },
  "what": "cells of the v2.2 measurement that are not complete: counts from committed shards and transcript caches; cost and provider-window figures are estimates from named reference cells, not measurements of the missing cells"
 }

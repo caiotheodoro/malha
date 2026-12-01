@@ -649,10 +649,10 @@
    "id": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
    "pattern": "own_prefix",
    "plan_list_price_usd_mean": null,
-   "plan_tokens_mean": 5714154,
+   "plan_tokens_mean": 2993128,
    "tokens_at_backtest_ratio_range": [
-    5061026,
-    6186143
+    2651013,
+    3240360
    ]
   },
   {

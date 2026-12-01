@@ -121,36 +121,38 @@
    "arm": "agent_v2_ledger+deepseek",
    "complete": false,
    "id": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
-   "mean_loss_permissive": 2642.705,
-   "mean_loss_strict_cap3": 2642.705,
-   "n_worlds_scored": 2,
+   "mean_loss_permissive": 5339.575833333333,
+   "mean_loss_strict_cap3": 5370.135,
+   "n_worlds_scored": 12,
    "noise": "noisy_scan",
-   "ok": 9,
+   "ok": 19,
    "planned": 30,
    "pool": "v22",
    "post_hoc_rows": {
-    "completion_tokens": 44499,
-    "error_rows_by_kind": {},
+    "completion_tokens": 228696,
+    "error_rows_by_kind": {
+     "quota": 3
+    },
     "files": [
      "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl"
     ],
-    "fn": 2,
-    "fp": 2,
+    "fn": 10,
+    "fp": 16,
     "gen_versions": [
      "2.2"
     ],
-    "ok_rows": 2,
-    "prompt_tokens": 596197,
+    "ok_rows": 12,
+    "prompt_tokens": 3016596,
     "response_models": [
      "deepseek-v4-pro"
     ],
     "runner_versions": [
      "v22-runner-1"
     ],
-    "tp": 3,
+    "tp": 17,
     "ts_utc_range": [
      "2026-12-01T02:58:11Z",
-     "2026-12-01T03:04:29Z"
+     "2026-12-01T06:57:16Z"
     ]
    },
    "role": "non-registered frontier lane (frontier_shards/SPEC.md); incomplete below its own rule, no reading drawn"

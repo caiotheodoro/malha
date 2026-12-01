@@ -192,6 +192,29 @@
    "paths_rewritten": 0,
    "what": "repin: stale pre-scrub digests replaced by recorded post-scrub digests",
    "workspace_ids_redacted": 0
+  },
+  {
+   "digest_pins_updated": 1,
+   "files": {
+    "results/v22/missing_cells/FRONTIER_POSTHOC.json": {
+     "digest_pins_updated": 1,
+     "paths_rewritten": 0,
+     "sha256_after": "98e4902eef7a0e03491939cb0e04fd1cc74ec117c9b0a6f7ee31660a109ad13a",
+     "sha256_before": "02bfbc55fbd787d9328b67ad0db453d07e5c1f422a1685147affa792d0bc6eb8",
+     "workspace_ids_redacted": 0
+    },
+    "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl": {
+     "digest_pins_updated": 0,
+     "paths_rewritten": 0,
+     "sha256_after": "5f2e07fea41960b927a06b4fb12eac2b627064c5c1b033aa1733e2395f3b8af9",
+     "sha256_before": "a5465ab4539da18d33921860a146259382a83b4a9298b241594ca0fbd503a5d6",
+     "workspace_ids_redacted": 3
+    }
+   },
+   "n_files": 2,
+   "paths_rewritten": 0,
+   "what": "provider workspace ids -> wrk_REDACTED; machine paths -> relative; dependent sha256 pins updated",
+   "workspace_ids_redacted": 3
   }
  ]
 }

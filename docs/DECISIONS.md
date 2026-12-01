@@ -4382,3 +4382,47 @@ The guard change can be withdrawn separately by reverting
 `scripts/v22_missing_cells.py` and `scripts/v22_missing_cells_cloud.sh` to
 their D091 state; both options are off by default and the stop file does not
 exist unless an operator creates it.
+
+## D100 (wave-5 lane `missing-cells-measurement`) — POST HOC: the `agent_v2_ledger+deepseek` cell is advanced and not completed; the provider's weekly usage limit closed the run (2026-12-01)
+
+Post-freeze entry. No frozen file and no sealed result input is edited; no
+file under `results/v22/frontier_shards` is written. No registered point,
+interval, decision or status changes, and nothing in the paper or the README
+cites the new rows. Numbers are not repeated here.
+
+- **What was drawn, with the credential already present in the environment**
+  (never printed or written). After `prepare` regenerated the confirmatory
+  `noisy_scan` pool and every world matched its committed hash, one
+  invocation of `scripts/v22_missing_cells.py run` on the two `deepseek`
+  frontier cells, with a token cap, `--headroom 1.5`, `--canary` and
+  `--max-wall-min` (D099), started from the commit its `start` row names.
+  It added successful episodes to
+  `agent/v22/noisy_scan/agent_v2_ledger+deepseek` and then stopped with exit
+  75 and an `end` row: the provider answered HTTP 429 with a message saying
+  the weekly usage limit of the subscription was reached and naming a reset
+  several days away. The quota error rows are in the shard file under
+  `results/v22/missing_cells/measured/frontier_shards/`; counts are in
+  `docs/V22_MISSING_CELLS.md`, caps and spend in
+  `results/v22/missing_cells/run_journal.jsonl`.
+- **Neither frontier cell is complete.** `agent_v2_sql+deepseek` drew no row
+  in this run. Under the lane's `SPEC.md` rule the ledger cell is still below
+  the number of paired worlds a reading needs, so
+  `docs/V22_MISSING_CELLS_FRONTIER.md` (regenerated) still draws nothing. The
+  ledger rows now come from three sessions on two dates.
+- **Hygiene.** The quota error strings embedded the account's workspace
+  identifier. `scripts/scrub_provider_ids.py` (D055) replaced it before the
+  commit and recorded the digests in `results/v22/hygiene/scrub_manifest.json`;
+  no row, score or token count changed.
+- **Validation of this lane, stated as it is.** The missing-cells tests, lint,
+  the privacy gate and the provenance gate were run at the head. The full
+  test suite was not completed in this lane: the shared machine was loaded
+  and the run was stopped for wall-clock reasons before it finished.
+- **Still open.** The open counts are in `docs/V22_MISSING_CELLS.md`.
+  The same command resumes after the provider's reset; finished worlds are
+  skipped. The legacy-pool hybrid cell stays blocked.
+
+Reversal clause: restore the ledger shard file and its `.runs.jsonl` sidecar
+under `results/v22/missing_cells/measured/frontier_shards/` to their D091
+state and rerun `scripts/v22_missing_cells.py plan`,
+`scripts/build_v22_frontier_posthoc.py`, `scripts/v22_missing_cells_backtest.py`
+and `scripts/build_v22_missing_cells_measured.py`. The journal rows stay.

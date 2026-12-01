@@ -14,10 +14,10 @@ Every registered cell (H1 to H5) is complete; nothing on this page changes a reg
 | `agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash` | 30 / 30 episodes | 0 | none | 0 | $0.00 / $0.00 | 0 | `agent/v22/noisy_scan/agent_v2_vlm+glm-flash` (n=60; same arm and noise on the regenerated pool, not the subtle slice) |
 | `agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash` | 30 / 30 episodes | 0 | none | 0 | $0.00 / $0.00 | 0 | `agent/v22/noisy_scan/agent_v2_vlm_book4+glm-flash` (n=60; same arm and noise on the regenerated pool, not the subtle slice) |
 | `agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash` | 0 / 90 episodes | 90 | none | 23,813,910 | $4.04 / $7.49 | 2 | `agent/v22/noisy_scan/agent_v2_vlm_book4+glm-flash` (n=60; same arm and noise on the regenerated pool (gen 2.2), k=1 there) |
-| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 9 / 30 episodes | 21 | 6 quota | 5,714,154 | no list price / no list price | 1 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; the cell's own successful rows (the first worlds in seed order)) |
+| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 19 / 30 episodes | 11 | 9 quota | 2,993,128 | no list price / no list price | 1 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; the cell's own successful rows (the first worlds in seed order)) |
 | `agent/v22/noisy_scan/agent_v2_sql+deepseek` | 0 / 30 episodes | 30 | none | 8,163,077 | no list price / no list price | 1 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; a different variant (ledger) of the same model; weak reference) |
 
-Open cells: 3. Missing: 141 agent episodes and 0 transcript requests. Estimated list price of the priced cells: $4.04 at the reference mean, $7.49 if every unit cost the reference maximum. Cells without a list price: `agent/v22/noisy_scan/agent_v2_ledger+deepseek`, `agent/v22/noisy_scan/agent_v2_sql+deepseek` (token estimate only). Prices are `TOKEN_PRICES` in `scripts/build_v2_tables.py`; the key used so far is a subscription allowance, so list price is a comparison figure, not an invoice.
+Open cells: 3. Missing: 131 agent episodes and 0 transcript requests. Estimated list price of the priced cells: $4.04 at the reference mean, $7.49 if every unit cost the reference maximum. Cells without a list price: `agent/v22/noisy_scan/agent_v2_ledger+deepseek`, `agent/v22/noisy_scan/agent_v2_sql+deepseek` (token estimate only). Prices are `TOKEN_PRICES` in `scripts/build_v2_tables.py`; the key used so far is a subscription allowance, so list price is a comparison figure, not an invoice.
 
 ## Provider usage window
 
@@ -88,7 +88,7 @@ uv run python scripts/run_v2_ablation.py api --pool-root results/v2/pool --pool-
 
 Non-registered frontier lane (frontier_shards/SPEC.md); incomplete below its own rule, no reading drawn.
 
-- shard 0/2: 9 / 30 done, 21 pending (17 never started, 4 after a provider error, 0 after a non-provider error)
+- shard 0/2: 19 / 30 done, 11 pending (8 never started, 3 after a provider error, 0 after a non-provider error)
 
 ```bash
 # pool, if results/v22/pool/confirmatory/noisy_scan is absent:

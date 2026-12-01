@@ -70,7 +70,7 @@ privacy-gate:  ## fail if private material leaked outside docs/private
 	@uv run python scripts/release_gate.py keys
 	@uv run python scripts/release_gate.py privacy
 
-provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D078)
+provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083)
 	@uv run python scripts/release_gate.py tags --check
 	@uv run python scripts/provenance_consistency.py check
 	@uv run python scripts/prereg_v3_proof.py verify --check

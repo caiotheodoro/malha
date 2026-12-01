@@ -1,4 +1,4 @@
-"""The prereg-v3 proof (D078): content hashes without git, the object path, the false-tag
+"""The prereg-v3 proof (D083): content hashes without git, the object path, the false-tag
 refusal and the wording gate."""
 from __future__ import annotations
 

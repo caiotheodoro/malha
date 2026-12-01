@@ -2692,7 +2692,7 @@ the ported clauses and test above, which use its macros. If the integration is
 abandoned, the worker branches are unchanged and carry their original
 numbering.
 
-## D078 (wave-3 lane `preregv3-provenance`) — POST HOC: the `prereg-v3` record gets a proof that needs no git and no remote, an owner runbook, and a wording gate; nothing was tagged and the date is still not checkable (2026-11-30)
+## D083 (wave-3 lane `preregv3-provenance`) — POST HOC: the `prereg-v3` record gets a proof that needs no git and no remote, an owner runbook, and a wording gate; nothing was tagged and the date is still not checkable (2026-11-30)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no

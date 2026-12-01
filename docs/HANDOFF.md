@@ -18,6 +18,12 @@
 >   registered direction is not resolved. It is not registered. A slice whose margin
 >   cannot come from a surface format, and a floor frozen before that slice is seen,
 >   were not built.
+>   A rule that opens no scan and flags the last two delivery slips by file name
+>   also leaves that contrast unresolved (post hoc, D086,
+>   `results/v22/posthoc_positional/SUMMARY.md`): the generator's scan plan gives the
+>   class a positional prior, and at the registered prices a guess on it pays. No
+>   agent arm scored that way. A new pool must remove the prior or register the guess
+>   as a floor.
 > - Still not run, and outside the registered contrasts: agent arms on the subtle
 >   slice under scan noise, the hybrid on the legacy pool, the non-flash lane, and
 >   the VLM transcripts of two cells (`confirmatory/mild_scan`, `subtle/noisy_scan`;

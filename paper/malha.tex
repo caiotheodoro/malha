@@ -115,6 +115,8 @@
 \input{tables/v22_prose_macros}
 % post hoc figures of D062--D065, one macro each (scripts/build_v22_posthoc_digest.py)
 \input{tables/v22_posthoc_macros}
+% post hoc positional guess on the delivery-cutoff class (scripts/posthoc_positional_guess.py, D086)
+\input{tables/v22_positional_macros}
 % tag state and decision range: generated from results/provenance/tag_audit.json
 \input{tables/provenance_macros}
 \input{tables/prereg_v3_proof_macros}
@@ -193,7 +195,10 @@ defects, and without the date-format class the contrast is \vttHfiveNoSurfDelta{
 \vttHfiveNoSurfCI{} (post hoc; floor cheaper in \vttHfiveNoSurfFloorCheaper{}
 worlds, agent in \vttHfiveNoSurfAgentCheaper{}). A floor given a format-tolerant
 date rule after the fact finds all \vphDateTolDefects{} of those defects and gives
-the same \vphDateTolDelta{} \vphDateTolCI{} (post hoc, \vphDateTolVerdict{}). The slice therefore does not show
+the same \vphDateTolDelta{} \vphDateTolCI{} (post hoc, \vphDateTolVerdict{}). A rule that opens no
+scan finds them too: flagging the last two delivery slips of every world by file
+name finds all \vppTwoTP{} at \vppTwoFP{} false positives, and the floor with it reads
+\vppTwoDelta{} \vppTwoCI{} against the agent (post hoc, \vppTwoVerdict{}). The slice therefore does not show
 that the agent reads meaning the rules miss; a rule written against the new lexicon
 recovers all of these defects. malha does \emph{not} show agents exceeding strong deterministic
 automation; on these synthetic worlds scan noise breaks the reading step, and
@@ -1363,6 +1368,62 @@ world, percentile 95\% interval; positive means the agent is cheaper.}
 \label{tab:v22datefloor}
 \end{table}
 
+\emph{Against a rule that opens no scan (post hoc, D086).} The scan plan gives
+every regenerated world \vppSlips{} delivery slips, two of them drawn from December
+sales, and the injector places the delivery-cutoff defect on a December slip. By
+file name the defect slip is therefore one of the last two in all
+\vppPriorDefects{} instances of the two pools, and the last one in
+\vppPriorLast{}. A rule that reads only the list of scan file names and raises the
+class on the last two slips of every world, opening no image, no OCR text and no
+filing, finds \vppTwoTP{} of the \vppDefects{} defects of the H5 cell at
+\vppTwoFP{} false positives. Added to the frozen strong floor it is worth
+\vppTwoValue{} \vppTwoValueCI{} BRL per world at the R\$250 false-positive price
+and \vppTwoValueHigh{} \vppTwoValueHighCI{} at R\$1{,}500; on the mean it pays
+until a false positive costs about R\$\vppTwoBreakEven{}. Against that floor the
+H5 contrast is \vppTwoDelta{} \vppTwoCI{}, \vppTwoVerdict{} (agent cheaper in
+\vppTwoAgentCheaper{} of \vppN{} worlds, floor in \vppTwoFloorCheaper{},
+\vppTwoTied{} tied; unresolved in \vppTwoGridUnresolved{} of the six registered
+price cells and favouring the agent in \vppTwoGridSupported{}; strict citation
+reading \vppTwoStrictDelta{} \vppTwoStrictCI{}). Flagging only the last slip finds
+\vppOneTP{} at \vppOneFP{} false positives and leaves the contrast at
+\vppOneDelta{} \vppOneCI{}, \vppOneVerdict{} (Table~\ref{tab:v22positional}).
+Two things follow, and they point in different directions. The agents did not
+score this way: on this cell the text agent finds \vppAgentHfiveTP{} of
+\vppDefects{} with \vppAgentHfiveFP{} false positives of the class, and no agent
+arm in the three cells of Table~\ref{tab:v22positional} has more than
+\vppAgentMaxFP{}, where the rule needs
+\vppTwoFP{} or more; no trajectory is committed, so whether the prior shortened an
+agent's search cannot be told. But the priced comparison does not need the reading
+to have happened. At these prices and with this scan plan, the registered H5 margin
+is matched by a guess, so on this class the loss does not separate an arm that
+reads the stamp from one that bets on position. The guess pays only where nothing
+else reads the stamp: on the regenerated pool it is worth \vppRegenNoScanValue{}
+\vppRegenNoScanValueCI{} to \texttt{malha\_rules\_book4}, which opens no scan, and
+costs the strong floor, which already finds \vppRegenStrongFound{} of
+\vppRegenDefects{} there under \texttt{noisy\_scan}, \vppRegenStrongValue{}
+\vppRegenStrongValueCI{}. The rule was written after the prior was found by
+inspecting the pools and both variants were seen before it was recorded; it is
+scored without the Trust Ledger, it covers one class, and the candidate sets of the
+other scan classes were not examined. A pool meant to be confirmatory needs the
+defect slip to be exchangeable with the other slips, or a guess of this kind
+registered as a floor.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable[L{62pt}L{58pt}R{30pt}R{30pt}R{92pt}L{48pt}R{92pt}R{52pt}]{tables/v22_posthoc_positional}{The strong floor plus a positional guess that opens no scan,
+against the agents, in the three cells where an agent was measured.}
+\caption{Post hoc (D086): the strong floor (\texttt{ocr\_rules\_book4}) with a
+guess of \texttt{scan\_cutoff\_delivery} on the last one (\texttt{+last1}) or last
+two (\texttt{+last2}) delivery slips by file name; no scan is opened. Only the
+first row is a registered reading. ``Value'' is
+$\mathrm{EL}(\mathrm{floor})-\mathrm{EL}(\mathrm{floor\ with\ guesses})$, positive
+when guessing pays; Delta is
+$\mathrm{EL}(\mathrm{floor\ arm})-\mathrm{EL}(\mathrm{agent})$, positive when the
+agent is cheaper. BRL per world, neutral profile, R\$250 per false positive,
+percentile 95\% interval.}
+\label{tab:v22positional}
+\end{table}
+
 \begin{table}[!htb]
 \centering\footnotesize
 \vtwotwotable[L{95pt}L{60pt}rrR{28pt}R{28pt}R{28pt}R{28pt}R{45pt}rr]{tables/v22_h5_classes}{H5 by defect class: exposure, true and false positives of
@@ -1506,8 +1567,15 @@ ceiling also says the synthetic scan noise is easy for this model, and it need n
 hold on real scans. The deskew recipe was chosen on development seeds and raises loss
 on clean images. In the regenerated worlds the delivery-cutoff defect always sits on
 one of the later delivery receipts by document number (found in an independent check
-of the pools), a positional prior an agent could use without reading the scan;
-whether any arm does was not tested. The
+of the pools), a positional prior an agent could use without reading the scan.
+Tested post hoc (D086, Table~\ref{tab:v22positional}): a rule that flags the last
+two slips by file name and opens nothing finds all \vppTwoTP{} defects of the H5
+cell at \vppTwoFP{} false positives and, added to the strong floor, leaves the H5
+contrast \vppTwoVerdict{} (\vppTwoDelta{} \vppTwoCI{}). No agent arm in the cells
+of that table has more than \vppAgentMaxFP{} false positives of the class, so none
+scored by that rule;
+whether the prior shortened an agent's search is not observable, and the other scan
+classes were not examined for a prior of this kind. The
 contrasts in Tables~\ref{tab:v22perworld} and~\ref{tab:v22replication} other than
 H1--H4 are post hoc.
 
@@ -1634,7 +1702,9 @@ the semantically reworded classes the agent finds \vttHfiveSemTP{} of
 \vttHfiveSemN{} defects, and without the date-format class the contrast is
 \vttHfiveNoSurfDelta{} \vttHfiveNoSurfCI{} (post hoc); a floor given a
 format-tolerant date rule after the fact measures the same \vphDateTolDelta{}
-\vphDateTolCI{}, \vphDateTolVerdict{} (post hoc). Whether an agent earns its
+\vphDateTolCI{}, \vphDateTolVerdict{} (post hoc), and a guess on the last two
+delivery slips that opens no scan leaves it at \vppTwoDelta{} \vppTwoCI{} (post hoc).
+Whether an agent earns its
 cost where meaning, not format, leaves the rules' vocabulary is still open, and the
 rules' ceiling on these worlds is partly the generator agreeing with itself. The
 strongest defensible claim is therefore not that agents surpass deterministic
@@ -1821,7 +1891,8 @@ this paper does not use: a post hoc audit of generator texture, the diagnosis of
 legacy gate failure, a backtest of the cost estimates for the unmeasured cells,
 evidence sheets for the hand audit that is still not done, and release packaging.
 D073 replaces the tag statement of this appendix with what the tag audit observed,
-and D077 records how these were merged. The per-world counts, the replication table in \S\ref{sec:v22} and
+and D077 records how these were merged. D086 is post hoc: a rule that opens no scan,
+scored on the delivery-cutoff class (\S\ref{sec:v22}). The per-world counts, the replication table in \S\ref{sec:v22} and
 Tables~\ref{tab:v22floormatrix}--\ref{tab:v22costdetail} are not part of the
 registered analysis.
 

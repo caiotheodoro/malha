@@ -3235,3 +3235,75 @@ Reversal clause: revert the five edits to `paper/malha.tex` and the two fields
 of `.zenodo.json`, rebuild the PDFs and `paper/arxiv/MANIFEST.json`, and remove
 the script, its test, its two outputs and the two Makefile targets. No result
 depends on any of it.
+
+## D086 (wave-3 lane `adversarial-v22`) — POST HOC: a rule that opens no scan is scored on the delivery-cutoff class; the registered H5 margin is matched by a positional guess (2026-11-30)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`, and no
+sealed result input. No episode was run, rerun, dropped or rescored; no
+registered point, interval or decision changes. Numbers are not repeated here;
+they are in `results/v22/posthoc_positional/positional_guess.json` and its
+generated `SUMMARY.md`.
+
+- **The hole.** The paper's limitations said that in the regenerated worlds the
+  `scan_cutoff_delivery` defect always sits on one of the later delivery slips
+  by document number, "a positional prior an agent could use without reading
+  the scan; whether any arm does was not tested". The cause is in the frozen
+  generator: `plan_scans` gives every world four delivery slips, two drawn from
+  December sales, and `_inj_scan_cutoff_delivery` picks a December slip. The
+  class carries the whole registered H5 margin (D058), so an untested prior on
+  it is an untested alternative reading of the one registered contrast that
+  favours an agent.
+- **What was done.** `scripts/posthoc_positional_guess.py` defines a rule
+  outside `src/` whose only input is the list of scan file names of a world
+  (`results/v22/merged/SCAN_INVENTORY.json`). It raises the class on the last
+  delivery slip (`last1`) or the last two (`last2`) by file name, in every
+  world. The counterfactual arm is the committed findings of a frozen floor
+  plus those guesses, scored through the registered scoring path
+  (`build_v2_tables._score_row`, `build_v22_tables.paired_stats`) on committed
+  rows. No world is read, so any clone rebuilds it; `--check` compares the
+  committed outputs with a fresh build.
+- **What it found (directions only).** (a) On the H5 cell `last2` finds every
+  defect of the class and, added to the frozen strong floor, leaves the H5
+  contrast not resolved in the primary cell and in every registered price
+  cell; in none does it favour the agent. The guess is worth to the floor
+  nearly what the date parser of D065 was worth, without parsing anything.
+  (b) No agent arm scored that way: the guess needs dozens of false positives
+  of the class per cell and no agent arm has more than a handful. (c) Where a
+  floor already reads the stamp, the guess only adds false positives and costs
+  it; where a floor opens no scan, it pays. (d) On the legacy pool the number
+  of delivery slips in a world coincides with the presence of the defect; this
+  is reported as a count and was not priced.
+- **What it means.** The finding is about the instrument, not about the
+  agent. With a miss priced at the statutory exposure and a false positive at
+  the registered rework price, and with a scan plan that leaves two candidate
+  slips, a bet on position is profitable and the loss does not separate an arm
+  that reads the stamp from one that guesses. H5 as registered stands; what is
+  withdrawn is any reading of its margin as the price of reading.
+- **Limits.** Post hoc: the rule was written after the prior was found by
+  inspecting the pools, and both variants were looked at before the artifact
+  was committed. One class; the candidate sets of the other scan classes
+  (lodging receipts, creditable purchase DANFEs) were not examined. The guesses
+  are scored without the Trust Ledger an agent arm runs under. No trajectory
+  is committed, so whether the prior shortened an agent's search is not
+  observable.
+- **Consequence for a later registration (adds to D056 (c)).** Before any
+  world of a new range is generated: make the defect slip exchangeable with
+  the other slips of its type (or plan enough eligible slips that the best
+  position rule is at chance), and register a position-only guess per scan
+  class as a floor next to `flag_everything`.
+- **Where it is carried.** `paper/malha.tex` (abstract, one paragraph and
+  Table `tab:v22positional` in the v2.2 section, the limitations sentence that
+  said "not tested", the conclusion, the appendix list), through generated
+  macros `paper/tables/v22_positional_macros.tex`; `docs/HANDOFF.md`,
+  `README.md` and `docs/RED-TEAM.md` point to the artifact without figures.
+  `scripts/rebuild_v22.sh` runs the builder; `tests/test_posthoc_positional.py`
+  checks the rule's inputs, the unchanged registered H5, the directions the
+  prose states and the macros.
+
+Reversal clause: delete `scripts/posthoc_positional_guess.py`,
+`results/v22/posthoc_positional/`, the two generated files under
+`paper/tables/`, the test, the rebuild line and the paper passages that use
+`\vpp` macros, and restore the limitations sentence. If a registered pool
+later shows the prior absent or the guess unprofitable, this entry stays as a
+record of the regenerated pool only.

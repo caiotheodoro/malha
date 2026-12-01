@@ -41,3 +41,4 @@ here unedited; broken claims are published broken.
 | Date | Attack | Result | Disposition |
 |---|---|---|---|
 | — | — | none run yet — P0 | — |
+| 2026-11-30 | 3 (FP-cost calibration), extended to a position-only guess | On the regenerated pools the `scan_cutoff_delivery` defect is always on one of the last two delivery slips by file name. A rule that opens no scan and flags those slips is profitable at the registered prices and, added to the strong floor, leaves the registered H5 contrast unresolved. No agent arm scored that way. Figures: `results/v22/posthoc_positional/SUMMARY.md` (generated). | Published broken: `docs/DECISIONS.md` D086, paper Table `tab:v22positional`. Not fixed: the generator is frozen; a new pool must remove the prior or register the guess as a floor. The first row of this log is left as it was: the other attacks have no entry here. |

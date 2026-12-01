@@ -45,7 +45,10 @@ between steps; it prints the next command.
 
 0. **Source.** Commit everything that is not in the table above: code, text, decision
    entry, and what a decision entry regenerates (`scripts/provenance_consistency.py
-   build`, the PDFs, `make arxiv-package`). `make validate` passes. Push: the upload
+   build`, the PDFs, `make arxiv-package`). `make lint`, the privacy gate and the provenance gate pass; the
+   test suite may fail here only in tests that read a layer file steps 1 to 3 rewrite
+   (a new decision entry, for one, makes the committed preflight's decision-range row
+   stale), and step 4 is where the whole suite is run and recorded. Push: the upload
    plan blocks on a source commit that no branch or tag of the public source repository
    reaches. Call this commit S.
 1. **Index.** `make release-refresh` at S. Commit `release/` alone.

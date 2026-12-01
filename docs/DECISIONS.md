@@ -2692,7 +2692,7 @@ the ported clauses and test above, which use its macros. If the integration is
 abandoned, the worker branches are unchanged and carry their original
 numbering.
 
-## D078 (wave-3 lane `fp-audit-instrument`) — POST HOC: the false-positive hand audit gets a review instrument: readiness check, checklists, a rehearsal without verdicts, a terminal loop and a reconciliation lock; still no human verdict (2026-11-30)
+## D082 (wave-3 lane `fp-audit-instrument`) — POST HOC: the false-positive hand audit gets a review instrument: readiness check, checklists, a rehearsal without verdicts, a terminal loop and a reconciliation lock; still no human verdict (2026-11-30)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no

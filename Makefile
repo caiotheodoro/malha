@@ -112,9 +112,9 @@ hf-check:    ## verify the built folder against its manifest and the committed i
 hf-plan:     ## dry-run upload plan against the public remote state; uploads nothing
 	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX)
 
-fp-readiness:  ## D078: is every sampled false positive's evidence complete; with POOL=<scratch> also compare scan images
+fp-readiness:  ## D082: is every sampled false positive's evidence complete; with POOL=<scratch> also compare scan images
 	uv run python scripts/fp_review.py readiness --check $(if $(POOL),--pool $(POOL),)
 	uv run python scripts/build_v22_fp_rehearsal.py --check
 
-fp-status:   ## D078: progress of the hand audit per filed sheet (counts only, no code)
+fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

@@ -1,6 +1,6 @@
 # False-positive hand audit: is the evidence ready to be judged
 
-Written by `scripts/fp_review.py readiness`; do not edit. A program checked that each sampled item has its evidence and counted what a reviewer will have to open. It judged nothing: no number here says whether a claim is right, and none is by arm. Decision entry: D078.
+Written by `scripts/fp_review.py readiness`; do not edit. A program checked that each sampled item has its evidence and counted what a reviewer will have to open. It judged nothing: no number here says whether a claim is right, and none is by arm. Decision entry: D082.
 
 - items on the blind sheet: 218
 - items with an evidence gap: 0

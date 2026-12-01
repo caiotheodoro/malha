@@ -9,7 +9,7 @@
     uv run python scripts/fp_review.py status
     uv run python scripts/fp_review.py reconcile lock|open|check --a <id> --b <id>
 
-Why this exists (docs/DECISIONS.md D078). D064 fixed the sample and the
+Why this exists (docs/DECISIONS.md D082). D064 fixed the sample and the
 estimator, D071 gave each sampled item an evidence sheet and a checker for
 returned CSVs. A reviewer still had to edit a 218-row CSV by hand, nothing said
 whether the evidence was complete enough to judge from, there was no way to
@@ -313,7 +313,7 @@ def readiness_md(r: dict) -> str:
          (f"Written by `{SCRIPT} readiness`; do not edit. A program checked that each sampled "
           "item has its evidence and counted what a reviewer will have to open. It judged "
           "nothing: no number here says whether a claim is right, and none is by arm. "
-          "Decision entry: D078."), "",
+          "Decision entry: D082."), "",
          f"- items on the blind sheet: {r['n_items']}",
          f"- items with an evidence gap: {r['n_items_with_a_gap']}",
          f"- set-level gaps: {len(r['set_level_gaps'])}",

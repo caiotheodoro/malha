@@ -20,4 +20,4 @@ reads it. Resolved codes are reported beside the independent ones; using them
 in an estimate needs a dated `docs/DECISIONS.md` entry.
 
 Do not place a worksheet filled by a model here (AGENTS.md rule 7).
-Workflow and rules: `docs/FP_AUDIT_INSTRUMENT.md` (D078).
+Workflow and rules: `docs/FP_AUDIT_INSTRUMENT.md` (D082).

@@ -89,7 +89,7 @@ step-by-step guide for the person judging is `docs/FP_AUDIT_REVIEWER.md`.
 attestations and lists warnings; it does not judge, and its string matches are
 not an estimate of anything.
 
-## Review instrument (D078)
+## Review instrument (D082)
 
 Added after D071, with no verdict entered. `scripts/fp_review.py` checks that
 the evidence of every sampled item is complete

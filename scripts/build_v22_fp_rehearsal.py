@@ -4,7 +4,7 @@
     uv run python scripts/build_v22_fp_rehearsal.py --pool <scratch> --check  # regenerate and compare
     uv run python scripts/build_v22_fp_rehearsal.py --check                   # offline consistency
 
-Why this exists (docs/DECISIONS.md D078). A reviewer should be able to try the
+Why this exists (docs/DECISIONS.md D082). A reviewer should be able to try the
 evidence sheets, the checklist and the decision order before the first verdict
 counts. Practising on sampled items would mean reading a claim, forming a view
 and judging it later; so the practice items are false positives that are NOT

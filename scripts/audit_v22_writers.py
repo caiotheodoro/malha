@@ -54,7 +54,7 @@ OUT = "results/v22/WRITERS.json"
 # committed bytes, and why. The last writer is not listed: after it the file
 # must be the committed one. Adding a line here is a decision, not a fix.
 STAGED: dict[str, dict] = {
-    # Empty since docs/DECISIONS.md D110. D109 declared results/v22/SUMMARY.md here:
+    # Empty since docs/DECISIONS.md D115. D109 declared results/v22/SUMMARY.md here:
     # scripts/build_v22_paper.py wrote it without the section that
     # scripts/build_v22_posthoc_digest.py appended some steps later. The digest is now
     # its one writer and builds the whole file, so there is nothing to declare.

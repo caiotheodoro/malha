@@ -5283,7 +5283,7 @@ Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
 
-## D110 (wave-6 lane `writer-atomicity-staged-close`) — `results/v22/SUMMARY.md` has one writer; the `STAGED` declaration of D109 is withdrawn; generated text is put in place whole (2026-12-01)
+## D115 (wave-6 lane `writer-atomicity-staged-close`) — `results/v22/SUMMARY.md` has one writer; the `STAGED` declaration of D109 is withdrawn; generated text is put in place whole (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

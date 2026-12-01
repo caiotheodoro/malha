@@ -9,7 +9,7 @@ Reads, and never writes:
 
 Writes results/v22/posthoc_digest.json, three generated tables and a macro file
 (results/v22/tables and paper/tables), results/v22/SUMMARY.md and the generated
-block of README.md. It is the one writer of SUMMARY.md (docs/DECISIONS.md D110):
+block of README.md. It is the one writer of SUMMARY.md (docs/DECISIONS.md D115):
 the text of the registered readings comes from `registered_summary` of
 scripts/build_v22_paper.py, which no longer writes the file, and this script's
 section follows it. All outputs are built in memory and then put in place by

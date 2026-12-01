@@ -226,7 +226,7 @@ The measured run did not use the single-root layout above. Lanes wrote to
 (registered readings, guards, completeness, Holm) → `build_v22_posthoc.py` →
 `build_v22_paper.py` (`v22_design`, `v22_scan_inventory`, `v22_verdicts`, the post
 hoc tables, figures) → `build_v22_posthoc_digest.py` (the one writer of
-`SUMMARY.md` since D110: the registered part comes from `build_v22_paper.py`
+`SUMMARY.md` since D115: the registered part comes from `build_v22_paper.py`
 as text, the D072 section follows it) → `paper/build_v22_prose.py`. Tests:
 `tests/test_v22_analysis_scripts.py`, `tests/test_writer_atomicity.py`.
 

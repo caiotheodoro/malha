@@ -1,5 +1,5 @@
 """results/v22/SUMMARY.md has one writer, and generated files are replaced whole
-(docs/DECISIONS.md D110).
+(docs/DECISIONS.md D115).
 
 D109 declared the summary `STAGED` in `scripts/audit_v22_writers.py`:
 `scripts/build_v22_paper.py` wrote it without the post hoc section and
@@ -243,7 +243,7 @@ def test_whatever_the_summary_on_disk_is_the_digest_writes_the_committed_one(tmp
 
 def test_a_digest_that_fails_part_way_changes_nothing(tmp_path, monkeypatch):
     """Mutation: the last output cannot be rendered (the README has lost its
-    generated block). Before D110 the digest, the tables and the summary had
+    generated block). Before D115 the digest, the tables and the summary had
     already been written when the build stopped there."""
     root = _digest_tree(tmp_path)
     (root / SUMMARY).write_text("stale summary\n")

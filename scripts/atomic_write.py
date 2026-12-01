@@ -1,6 +1,6 @@
 """Write generated files so that a reader, or a stopped build, never finds half of one.
 
-docs/DECISIONS.md D110. `Path.write_text` truncates the file and then writes; a
+docs/DECISIONS.md D115. `Path.write_text` truncates the file and then writes; a
 build stopped in between leaves an empty or short file under a tracked name. The
 two functions here write the new bytes to a sibling file first and put it in place
 with `os.replace`, which on one filesystem is a single rename.

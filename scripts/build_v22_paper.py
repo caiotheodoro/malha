@@ -46,7 +46,7 @@ def _load(name: str):
 
 T = _load("build_v22_tables")
 esc, tt = T.esc, T.tt
-commit = _load("atomic_write").commit     # every text output goes through this (D110)
+commit = _load("atomic_write").commit     # every text output goes through this (D115)
 COPY = list(T.TABLES)        # the builder's own tables, copied to the paper byte for byte
 if set(TABLES) & set(COPY) or not set(T.DRAFT_TABLES) <= set(TABLES):
     raise SystemExit(f"{SCRIPT}: table ownership overlaps with {T.SCRIPT} "
@@ -889,7 +889,7 @@ def summary_md(an: dict, reg: dict, post: dict | None = None,
 def registered_summary(root: Path | None = None) -> str:
     """The part of results/v22/SUMMARY.md that this script owns, as text: the
     registered readings, the post hoc contrasts of analysis_posthoc.json and H5 by
-    class. This script does not write the file (docs/DECISIONS.md D110): its one
+    class. This script does not write the file (docs/DECISIONS.md D115): its one
     writer is scripts/build_v22_posthoc_digest.py, which calls this function and
     puts its own section after it, so no step of the rebuild leaves a summary that
     lacks a section."""
@@ -916,7 +916,7 @@ def main() -> int:
     if set(files) != set(TABLES):
         raise SystemExit(f"{SCRIPT}: tables built {sorted(files)} do not match TABLES "
                          "(docs/DECISIONS.md D106)")
-    summary_md(an, reg, post, h5)        # not written here (D110); a build that cannot
+    summary_md(an, reg, post, h5)        # not written here (D115); a build that cannot
     #                                      render it still stops at this step, as before
     out: dict[Path, str | bytes] = {}
     for name, text in files.items():

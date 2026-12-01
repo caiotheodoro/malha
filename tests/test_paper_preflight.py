@@ -39,7 +39,7 @@ def test_committed_report_is_of_this_source_and_pdf_and_has_no_failure():
 
 
 def test_committed_report_carries_the_static_checks_as_they_come_out_now():
-    """D088: no TeX needed. The committed report went stale at the wave-3 head (its
+    """D096: no TeX needed. The committed report went stale at the wave-3 head (its
     release-index row named files that no longer differed) and nothing in `make
     validate` noticed; every static row must now be in the report exactly as a
     static run writes it. An index commit absent from a shallow clone cannot be
@@ -61,7 +61,7 @@ def test_committed_report_carries_the_static_checks_as_they_come_out_now():
 
 
 def test_macro_files_are_the_ones_the_source_reads():
-    """D088: a macro file the source reads is checked without being listed in the script."""
+    """D096: a macro file the source reads is checked without being listed in the script."""
     m = _load()
     tex = m.uncommented(m.TEX.read_text())
     read = {f"{x}.tex" for x in m.MACRO_INPUT.findall(tex)}

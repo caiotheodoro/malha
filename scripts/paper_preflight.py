@@ -53,7 +53,7 @@ REPORT = PAPER / "arxiv" / "PREFLIGHT.json"
 DOC = REPO / "docs" / "PAPER_PREFLIGHT.md"
 # Macro files are the \input{tables/..._macros} lines of the source, not a list kept
 # here: a file added by a later decision is covered when the source starts reading it
-# (D088; the list written for D085 missed the two files D083 and D086 added).
+# (D096; the list written for D085 missed the two files D083 and D086 added).
 MACRO_INPUT = re.compile(r"\\input\{(tables/[A-Za-z0-9_]+_macros)\}")
 MACRO_PREFIX = r"(?:vtt|vph|vpp|prov|prv)"
 MACRO_USE = re.compile(r"\\(" + MACRO_PREFIX + r"[A-Za-z]+)")

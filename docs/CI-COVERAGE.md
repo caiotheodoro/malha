@@ -18,7 +18,7 @@ every failing and skipped test.
 | `validate` | the four prerequisites of `make validate`, in order (`tests/test_ci_validate.py` holds the equality) |
 | `repro` | plus `make frozen-gate`, `make repro-v22`, `make repro-pool` |
 | `extended` | plus `make export-check`, `make realism-check`, the two missing-cells `--check` commands |
-| `full` | plus `make arxiv-check` and `make paper-preflight-check` (D088) (need TeX; not asked of the hosted runner) |
+| `full` | plus `make arxiv-check` and `make paper-preflight-check` (D096) (need TeX; not asked of the hosted runner) |
 
 `make ci-receipt` runs a tier locally and writes `results/ci/validation_receipt.json`.
 `make ci-receipt-check` fails unless every committed receipt is green and is

@@ -3445,7 +3445,7 @@ Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
 
-## D088 (wave-4 lane `paper-final-read`) — paper preflight: the report is regenerated and gated, and the macro check covers every macro file the source reads (2026-12-01)
+## D096 (wave-4 lane `paper-final-read`) — paper preflight: the report is regenerated and gated, and the macro check covers every macro file the source reads (2026-12-01)
 
 A second final read of `paper/malha.tex` and `paper/malha.pdf` at the wave-3
 integrated head, as the D085 program plus a look at every rendered page.

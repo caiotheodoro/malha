@@ -2,7 +2,8 @@
 # Operator-free run of open v2.2 cells on a fresh machine (docs/DECISIONS.md D081).
 #
 #   OPENCODE_API_KEY=... bash scripts/v22_missing_cells_cloud.sh \
-#       --cells <id>[,<id>...] --max-usd <USD> [--max-tokens <N>] [--headroom 1.5] [...]
+#       --cells <id>[,<id>...] --max-usd <USD> [--max-tokens <N>] [--headroom 1.5] \
+#       [--canary] [...]
 #
 # Every argument is passed to `scripts/v22_missing_cells.py run` unchanged; an
 # explicit budget is required there. The steps, in order, each of which stops
@@ -17,6 +18,8 @@
 #   5. `run`: the budget-guarded resume. Exit 75 = provider usage window
 #      closed, exit 5 = budget reached; in both cases run the same command
 #      again later, finished units are skipped.
+#      With `--canary` (D088) each cell starts one unit at a time until one
+#      unit of it has been measured in this invocation.
 #   6. `plan`: recount from the files on disk and rewrite the ledger.
 # The script commits nothing, pushes nothing and scores nothing. New rows are a
 # post-freeze change: record them in a dated DECISIONS entry before they are

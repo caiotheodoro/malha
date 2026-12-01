@@ -75,7 +75,9 @@ def test_vlm_counts_agree_with_the_integration_rule():
 
 def test_frontier_cell_matches_committed_rows():
     c = M.agent_cell(FRONTIER)
-    rows = M.read_rows(REPO / M.lane_file(FRONTIER, 0, 2))
+    # lane rows and post hoc rows (D081, D088) are counted together, each world once
+    rows = (M.read_rows(REPO / M.lane_file(FRONTIER, 0, 2))
+            + M.read_rows(REPO / M.shard_file(FRONTIER, 0, 2)))
     ok = {r["seed"] for r in rows if not M.is_error(r)}
     assert c["ok"] == len(ok) and c["missing"] == 30 - len(ok)
     st = c["shards"][0]

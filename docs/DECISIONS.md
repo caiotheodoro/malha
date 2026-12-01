@@ -3444,3 +3444,79 @@ number is then left unused, not reassigned. Withdrawing D079 returns the
 Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
+
+## D088 (wave-4 lane `missing-cells-depth`) — POST HOC: three open cells advanced and none completed; guard gains a canary launch, an overshoot record and a journal check; frontier readings computed outside the lane (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`. No sealed
+result input is edited and no file under `results/v22/glm_agent_shards`,
+`results/v22/frontier_shards` or `results/v22/vlm_ocr_shards` is written. No
+registered point, interval, decision or status changes, and no table, macro or
+sentence of the paper or the README cites the new rows. Numbers are not
+repeated here; they are in the generated files named below.
+
+- **What was drawn, with the credential already present in the environment**
+  (never printed or written). Through `scripts/v22_missing_cells.py run
+  --canary` with explicit caps, after `prepare` regenerated the confirmatory
+  `mild_scan` and `noisy_scan` pools and every world matched its committed
+  `POOL_MANIFEST.json` hash: transcripts for `vlm/v22/mild_scan`, and episodes
+  of `agent/v22/noisy_scan/agent_v2_ledger+deepseek`. **No cell was
+  completed.** The counts are in `docs/V22_MISSING_CELLS.md`; caps, charges,
+  measured spend and exits are in `results/v22/missing_cells/run_journal.jsonl`
+  (`scripts/v22_missing_cells.py journal`).
+- **How each run ended, stated because it is unflattering.** The first
+  transcript run stopped with exit 75 on one HTTP 429 whose body said the
+  service was overloaded (the error row is in
+  `results/v22/missing_cells/measured/vlm_ocr_shards/usage_confirmatory.jsonl`);
+  the guard does not tell that from a closed usage window. The same command
+  was started once more. That second run and the `deepseek` run were then
+  stopped by the operator of this lane for wall-clock reasons, by terminating
+  the runner child so that the guard wrote its `end` row (launch return code
+  -15, outcomes `stalled` and `failed:-15`, exit 4). Episodes and requests in
+  flight at that moment wrote no row. The provider may have served and counted
+  them, so the journal's spend for those two runs is a lower bound. The
+  `agent_v2_sql+deepseek` cell drew no row: its canary launch was terminated
+  too.
+- **Evidential status.** Post hoc and exploratory; incomplete cells draw no
+  reading. No floor was scored from the partial `mild_scan` transcript cache
+  (`scripts/run_vlm_ocr_floor.py eval` is all-or-nothing per arm and was not
+  run). For the frontier lane,
+  `scripts/build_v22_frontier_posthoc.py` executes the lane's own
+  `results/v22/frontier_shards/analyze.py` unchanged except for where it reads
+  the frontier rows and with its two output statements removed, and writes
+  `results/v22/missing_cells/FRONTIER_POSTHOC.json` and
+  `docs/V22_MISSING_CELLS_FRONTIER.md`. Under the completeness rule of the
+  lane's `SPEC.md` every frontier contrast there is marked incomplete and
+  draws nothing. The `ledger+deepseek` rows now come from two sessions on
+  different dates.
+- **Guard changes** (`scripts/v22_missing_cells.py`; tests in
+  `tests/test_v22_missing_cells.py` and `tests/test_v22_missing_cells_e2e.py`,
+  no model call in any test): (a) `--canary` launches a cell one unit at a
+  time until the invocation has measured one successful unit of it, so the
+  launch charged from the reference alone is one unit, not one batch; (b) the
+  `end` row records measured spend beyond each cap; (c) `journal` summarises
+  the journal per invocation and `journal --check` exits 1 on a run without an
+  `end` row or beyond a cap; (d) the cloud wrapper is run end to end as real
+  processes against stand-in runners: completion, exit 75 and resume, exit 5
+  under a token cap and resume, a guard killed mid-line, and refusal without a
+  credential, with a sentinel key that must appear in no output or file.
+- **Known gaps left open.** A launch terminated from outside is journalled
+  with zero measured spend even if requests completed; an overloaded-service
+  429 is treated as a closed window; there is no graceful stop other than the
+  caps. The legacy-pool hybrid cell stays blocked (no committed manifest).
+- **Not done.** The new rows are not merged into any sealed file, not added to
+  the Hugging Face or arXiv packages, and not cited in the paper.
+
+Reversal clause: delete
+`results/v22/missing_cells/measured/frontier_shards/`,
+`results/v22/missing_cells/measured/vlm_ocr_shards/cache/confirmatory/`,
+`results/v22/missing_cells/measured/vlm_ocr_shards/usage_confirmatory.jsonl`,
+`results/v22/missing_cells/FRONTIER_POSTHOC.json`,
+`docs/V22_MISSING_CELLS_FRONTIER.md`, the builder and its test, and rerun
+`scripts/v22_missing_cells.py plan` and
+`scripts/build_v22_missing_cells_measured.py`; the ledger then shows the cells
+as D081 left them. The journal rows of these runs stay, as a record that the
+calls were made. The guard changes can be withdrawn separately by reverting
+`scripts/v22_missing_cells.py` to its D081 state; `--canary` is off by
+default. A later session that completes these cells must say that their rows
+span sessions.

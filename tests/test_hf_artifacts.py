@@ -16,6 +16,8 @@ import build_hf_artifacts as hf
 from test_release_packaging import g as git_in
 from test_release_packaging import make_repo, tree_bytes
 
+g = git_in
+
 SUMMARY = ("# v2.2 results summary (generated)\n\nconvention line\n\n"
            "| H | verdict |\n|---|---|\n| H1 | not resolved |\n\n"
            "## Means\n\nskipped\n\n## Guards\n\n- oracle gate FAIL\n\n## Later\n\nskipped\n")
@@ -139,7 +141,7 @@ def test_plan_blocks_on_remote_v22_paths_and_foreign_overwrites(built):
     _, out, _ = built
     p = hf.plan(out, remote(["v2.2/LICENSE", "v2.2/old.json"], tags=["v2.2-exploratory"]),
                 {"present": True, "sources": ["HF_TOKEN"]})
-    assert len(p["blockers"]) == 3
+    assert len(p["blockers"]) == 3 and p["remote_state"] == "blocked"
 
 
 def test_execute_refuses_without_credentials_and_dry_run_runs_no_command(built, tmp_path,
@@ -148,7 +150,7 @@ def test_execute_refuses_without_credentials_and_dry_run_runs_no_command(built, 
     called = []
     monkeypatch.setattr(hf.subprocess, "run", lambda *a, **k: called.append(a))
     monkeypatch.setattr(hf, "credentials_present", lambda: {"present": False, "sources": []})
-    args = SimpleNamespace(dir=str(out), index=None, offline=True, execute=True)
+    args = SimpleNamespace(dir=str(out), index=None, offline=True, execute=True, check_cli=False)
     with pytest.raises(SystemExit, match="none found, nothing uploaded"):
         hf.cmd_upload(args)
     args.execute = False
@@ -186,6 +188,18 @@ def test_committed_index_is_internally_consistent():
         assert m["evidence_status"] == "exploratory" and m["stale"]["in_this_folder"] is False
         plan = json.loads((d / "UPLOAD_PLAN.json").read_text())
         assert plan["uploaded"] is False
+        assert plan["source_commit"] == m["source"]["commit"]
+        assert plan["remote_observed"] and plan["github"]["observed"]      # read, not assumed
+        assert plan["cli_check"]["checked"]
+        listing = json.loads((d / "REMOTE_STATE.json").read_text())
+        assert listing["sha"] == plan["remote"]["sha"] and listing["n_files"] == len(listing["paths"])
+        receipt = d / hf.RECEIPT
+        if receipt.is_file():   # only a run that reached the hub writes one
+            r = json.loads(receipt.read_text())
+            assert r["uploaded"] is True and r["state_after"] == "complete"
+            assert r["manifest_sha256"] == sums["MANIFEST.json"]
+        else:
+            assert plan["remote_state"] in ("not_started", "blocked")
         assert plan["manifest_sha256"] == sums["MANIFEST.json"]
         assert plan["sha256sums_sha256"] == hf.sha256((d / "SHA256SUMS").read_bytes())
         assert (d / "UPLOAD_PLAN.md").read_text() == hf.render_plan(plan)
@@ -397,3 +411,405 @@ def test_committed_index_carries_no_build_metadata_in_its_checked_files():
         assert m["totals"]["bytes"] == sum(
             f["bytes"] for f in m["loose"]["files"] + m["release"]["files"])
         assert json.loads((d / hf.BUILDINFO).read_text())["zlib"]  # beside the index, not in it
+
+
+# ----------------------------------------------------------------- D088: executing the plan
+FAKE_HF = r"""#!/usr/bin/env python3
+# A stand-in for the `hf` CLI that keeps a "hub" in a directory: enough of auth whoami,
+# repos tag create, upload and download to run the plan's commands unchanged.
+import json, os, shutil, sys
+from pathlib import Path
+hub = Path(os.environ["FAKE_HUB"]); a = sys.argv[1:]
+log = hub / "calls.jsonl"
+log.open("a").write(json.dumps(a) + "\n")
+if os.environ.get("FAKE_FAIL") and a[:1] == [os.environ["FAKE_FAIL"]]:
+    sys.exit("fake hub: connection lost")
+state = json.loads((hub / "state.json").read_text())
+def opt(name, default=None):
+    return a[a.index(name) + 1] if name in a else default
+if a[:2] == ["auth", "whoami"]:
+    print("user=fake")
+elif a[:3] == ["repos", "tag", "create"]:
+    if a[4] in state["tags"]:
+        sys.exit("fake hub: tag exists")
+    state["tags"][a[4]] = opt("--revision", state["sha"])
+elif a[0] == "upload":
+    assert a[2:4] == [".", "."] and "--delete" not in a
+    for p in Path(".").rglob("*"):
+        if p.is_file():
+            (hub / "files" / p).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(p, hub / "files" / p)
+    state["sha"] = "%040x" % (int(state["sha"], 16) + 1)
+elif a[0] == "download":
+    assert opt("--revision") in state["tags"]
+    shutil.copytree(hub / "files", opt("--local-dir"))
+else:
+    sys.exit(2)
+(hub / "state.json").write_text(json.dumps(state))
+"""
+
+
+def fake_hub(tmp_path, monkeypatch, v21=("README.md", "worlds/w1/ecd.txt")):
+    """A directory that plays the hub, a CLI that writes to it, and a remote_state that reads it."""
+    hub = tmp_path / "hub"
+    for p in v21:
+        (hub / "files" / p).parent.mkdir(parents=True, exist_ok=True)
+        (hub / "files" / p).write_text(f"v2.1 {p}\n")
+    (hub / "state.json").write_text(json.dumps({"sha": "0" * 39 + "1", "tags": {}}))
+    cli = tmp_path / "bin" / "hf"
+    cli.parent.mkdir()
+    cli.write_text(FAKE_HF)
+    cli.chmod(0o755)
+
+    def state(repo_id, repo_type="dataset"):
+        st = json.loads((hub / "state.json").read_text())
+        files = {p.relative_to(hub / "files").as_posix(): p.read_bytes()
+                 for p in (hub / "files").rglob("*") if p.is_file()}
+        ours = {k: ({"sha256": hf.sha256(b)} if k.endswith((".gz", ".jsonl")) else
+                    {"git_blob": hf.git_blob(b)})        # the hub keeps large files in LFS
+                for k, b in files.items() if k in hf.ROOT_FILES or k.startswith("v2.2/")}
+        return {"observed": True, "exists": True, "repo_id": repo_id, "repo_type": repo_type,
+                "sha": st["sha"], "last_modified": "t", "private": False,
+                "tags": sorted(st["tags"]), "tag_targets": st["tags"], "release_entries": ours,
+                "n_files": len(files), "top_level": {}, "paths": sorted(files)}
+
+    monkeypatch.setenv("FAKE_HUB", str(hub))
+    monkeypatch.setattr(hf, "HF_CLI", str(cli))
+    monkeypatch.setattr(hf, "remote_state", state)
+    monkeypatch.setattr(hf, "github_state", lambda commit, **k: {
+        "observed": True, "url": "u", "source_commit": commit, "n_branches": 1, "tags": [],
+        "source_commit_reachable_from": ["refs/heads/main"], "refs_not_in_this_clone": []})
+    monkeypatch.setattr(hf, "credentials_present", lambda: {"present": True, "sources": ["HF_TOKEN"]})
+    return hub
+
+
+def calls(hub):
+    return [json.loads(ln)[:3] for ln in (hub / "calls.jsonl").read_text().splitlines()]
+
+
+def test_execute_runs_the_plan_end_to_end_against_a_stand_in_hub(built, tmp_path, monkeypatch):
+    _, out, _ = built
+    hub = fake_hub(tmp_path, monkeypatch)
+    v21_card = (hub / "files/README.md").read_bytes()
+    args = SimpleNamespace(dir=str(out), index=None, offline=False, execute=True, check_cli=False)
+    assert hf.cmd_upload(args) == 0
+    st = json.loads((hub / "state.json").read_text())
+    assert st["tags"] == {"v2.1": "0" * 39 + "1", "v2.2-exploratory": "0" * 39 + "2"}
+    assert [c[0] for c in calls(hub)] == ["auth", "repos", "upload", "repos", "download"]
+    # v2.1 is still there, the card is the new one, and the hub holds the folder byte for byte
+    assert (hub / "files/worlds/w1/ecd.txt").read_text() == "v2.1 worlds/w1/ecd.txt\n"
+    assert (hub / "files/README.md").read_bytes() == (out / "README.md").read_bytes() != v21_card
+    for p in out.rglob("*"):
+        if p.is_file():
+            assert (hub / "files" / p.relative_to(out)).read_bytes() == p.read_bytes()
+    r = json.loads((out.parent / hf.RECEIPT).read_text())
+    assert r["uploaded"] is True and r["round_trip_checked"] is True
+    assert (r["state_before"], r["state_after"]) == ("not_started", "complete")
+    assert r["remote_after"]["sha"] == "0" * 39 + "2" and len(r["commands_run"]) == 5
+    assert hf.sha256((out / "MANIFEST.json").read_bytes()) == r["manifest_sha256"]
+
+    # a second run finds the release complete: it writes nothing and only re-checks the round trip
+    (hub / "calls.jsonl").unlink()
+    assert hf.cmd_upload(args) == 0
+    assert [c[0] for c in calls(hub)] == ["auth", "download"]
+    assert json.loads((hub / "state.json").read_text()) == st
+
+
+def test_execute_resumes_after_an_upload_that_was_not_tagged(built, tmp_path, monkeypatch):
+    _, out, _ = built
+    hub = fake_hub(tmp_path, monkeypatch)
+    args = SimpleNamespace(dir=str(out), index=None, offline=False, execute=True, check_cli=False)
+    monkeypatch.setenv("FAKE_FAIL", "download")      # upload and tag pass, the round trip does not
+    with pytest.raises(subprocess.CalledProcessError):
+        hf.cmd_upload(args)
+    assert not (out.parent / hf.RECEIPT).exists()    # no receipt without a verified round trip
+    monkeypatch.delenv("FAKE_FAIL")
+    st = json.loads((hub / "state.json").read_text())
+    del st["tags"]["v2.2-exploratory"]               # as if the tag step had been the one to fail
+    (hub / "state.json").write_text(json.dumps(st))
+    args.execute = False
+    assert hf.cmd_upload(args) == 0
+    p = json.loads((out.parent / "UPLOAD_PLAN.json").read_text())
+    assert p["remote_state"] == "uploaded_untagged" and p["blockers"] == []
+    assert p["effect"]["already_identical"] == p["local"]["n_files"]
+    assert not any(" upload " in s["command"] or " v2.1 " in s["command"] for s in p["steps"])
+    args.execute = True
+    (hub / "calls.jsonl").unlink()
+    assert hf.cmd_upload(args) == 0
+    assert [c[0] for c in calls(hub)] == ["auth", "repos", "download"]
+    assert json.loads((out.parent / hf.RECEIPT).read_text())["state_before"] == "uploaded_untagged"
+
+
+def test_a_different_folder_on_the_remote_blocks_and_the_round_trip_catches_a_changed_file(
+        built, tmp_path, monkeypatch):
+    _, out, _ = built
+    hub = fake_hub(tmp_path, monkeypatch)
+    args = SimpleNamespace(dir=str(out), index=None, offline=False, execute=True, check_cli=False)
+    assert hf.cmd_upload(args) == 0
+    row = hub / "files/v2.2/results/v22/episodes_v22.jsonl"
+    row.write_bytes(row.read_bytes().replace(b'"seed": 2', b'"seed": 3'))   # the hub's copy changes
+    with pytest.raises(SystemExit, match="not this folder"):
+        hf.cmd_upload(args)
+    p = hf.plan(out, hf.remote_state(hf.REPO_ID), {"present": True, "sources": ["HF_TOKEN"]})
+    assert p["remote_state"] == "blocked" and len(p["blockers"]) == 3
+    # the last step alone, as the plan writes it, fails on the changed copy
+    last = hf.plan(out, None, {"present": True, "sources": []})["steps"][-1]["command"]
+    assert subprocess.run(last, shell=True, cwd=out, check=False, capture_output=True).returncode != 0
+
+
+def test_plan_blocks_when_the_source_commit_is_not_on_github_or_the_cli_rejects(built):
+    _, out, _ = built
+    gh = {"observed": True, "url": "u", "source_commit": "c", "n_branches": 2, "tags": [],
+          "source_commit_reachable_from": [], "refs_not_in_this_clone": ["refs/heads/x"]}
+    cli = {"checked": True, "cli": "hf", "endpoint": "e", "cli_version": "v", "all_accepted": False,
+           "commands": [{"command": "hf nope", "exit": 2, "arguments_accepted": False}], "note": ""}
+    p = hf.plan(out, remote(["README.md"]), {"present": False, "sources": []}, gh, cli)
+    assert len(p["blockers"]) == 2 and "push it first" in p["blockers"][0]
+    text = hf.render_plan(p)
+    assert "**not reachable**" in text and "rejected at least one command" in text
+
+
+def test_github_state_reads_reachability_from_the_clone(built, tmp_path):
+    repo, _, m = built
+    bare = tmp_path / "remote.git"
+    subprocess.run(["git", "clone", "-q", "--bare", str(repo), str(bare)], check=True)
+    seen = hf.github_state(m["source"]["commit"], repo=repo, url=str(bare))
+    assert seen["observed"] and seen["source_commit_reachable_from"]
+    (repo / "later.txt").write_text("x\n")
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "later")
+    later = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True,
+                           capture_output=True, text=True).stdout.strip()
+    assert hf.github_state(later, repo=repo, url=str(bare))["source_commit_reachable_from"] == []
+    assert hf.github_state(later, repo=repo, url=str(tmp_path / "absent"))["observed"] is False
+
+
+def test_check_cli_tells_a_usage_error_from_a_parsed_command(tmp_path):
+    cli = tmp_path / "hf-stub"
+    cli.write_text("#!/bin/sh\n[ \"$1\" = bad ] && { echo 'Usage: hf' >&2; exit 2; }\n"
+                   "[ -n \"$HF_TOKEN\" ] && exit 9\n[ \"$1\" = version ] && { echo v1; exit 0; }\nexit 1\n")
+    cli.chmod(0o755)
+    got = hf.check_cli([{"command": f"{cli} upload x . ."},
+                        {"command": f"rm -rf y && {cli} bad && cmp a b"}], cli=str(cli))
+    assert [c["arguments_accepted"] for c in got["commands"]] == [True, False]
+    assert got["all_accepted"] is False and got["cli_version"] == "v1"
+    assert got["commands"][1]["command"] == f"{cli} bad"     # only the CLI call is run
+
+
+def test_freshness_counts_only_commits_outside_release(built, tmp_path):
+    repo, out, m = built
+    index = repo / "release/hf-v2.2"
+    index.mkdir(parents=True)
+    for name in hf.INDEX_FILES:
+        (index / name).write_bytes((out / name).read_bytes())
+
+    def commit(msg):
+        g(repo, "add", "-A")
+        g(repo, "commit", "-qm", msg)
+
+    commit("index")
+    f = hf.freshness(index, repo=repo)
+    assert f["fresh"] and f["source_commit"] == m["source"]["commit"] != f["head"]
+    (repo / "docs/DECISIONS.md").write_text("# log\n\nlater\n")
+    commit("docs")
+    f = hf.freshness(index, repo=repo)
+    assert not f["fresh"] and f["paths_changed_outside_release"] == ["docs/DECISIONS.md"]
+
+
+def test_freshness_does_not_count_the_reports_written_from_an_index(built):
+    """The paper preflight quotes the index's commit, so it is written after the index; a
+    commit that changes it is not a change of what the index describes. Nothing else under
+    paper/ or docs/ is excused, and a commit that is not an ancestor is never fresh."""
+    repo, out, _ = built
+    index = repo / "release/hf-v2.2"
+    index.mkdir(parents=True)
+    for name in hf.INDEX_FILES:
+        (index / name).write_bytes((out / name).read_bytes())
+    for p in hf.INDEX_DERIVED_FILES:
+        (repo / p).parent.mkdir(parents=True, exist_ok=True)
+        (repo / p).write_text("written from the index\n")
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "index and its reports")
+    assert hf.freshness(index, repo=repo)["fresh"]
+    (repo / "paper/arxiv/MANIFEST.json").write_text("{}\n")
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "paper")
+    f = hf.freshness(index, repo=repo)
+    assert not f["fresh"] and f["paths_changed_outside_release"] == ["paper/arxiv/MANIFEST.json"]
+    g(repo, "checkout", "-q", "--orphan", "elsewhere")
+    g(repo, "commit", "-qm", "unrelated history")
+    f = hf.freshness(index, repo=repo)
+    assert f["source_commit_in_this_clone"] and not f["source_is_ancestor_of_head"] and not f["fresh"]
+    m2 = json.loads((index / "MANIFEST.json").read_text())
+    m2["source"]["commit"] = "0" * 40
+    (index / "MANIFEST.json").write_text(json.dumps(m2))
+    f = hf.freshness(index, repo=repo)
+    assert not f["source_commit_in_this_clone"] and not f["fresh"]
+
+
+def preflight_report(repo, detail):
+    p = repo / hf.PREFLIGHT_REPORT
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"checks": [
+        {"check": "something else", "detail": 1},
+        {"check": "release indexes: files under paper/ that differ", "detail": detail}]}))
+
+
+def test_preflight_agreement_catches_a_report_older_than_the_index(built):
+    """The wave-3 verifier's finding, as a check that needs no TeX: the committed paper
+    preflight must quote the commit each committed index was built from, and list the
+    paper files git lists."""
+    repo, out, m = built
+    src = m["source"]["commit"]
+    index = repo / "release/hf-v2.2"
+    index.mkdir(parents=True)
+    for name in hf.INDEX_FILES:
+        (index / name).write_bytes((out / name).read_bytes())
+    idx = {"release/hf-v2.2": "MANIFEST.json"}
+    assert hf.preflight_agreement(idx, repo=repo)["checked"] is False        # no report at all
+    preflight_report(repo, {"release/hf-v2.2": {"source_commit": src, "paper_changed_since": []}})
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "index and report")
+    assert hf.preflight_agreement(idx, repo=repo) == {
+        "checked": True, "report": hf.PREFLIGHT_REPORT, "agrees": True, "problems": []}
+    (repo / "paper/malha.tex").write_text("changed\n")                      # the paper moves on
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "paper")
+    got = hf.preflight_agreement(idx, repo=repo)
+    assert not got["agrees"] and "git lists 1" in got["problems"][0]
+    preflight_report(repo, {"release/hf-v2.2": {"source_commit": "a" * 40,   # an older index
+                                                "paper_changed_since": ["paper/malha.tex"]}})
+    got = hf.preflight_agreement(idx, repo=repo)
+    assert not got["agrees"] and "quotes aaaaaaaaaaaa" in got["problems"][0]
+    preflight_report(repo, {})
+    assert "does not mention" in hf.preflight_agreement(idx, repo=repo)["problems"][0]
+
+
+# ------------------------------------------------- D088: the one command, with the D079 gate
+def publishable(built, monkeypatch, tmp_path, gzip_level=None):
+    """A repository whose HEAD is: source commit (with the builder scripts) + an index commit.
+    With gzip_level, the committed index is written by a build whose gzip output differs."""
+    repo, _, _ = built
+    (repo / "scripts").mkdir(exist_ok=True)
+    for n in ("build_hf_artifacts.py", "build_release.py", "release_gate.py", "scrub_provider_ids.py"):
+        (repo / "scripts" / n).write_bytes((ROOT / "scripts" / n).read_bytes())
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "source")
+    usual = hf.br.GZIP_LEVEL
+    if gzip_level is not None:
+        assert gzip_level != usual
+        monkeypatch.setattr(hf.br, "GZIP_LEVEL", gzip_level)
+    hf.build("HEAD", tmp_path / "first", repo=repo)
+    monkeypatch.setattr(hf.br, "GZIP_LEVEL", usual)
+    index = repo / "release/hf-v2.2"
+    index.mkdir(parents=True)
+    for name in hf.INDEX_FILES:
+        (index / name).write_bytes((tmp_path / "first" / name).read_bytes())
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "index")
+    monkeypatch.setattr(hf, "check_cli", lambda steps, cli=None: {
+        "checked": True, "cli": "stand-in", "endpoint": "none", "cli_version": "stand-in",
+        "all_accepted": True, "commands": [], "note": "stubbed in the test"})
+    return repo, index, SimpleNamespace(index=str(index), dir=str(tmp_path / "pub" / "malha-v2.2"),
+                                        dry_run=False, allow_stale=False)
+
+
+def test_publish_without_credentials_checks_everything_and_exits_3(built, tmp_path, monkeypatch):
+    repo, index, args = publishable(built, monkeypatch, tmp_path)
+    hub = fake_hub(tmp_path, monkeypatch)
+    monkeypatch.setattr(hf, "credentials_present", lambda: {"present": False, "sources": []})
+    assert hf.cmd_publish(args, repo=repo) == 3
+    assert not (hub / "calls.jsonl").exists()                # no command reached the hub
+    plan = json.loads((index / "UPLOAD_PLAN.json").read_text())
+    assert plan["uploaded"] is False and plan["blockers"] == [] and plan["remote_state"] == "not_started"
+    assert plan["credentials"] == {"present": False, "sources": []}
+    assert not (index / hf.RECEIPT).exists()
+    assert hf.verify(Path(args.dir), index) == []            # what was rebuilt is the index, exactly
+
+
+def test_publish_with_credentials_uploads_the_indexed_bytes_and_writes_the_receipt(
+        built, tmp_path, monkeypatch):
+    repo, index, args = publishable(built, monkeypatch, tmp_path)
+    hub = fake_hub(tmp_path, monkeypatch)
+    args.dry_run = True
+    assert hf.cmd_publish(args, repo=repo) == 0
+    assert not (hub / "calls.jsonl").exists() and not (index / hf.RECEIPT).exists()
+    args.dry_run = False
+    assert hf.cmd_publish(args, repo=repo) == 0
+    r = json.loads((index / hf.RECEIPT).read_text())
+    assert r["uploaded"] is True and (r["state_before"], r["state_after"]) == ("not_started", "complete")
+    for name in hf.INDEX_FILES:                              # the hub's root files are the committed ones
+        assert (hub / "files" / name).read_bytes() == (index / name).read_bytes()
+    assert r["manifest_sha256"] == hf.sha256((index / "MANIFEST.json").read_bytes())
+    assert hf.cmd_publish(args, repo=repo) == 0              # rerun: complete, nothing written
+    assert [c[0] for c in calls(hub)][-2:] == ["auth", "download"]
+
+
+def test_publish_refuses_other_gzip_bytes_and_rewrites_nothing(built, tmp_path, monkeypatch):
+    """The gate is D079's: equal commit-determined content with other archive bytes is not
+    publishable from this machine, and no committed file is rewritten to make it so."""
+    repo, index, args = publishable(built, monkeypatch, tmp_path, gzip_level=1)
+    hub = fake_hub(tmp_path, monkeypatch)
+    before = {p.name: p.read_bytes() for p in index.iterdir()}
+    with pytest.raises(SystemExit, match="other archive bytes"):
+        hf.cmd_publish(args, repo=repo)
+    assert {p.name: p.read_bytes() for p in index.iterdir()} == before
+    assert not (hub / "calls.jsonl").exists()
+    assert subprocess.run(["git", "status", "--porcelain"], cwd=repo, check=True,
+                          capture_output=True, text=True).stdout == ""
+
+
+def test_publish_refuses_a_stale_index_and_changed_content(built, tmp_path, monkeypatch):
+    repo, index, args = publishable(built, monkeypatch, tmp_path)
+    hub = fake_hub(tmp_path, monkeypatch)
+    (repo / "docs/DECISIONS.md").write_text("# log\n\nmoved on\n")
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "later")
+    with pytest.raises(SystemExit, match="make release-refresh"):
+        hf.cmd_publish(args, repo=repo)
+    args.allow_stale = True                                  # publish the commit the index names
+    monkeypatch.setattr(hf, "credentials_present", lambda: {"present": False, "sources": []})
+    assert hf.cmd_publish(args, repo=repo) == 3
+    m = json.loads((index / "MANIFEST.json").read_text())    # an index that is not its commit's build
+    m["loose"]["files"][0]["sha256"] = "0" * 64
+    m["commit_invariant_sha256"] = hf.commit_invariant_sha256(m)
+    (index / "MANIFEST.json").write_bytes(hf.dumps(m))
+    with pytest.raises(SystemExit, match="not the one the committed index describes"):
+        hf.cmd_publish(args, repo=repo)
+    assert not (hub / "calls.jsonl").exists()
+
+
+def test_committed_index_names_a_commit_in_the_history_of_head():
+    """An index may lag HEAD (`make hf-fresh` says by how much); it may not describe a
+    commit that HEAD does not descend from."""
+    for d, key in [(p, "MANIFEST.json") for p in index_dirs()] + \
+            [(p, "RELEASE.json") for p in sorted((ROOT / "release").iterdir())
+             if (p / "RELEASE.json").is_file()]:
+        f = hf.freshness(d, key=key)
+        if not f["source_commit_in_this_clone"]:
+            pytest.skip(f"commit {f['source_commit'][:12]} is not in this clone (shallow?)")
+        assert f["source_is_ancestor_of_head"], d
+
+
+def test_build_as_of_gives_the_same_folder_whatever_head_is(built, tmp_path):
+    """The one-command path builds with the commit's own scripts in a detached worktree, so
+    the result does not depend on where the publishing clone's HEAD is."""
+    repo, _, _ = built
+    scripts = repo / "scripts"
+    scripts.mkdir(exist_ok=True)
+    for n in ("build_hf_artifacts.py", "build_release.py", "release_gate.py", "scrub_provider_ids.py"):
+        (scripts / n).write_bytes((ROOT / "scripts" / n).read_bytes())
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "scripts")
+    src = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True,
+                         text=True).stdout.strip()
+    hf.build_as_of(src, tmp_path / "at-src", repo=repo)
+    (repo / "docs/DECISIONS.md").write_text("# log\n\nmoved on\n")
+    g(repo, "add", "-A")
+    g(repo, "commit", "-qm", "later")
+    hf.build_as_of(src, tmp_path / "at-later", repo=repo)
+    assert tree_bytes(tmp_path / "at-src") == tree_bytes(tmp_path / "at-later")
+    assert hf.verify(tmp_path / "at-later") == []
+    assert not (tmp_path / "at-later.src").exists()          # the worktree is removed
+    assert "at-later.src" not in subprocess.run(["git", "worktree", "list"], cwd=repo, check=True,
+                                                capture_output=True, text=True).stdout

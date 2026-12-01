@@ -112,6 +112,7 @@ diff -r /tmp/w_a /tmp/w_b    # must print nothing
 | paper PDF | `cd paper && tectonic malha.tex` | needs `tectonic`; not part of any gate above |
 | arXiv source package | `uv run python scripts/package_arxiv.py` | standalone compile with each engine found |
 | arXiv package, independent check | `make arxiv-check` | needs `pdflatex`, `bibtex`, `lmodern`, `pdftotext`, `pdfinfo`; two builds byte-identical, sources equal HEAD, files read equal files shipped, no undefined reference or PENDING box, hashes equal `paper/arxiv/MANIFEST.json` |
+| Paper preflight (D085) | `make paper-preflight-check` | needs `pdflatex`, `bibtex`, `lmodern`, `pdftotext`, `pdfinfo`, `pdffonts`, `pdftoppm`; metadata, macros, appendix guide, package hashes and layout hold, and the report equals `paper/arxiv/PREFLIGHT.json`; the static part runs in `make validate` |
 
 ## Known gaps
 

@@ -1,0 +1,647 @@
+{
+  "checks": [
+    {
+      "check": "title: source, hyperref, CITATION.cff, .zenodo.json",
+      "detail": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment",
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": "authors and their order: source, hyperref, CITATION.cff, .zenodo.json",
+      "detail": [
+        "Caio Theodoro",
+        "Matheus Theodoro"
+      ],
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": "ORCIDs: source, CITATION.cff, .zenodo.json",
+      "detail": [
+        "0009-0001-4061-4117",
+        "0009-0005-7343-981X"
+      ],
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": "date: last date of the \\date line, CITATION.cff date-released, .zenodo.json publication_date",
+      "detail": {
+        "iso": "2026-11-30",
+        "source": "First version 25 November 2026; corrected draft 30 November 2026"
+      },
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": "licences: paper CC BY 4.0 (.zenodo.json), code Apache-2.0 (CITATION.cff, LICENSE)",
+      "detail": {
+        "citation_cff": "Apache-2.0",
+        "zenodo": "cc-by-4.0"
+      },
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": "keywords: CITATION.cff and .zenodo.json",
+      "detail": [
+        "AI agents",
+        "agentic evaluation",
+        "accounting audit",
+        "expected loss",
+        "RLVR",
+        "pre-registration"
+      ],
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": "citations: every \\cite key is in refs.bib and every entry is cited",
+      "detail": {
+        "cited": 19,
+        "entries": 19,
+        "missing": [],
+        "uncited": []
+      },
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": ".zenodo.json references are the entries of refs.bib (author, title, venue, year), in order; regenerate with --write-zenodo",
+      "detail": {
+        "differ": [],
+        "entries": 19
+      },
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": ".zenodo.json related_identifiers cite the arXiv identifiers of refs.bib",
+      "detail": {
+        "only_bib": [],
+        "only_zenodo": [],
+        "refs_bib": 11,
+        "zenodo": 11
+      },
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
+      "detail": {
+        "decisions_md": "D085",
+        "paper": "D085"
+      },
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": "arXiv abstract field: CITATION.cff abstract fits 1920 characters",
+      "detail": {
+        "characters": 1434
+      },
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": "PDF Info: Title and Author equal the source",
+      "detail": {
+        "Author": "Caio Theodoro, Matheus Theodoro",
+        "Title": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment"
+      },
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": "arXiv abstract field: the paper's own abstract, measured against 1920 characters (it does not fit; the field needs the shorter abstract)",
+      "detail": {
+        "characters_about": 5123,
+        "fits": false
+      },
+      "group": "metadata",
+      "status": "note"
+    },
+    {
+      "check": "every generated macro the source uses is defined in a generated file",
+      "detail": {
+        "undefined": [],
+        "used": 197
+      },
+      "group": "macros",
+      "status": "pass"
+    },
+    {
+      "check": "no generated macro is defined twice or redefined in the source",
+      "detail": {
+        "in_source": [],
+        "twice": []
+      },
+      "group": "macros",
+      "status": "pass"
+    },
+    {
+      "check": "generated macros defined and not used by the source (they print nothing)",
+      "detail": {
+        "defined": 271,
+        "names": [
+          "provKindThree",
+          "vphDateTolStrictCI",
+          "vphDateTolStrictDelta",
+          "vphHfiveGridSupportedPct",
+          "vphHfiveTrimSign",
+          "vphHoneTrimDecision",
+          "vttBookFixedACheaper",
+          "vttBookFixedBCheaper",
+          "vttBookFixedCI",
+          "vttBookFixedDelta",
+          "vttBookFixedN",
+          "vttBookFixedTied",
+          "vttBookVlmACheaper",
+          "vttBookVlmBCheaper",
+          "vttBookVlmCI",
+          "vttBookVlmDelta",
+          "vttBookVlmN",
+          "vttBookVlmTied",
+          "vttDeskewHybridN",
+          "vttDeskewHybridTied",
+          "vttEngineFixedACheaper",
+          "vttEngineFixedBCheaper",
+          "vttEngineFixedCI",
+          "vttEngineFixedDelta",
+          "vttEngineFixedN",
+          "vttEngineFixedTied",
+          "vttEngineVlmN",
+          "vttEngineVlmTied",
+          "vttFixedVlmAllACheaper",
+          "vttFixedVlmAllBCheaper",
+          "vttFixedVlmAllCI",
+          "vttFixedVlmAllDelta",
+          "vttFixedVlmAllN",
+          "vttFixedVlmAllTied",
+          "vttHfiveBreakEven",
+          "vttHfiveGridOpposite",
+          "vttHfiveGridUnresolved",
+          "vttHfiveNoSurfGridSupported",
+          "vttHfiveNoSurfN",
+          "vttHfiveSemFP",
+          "vttHfiveSemOnlyAgentCheaper",
+          "vttHfiveSemOnlyFloorCheaper",
+          "vttHfiveSemOnlyN",
+          "vttHfiveSemOnlyTied",
+          "vttHfiveTextureFPFloor",
+          "vttHfiveTied",
+          "vttHfiveWithAgentCheaper",
+          "vttHfiveWithFloorCheaper",
+          "vttHfiveWithTied",
+          "vttHfiveWithoutAgentCheaper",
+          "vttHfiveWithoutTied",
+          "vttHfourN",
+          "vttHoneLost",
+          "vttHoneLostFloorMisses",
+          "vttHthreeACheaper",
+          "vttHthreeBCheaper",
+          "vttHthreeNoRetryN",
+          "vttHthreeRetrySeed",
+          "vttHthreeTied",
+          "vttHtwoN",
+          "vttHtwoTied",
+          "vttLegacyEngineVlmCI",
+          "vttLegacyEngineVlmDelta",
+          "vttNaiveFixedACheaper",
+          "vttNaiveFixedBCheaper",
+          "vttNaiveFixedCI",
+          "vttNaiveFixedDelta",
+          "vttNaiveFixedN",
+          "vttNaiveFixedTied",
+          "vttNaiveVlmTied",
+          "vttVlmFloorFN",
+          "vttVlmFloorFP",
+          "vttVlmFloorHybridN",
+          "vttVlmFloorHybridTied"
+        ],
+        "unused": 74
+      },
+      "group": "macros",
+      "status": "note"
+    },
+    {
+      "check": "every table and figure file the source names exists (no PENDING box)",
+      "detail": {
+        "figures": 6,
+        "missing": [],
+        "tables": 40
+      },
+      "group": "macros",
+      "status": "pass"
+    },
+    {
+      "check": "tables the source reads are byte-identical to their copy under results/",
+      "detail": {
+        "differ": [],
+        "identical": 25,
+        "no_copy_under_results": [
+          "headline.tex",
+          "provenance_macros.tex",
+          "provenance_tags.tex",
+          "qwen_eval.tex",
+          "regime.tex",
+          "slice.tex",
+          "taxonomy.tex",
+          "v22_perworld.tex",
+          "v22_prose_macros.tex",
+          "v22_replication.tex",
+          "v2_api_costs.tex",
+          "v2_contrasts.tex",
+          "v2_primary_grid.tex",
+          "v2_scan_noise.tex",
+          "v2_sensitivity_h1.tex"
+        ]
+      },
+      "group": "macros",
+      "status": "pass"
+    },
+    {
+      "check": "tables read by the source with no copy under results/ and no generator header (v1 tables; their numbers are not re-derived by this script)",
+      "detail": [
+        "headline.tex",
+        "qwen_eval.tex",
+        "regime.tex",
+        "slice.tex",
+        "taxonomy.tex"
+      ],
+      "group": "macros",
+      "status": "note"
+    },
+    {
+      "check": "files under paper/tables and paper/figures the source does not read (not in the arXiv package)",
+      "detail": [
+        "figures/fig7_v22_regime_boundary",
+        "tables/v22_repl_v21",
+        "tables/v22_signs"
+      ],
+      "group": "macros",
+      "status": "note"
+    },
+    {
+      "check": "appendix guide lists every table and figure of the appendices, with a page",
+      "detail": {
+        "appendix_floats": 17,
+        "not_listed": []
+      },
+      "group": "navigation",
+      "status": "pass"
+    },
+    {
+      "check": "appendix guide lists no float that is outside the appendices",
+      "detail": [],
+      "group": "navigation",
+      "status": "pass"
+    },
+    {
+      "check": "appendix guide names every appendix section",
+      "detail": {
+        "missing": [],
+        "sections": [
+          "app:registration",
+          "app:spec",
+          "app:trainability",
+          "app:v22"
+        ]
+      },
+      "group": "navigation",
+      "status": "pass"
+    },
+    {
+      "check": "the reading guide in the introduction points to the appendix guide by page",
+      "detail": null,
+      "group": "navigation",
+      "status": "pass"
+    },
+    {
+      "check": "every appendix table and figure is referred to from the text outside the guide",
+      "detail": [],
+      "group": "navigation",
+      "status": "pass"
+    },
+    {
+      "check": "every table and figure caption is on the page its \\pageref prints",
+      "detail": {
+        "floats": 42,
+        "wrong": []
+      },
+      "group": "navigation",
+      "status": "pass"
+    },
+    {
+      "check": "tables are numbered 1..n with no gap and no repeat",
+      "detail": {
+        "n": 36
+      },
+      "group": "navigation",
+      "status": "pass"
+    },
+    {
+      "check": "figures are numbered 1..n with no gap and no repeat",
+      "detail": {
+        "n": 6
+      },
+      "group": "navigation",
+      "status": "pass"
+    },
+    {
+      "check": "the appendix guide is on the page the introduction names",
+      "detail": 34,
+      "group": "navigation",
+      "status": "pass"
+    },
+    {
+      "check": "every section heading, the reference list included, has a PDF bookmark",
+      "detail": {
+        "bookmarks_level_1": 19,
+        "plus_reference_list": 1,
+        "section_headings_in_source": 18
+      },
+      "group": "navigation",
+      "status": "pass"
+    },
+    {
+      "check": "PDF bookmarks: subsections",
+      "detail": 2,
+      "group": "navigation",
+      "status": "note"
+    },
+    {
+      "check": "PDF link annotations (uncompressed objects only; pdfTeX would warn of a missing destination, and the log has no warning)",
+      "detail": 0,
+      "group": "navigation",
+      "status": "note"
+    },
+    {
+      "check": "arXiv manifest matches the tracked sources (verify_arxiv_package.py --static)",
+      "detail": "arxiv manifest matches the paper sources in the tree",
+      "group": "package",
+      "status": "pass"
+    },
+    {
+      "check": "arXiv manifest names the committed paper/malha.pdf",
+      "detail": "a387e7ac752b62fb3040eae2f470e1097d3127ca67d4a61b01fe0d517fa57348",
+      "group": "package",
+      "status": "pass"
+    },
+    {
+      "check": "arXiv manifest hashes the present paper/malha.tex",
+      "detail": "f29b08e80bf63d26c4aac34572bb9e5f2015836b52a8e2d2c56caa8f1471380b",
+      "group": "package",
+      "status": "pass"
+    },
+    {
+      "check": "paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source)",
+      "detail": false,
+      "group": "package",
+      "status": "note"
+    },
+    {
+      "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
+      "detail": {
+        "release/hf-v2.2": {
+          "paper_changed_since": [
+            "paper/arxiv/MANIFEST.json",
+            "paper/malha.pdf",
+            "paper/malha.tex",
+            "paper/malha_v22_draft.pdf",
+            "paper/tables/provenance_macros.tex"
+          ],
+          "source_commit": "53dfda637989698e7ab0953efd1a4898c21d78c7"
+        },
+        "release/v22-exploratory": {
+          "paper_changed_since": [
+            "paper/arxiv/MANIFEST.json",
+            "paper/malha.pdf",
+            "paper/malha.tex",
+            "paper/malha_v22_draft.pdf",
+            "paper/tables/provenance_macros.tex"
+          ],
+          "source_commit": "53dfda637989698e7ab0953efd1a4898c21d78c7"
+        }
+      },
+      "group": "package",
+      "status": "note"
+    },
+    {
+      "check": "the committed PDF has the text and page count of a build of this source",
+      "detail": {
+        "pages_built": 54,
+        "pages_committed": 54
+      },
+      "group": "package",
+      "status": "pass"
+    },
+    {
+      "check": "page count equals the arXiv manifest's",
+      "detail": 54,
+      "group": "package",
+      "status": "pass"
+    },
+    {
+      "check": "log: no LaTeX error",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "log: no undefined reference or citation",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "log: no multiply-defined label",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "log: no rerun request",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "log: no overfull box",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "log: no missing file",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "log: no LaTeX or package warning",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "log: no pdfTeX warning",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "log: no missing character",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "log: underfull boxes (loose lines; the source is \\sloppy)",
+      "detail": {
+        "hbox": 30,
+        "vbox": 0
+      },
+      "group": "layout",
+      "status": "note"
+    },
+    {
+      "check": "scripts/check_paper_layout.py on the build log",
+      "detail": "0 layout problem(s)",
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "PDF text: no 'PENDING'",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "PDF text: no '??'",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "PDF text: no '�'",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "PDF text: no 'TODO'",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "PDF text: no 'FIXME'",
+      "detail": 0,
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "all pages have one size",
+      "detail": [
+        "612 x 792 pts (letter)"
+      ],
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "fonts: all embedded",
+      "detail": {
+        "fonts": 45,
+        "not_embedded": []
+      },
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "fonts: Type 3 (bitmap or procedure fonts; here from figure files, embedded)",
+      "detail": [
+        "GALARA+DejaVuSans",
+        "SYHPJG+DejaVuSans"
+      ],
+      "group": "layout",
+      "status": "note"
+    },
+    {
+      "check": "ink of every page stays 54pt inside the sides and top and 36pt above the foot (rendered at 36 dpi)",
+      "detail": {
+        "pages": 54,
+        "smallest": {
+          "bottom": 44,
+          "left": 72,
+          "right": 70,
+          "top": 70
+        },
+        "tight": []
+      },
+      "group": "layout",
+      "status": "pass"
+    },
+    {
+      "check": "typography: negative numbers set with a hyphen instead of a minus sign, by page (all inside generated tables; the prose macros use a minus)",
+      "detail": {
+        "by_page": {
+          "14": 27,
+          "42": 74,
+          "43": 56,
+          "44": 126,
+          "50": 10,
+          "52": 11
+        },
+        "hyphen": 304,
+        "minus": 552
+      },
+      "group": "layout",
+      "status": "note"
+    }
+  ],
+  "facts": {
+    "built": {
+      "arxiv_comments_field": "54 pages, 6 figures, 36 tables",
+      "engines": {
+        "pdflatex": "pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)",
+        "pdftotext": "pdftotext version 22.02.0"
+      },
+      "figures": 6,
+      "page_size": [
+        "612 x 792 pts (letter)"
+      ],
+      "pages": 54,
+      "tables": 36
+    },
+    "metadata": {
+      "citation_abstract_chars": 1434,
+      "citation_abstract_sha256": "bde7c9692f1a8af67d50a9d56521fcdd9b221e929666ccbabf8521109b68358c",
+      "tex": {
+        "authors": [
+          "Caio Theodoro",
+          "Matheus Theodoro"
+        ],
+        "date_line": "First version 25 November 2026; corrected draft 30 November 2026",
+        "orcids": [
+          "0009-0001-4061-4117",
+          "0009-0005-7343-981X"
+        ],
+        "pdfauthor": [
+          "Caio Theodoro",
+          "Matheus Theodoro"
+        ],
+        "pdftitle": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment",
+        "title": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment"
+      }
+    },
+    "package": {
+      "arxiv_files": 49,
+      "arxiv_tarball_sha256": "46329c27950d927a554b3907a275d6383a9f46818a878e9051a71f58fb4969b6",
+      "committed_pdf_sha256": "a387e7ac752b62fb3040eae2f470e1097d3127ca67d4a61b01fe0d517fa57348",
+      "malha_tex_sha256": "f29b08e80bf63d26c4aac34572bb9e5f2015836b52a8e2d2c56caa8f1471380b"
+    }
+  },
+  "note": "Generated by scripts/paper_preflight.py. Checks of the document and its package, compiled locally; no result is read and nothing was submitted.",
+  "schema": 1
+}

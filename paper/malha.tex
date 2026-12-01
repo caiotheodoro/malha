@@ -1649,8 +1649,10 @@ documents degrade, never evaluate an auditor without statutory money and the pri
 a false alarm on the axes, and never claim agent capability against a floor you have
 not maximized.}
 
+\phantomsection
 \section*{Disclosures and availability}
 \label{sec:availability}
+\pdfbookmark[1]{Disclosures and availability}{sec:availability}
 
 The code, the analysis scripts and the text were written with an AI coding assistant,
 under the authors' direction and review. Caio Theodoro works on a commercial AI gateway;
@@ -1665,6 +1667,7 @@ episodes, analysis files and generated tables are under \texttt{results/v22/} in
 development repository and are not yet part of it. The paper is CC BY 4.0; the code is Apache-2.0.
 
 \bibliographystyle{plainnat}
+\phantomsection\pdfbookmark[1]{References}{references}
 {\footnotesize\setlength{\bibsep}{0pt}\bibliography{refs}}
 
 \appendix
@@ -1685,6 +1688,7 @@ item & content & read in & page \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Appendix~\ref{app:registration}: registrations and deviations}} \\
 text & registration tags and provenance, post-freeze decision entries by topic, deviations, codenames & \S\ref{sec:intro}, \S\ref{sec:env} & \pageref{app:registration} \\
+Table~\ref{tab:provtags} & registration tags as the tag audit observed them & Appendix~\ref{app:registration} & \pageref{tab:provtags} \\
 \addlinespace
 \multicolumn{4}{@{}l}{\emph{Appendix~\ref{app:trainability}: 8B training diagnostic detail}} \\
 Table~\ref{tab:qwen_eval} & base against SFT behavioural evaluation & \S\ref{sec:trainability} & \pageref{tab:qwen_eval} \\
@@ -1703,6 +1707,8 @@ Table~\ref{tab:v22completeness} & worlds done over planned per cell, with the re
 Table~\ref{tab:v22floormatrixsubtle} & every floor against the text agent on the subtle slice (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22floormatrixsubtle} \\
 Table~\ref{tab:v22h5texture} & false positives on benign texture, subtle slice & \S\ref{sec:v22} & \pageref{tab:v22h5texture} \\
 Table~\ref{tab:v22costdetail} & cost per world beside what each agent arm adds to three floors (post hoc) & Appendix~\ref{app:registration} & \pageref{tab:v22costdetail} \\
+Table~\ref{tab:v22fpcells} & false positives of the agent arms described by program, with the audit sample (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22fpcells} \\
+Table~\ref{tab:v22fpbound} & registered contrasts recomputed with a share of the agent's false positives left unpriced (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22fpbound} \\
 Table~\ref{tab:v22robust} & interval method, leave-one-out and trimming of the registered contrasts (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22robust} \\
 Table~\ref{tab:v22texturesens} & texture false-positive count by citation rule and class scope (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22texturesens} \\
 \bottomrule
@@ -2153,7 +2159,7 @@ method and on few worlds. The percentile interval is the registered decision rul
 and BCa its registered companion. ``Leave-one-out mean'' is the range of the mean
 with each world left out in turn. ``Removed'' counts worlds taken out one at a
 time, most-supporting first; for the reading, up to ten were tried. The last
-column is the share of a grid of false-positive price by $P(\mathrm{autua\c{c}\~ao})$
+column is the share of a grid of false-positive price by $P(\text{autua\c{c}\~ao})$
 on which the percentile interval gives each reading. BRL per world.}
 \label{tab:v22robust}
 \end{sidewaystable}

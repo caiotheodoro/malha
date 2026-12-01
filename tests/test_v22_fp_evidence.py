@@ -165,7 +165,8 @@ def _fixture(tmp_path, who="fixture_person", sheet="primary", n=6, attest=True, 
     assert a["judged_by_a_person"] is None, "the template must not pre-answer"
     if attest:
         a.update(judged_by_a_person=True, opened_key_or_truth_before_finishing=False,
-                 model_assistance="none", signed_on="2026-01-02")
+                 model_assistance="none", read_a_claim_outside_the_blind_view=False,
+                 signed_on="2026-01-02")
         att.write_text(json.dumps(a))
     else:
         att.unlink()
@@ -218,7 +219,8 @@ def test_attestation_is_required_and_must_say_a_person_judged(tmp_path):
             "sheet_sha256": hashlib.sha256(
                 (OUT / "sheets" / "sheet_primary.csv").read_bytes()).hexdigest(),
             "judged_by_a_person": False, "opened_key_or_truth_before_finishing": True,
-            "model_assistance": "a model proposed the codes", "signed_on": "2026-01-02"}
+            "model_assistance": "a model proposed the codes",
+            "read_a_claim_outside_the_blind_view": False, "signed_on": "2026-01-02"}
     att.write_text(json.dumps(good))
     _rep, f = _one(tmp_path)
     assert any("judged_by_a_person must be true" in e for e in f["errors"])

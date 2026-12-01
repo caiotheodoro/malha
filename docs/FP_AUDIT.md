@@ -113,6 +113,32 @@ guess after attesting; the report is
 `results/v22/fp_audit/blinding/BLINDING_AUDIT.md`. Neither changes the
 sample, the key or the estimate.
 
+## Blind view of the claim text (D102)
+
+Part of what D092 measured is not the claim. The pipeline writes a label in
+front of a finding it hands over: a rule identifier, a rule-set name, or the
+mark of a confirmed warning. `scripts/fp_blind_view.py` removes that label
+for the reader, with one function applied to every row, and changes no issued
+file: the sheets, the key, the evidence and the D092 report are as they were,
+and a verdict is still filed on the issued row. The review tool, the practice
+loop, the origin question and the blind reading packet show the view. The
+sheets in the view and their manifest are under
+`results/v22/fp_audit/blind_view/`.
+
+`results/v22/fp_audit/blind_view/BLIND_VIEW_AUDIT.md` repeats the D092 guess
+on the view, beside the D092 numbers. Read it as a negative result about the
+view: the label is gone from every row a reviewer reads, and the program
+guesses the origin as well as before, because what a pre-pass finding claims
+and how it is worded still differ from a model's. The view removes the one
+cue that told a reader the origin outright. It does not make the sheet blind
+to origin.
+
+What protects a reading by origin is therefore procedure, not the view: the
+attestation asks whether a claim was read outside the view; each rater's
+origin guess is frozen by `reconcile lock` together with the verdicts; and
+the report has a table, empty until someone has judged and guessed, of
+verdicts by whether the reviewer identified the origin.
+
 ## What the script does with verdicts
 
 It refuses ids outside the sample, codes outside the table, verdicts without an
@@ -140,4 +166,8 @@ and D058), not something a rebuild does on its own.
   How partial is measured by a program in
   `results/v22/fp_audit/blinding/BLINDING_AUDIT.md` (D092): read it before
   comparing verdicts on pre-pass findings with verdicts on the model's.
+  The blind view (D102) removes the rule's name from what a reviewer reads
+  and leaves the rest; `results/v22/fp_audit/blind_view/BLIND_VIEW_AUDIT.md`
+  shows the program's guess of origin is not lower for it. A comparison of
+  verdicts by origin is not blind and must be labelled so.
 - The `deepseek` cell is partial and is in the population for completeness.

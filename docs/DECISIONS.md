@@ -4584,3 +4584,117 @@ passages that use `\vat` macros, and restore the sentence of the D097
 paragraph. If a tax professional's reading of art. 12 for these filings is
 later registered, this entry stays as a record of the scalar repricing and is
 superseded for anything that reading covers.
+
+## D102 (wave-5 lane `fp-blinding-correction`) — POST HOC: reviewers read the false-positive claims without the label the pipeline puts in front of a handed-over finding; origin guesses are frozen with the verdicts; the program still guesses the origin, and that stays in the report; still no human verdict (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no shard, no sealed result input and no earlier entry of this
+file. The D064 population, sample, sheets, key, report and tables, the D071
+evidence and evidence sheets, the D082 readiness files, checklists and
+practice set, and the D092 live record and blinding report are byte-identical
+to before. No episode was run or rescored and no reported number changes.
+Numbers are not repeated here; each bullet names the artifact that holds
+them.
+
+- **What was open.** D092 measured that the origin of a sampled false
+  positive (handed over by the deterministic pre-pass, or the model's own) can
+  be guessed from the blind sheet, and changed nothing about what a reviewer
+  reads. Part of what gives the origin away is not the claim. When the
+  environment hands a finding over (`src/malha/env/env.py`, frozen), it writes
+  a label in front of the finding's text: a rule identifier, the name of the
+  rule set, or the mark of a confirmed warning with its number. The label
+  states where the finding came from and no fact about the world. It was on
+  the sheet, on the committed evidence sheets, in the reading packet, on the
+  review screen and in the origin question.
+- **The blind view.** `scripts/fp_blind_view.py` defines what a reviewer is
+  shown: the issued claim text with that label taken off the front. One
+  function, applied to every row of every set, reading the claim text only;
+  a row without a label comes out byte for byte as issued. It does not
+  rewrite, shorten or normalise a claim. It never opens the key or the
+  population. The view is used by the item screen of `fp_review.py` (review,
+  rehearse, checklist), by the evidence sheet paged there, by
+  `fp_blinding_audit.py guess`, and by a reading packet
+  (`fp_blind_view.py packet`). Committed under
+  `results/v22/fp_audit/blind_view/`: the three sheets in the view with the
+  issued columns only, and a manifest of source and output hashes. The
+  manifest does not say which rows changed; that would be a list of origins.
+- **Evidence integrity.** Nothing issued is rewritten. A verdict is filed on
+  the issued row with the claim text as issued; the review tool writes it. The
+  intake checker's comparison of issued columns, the claim hashes in the
+  evidence, the estimator and the D092 live record are untouched, and a test
+  asserts the issued files have no change.
+- **Fixed by this entry, before any verdict or guess exists.** The label
+  patterns and the list of label words searched for anywhere in a text
+  (constants at the top of `fp_blind_view.py`; their hash is in the
+  manifest). That the residual is measured with the D092 guesser, column
+  sets, scoring, baseline, statistic, permutation count and seed, imported
+  and not redefined. The sub-analysis: the same guess of origin restricted to
+  the claimed classes that both origins use among the sampled items. The
+  table of verdicts by true origin and by whether the reviewer identified the
+  origin (a wrong guess and `cannot tell` both count as not identified), as
+  counts of items and of items with a code that counts as defensible.
+- **Packet validation.** `fp_blind_view.py packet-check` asks everything the
+  D092 packet check asks and, in addition, that every page is the evidence
+  sheet as shown in the view and that no page and no index carries a label
+  word. The D092 check and the record it wrote are unchanged. A packet built
+  the D071 way fails the new check.
+- **Attestation.** One more question, and one more required key in
+  `<id>.attest.json`: whether the reviewer read any claim other than as the
+  tool or the blind packet showed it. Yes is a disclosure reported with the
+  audit (W10), not an error. No attestation existed, so none is invalidated.
+- **Reconciliation.** `reconcile lock` now also records the SHA-256 of each
+  rater's origin-guess file and refuses if one is missing, unless
+  `--allow-no-guess` is given; the lock then names who had none and `check`
+  warns (R04). `check` fails if a guess file is added, changed or removed
+  after the lock. `guess` is refused once a lock names the reviewer. Reason:
+  a guess made after two raters have talked measures what they told each
+  other. `fp_review.py` hashes the guess file and never parses it.
+- **What was found, and it is negative.**
+  `results/v22/fp_audit/blind_view/BLIND_VIEW_AUDIT.md` (by
+  `scripts/fp_blind_view_audit.py`, which opens the key and prints counts and
+  accuracies only). The label words are gone from every sheet row and every
+  evidence sheet as shown. The program's balanced accuracy for origin is not
+  lower on the view than on the issued sheet, for any column set, overall or
+  inside the shared classes: the claimed class, the number and kind of
+  citations and the wording of a rule's finding still differ from a model's,
+  and those are the claim. The view therefore removes the one cue that told a
+  reader the origin outright and does not make the sheet blind to origin.
+  D092's reading stands: a difference between verdicts by origin cannot be
+  read as free of the reviewer's expectation.
+- **What this does not show.** The D092 guesser treats a label as a few more
+  words; a person reads it as a statement. So the unchanged accuracy does not
+  show the label was harmless to a reader, and no number here shows the view
+  helps one. That needs verdicts and reviewers' guesses, and there are none.
+- **Not written.** No cue, token, class name, item, per-item guess or
+  per-item label, and no list of changed rows; a test checks the committed
+  files for item ids, claim hashes, verdict codes, class names and label
+  words.
+- **What this is not.** No verdict and no guess was entered, by a person or a
+  program; `verdicts/`, `reconciliation/` and `blinding/` hold no reviewer
+  file and `fp_audit.json` says `not_done`. Sheets, guess files, locks and
+  terminal answers in `tests/test_v22_fp_blind_view.py` are fixtures in
+  temporary directories with answers chosen by position.
+- **Limits.** A reviewer who opens the issued CSV or the committed evidence
+  sheets sees the label; the attestation asks and cannot check. The patterns
+  cover the labels the environment writes today; a new rule family would need
+  a new entry, and the label-word search would report it as left over. The
+  lock is a hash: it shows a guess file changed after the lock, not that the
+  raters did not talk before it. Inside the shared classes one origin has few
+  items.
+
+Reversal clause: delete `scripts/fp_blind_view.py`,
+`scripts/fp_blind_view_audit.py`, `results/v22/fp_audit/blind_view/`,
+`tests/test_v22_fp_blind_view.py`, the three Makefile targets, the two lines
+in `scripts/rebuild_v22.sh`, and the paragraphs added to `docs/FP_AUDIT.md`,
+`docs/FP_AUDIT_INSTRUMENT.md`, `docs/FP_AUDIT_REVIEWER.md` and the READMEs
+under `results/v22/fp_audit/`; restore the verbatim claim text in
+`render_item`, the paged sheet and `guess`; drop the fourth attestation key,
+W10, the guess hashes of the lock and R04, with the fixture changes in
+`tests/test_v22_fp_instrument.py` and `tests/test_v22_fp_evidence.py`. D064,
+D071, D082 and D092 are then as they were. If a label pattern or the
+label-word list must change after a reviewer has started, the view gets a new
+name, the old sheets are kept beside the new, and each session log already
+says which view an item was shown in. If the D092 guesser changes, D092's
+own clause applies and this report is rebuilt beside the old one. A lock
+written before this entry has no guess hashes and is checked as it was.

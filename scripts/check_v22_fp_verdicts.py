@@ -52,7 +52,8 @@ ISSUED = ["audit_order", "fp_id", "pool", "seed", "world_id", "noise", "claimed_
           "citations", "detail"]
 FILLED = ["verdict", "evidence_checked", "auditor", "date", "notes"]
 ATTEST_KEYS = ["auditor", "sheet", "sheet_sha256", "judged_by_a_person",
-               "opened_key_or_truth_before_finishing", "model_assistance", "signed_on"]
+               "opened_key_or_truth_before_finishing", "model_assistance",
+               "read_a_claim_outside_the_blind_view", "signed_on"]
 MODEL_WORDS = {"llm", "model", "agent", "bot", "ai", "assistant", "devin", "copilot", "auto",
                "automatic", "script"}
 MODEL_SUBSTR = ("gpt", "claude", "gemini", "glm", "deepseek", "qwen", "llama", "mistral",
@@ -73,6 +74,8 @@ WARNINGS = {
     "W07": "rows were judged out of audit_order (unjudged rows precede judged ones)",
     "W08": "the row has text but no verdict",
     "W09": "the attestation discloses model assistance or an opened key; report it with the audit",
+    "W10": ("the attestation says a claim was read outside the blind view (D102): the reviewer "
+            "may have seen the pipeline's wrapper on a claim; report it with the audit"),
 }
 
 
@@ -225,6 +228,8 @@ def check_file(path: Path, issued: dict[str, dict], evidence: dict[str, dict]) -
                 if str(a["model_assistance"]).strip().casefold() != "none":
                     warns.append(("W09", (f"{ap.name}: model_assistance = "
                                          f"{str(a['model_assistance'])[:120]!r}")))
+                if a["read_a_claim_outside_the_blind_view"] is not False:
+                    warns.append(("W10", ap.name))
     return res
 
 
@@ -283,12 +288,16 @@ def write_template(auditor: str, sheet: str, root: Path = VERDICTS) -> list[Path
         "auditor": auditor, "sheet": sheet,
         "sheet_sha256": hashlib.sha256(SHEETS[sheet].read_bytes()).hexdigest(),
         "judged_by_a_person": None, "opened_key_or_truth_before_finishing": None,
-        "model_assistance": None, "signed_on": None,
+        "model_assistance": None, "read_a_claim_outside_the_blind_view": None,
+        "signed_on": None,
         "how_to_fill": ("judged_by_a_person: true only if you read the records and chose every "
                         "code yourself. opened_key_or_truth_before_finishing: true if you opened "
                         "sheets/key.csv, fp_population.jsonl, a world's defects.json or truth/ "
                         "before your last verdict. model_assistance: \"none\", or one sentence "
-                        "on what a model was used for. signed_on: YYYY-MM-DD.")}, indent=1) + "\n")
+                        "on what a model was used for. read_a_claim_outside_the_blind_view: "
+                        "true if you read any claim other than as scripts/fp_review.py or the "
+                        "blind packet showed it (this CSV, sheets/sheet_*.csv, the committed "
+                        "evidence sheets, the D071 packet). signed_on: YYYY-MM-DD.")}, indent=1) + "\n")
     return [csv_path, att]
 
 

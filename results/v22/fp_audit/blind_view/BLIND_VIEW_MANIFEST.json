@@ -1,0 +1,65 @@
+{
+ "checklist_items_with_a_wrapper_word": 0,
+ "decision": "D102",
+ "evidence_sheets_as_shown": {
+  "rehearsal": {
+   "n_sheets": 8,
+   "n_with_a_wrapper_word_left": 0
+  },
+  "sample": {
+   "n_sheets": 218,
+   "n_with_a_wrapper_word_left": 0
+  }
+ },
+ "evidential_status": "a presentation of the issued claims for the reviewer. It holds no verdict, changes no issued file and is not a result about any arm",
+ "generated_by": "scripts/fp_blind_view.py",
+ "never_read": [
+  "sheets/key.csv",
+  "fp_population.jsonl",
+  "verdicts/",
+  "a world's files"
+ ],
+ "not_written": [
+  "which rows changed",
+  "a per-item hash of the issued claim",
+  "an arm, a category or an origin"
+ ],
+ "ok": true,
+ "rule": {
+  "applied_to": "every row of every set",
+  "rule_sha256": "983a8d032cef9ecbfc11f651542fadb9757313f5a83076fadeb4e79dfe0bdf7d",
+  "wrappers_removed_from_the_front": [
+   "confirmed_warning",
+   "rule_id",
+   "rule_set"
+  ]
+ },
+ "schema": "malha-v22-fp-blind-view-1",
+ "sheets": {
+  "sheet_primary.csv": {
+   "n_rows": 218,
+   "n_rows_with_a_wrapper_word_left": 0,
+   "sha256": "e453bbacd507f22ec1bf1d22117d0234dd9e9cee8279e82f3600b3a9d7b557a8",
+   "source": "results/v22/fp_audit/sheets/sheet_primary.csv",
+   "source_sha256": "e5dcceb49de9c99dfa2ffbd83b6c34b918451944b8a806227c77f6b46c56f2a1"
+  },
+  "sheet_rehearsal.csv": {
+   "n_rows": 8,
+   "n_rows_with_a_wrapper_word_left": 0,
+   "sha256": "81f55e2ee794416aaace352432cc18a4bf67c9628e256f6fe77eaaca5950d29e",
+   "source": "results/v22/fp_audit/rehearsal/sheet_rehearsal.csv",
+   "source_sha256": "81f55e2ee794416aaace352432cc18a4bf67c9628e256f6fe77eaaca5950d29e"
+  },
+  "sheet_reliability.csv": {
+   "n_rows": 85,
+   "n_rows_with_a_wrapper_word_left": 0,
+   "sha256": "db232f8761fd7925a1d6b868c769160dad8868341cea965374a43fccd986348f",
+   "source": "results/v22/fp_audit/sheets/sheet_reliability.csv",
+   "source_sha256": "49eda303337ca20d158ac207f092f40a72def442416f24f12cc3f406468fbf6c"
+  }
+ },
+ "status": "post_hoc",
+ "verdicts_are_filed_on": "the issued sheet (sheets/sheet_*.csv), claim text as issued; scripts/fp_review.py writes it",
+ "view": "blind-1",
+ "what": "the sheets with the wrapper the pipeline writes in front of a handed-over finding removed from the claim text; one function, applied to every row, reading the claim text only"
+}

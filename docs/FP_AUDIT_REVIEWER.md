@@ -16,7 +16,9 @@ the CSV by hand, as described below, remains valid; the rules are the same.
 believe a rule pre-pass or a model produced it, or cannot tell. It measures how
 blind the sheet was. It changes no verdict and is not available before your
 attestation is signed. Answer what you believed while judging; do not look
-anything up.
+anything up. If a second rater shares items with you, guess before
+`reconcile lock`: the lock freezes your guess file with your sheet, and the
+command is refused afterwards (D102).
 
 ## Who may judge
 
@@ -33,7 +35,8 @@ Open, for the world named on the row:
 
 - `efd_contrib.txt`, `ecd.txt`, `postings.jsonl`, `docs/nfe/*.xml`,
   `docs/scans/*.png`, `docs/ocr/*.json` — the files the agent had;
-- the evidence sheet of the row, `results/v22/fp_audit/evidence/sheets/`;
+- the evidence sheet of the row, as the review tool shows it (`s` at a step)
+  or as the blind packet shows it (D102, below);
 - `taxonomy.json` and this guide.
 
 Do not open before your last verdict:
@@ -47,21 +50,34 @@ Do not open before your last verdict:
 
 If you opened one of them, keep going and say so in the attestation.
 
+**Read claims in the blind view (D102).** When the pipeline hands a finding
+over it writes a label in front of the finding's text. The label says nothing
+about the world and you do not need it. The review tool and the blind packet
+show every claim without it. The issued files still carry it: your own CSV,
+`results/v22/fp_audit/sheets/sheet_*.csv`, the committed sheets under
+`results/v22/fp_audit/evidence/sheets/` and a packet built with
+`build_v22_fp_evidence.py --packet`. Do not read claims there. If you did,
+keep going and answer yes to the last question of `attest`; the checker
+reports it with the audit (W10) and it is not an error.
+
 ## Setup
 
 ```bash
 # 1. the worlds of the sample, regenerated and checked against the committed hashes,
 #    and a local reading packet with the scan images next to each sheet
 make tesseract5 && export MALHA_TESSERACT_CMD=$PWD/.tools/tesseract5/bin/tesseract
-uv run python scripts/build_v22_fp_evidence.py --pool <scratch> --packet <scratch>/packet
+uv run python scripts/build_v22_fp_evidence.py --pool <scratch> --check
+uv run python scripts/fp_blind_view.py packet --pool <scratch> --out <scratch>/packet
 
 # 2. your copy of the sheet and an unsigned attestation
 uv run python scripts/check_v22_fp_verdicts.py --template <your-id>
 ```
 
 Step 1 stops if a regenerated world differs from the committed manifest; do
-not judge against a world that did not reproduce. Open
-`<scratch>/packet/index.html`, or read the committed Markdown sheets and open
+not judge against a world that did not reproduce. The second command writes
+the packet in the blind view and checks it (every page is the sheet as shown,
+every image has the recorded hash). Open `<scratch>/packet/index.html`, or
+press `s` in the review tool and open
 the PNGs from `<scratch>/<slice>/<noise>/seed<seed>/docs/scans/`. Mind the
 noise level on the row: the same seed has a different scan at each level, and
 the claim was made about the one named.
@@ -141,6 +157,7 @@ computed on the independent verdicts, before any discussion.
 | W07 | rows judged out of order |
 | W08 | text on a row without a verdict |
 | W09 | the attestation discloses model assistance or an opened key |
+| W10 | the attestation says a claim was read outside the blind view (D102) |
 
 W03, W04 and W06 use the program's string matches as a prompt. They never
 set, change or score a verdict.

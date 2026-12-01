@@ -12,7 +12,10 @@ uv run python scripts/fp_review.py reconcile open  --a <first> --b <second>
 uv run python scripts/fp_review.py reconcile check --a <first> --b <second>
 ```
 
-`lock` records the SHA-256 of both sheets and both attestations. From then on
+`lock` records the SHA-256 of both sheets and both attestations, and of each
+rater's origin-guess file under `../blinding/` (D102); it refuses if one is
+missing unless `--allow-no-guess` is given, which it records and which closes
+the guess for both. `check` fails if a guess file changed after the lock. From then on
 the sheets under `../verdicts/` are not edited: κ and the estimate of D064 are
 computed from them as locked, and `check` fails if either hash has changed.
 The worksheet lives here, not under `../verdicts/`, so the estimator never

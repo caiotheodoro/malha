@@ -372,7 +372,7 @@ def report_md(rep: dict) -> str:
 # guess: a person, after the last verdict
 # ---------------------------------------------------------------------------
 def guess(io_, auditor: str, verdicts: Path, out: Path = GUESS_DIR,
-          today=lambda: dt.date.today().isoformat()) -> Path:
+          today=lambda: dt.date.today().isoformat(), recon: Path = FP / "reconciliation") -> Path:
     """Ask the reviewer, item by item, which origin they believe the claim had. Refused until
     the reviewer's attestation is signed, so a guess cannot precede a verdict. Reads the
     reviewer's own sheet for the list of judged items; never reads the key."""
@@ -385,6 +385,14 @@ def guess(io_, auditor: str, verdicts: Path, out: Path = GUESS_DIR,
     if not json.loads(att.read_text()).get("signed_on"):
         raise SystemExit(f"{auditor}: the attestation is not signed; guesses come after the "
                          "last verdict (fp_review.py attest)")
+    # D102: a lock freezes the guesses with the verdicts; after it the two raters may talk
+    locks = [p.name for p in sorted(recon.glob("*.lock.json"))
+             if auditor in (json.loads(p.read_text()).get(k) for k in ("a", "b"))
+             ] if recon.is_dir() else []
+    if locks:
+        raise SystemExit(f"{auditor}: {locks[0]} exists; a guess is recorded before the "
+                         "reconciliation lock, not after two raters may have talked")
+    view = _load("fp_blind_view").blind_detail         # the claim as the reviewer was shown it
     rows = [r for r in csv.DictReader(sheet.open(newline="")) if r["verdict"].strip()]
     path = out / f"{auditor}.origin_guess.csv"
     done = {}
@@ -399,7 +407,7 @@ def guess(io_, auditor: str, verdicts: Path, out: Path = GUESS_DIR,
             if r["fp_id"] in done:
                 continue
             io_.say(f"\n--- item {r['audit_order']} `{r['fp_id']}`: {r['claimed_class']}\n"
-                    f"citations: {r['citations']}\n{r['detail'] or '(no claim text)'}")
+                    f"citations: {r['citations']}\n{view(r['detail']) or '(no claim text)'}")
             while True:
                 x = io_.ask("r / m / d / q > ").strip().casefold()
                 if x == "q":

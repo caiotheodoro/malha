@@ -16,7 +16,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 PATTERN = "hillclimb/w{wave}-integrated-malha"
 # the paths the gate held when D111 was written; the gate may hold more, never fewer
-HELD_AT_D110 = {
+HELD_AT_D111 = {
     "src", "taxonomy.json", "CONTRACTS.md", "AGENTS.md", "PRE-REGISTRATION.md",
     "PRE-REGISTRATION-V2.md", "PRE-REGISTRATION-V3.md",
     "results/v22/prereg_v3_provenance.json", "results/v22/prereg_v3_contrasts.json",
@@ -287,7 +287,7 @@ def test_committed_record_against_this_clone():
 def test_the_gate_holds_every_path_it_held_before():
     paths = B.gated_paths()
     assert paths == G.FROZEN_PATHS + G.SEALED_PATHS
-    assert HELD_AT_D110 <= set(paths)
+    assert HELD_AT_D111 <= set(paths)
 
 
 # ---------------------------------------------------------------- wiring

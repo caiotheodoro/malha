@@ -1003,7 +1003,9 @@ def cmd_generate(a) -> int:
             return EXIT_FAIL
         sample = seeds if a.sample is None else seeds[:: max(1, len(seeds) // a.sample)][:a.sample]
         want = {(w["condition"], w["seed"]): w for w in committed["worlds"]}
-        with tempfile.TemporaryDirectory(dir=REPO / "results" / "generated") as tmp:
+        # results/generated/ is ignored, so a fresh clone does not have it
+        (REPO / POOL).parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=(REPO / POOL).parent) as tmp:
             got = emit_pool(sample, Path(tmp), a.workers)
         bad = [f"{r['condition']}/seed{r['seed']}" for r in got
                if jsonable(r) != want[(r["condition"], r["seed"])]]

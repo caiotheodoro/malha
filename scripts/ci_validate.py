@@ -124,8 +124,18 @@ def content_tree_sha256(ref: str = "HEAD") -> str:
 
 def dirty() -> list[str]:
     """Tracked or untracked-unignored changes outside results/ci/."""
-    lines = git("status", "--porcelain", "--untracked-files=all").splitlines()
-    return [ln for ln in lines if not ln[3:].strip('"').startswith(CI_DIR + "/")]
+    # not through git(): it strips the output, and the status of the first line can
+    # begin with a space (" M path"), which shifted that line's path by one character
+    out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=ROOT,
+                         capture_output=True, text=True, check=True).stdout
+    return porcelain_outside_ci(out)
+
+
+def porcelain_outside_ci(out: str) -> list[str]:
+    """Lines of `git status --porcelain` whose path is not under results/ci/. A line
+    is two status characters, a space, then the path."""
+    return [ln for ln in out.splitlines()
+            if ln.strip() and not ln[3:].strip('"').startswith(CI_DIR + "/")]
 
 
 def tool_version(*cmd: str) -> str | None:
@@ -203,6 +213,12 @@ def cmd_run(a: argparse.Namespace) -> int:
     logdir = Path(a.logdir) if a.logdir else ROOT / "results/generated/ci_logs"
     logdir.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
+    if a.tmpdir:
+        # every step's temporary files under one directory of this run, so that runs
+        # of several clones on one machine share neither names nor a pytest base
+        tmpdir = Path(a.tmpdir).resolve()
+        tmpdir.mkdir(parents=True, exist_ok=True)
+        env["TMPDIR"] = str(tmpdir)
     tess = tesseract_cmd()
     if tess:
         env["MALHA_TESSERACT_CMD"] = tess
@@ -246,6 +262,10 @@ def cmd_run(a: argparse.Namespace) -> int:
         "runner": "github-actions" if os.environ.get("GITHUB_ACTIONS") == "true" else "local",
         "platform": scrub(platform.platform()),
         "cpu_count": os.cpu_count(),
+        "tmpdir": "private to this run (--tmpdir)" if a.tmpdir else "inherited",
+        # None on a machine that set nothing; a caller on a shared machine may limit
+        # Tesseract's OpenMP threads, and the pool hash steps say whether output moved
+        "omp_thread_limit": os.environ.get("OMP_THREAD_LIMIT"),
         "tools": {
             "uv": tool_version("uv", "--version"),
             "python": tool_version(str(ROOT / ".venv/bin/python"), "-V"),
@@ -518,6 +538,9 @@ def main() -> int:
     r.add_argument("--out", default=RECEIPT)
     r.add_argument("--logdir", default=None, help="default results/generated/ci_logs (gitignored)")
     r.add_argument("--frozen-base", default=DEFAULT_FROZEN_BASE)
+    r.add_argument("--tmpdir", default=None,
+                   help="run every step with TMPDIR set to this directory (created if absent); "
+                        "default: the caller's temporary directory")
     r.set_defaults(fn=cmd_run)
     c = sub.add_parser("check")
     c.add_argument("--receipt", default=None, help="default: every receipt under results/ci/")

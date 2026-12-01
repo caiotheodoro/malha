@@ -99,6 +99,17 @@ uv run malha generate --seed 42 --out /tmp/w_b
 diff -r /tmp/w_a /tmp/w_b    # must print nothing
 ```
 
+## One command to a receipt
+
+`make fresh-receipt` clones HEAD with its history into an empty directory,
+bootstraps there and runs every step of a tier of `scripts/ci_validate.py`
+once (`CI_TIER`, default `full`, which needs TeX; `extended` does not). It
+writes `results/ci/validation_receipt.json` and the record of the invocation,
+`results/ci/fresh_clone_run.json`. `docs/CI-COVERAGE.md` says what the receipt
+covers and what it does not. The older `make fresh-clone-check` stops at its
+first failing step, fetches one commit without history and writes no receipt
+that `make ci-receipt-check` reads.
+
 ## What reproduces what
 
 | Artifact | Command | Gate |

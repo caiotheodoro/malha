@@ -132,6 +132,7 @@ def main(argv=None) -> int:
     ap.add_argument("--keep", default=None, help="directory to leave the verified compile in")
     a = ap.parse_args(argv)
     out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     files = [MAIN, "refs.bib"] + referenced(ROOT / MAIN)
     unused = sorted(p.relative_to(ROOT).as_posix()
                     for sub in ("tables", "figures") for p in (ROOT / sub).iterdir()

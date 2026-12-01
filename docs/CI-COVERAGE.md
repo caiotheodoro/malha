@@ -49,7 +49,8 @@ content hash leaves `results/ci/` out, so a commit that changes nothing else
 keeps the receipts current:
 
 1. Commit and push everything except `results/ci/`. Call that commit C.
-2. `make ci-receipt` at C, on a machine with TeX.
+2. `make fresh-receipt` at C, on a machine with TeX (below). `make ci-receipt`
+   writes the same file from the working tree instead of from a fresh clone.
 3. Wait for both jobs of the workflow at C, then `make ci-fetch`.
 4. Commit `results/ci/` alone and push. `make ci-receipt-check-all` passes at
    that commit and at no later one that changes another file.
@@ -64,6 +65,67 @@ output of `ci_validate.py check` against the committed receipts, so the Actions
 page of a closed head shows them as current. That print is informational: at
 C itself the committed receipts are necessarily about an older tree, so the
 workflow cannot require them.
+
+## The local receipt comes from a fresh clone
+
+`make ci-receipt` validates the directory it is run in, which holds whatever
+earlier commands left: a synced environment, `.tools/`, ignored scratch
+directories. The verifier of the wave-4 head (`ea90a709`) met two consequences.
+`make overlay-check` failed in a clone without `results/generated/`. And the
+local test run was green only as the union of two invocations, because the
+machine's shared temporary directory filled during the first.
+
+`make fresh-receipt` (`scripts/fresh_clone_receipt.py run --install`) is one
+command from a commit to a receipt:
+
+1. `git init` in an empty directory, then a fetch of HEAD with its full
+   history, of the frozen base and of the tags. No working-tree file, `.venv`
+   or `.tools` is inherited; `VIRTUAL_ENV` and `MALHA_TESSERACT_CMD` are
+   removed from the environment.
+2. `bash scripts/bootstrap.sh --with-tesseract` in the clone.
+3. `scripts/ci_validate.py run --tier $(CI_TIER)` in the clone, once, with
+   `--tmpdir` set to a directory of this run, so the steps share no temporary
+   name and no pytest base directory with another clone on the machine.
+
+Nothing is rerun and no two runs are merged. `results/ci/validation_receipt.json`
+is the file step 3 wrote, byte for byte; `results/ci/fresh_clone_run.json`
+records the invocation: commit, frozen base, the two steps with their exit
+codes, and the hash of the receipt. Both are written only when the clone's
+contents equal HEAD's outside `results/ci/`. `make fresh-receipt-check` holds
+the record against the receipt (same bytes, same commit, one validation
+invocation, bootstrap exit 0); `tests/test_fresh_clone_receipt.py` does the
+same in `make validate` whenever a record is committed. Whether the receipt is
+green and current is still `make ci-receipt-check`.
+
+`FROZEN_BASE=<ref>` chooses the base of the frozen gate and `FRESH_WORKDIR=<dir>`
+the parent of the run's directory (default: the temporary directory). On a
+machine whose `/tmp` is shared with other jobs, point `FRESH_WORKDIR` at a disk
+with room: the clone carries full history, an environment and Tesseract.
+
+On a machine shared with other jobs, Tesseract's OpenMP threads contend with
+them and a single page can take minutes. `OMP_THREAD_LIMIT=1 make fresh-receipt`
+passes the limit to the clone; the record (`thread_settings_from_caller`) and
+the receipt (`omp_thread_limit`) say that it was set. The scan tests and the
+pool sample compare regenerated world hashes with the committed ones, so a
+limit that moved the OCR output would be a failing step.
+
+Three defects were fixed with it, each with a test in
+`tests/test_fresh_clone_receipt.py`:
+
+- `scripts/v3_overlay_harness.py generate --check` creates the ignored parent
+  of its scratch pool instead of requiring it.
+- `dirty()` in `scripts/ci_validate.py` read `git status --porcelain` through a
+  helper that strips its output, so a first line beginning with a space lost
+  one character of its path. A lone change under `results/ci/` was then counted
+  as a change outside it (a red receipt, never a false green).
+- `scripts/package_arxiv.py` wrote, by default, to one fixed name in `/tmp`
+  that every clone on a machine shares. The default is now under the clone's
+  ignored `results/generated/arxiv/` (D106; this lane had chosen `dist/`, and
+  the integration kept one of the two). `make arxiv-check` always passed its own path and is
+  unchanged.
+
+`ci_validate.py run` records in the receipt whether `--tmpdir` was used
+(`tmpdir`). The hosted jobs do not pass it; each has its own machine.
 
 ## What the wave-3 verifier found, and what changed
 
@@ -109,6 +171,10 @@ blocking. Each is taken up here.
   decision entry.
 - Neither hosted job has `tectonic`; `make arxiv-check` uses it when present,
   so the tectonic page-count comparison is local only.
+- The fresh-clone receipt is fresh in its files, not in its machine: `uv`,
+  `git`, TeX and poppler are the machine's, and `uv` reads its shared download
+  cache. The clone is made from the local object store, not from GitHub; that
+  the pushed branch has the same commit is what the hosted jobs show.
 - `make repro-pool` is a sample of the pool. `make repro-pool-full`, the
   overlay, false-positive and seed-521 `--check` targets, and every
   provider-backed arm are in no tier.

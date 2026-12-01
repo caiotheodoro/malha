@@ -480,7 +480,7 @@ def test_gate_is_part_of_make_validate_and_frozen_files_are_not_scanned_or_writt
 
 def test_decision_entry_and_runbook_say_nothing_was_tagged():
     dec = (REPO / "docs/DECISIONS.md").read_text()
-    heads = [ln for ln in dec.splitlines() if ln.startswith("## D") and "preregv3-provenance" in ln]
+    heads = [ln for ln in dec.splitlines() if ln.startswith("## D") and "`preregv3-provenance`" in ln]
     assert len(heads) == 2 and all("POST HOC" in h for h in heads)
     assert "wave-3" in heads[0] and "wave-4" in heads[1]
     for h in heads:

@@ -140,7 +140,7 @@ def test_paper_states_the_ceiling_and_keeps_the_unfavourable_readings():
     for a, b in (("Across the \\vtbNReadings{} repricings the H1 interval", "H5 keeps"),
                  ("What the repricing withdraws", "favour.")):
         seg = para.split(a)[1].split(b)[0]
-        assert not re.search(r"\d", re.sub(r"H[1-5]|art\.~12", "", seg)), seg
+        assert not re.search(r"\d", re.sub(r"H[1-5]|art\.~12|\(D\d{3}\)", "", seg)), seg
     # the unfavourable readings D097 put in the abstract, limitations and conclusion stay
     abstract = tex.split("\\begin{abstract}")[1].split("\\end{abstract}")[0]
     assert "(ii) reads in the floor's favour (\\vtbHonePisDelta{} \\vtbHonePisCI{})" in abstract

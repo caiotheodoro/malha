@@ -5140,3 +5140,120 @@ D079, D080, D089 and D095 are unaffected, and the head is again described by
 D098's paragraph. If a later layer is added (a deposit receipt, a tag
 record), it is added to the ordered list in a new entry, and every closure
 record written before it is stale by construction.
+
+## D108 (wave-5 lane `fresh-repro-single-receipt`) — the local receipt comes from one run in a fresh clone; three defects that run met (2026-12-01)
+
+Post-freeze entry, written by the wave-5 integration from the lane's own
+description (`docs/CI-COVERAGE.md`, "The local receipt comes from a fresh
+clone"); the lane wrote none. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run and none rescored; no registered
+point, interval, decision or status changes. No number is stated here.
+
+- **What it answers.** The wave-4 verifier's residuals 4 and 5: `make
+  overlay-check` failed in a clone without `results/generated/`, and the
+  local test run was green only as the union of two invocations.
+- **What was added.** `scripts/fresh_clone_receipt.py` and the targets `make
+  fresh-receipt` and `make fresh-receipt-check`: fetch HEAD with history into
+  an empty directory, bootstrap there, run `scripts/ci_validate.py run` there
+  once with a temporary directory of its own, and write the receipt and a
+  record of the invocation (`results/ci/fresh_clone_run.json`) only when the
+  clone's contents equal HEAD's outside `results/ci/`. `ci_validate.py run`
+  gains `--tmpdir` and records it and `OMP_THREAD_LIMIT` in the receipt.
+- **Three fixes.** `scripts/v3_overlay_harness.py generate --check` creates
+  the ignored parent of its scratch pool. `dirty()` in
+  `scripts/ci_validate.py` no longer reads the status through a helper that
+  strips the first line's leading space; the old reading could only turn a
+  receipt red, never green. The arXiv packager's default output leaves
+  `/tmp`, which D106 also did; the integration kept D106's path and write,
+  and the lane's test and sentence were changed to name it.
+- **What no gate was changed to do.** `receipt_problems`, the tiers and their
+  steps, and `make ci-receipt-check` are as they were. The fresh-clone record
+  is checked by `tests/test_fresh_clone_receipt.py` only when one is
+  committed.
+- **What was not shown in the lane.** No fresh-clone run had finished when
+  the lane was submitted, and its first hosted run failed on a test string
+  that the privacy gate read as an address (fixed in the lane's last
+  commit). Whether a fresh-clone receipt exists for the integrated head is
+  said by the files under `results/ci/`, not here. The clone is fresh in its
+  files, not in its machine: `uv`, `git`, TeX and the `uv` cache are the
+  machine's, and the objects come from the local store.
+
+Reversal clause: delete `scripts/fresh_clone_receipt.py`,
+`tests/test_fresh_clone_receipt.py`, the two targets and the `--tmpdir`
+option, and write the local receipt with `make ci-receipt` as D080 and D090
+describe; the three fixes stand on their own and need not be reverted with
+it. If a fresh-clone run and a working-tree run of one commit ever disagree,
+the fresh-clone one is the receipt and the difference is a defect to record.
+
+## D109 — wave-5 integration: ten lanes merged, entries renumbered (2026-12-01)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. The integration ran no episode and rescored none;
+no registered point, interval, decision or status changes. Numbers are not
+repeated here. Nothing was tagged, uploaded, deposited, submitted or opened as
+a pull request. What was validated on the integrated tree, and what was not,
+is in `docs/W5_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
+
+- **What was merged.** As merge commits on `hillclimb/w5-integrated-malha`,
+  each from the wave-4 head (`ea90a709`), in this order: `ci-receipt-close`,
+  `seed521-overlay-implementation`, `d097-framing-precision`,
+  `adversarial-statutory-frame`, `fp-blinding-correction`,
+  `preregv3-provenance-close`, `missing-cells-measurement`,
+  `generated-builder-unification`, `hf-ordering-release`,
+  `fresh-repro-single-receipt`. None was left out. Every lane had reported
+  itself as not a checkpoint because the full test suite had not finished on
+  its machine; the suite was run on the integrated tree instead.
+- **Renumbering.** Eight lanes appended an entry numbered D099, one of them
+  a second numbered D100, and two wrote none. None edited an earlier entry. By the D067 rule
+  they are numbered in merge order: D099 seed521-overlay-implementation
+  (unchanged), D100 d097-framing-precision, D101 adversarial-statutory-frame,
+  D102 fp-blinding-correction, D103 preregv3-provenance-close, D104 and D105
+  missing-cells-measurement, D106 generated-builder-unification, D107
+  hf-ordering-release, D108 fresh-repro-single-receipt (entry written here).
+  `ci-receipt-close` changes `results/ci/` only and has no entry; D090 is the
+  procedure it carried out. The seed-521 lane keeps D099 because its
+  protocol file carries the number, lists the hashes of the scripts and was
+  committed before its report. For each other lane the number was changed in
+  the files that lane added or changed, in one commit on top of the lane
+  head before the merge. That includes the decision label inside generated
+  records of D101 and D102; each generator's `--check` was run on the
+  integrated tree afterwards, and a record whose check did not hold was
+  rebuilt by its generator, not edited further.
+- **Conflicts.** `docs/DECISIONS.md` (appends, kept in merge order).
+  `Makefile` (target lists combined; `validate` keeps every gate).
+  `scripts/package_arxiv.py`, where D106 and D108 fixed the same default:
+  D106's is kept. Generated files that several lanes rebuilt were
+  regenerated at the integrated head, not taken from a lane.
+- **Two tests changed, neither loosened in what it holds.**
+  `tests/test_framing_precision.py` (D100) requires that no digit is typed
+  into two sentences of the paper; D101 adds a decision reference in
+  parentheses to one of them, and the test now leaves a reference of that
+  form out before it looks for digits, as it already did for hypothesis
+  names. `tests/test_prereg_v3_proof.py` counted the entries whose heading
+  contains the name of the lane `preregv3-provenance`; the D103 lane's name
+  begins with the same letters, so the test now matches the name with its
+  quotes. Both were found by the full run on the merged tree.
+- **Regenerated at the integrated head.** The decision-range macro and tag
+  statement (D073), the PDFs, the arXiv manifest (D075), and then, in the
+  order of D107, the release indexes, the paper preflight, the cross-gzip
+  receipt and the CI receipts.
+- **Wave-4 verifier findings.** Blocking 2 (the report pointed to a missing
+  `results/ci/W4_CLOSING.md`): the file exists, from `ci-receipt-close`.
+  Blocking 1 (`make ci-receipt-check` red at the integrated head): the D090
+  procedure is repeated at this head after this entry is committed, so its
+  outcome cannot be stated in a file the receipts cover; it is in
+  `results/ci/W5_CLOSING.md`, which is committed with the receipts. If that
+  file is absent or its verdict is no, the finding is open. Residuals 1 and
+  2 are D100; 3 is D107; 4 and 5 are D108; 6 (the hosted frozen gate compares
+  with the default snapshot, not the previous integrated head) is unchanged.
+- **Not done.** The `prereg-v3` tag is not pushed (D103 states the owner
+  waiver that would be needed). Nothing is on the Hugging Face hub. The
+  seed-521 overlay (D099) composes a design and measures no agent. The D106
+  writers audit has a committed result only if `results/v22/WRITERS.json` is
+  in the tree.
+
+Reversal clause: revert the merge commit of a lane to withdraw it; the later
+numbers are not reused. If a lane's entry is found to state more than its
+artifacts show, the entry is corrected by a new dated entry, not edited.

@@ -4244,8 +4244,8 @@ is in `docs/W4_INTEGRATION_REPORT.md` and in the receipts under `results/ci/`.
   `paper/tables/v22_tax_base_macros.tex` with a prefix D096 did not know, so
   the prefix was added to the list; the check was not relaxed. The D089
   cross-gzip receipt names the hashes of three scripts, and D095 changes one
-  of them (`scripts/build_hf_artifacts.py`), so the measurement was rerun at
-  the integrated head and the receipt and its note replaced; what was and
+  of them (`scripts/build_hf_artifacts.py`), so the measurement was rerun on
+  the integrated tree and the receipt and its note replaced; what was and
   was not measured in that rerun is in `results/release/hf_cross_gzip.json`.
 - **Two closures that cannot both hold at one commit.** A CI receipt (D080,
   D090) is about the tracked tree without `results/ci/`. A release index
@@ -4253,9 +4253,16 @@ is in `docs/W4_INTEGRATION_REPORT.md` and in the receipts under `results/ci/`.
   counts every path outside `release/` and the preflight report that changed
   since. An index rebuilt after the receipts makes the receipts stale; the
   receipts committed after the index make `make hf-fresh` report the index
-  stale by the paths under `results/ci/`. The indexes are built first and the
-  receipts committed last. `make hf-fresh` was not changed to overlook
-  `results/ci/`: the bundles an index describes do lack those receipts.
+  stale by the paths under `results/ci/`. The D089 receipt is the same kind
+  of file: its test requires that it was measured at the commit the
+  committed index names, so it is written after the index and counts
+  against it. The indexes are built first, the cross-gzip receipt is
+  measured from the index's commit next, and the CI receipts are committed
+  last. `make hf-fresh` was not changed to overlook either: the bundles an
+  index describes do lack those files as committed here (they carry the
+  cross-gzip receipt measured one step earlier, on the same builder).
+  `make hf-publish` therefore stops at this head unless it is told
+  `--allow-stale`, which publishes the commit the index names.
 - **Regenerated at the integrated head.** The decision-range macro and tag
   statement (D073), the prereg-v3 proof files (D083, D093), the PDFs, the
   arXiv manifest (D075), the paper preflight (D085, D096), the cross-gzip

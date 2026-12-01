@@ -1,4 +1,4 @@
-"""The validation receipt and the Actions observation (D078) say what happened,
+"""The validation receipt and the Actions observation (D080) say what happened,
 including when what happened is a failure, a skip or nothing at all."""
 from __future__ import annotations
 

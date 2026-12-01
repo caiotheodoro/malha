@@ -114,12 +114,12 @@ hf-plan:     ## dry-run upload plan against the public remote state; uploads not
 	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX)
 
 CI_TIER ?= full
-ci-receipt:  ## D078: run every step of CI_TIER (validate|repro|extended|full) separately, never stop at a failure, write results/ci/validation_receipt.json
+ci-receipt:  ## D080: run every step of CI_TIER (validate|repro|extended|full) separately, never stop at a failure, write results/ci/validation_receipt.json
 	uv run python scripts/ci_validate.py run --tier $(CI_TIER)
 
-ci-receipt-check:  ## D078: fail unless the committed receipt is green and is about the contents of HEAD
+ci-receipt-check:  ## D080: fail unless the committed receipt is green and is about the contents of HEAD
 	@uv run python scripts/ci_validate.py check
 
 CI_BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
-ci-observe:  ## D078: record which GitHub Actions runs exist for CI_BRANCH (needs GITHUB_TOKEN; without one, records that nothing was observed)
+ci-observe:  ## D080: record which GitHub Actions runs exist for CI_BRANCH (needs GITHUB_TOKEN; without one, records that nothing was observed)
 	@uv run python scripts/ci_validate.py observe --branch $(CI_BRANCH)

@@ -1,4 +1,4 @@
-"""Validation receipt and GitHub Actions observation (D078).
+"""Validation receipt and GitHub Actions observation (D080).
 
 `make validate` stops at its first failing step and prints the name of a
 failing test only to the terminal. At the wave-2 integrated head a full run
@@ -224,7 +224,7 @@ def cmd_run(a: argparse.Namespace) -> int:
     tests = next((s.get("tests") for s in steps if s["step"] == "test"), None)
     receipt = {
         "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
-        "decision": "D078",
+        "decision": "D080",
         "tier": a.tier,
         "commit": head,
         "content_tree_sha256": content_tree_sha256("HEAD"),
@@ -384,7 +384,7 @@ RUN_KEYS = ("id", "name", "path", "event", "status", "conclusion", "head_branch"
 
 def observe(token: str | None, branches: list[str], now: str) -> dict:
     obs: dict = {"what": "GitHub Actions runs of this repository as returned by the REST API",
-                 "decision": "D078", "repository": REPO, "observed_at_utc": now,
+                 "decision": "D080", "repository": REPO, "observed_at_utc": now,
                  "workflow_file": WORKFLOW_FILE}
     if not token:
         obs.update(observed=False, reason="no GITHUB_TOKEN/GH_TOKEN in the environment; "

@@ -1,7 +1,7 @@
 name: repro
 
 # What a fresh clone can check without an API key (docs/REPRODUCTION.md, tiers 1-3),
-# run step by step by scripts/ci_validate.py (D078): a failing step does not hide the
+# run step by step by scripts/ci_validate.py (D080): a failing step does not hide the
 # steps after it, and the names of failing and skipped tests are in the receipt.
 on:
   push:

@@ -11,6 +11,10 @@
 #   1. the credential is present in the environment (its value is never
 #      echoed, logged or written);
 #   2. locked environment with the `api` extra, pinned Tesseract 5 in .tools/;
+#   2b. `window --probe` (D118): one 1-token request per model of the chosen
+#      cells, journalled. A closed usage window ends the script here with exit
+#      75, before any pool is regenerated, so asking again later costs one
+#      request and no pool build. Skipped with `--no-probe`.
 #   3. `prepare`: the pools the cells need are regenerated in scratch, compared
 #      with the committed manifest hashes and linked only when every world
 #      matches (no model call);
@@ -34,10 +38,11 @@ if [ -z "${!KEY_ENV:-}" ]; then
   exit 2
 fi
 CELLS=""
+PROBE=1
 prev=""
 for a in "$@"; do
   [ "$prev" = "--cells" ] && CELLS=$a
-  case "$a" in --cells=*) CELLS=${a#--cells=} ;; --dry-run) echo "use v22_missing_cells.py run --dry-run directly" >&2; exit 2 ;; esac
+  case "$a" in --cells=*) CELLS=${a#--cells=} ;; --no-probe) PROBE=0 ;; --dry-run) echo "use v22_missing_cells.py run --dry-run directly" >&2; exit 2 ;; esac
   prev=$a
 done
 step() { printf '\n##### %s  %s\n' "$(date -u +%FT%TZ)" "$1"; }
@@ -49,6 +54,20 @@ MALHA_TESSERACT_CMD=$(bash scripts/install_tesseract5.sh --print) || exit 1
 export MALHA_TESSERACT_CMD
 export OMP_THREAD_LIMIT=${OMP_THREAD_LIMIT:-1}
 PY=.venv/bin/python
+
+if [ $PROBE -eq 1 ]; then
+  step "2b/6 provider window (one 1-token request per model; no pool is built inside a closed window)"
+  $PY scripts/v22_missing_cells.py window --probe ${CELLS:+--cells "$CELLS"}
+  rc=$?
+  if [ $rc -ne 0 ]; then
+    $PY scripts/v22_missing_cells.py plan
+    case $rc in
+      75) echo "provider usage window closed (exit 75): no pool built, nothing launched; rerun the same command after the reset stated in docs/V22_MISSING_CELLS.md" ;;
+      *)  echo "probe failed (exit $rc): no pool built, nothing launched; see results/v22/missing_cells/run_journal.jsonl" ;;
+    esac
+    exit $rc
+  fi
+fi
 
 step "3/6 pools (regenerate in scratch, compare with committed hashes, link)"
 $PY scripts/v22_missing_cells.py prepare ${CELLS:+--cells "$CELLS"} --workers "${POOL_WORKERS:-4}"

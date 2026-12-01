@@ -567,3 +567,193 @@ def test_committed_journal_has_no_unfinished_run_and_no_passed_cap():
         assert r["run_id"] and r["finished"], r["run_id"]
         assert not r["overshoot_usd"] and not r["overshoot_tokens"], r["run_id"]
         assert r["max_usd"] is not None or r["max_tokens"] is not None
+
+
+# ------------------------------------------------- provider window (D118)
+WEEKLY = ("RateLimitError: Error code: 429 - OpenCode Go usage limit reached (weekly, resets in "
+          "5d 17h). To keep going now, turn on Extra Usage at https://x/console/acct-ACCOUNTID/go.")
+FIVE_H = "Error code: 429 - OpenCode Go usage limit reached (5-hour, resets in 2h 41m). More."
+OVERLOADED = "RateLimitError: Error code: 429 - The inference service is overloaded. Please try again later."
+
+
+def test_reset_statement_is_parsed_and_nothing_else_is_kept():
+    w = M.parse_reset_hint(WEEKLY)
+    assert w == {"window": "weekly", "resets_in": "5d 17h", "resets_in_s": 5 * 86400 + 17 * 3600,
+                 "resolution_s": 3600}
+    assert "ACCOUNTID" not in json.dumps(w)
+    h = M.parse_reset_hint(FIVE_H)
+    assert (h["window"], h["resets_in_s"], h["resolution_s"]) == ("5-hour", 2 * 3600 + 41 * 60, 60)
+    for text in (OVERLOADED, "", None, "usage limit reached (weekly, resets in soon)"):
+        assert M.parse_reset_hint(text) is None
+
+
+def test_a_429_is_a_closed_window_only_when_the_provider_says_so():
+    assert M.classify_probe(200, "") == ("ok", None)
+    kind, hint = M.classify_probe(429, WEEKLY)
+    assert kind == "usage_window" and hint["window"] == "weekly"
+    assert M.classify_probe(429, "usage limit reached") == ("usage_window", None)
+    assert M.classify_probe(429, OVERLOADED) == ("overloaded", None)
+    assert M.classify_probe(429, "slow down") == ("rate_limited", None)
+    assert M.classify_probe(500, WEEKLY) == ("http_error", None)
+    assert M.classify_probe(0, "") == ("transport", None)
+
+
+def test_probe_never_retries_a_closed_window_and_bounds_every_other_retry():
+    def run(answers, **kw):
+        calls, sleeps = [], []
+
+        def once(model, url):
+            calls.append(model)
+            return answers[min(len(calls), len(answers)) - 1]
+        res = M.probe_detail("m", "http://x", once=once, sleep=sleeps.append, **kw)
+        return res, len(calls), sleeps
+    res, n, sleeps = run([(429, WEEKLY)])
+    assert n == 1 and not sleeps and res["kind"] == "usage_window" and res["attempts"] == 1
+    assert res["reset_hint"]["resets_in"] == "5d 17h" and "ACCOUNTID" not in json.dumps(res)
+    res, n, sleeps = run([(429, OVERLOADED)])
+    assert n == 3 and len(sleeps) == 2 and res == {"http": 429, "kind": "overloaded",
+                                                   "reset_hint": None, "attempts": 3}
+    res, n, sleeps = run([(429, OVERLOADED), (200, "")])
+    assert n == 2 and res["kind"] == "ok" and res["http"] == 200
+    res, n, sleeps = run([(0, "")], retries=0)
+    assert n == 1 and not sleeps and res["kind"] == "transport"
+    res, n, sleeps = run([(401, "no")])
+    assert n == 1 and res["kind"] == "http_error"
+
+
+def _write_shard(tree, rows):
+    f = tree / M.shard_file(FRONTIER, 0, 2)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+
+def test_window_state_is_the_last_statement_and_is_superseded_by_a_later_success(tree):
+    assert M.window_state()["state"] == "no_statement"
+    assert M.window_verdict(M.window_state(), 0) == "open_unknown"
+    q = {"episode": 0, "error_kind": "quota"}
+    _write_shard(tree, [
+        {"seed": 601, "episode": 0, "ts_utc": "2026-01-01T00:00:00Z", **OK},
+        {"seed": 603, **q, "error": FIVE_H, "ts_utc": "2026-01-01T01:00:00Z"},
+        {"seed": 603, "episode": 0, "ts_utc": "2026-01-02T00:00:00Z", **OK},
+        {"seed": 605, **q, "error": WEEKLY, "ts_utc": "2026-01-02T03:00:00Z"},
+        {"seed": 607, **q, "error": OVERLOADED, "ts_utc": "2026-01-02T03:00:01Z"},
+    ])
+    st = M.window_state()
+    assert st["state"] == "closed_as_of_last_statement" and st["statements"] == 2
+    assert st["quota_rows_without_a_reset_statement"] == 1
+    assert set(st["by_window"]) == {"5-hour", "weekly"}
+    ls = st["last_statement"]
+    assert (ls["window"], ls["ts_utc"]) == ("weekly", "2026-01-02T03:00:00Z")
+    # 03:00 + 5d 17h = 2026-01-07T20:00, give or take the smallest unit shown
+    assert ls["reset_earliest_utc"] == "2026-01-07T19:00:00Z"
+    assert ls["reset_latest_utc"] == "2026-01-07T21:00:00Z"
+    assert "ACCOUNTID" not in json.dumps(st)
+    v = lambda ts: M.window_verdict(st, M._epoch(ts))
+    assert v("2026-01-07T18:59:59Z") == "closed_per_statement"
+    assert v("2026-01-07T19:00:00Z") == "statement_expiring"
+    assert v("2026-01-07T21:00:00Z") == "statement_expired"
+    # a journalled probe is a statement too, and a later 200 supersedes it
+    (tree / M.JOURNAL).parent.mkdir(parents=True, exist_ok=True)
+    (tree / M.JOURNAL).write_text(json.dumps(
+        {"event": "window_probe", "ts_utc": "2026-01-03T00:00:00Z", "probe_http": 429,
+         "probe_reset_hint": M.parse_reset_hint(FIVE_H)}) + "\n")
+    st = M.window_state()
+    assert st["last_statement"]["window"] == "5-hour" and st["statements"] == 3
+    with (tree / M.JOURNAL).open("a") as f:
+        f.write(json.dumps({"ts_utc": "2026-01-03T04:00:00Z", "probe_http": 200}) + "\n")
+    st = M.window_state()
+    assert st["state"] == "succeeded_after_last_statement"
+    assert M.window_verdict(st, M._epoch("2026-01-03T04:00:01Z")) == "open_unknown"
+
+
+def _wargs(**kw):
+    return argparse.Namespace(**{"cells": FRONTIER["id"], "probe": False, "now": None, **kw})
+
+
+def test_window_without_probe_reads_the_tree_and_writes_nothing(tree, capsys):
+    _write_shard(tree, [{"seed": 605, "episode": 0, "error_kind": "quota", "error": WEEKLY,
+                         "ts_utc": "2026-01-02T03:00:00Z"}])
+    before = sorted(str(p) for p in tree.rglob("*"))
+    assert M.cmd_window(_wargs(now="2026-01-03T00:00:00Z")) == M.EXIT_QUOTA
+    out = json.loads(capsys.readouterr().out)
+    assert out["verdict"] == "closed_per_statement" and out["as_of_utc"] == "2026-01-03T00:00:00Z"
+    assert M.cmd_window(_wargs(now="2026-01-08T00:00:00Z")) == M.EXIT_OK
+    assert json.loads(capsys.readouterr().out)["verdict"] == "statement_expired"
+    assert M.cmd_window(_wargs(cells="nope")) == M.EXIT_USAGE
+    assert sorted(str(p) for p in tree.rglob("*")) == before
+
+
+def test_window_probe_journals_the_statement_and_never_the_body(tree, monkeypatch, capsys):
+    lane = tree / M.lane_file(FRONTIER, 0, 2)  # the cell's reference is its own lane rows
+    lane.parent.mkdir(parents=True)
+    lane.write_text(json.dumps({"seed": 601, "episode": 0, "ts_utc": "2026-01-01T00:00:00Z",
+                                "model": "prov/model-a", "api_base_url": "http://x", **OK}) + "\n")
+    monkeypatch.delenv(M.KEY_ENV, raising=False)
+    assert M.cmd_window(_wargs(probe=True), lambda m, u: 1 / 0) == M.EXIT_USAGE
+    assert not (tree / M.JOURNAL).exists()
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    asked = []
+
+    def closed(model, url):
+        asked.append((model, url))
+        return M.probe_detail(model, url, once=lambda m, u: (429, WEEKLY))
+    assert M.cmd_window(_wargs(probe=True), closed) == M.EXIT_QUOTA
+    assert asked == [("prov/model-a", "http://x")]
+    rows = M.read_rows(tree / M.JOURNAL)
+    assert len(rows) == 1 and rows[0]["event"] == "window_probe"
+    assert rows[0]["probe_http"] == 429 and rows[0]["probe_kind"] == "usage_window"
+    assert rows[0]["probe_reset_hint"]["resets_in"] == "5d 17h"
+    assert rows[0]["cells"] == [FRONTIER["id"]] and "run_id" not in rows[0]
+    text = (tree / M.JOURNAL).read_text() + capsys.readouterr().out
+    assert "ACCOUNTID" not in text and "test-not-a-key" not in text
+    # the probe is a statement the ledger reads, and it is not an invocation
+    assert M.window_state()["last_statement"]["source"] == str(M.JOURNAL)
+    assert M.journal_summary(rows) == []
+    assert M.cmd_journal(argparse.Namespace(check=True)) == M.EXIT_OK
+    assert M.cmd_window(_wargs(probe=True), lambda m, u: {
+        "http": 200, "kind": "ok", "reset_hint": None, "attempts": 1}) == M.EXIT_OK
+    assert M.cmd_window(_wargs(probe=True), lambda m, u: {
+        "http": 500, "kind": "http_error", "reset_hint": None, "attempts": 1}) == M.EXIT_ERRORS
+    assert M.window_state()["state"] == "closed_as_of_last_statement"  # clock of the rows, not ours
+
+
+def test_run_probe_records_why_it_stopped(tree, monkeypatch):
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    launch, calls = _stub(lambda s, k: OK)
+    res = {"http": 429, "kind": "overloaded", "reset_hint": None, "attempts": 3}
+    assert M.cmd_run(_args(max_usd=10, no_probe=False), launch, lambda m, u: res) == M.EXIT_QUOTA
+    assert not calls
+    row = next(r for r in M.read_rows(tree / M.JOURNAL) if "probe_http" in r)
+    assert row["probe_kind"] == "overloaded" and row["probe_attempts"] == 3
+    assert row["probe_reset_hint"] is None and row["run_id"]
+
+
+def test_trajectory_digests_are_recorded_per_successful_row(tree, monkeypatch):
+    import hashlib
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    inner, _calls = _stub(lambda s, k: OK if s != 705 else
+                          {"error": "429 usage limit", "error_kind": "quota"})
+
+    def launch(argv):
+        td = M.REPO / argv[argv.index("--traj-dir") + 1]
+        td.mkdir(parents=True, exist_ok=True)
+        arm = f"{SUBTLE['variant']}+{SUBTLE['family']}"
+        for s in (701, 705):  # 703 succeeds and leaves no trajectory file
+            (td / f"{s}_noisy_scan_{arm}_ep0.jsonl").write_text(f"traj of {s}\n")
+        return inner(argv)
+    a = _args(max_usd=10, batch=3)
+    assert M.run_agent_shard(SUBTLE, 0, 2, None, M.reference_usage(SUBTLE["reference"]), a,
+                             M.Budget(10, None), M.token_prices(),
+                             lambda argv: (launch(argv), M.EXIT_QUOTA)[1]) == "quota"
+    side = tree / M.traj_digest_file(SUBTLE, 0, 2)
+    rows = M.read_rows(side)
+    assert [r["seed"] for r in rows] == [701, 703]  # the error row has no entry
+    assert rows[0]["sha256"] == hashlib.sha256(b"traj of 701\n").hexdigest()
+    assert rows[0]["bytes"] == len(b"traj of 701\n")
+    assert rows[1]["sha256"] is None and rows[1]["bytes"] is None
+    assert all(r["traj_file"].startswith("results/v22/traj/") for r in rows)
+    batch = next(r for r in M.read_rows(tree / M.JOURNAL) if "batch" in r)
+    assert batch["traj_digests"] == 1 and batch["new_ok"] == 2
+    # the sidecar is not a shard: the count of the cell is unchanged by it
+    assert M.shard_status(SUBTLE, 0, 2)["ok"] == 2
+    assert not side.name.startswith("shard-")

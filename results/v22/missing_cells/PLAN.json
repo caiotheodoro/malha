@@ -1181,6 +1181,34 @@
   },
   "tokens_per_window_lower_bound": 20504528
  },
+ "provider_window_state": {
+  "by_window": {
+   "5-hour": {
+    "first_ts_utc": "2026-11-30T07:32:16Z",
+    "last_ts_utc": "2026-11-30T07:37:45Z",
+    "statements": 53
+   },
+   "weekly": {
+    "first_ts_utc": "2026-12-01T06:57:24Z",
+    "last_ts_utc": "2026-12-01T10:50:41Z",
+    "statements": 6
+   }
+  },
+  "last_statement": {
+   "reset_earliest_utc": "2026-12-06T22:50:41Z",
+   "reset_latest_utc": "2026-12-07T00:50:41Z",
+   "resets_in": "5d 13h",
+   "resets_in_s": 478800,
+   "resolution_s": 3600,
+   "source": "results/v22/missing_cells/run_journal.jsonl",
+   "ts_utc": "2026-12-01T10:50:41Z",
+   "window": "weekly"
+  },
+  "last_success_ts_utc": "2026-12-01T06:57:16Z",
+  "quota_rows_without_a_reset_statement": 4,
+  "state": "closed_as_of_last_statement",
+  "statements": 59
+ },
  "schema": "malha-v22-missing-cells-1",
  "totals": {
   "cells_without_list_price": [

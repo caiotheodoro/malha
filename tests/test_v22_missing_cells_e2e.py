@@ -68,6 +68,30 @@ with out.open("a") as f:
 sys.exit(75 if mode == "quota" and len(todo) > 1 else 0)
 '''
 
+# Loaded by every python the wrapper starts (PYTHONPATH). With STUB_PROBE set it
+# replaces urllib's urlopen, so the real probe code of the guard runs against a
+# provider answer that is fixed here and no request leaves the machine (D118).
+SITE = r'''
+import io, os, urllib.error, urllib.request
+_mode = os.environ.get("STUB_PROBE")
+if _mode:
+    def _fake(req, timeout=None):
+        with open(os.environ["STUB_PROBE_LOG"], "a") as f:
+            f.write(req.full_url + "\n")
+        if _mode == "open":
+            class R:
+                status = 200
+                def __enter__(self): return self
+                def __exit__(self, *a): return False
+            return R()
+        msg = ("OpenCode Go usage limit reached (weekly, resets in 5d 13h). Turn on Extra "
+               "Usage at https://x/console/acct-ACCOUNTID5f1c/go.")
+        raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {},
+                                     io.BytesIO(msg.encode()))
+    urllib.request.urlopen = _fake
+'''
+ACCOUNT = "ACCOUNTID5f1c"
+
 VERIFY = r'''
 import sys
 from pathlib import Path
@@ -88,6 +112,8 @@ def cloud(tmp_path):
     (t / "scripts/install_tesseract5.sh").write_text(
         '#!/usr/bin/env bash\necho "tess $*" >> "$(dirname "$0")/../calls.log"\n'
         '[ "${1:-}" = "--print" ] && echo /nonexistent/tesseract\nexit 0\n')
+    (t / "site").mkdir()
+    (t / "site/sitecustomize.py").write_text(SITE)
     (t / "bin").mkdir()
     (t / "bin/uv").write_text('#!/usr/bin/env bash\necho "uv $*" >> "$(dirname "$0")/../calls.log"\n')
     (t / ".venv/bin").mkdir(parents=True)
@@ -101,16 +127,19 @@ def cloud(tmp_path):
     for d in ("glm_agent_shards", "frontier_shards", "vlm_ocr_shards", "merged/SCAN_INVENTORY.json"):
         (t / "results/v22" / d).symlink_to(REPO / "results/v22" / d)
 
-    def run(*extra, mode="ok", tokens=1000, key=SENTINEL):
+    def run(*extra, mode="ok", tokens=1000, key=SENTINEL, probe=None):
         env = {k: v for k, v in os.environ.items()
-               if k not in ("OPENCODE_API_KEY", "MALHA_TESSERACT_CMD")}
+               if k not in ("OPENCODE_API_KEY", "MALHA_TESSERACT_CMD", "STUB_PROBE")}
         env.update(PATH=f"{t / 'bin'}:{env['PATH']}", STUB_MODE=mode, STUB_TOKENS=str(tokens))
         if key:
             env["OPENCODE_API_KEY"] = key
+        if probe:  # the wrapper's own probe step and the run's probe, against a fixed answer
+            env.update(STUB_PROBE=probe, STUB_PROBE_LOG=str(t / "probes.log"),
+                       PYTHONPATH=str(t / "site"))
         return subprocess.run(
             ["bash", str(t / "scripts/v22_missing_cells_cloud.sh"), "--cells", CELL,
-             "--no-probe", *extra], env=env, capture_output=True, text=True, check=False,
-            cwd=tmp_path)
+             *([] if probe else ["--no-probe"]), *extra], env=env, capture_output=True,
+            text=True, check=False, cwd=tmp_path)
     return t, run
 
 
@@ -253,6 +282,50 @@ def test_guard_killed_mid_line_leaves_a_run_without_end_and_resumes(cloud):
         [sys.executable, str(t / "scripts/v22_missing_cells.py"), "journal"],
         capture_output=True, text=True, check=False).stdout)
     assert [x["finished"] for x in runs] == [False, True]
+    _no_secret(t, r1, r2)
+
+
+def test_closed_window_is_met_before_any_pool_is_built_and_costs_one_request(cloud):
+    """D118: the wrapper asks the provider before `prepare`. Inside a closed
+    window it regenerates no pool, launches nothing, journals what the provider
+    said (not the body) and recounts; the same command then runs to the end."""
+    t, run = cloud
+    r1 = run("--max-tokens", "40000000", probe="weekly")
+    assert r1.returncode == 75, r1.stdout + r1.stderr
+    steps = [ln.split("  ", 1)[1].split(" ")[0] for ln in r1.stdout.splitlines()
+             if ln.startswith("#####")]
+    assert steps == ["2/6", "2b/6"]
+    assert "no pool built, nothing launched" in r1.stdout
+    assert not (t / "results/v22/pool/confirmatory/noisy_scan").exists() and not _rows(t)
+    assert len((t / "probes.log").read_text().splitlines()) == 1  # one request, not retried
+    j = _journal(t)
+    assert len(j) == 1 and j[0]["event"] == "window_probe" and j[0]["probe_http"] == 429
+    assert j[0]["probe_kind"] == "usage_window" and j[0]["cells"] == [CELL]
+    assert j[0]["probe_reset_hint"] == {"window": "weekly", "resets_in": "5d 13h",
+                                        "resets_in_s": 5 * 86400 + 13 * 3600,
+                                        "resolution_s": 3600}
+    plan = json.loads((t / "results/v22/missing_cells/PLAN.json").read_text())
+    w = plan["provider_window_state"]
+    assert w["state"] == "closed_as_of_last_statement"
+    assert w["last_statement"]["source"] == "results/v22/missing_cells/run_journal.jsonl"
+    assert "What the provider last said" in (t / "docs/V22_MISSING_CELLS.md").read_text()
+    chk = subprocess.run([sys.executable, str(t / "scripts/v22_missing_cells.py"), "journal",
+                          "--check"], capture_output=True, text=True, check=False)
+    assert chk.returncode == 0  # a probe is not an unfinished run
+    for f in t.rglob("*"):
+        if f.is_file() and not f.is_symlink() and "site" not in f.relative_to(t).parts[:1]:
+            assert ACCOUNT.encode() not in f.read_bytes(), f
+    assert ACCOUNT not in r1.stdout + r1.stderr
+    r2 = run("--max-tokens", "40000000", probe="open")
+    assert r2.returncode == 0, r2.stdout + r2.stderr
+    steps = [ln.split("  ", 1)[1].split(" ")[0] for ln in r2.stdout.splitlines()
+             if ln.startswith("#####")]
+    assert steps == ["2/6", "2b/6", "3/6", "4/6", "5/6", "6/6"]
+    assert sorted(x["seed"] for x in _rows(t)) == SEEDS
+    j = _journal(t)
+    assert [x.get("probe_kind") for x in j if "probe_http" in x] == ["usage_window", "ok", "ok"]
+    plan = json.loads((t / "results/v22/missing_cells/PLAN.json").read_text())
+    assert plan["provider_window_state"]["state"] == "succeeded_after_last_statement"
     _no_secret(t, r1, r2)
 
 

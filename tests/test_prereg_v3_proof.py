@@ -39,7 +39,7 @@ def _tree_files() -> list[str]:
 
 def _copy(tmp: Path, objects: bool = True) -> Path:
     """The files the proof reads, without git. `objects=False` leaves the committed bundle out:
-    the tree as it stood before D088, and the right start for a made repository with its own record."""
+    the tree as it stood before D093, and the right start for a made repository with its own record."""
     for rel in _tree_files() + ([P.OBJECTS] if objects else []):
         if (REPO / rel).is_file():
             (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -51,7 +51,7 @@ def _copy(tmp: Path, objects: bool = True) -> Path:
 def test_committed_tree_passes_with_the_recorded_objects_and_still_no_date():
     assert P.problems(REPO, live=False) == []
     p = json.loads((REPO / P.PROOF).read_text())
-    # D088 committed the recorded objects. The level follows from them, and the proof must
+    # D093 committed the recorded objects. The level follows from them, and the proof must
     # still say that no date is shown.
     assert (REPO / P.OBJECTS).exists() and p["objects"]["supplied"] and p["objects"]["verified"]
     assert p["evidence_level"] == "recorded_objects_verified"
@@ -64,7 +64,7 @@ def test_committed_tree_passes_with_the_recorded_objects_and_still_no_date():
 
 
 def test_without_the_bundle_the_tree_is_content_hash_only(tmp_path):
-    """The reversal clause of D088: delete the bundle and the level is the earlier one, not a failure."""
+    """The reversal clause of D093: delete the bundle and the level is the earlier one, not a failure."""
     root = _copy(tmp_path, objects=False)
     p = P.build_proof(root)
     assert p["evidence_level"] == "content_hash_only" and not p["objects"]["supplied"]
@@ -97,7 +97,7 @@ def test_committed_bundle_holds_objects_only_and_discloses_nothing_the_tree_does
 
 def test_scripts_run_on_the_python_the_runbook_names():
     """The runbook calls `python3 scripts/prereg_v3_proof.py export`; `datetime.UTC` needs 3.11 and the
-    export crashed on an older python3 before it could verify anything (found in D088)."""
+    export crashed on an older python3 before it could verify anything (found in D093)."""
     for name in ("prereg_v3_proof.py", "prereg_v3_remote_anchor.py"):
         assert "dt.UTC" not in (REPO / "scripts" / name).read_text()
     assert P.ident_utc("T <t" + "@example.invalid> 0 +0000") == "1970-01-01T00:00:00Z"
@@ -403,7 +403,7 @@ def test_wording_gate_refuses(tmp_path, sentence):
     assert len(P.wording_problems(tmp_path, ["README.md"])) >= 1
 
 
-# D088: the registration named in one sentence and dated in the next
+# D093: the registration named in one sentence and dated in the next
 BAD_PAIRS = [
     "The study ran under prereg-v3. It was frozen before the pools existed.",
     "PRE-REGISTRATION-V3.md fixes five hypotheses. The file was committed two days before any world was generated.",

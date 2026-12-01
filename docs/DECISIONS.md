@@ -3445,7 +3445,7 @@ Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
 
-## D088 (wave-4 lane `preregv3-provenance`) — POST HOC: the recorded `prereg-v3` objects are committed and verified, the hosting service's clock is read as an upper bound, and the wording gate reads sentence pairs; nothing was tagged and the registration is still not dated (2026-12-01)
+## D093 (wave-4 lane `preregv3-provenance`) — POST HOC: the recorded `prereg-v3` objects are committed and verified, the hosting service's clock is read as an upper bound, and the wording gate reads sentence pairs; nothing was tagged and the registration is still not dated (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
@@ -3538,7 +3538,7 @@ Reversal clause: to withdraw the bundle, delete
 paper sentence changes with it. To withdraw the anchor, delete
 `scripts/prereg_v3_remote_anchor.py`, its test, the anchor file, its macro
 file, the `Makefile` line and the `\input` and `\prvAnchorThree` in the paper.
-To withdraw the pair rule, remove the branch marked D088 in
+To withdraw the pair rule, remove the branch marked D093 in
 `wording_problems`. Keep this entry in every case. If the owner pushes the
 original tag object or adds a signed attestation (runbook cases A2 and B),
 report it as new, in a new entry; neither turns the bundle or the anchor into

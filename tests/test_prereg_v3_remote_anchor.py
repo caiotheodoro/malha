@@ -1,4 +1,4 @@
-"""The hosting service's clock for the v3 registration (D088): an upper bound, checked for what
+"""The hosting service's clock for the v3 registration (D093): an upper bound, checked for what
 git can re-derive, and worded so that it never orders the registration ahead of a measurement."""
 from __future__ import annotations
 

@@ -466,7 +466,7 @@ def wording_problems(root: Path = ROOT, files: list[str] | None = None) -> list[
         for s in sentences_of(_prose(rel, f.read_text())):
             named, before, prev = re.search(V3, s, re.IGNORECASE), prev, s
             if not named:
-                # D088: the registration named in one sentence and dated in the next. The pair is
+                # D093: the registration named in one sentence and dated in the next. The pair is
                 # read as one statement, and an attribution in either half clears it.
                 pair = f"{before} {s}"
                 if (re.search(V3, before, re.IGNORECASE) and re.search(TEMPORAL, s, re.IGNORECASE)

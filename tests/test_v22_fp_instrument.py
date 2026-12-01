@@ -220,7 +220,7 @@ def test_receipt_is_not_written_without_a_pool():
 
 def test_packet_check_finds_what_is_wrong(tmp_path):
     items = [it for it in R.load_items("sample") if it["ev"]]
-    with_img = next(it for it in items if R.images_of(it["ev"]))
+    with_img = next(it for it in items[1:] if R.images_of(it["ev"]))
     for it in items[1:]:
         (tmp_path / (it["sheet_file"].name[:-3] + ".html")).write_text("<pre>page</pre>")
     ev = with_img["ev"]

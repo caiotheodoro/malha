@@ -16,3 +16,8 @@ Reviewer guide: `docs/FP_AUDIT_REVIEWER.md`. Evidence sheets for the sampled
 items: `../evidence/INDEX.md`. `uv run python scripts/check_v22_fp_verdicts.py
 --template <id>` starts a sheet with its attestation, and the same script
 without arguments checks every sheet filed here (D071).
+
+Guided entry at a terminal (D082): `uv run python scripts/fp_review.py review
+--auditor <id>`; it writes `<id>.csv` and a session log `<id>.session.jsonl`
+here. Reconciliation worksheets go to `../reconciliation/`, never here: every
+CSV in this directory is read by the estimator as an independent sheet.

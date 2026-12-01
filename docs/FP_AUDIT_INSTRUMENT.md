@@ -1,0 +1,167 @@
+# The review instrument for the false-positive hand audit (D082)
+
+Method, sample and estimator: `docs/FP_AUDIT.md` (D064). What a reviewer may
+open and the decision order: `docs/FP_AUDIT_REVIEWER.md` (D071). This page is
+the tool that takes a person through it: `scripts/fp_review.py`. It asks,
+records and checks. It never judges, and nobody has judged anything yet:
+`results/v22/fp_audit/verdicts/` and `reconciliation/` hold only their READMEs.
+
+Counts quoted nowhere on this page: they are in
+`results/v22/fp_audit/instrument/READINESS.md` (generated) and
+`results/v22/fp_audit/rehearsal/REHEARSAL_MANIFEST.json`.
+
+## The steps, in order
+
+| step | who | command | writes |
+|---|---|---|---|
+| 1. Is the evidence complete? | program | `fp_review.py readiness` (`--check` in the rebuild) | `instrument/READINESS.{json,md}`, `checklists.jsonl` |
+| 2. Are the images the ones the evidence was built from? | program, needs regenerated worlds | `fp_review.py readiness --pool <scratch>` | nothing committed |
+| 3. Practice | each reviewer | `fp_review.py rehearse --pool <scratch>` | a log under `results/generated/` (gitignored) |
+| 4. First rater | person | `fp_review.py review --auditor <id> --pool <scratch>` | `verdicts/<id>.csv`, `<id>.session.jsonl` |
+| 5. Second rater, without seeing step 4 | another person | `fp_review.py review --auditor <id2> --sheet reliability --pool <scratch>` | `verdicts/<id2>.csv`, … |
+| 6. Attestation | each person | `fp_review.py attest --auditor <id>` | `verdicts/<id>.attest.json` |
+| 7. Intake check | program | `check_v22_fp_verdicts.py --strict` | — |
+| 8. Freeze the independent sheets | program | `fp_review.py reconcile lock --a <id> --b <id2>` | `reconciliation/<id>__<id2>.lock.json` |
+| 9. Discuss the disagreements | both people | `reconcile open`, fill the worksheet | `reconciliation/…worksheet.csv` |
+| 10. Check the reconciliation | program | `fp_review.py reconcile check --a <id> --b <id2>` | `reconciliation/…reconciliation.json` |
+| 11. Estimate | program | `build_v22_fp_audit.py` | `fp_audit.json`, `REPORT.md` (D064) |
+
+`fp_review.py status` shows progress per filed sheet as counts. It prints no
+code, so the second rater can run it.
+
+Worlds for steps 2–5:
+
+```bash
+make tesseract5 && export MALHA_TESSERACT_CMD=$PWD/.tools/tesseract5/bin/tesseract
+uv run python scripts/build_v22_fp_evidence.py  --pool <scratch> --check   # the sample's worlds
+uv run python scripts/build_v22_fp_rehearsal.py --pool <scratch> --check   # the practice worlds
+```
+
+## Readiness
+
+`readiness` reads the blind sheet, the evidence records and the evidence sheet
+files, and for each sampled item reports a **gap** when: there is no evidence
+record; the claim on the sheet is not the claim the evidence was built for
+(hash); world, noise or class differ; the sheet file is missing; the evidence
+does not cover the row's citations one for one; a resolved record shows no
+line; a resolved scan has no image hash. It also runs the D071 offline check
+and requires every item of the second rater's sheet to be on the primary one.
+
+It then says what judging each item requires, as a tier (the sheet alone; a
+scan image from the regenerated world; the world's files, because a citation
+was not found or something was cut) and as a list of actions. These describe
+the reviewer's work. They are counted over all items together, are not broken
+down by arm, and say nothing about whether a claim is right.
+
+The blinding line counts rows whose verbatim claim text contains an arm or
+model name. The names come from the cell names in `fp_audit.json`; the key is
+not opened.
+
+`--pool` adds the one check that needs worlds: each scan image the evidence
+names exists in the regenerated world and has the recorded SHA-256. The review
+loop repeats that comparison per item and prints the result beside the path.
+
+## Checklist
+
+One list per item, generated from its evidence
+(`instrument/checklists.jsonl`; `fp_review.py checklist --item <n>` prints
+it): read the claim; one step per citation — read the printed record, open the
+image, or search the file by hand where the program found nothing; read the
+linked records; check by eye the parts of the claim no string match found; go
+down the decision order. Steps for linked scans and for repeated claims are
+optional. No step text names a verdict code.
+
+In `review` each step is asked and the answer (y/n) goes to the session log.
+`evidence_checked` is proposed from the steps answered y and the person keeps
+or replaces it. A step answered n contributes nothing, so the D071 warnings
+W01 and W02 still fire for an item whose records were not opened.
+
+## Rehearsal: the loop without a verdict
+
+A reviewer who has never seen an evidence sheet should not meet one for the
+first time on an item that counts. Practising on sampled items would mean
+reading a claim and judging it later. So:
+
+- **Practice items are outside the sample.**
+  `scripts/build_v22_fp_rehearsal.py` takes false positives that are not in the
+  D064 sample and whose world (pool, seed) no sampled item uses, ranks them by
+  SHA-256 over a fixed seed string, takes the first few, and builds their
+  evidence with the D071 functions. The practice sheet has no verdict column.
+  The sample, the key and the estimate are untouched (a test reruns
+  `build_v22_fp_audit.py --check`).
+- **`rehearse` asks for no verdict.** It walks the checklist and asks two
+  questions about the instrument: was anything missing from the sheet, was any
+  step unclear. An answer that contains a verdict code is refused. The log
+  goes to `results/generated/fp_rehearsal/`, which is gitignored; it is
+  feedback on the tool, not data about any claim.
+- **A person cannot rehearse on the sample.** `rehearse --set sample` is
+  refused without `--auto`.
+- **`rehearse --auto`** is a program taking every item (of either set) through
+  the same rendering and checklist, answering nothing. It is how the rebuild
+  shows the loop reaches every item. It is not a rehearsal by a reviewer and
+  no reviewer has rehearsed.
+
+## Review
+
+At a terminal, in the issued order, one item at a time: the claim, the path of
+the evidence sheet (`s` pages it), the world directory and each image with its
+hash comparison, the checklist, then the verdict. The person types the letter
+of the decision-order step they stopped at, or the code; the program echoes
+the code and records it only on `y`. There is no default and no suggestion.
+Each item is saved as it is finished; `q` stops and a later run resumes at the
+first unjudged row. `--item <n>` re-judges one row and the session log records
+that a revision happened.
+
+`review`, `attest` and a person's `rehearse` refuse to start unless stdin and
+stdout are a terminal. That stops a pipeline from filling a sheet by accident.
+It does not prove a person typed; the attestation is the statement, and it is
+the person's.
+
+## Two raters
+
+The second rater's sheet is the reliability subsample. The tool never shows
+one rater another's sheet, and `status` prints counts only.
+
+1. **Lock before talking.** `reconcile lock` requires both sheets to pass the
+   intake check with no error and (unless `--allow-partial`, which the lock
+   records) both to have judged every item of the reliability sheet. It writes
+   the SHA-256 of both sheets and both attestations, the shared and the
+   disagreeing ids, and the table of independent code pairs. A lock is never
+   rewritten.
+2. **Worksheet.** `reconcile open` writes the disagreements with both codes,
+   both notes and blank resolution columns. It lives under `reconciliation/`;
+   the estimator reads only `verdicts/*.csv` and so never sees it.
+3. **Check.** `reconcile check` fails if either sheet's hash differs from the
+   lock, if a row or an issued column of the worksheet was changed, if a
+   resolved code is outside the codebook, if `resolved_by` is a single rater
+   (it must name both, or a third person who adjudicated) or names a model, if
+   the date precedes the lock, or if a resolution has no note. An item may be
+   left unresolved (R03). It warns when a resolved code is neither rater's
+   (R01) and when every resolution went to the same rater (R02).
+
+**What the numbers are computed from.** κ and the stratum-weighted estimate of
+D064 use the independent sheets as locked. Reconciliation does not edit them.
+The report counts how many disagreements were resolved, toward whom, and how
+many crossed the line between the codes that count as defensible and those
+that do not. The resolved codes are not fed to `build_v22_fp_audit.py`; an
+estimate from consensus codes would be a new analysis and needs its own
+DECISIONS entry.
+
+## Limits
+
+- Nothing here has been used by a reviewer. The loop is tested with scripted
+  input and placeholder codes in temporary directories; that shows the files
+  it writes are well formed, not that the instrument is usable or unbiased in
+  a person's hands. The rehearsal step exists to find that out.
+- The checklist and the proposed `evidence_checked` make it easy to answer y.
+  A y is the person's statement, as the attestation is.
+- The decision-order letters put `undecidable` first, as the D071 guide does.
+  If completed sheets suggest the order steered verdicts, D071's reversal
+  clause applies.
+- Practice items are few and are not a sample of anything. They come from
+  worlds without sampled items, which are not the same mix of noise levels and
+  classes as the sample.
+- The lock is a hash in a file. It shows that a sheet changed after the lock,
+  not that the two people did not talk before it.
+- The image comparison needs regenerated worlds and a Tesseract 5 binary for
+  the noisy ones; without `--pool` the tool says so on every item.

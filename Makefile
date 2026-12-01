@@ -3,7 +3,8 @@
         provenance-gate frozen-gate export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
         hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status \
-        ci-receipt ci-receipt-check ci-observe
+        ci-receipt ci-receipt-check ci-observe \
+        fp-readiness fp-status
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -136,3 +137,10 @@ ci-receipt-check:  ## D080: fail unless the committed receipt is green and is ab
 CI_BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
 ci-observe:  ## D080: record which GitHub Actions runs exist for CI_BRANCH (needs GITHUB_TOKEN; without one, records that nothing was observed)
 	@uv run python scripts/ci_validate.py observe --branch $(CI_BRANCH)
+
+fp-readiness:  ## D082: is every sampled false positive's evidence complete; with POOL=<scratch> also compare scan images
+	uv run python scripts/fp_review.py readiness --check $(if $(POOL),--pool $(POOL),)
+	uv run python scripts/build_v22_fp_rehearsal.py --check
+
+fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
+	uv run python scripts/fp_review.py status

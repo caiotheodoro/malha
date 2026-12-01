@@ -1,0 +1,55 @@
+{
+ "by_noise": {
+  "clean": 5,
+  "noisy_scan": 3
+ },
+ "design": {
+  "n_out_of_sample": 265,
+  "n_out_of_sample_in_worlds_no_sampled_item_uses": 22,
+  "n_population": 483,
+  "n_practice": 8,
+  "rule": "out of the D064 sample, world (pool, seed) used by no sampled item, first 8 by SHA-256 of seed string and fp_id",
+  "seed": "malha-v22-fp-rehearsal-1"
+ },
+ "evidential_status": "practice material; holds no verdict, is not part of the audit sample and supports no statement about any arm",
+ "fields_copied_from_the_population": [
+  "fp_id",
+  "pool",
+  "seed",
+  "world_id",
+  "noise",
+  "claimed_class",
+  "citations",
+  "detail"
+ ],
+ "generated_by": "scripts/build_v22_fp_rehearsal.py",
+ "inputs": {
+  "results/v22/fp_audit/fp_population.jsonl": "617a84f4139dee63330757b49721b607d3008a01b88ec4234e9984bad92b32e8",
+  "results/v22/fp_audit/sheets/sheet_primary.csv": "e5dcceb49de9c99dfa2ffbd83b6c34b918451944b8a806227c77f6b46c56f2a1"
+ },
+ "n_items": 8,
+ "n_items_citing_a_scan": 4,
+ "n_items_without_claim_text": 4,
+ "not_copied": [
+  "arm",
+  "cell",
+  "category",
+  "episode",
+  "injected_classes_in_world",
+  "texture_kinds",
+  "prepass_arm",
+  "recurs_in_other_agent_cells"
+ ],
+ "schema": "malha-v22-fp-rehearsal-1",
+ "status": "post_hoc",
+ "tesseract_version": "5.5.5",
+ "world_hashes": {
+  "v22/clean/seed648": "4b1502117a9bfebc596e5cfc275a7995dd1b1b729d24a7c20d46728072d89fff",
+  "v22/noisy_scan/seed622": "7e8ecaa6800ae0fbe6bc70db98a788f429ec564a070439e015a2c9a505d421e2",
+  "v22/noisy_scan/seed623": "525d161b90e3bec91fba180c3f67ad660da30fca6f56c5e6d702385d2640f14e",
+  "v22/noisy_scan/seed648": "e233c1794b8506714d68ef8d33fdb16f58b0c70a7469e1c9bcfb72bbea6c07e9",
+  "v22_subtle/clean/seed707": "75bdb8d18ce92c94c18352428ba282710366b2872eb45caa4035beace5707d96",
+  "v22_subtle/clean/seed710": "da25830aea511ef28bb5fb13d857e1132b20886dd2b5448af822b98eda15171c",
+  "v22_subtle/clean/seed724": "aa38365ab5c9b732b5a75ce90941c5f9dd397b4c42e36c215796dd9b5f66b219"
+ }
+}

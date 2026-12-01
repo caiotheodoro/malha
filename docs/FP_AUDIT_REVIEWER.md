@@ -5,6 +5,12 @@ and the estimator are in `docs/FP_AUDIT.md`; this page is only how to do the
 judging. Nobody has done it yet: `results/v22/fp_audit/verdicts/` holds no
 completed sheet.
 
+**The guided way (D082).** `scripts/fp_review.py` takes you through the items
+one at a time at a terminal and writes your CSV for you: `rehearse` to practise
+on items outside the sample (no verdict is asked), `review --auditor <your-id>`
+to judge, `attest` to sign. Workflow: `docs/FP_AUDIT_INSTRUMENT.md`. Editing
+the CSV by hand, as described below, remains valid; the rules are the same.
+
 ## Who may judge
 
 A person. A model's reading of a claim is not a hand audit (AGENTS.md rule 7),

@@ -1,0 +1,23 @@
+# Reconciliation between two raters
+
+Empty on purpose: no false positive of an agent arm has been judged by a person,
+so there is nothing to reconcile.
+
+When two people have each filed an independent sheet under `../verdicts/`:
+
+```bash
+uv run python scripts/fp_review.py reconcile lock  --a <first> --b <second>   # before they talk
+uv run python scripts/fp_review.py reconcile open  --a <first> --b <second>
+#   the two people fill <first>__<second>.worksheet.csv together
+uv run python scripts/fp_review.py reconcile check --a <first> --b <second>
+```
+
+`lock` records the SHA-256 of both sheets and both attestations. From then on
+the sheets under `../verdicts/` are not edited: κ and the estimate of D064 are
+computed from them as locked, and `check` fails if either hash has changed.
+The worksheet lives here, not under `../verdicts/`, so the estimator never
+reads it. Resolved codes are reported beside the independent ones; using them
+in an estimate needs a dated `docs/DECISIONS.md` entry.
+
+Do not place a worksheet filled by a model here (AGENTS.md rule 7).
+Workflow and rules: `docs/FP_AUDIT_INSTRUMENT.md` (D082).

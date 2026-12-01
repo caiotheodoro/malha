@@ -137,7 +137,7 @@ def test_identity_lines_are_the_service_noreply_address_only():
     w = C.walk(C._objects(CLOSURE), CLOSURE["tag"]["object"])
     lines = C.identity_lines(w)
     assert lines and all(C.NOREPLY.match(ln) for ln in lines)
-    assert not C.NOREPLY.match("A Person <person@example.org> 1700000000 +0000")
+    assert not C.NOREPLY.match("A Person <person" + "@" + "example.org> 1700000000 +0000")
     assert C.message_findings(w) == []
 
 

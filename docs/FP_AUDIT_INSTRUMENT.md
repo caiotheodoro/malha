@@ -164,6 +164,48 @@ stdout are a terminal. That stops a pipeline from filling a sheet by accident.
 It does not prove a person typed; the attestation is the statement, and it is
 the person's.
 
+## The blind view (D099)
+
+D092 found the origin guessable. One of the things that gives it away is put
+there by the pipeline, not by the claim: a label in front of a handed-over
+finding (rule identifier, rule-set name, confirmed-warning mark).
+`scripts/fp_blind_view.py` defines what a reviewer is shown instead.
+
+- **One function, every row.** `blind_detail` takes the label off the front
+  of the claim text and returns any other text unchanged. It reads the text
+  only. It never opens the key or the population, and `fp_review.py` imports
+  it and still nothing that does.
+- **Where it is shown.** The item screen of `review`, `rehearse` and
+  `checklist`; the evidence sheet paged with `s` (the committed sheet with the
+  quoted claim replaced, nothing else); the origin question of
+  `fp_blinding_audit.py guess`; the blind packet. The screen no longer prints
+  the path of the committed sheet.
+- **What is filed.** The issued row, claim text as issued. The tool writes
+  it; the checker and the estimator are unchanged. Each event of the session
+  log records the view the item was shown in (`claim_view`).
+- **Committed.** `results/v22/fp_audit/blind_view/`: the three sheets in the
+  view (issued columns only, so they cannot be filed), and a manifest with
+  source and output hashes and the count of label words left, which must be
+  zero. It lists no changed row: that would be a list of origins.
+  `make fp-blind-view` fails if any of it is stale or a label word is left in
+  a sheet, an evidence sheet as shown, or a checklist.
+- **Packet.** `fp_blind_view.py packet --pool <scratch> --out <dir>` writes
+  the D071 reading packet with every page in the view, then checks it:
+  everything the D092 packet check asks, and that every page is the sheet as
+  shown and carries no label word. `packet-check --packet <dir>` repeats the
+  check; a D071 packet fails it.
+- **Attestation.** A fourth question: did you read a claim other than as the
+  tool or the blind packet showed it. Yes is a disclosure (W10), not an error.
+  An attestation without the answer is unanswered, which is an error.
+- **What it leaves.** `scripts/fp_blind_view_audit.py` repeats the D092 guess
+  on the view with the D092 guesser unchanged and prints it beside the D092
+  numbers, overall and inside the claimed classes that both origins use
+  (`blind_view/BLIND_VIEW_AUDIT.md`). The label words go to zero; the
+  program's guess of origin does not fall. The view removes a label, not the
+  difference between a rule's finding and a model's. The report also holds
+  the table of verdicts by whether the reviewer identified the origin, which
+  is `not_done`.
+
 ## Two raters
 
 The second rater's sheet is the reliability subsample. The tool never shows
@@ -174,12 +216,16 @@ one rater another's sheet, and `status` prints counts only.
    records) both to have judged every item of the reliability sheet. It writes
    the SHA-256 of both sheets and both attestations, the shared and the
    disagreeing ids, and the table of independent code pairs. A lock is never
-   rewritten.
+   rewritten. Since D099 it also wants each rater's origin-guess file and
+   records its SHA-256: a guess made after the two have talked says what they
+   told each other, not what the sheet gave away. `--allow-no-guess` locks
+   without one; the lock names who had none, `check` warns (R04), and the
+   `guess` command is refused for both raters from then on.
 2. **Worksheet.** `reconcile open` writes the disagreements with both codes,
    both notes and blank resolution columns. It lives under `reconciliation/`;
    the estimator reads only `verdicts/*.csv` and so never sees it.
 3. **Check.** `reconcile check` fails if either sheet's hash differs from the
-   lock, if a row or an issued column of the worksheet was changed, if a
+   lock, if a guess file was added, changed or removed after the lock, if a row or an issued column of the worksheet was changed, if a
    resolved code is outside the codebook, if `resolved_by` is a single rater
    (it must name both, or a third person who adjudicated) or names a model, if
    the date precedes the lock, or if a resolution has no note. An item may be
@@ -213,6 +259,9 @@ DECISIONS entry.
 - The blinding measurement is a program's. Its accuracy is a floor on what
   the sheet gives away, and it does not show that a person notices the same
   thing or that noticing moves a verdict. No reviewer has recorded a guess.
+- The blind view keeps a label from the reader and nothing more. A reviewer
+  who opens the issued files sees it; the attestation asks, and cannot check.
+  The guess lock is a hash, like the verdict lock.
 - The live record says one regeneration reproduced the images. It does not
   show that another machine or Tesseract build does.
 - The image comparison needs regenerated worlds and a Tesseract 5 binary for

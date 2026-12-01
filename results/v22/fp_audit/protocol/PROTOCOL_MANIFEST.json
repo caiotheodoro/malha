@@ -1,0 +1,181 @@
+{
+ "decision": "D116",
+ "evidential_status": "a description of the review procedure and the hashes it rests on. It holds no verdict and is not a result about any arm",
+ "generated_by": "scripts/fp_protocol.py",
+ "instrument": {
+  "docs/FP_AUDIT.md": "a83e4a6becf85369a16972ecdc5810050bed8b54bb7bb79be7ac5b9bdb1ccf74",
+  "docs/FP_AUDIT_INSTRUMENT.md": "c275701878e52d950c02c75172fe4c6b782ed9819f424d163b0489186a972596",
+  "docs/FP_AUDIT_REVIEWER.md": "af5b208cfaa63b05ca83b30573069c199c0f6f83896f28c9f60f4a071c48ce52",
+  "results/v22/fp_audit/protocol/HANDOUT_adjudicator.md": "4aab2d58942fe86c33bad4bab4f391707c65f0157d4952db47421fc6ee6ed704",
+  "results/v22/fp_audit/protocol/HANDOUT_coordinator.md": "88587ee584aac2280362b9f83f5521e1df929f687c0dbbe09ce2ef3dac7e2e8f",
+  "results/v22/fp_audit/protocol/HANDOUT_first.md": "62d607a2414e07fab94df5b27bd1f94ca6789a1ad77bfe8004725c3fe3a88ee3",
+  "results/v22/fp_audit/protocol/HANDOUT_second.md": "b3d9bc405099b38e084d9e10b2c7c0e4a895858503c4447531444d46075fe79a",
+  "scripts/build_v22_fp_audit.py": "fb24486929f21f0dfab378dea180cdac5e2b68a42d557e847e22912b37403815",
+  "scripts/build_v22_fp_evidence.py": "db7569359e804811018a21272e6258673438af24d7b9605b13cfe79f857a950a",
+  "scripts/build_v22_fp_rehearsal.py": "292f9ce3c7a92648916b36ce67d91d16f539a347c259e96ae0f3581ff6753dd1",
+  "scripts/check_v22_fp_verdicts.py": "322b073edda29515b851aa4e31d3bf3bb1f617b52f9bb75d92e0c0abb9cf45cf",
+  "scripts/fp_blind_view.py": "aaf7ce82f441387f8e1e545dd6f8cf6b956cb09d999f5c44fe583a1124621958",
+  "scripts/fp_blind_view_audit.py": "92081b43ef8d590c00df347a9519ca0397eb82ad8867b925bbeb43632048a996",
+  "scripts/fp_blinding_audit.py": "66cf36129002acdd2bfe62c51e4c2f3abe93e02b60b2f86ce4e1567e499ae255",
+  "scripts/fp_protocol.py": "921fa89e383a1f748b397215be8d620da7b76e89ba0a0c52cbf19239d7613d23",
+  "scripts/fp_review.py": "0a298f6ae9627144527565176cc548365cfd36026aef81a1c65b4faece9cf446"
+ },
+ "issued_pin": {
+  "file": "results/v22/fp_audit/protocol/ISSUED_PIN.json",
+  "pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4"
+ },
+ "kind": "protocol_manifest",
+ "not_written": [
+  "a verdict, a guess or a code",
+  "a per-item or per-page hash",
+  "an arm, a category or an origin"
+ ],
+ "packets": {
+  "first": {
+   "handout_sha256": "62d607a2414e07fab94df5b27bd1f94ca6789a1ad77bfe8004725c3fe3a88ee3",
+   "index_sha256": "2eff3581e802316e58805630050414d492ddbe8dcc50ad46b2133e2e2f85c735",
+   "n_files": 442,
+   "n_pages": 218,
+   "n_scan_images": 222,
+   "pages_sha256_of_listing": "2b935cd6dcdd2b889784a0477ac45f78a2aff814e6c2eb15ee21bd743b4d0d5c",
+   "scans_sha256_of_listing": "8f68af9452d31d800bbb6d5c7221b46fb72954fd020bd384f5c96e7db2d6b3af",
+   "sha256_of_listing": "ce378664f899897cfc4c1ea552c9a7e765627f8d86174c72c7e1c45fadb378c6",
+   "sheet": "primary"
+  },
+  "second": {
+   "handout_sha256": "b3d9bc405099b38e084d9e10b2c7c0e4a895858503c4447531444d46075fe79a",
+   "index_sha256": "41cda3eccc3282c28ef670da38ac5f87d35eb0e7aa12d447238b7f64b216948e",
+   "n_files": 192,
+   "n_pages": 85,
+   "n_scan_images": 105,
+   "pages_sha256_of_listing": "374d9ac959ce65482d1b3eeff5ebafaf07a12a0559238f8c6b4abd58dc911857",
+   "scans_sha256_of_listing": "f514bbe19f5f9943059494e6ac1aed4f3f4b12e2ba55d5e803a5153e92c9ecbc",
+   "sha256_of_listing": "13365e1fcf940b752358bdcef9f869eefc3494294fa3e89d02fbe948ed2894f5",
+   "sheet": "reliability"
+  }
+ },
+ "protocol_sha256": "6daccc48003dac28e88758cc3944145330b9d94531e8ec9ba3d547aeaf41161e",
+ "roles": [
+  "first",
+  "second",
+  "adjudicator",
+  "coordinator"
+ ],
+ "schema": "malha-v22-fp-protocol-1",
+ "status": "post_hoc",
+ "steps": [
+  {
+   "command": "make fp-protocol-check fp-readiness fp-blind-view",
+   "gate": "issued pin, readiness, blind view; any failure stops the review",
+   "id": "S01",
+   "what": "Check that the instrument is the committed one",
+   "who": "coordinator",
+   "writes": "nothing"
+  },
+  {
+   "command": "scripts/build_v22_fp_evidence.py --pool <scratch> --check; scripts/fp_protocol.py packet --role <role> --pool <scratch> --out <dir>",
+   "gate": "a world that does not reproduce stops the build; the packet is checked against the digest in PROTOCOL_MANIFEST.json",
+   "id": "S02",
+   "what": "Regenerate the worlds and build each rater's packet",
+   "who": "coordinator",
+   "writes": "a local packet per rater (not committed)"
+  },
+  {
+   "command": "scripts/fp_protocol.py packet-verify --role <role> --packet <dir>",
+   "gate": "fails if a page, an image or the handout is not the expected one",
+   "id": "S03",
+   "what": "Verify the packet you were handed",
+   "who": "first, second",
+   "writes": "nothing"
+  },
+  {
+   "command": "scripts/fp_review.py rehearse --pool <scratch>",
+   "gate": "no verdict is asked; an answer holding a code is refused",
+   "id": "S04",
+   "what": "Practise on items outside the sample",
+   "who": "first, second",
+   "writes": "a local log (gitignored)"
+  },
+  {
+   "command": "scripts/fp_review.py review --auditor <id> --pool <scratch>",
+   "gate": "needs a terminal; refuses a model or program name; no default code",
+   "id": "S05",
+   "what": "Judge the primary sheet",
+   "who": "first",
+   "writes": "verdicts/<id>.csv, <id>.session.jsonl"
+  },
+  {
+   "command": "scripts/fp_review.py review --auditor <id2> --sheet reliability --pool <scratch>",
+   "gate": "as S05; `status` prints counts only",
+   "id": "S06",
+   "what": "Judge the reliability sheet without seeing the first rater's",
+   "who": "second",
+   "writes": "verdicts/<id2>.csv, <id2>.session.jsonl"
+  },
+  {
+   "command": "scripts/fp_review.py attest --auditor <id>",
+   "gate": "an unanswered attestation is an intake error",
+   "id": "S07",
+   "what": "Sign the attestation",
+   "who": "first, second",
+   "writes": "verdicts/<id>.attest.json"
+  },
+  {
+   "command": "scripts/fp_blinding_audit.py guess --auditor <id>",
+   "gate": "refused before the attestation and after a lock",
+   "id": "S08",
+   "what": "Say which origin you believed each claim had",
+   "who": "first, second",
+   "writes": "blinding/<id>.origin_guess.csv"
+  },
+  {
+   "command": "scripts/check_v22_fp_verdicts.py --strict",
+   "gate": "errors make a sheet unusable; warnings are questions for the rater",
+   "id": "S09",
+   "what": "Intake check",
+   "who": "coordinator",
+   "writes": "nothing"
+  },
+  {
+   "command": "scripts/fp_review.py reconcile lock --a <id> --b <id2>",
+   "gate": "refuses intake errors, a missing guess, incomplete coverage; never rewritten",
+   "id": "S10",
+   "what": "Freeze the independent sheets and guesses",
+   "who": "coordinator",
+   "writes": "reconciliation/<id>__<id2>.lock.json"
+  },
+  {
+   "command": "scripts/fp_review.py reconcile open --a <id> --b <id2>; fill the worksheet",
+   "gate": "only after the lock; the independent sheets are not edited",
+   "id": "S11",
+   "what": "Discuss the disagreements",
+   "who": "first, second, adjudicator",
+   "writes": "reconciliation/<id>__<id2>.worksheet.csv"
+  },
+  {
+   "command": "scripts/fp_review.py reconcile check --a <id> --b <id2>",
+   "gate": "fails if a sheet or a guess changed after the lock, or a resolution is one rater's",
+   "id": "S12",
+   "what": "Check the reconciliation",
+   "who": "coordinator",
+   "writes": "reconciliation/<id>__<id2>.reconciliation.json"
+  },
+  {
+   "command": "scripts/fp_protocol.py close --a <id> --b <id2>",
+   "gate": "rechecks S01 and S09 to S12; records the hash of every file; never rewritten",
+   "id": "S13",
+   "what": "Close the review",
+   "who": "coordinator",
+   "writes": "reconciliation/<id>__<id2>.closure.json"
+  },
+  {
+   "command": "scripts/build_v22_fp_audit.py; scripts/fp_blinding_audit.py; scripts/fp_blind_view_audit.py; scripts/fp_protocol.py verify",
+   "gate": "`verify` fails if the committed estimate holds verdicts no closure covers",
+   "id": "S14",
+   "what": "Estimate",
+   "who": "coordinator",
+   "writes": "fp_audit.json, REPORT.md, the two blinding reports"
+  }
+ ],
+ "view": "blind-1"
+}

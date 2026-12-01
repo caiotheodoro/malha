@@ -17,7 +17,8 @@ of the artifacts outranks a string match.
 Errors (exit 1): a filed sheet that is not the issued sheet (columns, rows,
 claim text), a code outside the codebook, a judged row without auditor, ISO
 date or `evidence_checked`, an auditor name that differs from the file name or
-names a model, a missing or false attestation.
+names a model, a missing or false attestation, a dry-run or fixture id in the
+repository's verdict directory (D116).
 Warnings (exit 0 unless --strict): see WARNINGS below.
 
 `--template` copies the issued sheet to `verdicts/<auditor>.csv` and writes an
@@ -58,6 +59,10 @@ MODEL_WORDS = {"llm", "model", "agent", "bot", "ai", "assistant", "devin", "copi
                "automatic", "script"}
 MODEL_SUBSTR = ("gpt", "claude", "gemini", "glm", "deepseek", "qwen", "llama", "mistral",
                 "openai", "anthropic")
+# D116: ids the dry run of the protocol and the test fixtures use. A sheet under one of them
+# is a program's placeholder and is refused in the repository's verdict directory; elsewhere
+# (a temporary directory) it is checked like any other, which is what the dry run needs.
+REHEARSAL_PREFIXES = ("dryrun_", "fixture_")
 FACT_CODES = {"true_fact_not_a_defect", "true_fact_defensible_flag"}
 NEEDS_NOTE = {"undecidable": "say what is missing from the world's artifacts",
               "real_defect_mislabelled": "name the irregularity and the record that shows it",
@@ -133,6 +138,10 @@ def check_file(path: Path, issued: dict[str, dict], evidence: dict[str, dict]) -
     if looks_like_a_model(stem):
         errs.append(f"auditor {stem!r} names a model or a program; a model's output is not a "
                     "hand audit (AGENTS.md rule 7)")
+    if stem.startswith(REHEARSAL_PREFIXES) and path.parent.resolve() == VERDICTS.resolve():
+        errs.append(f"auditor {stem!r} is a dry run or a test fixture of the protocol "
+                    "(scripts/fp_protocol.py, D116); its codes are placeholders and must not "
+                    "be filed here")
     ids = [r["fp_id"] for r in rows]
     if len(set(ids)) != len(ids):
         errs.append("an fp_id appears twice")

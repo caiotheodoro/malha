@@ -25,7 +25,8 @@ Counts quoted nowhere on this page: they are in
 | 8. Freeze the independent sheets | program | `fp_review.py reconcile lock --a <id> --b <id2>` | `reconciliation/<id>__<id2>.lock.json` |
 | 9. Discuss the disagreements | both people | `reconcile open`, fill the worksheet | `reconciliation/…worksheet.csv` |
 | 10. Check the reconciliation | program | `fp_review.py reconcile check --a <id> --b <id2>` | `reconciliation/…reconciliation.json` |
-| 11. Estimate | program | `build_v22_fp_audit.py` | `fp_audit.json`, `REPORT.md` (D064) |
+| 10b. Close (D116) | program | `fp_protocol.py close --a <id> --b <id2>` | `reconciliation/<id>__<id2>.closure.json` |
+| 11. Estimate, after the closure | program | `build_v22_fp_audit.py`, then `fp_protocol.py verify` | `fp_audit.json`, `REPORT.md` (D064) |
 
 `fp_review.py status` shows progress per filed sheet as counts. It prints no
 code, so the second rater can run it.
@@ -240,6 +241,51 @@ that do not. The resolved codes are not fed to `build_v22_fp_audit.py`; an
 estimate from consensus codes would be a new analysis and needs its own
 DECISIONS entry.
 
+## The protocol as one thing (D116)
+
+`scripts/fp_protocol.py` holds what the steps above did not hold between them.
+Its files are under `results/v22/fp_audit/protocol/`; the generated
+`README.md` there has the step table with the gate a program holds at each
+step, and no count is repeated here.
+
+- **Issued files are pinned.** `ISSUED_PIN.json` has the SHA-256 and the git
+  blob id of the sheets, the key, the population, the evidence, the practice
+  set, the checklists, the blind view and the live image record, and one hash
+  per directory of evidence sheets. The build does not rewrite an entry that
+  differs; it fails. `--reissue D### --reason <text>` moves the pin and keeps
+  the old one in the file. The key is hashed as bytes, never parsed.
+- **One page per person.** `HANDOUT_first.md`, `HANDOUT_second.md`,
+  `HANDOUT_adjudicator.md`, `HANDOUT_coordinator.md`: the person's steps in
+  order, and what they must not do. A rater does not run the estimator or the
+  two blinding reports between the first verdict and the closure: those print
+  results by cell, and the origin guess comes after the verdicts.
+- **One packet per rater, checkable anywhere.** `packet --role first|second
+  --pool <scratch> --out <dir>` writes the blind packet for that rater's sheet
+  with the handout; the second rater's holds the reliability items only.
+  `packet-verify --role <role> --packet <dir>` compares every file with what
+  the committed evidence says it must be (a page is the evidence sheet in the
+  blind view; an image's hash is the one the evidence recorded) and needs no
+  world. The manifest holds one digest per role and no per-page hash.
+- **A dry run of every step.** `dry-run` takes two placeholder raters through
+  review, attestation, guess, intake, lock, worksheet, check, closure and the
+  estimator in a temporary directory, and tries what each gate must refuse.
+  The codes are a hash of a fixed string and the item id. `DRY_RUN.json`
+  records which stages completed and which attempts were refused; it holds no
+  code, tally, agreement statistic or estimate. The intake checker rejects the
+  dry run's and the test fixtures' rater ids in the repository's verdict
+  directory.
+- **Closure.** `close --a <id> [--b <id2>]` rechecks the pin, the intake
+  check, the lock, the guesses and the reconciliation check, and writes one
+  record with the hash of every file of the review, the protocol hash, each
+  rater's disclosures and how many judged rows have no session event (a CSV
+  filled by hand is valid and is counted). It is never rewritten. One rater
+  closes without a lock, needs a guess file, and the record says there is no
+  agreement statistic.
+- **Order.** `verify` reads where the review stands (`not_started`,
+  `in_progress`, `closed`) and fails when a file changed after its closure,
+  when a dry-run file sits in the repository, or when the committed
+  `fp_audit.json` holds verdicts of a rater no closure covers.
+
 ## Limits
 
 - Nothing here has been used by a reviewer. The loop is tested with scripted
@@ -262,6 +308,10 @@ DECISIONS entry.
 - The blind view keeps a label from the reader and nothing more. A reviewer
   who opens the issued files sees it; the attestation asks, and cannot check.
   The guess lock is a hash, like the verdict lock.
+- The pin, the packet digest and the closure are hashes. They show that
+  bytes are the expected ones or changed; they do not show what a person read
+  or whether two people kept apart. The dry run shows the steps connect on
+  placeholder codes and says nothing about a person using them.
 - The live record says one regeneration reproduced the images. It does not
   show that another machine or Tesseract build does.
 - The image comparison needs regenerated worlds and a Tesseract 5 binary for

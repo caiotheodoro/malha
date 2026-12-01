@@ -1,0 +1,106 @@
+{
+ "decision": "D116",
+ "evidential_status": "hashes of the files a hand review is about. It holds no verdict and is not a result about any arm",
+ "files": {
+  "results/v22/fp_audit/blind_view/BLIND_VIEW_MANIFEST.json": {
+   "git_blob": "ce8452b3d78bf89c9902449b257da9db367682ef",
+   "n_bytes": 2302,
+   "sha256": "cee7e6e3a68514d67a5131577a891cde6518943a9c5e6b986999efc5205a45c3"
+  },
+  "results/v22/fp_audit/blind_view/sheet_primary.csv": {
+   "git_blob": "d051f60f332199650b49fa06c5c20d5c380197bd",
+   "n_bytes": 92776,
+   "sha256": "e453bbacd507f22ec1bf1d22117d0234dd9e9cee8279e82f3600b3a9d7b557a8"
+  },
+  "results/v22/fp_audit/blind_view/sheet_rehearsal.csv": {
+   "git_blob": "4b7ed3713c8caeab2c88740f2b1e555733516027",
+   "n_bytes": 6038,
+   "sha256": "81f55e2ee794416aaace352432cc18a4bf67c9628e256f6fe77eaaca5950d29e"
+  },
+  "results/v22/fp_audit/blind_view/sheet_reliability.csv": {
+   "git_blob": "738aac366d0dc6709c326d3aeb3d1f2e84f57a18",
+   "n_bytes": 34405,
+   "sha256": "db232f8761fd7925a1d6b868c769160dad8868341cea965374a43fccd986348f"
+  },
+  "results/v22/fp_audit/evidence/EVIDENCE_MANIFEST.json": {
+   "git_blob": "71bce07e2e414c0e854d66e7f037783085478b99",
+   "n_bytes": 11888,
+   "sha256": "32a650baf9cf852138485f100b25993b6e0634acf8c0f053e655a979f5534149"
+  },
+  "results/v22/fp_audit/evidence/INDEX.md": {
+   "git_blob": "20d6d814748379c6442b1afe0381e83ac3a330ba",
+   "n_bytes": 27683,
+   "sha256": "2e951425826b03a6e87fb70350c7841c4cd258b6d098a20a8c8d2d8a1602761b"
+  },
+  "results/v22/fp_audit/evidence/evidence.jsonl": {
+   "git_blob": "5c5465fffb162e89bc72b773e3072b8a39d0a181",
+   "n_bytes": 2314582,
+   "sha256": "a171b0b8ebd115cfd52f38b3fd069c946402d00c2013f4494a29262b9b35d74e"
+  },
+  "results/v22/fp_audit/fp_population.jsonl": {
+   "git_blob": "aaa317d815522546a2c34c239fa28af5193eb4f0",
+   "n_bytes": 544501,
+   "sha256": "617a84f4139dee63330757b49721b607d3008a01b88ec4234e9984bad92b32e8"
+  },
+  "results/v22/fp_audit/instrument/LIVE_IMAGE_CHECK.json": {
+   "git_blob": "ccd0859e280ff19396a67ee1df9830f2bda70368",
+   "n_bytes": 2497,
+   "sha256": "fcdd92e1d8aa2227b355352f7aecc446b26c29981f92d9221f8127f96b18e2ff"
+  },
+  "results/v22/fp_audit/instrument/checklists.jsonl": {
+   "git_blob": "b137c705f6ebff22c09341eaf9a699299cebb9ad",
+   "n_bytes": 287587,
+   "sha256": "6c97bd45432c8d0ba4d62ab68a0672a7d8b2f15e7dd261ca3be9e1a81c408067"
+  },
+  "results/v22/fp_audit/rehearsal/REHEARSAL_MANIFEST.json": {
+   "git_blob": "8465f55277a9b8d86787a6c514b7fd02d847e928",
+   "n_bytes": 1971,
+   "sha256": "b37f27f7f1bb9243159bbed74d6fcb14619b189581465f0d5214de333f62929f"
+  },
+  "results/v22/fp_audit/rehearsal/evidence.jsonl": {
+   "git_blob": "219e6954ae1ef4d3cedf557864495ed8697ef4ef",
+   "n_bytes": 171339,
+   "sha256": "988dace0fbbf800b516f65284538e2f4729b739f4fe54f83554c3febf8d65e9c"
+  },
+  "results/v22/fp_audit/rehearsal/sheet_rehearsal.csv": {
+   "git_blob": "4b7ed3713c8caeab2c88740f2b1e555733516027",
+   "n_bytes": 6038,
+   "sha256": "81f55e2ee794416aaace352432cc18a4bf67c9628e256f6fe77eaaca5950d29e"
+  },
+  "results/v22/fp_audit/sheets/key.csv": {
+   "git_blob": "5496628ed21d0aca4755fb54c4b4bd42605672a5",
+   "n_bytes": 49099,
+   "sha256": "0f4a1b403c3cbff00d8b40d5de5444ca70dad70f58e7142e81d72d564e52c742"
+  },
+  "results/v22/fp_audit/sheets/sheet_primary.csv": {
+   "git_blob": "d07d378d6cc612adb03e176516082b3c823f9ce2",
+   "n_bytes": 94711,
+   "sha256": "e5dcceb49de9c99dfa2ffbd83b6c34b918451944b8a806227c77f6b46c56f2a1"
+  },
+  "results/v22/fp_audit/sheets/sheet_reliability.csv": {
+   "git_blob": "079a250aac29cd1ca4b308f351031e05fe5bfe6b",
+   "n_bytes": 35217,
+   "sha256": "49eda303337ca20d158ac207f092f40a72def442416f24f12cc3f406468fbf6c"
+  }
+ },
+ "generated_by": "scripts/fp_protocol.py",
+ "history": [],
+ "key_is_hashed_not_read": "sheets/key.csv and fp_population.jsonl are hashed as bytes",
+ "kind": "issued_pin",
+ "pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "pinned_at_commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+ "pinned_at_commit_note": "every file has, at that commit, the git blob id listed here; compare with `git ls-tree -r <commit>`",
+ "schema": "malha-v22-fp-protocol-1",
+ "status": "post_hoc",
+ "trees": {
+  "results/v22/fp_audit/evidence/sheets": {
+   "n_files": 218,
+   "sha256_of_listing": "ed66208c47937b067a7f4407cd97f7ab0b465ba51d8361042f5641e35d0ff27f"
+  },
+  "results/v22/fp_audit/rehearsal/sheets": {
+   "n_files": 8,
+   "sha256_of_listing": "5e6c1c3f458a746c9f4ea9b757200bd4e37fcd73e8a651a2497b73b06e08b1fd"
+  }
+ },
+ "what": "SHA-256 and git blob id of every issued file of the false-positive audit, and one hash per directory of evidence sheets. scripts/fp_protocol.py does not rewrite an entry that differs; --reissue <decision> does, and keeps the entry it replaces under `history`"
+}

@@ -10,6 +10,7 @@
         fresh-receipt fresh-receipt-check \
         fp-readiness fp-status \
         fp-live-receipt fp-blinding fp-blind-view fp-blind-view-audit fp-blind-packet \
+        fp-protocol fp-protocol-check fp-dry-run fp-role-packet fp-close \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
@@ -281,6 +282,23 @@ fp-blind-view-audit:  ## D102: what the view removes and what a program still gu
 
 fp-blind-packet:  ## D102: POOL=<scratch> OUT=<dir>: write the reading packet in the blind view and check it
 	uv run python scripts/fp_blind_view.py packet --pool $(POOL) --out $(OUT)
+
+fp-protocol:  ## D116: write the issued pin, protocol manifest, handouts and the dry-run record
+	uv run python scripts/fp_protocol.py
+	uv run python scripts/fp_protocol.py dry-run
+
+fp-protocol-check:  ## D116: issued files as pinned, protocol files current, review state consistent (no dry run)
+	uv run python scripts/fp_protocol.py --check
+	uv run python scripts/fp_protocol.py verify
+
+fp-dry-run:  ## D116: every step of the review on placeholder codes in a temporary directory; fails unless the record is current
+	uv run python scripts/fp_protocol.py dry-run --check
+
+fp-role-packet:  ## D116: ROLE=first|second POOL=<scratch> OUT=<new dir>: write one rater's packet and verify it
+	uv run python scripts/fp_protocol.py packet --role $(ROLE) --pool $(POOL) --out $(OUT)
+
+fp-close:  ## D116: A=<id> [B=<id2>]: recheck every gate and write the closure record of a finished review
+	uv run python scripts/fp_protocol.py close --a $(A) $(if $(B),--b $(B),)
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

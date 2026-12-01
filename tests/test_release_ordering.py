@@ -277,8 +277,35 @@ def test_prose_cannot_say_the_folder_is_published_without_an_upload_receipt(clos
     assert bad[0] in ro.invariants(repo)
     write(repo, f"{HF}/{ro.hf.RECEIPT}", {"uploaded": False})
     assert len(ro.claim_problems(repo)) == 1
+    # D114: a receipt that does not name the committed manifest is one left from an
+    # earlier index, and backs nothing
     write(repo, f"{HF}/{ro.hf.RECEIPT}", {"uploaded": True})
+    assert len(ro.claim_problems(repo)) == 1
+    write(repo, f"{HF}/{ro.hf.RECEIPT}", {"uploaded": True, "manifest_sha256": "0" * 64})
+    stale = ro.claim_problems(repo)
+    assert len(stale) == 1 and "is for another MANIFEST.json" in stale[0]
+    now = ro.sha256((repo / HF / "MANIFEST.json").read_bytes())
+    write(repo, f"{HF}/{ro.hf.RECEIPT}", {"uploaded": False, "manifest_sha256": now})
+    assert len(ro.claim_problems(repo)) == 1
+    write(repo, f"{HF}/{ro.hf.RECEIPT}", {"uploaded": True, "manifest_sha256": now})
     assert ro.claim_problems(repo) == []
+
+
+def test_a_plan_that_read_no_remote_or_another_observation_fails_the_index_layer(closed):
+    """D114: `upload --offline` writes a plan with no blocker and leaves an older
+    REMOTE_STATE.json beside it; neither may stand for an observation."""
+    repo, src = closed
+    plan = json.loads((repo / HF / "UPLOAD_PLAN.json").read_text())
+    assert ro.index_layer(repo) == (src, [])
+    write(repo, f"{HF}/UPLOAD_PLAN.json", {**plan, "remote_observed": True, "remote": {"sha": "a"}})
+    write(repo, f"{HF}/REMOTE_STATE.json", {"sha": "a"})
+    assert ro.index_layer(repo) == (src, [])
+    write(repo, f"{HF}/REMOTE_STATE.json", {"sha": "b"})
+    assert any("is not the observation" in b for b in ro.index_layer(repo)[1])
+    write(repo, f"{HF}/UPLOAD_PLAN.json", {**plan, "remote_observed": False, "remote": None})
+    bad = ro.index_layer(repo)[1]
+    assert len(bad) == 1 and "without reading the remote" in bad[0]
+    assert ro.status(repo)["verdict"] != "closed"
 
 
 def test_publish_refuses_a_head_that_is_not_closed_before_anything_is_built(monkeypatch, capsys):

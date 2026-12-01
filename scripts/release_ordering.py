@@ -223,6 +223,16 @@ def index_layer(repo: Path) -> tuple[str | None, list[str]]:
             bad.append("the committed upload plan names another MANIFEST.json")
         if plan.get("blockers"):
             bad.append(f"the committed upload plan has {len(plan['blockers'])} blocker(s)")
+        # D114: a plan written with --offline has no blocker because it read nothing, and
+        # it leaves the REMOTE_STATE.json of an earlier observation beside it.
+        if plan.get("remote_observed") is False:
+            bad.append("the committed upload plan was written without reading the remote "
+                       "(--offline); run `make hf-plan`")
+        seen = read_json(repo, f"{HF_INDEX}/REMOTE_STATE.json")
+        planned = (plan.get("remote") or {}).get("sha")
+        if seen is not None and planned is not None and seen.get("sha") != planned:
+            bad.append(f"{HF_INDEX}/REMOTE_STATE.json is not the observation the committed "
+                       "upload plan was made from")
     return src, bad
 
 
@@ -435,8 +445,14 @@ def render_fresh(f: dict) -> str:
 def claim_problems(repo: Path = ROOT) -> list[str]:
     """Sentences that say the folder is on the hub while no committed receipt says so."""
     receipt = read_json(repo, f"{HF_INDEX}/{hf.RECEIPT}")
-    if receipt and receipt.get("uploaded") is True:
+    manifest = repo / HF_INDEX / "MANIFEST.json"
+    # D114: a receipt backs the sentence only for the manifest it was written for. One
+    # left from an earlier index says nothing about the folder the index now describes.
+    current = bool(receipt) and manifest.is_file() and \
+        receipt.get("manifest_sha256") == sha256(manifest.read_bytes())
+    if receipt and receipt.get("uploaded") is True and current:
         return []
+    stale = bool(receipt) and receipt.get("uploaded") is True and not current
     bad = []
     for rel in CLAIM_SURFACES:
         p = repo / rel
@@ -447,7 +463,8 @@ def claim_problems(repo: Path = ROOT) -> list[str]:
             for sentence in re.split(r"(?<=[.;:])\s+", " ".join(block.split())):
                 if CLAIM.search(sentence) and not NOT_A_CLAIM.search(sentence):
                     bad.append(f"{rel}: says the folder is published, and {HF_INDEX}/{hf.RECEIPT} "
-                               f"does not: {sentence[:160]!r}")
+                               + ("is for another MANIFEST.json than the committed one"
+                                  if stale else "does not") + f": {sentence[:160]!r}")
     return bad
 
 

@@ -32,8 +32,8 @@
         "sha256": "2a895448321d45b6b1efa4b3358d7be8dd3df8fc6045ac16b86bc0765a475e33"
       },
       "malha.tex": {
-        "bytes": 140215,
-        "sha256": "f29b08e80bf63d26c4aac34572bb9e5f2015836b52a8e2d2c56caa8f1471380b"
+        "bytes": 145619,
+        "sha256": "edec0dbb60caa19380e9635dd3129742099a0e355a67e74e239db0a5262c0134"
       },
       "refs.bib": {
         "bytes": 4364,
@@ -43,9 +43,13 @@
         "bytes": 592,
         "sha256": "97e1534544c7b047fe628a4a53ce60ae687de007acb9cbb26b78827e2718d335"
       },
+      "tables/prereg_v3_proof_macros.tex": {
+        "bytes": 836,
+        "sha256": "1b03c7fbc6f3df4c1a2647843d5ee1eaff29b5cc56c2bb2f330508852746c565"
+      },
       "tables/provenance_macros.tex": {
         "bytes": 1385,
-        "sha256": "a287b2a17394bf53c1844946ff15413f4e286e5e6bc4da583b3dcda501f597ce"
+        "sha256": "daf468937fee20a3e4f2ef628af547a877fec4691496dfed95c45b9dff3168e0"
       },
       "tables/provenance_tags.tex": {
         "bytes": 670,
@@ -127,6 +131,10 @@
         "bytes": 2541,
         "sha256": "869979600a30059504d73673d2e76a5781bceb427f4abb88eb0fb16ed677873e"
       },
+      "tables/v22_positional_macros.tex": {
+        "bytes": 1905,
+        "sha256": "366aa6e02865ce0ca0da8229cccfebb6f5a7116d2b8bc32e7fecaf85c2b100ea"
+      },
       "tables/v22_posthoc_date_floor.tex": {
         "bytes": 1764,
         "sha256": "2e2caa1c0bde04765f0e8725938332f4e30aa33c0d6c4d817f95b64f29bbfc4f"
@@ -134,6 +142,10 @@
       "tables/v22_posthoc_macros.tex": {
         "bytes": 2116,
         "sha256": "a9c099221c4b0601d4b7c28f80c2d01ecb04da075f8c4169cd99a4786659861e"
+      },
+      "tables/v22_posthoc_positional.tex": {
+        "bytes": 1745,
+        "sha256": "318428bd33eecf3a51aafc20dc7c109a1ee33f2476f9f9346d9f3f4fb08fc503"
       },
       "tables/v22_posthoc_robustness.tex": {
         "bytes": 1450,
@@ -201,13 +213,13 @@
       }
     },
     "main": "malha.tex",
-    "tarball_bytes": 269531,
-    "tarball_sha256": "46329c27950d927a554b3907a275d6383a9f46818a878e9051a71f58fb4969b6"
+    "tarball_bytes": 272393,
+    "tarball_sha256": "f3d8ab9874d4e69793aac7196e080a22dcbd6cc354335acecd31fd3b6a6c0c78"
   },
   "schema": 1,
   "verification": {
     "bbl_reproduced_by_bibtex": true,
-    "committed_pdf_sha256": "a387e7ac752b62fb3040eae2f470e1097d3127ca67d4a61b01fe0d517fa57348",
+    "committed_pdf_sha256": "3f158446227b4daef4945bd193669dc46740e352c932b621276741324e0d4b98",
     "committed_pdf_text_equal": true,
     "deterministic_rebuild": true,
     "engines": {
@@ -216,8 +228,8 @@
       "tectonic": "tectonic 0.15.0"
     },
     "files_read_equal_files_shipped": true,
-    "pages_pdflatex": 54,
-    "pages_tectonic": 54,
+    "pages_pdflatex": 55,
+    "pages_tectonic": 55,
     "pending_boxes": 0,
     "sources_equal_head": true,
     "undefined_references": 0

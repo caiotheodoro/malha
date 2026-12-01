@@ -6295,6 +6295,14 @@ files under `results/ci/`.
   run to its end on the merged tree, once; `results/v22/WRITERS.json` is its
   report. The bullet of D115 that said the audit had not been rerun, and the
   matching sentence of `docs/REPRODUCTION.md`, now state the run.
+- **The D103 closure re-exported, as at wave 5.** D119 changes
+  `docs/COVERAGE.md`, which the closure had resolved from the tree, so on
+  the merged tree the closure passed only with git and
+  `tests/test_prereg_v3_closure.py` failed. `scripts/prereg_v3_closure.py
+  export --write` was rerun from a repository that holds the tag (read-only
+  there); it embeds that one file more and changes nothing else it derives.
+  The owner package of D117 lists the closure among its evidence and was
+  rebuilt after it (`make prereg-v3-owner-package`).
 - **D119: a date.** The lane dated its entry and its red-team row one day
   after the day of its commit. Both now carry the commit's day.
 - **One test changed, not loosened.**

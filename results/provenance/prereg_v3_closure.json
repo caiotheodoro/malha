@@ -2641,9 +2641,16 @@
    "paths": [
     "docs/COVERAGE.md"
    ],
-   "in_tree_at_export": true,
-   "embedded": false,
-   "public_locator": null
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "8a531f4d346ef300845828744dcf0dfd003b493d",
+    "path": "docs/COVERAGE.md",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
   },
   "f2ab502e08a3eecd6fb097a560f27b6996e29f2a": {
    "size": 2209,
@@ -2968,12 +2975,12 @@
    "bytes": 19710841
   },
   "in_tree_at_export": {
-   "files": 221,
-   "bytes": 14980698
+   "files": 220,
+   "bytes": 14977963
   },
   "embedded": {
-   "files": 41,
-   "bytes": 1597181
+   "files": 42,
+   "bytes": 1599916
   },
   "on_no_public_ref": {
    "files": 10,

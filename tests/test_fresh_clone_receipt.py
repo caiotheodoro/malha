@@ -33,7 +33,7 @@ ci = _load("ci_validate")
 
 
 def _git(cwd: Path, *args: str) -> str:
-    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=nobody", *args],
                           cwd=cwd, capture_output=True, text=True, check=True).stdout.strip()
 
 

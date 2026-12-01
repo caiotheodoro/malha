@@ -1,0 +1,71 @@
+{
+ "cell": {
+  "arm": "agent_v2_fixed+glm-flash",
+  "episodes_per_world": 1,
+  "key_env": "OPENCODE_API_KEY",
+  "noise": "clean"
+ },
+ "commands": {
+  "control": "uv run python scripts/run_v2_ablation.py api --pool-root results/generated/v3_overlay_pool/v3ov_control --pool-label v3ov_control --seeds 801,802,803,804 --noises clean --all-noises --family glm-flash --variants agent_v2_fixed --episodes 1 --expect-gen-version 2.2 --workers 4 --quota-breaker 2 --out results/v3_overlay/shards/v3ov_control/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl --traj-dir results/generated/v3_overlay_traj/v3ov_control",
+  "overlay": "uv run python scripts/run_v2_ablation.py api --pool-root results/generated/v3_overlay_pool/v3ov_overlay --pool-label v3ov_overlay --seeds 801,802,803,804 --noises clean --all-noises --family glm-flash --variants agent_v2_fixed --episodes 1 --expect-gen-version 2.2+v3ov1 --workers 4 --quota-breaker 2 --out results/v3_overlay/shards/v3ov_overlay/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl --traj-dir results/generated/v3_overlay_traj/v3ov_overlay"
+ },
+ "decision": "D078",
+ "estimate": {
+  "episodes": 116,
+  "list_price_usd_at_reference_max": 7.2858,
+  "list_price_usd_at_reference_mean": 3.6447,
+  "list_price_usd_for_minimum_pairs_at_reference_max": 2.5124,
+  "minimum_pairs_for_a_verdict": 20,
+  "tokens_at_reference_max": 48218996,
+  "tokens_at_reference_mean": 23330146
+ },
+ "guard": "run takes --max-usd and/or --max-tokens as a cap on everything the two shard files have ever recorded, error rows included, so a resumed run counts earlier spend. A block is admitted only if it fits at the reference maximum; a block that costs more than that can pass the cap by the difference.",
+ "note": "Estimates from a reference cell. They are never written into an episode file, a table or the paper.",
+ "pool": {
+  "design_sha256": "46c41b27095dd91388c06f12d19b131a8838afa48250138865fcd6d656823dc0",
+  "eligible_pairs": 58,
+  "generator_sha256": "2a1337dece7e29d89a751bf9b4d1a3a4c6e8abbe2f1691462023957f41a58afa",
+  "ineligible_pairs": [
+   816,
+   835
+  ],
+  "seeds": 60
+ },
+ "reference": {
+  "caveat": "same arm and noise on the registered 2.2 pool (seeds 601-660); a sizing reference only, never a control",
+  "cell": {
+   "arm": "agent_v2_fixed+glm-flash",
+   "noise": "clean",
+   "pool": "v22"
+  },
+  "file": "results/v22/episodes_v22.jsonl",
+  "list_price_usd_per_episode": {
+   "max": 0.062809,
+   "mean": 0.03141978333333333,
+   "min": 0.020884,
+   "n": 60
+  },
+  "models": [
+   "opencode-go/glm-5.3-flash"
+  ],
+  "n_ok_rows": 60,
+  "price_usd_per_1m_tokens_in_out": [
+   0.15,
+   0.5
+  ],
+  "tokens_per_episode": {
+   "max": 415681,
+   "mean": 201121.95,
+   "min": 130566,
+   "n": 60
+  },
+  "wall_s_per_episode": {
+   "max": 203.7,
+   "mean": 109.53166666666667,
+   "min": 64.8,
+   "n": 60
+  }
+ },
+ "schema": "malha-v3-overlay-harness-1",
+ "script": "scripts/v3_overlay_harness.py"
+}

@@ -2691,3 +2691,64 @@ number is then left unused, not reassigned. Withdrawing D072 also withdraws
 the ported clauses and test above, which use its macros. If the integration is
 abandoned, the worker branches are unchanged and carry their original
 numbering.
+
+## D078 (wave-3 lane `overlay-agent-harness`) — POST HOC: a paired harness for the question D068 left open, agents on overlay worlds (2026-11-30)
+
+D068 proposed five texture corrections and said the claim that matters, that
+agents raise fewer false positives on corrected worlds, was untested and
+needed its attribution rule fixed before any agent run. This entry adds the
+instrument for that test. Post hoc, exploratory, additive; not a registration
+and not a generator version.
+
+- **What was added.** `scripts/v3_overlay_harness.py`,
+  `tests/test_v3_overlay_harness.py`, `docs/V3_OVERLAY_HARNESS.md`, the
+  generated files under `results/v3_overlay/` (design, pool manifest,
+  protocol, plan, shard rows and run journal when a run happened, analysis,
+  report), and the `overlay-*` Makefile targets.
+- **What was not touched.** Nothing under `src/`, no taxonomy, contract,
+  registration, registered pool, design, episode row, analysis, table or
+  paper source. `scripts/v3_realism_overlay.py` and the D068 audit artifact
+  are read, not edited. The agent runner is `scripts/run_v2_ablation.py api`,
+  unchanged; the harness writes no episode row of its own.
+- **Design.** Seeds 801–860, never used by a pool or a test, carry the
+  registered confirmatory defect lists row by row. Every seed is built twice
+  from the same defect list: generator 2.2 (control) and 2.2 with the overlay.
+  The seed is the unit and the comparison is within the pair, both conditions
+  launched together; the earlier rows on seeds 601–660 are a sizing reference
+  for the budget and are not compared.
+- **Overlay worlds are marked.** Their `world.json` carries a `gen_version`
+  that is not 2.2, set on the imported module inside the same context manager
+  that applies the overlay and restored on exit, so a lane or merge that
+  expects a 2.2 world refuses them (tested against the runner's own check).
+- **C5 was not safe as written, and is replaced here.** D068's
+  `renumber_world` renumbers 1..N. It was exercised only on worlds whose sole
+  defect is `unrecorded_nfe`; in a world that also holds a `sequence_gap`, or
+  any defect labelled by a lançamento number, it closes the injected gap and
+  leaves labels pointing at old numbers. The harness closes only the numbers
+  `unrecorded_nfe` vacated and moves the labels with them
+  (`close_collateral_gaps`); a test holds both behaviours. D068 is left as
+  written.
+- **Rules fixed before any agent row.** `results/v3_overlay/PROTOCOL.json`:
+  endpoint (false positives per world as the frozen scorer counts them),
+  statistic, interval, verdict wording, eligibility decided at generation by
+  the oracle gate, attribution by claimed class only, stopping and missing-row
+  rules. `run` refuses unless that file is what the script writes and is
+  committed; the journal records the commit.
+- **Kept visible.** Pairs the frozen oracle does not fully recover are
+  excluded before any run and listed in the manifest with the reason, under
+  both conditions, not replaced. The deterministic floors are scored on every
+  world of both conditions and reported beside the agent. True positives,
+  false negatives and expected loss are reported with the false positives, so
+  a cost of the overlay cannot hide behind a lower false-positive count.
+- **Not claimed.** Whatever `results/v3_overlay/REPORT.md` says is a pilot:
+  one model family, one noise level, one episode per world. It is not
+  evidence for or against any registered hypothesis, and no registered
+  number is recomputed on overlay worlds. The overlay's description/treatment
+  split still has no fiscal review. Numbers live in the generated files, not
+  here.
+
+Reversal clause: delete the paths above, the Makefile targets and this entry;
+nothing else depends on them. If a v3 generator is registered, the protocol's
+rules move into that registration, the corrections move into
+`src/malha/forge`, and this harness and its pilot rows are superseded and
+labelled as the exploratory run that preceded it.

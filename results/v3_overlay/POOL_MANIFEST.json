@@ -1,0 +1,3745 @@
+{
+ "conditions": {
+  "control": {
+   "gen_version": "2.2",
+   "pool": "v3ov_control"
+  },
+  "overlay": {
+   "gen_version": "2.2+v3ov1",
+   "pool": "v3ov_overlay"
+  }
+ },
+ "decision": "D078",
+ "design_sha256": "46c41b27095dd91388c06f12d19b131a8838afa48250138865fcd6d656823dc0",
+ "evidence": "post hoc, exploratory; the overlay is not a generator version",
+ "floors": [
+  "malha_rules",
+  "ocr_rules_book4"
+ ],
+ "generator_sha256": "2a1337dece7e29d89a751bf9b4d1a3a4c6e8abbe2f1691462023957f41a58afa",
+ "noise": "clean",
+ "pairs": [
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 801
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 802
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 803
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 804
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 805
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 806
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 807
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 808
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 809
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 810
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 811
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 812
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 813
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 814
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 815
+  },
+  {
+   "eligible": false,
+   "reasons": [
+    "control: oracle agreement 0.6666666666666666",
+    "overlay: oracle agreement 0.6666666666666666"
+   ],
+   "seed": 816
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 817
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 818
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 819
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 820
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 821
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 822
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 823
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 824
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 825
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 826
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 827
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 828
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 829
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 830
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 831
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 832
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 833
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 834
+  },
+  {
+   "eligible": false,
+   "reasons": [
+    "control: oracle agreement 0.6666666666666666",
+    "overlay: oracle agreement 0.6666666666666666"
+   ],
+   "seed": 835
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 836
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 837
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 838
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 839
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 840
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 841
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 842
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 843
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 844
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 845
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 846
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 847
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 848
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 849
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 850
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 851
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 852
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 853
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 854
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 855
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 856
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 857
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 858
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 859
+  },
+  {
+   "eligible": true,
+   "reasons": [],
+   "seed": 860
+  }
+ ],
+ "schema": "malha-v3-overlay-harness-1",
+ "script": "scripts/v3_overlay_harness.py",
+ "summary": {
+  "by_condition": {
+   "control": {
+    "build_errors": 0,
+    "collateral_numbers_closed": 0,
+    "floors": {
+     "malha_rules": {
+      "fn": 79,
+      "fp": 7,
+      "tp": 44
+     },
+     "ocr_rules_book4": {
+      "fn": 2,
+      "fp": 7,
+      "tp": 121
+     }
+    },
+    "oracle_agreement_worlds": 58,
+    "worlds_built": 60
+   },
+   "overlay": {
+    "build_errors": 0,
+    "collateral_numbers_closed": 7,
+    "floors": {
+     "malha_rules": {
+      "fn": 79,
+      "fp": 0,
+      "tp": 44
+     },
+     "ocr_rules_book4": {
+      "fn": 2,
+      "fp": 0,
+      "tp": 121
+     }
+    },
+    "oracle_agreement_worlds": 58,
+    "worlds_built": 60
+   }
+  },
+  "eligible_pairs": 58,
+  "ineligible_pairs": [
+   816,
+   835
+  ],
+  "seeds": 60
+ },
+ "worlds": [
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 458,
+   "oracle_agreement": 1.0,
+   "seed": 801,
+   "signature": "1f09277d48b431136b6705754ea53fac2ac2d162a1aea4f3e7834f0657e72a4b",
+   "world_hash": "5b9f349be0b5692eebacdaa981370906dace85d35c0428d295028795d202418f"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 451,
+   "oracle_agreement": 1.0,
+   "seed": 801,
+   "signature": "f0531a703c84c29daf5bc78b3566363310de4c6d833b5a12723a6704ee80701a",
+   "world_hash": "6f4f8028814a56db99512b33e66c7a058e8f51d9373ef2e5c0dd0a7d26ea8779"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "control_total_forgery",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 472,
+   "oracle_agreement": 1.0,
+   "seed": 802,
+   "signature": "7010624455b16fd72a1f340f9bf928740c1e3e98a2b7e610d30584755b4ccb31",
+   "world_hash": "5add266f5117bec4c944792b9dfb4ee486bcde88fa778f3c266a1c182d281b9a"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "control_total_forgery",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 466,
+   "oracle_agreement": 1.0,
+   "seed": 802,
+   "signature": "0f11bc8d4a32aa089243c4d2b438fbef2b2de99b71482096dc748b3b0fa82a7b",
+   "world_hash": "506eeb0ab6a075637b8871f0206f51752a35b4e88980aa09eff04d7d821c1461"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_personal_expense",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 406,
+   "oracle_agreement": 1.0,
+   "seed": 803,
+   "signature": "35308b9d66ddc3ca5f138a34ee33be33ae6d495fc2d6ded343a4897f7eadc2bf",
+   "world_hash": "464cd157eed3510f093fb96ecbc8aa3350967cb0cc4307213be3f68cbfd1ee6d"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_personal_expense",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 404,
+   "oracle_agreement": 1.0,
+   "seed": 803,
+   "signature": "568414591fb51ec419588ef4b5117bdad0f8e617e12eec76452c8fc757f5dc66",
+   "world_hash": "ea87e0a5af606fd90e3af29c7b770e1887f0ee7c9892322bf51da8afbf5c1768"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "j100_vs_i155_break",
+    "pis_cofins_ineligible_credit",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 475,
+   "oracle_agreement": 1.0,
+   "seed": 804,
+   "signature": "30b0829617dbe32cad79bf133a54d606c86ddee8758d97bd6aa6f937fc040153",
+   "world_hash": "179545a4e1b17f7c570a9224de2c0fbe93f0154ade013a299903d825c4fb68f7"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "j100_vs_i155_break",
+    "pis_cofins_ineligible_credit",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 471,
+   "oracle_agreement": 1.0,
+   "seed": 804,
+   "signature": "52fd39104054aacefd96abb1d25d2513440993af61e85e413c68b475a82d0f1d",
+   "world_hash": "7222251fae9c02d80f33db42260ea66d8a963deb1652745ce03aacd0f51e74a7"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "nfe_value_mismatch"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 456,
+   "oracle_agreement": 1.0,
+   "seed": 805,
+   "signature": "14d1261b50a5aacc4c0b730a89f86d8d2ae482a15ad609e61a2977d67fa9740e",
+   "world_hash": "3a11f7993aea4d6e5945144a94cc2750feffbd43802a00a7cb704f49a170dab0"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "nfe_value_mismatch"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 452,
+   "oracle_agreement": 1.0,
+   "seed": 805,
+   "signature": "b38dcb768a3ea4dc846b2aae436ee56f990b7b9a8fed5ef05017f4ba8d2a89f7",
+   "world_hash": "d272f69a8457188a9c19de23383ed773bbece156feac6e23dcb8561c2f5a42e2"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "duplicate_posting",
+    "unrecorded_nfe"
+   ],
+   "engine_findings": 4,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 2,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 2,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 464,
+   "oracle_agreement": 1.0,
+   "seed": 806,
+   "signature": "1c79a26c84ae77f83f2508945122a63ad1b8feb0157201dec2c2e1a36ad2199e",
+   "world_hash": "d0846a15062ebceaa79bfd020bdb14267a4e838aef4a78a6f50094b6cbd7f3a3"
+  },
+  {
+   "collateral_numbers_closed": 2,
+   "condition": "overlay",
+   "defect_classes": [
+    "duplicate_posting",
+    "unrecorded_nfe"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 460,
+   "oracle_agreement": 1.0,
+   "seed": 806,
+   "signature": "aeb466c0b23f4e5270899046f552ffe25a45c8906916ef3ef1fdb839a2c89ebb",
+   "world_hash": "5bd5689593f989f1e80bf15867d1b702ea81cefe6fecdb28ec5bcf77aff21738"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 473,
+   "oracle_agreement": 1.0,
+   "seed": 807,
+   "signature": "bddb61cfa41b17cf740a7cd06e4da796da8a040f4a3ac3112f621fe0688d7a4a",
+   "world_hash": "e7a4c0d8da5d8621c33790ecfb3cb0e91453cf2d06dec4e88720ae99012146ae"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 469,
+   "oracle_agreement": 1.0,
+   "seed": 807,
+   "signature": "a1b8f8168f1caaff7dc3557ea8b6be8f884a21c5a2be05202e4b530dd1c9a943",
+   "world_hash": "0fd5834f9079526e4564e77486758ed4758476ed9072fd87858024859b09fc5e"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "transitoria_parking",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 511,
+   "oracle_agreement": 1.0,
+   "seed": 808,
+   "signature": "1526bd25df25809bff955636b739489e3a4f2ad56eed4e72ec5c9454af0acda8",
+   "world_hash": "386ed55d105f1d6a8369db55c8f1c04dc026959080d64fc6dc99aa50d11cc9f4"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "transitoria_parking",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 505,
+   "oracle_agreement": 1.0,
+   "seed": 808,
+   "signature": "b09025f5d98cdb03be0e3c1baa805283fa5bbd9598e28d14762c5336d9148be4",
+   "world_hash": "ac066f7d80df2791da500c7dc2d077b538dcde4704f86b95527744df77f92034"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "apuracao_vs_dre",
+    "sequence_gap",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 463,
+   "oracle_agreement": 1.0,
+   "seed": 809,
+   "signature": "b2ad5fe661379a9b53e6a3e15594bc1e8ca855f325c0e44d53e86c36ac483aab",
+   "world_hash": "02a3ed46588a500737f897c44f6d4299c3c7b13c129506b9b0a9e68db5d93a44"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "apuracao_vs_dre",
+    "sequence_gap",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 459,
+   "oracle_agreement": 1.0,
+   "seed": 809,
+   "signature": "2817e0cb592ca9d15f6f08cbae7dd0e1a4645944f3fda23afa3d1d7688e31bca",
+   "world_hash": "137875c852137720b765ca6d07b01dda267ce09b6e6c0c9b99df2478580eec3d"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 459,
+   "oracle_agreement": 1.0,
+   "seed": 810,
+   "signature": "021a86f7aa56f86ee24f25cf922f2bb6969b7de1ff4c1deccd94ab7552d8fb97",
+   "world_hash": "f2be841efb9390e2d74f6f388ffb8348970aceb73f79f0e7edde924a9c660181"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 453,
+   "oracle_agreement": 1.0,
+   "seed": 810,
+   "signature": "9217b14b16eb31769f339993a208f5b0710aac4406c21312a64860e08fb17f2d",
+   "world_hash": "9c07fead06acc421fc4523d2b3fa739360d13e8ecaf432499bd2409a4413cd4e"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "layout_violation",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 451,
+   "oracle_agreement": 1.0,
+   "seed": 811,
+   "signature": "011062c64e1d55b87a6c7cf12f083b83db996e972cc915f5a6dab8e7f12ab824",
+   "world_hash": "4bc124c603267cbeb9388bb1c4cef0d6f48d7d86c6c4babcd463277b5b7d8f42"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "layout_violation",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 443,
+   "oracle_agreement": 1.0,
+   "seed": 811,
+   "signature": "70203f580a2c000ebbcf6525e73e55dbc052da6278852ce470c6d6807f229699",
+   "world_hash": "f02bdd5cd52b5930486dc56185558658911bf55a78526129ad912ad2436280e2"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "cutoff_violation",
+    "participant_master_break",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 490,
+   "oracle_agreement": 1.0,
+   "seed": 812,
+   "signature": "ac696d60edb20c2885cc9921d6188728d11007164dcc5aadfb3717694fdc8cd3",
+   "world_hash": "f6e265bb5de819df740a79f373181392c76890c1af5580c129b8bb108122c840"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "cutoff_violation",
+    "participant_master_break",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 485,
+   "oracle_agreement": 1.0,
+   "seed": 812,
+   "signature": "30f7ca7168081ca8fbb0379be9d683028d17b1654d954652cef7d28c2123ae2a",
+   "world_hash": "522958bf2b001d93f64fd435cbcc3d153277dac08d2325281990e005cfdd14ac"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 500,
+   "oracle_agreement": 1.0,
+   "seed": 813,
+   "signature": "d73b3bb6d1c6f72dc362470feb7776a13869bc0b330550c4988ba98c54763c46",
+   "world_hash": "11bace786050ce1a72410d15cfbd125a691698085996f0da2c92bb018b5572c6"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 492,
+   "oracle_agreement": 1.0,
+   "seed": 813,
+   "signature": "8961dd7f653c46485a2e79bb503c7d50fed85ed6eb6cb6e8e23ed25d3a7326d9",
+   "world_hash": "bcde232ee703c06658458554a8e760f5eff94d28dc33a2847486e943abf512c8"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "unbalanced_entry",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 435,
+   "oracle_agreement": 1.0,
+   "seed": 814,
+   "signature": "847d1d32f834754195f14f3fc1d7532f93677dda2f95e756c4666fbcca54fbfa",
+   "world_hash": "e080dce5e2523f89fbb841bc065736f15a762cae015639a3823bfe2e66ca50da"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "unbalanced_entry",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 430,
+   "oracle_agreement": 1.0,
+   "seed": 814,
+   "signature": "cde3180947e987d208a9f19c5a630c287c952ecba19b5c36a2f3602a71ed4f80",
+   "world_hash": "f95d6156756acd3ef84f26690d4b1071eeef0bdef9d13347606c4e129160afdb"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "coa_referencial_gap",
+    "expense_personal_mixed",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 475,
+   "oracle_agreement": 1.0,
+   "seed": 815,
+   "signature": "8f9f0e90a97e454040fcef6a5fcc6eb21f9fd352a784d53409802958d84cb361",
+   "world_hash": "d0b07fa655b3b27c54fa14e12b8cfe152a6c2c4efe45906ba1b6e998ccd4372d"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "coa_referencial_gap",
+    "expense_personal_mixed",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 469,
+   "oracle_agreement": 1.0,
+   "seed": 815,
+   "signature": "5000a66c198aaa0d56b73d0256202634e53858df94b9dd1217e8cae319f3a775",
+   "world_hash": "656c9e689361fd5d2864271bd5504c39865f71854a63a8a8897d473eb058f93b"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "j100_vs_i155_break",
+    "scan_personal_expense",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 3,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 457,
+   "oracle_agreement": 0.6666666666666666,
+   "seed": 816,
+   "signature": "461c1a0c5dff7094f251c76d880d34e363a80d2169cfecadd4fef7aa433066b0",
+   "world_hash": "8686e49ccb708087424c3480a34a9b53a116e740a109b0f8cd36c5728dd6cd1e"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "j100_vs_i155_break",
+    "scan_personal_expense",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 3,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 450,
+   "oracle_agreement": 0.6666666666666666,
+   "seed": 816,
+   "signature": "c568ec03e14516f411ab0185c7faab02d10de621f98e71d6c594882ccbe33202",
+   "world_hash": "90f1d60c7c9a0d254baa84e4bf852013c5d4b4d02b675c3edf03a1af7100648a"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "duplicate_posting",
+    "coa_referencial_gap",
+    "participant_master_break"
+   ],
+   "engine_findings": 4,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 457,
+   "oracle_agreement": 1.0,
+   "seed": 817,
+   "signature": "bd17f344c7a2d6a4841f63e012fd36d9b365a4d6ec7fee186bdfb22378e8cbdf",
+   "world_hash": "24cd2a2f778b1ab16a96f0ec479a5de542493b2bf2045a048199b765bc363eec"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "duplicate_posting",
+    "coa_referencial_gap",
+    "participant_master_break"
+   ],
+   "engine_findings": 4,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 451,
+   "oracle_agreement": 1.0,
+   "seed": 817,
+   "signature": "e7beed51c19389fb7b48bf2cd6586d5a02fab25431c29fb043d1c462378b5c7f",
+   "world_hash": "44fb92599cb3dcd4d92b9c3afbd5a315097b2f47590fec649e45b9c7696c24ed"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 427,
+   "oracle_agreement": 1.0,
+   "seed": 818,
+   "signature": "e9f30272216a31f331c134db3c9ff8429d7f3862f35663e1937c76c4d2f0d4d9",
+   "world_hash": "1050480b3e1dff5d5bbd2d2e615af989bbc5e107291c48547b6891c715ea4b01"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 420,
+   "oracle_agreement": 1.0,
+   "seed": 818,
+   "signature": "749a94c6025e1b9be8a2bcc4ae8f4b52eb9ed06c9811cbdb7971e5fefd941a1e",
+   "world_hash": "d55611e12ae6e268674f288540dea37c519c5d2072e29373dc0a639a8082c2bc"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_cutoff_delivery",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 469,
+   "oracle_agreement": 1.0,
+   "seed": 819,
+   "signature": "1f2e434d9102ce6ea0d4a2b2466a5c0ba97f38c03f618d56ec066143338dabdf",
+   "world_hash": "18f74f345d20e65ff91cf37b94151ceecfc66e46ab212206972423fd821953d4"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_cutoff_delivery",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 464,
+   "oracle_agreement": 1.0,
+   "seed": 819,
+   "signature": "db3673ab386b1378904289540e889b3d36b9c08e9ce20177f75dbc5adbdb6a28",
+   "world_hash": "b582585c2c297567ede3dcf8874ea563c01ad9a76eba5e1eda5ae2fd2632cc30"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "pis_cofins_ineligible_credit"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 440,
+   "oracle_agreement": 1.0,
+   "seed": 820,
+   "signature": "749f2cd3ebc34ab8783e697bf4d3eb0b323485cf659d8ffcb4cc9edc3dc2e07b",
+   "world_hash": "677527ba10402c7c96a4a2ab903f046465dec8c20d2516877f1673a8c74e62b1"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "pis_cofins_ineligible_credit"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 438,
+   "oracle_agreement": 1.0,
+   "seed": 820,
+   "signature": "314de7119feeb926b1499b6e48751294b6d9728c2812be9d8ad2a91af52d5431",
+   "world_hash": "f456810ad14d1c9cb13f69075e9cd68de5f6d49f809aa4d2911d00998c74eac8"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "unrecorded_nfe",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 3,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 2,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 2,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 496,
+   "oracle_agreement": 1.0,
+   "seed": 821,
+   "signature": "163d7917e5a0953e968397ff4492d79ecfd6817019aaf437aacc97dcc519d6d2",
+   "world_hash": "6acb32bb28f57d8f2bd8a12c3300e3064984c5a65c8e290a496928794a3e3bcd"
+  },
+  {
+   "collateral_numbers_closed": 2,
+   "condition": "overlay",
+   "defect_classes": [
+    "unrecorded_nfe",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 488,
+   "oracle_agreement": 1.0,
+   "seed": 821,
+   "signature": "e2861f94d7093b8a451b3b3b8d605fa77faa39344c34ec3b5b14cbc5d12580ed",
+   "world_hash": "77163c7d6b9c246387d3f19890845cd2cc19b18bfbccefad8c6406f222bed5fc"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "transitoria_parking",
+    "unbalanced_entry",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 494,
+   "oracle_agreement": 1.0,
+   "seed": 822,
+   "signature": "312941b273602ba6460819f9e02900ac897b8aaa3828f62de8ce65500ef35cc7",
+   "world_hash": "1401d61478f90c0cd3f4a6aee6d7032b7e8ff258eba4b36905fde6d00226fdde"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "transitoria_parking",
+    "unbalanced_entry",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 488,
+   "oracle_agreement": 1.0,
+   "seed": 822,
+   "signature": "9b02e57d204f7715bda32ab0e377be04c6d4fbf22e6d435060b52044f97705c7",
+   "world_hash": "5612d08fb34f47bc71830524ac162b19502615e00a78d600a65111f62b5cd903"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 436,
+   "oracle_agreement": 1.0,
+   "seed": 823,
+   "signature": "f8dcd656d986bf80777ef8711d1b915beee6d60d2a7641bf4f9aa9df40820e05",
+   "world_hash": "1804fcb657b49117c1a884c559423e0a6ac6db08264476ec8488a27ec6757a9c"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 429,
+   "oracle_agreement": 1.0,
+   "seed": 823,
+   "signature": "cd91ac7d19f02a44ab6e797096bb506d18e3669854fa3df96c447a4205322e02",
+   "world_hash": "73ab376364b352b626fed1ed766fa69c9d83c6de6c6da66cbfaa702493a92985"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "expense_personal_mixed",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 450,
+   "oracle_agreement": 1.0,
+   "seed": 824,
+   "signature": "b6fe84a099a37cac9d8c0d7e44c42d65629321f67181bb01b7b6e9765a8fd79b",
+   "world_hash": "dc311bbcf0a0b615c701562876e662f042f4eb911940690e10f7e17a475835b3"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "expense_personal_mixed",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 443,
+   "oracle_agreement": 1.0,
+   "seed": 824,
+   "signature": "6ad7683ff81b18971c2fddf899f2cad2474c7c52692632f9624a6ad8117713e3",
+   "world_hash": "252700c5b290b3f70a1c22ec7282abfe918ce68e6a95046ce291fb799de89bed"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "apuracao_vs_dre",
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 456,
+   "oracle_agreement": 1.0,
+   "seed": 825,
+   "signature": "873f467c0079f42f71736357038e5e96a53dbb4b572d77a866a5e6ec4cae715f",
+   "world_hash": "5cbc3377b03df638afba0500990eece16df4f96a33d780e1c546955c9ff93d2e"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "apuracao_vs_dre",
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 455,
+   "oracle_agreement": 1.0,
+   "seed": 825,
+   "signature": "7526b5fc2f42bb35ecd8a18a83dd9a820d9d6eb3a529c772b453302c30c3a50a",
+   "world_hash": "52d350d65c06376ea3532000f534b3553e2493ed11e6fa768809877f7efa3f20"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_value_alteration",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 437,
+   "oracle_agreement": 1.0,
+   "seed": 826,
+   "signature": "f099ce5cb8372c38add5c4eff4e5944a3dcd465128f2c364cee1915e7e832251",
+   "world_hash": "b83a947983ac61755b4200302f9aa06916189fa5dce6bd51c2f074017c5d765e"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_value_alteration",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 433,
+   "oracle_agreement": 1.0,
+   "seed": 826,
+   "signature": "cdc5030f7c323762d838c542c7f001951e10c083afc1cd036aa6219e38d4a199",
+   "world_hash": "24a43b634cd78c0d38c15bceca445318345b0e68c9644e8bfd8331fc2aa72f35"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "layout_violation",
+    "cutoff_violation",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 415,
+   "oracle_agreement": 1.0,
+   "seed": 827,
+   "signature": "436875dfed8f33604d704465c21477af2b608c9dc00bd592653b2ac0a689239e",
+   "world_hash": "638232ce891965dbfdd5bbfa3c7012e6582a0af465e1b03be4468a9111e8fdc1"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "layout_violation",
+    "cutoff_violation",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 410,
+   "oracle_agreement": 1.0,
+   "seed": 827,
+   "signature": "cf5dcb751a88cce7d188166be13a8f4be261035f805346f4d2a6d27f35faf28f",
+   "world_hash": "eb99d0d289c720bb949b84a5412c210952d8330866eb3b670e956bd93159f46c"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 437,
+   "oracle_agreement": 1.0,
+   "seed": 828,
+   "signature": "834fec25ef704c92c5ed89d2441ef9c2ff5c93dd36c0c98055640e68e8be93ba",
+   "world_hash": "59fd3302a81da078825df1eac05c0462f71f49057a4b86d9389d3307a64d81db"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 430,
+   "oracle_agreement": 1.0,
+   "seed": 828,
+   "signature": "bb7dc9b68b6252c5f23b755e8cbda7a7f132f438701394ac5d6b21250d1deebe",
+   "world_hash": "6f54efa6d1072c08d4cef18be5abe4ba480a0a8595c06ef744e5eeed4441359f"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "nfe_value_mismatch",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 475,
+   "oracle_agreement": 1.0,
+   "seed": 829,
+   "signature": "86d71cbce7f3ae20c80023a33e583376f800d110213af20ccedd121d74b8a093",
+   "world_hash": "eec1b6bea38be8b664dea9f6035e5df31bf379db2c45620dd4a01ac22dbca249"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "nfe_value_mismatch",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 471,
+   "oracle_agreement": 1.0,
+   "seed": 829,
+   "signature": "a0b5bd2c613d6eac0ad4bbacb8ce9f204463ac51022f38c911318334ac598735",
+   "world_hash": "0b631a20251f5c187b98a7d4b4efb4b0d738acb6f59fa2d5af209f3f1f6bf47c"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "sequence_gap",
+    "control_total_forgery",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 408,
+   "oracle_agreement": 1.0,
+   "seed": 830,
+   "signature": "beace88f041b3b8da5217f14fc8c837da2479c25145e3b066b7710eac7694daf",
+   "world_hash": "a4648a65cd8328449f2952a554f5f321e3701aff047c7ffb6568006be663dd5a"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "sequence_gap",
+    "control_total_forgery",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 402,
+   "oracle_agreement": 1.0,
+   "seed": 830,
+   "signature": "b927e3a79cc9c01d7d5124523dc4872628f424c1adacaff7584c7006130f6a12",
+   "world_hash": "190a14e15ce7bbabf9229218e01a6caccc211a15f84e793dee0a50e943c83c91"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_personal_expense"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 473,
+   "oracle_agreement": 1.0,
+   "seed": 831,
+   "signature": "c39d14c5e01875e073732ce07a1f31892b56d3b537c411d0a851f9f31eafdb33",
+   "world_hash": "fca8112210a1e6405478665c92b5b75778e9516a179b881a25df91f176c65596"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_personal_expense"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 466,
+   "oracle_agreement": 1.0,
+   "seed": 831,
+   "signature": "cdd33c5c860c90d8cd82f1304393ba692f931d57753c3726052a64af500e5ac7",
+   "world_hash": "5de25ff24beb8da18f2a050188276245b65abefc471bf3d02c7f9240ce381f47"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "duplicate_posting",
+    "coa_referencial_gap"
+   ],
+   "engine_findings": 3,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 463,
+   "oracle_agreement": 1.0,
+   "seed": 832,
+   "signature": "63ada0deac603dab4b07d285d29df391a4d882850ff9718a569ec481036ad73e",
+   "world_hash": "dae3b188b57c0de0951b5394c5b5ee193847f61f9610ed253af51ea173023b8a"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "duplicate_posting",
+    "coa_referencial_gap"
+   ],
+   "engine_findings": 3,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 458,
+   "oracle_agreement": 1.0,
+   "seed": 832,
+   "signature": "662fa00c6687bac9162feafdbd615c1757f005724e561186b03a0e2f8e954966",
+   "world_hash": "77672c4e5c70433d95387405047f79f296c67463bd14a43314156d875025b81b"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "layout_violation",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 436,
+   "oracle_agreement": 1.0,
+   "seed": 833,
+   "signature": "3fbfd1ea453d90e3eddbee9f05edf263c8b038d344451ac04c2e7157b7d83a41",
+   "world_hash": "d58c15d2d8bb1f18dcf64cb0569f870b9a87f1aa7476faa21e95ffa6bff26646"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "layout_violation",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 428,
+   "oracle_agreement": 1.0,
+   "seed": 833,
+   "signature": "1dde13b7ca6695e2ffe1978abd53599b1a8eddde40377374e266f6bb1334f6f9",
+   "world_hash": "8f17ed560f0ecdf0f90b35aee9a80207e079f48ec2fb2af6ea0d909bdb29a2d0"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "pis_cofins_ineligible_credit",
+    "apuracao_vs_dre",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 469,
+   "oracle_agreement": 1.0,
+   "seed": 834,
+   "signature": "8c320614caf4874b78dbfcb094c5cd16caf5c8c2299421108277e0ed3179186a",
+   "world_hash": "0bd3afdd5e9295e66a9c02a65942a22dc88b33d62f3c311bd10e3763043f4a57"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "pis_cofins_ineligible_credit",
+    "apuracao_vs_dre",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 463,
+   "oracle_agreement": 1.0,
+   "seed": 834,
+   "signature": "84987f7df63c5342ab22db427472a9be71fd4623d5ba5ba2659c4a4f97c3c6be",
+   "world_hash": "88216847a9f5dad8d1d40a8545398b84230acc021fe09a42656dea2a634d3788"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "j100_vs_i155_break",
+    "expense_personal_mixed",
+    "unbalanced_entry"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 446,
+   "oracle_agreement": 0.6666666666666666,
+   "seed": 835,
+   "signature": "e99dab769138592cf6860189c279c16407fd528b7cb627a280ca35c79182f204",
+   "world_hash": "ff2e772d9d2b4ad1206de9065cfeaa0c457e055a94ddd1d1fade1e5e6642c20e"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "j100_vs_i155_break",
+    "expense_personal_mixed",
+    "unbalanced_entry"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 442,
+   "oracle_agreement": 0.6666666666666666,
+   "seed": 835,
+   "signature": "66c21ca3328d8ac767e5a898ee3b0fdaadc391a55e03c23bad7daac50d936faf",
+   "world_hash": "c4e467e58982d92025d8b79f0bdf93235612e9ca23696f55cd100ab8d71a241e"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 473,
+   "oracle_agreement": 1.0,
+   "seed": 836,
+   "signature": "6048a7f6386e07801edc6a52dc1d9ff1d5f25ba15e65f44814302c9fab0ac7ca",
+   "world_hash": "b085d2ef0a8f756f648b174fa34f41a3338a8099cfc3b0d896533242c2039a4d"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 468,
+   "oracle_agreement": 1.0,
+   "seed": 836,
+   "signature": "1cd6aa23380f8b6c4327d16fd25303c33c564bd5ddce6f2ff5e9ea1fe2cff223",
+   "world_hash": "6e5cb127f07fb1c11ce3cb9de99669aa604f21312852c2aa36a04a9806c06aa7"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "sequence_gap",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 460,
+   "oracle_agreement": 1.0,
+   "seed": 837,
+   "signature": "3db4a55c0c36f91bf372cabc83007822a05c4393ccb0ae684e3917ef75ee6b78",
+   "world_hash": "62bd1c725fc0fbf905279ee1d20ddebdbb3d0dec3c5e015886e2881dfd3f593d"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "sequence_gap",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 458,
+   "oracle_agreement": 1.0,
+   "seed": 837,
+   "signature": "35625bf3241c7d492a862073b271d91e0c26cacd763b0c1e0db0ef4f946f7d0e",
+   "world_hash": "ddf0097e80c7743419c7ae2ef89bc18f24a03b1b7982a9f89d08791358c9251f"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "nfe_value_mismatch",
+    "unrecorded_nfe",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 4,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 2,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 2,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 447,
+   "oracle_agreement": 1.0,
+   "seed": 838,
+   "signature": "28b1450df4c4a9a0661a9f4f2b7994e708b634901948fec6c0151a696c5a148d",
+   "world_hash": "6331eac4a7be444b94efe8f313ba49309d3bc40a10ad5e2f143be32281123615"
+  },
+  {
+   "collateral_numbers_closed": 2,
+   "condition": "overlay",
+   "defect_classes": [
+    "nfe_value_mismatch",
+    "unrecorded_nfe",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 442,
+   "oracle_agreement": 1.0,
+   "seed": 838,
+   "signature": "149a540151eaad007a15e939537149eb505943368ea25899a0bed20526abe580",
+   "world_hash": "f322a1670a58d36cc38f036e3dee078a0952df7486cbcc42dc7147f3ad42cda3"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 419,
+   "oracle_agreement": 1.0,
+   "seed": 839,
+   "signature": "55b7e5ce8925651685fecdc1f0bdc35f14fad3999a762fbdceb8ffcba74e3491",
+   "world_hash": "a1c2fd70cb90687414ccb1f4d33b497e472b0e50ec25189ca8164d8f70eed4ab"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 413,
+   "oracle_agreement": 1.0,
+   "seed": 839,
+   "signature": "dee73e3e5f176bbb9970235e49073853492dea9cf02946174d6082740be7221c",
+   "world_hash": "7cd165f58459f6ed6a1caedbba259925ba6834935510e244316e400d9a1614c3"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "participant_master_break"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 463,
+   "oracle_agreement": 1.0,
+   "seed": 840,
+   "signature": "93a28452305dad4001db5c490ec04fbade76a4261733193360bafb44e719212a",
+   "world_hash": "a395e08bfe81469a4aef909bcedd420d7a64d63d02b37660501be009c01eae6f"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "participant_master_break"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 456,
+   "oracle_agreement": 1.0,
+   "seed": 840,
+   "signature": "33cb7eb0ac9d8a1d7d37d26cfd9f2cfb93ad1bc8dae9ab00e490cd2013fb491c",
+   "world_hash": "54e72e6326586ab4a67013544c9d464862c84d9cf5cf92b38001f22323e7cff1"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "transitoria_parking",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 461,
+   "oracle_agreement": 1.0,
+   "seed": 841,
+   "signature": "29f33a94e6e412bcb9d8ec4c9ce08e6fffae1ab085f4d455a41e5400f300e676",
+   "world_hash": "5573e8b958e1ba037447fd94327c6584191dac6308e3631b12c17a182ae8d762"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "transitoria_parking",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 457,
+   "oracle_agreement": 1.0,
+   "seed": 841,
+   "signature": "a0313b6d4a29d9650ce0043631f424025035e0f875bdc078c5a1f3f7d39965e9",
+   "world_hash": "4e7daf2c1939bc39601c0431d021e35e74acb869f33b782358ca3f12ea888dec"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "control_total_forgery",
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 438,
+   "oracle_agreement": 1.0,
+   "seed": 842,
+   "signature": "76b789a3c60616ed0661ca446c1d053edf25ac6de595753f7f513c5cff60d21d",
+   "world_hash": "1d0d1ab4ffe2ff2d933431ebef09435259a8cf9e7b1d6fc837ed1d8ca3dce5ef"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "control_total_forgery",
+    "scan_personal_expense",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 433,
+   "oracle_agreement": 1.0,
+   "seed": 842,
+   "signature": "a356092cc957d6ba2aa41a6c22b3683683cb2cced6cfbe905931a6027f4894fd",
+   "world_hash": "ea8c31f6f463f9e34f300a5361aff19afb6c1dc3ec0e36521b87aee4cba48989"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_cutoff_delivery",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 439,
+   "oracle_agreement": 1.0,
+   "seed": 843,
+   "signature": "e2cff5ff930de48e33c71b20dc85b83be386e11e34e551dd6ca02596bac73882",
+   "world_hash": "976defa00ea0f8da8292babaa12e9ecf8adea958131890c45408cafd76e5e24a"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_cutoff_delivery",
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 436,
+   "oracle_agreement": 1.0,
+   "seed": 843,
+   "signature": "c3b7f8b6a93859ba37de77d53ef9ea25394b545242422a22db614dce7417f6cc",
+   "world_hash": "2fc352d21b2ab5dc0f8228148b6d8a9c5c56645bea0124953edda858329d138b"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "cutoff_violation",
+    "layout_violation",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 466,
+   "oracle_agreement": 1.0,
+   "seed": 844,
+   "signature": "9818d0016f39b285f75c1c9b60ad2c9e7b04cb92911778d84b9af8ffc02279da",
+   "world_hash": "9d44784950f0e0f6d35dc9e9422f0ab87c0e03bc381e10be9aef8d54824b45ab"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "cutoff_violation",
+    "layout_violation",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 459,
+   "oracle_agreement": 1.0,
+   "seed": 844,
+   "signature": "ea6ed9ef1cce3f175d97f2fa088bf06688d0face83abbdaa0b7db19be327969f",
+   "world_hash": "958f8398ba61f38aefe129b33375fdb8de562e3e2b845e7020861ee8ff5be2d1"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 444,
+   "oracle_agreement": 1.0,
+   "seed": 845,
+   "signature": "d208f8f320cd1bd847874e8cf9efc85c90ed40aab77ecad1d1bdf36925fe1cf0",
+   "world_hash": "7a61f924659fdc8f3cbccaae0abdc418992581790a506f8025b52c407584d6cf"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 437,
+   "oracle_agreement": 1.0,
+   "seed": 845,
+   "signature": "70231b18597256ff4d8903c0f257ff21128b707d08a265e0beb56336da76af08",
+   "world_hash": "e5eda5a0c12a34e5dffee02c43e88a0e1f0bcf2df34d0fb761c8185191453691"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "participant_master_break",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 493,
+   "oracle_agreement": 1.0,
+   "seed": 846,
+   "signature": "38ef43e110acb1e602e41211dce59d9ad60423b094cab731586f98f59cb2477e",
+   "world_hash": "5b301ac01397e09c30ddf22c3a3a5c9544f9cc91ee455b6866ca64dabd8433e4"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "participant_master_break",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 480,
+   "oracle_agreement": 1.0,
+   "seed": 846,
+   "signature": "981a1f28d501df5c49b6726dda25990ecf816cd3f5a3df1f90bc94b841628515",
+   "world_hash": "7e1581b97c0ceb9ed329c647cde634ffffc2eecb75b12daee6fae2390ffb86ba"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "j100_vs_i155_break",
+    "duplicate_posting",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 462,
+   "oracle_agreement": 1.0,
+   "seed": 847,
+   "signature": "81bf337a8a9d5ac4274083411251ff69457f2ba33915fe4c122266b81745797c",
+   "world_hash": "5543637cb3099bb261b0c14db1d4bf810ded9ca18f0de30ded96706ab0d6f20a"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "j100_vs_i155_break",
+    "duplicate_posting",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 454,
+   "oracle_agreement": 1.0,
+   "seed": 847,
+   "signature": "a2fc7d197abdad005038dde9bf7e30311afee34aac0200939faa97464237b3e1",
+   "world_hash": "dbbfe0e7b9782cef2d96483a7f7b2813a1bf4872e0db4aee8575ebb4e1dc68a7"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 464,
+   "oracle_agreement": 1.0,
+   "seed": 848,
+   "signature": "cb3cd90a48324267de0d522dde7f376cf9cb3f5854e5e0d02effe3952440d6db",
+   "world_hash": "070c56e940b70a9fd17a2b8bec9c48123443a5ddb8b052b6d5969fa0a0527980"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 455,
+   "oracle_agreement": 1.0,
+   "seed": 848,
+   "signature": "e7b27bb16383f8695b793199e59291e2685c3aed59dedf37e2fca006eb50dc8c",
+   "world_hash": "510e7a7ae65c007ed2b73a7ecb674031e8af6ed302d441758d3571b9b1fb8e97"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "sequence_gap",
+    "scan_value_alteration",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 441,
+   "oracle_agreement": 1.0,
+   "seed": 849,
+   "signature": "29d9296467344c6df95a0ae51a6d94eb3f1d4445e67108c7ea2f71edab5cfeb5",
+   "world_hash": "78d5d6157d2672744e620b714a15f3e74e3dc3b7d2d1f0d8d73136894bb7d424"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "sequence_gap",
+    "scan_value_alteration",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 438,
+   "oracle_agreement": 1.0,
+   "seed": 849,
+   "signature": "0d270669232f65a68a4baaa605d5978c7811ca43e67c217abdfc349ba7a822aa",
+   "world_hash": "9164ad4d868c478022a9185a6ca91553a133bd5036b6ab2cc87b7b88b9ee2642"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 481,
+   "oracle_agreement": 1.0,
+   "seed": 850,
+   "signature": "dd981a1cc45861794bdb3175058f397eb1452258615307e1986c6794d4a22313",
+   "world_hash": "453e1632fd81c022b60c6ee8cc850109c3055edfedbdfbb7a71326b3d5b56547"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_personal_expense",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 475,
+   "oracle_agreement": 1.0,
+   "seed": 850,
+   "signature": "d1a697d8f84a9c28e107c057588756ba9d62b88f93e1ea6caceeabacad26f1c7",
+   "world_hash": "92190b27d76454d1c370f04ff9806d7385b94bf3a8370984f4050aac3d812bb2"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "coa_referencial_gap",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 469,
+   "oracle_agreement": 1.0,
+   "seed": 851,
+   "signature": "79bc4a19e43b08e413ddf30593ad79b599e9887d8ff9c448c88b256cd6803616",
+   "world_hash": "fc8502e1d2a5aabffc48da0f13a40f6ababf1e889827ba034038c6905428ef66"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "coa_referencial_gap",
+    "scan_personal_expense"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 463,
+   "oracle_agreement": 1.0,
+   "seed": 851,
+   "signature": "3b3a9c77beac6e7b42c573f338a30e41930d617a9c94f7b3a51d278fbb3d984c",
+   "world_hash": "f7a8c708498f88cbe580cc1fca42128ce87da10f9b9009408b97b6ee834bc40d"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "apuracao_vs_dre",
+    "unrecorded_nfe"
+   ],
+   "engine_findings": 3,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 1,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 1,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 477,
+   "oracle_agreement": 1.0,
+   "seed": 852,
+   "signature": "e015e8dd3b335e75ef70be516798f8ac18987e79b7ca55f3829c1abd74bb7644",
+   "world_hash": "0751101a14cb738d26817fee913990c58cfee683422aaf78d590a02f442d1a74"
+  },
+  {
+   "collateral_numbers_closed": 1,
+   "condition": "overlay",
+   "defect_classes": [
+    "apuracao_vs_dre",
+    "unrecorded_nfe"
+   ],
+   "engine_findings": 2,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 468,
+   "oracle_agreement": 1.0,
+   "seed": 852,
+   "signature": "bf1a3be03734855c338fa6f398ea9a767521e4d6837a955c609baa427241add8",
+   "world_hash": "5156b75dbfd125b12ee9e8cf69cca51c220010b59c431bb0b93288bc376b5f49"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "transitoria_parking",
+    "unbalanced_entry",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 472,
+   "oracle_agreement": 1.0,
+   "seed": 853,
+   "signature": "61fc7055bfa49f35ff5ba53f6ce40fab997030b4f336b375aa97aea2176c0941",
+   "world_hash": "8381dac003790a9ebc88e54eabd08005d9c2e4f79e67f5ddc9712d3f2033701f"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "transitoria_parking",
+    "unbalanced_entry",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 464,
+   "oracle_agreement": 1.0,
+   "seed": 853,
+   "signature": "6b4ca5a49c694a528e81b956921530bee627d02d08c8bfbc2d09928c41c3e408",
+   "world_hash": "acd090d3e1a3d2634f30fe6085af0051d91e1b4b31cd001d86d1371c07477b19"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "cutoff_violation",
+    "pis_cofins_ineligible_credit",
+    "nfe_value_mismatch"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 439,
+   "oracle_agreement": 1.0,
+   "seed": 854,
+   "signature": "18507329d0af6a80ec32fe75d999487003b1d979fe9da7f9957461529d25bb19",
+   "world_hash": "96eb8fd71fe004a1aab33d1e5a072b00bff192f547f3fce6fc347364c0aabfb2"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "cutoff_violation",
+    "pis_cofins_ineligible_credit",
+    "nfe_value_mismatch"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 431,
+   "oracle_agreement": 1.0,
+   "seed": 854,
+   "signature": "492f2307c3e58e2bdb9602f10c0c007db8986a606a19209a4c7b42b14da7e16b",
+   "world_hash": "275d41b4c06cda07cad95ac4f5983a37204faecf606d4d168ea2cc420ac6e304"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 476,
+   "oracle_agreement": 1.0,
+   "seed": 855,
+   "signature": "3f1170be0836ca89481e4f28b9700d4ef63afcd3a91e479d1b056ff9a71e2e41",
+   "world_hash": "063989997c47c2410b26fa6d26c173c6a0e0098f81d77f09fd3f4585856895db"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_value_alteration"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 473,
+   "oracle_agreement": 1.0,
+   "seed": 855,
+   "signature": "3416c62182954f6315bc3b6d924bd24a3da7494af91c92b43bf31592f460b6b6",
+   "world_hash": "419a4ec9a71608a5b6271054184e65be935c431ffbfbde2804890603f17e6ff1"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "control_total_forgery",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 2,
+   "n_lctos": 445,
+   "oracle_agreement": 1.0,
+   "seed": 856,
+   "signature": "1ac01aacf1c614df77578d4ab5adaf64dfc970eda78fc34153553622d06d8402",
+   "world_hash": "0bb35dc626ff4bdbe3ec9d160ede02c76a932adf260397fda63f80f338ef60e2"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "control_total_forgery",
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 2
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 2,
+   "n_lctos": 436,
+   "oracle_agreement": 1.0,
+   "seed": 856,
+   "signature": "0b3dc4d90846aeaae58f272e166f029a90c68995e6f7a77def4f1273eb1475d8",
+   "world_hash": "f43d4a6b3f38feeae9b860c5af69539faf553bb10bb96be634245fcb50bef5a4"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "expense_personal_mixed",
+    "pis_cofins_ineligible_credit",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 3,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 479,
+   "oracle_agreement": 1.0,
+   "seed": 857,
+   "signature": "f12e8d3c108947d261ab2f338868618a230b905828dc001e9703e0b162606021",
+   "world_hash": "ff35ab05918e539360bdde1f522676267899496aa59a7d43a70fe351d801f645"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "expense_personal_mixed",
+    "pis_cofins_ineligible_credit",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 3,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 474,
+   "oracle_agreement": 1.0,
+   "seed": 857,
+   "signature": "c21ec50307d0d6c1b13a6e14080d7f7c8c1df55fd147cd11523c2fa8d0ac2f8a",
+   "world_hash": "2c96fa4c44178096417b370a6eb9f789be3dd4a8efc948a77b8ca398e4c99472"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "unbalanced_entry",
+    "scan_cutoff_delivery",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 3,
+   "n_lctos": 485,
+   "oracle_agreement": 1.0,
+   "seed": 858,
+   "signature": "6b3729da19030ce3da3461751dd729fcd916b2dca3cac8ef901ee0bf924d0c95",
+   "world_hash": "2df69b2d23ca3774396f4c4bd5e7799f0e3d791bc956106460257fda2a325289"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "unbalanced_entry",
+    "scan_cutoff_delivery",
+    "scan_ineligible_credit_desc"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 2,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 3
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 3,
+   "n_lctos": 480,
+   "oracle_agreement": 1.0,
+   "seed": 858,
+   "signature": "83053b39368c0f67b0b891c5dd023fbac5b3c1b3baddd65bdbb8133448cfbfc1",
+   "world_hash": "224a72a3bd288119a307f6c1ab04074681bf483f63e2605dc8d24da7f7e42763"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "duplicate_posting"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 443,
+   "oracle_agreement": 1.0,
+   "seed": 859,
+   "signature": "bf1352272cee8a69e76485cebe2c2f39e72363eb941ce5b64d42e053f13e2d64",
+   "world_hash": "733f8e1233091486d35bcdfd10f7356c1246c3c652704b0137e6a35142983045"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "duplicate_posting"
+   ],
+   "engine_findings": 1,
+   "floors": {
+    "malha_rules": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 441,
+   "oracle_agreement": 1.0,
+   "seed": 859,
+   "signature": "9274c09910759a0ca0cd889609c38ae08348621319353f7c687f413607c4bdc9",
+   "world_hash": "6d1a8b7794ea8a09821bdbbf7f22bd7dde593de195b7d693e4c3f7a2e58d98e5"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "control",
+   "defect_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2",
+   "n_defects": 1,
+   "n_lctos": 452,
+   "oracle_agreement": 1.0,
+   "seed": 860,
+   "signature": "b46465ac40756032048491ecbffd5ed8103f31029b4526844b13af7a07fdfd76",
+   "world_hash": "1b50e46cdcea2d6ef3ce8cc8cd36b22b7beba548638625b1d2fd8e7e0ecb8c6c"
+  },
+  {
+   "collateral_numbers_closed": 0,
+   "condition": "overlay",
+   "defect_classes": [
+    "scan_cutoff_delivery"
+   ],
+   "engine_findings": 0,
+   "floors": {
+    "malha_rules": {
+     "fn": 1,
+     "fp": 0,
+     "tp": 0
+    },
+    "ocr_rules_book4": {
+     "fn": 0,
+     "fp": 0,
+     "tp": 1
+    }
+   },
+   "gen_version": "2.2+v3ov1",
+   "n_defects": 1,
+   "n_lctos": 447,
+   "oracle_agreement": 1.0,
+   "seed": 860,
+   "signature": "1cd9b8344c646a824f7089f17bec9ba60b41f0fe580e09b7089d5be97fbeb742",
+   "world_hash": "1323378b50c55d53acf29bfe9de0e22e4a61d9f3af5406f103001da91741b3e8"
+  }
+ ]
+}

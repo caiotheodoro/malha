@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import io
 import json
 import os
@@ -59,7 +60,10 @@ OBSERVATION = f"{CI_DIR}/github_observation.json"
 ACTIONS_RECEIPT = f"{CI_DIR}/github_actions_receipt.json"
 REPO = "caiotheodoro/malha"
 WORKFLOW_FILE = ".github/workflows/repro.yml"
-DEFAULT_FROZEN_BASE = "origin/v22-exploratory-snapshot"
+# None: the bases listed in results/provenance/frozen_bases.json, whose last entry is the
+# previous integrated head (scripts/frozen_base.py, D110). Before D110 the default was
+# origin/v22-exploratory-snapshot; that commit is the first entry of the list
+DEFAULT_FROZEN_BASE = None
 TAIL_LINES = 15
 MESSAGE_CHARS = 400
 
@@ -72,7 +76,7 @@ VALIDATE = [
     ("provenance_gate", ["make", "provenance-gate"], []),
 ]
 REPRO = [
-    ("frozen_gate", None, []),                # built in run(): needs the base ref
+    ("frozen_gate", None, []),                # built in run(): the recorded bases, or one more
     ("repro_v22", ["make", "repro-v22"], []),
     ("repro_pool_sample", ["make", "repro-pool"], []),
 ]
@@ -207,6 +211,20 @@ def run_step(name: str, cmd: list[str], needs: list[str], env: dict, logdir: Pat
     return rec
 
 
+def frozen_base_of(explicit: str | None, have_base: bool) -> dict:
+    """What the receipt says the frozen gate compared with. `ref` and `commit` are the
+    previous integrated head named by the committed record, with the whole list beside
+    them; an explicit --frozen-base is recorded as `also`, since it is compared as well."""
+    spec = importlib.util.spec_from_file_location("_malha_frozen_base", ROOT / "scripts/frozen_base.py")
+    fb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fb)
+    out = fb.describe(fb.load(ROOT), ROOT)
+    if explicit:
+        out["also"] = {"ref": explicit,
+                       "commit": git("rev-parse", f"{explicit}^{{commit}}") if have_base else None}
+    return out
+
+
 def cmd_run(a: argparse.Namespace) -> int:
     start_dirty = dirty()
     head = git("rev-parse", "HEAD")
@@ -224,19 +242,23 @@ def cmd_run(a: argparse.Namespace) -> int:
         env["MALHA_TESSERACT_CMD"] = tess
     junit = logdir / "junit.xml"
     junit.unlink(missing_ok=True)
-    have_base = subprocess.run(["git", "rev-parse", "--verify", "-q", f"{a.frozen_base}^{{commit}}"],
-                               cwd=ROOT, capture_output=True, check=False).returncode == 0
+    # no --frozen-base: every base of the committed record (D110). With one, that ref is
+    # compared on top of the record, never instead of it
+    explicit = getattr(a, "frozen_base", None)
+    have_base = explicit is None or subprocess.run(
+        ["git", "rev-parse", "--verify", "-q", f"{explicit}^{{commit}}"],
+        cwd=ROOT, capture_output=True, check=False).returncode == 0
     steps = []
     for name, cmd, needs in TIERS[a.tier]:
         if name == "test":
             cmd = ["uv", "run", "pytest", f"--junitxml={junit}"]
         if name == "frozen_gate":
-            cmd = ["make", "frozen-gate", f"BASE={a.frozen_base}"]
+            cmd = ["make", "frozen-gate"] + ([f"BASE={explicit}"] if explicit else [])
             if not have_base:
                 steps.append({"step": name, "command": " ".join(cmd), "status": "not_run",
                               "exit_code": None, "seconds": 0,
-                              "reason": f"base ref {a.frozen_base} is not in this clone"})
-                print(f"== {name}: NOT RUN (no {a.frozen_base})", flush=True)
+                              "reason": f"base ref {explicit} is not in this clone"})
+                print(f"== {name}: NOT RUN (no {explicit})", flush=True)
                 continue
         rec = run_step(name, cmd, needs, env, logdir)
         if name == "test":
@@ -273,9 +295,7 @@ def cmd_run(a: argparse.Namespace) -> int:
             "pdflatex": tool_version("pdflatex", "--version"),
             "tectonic": tool_version("tectonic", "--version"),
         },
-        "frozen_base": {"ref": a.frozen_base,
-                        "commit": git("rev-parse", f"{a.frozen_base}^{{commit}}")
-                        if have_base else None},
+        "frozen_base": frozen_base_of(explicit, have_base),
         "steps": steps,
         "failing_tests": (tests["failed"] + tests["errors"]) if tests else None,
         "skipped_tests": tests["skipped"] if tests else None,
@@ -537,7 +557,10 @@ def main() -> int:
     r.add_argument("--tier", choices=TIER_ORDER, default="validate")
     r.add_argument("--out", default=RECEIPT)
     r.add_argument("--logdir", default=None, help="default results/generated/ci_logs (gitignored)")
-    r.add_argument("--frozen-base", default=DEFAULT_FROZEN_BASE)
+    r.add_argument("--frozen-base", default=DEFAULT_FROZEN_BASE,
+                   help="one more base, compared on top of results/provenance/frozen_bases.json "
+                        "(default: the bases of that record; its last entry is the previous "
+                        "integrated head)")
     r.add_argument("--tmpdir", default=None,
                    help="run every step with TMPDIR set to this directory (created if absent); "
                         "default: the caller's temporary directory")

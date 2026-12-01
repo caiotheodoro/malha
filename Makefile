@@ -138,8 +138,9 @@ provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, t
 	@uv run python scripts/prereg_v3_remote_anchor.py check
 	@uv run python scripts/prereg_v3_closure.py check
 
-frozen-gate:  ## frozen files and sealed inputs unchanged against BASE=<ref>
-	@uv run python scripts/release_gate.py frozen --sealed --base $(BASE)
+BASE ?=
+frozen-gate:  ## D110: frozen files and sealed inputs unchanged against every base of results/provenance/frozen_bases.json (the last is the previous integrated head); BASE=<ref> adds one
+	@uv run python scripts/frozen_base.py gate $(if $(BASE),--base $(BASE),)
 
 export-check:  ## plan the slim snapshot (same engine as `release`) and gate its bytes; writes nothing
 	@uv run python scripts/export_release_snapshot.py --check
@@ -225,10 +226,10 @@ ci-receipt-check:  ## D080: fail unless the committed receipt is green and is ab
 ci-receipt-check-all:  ## same, and fail when the local receipt or the receipt of a hosted job is absent
 	@uv run python scripts/ci_validate.py check --require-all
 
-FROZEN_BASE ?= origin/v22-exploratory-snapshot
+FROZEN_BASE ?=
 FRESH_WORKDIR ?=
 fresh-receipt:  ## one command: clone HEAD with history into an empty directory, bootstrap, run CI_TIER there once; writes results/ci/validation_receipt.json and results/ci/fresh_clone_run.json
-	uv run python scripts/fresh_clone_receipt.py run --tier $(CI_TIER) --frozen-base $(FROZEN_BASE) --install $(if $(FRESH_WORKDIR),--workdir $(FRESH_WORKDIR),)
+	uv run python scripts/fresh_clone_receipt.py run --tier $(CI_TIER) $(if $(FROZEN_BASE),--frozen-base $(FROZEN_BASE),) --install $(if $(FRESH_WORKDIR),--workdir $(FRESH_WORKDIR),)
 
 fresh-receipt-check:  ## the committed local receipt is the file one fresh-clone run wrote (bytes, commit, one invocation)
 	@uv run python scripts/fresh_clone_receipt.py check

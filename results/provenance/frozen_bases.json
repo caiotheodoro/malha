@@ -1,0 +1,38 @@
+{
+ "what": "bases of the frozen gate by commit id, oldest first; the last entry is the previous integrated head (scripts/frozen_base.py, D110)",
+ "decision": "D110",
+ "integrated_ref_pattern": "hillclimb/w{wave}-integrated-malha",
+ "how_to_extend": "uv run python scripts/frozen_base.py advance --ref origin/hillclimb/w<N>-integrated-malha; entries are appended, never rewritten",
+ "bases": [
+  {
+   "ref": "v22-exploratory-snapshot",
+   "wave": null,
+   "commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916"
+  },
+  {
+   "ref": "hillclimb/w1-integrated-malha",
+   "wave": 1,
+   "commit": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d"
+  },
+  {
+   "ref": "hillclimb/w2-integrated-malha",
+   "wave": 2,
+   "commit": "228bb9ba1f6188eb448eed162196e152d4835141"
+  },
+  {
+   "ref": "hillclimb/w3-integrated-malha",
+   "wave": 3,
+   "commit": "556a5f2300a080e75dabcd0ddef6829dfb1ccc2b"
+  },
+  {
+   "ref": "hillclimb/w4-integrated-malha",
+   "wave": 4,
+   "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+  },
+  {
+   "ref": "hillclimb/w5-integrated-malha",
+   "wave": 5,
+   "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3"
+  }
+ ]
+}

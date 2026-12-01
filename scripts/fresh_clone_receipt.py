@@ -29,6 +29,10 @@ of a receipt. Without it they go to `results/generated/fresh_receipt/`.
 same commit, one invocation, bootstrap exit 0. Whether the receipt is green
 and about HEAD stays `ci_validate.py check`'s question.
 
+Without `--frozen-base` the clone's frozen gate uses its own committed list of bases
+(`results/provenance/frozen_bases.json`, D110), all of them in the history fetched; a
+commit from before that list is given the snapshot ref it used then.
+
 Nothing here relaxes a gate: the steps are `ci_validate.py`'s, a missing tool
 is a step that did not pass, and the exit code is the receipt's.
 """
@@ -51,7 +55,11 @@ CI_DIR = "results/ci"
 RECEIPT = f"{CI_DIR}/validation_receipt.json"
 RECORD = f"{CI_DIR}/fresh_clone_run.json"
 SCRATCH_OUT = "results/generated/fresh_receipt"
-DEFAULT_FROZEN_BASE = "origin/v22-exploratory-snapshot"
+# None: the clone's own results/provenance/frozen_bases.json (D110). Every commit it lists
+# is an ancestor of the commit being validated, so the fetch of that commit brings them
+DEFAULT_FROZEN_BASE = None
+# what a commit from before D110 is given: its ci_validate.py needs one ref
+LEGACY_FROZEN_BASE = "origin/v22-exploratory-snapshot"
 # what the caller's shell must not hand to the clone: its environment, its tool choices
 SCRUBBED_ENV = ("VIRTUAL_ENV", "MALHA_TESSERACT_CMD", "UV_PROJECT_ENVIRONMENT", "PYTHONPATH")
 # thread settings the caller chose are passed on and written down: on a machine shared
@@ -132,7 +140,9 @@ def build_record(*, sha: str, tier: str, base_ref: str, base_sha: str | None, st
                 "one run of scripts/ci_validate.py; the receipt is the file that run wrote",
         "commit": sha,
         "tier": tier,
-        "frozen_base": {"ref": base_ref, "commit": base_sha},
+        # no base passed: the run used the clone's committed list, and the receipt names it
+        "frozen_base": ({"ref": base_ref, "commit": base_sha} if base_ref
+                        else (receipt or {}).get("frozen_base")),
         "clone": {"method": CLONE_METHOD, "tracked_files": tracked_files,
                   "clean_after_checkout": clean_after_checkout,
                   "environment_variables_removed": list(SCRUBBED_ENV)},
@@ -181,7 +191,11 @@ def record_problems(record: dict, receipt_bytes: bytes) -> list[str]:
 def cmd_run(a: argparse.Namespace) -> int:
     ci = _ci()
     sha = git("rev-parse", f"{a.ref}^{{commit}}")
-    base_sha = git("rev-parse", "--verify", "-q", f"{a.frozen_base}^{{commit}}", check=False) or None
+    has_record = subprocess.run(["git", "cat-file", "-e", f"{sha}:scripts/frozen_base.py"],
+                                cwd=ROOT, capture_output=True, check=False).returncode == 0
+    base_ref = a.frozen_base or (None if has_record else LEGACY_FROZEN_BASE)
+    base_sha = (git("rev-parse", "--verify", "-q", f"{base_ref}^{{commit}}", check=False) or None
+                if base_ref else None)
     head = git("rev-parse", "HEAD")
     branch = git("rev-parse", "--abbrev-ref", "HEAD") if sha == head else None
     if branch == "HEAD":
@@ -202,14 +216,15 @@ def cmd_run(a: argparse.Namespace) -> int:
     rel = "results/generated/ci/validation_receipt.json"
     if steps[0]["exit_code"] == 0:
         cmd = ["uv", "run", "python", "scripts/ci_validate.py", "run", "--tier", a.tier,
-               "--frozen-base", base_sha or a.frozen_base, "--out", rel,
-               "--logdir", "results/generated/ci/logs"]
+               "--out", rel, "--logdir", "results/generated/ci/logs"]
+        if base_ref:
+            cmd += ["--frozen-base", base_sha or base_ref]
         # an older commit's ci_validate.py has no --tmpdir; TMPDIR in the environment covers it
         if "--tmpdir" in (clone / "scripts/ci_validate.py").read_text():
             cmd += ["--tmpdir", str(tmpdir)]
         steps.append(step("ci_validate", cmd, clone, env, work / "ci_validate.log"))
     receipt_bytes = (clone / rel).read_bytes() if (clone / rel).is_file() else None
-    record = build_record(sha=sha, tier=a.tier, base_ref=a.frozen_base, base_sha=base_sha,
+    record = build_record(sha=sha, tier=a.tier, base_ref=base_ref, base_sha=base_sha,
                           steps=steps, receipt_bytes=receipt_bytes, started=started,
                           finished=utc(), tracked_files=tracked, clean_after_checkout=clean,
                           tmp_private=True)
@@ -259,7 +274,8 @@ def main() -> int:
     r = sub.add_parser("run")
     r.add_argument("--ref", default="HEAD")
     r.add_argument("--tier", choices=("validate", "repro", "extended", "full"), default="full")
-    r.add_argument("--frozen-base", default=DEFAULT_FROZEN_BASE)
+    r.add_argument("--frozen-base", default=DEFAULT_FROZEN_BASE,
+                   help="one more base, on top of the committed list (default: the list alone)")
     r.add_argument("--workdir", default=None,
                    help="parent of the run's directory (default: the temporary directory); "
                         "the clone with its history, its environment and Tesseract go there")

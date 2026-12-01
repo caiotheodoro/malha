@@ -4,11 +4,11 @@ Written by `scripts/hf_cross_gzip.py measure` from `results/release/hf_cross_gzi
 Post hoc engineering measurement (D089). It concerns the release packaging only: no
 episode, score or registered quantity is involved.
 
-Source commit `e3c7c690945612fe7d30f557c87e34a20413a4d8`. The folder was built once per compressor from
+Source commit `a6eed6d119be38b5ee9e50c37893ae029e8bf4fa`. The folder was built once per compressor from
 that commit; the first row is the release call and the reference for the others.
 
-Commit-invariant digest of the reference build: `6c12c29233f34e6cbdd11e39c7208b81c79f76a30b4c12776232c8adce1a65dc`.
-Files in the folder: 376; declared gzip-dependent: 13.
+Commit-invariant digest of the reference build: `352d2f8a87f4200e3bd53fbeeac0c2a99756d5e3e561a6f6fef299aa677808d6`.
+Files in the folder: 386; declared gzip-dependent: 13.
 
 | build | observed on this machine | archives with other bytes | files differing | `verify` | tar digests | `gzip -dc` gives `tar_sha256` | invariant digest | RELEASE.json fields differing | against the reference as index |
 |---|---|---|---|---|---|---|---|---|---|
@@ -17,15 +17,12 @@ Files in the folder: 376; declared gzip-dependent: 13.
 | `stdlib-stored`: standard library zlib, level 0 (stored blocks, no compression) | python 3.12.16, zlib 1.4 | 7 of 7 | 13 | accepts | equal | equal | equal | 5 | gzip only |
 | `stdlib-huffman-only`: standard library zlib, level 9, strategy Z_HUFFMAN_ONLY | python 3.12.16, zlib 1.4 | 7 of 7 | 13 | accepts | equal | equal | equal | 5 | gzip only |
 | `gnu-gzip`: the gzip program, `gzip -9 -n` (its own deflate, not zlib) | program gzip 1.10 | 7 of 7 | 13 | accepts | equal | equal | equal | 5 | gzip only |
-| `zlib-ng`: zlib-ng through the zlib-ng Python package, level 9 | library zlib-ng 2.3.3, package zlib-ng 1.1.0 | 7 of 7 | 13 | accepts | equal | equal | equal | 5 | gzip only |
-| `isa-l`: Intel ISA-L through the isal Python package, level 3 (its highest) | library ISA-L 2.32.1, package isal 1.9.1 | 7 of 7 | 13 | accepts | equal | equal | equal | 5 | gzip only |
-| `other-python`: the release call (gzip.GzipFile, level 9) under another interpreter | python 3.10.12, zlib 1.2.11 | 0 of 7 | 0 | accepts | equal | equal | equal | 0 | identical |
 
-Builds: 8. With archive bytes other than the reference: 6. Rows on which a check failed: 0.
+Builds: 5. With archive bytes other than the reference: 4. Rows on which a check failed: 0.
 
-Same archive bytes as the reference, so no evidence about a differing gzip: `other-python`.
+Not measured: `zlib-ng` (not on this machine), `isa-l` (not on this machine).
 
-Committed index `release/hf-v2.2` at measurement time: source commit `e3c7c690945612fe7d30f557c87e34a20413a4d8` (the commit measured); invariant digest equal; reference build reproduces its four files byte for byte.
+Committed index `release/hf-v2.2` at measurement time: source commit `a6eed6d119be38b5ee9e50c37893ae029e8bf4fa` (the commit measured); invariant digest equal; reference build reproduces its four files byte for byte.
 
 ## What a row checks
 

@@ -132,7 +132,7 @@ privacy-gate:  ## fail if private material leaked outside docs/private
 	@uv run python scripts/release_gate.py keys
 	@uv run python scripts/release_gate.py privacy
 
-provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093); complete closure of the tag and its push verdict (D103); the owner's package, decision file and observations (D110)
+provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093); complete closure of the tag and its push verdict (D103); the owner's package, decision file and observations (D117)
 	@uv run python scripts/release_gate.py tags --check
 	@uv run python scripts/provenance_consistency.py check
 	@uv run python scripts/prereg_v3_proof.py verify --check
@@ -140,16 +140,16 @@ provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, t
 	@uv run python scripts/prereg_v3_closure.py check
 	@uv run python scripts/prereg_v3_owner_package.py check
 
-prereg-v3-owner-package:  ## D110: rebuild the owner's package for the unpushed prereg-v3 tag (hash list, choices, checks); writes two files, touches no remote
+prereg-v3-owner-package:  ## D117: rebuild the owner's package for the unpushed prereg-v3 tag (hash list, choices, checks); writes two files, touches no remote
 	uv run python scripts/prereg_v3_owner_package.py build --write
 
-prereg-v3-owner-check:  ## D110: offline; the package and its document are what the tree gives, and a tag reported on the remote has an owner decision on file
+prereg-v3-owner-check:  ## D117: offline; the package and its document are what the tree gives, and a tag reported on the remote has an owner decision on file
 	uv run python scripts/prereg_v3_owner_package.py check
 
-prereg-v3-preflight:  ## D110: before a push of the recorded tag; reads the remote, rebuilds the tag in a scratch directory; exit 0 go, 2 no-go; pushes nothing
+prereg-v3-preflight:  ## D117: before a push of the recorded tag; reads the remote, rebuilds the tag in a scratch directory; exit 0 go, 2 no-go; pushes nothing
 	uv run python scripts/prereg_v3_owner_package.py preflight --remote origin
 
-prereg-v3-postflight:  ## D110: read the remote again: is the tag there, is it the recorded object, did another registration tag move; writes nothing to the remote
+prereg-v3-postflight:  ## D117: read the remote again: is the tag there, is it the recorded object, did another registration tag move; writes nothing to the remote
 	uv run python scripts/prereg_v3_owner_package.py postflight --remote origin
 
 frozen-gate:  ## frozen files and sealed inputs unchanged against BASE=<ref>

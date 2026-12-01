@@ -5283,7 +5283,7 @@ Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
 
-## D110 (wave-6 lane `preregv3-owner-action-package`) — POST HOC: the owner's decision about the unpushed `prereg-v3` tag gets one generated page, a decision file only a person can complete, and preflight and postflight checks that read the remote; nothing is pushed and nothing is decided (2026-12-01)
+## D117 (wave-6 lane `preregv3-owner-action-package`) — POST HOC: the owner's decision about the unpushed `prereg-v3` tag gets one generated page, a decision file only a person can complete, and preflight and postflight checks that read the remote; nothing is pushed and nothing is decided (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no

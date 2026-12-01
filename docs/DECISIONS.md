@@ -5282,3 +5282,102 @@ is in `docs/W5_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
 Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
+
+## D110 (wave-6 lane `fp-blind-review-protocol-close`) — POST HOC: the machine side of the false-positive blind review is closed: issued files pinned, one handout and one checkable packet per person, a dry run of every step on placeholder codes, a closure record; still no human verdict (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no shard, no sealed result input and no earlier entry of this
+file. Every issued file of the audit (D064 sheets, key and population, D071
+evidence and evidence sheets, D082 checklists and practice set, D092 live
+record, D102 blind view) is byte-identical to before; this entry pins them.
+No episode was run or rescored and no reported number changes. Numbers are
+not repeated here; each bullet names the artifact that holds them.
+
+- **What was open.** D064 to D102 built the pieces of a hand review and
+  tested each alone. Four things were held by no program: which bytes a
+  review is about; whether the packet a rater read is the packet; whether the
+  steps connect end to end; and when a review is finished. The reviewer guide
+  also told a rater to run the estimator on finishing a sheet, which prints
+  results by experimental cell before the rater has said which origin they
+  believed each claim had (D092).
+- **Pin.** `results/v22/fp_audit/protocol/ISSUED_PIN.json`, by
+  `scripts/fp_protocol.py`: SHA-256 and git blob id of each issued file and
+  one hash per directory of evidence sheets, taken at the wave-5 integrated
+  head. The build fails when an issued file differs and does not rewrite the
+  entry; `--reissue D### --reason` moves it and keeps the replaced pin under
+  `history`. The key and the population are hashed as bytes and not parsed.
+- **Handouts.** One generated page per person (first rater, second rater,
+  adjudicator, coordinator) with that person's steps in order and what they
+  must not do. Fixed here: a rater does not run the estimator or the two
+  blinding reports, and does not reread the audit report, between the first
+  verdict and the closure. `docs/FP_AUDIT_REVIEWER.md` no longer tells a
+  rater to run the estimator, and points to the lock for reconciliation.
+- **Packets.** `fp_protocol.py packet --role first|second` writes the D102
+  blind packet for that rater's sheet with the handout; the second rater's
+  holds the reliability items only. What a packet must contain is computed
+  from committed files (a page is the evidence sheet in the blind view,
+  rendered by the D071 packet writer; an image's hash is the one the evidence
+  recorded), so `packet-verify` checks a local packet without a world.
+  `PROTOCOL_MANIFEST.json` holds one digest per role and, as D102 requires,
+  no per-page hash.
+- **Dry run.** `fp_protocol.py dry-run` takes two placeholder raters through
+  the review loop, attestation, origin guess, intake check, lock, worksheet,
+  reconciliation check, closure and the estimator, in a temporary directory,
+  and makes the attempts each gate must refuse.
+  `results/v22/fp_audit/protocol/DRY_RUN.json` and `.md` list the stages and
+  the refusals. The placeholder codes and guesses are a hash of a fixed
+  string, the rater id and the item id; the claim is not an input. The record
+  holds no code, tally of codes, agreement statistic, estimate or guess, and
+  a test checks that. The placeholder attestation states in its own text that
+  a program produced it, which the checker reports as a disclosure.
+- **Checker.** `scripts/check_v22_fp_verdicts.py` gains one error: a sheet
+  whose id starts with `dryrun_` or `fixture_` in the repository's verdict
+  directory. In any other directory such a sheet is checked as before, which
+  the dry run and the existing tests need.
+- **Closure.** `fp_protocol.py close --a <id> [--b <id2>]` rechecks the pin,
+  the intake check, the lock, the guess files and the reconciliation check,
+  refuses an attestation dated before the last verdict, and writes one record
+  beside the lock: the hash of every file of the review, the protocol hash,
+  each rater's disclosures, and how many judged rows have no session event.
+  It is never rewritten. A single rater closes without a lock, must have
+  guessed, and the record says there is no agreement statistic.
+- **Order.** `fp_protocol.py verify` reports `not_started`, `in_progress` or
+  `closed`, and fails when a file changed after its closure, when a dry-run
+  or fixture file is in the repository, or when the committed `fp_audit.json`
+  holds verdicts of a rater no closure covers. The estimator itself is not
+  changed.
+- **What this is not.** No verdict and no guess was entered by a person, and
+  none is committed from a program: `verdicts/`, `reconciliation/` and
+  `blinding/` hold no reviewer file, `fp_audit.json` says `not_done`, and
+  `verify` says `not_started`. The dry run is not a rehearsal by a reviewer
+  and is evidence of nothing about a claim, an arm or the instrument in a
+  person's hands.
+- **Not done.** No world was regenerated in this lane, so no role packet was
+  built with real scan images; the packet tests use stand-in image files and
+  check that only those differ. The D092 live record is unchanged and is
+  still one run on one machine. `scripts/rebuild_v22.sh` does not run
+  `fp_protocol.py`; `make fp-protocol-check` and `make fp-dry-run` do, and
+  `tests/test_v22_fp_protocol.py` checks the committed files, so the D106
+  writers audit is unaffected.
+- **Limits.** The pin, the packet digest, the lock and the closure are
+  hashes: they show bytes changed, not what a person read or whether two
+  people kept apart before the lock. A rater can still run the estimator;
+  `verify` only keeps an estimate with unclosed verdicts out of a commit
+  that passes it. The protocol hash covers the three audit pages under
+  `docs/`, so an edit to one makes the protocol files stale until
+  `make fp-protocol` is rerun.
+
+Reversal clause: delete `scripts/fp_protocol.py`,
+`results/v22/fp_audit/protocol/`, `tests/test_v22_fp_protocol.py`, the five
+Makefile targets, the section and table row added to
+`docs/FP_AUDIT_INSTRUMENT.md`, the paragraphs added to
+`docs/FP_AUDIT_REVIEWER.md` and to the two READMEs under
+`results/v22/fp_audit/`, and the `REHEARSAL_PREFIXES` error of the checker.
+D064 to D102 are then as they were. If an issued file must change after a
+reviewer has started, the pin is reissued under a new entry, the sheets filed
+under the old pin are named there, and a closure states the pin it was closed
+under. If a handout must change after a reviewer has started, the protocol
+hash changes and the closure records which one applied. A closure written
+under this entry is never edited; a correction is a new record beside it and
+a new entry.

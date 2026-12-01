@@ -1,4 +1,4 @@
-"""Gen 3.0 design, second part (D088): target-coverage sweep, the proposed
+"""Gen 3.0 design, second part (D094): target-coverage sweep, the proposed
 debit-positive ledger aggregates and the proposed J100 no-op guard.
 
 Nothing under src/ is patched on disk. The tests pin (a) that the in-memory

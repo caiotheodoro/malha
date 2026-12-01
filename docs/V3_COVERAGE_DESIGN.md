@@ -1,6 +1,6 @@
 # Gen 3.0 design, second part: target coverage per class, ledger aggregates, the no-op guard
 
-Status: **design, post hoc, not adopted** (`docs/DECISIONS.md` D088). Nothing
+Status: **design, post hoc, not adopted** (`docs/DECISIONS.md` D094). Nothing
 under `src/` changed. This continues `docs/V3_SEED521_DESIGN.md` (D084) and
 prototypes the three things that note named without building. The prototype is
 `scripts/v3_coverage_design.py`; every reading below is a field of

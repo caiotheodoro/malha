@@ -1,5 +1,5 @@
 {
- "_note": "Design measurements, post hoc (D088). Nothing under src/ is edited; no pool world, episode row or registered result is produced or changed. The sweep samples targets (cap per world) on scratch seeds; a class with no miss here is not thereby proved to have none.",
+ "_note": "Design measurements, post hoc (D094). Nothing under src/ is edited; no pool world, episode row or registered result is produced or changed. The sweep samples targets (cap per world) on scratch seeds; a class with no miss here is not thereby proved to have none.",
  "_schema": "malha-v3-coverage-design/1",
  "inputs": {
   "d084_prototype_sha256": "020ea718630151370e3db2d80e5d31f58d513174f9ac2b79b7bf6ecfa0cee242",

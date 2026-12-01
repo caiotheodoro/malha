@@ -3445,7 +3445,7 @@ Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
 
-## D088 (wave-4 lane `seed521-v3-design`) — POST HOC: every class's injector targets are swept against the frozen gate; the ledger and no-op changes D084 named are prototyped outside `src/`; none is adopted (2026-12-01)
+## D094 (wave-4 lane `seed521-v3-design`) — POST HOC: every class's injector targets are swept against the frozen gate; the ledger and no-op changes D084 named are prototyped outside `src/`; none is adopted (2026-12-01)
 
 Post-freeze entry, design only, continuing D084. No frozen file is edited:
 nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,

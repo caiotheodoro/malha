@@ -136,7 +136,7 @@ diff -r /tmp/w_a /tmp/w_b    # must print nothing
   `results/v3_design/seed521_design.json` and fails on drift.
   A sweep of every class's injector targets against the frozen gate, and
   prototypes of the ledger and no-op changes that entry named, are in
-  `docs/V3_COVERAGE_DESIGN.md` (D088, post hoc, not adopted):
+  `docs/V3_COVERAGE_DESIGN.md` (D094, post hoc, not adopted):
   `make coverage-design-check` rebuilds
   `results/v3_design/coverage_sweep.json` and fails on drift.
 - **Model arms** — tier 4 above.

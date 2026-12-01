@@ -1,4 +1,4 @@
-"""Gen 3.0 design, second part (docs/DECISIONS.md D088), written OUTSIDE `src/`.
+"""Gen 3.0 design, second part (docs/DECISIONS.md D094), written OUTSIDE `src/`.
 
 D084 found one place where the frozen oracle reads fewer rows than an injector
 can break (aggregate J100 rows) and proposed that a later registration state
@@ -463,7 +463,7 @@ def build_artifact(workers: int) -> dict:
     from malha.forge import GEN_VERSION
     return {
         "_schema": "malha-v3-coverage-design/1",
-        "_note": "Design measurements, post hoc (D088). Nothing under src/ is edited; no "
+        "_note": "Design measurements, post hoc (D094). Nothing under src/ is edited; no "
                  "pool world, episode row or registered result is produced or changed. "
                  "The sweep samples targets (cap per world) on scratch seeds; a class "
                  "with no miss here is not thereby proved to have none.",

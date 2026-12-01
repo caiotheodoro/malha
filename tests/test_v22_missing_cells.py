@@ -75,7 +75,7 @@ def test_vlm_counts_agree_with_the_integration_rule():
 
 def test_frontier_cell_matches_committed_rows():
     c = M.agent_cell(FRONTIER)
-    # lane rows and post hoc rows (D081, D088) are counted together, each world once
+    # lane rows and post hoc rows (D081, D091) are counted together, each world once
     rows = (M.read_rows(REPO / M.lane_file(FRONTIER, 0, 2))
             + M.read_rows(REPO / M.shard_file(FRONTIER, 0, 2)))
     ok = {r["seed"] for r in rows if not M.is_error(r)}
@@ -407,7 +407,7 @@ def test_resume_of_a_started_lane_copies_it_and_leaves_the_lane_untouched(tree, 
     assert sum(1 for j in M.read_rows(tree / M.JOURNAL) if j.get("seeded_from_lane")) == 1
 
 
-# ------------------------------------------------------------------- D088
+# ------------------------------------------------------------------- D091
 def test_canary_bounds_the_reference_only_launch_to_one_unit(tree, monkeypatch):
     """Reference maximum 0.10 USD. Every unit really costs 0.30. Without the
     canary the first launch is four units charged 0.40 that measure 1.20

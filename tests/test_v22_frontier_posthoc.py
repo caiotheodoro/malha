@@ -1,4 +1,4 @@
-"""The frontier lane's SPEC readings on post hoc rows (docs/DECISIONS.md D088).
+"""The frontier lane's SPEC readings on post hoc rows (docs/DECISIONS.md D091).
 
 No model call. The analysis must be the lane's own program, the lane directory
 must keep its bytes, and an incomplete cell must draw no reading."""

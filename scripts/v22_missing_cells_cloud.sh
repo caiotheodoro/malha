@@ -18,7 +18,7 @@
 #   5. `run`: the budget-guarded resume. Exit 75 = provider usage window
 #      closed, exit 5 = budget reached; in both cases run the same command
 #      again later, finished units are skipped.
-#      With `--canary` (D088) each cell starts one unit at a time until one
+#      With `--canary` (D091) each cell starts one unit at a time until one
 #      unit of it has been measured in this invocation.
 #   6. `plan`: recount from the files on disk and rewrite the ledger.
 # The script commits nothing, pushes nothing and scores nothing. New rows are a

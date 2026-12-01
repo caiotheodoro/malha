@@ -597,7 +597,7 @@ def render_doc(plan: dict) -> str:
         "it measured, and brackets every invocation with a `start` and an `end` row (caps, "
         "commit, open counts before and after, exit code); a run without an `end` row was "
         "killed."),
-        ("- With `--canary` (D088) a cell is launched one unit at a time until the invocation "
+        ("- With `--canary` (D091) a cell is launched one unit at a time until the invocation "
         "has measured one successful unit of it, so the launch charged from the reference "
         "alone is one unit rather than one batch. The `end` row records the measured spend "
         "beyond each cap (`overshoot_usd`, `overshoot_tokens`; zero when under it). "
@@ -756,7 +756,7 @@ def dry_run_admission(budget: Budget, units: int, batch: int, usd_per_unit: floa
 
 
 def _batch_size(a, budget: Budget, key: str, size: int, pending: int) -> int:
-    """Units in the next launch. With `--canary` (D088) a cell is launched one
+    """Units in the next launch. With `--canary` (D091) a cell is launched one
     unit at a time until this invocation has measured a successful unit of it,
     so the launch that is charged from the reference alone is one unit, not
     one batch; every later batch is charged from what was measured (`worst`)."""
@@ -1171,7 +1171,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="multiply the per-unit worst case the guard charges (>= 1)")
     r.add_argument("--canary", action="store_true",
                    help="launch one unit at a time until this run has measured one "
-                        "successful unit of the cell (D088)")
+                        "successful unit of the cell (D091)")
     r.add_argument("--retry-nonprovider", action="store_true",
                    help="retry cells whose last row is a non-provider error (disclose: D054)")
     q = sub.add_parser("prepare")

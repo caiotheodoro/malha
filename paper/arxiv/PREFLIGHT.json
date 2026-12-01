@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D088",
-        "paper": "D088"
+        "decisions_md": "D098",
+        "paper": "D098"
       },
       "group": "metadata",
       "status": "pass"
@@ -122,10 +122,58 @@
       "status": "note"
     },
     {
+      "check": "every *_macros.tex file under paper/tables is read by the source, once",
+      "detail": {
+        "on_disk": [
+          "tables/prereg_v3_anchor_macros.tex",
+          "tables/prereg_v3_proof_macros.tex",
+          "tables/provenance_macros.tex",
+          "tables/v22_positional_macros.tex",
+          "tables/v22_posthoc_macros.tex",
+          "tables/v22_prose_macros.tex",
+          "tables/v22_tax_base_macros.tex"
+        ],
+        "read": [
+          "tables/v22_prose_macros.tex",
+          "tables/v22_posthoc_macros.tex",
+          "tables/v22_positional_macros.tex",
+          "tables/v22_tax_base_macros.tex",
+          "tables/provenance_macros.tex",
+          "tables/prereg_v3_proof_macros.tex",
+          "tables/prereg_v3_anchor_macros.tex"
+        ]
+      },
+      "group": "macros",
+      "status": "pass"
+    },
+    {
+      "check": "every macro file names its generator in its first line, and that script exists",
+      "detail": {
+        "tables/prereg_v3_anchor_macros.tex": "scripts/prereg_v3_remote_anchor.py",
+        "tables/prereg_v3_proof_macros.tex": "scripts/prereg_v3_proof.py",
+        "tables/provenance_macros.tex": "scripts/provenance_consistency.py",
+        "tables/v22_positional_macros.tex": "scripts/posthoc_positional_guess.py",
+        "tables/v22_posthoc_macros.tex": "scripts/build_v22_posthoc_digest.py",
+        "tables/v22_prose_macros.tex": "paper/build_v22_prose.py",
+        "tables/v22_tax_base_macros.tex": "scripts/posthoc_tax_base.py"
+      },
+      "group": "macros",
+      "status": "pass"
+    },
+    {
+      "check": "every generated macro has a prefix this script looks for in the source (a macro outside them could be used or redefined unseen)",
+      "detail": {
+        "outside": {},
+        "prefixes": "(?:vtt|vph|vpp|vtb|prov|prv)"
+      },
+      "group": "macros",
+      "status": "pass"
+    },
+    {
       "check": "every generated macro the source uses is defined in a generated file",
       "detail": {
         "undefined": [],
-        "used": 197
+        "used": 267
       },
       "group": "macros",
       "status": "pass"
@@ -142,14 +190,129 @@
     {
       "check": "generated macros defined and not used by the source (they print nothing)",
       "detail": {
-        "defined": 271,
+        "by_file": {
+          "tables/prereg_v3_anchor_macros.tex": {
+            "defined": 1,
+            "used": 1
+          },
+          "tables/prereg_v3_proof_macros.tex": {
+            "defined": 7,
+            "used": 1
+          },
+          "tables/provenance_macros.tex": {
+            "defined": 11,
+            "used": 10
+          },
+          "tables/v22_positional_macros.tex": {
+            "defined": 46,
+            "used": 36
+          },
+          "tables/v22_posthoc_macros.tex": {
+            "defined": 51,
+            "used": 46
+          },
+          "tables/v22_prose_macros.tex": {
+            "defined": 209,
+            "used": 141
+          },
+          "tables/v22_tax_base_macros.tex": {
+            "defined": 101,
+            "used": 32
+          }
+        },
+        "defined": 426,
         "names": [
           "provKindThree",
+          "prvThreeChainN",
+          "prvThreeChainOk",
+          "prvThreeContentN",
+          "prvThreeContentOk",
+          "prvThreeLevel",
+          "prvThreeObjects",
           "vphDateTolStrictCI",
           "vphDateTolStrictDelta",
           "vphHfiveGridSupportedPct",
           "vphHfiveTrimSign",
           "vphHoneTrimDecision",
+          "vppAgentNoisyHybridFP",
+          "vppAgentNoisyHybridTP",
+          "vppAgentNoisyPixelFP",
+          "vppAgentNoisyPixelTP",
+          "vppAgentNoisyTextFP",
+          "vppAgentNoisyTextTP",
+          "vppRegenCleanStrongFound",
+          "vppRegenN",
+          "vppRegenNoScanFP",
+          "vppTwoGridOpposite",
+          "vtbHfiveCeilACheaper",
+          "vtbHfiveCeilBCheaper",
+          "vtbHfiveCeilCI",
+          "vtbHfiveCeilDelta",
+          "vtbHfiveCeilVerdict",
+          "vtbHfiveIrpjACheaper",
+          "vtbHfiveIrpjBCheaper",
+          "vtbHfiveIrpjVerdict",
+          "vtbHfiveOpposite",
+          "vtbHfivePisFineACheaper",
+          "vtbHfivePisFineBCheaper",
+          "vtbHfivePisFineCI",
+          "vtbHfivePisFineDelta",
+          "vtbHfivePisFineVerdict",
+          "vtbHfourCeilACheaper",
+          "vtbHfourCeilBCheaper",
+          "vtbHfourCeilCI",
+          "vtbHfourCeilDelta",
+          "vtbHfourCeilVerdict",
+          "vtbHfourIrpjACheaper",
+          "vtbHfourIrpjBCheaper",
+          "vtbHfourIrpjCI",
+          "vtbHfourIrpjDelta",
+          "vtbHfourIrpjVerdict",
+          "vtbHfourPisACheaper",
+          "vtbHfourPisBCheaper",
+          "vtbHfourPisCI",
+          "vtbHfourPisDelta",
+          "vtbHfourPisFineACheaper",
+          "vtbHfourPisFineBCheaper",
+          "vtbHfourPisFineCI",
+          "vtbHfourPisFineDelta",
+          "vtbHfourPisFineVerdict",
+          "vtbHfourPisVerdict",
+          "vtbHoneBreakEvenCeil",
+          "vtbHoneCeilACheaper",
+          "vtbHoneCeilBCheaper",
+          "vtbHoneCeilCI",
+          "vtbHoneCeilDelta",
+          "vtbHoneCeilVerdict",
+          "vtbHoneIrpjACheaper",
+          "vtbHoneIrpjBCheaper",
+          "vtbHoneIrpjVerdict",
+          "vtbHonePisFineACheaper",
+          "vtbHonePisFineBCheaper",
+          "vtbHonePisFineCI",
+          "vtbHonePisFineDelta",
+          "vtbHonePisFineVerdict",
+          "vtbHonePisVerdict",
+          "vtbHtwoCeilACheaper",
+          "vtbHtwoCeilBCheaper",
+          "vtbHtwoCeilCI",
+          "vtbHtwoCeilDelta",
+          "vtbHtwoCeilVerdict",
+          "vtbHtwoIrpjACheaper",
+          "vtbHtwoIrpjBCheaper",
+          "vtbHtwoIrpjCI",
+          "vtbHtwoIrpjDelta",
+          "vtbHtwoIrpjVerdict",
+          "vtbHtwoPisACheaper",
+          "vtbHtwoPisBCheaper",
+          "vtbHtwoPisCI",
+          "vtbHtwoPisDelta",
+          "vtbHtwoPisFineACheaper",
+          "vtbHtwoPisFineBCheaper",
+          "vtbHtwoPisFineCI",
+          "vtbHtwoPisFineDelta",
+          "vtbHtwoPisFineVerdict",
+          "vtbHtwoPisVerdict",
           "vttBookFixedACheaper",
           "vttBookFixedBCheaper",
           "vttBookFixedCI",
@@ -219,7 +382,7 @@
           "vttVlmFloorHybridN",
           "vttVlmFloorHybridTied"
         ],
-        "unused": 74
+        "unused": 159
       },
       "group": "macros",
       "status": "note"
@@ -229,7 +392,7 @@
       "detail": {
         "figures": 6,
         "missing": [],
-        "tables": 45
+        "tables": 46
       },
       "group": "macros",
       "status": "pass"
@@ -241,6 +404,7 @@
         "identical": 25,
         "no_copy_under_results": [
           "headline.tex",
+          "prereg_v3_anchor_macros.tex",
           "prereg_v3_proof_macros.tex",
           "provenance_macros.tex",
           "provenance_tags.tex",
@@ -389,13 +553,13 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "8a98fc873bff26ab12a42638cdddc1884ba9d838e268c4c2e59cbd08c8b917cd",
+      "detail": "df49a1b7691cf4d34b19625c14a320d3981bf39a6196b2fd338cd8e72a49b4be",
       "group": "package",
       "status": "pass"
     },
     {
       "check": "arXiv manifest hashes the present paper/malha.tex",
-      "detail": "041ec9a628e3ab4e12c26aa491e267a28fd96d9d78832da33c07f5e027a37704",
+      "detail": "82ee8b9ff8b2c944a487ddeaa1da0fcfb8997035cfbd5aae746285615d8cbf63",
       "group": "package",
       "status": "pass"
     },
@@ -409,28 +573,12 @@
       "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
       "detail": {
         "release/hf-v2.2": {
-          "paper_changed_since": [
-            "paper/arxiv/MANIFEST.json",
-            "paper/malha.pdf",
-            "paper/malha.tex",
-            "paper/malha_v22_draft.pdf",
-            "paper/tables/provenance_macros.tex",
-            "paper/tables/v22_posthoc_tax_base.tex",
-            "paper/tables/v22_tax_base_macros.tex"
-          ],
-          "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"
+          "paper_changed_since": [],
+          "source_commit": "e3c7c690945612fe7d30f557c87e34a20413a4d8"
         },
         "release/v22-exploratory": {
-          "paper_changed_since": [
-            "paper/arxiv/MANIFEST.json",
-            "paper/malha.pdf",
-            "paper/malha.tex",
-            "paper/malha_v22_draft.pdf",
-            "paper/tables/provenance_macros.tex",
-            "paper/tables/v22_posthoc_tax_base.tex",
-            "paper/tables/v22_tax_base_macros.tex"
-          ],
-          "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"
+          "paper_changed_since": [],
+          "source_commit": "e3c7c690945612fe7d30f557c87e34a20413a4d8"
         }
       },
       "group": "package",
@@ -645,10 +793,10 @@
       }
     },
     "package": {
-      "arxiv_files": 54,
-      "arxiv_tarball_sha256": "9f47c111e32bf97ddc0599b8a3dff9795e7890c34626baa70a8f9c315a7c6c5b",
-      "committed_pdf_sha256": "8a98fc873bff26ab12a42638cdddc1884ba9d838e268c4c2e59cbd08c8b917cd",
-      "malha_tex_sha256": "041ec9a628e3ab4e12c26aa491e267a28fd96d9d78832da33c07f5e027a37704"
+      "arxiv_files": 55,
+      "arxiv_tarball_sha256": "414217b1b5541b09a3310c9d1afb5d8ee7e85ea4346bd25cafc3ec68d57e6e4e",
+      "committed_pdf_sha256": "df49a1b7691cf4d34b19625c14a320d3981bf39a6196b2fd338cd8e72a49b4be",
+      "malha_tex_sha256": "82ee8b9ff8b2c944a487ddeaa1da0fcfb8997035cfbd5aae746285615d8cbf63"
     }
   },
   "note": "Generated by scripts/paper_preflight.py. Checks of the document and its package, compiled locally; no result is read and nothing was submitted.",

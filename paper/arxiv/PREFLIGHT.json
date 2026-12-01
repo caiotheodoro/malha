@@ -407,30 +407,12 @@
       "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
       "detail": {
         "release/hf-v2.2": {
-          "paper_changed_since": [
-            "paper/arxiv/MANIFEST.json",
-            "paper/malha.pdf",
-            "paper/malha.tex",
-            "paper/malha_v22_draft.pdf",
-            "paper/tables/prereg_v3_proof_macros.tex",
-            "paper/tables/provenance_macros.tex",
-            "paper/tables/v22_positional_macros.tex",
-            "paper/tables/v22_posthoc_positional.tex"
-          ],
-          "source_commit": "7443f3db1d61f7003bbedde49a1be189034e67fe"
+          "paper_changed_since": [],
+          "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"
         },
         "release/v22-exploratory": {
-          "paper_changed_since": [
-            "paper/arxiv/MANIFEST.json",
-            "paper/malha.pdf",
-            "paper/malha.tex",
-            "paper/malha_v22_draft.pdf",
-            "paper/tables/prereg_v3_proof_macros.tex",
-            "paper/tables/provenance_macros.tex",
-            "paper/tables/v22_positional_macros.tex",
-            "paper/tables/v22_posthoc_positional.tex"
-          ],
-          "source_commit": "53dfda637989698e7ab0953efd1a4898c21d78c7"
+          "paper_changed_since": [],
+          "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"
         }
       },
       "group": "package",

@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D098",
-        "paper": "D098"
+        "decisions_md": "D099",
+        "paper": "D099"
       },
       "group": "metadata",
       "status": "pass"
@@ -128,6 +128,7 @@
           "tables/prereg_v3_anchor_macros.tex",
           "tables/prereg_v3_proof_macros.tex",
           "tables/provenance_macros.tex",
+          "tables/v22_art12_macros.tex",
           "tables/v22_positional_macros.tex",
           "tables/v22_posthoc_macros.tex",
           "tables/v22_prose_macros.tex",
@@ -138,6 +139,7 @@
           "tables/v22_posthoc_macros.tex",
           "tables/v22_positional_macros.tex",
           "tables/v22_tax_base_macros.tex",
+          "tables/v22_art12_macros.tex",
           "tables/provenance_macros.tex",
           "tables/prereg_v3_proof_macros.tex",
           "tables/prereg_v3_anchor_macros.tex"
@@ -152,6 +154,7 @@
         "tables/prereg_v3_anchor_macros.tex": "scripts/prereg_v3_remote_anchor.py",
         "tables/prereg_v3_proof_macros.tex": "scripts/prereg_v3_proof.py",
         "tables/provenance_macros.tex": "scripts/provenance_consistency.py",
+        "tables/v22_art12_macros.tex": "scripts/posthoc_art12_reading.py",
         "tables/v22_positional_macros.tex": "scripts/posthoc_positional_guess.py",
         "tables/v22_posthoc_macros.tex": "scripts/build_v22_posthoc_digest.py",
         "tables/v22_prose_macros.tex": "paper/build_v22_prose.py",
@@ -164,7 +167,7 @@
       "check": "every generated macro has a prefix this script looks for in the source (a macro outside them could be used or redefined unseen)",
       "detail": {
         "outside": {},
-        "prefixes": "(?:vtt|vph|vpp|vtb|prov|prv)"
+        "prefixes": "(?:vtt|vph|vpp|vtb|vat|prov|prv)"
       },
       "group": "macros",
       "status": "pass"
@@ -173,7 +176,7 @@
       "check": "every generated macro the source uses is defined in a generated file",
       "detail": {
         "undefined": [],
-        "used": 267
+        "used": 279
       },
       "group": "macros",
       "status": "pass"
@@ -203,6 +206,10 @@
             "defined": 11,
             "used": 10
           },
+          "tables/v22_art12_macros.tex": {
+            "defined": 14,
+            "used": 12
+          },
           "tables/v22_positional_macros.tex": {
             "defined": 46,
             "used": 36
@@ -220,7 +227,7 @@
             "used": 32
           }
         },
-        "defined": 426,
+        "defined": 440,
         "names": [
           "provKindThree",
           "prvThreeChainN",
@@ -229,6 +236,8 @@
           "prvThreeContentOk",
           "prvThreeLevel",
           "prvThreeObjects",
+          "vatHfivePisCI",
+          "vatHfivePisDelta",
           "vphDateTolStrictCI",
           "vphDateTolStrictDelta",
           "vphHfiveGridSupportedPct",
@@ -382,7 +391,7 @@
           "vttVlmFloorHybridN",
           "vttVlmFloorHybridTied"
         ],
-        "unused": 159
+        "unused": 161
       },
       "group": "macros",
       "status": "note"
@@ -392,7 +401,7 @@
       "detail": {
         "figures": 6,
         "missing": [],
-        "tables": 46
+        "tables": 47
       },
       "group": "macros",
       "status": "pass"
@@ -412,6 +421,7 @@
           "regime.tex",
           "slice.tex",
           "taxonomy.tex",
+          "v22_art12_macros.tex",
           "v22_perworld.tex",
           "v22_positional_macros.tex",
           "v22_posthoc_positional.tex",
@@ -553,13 +563,13 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "df49a1b7691cf4d34b19625c14a320d3981bf39a6196b2fd338cd8e72a49b4be",
+      "detail": "32b0cede59165bd8a067075ce5a054ff3054c79862b447b800adf9a9631a1828",
       "group": "package",
       "status": "pass"
     },
     {
       "check": "arXiv manifest hashes the present paper/malha.tex",
-      "detail": "82ee8b9ff8b2c944a487ddeaa1da0fcfb8997035cfbd5aae746285615d8cbf63",
+      "detail": "40200357f753adad01971232aafef5593282406e21f1f239de197e29cac50b99",
       "group": "package",
       "status": "pass"
     },
@@ -573,11 +583,25 @@
       "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
       "detail": {
         "release/hf-v2.2": {
-          "paper_changed_since": [],
+          "paper_changed_since": [
+            "paper/arxiv/MANIFEST.json",
+            "paper/malha.pdf",
+            "paper/malha.tex",
+            "paper/malha_v22_draft.pdf",
+            "paper/tables/provenance_macros.tex",
+            "paper/tables/v22_art12_macros.tex"
+          ],
           "source_commit": "e3c7c690945612fe7d30f557c87e34a20413a4d8"
         },
         "release/v22-exploratory": {
-          "paper_changed_since": [],
+          "paper_changed_since": [
+            "paper/arxiv/MANIFEST.json",
+            "paper/malha.pdf",
+            "paper/malha.tex",
+            "paper/malha_v22_draft.pdf",
+            "paper/tables/provenance_macros.tex",
+            "paper/tables/v22_art12_macros.tex"
+          ],
           "source_commit": "e3c7c690945612fe7d30f557c87e34a20413a4d8"
         }
       },
@@ -751,7 +775,7 @@
           "55": 11
         },
         "hyphen": 304,
-        "minus": 640
+        "minus": 644
       },
       "group": "layout",
       "status": "note"
@@ -793,10 +817,10 @@
       }
     },
     "package": {
-      "arxiv_files": 55,
-      "arxiv_tarball_sha256": "414217b1b5541b09a3310c9d1afb5d8ee7e85ea4346bd25cafc3ec68d57e6e4e",
-      "committed_pdf_sha256": "df49a1b7691cf4d34b19625c14a320d3981bf39a6196b2fd338cd8e72a49b4be",
-      "malha_tex_sha256": "82ee8b9ff8b2c944a487ddeaa1da0fcfb8997035cfbd5aae746285615d8cbf63"
+      "arxiv_files": 56,
+      "arxiv_tarball_sha256": "a2fb4003c1ff07480679259b07279ad2925446d542c75f371b99a15f9e5099f7",
+      "committed_pdf_sha256": "32b0cede59165bd8a067075ce5a054ff3054c79862b447b800adf9a9631a1828",
+      "malha_tex_sha256": "40200357f753adad01971232aafef5593282406e21f1f239de197e29cac50b99"
     }
   },
   "note": "Generated by scripts/paper_preflight.py. Checks of the document and its package, compiled locally; no result is read and nothing was submitted.",

@@ -6233,3 +6233,98 @@ the gate, since it costs one pass over the pool.
 Makefile target, and the three prose additions. No other file depends on
 them. If a candidate-site definition is shown to miss a way the artifacts
 link a site, part A is withdrawn for the affected class and rerun.
+
+## D120 — wave-6 integration: ten lanes merged, entries renumbered, two unfinished lane runs completed (2026-12-01)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input (`make frozen-gate`, which since D111 compares
+with the previous integrated head). The integration ran no agent episode and
+rescored none; no registered point, interval, decision or status changes.
+Numbers are not repeated here. Nothing was tagged, uploaded, deposited,
+submitted or opened as a pull request. What was validated on the integrated
+tree, and what was not, is in `docs/W6_INTEGRATION_REPORT.md` and in the
+files under `results/ci/`.
+
+- **What was merged.** As merge commits on `hillclimb/w6-integrated-malha`,
+  each from the wave-5 head (`63b22180`), in this order:
+  `seed521-adoption-decision`, `hosted-frozen-base-correction`,
+  `w4-w5-receipt-archival-semantics`, `hf-fresh-release-order-consolidation`,
+  `hf-offline-release-proof`, `writer-atomicity-staged-close`,
+  `fp-blind-review-protocol-close`, `preregv3-owner-action-package`,
+  `frontier-missing-cells-resumable`,
+  `adversarial-registered-boundary-review`. A branch
+  `seed521-overlay-implementation` existed on the remote; it was not among
+  the results handed to the integration, was not evaluated and is not merged.
+- **Renumbering.** All ten lanes appended an entry numbered D110. By the
+  D067 rule the entries are numbered in merge order, and a lane whose
+  committed protocol carries the number keeps it:
+  `results/v3x_seed521/ADOPTION_PROTOCOL.json` names D110 and hashes
+  `scripts/v3x_adoption.py`, which states it, so `seed521-adoption-decision`
+  is D110 and was merged first. The others are D111 (frozen base), D112
+  (receipt archive), D113 (`hf-fresh`), D114 (offline proof), D115 (writer
+  atomicity), D116 (false-positive protocol), D117 (owner package), D118
+  (missing cells), D119 (oracle converse). The number was changed in each
+  lane's own files only, on a preparation commit before its merge; no entry
+  already on the wave-5 head was touched. Generated records that state the
+  number were rebuilt by their generators where the generator's check asked
+  for it (the false-positive protocol manifest and dry-run record, the
+  offline proof) and otherwise pass their checks as renumbered.
+- **Conflicts.** `docs/DECISIONS.md` (appends, kept in merge order) and
+  `Makefile` (target lists and adjacent targets; every target of every lane
+  is kept, and `FROZEN_BASE` keeps the empty default of D111). Files that
+  several lanes had regenerated (decision-range macro, tag statement, both
+  PDFs, arXiv manifest, paper preflight) were taken from no lane and rebuilt
+  once on the integrated tree.
+- **D110: the artifact the lane could not build.** The lane committed the
+  rule, protocol and script and wrote "pending" for two verdicts because its
+  build was stopped. The integration ran the lane's unchanged
+  `scripts/v3x_adoption.py build` at the lane's commit, twice (once with
+  the system Tesseract on the path, once with the pinned one); the two
+  artifacts are the same bytes, and that file is committed as
+  `results/v3x_seed521/ADOPTION.json`. The note and the D110 entry now state
+  what `decide()` returned. `retroactive_readings.X1_anchor` is false, and
+  the note, the entry and the report say so. What the integration looked
+  at: the unreproduced rows are the two engine-blind arms on one seed of
+  the confirmatory design; the world signature is the committed one and the
+  counts are the committed ones, and only the loss differs. Whether the
+  lane's scoring call differs from the registered runner's on that world
+  (for instance in the revenue it passes) or something else is the cause
+  was not established. No committed row was changed.
+- **D115: the audit the lane could not finish.** `make writers-audit` was
+  run to its end on the merged tree, once; `results/v22/WRITERS.json` is its
+  report. The bullet of D115 that said the audit had not been rerun, and the
+  matching sentence of `docs/REPRODUCTION.md`, now state the run.
+- **D119: a date.** The lane dated its entry and its red-team row one day
+  after the day of its commit. Both now carry the commit's day.
+- **One test changed, not loosened.**
+  `tests/test_receipt_archive.py::test_no_archived_record_is_rendered_against_head_or_from_the_slot`
+  required every entry of `WAVES` in `results/ci/closing_record.py` to be
+  archived, while the script's own text says a later wave adds an entry
+  with ref `HEAD`. Wave 6 is that entry. The test keeps every assertion for
+  archived waves, adds that the archived set equals `ARCHIVE` of
+  `receipt_index.py`, and requires the open wave to be rendered from the
+  top-level slot against `HEAD` with no archive directory. One constant in
+  `tests/test_frozen_base.py` was renamed to follow D111.
+- **Closing record.** `results/ci/closing_record.py --wave w6` renders
+  `results/ci/W6_CLOSING.md` from the top-level receipts; the wave-4 and
+  wave-5 records are unchanged and still check against their own commits.
+- **Wave-5 verifier findings.** The report lists no blocking finding. Its
+  non-blocking findings: `make hf-fresh` stale at a closed head (D113), the
+  `STAGED` declaration (D115, and the audit above), the hosted frozen base
+  (D111), the wave-4 record's verdict read at a later head (D112). The
+  open-by-design items stay open (next bullet).
+- **Not done.** The `prereg-v3` tag is not pushed (D117 is a package for
+  the owner, who has not decided). Nothing is on Hugging Face (D114 shows
+  what can be shown without a credential). No human false-positive verdict
+  exists (D116 is the machine side). No open frontier cell was advanced
+  (D118). The seed-521 design is not adopted (D110). The outcome of the
+  closing run is in `results/ci/W6_CLOSING.md` and
+  `results/ci/RELEASE_CLOSURE.md`, not here.
+
+Reversal clause: revert the merge commit of a lane to withdraw it; the later
+numbers are not reused. To withdraw the integration's own additions, revert
+the commits that add `results/v3x_seed521/ADOPTION.json` (the note and D110
+then read "pending" again), `results/v22/WRITERS.json` of this wave (D115
+then reads as the lane wrote it and `make writers-check` fails), and the
+wave-6 entry of `results/ci/closing_record.py` with its test change.

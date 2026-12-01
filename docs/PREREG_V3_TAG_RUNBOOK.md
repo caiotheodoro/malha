@@ -2,13 +2,21 @@
 
 `PRE-REGISTRATION-V3.md` was registered under a local annotated tag that was
 never pushed. The tree holds a record of that tag
-(`results/v22/prereg_v3_provenance.json`), not the tag. This file is for the
-repository owner, who is the only person who may still hold the tag object. It
-was added after the freeze (the entry of `docs/DECISIONS.md` whose heading
-names the lane `preregv3-provenance`) and edits no frozen file.
+(`results/v22/prereg_v3_provenance.json`) and, since the wave-4 entry named
+below, the raw objects of the tag, not a ref. This file is for the repository
+owner. It was added after the freeze (the wave-3 entry of `docs/DECISIONS.md`
+whose heading names the lane `preregv3-provenance`) and edits no frozen file.
 
-Nothing in this file has been executed. No tag was created, signed, moved or
-pushed, and nothing was sent to a timestamping service or a deposit.
+**What has been executed, and what has not.** One step: case A1 (section 3).
+The development checkout on the machine the measurements were run from still
+held the recorded tag object, and the wave-4 entry of `docs/DECISIONS.md`
+whose heading names the lane `preregv3-provenance` exported its objects into
+`results/provenance/prereg_v3_objects.json`. That step reads; it writes
+nothing into any repository but this tree. Nothing else in this file has been
+executed. No tag was created, signed, moved or pushed, no date was set by
+hand, and nothing was sent to a timestamping service or a deposit. The same
+entry added a reading of the hosting service's ref log (section 4a), which is
+an observation and not an action on the remote.
 
 ## 1. Where the evidence stands
 
@@ -20,7 +28,7 @@ extracted archive.
 
 <!-- BEGIN GENERATED: prereg_v3_proof -->
 
-Evidence level: **`content_hash_only`** (levels: `record_mismatch`, `content_hash_only`, `objects_mismatch`, `recorded_objects_verified`).
+Evidence level: **`recorded_objects_verified`** (levels: `record_mismatch`, `content_hash_only`, `objects_mismatch`, `recorded_objects_verified`).
 
 Record `results/v22/prereg_v3_provenance.json` (SHA-256 `230fa32bb292353d…`): tag object `301e2b3118b1b9a5cff44b753081c7b0c6efa9b4`, commit `23e95a464fa9e5dc2cddcd1c0f0b367af9085a6e`, tree `9d4b161e034aac5e81302fe9f5d85a08dfde4630`, recorded tagger time 2026-11-30T06:19:23Z, `pushed: false`.
 
@@ -41,19 +49,36 @@ Record `results/v22/prereg_v3_provenance.json` (SHA-256 `230fa32bb292353d…`): 
 | seeds with a world hash in results/v22/pool/subtle/POOL_MANIFEST.json are the seeds of the design | ok |
 | results/v22/generation_reports/determinism_regen.json: committed report of an independent regeneration of the pool worlds against the manifests; read here, not rerun (`make repro-pool` reruns a sample) | ok |
 | results/v22/generation_reports/git_state_at_generation.txt (a text file the authors wrote when the pool was generated) names the recorded commit | ok |
+| every object in the bundle hashes to the identifier it is filed under | ok |
+| the recorded tag object is in the bundle and hashes to its identifier | ok |
+| the tag object names the recorded commit | ok |
+| the tag object carries the tag name | ok |
+| tagger time written in the tag object (set by the tagger's clock; not an independent time) | ok |
+| the recorded commit object is in the bundle and hashes to its identifier | ok |
+| the commit names the recorded tree | ok |
+| the commit names the recorded parent | ok |
+| committer time written in the commit object (set by the committer's clock; not an independent time) | ok |
+| the recorded tree holds PRE-REGISTRATION-V3.md with the bytes that are in this tree | ok |
+| the recorded tree holds results/v22/prereg_v3_contrasts.json with the bytes that are in this tree | ok |
+| the recorded tree holds results/v22/design/confirmatory_601_660.json with the bytes that are in this tree | ok |
+| the recorded tree holds results/v22/design/smoke_101_105.json with the bytes that are in this tree | ok |
+| the recorded tree holds results/v22/design/subtle_701_730.json with the bytes that are in this tree | ok |
+| the recorded tree has no results/v22/pool and no results/v22/episodes_* entry (committed content only; a working directory is not in a tree) | ok |
 
-Content hashes: 9 of 9. Links to the pools: 6 of 6. Object bundle: not supplied.
+Content hashes: 9 of 9. Links to the pools: 6 of 6. Object bundle: verified, 6 objects.
 
 Shown:
 
 - the registration text, the registered contrasts and the designs in the tree are the ones the record describes
 - the pool manifests name the recorded design digests
+- the recorded tag and commit identifiers are hashes over that content, the recorded parent and the recorded times
+- the committed content of the recorded tree has no pool directory and no episode file
 
 Not shown:
 
-- that the recorded commit or tag identifier names this content
-- when the registration was written, tagged or committed
+- when the registration was written, tagged or committed (object times are the authors' clock)
 - that it preceded the generation of any world or the run of any arm
+- what was in the authors' working directory outside the commit
 
 <!-- END GENERATED: prereg_v3_proof -->
 
@@ -98,7 +123,16 @@ python3 scripts/prereg_v3_proof.py export --repo "$DEV"
 refuses when the objects do not verify against the record and this tree. With
 no flag it prints the result and writes nothing.
 
-### A1. Commit the objects (smallest disclosure)
+### A1. Commit the objects (smallest disclosure) — done
+
+Executed once, by the wave-4 entry named at the top; the block in section 1
+shows the result. The commands are kept so that the step can be repeated and
+compared: a second export from the same repository writes the same bytes.
+Before the bundle was committed, its two disclosures (below) were compared
+with what the public branch already shows: the identity line is the author
+line of commits already on the public remote, and every file and directory
+name in the bundle is a path component of the tracked tree
+(`tests/test_prereg_v3_proof.py` holds the second comparison as a test).
 
 ```bash
 python3 scripts/prereg_v3_proof.py export --repo "$DEV" --list-names   # read what would be disclosed
@@ -174,12 +208,33 @@ with a third party's clock. Either gives an upper bound from that day on: the
 content existed no later than the anchor. Neither reaches back before the
 measurements, and prose must not use them as if they did.
 
+## 4a. The hosting service's clock (read, not written)
+
+```bash
+GITHUB_TOKEN=<a token that can read the repository> \
+  uv run python scripts/prereg_v3_remote_anchor.py observe --write
+uv run python scripts/prereg_v3_remote_anchor.py check     # offline; part of make provenance-gate
+```
+
+`observe` reads the service's own log of ref creations and pushes and writes
+the first entry whose commit holds the registration text as the recorded blob
+(`results/provenance/prereg_v3_remote_anchor.json`), with the paper sentence
+`\prvAnchorThree`. It changes nothing on the remote. That entry is the one
+time in this repository that the authors' machine did not write, and it is an
+upper bound: the commit it names also carries pool manifests and result
+shards, so it places the text no earlier than the measurements. `check`
+re-derives from the clone what git can re-derive (the blob at that commit,
+the measurement files in it, the absence of the registration from the refs
+that are older in the log); the timestamps themselves can only be re-read
+from the service. Rerun `observe` only to refresh the observation; a later
+anchor from case B does not replace it.
+
 ## 5. Case C — the tag object is gone
 
-Then nothing can be added, and nothing should be. Do not recreate the tag
-(section 2). The level stays `content_hash_only`; write a dated entry in
-`docs/DECISIONS.md` saying the object is lost, and leave the record as it is.
-A present-day anchor (case B) is still available.
+This case no longer applies to the objects: they are in the tree (A1). It
+applies to the ref. If no repository holds `refs/tags/prereg-v3` any more,
+do not recreate it (section 2); the committed bundle already carries what the
+tag object said, and a present-day anchor (case B) is still available.
 
 ## 6. What prose may say
 
@@ -208,6 +263,7 @@ entries, dated reports and this runbook are not read.
 ## 7. After any step
 
 1. `uv run python scripts/prereg_v3_proof.py verify --write`
+   (and `scripts/prereg_v3_remote_anchor.py observe --write` if the remote changed)
 2. `uv run python scripts/release_gate.py tags --remote origin --write`
 3. `uv run python scripts/provenance_consistency.py build`
 4. rebuild the PDFs, then `make arxiv-package`, `make validate`

@@ -69,8 +69,10 @@ BEGIN, END = "<!-- BEGIN GENERATED: prereg_v3_proof -->", "<!-- END GENERATED: p
 # Prose that may speak about the v3 registration. Frozen files, earlier entries of
 # docs/DECISIONS.md, dated reports and files written by other generators are not read.
 CLAIM_FILES = [PAPER, ".zenodo.json", "CITATION.cff", "llms.txt", "README.md", "docs/PROVENANCE.md",
-               "paper/blog.md", "docs/DATASET-CARD.md", "docs/ENV-CARD.md", "docs/REPRODUCTION.md"]
+               "paper/blog.md", "docs/DATASET-CARD.md", "docs/ENV-CARD.md", "docs/REPRODUCTION.md",
+               "release/hf-v2.2/README.md", "release/v22-exploratory/README.md"]
 # The runbook is instructions (it has to name the forbidden sentences), so it is not scanned.
+UTC = dt.timezone.utc  # noqa: UP017 - datetime.UTC needs 3.11; the runbook runs export with python3
 LEVELS = ("record_mismatch", "content_hash_only", "objects_mismatch", "recorded_objects_verified")
 HARD_FAIL = {"record_mismatch", "objects_mismatch"}
 
@@ -116,7 +118,7 @@ def ident_utc(line: str) -> str | None:
     m = re.search(r"> (\d+) [+-]\d{4}$", line)
     if not m:
         return None
-    return dt.datetime.fromtimestamp(int(m.group(1)), dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return dt.datetime.fromtimestamp(int(m.group(1)), UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def sha256(data: bytes) -> str:
@@ -460,8 +462,17 @@ def wording_problems(root: Path = ROOT, files: list[str] | None = None) -> list[
         f = root / rel
         if not f.is_file():
             continue
+        prev = ""
         for s in sentences_of(_prose(rel, f.read_text())):
-            if not re.search(V3, s, re.IGNORECASE):
+            named, before, prev = re.search(V3, s, re.IGNORECASE), prev, s
+            if not named:
+                # D088: the registration named in one sentence and dated in the next. The pair is
+                # read as one statement, and an attribution in either half clears it.
+                pair = f"{before} {s}"
+                if (re.search(V3, before, re.IGNORECASE) and re.search(TEMPORAL, s, re.IGNORECASE)
+                        and not re.search(ATTRIB, pair, re.IGNORECASE)):
+                    out.append(f"{rel}: dates the v3 registration in the sentence after the one that names "
+                               f"it, without saying whose statement that is: '{pair[:200]}'")
                 continue
             if re.search(TEMPORAL, s, re.IGNORECASE) and not re.search(ATTRIB, s, re.IGNORECASE):
                 out.append(f"{rel}: dates the v3 registration without saying whose statement that is: "

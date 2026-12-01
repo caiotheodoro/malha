@@ -219,7 +219,7 @@
   "schema": 1,
   "verification": {
     "bbl_reproduced_by_bibtex": true,
-    "committed_pdf_sha256": "982f9a4d6a7019a79eac32f41083fde954ab24c11dcd05c6c8e50c73bcc1d144",
+    "committed_pdf_sha256": "eec114af73086c24a98660ab4a274b5ba1b0c287ffc5ae7f817d9af9b352fbaa",
     "committed_pdf_text_equal": true,
     "deterministic_rebuild": true,
     "engines": {

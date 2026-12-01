@@ -5,12 +5,12 @@ Nothing was submitted, uploaded or deposited. No result of the paper is read or
 compared here: these are checks of the document and its package.
 
 - Source `paper/malha.tex`: sha256 `edec0dbb60caa19380e9635dd3129742099a0e355a67e74e239db0a5262c0134`
-- Committed `paper/malha.pdf`: sha256 `982f9a4d6a7019a79eac32f41083fde954ab24c11dcd05c6c8e50c73bcc1d144`
+- Committed `paper/malha.pdf`: sha256 `eec114af73086c24a98660ab4a274b5ba1b0c287ffc5ae7f817d9af9b352fbaa`
 - arXiv source package (`paper/arxiv/MANIFEST.json`): 52 files, tarball sha256 `e00ba679cc60c88adda2187eeaf0b355665d605bc57d0193a719e37c2c902bd2`
 - Built: 55 pages, 6 figures, 37 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
 
-Checks: 49 pass, 0 fail, 11 observations (an observation gates nothing).
+Checks: 52 pass, 0 fail, 11 observations (an observation gates nothing).
 
 ## metadata
 
@@ -34,9 +34,12 @@ Checks: 49 pass, 0 fail, 11 observations (an observation gates nothing).
 
 | status | check | detail |
 |---|---|---|
-| pass | every generated macro the source uses is defined in a generated file | `{"undefined": [], "used": 197}` |
+| pass | every *_macros.tex file under paper/tables is read by the source, once | `{"on_disk": ["tables/prereg_v3_proof_macros.tex", "tables/provenance_macros.tex", "tables/v22_positional_macros.tex", "tables/v22_posthoc_macros.tex", "tables/v22_prose_macros.tex"], "read": ["tables/v22_prose_macros.tex", "tables/v22_posthoc_macros.tex", "tables/v22_positional_macros.tex", "tabl...` |
+| pass | every macro file names its generator in its first line, and that script exists | `{"tables/prereg_v3_proof_macros.tex": "scripts/prereg_v3_proof.py", "tables/provenance_macros.tex": "scripts/provenance_consistency.py", "tables/v22_positional_macros.tex": "scripts/posthoc_positional_guess.py", "tables/v22_posthoc_macros.tex": "scripts/build_v22_posthoc_digest.py", "tables/v22_p...` |
+| pass | every generated macro has a prefix this script looks for in the source (a macro outside them could be used or redefined unseen) | `{"outside": {}, "prefixes": "(?:vtt\|vph\|vpp\|prov\|prv)"}` |
+| pass | every generated macro the source uses is defined in a generated file | `{"undefined": [], "used": 234}` |
 | pass | no generated macro is defined twice or redefined in the source | `{"in_source": [], "twice": []}` |
-| note | generated macros defined and not used by the source (they print nothing) | `{"defined": 271, "names": ["provKindThree", "vphDateTolStrictCI", "vphDateTolStrictDelta", "vphHfiveGridSupportedPct", "vphHfiveTrimSign", "vphHoneTrimDecision", "vttBookFixedACheaper", "vttBookFixedBCheaper", "vttBookFixedCI", "vttBookFixedDelta", "vttBookFixedN", "vttBookFixedTied", "vttBookVlm...` |
+| note | generated macros defined and not used by the source (they print nothing) | `{"by_file": {"tables/prereg_v3_proof_macros.tex": {"defined": 7, "used": 1}, "tables/provenance_macros.tex": {"defined": 11, "used": 10}, "tables/v22_positional_macros.tex": {"defined": 46, "used": 36}, "tables/v22_posthoc_macros.tex": {"defined": 51, "used": 46}, "tables/v22_prose_macros.tex": {...` |
 | pass | every table and figure file the source names exists (no PENDING box) | `{"figures": 6, "missing": [], "tables": 43}` |
 | pass | tables the source reads are byte-identical to their copy under results/ | `{"differ": [], "identical": 25, "no_copy_under_results": ["headline.tex", "prereg_v3_proof_macros.tex", "provenance_macros.tex", "provenance_tags.tex", "qwen_eval.tex", "regime.tex", "slice.tex", "taxonomy.tex", "v22_perworld.tex", "v22_positional_macros.tex", "v22_posthoc_positional.tex", "v22_p...` |
 | note | tables read by the source with no copy under results/ and no generator header (v1 tables; their numbers are not re-derived by this script) | `["headline.tex", "qwen_eval.tex", "regime.tex", "slice.tex", "taxonomy.tex"]` |
@@ -64,10 +67,10 @@ Checks: 49 pass, 0 fail, 11 observations (an observation gates nothing).
 | status | check | detail |
 |---|---|---|
 | pass | arXiv manifest matches the tracked sources (verify_arxiv_package.py --static) | `"arxiv manifest matches the paper sources in the tree"` |
-| pass | arXiv manifest names the committed paper/malha.pdf | `"982f9a4d6a7019a79eac32f41083fde954ab24c11dcd05c6c8e50c73bcc1d144"` |
+| pass | arXiv manifest names the committed paper/malha.pdf | `"eec114af73086c24a98660ab4a274b5ba1b0c287ffc5ae7f817d9af9b352fbaa"` |
 | pass | arXiv manifest hashes the present paper/malha.tex | `"edec0dbb60caa19380e9635dd3129742099a0e355a67e74e239db0a5262c0134"` |
 | note | paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source) | `true` |
-| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": [], "source_commit": "7b037a1f5a67f44af6d5a6a5f08ffe7ede4c59ad"}, "release/v22-exploratory": {"paper_changed_since": [], "source_commit": "7b037a1f5a67f44af6d5a6a5f08ffe7ede4c59ad"}}` |
+| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": ["paper/arxiv/MANIFEST.json", "paper/malha.pdf", "paper/malha_v22_draft.pdf", "paper/tables/provenance_macros.tex"], "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"}, "release/v22-exploratory": {"paper_changed_since": ["paper/arxiv/MANIFEST....` |
 | pass | the committed PDF has the text and page count of a build of this source | `{"pages_built": 55, "pages_committed": 55}` |
 | pass | page count equals the arXiv manifest's | `55` |
 

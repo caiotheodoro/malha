@@ -24,3 +24,9 @@ in an estimate needs a dated `docs/DECISIONS.md` entry.
 
 Do not place a worksheet filled by a model here (AGENTS.md rule 7).
 Workflow and rules: `docs/FP_AUDIT_INSTRUMENT.md` (D082).
+
+Closing (D110): after `reconcile check`, `uv run python scripts/fp_protocol.py
+close --a <first> --b <second>` rechecks every gate and writes
+`<first>__<second>.closure.json` here, with the hash of every file of the
+review. It is never rewritten, and `scripts/fp_protocol.py verify` fails if a
+named file changes afterwards. One rater: `close --a <id>`.

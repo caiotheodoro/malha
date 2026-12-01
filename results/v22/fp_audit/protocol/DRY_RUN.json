@@ -1,0 +1,202 @@
+{
+ "decision": "D110",
+ "evidential_status": "a program took the review's steps on placeholder codes in a temporary directory that no longer exists. It holds no verdict, is not a review, and says nothing about any claim, any arm or how a person fares with the instrument",
+ "generated_by": "scripts/fp_protocol.py dry-run",
+ "kind": "protocol_dry_run",
+ "n_refusals_expected": 23,
+ "n_refused": 23,
+ "n_stages": 8,
+ "n_stages_ok": 8,
+ "ok": true,
+ "placeholders": {
+  "adjudicator": "dryrun_third",
+  "attestation_model_assistance": "DRY RUN: every answer in this file was produced by scripts/fp_protocol.py; no person judged anything",
+  "codes": "for each item, SHA-256 of a fixed string, the rater id and the item id, modulo the number of codes; the claim is not an input",
+  "dates": {
+   "attest": "2000-01-02",
+   "close": "2000-01-05",
+   "lock": "2000-01-03",
+   "resolve": "2000-01-04",
+   "review": "2000-01-01"
+  },
+  "not_recorded": [
+   "a code",
+   "a count of codes",
+   "an agreement statistic",
+   "an estimate",
+   "a guess"
+  ],
+  "note_on_every_row": "DRY RUN placeholder written by scripts/fp_protocol.py; not a verdict",
+  "origin_guesses": "the same, modulo the three answers",
+  "raters": [
+   "dryrun_first",
+   "dryrun_second"
+  ]
+ },
+ "protocol_sha256": "6daccc48003dac28e88758cc3944145330b9d94531e8ec9ba3d547aeaf41161e",
+ "refusals": [
+  {
+   "attempt": "start a sheet under a model's name",
+   "id": "P01",
+   "refused": true
+  },
+  {
+   "attempt": "file a judged sheet with an unanswered attestation",
+   "id": "P02",
+   "refused": true
+  },
+  {
+   "attempt": "record an origin guess before the attestation is signed",
+   "id": "P03",
+   "refused": true
+  },
+  {
+   "attempt": "alter the claim text of a filed row",
+   "id": "P04",
+   "refused": true
+  },
+  {
+   "attempt": "file a code outside the codebook",
+   "id": "P05",
+   "refused": true
+  },
+  {
+   "attempt": "remove a row from a filed sheet",
+   "id": "P06",
+   "refused": true
+  },
+  {
+   "attempt": "file a row under another auditor's name",
+   "id": "P07",
+   "refused": true
+  },
+  {
+   "attempt": "file a sheet whose attestation says no person judged",
+   "id": "P08",
+   "refused": true
+  },
+  {
+   "attempt": "place a dry-run sheet in the repository's verdict directory",
+   "id": "P09",
+   "refused": true
+  },
+  {
+   "attempt": "lock without an origin guess",
+   "id": "P10",
+   "refused": true
+  },
+  {
+   "attempt": "lock a second time",
+   "id": "P11",
+   "refused": true
+  },
+  {
+   "attempt": "record an origin guess after the lock",
+   "id": "P12",
+   "refused": true
+  },
+  {
+   "attempt": "close before the worksheet exists",
+   "id": "P13",
+   "refused": true
+  },
+  {
+   "attempt": "edit an independent sheet after the lock",
+   "id": "P14",
+   "refused": true
+  },
+  {
+   "attempt": "change an origin-guess file after the lock",
+   "id": "P15",
+   "refused": true
+  },
+  {
+   "attempt": "resolve a disagreement by one rater alone",
+   "id": "P16",
+   "refused": true
+  },
+  {
+   "attempt": "resolve a disagreement in a model's name",
+   "id": "P17",
+   "refused": true
+  },
+  {
+   "attempt": "date a resolution before the lock",
+   "id": "P18",
+   "refused": true
+  },
+  {
+   "attempt": "alter an issued column of the worksheet",
+   "id": "P19",
+   "refused": true
+  },
+  {
+   "attempt": "close one rater of a locked pair alone",
+   "id": "P20",
+   "refused": true
+  },
+  {
+   "attempt": "close a second time",
+   "id": "P21",
+   "refused": true
+  },
+  {
+   "attempt": "change a sheet after the closure",
+   "id": "P22",
+   "refused": true
+  },
+  {
+   "attempt": "commit an estimate that holds verdicts before any closure",
+   "id": "P23",
+   "refused": true
+  }
+ ],
+ "rows_taken_through_the_loop": {
+  "primary": 218,
+  "reliability": 85
+ },
+ "schema": "malha-v22-fp-protocol-1",
+ "stages": [
+  {
+   "id": "D01",
+   "ok": true,
+   "what": "issued pin holds; protocol files, readiness and blind view are current"
+  },
+  {
+   "id": "D02",
+   "ok": true,
+   "what": "both placeholder raters went through the review loop for every row of their sheet; no screen showed a wrapper word or an arm or model name; the session logs hold no code"
+  },
+  {
+   "id": "D03",
+   "ok": true,
+   "what": "both attested and guessed; the intake check finds no error; every filed row has the issued columns unchanged; the attestation's own text says it is a dry run and the checker reports that as a disclosure"
+  },
+  {
+   "id": "D04",
+   "ok": true,
+   "what": "the lock froze both sheets, both attestations and both guess files; the raters share every reliability item and disagree on some"
+  },
+  {
+   "id": "D05",
+   "ok": true,
+   "what": "the worksheet was opened after the lock, every disagreement resolved by both raters or the third placeholder, and the reconciliation check finds no error; the independent sheets still have the locked hashes"
+  },
+  {
+   "id": "D06",
+   "ok": true,
+   "what": "the closure records a hash for every file of the review and holds no code; verify reads the directory as closed"
+  },
+  {
+   "id": "D07",
+   "ok": true,
+   "what": "the estimator reads both sheets, reports the audit complete with an agreement entry for the pair, and issues the same sheets, key and population as committed; the reviewers' guesses are scored and the table of verdicts by identified origin is filled"
+  },
+  {
+   "id": "D08",
+   "ok": true,
+   "what": "the repository is as it was: the fp_audit tree has the same bytes, it holds no sheet, guess, lock or closure, and verify says not_started"
+  }
+ ],
+ "status": "post_hoc"
+}

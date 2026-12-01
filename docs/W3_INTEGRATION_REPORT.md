@@ -103,11 +103,18 @@ restored the lane's bytes (`bc08c7cc`).
 Pinned Tesseract 5.5.5, Python 3.12, pdfLaTeX and tectonic 0.15.0 on the
 integration machine.
 
-The record for the pushed head is `results/ci/validation_receipt.json`: the
-`full` tier of `scripts/ci_validate.py`, with
-`--frozen-base origin/hillclimb/w2-integrated-malha`. It is committed after
-this report, so this report cannot quote it. `make ci-receipt-check` says
-whether it is green and about HEAD. What was seen while integrating:
+**No green receipt is committed for the pushed head.** A second full pass
+(`scripts/ci_validate.py run --tier full
+--frozen-base origin/hillclimb/w2-integrated-malha`) was started at
+`bddc0f80`, the commit before this paragraph was corrected, and was stopped
+at the integration deadline during `repro-v22`. Before it was stopped: lint
+passed; the test step passed with no failure (the count is in the run log,
+which is not committed); privacy gate, provenance gate and the frozen gate
+against the wave-2 head passed. `repro-v22`, the pool sample, the export,
+realism, missing-cells and arXiv checks were **not** completed in that pass,
+so `results/ci/validation_receipt.json` does not exist and
+`make ci-receipt-check` fails. `make validate` is the first four of those
+steps; it was not run as one command. What was seen earlier:
 
 - First full pass, at `28a34ce2` (all nine lanes merged, PDFs, manifest and
   preflight regenerated; indexes not yet rebuilt). Lint passed. Tests: three

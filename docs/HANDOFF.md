@@ -25,7 +25,7 @@
 >   agent arm scored that way. A new pool must remove the prior or register the guess
 >   as a floor.
 >   The H1 mean and the H5 reading also depend on a price that is not statutory
->   (post hoc, D088, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
+>   (post hoc, D097, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
 >   term of the loss takes the document value as the principal where `CONTRACTS.md`
 >   names evaded tax. With the principal taken as a tax, H2 and H4 keep their
 >   readings and H1 and H5 do not at every rate. A later registration must fix the

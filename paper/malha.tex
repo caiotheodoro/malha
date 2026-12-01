@@ -117,7 +117,7 @@
 \input{tables/v22_posthoc_macros}
 % post hoc positional guess on the delivery-cutoff class (scripts/posthoc_positional_guess.py, D086)
 \input{tables/v22_positional_macros}
-% post hoc repricing of the substantive principal as a tax (scripts/posthoc_tax_base.py, D088)
+% post hoc repricing of the substantive principal as a tax (scripts/posthoc_tax_base.py, D097)
 \input{tables/v22_tax_base_macros}
 % tag state and decision range: generated from results/provenance/tag_audit.json
 \input{tables/provenance_macros}
@@ -1143,13 +1143,13 @@ left out (mean between \vphHfiveLooLo{} and \vphHfiveLooHi{}) and loses it after
 changes a registered decision. These checks describe the sample; they were chosen
 after the results were seen and license no reading the registration does not.
 
-\paragraph{The price of a miss is not a statutory rate in the classes that decide these contrasts (post hoc, D088).}
+\paragraph{The price of a miss is not a statutory rate in the classes that decide these contrasts (post hoc, D097).}
 The loss charges a missed defect of a substantive class $p\,(1+0.75)\,v_d$
 (\S\ref{sec:env}): the document value stands as the principal and the fine is added
 to it. The fine is charged by statute on the tax not paid, the registered contract's
 row for these classes reads $P_{\text{aut}}\times(0.75\times\text{evaded tax}+\text{SELIC
 accrual})$, and no federal rate reaches the full value of a document. No decision
-entry before D088 records the difference. \vtbNRepriced{} classes are priced through this term, all four
+entry before D097 records the difference. \vtbNRepriced{} classes are priced through this term, all four
 scan classes among them; it holds \vtbShareRegen{}\% of the exposure injected in the
 regenerated pool and \vtbShareSubtle{}\% on the subtle slice.
 Table~\ref{tab:v22taxbase} reprices the five registered contrasts with one
@@ -1197,7 +1197,7 @@ above a principal that no rate named here reaches.
 \centering\footnotesize
 \vtwotwowidetable{tables/v22_posthoc_tax_base}{The five registered contrasts with the
 principal of the substantive term taken as a tax on the document value.}
-\caption{Post hoc (D088): the registered primary contrasts with the
+\caption{Post hoc (D097): the registered primary contrasts with the
 $P(\text{autua\c{c}\~ao})$ term of the loss multiplied by $m$. The first row is the
 registered loss, which takes the document value as the principal; the others take
 a statutory rate on it, priced as tax plus the 75\% fine ($m$ equal to the rate) or
@@ -1679,7 +1679,7 @@ The grid varies the enforcement probability and the false-positive price; it doe
 not vary the principal. In the substantive classes the loss takes the document
 value as the principal, where the contract names evaded tax, so the price of a
 miss in those classes is not a statutory amount at any cell of the grid. Repriced
-post hoc with the principal as a tax (D088, Table~\ref{tab:v22taxbase}), H2 and H4
+post hoc with the principal as a tax (D097, Table~\ref{tab:v22taxbase}), H2 and H4
 keep their readings, the H1 mean changes sign below about \vtbHoneSignPct{}\% of
 the document value, and H5 is \vtbHfivePisVerdict{} at the PIS and COFINS rate. The
 v1, v2 and v2.1 tables use the same term and were not repriced; their rankings of

@@ -1,4 +1,4 @@
-"""D088: the registered contrasts with the substantive principal taken as a tax.
+"""D097: the registered contrasts with the substantive principal taken as a tax.
 
 The slow part (a fresh build compared with the committed artifact) is one test;
 the others read the committed artifact."""
@@ -85,7 +85,7 @@ def test_registered_readings_are_unchanged(art):
         p = reg["hypotheses"][h]["primary"]
         assert hy[h]["point"] == pytest.approx(p["point"]) and hy[h]["ci95"] == p["ci95"]
         assert hy[h]["decision"] == R.decide(h, p)
-    assert art["status"] == "post_hoc" and "D088" in art["decision_entry"]
+    assert art["status"] == "post_hoc" and "D097" in art["decision_entry"]
 
 
 def test_inputs_are_the_committed_files(art):
@@ -117,13 +117,13 @@ def test_paper_uses_generated_macros_and_labels_the_repricing_post_hoc(art):
     defined = set(re.findall(r"\\newcommand\{\\(vtb\w+)\}", macros))
     used = set(re.findall(r"\\(vtb[A-Za-z]+)", tex))
     assert used and used <= defined, used - defined
-    assert "tab:v22taxbase" in tex and "D088" in tex
+    assert "tab:v22taxbase" in tex and "D097" in tex
     abstract = flat.split("\\begin{abstract}")[1].split("\\end{abstract}")[0]
     assert "\\vtbNReadings{} repricings tried (post hoc)" in abstract
     lim = flat.split("\\section{Limitations}")[1].split("\\section{Conclusion}")[0]
-    assert "Repriced post hoc with the principal as a tax (D088" in lim
+    assert "Repriced post hoc with the principal as a tax (D097" in lim
     for doc in ("README.md", "docs/HANDOFF.md", "docs/RED-TEAM.md", "docs/DECISIONS.md"):
-        assert "D088" in (REPO / doc).read_text(), doc
+        assert "D097" in (REPO / doc).read_text(), doc
     assert "posthoc_tax_base.py" in (REPO / "scripts/rebuild_v22.sh").read_text()
 
 

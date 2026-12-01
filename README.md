@@ -97,7 +97,7 @@ v2.2 (`PRE-REGISTRATION-V3.md`, registered as `prereg-v3`; which tags a clone ho
 
 **H5 is also matched by a guess (post hoc, D086).** In the regenerated worlds the delivery-cutoff defect is always on one of the last two delivery slips by file name. A rule that opens no scan and flags those slips, added to the strong floor, leaves the H5 contrast unresolved, and at the registered prices the guess pays. No agent arm scored that way; the finding is about the instrument. Figures, generated: `results/v22/posthoc_positional/SUMMARY.md`.
 
-**The price of a miss in the scan classes is not a statutory amount (post hoc, D088).** The loss takes the whole document value as the principal in the substantive classes, where `CONTRACTS.md` names evaded tax. Repriced with the principal as a tax on that value, H2 and H4 keep their readings; the H1 mean, which favours the hybrid as registered, changes sign, and H5 is not resolved at the lowest rate tried. No registered reading changes. Figures, generated: `results/v22/posthoc_tax_base/SUMMARY.md`.
+**The price of a miss in the scan classes is not a statutory amount (post hoc, D097).** The loss takes the whole document value as the principal in the substantive classes, where `CONTRACTS.md` names evaded tax. Repriced with the principal as a tax on that value, H2 and H4 keep their readings; the H1 mean, which favours the hybrid as registered, changes sign, and H5 is not resolved at the lowest rate tried. No registered reading changes. Figures, generated: `results/v22/posthoc_tax_base/SUMMARY.md`.
 
 **What is and is not reproducible from the repository**
 

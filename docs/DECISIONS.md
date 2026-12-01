@@ -3445,7 +3445,7 @@ Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
 
-## D088 (wave-4 lane `adversarial-v22`) — POST HOC: the substantive term prices the document value as the tax; the registered contrasts are repriced with the principal as a tax (2026-12-01)
+## D097 (wave-4 lane `adversarial-v22`) — POST HOC: the substantive term prices the document value as the tax; the registered contrasts are repriced with the principal as a tax (2026-12-01)
 
 Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`, and no

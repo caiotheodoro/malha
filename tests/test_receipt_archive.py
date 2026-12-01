@@ -1,4 +1,4 @@
-"""The archived closing receipts under results/ci/ (results/ci/receipt_index.py, D110).
+"""The archived closing receipts under results/ci/ (results/ci/receipt_index.py, D112).
 
 A closing record is about one commit. These tests hold that reading in place: a record's
 verdict does not move when HEAD or the top-level slot does, an archived file is the blob

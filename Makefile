@@ -225,10 +225,10 @@ ci-receipt-check:  ## D080: fail unless the committed receipt is green and is ab
 ci-receipt-check-all:  ## same, and fail when the local receipt or the receipt of a hosted job is absent
 	@uv run python scripts/ci_validate.py check --require-all
 
-ci-archive-check:  ## D110: the archived receipts of earlier waves are the blobs history has, each closing record is the rendering of its own commit's receipts, and results/ci/README.md, INDEX.json and the per-wave READMEs are the rendering; never about HEAD
+ci-archive-check:  ## D112: the archived receipts of earlier waves are the blobs history has, each closing record is the rendering of its own commit's receipts, and results/ci/README.md, INDEX.json and the per-wave READMEs are the rendering; never about HEAD
 	@uv run python results/ci/receipt_index.py --check
 
-ci-archive-status:  ## D110: print which wave the top-level slot of results/ci/ holds and what the gate says of it at HEAD; writes nothing
+ci-archive-status:  ## D112: print which wave the top-level slot of results/ci/ holds and what the gate says of it at HEAD; writes nothing
 	@uv run python results/ci/receipt_index.py status
 
 FROZEN_BASE ?= origin/v22-exploratory-snapshot

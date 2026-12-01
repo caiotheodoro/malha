@@ -164,7 +164,7 @@ The receipts named above are a slot: the last closing run wrote them. The
 receipts of an earlier integrated head are kept, unchanged, under
 `results/ci/<wave>/`, and its closing record `results/ci/<WAVE>_CLOSING.md` is
 rendered against the commit those receipts were run on, not against HEAD
-(D110). A record's verdict is therefore a fact about that commit. It does not
+(D112). A record's verdict is therefore a fact about that commit. It does not
 say whether the tree it is read in validates; `make ci-receipt-check-all` does.
 `results/ci/README.md` is generated and says, for each wave, what state it is
 in and how to read its verdict: an absent receipt is reported as absent,

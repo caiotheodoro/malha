@@ -5283,7 +5283,7 @@ Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
 
-## D110 (wave-6 lane `w4-w5-receipt-archival-semantics`) — the closing receipts of an earlier wave are archived against their own commit; a record's verdict is labelled as a fact about that commit (2026-12-01)
+## D112 (wave-6 lane `w4-w5-receipt-archival-semantics`) — the closing receipts of an earlier wave are archived against their own commit; a record's verdict is labelled as a fact about that commit (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

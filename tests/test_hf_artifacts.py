@@ -13,6 +13,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_hf_artifacts as hf
+from test_release_packaging import g as git_in
 from test_release_packaging import make_repo, tree_bytes
 
 SUMMARY = ("# v2.2 results summary (generated)\n\nconvention line\n\n"
@@ -191,8 +192,11 @@ def test_committed_index_is_internally_consistent():
 
 
 def test_committed_index_rebuilds_from_its_commit(tmp_path):
-    """Rebuild the folder from the commit the index names. Loose files, tar
-    streams and counts must match; the gzip bytes only when zlib is the same."""
+    """Rebuild the folder from the commit the index names (D079). The
+    commit-invariant view must match on any machine, with no entry excepted; the
+    four index files must match byte for byte whenever gzip gives the same
+    archives, whatever the Python, the zlib version string, the checked-out
+    revision or the tags of this clone are."""
     for d in index_dirs():
         want = json.loads((d / "MANIFEST.json").read_text())
         commit = want["source"]["commit"]
@@ -203,26 +207,193 @@ def test_committed_index_rebuilds_from_its_commit(tmp_path):
         out = tmp_path / d.name
         got = hf.build(commit, out)
         assert hf.verify(out) == []
-        for key in ("source", "target", "configs", "summary", "loose", "gates", "stale"):
-            assert got[key] == want[key]
-        assert [(b["name"], b["n_files"], b["tar_sha256"]) for b in got["release"]["bundles"]] == \
-               [(b["name"], b["n_files"], b["tar_sha256"]) for b in want["release"]["bundles"]]
-        assert got["release"]["files_listing_sha256"] == want["release"]["files_listing_sha256"]
-        if [b["sha256"] for b in got["release"]["bundles"]] == \
-                [b["sha256"] for b in want["release"]["bundles"]]:
-            for name in ("README.md", "VERSIONS.json"):
-                assert (out / name).read_bytes() == (d / name).read_bytes()
-            # BUILDINFO.json (D074) records the building clone's checked-out revision, so
-            # its size and hash are the one manifest entry that is not a function of the commit
-            build_only = "v2.2/release/BUILDINFO.json"
-            g = json.loads((out / "MANIFEST.json").read_text())
-            assert [f["path"] for f in g["release"]["files"]] == \
-                   [f["path"] for f in want["release"]["files"]]
-            assert build_only in [f["path"] for f in g["release"]["files"]]
-            for m in (g, want):
-                m["release"]["files"] = [f for f in m["release"]["files"] if f["path"] != build_only]
-            assert g == want
-            got_sums = (out / "SHA256SUMS").read_text().splitlines()
-            want_sums = (d / "SHA256SUMS").read_text().splitlines()
-            differ = {ln.split("  ", 1)[1] for ln in set(got_sums) ^ set(want_sums)}
-            assert differ <= {build_only, "MANIFEST.json"}       # the manifest carries that hash
+        assert hf.commit_invariant(got) == hf.commit_invariant(want)
+        assert got["commit_invariant_sha256"] == want["commit_invariant_sha256"] == \
+            hf.commit_invariant_sha256(want)
+        assert (out / "VERSIONS.json").read_bytes() == (d / "VERSIONS.json").read_bytes()
+        same_gzip = [b["sha256"] for b in got["release"]["bundles"]] == \
+                    [b["sha256"] for b in want["release"]["bundles"]]
+        differing = {n for n in hf.INDEX_FILES if (out / n).read_bytes() != (d / n).read_bytes()}
+        if same_gzip:
+            assert differing == set()
+            assert hf.verify(out, d) == []
+        else:  # another gzip implementation: every gzip-dependent index file moves, no other
+            assert differing == set(hf.COMPRESSOR_DEPENDENT_ROOT)
+            assert any("differ only in gzip-dependent bytes" in p for p in hf.verify(out, d))
+
+
+# ---------------------------------------------------------- determinism (D079)
+def folder_listing(d: Path) -> set[str]:
+    return {p.relative_to(d).as_posix() for p in d.rglob("*") if p.is_file()}
+
+
+def test_folder_holds_no_build_metadata_and_it_is_written_beside_it(built):
+    _, out, m = built
+    assert not [p for p in folder_listing(out) if p.endswith(hf.BUILDINFO)]
+    assert "BUILDINFO" not in (out / "SHA256SUMS").read_text()
+    assert not any(hf.BUILDINFO in f["path"] for f in m["release"]["files"])
+    assert m["determinism"]["build_metadata_in_this_folder"] is False
+    side = json.loads(hf.buildinfo_path(out).read_text())
+    assert {"python", "zlib", "platform", "tags_observed_in_build_clone"} <= set(side)
+    assert hf.buildinfo_path(out).parent == out.parent and out not in hf.buildinfo_path(out).parents
+
+
+def test_clone_state_and_build_machine_do_not_change_a_byte(built, tmp_path, monkeypatch):
+    """The blocker of D079, as a test: a tag in the building clone, a different
+    checked-out revision, and a build machine that reports another Python and
+    another zlib version string (same gzip output) all change BUILDINFO.json.
+    None may change a byte of the folder."""
+    repo, out, m = built
+    commit = m["source"]["commit"]
+    before_info = hf.buildinfo_path(out).read_bytes()
+    git_in(repo, "tag", "prereg-v3")
+    (repo / "later.txt").write_text("a later commit is checked out\n")
+    git_in(repo, "add", "later.txt")
+    git_in(repo, "commit", "-q", "-m", "later")
+    monkeypatch.setattr(hf.br.platform, "python_version", lambda: "9.99.999-other")
+    monkeypatch.setattr(hf.br.zlib, "ZLIB_RUNTIME_VERSION", "0.0.0-another-version-string")
+    again = tmp_path / "again"
+    m2 = hf.build(commit, again, repo=repo)
+    assert hf.buildinfo_path(again).read_bytes() != before_info  # the mutation did happen
+    assert len(hf.buildinfo_path(again).read_bytes()) != len(before_info)
+    assert tree_bytes(again) == tree_bytes(out) and folder_listing(again) == folder_listing(out)
+    assert m2 == m
+    assert hf.plan(again, None, {"present": False, "sources": []})["local"] == \
+        hf.plan(out, None, {"present": False, "sources": []})["local"]
+    assert hf.verify(again, out) == []  # `out` stands in for a committed index
+
+
+def test_other_gzip_output_moves_exactly_the_declared_bytes(built, tmp_path, monkeypatch):
+    """A machine whose gzip writes other bytes, simulated with another level:
+    the files that change are exactly the ones the manifest declares, the
+    commit-invariant digest holds, and a comparison with the index still fails,
+    naming the kind of difference."""
+    repo, out, m = built
+    monkeypatch.setattr(hf.br, "GZIP_LEVEL", 1)
+    other = tmp_path / "other"
+    m2 = hf.build("HEAD", other, repo=repo)
+    monkeypatch.undo()
+    a, b = tree_bytes(out), tree_bytes(other)
+    assert set(a) == set(b)
+    changed = sorted(p for p in a if a[p] != b[p])
+    assert [x for x in changed if x.endswith(".tar.gz")], "the mutation changed no archive"
+    assert changed == m["determinism"]["compressor_dependent_files"] == \
+        m2["determinism"]["compressor_dependent_files"]
+    assert m2 != m
+    assert m2["commit_invariant_sha256"] == m["commit_invariant_sha256"]
+    assert hf.commit_invariant(m2) == hf.commit_invariant(m)
+    assert [x["tar_sha256"] for x in m2["release"]["bundles"]] == \
+        [x["tar_sha256"] for x in m["release"]["bundles"]]
+    bad = hf.verify(other, out)
+    assert any("differs from the built" in p for p in bad)
+    assert any("differ only in gzip-dependent bytes" in p for p in bad)
+
+
+def test_commit_content_moves_the_invariant_digest(built, tmp_path):
+    """The invariant view is not a view that ignores content: one changed byte
+    in one committed file, loose or bundled only, gives another digest."""
+    repo, out, m = built
+    seen = {m["commit_invariant_sha256"]}
+    for i, path in enumerate(("results/v22/episodes_v22.jsonl", "results/v22/floor_shards/s.jsonl")):
+        with (repo / path).open("a") as f:
+            f.write('{"x": 9}\n')
+        git_in(repo, "commit", "-q", "-am", f"edit {i}")
+        m2 = hf.build("HEAD", tmp_path / f"e{i}", repo=repo)
+        assert m2["commit_invariant_sha256"] not in seen
+        seen.add(m2["commit_invariant_sha256"])
+        bad = hf.verify(tmp_path / f"e{i}", out)
+        assert "the index and the folder differ in commit-determined content" in bad
+
+
+@pytest.mark.parametrize("field", [
+    "source.commit", "loose.files.0.sha256", "loose.bytes", "configs.0.rows", "gates.privacy.files_scanned",
+    "release.bundles.0.tar_sha256", "release.bundles.0.n_files", "release.files_listing_sha256",
+    "release.n_files", "totals.n_files", "summary.sha256", "target.repo_id",
+])
+def test_invariant_view_covers_every_commit_determined_field(built, field):
+    _, _, m = built
+    mutated = json.loads(json.dumps(m))
+    node, *path = mutated, *field.split(".")
+    for k in path[:-1]:
+        node = node[int(k)] if isinstance(node, list) else node[k]
+    last = path[-1]
+    node[last] = node[last] + 1 if isinstance(node[last], int) else str(node[last]) + "x"
+    assert hf.commit_invariant_sha256(mutated) != m["commit_invariant_sha256"]
+
+
+def test_invariant_view_drops_only_the_declared_gzip_fields(built):
+    _, _, m = built
+    view = hf.commit_invariant(m)
+    dropped_files = {f["path"] for f in view["release"]["files"] if set(f) == {"path"}}
+    assert dropped_files | set(hf.COMPRESSOR_DEPENDENT_ROOT) == \
+        set(m["determinism"]["compressor_dependent_files"])
+    kept = [f for f in view["release"]["files"] if set(f) != {"path"}]
+    assert kept and all({"bytes", "sha256"} <= set(f) for f in kept)
+    assert view["loose"] == m["loose"] and view["configs"] == m["configs"]
+    assert set(m["release"]) - set(view["release"]) == {"archive_bytes", "release_json_sha256"}
+    assert set(m["totals"]) - set(view["totals"]) == {"bytes"}
+    assert all(set(b0) - set(b1) == {"bytes", "sha256"}
+               for b0, b1 in zip(m["release"]["bundles"], view["release"]["bundles"], strict=True))
+
+
+def test_verify_refuses_build_metadata_and_a_forged_invariant(built):
+    _, out, m = built
+    keep = {n: (out / n).read_bytes() for n in ("MANIFEST.json", "SHA256SUMS")}
+
+    def rewrite(manifest):
+        (out / "MANIFEST.json").write_bytes(hf.dumps(manifest))
+        (out / "README.md").write_text(hf.render_readme(manifest))
+        paths = sorted(folder_listing(out) - {"SHA256SUMS"}, key=str.encode)
+        (out / "SHA256SUMS").write_text(
+            "".join(f"{hf.sha256((out / p).read_bytes())}  {p}\n" for p in paths))
+
+    # 1. the file comes back, with manifest, card and checksums all rewritten to agree
+    info = out / "v2.2/release" / hf.BUILDINFO
+    info.write_bytes(hf.buildinfo_path(out).read_bytes())
+    forged = json.loads(json.dumps(m))
+    forged["release"]["files"].append({"path": "v2.2/release/" + hf.BUILDINFO,
+                                       "bytes": info.stat().st_size,
+                                       "sha256": hf.sha256(info.read_bytes())})
+    forged["release"]["files"].sort(key=lambda f: f["path"])
+    forged["totals"]["n_files"] += 1
+    forged["totals"]["bytes"] += info.stat().st_size
+    forged["commit_invariant_sha256"] = hf.commit_invariant_sha256(forged)
+    rewrite(forged)
+    bad = hf.verify(out)
+    assert len(bad) == 1 and "build metadata inside the folder" in bad[0]
+    info.unlink()
+
+    # 2. a manifest whose invariant digest was not recomputed after an edit
+    forged = json.loads(json.dumps(m))
+    forged["loose"]["files"][0]["git_blob"] = "0" * 40
+    rewrite(forged)
+    assert any("commit_invariant_sha256 is not the digest" in p for p in hf.verify(out))
+
+    # 3. byte totals that are not the sum of the listed files (what the old BUILDINFO did)
+    forged = json.loads(json.dumps(m))
+    forged["totals"]["bytes"] += 7
+    forged["commit_invariant_sha256"] = hf.commit_invariant_sha256(forged)
+    rewrite(forged)
+    assert any("totals are not the sum" in p for p in hf.verify(out))
+
+    # 4. an old-schema folder is refused outright
+    forged = json.loads(json.dumps(m))
+    forged["schema"] = "malha-hf/1"
+    rewrite(forged)
+    assert hf.verify(out) == ["MANIFEST.json schema is 'malha-hf/1', expected 'malha-hf/2'"]
+
+    rewrite(m)
+    assert {n: (out / n).read_bytes() for n in keep} == keep and hf.verify(out) == []
+
+
+def test_committed_index_carries_no_build_metadata_in_its_checked_files():
+    for d in index_dirs():
+        m = json.loads((d / "MANIFEST.json").read_text())
+        assert m["schema"] == "malha-hf/2"
+        for name in hf.INDEX_FILES:
+            assert hf.BUILDINFO not in (d / name).read_text().replace(
+                "lists a `BUILDINFO.json`, which", "")
+        assert m["commit_invariant_sha256"] == hf.commit_invariant_sha256(m)
+        assert m["totals"]["bytes"] == sum(
+            f["bytes"] for f in m["loose"]["files"] + m["release"]["files"])
+        assert json.loads((d / hf.BUILDINFO).read_text())["zlib"]  # beside the index, not in it

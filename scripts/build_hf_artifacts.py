@@ -11,6 +11,18 @@ bundles). It is laid out as the root of the dataset repository it is meant for:
     v2.2/<repository path>    verbatim copies of selected tracked files (viewer-readable)
     v2.2/release/             the six deterministic bundles of the whole commit + their index
 
+Determinism (D079). The folder holds no description of the machine or clone that
+built it: `BUILDINFO.json`, which `build_release.py` writes beside the bundles,
+is moved out to `<folder>.BUILDINFO.json` (and, with `--index`, copied into the
+committed index). So every byte of the folder is a function of the source
+commit and of the bytes gzip produces for the tar streams, and of nothing else:
+not the Python version, the zlib version string, the checked-out revision or
+the tags of the building clone. `MANIFEST.json` carries
+`commit_invariant_sha256`, the digest of the manifest with every
+compressor-dependent field removed; it is the one value to compare across
+machines whose gzip output differs. `verify` refuses a folder that holds a
+`BUILDINFO.json`.
+
 Everything of v2.2 is under `v2.2/`. Nothing of v2.1 is in the folder and no
 remote v2.1 path is written, moved or deleted by the upload: the upload plan
 first tags the remote head as `v2.1`, then adds `v2.2/` and replaces the four
@@ -47,7 +59,7 @@ import build_release as br
 import release_gate as G
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = "malha-hf/1"
+SCHEMA = "malha-hf/2"  # /2 (D079): no build metadata in the folder; commit_invariant_sha256
 VERSION = "v2.2"
 RELEASE_LABEL = "v2.2"
 REPO_ID = "caiotheodoro/malha-benchmark"  # the dataset repository of DECISIONS D022
@@ -57,6 +69,12 @@ NEW_TAG = "v2.2-exploratory"
 HF_CLI = "uvx --from huggingface_hub==2.5.0 hf"  # the CLI version whose syntax was checked
 ROOT_FILES = ("README.md", "VERSIONS.json", "MANIFEST.json", "SHA256SUMS")
 INDEX_FILES = ROOT_FILES  # committed under release/hf-v2.2/; the data stays in dist/
+BUILDINFO = "BUILDINFO.json"   # build machine and clone; never inside the folder (D079)
+# Files under v2.2/release/ whose bytes follow from gzip's output, by name: the
+# archives and the three index files that quote an archive's size or digest.
+# Every other file of the folder is a function of the commit alone.
+COMPRESSOR_DEPENDENT_INDEX = ("RELEASE.json", "README.md", "SHA256SUMS")
+COMPRESSOR_DEPENDENT_ROOT = ("README.md", "MANIFEST.json", "SHA256SUMS")  # VERSIONS.json is not
 
 # Loose (viewer-readable) copies. Everything else of the commit is in v2.2/release/bundles.
 LOOSE_PREFIX = "results/v22/"
@@ -81,6 +99,38 @@ def sha256(b: bytes) -> str:
 
 def dumps(obj) -> bytes:
     return (json.dumps(obj, indent=1, sort_keys=True) + "\n").encode()
+
+
+def compressor_dependent(path: str) -> bool:
+    """Whether a folder path's bytes depend on the gzip implementation."""
+    rel = f"{VERSION}/release/"
+    return path in COMPRESSOR_DEPENDENT_ROOT or (
+        path.startswith(rel) and (path.endswith(".tar.gz")
+                                  or path[len(rel):] in COMPRESSOR_DEPENDENT_INDEX))
+
+
+def commit_invariant(m: dict) -> dict:
+    """The manifest without the fields that follow from gzip's output bytes.
+
+    What is left is a function of the source commit alone: source, target,
+    configs, summary, every loose file, the gates, the bundle partition with
+    its uncompressed tar digests, and the size and digest of every release file
+    that does not quote an archive. Two builds of one commit agree on this view
+    on any machine; they agree on the whole manifest when gzip also agrees."""
+    v = json.loads(json.dumps(m))
+    v.pop("commit_invariant_sha256", None)
+    rel = v["release"]
+    for k in ("archive_bytes", "release_json_sha256"):
+        rel.pop(k)
+    rel["bundles"] = [{k: b[k] for k in b if k not in ("bytes", "sha256")} for b in rel["bundles"]]
+    rel["files"] = [{"path": f["path"]} if compressor_dependent(f["path"]) else f
+                    for f in rel["files"]]
+    v["totals"].pop("bytes")
+    return v
+
+
+def commit_invariant_sha256(m: dict) -> str:
+    return sha256(dumps(commit_invariant(m)))
 
 
 def is_loose(path: str) -> bool:
@@ -176,6 +226,7 @@ script from a generated file of that commit.
 | loose files under `{VERSION}/` | {loose['n_files']} ({loose['bytes']:,} bytes) |
 | bundles under `{VERSION}/release/bundles/` | {len(rel['bundles'])} ({rel['archive_bytes']:,} bytes; {rel['n_files']} files + {rel['n_symlinks']} symlinks of the commit) |
 | files in this folder | {m['totals']['n_files']} ({m['totals']['bytes']:,} bytes) |
+| commit-invariant digest | `{m['commit_invariant_sha256']}` |
 
 ## Versions in this repository
 
@@ -257,8 +308,18 @@ diff /tmp/hf-rebuild/MANIFEST.json <this directory>/MANIFEST.json
 ```
 
 `verify` also checks that each loose copy has the digest the bundles carry for
-the same path. The `.tar.gz` digests depend on the zlib build
-(`{VERSION}/release/BUILDINFO.json`); the `tar_sha256` values in `RELEASE.json` do not.
+the same path.
+
+This folder is a function of the source commit and of the bytes gzip writes for
+the archives, and of nothing else; it holds no description of the machine or
+clone that built it (`{VERSION}/release/README.md` lists a `{BUILDINFO}`, which
+is kept out of this folder). A rebuild on a machine whose gzip output differs
+has other `.tar.gz` bytes, and with them other sizes and digests in
+`{VERSION}/release/RELEASE.json`, `README.md` and `SHA256SUMS`, in the byte
+totals above and in the root index files. The `tar_sha256` values, every other
+file, and the commit-invariant digest above (`commit_invariant_sha256` in
+`MANIFEST.json`: the manifest with the gzip-dependent fields removed) are the
+same on every machine.
 
 ## Checks run at build time
 
@@ -295,6 +356,10 @@ def build(ref: str, out: Path, repo: Path = ROOT, repo_id: str = REPO_ID) -> dic
     bad = br.verify(base / "release")
     if bad:
         raise SystemExit("bundles do not verify:\n" + "\n".join(bad))
+    # The machine and clone description leaves the folder before anything is
+    # counted or hashed (D079); it is written beside the folder at the end.
+    buildinfo = (base / "release" / BUILDINFO).read_bytes()
+    (base / "release" / BUILDINFO).unlink()
     for e in loose:
         p = base / e["path"]
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -347,12 +412,24 @@ def build(ref: str, out: Path, repo: Path = ROOT, repo_id: str = REPO_ID) -> dic
         "gates": gates,
         "stale": {"version": "v2.1", "tag": STALE_TAG, "in_this_folder": False,
                   "remote_paths_written": list(ROOT_FILES)},
+        "determinism": {
+            "function_of": ["source.commit", "gzip output bytes of the tar streams"],
+            "build_metadata_in_this_folder": False,
+            "compressor_dependent_files": sorted(
+                p for p in (*release_files, *ROOT_FILES) if compressor_dependent(p)),
+            "compressor_dependent_manifest_fields": [
+                "release.archive_bytes", "release.release_json_sha256",
+                "release.bundles[].bytes", "release.bundles[].sha256",
+                "release.files[].bytes and .sha256 of the release files listed above",
+                "totals.bytes"],
+        },
     }
     manifest["totals"] = {
         "n_files": len(files) + len(release_files) + len(ROOT_FILES),
         "bytes": manifest["loose"]["bytes"] + sum(f["bytes"] for f in manifest["release"]["files"]),
         "bytes_note": "loose files and release files; the four root index files are not counted",
     }
+    manifest["commit_invariant_sha256"] = commit_invariant_sha256(manifest)
     (tmp / "MANIFEST.json").write_bytes(dumps(manifest))
     (tmp / "VERSIONS.json").write_bytes(dumps(render_versions(manifest)))
     (tmp / "README.md").write_text(render_readme(manifest))
@@ -367,7 +444,13 @@ def build(ref: str, out: Path, repo: Path = ROOT, repo_id: str = REPO_ID) -> dic
     if out.exists():
         shutil.rmtree(out)
     tmp.rename(out)
+    buildinfo_path(out).write_bytes(buildinfo)
     return manifest
+
+
+def buildinfo_path(out: Path) -> Path:
+    """Where the build machine and clone are described: beside the folder, never in it."""
+    return out.with_name(out.name + "." + BUILDINFO)
 
 
 def verify(d: Path, index: Path | None = None) -> list[str]:
@@ -393,6 +476,19 @@ def verify(d: Path, index: Path | None = None) -> list[str]:
         if (d / p).is_file() and (f["bytes"], f["sha256"]) != (
                 (d / p).stat().st_size, sha256((d / p).read_bytes())):
             bad.append(f"{p}: size or sha256 differs from MANIFEST.json")
+    meta = sorted(p for p in on_disk if p.rsplit("/", 1)[-1] == BUILDINFO)
+    if meta or any(f["path"].rsplit("/", 1)[-1] == BUILDINFO for f in listed.values()):
+        bad.append(f"build metadata inside the folder, which must be a function of the commit: "
+                   f"{meta or [BUILDINFO]}")
+    if m.get("commit_invariant_sha256") != commit_invariant_sha256(m):
+        bad.append("commit_invariant_sha256 is not the digest of MANIFEST.json's commit-invariant view")
+    want_dep = sorted(p for p in (*(f["path"] for f in m["release"]["files"]), *ROOT_FILES)
+                      if compressor_dependent(p))
+    if m.get("determinism", {}).get("compressor_dependent_files") != want_dep:
+        bad.append("determinism.compressor_dependent_files is not what the naming rule gives")
+    if m["totals"]["bytes"] != sum(f["bytes"] for f in listed.values()) or \
+            m["totals"]["n_files"] != len(listed) + len(ROOT_FILES):
+        bad.append("totals are not the sum of the listed files")
     outside = sorted(p for p in on_disk if p not in ROOT_FILES and not p.startswith(VERSION + "/"))
     if outside:
         bad.append(f"paths outside {VERSION}/: {outside[:5]}")
@@ -436,11 +532,24 @@ def verify(d: Path, index: Path | None = None) -> list[str]:
     if (d / "VERSIONS.json").read_bytes() != dumps(render_versions(m)):
         bad.append("VERSIONS.json is not what MANIFEST.json renders to")
     if index is not None:
+        differs = False
         for name in INDEX_FILES:
             if not (index / name).is_file():
                 bad.append(f"{index / name} is missing")
             elif (index / name).read_bytes() != (d / name).read_bytes():
                 bad.append(f"{index / name} differs from the built {name}")
+                differs = True
+        if differs:  # still a failure; say which kind, so a gzip difference is not read as drift
+            try:
+                theirs = json.loads((index / "MANIFEST.json").read_text())
+                same = commit_invariant_sha256(theirs) == commit_invariant_sha256(m) \
+                    == theirs.get("commit_invariant_sha256")
+            except (OSError, ValueError, KeyError, TypeError):
+                same = False
+            bad.append("the index and the folder agree on the commit-invariant view and differ only "
+                       "in gzip-dependent bytes (another gzip implementation built one of them)"
+                       if same else
+                       "the index and the folder differ in commit-determined content")
     return bad
 
 
@@ -652,6 +761,8 @@ def main(argv=None) -> int:
             Path(a.index).mkdir(parents=True, exist_ok=True)
             for name in INDEX_FILES:
                 (Path(a.index) / name).write_bytes((out / name).read_bytes())
+            # which machine and clone produced the committed gzip-dependent bytes; not compared
+            (Path(a.index) / BUILDINFO).write_bytes(buildinfo_path(out).read_bytes())
         print(f"hf folder {VERSION} of {m['source']['commit'][:12]}: {m['totals']['n_files']} files, "
               f"{m['totals']['bytes']:,} bytes -> {out}")
         return 0

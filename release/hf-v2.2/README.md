@@ -33,12 +33,13 @@ script from a generated file of that commit.
 | | |
 |---|---|
 | source repository | https://github.com/caiotheodoro/malha |
-| source commit | `53dfda637989698e7ab0953efd1a4898c21d78c7` |
-| source tree | `7de9625f7a1a6bbd24d303952f18792e41aae959` |
-| committer time (UTC epoch) | 1796073357 |
-| loose files under `v2.2/` | 333 (23,227,083 bytes) |
-| bundles under `v2.2/release/bundles/` | 6 (15,174,276 bytes; 4910 files + 2 symlinks of the commit) |
-| files in this folder | 350 (50,952,097 bytes) |
+| source commit | `7443f3db1d61f7003bbedde49a1be189034e67fe` |
+| source tree | `0cda942ebb2ad6d89158a1a77527e8475420bc7a` |
+| committer time (UTC epoch) | 1796081680 |
+| loose files under `v2.2/` | 333 (23,232,446 bytes) |
+| bundles under `v2.2/release/bundles/` | 6 (15,179,600 bytes; 4910 files + 2 symlinks of the commit) |
+| files in this folder | 349 (50,967,914 bytes) |
+| commit-invariant digest | `047a051f4346ac21c98e626510316bfd6de3b7d6c66179726352297336c287c7` |
 
 ## Versions in this repository
 
@@ -117,12 +118,12 @@ bundles keep them as symlinks.
 
 | archive | files | bytes | sha256 | contents |
 |---|---|---|---|---|
-| `v2.2/release/bundles/malha-v2.2-results-v22.tar.gz` | 3362 | 4,894,901 | `0f1cd1b41324fc935dbaaf1de71ae082d83da7a4c7d3fd82b774610c834c6e51` | v2.2 exploratory measurement: episodes, shards, manifests, analysis, VLM transcripts |
-| `v2.2/release/bundles/malha-v2.2-results-v2.tar.gz` | 1231 | 1,457,633 | `515e530a1b50959ba7fd4f473556cec3b976f41e8f9bd036621826c3680c0c28` | v2 / v2.1 measurement: episodes, analysis, expert traces, generated tables |
-| `v2.2/release/bundles/malha-v2.2-results-v1.tar.gz` | 22 | 27,397 | `43b2c822206520a94b30ca0c0dc6b10b49d2eb7e89f4f8bbeed8299626840aad` | v1 rollout and probe reports (legacy, exploratory) |
-| `v2.2/release/bundles/malha-v2.2-paper.tar.gz` | 60 | 2,254,568 | `6b8a3776155d97c7149f5ef53db509866a78e7ddb133759f862dd73fb340fea5` | LaTeX source of the paper with generated tables and figures |
-| `v2.2/release/bundles/malha-v2.2-training.tar.gz` | 11 | 11,917 | `62e34c53e2210fa97566cd10f291b2e13e7c63debc9d5e6c181a01d244e95dc3` | SFT/GRPO training scripts and diagnostic reports (no weights) |
-| `v2.2/release/bundles/malha-v2.2-source.tar.gz` | 224 | 6,527,860 | `755e45ed416bb9e5ce2e861fffdea4c616f3b2c5012656523e82d63dd7fbb274` | code, tests, scripts, specs, frozen contract and pre-registrations, docs, decision log |
+| `v2.2/release/bundles/malha-v2.2-results-v22.tar.gz` | 3362 | 4,894,954 | `dbb1fa2477adfe6778662d7e0ef9b6420da761b9ebc27b9a73be2741d5af618f` | v2.2 exploratory measurement: episodes, shards, manifests, analysis, VLM transcripts |
+| `v2.2/release/bundles/malha-v2.2-results-v2.tar.gz` | 1231 | 1,457,582 | `e7f741fc82f4f922732cb623600b5df0f254e75c17597cc0606a878984d9c84b` | v2 / v2.1 measurement: episodes, analysis, expert traces, generated tables |
+| `v2.2/release/bundles/malha-v2.2-results-v1.tar.gz` | 22 | 27,395 | `a0e10113cd5d1b50589932af608de16b0ed0dff8b2076ec779607b36ed1860be` | v1 rollout and probe reports (legacy, exploratory) |
+| `v2.2/release/bundles/malha-v2.2-paper.tar.gz` | 60 | 2,254,551 | `c3b20211032a2911a61f239f198b2241c68926866c851e0beab23fd60dddc356` | LaTeX source of the paper with generated tables and figures |
+| `v2.2/release/bundles/malha-v2.2-training.tar.gz` | 11 | 11,918 | `1d1983a64e42ed7f8d9960f0bffffe6dd56a98e21277e132a103dbf721497328` | SFT/GRPO training scripts and diagnostic reports (no weights) |
+| `v2.2/release/bundles/malha-v2.2-source.tar.gz` | 224 | 6,533,200 | `773645bbe8899fae662c0200118c066b0f737650f79458d80a60ecfc3e894269` | code, tests, scripts, specs, frozen contract and pre-registrations, docs, decision log |
 
 Not in this folder, because they are not tracked in git: the generated world
 pools, agent trajectories, Tesseract caches and model weights. The clean worlds
@@ -140,13 +141,23 @@ From a checkout of the repository at the source commit:
 
 ```bash
 uv run python scripts/build_hf_artifacts.py verify --dir <this directory>
-uv run python scripts/build_hf_artifacts.py build --ref 53dfda637989698e7ab0953efd1a4898c21d78c7 --out /tmp/hf-rebuild
+uv run python scripts/build_hf_artifacts.py build --ref 7443f3db1d61f7003bbedde49a1be189034e67fe --out /tmp/hf-rebuild
 diff /tmp/hf-rebuild/MANIFEST.json <this directory>/MANIFEST.json
 ```
 
 `verify` also checks that each loose copy has the digest the bundles carry for
-the same path. The `.tar.gz` digests depend on the zlib build
-(`v2.2/release/BUILDINFO.json`); the `tar_sha256` values in `RELEASE.json` do not.
+the same path.
+
+This folder is a function of the source commit and of the bytes gzip writes for
+the archives, and of nothing else; it holds no description of the machine or
+clone that built it (`v2.2/release/README.md` lists a `BUILDINFO.json`, which
+is kept out of this folder). A rebuild on a machine whose gzip output differs
+has other `.tar.gz` bytes, and with them other sizes and digests in
+`v2.2/release/RELEASE.json`, `README.md` and `SHA256SUMS`, in the byte
+totals above and in the root index files. The `tar_sha256` values, every other
+file, and the commit-invariant digest above (`commit_invariant_sha256` in
+`MANIFEST.json`: the manifest with the gzip-dependent fields removed) are the
+same on every machine.
 
 ## Checks run at build time
 

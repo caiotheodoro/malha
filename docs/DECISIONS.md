@@ -5351,6 +5351,12 @@ the frozen paths that do four of those things.
   adopting entry has to re-pin or retire, not a defect list; no test was
   changed to pass. It is one run on one machine and has no `--check` in
   `make validate`.
+  `frozen_source_failures` lists what failed on the frozen side of that
+  run: the harness puts pytest's temporary directory under the work tree, so
+  a test that needs a directory outside any git tree
+  (`tests/test_prereg_v3_remote_anchor.py`) fails there on both sides and
+  passes in `make test`. The script is hashed by the protocol and was not
+  changed to move the directory.
 - **J150 in committed episodes.** D099 left open whether an agent cited the
   J150 top row. `episodes_j150` counts, over every tracked `results/**/*.jsonl`
   whose rows carry `findings`, the citations whose record is J150 and the

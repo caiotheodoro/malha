@@ -14,21 +14,17 @@
  },
  "frozen_source": {
   "error": 0,
-  "failed": 5,
-  "passed": 939,
+  "failed": 1,
+  "passed": 943,
   "skipped": 0
  },
  "frozen_source_failures": [
-  "tests/test_paper_preflight.py::test_committed_report_carries_the_static_checks_as_they_come_out_now",
-  "tests/test_paper_preflight.py::test_static_preflight_has_no_failure",
-  "tests/test_prereg_v3_remote_anchor.py::test_tree_without_git_checks_the_file_and_says_so",
-  "tests/test_provenance_consistency.py::test_committed_tree_is_consistent_with_the_audit",
-  "tests/test_v22_posthoc_digest.py::test_paper_and_readme_carry_the_post_hoc_checks_and_no_stale_sentence"
+  "tests/test_prereg_v3_remote_anchor.py::test_tree_without_git_checks_the_file_and_says_so"
  ],
  "patched_copy": {
   "error": 0,
-  "failed": 46,
-  "passed": 898,
+  "failed": 42,
+  "passed": 902,
   "skipped": 0
  },
  "patches_sha256": {

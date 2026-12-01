@@ -1,0 +1,53 @@
+{
+ "what": "one invocation of scripts/fresh_clone_receipt.py: fresh clone, bootstrap, one run of scripts/ci_validate.py; the receipt is the file that run wrote",
+ "commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+ "tier": "full",
+ "frozen_base": {
+  "ref": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110",
+  "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+ },
+ "clone": {
+  "method": "git init in an empty directory, then a fetch of the commit with its full history, of the frozen base and of the tags from the object store of the source repository; no working-tree file, .venv or .tools is inherited",
+  "tracked_files": 6934,
+  "clean_after_checkout": true,
+  "environment_variables_removed": [
+   "VIRTUAL_ENV",
+   "MALHA_TESSERACT_CMD",
+   "UV_PROJECT_ENVIRONMENT",
+   "PYTHONPATH"
+  ]
+ },
+ "thread_settings_from_caller": {
+  "OMP_THREAD_LIMIT": "1"
+ },
+ "temporary_files": "a directory of this run, beside the clone",
+ "validation_invocations": 1,
+ "steps": [
+  {
+   "step": "bootstrap",
+   "command": "bash scripts/bootstrap.sh --with-tesseract",
+   "exit_code": 0,
+   "seconds": 6
+  },
+  {
+   "step": "ci_validate",
+   "command": "uv run python scripts/ci_validate.py run --tier full --frozen-base ea90a7094d9b4981d3ffcbb61bf4dd628ba92110 --out results/generated/ci/validation_receipt.json --logdir results/generated/ci/logs --tmpdir <run>/tmp",
+   "exit_code": 0,
+   "seconds": 1562
+  }
+ ],
+ "started_utc": "2026-12-01T08:21:39Z",
+ "finished_utc": "2026-12-01T08:47:49Z",
+ "receipt_written": true,
+ "receipt_sha256": "fcafaa87ff9fee31e4dc1826a24e96599e6c3eec6acb2ea74b4ed60dc3a0dec9",
+ "receipt_content_tree_sha256": "9336db99436794b3c2263dfa1fad8ec559c3912366f73974b9d0c5f25838184f",
+ "receipt_all_steps_passed": true,
+ "receipt_steps_not_passed": [],
+ "receipt_tests": {
+  "collected": 932,
+  "passed": 930,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 2
+ }
+}

@@ -5444,3 +5444,73 @@ it should not, relax rule 5 to a warning by a dated entry and keep rules 1 to
 4. If an entry of the record is found to name a commit that was not the
 pushed integrated head of its wave, it is corrected by a new dated entry and
 a new file, not by editing the entry in place.
+
+## D112 (wave-6 lane `w4-w5-receipt-archival-semantics`) — the closing receipts of an earlier wave are archived against their own commit; a record's verdict is labelled as a fact about that commit (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored and no registered point,
+interval, decision or status changes. No number is repeated here; the
+generated files named below carry them.
+
+- **What could be misread.** `results/ci/` held two kinds of file with nothing
+  to tell them apart. (a) `W4_CLOSING.md` says "no". The reason is that the
+  local receipt of the wave-4 head was never written; a reader can take it for
+  a failed run, and the record's own sentences still read as if that run were
+  pending. (b) `W5_CLOSING.md` says "yes" and was rendered against HEAD. At
+  any later head that changes a file outside `results/ci/`,
+  `closing_record.py --check` would report it stale and a re-rendering would
+  say "no", although nothing about the wave-5 head had changed. (c) Each
+  `github_observation.json` lists every run the repository had, lane branches
+  included, beside the runs of the integrated head. (d) The run that the last
+  wave-5 push started was observed by the wave-5 verifier and was in no
+  committed file.
+- **What changes.** The five wave-5 files are copied, unchanged, to
+  `results/ci/w5/`. `results/ci/closing_record.py` renders the wave-5 record
+  from those copies against the commit the receipts were run on, as it
+  already did for wave 4, and refuses to write a record whose reference is a
+  commit; `--check` is unchanged. `results/ci/receipt_index.py` writes
+  `results/ci/INDEX.json`, `results/ci/README.md` and one `README.md` per
+  wave directory. Each value in them is recomputed from the archived files
+  and from git, the index does not depend on HEAD, and each archived file is
+  compared with the blob of the commit it was last in the slot at.
+- **The labels.** Three states, defined in the index: `closed`,
+  `not_closed_receipt_absent`, `not_closed_receipt_not_green`. Wave 4 is the
+  second: its "no" stays "no", is stated to be an absence and neither a
+  failure nor a pass, and is stated to be final, because a receipt written
+  now would not be a run of that time. Wave 5 is the first, for the contents
+  of its own commit only.
+- **The run on the pushed wave-5 head.** Read once through the GitHub REST
+  API by commit id and stored in `results/ci/w5/final_push_observation.json`,
+  with the two receipts that run uploaded, byte for byte, under
+  `results/ci/w5/final_push/`. It is reported beside the record and is not
+  one of the receipts the record was rendered from.
+- **What is not changed.** `W4_CLOSING.md`, `W5_CLOSING.md`, every file under
+  `results/ci/w4/`, the top-level receipts, `scripts/ci_validate.py`, the
+  workflow, and every gate. The first commit of this lane changes
+  `results/ci/` only, so the three receipts stay current at it;
+  `results/ci/RELEASE_CLOSURE.json` lists the files of `results/ci/` and is
+  therefore about another tree from that commit on, until `make
+  release-close` is run again at a closed head (D107). The second commit adds
+  `tests/test_receipt_archive.py`, two `make` targets, a section of
+  `docs/CI-COVERAGE.md` and this entry, after which the slot is stale like at
+  any commit that changes the tree. Because this entry is the last of the log, the
+  second commit also carries the rebuilt `paper/tables/provenance_macros.tex` and
+  `results/provenance/tag_statement.json` (`scripts/provenance_consistency.py
+  build`). `paper/arxiv/MANIFEST.json` and `paper/arxiv/PREFLIGHT.json` were not
+  rebuilt in this lane (the TeX build did not finish on the shared machine), so
+  `tests/test_arxiv_package.py` and `tests/test_paper_preflight.py` report them
+  stale until `make arxiv-package` and `make paper-preflight` are run.
+- **Limits.** The index shows what the archived files say; it reruns nothing.
+  The observation of the pushed head is one reading of the API at the time
+  the file names. The commit ids in the two scripts are typed and are checked
+  against the receipts and the blobs, which a clone without those commits
+  cannot do; there the index reports the wave as unverifiable and claims
+  nothing. A later wave has to add itself to both scripts; nothing forces
+  that except the rule written in `results/ci/README.md`.
+
+Reversal clause: delete `results/ci/receipt_index.py`, `INDEX.json`, the
+three READMEs, `results/ci/w5/`, the test file and the two targets, and
+restore the `WAVES` entry of `closing_record.py` to the top-level directory
+and `HEAD`. The two records and the wave-4 files are untouched by this entry
+and need no restoring.

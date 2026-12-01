@@ -1,8 +1,8 @@
 """Render the closing record of an integrated head from the receipts and the observation.
 
-    uv run python results/ci/closing_record.py                   # write W5_CLOSING.md
-    uv run python results/ci/closing_record.py --check           # fail unless the committed file is this rendering
+    uv run python results/ci/closing_record.py --check           # the archived wave-5 record
     uv run python results/ci/closing_record.py --wave w4 --check # the archived wave-4 record
+    uv run python results/ci/closing_record.py --wave <new>      # write the record of a wave whose ref is HEAD
 
 An integration report is part of the tree the receipts are about, so it defers its
 validation outcome to a file under results/ci/ (docs/W4_INTEGRATION_REPORT.md to
@@ -17,6 +17,14 @@ the wave-4 head, which were then in this directory. The wave-5 integration moved
 three files, unchanged, to results/ci/w4/ when it wrote the receipts of its own head
 here; `--wave w4` renders from there, against the contents of the wave-4 commit, and
 gives the same bytes as before the move.
+
+Both records are archived (results/ci/receipt_index.py, results/ci/README.md). Each is
+rendered against the contents of a named commit, never against HEAD, so `--check` gives
+the same answer at every later head: the wave-5 record from byte copies of its five
+files in results/ci/w5/, against the commit its receipts were run on. A record says what
+was true of that commit's contents; it says nothing about the tree it is read in. An
+archived record is checked and never rewritten: without `--check` the script refuses.
+A later wave adds its own entry to WAVES with ref "HEAD" and its own header text.
 
 It imports scripts/ci_validate.py for the content hash and the receipt rules and changes
 nothing in it. `--check` is not a gate of `make validate`; `make ci-receipt-check-all` is
@@ -34,9 +42,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 W4_HEAD = "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+# the commit the wave-5 receipts were run on; the pushed wave-5 head differs from it
+# under results/ci/ only (results/ci/receipt_index.py recomputes that)
+W5_RECEIPT_COMMIT = "7f03ebcfab18b065f997f6f8ed59137708de341d"
 # wave -> (directory of its receipts, ref whose contents they should be about, output)
 WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
-         "w5": (HERE, "HEAD", HERE / "W5_CLOSING.md")}
+         "w5": (HERE / "w5", W5_RECEIPT_COMMIT, HERE / "W5_CLOSING.md")}
+# a record whose ref is a commit is history: --check only
+ARCHIVED = frozenset(w for w, (_, ref, _) in WAVES.items() if ref != "HEAD")
 
 spec = importlib.util.spec_from_file_location("ci_validate", ROOT / "scripts/ci_validate.py")
 ci = importlib.util.module_from_spec(spec)
@@ -226,6 +239,9 @@ def render(wave: str = "w5") -> str:
 def main() -> int:
     args = sys.argv[1:]
     wave = args[args.index("--wave") + 1] if "--wave" in args else "w5"
+    if wave not in WAVES:
+        print(f"closing record: no wave {wave!r}; known: {', '.join(sorted(WAVES))}")
+        return 2
     out = WAVES[wave][2]
     with contextlib.redirect_stdout(io.StringIO()):
         text = render(wave)
@@ -235,6 +251,10 @@ def main() -> int:
             return 1
         print(f"closing record: ok ({out.relative_to(ROOT)} equals the rendering of the receipts)")
         return 0
+    if wave in ARCHIVED:
+        print(f"closing record: {out.relative_to(ROOT)} is archived and is not rewritten; "
+              f"use --check (results/ci/README.md)")
+        return 2
     out.write_text(text)
     print(f"wrote {out.relative_to(ROOT)}")
     return 0

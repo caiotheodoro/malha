@@ -6,7 +6,7 @@
         hf-fresh release-refresh hf-publish \
         release-order release-order-check release-close release-closure-check \
         ci-receipt ci-receipt-check ci-observe \
-        ci-receipt-check-all ci-fetch \
+        ci-receipt-check-all ci-fetch ci-archive-check ci-archive-status \
         fresh-receipt fresh-receipt-check \
         fp-readiness fp-status \
         fp-live-receipt fp-blinding fp-blind-view fp-blind-view-audit fp-blind-packet \
@@ -235,6 +235,12 @@ ci-receipt-check:  ## D080: fail unless the committed receipt is green and is ab
 
 ci-receipt-check-all:  ## same, and fail when the local receipt or the receipt of a hosted job is absent
 	@uv run python scripts/ci_validate.py check --require-all
+
+ci-archive-check:  ## D112: the archived receipts of earlier waves are the blobs history has, each closing record is the rendering of its own commit's receipts, and results/ci/README.md, INDEX.json and the per-wave READMEs are the rendering; never about HEAD
+	@uv run python results/ci/receipt_index.py --check
+
+ci-archive-status:  ## D112: print which wave the top-level slot of results/ci/ holds and what the gate says of it at HEAD; writes nothing
+	@uv run python results/ci/receipt_index.py status
 
 FROZEN_BASE ?=
 FRESH_WORKDIR ?=

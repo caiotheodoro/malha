@@ -5282,3 +5282,100 @@ is in `docs/W5_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
 Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
+
+## D110 (wave-6 lane `hf-fresh-release-order-consolidation`) — `make release-order` is the verdict; `make hf-fresh` is derived from it and cannot contradict it; `--allow-stale` cannot reach an upload (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored and no registered point,
+interval, decision or status changes. No number is repeated here. Nothing was
+tagged, deposited, submitted or opened as a pull request, and **nothing was
+uploaded**: the machine this was written on holds no Hugging Face credential,
+and the commands below now print that each time they run.
+
+Context. The wave-5 verifier's first non-blocking item: at the integrated
+head `make hf-fresh` exits non-zero and prints `STALE` while
+`make release-order` prints `CLOSED`. D107 left that standing on purpose and
+said so. Both answers were correct for their questions, but a reader who runs
+the older command first is told the release indexes are stale at a head where
+they are not, and the remedy the older command's publish path printed was
+`--allow-stale`, a flag that asks nothing about HEAD. D098 declined to make
+`hf-fresh` "overlook" the receipts because nothing then checked them. D107
+added the command that does. What was still missing is which of the two
+decides, stated in the commands themselves.
+
+- **Authority.** `make release-order` is the verdict for a release head, and
+  the only one. `make release-closure-check` adds that the committed record
+  is about HEAD. `make hf-fresh` answers a smaller question, and
+  `make hf-publish` exiting 3 is a closed head on a machine without a
+  credential, not a failed head. The table is in `docs/RELEASE_ORDERING.md`,
+  "Which command decides what".
+- **`make hf-fresh`.** It now runs `scripts/release_ordering.py fresh`, which
+  is computed from the same reading of the tree as the verdict. `STALE`: a
+  source path changed since the commit the indexes name (exactly the
+  verdict's `stale`), or the preflight does not quote that commit. `BROKEN`:
+  exactly the verdict's `broken`. `CURRENT` otherwise. Paths of the layers
+  committed after the index (cross-gzip receipt, CI receipts) are listed and
+  not counted, and the command says that it does not check them. It prints
+  the verdict and its next command under its own answer.
+- **D095's first reading is kept, and named.** HEAD is the indexes' commit
+  plus `release/` and the preflight, nothing else. `freshness` in
+  `scripts/build_hf_artifacts.py` is not edited and still computes it; the
+  new command prints it beside its answer with the later-layer paths it
+  counts, says it is false at every closed head and is not a verdict, and
+  `HF_FRESH_FLAGS=--strict` exits by it. An assertion in the command fails if
+  the first reading ever differs from "no source path and no later-layer
+  path changed".
+- **`--allow-stale`.** `scripts/release_ordering.py publish --allow-stale` is
+  refused without `--dry-run`. With it, the command rehearses the publish of
+  the commit the index names and stops before the upload. A credential on the
+  machine changes none of this.
+- **Credential.** `status`, `fresh` and `publish` print whether
+  `release/hf-v2.2/UPLOAD_RECEIPT.json` is committed and says `uploaded`,
+  and whether a credential is present, by the name of its source. The token
+  is never read.
+- **Negative controls** (`tests/test_release_ordering.py`). A change to any of
+  five kinds of source path after closure makes `fresh` stale whatever the
+  receipts say. A red CI receipt and a rewritten cross-gzip note leave
+  `fresh` current, the verdict open and the publish check failing. A
+  preflight about another commit is stale. Indexes that disagree or name a
+  foreign commit are broken. A token-shaped value in the environment appears
+  in no output, does not open the publish gate on a head that is not closed,
+  and is not read as an upload. No Makefile target or workflow runs
+  `build_hf_artifacts.py fresh`, `build_hf_artifacts.py publish` or
+  `--execute`. Six one-line mutations of the new code (count the later layers
+  again; ignore source changes; ignore the preflight; let `--allow-stale`
+  upload; let a credential open the gate; drop the absent-credential wording)
+  each fail at least one of these tests; the mutation run is not committed
+  as a file and is reproducible only by making the edits.
+- **One assertion of an existing test was changed.**
+  `test_makefile_publishes_through_the_closure_check_and_validate_is_untouched`
+  required the `hf-fresh` recipe to call `build_hf_artifacts.py fresh`; it
+  now requires `release_ordering.py fresh` and no call of the builder. The
+  line above it in the walk test, which requires D095's first reading to say
+  no at a closed head, is unchanged and still passes.
+
+What this does not show or do. `scripts/build_hf_artifacts.py` is not edited:
+its `fresh` and `publish` subcommands keep D095's wording, including the
+sentence that suggests `--allow-stale`, and a person who runs
+`build_hf_artifacts.py publish --allow-stale` by hand with a token bypasses
+the closure check. That file is one of the builders whose hash the D089
+receipt names, so editing it is a source change that needs step 3 of D107's
+order rerun; it was left for a head that is being re-closed anyway. `fresh`
+exiting 0 says nothing about the cross-gzip receipt or the CI receipts; only
+the printed verdict does. This branch's own head is `stale` under both
+commands, as any branch that changes a source file is; closing it is the
+integration's D107 run. The committed layer files (the upload plan's
+rendering under `release/hf-v2.2/`, `results/ci/W5_CLOSING.md`) still carry
+the wording of the head they were written at. No command of the plan has
+been accepted by the real hub.
+
+Reversal clause: point the `hf-fresh` target back at
+`scripts/build_hf_artifacts.py fresh --index $(HF_INDEX) --release-index
+release/$(GH_INDEX_LABEL)`, delete `fresh`, `publication` and their
+renderers from `scripts/release_ordering.py`, remove the `--dry-run`
+requirement on `--allow-stale`, restore the one changed assertion, and
+delete the D110 tests and the "Which command decides what" section. D095 and
+D107 are then as written. If an upload is ever made from a head this entry
+would refuse, the upload receipt and this entry disagree, and the receipt is
+what happened.

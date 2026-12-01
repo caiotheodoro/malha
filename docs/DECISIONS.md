@@ -4296,3 +4296,126 @@ number is then left unused, not reassigned. Withdrawing D095 returns the
 upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
 stale until it is rerun. If the integration is abandoned, the worker
 branches are unchanged and carry their original numbering.
+
+## D099 (wave-5 lane `preregv3-provenance-close`) — POST HOC: the whole closure of the recorded `prereg-v3` tag is committed and rebuilt by git; the release gates are run over the tagged history and fail; the tag is not pushed, and the registration is still not dated (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
+sealed result input and no earlier entry of this file. No episode was run or
+rescored and no result number changes. **No tag was created under a new
+identifier, signed, moved, deleted or pushed, no date was set by hand, and
+nothing was sent to a timestamping service, a deposit or a venue.** Counts
+are in the generated files named below, not here.
+
+- **What D093 left open.** D093 committed the tag object, the commit object
+  and the trees on the paths to five files, and left runbook case A2 (push
+  the original tag object) to the owner with one condition: run the release
+  gates on the tagged commit and inspect its history first, and stop if that
+  cannot be done. Two things were open. The recorded object existed in full
+  on one machine only, so losing that checkout would have closed case A2 for
+  good. And nobody had run the gates on the history the push would publish.
+- **The object existed, with the recorded identifier.** The development
+  checkout D093 read from still holds `refs/tags/prereg-v3`, and it is the
+  recorded tag object. `scripts/prereg_v3_closure.py export` read every
+  object the tag reaches (`rev-parse`, `rev-list`, `cat-file`; nothing is
+  written there), recomputed each identifier from the raw bytes, and
+  compared git's list of reachable objects with a walk of the graph by hand.
+  The history behind the tag is the tagged commit and one parent, a root
+  commit. `results/provenance/prereg_v3_closure.json` holds the tag, both
+  commits and every tree, each filed under its identifier, and a table of
+  every file by identifier, size and path.
+- **The closure no longer depends on that machine.** Each file of the two
+  commits is resolved from one of three places: a tracked file of this tree
+  at the same path with the same bytes; a copy under
+  `results/provenance/prereg_v3_closure_blobs/`, named by its identifier;
+  or, for the files the privacy gate refuses to track, a commit and path on
+  a public ref. `reconstruct` writes all of it into an empty bare
+  repository, points `refs/tags/prereg-v3` there at the recorded object and
+  has git verify it (`fsck --strict`, the count of reachable objects, the
+  tag, commit and tree identifiers). It ran here and passed; the set of
+  objects it produced is the set read from the development checkout.
+  `tests/test_prereg_v3_closure.py` reruns it. This rebuilds the recorded
+  object from its recorded bytes; it is not a tag made later under the
+  registered name, which the runbook forbids and the D083 gate refuses.
+- **What the complete file list adds to D093.** D093 showed that the tree
+  of the tagged commit has no pool directory and no episode file under
+  `results/v22/`, read from the trees on five paths. The closure has every
+  path of both commits: neither holds a file of a generator-2.2 pool, shard
+  directory, trajectory store or episode file, and the registration text,
+  the contrasts and the designs are among the files the tagged commit added.
+  As in D093 this is a statement about committed content. A commit says
+  nothing about a working directory, and nothing here is a date.
+- **The gates were run on the tagged history, and they fail. This is a
+  negative result for case A2 and is reported as one.** The release
+  key-shape and privacy scanners (`scripts/release_gate.py`, D060) were run
+  over every file of both commits, the commit and tag messages and the
+  identity lines. Messages: no finding. Identity lines: the hosting
+  service's no-reply address only. Files that were on no public ref before
+  this entry: no finding. Two files fail the privacy gate on the rule
+  `workspace_id`: `results/v2/episodes_v21.jsonl` and
+  `results/v2/episodes_v21_leakfree.jsonl`, as they were before D055
+  redacted the provider workspace id in them. Both are already public, on
+  the ref `v21-corrected-snapshot-20261129`; D060 and D055 say the ids
+  remain in git history. The occurrence counts and the digest prefix are in
+  the closure file and in the generated block of
+  `docs/PREREG_V3_TAG_RUNBOOK.md`, section A2; no matched text is stored.
+- **Why the tag was not pushed.** The script derives one of three verdicts
+  and the committed one is `owner_waiver_required`: the gates fail, and
+  every finding is in a file another public ref already holds. A push would
+  publish no match that is not already public. It would also add a tag,
+  under the registration's name, whose history the repository's own privacy
+  gate refuses, and a tag keeps those files reachable for as long as it
+  exists. Accepting that is the owner's decision, the runbook's rule for A2
+  was to stop when the history is not clean, and this lane's instructions
+  allowed pushing its own branch only. The script has no command that
+  pushes. The remote was read (`git ls-remote --tags`) before this entry
+  was written and holds no `prereg-v3`; the tag audit
+  (`results/provenance/tag_audit.json`) is unchanged and was not rerun.
+- **What was disclosed by committing the closure.** The embedded copies are
+  files of the two commits that this tree no longer holds at the same path
+  with the same bytes: earlier versions of documents, source files, scripts
+  and paper source, and built PDFs. Those that were on no public
+  ref are listed in the closure file (`in_tree_at_export` false and
+  `public_locator` null). All embedded files pass both gates, as tracked
+  files under `make privacy-gate` and again under their original paths in
+  `check`. The two files that fail are not copied into the tree.
+- **Gate.** `scripts/prereg_v3_closure.py check` is added to
+  `make provenance-gate`. It needs no git for what is in the tree. It fails
+  on an object that does not hash to its identifier, an object the tag
+  reaches that is absent, an object the tag does not reach, a difference
+  from the sealed record or from the D093 bundle, an embedded file that is
+  absent, altered, unlisted or has a gate finding, gate findings or a
+  verdict that are not what the bytes give, and a runbook block that is not
+  the rendering of the closure file.
+- **Limits.** The closure was read from a checkout on a shared machine, not
+  handed over by the owner; what vouches for it is that it hashes to the
+  identifiers already committed in the sealed record. Git identifiers are
+  SHA-1. The two gate-refused files are resolved only where the public ref
+  that holds them is fetched; elsewhere `check` reports them as not
+  resolvable, takes their findings from the closure file and passes, and
+  `reconstruct` rebuilds the tag, commit and tree objects and reports the
+  repository as incomplete. Whether a file was on a public ref was decided
+  from the remote-tracking refs of the clone the export ran in. The gates
+  match shapes (`docs/PROVENANCE.md`, section 3); a history that passes
+  them is not thereby free of private content, and one that fails them on
+  an already-public value is not thereby harmful. The times in the tag and
+  commit objects are the authors' clock; D093's reading of the hosting
+  service's log stands, and it orders nothing ahead of a measurement. The
+  paper text is unchanged by this entry apart from the generated
+  decision-range macro.
+
+Reversal clause: to withdraw the closure, delete
+`scripts/prereg_v3_closure.py`, its test,
+`results/provenance/prereg_v3_closure.json`, the directory
+`results/provenance/prereg_v3_closure_blobs/`, the `Makefile` line, the
+generated block and the paragraphs that name this entry in
+`docs/PREREG_V3_TAG_RUNBOOK.md`, and the bullet and table row in
+`docs/PROVENANCE.md`; D093's bundle and proof are untouched by that. The
+embedded copies stay in git history once pushed. Keep this entry in every
+case. If the owner pushes the recorded tag object (from the development
+checkout or from a `reconstruct` output), report it in a new entry that
+names the verdict in force on that day and, when it is
+`owner_waiver_required`, the findings by rule and file and the sentence
+that they were accepted; rerun the tag audit and `provenance_consistency.py
+build` then. A push does not turn the tag into a date: the remote would
+record the day it received it, which is after the measurements.

@@ -4297,7 +4297,7 @@ upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
 stale until it is rerun. If the integration is abandoned, the worker
 branches are unchanged and carry their original numbering.
 
-## D099 (wave-5 lane `d097-framing-precision`) — POST HOC: two wordings corrected against their own artifacts: "under no repricing is the hybrid ahead" (D097) and "a partial replicate" (D088) (2026-12-01)
+## D100 (wave-5 lane `d097-framing-precision`) — POST HOC: two wordings corrected against their own artifacts: "under no repricing is the hybrid ahead" (D097) and "a partial replicate" (D088) (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`, and no

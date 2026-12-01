@@ -5290,9 +5290,9 @@ Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 sealed result input. No episode was run and none rescored; no registered
 point, interval, decision or status changes. No committed table, figure,
 macro, digest, README block or summary changed by a byte: the two scripts
-this entry changes were run on this tree and left it as it was, and the
-audit below ended with no file differing. The one generated file that
-changed is `results/v22/WRITERS.json`, which is the audit's own report.
+this entry changes were run on this tree and left it as it was. The audit
+itself did not finish on this lane (below), so `results/v22/WRITERS.json`
+is still the report of D109 and no longer agrees with the emptied list.
 Numbers are not repeated here.
 
 - **What was open.** D109 declared `results/v22/SUMMARY.md` in the `STAGED`
@@ -5336,12 +5336,19 @@ Numbers are not repeated here.
   also unchanged and is not a defect of a writer: after a step whose inputs
   moved, every file a later step writes is the previous build's until that
   step runs.
-- **The audit, rerun.** `make writers-audit` was run to its end on this tree,
-  once, on the shared machine. `results/v22/WRITERS.json` now lists the digest
-  as the only script that writes the summary, declares no staged file, and
-  records no file differing from the committed bytes after any step. The
-  audit's rule and its code are unchanged apart from the emptied list. It is
-  still one run on one machine and still in no tier of the CI receipts.
+- **The audit, not rerun to its end.** `make writers-audit` was started on
+  this tree, once, on a machine shared with the other lanes, and was stopped
+  by the lane's time limit while still in the early steps of the rebuild. No
+  report was written. `results/v22/WRITERS.json` is therefore the report of
+  D109: it still declares the summary as staged and still names two writers
+  for it. Until the audit is run to its end and its report committed,
+  `make writers-check` and the tests that compare the committed report with
+  the `STAGED` list fail, and the claim that no step leaves the summary
+  short rests on the tests below and on the run of the two scripts, not on
+  the audit. `--reclassify` was not used to paper over this: it reuses the
+  step records of the old run, in which the paper builder still wrote the
+  summary. The audit's rule and its code are unchanged apart from the
+  emptied list.
 - **Tests.** `tests/test_writer_atomicity.py` (new). On `atomic_write`: a
   failed write of any one of several files changes none of them and leaves
   no sibling; an interruption between renames leaves every file whole and a

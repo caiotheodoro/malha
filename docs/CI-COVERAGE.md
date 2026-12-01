@@ -97,6 +97,13 @@ the parent of the run's directory (default: the temporary directory). On a
 machine whose `/tmp` is shared with other jobs, point `FRESH_WORKDIR` at a disk
 with room: the clone carries full history, an environment and Tesseract.
 
+On a machine shared with other jobs, Tesseract's OpenMP threads contend with
+them and a single page can take minutes. `OMP_THREAD_LIMIT=1 make fresh-receipt`
+passes the limit to the clone; the record (`thread_settings_from_caller`) and
+the receipt (`omp_thread_limit`) say that it was set. The scan tests and the
+pool sample compare regenerated world hashes with the committed ones, so a
+limit that moved the OCR output would be a failing step.
+
 Three defects were fixed with it, each with a test in
 `tests/test_fresh_clone_receipt.py`:
 

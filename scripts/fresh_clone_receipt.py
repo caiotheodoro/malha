@@ -54,6 +54,9 @@ SCRATCH_OUT = "results/generated/fresh_receipt"
 DEFAULT_FROZEN_BASE = "origin/v22-exploratory-snapshot"
 # what the caller's shell must not hand to the clone: its environment, its tool choices
 SCRUBBED_ENV = ("VIRTUAL_ENV", "MALHA_TESSERACT_CMD", "UV_PROJECT_ENVIRONMENT", "PYTHONPATH")
+# thread settings the caller chose are passed on and written down: on a machine shared
+# with other jobs, Tesseract's OpenMP threads contend and one page can take minutes
+RECORDED_ENV = ("OMP_THREAD_LIMIT", "OMP_NUM_THREADS")
 CLONE_METHOD = ("git init in an empty directory, then a fetch of the commit with its full "
                 "history, of the frozen base and of the tags from the object store of the "
                 "source repository; no working-tree file, .venv or .tools is inherited")
@@ -133,6 +136,8 @@ def build_record(*, sha: str, tier: str, base_ref: str, base_sha: str | None, st
         "clone": {"method": CLONE_METHOD, "tracked_files": tracked_files,
                   "clean_after_checkout": clean_after_checkout,
                   "environment_variables_removed": list(SCRUBBED_ENV)},
+        "thread_settings_from_caller": {k: os.environ[k] for k in RECORDED_ENV
+                                        if k in os.environ},
         "temporary_files": ("a directory of this run, beside the clone" if tmp_private
                             else "the caller's temporary directory"),
         "validation_invocations": sum(1 for s in steps if s["step"] == "ci_validate"),

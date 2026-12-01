@@ -115,6 +115,14 @@ def test_step_commands_in_the_record_do_not_locate_the_run_directory(tmp_path):
     assert rec["command"].endswith("<run>/tmp")
 
 
+def test_a_thread_limit_from_the_caller_is_written_down(monkeypatch):
+    monkeypatch.delenv("OMP_NUM_THREADS", raising=False)
+    monkeypatch.setenv("OMP_THREAD_LIMIT", "1")
+    assert _record(_receipt())["thread_settings_from_caller"] == {"OMP_THREAD_LIMIT": "1"}
+    monkeypatch.delenv("OMP_THREAD_LIMIT")
+    assert _record(_receipt())["thread_settings_from_caller"] == {}
+
+
 def test_the_clone_environment_drops_the_callers_tool_choices(monkeypatch, tmp_path):
     monkeypatch.setenv("VIRTUAL_ENV", "/somewhere/.venv")
     monkeypatch.setenv("MALHA_TESSERACT_CMD", "/somewhere/tesseract")
@@ -203,10 +211,15 @@ def test_run_with_tmpdir_gives_every_step_that_directory_and_says_so(monkeypatch
                            tmpdir=str(private))
     ci.cmd_run(a)
     assert (tmp_path / "logs" / "probe.log").read_text().strip() == str(private.resolve())
-    assert json.loads((tmp_path / "r.json").read_text())["tmpdir"].startswith("private")
+    monkeypatch.setenv("OMP_THREAD_LIMIT", "1")
+    ci.cmd_run(a)
+    written = json.loads((tmp_path / "r.json").read_text())
+    assert written["tmpdir"].startswith("private") and written["omp_thread_limit"] == "1"
+    monkeypatch.delenv("OMP_THREAD_LIMIT")
     a.tmpdir = None
     ci.cmd_run(a)
-    assert json.loads((tmp_path / "r.json").read_text())["tmpdir"] == "inherited"
+    written = json.loads((tmp_path / "r.json").read_text())
+    assert written["tmpdir"] == "inherited" and written["omp_thread_limit"] is None
 
 
 def test_arxiv_package_default_output_is_inside_the_clone():

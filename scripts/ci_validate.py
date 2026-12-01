@@ -263,6 +263,9 @@ def cmd_run(a: argparse.Namespace) -> int:
         "platform": scrub(platform.platform()),
         "cpu_count": os.cpu_count(),
         "tmpdir": "private to this run (--tmpdir)" if a.tmpdir else "inherited",
+        # None on a machine that set nothing; a caller on a shared machine may limit
+        # Tesseract's OpenMP threads, and the pool hash steps say whether output moved
+        "omp_thread_limit": os.environ.get("OMP_THREAD_LIMIT"),
         "tools": {
             "uv": tool_version("uv", "--version"),
             "python": tool_version(str(ROOT / ".venv/bin/python"), "-V"),

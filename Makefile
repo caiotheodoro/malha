@@ -13,6 +13,7 @@
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
+        seed521-migration seed521-migration-check seed521-pinned-tests \
         paper-preflight paper-preflight-check \
         writers-audit writers-check
 
@@ -99,6 +100,15 @@ seed521-overlay-check:  ## D099: fail unless results/v3x_seed521/REPORT.json is 
 
 seed521-overlay-world:  ## D099: SEED=<n> OUT=<dir>: one EXPLORATORY overlay world, precheck and gate inside; not a pool world
 	uv run python scripts/v3x_overlay.py generate --seed $(SEED) --out $(OUT)
+
+seed521-migration:  ## D110: rebuild results/v3x_seed521/migration/REPORT.json (scripted floors under the frozen and the patched engine, the drafted gate patch; minutes; no API)
+	uv run python scripts/v3x_migration_check.py build --workers $${WORKERS:-4}
+
+seed521-migration-check:  ## D110: fail unless results/v3x_seed521/migration/REPORT.json is what the script writes now
+	uv run python scripts/v3x_migration_check.py build --check --workers $${WORKERS:-4}
+
+seed521-pinned-tests:  ## D110: run the suite against a patched scratch copy of src/ and rewrite migration/gen3_draft/PINNED_TESTS.json (two full suite runs)
+	uv run python scripts/v3x_migration_check.py pinned
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

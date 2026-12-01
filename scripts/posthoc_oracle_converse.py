@@ -4,7 +4,7 @@
     uv run python scripts/posthoc_oracle_converse.py --check            # no worlds: summary == render(report)
     uv run python scripts/posthoc_oracle_converse.py --check --pool <dir>   # also recompute the report
 
-Why this exists (docs/DECISIONS.md D110). The registered gate
+Why this exists (docs/DECISIONS.md D119). The registered gate
 (PRE-REGISTRATION-V3 section 6.1, `scripts/generate_v22_pool.py oracle`) asks
 one question: is every injected defect recomputable from the artifacts. For
 the eight substantive classes the frozen oracle answers it *at the site the
@@ -62,7 +62,7 @@ sys.path.insert(0, str(REPO / "src"))
 
 SCRIPT = "scripts/posthoc_oracle_converse.py"
 SCHEMA = "malha-v22-posthoc-oracle-converse-1"
-DECISION = "D110"
+DECISION = "D119"
 OUT_DIR = REPO / "results" / "v22_oracle_converse"
 OUT = OUT_DIR / "oracle_converse.json"
 SUMMARY = OUT_DIR / "SUMMARY.md"

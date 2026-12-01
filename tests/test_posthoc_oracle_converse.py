@@ -1,4 +1,4 @@
-"""D110: the oracle gate asked in the other direction.
+"""D119: the oracle gate asked in the other direction.
 
 The instrument tests use hand-written ledgers of a few lines, so they need no
 world, no scan and no OCR. The artifact tests read the committed report; none
@@ -234,12 +234,12 @@ def test_the_prose_that_cites_the_report_types_no_count():
         assert not re.search(r"\d", stripped), (rel, re.findall(r"\S*\d\S*", stripped))
     row = [ln for ln in (REPO / "docs/RED-TEAM.md").read_text().splitlines()
            if "posthoc_oracle_converse" in ln or "v22_oracle_converse" in ln]
-    assert len(row) == 1 and "D110" in row[0]
+    assert len(row) == 1 and "D119" in row[0]
 
 
 def test_decision_entry_exists_and_is_dated_with_a_reversal_clause():
     text = (REPO / "docs/DECISIONS.md").read_text()
-    m = re.search(r"^## D110 .*$", text, re.MULTILINE)
+    m = re.search(r"^## D119 .*$", text, re.MULTILINE)
     assert m and "POST HOC" in m.group(0) and re.search(r"\(\d{4}-\d{2}-\d{2}\)$", m.group(0))
     body = text[m.end():]
     nxt = re.search(r"^## D\d{3}", body, re.MULTILINE)

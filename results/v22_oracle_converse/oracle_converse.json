@@ -1,7 +1,7 @@
 {
  "schema": "malha-v22-posthoc-oracle-converse-1",
  "script": "scripts/posthoc_oracle_converse.py",
- "decision": "D110",
+ "decision": "D119",
  "status": "post hoc, not registered; changes no registered number and no gate verdict",
  "pool_manifests": {
   "confirmatory": {

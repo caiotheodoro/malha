@@ -10,7 +10,8 @@
         fp-live-receipt fp-blinding \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
-        paper-preflight paper-preflight-check
+        paper-preflight paper-preflight-check \
+        writers-audit writers-check
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -34,6 +35,12 @@ rebuild-v22: ## regenerate v2.2 analysis, tables, figures, prose macros (no API,
 
 repro-v22:   ## rebuild-v22, then fail unless the tracked tree is byte-identical
 	bash scripts/repro_check.sh
+
+writers-audit:  ## D099: run each rebuild-v22 step alone in a scratch copy; which step writes which file, and is any file left short of the committed one; write results/v22/WRITERS.json
+	uv run python scripts/audit_v22_writers.py
+
+writers-check:  ## D099: same run, write nothing, fail unless the report equals the committed one and its verdict is ok
+	uv run python scripts/audit_v22_writers.py --check
 
 repro-pool:  ## regenerate 2 seeds per slice x 3 noises, compare with committed world hashes
 	uv run python scripts/verify_pool_repro.py --sample

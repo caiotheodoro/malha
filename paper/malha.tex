@@ -117,6 +117,8 @@
 \input{tables/v22_posthoc_macros}
 % post hoc positional guess on the delivery-cutoff class (scripts/posthoc_positional_guess.py, D086)
 \input{tables/v22_positional_macros}
+% post hoc repricing of the substantive principal as a tax (scripts/posthoc_tax_base.py, D088)
+\input{tables/v22_tax_base_macros}
 % tag state and decision range: generated from results/provenance/tag_audit.json
 \input{tables/provenance_macros}
 \input{tables/prereg_v3_proof_macros}
@@ -202,7 +204,13 @@ name finds all \vppTwoTP{} at \vppTwoFP{} false positives, and the floor with it
 that the agent reads meaning the rules miss; a rule written against the new lexicon
 recovers all of these defects. malha does \emph{not} show agents exceeding strong deterministic
 automation; on these synthetic worlds scan noise breaks the reading step, and
-repairing the reading step restores the rules.
+repairing the reading step restores the rules. One price under these contrasts is not
+statutory: the classes that carry the scan results price a miss on the whole document
+value, where the registered contract says evaded tax. With the principal taken instead
+as the non-cumulative PIS and COFINS rate on that value, (ii) reads in the floor's
+favour (\vtbHonePisDelta{} \vtbHonePisCI{}) and (iv) is \vtbHfivePisVerdict{}
+(\vtbHfivePisDelta{} \vtbHfivePisCI{}), while the two transcription readings keep
+theirs in all \vtbNReadings{} repricings tried (post hoc).
 
 Separately (8B trainability), current SFT/GRPO evidence is diagnostic only: corrected
 ledger-shaped GRPO trains mechanically but its locked-test policy emits zero
@@ -381,7 +389,12 @@ positive. Missed-defect exposure $E(d; R, p)$ follows the statutory basis of eac
 \end{itemize}
 $P(\text{autua\c{c}\~ao})$ is a declared judgment parameter rather than an empirical
 fact; three regimes are reported: conservative $0.05$, neutral $0.15$, and aggressive
-$0.40$.
+$0.40$. The substantive term is not a statutory amount in a second way, which earlier
+drafts did not state: it takes the document value $v_d$ itself as the principal. The
+75\% fine is charged on the tax not paid, the frozen contract's row for these classes
+names evaded tax, and no federal rate reaches the full value of a document.
+\S\ref{sec:v22} reprices the registered v2.2 contrasts with the principal taken as a
+tax (post hoc, Table~\ref{tab:v22taxbase}).
 
 \begin{figure}[!htb]
 \centering
@@ -1130,6 +1143,72 @@ left out (mean between \vphHfiveLooLo{} and \vphHfiveLooHi{}) and loses it after
 changes a registered decision. These checks describe the sample; they were chosen
 after the results were seen and license no reading the registration does not.
 
+\paragraph{The price of a miss is not a statutory rate in the classes that decide these contrasts (post hoc, D088).}
+The loss charges a missed defect of a substantive class $p\,(1+0.75)\,v_d$
+(\S\ref{sec:env}): the document value stands as the principal and the fine is added
+to it. The fine is charged by statute on the tax not paid, the registered contract's
+row for these classes reads $P_{\text{aut}}\times(0.75\times\text{evaded tax}+\text{SELIC
+accrual})$, and no federal rate reaches the full value of a document. No decision
+entry before D088 records the difference. \vtbNRepriced{} classes are priced through this term, all four
+scan classes among them; it holds \vtbShareRegen{}\% of the exposure injected in the
+regenerated pool and \vtbShareSubtle{}\% on the subtle slice.
+Table~\ref{tab:v22taxbase} reprices the five registered contrasts with one
+multiplier $m$ on that term and everything else as registered, the false-positive
+price included: the principal as the non-cumulative PIS and COFINS rate on the
+document value (\vtbRatePisCofins{}\%), as IRPJ with its surcharge plus CSLL
+(\vtbRateIrpjCsll{}\%), or as their sum (\vtbRateCeiling{}\%, a ceiling), each
+priced as tax and fine or as the fine alone.
+
+H2 and H4 keep their readings in \vtbHtwoKept{} and \vtbHfourKept{} of the
+\vtbNReadings{} repricings, and H3 stays unresolved in \vtbHthreeKept{}. The two
+contrasts in which an agent arm is ahead on the mean move. The H1 mean changes
+sign once the principal is below about \vtbHoneSignPct{}\% of the document value:
+it is \vtbHoneIrpjDelta{} \vtbHoneIrpjCI{} at the IRPJ and CSLL rate and
+\vtbHonePisDelta{} \vtbHonePisCI{} at the PIS and COFINS rate, where the floor is
+cheaper with the interval excluding zero (cheaper in \vtbHonePisACheaper{} worlds,
+the hybrid in \vtbHonePisBCheaper{}). The false-positive price below which the mean
+favours the hybrid falls from R\$\vttHoneBreakEven{} to
+R\$\vtbHoneBreakEvenIrpj{} and R\$\vtbHoneBreakEvenPis{}. Across the
+\vtbNReadings{} repricings H1 favours the floor in \vtbHoneOpposite{}, is
+unresolved in \vtbHoneUnresolved{} and favours the hybrid in \vtbHoneSupported{}.
+H5 keeps its registered reading in \vtbHfiveSupported{} of them (\vtbHfiveIrpjDelta{}
+\vtbHfiveIrpjCI{} at the IRPJ and CSLL rate) and is not resolved in
+\vtbHfiveUnresolved{}: at the PIS and COFINS rate it is \vtbHfivePisDelta{}
+\vtbHfivePisCI{}, the agent cheaper in \vtbHfivePisBCheaper{} worlds and the floor
+in \vtbHfivePisACheaper{}, and its mean changes sign near \vtbHfiveSignPct{}\%.
+
+What this does and does not show. No registered reading changes, and nothing here
+is a corrected loss model. The multiplier acts on the same term as
+$P(\text{autua\c{c}\~ao})$, so a lower tax base and a lower enforcement
+probability cannot be told apart; the registered conservative profile is the
+neutral profile at $m$ of one third, which is why the registered grid already had
+H1 unresolved there, and the readings below that lie outside the registered grid.
+Each rate is applied to every repriced class; which tax a class evades, and on
+what base, is a legal judgment not made here. The false-positive price is held at
+its registered value, the art.~12 pieces are untouched (the presentation fine is
+still charged once per missed defect rather than once per filing period), and
+the legacy-pool tables of \S\ref{sec:results}, which use the same term, were not
+repriced. What the repricing withdraws is a description: the art.~12 amounts are
+the statute, but the term that prices the scan classes is a declared parameter
+set above any statutory reading of it, and the H1 mean favours the hybrid only
+above a principal that no rate named here reaches.
+
+\begin{sidewaystable}[p]
+\centering\footnotesize
+\vtwotwowidetable{tables/v22_posthoc_tax_base}{The five registered contrasts with the
+principal of the substantive term taken as a tax on the document value.}
+\caption{Post hoc (D088): the registered primary contrasts with the
+$P(\text{autua\c{c}\~ao})$ term of the loss multiplied by $m$. The first row is the
+registered loss, which takes the document value as the principal; the others take
+a statutory rate on it, priced as tax plus the 75\% fine ($m$ equal to the rate) or
+as the fine alone ($m$ equal to the rate times $0.75/1.75$). Delta is
+$\mathrm{EL}(a)-\mathrm{EL}(b)$ in the registered orientation of each hypothesis;
+BRL per world, neutral profile, R\$250 per false positive, percentile 95\%
+interval; an asterisk marks an interval that excludes zero. Generated by
+\texttt{scripts/posthoc\_tax\_base.py} from committed rows.}
+\label{tab:v22taxbase}
+\end{sidewaystable}
+
 \paragraph{The registered floor was not the strongest floor.} H1 compares the hybrid
 with \texttt{ocr\_rules\_book4} reading raw Tesseract text. Two pipelines without an
 agent loop, both arms of the same registration, are lower-loss than the hybrid (post
@@ -1596,6 +1675,15 @@ reported separately rather than added to statutory exposure
 (Table~\ref{tab:v2costs}: mean \$0.028--\$0.031/episode for
 \texttt{deepseek-v4.1-flash}, \$0.036--\$0.041 for \texttt{glm-5.3-flash}, and
 \$0.252 for \texttt{gemini-3.8-flash} where usage capture exists).
+The grid varies the enforcement probability and the false-positive price; it does
+not vary the principal. In the substantive classes the loss takes the document
+value as the principal, where the contract names evaded tax, so the price of a
+miss in those classes is not a statutory amount at any cell of the grid. Repriced
+post hoc with the principal as a tax (D088, Table~\ref{tab:v22taxbase}), H2 and H4
+keep their readings, the H1 mean changes sign below about \vtbHoneSignPct{}\% of
+the document value, and H5 is \vtbHfivePisVerdict{} at the PIS and COFINS rate. The
+v1, v2 and v2.1 tables use the same term and were not repriced; their rankings of
+agents against floors should be read as conditional on it.
 
 \paragraph{Post-hoc status of v2.1.} The v2.1
 capability separation (D033) is a post-audit amended analysis after
@@ -1704,6 +1792,12 @@ the semantically reworded classes the agent finds \vttHfiveSemTP{} of
 format-tolerant date rule after the fact measures the same \vphDateTolDelta{}
 \vphDateTolCI{}, \vphDateTolVerdict{} (post hoc), and a guess on the last two
 delivery slips that opens no scan leaves it at \vppTwoDelta{} \vppTwoCI{} (post hoc).
+Both means in an agent arm's favour also lean on a price that is not the statute's:
+with the substantive principal taken as a tax on the document value instead of the
+value itself, the H1 mean changes sign below about \vtbHoneSignPct{}\% and reads
+\vtbHonePisDelta{} \vtbHonePisCI{} at the PIS and COFINS rate, and H5 is
+\vtbHfivePisVerdict{} there (\vtbHfivePisDelta{} \vtbHfivePisCI{}; post hoc), while
+the two transcription readings hold throughout.
 Whether an agent earns its
 cost where meaning, not format, leaves the rules' vocabulary is still open, and the
 rules' ceiling on these worlds is partly the generator agreeing with itself. The

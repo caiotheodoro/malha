@@ -5767,19 +5767,20 @@ Numbers are not repeated here.
   also unchanged and is not a defect of a writer: after a step whose inputs
   moved, every file a later step writes is the previous build's until that
   step runs.
-- **The audit, not rerun to its end.** `make writers-audit` was started on
-  this tree, once, on a machine shared with the other lanes, and was stopped
-  by the lane's time limit while still in the early steps of the rebuild. No
-  report was written. `results/v22/WRITERS.json` is therefore the report of
-  D109: it still declares the summary as staged and still names two writers
-  for it. Until the audit is run to its end and its report committed,
-  `make writers-check` and the tests that compare the committed report with
-  the `STAGED` list fail, and the claim that no step leaves the summary
-  short rests on the tests below and on the run of the two scripts, not on
-  the audit. `--reclassify` was not used to paper over this: it reuses the
-  step records of the old run, in which the paper builder still wrote the
-  summary. The audit's rule and its code are unchanged apart from the
-  emptied list.
+- **The audit: stopped in the lane, run to its end at integration.**
+  `make writers-audit` was started on the lane's tree, once, on a machine
+  shared with the other lanes, and was stopped by the lane's time limit
+  while still in the early steps of the rebuild; the lane wrote no report
+  and its head failed `make writers-check` and the tests that compare the
+  committed report with the `STAGED` list. The wave-6 integration ran
+  `make writers-audit` to its end on the merged tree, once, and committed
+  `results/v22/WRITERS.json` (D120): `verdict`, `staged_files_declared`,
+  `files_with_more_than_one_writing_script` and
+  `differs_from_committed_after_last_step` in that file are the result.
+  `--reclassify` was not used: it reuses the step records of the old run,
+  in which the paper builder still wrote the summary. The audit's rule and
+  its code are unchanged apart from the emptied list. One run on one
+  machine.
 - **Tests.** `tests/test_writer_atomicity.py` (new). On `atomic_write`: a
   failed write of any one of several files changes none of them and leaves
   no sibling; an interruption between renames leaves every file whole and a

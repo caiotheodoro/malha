@@ -200,7 +200,7 @@ def index_layer(repo: Path) -> tuple[str | None, list[str]]:
             bad.append("the committed upload plan names another MANIFEST.json")
         if plan.get("blockers"):
             bad.append(f"the committed upload plan has {len(plan['blockers'])} blocker(s)")
-        # D110: a plan written with --offline has no blocker because it read nothing, and
+        # D114: a plan written with --offline has no blocker because it read nothing, and
         # it leaves the REMOTE_STATE.json of an earlier observation beside it.
         if plan.get("remote_observed") is False:
             bad.append("the committed upload plan was written without reading the remote "
@@ -328,7 +328,7 @@ def claim_problems(repo: Path = ROOT) -> list[str]:
     """Sentences that say the folder is on the hub while no committed receipt says so."""
     receipt = read_json(repo, f"{HF_INDEX}/{hf.RECEIPT}")
     manifest = repo / HF_INDEX / "MANIFEST.json"
-    # D110: a receipt backs the sentence only for the manifest it was written for. One
+    # D114: a receipt backs the sentence only for the manifest it was written for. One
     # left from an earlier index says nothing about the folder the index now describes.
     current = bool(receipt) and manifest.is_file() and \
         receipt.get("manifest_sha256") == sha256(manifest.read_bytes())

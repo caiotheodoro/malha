@@ -1,7 +1,7 @@
 # Hugging Face release: what is shown without a credential (generated)
 
 Written by `scripts/hf_offline_proof.py measure` from `results/release/hf_offline_proof.json`; do not edit by hand.
-Post hoc engineering measurement (D110). It concerns the release packaging only: no
+Post hoc engineering measurement (D114). It concerns the release packaging only: no
 episode, score or registered quantity is involved. **Nothing was uploaded**: no command
 here can upload, and the hub in the attack rows is a model, not the hub.
 

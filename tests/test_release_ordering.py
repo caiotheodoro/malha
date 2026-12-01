@@ -277,7 +277,7 @@ def test_prose_cannot_say_the_folder_is_published_without_an_upload_receipt(clos
     assert bad[0] in ro.invariants(repo)
     write(repo, f"{HF}/{ro.hf.RECEIPT}", {"uploaded": False})
     assert len(ro.claim_problems(repo)) == 1
-    # D110: a receipt that does not name the committed manifest is one left from an
+    # D114: a receipt that does not name the committed manifest is one left from an
     # earlier index, and backs nothing
     write(repo, f"{HF}/{ro.hf.RECEIPT}", {"uploaded": True})
     assert len(ro.claim_problems(repo)) == 1
@@ -292,7 +292,7 @@ def test_prose_cannot_say_the_folder_is_published_without_an_upload_receipt(clos
 
 
 def test_a_plan_that_read_no_remote_or_another_observation_fails_the_index_layer(closed):
-    """D110: `upload --offline` writes a plan with no blocker and leaves an older
+    """D114: `upload --offline` writes a plan with no blocker and leaves an older
     REMOTE_STATE.json beside it; neither may stand for an observation."""
     repo, src = closed
     plan = json.loads((repo / HF / "UPLOAD_PLAN.json").read_text())

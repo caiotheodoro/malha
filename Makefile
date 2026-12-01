@@ -196,10 +196,10 @@ release-refresh:  ## rebuild both committed indexes from HEAD and re-plan agains
 hf-publish:  ## the one command (D095, D107): refuses a head that is not closed (make release-order); then rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them
 	uv run python scripts/release_ordering.py publish --dir $(HF_OUT) --index $(HF_INDEX) $(HF_PUBLISH_FLAGS)
 
-hf-offline-proof:  ## D110: build the folder twice, audit it against git without the builder's verify, replay the dry run, run the stale-state rows; uploads nothing
+hf-offline-proof:  ## D114: build the folder twice, audit it against git without the builder's verify, replay the dry run, run the stale-state rows; uploads nothing
 	uv run python scripts/hf_offline_proof.py measure --index $(HF_INDEX) $(HF_OFFLINE_PROOF_FLAGS)
 
-hf-offline-proof-check:  ## D110: re-derive the verdicts of the committed receipt and run the stale-state rows again; fails if a builder script changed since
+hf-offline-proof-check:  ## D114: re-derive the verdicts of the committed receipt and run the stale-state rows again; fails if a builder script changed since
 	@uv run python scripts/hf_offline_proof.py check --rerun
 
 release-order:  ## D107: where HEAD stands in the closing order (index, preflight, cross-gzip receipt, CI receipts) and the next command; exit 0 only when closed

@@ -1,4 +1,4 @@
-"""D110: what is shown about the Hugging Face release without a credential. The
+"""D114: what is shown about the Hugging Face release without a credential. The
 comparison, the independent audit and the stale-state rows are run here on a
 fixture; the committed receipt must hold and its rows must be the ones this
 checkout gives."""

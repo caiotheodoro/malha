@@ -1,4 +1,4 @@
-"""What can be shown about the Hugging Face release without a credential (D110).
+"""What can be shown about the Hugging Face release without a credential (D114).
 
 Nothing here uploads, and nothing here reads a token. Four things are measured:
 
@@ -63,7 +63,7 @@ import release_ordering as ro
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-hf-offline-proof/1"
-DECISION = "D110"
+DECISION = "D114"
 RECEIPT = "results/release/hf_offline_proof.json"
 NOTE = "docs/HF_OFFLINE_PROOF.md"
 INDEX = "release/hf-v2.2"

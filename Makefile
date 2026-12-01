@@ -108,7 +108,7 @@ seed521-migration-check:  ## D110: fail unless results/v3x_seed521/migration/REP
 	uv run python scripts/v3x_migration_check.py build --check --workers $${WORKERS:-4}
 
 seed521-pinned-tests:  ## D110: run the suite against a patched scratch copy of src/ and rewrite migration/gen3_draft/PINNED_TESTS.json (two full suite runs)
-	uv run python scripts/v3x_migration_check.py pinned
+	OMP_THREAD_LIMIT=$${OMP_THREAD_LIMIT:-1} uv run python scripts/v3x_migration_check.py pinned
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

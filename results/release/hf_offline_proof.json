@@ -1104,14 +1104,14 @@
  "builders_sha256": {
   "scripts/build_hf_artifacts.py": "9cc065024fb69131d99366897f18f887312f5f685325aa239c48933478e88fd8",
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
-  "scripts/hf_offline_proof.py": "8c90c20bf0dc5fbd7974208fbb8ed411cb4f674d143019233032f3afea318cf3",
-  "scripts/release_ordering.py": "6f4379bf5429094502e458d1dfc57eabfc0f334f2fed95a3b9c5b0965109a9f5"
+  "scripts/hf_offline_proof.py": "bb8ab388e7393e3edf383d8d02cf0b043939b5669487f92c934f6f2d8bf9b35e",
+  "scripts/release_ordering.py": "35fddb4266a327037304f4b269ced86abb802a523d13c7d3c730a1e28006561d"
  },
  "decision": "D114",
  "observed_on_this_machine": {
   "git": "git version 2.56.0",
   "gzip": "gzip 1.10",
-  "python": "3.15.2",
+  "python": "3.12.16",
   "sha256sum": "sha256sum (GNU coreutils) 8.32",
   "system": "Linux",
   "zlib": "1.4"

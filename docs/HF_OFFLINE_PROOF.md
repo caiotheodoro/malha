@@ -143,4 +143,4 @@ The attack list is the one written here; a state it does not name is not covered
 The package section was measured once, at the commit above; the test suite repeats the
 attack rows and compares them with the receipt, and does not rebuild the real folder.
 
-Observed on this machine (not compared): python 3.15.2, zlib 1.4, git version 2.56.0, sha256sum (GNU coreutils) 8.32, gzip 1.10.
+Observed on this machine (not compared): python 3.12.16, zlib 1.4, git version 2.56.0, sha256sum (GNU coreutils) 8.32, gzip 1.10.

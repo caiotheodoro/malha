@@ -1,0 +1,187 @@
+# Seed-521 draft: adopt, reject or defer
+
+Status: **exploratory, post hoc, nothing adopted; the full build has not completed, so two of the three verdicts are not yet computed** (§0); (`docs/DECISIONS.md`, lane
+`seed521-adoption-decision`). Nothing under `src/` changed, no frozen or
+sealed file was edited, no committed row was rewritten and no agent was run.
+Seeds 601–660 and 701–730 are rebuilt and read here as a design check; that
+confers nothing on them (D056).
+
+Every reading below is a field of `results/v3x_seed521/ADOPTION.json`,
+written by `scripts/v3x_adoption.py build` (`make seed521-adoption`, compared
+by `make seed521-adoption-check`). Fields are cited by name; values are in the
+artifact. The rule is `decide()` in the script and
+`results/v3x_seed521/ADOPTION_PROTOCOL.json`, committed before the build
+(`build` refuses otherwise).
+
+## 0. State of this checkpoint
+
+The rule, the protocol, the script and the tests are committed. The artifact
+`results/v3x_seed521/ADOPTION.json` is **not**: the full build was started on
+a machine shared with many other jobs and was stopped before it finished. No
+reading of the full build is reported anywhere, and none is to be inferred
+from this note. `retroactive_use` is rejected by the rule whatever the
+readings are (D056); the other two verdicts are `PENDING` until
+`make seed521-adoption` completes. The sections below describe what the
+artifact will hold; the tests that read it skip while it is absent.
+
+## 1. The verdicts
+
+D084, D094 and D099 left the design "not adopted" without saying what would
+change that. There are three different things "adopt" could mean, and they do
+not get the same answer.
+
+| Question | Verdict by rule | Field |
+|---|---|---|
+| `retroactive_use` | **REJECT** | `decision_by_rule.retroactive_use` |
+| `src_adoption_now` | **PENDING** | `decision_by_rule.src_adoption_now` |
+| `design_of_record` | **PENDING** | `decision_by_rule.design_of_record` |
+
+- `retroactive_use`: reading, gating or scoring a committed pool with the
+  draft engine or the overlay oracle. Rejected on principle (D056, which
+  nothing has reversed) and, separately, on what §3 measures
+  (`on_evidence`).
+- `src_adoption_now`: applying `migration/gen3_draft/src.patch` under `src/`
+  as the generator of record. The rule is: reject if a design reading is
+  false; adopt only if every reading is true and every precondition holds;
+  otherwise defer. Two preconditions (`preconditions`) are an owner's dated
+  entry and a registration with fresh seeds, which no lane can supply, so
+  "adopt" was not reachable here and the protocol says so. The open outcomes
+  were reject and defer.
+- `design_of_record`: whether a later registration should start from this
+  design. A recommendation; it binds nothing.
+
+## 2. What was measured that was not measured before
+
+The class draw decides which worlds D099 gated. The pools a registration
+would actually name are **designed**: `results/v22/design/*.json` gives each
+seed its class list. Both designs were built twice, with the frozen generator
+and with the draft generator (same seeds, same class lists), and each world
+was read by both engines, in child interpreters that run one code path over
+two source trees.
+
+| Generator | Engine | What it is | Section of `registered_pool_designs.*` |
+|---|---|---|---|
+| frozen | frozen | the committed pool | `frozen_generator_worlds.committed_rows_reproduced_by_the_frozen_engine` |
+| frozen | draft | old pool, new engine | `frozen_generator_worlds.arms_frozen_engine_against_draft_engine` |
+| draft | draft | the pool this design would write | `draft_generator_worlds.gate_draft_oracle`, `.arms_...` |
+| draft | frozen | new pool, old engine | `draft_generator_worlds.gate_frozen_oracle`, `.arms_...` |
+
+Six scripted arms are read in each cell (`arms`), clean scans, neutral loss.
+
+**The anchor.** The frozen–frozen cell must be the committed pool, or the
+other three cells are counterfactuals of nothing. It is compared with the
+committed clean rows of `results/v22/episodes_v22.jsonl` on world signature,
+tp, fp, fn and loss, arm by arm (`retroactive_readings.X1_anchor`).
+
+## 3. The confirmatory boundary
+
+What a swap of the engine would do to results that are already committed.
+
+- **Which rows move.** `committed_rows_census.*.scripted_arms_whose_clean_reading_moves_under_the_draft_engine`
+  and `.clean_world_arm_rows_that_move`. The rule that moves them is in
+  `frozen_generator_worlds.malha_rules_under_the_draft_engine`: findings added
+  by rule, and in how many worlds. `INV-J150-I355` maps to no defect class, so
+  on a 2.2 world an engine arm files it as a finding no defect matches. D099
+  §5.4 predicted this; here it is priced, in both pools, per arm
+  (`tp_fp_fn_*`, `loss_brl_*`, `per_world_loss_change_brl_min_max`).
+- **Both directions at once.** On the worlds whose J100 break is on a
+  synthetic row (`frozen_generator_worlds.j100`) the draft engine recovers a
+  defect the frozen one misses, and in every world it adds the J150 finding.
+  The floor would move down in some worlds and up in the rest
+  (`worlds_where_draft_loss_is_lower`, `_higher`). A retroactive swap is
+  therefore not "the fix for the failed guard": it changes rows the guard
+  never touched.
+- **Agent rows cannot be re-read.** An agent arm receives a pre-pass from a
+  scripted arm. `committed_rows_census.*.agent_rows_whose_prepass_is_such_an_arm`
+  counts the committed agent rows whose pre-pass is an arm that moves. Their
+  inputs came from the frozen engine; under another engine they are a
+  different experiment and need a new run. Any contrast between an agent and
+  a floor recomputed with the floor side alone swapped would compare arms
+  that saw different engines. None was computed.
+- **Arms not read here.** `rows_of_arms_not_read_under_the_draft_engine_here`:
+  the external-transcript arms and the noisy cells. They call the same rules,
+  so they are expected to move the same way; that is not measured.
+- **The guard.** `frozen_generator_worlds.gate_frozen_oracle` is the D054
+  reading again; `gate_draft_oracle` on the same worlds is D084's design
+  check again. Neither changes the status of the pool.
+- **The pool rotates.** `draft_generator_worlds.worlds_whose_hash_differs_from_the_frozen_generator`
+  and `.worlds_whose_defect_file_differs_...`: with the same seeds and class
+  lists the draft generator writes different worlds. No 2.2 row can be set
+  beside a row of the draft generator as if the world were the same.
+- **Seeds.** `seeds.spent_ranges`; nothing outside them was built
+  (`seeds_built_outside_a_spent_range`). A later registration draws from none
+  of them.
+
+## 4. The design readings (`evidence`)
+
+| Reading | What it asks | Where |
+|---|---|---|
+| `E1_d099_rules_hold` | D099's seven rules, and its report unchanged | `results/v3x_seed521/REPORT.json` |
+| `E2_design_pools_pass_the_gate` | the draft generator builds both designs and its oracle recovers every defect | `draft_generator_worlds.gate_draft_oracle` |
+| `E3_no_new_false_positive` | on draft worlds, no arm gains a false positive from the draft engine | `draft_generator_worlds.arms_...*.worlds_where_fp_differs` |
+| `E4_floor_moves_only_where_predicted` | `malha_rules` is never worse, and better exactly where a synthetic row is broken | `...malha_rules.worlds_where_draft_loss_is_higher`, `.lower_exactly_where_a_synthetic_row_is_broken` |
+| `E5_engine_blind_arms_unmoved` | `file_as_is` and `flag_everything` identical in all four cells | `...worlds_with_any_difference` |
+
+How to read them, and how not to.
+
+- **E2 is a design check on spent seeds.** It says the designed class lists,
+  which include cells the class draw rarely reaches, go through the draft
+  generator and its gate. It is not the smoke range D056 asks for: that needs
+  the fix in `src/` and seeds nobody has read.
+- **E4 depends on where the breaks land.** If no draft world of a design has
+  a break on a synthetic row (`draft_generator_worlds.j100`), the reading
+  holds with nothing to show; the reading that does not depend on the draw is
+  D099's R3.
+- **E3 and §3 are the same rule seen from two sides.** `INV-J150-I355` is
+  silent on a world of the draft generator and fires once on every world of
+  the frozen one. That is why the engine and the generator can only be
+  adopted together, with the pool rotated, and never the engine alone.
+
+## 5. Counterfactual tests
+
+`tests/test_v3x_seed521_adoption.py`. One development seed is built; the
+registered designs are read from the artifact, never built by a test.
+
+| Test | Pins |
+|---|---|
+| `test_adopt_needs_every_evidence_item_and_every_precondition` | all readings and preconditions true gives adopt; any one precondition false gives defer |
+| `test_one_false_reading_rejects_whatever_the_preconditions` | each reading alone, turned false, rejects and withdraws |
+| `test_an_unmeasured_reading_defers_and_never_adopts` | a missing reading is not a pass |
+| `test_preconditions_of_this_lane_make_adopt_unreachable` | what the protocol said before the build |
+| `test_retroactive_use_is_rejected_on_principle_and_the_evidence_ground_is_separate` | the D056 ground does not lean on the measurement, and a lost anchor is not read |
+| `test_draft_engine_on_a_frozen_world_and_on_a_draft_world` | old world, new engine: one added finding, one false positive in each engine arm, the rework cost and nothing else; new world, new engine: nothing added |
+| `test_compare_reads_lower_exactly_on_the_synthetic_seeds` | the E4 reading fails when the sets differ either way |
+| `test_verdict_is_what_the_rule_returns_on_the_readings` | the verdict in the artifact is recomputed from its own readings |
+| `test_protocol_was_committed_before_the_artifact`, `test_no_file_hashed_by_the_protocol_has_changed_since` | the order, and that the code is the code the protocol hashed |
+| `test_frozen_side_is_anchored_to_the_committed_rows`, `test_census_counts_are_counts_of_the_committed_file` | §2 and §3 against the committed file |
+| `test_note_and_entry_state_the_verdicts_of_the_artifact_and_type_no_reading` | this note and the entry carry the artifact's verdicts and no typed amount |
+
+## 6. What would change each verdict
+
+- `src_adoption_now` becomes **adopt** when every item of `preconditions`
+  holds and no reading is false: the owner's dated entry authorising the edit
+  and naming the version; a registration with seeds outside
+  `seeds.spent_ranges`; `mild_scan` and `noisy_scan` worlds of the draft
+  generator gated; an agent arm measured on a draft world. It becomes
+  **reject** if any reading of §4 is rebuilt false.
+- `design_of_record` becomes **withdraw** on the same false reading.
+- `retroactive_use` changes only if D056 is reversed by a dated entry, and
+  then only for an analysis labelled exploratory: §3 shows the committed rows
+  it would move.
+
+## 7. Not done
+
+- No file under `src/` was edited. Nothing here is in force.
+- `mild_scan` and `noisy_scan`: not built. External-transcript arms: not read
+  under the draft engine.
+- No agent was run; no contrast was recomputed; no committed row was rescored
+  in place.
+- The gate-at-generation code for `src/` and the list of 2.2-pinned tests the
+  patch breaks are the subject of the sibling lane
+  `seed521-overlay-implementation`, which is not in this branch.
+  `make seed521-adoption-status` prints whether the tree holds them; the
+  artifact does not depend on them, and neither is a precondition that the
+  rule counts, because the four it counts already hold the verdict.
+- The rule was written after D099's report and the sibling lane's pushed
+  report had been read (`what_was_known_when_this_was_written` in the
+  protocol). It is a rule fixed before this build, not before the design.

@@ -5282,3 +5282,88 @@ is in `docs/W5_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
 Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
+
+## D110 (wave-6 lane `seed521-adoption-decision`) — POST HOC: a rule for the seed-521 draft is written before its build; retroactive use is rejected on principle; the build that would decide adoption under `src/` and the design of record did NOT complete, so those two verdicts are pending; nothing is adopted (2026-12-01)
+
+Post-freeze entry, exploratory, continuing D084, D094 and D099. No frozen
+file is edited: nothing under `src/`, no `PRE-REGISTRATION*.md`,
+`CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed result input. No
+gate file or committed row is rewritten, no agent was run and no reported
+number changes. Every reading is a field of `results/v3x_seed521/ADOPTION.json`,
+written by `scripts/v3x_adoption.py build`; the artifact is cited instead of
+the value. The note is `docs/V3X_SEED521_ADOPTION.md`. If the integration
+renumbers this entry, the lane name in the heading is what the tests and the
+artifact refer to.
+
+D099 ended with "nothing is adopted" and no statement of what would change
+that. This entry authorises one addition outside the frozen paths: a decision
+procedure, its protocol, and the measurement it needs.
+
+- **The rule came first.** `results/v3x_seed521/ADOPTION_PROTOCOL.json` names
+  three questions, five design readings, three retroactive readings, four
+  preconditions and the verdict each combination gives. It was committed
+  before the build (`build` refuses otherwise) and hashes the code. It was
+  written after D099's report and the report of the sibling lane
+  `seed521-overlay-implementation` had been read, and it says so.
+- **The verdicts**, as `decide()` returns them on the readings
+  (`decision_by_rule`):
+  - `retroactive_use`: reject (on principle; the rule returns this for any
+    readings)
+  - `src_adoption_now`: pending
+  - `design_of_record`: pending
+- **The artifact is not committed.** The full build was started and stopped
+  before it finished, on a machine shared with many other jobs. Every
+  sentence below that cites a field of `ADOPTION.json` describes what the
+  build measures, not a result. No reading of the full build is reported.
+  Until `make seed521-adoption` completes and a dated entry states what
+  `decide()` returns, the state of the design is D099's: not adopted, no
+  verdict.
+- **Retroactive use is rejected on two grounds kept apart.** On principle:
+  D056 rejected re-gating a registered pool with an amended oracle, and
+  stands. On evidence (`retroactive_readings`): the draft engine, reading the
+  committed pools, moves committed floor rows
+  (`committed_rows_census.*.clean_world_arm_rows_that_move`), in both
+  directions (`worlds_where_draft_loss_is_lower`, `_higher`), and the
+  committed agent rows received their pre-pass from the frozen engine
+  (`agent_rows_whose_prepass_is_such_an_arm`), so they cannot be re-read at
+  all. The frozen side of the comparison reproduces the committed clean rows
+  (`X1_anchor`); without that the evidence ground would not be read.
+- **Adoption under `src/` could not be "adopt" here**, and the protocol said
+  so before the build: an owner's dated entry and a registration with fresh
+  seeds are preconditions no lane supplies. What the build could decide was
+  reject against defer, on the readings `evidence`.
+- **What is new in the measurement.** D099 gated worlds of the class draw.
+  Here the two registered designs (`results/v22/design/*.json`, seeds and
+  class lists) are built by the frozen and by the draft generator and read by
+  both engines (`registered_pool_designs`). This is a design check on spent
+  seeds and confers nothing on 601–660 or 701–730.
+- **The engine and the generator go together or not at all.**
+  `INV-J150-I355` is silent on a world of the draft generator and is one
+  unmatched finding on every world of the frozen one
+  (`frozen_generator_worlds.malha_rules_under_the_draft_engine` against
+  `draft_generator_worlds.…`). An adopting entry must rotate the pool with the
+  engine and read old pools with their own source (D099 §5.4, now priced).
+- **Seeds.** Nothing outside the ranges already spent was built
+  (`seeds`). A later registration draws from none of them.
+
+Not done, and not claimed:
+
+- The fix. `src/` is as it was; `make validate` gates the frozen oracle; the
+  status of seeds 601–660 and of every reported result is unchanged.
+- `mild_scan`, `noisy_scan`, the external-transcript arms, any agent on a
+  draft world, any recomputed contrast.
+- The gate code for `src/` and the list of pinned tests: the sibling lane's
+  subject, not in this branch; `make seed521-adoption-status` prints whether
+  the tree holds them, and the rule does not count them.
+
+Tests: `tests/test_v3x_seed521_adoption.py`. `make seed521-adoption-check`
+rebuilds the artifact and fails on drift (minutes on an idle machine).
+
+Reversal clause: if a clone does not rebuild the artifact (`build --check`),
+the readings and the verdicts are withdrawn for that clone's platform. If a
+design reading is rebuilt false, the verdicts are what `decide()` then
+returns, stated by a new dated entry. If D056 is reversed by a dated entry,
+`retroactive_use` is reopened for an analysis labelled exploratory. Removing
+the script, the test, the note, the two files under `results/v3x_seed521/`
+and the three Makefile targets restores the previous state; no registered
+artifact depends on them.

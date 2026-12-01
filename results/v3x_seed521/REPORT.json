@@ -1,0 +1,455 @@
+{
+ "_note": "Exploratory, post hoc (D099). An overlay outside src/; the frozen generator and oracle are unchanged and gate every committed result. Worlds are built in a scratch directory and deleted; none is a pool world. No arm, floor or agent was run on any of them.",
+ "_schema": "malha-v3x-seed521-report/1",
+ "d054_d069_seeds_design_check": {
+  "521": {
+   "frozen_generator_row": "1",
+   "frozen_oracle": {
+    "j100_break_recovered": false,
+    "j100_findings": []
+   },
+   "overlay_oracle": {
+    "j100_break_recovered": true,
+    "j100_findings": [
+     "INV-J100-AGG:1"
+    ]
+   }
+  },
+  "635": {
+   "frozen_generator_row": "1",
+   "frozen_oracle": {
+    "j100_break_recovered": false,
+    "j100_findings": []
+   },
+   "overlay_oracle": {
+    "j100_break_recovered": true,
+    "j100_findings": [
+     "INV-J100-AGG:1"
+    ]
+   }
+  },
+  "647": {
+   "frozen_generator_row": "1.01",
+   "frozen_oracle": {
+    "j100_break_recovered": false,
+    "j100_findings": []
+   },
+   "overlay_oracle": {
+    "j100_break_recovered": true,
+    "j100_findings": [
+     "INV-J100-AGG:1.01"
+    ]
+   }
+  },
+  "seed_521_under_the_overlay": {
+   "classes_of_the_frozen_world_passed_explicitly": [
+    "unbalanced_entry",
+    "scan_cutoff_delivery",
+    "j100_vs_i155_break"
+   ],
+   "edit": {
+    "class": "scan_cutoff_delivery",
+    "where": "leading"
+   },
+   "j100_row": "1.01.03",
+   "j100_row_after_edit": "1.01.03"
+  }
+ },
+ "development_range_8001_8060": {
+  "each_switch_alone_against_the_frozen_generator": {
+   "class_draw": "the generator's (shared stream, or the overlay's with per_class_streams)",
+   "j100_noop_guard": {
+    "worlds_whose_books_differ_from_frozen": 0,
+    "worlds_whose_defects_differ_from_frozen": 0
+   },
+   "ledger_debit_positive": {
+    "worlds_whose_books_differ_from_frozen": 60,
+    "worlds_whose_defects_differ_from_frozen": 0
+   },
+   "n_worlds": 60,
+   "no_switch_is_the_frozen_generator": 60,
+   "per_class_streams": {
+    "worlds_whose_books_differ_from_frozen": 59,
+    "worlds_whose_defects_differ_from_frozen": 60
+   },
+   "seeds": [
+    8001,
+    8060
+   ]
+  },
+  "generation": {
+   "overt": {
+    "defects_by_class": {
+     "apuracao_vs_dre": 7,
+     "coa_referencial_gap": 6,
+     "control_total_forgery": 7,
+     "cutoff_violation": 4,
+     "duplicate_posting": 4,
+     "expense_personal_mixed": 4,
+     "j100_vs_i155_break": 4,
+     "layout_violation": 2,
+     "nfe_value_mismatch": 9,
+     "participant_master_break": 7,
+     "pis_cofins_ineligible_credit": 4,
+     "scan_cutoff_delivery": 9,
+     "scan_ineligible_credit_desc": 9,
+     "scan_personal_expense": 4,
+     "scan_value_alteration": 9,
+     "sequence_gap": 5,
+     "transitoria_parking": 8,
+     "unbalanced_entry": 7,
+     "unrecorded_nfe": 6
+    },
+    "defects_recovered_by_overlay_gate": 115,
+    "defects_total": 115,
+    "frozen_oracle_on_the_same_worlds": {
+     "defects_recovered": 115,
+     "failing_seeds": []
+    },
+    "gen_version_labels": [
+     "2.2+x521.1"
+    ],
+    "j100_breaks": 4,
+    "j100_breaks_cited_by_exactly_one_finding": 4,
+    "j100_breaks_on_synthetic_rows": [],
+    "j100_breaks_that_changed_nothing": 0,
+    "j100_findings_not_on_an_injected_row": 0,
+    "j150_findings": 0,
+    "lexical_profile": "overt",
+    "n_worlds": 60,
+    "refused_by_gate": {},
+    "refused_by_precheck": [],
+    "refused_worlds_left_on_disk": 0,
+    "seeds": [
+     8001,
+     8060
+    ],
+    "world_hashes_sha256": "527803d53fc067367da4d521b3eb7ad2a7aaf283b93baca96c6d6a40b6d66e76",
+    "worlds_generated": 60
+   }
+  }
+ },
+ "frozen_generator_j150": {
+  "by_pool": {
+   "confirmatory_601_660": {
+    "n_worlds": 60,
+    "worlds_where_inv_j150_i355_fires": 60,
+    "worlds_where_row_4_is_revenue_plus_costs": 60
+   },
+   "design_8001_8060": {
+    "n_worlds": 60,
+    "worlds_where_inv_j150_i355_fires": 60,
+    "worlds_where_row_4_is_revenue_plus_costs": 60
+   },
+   "legacy_501_530": {
+    "n_worlds": 30,
+    "worlds_where_inv_j150_i355_fires": 30,
+    "worlds_where_row_4_is_revenue_plus_costs": 30
+   },
+   "subtle_701_730": {
+    "n_worlds": 30,
+    "worlds_where_inv_j150_i355_fires": 30,
+    "worlds_where_row_4_is_revenue_plus_costs": 30
+   }
+  },
+  "rows_cited": [
+   "4"
+  ],
+  "what": "defect-free worlds of the FROZEN generator, rebuilt in memory; only the J150 rows and I355 are read"
+ },
+ "held_out_range_8101_8160": {
+  "every_candidate_row_broken_in_turn": {
+   "aggregate_gap_equals_injected_amount": true,
+   "analytic_rows": {
+    "breaks": 433,
+    "cited_by_exactly_one_overlay_finding_on_that_row": 433,
+    "cited_by_frozen_oracle": 433
+   },
+   "breaks_that_change_nothing": 0,
+   "candidate_rows_broken": 673,
+   "candidate_rows_excluded_by_the_noop_guard": 0,
+   "n_worlds": 60,
+   "seeds": [
+    8101,
+    8160
+   ],
+   "synthetic_rows": {
+    "breaks": 240,
+    "cited_by_exactly_one_overlay_finding_on_that_row": 240,
+    "cited_by_frozen_oracle": 0
+   }
+  },
+  "generated_twice": {
+   "equal_world_hashes": true,
+   "seeds": [
+    8101,
+    8102,
+    8103,
+    8104,
+    8105,
+    8106
+   ]
+  },
+  "generation": {
+   "overt": {
+    "defects_by_class": {
+     "apuracao_vs_dre": 5,
+     "coa_referencial_gap": 10,
+     "control_total_forgery": 6,
+     "cutoff_violation": 3,
+     "duplicate_posting": 6,
+     "expense_personal_mixed": 5,
+     "j100_vs_i155_break": 7,
+     "layout_violation": 8,
+     "nfe_value_mismatch": 8,
+     "participant_master_break": 5,
+     "pis_cofins_ineligible_credit": 8,
+     "scan_cutoff_delivery": 8,
+     "scan_ineligible_credit_desc": 4,
+     "scan_personal_expense": 3,
+     "scan_value_alteration": 5,
+     "sequence_gap": 5,
+     "transitoria_parking": 8,
+     "unbalanced_entry": 10,
+     "unrecorded_nfe": 8
+    },
+    "defects_recovered_by_overlay_gate": 122,
+    "defects_total": 122,
+    "frozen_oracle_on_the_same_worlds": {
+     "defects_recovered": 119,
+     "failing_seeds": [
+      8117,
+      8140,
+      8145
+     ]
+    },
+    "gen_version_labels": [
+     "2.2+x521.1"
+    ],
+    "j100_breaks": 7,
+    "j100_breaks_cited_by_exactly_one_finding": 7,
+    "j100_breaks_on_synthetic_rows": [
+     {
+      "cod_agl": "1.01",
+      "seed": 8117
+     },
+     {
+      "cod_agl": "1",
+      "seed": 8140
+     },
+     {
+      "cod_agl": "2.01",
+      "seed": 8145
+     }
+    ],
+    "j100_breaks_that_changed_nothing": 0,
+    "j100_findings_not_on_an_injected_row": 0,
+    "j150_findings": 0,
+    "lexical_profile": "overt",
+    "n_worlds": 60,
+    "refused_by_gate": {},
+    "refused_by_precheck": [],
+    "refused_worlds_left_on_disk": 0,
+    "seeds": [
+     8101,
+     8160
+    ],
+    "world_hashes_sha256": "86c380e7a26215bddd2ec749c7e80b02b8d9c81e6e2dacf75558c28594b3d1d4",
+    "worlds_generated": 60
+   },
+   "subtle": {
+    "defects_by_class": {
+     "apuracao_vs_dre": 2,
+     "coa_referencial_gap": 7,
+     "control_total_forgery": 3,
+     "cutoff_violation": 1,
+     "duplicate_posting": 3,
+     "expense_personal_mixed": 3,
+     "j100_vs_i155_break": 3,
+     "layout_violation": 3,
+     "nfe_value_mismatch": 3,
+     "participant_master_break": 1,
+     "pis_cofins_ineligible_credit": 5,
+     "scan_cutoff_delivery": 2,
+     "scan_ineligible_credit_desc": 1,
+     "scan_personal_expense": 1,
+     "scan_value_alteration": 2,
+     "transitoria_parking": 5,
+     "unbalanced_entry": 7,
+     "unrecorded_nfe": 5
+    },
+    "defects_recovered_by_overlay_gate": 57,
+    "defects_total": 57,
+    "frozen_oracle_on_the_same_worlds": {
+     "defects_recovered": 56,
+     "failing_seeds": [
+      8117
+     ]
+    },
+    "gen_version_labels": [
+     "2.2+x521.1"
+    ],
+    "j100_breaks": 3,
+    "j100_breaks_cited_by_exactly_one_finding": 3,
+    "j100_breaks_on_synthetic_rows": [
+     {
+      "cod_agl": "1.01",
+      "seed": 8117
+     }
+    ],
+    "j100_breaks_that_changed_nothing": 0,
+    "j100_findings_not_on_an_injected_row": 0,
+    "j150_findings": 0,
+    "lexical_profile": "subtle",
+    "n_worlds": 30,
+    "refused_by_gate": {},
+    "refused_by_precheck": [],
+    "refused_worlds_left_on_disk": 0,
+    "seeds": [
+     8101,
+     8130
+    ],
+    "world_hashes_sha256": "df243c125ff1cdc19f5068f970f75a746869ce125c06753aec80cb6bc2af267a",
+    "worlds_generated": 30
+   }
+  },
+  "isolation": {
+   "one_class_removed_from_the_list": {
+    "moved": 2,
+    "other_class_defects_compared": 158
+   },
+   "one_injector_takes_one_more_draw_after_its_work": {
+    "moved": 0,
+    "other_class_defects_compared": 158
+   },
+   "one_injector_takes_one_more_draw_before_its_work": {
+    "moved": 1,
+    "other_class_defects_compared": 158
+   },
+   "seeds": [
+    8101,
+    8160
+   ]
+  },
+  "patched_src": {
+   "applied_to": "a scratch copy of src/ (src/ itself is not written)",
+   "class_draw": "each side's own (same streams)",
+   "files_changed_by_the_patch": [
+    "malha/engine/invariants.py",
+    "malha/forge/__init__.py",
+    "malha/forge/defects.py",
+    "malha/forge/generator.py",
+    "malha/forge/ledger.py",
+    "malha/oracle/oracle.py"
+   ],
+   "files_per_world": [
+    206,
+    209,
+    222,
+    223,
+    224,
+    232
+   ],
+   "overlay_gen_label": [
+    "2.2+x521.1"
+   ],
+   "patch": "migration/gen3_draft/src.patch",
+   "patch_sha256": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+   "patched_gen_version": "3.0-draft",
+   "seeds": [
+    8101,
+    8102,
+    8103,
+    8104,
+    8105,
+    8106
+   ],
+   "worlds_with_equal_world_json_but_for_gen_version": 6,
+   "worlds_with_every_file_but_world_json_byte_equal": 6,
+   "worlds_with_the_same_engine_findings": 6,
+   "worlds_with_the_same_gate": 6
+  },
+  "seeds": [
+   8101,
+   8160
+  ],
+  "silence": {
+   "contra_account_world": {
+    "entry": {
+     "credit": "1.02.02",
+     "debit": "4.02.05",
+     "vl": "1000.00"
+    },
+    "findings": [],
+    "inv_j100_agg_findings": 0,
+    "inv_j150_i355_findings": 0,
+    "seed": 8001
+   },
+   "defect_free_worlds": {
+    "frozen_l1_l2_l3_findings": 0,
+    "inv_j100_agg_findings": 0,
+    "inv_j150_i355_findings": 0,
+    "n_worlds": 120,
+    "profiles": [
+     "overt",
+     "subtle"
+    ],
+    "worlds_with_an_unread_j100_or_j150_row": 0
+   },
+   "each_other_class_alone": {
+    "classes": 18,
+    "inv_j100_agg_findings": 0,
+    "inv_j150_i355_findings": 0,
+    "inv_j150_i355_findings_by_class": {
+     "apuracao_vs_dre": 0,
+     "coa_referencial_gap": 0,
+     "control_total_forgery": 0,
+     "cutoff_violation": 0,
+     "duplicate_posting": 0,
+     "expense_personal_mixed": 0,
+     "layout_violation": 0,
+     "nfe_value_mismatch": 0,
+     "participant_master_break": 0,
+     "pis_cofins_ineligible_credit": 0,
+     "scan_cutoff_delivery": 0,
+     "scan_ineligible_credit_desc": 0,
+     "scan_personal_expense": 0,
+     "scan_value_alteration": 0,
+     "sequence_gap": 0,
+     "transitoria_parking": 0,
+     "unbalanced_entry": 0,
+     "unrecorded_nfe": 0
+    },
+    "n_worlds": 360
+   }
+  }
+ },
+ "overlay": {
+  "gen_label": "2.2+x521.1",
+  "gen_version_of_frozen_src": "2.2",
+  "id": "x521.1",
+  "switches": [
+   "agg_rule",
+   "per_class_streams",
+   "ledger_debit_positive",
+   "j100_noop_guard"
+  ]
+ },
+ "protocol": {
+  "confers": "nothing: the overlay is not the engine, and the range is a smoke range of an exploratory path",
+  "file": "results/v3x_seed521/PROTOCOL.json",
+  "hashed_files_changed_since_the_protocol": [],
+  "rules": 7,
+  "rules_passed": 7,
+  "sha256": "7dbdeb1296aece0c8221fefe6314837f2bb04dffe5f50f3c6ab4134477efd5bc",
+  "verdict": {
+   "R1_generation_gate": true,
+   "R2_nothing_extra": true,
+   "R3_every_row_once": true,
+   "R4_silence": true,
+   "R5_draw_isolation": true,
+   "R6_determinism": true,
+   "R7_patched_src": true
+  }
+ }
+}

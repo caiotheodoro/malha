@@ -141,6 +141,11 @@ diff -r /tmp/w_a /tmp/w_b    # must print nothing
   `docs/V3_COVERAGE_DESIGN.md` (D094, post hoc, not adopted):
   `make coverage-design-check` rebuilds
   `results/v3_design/coverage_sweep.json` and fails on drift.
+  Both designs composed into one exploratory generation path outside
+  `src/`, with the gate inside generation and a draft patch checked against
+  a scratch copy of `src/`, are in `docs/V3X_SEED521_OVERLAY.md` (D099, post
+  hoc, not adopted): `make seed521-overlay-check` rebuilds
+  `results/v3x_seed521/REPORT.json` and fails on drift (minutes).
 - **Model arms** — tier 4 above.
 - **Training runs** (`training/`, SFT/GRPO) are diagnostic, GPU-bound and not
   covered by any command here.

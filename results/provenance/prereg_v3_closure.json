@@ -2410,9 +2410,14 @@
    "paths": [
     "tests/test_v22_runner.py"
    ],
-   "in_tree_at_export": true,
-   "embedded": false,
-   "public_locator": null
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "133e9ccf089d15570fb1062b6a7168e42dc2c719",
+    "path": "tests/test_v22_runner.py",
+    "ancestor_of_head": true,
+    "refs": []
+   }
   },
   "df52c1709bea171104d41bf084313ea434858423": {
    "size": 8816,
@@ -2963,12 +2968,12 @@
    "bytes": 19710841
   },
   "in_tree_at_export": {
-   "files": 222,
-   "bytes": 15000327
+   "files": 221,
+   "bytes": 14980698
   },
   "embedded": {
-   "files": 40,
-   "bytes": 1577552
+   "files": 41,
+   "bytes": 1597181
   },
   "on_no_public_ref": {
    "files": 10,

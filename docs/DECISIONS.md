@@ -5235,6 +5235,15 @@ is in `docs/W5_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
   contains the name of the lane `preregv3-provenance`; the D103 lane's name
   begins with the same letters, so the test now matches the name with its
   quotes. Both were found by the full run on the merged tree.
+- **The D103 closure re-exported.** The closure resolves a file of the
+  tagged history from the tree when the tree still holds the tagged bytes,
+  and embeds it otherwise. D106 changes `tests/test_v22_runner.py`, which
+  the D103 lane had resolved from the tree, so on the merged tree the
+  closure passed only with git. `scripts/prereg_v3_closure.py export
+  --write` was rerun from a repository that holds the tag (read-only there);
+  it embeds that one file more and changes nothing else it derives. Any
+  later change to a tracked file that the tagged history holds needs the
+  same rerun, and `tests/test_prereg_v3_closure.py` fails until then.
 - **Regenerated at the integrated head.** The decision-range macro and tag
   statement (D073), the PDFs, the arXiv manifest (D075), and then, in the
   order of D107, the release indexes, the paper preflight, the cross-gzip

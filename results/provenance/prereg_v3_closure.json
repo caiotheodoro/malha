@@ -1,0 +1,2982 @@
+{
+ "schema": "malha-prereg-v3-closure/1",
+ "what": "Every object the recorded prereg-v3 tag reaches, written by scripts/prereg_v3_closure.py export --write from the repository that holds the tag; not edited by hand. Tag, commit and tree objects are here in full, each filed under its identifier. Files are named by identifier and resolved from this tree, from the embedded directory or from a commit on the public remote. The gate scan is the release key-shape and privacy scan over every file of every commit; it holds no matched text. Nothing here is a date: the times in the objects were written by the machine that made them.",
+ "tag": {
+  "name": "prereg-v3",
+  "object": "301e2b3118b1b9a5cff44b753081c7b0c6efa9b4"
+ },
+ "blob_dir": "results/provenance/prereg_v3_closure_blobs",
+ "objects": {
+  "0642f769b11b96154c2ba01a93d0aef7e4c98b9f": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IC5naXRpZ25vcmUAQuN2/1QcxLT/+gOyLXGXX5UcLecxMDA2NDQgLnplbm9kby5qc29uAH/2vjQIBWKeAYhZkOcIsa7OJbo/MTAwNjQ0IEFHRU5UUy5tZAA62xMmyIWiLiPnVGs2LUYwUDYK2DEwMDY0NCBDSVRBVElPTi5jZmYAntT7W7BwHMGUF3mdh24sYdAfLfQxMDA2NDQgQ09OVFJBQ1RTLm1kABAtKEmqVbpL4GiBmJv/M87KLilJMTAwNjQ0IExJQ0VOU0UAV7yIoVoO6CZsJZsmZ+ZGCNP34pIxMDA2NDQgTWFrZWZpbGUAe3czQPYTu8JiQDpIR0cRMX6uMtkxMDA2NDQgUFJFLVJFR0lTVFJBVElPTi1WMi5tZAAmsrssZMotGd3m1ccZzfNwv2bNrTEwMDY0NCBQUkUtUkVHSVNUUkFUSU9OLm1kAGiGgoFkYIYXCZXa1hGBfgeDrxq2MTAwNjQ0IFJFQURNRS5tZAD8X8hcQBUjuy36K9v1cSjbK2otRDQwMDAwIGRhdGEA43LCnph6twG51h49ob+yCXKVjOo0MDAwMCBkb2NzAFUmrmgNnQWtxi1w4v3o0rPUZr8ZMTAwNjQ0IGxsbXMudHh0AKXzso7TDVePzpTCJSDYJkRAD9vKNDAwMDAgcGFwZXIAiJSeUviCLk5OU+Q3YlH76AIXZB8xMDA2NDQgcHlwcm9qZWN0LnRvbWwASfPhw+1z4iPtOFb4jkxNHkiRySk0MDAwMCByZXN1bHRzACBKKgxUZuTl2fAilIKexFyqpgLrNDAwMDAgc2NyaXB0cwAHVTgcE53qeZHUm+KcGWNpqIRXRTQwMDAwIHNyYwC4FVWNKiWK1Xw3rJq582U2/JTr2TEwMDY0NCB0YXhvbm9teS5qc29uAD8PYN/9pT27zY250gtwMF7bS4xlNDAwMDAgdGVzdHMARarCbtslE2Amx6DYrHu6lo2sYQ00MDAwMCB0cmFpbmluZwDDc7YvbRf5jy7WY/rUeIrCkegmfTEwMDY0NCB1di5sb2NrAHeCBuMSsim6vCHPyXEeubZS4eJB"
+  },
+  "070456a8e3fb51c6c6046d1d4dccbac637479c47": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGhlYWRsaW5lLnRleABUr4oTT3iC0/0r3szRasQfk2sZSTEwMDY0NCBxd2VuX2V2YWwudGV4APhh8NG88mXtXDXnXf44qUOezO/SMTAwNjQ0IHJlZ2ltZS50ZXgA0mmezlSTxOaFaQInYMIeOnoyvPMxMDA2NDQgc2xpY2UudGV4AHhSZKk4EklE0OYb7G4pCloRnCGAMTAwNjQ0IHRheG9ub215LnRleACwPNShLJMk1XP06Wv/aGxMm1ioCjEwMDY0NCB2Ml9hcGlfY29zdHMudGV4ABwNrlce0QrvpiAwTGjb34AJ8llKMTAwNjQ0IHYyX2NvbnRyYXN0cy50ZXgA24+X9Cg3xM7vMz0SXWpUC6qFjgcxMDA2NDQgdjJfcHJpbWFyeV9ncmlkLnRleACydp7dOWQi6IwltTfSAKHSsEuATDEwMDY0NCB2Ml9zY2FuX25vaXNlLnRleABGewqhTVT2ui0l8GxNaTjYN57uPzEwMDY0NCB2Ml9zZW5zaXRpdml0eV9oMS50ZXgA72hJWFlB1sNb7zcfe6GctSevg8Q="
+  },
+  "0755381c139dea7991d49be29c196369a8845745": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGJ1aWxkX3YyX3RhYmxlcy5weQATVQ4nJUhxUQx7HBq49aw5zDT01DEwMDc1NSBjaGFpbl9kZWVwc2Vlay5zaACEQkEnopDD8Cb8m3eoiOpw6M1TvzEwMDc1NSBjaGFpbl9ldmFsX3RoZW5fZ3Jwby5zaACHDtUvnvXzDO7zftYvGaQ3YnCvXjEwMDc1NSBjaGFpbl9nZW1pbmlfcGVyc2lzdGVudC5zaADdTxVmr4PVeNJ1N1KD+avok0q6rTEwMDc1NSBjaGFpbl9ub2lzZV9tYXRyaXguc2gAGcfCCC5rjfpjKDjh3IbNamkhLEcxMDA3NTUgY2hhaW5fc2Z0X2V2YWwuc2gARehyYBrwp1wlqPeh8pSyXeFrT6MxMDA3NTUgY2hhaW5fdjIxX2FwaS5zaAConRneb1yMthu0bZVaAcz+y1RRzDEwMDc1NSBjaGFpbl92MjFfZ3B1LnNoAChNmhXpRJj0WKxOeyosTHQ/jkK+MTAwNjQ0IGN1cmF0ZV90cmFjZXMucHkAbF3o7QQ1e0eUiVmXKmJlXoVuBNgxMDA2NDQgY3VyYXRlX3YyX3RyYWNlcy5weQCq7xw3NzQJV3IAQq/swwXdV1qAwjEwMDY0NCBleHBvcnRfcmVsZWFzZV9zbmFwc2hvdC5weQASfY3AzCdaWVjpgtYxYTs2LF3pdDEwMDY0NCBleHRyYWN0X3NwZWMucHkAOAehn22YOdflNSmBcNyuBTYLQSUxMDA2NDQgZmlsdGVyX3YyMV9sZWFrZnJlZS5weQC4IHLu2FDzSVzJKcUEMP8Ov0ldITEwMDY0NCBncnBvX2tlcm5lbF90cmFpbi5weQDFytPQG2w0yQV36prPlnpEl+GZezEwMDY0NCBncnBvX3N0YW5kYWxvbmUucHkAQLhlWl8XnflUqvgGnMbWG0K209UxMDA2NDQgZ3Jwb192Ml9rZXJuZWwucHkABg7QehICtoge7mdJnTXny6S0C580MDAwMCBrYWdnbGUAapVwHRVxs6ZMIT8WLb0+o9oH7WsxMDA2NDQgbWVhc3VyZV9jaXRhdGlvbl9zdHVmZmluZy5weQAv7LficIjE8km/W9PVGjohUF5/aDEwMDY0NCBtZWFzdXJlX3NjYW5faW52ZW50b3J5LnB5AKo41g5s/7MBBFC+0/bs6voLQYPYMTAwNjQ0IG1vZGFsX2pvYi5weQBn/U5CUK9INB3gDrwX9vkDZX54iTEwMDY0NCBtb2RhbF92Mi5weQD9kXfXXqq2Id/dlgY//W9wKnSDhjEwMDY0NCBwYWNrYWdlX2FyeGl2LnB5AFvFPsnXHUPXfpXLmeO0HY7cqprcMTAwNjQ0IHBsb3RfdjIxX2Nyb3Nzb3Zlci5weQDiBLrZyRFmur3zQNuACbJbs2VqaTEwMDY0NCBxd2VuX2V2YWxfa2VybmVsLnB5AK/id4GM94qBa3Xko0SFuaMK2n9wMTAwNzU1IHJ1bl92MjFfYWxsLnNoABJvAWO5k4Mqru5Q59ThJz1OjeC2MTAwNjQ0IHJ1bl92Ml9hYmxhdGlvbi5weQDGCKuABOdbITc5prri8fCdsYcuWDEwMDY0NCBydW5fdmxtX29jcl9mbG9vci5weQAXwU1i06ikOWui2IQhSqwXmtJ98jEwMDY0NCBzZnRfc3RhbmRhbG9uZS5weQCdlRGzDK3khqbiRRE+z/aGbAh52jEwMDY0NCBzZnRfdjJfa2VybmVsLnB5AHjhploUy643NGr2B9zE6XUByFtWMTAwNjQ0IHN5bnRoX2V4cGVydF90cmFjZXMucHkAJ48HCGezi2ig6+7wlEajnJOF9QE="
+  },
+  "08de5564eb6b790ccaacab50bae33c88835b8fff": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGFwaV9jb3N0cy50ZXgAHA2uVx7RCu+mIDBMaNvfgAnyWUoxMDA2NDQgY29udHJhc3RzLnRleADbj5f0KDfEzu8zPRJdalQLqoWOBzEwMDY0NCBwcmltYXJ5X2dyaWQudGV4ALJ2nt05ZCLojCW1N9IAodKwS4BMMTAwNjQ0IHNjYW5fbm9pc2UudGV4AEZ7CqFNVPa6LSXwbE1pONg3nu4/MTAwNjQ0IHNlbnNpdGl2aXR5X2gxLnRleADvaElYWUHWw1vvNx97oZy1J6+DxA=="
+  },
+  "0d492a6a4fce9f777cc490fc5c37fced43183bae": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGFuYWx5c2lzLmpzb24AVl2EuVr3u8FsG/GmOL0IGyBlrQIxMDA2NDQgY2l0YXRpb25fc3R1ZmZpbmcuanNvbgAfSagg+X1fUGucDnfZzKEgRnofZjEwMDY0NCBlcGlzb2Rlc184Yi5qc29ubABeTV1WOP+QTyVMpRnXQK9Lp2etIDEwMDY0NCBlcGlzb2Rlc19hcGkuanNvbmwAhgtV+jSdSEURCPjORlsm0RsHAdsxMDA2NDQgZXBpc29kZXNfc2NyaXB0ZWQuanNvbmwAWdLkAWyfQL/Qu2DzzjHJMDhHDEUxMDA2NDQgZXBpc29kZXNfdjIxLmpzb25sAKTSUNdM9ZsOnVn0JLcM/ks89CYEMTAwNjQ0IGVwaXNvZGVzX3YyMV9sZWFrZnJlZS5qc29ubACyuwc1kxDCFXaXvVN4uXnGT1sn9zEwMDY0NCBlcGlzb2Rlc192MjFfbGVha2ZyZWVfY3VyYXRlZC5qc29ubAABnzC8rsmIM2sjFx8fi/SMJ3+qRTEwMDY0NCBleHBlcnRfcmVwb3J0Lmpzb24An99JWia8ZdxUUKozuIy1pTTTiRUxMDA2NDQgb3JhY2xlX2dhdGUuanNvbgDtAZuqGN2Wdo51aJ8mxygbFReviTEwMDY0NCBxd2VuOGJfcG9zdGZpeF9hbmFseXNpcy5qc29uAHe6ZDBbC+eA9H6Oxi73j+PYWNODMTAwNjQ0IHNjYW5faW52ZW50b3J5X3NoYXBlLmpzb24AcHvKtJ4VqoMCYw6hSnjBUo6kPIoxMDA2NDQgc2Z0X3RyYWNlc19leHBlcnQuanNvbmwAIwIjlPRL88ncwTMuFUbgMPLLbq40MDAwMCB0YWJsZXMACN5VZOtreQzKrKtQuuM8iINbj/80MDAwMCB0cmFpbl90cmFqAGG3/aLj9rKC7A5KQhCcqZvvv7IuNDAwMDAgdmxtX29jcgC+jdV+MeriutE4VQAwKMWdsH5LBQ=="
+  },
+  "0ed77edad628ea374d34eb9ff8eb571b4be80be8": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AOITDAn/52EXvddE1o+oD1zLTo/qMTAwNjQ0IGJhc2UucHkAGCmJCSUlrWUjb4Rq3VKBfMPivIkxMDA2NDQgcGVyZmVjdC5weQBfugB/zSjRsYmsPZtBOuqACsSIqjEwMDY0NCB0ZXNzZXJhY3QucHkAG28UOxA8HT3VviSXJbxi7Sq+VFk="
+  },
+  "1d357b460420d395c30bdf9bc5fc271c54628116": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGhlYWRsaW5lLnRleABUr4oTT3iC0/0r3szRasQfk2sZSTEwMDY0NCBxd2VuX2V2YWwudGV4APhh8NG88mXtXDXnXf44qUOezO/SMTAwNjQ0IHJlZ2ltZS50ZXgA0mmezlSTxOaFaQInYMIeOnoyvPMxMDA2NDQgc2xpY2UudGV4AHhSZKk4EklE0OYb7G4pCloRnCGAMTAwNjQ0IHRheG9ub215LnRleABHa8swwzCQhmXj6yqxoNKRHE5nHzEwMDY0NCB2Ml9hcGlfY29zdHMudGV4ABwNrlce0QrvpiAwTGjb34AJ8llKMTAwNjQ0IHYyX2NvbnRyYXN0cy50ZXgA24+X9Cg3xM7vMz0SXWpUC6qFjgcxMDA2NDQgdjJfcHJpbWFyeV9ncmlkLnRleACydp7dOWQi6IwltTfSAKHSsEuATDEwMDY0NCB2Ml9zY2FuX25vaXNlLnRleABGewqhTVT2ui0l8GxNaTjYN57uPzEwMDY0NCB2Ml9zZW5zaXRpdml0eV9oMS50ZXgA72hJWFlB1sNb7zcfe6GctSevg8Q="
+  },
+  "204a2a0c5466e4e5d9f02294829ec45caaa602eb": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGNsYXNzX3NsaWNlLmpzb24A2iAi/KhFOZI+j72ilFSyekxCSf4xMDA2NDQgZmlyc3RfbnVtYmVycy5qc29uADJOqakehiu7FYfxLkvXHGeQBXC2MTAwNjQ0IGxvc3NfcHJvZmlsZV9zZW5zaXRpdml0eS5qc29uALmQv7c0EuOe4kpZKa9EaDriebt7MTAwNjQ0IHF3ZW5fZXZhbF9iYXNlX3Jvd3MuanNvbgAJwt6VZeO5Oq+yMIeAy7fCBln3bzEwMDY0NCBxd2VuX3NmdF9wcm9iZS5qc29uAOW3NN23z7XzeASSJBm953J1RYuRMTAwNjQ0IHJvbGxvdXRfYzJfZHNfazNfMzBfbWVyZ2VkLmpzb24AWIuUV1nicy8DoEIqd0wcauc6V6gxMDA2NDQgcm9sbG91dF9jMl9kc19rM18zMGEuanNvbgB1YZMSKKIbTFeJI/o3+fOUq+j1njEwMDY0NCByb2xsb3V0X2MyX2RzX2szXzMwYi5qc29uALtraeqSZv0vV6TDSqIZXPChHVPZMTAwNjQ0IHJvbGxvdXRfYzJfZHNfazNfMzBjLmpzb24AIRSXp60PZAYx7LyDJK6qpsscY+AxMDA2NDQgcm9sbG91dF9jMl9oMl9rMy5qc29uAF1rdaX7Z5XhKqfgt4bhvKWD9O+OMTAwNjQ0IHJvbGxvdXRfYzJfaDJfazNfMzAuanNvbgAYtiAj0mRoo/TrxHwr6DeGmqCEgTEwMDY0NCByb2xsb3V0X2MyX2szLmpzb24AaV3uv9BysPKuTSrfyanJpcmca60xMDA2NDQgcm9sbG91dF9jMl9wcm9fazMuanNvbgBXEnqXP1O2XSbA5+3rzSzpEDOL6zEwMDY0NCByb2xsb3V0X3BpbG90Lmpzb24ADV3IkOaGTCkn6Sn1p5VsRjq4KWMxMDA2NDQgcm9sbG91dF9zbW9rZS5qc29uAEgapLrGP97S9wA2NUNJ3uD0Mn9EMTAwNjQ0IHJvbGxvdXRfc3Vic3RhbnRpdmUuanNvbgCaSdM9cbcn0r8eNV4Y7LgQUzmiGDQwMDAwIHYyAIMpuBeQErsZHqQY7tV600kuX29j"
+  },
+  "23e95a464fa9e5dc2cddcd1c0f0b367af9085a6e": {
+   "type": "commit",
+   "b64": "dHJlZSA5ZDRiMTYxZTAzNGFhYzVlODEzMDJmZTlmNWQ4NWEwOGRmZGU0NjMwCnBhcmVudCBlYjQ1OWMyM2NiNmEzODA3MmE1OWFhOGNkNWE2YWI4MDJjNjAzY2RjCmF1dGhvciBDYWlvIFRoZW9kb3JvIDw0ODQ2Mjk3NCtjYWlvdGhlb2Rvcm9AdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2MDE5NTUwICswMDAwCmNvbW1pdHRlciBDYWlvIFRoZW9kb3JvIDw0ODQ2Mjk3NCtjYWlvdGhlb2Rvcm9AdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2MDE5NTUwICswMDAwCgpwcmVyZWctdjMgZnJlZXplOiBnZW5lcmF0b3IgMi4yLCBmbG9vciBhcm1zLCBoeWJyaWQgcHJlLXBhc3MsIHN1YnRsZSBvcmFjbGUgZ2F0ZSwgcnVubmVyLCBmcm96ZW4gUFJFLVJFR0lTVFJBVElPTi1WMwoKSW1wbGVtZW50YXRpb24gc3RhdGUgYXQgdGhlIHYzIHJlZ2lzdHJhdGlvbi4gTm8gd29ybGQgb2Ygc2VlZHMgNjAxLTY2MCBvcgo3MDEtNzMwIGV4aXN0cyBhdCB0aGlzIGNvbW1pdC4gU2VlIGRvY3MvREVDSVNJT05TLm1kIEQwNTMuCg=="
+  },
+  "254f84f348321949332ec27ce84e9f74cb3dc0ae": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IFYyMl9IT09LUy5tZABHUFArfDMK4n+BO14TsBoVRxiYGjEwMDY0NCBibG9nLm1kAMaMQqbYCZRtl+7o+xIhbTFzCl/fNDAwMDAgZmlndXJlcwByNzwau6FnRQGzWIVdQPegVkQSWTEwMDY0NCBtYWxoYS5wZGYAb6KyrnqvLFJVovHjXDZUqX6rvtwxMDA2NDQgbWFsaGEudGV4AP983llRIgKhAXyxajviaMzcEX58MTAwNjQ0IG1hbGhhX3YyMl9kcmFmdC5wZGYAPmnKwL/vtGvClVPgDKniP+ZX9CQxMDA2NDQgbWFsaGFfdjIyX2RyYWZ0LnRleABOwexELdEP6kuSkuHJlRXb6aquJTEwMDY0NCByZWZzLmJpYgB0Ej5duFjRv2s+rs9cKhuAMHAuRjQwMDAwIHRhYmxlcwAdNXtGBCDTlcML35vF/CccVGKBFg=="
+  },
+  "298598e7fb8dcf0c22d9c75fa339dd8e8e0a22ef": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGZpZzE0LnB5AIEPKqR3nyGfCpk3YMmWXULCAbiNMTAwNjQ0IGZpZzFfcGlwZWxpbmUucGRmADev40RcY/dsuxhL9MhezZhLIP0ZMTAwNjQ0IGZpZzIucHkABdfAbLgS9NdcUy/Bb9GyIz1SY5wxMDA2NDQgZmlnMl9yZWdpbWVfbWFwLnBkZgBP5iuv9LmKADK4IZQsyX1nwKmJBzEwMDY0NCBmaWcyX3JlZ2ltZV9tYXAucG5nAOY9amG7Sy+0C7v8NcWT+Gz5kM1mMTAwNjQ0IGZpZzMucHkAZgmxZcVL/BeAN180Mq1Jr7OAHroxMDA2NDQgZmlnM19mYWlsdXJlX2dlb21ldHJ5LnBkZgA9qTORSyGnTJGZ/Y18g13Nf0u7ajEwMDY0NCBmaWczX2ZhaWx1cmVfZ2VvbWV0cnkucG5nADcCdQQbt5r88OogXRG+BI9EkB2eMTAwNjQ0IGZpZzRfY29sbGFwc2UucGRmAF1KW9LDEOM3WTwxbQouYmUK4N3HMTAwNjQ0IGZpZzRmaXgucHkAvOvTo2+8V7xIMTgm9rqnzsP/uS0xMDA2NDQgbWFsaGEtcGFwZXIubWQAq8gWgU22VqNCSIihnUc4jyYuBuAxMDA2NDQgbWFsaGEudGV4ABjStftZhTNtZOWDSvUkE6NifzJX"
+  },
+  "2e0bb18b1257f56b17acb4e5cc11e79a234d5e64": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AOad4puy0dZDS4sprnda2MLkjFORMTAwNjQ0IGFybXMucHkAGVlYwABPxOp24x4anvsAUuM3yy0xMDA2NDQgbG9zcy5weQBJGUQ2XUiPeXHqv2LZW0Lux/0m+DEwMDY0NCBydW5uZXIucHkAdXRkFw+bPgRzzj/Oq/0PPfiLGuIxMDA2NDQgc2NvcmVyLnB5AHQLlEbd+Mfc5rv0vKxQo7F9nCll"
+  },
+  "301e2b3118b1b9a5cff44b753081c7b0c6efa9b4": {
+   "type": "tag",
+   "b64": "b2JqZWN0IDIzZTk1YTQ2NGZhOWU1ZGMyY2RkY2QxYzBmMGIzNjdhZjkwODVhNmUKdHlwZSBjb21taXQKdGFnIHByZXJlZy12Mwp0YWdnZXIgQ2FpbyBUaGVvZG9ybyA8NDg0NjI5NzQrY2Fpb3RoZW9kb3JvQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5NjAxOTU2MyArMDAwMAoKcHJlcmVnLXYzOiBQUkUtUkVHSVNUUkFUSU9OLVYzLm1kIGZyb3plbiBiZWZvcmUgYW55IGdlbiAyLjIgd29ybGQgb2Ygc2VlZHMgNjAxLTY2MCAvIDcwMS03MzAgZXhpc3RzCg=="
+  },
+  "32a69d8fa4e2c747e637aee7a234c19879ac57df": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IERFSkFWVS1MSUNFTlNFLnR4dADfUsFwm+oXEQTUG/CEMT6kNIWEIzEwMDY0NCBEZWphVnVTYW5zLUJvbGQudHRmAG1l+n3EGuj/rnekqEOnO6Mf/XjHMTAwNjQ0IERlamFWdVNhbnMudHRmAOX37szkO+Qf8HA+2Z4VUwKbhJ8UMTAwNjQ0IERlamFWdVNhbnNNb25vLnR0ZgD1eGAi8YIWtMWcb7DGNLUsi255kA=="
+  },
+  "35724aedb2801af9c6e7ff148b7e031ba303b6db": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5ADaw7j5wAuRs6ILEXi7mwbMcDg7QMTAwNjQ0IGNsaS5weQAC2ZHfo2q7PXXbFyinpmNeSmJGrTQwMDAwIGRhdGEAdfw3lSkPB4mG/flGuhmRZFRQgJk0MDAwMCBlbmdpbmUAl7VYkYqo6p/e7sJX3Q73GHu5p+w0MDAwMCBlbnYA5GgNjfigs+/VLFDE7hQUZZ70kFU0MDAwMCBldmFsAGVoQIEbmLz/wO/Xc8bKUvlr3ojtNDAwMDAgZm9yZ2UA5GS8JeEKJMgY/KZFKOmNfKKpwEU0MDAwMCBsZWRnZXIAxMl7ytRFh9JNbGglhmlH363gwrQ0MDAwMCBtb2RlbAB3N9X9iminCdu1M3LHtv20e21GbzQwMDAwIG9jcgD1gn30+t0ZFAVKUW+szBnj4V5WdTQwMDAwIG9yYWNsZQB7ZhJErn1JjcNoJI6g+tdDpyHgAzEwMDY0NCByZWNvcmRzLnB5ANqH9rc93QGBmKURkzKnzY77V0QMMTAwNjQ0IHNwZWMucHkA8qtQLgij7s1vsJelYPJ7aZbinyo0MDAwMCBzcGVjX2RhdGEA3Ob0zTjTGFtJtmYoFAUqZDPJxlY="
+  },
+  "390deeb01724957784368bc616b69f29339259dd": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGNsYXNzX3NsaWNlLmpzb24A2iAi/KhFOZI+j72ilFSyekxCSf4xMDA2NDQgZmlyc3RfbnVtYmVycy5qc29uADJOqakehiu7FYfxLkvXHGeQBXC2MTAwNjQ0IGxvc3NfcHJvZmlsZV9zZW5zaXRpdml0eS5qc29uALmQv7c0EuOe4kpZKa9EaDriebt7MTAwNjQ0IHF3ZW5fZXZhbF9iYXNlX3Jvd3MuanNvbgAJwt6VZeO5Oq+yMIeAy7fCBln3bzEwMDY0NCBxd2VuX3NmdF9wcm9iZS5qc29uAOW3NN23z7XzeASSJBm953J1RYuRMTAwNjQ0IHJvbGxvdXRfYzJfZHNfazNfMzBfbWVyZ2VkLmpzb24AWIuUV1nicy8DoEIqd0wcauc6V6gxMDA2NDQgcm9sbG91dF9jMl9kc19rM18zMGEuanNvbgB1YZMSKKIbTFeJI/o3+fOUq+j1njEwMDY0NCByb2xsb3V0X2MyX2RzX2szXzMwYi5qc29uALtraeqSZv0vV6TDSqIZXPChHVPZMTAwNjQ0IHJvbGxvdXRfYzJfZHNfazNfMzBjLmpzb24AIRSXp60PZAYx7LyDJK6qpsscY+AxMDA2NDQgcm9sbG91dF9jMl9oMl9rMy5qc29uAF1rdaX7Z5XhKqfgt4bhvKWD9O+OMTAwNjQ0IHJvbGxvdXRfYzJfaDJfazNfMzAuanNvbgAYtiAj0mRoo/TrxHwr6DeGmqCEgTEwMDY0NCByb2xsb3V0X2MyX2szLmpzb24AaV3uv9BysPKuTSrfyanJpcmca60xMDA2NDQgcm9sbG91dF9jMl9wcm9fazMuanNvbgBXEnqXP1O2XSbA5+3rzSzpEDOL6zEwMDY0NCByb2xsb3V0X3BpbG90Lmpzb24ADV3IkOaGTCkn6Sn1p5VsRjq4KWMxMDA2NDQgcm9sbG91dF9zbW9rZS5qc29uAEgapLrGP97S9wA2NUNJ3uD0Mn9EMTAwNjQ0IHJvbGxvdXRfc3Vic3RhbnRpdmUuanNvbgCaSdM9cbcn0r8eNV4Y7LgQUzmiGDQwMDAwIHYyAA1JKmpPzp93fMSQ/Fw3/O1DGDuuNDAwMDAgdjIyAKcfTUTCpvrx5l3ZWTC3rCgUHjHN"
+  },
+  "3a9a77d521a35b4322202d332b80e22d8950e1d3": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5ADaw7j5wAuRs6ILEXi7mwbMcDg7QMTAwNjQ0IGNsaS5weQDOV2UmSSt4AsbE4GW4sgPVwFp5UDQwMDAwIGRhdGEAdfw3lSkPB4mG/flGuhmRZFRQgJk0MDAwMCBlbmdpbmUAl7VYkYqo6p/e7sJX3Q73GHu5p+w0MDAwMCBlbnYAVW9F3c5aKq6d77vc+9bvzhJGx0A0MDAwMCBldmFsAC4LsYsSV/VrF6y05cwR55ojTV5kNDAwMDAgZm9yZ2UA33EkaXtD50JjF90ZeZYxU8S8Tz00MDAwMCBsZWRnZXIAthtAylH7RjdWCJEP+p8hg+Qroso0MDAwMCBtb2RlbADoLmBOeEd/7WJxW7E7ypzuuaAhVDQwMDAwIG9jcgAO137a1ijqN00065/461cbS+gL6DQwMDAwIG9yYWNsZQBgZhxgTfxkZNBFbjax3WrafpIezzEwMDY0NCByZWNvcmRzLnB5ANqH9rc93QGBmKURkzKnzY77V0QMMTAwNjQ0IHNwZWMucHkA8qtQLgij7s1vsJelYPJ7aZbinyo0MDAwMCBzcGVjX2RhdGEA3Ob0zTjTGFtJtmYoFAUqZDPJxlY="
+  },
+  "45aac26edb25136026c7a0d8ac7bba968dac610d": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IHRlc3RfZGV0ZXJtaW5pc20ucHkAQiG8wh4YBtt9XFEdMH6ADTra120xMDA2NDQgdGVzdF9lbnZfdjIucHkAk5u3YzXkM7FMqesIdw1btsMp5UMxMDA2NDQgdGVzdF9mbG9vcnMucHkAojCYVlJjfeNmpNkcJLoQWwa5/OoxMDA2NDQgdGVzdF9pc29sYXRpb24ucHkAPECW4rZuHBinfdxirYAK8bYM6yIxMDA2NDQgdGVzdF9sZWRnZXIucHkAFGjldI3EFvLYzOHpl/zUWZlX0cExMDA2NDQgdGVzdF9vY3JfcnVsZXMucHkA9nSd5wlujefskUedMGqNSZ5+b78xMDA2NDQgdGVzdF9vcmFjbGVfZ2F0ZS5weQBgQyTkqLpvshbRvbrhRsed551rejEwMDY0NCB0ZXN0X3JlY29yZHNfc3BlYy5weQAVIVnmom/i6/x+V25QM9y36EgndTEwMDY0NCB0ZXN0X3NjYW5zLnB5ADHUztyO52lwler6i8OsUgQQfnsqMTAwNjQ0IHRlc3Rfc2NvcmVyLnB5AOgD66bvRamyWPzBsbEAX94+vsBZMTAwNjQ0IHRlc3Rfc3BlZF9yZW5kZXIucHkA+YgM9KdL9ip/Izz/E9UicfBSqg0xMDA2NDQgdGVzdF9zcWxfaW5kZXgucHkANeUmpfy1SNoj7XCOlM8mZY4RfNM="
+  },
+  "499a2e5478e32704f7a66f421bc364404e7261f9": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGVjZF9yZWdpc3Ryb3MucHkAkoWFcjkGx6iepftXev5D0lmj1nQxMDA2NDQgZWZkX2NvbnRyaWJfcmVnaXN0cm9zLnB5APwXYrV3y9PjT6PlsOuWT7B6XR3w"
+  },
+  "5526ae680d9d05adc62d70e2fde8d2b3d466bf19": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IEFSQ0hJVEVDVFVSRS5tZADq0cKvvYvpcoqUag+blNQTL+QyNTEwMDY0NCBBUlRJQ0xFLm1kAF1u4UM5RaeJZQPRP+T8P0xVmy16MTAwNjQ0IENPVkVSQUdFLm1kAPKRc5AQeOzpDFuIxrq9pDeCWXaAMTAwNjQ0IERBVEFTRVQtQ0FSRC5tZABfbKTKQdOZDtP2CtyfVu3a12AgWzEwMDY0NCBERUNJU0lPTlMubWQA+GMpxdv5k2FRWu4dy3xDGzcKtAkxMDA2NDQgRU5WLUNBUkQubWQAxVe9X3Sq/HUOQEXhKFCy/dv7TYExMDA2NDQgRVRISUNTLm1kAGnTLUE/DfW3JVtEYRtMyo4IbC0NMTAwNjQ0IEdSUE8ubWQArbBiLo5qC5sbA/ny3Vr0NQO65JgxMDA2NDQgSEFORE9GRi5tZAA/iyKARGvRp2f21nFXP1aPi9UgazEwMDY0NCBMSU5FQUdFLm1kAFXRNpYwTvqq9SZXUveLKARoZnUTMTAwNjQ0IE1FVEhPRC5tZADx++Zkt+tkzBjp+OVJ7p7wg35ZBjEwMDY0NCBSRUQtVEVBTS5tZAB9DkvyVqyW8kpN6EY0SXdkq9pvmzEwMDY0NCBSRVBST0RVQ1RJT04ubWQA6STfIbfidax9VtsXyy80ROyyYbkxMDA2NDQgUlVCUklDLm1kAL/lKqw/DBWk7HPh2KMl3GLMFO0DMTAwNjQ0IFNVUlZFWS5tZAAlTXWPBriF5kQ8r/Z8HvFnrSyZcTEwMDY0NCBUUkFJTklOR19ESUFHTk9TVElDLm1kAHFLBoMvVoXFA2retLfKubAKP94BMTAwNjQ0IFYyX1BMQU4ubWQAqzNMvYjy6dJ1Y88zBsvWB30yjR4xMDA2NDQgVjJfU1RBVFVTLm1kAAL80tXtawFRaz9gdklA+KMvJzbKNDAwMDAgYXJ0aWNsZQAphZjn+43PDCLZx1+jOd2Ojgoi7zEwMDY0NCBtZXRob2RvbG9neS5tZADh50U7z/j7X8m+IHP4+nmcCl7hqg=="
+  },
+  "556f45ddce5a2aae9defbbdcfbd6efce1246c740": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AOad4puy0dZDS4sprnda2MLkjFORMTAwNjQ0IGVudi5weQAoO4m88t0zJZnXpzl6vyZc4Rbh9DEwMDY0NCBzY2hlbWEucHkA6rgPCbSOIYQSm30v75Sx+K0DNxcxMDA2NDQgc2VydmVyLnB5AFRJg3StR16VxiaFOO1BeoyI21TUMTAwNjQ0IHNxbF9pbmRleC5weQDPe/pxtn2rnGBj6u0kJJCmxtEC8g=="
+  },
+  "60661c604dfc6464d0456e36b1dd6ada7e921ecf": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AOad4puy0dZDS4sprnda2MLkjFORMTAwNjQ0IG9yYWNsZS5weQCMVjVocSO9eWNqhTylQ1o9k+VDZQ=="
+  },
+  "61b7fda2e3f6b282ec0e4a42109ca99befbfb22e": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IHNlZWQzMDEuanNvbmwA268DEhWSAig8Yp9e65uVtOz2aBkxMDA2NDQgc2VlZDMwMS5tZXNzYWdlcy5qc29uANeF5aIEcV8v/n5YDc3MdUZ4AjXHMTAwNjQ0IHNlZWQzMDIuanNvbmwAV5a0o0EMNsFlk2WeXnKHwLKNhkoxMDA2NDQgc2VlZDMwMi5tZXNzYWdlcy5qc29uAAmlw8/RMyVPHlxElk09h5PZbR/yMTAwNjQ0IHNlZWQzMDMuanNvbmwAgAwBiI0MtFA+L8F8h0eB9m3xKCExMDA2NDQgc2VlZDMwMy5tZXNzYWdlcy5qc29uABcpCJqtRkGPlg1HOlTwSbaPQaxvMTAwNjQ0IHNlZWQzMDQuanNvbmwAFqKfHeQptt3bdJm9kO2RHVlupeIxMDA2NDQgc2VlZDMwNC5tZXNzYWdlcy5qc29uAJcMh+uYad3dnX2wgThZJUVCR8ucMTAwNjQ0IHNlZWQzMDUuanNvbmwA76/pYVUyoOgEiaydhpCzLzA+WAwxMDA2NDQgc2VlZDMwNS5tZXNzYWdlcy5qc29uAPnq7ldNMpPXYwJoi7pEz0Rzf0K2MTAwNjQ0IHNlZWQzMDcuanNvbmwAGJtJY8/DHIH9FdxsSkMeTeecE0cxMDA2NDQgc2VlZDMwNy5tZXNzYWdlcy5qc29uAO3SdtClv4HNOYxMOYQqKtjJZhHhMTAwNjQ0IHNlZWQzMDguanNvbmwAdQCbH6V+g3hnSKBYGKUXyssJRo4xMDA2NDQgc2VlZDMwOC5tZXNzYWdlcy5qc29uAKuok0eC/8VIQ6aZ9rqfZ2WOIitmMTAwNjQ0IHNlZWQzMDkuanNvbmwA+DjGNUBnredTk0TZVpPCyI9ScmQxMDA2NDQgc2VlZDMwOS5tZXNzYWdlcy5qc29uAGBOi8x+iT4B3pel3D9R5ltlfjdMMTAwNjQ0IHNlZWQzMTAuanNvbmwAhxWI4RYWST9uKDuSNDZY4BY2VmUxMDA2NDQgc2VlZDMxMC5tZXNzYWdlcy5qc29uANggbQwP9DfF/vX4O3K5TPOhpVDkMTAwNjQ0IHNlZWQzMTEuanNvbmwAc9TtY3A2nqX9/3+vgt8+gizXBaoxMDA2NDQgc2VlZDMxMS5tZXNzYWdlcy5qc29uAMgtvWRrZg0G7vfLbKyaAle3IUe+MTAwNjQ0IHNlZWQzMTIuanNvbmwAypsua3ZuCN8au1Ew5MV0hLSAb0QxMDA2NDQgc2VlZDMxMi5tZXNzYWdlcy5qc29uAFm7cearVU3QjErKE6JC2Mj9aiZVMTAwNjQ0IHNlZWQzMTMuanNvbmwAQo9ByXWcHB0KqvCTRIeEdcfcEikxMDA2NDQgc2VlZDMxMy5tZXNzYWdlcy5qc29uAA2B7yeiksLazHEf7lsaBOYvIOAt"
+  },
+  "656840811b98bcffc0efd773c6ca52f96bde88ed": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AOad4puy0dZDS4sprnda2MLkjFORMTAwNjQ0IGFybXMucHkAtkbRU4/jhLoInFLwukqyopudqwIxMDA2NDQgbG9zcy5weQBJGUQ2XUiPeXHqv2LZW0Lux/0m+DEwMDY0NCBvY3JfZmxvb3IucHkAEO4/sgJz43syuEBxj4mZAiGxiqYxMDA2NDQgcHJlcHJvY2Vzcy5weQA38MssCoJdpsqmO0BRfB72wq9X7DEwMDY0NCBydW5uZXIucHkAdXRkFw+bPgRzzj/Oq/0PPfiLGuIxMDA2NDQgc2NvcmVyLnB5AHQLlEbd+Mfc5rv0vKxQo7F9nCll"
+  },
+  "65963f0506113579ae4d07f94d30872ce6e11fd0": {
+   "type": "tree",
+   "b64": "NDAwMDAgbWFsaGEANXJK7bKAGvnG5/8Ui34DG6MDtts="
+  },
+  "6a95701d1571b3a64c213f162dbd3ea3da07ed6b": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGtlcm5lbC1tZXRhZGF0YS5qc29uAColaGHw6gtJv5SlavavzbY9zwz+MTAwNjQ0IGtlcm5lbC5weQDShELZq8rk6+1XuLDdGkPCaYHsWg=="
+  },
+  "72373c1abba1674501b358855d40f7a056441259": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGZpZzFfcGlwZWxpbmUucGRmADev40RcY/dsuxhL9MhezZhLIP0ZMTAwNjQ0IGZpZzJfcmVnaW1lX21hcC5wZGYAT+Yrr/S5igAyuCGULMl9Z8CpiQcxMDA2NDQgZmlnM19mYWlsdXJlX2dlb21ldHJ5LnBkZgA9qTORSyGnTJGZ/Y18g13Nf0u7ajEwMDY0NCBmaWc0X2NvbGxhcHNlLnBkZgBdSlvSwxDjN1k8MW0KLmJlCuDdxzEwMDY0NCBmaWc1X3YyMV9ub2lzZV9jcm9zc292ZXIucGRmALUorXcV9n6JM8aiCVVV/UYqiJmWMTAwNjQ0IGZpZzVfdjIxX25vaXNlX2Nyb3Nzb3Zlci5wbmcASrFsGA/oH8mmvmlx/c0XSZ/27xk="
+  },
+  "75fc3795290f078986fdf946ba19916454508099": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AP/0j3wK7N+mxHSoEwLBhDEFp5HjNDAwMDAgZm9udHMAMqadj6Tix0fmN67nojTBmHmsV98="
+  },
+  "7737d5fd8a68a709dbb53372c7b6fdb47b6d466f": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5ACZQUXew/AMx7CT9zfSDCaZcOGnhMTAwNjQ0IGFwaS5weQD79UI/GgcI4rSeCwV66AdiN1m6pzQwMDAwIHRyYWluAPERLxkb53sI7A5SPxW0AKmfalrG"
+  },
+  "7b661244ae7d498dc368248ea0fad743a721e003": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AOad4puy0dZDS4sprnda2MLkjFORMTAwNjQ0IG9yYWNsZS5weQDKVTpabsTvKjarpkx3nhwVONKWQA=="
+  },
+  "80275149cff5b7d46d6fe969ede53f8101f848f6": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IEFSQ0hJVEVDVFVSRS5tZADq0cKvvYvpcoqUag+blNQTL+QyNTEwMDY0NCBBUlRJQ0xFLm1kAF1u4UM5RaeJZQPRP+T8P0xVmy16MTAwNjQ0IENPVkVSQUdFLm1kAPKRc5AQeOzpDFuIxrq9pDeCWXaAMTAwNjQ0IERBVEFTRVQtQ0FSRC5tZABfbKTKQdOZDtP2CtyfVu3a12AgWzEwMDY0NCBERUNJU0lPTlMubWQAb9wNmSrdpYaU3vky1pIb+tTLl6IxMDA2NDQgRU5WLUNBUkQubWQAxVe9X3Sq/HUOQEXhKFCy/dv7TYExMDA2NDQgRVRISUNTLm1kAGnTLUE/DfW3JVtEYRtMyo4IbC0NMTAwNjQ0IEdSUE8ubWQArbBiLo5qC5sbA/ny3Vr0NQO65JgxMDA2NDQgSEFORE9GRi5tZAA/iyKARGvRp2f21nFXP1aPi9UgazEwMDY0NCBMSU5FQUdFLm1kAFXRNpYwTvqq9SZXUveLKARoZnUTMTAwNjQ0IE1FVEhPRC5tZADx++Zkt+tkzBjp+OVJ7p7wg35ZBjEwMDY0NCBSRUQtVEVBTS5tZAB9DkvyVqyW8kpN6EY0SXdkq9pvmzEwMDY0NCBSRVBST0RVQ1RJT04ubWQA6STfIbfidax9VtsXyy80ROyyYbkxMDA2NDQgUlVCUklDLm1kAL/lKqw/DBWk7HPh2KMl3GLMFO0DMTAwNjQ0IFNVUlZFWS5tZAAlTXWPBriF5kQ8r/Z8HvFnrSyZcTEwMDY0NCBUUkFJTklOR19ESUFHTk9TVElDLm1kAHFLBoMvVoXFA2retLfKubAKP94BMTAwNjQ0IFYyMl9HRU5FUkFUT1IubWQAOKAV7+WCOCa1UBYMxwErNgoCHmIxMDA2NDQgVjIyX1JVTk5FUi5tZABBxZCwO4mcz6Z2llpIV2C+Q/VaCDEwMDY0NCBWMl9QTEFOLm1kAKszTL2I8unSdWPPMwbL1gd9Mo0eMTAwNjQ0IFYyX1NUQVRVUy5tZAAC/NLV7WsBUWs/YHZJQPijLyc2yjQwMDAwIGFydGljbGUAKYWY5/uNzwwi2cdfozndjo4KIu8xMDA2NDQgbWV0aG9kb2xvZ3kubWQA4edFO8/4+1/JviBz+Pp5nApe4ao="
+  },
+  "8329b8179012bb191ea418eed57ad3492e5f6f63": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGFuYWx5c2lzLmpzb24AVl2EuVr3u8FsG/GmOL0IGyBlrQIxMDA2NDQgY2l0YXRpb25fc3R1ZmZpbmcuanNvbgAfSagg+X1fUGucDnfZzKEgRnofZjEwMDY0NCBlcGlzb2Rlc184Yi5qc29ubABeTV1WOP+QTyVMpRnXQK9Lp2etIDEwMDY0NCBlcGlzb2Rlc19hcGkuanNvbmwAhgtV+jSdSEURCPjORlsm0RsHAdsxMDA2NDQgZXBpc29kZXNfc2NyaXB0ZWQuanNvbmwAWdLkAWyfQL/Qu2DzzjHJMDhHDEUxMDA2NDQgZXBpc29kZXNfdjIxLmpzb25sAKTSUNdM9ZsOnVn0JLcM/ks89CYEMTAwNjQ0IGVwaXNvZGVzX3YyMV9sZWFrZnJlZS5qc29ubACyuwc1kxDCFXaXvVN4uXnGT1sn9zEwMDY0NCBlcGlzb2Rlc192MjFfbGVha2ZyZWVfY3VyYXRlZC5qc29ubAABnzC8rsmIM2sjFx8fi/SMJ3+qRTEwMDY0NCBleHBlcnRfcmVwb3J0Lmpzb24An99JWia8ZdxUUKozuIy1pTTTiRUxMDA2NDQgb3JhY2xlX2dhdGUuanNvbgDtAZuqGN2Wdo51aJ8mxygbFReviTEwMDY0NCBxd2VuOGJfcG9zdGZpeF9hbmFseXNpcy5qc29uAHe6ZDBbC+eA9H6Oxi73j+PYWNODMTAwNjQ0IHNjYW5faW52ZW50b3J5X3NoYXBlLmpzb24AcHvKtJ4VqoMCYw6hSnjBUo6kPIoxMDA2NDQgc2Z0X3RyYWNlc19leHBlcnQuanNvbmwAIwIjlPRL88ncwTMuFUbgMPLLbq40MDAwMCB0YWJsZXMACN5VZOtreQzKrKtQuuM8iINbj/80MDAwMCB0cmFpbl90cmFqAGG3/aLj9rKC7A5KQhCcqZvvv7Iu"
+  },
+  "88949e52f8822e4e4e53e4376251fbe80217641f": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGJsb2cubWQAGAFV2JSbrtlIPNbJ5Tbnkzeives0MDAwMCBmaWd1cmVzAHI3PBq7oWdFAbNYhV1A96BWRBJZMTAwNjQ0IG1hbGhhLnBkZgD4LqWXcBSGiMl6t7ZpUEkyotLBDDEwMDY0NCBtYWxoYS50ZXgArLpLllkyqHy4dvb1dQqexL/x6EQxMDA2NDQgcmVmcy5iaWIAEHeS4AzjlS7bP/yN0BANq9Ox6Hg0MDAwMCB0YWJsZXMABwRWqOP7UcbGBG0dTcy6xjdHnEc="
+  },
+  "892626b0002b43967240093e65e184fb0c8e1229": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IEVYVFJBQ1RJT04ubWQABwfOAnT3/zWWxBJK9gwBqlV9MaUxMDA2NDQgZWNkX3YxLmpzb24A8jrmb3Q6+5isVTBy/y3JXQs+W5ExMDA2NDQgZWZkX2NvbnRyaWJfdjEuanNvbgBI10K9FqKBINZULU3MDQJx1tGW4TQwMDAwIHNyYwBJmi5UeOMnBPemb0Ibw2RATnJh+Q=="
+  },
+  "91c25bb82573cdef4e93ef255c62c7b3794b7597": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGNvbmZpcm1hdG9yeV82MDFfNjYwLmpzb24ANFT9QKXGZU/zlLcvMJ6+gJpKBB0xMDA2NDQgc21va2VfMTAxXzEwNS5qc29uAF/pPXwCvjDe+2fTDS+NcA061o45MTAwNjQ0IHN1YnRsZV83MDFfNzMwLmpzb24AmoN/9wHlGqJ+VIx9oDrYDDKB6tU="
+  },
+  "97b558918aa8ea9fdeeec257dd0ef7187bb9a7ec": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AJbJ5fyfDlBVonFdr2uavCThLELKMTAwNjQ0IGludmFyaWFudHMucHkAhIG4mYIIXn7/acKZwRkK3mavaJ4xMDA2NDQgbGF5b3V0LnB5AGqaD5mURNrSaOi+oTcg/MNc4ambMTAwNjQ0IG1hbGhhLnB5AG94eCBrpHb++1Vm2mLs1G/lSVJb"
+  },
+  "9d4b161e034aac5e81302fe9f5d85a08dfde4630": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IC5naXRpZ25vcmUAQuN2/1QcxLT/+gOyLXGXX5UcLecxMDA2NDQgLnplbm9kby5qc29uAH/2vjQIBWKeAYhZkOcIsa7OJbo/MTAwNjQ0IEFHRU5UUy5tZAA62xMmyIWiLiPnVGs2LUYwUDYK2DEwMDY0NCBDSVRBVElPTi5jZmYAntT7W7BwHMGUF3mdh24sYdAfLfQxMDA2NDQgQ09OVFJBQ1RTLm1kABAtKEmqVbpL4GiBmJv/M87KLilJMTAwNjQ0IExJQ0VOU0UAV7yIoVoO6CZsJZsmZ+ZGCNP34pIxMDA2NDQgTWFrZWZpbGUAe3czQPYTu8JiQDpIR0cRMX6uMtkxMDA2NDQgUFJFLVJFR0lTVFJBVElPTi1WMi5tZAAmsrssZMotGd3m1ccZzfNwv2bNrTEwMDY0NCBQUkUtUkVHSVNUUkFUSU9OLVYzLm1kAK3qUpd6mXY+b09wrHu//0nHPCyeMTAwNjQ0IFBSRS1SRUdJU1RSQVRJT04ubWQAaIaCgWRghhcJldrWEYF+B4OvGrYxMDA2NDQgUkVBRE1FLm1kAPxfyFxAFSO7Lfor2/VxKNsrai1ENDAwMDAgZGF0YQDjcsKemHq3AbnWHj2hv7IJcpWM6jQwMDAwIGRvY3MAgCdRSc/1t9Rtb+lp7eU/gQH4SPYxMDA2NDQgbGxtcy50eHQApfOyjtMNV4/OlMIlINgmREAP28o0MDAwMCBwYXBlcgAlT4TzSDIZSTMuwnzoTp90yz3ArjEwMDY0NCBweXByb2plY3QudG9tbABJ8+HD7XPiI+04VviOTE0eSJHJKTQwMDAwIHJlc3VsdHMAOQ3usBcklXeENovGFrafKTOSWd00MDAwMCBzY3JpcHRzAPVnJucu6z7z6CCLQM+zzC9Kb5AXNDAwMDAgc3JjAGWWPwUGETV5rk0H+U0whyzm4R/QMTAwNjQ0IHRheG9ub215Lmpzb24APw9g3/2lPbvNjbnSC3AwXttLjGU0MDAwMCB0ZXN0cwC2YuS44aRdnEXOxHSjyj9YbzK3azQwMDAwIHRyYWluaW5nAMNzti9tF/mPLtZj+tR4isKR6CZ9MTAwNjQ0IHV2LmxvY2sAd4IG4xKyKbq8Ic/JcR65tlLh4kE="
+  },
+  "a71f4d44c2a6faf1e65dd95930b7ac28141e31cd": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGNhbXBhaWduX3N0YXR1cy5qc29uAKzCZV1bWCzK+LZQznRHpOd5QrjJNDAwMDAgZGVzaWduAJHCW7glc83vTpPvJVxix7N5S3WXMTAwNjQ0IHByZXJlZ192M19jb250cmFzdHMuanNvbgBGly59j7a0aJe5e32uDnhkSXaVLA=="
+  },
+  "b61b40ca51fb46375608910ffa9f2183e42ba2ca": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AOZIIe9WuUjVug422E2y4Zt860Q5MTAwNjQ0IGxlZGdlci5weQBOGnWKlwb7Qt0NP1lY+OGDRUlMcjEwMDY0NCBzY2hlbWEucHkAy/83v3un2EirDoN27dCdDHL1RnwxMDA2NDQgdmVyaWZpZXIucHkA71lm1uByAcCfk0z3Y7LeJV5d/cE="
+  },
+  "b662e4b8e1a45d9c45cec474a3ca3f586f32b76b": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IHRlc3RfZGV0ZXJtaW5pc20ucHkAQiG8wh4YBtt9XFEdMH6ADTra120xMDA2NDQgdGVzdF9lbnZfdjIucHkAk5u3YzXkM7FMqesIdw1btsMp5UMxMDA2NDQgdGVzdF9mbG9vcnMucHkAojCYVlJjfeNmpNkcJLoQWwa5/OoxMDA2NDQgdGVzdF9mbG9vcnNfb2NyLnB5AIUELytFuauxAVx/3/Bmq+l/OzPgMTAwNjQ0IHRlc3RfZmxvb3JzX3ZsbS5weQAkzOq25xyuodlXZcVSM9BmCr6isDEwMDY0NCB0ZXN0X2dlbmVyYXRvcl92MjIucHkAu5RbWzxCOxbf9FglX4CMIXS8u8cxMDA2NDQgdGVzdF9nZW5lcmF0b3JfdjIyX2Rlc2lnbi5weQCJy7swxIJTHDOOEs8qX/ZanCxRDzEwMDY0NCB0ZXN0X2dlbmVyYXRvcl92MjJfc3VidGxlLnB5AKw94s7mQDRIgGnV52Ne2JAkkbDTMTAwNjQ0IHRlc3RfaXNvbGF0aW9uLnB5ADxAluK2bhwYp33cYq2ACvG2DOsiMTAwNjQ0IHRlc3RfbGVkZ2VyLnB5ABRo5XSNxBby2Mzh6Zf81FmZV9HBMTAwNjQ0IHRlc3Rfb2NyX3J1bGVzLnB5APZ0necJbo3n7JFHnTBqjUmefm+/MTAwNjQ0IHRlc3Rfb3JhY2xlX2dhdGUucHkAYEMk5Ki6b7IW0b264UbHneeda3oxMDA2NDQgdGVzdF9wcmVyZWdfdjNfaW50ZWdyYXRpb24ucHkABUcpOvRbbA2xxhZwsH7oxfjsAyAxMDA2NDQgdGVzdF9yZWNvcmRzX3NwZWMucHkAFSFZ5qJv4uv8flduUDPct+hIJ3UxMDA2NDQgdGVzdF9zY2Fucy5weQAx1M7cjudpcJXq+ovDrFIEEH57KjEwMDY0NCB0ZXN0X3Njb3Jlci5weQDoA+um70Wpslj8wbGxAF/ePr7AWTEwMDY0NCB0ZXN0X3NwZWRfcmVuZGVyLnB5APmIDPSnS/YqfyM8/xPVInHwUqoNMTAwNjQ0IHRlc3Rfc3FsX2luZGV4LnB5ADXlJqX8tUjaI+1wjpTPJmWOEXzTMTAwNjQ0IHRlc3RfdjIyX3J1bm5lci5weQDeivAcjbMzITcwhFqsa8+2sOUtFA=="
+  },
+  "b815558d2a258ad57c37ac9ab9f36536fc94ebd9": {
+   "type": "tree",
+   "b64": "NDAwMDAgbWFsaGEAOpp31SGjW0MiIC0zK4DiLYlQ4dM="
+  },
+  "be8dd57e31eae2bad13855003028c59db07e4b05": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IFJFQURNRS5tZAAUM/fAMrQR7H+DXv0GpX1PrWC9CDEwMDY0NCBkZXZfc2VsZWN0aW9uLmpzb24ALRdINQmY3DJ7ZPE1JOJZGFsYTk0="
+  },
+  "c373b62f6d17f98f2ed663fad4788ac291e8267d": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGdhdGVfcHJvYmVfcmVwb3J0Lmpzb24ArsLSvdGNcpDMyvGcWPi2uAS91bsxMDA2NDQgZ3Jwb19yZXBvcnQuanNvbgCnDCXd4qLfVGI37Z5+o/PE2zjbwDEwMDY0NCBncnBvX3JlcG9ydF9jb3JyZWN0ZWQuanNvbgCCBPgQTykij8ejq2s9HKULEG8D4zEwMDY0NCBncnBvX3JlcG9ydF9wcmVfbm5ncmFkX2ZpeC5qc29uAKcMJd3iot9UYjftnn6j88TbONvAMTAwNjQ0IGdycG9fcmVwb3J0X3ByZWZpeF9jcmFzaC5qc29uAKcMJd3iot9UYjftnn6j88TbONvAMTAwNjQ0IGdycG9fcmVwb3J0X3Jld2FyZF9zY2FsaW5nX2J1Zy5qc29uAHRmtjJFC41Izc9irtZYErdJWnJnMTAwNjQ0IGdycG9fcmVwb3J0X3Jld2FyZF9zY2FsaW5nX2J1Z19mdWxsLmpzb24AQo4VflAxBsRcJLM9Ox9K6faNyMYxMDA2NDQgbWx4X2V2YWwucHkAdWjYBgMFTKoHHcrfWWh7VGJG73MxMDA2NDQgbWx4X2dhdGVfcHJvYmUucHkAXPx63lFuaNGcrfyZNAPmTTWvdGYxMDA2NDQgbWx4X2dycG8ucHkAfX6Sn+em2/l39jJ6Bka1fWTGLvAxMDA2NDQgbWx4X3NmdC5weQC1qFCCB/8LgJZIKAgGJkChYeZJjg=="
+  },
+  "c4c97bcad44587d24d6c6825866947dfade0c2b4": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AOZIIe9WuUjVug422E2y4Zt860Q5MTAwNjQ0IGxlZGdlci5weQC9lJMHPVxGcaOJE/zaTvqfVKMKNTEwMDY0NCBzY2hlbWEucHkAy/83v3un2EirDoN27dCdDHL1RnwxMDA2NDQgdmVyaWZpZXIucHkA71lm1uByAcCfk0z3Y7LeJV5d/cE="
+  },
+  "dce6f4cd38d3185b49b6662814052a6433c9c656": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IFNZTkMudHh0AK48by51l+pxssv4hB+CU7Hpws9/MTAwNjQ0IGVjZF92MS5qc29uAPI65m90OvuYrFUwcv8tyV0LPluRMTAwNjQ0IGVmZF9jb250cmliX3YxLmpzb24ASNdCvRaigSDWVC1NzA0CcdbRluE="
+  },
+  "df7124697b43e7426317dd1979963153c4bc4f3d": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AORdcHzKy+eJMX8yliQoHzrZ09VYMTAwNjQ0IGNvbXBhbnkucHkAh3ammmZsgvDt2um9XBmBy0c6tHsxMDA2NDQgZGVmZWN0cy5weQBuMiUMAo2DSkTpCMnSRHYG+BIeBzEwMDY0NCBlY29ub215LnB5APs+ktJdsmcXy9m+LRqxVJSd+HmaMTAwNjQ0IGdlbmVyYXRvci5weQDWPbI8uc86Pm6lgJF1bodxI41EVzEwMDY0NCBsZWRnZXIucHkAzmU0N8ZL0o6iwwAOsDq/ndgN/u8xMDA2NDQgcmVuZGVyLnB5AFF35QZF7UqgnyHi+W/7HeicwcINMTAwNjQ0IHNjYW5zLnB5AFZwzNUwCxCzwQM5+CE1lXr2oSu5MTAwNjQ0IHNpZ25hdHVyZXMucHkAQdTn9QbLsCSsOdkd8hNipEIMuHU="
+  },
+  "e372c29e987ab701b9d61e3da1bfb20972958cea": {
+   "type": "tree",
+   "b64": "NDAwMDAga2FnZ2xlX3RyYWNlcwDzfnhpcaMPwppmua6QbM0kh/zWXzQwMDAwIHNwZWMAiSYmsAArQ5ZyQAk+ZeGE+wyOEikxMDA2NDQgdHJhY2VzLmpzb25sAAOSd6dk5nMaVpeQa2YCVGVilMPN"
+  },
+  "e464bc25e10a24c818fca64528e98d7ca2a9c045": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5APtGwHLnqsRTMlpXPO2vstju6BCuMTAwNjQ0IGNvbXBhbnkucHkAh3ammmZsgvDt2um9XBmBy0c6tHsxMDA2NDQgZGVmZWN0cy5weQC8V9hmHAURAjnCIxleFouf6i0b4zEwMDY0NCBlY29ub215LnB5ALCr7fG2cFUjrkqkGPn4XgHfYEv9MTAwNjQ0IGdlbmVyYXRvci5weQA9y5HHdVE+a+QI4XF7RcRqkNHnQDEwMDY0NCBsZWRnZXIucHkAzmU0N8ZL0o6iwwAOsDq/ndgN/u8xMDA2NDQgbGV4aWNvbi5weQAUq1igQNslKlEgoxA8sFSDdu3wqDEwMDY0NCByZW5kZXIucHkAUXflBkXtSqCfIeL5b/sd6JzBwg0xMDA2NDQgc2NhbnMucHkAVnDM1TALELPBAzn4ITWVevahK7kxMDA2NDQgc2lnbmF0dXJlcy5weQBB1Of1BsuwJKw52R3yE2KkQgy4dQ=="
+  },
+  "e4680d8df8a0b3efd52c50c4ee1414659ef49055": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AOad4puy0dZDS4sprnda2MLkjFORMTAwNjQ0IGVudi5weQBouX+meq+054/7bWDjjpVLuhu5yTEwMDY0NCBzY2hlbWEucHkA6rgPCbSOIYQSm30v75Sx+K0DNxcxMDA2NDQgc2VydmVyLnB5AFRJg3StR16VxiaFOO1BeoyI21TUMTAwNjQ0IHNxbF9pbmRleC5weQDPe/pxtn2rnGBj6u0kJJCmxtEC8g=="
+  },
+  "e82e604e78477fed62715bb13bca9ceeb9a02154": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5ACZQUXew/AMx7CT9zfSDCaZcOGnhMTAwNjQ0IGFwaS5weQD7WkEi69TBnCzujmvc8eY9SrwR9DQwMDAwIHRyYWluAPERLxkb53sI7A5SPxW0AKmfalrG"
+  },
+  "eb459c23cb6a38072a59aa8cd5a6ab802c603cdc": {
+   "type": "commit",
+   "b64": "dHJlZSAwNjQyZjc2OWIxMWI5NjE1NGMyYmEwMWE5M2QwYWVmN2U0Yzk4YjlmCmF1dGhvciBDYWlvIFRoZW9kb3JvIDw0ODQ2Mjk3NCtjYWlvdGhlb2Rvcm9AdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2MDE1ODY3ICswMDAwCmNvbW1pdHRlciBDYWlvIFRoZW9kb3JvIDw0ODQ2Mjk3NCtjYWlvdGhlb2Rvcm9AdXNlcnMubm9yZXBseS5naXRodWIuY29tPiAxNzk2MDE1ODY3ICswMDAwCgpiYXNlbGluZTogY29ycmVjdGVkIG1hbGhhIHYyMSBhcnRpZmFjdCBzbmFwc2hvdAo="
+  },
+  "f1112f191be77b08ec0e523f15b400a99f6a5ac6": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AOad4puy0dZDS4sprnda2MLkjFORMTAwNjQ0IGVudHJ5LnB5AFJEbOKMKmdq10cskOIgcSc5nIrWMTAwNjQ0IHRyYWNlcy5weQDtZUJuKztEDY3aaE7bRcrQoIsqtw=="
+  },
+  "f37e786971a30fc29a66b9ae906ccd2487fcd65f": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGRhdGFzZXQtbWV0YWRhdGEuanNvbgADE8B5xEHE/b47zSJuo2oIlsM1kjEwMDY0NCB0cmFjZXMuanNvbmwAA5J3p2TmcxpWl5BrZgJUZWKUw80="
+  },
+  "f56726e72eeb3ef3e8208b40cfb3cc2f4a6f9017": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IGJ1aWxkX3YyMl90YWJsZXMucHkAuEEAwPv5Jg81YhSVYBb6EcblRRYxMDA2NDQgYnVpbGRfdjJfdGFibGVzLnB5ABNVDiclSHFRDHscGrj1rDnMNPTUMTAwNzU1IGNoYWluX2RlZXBzZWVrLnNoAIRCQSeikMPwJvybd6iI6nDozVO/MTAwNzU1IGNoYWluX2V2YWxfdGhlbl9ncnBvLnNoAIcO1S+e9fMM7vN+1i8ZpDdicK9eMTAwNzU1IGNoYWluX2dlbWluaV9wZXJzaXN0ZW50LnNoAN1PFWavg9V40nU3UoP5q+iTSrqtMTAwNzU1IGNoYWluX25vaXNlX21hdHJpeC5zaAAZx8IILmuN+mMoOOHchs1qaSEsRzEwMDc1NSBjaGFpbl9zZnRfZXZhbC5zaABF6HJgGvCnXCWo96HylLJd4WtPozEwMDc1NSBjaGFpbl92MjFfYXBpLnNoAKidGd5vXIy2G7RtlVoBzP7LVFHMMTAwNzU1IGNoYWluX3YyMV9ncHUuc2gAKE2aFelEmPRYrE57KixMdD+OQr4xMDA2NDQgY3VyYXRlX3RyYWNlcy5weQBsXejtBDV7R5SJWZcqYmVehW4E2DEwMDY0NCBjdXJhdGVfdjJfdHJhY2VzLnB5AKrvHDc3NAlXcgBCr+zDBd1XWoDCMTAwNjQ0IGV4cG9ydF9yZWxlYXNlX3NuYXBzaG90LnB5ABJ9jcDMJ1pZWOmC1jFhOzYsXel0MTAwNjQ0IGV4dHJhY3Rfc3BlYy5weQA4B6GfbZg51+U1KYFw3K4FNgtBJTEwMDY0NCBmaWx0ZXJfdjIxX2xlYWtmcmVlLnB5ALggcu7YUPNJXMkpxQQw/w6/SV0hMTAwNjQ0IGdlbmVyYXRlX3YyMl9wb29sLnB5ANrYuknnozVrZqPE8h+mxaotcAe/MTAwNjQ0IGdycG9fa2VybmVsX3RyYWluLnB5AMXK09AbbDTJBXfqms+WekSX4Zl7MTAwNjQ0IGdycG9fc3RhbmRhbG9uZS5weQBAuGVaXxed+VSq+AacxtYbQrbT1TEwMDY0NCBncnBvX3YyX2tlcm5lbC5weQAGDtB6EgK2iB7uZ0mdNefLpLQLnzQwMDAwIGthZ2dsZQBqlXAdFXGzpkwhPxYtvT6j2gftazEwMDY0NCBtZWFzdXJlX2NpdGF0aW9uX3N0dWZmaW5nLnB5AC/st+JwiMTySb9b09UaOiFQXn9oMTAwNjQ0IG1lYXN1cmVfc2Nhbl9pbnZlbnRvcnkucHkAqjjWDmz/swEEUL7T9uzq+gtBg9gxMDA2NDQgbWVyZ2VfdjIyX3NoYXJkcy5weQCdyHLJwq+IkUPkP/SSe4LR/30FCjEwMDY0NCBtb2RhbF9qb2IucHkAZ/1OQlCvSDQd4A68F/b5A2V+eIkxMDA2NDQgbW9kYWxfdjIucHkA/ZF3116qtiHf3ZYGP/1vcCp0g4YxMDA2NDQgcGFja2FnZV9hcnhpdi5weQBbxT7J1x1D136Vy5njtB2O3Kqa3DEwMDY0NCBwbG90X3YyMV9jcm9zc292ZXIucHkA4gS62ckRZrq980DbgAmyW7NlamkxMDA2NDQgcXdlbl9ldmFsX2tlcm5lbC5weQCv4neBjPeKgWt15KNEhbmjCtp/cDEwMDc1NSBydW5fdjIxX2FsbC5zaAASbwFjuZODKq7uUOfU4Sc9To3gtjEwMDY0NCBydW5fdjIyX2NhbXBhaWduLnB5AP96Nt5eYu8f/Rar35DhZlMqYyVzMTAwNjQ0IHJ1bl92Ml9hYmxhdGlvbi5weQCbueHqOAbPlnT+YJXYTyd6hcp6JDEwMDY0NCBydW5fdmxtX29jcl9mbG9vci5weQBbaqFqLVxHrSDl60ongesTlI2y7zEwMDY0NCBzZnRfc3RhbmRhbG9uZS5weQCdlRGzDK3khqbiRRE+z/aGbAh52jEwMDY0NCBzZnRfdjJfa2VybmVsLnB5AHjhploUy643NGr2B9zE6XUByFtWMTAwNjQ0IHN5bnRoX2V4cGVydF90cmFjZXMucHkAJ48HCGezi2ig6+7wlEajnJOF9QE="
+  },
+  "f5827df4fadd1914054a516faccc19e3e15e5675": {
+   "type": "tree",
+   "b64": "MTAwNjQ0IF9faW5pdF9fLnB5AOITDAn/52EXvddE1o+oD1zLTo/qMTAwNjQ0IGJhc2UucHkAGCmJCSUlrWUjb4Rq3VKBfMPivIkxMDA2NDQgcGVyZmVjdC5weQBfugB/zSjRsYmsPZtBOuqACsSIqjEwMDY0NCB0ZXNzZXJhY3QucHkAhlYJyL0Q8Ws+ZxhTSVZNlToapZY="
+  }
+ },
+ "blobs": {
+  "019f30bcaec988336b23171f1f8bf48c277faa45": {
+   "size": 130528,
+   "paths": [
+    "results/v2/episodes_v21_leakfree_curated.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "02d991dfa36abb3d75db1728a7a6635e4a6246ad": {
+   "size": 5077,
+   "paths": [
+    "src/malha/cli.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "02fcd2d5ed6b01516b3f60764940f8a32f2736ca": {
+   "size": 16553,
+   "paths": [
+    "docs/V2_STATUS.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "0313c079c441c4fdbe3bcd226ea36a0896c33592": {
+   "size": 94,
+   "paths": [
+    "data/kaggle_traces/dataset-metadata.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "039277a764e6731a5697906b660254656294c3cd": {
+   "size": 5437515,
+   "paths": [
+    "data/kaggle_traces/traces.jsonl",
+    "data/traces.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "0547293af45b6c0db1c61670b07ee8c5f8ec0320": {
+   "size": 5975,
+   "paths": [
+    "tests/test_prereg_v3_integration.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "05d7c06cb812f4d75c532fc16fd1b2233d52639c": {
+   "size": 1937,
+   "paths": [
+    "docs/article/fig2.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "060ed07a1202b6881eee67499d35e7cba4b40b9f": {
+   "size": 11923,
+   "paths": [
+    "scripts/grpo_v2_kernel.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "0707ce0274f7ff3596c4124af60c01aa557d31a5": {
+   "size": 1822,
+   "paths": [
+    "data/spec/EXTRACTION.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "09a5c3cfd133254f1e5c44964d3d8793d96d1ff2": {
+   "size": 44290,
+   "paths": [
+    "results/v2/train_traj/seed302.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "09c2de9565e3b93aafb2308780cbb7c20659f76f": {
+   "size": 797,
+   "paths": [
+    "results/qwen_eval_base_rows.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "0d5dc890e6864c2927e929f5a7956c463ab82963": {
+   "size": 7834,
+   "paths": [
+    "results/rollout_pilot.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "0d81ef27a292c2dacc711fee5b1a04e62f20e02d": {
+   "size": 48649,
+   "paths": [
+    "results/v2/train_traj/seed313.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "102d2849aa55ba4be06881989bff33ceca2e2949": {
+   "size": 8161,
+   "paths": [
+    "CONTRACTS.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "107792e00ce3952edb3ffc8dd0100dabd3b1e878": {
+   "size": 3726,
+   "paths": [
+    "paper/refs.bib"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c",
+    "path": "paper/refs.bib",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "10ee3fb20273e37b32b840718f89990221b18aa6": {
+   "size": 18342,
+   "paths": [
+    "src/malha/eval/ocr_floor.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "126f0163b993832aaeee50e7d4e1273d4e8de0b6": {
+   "size": 3348,
+   "paths": [
+    "scripts/run_v21_all.sh"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "127d8dc0cc275a5958e982d631613b362c5de974": {
+   "size": 2041,
+   "paths": [
+    "scripts/export_release_snapshot.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe",
+    "path": "scripts/export_release_snapshot.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "13550e27254871510c7b1c1ab8f5ac39cc34f4d4": {
+   "size": 29951,
+   "paths": [
+    "scripts/build_v2_tables.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "1433f7c032b411ec7f835efd06a57d4fad60bd08": {
+   "size": 3471,
+   "paths": [
+    "results/v2/vlm_ocr/README.md"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": null
+  },
+  "1468e5748dc416f2d8cce1e997fcd4599957d1c1": {
+   "size": 6850,
+   "paths": [
+    "tests/test_ledger.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "14ab58a040db252a5120a3103cb0548376edf0a8": {
+   "size": 14153,
+   "paths": [
+    "src/malha/forge/lexicon.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "152159e6a26fe2ebfc7e576e5033dcb7e8482775": {
+   "size": 1153,
+   "paths": [
+    "tests/test_records_spec.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "16a29f1de429b6dddb7499bd90ed911d596ea5e2": {
+   "size": 38490,
+   "paths": [
+    "results/v2/train_traj/seed304.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "1729089aad46418f960d473a54f049b68f41ac6f": {
+   "size": 62557,
+   "paths": [
+    "results/v2/train_traj/seed303.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "17c14d62d3a8a4396ba2d884214aac179ad27df2": {
+   "size": 10112,
+   "paths": [
+    "scripts/run_vlm_ocr_floor.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe",
+    "path": "scripts/run_vlm_ocr_floor.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "180155d8949baed9483cd6c9e536e79337a2bdeb": {
+   "size": 3606,
+   "paths": [
+    "paper/blog.md"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe",
+    "path": "paper/blog.md",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "182989092525ad65236f846add52817cc3e2bc89": {
+   "size": 2389,
+   "paths": [
+    "src/malha/ocr/base.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "189b4963cfc31c81fd15dc6c4a431e4de79c1347": {
+   "size": 39691,
+   "paths": [
+    "results/v2/train_traj/seed307.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "18b62023d26468a3f4ebc47c2be837869aa08481": {
+   "size": 37456,
+   "paths": [
+    "results/rollout_c2_h2_k3_30.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "18d2b5fb5985336d64e5834af52413a3627f3257": {
+   "size": 25136,
+   "paths": [
+    "docs/article/malha.tex"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "195958c0004fc4ea76e31e1a9efb0052e337cb2d": {
+   "size": 11527,
+   "paths": [
+    "src/malha/eval/arms.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe",
+    "path": "src/malha/eval/arms.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "19c7c2082e6b8dfa632838e1dc86cd6a69212c47": {
+   "size": 954,
+   "paths": [
+    "scripts/chain_noise_matrix.sh"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "1b6f143b103c1d3dd5be249725bc62ed2abe5459": {
+   "size": 2037,
+   "paths": [
+    "src/malha/ocr/tesseract.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "2d1474b556d2357d31eed10cb04aa75882d62fc0",
+    "path": "src/malha/ocr/tesseract.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
+  },
+  "1c0dae571ed10aefa620304c68dbdf8009f2594a": {
+   "size": 1517,
+   "paths": [
+    "paper/tables/v2_api_costs.tex",
+    "results/v2/tables/api_costs.tex"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "1f49a820f97d5f506b9c0e77d9cca120467a1f66": {
+   "size": 40528,
+   "paths": [
+    "results/v2/citation_stuffing.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "211497a7ad0f640631ecbc8324aeaaa6cb1c63e0": {
+   "size": 13173,
+   "paths": [
+    "results/rollout_c2_ds_k3_30c.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "23022394f44bf3c9dcc1332e1546e030f2cb6eae": {
+   "size": 1503425,
+   "paths": [
+    "results/v2/sft_traces_expert.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "24cceab6e71caea1d95765c55233d0660abea2b0": {
+   "size": 10277,
+   "paths": [
+    "tests/test_floors_vlm.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "254d758f06b885e6443caff67c1ef167ad2c9971": {
+   "size": 2913,
+   "paths": [
+    "docs/SURVEY.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "26505177b0fc0331ec24fdcdf48309a65c3869e1": {
+   "size": 76,
+   "paths": [
+    "src/malha/model/__init__.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "26b2bb2c64ca2d19dde6d5c719cdf370bf66cdad": {
+   "size": 8761,
+   "paths": [
+    "PRE-REGISTRATION-V2.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "278f070867b38b68a0ebeef09446a39c9385f501": {
+   "size": 15735,
+   "paths": [
+    "scripts/synth_expert_traces.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "283b89bcf2dd332599d7a7397abf265ce116e1f4": {
+   "size": 27719,
+   "paths": [
+    "src/malha/env/env.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c",
+    "path": "src/malha/env/env.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "284d9a15e94498f458ac4e7b2a2c4c743f8e42be": {
+   "size": 1109,
+   "paths": [
+    "scripts/chain_v21_gpu.sh"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "2a256861f0ea0b49bf94a56af6afcdb63dcf0cfe": {
+   "size": 313,
+   "paths": [
+    "scripts/kaggle/kernel-metadata.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "2d1748350998dc327b64f13524e259185b184e4d": {
+   "size": 4089,
+   "paths": [
+    "results/v2/vlm_ocr/dev_selection.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "2fecb7e27088c4f249bf5bd3d51a3a21505e7f68": {
+   "size": 5329,
+   "paths": [
+    "scripts/measure_citation_stuffing.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "31d4cedc8ee7697095eafa8bc3ac5204107e7b2a": {
+   "size": 3320,
+   "paths": [
+    "tests/test_scans.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "324ea9a91e862bbb1587f12e4bd71c67900570b6": {
+   "size": 952,
+   "paths": [
+    "results/first_numbers.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "3454fd40a5c6654ff394b72f309ebe809a4a041d": {
+   "size": 16065,
+   "paths": [
+    "results/v22/design/confirmatory_601_660.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "35e526a5fcb548da23ed708e94cf26658e117cd3": {
+   "size": 5457,
+   "paths": [
+    "tests/test_sql_index.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "36b0ee3e7002e46ce882c45e2ee6c1b31c0e0ed0": {
+   "size": 91,
+   "paths": [
+    "src/malha/__init__.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "370275041bb79afcf0ea205d11be048f44901d9e": {
+   "size": 60601,
+   "paths": [
+    "docs/article/fig3_failure_geometry.png"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "37afe3445c63f76cbb184bf4c85ecd984b20fd19": {
+   "size": 60001,
+   "paths": [
+    "docs/article/fig1_pipeline.pdf",
+    "paper/figures/fig1_pipeline.pdf"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "37f0cb2c0a825da6caa63b40517c1ef6c2af57ec": {
+   "size": 8290,
+   "paths": [
+    "src/malha/eval/preprocess.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "3807a19f6d9839d7e535298170dcae05360b4125": {
+   "size": 7337,
+   "paths": [
+    "scripts/extract_spec.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "38a015efe5823826b550160cc7012b360a021e62": {
+   "size": 14604,
+   "paths": [
+    "docs/V22_GENERATOR.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "3adb1326c885a22e23e7546b362d463050360ad8": {
+   "size": 2951,
+   "paths": [
+    "AGENTS.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "3c4096e2b66e1c18a77ddc62ad800af1b60ceb22": {
+   "size": 1849,
+   "paths": [
+    "tests/test_isolation.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "3da933914b21a74c9199fd8d7c835dcd7f4bbb6a": {
+   "size": 24906,
+   "paths": [
+    "docs/article/fig3_failure_geometry.pdf",
+    "paper/figures/fig3_failure_geometry.pdf"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "3dcb91c775513e6be408e1717b45c46a90d1e740": {
+   "size": 18639,
+   "paths": [
+    "src/malha/forge/generator.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "3e69cac0bfefb46bc29553e00ca9e23fe657f424": {
+   "size": 362382,
+   "paths": [
+    "paper/malha_v22_draft.pdf"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": null
+  },
+  "3f0f60dffda53dbbcd8db9d20b70305edb4b8c65": {
+   "size": 5587,
+   "paths": [
+    "taxonomy.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "3f8b2280446bd1a767f6d671573f568f8bd5206b": {
+   "size": 2319,
+   "paths": [
+    "docs/HANDOFF.md"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "48d1ba94d52eb5f7831436751c859b979837e15f",
+    "path": "docs/HANDOFF.md",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
+  },
+  "40b8655a5f179df954aaf8069cc6d61b42b6d3d5": {
+   "size": 3265,
+   "paths": [
+    "scripts/grpo_standalone.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "41c590b03b899ccfa676965a485760be43f55a08": {
+   "size": 12014,
+   "paths": [
+    "docs/V22_RUNNER.md"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": null
+  },
+  "41d4e7f506cbb024ac39d91df21362a4420cb875": {
+   "size": 1225,
+   "paths": [
+    "src/malha/forge/signatures.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "4221bcc21e1806db7d5c511d307e800d3adad76d": {
+   "size": 901,
+   "paths": [
+    "tests/test_determinism.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "428e157e503106c45c24b33d3b1f4ae9f68dc8c6": {
+   "size": 1947,
+   "paths": [
+    "training/grpo_report_reward_scaling_bug_full.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "428f41c9759c1c1d0aaaf09344878475c7dc1229": {
+   "size": 45937,
+   "paths": [
+    "results/v2/train_traj/seed313.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "42e376ff541cc4b4fffa03b22d71975f951c2de7": {
+   "size": 457,
+   "paths": [
+    ".gitignore"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c",
+    "path": ".gitignore",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "45e872601af0a75c25a8f7a1f294b25de16b4fa3": {
+   "size": 1029,
+   "paths": [
+    "scripts/chain_sft_eval.sh"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "467b0aa14d54f6ba2d25f06c4d6938d8379eee3f": {
+   "size": 1256,
+   "paths": [
+    "paper/tables/v2_scan_noise.tex",
+    "results/v2/tables/scan_noise.tex"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "46972e7d8fb6b46897b97b7dae0e78644976952c": {
+   "size": 1922,
+   "paths": [
+    "results/v22/prereg_v3_contrasts.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "4750502b7c330ae27f813b5e13b01a154718981a": {
+   "size": 5935,
+   "paths": [
+    "paper/V22_HOOKS.md"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": null
+  },
+  "476bcb30c330908665e3eb2ab1a0d2911c4e671f": {
+   "size": 1586,
+   "paths": [
+    "paper/tables/taxonomy.tex"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "481aa4bac63fded2f70036354349dee0f4327f44": {
+   "size": 2120,
+   "paths": [
+    "results/rollout_smoke.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "48d742bd16a28120d6542d4dcc0d0271d6d196e1": {
+   "size": 44862,
+   "paths": [
+    "data/spec/efd_contrib_v1.json",
+    "src/malha/spec_data/efd_contrib_v1.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "491944365d488f7971eabf62d95b42eec7fd26f8": {
+   "size": 4131,
+   "paths": [
+    "src/malha/eval/loss.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "49f3e1c3ed73e223ed3856f88e4c4d1e4891c929": {
+   "size": 1125,
+   "paths": [
+    "pyproject.toml"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "4ab16c180fe81fc9a6be6971fdcd17499ff6ef19": {
+   "size": 150209,
+   "paths": [
+    "paper/figures/fig5_v21_noise_crossover.png"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "4e1a758a9706fb42dd0d3f5958f8e18345494c72": {
+   "size": 7665,
+   "paths": [
+    "src/malha/ledger/ledger.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "33543a9eeb84a070f0d3a2e44d31798842cf2278",
+    "path": "src/malha/ledger/ledger.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
+  },
+  "4ec1ec442dd10fea4b9292e1c99515dbe9aaae25": {
+   "size": 322,
+   "paths": [
+    "paper/malha_v22_draft.tex"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": null
+  },
+  "4fe62baff4b98a0032b821942cc97d67c0a98907": {
+   "size": 30374,
+   "paths": [
+    "docs/article/fig2_regime_map.pdf",
+    "paper/figures/fig2_regime_map.pdf"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5177e50645ed4aa09f21e2f96ffb1de89cc1c20d": {
+   "size": 15392,
+   "paths": [
+    "src/malha/forge/render.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "52446ce28c2a676ad7472c90e2207127399c8ad6": {
+   "size": 2721,
+   "paths": [
+    "src/malha/model/train/entry.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "54498374ad475e95c6268538ed417a8c88db54d4": {
+   "size": 2044,
+   "paths": [
+    "src/malha/env/server.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "54af8a134f7882d3fd2bdeccd16ac41f936b1949": {
+   "size": 592,
+   "paths": [
+    "paper/tables/headline.tex"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "55d13696304efaaaf5265752f78b280468667513": {
+   "size": 2637,
+   "paths": [
+    "docs/LINEAGE.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "565d84b95af7bbc16c1bf1a638bd081b2065ad02": {
+   "size": 166909,
+   "paths": [
+    "results/v2/analysis.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5670ccd5300b10b3c10339f82135957af6a12bb9": {
+   "size": 13895,
+   "paths": [
+    "src/malha/forge/scans.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "57127a973f53b65d26c0e7edebcd2ce910338beb": {
+   "size": 8342,
+   "paths": [
+    "results/rollout_c2_pro_k3.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5796b4a3410c36c16593659e5e7287c0b28d864a": {
+   "size": 41535,
+   "paths": [
+    "results/v2/train_traj/seed302.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "57bc88a15a0ee8266c259b2667e64608d3f7e292": {
+   "size": 11358,
+   "paths": [
+    "LICENSE"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "588b945759e2732f03a0422a774c1c6ae73a57a8": {
+   "size": 38178,
+   "paths": [
+    "results/rollout_c2_ds_k3_30_merged.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "59bb71e6ab554dd08c4aca13a242d8c8fd6a2655": {
+   "size": 50864,
+   "paths": [
+    "results/v2/train_traj/seed312.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "59d2e4016c9f40bfd0bb60f3ce31c93038470c45": {
+   "size": 960044,
+   "paths": [
+    "results/v2/episodes_scripted.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5b6aa16a2d5c47ad20e5eb4a2781eb13948db2ef": {
+   "size": 24390,
+   "paths": [
+    "scripts/run_vlm_ocr_floor.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5bc53ec9d71d43d77e95cb99e3b41d8edcaa9adc": {
+   "size": 1159,
+   "paths": [
+    "scripts/package_arxiv.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe",
+    "path": "scripts/package_arxiv.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "5cfc7ade516e68d19cadfc993403e64d35af7466": {
+   "size": 3720,
+   "paths": [
+    "training/mlx_gate_probe.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5d4a5bd2c310e337593c316d0a2e62650ae0ddc7": {
+   "size": 49781,
+   "paths": [
+    "docs/article/fig4_collapse.pdf",
+    "paper/figures/fig4_collapse.pdf"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5d6b75a5fb6795e12aa7e0b786e1bca583f4ef8e": {
+   "size": 7365,
+   "paths": [
+    "results/rollout_c2_h2_k3.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5d6ee1433945a7896503d13fe4fc3f4c559b2d7a": {
+   "size": 8323,
+   "paths": [
+    "docs/ARTICLE.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5e4d5d5638ff904f254ca519d740af4ba767ad20": {
+   "size": 113507,
+   "paths": [
+    "results/v2/episodes_8b.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5f6ca4ca41d3990ed3f60adc9f56eddad760205b": {
+   "size": 927,
+   "paths": [
+    "docs/DATASET-CARD.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5fba007fcd28d1b189ac3d9b413aea800ac488aa": {
+   "size": 1007,
+   "paths": [
+    "src/malha/ocr/perfect.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "5fe93d7c02be30defb67d30d2f8d700d3ad68e39": {
+   "size": 2273,
+   "paths": [
+    "results/v22/design/smoke_101_105.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "604324e4a8ba6fb216d1bdbae146c79de79d6b7a": {
+   "size": 3729,
+   "paths": [
+    "tests/test_oracle_gate.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "604e8bcc7e893e01de97a5dc3f51e65b657e374c": {
+   "size": 41684,
+   "paths": [
+    "results/v2/train_traj/seed309.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "6609b165c54bfc1780375f3432ad49afb3801eba": {
+   "size": 2333,
+   "paths": [
+    "docs/article/fig3.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "67fd4e4250af48341de00ebc17f6f903657e7889": {
+   "size": 1214,
+   "paths": [
+    "scripts/modal_job.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "68868281646086170995dad611817e0783af1ab6": {
+   "size": 8604,
+   "paths": [
+    "PRE-REGISTRATION.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "68b97fa67aafb4e78ffb6d60e38e954bba1bb9c9": {
+   "size": 30013,
+   "paths": [
+    "src/malha/env/env.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "695deebfd072b0f2ae4d2adfc9a9c9a5c99c6bad": {
+   "size": 6918,
+   "paths": [
+    "results/rollout_c2_k3.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "69d32d413f0df5b7255b44611b4cca8e086c2d0d": {
+   "size": 1376,
+   "paths": [
+    "docs/ETHICS.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "6a9a0f999444dad268e8bea13720fcc35ce1a99b": {
+   "size": 5294,
+   "paths": [
+    "src/malha/engine/layout.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "6c5de8ed04357b47948959972a62655e856e04d8": {
+   "size": 3053,
+   "paths": [
+    "scripts/curate_traces.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "6d65fa7dc41ae8ffae77a4a843a73ba31ffd78c7": {
+   "size": 705684,
+   "paths": [
+    "src/malha/data/fonts/DejaVuSans-Bold.ttf"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "6e32250c028d834a44e908c9d2447606f8121e07": {
+   "size": 25693,
+   "paths": [
+    "src/malha/forge/defects.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "2d1474b556d2357d31eed10cb04aa75882d62fc0",
+    "path": "src/malha/forge/defects.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
+  },
+  "6f7878206ba476fefb5566da62ecd46fe549525b": {
+   "size": 9348,
+   "paths": [
+    "src/malha/engine/malha.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "6fa2b2ae7aaf2c5255a2f1e35c3654a97eabbedc": {
+   "size": 347200,
+   "paths": [
+    "paper/malha.pdf"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": null
+  },
+  "6fdc0d992adda58694def932d6921bfad4cb97a2": {
+   "size": 59956,
+   "paths": [
+    "docs/DECISIONS.md"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": null
+  },
+  "707bcab49e15aa8302630ea14a78c1528ea43c8a": {
+   "size": 9323,
+   "paths": [
+    "results/v2/scan_inventory_shape.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "714b06832f5685c5036adeb4b7cab9b00a3fde01": {
+   "size": 1793,
+   "paths": [
+    "docs/TRAINING_DIAGNOSTIC.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "73d4ed6370369ea5fdff7faf82df3e822cd705aa": {
+   "size": 35208,
+   "paths": [
+    "results/v2/train_traj/seed311.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "740b9446ddf8c7dce6bbf4bcac50a3b17d9c2965": {
+   "size": 3540,
+   "paths": [
+    "src/malha/eval/scorer.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "74123e5db858d1bf6b3eaecf5c2a1b8030702e46": {
+   "size": 4364,
+   "paths": [
+    "paper/refs.bib"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "7466b632450b8d48cdcf62aed65812b7495a7267": {
+   "size": 1185,
+   "paths": [
+    "training/grpo_report_reward_scaling_bug.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "75009b1fa57e83786748a05818a517cacb09468e": {
+   "size": 45219,
+   "paths": [
+    "results/v2/train_traj/seed308.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "7561931228a21b4c578923fa37f9f394abe8f59e": {
+   "size": 13209,
+   "paths": [
+    "results/rollout_c2_ds_k3_30a.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "7568d80603054caa071dcadf59687b546246ef73": {
+   "size": 5970,
+   "paths": [
+    "training/mlx_eval.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "757464170f9b3e0473ce3fceabfd0f3df88b1ae2": {
+   "size": 6567,
+   "paths": [
+    "src/malha/eval/runner.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "778206e312b229babc21cfc9711eb9b652e1e241": {
+   "size": 412551,
+   "paths": [
+    "uv.lock"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "77ba64305b0be780f47e8ec62ef78fe3d858d383": {
+   "size": 5922,
+   "paths": [
+    "results/v2/qwen8b_postfix_analysis.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "785264a938124944d0e61bec6e290a5a119c2180": {
+   "size": 439,
+   "paths": [
+    "paper/tables/slice.tex"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "78e1a65a14cbae37346af607dcc4e97501c85b56": {
+   "size": 2897,
+   "paths": [
+    "scripts/sft_v2_kernel.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "7b773340f613bbc262403a48474711317eae32d9": {
+   "size": 884,
+   "paths": [
+    "Makefile"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "5b0fb1b877868f119024a4cc16d95c911e2e4583",
+    "path": "Makefile",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
+  },
+  "7d0e4bf256ac96f24a4de84634497764abda6f9b": {
+   "size": 2369,
+   "paths": [
+    "docs/RED-TEAM.md"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "8a531f4d346ef300845828744dcf0dfd003b493d",
+    "path": "docs/RED-TEAM.md",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
+  },
+  "7d7e929fe7a6dbf977f6327a0646b57d64c62ef0": {
+   "size": 17783,
+   "paths": [
+    "training/mlx_grpo.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "7ff6be340805629e01885990e708b1aece25ba3f": {
+   "size": 5303,
+   "paths": [
+    ".zenodo.json"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "72bc7df6eb3b4360137f7c09dbaba0faa4900ad8",
+    "path": ".zenodo.json",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "800c01888d0cb4503e2fc17c874781f66df12821": {
+   "size": 60062,
+   "paths": [
+    "results/v2/train_traj/seed303.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "810f2aa4779f219f0a993760c9965d42c201b88d": {
+   "size": 5118,
+   "paths": [
+    "docs/article/fig14.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "8204f8104f29228fc7a3ab6b3d1ca50b106f03e3": {
+   "size": 5757,
+   "paths": [
+    "training/grpo_report_corrected.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "84424127a290c3f026fc9b77a888ea70e8cd53bf": {
+   "size": 510,
+   "paths": [
+    "scripts/chain_deepseek.sh"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "8481b89982085e7eff69c299c1190ade66af689e": {
+   "size": 4926,
+   "paths": [
+    "src/malha/engine/invariants.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "85042f2b45b9abb1015c7fdff066abe97f3b33e0": {
+   "size": 17503,
+   "paths": [
+    "tests/test_floors_ocr.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "860b55fa349d48451108f8ce465b26d11b0701db": {
+   "size": 1530202,
+   "paths": [
+    "results/v2/episodes_api.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "865609c8bd10f16b3e67185349564d953a1aa596": {
+   "size": 3085,
+   "paths": [
+    "src/malha/ocr/tesseract.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "870ed52f9ef5f30ceef37ed62f19a4376270af5e": {
+   "size": 1681,
+   "paths": [
+    "scripts/chain_eval_then_grpo.sh"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "871588e11616493f6e283b92343658e016365665": {
+   "size": 33775,
+   "paths": [
+    "results/v2/train_traj/seed310.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "8776a69a666c82f0eddae9bd5c1981cb473ab47b": {
+   "size": 7592,
+   "paths": [
+    "src/malha/forge/company.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "89cbbb30c482531c338e12cf2a5ff65a9c2c510f": {
+   "size": 2595,
+   "paths": [
+    "tests/test_generator_v22_design.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "8c5635687123bd79636a853ca5435a3d93e54365": {
+   "size": 12821,
+   "paths": [
+    "src/malha/oracle/oracle.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "2d1474b556d2357d31eed10cb04aa75882d62fc0",
+    "path": "src/malha/oracle/oracle.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
+  },
+  "928585723906c7a89ea5fb577afe43d259a3d674": {
+   "size": 12520,
+   "paths": [
+    "data/spec/src/ecd_registros.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "939bb76335e433b14ca9eb08770d5bb6c329e543": {
+   "size": 8488,
+   "paths": [
+    "tests/test_env_v2.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "96c9e5fc9f0e5055a2715daf6b9abc24e12c42ca": {
+   "size": 141,
+   "paths": [
+    "src/malha/engine/__init__.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "970c87eb9869dddd9d7db081385925454247cb9c": {
+   "size": 41869,
+   "paths": [
+    "results/v2/train_traj/seed304.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "9a49d33d71b727d2bf1e355e18ecb8105339a218": {
+   "size": 5869,
+   "paths": [
+    "results/rollout_substantive.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "9a837ff701e51aa27e548c7da03ad80c3281ead5": {
+   "size": 13436,
+   "paths": [
+    "results/v22/design/subtle_701_730.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "9bb9e1ea3806cf9674fe6095d84f277a85ca7a24": {
+   "size": 44795,
+   "paths": [
+    "scripts/run_v2_ablation.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "9d9511b30cade486a6e245113ecff6866c0879da": {
+   "size": 2410,
+   "paths": [
+    "scripts/sft_standalone.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "9dc872c9c2af889143e43ff4927b82d1ff7d050a": {
+   "size": 12420,
+   "paths": [
+    "scripts/merge_v22_shards.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "9ed4fb5bb0701cc19417799d876e2c61d01f2df4": {
+   "size": 1109,
+   "paths": [
+    "CITATION.cff"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "72bc7df6eb3b4360137f7c09dbaba0faa4900ad8",
+    "path": "CITATION.cff",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "9fdf495a26bc65dc5450aa33b88cb5a534d38915": {
+   "size": 128,
+   "paths": [
+    "results/v2/expert_report.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "a230985652637de366a4d91c24ba105b06b9fcea": {
+   "size": 1766,
+   "paths": [
+    "tests/test_floors.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "a4d250d74cf59b0e9d59f424b70cfe4b3cf42604": {
+   "size": 2641845,
+   "paths": [
+    "results/v2/episodes_v21.jsonl"
+   ],
+   "in_tree_at_export": false,
+   "embedded": false,
+   "public_locator": {
+    "commit": "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe",
+    "path": "results/v2/episodes_v21.jsonl",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "a5f3b28ed30d578fce94c22520d82644400fdbca": {
+   "size": 1076,
+   "paths": [
+    "llms.txt"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "8a531f4d346ef300845828744dcf0dfd003b493d",
+    "path": "llms.txt",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
+  },
+  "a70c25dde2a2df546237ed9e7ea3f3c4db38dbc0": {
+   "size": 411,
+   "paths": [
+    "training/grpo_report.json",
+    "training/grpo_report_pre_nngrad_fix.json",
+    "training/grpo_report_prefix_crash.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "a89d19de6f5c8cb61bb46d955a01ccfecb5451cc": {
+   "size": 1997,
+   "paths": [
+    "scripts/chain_v21_api.sh"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "aa38d60e6cffb3010450bed3f6eceafa0b4183d8": {
+   "size": 1702,
+   "paths": [
+    "scripts/measure_scan_inventory.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "aaef1c3737340957720042afecc305dd575a80c2": {
+   "size": 4301,
+   "paths": [
+    "scripts/curate_v2_traces.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ab334cbd88f2e9d27563cf3306cbd6077d328d1e": {
+   "size": 26536,
+   "paths": [
+    "docs/V2_PLAN.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "aba8934782ffc54843a699f6ba9f67658e222b66": {
+   "size": 48620,
+   "paths": [
+    "results/v2/train_traj/seed308.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "abc816814db656a3424888a19d47388f262e06e0": {
+   "size": 18994,
+   "paths": [
+    "docs/article/malha-paper.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ac3de2cee64034488069d5e7635ed8902491b0d3": {
+   "size": 8411,
+   "paths": [
+    "tests/test_generator_v22_subtle.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "acba4b965932a87cb876f6f5750a9ec4bff1e844": {
+   "size": 67051,
+   "paths": [
+    "paper/malha.tex"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "72bc7df6eb3b4360137f7c09dbaba0faa4900ad8",
+    "path": "paper/malha.tex",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "acc2655d5b582ccaf8b650ce7447a4e77942b8c9": {
+   "size": 12944,
+   "paths": [
+    "results/v22/campaign_status.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "adb0622e8e6a0b9b1b03f9f2dd5af43503bae498": {
+   "size": 3879,
+   "paths": [
+    "docs/GRPO.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "adea52977a99763e6f4f70ac7bbfff49c73c2c9e": {
+   "size": 15397,
+   "paths": [
+    "PRE-REGISTRATION-V3.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ae3c6f2e7597ea71b2cbf8841f8253b1e9c2cf7f": {
+   "size": 109,
+   "paths": [
+    "src/malha/spec_data/SYNC.txt"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "aec2d2bdd18d7290cccaf19c58f8b6b804bdd5bb": {
+   "size": 447,
+   "paths": [
+    "training/gate_probe_report.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "afe277818cf78a816b75e4a34485b9a30ada7f70": {
+   "size": 5793,
+   "paths": [
+    "scripts/qwen_eval_kernel.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "b03cd4a12c9324d573f4e96bff686c4c9b58a80a": {
+   "size": 1204,
+   "paths": [
+    "paper/tables/taxonomy.tex"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "0998217a769418f7db81a3fcc039660c7690e406",
+    "path": "paper/tables/taxonomy.tex",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
+  },
+  "b0abedf1b6705523ae4aa418f9f85e01df604bfd": {
+   "size": 16139,
+   "paths": [
+    "src/malha/forge/economy.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "b2769edd396422e88c25b537d200a1d2b04b804c": {
+   "size": 1212,
+   "paths": [
+    "paper/tables/v2_primary_grid.tex",
+    "results/v2/tables/primary_grid.tex"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "b2bb07359310c2157697bd5378b979c64f5b27f7": {
+   "size": 491117,
+   "paths": [
+    "results/v2/episodes_v21_leakfree.jsonl"
+   ],
+   "in_tree_at_export": false,
+   "embedded": false,
+   "public_locator": {
+    "commit": "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe",
+    "path": "results/v2/episodes_v21_leakfree.jsonl",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "b528ad7715f67e8933c6a2095555fd462a889996": {
+   "size": 28275,
+   "paths": [
+    "paper/figures/fig5_v21_noise_crossover.pdf"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "b5a8508207ff0b8096482808062640a161e6498e": {
+   "size": 6929,
+   "paths": [
+    "training/mlx_sft.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "b646d1538fe384ba089c52f0ba4ab2a29b9dab02": {
+   "size": 13314,
+   "paths": [
+    "src/malha/eval/arms.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "b82072eed850f3495cc929c50430ff0ebf495d21": {
+   "size": 1848,
+   "paths": [
+    "scripts/filter_v21_leakfree.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "b84100c0fbf9260f356214956016fa11c6e54516": {
+   "size": 41844,
+   "paths": [
+    "scripts/build_v22_tables.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": null
+  },
+  "b990bfb73412e39ee24a5929af44683ae279bb7b": {
+   "size": 7044,
+   "paths": [
+    "results/loss_profile_sensitivity.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "bb6b69ea9266fd2f57a4c34aa2195cf0a11d53d9": {
+   "size": 13200,
+   "paths": [
+    "results/rollout_c2_ds_k3_30b.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "bb945b5b3c423b16dff458255f808c2174bcbbc7": {
+   "size": 9477,
+   "paths": [
+    "tests/test_generator_v22.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "bc57d8661c05110239c223195e168b9fea2d1be3": {
+   "size": 30258,
+   "paths": [
+    "src/malha/forge/defects.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "bcebd3a36fbc57bc48313826f6baa7cec3ffb92d": {
+   "size": 2699,
+   "paths": [
+    "docs/article/fig4fix.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "bd9493073d5c4671a38913fcda4efa9f54a30a35": {
+   "size": 7682,
+   "paths": [
+    "src/malha/ledger/ledger.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "bfe52aac3f0c15a4ec73e1d8a325dc62cc14ed03": {
+   "size": 1283,
+   "paths": [
+    "docs/RUBRIC.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "c557bd5f74aafc750e4045e12850b2fddbfb4d81": {
+   "size": 1089,
+   "paths": [
+    "docs/ENV-CARD.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "c5cad3d01b6c34c90577ea9acf967a4497e1997b": {
+   "size": 8360,
+   "paths": [
+    "scripts/grpo_kernel_train.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "c608ab8004e75b213739a6bae2f1f09db1872e58": {
+   "size": 12407,
+   "paths": [
+    "scripts/run_v2_ablation.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe",
+    "path": "scripts/run_v2_ablation.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "c68c42a6d809946d97eee8fb12216d31730a5fdf": {
+   "size": 3687,
+   "paths": [
+    "paper/blog.md"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": null
+  },
+  "c82dbd646b660d06eef7cb6cac9a0257b72147be": {
+   "size": 38239,
+   "paths": [
+    "results/v2/train_traj/seed311.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ca553a5a6ec4ef2a36aba64c779e1c1538d29640": {
+   "size": 14896,
+   "paths": [
+    "src/malha/oracle/oracle.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ca9b2e6b766e08df1abb5130e4c57484b4806f44": {
+   "size": 47615,
+   "paths": [
+    "results/v2/train_traj/seed312.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "cbff37bf7ba7d848ab0e8376edd09d0c72f5467c": {
+   "size": 1901,
+   "paths": [
+    "src/malha/ledger/schema.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ce576526492b7802c6c4e065b8b203d5c05a7950": {
+   "size": 4942,
+   "paths": [
+    "src/malha/cli.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c",
+    "path": "src/malha/cli.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "ce653437c64bd28ea2c3000eb03abf9dd80dfeef": {
+   "size": 7917,
+   "paths": [
+    "src/malha/forge/ledger.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "cf7bfa71b67dab9c6063eaed242490a6c6d102f2": {
+   "size": 14562,
+   "paths": [
+    "src/malha/env/sql_index.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "d2699ece5493c4e68569022760c21e3a7a32bcf3": {
+   "size": 463,
+   "paths": [
+    "paper/tables/regime.tex"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "d28442d9abcae4ebed57b8b0dd1a43c26981ec5a": {
+   "size": 3549,
+   "paths": [
+    "scripts/kaggle/kernel.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "d63db23cb9cf3a3e6ea58091756e8771238d4457": {
+   "size": 12126,
+   "paths": [
+    "src/malha/forge/generator.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c",
+    "path": "src/malha/forge/generator.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "d785e5a204715f2ffe7e580dcdcc7546780235c7": {
+   "size": 43729,
+   "paths": [
+    "results/v2/train_traj/seed301.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "d8206d0c0ff437c5fef5f83b72b94cf3a1a550e4": {
+   "size": 36841,
+   "paths": [
+    "results/v2/train_traj/seed310.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "da2022fca84539923e8fbda29454b27a4c4249fe": {
+   "size": 770,
+   "paths": [
+    "results/class_slice.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "da87f6b73ddd018198a5119332a7cd8efb57440c": {
+   "size": 2716,
+   "paths": [
+    "src/malha/records.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "dad8ba49e7a3356b66a3c4f21fa6c5aa2d7007bf": {
+   "size": 21434,
+   "paths": [
+    "scripts/generate_v22_pool.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "db8f97f42837c4ceef333d125d6a540baa858e07": {
+   "size": 2641,
+   "paths": [
+    "paper/tables/v2_contrasts.tex",
+    "results/v2/tables/contrasts.tex"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "dbaf0312159202283c629f5eeb9b95b4ecf66819": {
+   "size": 41116,
+   "paths": [
+    "results/v2/train_traj/seed301.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "dd4f1566af83d578d275375283f9abe8934abaad": {
+   "size": 1204,
+   "paths": [
+    "scripts/chain_gemini_persistent.sh"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "de8af01c8db333213730845aac6bcfb6b0e52d14": {
+   "size": 19629,
+   "paths": [
+    "tests/test_v22_runner.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "df52c1709bea171104d41bf084313ea434858423": {
+   "size": 8816,
+   "paths": [
+    "src/malha/data/fonts/DEJAVU-LICENSE.txt"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "e1e7453bcff8fb5fc9be2073f8fa799c0a5ee1aa": {
+   "size": 3418,
+   "paths": [
+    "docs/methodology.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "e204bad9c91166babdf340db8009b25bb3656a69": {
+   "size": 4585,
+   "paths": [
+    "scripts/plot_v21_crossover.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "e2130c09ffe76117bdd744d68fa80f5ccb4e8fea": {
+   "size": 623,
+   "paths": [
+    "src/malha/ocr/__init__.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "e45d707ccacbe789317f329624281f3ad9d3d558": {
+   "size": 224,
+   "paths": [
+    "src/malha/forge/__init__.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe",
+    "path": "src/malha/forge/__init__.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "e5b734ddb7cfb5f37804922419bde77275458b91": {
+   "size": 7607,
+   "paths": [
+    "results/qwen_sft_probe.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "e5f7eecce43be41ff0703ed99e1553029b849f14": {
+   "size": 757076,
+   "paths": [
+    "src/malha/data/fonts/DejaVuSans.ttf"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "e63d6a61bb4b2fb40bbbfc35c593f86cf990cd66": {
+   "size": 56439,
+   "paths": [
+    "docs/article/fig2_regime_map.png"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "e64821ef56b948d5ba0e36d84db2e19b7ceb4439": {
+   "size": 556,
+   "paths": [
+    "src/malha/ledger/__init__.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391": {
+   "size": 0,
+   "paths": [
+    "src/malha/env/__init__.py",
+    "src/malha/eval/__init__.py",
+    "src/malha/model/train/__init__.py",
+    "src/malha/oracle/__init__.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "e803eba6ef45a9b258fcc1b1b1005fde3ebec059": {
+   "size": 1676,
+   "paths": [
+    "tests/test_scorer.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "e924df21b7e275ac7d56db17cb2f3444ecb261b9": {
+   "size": 1773,
+   "paths": [
+    "docs/REPRODUCTION.md"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "8a531f4d346ef300845828744dcf0dfd003b493d",
+    "path": "docs/REPRODUCTION.md",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
+  },
+  "eab80f09b48e2184129b7d2fef94b1f8ad033717": {
+   "size": 1308,
+   "paths": [
+    "src/malha/env/schema.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ead1c2afbd8be9728a946a0f9b94d4132fe43235": {
+   "size": 3807,
+   "paths": [
+    "docs/ARCHITECTURE.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ed019baa18dd96768e75689f26c7281b1517af89": {
+   "size": 50,
+   "paths": [
+    "results/v2/oracle_gate.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ed65426e2b3b440d8dda684edb45cad0a08b2ab7": {
+   "size": 4383,
+   "paths": [
+    "src/malha/model/train/traces.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "edd276d0a5bf81cd398c4c39842a2ad8c96611e1": {
+   "size": 43189,
+   "paths": [
+    "results/v2/train_traj/seed307.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ef5966d6e07201c09f934cf763b2de255e5dfdc1": {
+   "size": 4508,
+   "paths": [
+    "src/malha/ledger/verifier.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ef6849585941d6c35bef371f7ba19cb527af83c4": {
+   "size": 1046,
+   "paths": [
+    "paper/tables/v2_sensitivity_h1.tex",
+    "results/v2/tables/sensitivity_h1.tex"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "efafe9615532a0e80489ac9d8690b32f303e580c": {
+   "size": 41506,
+   "paths": [
+    "results/v2/train_traj/seed305.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "f1fbe664b7eb64cc18e9f8e549ee9ef0837e5906": {
+   "size": 2037,
+   "paths": [
+    "docs/METHOD.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "f23ae66f743afb98ac553072ff2dc95d0b3e5b91": {
+   "size": 21293,
+   "paths": [
+    "data/spec/ecd_v1.json",
+    "src/malha/spec_data/ecd_v1.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "f29173901078ece90c5b88c6babda43782597680": {
+   "size": 2735,
+   "paths": [
+    "docs/COVERAGE.md"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "f2ab502e08a3eecd6fb097a560f27b6996e29f2a": {
+   "size": 2209,
+   "paths": [
+    "src/malha/spec.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "f5786022f18216b4c59c6fb0c634b52c8b6e7990": {
+   "size": 340712,
+   "paths": [
+    "src/malha/data/fonts/DejaVuSansMono.ttf"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "f6749de7096e8de7ec91479d306a8d499e7e6fbf": {
+   "size": 1040,
+   "paths": [
+    "tests/test_ocr_rules.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "f82ea59770148688c97ab7b669504932a2d2c10c": {
+   "size": 340680,
+   "paths": [
+    "paper/malha.pdf"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "72bc7df6eb3b4360137f7c09dbaba0faa4900ad8",
+    "path": "paper/malha.pdf",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "f838c6354067ade7539344d95693c2c88f527264": {
+   "size": 38629,
+   "paths": [
+    "results/v2/train_traj/seed309.jsonl"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "f861f0d1bcf265ed5c35e75dfe38a9439eccefd2": {
+   "size": 458,
+   "paths": [
+    "paper/tables/qwen_eval.tex"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "f86329c5dbf99361515aee1dcb7c431b370ab409": {
+   "size": 56501,
+   "paths": [
+    "docs/DECISIONS.md"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe",
+    "path": "docs/DECISIONS.md",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "f9880cf4a74bf62a7f233cff13d52271f052aa0d": {
+   "size": 3574,
+   "paths": [
+    "tests/test_sped_render.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "f9eaee574d3293d76302688bba44cf44737f42b6": {
+   "size": 44027,
+   "paths": [
+    "results/v2/train_traj/seed305.messages.json"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "fb3e92d25db26717cbd9be2d1ab154949df8799a": {
+   "size": 14935,
+   "paths": [
+    "src/malha/forge/economy.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "2d1474b556d2357d31eed10cb04aa75882d62fc0",
+    "path": "src/malha/forge/economy.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
+  },
+  "fb46c072e7aac453325a573cedafb2d8eee810ae": {
+   "size": 655,
+   "paths": [
+    "src/malha/forge/__init__.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "fb5a4122ebd4c19c2cee8e6bdcf1e63d4abc11f4": {
+   "size": 19433,
+   "paths": [
+    "src/malha/model/api.py"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "988ada342ea2e2a35ecd393f5f4361cf70edb217",
+    "path": "src/malha/model/api.py",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-backup-snapshot"
+    ]
+   }
+  },
+  "fbf5423f1a0708e2b49e0b057ae807623759baa7": {
+   "size": 20833,
+   "paths": [
+    "src/malha/model/api.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "fc1762b577cbd3e34fa3e5b0eb964fb07a5d1df0": {
+   "size": 98354,
+   "paths": [
+    "data/spec/src/efd_contrib_registros.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "fc5fc85c401523bb2dfa2bdbf57128db2b6a2d44": {
+   "size": 4776,
+   "paths": [
+    "README.md"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe",
+    "path": "README.md",
+    "ancestor_of_head": false,
+    "refs": [
+     "v21-corrected-snapshot-20261129"
+    ]
+   }
+  },
+  "fd9177d75eaab621dfdd96063ffd6f702a748386": {
+   "size": 7897,
+   "paths": [
+    "scripts/modal_v2.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ff7a36de5e62ef1ffd16abdf90e166532a632573": {
+   "size": 18492,
+   "paths": [
+    "scripts/run_v22_campaign.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  },
+  "ff7cde59512202a1017cb16a3be268ccdc117e7c": {
+   "size": 83066,
+   "paths": [
+    "paper/malha.tex"
+   ],
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": null
+  },
+  "fff48f7c0aecdfa6c474a81302c1843105a791e3": {
+   "size": 136,
+   "paths": [
+    "src/malha/data/__init__.py"
+   ],
+   "in_tree_at_export": true,
+   "embedded": false,
+   "public_locator": null
+  }
+ },
+ "gate_scan": {
+  "scanners": [
+   "release_gate.scan_keys",
+   "release_gate.scan_privacy"
+  ],
+  "file_findings": [
+   {
+    "path": "results/v2/episodes_v21.jsonl",
+    "rule": "workspace_id",
+    "sha256_12": "07972bae97d4",
+    "occurrences": 90,
+    "blob": "a4d250d74cf59b0e9d59f424b70cfe4b3cf42604"
+   },
+   {
+    "path": "results/v2/episodes_v21_leakfree.jsonl",
+    "rule": "workspace_id",
+    "sha256_12": "07972bae97d4",
+    "occurrences": 1174,
+    "blob": "b2bb07359310c2157697bd5378b979c64f5b27f7"
+   }
+  ],
+  "message_findings": [],
+  "identity_lines_are_service_noreply": true
+ },
+ "push": {
+  "verdict": "owner_waiver_required",
+  "reasons": [
+   "the release privacy and key-shape gates fail on the tagged history: 2 distinct findings (rules: workspace_id) in 2 files (results/v2/episodes_v21.jsonl, results/v2/episodes_v21_leakfree.jsonl)",
+   "every one of those files is already on the public remote under another ref, so the push would publish no new match; it would add a tag that keeps them reachable"
+  ]
+ },
+ "derived": {
+  "objects": {
+   "tag": 1,
+   "commit": 2,
+   "tree": 52
+  },
+  "commits": [
+   {
+    "sha": "23e95a464fa9e5dc2cddcd1c0f0b367af9085a6e",
+    "tree": "9d4b161e034aac5e81302fe9f5d85a08dfde4630",
+    "parents": [
+     "eb459c23cb6a38072a59aa8cd5a6ab802c603cdc"
+    ],
+    "committer_time_utc": "2026-11-30T06:19:10Z",
+    "files": 262,
+    "generator_2_2_measurement_files": []
+   },
+   {
+    "sha": "eb459c23cb6a38072a59aa8cd5a6ab802c603cdc",
+    "tree": "0642f769b11b96154c2ba01a93d0aef7e4c98b9f",
+    "parents": [],
+    "committer_time_utc": "2026-11-30T05:17:47Z",
+    "files": 235,
+    "generator_2_2_measurement_files": []
+   }
+  ],
+  "tagger_time_utc": "2026-11-30T06:19:23Z",
+  "changed_by_tagged_commit": {
+   "added": [
+    "PRE-REGISTRATION-V3.md",
+    "docs/V22_GENERATOR.md",
+    "docs/V22_RUNNER.md",
+    "paper/V22_HOOKS.md",
+    "paper/malha_v22_draft.pdf",
+    "paper/malha_v22_draft.tex",
+    "results/v2/vlm_ocr/README.md",
+    "results/v2/vlm_ocr/dev_selection.json",
+    "results/v22/campaign_status.json",
+    "results/v22/design/confirmatory_601_660.json",
+    "results/v22/design/smoke_101_105.json",
+    "results/v22/design/subtle_701_730.json",
+    "results/v22/prereg_v3_contrasts.json",
+    "scripts/build_v22_tables.py",
+    "scripts/generate_v22_pool.py",
+    "scripts/merge_v22_shards.py",
+    "scripts/run_v22_campaign.py",
+    "src/malha/eval/ocr_floor.py",
+    "src/malha/eval/preprocess.py",
+    "src/malha/forge/lexicon.py",
+    "tests/test_floors_ocr.py",
+    "tests/test_floors_vlm.py",
+    "tests/test_generator_v22.py",
+    "tests/test_generator_v22_design.py",
+    "tests/test_generator_v22_subtle.py",
+    "tests/test_prereg_v3_integration.py",
+    "tests/test_v22_runner.py"
+   ],
+   "deleted": [],
+   "modified": [
+    "docs/DECISIONS.md",
+    "paper/blog.md",
+    "paper/malha.pdf",
+    "paper/malha.tex",
+    "paper/refs.bib",
+    "paper/tables/taxonomy.tex",
+    "scripts/run_v2_ablation.py",
+    "scripts/run_vlm_ocr_floor.py",
+    "src/malha/cli.py",
+    "src/malha/env/env.py",
+    "src/malha/eval/arms.py",
+    "src/malha/forge/__init__.py",
+    "src/malha/forge/defects.py",
+    "src/malha/forge/economy.py",
+    "src/malha/forge/generator.py",
+    "src/malha/ledger/ledger.py",
+    "src/malha/model/api.py",
+    "src/malha/ocr/tesseract.py",
+    "src/malha/oracle/oracle.py"
+   ]
+  },
+  "distinct_files": {
+   "files": 264,
+   "bytes": 19710841
+  },
+  "in_tree_at_export": {
+   "files": 222,
+   "bytes": 15000327
+  },
+  "embedded": {
+   "files": 40,
+   "bytes": 1577552
+  },
+  "on_no_public_ref": {
+   "files": 10,
+   "bytes": 919877
+  },
+  "public_ref_only": {
+   "files": 2,
+   "bytes": 3132962
+  }
+ }
+}

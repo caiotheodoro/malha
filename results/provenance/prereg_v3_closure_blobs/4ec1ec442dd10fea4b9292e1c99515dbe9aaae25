@@ -1,0 +1,6 @@
+% Draft wrapper: compiles malha.tex WITH the v2.2 scaffold section and appendix.
+% Missing generated files render as marked PENDING boxes, never as values.
+% Not part of the arXiv package (scripts/package_arxiv.py copies malha.tex only).
+%   cd paper && tectonic malha_v22_draft.tex
+\def\malhavtwotwo{1}
+\input{malha.tex}

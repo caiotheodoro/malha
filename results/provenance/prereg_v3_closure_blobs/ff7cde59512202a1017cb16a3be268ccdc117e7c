@@ -1,0 +1,1346 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage[font=footnotesize,skip=3pt]{caption}
+\sloppy
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.6ex \@plus .4ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+
+% ---------------------------------------------------------------------------
+% v2.2 multi-regime hooks (see paper/V22_HOOKS.md).
+% The v2.2 section and appendix are compiled ONLY when \malhavtwotwo is
+% defined: uncomment the next line once generated v2.2 artifacts exist, or
+% compile paper/malha_v22_draft.tex, which defines it and inputs this file.
+% Nothing below carries a hand-written v2.2 number: every table/figure is
+% \input / \includegraphics from a generated file, and a missing file renders
+% a visibly marked PENDING box instead of a value.
+%\def\malhavtwotwo{1}
+\newif\ifvtwotwo
+\ifdefined\malhavtwotwo\vtwotwotrue\else\vtwotwofalse\fi
+\newcommand{\vtwotwopending}[2]{%
+  \par\smallskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \footnotesize\textbf{PENDING --- not yet generated.} Expected file:
+  \texttt{\detokenize{#1}}. #2 No value is reported until this file is written
+  by its generator from a committed artifact.}}\smallskip\par}
+% \vtwotwotable{tables/v22_x}{what the generator must produce}
+\newcommand{\vtwotwotable}[2]{%
+  \IfFileExists{#1.tex}{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{#1}}}%
+  {\vtwotwopending{#1.tex}{#2}}}
+% \vtwotwofigure{figures/fig6_x}{what the generator must produce}
+\newcommand{\vtwotwofigure}[2]{%
+  \IfFileExists{#1.pdf}{\includegraphics[width=\textwidth]{#1.pdf}}%
+  {\vtwotwopending{#1.pdf}{#2}}}
+% \vtwotwotext{tables/v22_x}{...}: generated prose/number macros (e.g. \newcommand
+% definitions emitted by the generator) -- never typed by hand.
+\newcommand{\vtwotwotext}[2]{%
+  \IfFileExists{#1.tex}{\input{#1}}{\vtwotwopending{#1.tex}{#2}}}
+% ---------------------------------------------------------------------------
+
+\title{Priced, not passed: what accounting agents actually lose\\in a SPED-native audit environment}
+\author{Caio Theodoro\qquad Matheus Theodoro\\
+\small Avenza Cloud (\texttt{avenza.cloud})\\
+\small \href{https://orcid.org/0009-0005-7343-981X}{ORCID 0009-0005-7343-981X} (C.T.)\quad\href{https://orcid.org/0009-0001-4061-4117}{ORCID 0009-0001-4061-4117} (M.T.)}
+\date{First version 25 November 2026; corrected draft 30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agent evaluations score tasks as passed or failed, or grade answers against a rubric.
+The economy prices errors in currency, and asymmetrically: a missed defect in a
+Brazilian tax filing costs its statutory fine times the probability of audit, and a
+false finding costs the hours spent chasing it. \textbf{malha} generates a synthetic
+company's complete fiscal year --- NF-e XMLs, double-entry journal, trial balances,
+rendered scanned source documents, and the statutory ECD and EFD-Contribui\c{c}\~oes
+filings --- injects defects from a frozen taxonomy (15 classes in v1; 19 classes
+including 4 physical-scan classes in v2), re-derives every downstream artifact so the
+world stays consistent, and prices an agent's audit in the fines the law charges
+(Lei 8.218/1991, art.~12). The oracle recomputes artifact evidence rather than trusting
+agent output; injected defect metadata is used to target gate validation, not as a
+model-visible answer.
+
+Across two registered studies ($n{=}30$ locked worlds; $k{=}3$ for the primary API
+cells and $k{=}1$ for deterministic and local 8B cells; paired bootstrap over worlds),
+the corrected evidence supports a narrower
+verdict than earlier drafts. First, standalone frontier agents in the v1 surface beat
+trivial floors yet fail to beat the deterministic rules engine; those v1 rows are now
+exploratory because the pre-correction filesystem exposed \texttt{world.json}, which
+contained defect-class metadata. Audited v2 \texttt{agent\_v2\_*} trajectories did not
+read that file. Second (v2 / v2.1, D033), moving \texttt{malha\_rules} into a mandatory
+pre-pass, adding a read-only SQL index and fail-closed hash-chained Trust Ledger, and
+wiring real scan pixels into \texttt{inspect\_scan} substantially improves hybrid agents:
+\texttt{agent\_v2\_vlm+glm-flash} separates ahead of the original \texttt{malha\_rules}
+floor across all three noise regimes, and pixel vision separates ahead of the naive
+Tesseract-regex \texttt{ocr\_rules} floor on \texttt{noisy\_scan} (+5{,}084 BRL
+[+1{,}476, +9{,}531]). A controlled same-model contrast isolates the pixel-access
+effect on noisy scans (+2{,}163 BRL [+157, +5{,}465] on the scan-class slice), although
+that scan result is exploratory because the current generator's scan-inventory shape can
+itself cue defect presence. The stronger deterministic floor correction is decisive for interpretation:
+\texttt{ocr\_rules\_book4}, four visible-artifact auditor rules added to the OCR floor,
+prices at R\$108/R\$1{,}858/R\$4{,}937 across clean/mild/noisy versus
+R\$5{,}699/R\$6{,}447/R\$5{,}986 for the best agent. It beats the pixel-vision agent
+decisively on clean and mild scans and remains numerically ahead on noisy scans.
+Thus malha does \emph{not} yet show agents exceeding strong deterministic automation;
+it shows how much architecture, scan modality, and evidence discipline close the gap.
+Third (8B trainability), current SFT/GRPO evidence is diagnostic only: corrected
+ledger-shaped GRPO trains mechanically but its locked-test policy emits zero
+model-origin findings in 30/30 episodes, exactly matches SFT priced loss, and fails the
+pre-registered horizon-shape gate. All worlds, code, trajectories, and Gate-4 analysis
+artifacts (2{,}329 scored episodes) are prepared for release with the corrected
+submission package.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+An auditor who misses R\$40{,}000 of unrecorded revenue and an auditor who flags 53
+phantom defects are both wrong in a binary evaluation. They cost different money, and
+the direction of the error matters: the miss is priced by the fine table times the
+probability that the tax authority audits, and the phantom is priced in professional
+hours. No mainstream agent benchmark prices either, and the deployment question for an
+accounting agent is not whether it can pass an audit task but what it costs to let one
+run. A firm choosing between a deterministic rules engine, an OCR regex pipeline, a
+standalone LLM, or a deterministic-first hybrid VLM needs that answer in currency,
+under declared enforcement and scan-noise regimes, with uncertainty attached.
+
+\textbf{malha} prices the audit in the fines the law charges. The study unfolds in
+three registered acts (lightweight tags \texttt{prereg-v1} and
+\texttt{prereg-v2}, whose public inspectability is qualified in
+Appendix~\ref{app:registration}; every post-freeze amendment and harness audit
+logged in \texttt{docs/DECISIONS.md}, D001--D052):
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \textbf{Why standalone agents lose (v1, \S\ref{sec:capability}--\ref{sec:taxonomy}).}
+  On 15 text-based defect classes, frontier agents exhibit apparent substantive judgment
+  (0.578 recall where rules are blind, now leak-contaminated/exploratory) yet fail to beat \texttt{malha\_rules} priced ---
+  even with \texttt{run\_check} in-loop --- because pagination stamina and
+  non-selective reliability leak free engine-detectable defects.
+\item \textbf{How deterministic-first architecture and pixel vision close the gap (v2 / v2.1,
+  \S\ref{sec:envv2}--\ref{sec:results}).} Putting \texttt{malha\_rules} in a mandatory
+  pre-pass, exposing a read-only SQLite index and fail-closed hash-chained Trust
+  Ledger, adding 4 scanned-document defect classes across three physical noise regimes,
+  and fixing three v2.0 harness defects uncovered by code audit (D033) separates hybrid
+  agents ahead of the original \texttt{malha\_rules} floor (H1) across all noise and
+  most enforcement regimes. True pixel-level vision also overtakes the naive
+  \texttt{ocr\_rules} floor under scan noise (H3). The corrected stronger
+  \texttt{ocr\_rules\_book4} floor nevertheless remains ahead of every agent, so the
+  result is gap-closure rather than deterministic-floor reversal.
+\item \textbf{Why 8B imitation and bounded local RL still fail (\S\ref{sec:trainability}).}
+  Supervised fine-tuning on verified traces produces format-perfect policies that emit
+  zero model-origin findings. Corrected ledger-shaped GRPO escapes the mechanical
+  zero-variance wall but not the behavioural one: its locked-test policy still emits
+  zero model-origin findings, exactly matches SFT priced loss, and fails the shape gate.
+\end{enumerate}
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Agent benchmarks and cost-sensitive evaluation.} OSWorld \citep{osworld},
+WorkArena \citep{workarena} and WebArena \citep{webarena} score task completion in
+operating-system and web environments; $\tau$-bench \citep{taubench} scores
+tool-agent-user dialogue; Terminal-Bench \citep{terminalbench} scores terminal tasks.
+Scores are binary or rubric-shaped. GDPval \citep{gdpval} grades economically flavoured
+deliverables against rubrics; the grade is points, not money, and the verifier is a
+grader rather than a recomputation. While classical decision-theoretic learning
+formalises asymmetric misclassification costs \citep{elkan2001}, mainstream agent
+benchmarks have not adopted currency-priced statutory loss: a binary score has no axis
+on which a missed R\$40{,}000 and a missed R\$400 differ.
+
+\paragraph{Accounting NLP and bookkeeping benchmarks.} Document-level financial NLP
+benchmarks such as FinQA \citep{finqa} and FiNER \citep{finer139} measure numerical
+reasoning and XBRL entity tagging rather than multi-turn investigation. Recent
+accounting-agent benchmarks --- FinBalance \citep{finbalance}, APEX-Accounting
+\citep{apexaccounting}, and CAB \citep{cab} --- model journal entries and ledger
+reconstruction, but target books rather than government-specified regulatory filings,
+are eval-only, and do not price audit outcomes in statutory fines.
+
+\paragraph{Reinforcement learning with verifiable rewards.} GRPO \citep{grpo} and the
+RLVR lineage \citep{deepseekr1} train against programmatic reward. Recent analyses of
+R1-style post-training highlight both the tendency of supervised fine-tuning to
+memorise surface patterns \citep{sftmemorizes} and the pathology of zero-advantage
+groups when rollout variance vanishes \citep{dapo,drgrpo}. Negative results on
+long-horizon tool-use RLVR remain scarce in print; the failure mode measured here ---
+SFT collapsing erratic base behaviour into a zero-variance fixed point --- is reported
+in full because the mechanism, not the failure, is the contribution.
+
+\section{The environment}
+\label{sec:env}
+
+\paragraph{World generation.} A world is a complete fiscal year of a synthetic
+Brazilian \emph{lucro real} company: NF-e XML documents, the double-entry journal,
+monthly trial balances, the ECD (Escritura\c{c}\~ao Cont\'abil Digital; 26 covered
+records) and the EFD-Contribui\c{c}\~oes (33 covered records) --- the filing formats
+companies submit to the Receita Federal \citep{sped}. Generation is seed-deterministic:
+same seed, byte-identical world, enforced by test. CNPJs pass check-digit validation
+and are drawn from the reserved synthetic \texttt{99.xxx.xxx} base convention
+(Appendix~\ref{app:registration}).
+
+\paragraph{Defect injection (v1 surface).} Each v1 world draws defects from a frozen
+15-class taxonomy (Table~\ref{tab:taxonomy}, Appendix~\ref{app:spec}; v2 adds four
+scan-substantive classes, \S\ref{sec:envv2}) split into two groups.
+\emph{Engine-detectable} classes (11 classes across L1 layout, L2 accounting invariants,
+L3 cross-filing rules, and L3-assisted sequence checks) --- duplicated postings,
+control-total forgery, unbalanced entries, XML/filing inconsistencies --- are
+irregularities a deterministic program can in principle always find. \emph{Substantive}
+classes (4 classes: \texttt{cutoff\_violation}, \texttt{pis\_cofins\_ineligible\_credit},
+\texttt{transitoria\_parking}, \texttt{expense\_personal\_mixed}) require judging
+competence, tax-credit eligibility, account classification, or personal-spend substance.
+Injection is followed by re-derivation: downstream artifacts (trial balances, J100/J150
+statements, M-block apura\c{c}\~ao) are recomputed so the world stays internally
+consistent with the defect present, except for two post-derivation classes that mutate
+derived totals directly.
+
+\paragraph{Tool surface and oracle by recomputation (v1 surface).} This paragraph
+describes the v1 episode surface measured in \S\ref{sec:capability}--\ref{sec:taxonomy};
+the v2 surface that replaces it is specified in \S\ref{sec:envv2}. Agents audit through a 6-tool
+interface over a virtual filing filesystem with a 60-tool-call budget:
+\texttt{list\_records}, \texttt{query\_records}, \texttt{read\_document},
+\texttt{run\_check} (which executes the deterministic L1--L3 engine),
+\texttt{flag\_finding}, and \texttt{submit}. The agent never sees \texttt{truth/} or
+\texttt{defects.json}. Scoring is citation-anchored (D007): a finding counts as a true
+positive only if \texttt{defect\_class} matches and at least one citation resolves to
+the defect's anchor record and key; otherwise it is a false positive. Consequently, the
+\texttt{flag\_everything} floor --- which emits one unanchored blanket finding per
+class (15 findings) --- scores 0.0 recall and pays the full false-positive penalty.
+The verifier recomputes every checkable quantity from the artifacts themselves; the
+pilot gate required 100\% agreement between oracle verdicts and injected truth across
+all 15 classes.
+
+\paragraph{The loss model.} Expected loss is priced in cents-exact decimal BRL from
+Lei 8.218/1991, art.~12 \citep{lei8218}:
+\begin{equation}
+\label{eq:loss}
+\mathcal{L} = \sum_{d \notin \mathcal{M}} E(d; R, p) + c_{\text{fp}} \cdot n_{\text{fp}},
+\end{equation}
+where $\mathcal{M}$ is the set of matched defects, $R$ is annual gross revenue
+(\texttt{receita\_bruta\_periodo}), $n_{\text{fp}}$ is the number of unmatched findings,
+and $c_{\text{fp}} = \text{R\$}250.00$ is the professional rework cost per false
+positive. Missed-defect exposure $E(d; R, p)$ follows the statutory basis of each class
+(Table~\ref{tab:taxonomy}):
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \emph{Presentation} (art.~12, I): $0.005\,R$.
+\item \emph{Operation} (art.~12, II): $\min(0.05\,v_d,\; 0.01\,R)$, where $v_d$ is the
+  affected document or posting value.
+\item \emph{Substantive}: $p \cdot (1 + 0.75)\,v_d$, pricing principal plus the 75\%
+  \emph{multa de of\'icio} times $p = P(\text{autua\c{c}\~ao})$.
+\item \emph{Operation + autua\c{c}\~ao} (\texttt{unrecorded\_nfe}; in v2 also
+  \texttt{scan\_value\_alteration}): the sum of the art.~12, II penalty and the
+  substantive term.
+\end{itemize}
+$P(\text{autua\c{c}\~ao})$ is a declared judgment parameter rather than an empirical
+fact; three regimes are reported: conservative $0.05$, neutral $0.15$, and aggressive
+$0.40$.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_pipeline.pdf}
+\caption{The pipeline, drawn for the v1 surface (15-class taxonomy, 60-call budget).
+A complete synthetic fiscal year is generated seed-deterministically; defects are
+injected and downstream artifacts re-derived; the agent audits through a tool loop; the
+oracle verifies by recomputation; the score is statutory money. The five stages are
+unchanged in v2, which uses the 19-class taxonomy, a deterministic pre-pass outside the
+agent budget, a SQL index, the Trust Ledger and a scan layer (\S\ref{sec:envv2}). ``Never
+reads the key'' means the oracle never accepts agent output or the injected-defect list
+as a verdict; \S\ref{sec:limitations} states where injected metadata still targets which
+evidence is recomputed.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Capability measurement}
+\label{sec:capability}
+
+\paragraph{Protocol.} Thirty worlds, seeds 201--230, each drawing one substantive and
+one engine-detectable defect in mixed rotation across the 15 classes. Each arm runs
+$k{=}3$ independent episodes per world at temperature $0.0$ under the 60-tool-call
+budget with identical system prompt and tool definitions --- crucially,
+\texttt{run\_check} is exposed to the agents throughout and noted in the prompt as
+available for structural checks. The statistical unit is the world: episodes within a
+world share its defects and are not independent evidence, so intervals are paired
+bootstrap (10{,}000 resamples) over worlds. Headline numbers come from the committed
+artifacts \texttt{rollout\_c2\_h2\_k3\_30.json} and
+\texttt{rollout\_c2\_ds\_k3\_30\_merged.json} (see ``Disclosures and availability''). Arms:
+\texttt{file\_as\_is} (submit nothing), \texttt{flag\_everything} (15 unanchored
+findings, adding $15 \times 250 = 3{,}750.00$ BRL to \texttt{file\_as\_is}),
+\texttt{malha\_rules} (scripted \texttt{run\_check} + flag every engine output), and
+the frontier agent loops \texttt{gemini-hydrogen} and \texttt{deepseek-v4-pro}, with
+smaller-sample evidence from \texttt{gemini-flash} ($n{=}5$) and \texttt{gemini-pro}
+($n{=}4$, partial) in \S\ref{sec:taxonomy}.
+
+\paragraph{Measurement status after D042.} These v1 rows are exploratory, not
+confirmatory. The pre-correction v1 filesystem exposed \texttt{world.json}, which
+contained defect-class metadata, and most audited legacy v1 trajectories read it. The
+results below remain useful as a failure-mode and environment-design record, but they
+cannot establish clean standalone-agent capability or a clean v1/v2 causal contrast.
+
+
+\paragraph{The comparator.} \texttt{malha\_rules} is blind to substantive classes by
+design choice, not by law of nature: every rule it lacks is codifiable in principle.
+The honest question is therefore not whether an agent beats the engine in the abstract,
+but what the engine's blindness is worth against what the agent costs. Both sides of
+that trade are priced by $P(\text{autua\c{c}\~ao})$, so the comparison is reported as a
+regime map rather than a single verdict.
+
+\paragraph{The headline table.} Table~\ref{tab:headline} prices the arms under the
+neutral profile. Both agents beat both floors decisively: hydrogen is $-$12{,}029.36
+[$-$17{,}914.51, $-$6{,}785.94] against \texttt{file\_as\_is} and $-$15{,}779.36
+[$-$21{,}664.51, $-$10{,}535.94] against \texttt{flag\_everything}; deepseek is
+$-$10{,}405.61 [$-$15{,}196.99, $-$5{,}948.72] against \texttt{file\_as\_is} and
+$-$14{,}155.61 [$-$18{,}946.99, $-$9{,}698.72] against \texttt{flag\_everything}. The
+apparent capability is substantial but leak-contaminated. Against the deterministic engine, however, hydrogen's margin is
+positive on the mean with the interval crossing zero (+3{,}191.33), and deepseek is
+decisively worse (+4{,}815.08, interval excluding zero). Even with \texttt{run\_check}
+inside their tool loop, neither standalone agent beats the incumbent. By contrast, a
+post-hoc analytical union of \texttt{malha\_rules} with \texttt{gemini-hydrogen}'s
+committed episodes --- retaining engine findings unconditionally and adding the agent's
+zero-FP findings --- drops mean loss to 5{,}072.94 BRL/episode, separating cleanly
+ahead of \texttt{malha\_rules} at $-$4{,}066.79 [$-$6{,}230.57, $-$2{,}257.20].
+
+\begin{table}[!htb]
+\centering\small
+\input{tables/headline}
+\caption{Mean expected loss per episode, neutral enforcement profile, 30 worlds
+$\times$ 3 episodes. Positive margin is worse than \texttt{malha\_rules}. Deepseek is
+separated worse; hydrogen's interval crosses zero with a positive mean. $^{\dagger}$Post-hoc
+analytical union of committed \texttt{malha\_rules} and \texttt{gemini-hydrogen}
+episodes (since every hydrogen episode has zero FPs and either catches both defects or
+exhausts budget with zero findings, the union loss is exact from
+\texttt{rollout\_c2\_h2\_k3\_30.json}).}
+\label{tab:headline}
+\end{table}
+
+\paragraph{The regime map.} Table~\ref{tab:regime} and Figure~\ref{fig:regime} re-score
+logged trajectories under all three enforcement regimes
+(\texttt{loss\_profile\_sensitivity.json}). Re-scoring reconstructs findings from
+JSONL tool-call logs rather than the live \texttt{AuditoriaEnv} result object; boundary
+and re-run differences shift neutral point values slightly relative to
+Table~\ref{tab:headline} ($-$509 BRL on hydrogen, $-$376 BRL on deepseek; D024), so
+Table~\ref{tab:headline} carries the committed neutral point estimates while
+Table~\ref{tab:regime} carries the regime-map shape. Under conservative enforcement both
+agents are decisively worse, intervals separated: the agents' non-selective misses cost
+money while the engine's blindness is cheap. As enforcement intensifies the engine's
+structural blindness is increasingly priced, and hydrogen --- the arm with genuine
+substantive recall (\S\ref{sec:slice}) --- crosses into the lead with the interval still
+crossing zero. Deepseek never crosses. Which arm a deployment should choose depends on
+how much enforcement the deployer believes in; the paper does not make that judgment
+for the reader.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\input{tables/regime}
+\caption{Paired margin against \texttt{malha\_rules} as a function of enforcement
+intensity, BRL per episode (re-scored from trajectories; D024). Under weak enforcement
+both agents are decisively worse; under aggressive enforcement hydrogen's sign flips,
+interval crossing zero.}
+\label{tab:regime}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig2_regime_map.pdf}
+\caption{The regime map. Paired margin against \texttt{malha\_rules} (thousand BRL) as
+a function of P(autua\c{c}\~ao), log scale; negative is agent ahead. Bars are 95\%
+paired bootstrap over worlds.}
+\label{fig:regime}
+\end{figure}
+
+\section{The class-conditional slice}
+\label{sec:slice}
+
+If agents see what the engine cannot, why does the engine win the neutral regime?
+Table~\ref{tab:slice} attributes recall and loss by defect kind across all 90 episodes
+per arm (artifact \texttt{class\_slice.json}, alongside the exact \texttt{malha\_rules}
+breakdown from \texttt{rollout\_c2\_h2\_k3\_30.json}).
+
+\begin{table}[!htb]
+\centering\small
+\input{tables/slice}
+\caption{Class-conditional recall and loss attribution, 90 episodes per arm, BRL per
+episode (agent rows from trajectory re-scoring \texttt{class\_slice.json};
+$^{\dagger}$\texttt{malha\_rules} exact from \texttt{rollout\_c2\_h2\_k3\_30.json}:
+28/30 engine-detectable worlds caught, 11 FPs across 30 worlds). $^{*}$Zero by
+construction: the engine implements no rule for substantive classes.}
+\label{tab:slice}
+\end{table}
+
+Three observations carry the measurement. First, the capability is real: hydrogen
+recalls 57.8\% of substantive defects --- instances the engine is definitionally
+incapable of catching. On the slice where the comparison favours the agent, the agent
+delivers what the incumbent cannot. Second, the failure is non-selectivity rather than
+absence of judgment: hydrogen's recall on engine-detectable defects is the same 0.578,
+dropping --- at the exact rate it drops substantive defects --- irregularities that
+\texttt{malha\_rules} catches on 93.3\% of worlds (28/30) at 91.67 BRL/episode FP cost.
+Hydrogen loses more to uncaught engine-detectable defects (7{,}099 BRL per episode)
+than to the substantive ones (4{,}723 BRL) that justify its use. Third, precision is a
+model property rather than an agent property: hydrogen's false-positive cost across 90
+episodes is exactly zero, whereas over-flagging belongs to specific models
+(\S\ref{sec:taxonomy}), not to agentic auditing as such.
+
+The structural implication is sharper than ``give the agent a rules tool.''
+\texttt{run\_check} was \emph{already} exposed as a tool in the loop and named in the
+system prompt, yet agents still exhausted their 60-call budget without emitting
+findings on 38--42\% of episodes. Merely offering the engine voluntarily does not buy
+its reliability. Running \texttt{malha\_rules} as a \emph{mandatory programmatic
+pre-pass} --- outside the agent's budget, unioned with the agent's substantive findings
+--- captures the $-$4{,}067 BRL/episode gain shown in Table~\ref{tab:headline} and is
+the exact hybrid architecture the environment is built to test end to end next.
+
+\section{The failure-mode taxonomy}
+\label{sec:taxonomy}
+
+Per-episode loss geometry separates four failure families that binary scoring conflates
+(Figure~\ref{fig:geometry}). \emph{gemini-flash} ($n{=}5$ worlds, seeds 101--105,
+$k{=}3$, \texttt{rollout\_c2\_k3.json}; margin vs.\ \texttt{malha\_rules} +4{,}134.03
+[$-$2{,}346.40, +12{,}220.37]) misses stochastically per episode: seed 103 scores
+[74.3k, 0, 41.1k] across its three identical episodes, a coin flip per run.
+\emph{gemini-pro} (partial $n{=}4$ worlds, seeds 101--104, $k{=}3$,
+\texttt{rollout\_c2\_pro\_k3.json}, abandoned due to API rate limiting; margin
+$-$2{,}781.03 [$-$9{,}945.01, +956.84]) over-flags on multi-finding worlds, with
+per-world precision 0.30--0.56 (2.0--5.0 FPs/episode), the expensive direction of
+error. \emph{gemini-hydrogen} ($n{=}30$) is blind deterministically per world/class:
+14/30 worlds are completely clean across all three episodes and 10/30 are deterministic
+total misses ([X, X, X] at 61 calls), leaving whole defect configurations systematically
+invisible rather than stochastically dropped. \emph{deepseek-v4-pro} ($n{=}30$) engages
+bimodally: careful investigation with high precision (0.67--1.0 across worlds, mean FP
+cost 66.67 BRL) when engaged, stochastic total whiffs otherwise (seed 201 scores
+[0, 0, 55.8k]), with graded partial credit between.
+
+Whiff rates, flag-spam and class-blindness average into the same accuracy number. Only
+the priced, per-episode, per-class view separates them, which is the methodological
+claim of the paper: the geometry of failure is a model property, and it is invisible
+without money on the axes.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_failure_geometry.pdf}
+\caption{Failure geometry: per-episode expected loss, log scale, 30 worlds $\times$ 3
+episodes, rows sorted by hydrogen mean loss. Hydrogen's misses form solid horizontal
+bands --- deterministic, identical across episodes. Deepseek's form ragged rows ---
+stochastic engagement. Same task, same budget, different geometry.}
+\label{fig:geometry}
+\end{figure}
+
+\section{The v2 environment: evidence, noise, and commitment}
+\label{sec:envv2}
+
+The v1 measurement established a horizon problem: agents explore but do not
+commit inside the budget. Version 2 rebuilds the episode surface around three
+architectural interventions, each answering a v1 failure mode, and adds a
+physical evidence layer that v1 lacked entirely.
+
+\paragraph{The scan layer.} Every world now renders a deterministic sample of
+its documents as scanned images: travel-expense receipts always, DANFEs,
+NFS-e and delivery canhotos by sampling, plus any document carrying defect
+evidence. Rendering is a deterministic pixel pipeline (vendored DejaVu fonts,
+seeded rotation/noise) --- same seed, byte-identical PNG, enforced by test.
+Three noise regimes structure the multimodal difficulty axis: \texttt{clean}
+(straight render), \texttt{mild\_scan} (small rotation, light noise) and
+\texttt{noisy\_scan} (larger rotation, heavier degradation). Four new
+scan-substantive defect classes exist only in this layer: the books are
+internally consistent and the irregularity is visible solely in the physical
+document --- leisure items on a business-travel receipt
+(\texttt{scan\_personal\_expense}), a January delivery stamp on a December
+NF-e (\texttt{scan\_cutoff\_delivery}), a DANFE total above the mutually
+consistent book and XML values (\texttt{scan\_value\_alteration}), and
+scan-visible descriptions of non-creditable goods
+(\texttt{scan\_ineligible\_credit\_desc}).
+
+\paragraph{OCR as a cached, dual-fidelity artifact.} OCR runs once at
+generation time; episodes read the cache, keeping rollouts fast and
+byte-reproducible. Two caches exist per scan. The \emph{oracle cache}
+(\texttt{truth/ocr\_perfect}) is a perfect layout extraction --- it is the
+ground truth of what the document says, noise-independent, and the oracle
+recomputes scan-defect presence from it. The \emph{agent cache} is
+perfect-layout extraction under \texttt{clean}, but real Tesseract OCR over
+degraded pixels under both noise regimes. The noise axis is therefore real:
+mean extraction confidence falls from 0.96 (clean) to 0.69--0.77 (noisy), and
+the deterministic OCR floor pays for it monotonically
+(Section~\ref{sec:results}).
+
+\paragraph{SQL analytical surface.} The v1 fixed-shape record queries are
+replaced by a SQLite index over every SPED record type, the NF-e XML corpus,
+the postings ledger and the OCR cache. Agents write arbitrary SQL. This moves
+the bottleneck from schema navigation to judgment: the interesting question
+is what the agent does with unlimited correct access to the data.
+
+\paragraph{The trust ledger and fail-closed commitment.} Every tool
+observation mints a hash-chained evidence receipt; every
+\texttt{flag\_finding} must cite receipts whose payloads actually contain the
+cited evidence, and the verifier rejects the finding otherwise --- rejected
+findings are telemetry, never scorer false positives. The deterministic
+pre-pass (the v1 engine) runs outside the agent's budget and its findings are
+committed to the ledger before the episode starts; they price as the arm's
+output whether or not the agent ever acts. The ablation is enforced
+architecturally: \texttt{agent\_v2\_sql} shares everything with
+\texttt{agent\_v2\_ledger} except the fail-closed gate. Absence evidence
+required one verifier refinement (D028): a citation of a vacated sequence
+number is backed by receipts observing its numeric neighbours, since the
+missing record itself exists nowhere.
+
+\paragraph{Horizon compression as a design constraint.} The v2 surface was
+engineered to fit small-model training: fixed episode overhead compressed
+from $\sim$3{,}050 to $\sim$900 tokens (D026), tool observations hard-capped,
+and SQL output truncated aggressively. The constraint proved load-bearing in
+an unexpected place: frontier-model audit episodes run 5{,}000--7{,}000 tokens
+regardless of surface compression, because observation payloads dominate ---
+which is why the 8B training data could not be curated from live agent traces
+at the pre-registered 3{,}500-token gate and is instead synthesized by a
+scripted expert playing the real environment under the same verification
+rules (D028; Section~\ref{sec:trainability}).
+
+\section{v2 results, D033 harness audit, and v2.1 separation}
+\label{sec:results}
+
+\paragraph{The v2.0 matrix across the noise axis.} Table~\ref{tab:v2grid} and
+Table~\ref{tab:v2contrasts} report the canonical Gate-4 rescoring of all
+committed v2.0 and v2.1 episodes ($n=30$ locked worlds, seeds 501--530, $k=3$
+for the primary API arms, neutral enforcement, R\$250 FP rework; generated directly from
+\texttt{results/v2/analysis.json} by \texttt{scripts/build\_v2\_tables.py}). Error rows are
+excluded before scoring rather than imputed. The pre-fix Gemini cell is incomplete:
+177 noisy-scan rows are unusable (80 provider-quota errors and 97 harness
+initialization errors), clean seed 512 is absent (29/30 worlds),
+and noisy seeds 513--516 have only one or two successful episodes each. Those pre-fix
+rows are retained as measurement history, not confirmatory v2.1 evidence; the two primary
+v2.1 arms are complete 270/270 across noise.
+The scan-noise axis is real: \texttt{ocr\_rules} degrades monotonically from
+R\$6{,}241 (\texttt{clean}) to R\$7{,}991 (\texttt{mild\_scan}) to R\$11{,}070
+(\texttt{noisy\_scan}), a +77.4\% loss increase as Tesseract garbles numeric
+totals and item descriptions. Arms blind to scans (\texttt{file\_as\_is},
+\texttt{flag\_everything}, \texttt{malha\_rules}) are invariant across noise by
+construction.
+
+In the pre-fix v2.0 matrix, both frontier flash arms priced numerically below
+\texttt{malha\_rules} on \texttt{clean} (+4{,}635 BRL for
+\texttt{gemini-flash}, +1{,}970 BRL for \texttt{deepseek-flash}), but neither
+95\% paired bootstrap interval excluded zero (H1 not separated), and
+\texttt{ocr\_rules} beat both text-only arms across every noise regime. On H2
+(\texttt{agent\_v2\_sql} vs.\ \texttt{agent\_v2\_ledger}), neither flash arm is
+an over-flagger, so the ledger's fail-closed gate yields no statistically
+separated loss delta.
+
+\paragraph{Where the loss lives (v2.0).} Loss decomposition on the completed
+v2.0 cells locates the agent's deficit almost entirely in missed-defect fines,
+not over-flagging: for \texttt{agent\_v2\_ledger+deepseek-flash} on clean
+worlds, FP rework is 1.5\% of total priced loss and missed-defect fines are
+98.5\% (0.9\% FP share for \texttt{gemini-flash}). The ledger mechanism
+therefore cannot move the outcome for these non-over-flagging flash models ---
+H2's premise is absent --- and the headline gap to the floor is a recall gap.
+Per-class recall separates three distinct causes: (i) on \texttt{sequence\_gap},
+0/12 recall was an instrumentation artifact of the D033
+\texttt{adjudicate\_warning} schema bug rather than an agent reasoning failure;
+(ii) on clean scans, \texttt{ocr\_rules} hits 100\% while text-only agents miss
+a fraction of \texttt{scan\_value\_alteration} and
+\texttt{scan\_ineligible\_credit\_desc}; and (iii) on book-side judgment
+classes (\texttt{cutoff\_violation} 0/18, \texttt{transitoria\_parking} 0/9,
+\texttt{pis\_cofins\_ineligible\_credit} 0--8\%), both the floor and the v2.0
+flash arms score near zero (in contrast to v1's \texttt{gemini-hydrogen}
+0.578 substantive recall, reflecting both the D030 flash-model downgrade and
+v2.0's scan-focused system prompt). Unlocking the judgment slice and testing
+true pixel-level vision under scan noise are the explicit targets of the D033
+v2.1 protocol.
+
+\paragraph{D033 harness audit and v2.1 separation.} A post-v2.0 code audit
+(D033 in \texttt{docs/DECISIONS.md}) uncovered three implementation defects
+confounding the v2.0 matrix:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{Broken \texttt{adjudicate\_warning} schema.} \texttt{TOOLS\_V2}
+  advertised \texttt{(warning\_id, verdict: "confirmed"|"benign")}, while
+  \texttt{AuditoriaEnvV2.\_t\_adjudicate} expected \texttt{(finding\_id,
+  verdict: "confirm"|"dismiss")}. Across all v2.0 trajectories, 228 of 243
+  adjudication calls failed with schema errors, artificially forcing 0/12
+  recall on \texttt{sequence\_gap} for every agent arm (vs.\ 4/4 for
+  \texttt{malha\_rules}).
+\item \textbf{Mismatched SQL \texttt{schema\_text}.} \texttt{KEY\_COLS}
+  advertised nonexistent column names across six tables (\texttt{dc},
+  \texttt{descr}, \texttt{vl\_tot\_ap}, \texttt{nnf}, \texttt{vnf},
+  \texttt{bbox}), burning agent turns on SQL error recovery.
+\item \textbf{Scan-only prompt tunnel vision and text-only \texttt{inspect\_scan}.}
+  \texttt{SYSTEM\_V2} listed a 4-bullet checklist only for \texttt{scan\_*}
+  classes, starving book-substantive classes, and no v2.0 arm received scan PNG
+  pixels.
+\end{enumerate}
+
+Fixing these defects and balancing \texttt{SYSTEM\_V2} (with frozen v2.0 rows
+preserved untouched) transforms the outcome on the locked 30-world test pool.
+Evaluated on identical seeds 501--530 ($k=3$, 180 episodes across
+\texttt{clean} and \texttt{noisy\_scan}), \texttt{agent\_v2\_fixed+deepseek-flash}
+cuts mean neutral expected loss on \texttt{clean} by 46.3\% (R\$13{,}749
+$\to$ \textbf{R\$7{,}387}), \textbf{separating the exploratory v2.1 analogue of H1} against
+\texttt{malha\_rules} at \textbf{+8{,}332 BRL [+4{,}116, +13{,}235]}. The mean
+advantage remains positive across all six sensitivity cells
+(conservative/neutral/aggressive $\times$ R\$250/R\$1{,}500); paired bootstrap
+separation holds in five of six, with only conservative enforcement at
+R\$1{,}500 FP cost crossing zero. Per-class recall unlocks across every book-side
+judgment class where \texttt{ocr\_rules} is 0\% by construction:
+\texttt{sequence\_gap} rises $0\% \to 92\%$ (11/12),
+\texttt{cutoff\_violation} $0\% \to 28\%$ (5/18),
+\texttt{transitoria\_parking} $0\% \to 33\%$ (3/9),
+\texttt{pis\_cofins\_ineligible\_credit} $0\% \to 25\%$ (3/12), and
+\texttt{expense\_personal\_mixed} $56\% \to 78\%$ (7/9).
+
+The noise pattern supports a narrower noisy-scan result against naive OCR,
+not the full pre-registered H3. Under \texttt{clean} scans,
+\texttt{ocr\_rules} leads text-only \texttt{agent\_v2\_fixed+deepseek-flash}
+non-significantly (R\$6{,}241 vs.\ R\$7{,}387; $-$1{,}146 [$-$3{,}980,
++1{,}501]); under \texttt{mild\_scan}, the two remain statistically tied
+(R\$7{,}991 vs.\ R\$9{,}107; $-$1{,}116 [$-$5{,}406, +2{,}611]); under
+\texttt{noisy\_scan}, \texttt{ocr\_rules} degrades +77.4\% to R\$11{,}070 while
+text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades only +18.0\% to
+R\$8{,}714 (+2{,}356 [$-$222, +5{,}293]). Enabling true pixel-level vision via
+\texttt{inspect\_scan} (\texttt{agent\_v2\_vlm+glm-flash}, complete 270/270
+episodes across all three noise levels on seeds 501--530) produces a monotonic
+separation across the noise axis (Figure~\ref{fig:v21crossover}): paired against
+\texttt{ocr\_rules}, $\Delta$EL progresses from +542 BRL [$-$2{,}492, +3{,}559]
+on \texttt{clean} (R\$5{,}699 vs.\ R\$6{,}241) to +1{,}544 BRL [$-$1{,}167,
++4{,}580] on \texttt{mild\_scan} (R\$6{,}447 vs.\ R\$7{,}991) to
+\textbf{+5{,}084 BRL [+1{,}476, +9{,}531]} on \texttt{noisy\_scan} (R\$5{,}986
+vs.\ R\$11{,}070). This is decisive only for the noisy-scan endpoint in the overall-loss
+comparison; the clean and mild endpoints do not exclude zero. Whereas
+\texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan}
+and text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades +18.0\%, true
+pixel vision degrades only \textbf{+5.0\%} (R\$5{,}699 $\to$ R\$5{,}986).
+Against \texttt{malha\_rules}, \texttt{agent\_v2\_vlm+glm-flash} separates the
+exploratory v2.1 analogue of H1 at every noise level (\texttt{clean} \textbf{+10{,}020 [+5{,}106, +15{,}755]},
+\texttt{mild\_scan} \textbf{+9{,}272 [+3{,}984, +15{,}498]},
+\texttt{noisy\_scan} \textbf{+9{,}733 [+5{,}020, +15{,}080]}), and on
+\texttt{noisy\_scan} it beats \texttt{ocr\_rules} by \textbf{+2{,}532 BRL [+9,
++6{,}150]} even when restricted strictly to the four scan-substantive classes
+(95\% paired bootstrap CI excluding zero). H3 as pre-registered is therefore
+\textbf{not confirmed}: the scan-slice mild-scan contrast is $-$243 BRL
+[$-$1{,}199, +722], and the noisy-scan positive is thin --- the four scan classes have
+only 3--6 instanced worlds each in the locked pool (5 for \texttt{scan\_cutoff\_delivery},
+3 for \texttt{scan\_ineligible\_credit\_desc}, 3 for \texttt{scan\_personal\_expense},
+and 6 for \texttt{scan\_value\_alteration}), and exact-citation strict rescoring makes the noisy scan-slice interval
+cross zero (D044). Pixel vision
+directly recovers OCR-garbled fields where Tesseract regex collapses: on
+\texttt{noisy\_scan}, a same-model controlled contrast holding \texttt{glm-5.3-flash}
+weights, prompt, SQL index, and Trust Ledger identical (\texttt{agent\_v2\_fixed+glm-flash},
+text-only OCR, R\$7{,}733/world, vs.\ \texttt{agent\_v2\_vlm+glm-flash}, pixel vision,
+R\$5{,}986/world; 90/90 episodes each) shows that pixel access alone \emph{doubles}
+recall on both OCR-degraded scan classes --- \texttt{scan\_value\_alteration} rises
+from 28\% (5/18) to \textbf{56\%} (10/18) and \texttt{scan\_ineligible\_credit\_desc}
+from 22\% (2/9) to \textbf{44\%} (4/9) --- separating decisively on the four-class
+scan slice at \textbf{+2{,}163 BRL [+157, +5{,}465]} (+1{,}748 BRL [$-$783, +5{,}294]
+overall), alongside 100\% on \texttt{sequence\_gap} (12/12) and 44\% on
+\texttt{cutoff\_violation} (8/18).
+
+\paragraph{The stronger deterministic floor changes the headline.}
+A correction-pass floor, \texttt{ocr\_rules\_book4}, adds four auditor rules over
+agent-visible artifacts: personal-expense narration markers, December transitory-account
+parking, document-versus-recognition-month cutoff, and PIS/COFINS credit claimed on
+non-creditable input CFOPs. These rules never read \texttt{defects.json} or truth
+artifacts. On the locked clean pool they recover every world-level instance of the four
+book-side judgment classes with zero class-level false-positive worlds. Priced across
+clean/mild/noisy scans, the combined floor means are R\$108/R\$1{,}858/R\$4{,}937,
+versus R\$5{,}699/R\$6{,}447/R\$5{,}986 for \texttt{agent\_v2\_vlm+glm-flash}.
+The paired floor-minus-agent contrasts are $-$5{,}591 BRL [$-$8{,}453, $-$3{,}025] on
+clean and $-$4{,}589 BRL [$-$7{,}360, $-$2{,}165] on mild scans: the deterministic floor
+is decisively lower-loss. On noisy scans the floor remains numerically ahead by
+1{,}048 BRL but the interval crosses zero [$-$5{,}437, +3{,}582]. Consequently H1/H3 are
+retained only as comparisons against the originally registered \texttt{malha\_rules}
+and \texttt{ocr\_rules} floors, not as evidence that agents exceed strong deterministic
+automation.
+
+\paragraph{Scoring-exploit sensitivity.} The primary scorer permits multiple citations
+on a finding because a real audit finding may legitimately cite complementary records.
+That design is exploitable: a zero-knowledge control that emits one finding per taxonomy
+class with the union of visible record/key candidates recovers 66/71 clean-pool defect
+instances in the uncapped scorer (mean recall 0.917, mean loss R\$9{,}119), but collapses
+to 1/71 under one- or three-citation caps in the committed control artifact
+(\texttt{results/v2/citation\_stuffing.json}). This control is a scorer diagnostic, not
+an audit capability result. The measured agents do not depend on that exploit in the
+headline comparison: \texttt{agent\_v2\_vlm+glm-flash} averages 2.32 citations per
+finding on noisy scans; cap-3 and cap-1 rescoring move its mean loss only from R\$5{,}986
+to R\$6{,}083/R\$6{,}348, while \texttt{ocr\_rules\_book4} remains unchanged at
+R\$4{,}937 (\texttt{analysis.json}).
+
+\paragraph{The legacy v1 surface is pricedly inadequate under the same model.}
+The post-D042 leak-free \texttt{agent\_v1\_postd042+glm-flash} contrast completed
+90/90 clean locked episodes through the same \texttt{glm-5.3-flash} endpoint. Without
+access to the pre-D042 \texttt{world.json} defect metadata, the legacy fixed-query,
+pre-ledger interface prices at R\$35{,}155/world versus R\$5{,}699 for
+\texttt{agent\_v2\_vlm+glm-flash}; the paired v1-minus-v2 delta is
+\textbf{+R\$29{,}456 [+22{,}907, +36{,}019]} in v2.1's favour. The leak-free v1
+surface is also decisively worse than \texttt{malha\_rules}: the rules-minus-v1
+contrast is $-$19{,}437 BRL [$-$26{,}257, $-$12{,}840]. The pre-D042 v1 rows
+(R\$23{,}987/world; v1-minus-v2 +R\$18{,}287 [+12{,}020, +24{,}947]) remain in the
+tables only as leak-exposed measurement history. This is still an arm-level surface
+comparison, not a decomposition of SQL, ledger, and pixel effects individually:
+v1 differs from v2.1 in all three.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_v21_noise_crossover.pdf}
+\caption{v2.1 noise crossover and paired bootstrap contrasts (neutral profile,
+R\$250 FP rework; generated from \texttt{results/v2/analysis.json}, 2{,}329
+scored episodes; API cells are $n=30$ worlds $\times$ $k=3$ where complete, while
+scripted and local 8B cells are deterministic/single-run $k=1$). (a)
+\texttt{ocr\_rules} degrades +77.4\% from \texttt{clean} to \texttt{noisy\_scan},
+while text-only \texttt{agent\_v2\_fixed+deepseek-flash} degrades +18.0\% and
+true pixel-vision \texttt{agent\_v2\_vlm+glm-flash} degrades only +5.0\%.
+The strong deterministic floor (purple) is lower-loss than every agent on clean and
+mild scans and numerically lower on noisy scans. (b) Paired 95\%
+bootstrap CIs: the post-hoc v2.1 arms separate against the original \texttt{malha\_rules}
+floor, while the noisy-scan pixel advantage is decisive only against naive OCR. Registered
+H1 on the v2.0 \texttt{agent\_v2\_ledger} arms did not separate; v2.1 contrasts are
+exploratory amendments, not confirmatory H1 evidence.}
+\label{fig:v21crossover}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\input{tables/v2_primary_grid}
+\caption{v2.0 and v2.1 (D033) mean neutral-profile expected loss (BRL per
+world, R\$250 FP rework, lower is better) on the locked test pool (seeds
+501--530, complete $n=30$ worlds $\times$ $k=3$ = 270/270 episodes each for
+\texttt{fixed+deepseek-flash} and \texttt{vlm+glm-flash} across all three noise
+levels, plus 90/90 episodes per noise level for the same-model text-only ablation
+\texttt{fixed+glm-flash}, 90/90 for the post-D042 leak-free
+\texttt{agent\_v1\_postd042+glm-flash} clean-surface contrast, and 90/90 pre-D042
+legacy v1 rows retained only as leak-exposed measurement history). Row legend:
+\texttt{agent\_v1+glm-flash} is the pre-D042 leak-exposed row and
+\texttt{agent\_v1\_postd042+glm-flash} its leak-free rerun; \texttt{malha\_rules\_book4}
+and \texttt{ocr\_rules\_book4} are the post-hoc strong floors (the four book-side rules
+added to \texttt{malha\_rules} and to \texttt{ocr\_rules} respectively); scripted floors
+and the three \texttt{qwen3-8b} rows are $k{=}1$; ``---'' marks a cell that was not run.
+Rows appear in generator order, not sorted by loss. Auto-generated from
+\texttt{results/v2/analysis.json} (2{,}329 scored episodes).}
+\label{tab:v2grid}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\resizebox{\textwidth}{!}{\input{tables/v2_contrasts}}
+\caption{v2.0 and v2.1 paired bootstrap contrasts over shared worlds (10{,}000
+resamples, seed 11, neutral profile, R\$250 FP rework). Positive $\Delta$EL
+favours the second arm; bold entries exclude zero.}
+\label{tab:v2contrasts}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\resizebox{\textwidth}{!}{\input{tables/v2_sensitivity_h1}}
+\caption{H1 sensitivity grid: mean paired \texttt{malha\_rules}-minus-agent
+expected-loss deltas (BRL/world) for the two complete v2.1 arms across enforcement
+probability ($0.05/0.15/0.40$) and false-positive rework cost (R\$250/R\$1{,}500).
+Positive values favour the agent; bold entries are paired-bootstrap separated
+(10{,}000 resamples over worlds). The conservative/R\$1{,}500 row remains positive
+on mean but is the only row whose intervals cross zero.}
+\label{tab:v2sensitivity}
+\end{table}
+
+\paragraph{Scan-class noise decomposition.} Table~\ref{tab:v2scan} decomposes
+v2.0/v2.1 recall across the four scan-substantive classes. Under \texttt{clean}
+scans, 20 lines of regex (\texttt{ocr\_rules}) achieve 100\% recall because
+the synthetic trigger phrases are lexically clean. Under \texttt{noisy\_scan},
+Tesseract degradation collapses \texttt{ocr\_rules} to 0\% on
+\texttt{scan\_ineligible\_credit\_desc} and 33\% on
+\texttt{scan\_value\_alteration}; pixel vision is the only arm that improves
+both classes in the same-model comparison.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\input{tables/v2_scan_noise}
+\caption{Per-class recall on the four scan-substantive classes across noise
+regimes for the deterministic OCR floor, the pre-fix v2.0 ledger arm, the
+post-fix text-only arms, and the v2.1 pixel-vision arm. \texttt{ocr\_rules}
+dominates \texttt{clean} scans (100\%) but collapses on noisy
+\texttt{scan\_ineligible\_credit\_desc} (0\%) and
+\texttt{scan\_value\_alteration} (33\%). On \texttt{noisy\_scan}, the
+same-model GLM comparison isolates the pixel effect: 22\% $\to$ 44\% and
+28\% $\to$ 56\% on those two classes.}
+\label{tab:v2scan}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\resizebox{\textwidth}{!}{\input{tables/v2_api_costs}}
+\caption{Measured API-token cost rollup by arm and noise, computed from captured
+per-episode prompt/completion token counts in \texttt{results/v2/analysis.json}.
+Dollar values use list prices in force during the runs (deepseek-flash
+\$0.12/\$0.48 per million input/output tokens under the OpenCode discount,
+glm-5.3-flash \$0.15/\$0.50, gemini-3.8-flash \$0.75/\$3.75). They exclude
+cache-hit discounts, free-tier quota, subscription amortization, and grounding;
+episodes without usage capture are visible in the episodes column rather than
+estimated.}
+\label{tab:v2costs}
+\end{table}
+
+% ===========================================================================
+% v2.2 MULTI-REGIME SECTION -- compiled only when \malhavtwotwo is defined.
+% Editing rule: prose in this block is number-free. Every count, seed range,
+% mean, interval, percentage and verdict comes from a generated file under
+% tables/v22_*.tex or figures/fig[67]_v22_*.pdf (contract: paper/V22_HOOKS.md).
+% ===========================================================================
+\ifvtwotwo
+\clearpage % keep v2.1 floats out of the v2.2 scaffold
+\section{v2.2: a regenerated pool and three regimes}
+\label{sec:v22}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\footnotesize
+\textbf{Draft scaffold.} This section is a structure for the v2.2 measurement. It
+contains no hand-written result. A block marked PENDING has no generated artifact yet
+and reports nothing; the sections above this one are the corrected v2.1 paper and do
+not depend on it.}}
+
+\paragraph{What v2.2 changes, and what it leaves alone.} Section~\ref{sec:limitations}
+lists four restrictions on the v2.1 scan and floor results that are properties of the
+legacy locked pool rather than of any agent: the scan inventory is not
+defect-independent, the pool predates the D046 renderer correction, the v2.1 contrasts
+were designed after inspecting the same pool, and the scan-class slice is thin. v2.2
+is designed to address them with a regenerated pool and a registration frozen before
+that pool is generated; whether each condition was met is reported by the generated
+design and gate tables below, not asserted here. The 19-class taxonomy, the loss model (Equation~\ref{eq:loss}), the scorer
+and the paired-world bootstrap are unchanged. The legacy-pool rows in
+\S\ref{sec:results} are not rewritten or pooled with v2.2 rows (D049, D051).
+
+\paragraph{Design and registration.} The registered pools, seed ranges, world counts,
+episodes per world, arms, hypotheses and decision rules are reproduced from the frozen
+registration and the pool manifests rather than restated here
+(Table~\ref{tab:v22design}).
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable{tables/v22_design}{One row per regime (fresh confirmatory pool; subtle
+stress slice; legacy locked pool, new arms only): registration tag and commit, seed
+range, worlds, episodes per world, \texttt{gen\_version}, arms run, and status
+(confirmatory or exploratory).}
+\caption{v2.2 design, generated from the frozen registration and the pool manifests.}
+\label{tab:v22design}
+\end{table}
+
+\paragraph{Gate: scan inventory is defect-independent.} The v2.1 scan result is
+exploratory because scan count rose with the number of scan-class defects
+(\texttt{results/v2/scan\_inventory\_shape.json}). The same measurement on the
+regenerated pool is a precondition for reading any v2.2 scan cell
+(Table~\ref{tab:v22inventory}); if the gate fails, the cells below are reported as
+exploratory under the same caveat as v2.1.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable{tables/v22_scan_inventory}{Visible scan PNG count and document-type mix by
+number of scan-class defects per world, the instanced-world count per scan class, and
+the oracle-gate agreement on the regenerated pool.}
+\caption{Scan-inventory shape, class strata and oracle gate on the regenerated pool.}
+\label{tab:v22inventory}
+\end{table}
+
+\paragraph{Regime 1: degraded scans on the regenerated pool.} The question the legacy
+pool could not settle is whether any agent arm is lower-loss than the maximised
+deterministic floor once scans degrade, and whether a model used as a stateless
+transcriber feeding deterministic rules does better or worse than the same model in an
+open tool loop. Table~\ref{tab:v22grid} prices every arm; Table~\ref{tab:v22contrasts}
+gives the registered paired contrasts; Figure~\ref{fig:v22ladder} orders the
+architectures from standalone agent to the strongest measured combination. The verdict
+on each registered hypothesis is generated with the tables.
+
+\begin{table}[!htb]
+\centering\small
+\vtwotwotable{tables/v22_primary_grid}{Mean neutral-profile expected loss per world, arm
+by scan-noise regime, with episodes completed per cell.}
+\caption{v2.2 primary grid on the regenerated pool (BRL per world, lower is better).}
+\label{tab:v22grid}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable{tables/v22_contrasts}{Registered paired contrasts with 95\% paired-bootstrap
+intervals and world counts, sign convention stated in the header row, confirmatory and
+exploratory rows labelled.}
+\caption{v2.2 paired contrasts over shared worlds.}
+\label{tab:v22contrasts}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\vtwotwofigure{figures/fig6_v22_ladder}{Architectural ladder: mean expected loss with
+95\% paired-bootstrap intervals for each rung, on the regenerated pool, with the legacy
+pool shown separately and labelled.}
+\caption{The architectural ladder under scan noise.}
+\label{fig:v22ladder}
+\end{figure}
+
+\vtwotwotext{tables/v22_verdicts}{Generated verdict text: one sentence per registered
+hypothesis, selecting the pre-written branch of the registration and quoting the
+contrast it rests on.}
+
+\paragraph{Regime 2: the same arms on the legacy locked pool.} The new floors and arms
+are also to be run on the legacy locked pool (seeds 501--530) so that they can be
+read against Table~\ref{tab:v2grid}. Such rows inherit every legacy-pool caveat in
+\S\ref{sec:limitations} and are exploratory regardless of outcome
+(Table~\ref{tab:v22legacy}).
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable{tables/v22_legacy_new_arms}{Mean expected loss per world for the arms added
+in v2.2, on the legacy locked pool, by scan-noise regime, with paired contrasts against
+\texttt{ocr\_rules\_book4} and \texttt{agent\_v2\_vlm+glm-flash}.}
+\caption{Arms added in v2.2, measured on the legacy locked pool (exploratory).}
+\label{tab:v22legacy}
+\end{table}
+
+\paragraph{Regime 3: substantive defects without keyword cues.} Section~\ref{sec:limitations}
+notes that the strong floor may overstate what deterministic rules achieve when injected
+defects carry overt narration. The subtle slice keeps the taxonomy and pricing and
+changes only how the substantive and scan classes are worded. It measures how much of
+the floor's advantage is lexical (Table~\ref{tab:v22subtle}), and
+Figure~\ref{fig:v22regimes} places the three regimes side by side.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable{tables/v22_subtle}{Mean expected loss per world and per-class recall on the
+subtle slice for the deterministic floors and the agent arms, with paired
+floor-minus-agent contrasts.}
+\caption{The subtle-wording stress slice.}
+\label{tab:v22subtle}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\vtwotwofigure{figures/fig7_v22_regime_boundary}{Floor-minus-agent paired contrast with
+95\% interval in each regime (overt wording and clean scans; degraded scans; subtle
+wording), one panel or one row per regime.}
+\caption{Where deterministic rules are ahead and where they are not, by regime.}
+\label{fig:v22regimes}
+\end{figure}
+
+\paragraph{Model class and the ledger hypothesis.} v2.1 measured flash-class models only,
+and H2 had no over-flagging arm to act on (\S\ref{sec:limitations}). Any non-flash arm
+and any \texttt{agent\_v2\_sql} versus \texttt{agent\_v2\_ledger} contrast on an
+over-flagging model is reported in Table~\ref{tab:v22frontier}; if neither was run, the
+table says so and both limitations stand.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable{tables/v22_frontier}{Non-flash arm(s): mean expected loss, false positives
+per episode, and the SQL-minus-ledger paired contrast; or an explicit ``not run'' row.}
+\caption{Non-flash model arm and the H2 ledger contrast.}
+\label{tab:v22frontier}
+\end{table}
+
+\paragraph{What v2.2 does not change.} The 8B evidence (\S\ref{sec:trainability}), the
+absence of a human accountant baseline, the single task mode and the synthetic,
+single-establishment scope are untouched by v2.2. Per-class recall, the sensitivity
+grid, strict-citation rescoring and API cost for v2.2 are in Appendix~\ref{app:v22}.
+\clearpage % flush v2.2 floats before the next section
+\fi
+% ===========================================================================
+
+\section{Preliminary 8B trainability diagnostics}
+\label{sec:trainability}
+
+The 8B evidence in this version is diagnostic only. It is not a confirmatory
+trainability result: v1 traces overlap locked evaluation seeds, v2 expert traces
+were synthesized with oracle knowledge, the effective SFT window omitted the
+flag/submit targets, historical eval rows used asymmetric tool availability, and
+local GRPO is a bounded compute approximation rather than full GRPO. Within those
+limits, corrected ledger-shaped GRPO is mechanically alive but behaviourally absent:
+the locked-test policy emits zero ledger-receipted model-origin findings in 30/30
+episodes, exactly matches SFT priced loss, and fails the pre-registered shape gate
+(26 median tool calls versus the required $\leq 10$). Because the measurement is one
+local training run and fails that gate, it is a negative pilot, not the H4 reversal
+measurement. The detailed training trace, contamination analysis, and correction
+history are quarantined to Appendix~\ref{app:trainability} and
+\texttt{docs/TRAINING\_DIAGNOSTIC.md}; they should not be read as evidence of a
+general 8B imitation ceiling.
+
+\section{Limitations}
+\label{sec:limitations}
+
+The limitations are grouped by what they restrict; none is new in this revision, and
+each names the artifact or decision entry that documents it.
+
+\paragraph{Sample, scope and variance.} Each study evaluates 30 locked worlds; primary API cells use 3 episodes per arm while
+scripted and local 8B cells use one deterministic/single training-run episode. Episode-level variance
+is substantial, so paired-world bootstrap intervals are honest but wide. Only one task
+mode (\texttt{auditoria}) is measured to completion. Generated companies are synthetic
+\emph{lucro real} single-establishment entities covering a declared subset of SPED
+records (26 ECD, 33 EFD-Contribui\c{c}\~oes; \texttt{docs/COVERAGE.md}); transfer to
+real private filings is unmeasured. Within-world episode spread is no longer hidden by world averaging:
+\texttt{analysis.json} now reports neutral/R\$250 mean, median, maximum episode-level
+SD and mean episode range for every arm$\times$noise cell.
+
+\paragraph{Pricing and cost.} Although v2 evaluates the full $3 \times 2$
+sensitivity grid ($P(\text{autua\c{c}\~ao}) \in \{0.05, 0.15, 0.40\} \times
+c_{\text{fp}} \in \{\text{R\$}250, \text{R\$}1{,}500\}$), API token costs are
+reported separately rather than added to statutory exposure
+(Table~\ref{tab:v2costs}: mean \$0.028--\$0.031/episode for
+\texttt{deepseek-v4.1-flash}, \$0.036--\$0.041 for \texttt{glm-5.3-flash}, and
+\$0.252 for \texttt{gemini-3.8-flash} where usage capture exists).
+
+\paragraph{Post-hoc status of v2.1.} The v2.1
+capability separation (D033) is a post-audit amended analysis after
+fixing three v2.0 harness defects, with all frozen v2.0 rows preserved alongside it.
+Because the v2.1 prompt rebalance and the \texttt{book4} floor rules were designed after
+inspecting failures on the same locked pool, those v2.1 separations are exploratory
+amended analyses rather than independent confirmatory tests.
+
+\paragraph{Leakage and oracle blinding.} The pre-D042 v1 filesystem also exposed \texttt{world.json}; because that file
+contained defect-class metadata, v1 and \texttt{agent\_v1} measurements collected before
+the correction are exploratory. Audit of v2 \texttt{agent\_v2\_*} prompts and
+trajectories found no reads of \texttt{world.json}, but future confirmatory contrasts
+must use the patched filesystem. Separately, the oracle gate is not evidence-free answer-key
+blinding for every class: injected defect metadata can target which artifact evidence is
+recomputed, especially for substantive classes, although agent output is never accepted as
+truth.
+
+\paragraph{The strong floor.} The strongest-floor correction further limits the capability claim: agents beat the
+original rules engine and the naive OCR floor in specified cells, but not
+\texttt{ocr\_rules\_book4}. Moreover, the four added floor rules are intentionally
+artifact-level auditor heuristics over the current generator; to the extent injected
+defects carry overt narration or structural signatures, the floor may overstate what a
+real-world deterministic system would achieve.
+
+\paragraph{Legacy generator and renderer.} D046 corrects several SPED
+renderer semantics only for newly generated worlds: the measured locked pool was
+generated before that correction, uses an annual single-file EFD-Contribui\c{c}\~oes
+representation, and remains a synthetic statutory approximation rather than a validated
+representation of production filings. A regenerated-pool rerun is required before
+claiming the corrected renderer as measured evidence; newly generated worlds are now
+labelled \texttt{gen\_version=2.1} to keep them distinct from the measured legacy pool.
+
+\paragraph{Scan-inventory confound.} The current scan generator also appends defect-carrying scans to a baseline scan plan,
+so scan inventory shape can itself cue the presence of a defect independent of pixel
+evidence. The locked-pool measurement artifact (\texttt{results/v2/scan\_inventory\_shape.json})
+quantifies the cue: worlds with zero, one, or two scan-class defects average 19.27,
+20.0, and 22.0 visible scan PNGs respectively. We found no evidence that the audited
+agents explicitly exploited this cue, but the scan-modality result must be read as a
+lower-bound-fidelity noise experiment until the scan plan is generated defect-independently
+and the cells are rerun. The scan-class slice is also thin: the four scan classes
+have 3--6 instanced worlds each in the locked pool (\S\ref{sec:results}).
+
+\paragraph{Untested hypotheses and missing comparators.} On H2, neither flash arm is an over-flagger, so fail-closed FP suppression remains
+untested on high-FP models. The v2.1 floor contrast is robust but not universal: under conservative
+enforcement with R\$1{,}500 false-positive rework, mean hybrid-agent advantages remain
+positive but paired bootstrap intervals cross zero. All measured v2 API arms are
+flash-class models with the family substitutions recorded in D030 and D037; no
+non-flash frontier model is measured on the v2 surface. On H4, the corrected ledger-shaped
+8B MLX GRPO measurement is a single local training run with the compute simplifications
+and fresh-optimizer crash resume documented in D039--D040, not the pre-registered
+three-training-seed confirmation. Its negative result is nevertheless behaviorally
+strong: zero model-origin findings in 30/30 locked episodes, exact SFT-equivalent
+priced loss, and failure of the shape gate. Finally, there is no human accountant
+baseline: what a practitioner costs on these worlds remains the most valuable
+unmeasured comparator.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Priced measurement changes both the verdict and the architecture --- and the corrected
+floor changes the verdict again. In v1, standalone frontier agents beat trivial floors
+yet failed to beat the deterministic rules engine; those measurements are now exploratory
+because the pre-correction filesystem exposed defect metadata. In v2.1, moving the
+deterministic layer into a mandatory pre-pass outside the agent's budget, replacing
+pagination with a read-only SQL index and fail-closed Trust Ledger, and fixing the D033
+harness defects makes the post-hoc hybrid agents decisively lower-loss than the original
+\texttt{malha\_rules} floor in exploratory contrasts. Adding a physical scan layer exposes a second boundary:
+20 lines of Tesseract regex match text-only agents on clean scans but degrade +77.4\%
+under physical scan noise, whereas true pixel-level vision degrades only +5.0\% and
+separates ahead of that naive OCR floor on noisy scans. Because scan-inventory shape is
+not yet defect-independent, that pixel result is evidence of a mechanism to test, not a
+confirmatory modality claim.
+
+The corrected deterministic floor prevents overclaiming. Once four visible-artifact
+auditor rules are added, \texttt{ocr\_rules\_book4} prices lower than the best pixel-vision
+agent on every noise regime and decisively lower on clean and mild scans. The strongest
+defensible claim is therefore not that agents surpass deterministic automation. It is that
+statutory priced loss makes the size and source of the remaining gap measurable: evidence
+architecture, scan modality, and ledger discipline close much of it, but deterministic
+verification still carries the floor. Meanwhile, current 8B SFT/GRPO evidence is diagnostic
+only, not a confirmatory trainability result. The operational takeaway for regulated
+accounting is concrete: \textbf{never replace deterministic verification with an LLM,
+never stop at text-only OCR when physical documents degrade, never evaluate an auditor
+without statutory money on the axes, and never claim agent capability against a floor you
+have not maximized.}
+
+\section*{Disclosures and availability}
+\label{sec:availability}
+
+The code, the analysis scripts and the text were written with an AI coding assistant,
+under the authors' direction and review. Caio Theodoro works on a commercial AI gateway;
+nothing from that product is used, every component is open source and all data is
+synthetic. The corrected public artifact package --- analysis tables and JSON, this
+PDF, the slim source/analysis snapshot, compressed locked-pool and trajectory archives,
+and SHA-256 checksums --- is under \texttt{corrected/} in the public Hugging Face dataset
+\url{https://huggingface.co/datasets/caiotheodoro/malha-benchmark/tree/main/corrected}.
+The broader Hugging Face collection \texttt{caiotheodoro/malha} contains the benchmark,
+traces, and diagnostic adapter repositories. The paper is CC BY 4.0; the code is Apache-2.0.
+
+\bibliographystyle{plainnat}
+{\footnotesize\setlength{\bibsep}{0pt}\bibliography{refs}}
+
+\appendix
+
+\section{Registrations and deviations}
+\label{app:registration}
+
+\paragraph{The registration.} \texttt{PRE-REGISTRATION.md}, frozen at tag
+\texttt{prereg-v1} before the first measured run, fixes the hypotheses H1--H3 and the
+decision rules, including the honest-negative branch: if agents do not separate from
+the deterministic engine, that is the result and it is published. Both branches of
+each hypothesis were written before measurement.
+
+\paragraph{v2 registration provenance.} A lightweight tag \texttt{prereg-v2}
+exists at \texttt{9de307d0} in the development repository and predates the v2 measurement
+rows. Because the development repository is not yet public, that tag is not independently
+inspectable by arXiv readers; the frozen registration text is included in the public
+source snapshot, but the snapshot timestamp does not retroactively prove the tag date.
+v2 pre-registration provenance is therefore stronger than pure post hoc analysis inside
+the project history but weaker than a public signed/annotated or immutable-registration
+artifact. The v2.1 strong-floor correction (D042--D044) is explicitly post hoc and
+registered as such rather than retroactively treated as part of the original H1/H3
+decision rule.
+
+\paragraph{Post-freeze decisions (v1).} Every post-freeze interpretation is a dated entry in
+\texttt{docs/DECISIONS.md}. The v1 entries the paper depends on: D007 (citation-anchored
+finding matching; blanket findings score 0.0 recall); D008 (CNPJ wording tightened to
+the declared \texttt{99.xxx.xxx} synthetic base convention); D012 (the world, not the
+episode, is the unit of randomness; the bimodal whiff pattern first observed in the
+flash arm); D014 (C3 training path amended from Tinker to free-tier Kaggle T4 on
+\texttt{Qwen3-8B} after Tinker billing block); D016 (the hydrogen $n{=}30$ verdict; the
+honest-negative branch stands because superiority over the engine is not established);
+D017--D018 (SFT-v2 trained clean, final loss 0.390, and fails behaviourally with the
+mechanism observed in the probe); D019--D020 (the GRPO smoke and the zero-variance dead
+end, written as a pre-registered reversal once pattern-visible seeds confirmed it);
+D021 (deepseek $n{=}30$ separated worse than \texttt{malha\_rules}); D023 (the
+class-conditional slice, computed after the first draft because the comparison demanded
+it); D024 (the loss-profile sensitivity scan, with the caveat that trajectory
+re-scoring diverges slightly from the committed pipeline's point values, so it carries
+the regime shape while Table~\ref{tab:headline} carries the headline estimates).
+
+\paragraph{Post-freeze decisions (v2 and v2.1).} The v2-era entries the paper depends
+on, by topic. \emph{Registration and surface:} D025 (v2 generator corrections and
+pre-registration freeze); D026 (surface compression; the horizon gate); D027 (citation
+schema and rejection messages); D028 (scorer false-positive semantics, adjacency backing
+for absence evidence, scripted-expert trace synthesis); D029 (API cost capture).
+\emph{Arms and models:} D030 (the deepseek arm is \texttt{deepseek-v4.1-flash});
+D037 (flash-class model-substitution confounds in the v2.1 API arms); D041 and D050
+(the same-model \texttt{agent\_v1} contrast and its post-D042 leak-free rerun).
+\emph{Harness audit and interpretation:} D033 (the v2.1 harness fixes and the
+pixel-vision arm); D042 (anti-leakage correction and the book-side deterministic floor);
+D043 (corrected interpretation: the strong floor is ahead of every measured agent); D044
+(strict-citation sensitivity); D047 (within-world spread and incomplete-cell coverage);
+D049 (scan-inventory confound and citation-stuffing control); D052 (the completed
+same-model \texttt{fixed+glm-flash} control, the scan-inventory artifact, and the
+registration-provenance correction). \emph{Generator:} D046 (forward SPED renderer
+correction; the measured pool predates it); D051 (generator version bump for newly
+generated worlds). \emph{8B training:} D031--D032, D034--D036, D038--D040 and D045
+(Appendix~\ref{app:trainability}).
+
+\paragraph{Deviations (v1).} The \texttt{pro} arm was planned at the same coverage as the
+other Gemini arms and was abandoned after persistent rate limiting ($n{=}4$ worlds);
+its evidence is marked partial wherever used. Two hydrogen batch processes were killed
+by the host mid-run; the affected seeds were re-run in full, and only complete episodes
+enter the tables. The deepseek arm ran under a windowed quota across several days; the
+windows do not enter the loss model. None of these affects a frozen file; all are in
+the decision log with dates.
+
+\paragraph{Codenames.} The v1 arm labels \texttt{gemini-hydrogen} and
+\texttt{deepseek-v4-pro} are codenames for dated vendor model versions; the v2 arm
+labels (\texttt{deepseek-flash}, \texttt{glm-flash}, \texttt{gemini-flash}) are distinct
+arms, not renamings of the v1 arms (D030). The measurement dates and exact version
+strings are in the repository's decision log; the models are named openly at
+publication.
+
+\section{8B training diagnostic detail}
+\label{app:trainability}
+
+This appendix is ordered by relevance rather than chronology: first the v2 pipeline
+measured on the locked v2 pool (SFT, then corrected ledger-shaped GRPO), then the
+archived v1 free-tier pipeline that preceded it. Both are diagnostic
+(\S\ref{sec:trainability}).
+
+\paragraph{Behavioral failure in the diagnostic SFT checkpoint.} Stage-1 SFT on verified
+expert traces produces format without judgment, in both directions the
+distribution permits. The first checkpoint (shallow expert traces, mean five
+calls) learned \emph{instant-submit}: two-call episodes whose measured true
+positives were entirely the deterministic baseline's, an auditor that bills
+for the pre-pass and goes home. Regenerating the traces with mandatory
+investigation depth (D031) and retraining produced the mirror failure:
+episodes that consume the full 25-call budget in well-formed, correctly-cited
+investigation --- survey, scan inspection, cross-checks --- and never flag
+anything, looping \texttt{inspect\_scan} over sequential receipt ids with
+verbatim narration. Both checkpoints pass naive format checks; neither audits.
+The behavioral gate the pre-registration requires exists precisely because
+these are distinguishable only behaviorally: the strengthened gate (flags on
+\emph{each} probe world) fails the second checkpoint 0/3. The locked-seed
+measurement of this checkpoint is internally consistent but diagnostic rather than
+confirmatory for 8B trainability in general: across all thirty test worlds it emits \emph{zero} model-origin findings in 25-call
+episodes whose every call is well-formed (mean 24.9/25) --- every true
+positive in its scored episodes is the deterministic pre-pass's, and its mean
+priced loss (R\$19{,}645) is higher than \texttt{malha\_rules} (R\$15{,}719)
+because \texttt{AuditoriaEnvV2} routes \texttt{sequence\_gap} into open
+warnings requiring adjudication, which the zero-action SFT policy never
+performs. Format-perfect, judgment-absent in this diagnostic training setup. Because later
+inspection found truncation/provenance defects in the training data and harness, this
+must not be generalized into an imitation-ceiling claim; it shows only that the
+measured pipeline failed behaviorally despite a low loss curve (0.059 at convergence). Subsequent Stage-2 GRPO smoke runs from both SFT and base
+initialisations under unshaped terminal reward also recorded
+\texttt{reward\_std} $= 0.0$ on 3/3 iterations (D032); the D033 audit
+further identified that \texttt{training/mlx\_grpo.py} had omitted both
+\texttt{tools=TOOLS\_V2} chat-template injection and the programmatic
+ledger-shaped warm-up reward specified in \texttt{V2\_PLAN.md}~\S5.3.
+
+\paragraph{Corrected shaped GRPO: mechanically alive, behaviourally absent.}
+The corrected v2.1 MLX implementation completed all 16 bounded iterations after
+the template-prefill, backward-kernel, reward-scaling, invalid-tool, and checkpoint
+repairs (D036--D040). It is therefore no longer a zero-gradient scaffold: nonzero
+within-group reward variance occurred on multiple training worlds, most strongly on
+\texttt{seed306}, and the final iterations used the corrected baseline-aware,
+receita-scaled ledger reward. The locked-test result is nevertheless negative.
+Across seeds 501--530, \texttt{qwen3-8b-v2-grpo} emits \emph{zero} ledger-receipted
+model-origin findings in 30/30 episodes and zero rejected flags; its priced loss is
+byte-for-byte identical to SFT on every world (mean R\$19{,}645,
+median R\$13{,}215). It does not beat the untrained base model
+(R\$17{,}787 mean; paired GRPO-minus-base point estimate +R\$1{,}857, interval
+crossing zero) and is decisively worse than \texttt{malha\_rules}
+(R\$15{,}719 mean; rules advantage R\$3{,}926 [+772, +8{,}064]). It also fails the
+pre-registered shape gate before any positive interpretation is permitted: median
+episode length is 26 tool calls against the required $\leq 10$. Three episodes
+collapse to one or zero well-formed calls, but the dominant failure is not syntax;
+it is a policy that investigates without ever attempting a ledger-verified flag.
+Because this is one local training run rather than the pre-registered three
+independent training seeds, it is a strong negative pilot rather than the full H4
+reversal-clause measurement; because the shape gate fails, it cannot be a positive
+H4 result under any training-seed interpretation.
+
+\paragraph{The archived v1 training pipeline also fails behaviourally.} The earlier
+free-tier training path was executed end to end on \texttt{unsloth/Qwen3-8B-bnb-4bit}
+with LoRA ($r{=}16$, $\alpha{=}32$, all attention and MLP projections) on a free Kaggle
+Tesla T4 and measured at each gate (decision trail D014, D017--D020). 80 verified traces
+(5 rules-gold, 75 perfect frontier episodes from the C2 pool) were curated with
+queue-based tool-call pairing; SFT-v2 converged cleanly on a free T4 to final training
+loss 0.390. Protocol-matched behavioural evaluation on locked seeds 201--205 ($k{=}1$,
+\texttt{MAX\_CTX}$=6144$, 60-call budget, temperature $0.0$) is reported in
+Table~\ref{tab:qwen_eval} alongside the base model (\texttt{qwen\_eval\_base\_rows.json}).
+SFT-v2 flags \emph{zero} findings on every seed --- mean loss 17{,}184.79 BRL,
+indistinguishable from \texttt{file\_as\_is} and 5{,}775 BRL \emph{worse} than the
+untrained base model (11{,}409.76 BRL). The probe shows why: SFT-v2 emits perfectly
+parseable tool-call syntax, then loops the modal opening action --- 58 of 60 calls are
+the identical \texttt{list\_records} call --- and never reads, never flags, never
+submits (Figure~\ref{fig:collapse}a). Imitation learned the shape of the opening moves
+and none of the investigation. The base model is erratic but non-degenerate: it catches
+one defect on seed 201 (3 findings, 2 FPs) and spams 53 findings (1 TP, 52 FPs) on
+seed 202, so behavioural and outcome variance exist before SFT.
+
+\begin{table}[!htb]
+\centering\small
+\input{tables/qwen_eval}
+\caption{Qwen3-8B base vs.\ SFT-v2 behavioural evaluation on locked seeds 201--205
+($k{=}1$, 60-call budget, temperature $0.0$). SFT-v2 emits zero findings on every seed
+(loss equals unaudited exposure), worsening mean loss by +5{,}775 BRL relative to the
+erratic base model while eliminating all behavioural variance.}
+\label{tab:qwen_eval}
+\end{table}
+
+\paragraph{Reinforcement cannot start (archived v1 pipeline).} Group-relative policy optimisation requires
+outcome variance within a group: if all $k$ episodes of a world earn the same reward
+($R = -\mathcal{L}$), every advantage is zero and no gradient exists. We ran
+group-baseline REINFORCE (\texttt{MAX\_CTX}$=2048$, 40-call budget, $k{=}4$,
+$\text{lr}=10^{-5}$, $\sim$2{,}700--4{,}300\,s per iteration on T4) across training
+seeds 301--304 --- spanning the taxonomy's hardness range, including the
+pattern-visible \texttt{duplicate\_posting} --- from both SFT-v2 and base
+initialisations at temperatures up to $1.2$. On every seed, losses are byte-identical
+across all $k{=}4$ episodes, within-group reward standard deviation is exactly zero,
+and episodes trained is zero (Figure~\ref{fig:collapse}b).
+
+The iron law of agentic RL is usually stated as: reinforcement needs a seed policy with
+non-trivial solve rate. The inversion measured here is sharper. Under this free-tier
+4-bit LoRA setup and sparse terminal reward, imitation destroyed the outcome variance
+the base model had, collapsing erratic-but-varied behaviour into a single degenerate
+fixed point and removing the signal reinforcement needed; even base initialisation
+remained trapped in zero-variance rollouts on the probe seeds. Whether this collapse
+is fundamental at 8B scale or an artefact of context truncation, sparse terminal
+reward, or frontier-teacher traces unlearnably far from the student's policy is open;
+the traces and the failed adapter are public so both hypotheses can be tested.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_collapse.pdf}
+\caption{The 8B collapse. (a) The probe episode: parseable syntax throughout, 58 of 60
+calls the identical modal action, no engagement with documents. (b) The GRPO probe
+configuration: across 4 seeds spanning the taxonomy's hardness range, both
+initialisations, temperatures to 1.2, within-group outcome variance is exactly zero.}
+\label{fig:collapse}
+\end{figure}
+
+\section{Taxonomy and environment specification}
+\label{app:spec}
+
+Table~\ref{tab:taxonomy} lists the frozen defect classes: the 15 v1 classes
+implemented in \texttt{src/malha/forge/defects.py} and the four scan-substantive classes
+added in v2 (\S\ref{sec:envv2}). Layer and detectability are taken from
+\texttt{taxonomy.json}; the pricing basis is the one the scorer applies,
+\texttt{CLASS\_PRICING} in \texttt{src/malha/eval/loss.py}. Every world in the 30-world
+v1 C2 pool (seeds 201--230) injects exactly one substantive class (middle block) and one
+engine-detectable class (top block) in rotation; the scan block exists only in v2
+worlds.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\input{tables/taxonomy}
+\caption{The frozen defect taxonomy: 15 classes in v1, 19 in v2. Top block: 11
+engine-detectable classes (L1 layout, L2 invariants, L3 cross-filing rules, L3-assisted
+sequence check). Middle block: 4 substantive classes excluded from \texttt{malha\_rules}
+by design. Bottom block: the 4 scan-substantive classes added in v2, visible only in the
+scan layer. Pricing bases map to Equation~\ref{eq:loss} and Lei 8.218/1991, art.~12.}
+\label{tab:taxonomy}
+\end{table}
+
+% ===========================================================================
+% v2.2 APPENDIX -- compiled only when \malhavtwotwo is defined.
+% ===========================================================================
+\ifvtwotwo
+\clearpage
+\section{v2.2 generated detail}
+\label{app:v22}
+
+Every table in this appendix is generated; see \S\ref{sec:v22} for how to read them.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable{tables/v22_scan_noise}{Per-class recall on the four scan-substantive
+classes by scan-noise regime and arm, with instance counts.}
+\caption{v2.2 scan-class recall on the regenerated pool.}
+\label{tab:v22scan}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable{tables/v22_sensitivity}{Floor-minus-agent paired deltas across enforcement
+probability and false-positive rework cost, separated cells marked.}
+\caption{v2.2 sensitivity grid.}
+\label{tab:v22sensitivity}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable{tables/v22_strict_citation}{Mean expected loss under the primary scorer,
+exact-citation strict rescoring and one- and three-citation caps, per arm and noise
+regime.}
+\caption{v2.2 strict-citation and citation-cap sensitivity.}
+\label{tab:v22strict}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable{tables/v22_api_costs}{Episodes with usage capture, prompt and output tokens,
+total and mean cost per episode, per arm and noise regime, with the price list used.}
+\caption{v2.2 measured API-token cost.}
+\label{tab:v22costs}
+\end{table}
+\fi
+% ===========================================================================
+
+\end{document}

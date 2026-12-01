@@ -1,0 +1,29 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# secrets — never commit
+.env
+.env.*
+!.env.template
+
+# generated artifacts (worlds, trajectories, runs) — regenerated, not committed
+results/generated/
+worlds/
+artifacts/
+data/raw/
+*.parquet
+
+# local
+.DS_Store
+models/
+models/
+
+# local final RL adapter weights; publish through artifact release, not git
+training/mlx_adapter_grpo_corrected/adapters.safetensors

@@ -122,11 +122,12 @@ privacy-gate:  ## fail if private material leaked outside docs/private
 	@uv run python scripts/release_gate.py keys
 	@uv run python scripts/release_gate.py privacy
 
-provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093)
+provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093); complete closure of the tag and its push verdict (D103)
 	@uv run python scripts/release_gate.py tags --check
 	@uv run python scripts/provenance_consistency.py check
 	@uv run python scripts/prereg_v3_proof.py verify --check
 	@uv run python scripts/prereg_v3_remote_anchor.py check
+	@uv run python scripts/prereg_v3_closure.py check
 
 frozen-gate:  ## frozen files and sealed inputs unchanged against BASE=<ref>
 	@uv run python scripts/release_gate.py frozen --sealed --base $(BASE)

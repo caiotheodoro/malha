@@ -25,7 +25,7 @@ lane only appends to `docs/DECISIONS.md`.
 
 | Entry | Lane | Head | What it adds | What it does not show |
 |---|---|---|---|---|
-| D088 | `overlay-agent-harness` | `16a409a0` | A second episode on the D078 overlay pairs; the protocol was committed before the rows. | A partial replicate; provider rows cannot be rerun without credentials. |
+| D088 | `overlay-agent-harness` | `16a409a0` | A second episode on the D078 overlay pairs; the protocol was committed before the rows. | Anything beyond one more episode: episode 1 exists for every eligible pair (`results/v3_overlay/replicate/REPORT.md`), on one cell, one model family and one noise level, and it is not evidence about a registered hypothesis. Provider rows cannot be rerun without credentials. (This cell said "a partial replicate"; corrected after the wave-4 verifier's report, see the entry in `docs/DECISIONS.md` that corrects the D097 and D088 wording.) |
 | D089 | `hf-determinism-fix` | `5013044a` | The Hugging Face folder built with several gzip implementations; what moves is recorded and checked. | One machine. A different gzip still fails the D079 byte gate, by design. |
 | D090 | `full-green-ci` | `2cab9afa` | A hosted job with TeX, one receipt per hosted job, the preflight in the full tier, a closing procedure. | The lane's receipts were about the lane's tree. |
 | D091 | `missing-cells-depth` | `826d9412` | Three open cells advanced post hoc; the guard gains checks. | No cell was completed. Lowest value of the ten; merged because it is honest about that and tightens the guard. |

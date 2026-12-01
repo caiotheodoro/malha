@@ -413,6 +413,26 @@ def _by_key(h: dict) -> dict[str, dict]:
     return {r["key"]: r for r in h["readings"]}
 
 
+def mean_sides(h: dict) -> dict[str, dict]:
+    """Per hypothesis, over the post hoc repricings only: on which side the mean
+    falls, and on which side the percentile interval excludes zero. The two are
+    different statements, and prose that says "ahead" has to say which it means
+    (the correction entry to D097 in docs/DECISIONS.md). Derived from the
+    readings; nothing is added to the artifact."""
+    alt = [r for r in h["readings"] if r["key"] != "registered"]
+    out = {}
+    for x in HYPS:
+        cs = [(r, r["hypotheses"][x]) for r in alt]
+        out[x] = {
+            "mean_b": [r["key"] for r, c in cs if c["point"] > 0],
+            "mean_a": [r["key"] for r, c in cs if c["point"] < 0],
+            "mean_zero": [r["key"] for r, c in cs if c["point"] == 0],
+            "excl_b": [r["key"] for r, c in cs if c["ci95"][0] > 0],
+            "excl_a": [r["key"] for r, c in cs if c["ci95"][1] < 0],
+        }
+    return out
+
+
 def summary_md(h: dict) -> str:
     L = [
         "# Post hoc: the registered contrasts with the substantive principal taken as a tax (D097)",
@@ -472,6 +492,32 @@ def summary_md(h: dict) -> str:
         L.append(f"| {x} | {_f(s['delta_at_multiplier_0'])} | "
                  f"{_f(s['delta_at_multiplier_1'])} | "
                  f"{'no crossing' if mm is None else f'{mm:.3f}'} |")
+    sides = mean_sides(h)
+    labels = {r["key"]: r["label"] for r in h["readings"]}
+    n_alt = len(h["readings"]) - 1
+
+    def named(keys: list[str]) -> str:
+        return "; ".join(labels[k] for k in keys) if keys else "none"
+
+    L += ["", "## Which side the mean is on, and where the interval excludes zero", "",
+          (f"Over the {n_alt} post hoc repricings only (the registered row is not counted). "
+           "A mean on one side with an interval that includes zero is not a resolved "
+           "reading; the two pairs of columns are separate statements."),
+          "",
+          ("| hypothesis | b (a) | mean favours b | mean favours a | interval excludes "
+           "zero in favour of b | interval excludes zero in favour of a |"),
+          "|---|---|---|---|---|---|"]
+    for x in HYPS:
+        s = sides[x]
+        L.append(f"| {x} | `{h['hypotheses'][x]['b']}` (`{h['hypotheses'][x]['a']}`) | "
+                 f"{len(s['mean_b'])} | {len(s['mean_a'])} | "
+                 f"{len(s['excl_b'])} | {len(s['excl_a'])} |")
+    for x in ("H1", "H5"):
+        s = sides[x]
+        L += ["", (f"{x}: the mean favours b under: {named(s['mean_b'])}. "
+                  f"The mean favours a under: {named(s['mean_a'])}. "
+                  f"The interval excludes zero in favour of b under: {named(s['excl_b'])}. "
+                  f"The interval excludes zero in favour of a under: {named(s['excl_a'])}.")]
     L += ["", "## How much of the priced exposure is in the repriced term", "",
           ("| pool | worlds | defects | exposure at the registered price, BRL | in the "
            "P_aut term | share | worlds with more than one presentation defect |"),
@@ -543,6 +589,11 @@ def macros_tex(h: dict) -> str:
         "HoneBreakEvenCeil": be(al), "HoneBreakEvenIrpj": be(ic),
         "HoneBreakEvenPis": be(pc),
     }
+    sides = mean_sides(h)
+    mm["HoneMeanHybrid"] = len(sides["H1"]["mean_b"])
+    mm["HoneMeanFloor"] = len(sides["H1"]["mean_a"])
+    mm["HfiveMeanAgent"] = len(sides["H5"]["mean_b"])
+    mm["HfiveMeanFloor"] = len(sides["H5"]["mean_a"])
     for tag, r in (("Ceil", al), ("Irpj", ic), ("Pis", pc), ("PisFine", pcf)):
         for hyp, hn in (("H1", "Hone"), ("H2", "Htwo"), ("H4", "Hfour"), ("H5", "Hfive")):
             c = r["hypotheses"][hyp]
@@ -591,6 +642,27 @@ def guards(h: dict) -> list[str]:
         m = h["sign_change"][x]["sign_change_multiplier"]
         if m is None or not 0 < m < 1:
             bad.append(f"{x} has no sign change between m = 0 and m = 1")
+    # The prose names the one repricing whose H1 mean is on the hybrid's side and
+    # the one whose H5 mean is on the floor's side. If either set moves, stop.
+    sides = mean_sides(h)
+    if sides["H1"]["mean_b"] != ["all_four.tax_and_fine"]:
+        bad.append("the repricings with the H1 mean on the hybrid's side are not "
+                   "exactly the ceiling priced as tax and fine")
+    if sides["H1"]["excl_b"]:
+        bad.append("an H1 interval excludes zero in the hybrid's favour")
+    if sides["H5"]["mean_a"] != ["pis_cofins.fine_only"]:
+        bad.append("the repricings with the H5 mean on the floor's side are not "
+                   "exactly PIS and COFINS priced as the fine alone")
+    if sides["H5"]["excl_a"]:
+        bad.append("an H5 interval excludes zero in the floor's favour")
+    if any(sides[x]["mean_zero"] for x in ("H1", "H5")):
+        bad.append("an H1 or H5 mean is exactly zero under a repricing")
+    m1 = h["sign_change"]["H1"]["sign_change_multiplier"]
+    if m1 is not None:
+        for r in alt:
+            if (r["hypotheses"]["H1"]["point"] > 0) != (r["multiplier"] > m1):
+                bad.append(f"H1 mean under {r['key']} is not on the side its "
+                           "multiplier puts it relative to the sign change")
     if any(r["h1_break_even_fp_price_brl"] is None
            for k, r in by.items() if k.endswith("tax_and_fine")):
         bad.append("H1 has no break-even false-positive price under a tax-and-fine reading")

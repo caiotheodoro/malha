@@ -4384,3 +4384,94 @@ J150 reading is shown wrong for a committed world, it is withdrawn by a
 dated entry. Removing the two scripts, the test, the note, the patch, the
 report directory and the three Makefile targets restores the previous state;
 no registered artifact depends on them.
+
+## D100 (wave-5 lane `d097-framing-precision`) — POST HOC: two wordings corrected against their own artifacts: "under no repricing is the hybrid ahead" (D097) and "a partial replicate" (D088) (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`, and no
+sealed result input. No episode was run, rerun, dropped or rescored. No
+registered point, interval or decision changes, and no post hoc figure
+changes either: `results/v22/posthoc_tax_base/tax_base_sensitivity.json` and
+`results/v3_overlay/replicate/ANALYSIS.json` are byte-identical to what D097
+and D088 committed. Only words change, and the generated text they now rest
+on. Numbers are not repeated here. D097 and D088 are left as written; this
+entry is the correction; a superseded sentence stays where it was written.
+
+Both findings are items of the wave-4 independent verifier's report (not
+blocking, items 1 and 2).
+
+- **D097, the sentence that was wrong.** D097 (b) says "under no repricing is
+  the hybrid ahead", and the paper's closing sentence of the same paragraph
+  said the H1 mean favours the hybrid "only above a principal that no rate
+  named here reaches". D097's own table has one repricing in which the H1
+  mean is on the hybrid's side: the sum of the rates priced as tax and fine,
+  which the entry and the paper name as a reading and call a ceiling. There
+  H1 is not resolved; the interval includes zero. The sentences are true
+  only if "ahead" means an interval that excludes zero, or if the ceiling is
+  not counted among the rates, and neither sentence said so. The error ran
+  against the agent arm.
+- **What D097 (b) should be read as.** The H1 mean, which favours the hybrid
+  as registered, changes sign inside the range of the rates. Under no
+  repricing does the H1 interval exclude zero in the hybrid's favour. The
+  mean is on the hybrid's side in exactly one repricing, the ceiling priced
+  as tax and fine, unresolved; it is on the floor's side in every other, and
+  at the lowest rate the interval excludes zero in the floor's favour under
+  both pricings. Neither single rate reaches the principal at which the mean
+  changes sign; only their sum does. Symmetrically for (c): the H5 mean is on
+  the agent's side in every repricing but one, the lowest rate priced as the
+  fine alone, where it is on the floor's side and unresolved.
+- **Why this does not soften D097.** The ceiling charges every named rate on
+  the whole value of every repriced document; it is an upper bound and not a
+  reading of any one class, and D097's limits already say so. The hybrid is
+  resolved ahead under no repricing and under the registered loss. The floor
+  is resolved ahead under two. What D097 means, its consequence for a later
+  registration and its limits stand unchanged. The paper's abstract,
+  limitations and conclusion keep the sentences D097 put there.
+- **How the corrected wording is held to the artifact.**
+  `scripts/posthoc_tax_base.py` gains `mean_sides`, which reads the committed
+  readings and reports, per hypothesis, in how many repricings the mean is on
+  each side and in how many the interval excludes zero on each side. It
+  writes a section of the generated `SUMMARY.md` that names those repricings
+  and four macros in `paper/tables/v22_tax_base_macros.tex`. The JSON
+  artifact gains no field. `guards` now stops the build if the set of
+  repricings with the H1 mean on the hybrid's side is anything but the
+  ceiling priced as tax and fine, if the set with the H5 mean on the floor's
+  side is anything but the lowest rate priced as the fine alone, if an
+  interval ever excludes zero on the side the prose says it does not, or if
+  a mean is on a side its multiplier does not put it relative to the sign
+  change. The paper's two sentences in the D097 paragraph are rewritten with
+  those macros; the verdict counts are now stated as counts of intervals,
+  and the side of the mean separately.
+- **D088, the description that was wrong.** `docs/W4_INTEGRATION_REPORT.md`
+  described D088 in its table as "a partial replicate". D088's generated
+  report has episode 1 in both conditions for every eligible pair, is not
+  marked interim, and lists no incomplete seed. D088's own entry never said
+  partial. The table cell now says what the replicate does not show (one
+  cell, one model family, one noise level, not evidence about a registered
+  hypothesis, provider rows not reproducible without credentials) and
+  records what it said before. Nothing under `results/v3_overlay/` is
+  touched.
+- **Tests.** `tests/test_framing_precision.py`: D097 and D088 are still in
+  `docs/DECISIONS.md` with the sentences they had; the corrected sentences
+  are in the paper and the superseded one is not; the side-of-the-mean
+  counts in the macros and in `SUMMARY.md` are recomputed from the JSON; the
+  wave-4 report's D088 cell agrees with `ANALYSIS.json` (every eligible pair
+  has episode 1, not interim) and would fail if the replicate were
+  incomplete. `tests/test_posthoc_tax_base.py` is unchanged and still
+  compares the macros, summary and table with a render of the artifact.
+- **Regenerated.** The decision-range macro (D073), `paper/malha.pdf`, the
+  arXiv manifest (D075) and the paper preflight (D085, D096), because the
+  paper source and the last decision number changed. The release and
+  Hugging Face indexes are not rebuilt in this lane: by D098's ordering they
+  are built at the integrated head, and `make hf-fresh` was already stale
+  there.
+- **Limits.** Post hoc, as D097 is. A wording correction: it adds no
+  evidence. Which rate belongs to which class is still a legal judgment not
+  made and not reviewed by a tax professional. The legacy-pool tables are
+  still not repriced.
+
+Reversal clause: revert the two paper sentences, the table cell, the
+`mean_sides` function with its section, macros and guards, and the test, and
+regenerate; D097 and D088 are then read as written, with the verifier's two
+items open again. If the integrator renumbers this entry, the number changes
+here, in the test and in nothing generated.

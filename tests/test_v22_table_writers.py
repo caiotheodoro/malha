@@ -1,4 +1,4 @@
-"""One writer per generated v2.2 table (docs/DECISIONS.md D099).
+"""One writer per generated v2.2 table (docs/DECISIONS.md D106).
 
 `scripts/build_v22_tables.py` and `scripts/build_v22_paper.py` used to write
 different bytes to `results/v22/tables/v22_api_costs.tex`, `v22_contrasts.tex`
@@ -152,7 +152,7 @@ def test_builder_stops_when_its_table_list_and_its_output_disagree(small_episode
                                                                     monkeypatch):
     """Mutation: move a paper-owned name into the builder's list (the old layout)."""
     monkeypatch.setattr(T, "TABLES", T.TABLES + ("v22_api_costs.tex",))
-    with pytest.raises(SystemExit, match="D099"):
+    with pytest.raises(SystemExit, match="D106"):
         T.main(["--episodes", str(small_episodes), "--out-dir", str(tmp_path / "o"),
                 "--expect-seeds", "v22=601-603"])
     assert not (tmp_path / "o" / "tables").exists()
@@ -171,7 +171,7 @@ def test_paper_builder_refuses_to_load_with_overlapping_ownership():
         "load('build_v22_paper')\n")
     r = subprocess.run([sys.executable, "-c", code], cwd=REPO, check=False,
                        capture_output=True, text=True)
-    assert r.returncode != 0 and "D099" in r.stderr
+    assert r.returncode != 0 and "D106" in r.stderr
 
 
 # ----------------------------------------------------------- the audit
@@ -274,9 +274,9 @@ def test_audit_reads_every_step_of_the_real_rebuild_script():
 
 def test_committed_writers_report_is_about_this_rebuild_script_and_is_clean():
     if not (REPO / A.OUT).exists():
-        # D099: the first full audit run did not finish on the machine it was started on,
+        # D106: the first full audit run did not finish on the machine it was started on,
         # so no report is committed yet; once one is, this test holds it to the rebuild script
-        pytest.skip(f"{A.OUT} is not committed: run `make writers-audit` (D099)")
+        pytest.skip(f"{A.OUT} is not committed: run `make writers-audit` (D106)")
     rep = json.loads((REPO / A.OUT).read_text())
     assert rep["schema"] == A.SCHEMA and rep["verdict"] == "ok"
     # stale as soon as a step is added, removed or reordered: rerun `make writers-audit`

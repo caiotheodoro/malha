@@ -57,7 +57,7 @@ if str(REPO / "src") not in sys.path:
 SCRIPT = "scripts/build_v22_tables.py"
 SCHEMA = "malha-v22-analysis-1"
 
-# One writer per table file (docs/DECISIONS.md D099). TABLES are the files this
+# One writer per table file (docs/DECISIONS.md D106). TABLES are the files this
 # script writes under <out-dir>/tables/ and nobody else does. DRAFT_TABLES are
 # three tables whose file names under results/v22/tables/ and paper/tables/
 # belong to scripts/build_v22_paper.py, which builds them from more inputs (the
@@ -968,7 +968,7 @@ def main(argv: list[str] | None = None) -> int:
     # the split is the contract, so a table added to one side without the other stops here
     if set(tables) != set(TABLES) or set(drafts) != set(DRAFT_TABLES):
         raise SystemExit(f"{SCRIPT}: tables written {sorted(tables)} / drafts {sorted(drafts)} "
-                         "do not match TABLES / DRAFT_TABLES (docs/DECISIONS.md D099)")
+                         "do not match TABLES / DRAFT_TABLES (docs/DECISIONS.md D106)")
     dirs = [out_dir / "tables"] + ([Path(a.paper_tables_dir)] if a.paper_tables_dir else [])
     for d in dirs:
         d.mkdir(parents=True, exist_ok=True)

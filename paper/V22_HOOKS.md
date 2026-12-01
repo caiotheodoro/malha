@@ -61,7 +61,7 @@ the generator; the paper only depends on the output path.
 | `tables/v22_strict_citation.tex` | `tab:v22strict` | Primary vs strict vs citation-cap loss per arm and noise | keys `strict_grid_neutral_r250`, `citation_cap_grid_neutral_r250` |
 | `tables/v22_api_costs.tex` | `tab:v22costs` | Usage-captured episodes, tokens, total and mean cost, price list | key `api_costs` |
 
-Writers (`docs/DECISIONS.md` D099): `v22_contrasts`, `v22_frontier` and
+Writers (`docs/DECISIONS.md` D106): `v22_contrasts`, `v22_frontier` and
 `v22_api_costs` are written only by `scripts/build_v22_paper.py`, which also
 reads the registered analysis, the frontier lane's rows and the transcription
 usage report; the first line of each file lists what it read.

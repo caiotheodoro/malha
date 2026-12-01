@@ -4,7 +4,7 @@ in a state that is not the committed one when the rebuild stops early.
     uv run python scripts/audit_v22_writers.py            # write results/v22/WRITERS.json
     uv run python scripts/audit_v22_writers.py --check    # fail unless it equals the committed one
 
-docs/DECISIONS.md D099. `scripts/rebuild_v22.sh` is a list of steps. Two of them,
+docs/DECISIONS.md D106. `scripts/rebuild_v22.sh` is a list of steps. Two of them,
 `scripts/build_v22_tables.py` and `scripts/build_v22_paper.py`, used to write
 different bytes to the same three files under `results/v22/tables/`, so the
 committed file was whichever step ran last. `make repro-v22` could not see that:
@@ -199,7 +199,7 @@ def classify(obs: dict, staged: dict[str, dict]) -> dict:
     unused = sorted(n for n in staged if n not in declared)
     ok = not final and not unexpected and not unused
     return {
-        "schema": SCHEMA, "generated_by": SCRIPT, "decision": "D099",
+        "schema": SCHEMA, "generated_by": SCRIPT, "decision": "D106",
         "rebuild_script": obs["rebuild_script"],
         "rebuild_script_sha256": obs["rebuild_script_sha256"],
         "scope": obs["scope"],

@@ -8,7 +8,7 @@ would need comes from the artifacts the scripts write.
 | `scripts/run_v2_ablation.py` | one LANE: `generate`, `gate`, `scripted`, `api` |
 | `scripts/run_v22_campaign.py` | plan / launch / audit many lanes (`plan`, `run`, `status`) |
 | `scripts/merge_v22_shards.py` | shards → one deterministic, provenance-checked JSONL + manifest |
-| `scripts/build_v22_tables.py` | merged JSONL → `analysis.json` + the six `v22_*.tex` it owns (D099) |
+| `scripts/build_v22_tables.py` | merged JSONL → `analysis.json` + the six `v22_*.tex` it owns (D106) |
 
 Tests: `tests/test_v22_runner.py` (no network, no key).
 
@@ -203,7 +203,7 @@ and the analysis file; unrun arms and pools are written as "not run" rows. Not
 produced here: `v22_design`, `v22_scan_inventory`, `v22_verdicts` and the two
 figures in `paper/V22_HOOKS.md`.
 
-One writer per table file (`docs/DECISIONS.md` D099). `v22_contrasts`,
+One writer per table file (`docs/DECISIONS.md` D106). `v22_contrasts`,
 `v22_api_costs` and `v22_frontier` are written by `scripts/build_v22_paper.py`
 and by nothing else. This script used to write its own, different version of
 each under the same name, so the file on disk depended on which script ran

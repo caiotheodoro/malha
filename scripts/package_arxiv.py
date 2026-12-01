@@ -12,7 +12,7 @@ leaves an undefined reference or a PENDING box fails.
 
 Without --out the tarball goes to results/generated/arxiv/malha-arxiv-src.tar.gz
 inside this checkout (ignored by git), not to a fixed path under /tmp that every
-checkout and every user of the machine would share (docs/DECISIONS.md D099). The
+checkout and every user of the machine would share (docs/DECISIONS.md D106). The
 file is written under a unique temporary name next to its destination and
 renamed into place, so two runs at once cannot leave a mixed or truncated file.
 """

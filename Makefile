@@ -13,6 +13,7 @@
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
+        seed521-adoption seed521-adoption-check seed521-adoption-status \
         paper-preflight paper-preflight-check \
         writers-audit writers-check
 
@@ -99,6 +100,15 @@ seed521-overlay-check:  ## D099: fail unless results/v3x_seed521/REPORT.json is 
 
 seed521-overlay-world:  ## D099: SEED=<n> OUT=<dir>: one EXPLORATORY overlay world, precheck and gate inside; not a pool world
 	uv run python scripts/v3x_overlay.py generate --seed $(SEED) --out $(OUT)
+
+seed521-adoption:  ## lane seed521-adoption-decision: rebuild results/v3x_seed521/ADOPTION.json (both registered designs x two generators x two engines; minutes; no API)
+	uv run python scripts/v3x_adoption.py build --workers $${WORKERS:-2}
+
+seed521-adoption-check:  ## fail unless results/v3x_seed521/ADOPTION.json is what the script writes now
+	uv run python scripts/v3x_adoption.py build --check --workers $${WORKERS:-2}
+
+seed521-adoption-status:  ## the verdicts by rule, and which migration files the tree holds now (writes nothing)
+	uv run python scripts/v3x_adoption.py status
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

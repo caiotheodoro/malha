@@ -77,3 +77,38 @@ same amount.
   value distribution as generator 2.2 has them.
 - A pilot result here does not change, support or weaken any registered
   hypothesis.
+
+## Second episode (D088)
+
+The first limit above was the one a reader would press: with one episode per
+world, a pair difference holds the generator's effect and the agent's own
+variance together, and no same-world comparison existed. `scripts/v3_overlay_replicate.py`
+adds episode 1 on the same worlds and cell. Post hoc and exploratory like the
+rest, and decided after the episode-0 result was known.
+
+1. `protocol` writes `results/v3_overlay/replicate/PROTOCOL.json`. It names
+   the D078 protocol by hash and fixes four readings before any episode-1
+   row: the D078 statistic on episode 1 alone (replication), episode 1 minus
+   episode 0 on the same world inside each condition (retest), the D078
+   statistic on the per-world mean of both episodes (pooled), and the change
+   of the pair difference between episodes (stability).
+2. `plan` sizes the run from the rows D078 measured on these same worlds.
+3. `seed` copies the two D078 shard files, byte for byte, to
+   `results/v3_overlay/replicate/shards/`. The unchanged runner is then asked
+   for two episodes; its resume key includes the episode, so it appends only
+   episode 1. The D078 files are never written. `run`, `status`, `analyze`
+   and a test each verify that the replicate shards still begin with the
+   D078 bytes, and `run` refuses if any eligible seed lacks a scored
+   episode-0 row there (the runner would otherwise rerun episode 0).
+4. `run` is D078's launcher (budget cap, probe, pool drift check, paired
+   blocks, journal, exit codes) pointed at episode 1. The cap counts the
+   copied rows too. Its journal is `results/v3_overlay/replicate/run_journal.jsonl`.
+5. `analyze` writes `results/v3_overlay/replicate/ANALYSIS.json` and
+   `REPORT.md`. The numbers are there, not here.
+
+`make overlay-replicate-check` verifies protocol, plan, prefix and analysis.
+
+What the second episode does not fix: one model family, one noise level; and
+episode 1 ran in a later session than episode 0, so the retest reading mixes
+agent variance with any provider change between sessions. Conditions are
+paired in time only inside an episode.

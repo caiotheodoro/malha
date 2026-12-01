@@ -285,7 +285,7 @@ def cmd_seed(_a) -> int:
     return H.EXIT_OK
 
 
-def cmd_run(a, **kw) -> int:
+def cmd_run(a, launch=None, **kw) -> int:
     """D078's launcher with its file, row filter, argv and journal pointed at
     episode 1. Budget, probe, drift check, block loop and exit codes are D078's."""
     seeds = H.eligible_seeds(H.load_manifest())
@@ -299,6 +299,8 @@ def cmd_run(a, **kw) -> int:
     saved = {k: getattr(H, k) for k in ("shard_file", "ok_rows", "runner_argv", "journal")}
     H.shard_file, H.ok_rows, H.runner_argv, H.journal = shard_file, ok_rows, runner_argv, journal
     try:
+        if launch is not None:
+            kw["launch"] = launch
         return H.cmd_run(a, **({"frozen_fn": protocol_is_frozen} | kw))
     finally:
         for k, v in saved.items():

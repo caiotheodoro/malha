@@ -707,6 +707,12 @@ def render_doc(report: dict) -> str:
     return "\n".join(out)
 
 
+def tally(rows: list[dict]) -> str:
+    """Counts by status. An observation is not a check that holds; it gates nothing."""
+    n = {st: sum(r["status"] == st for r in rows) for st in ("pass", "FAIL", "note")}
+    return f"{n['pass']} pass, {n['FAIL']} fail, {n['note']} observations that gate nothing"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="fail if the committed report differs")
@@ -732,7 +738,7 @@ def main(argv=None) -> int:
                   f"{json.dumps(r['detail'], ensure_ascii=False)[:400]}")
     failed = c.failed()
     if a.static:
-        print(f"{len(rows) - len(failed)} of {len(rows)} static checks hold")
+        print(f"static checks: {tally(rows)}")
         return 1 if failed else 0
     report = {
         "schema": 1,
@@ -746,13 +752,13 @@ def main(argv=None) -> int:
     if a.check:
         same = REPORT.exists() and REPORT.read_text() == text and DOC.read_text() == render_doc(report)
         print(("ok" if same and not n_fail else "FAIL") +
-              f": {len(rows) - n_fail} of {len(rows)} checks hold; report "
+              f": {tally(rows)}; report "
               f"{'equals' if same else 'differs from'} {REPORT.relative_to(REPO)}")
         return 0 if same and not n_fail else 1
     REPORT.write_text(text)
     DOC.write_text(render_doc(report))
     print(f"wrote {REPORT.relative_to(REPO)} and {DOC.relative_to(REPO)}: "
-          f"{len(rows) - n_fail} of {len(rows)} checks hold")
+          f"{tally(rows)}")
     return 1 if n_fail else 0
 
 

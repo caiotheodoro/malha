@@ -81,3 +81,9 @@ def test_cff_reader_reads_the_fields_the_checks_use():
     assert len(cff["authors"]) == 2 and all("orcid" in a for a in cff["authors"])
     assert isinstance(cff["abstract"], str) and "\n" not in cff["abstract"]
     assert isinstance(cff["keywords"], list) and cff["keywords"]
+
+
+def test_the_printed_tally_does_not_count_an_observation_as_a_check_that_holds():
+    m = _load()
+    rows = [{"status": "pass"}, {"status": "note"}, {"status": "note"}, {"status": "FAIL"}]
+    assert m.tally(rows) == "1 pass, 1 fail, 2 observations that gate nothing"

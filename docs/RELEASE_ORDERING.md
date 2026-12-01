@@ -1,8 +1,56 @@
 # Closing a release head: the order, and what each step may name
 
-`docs/DECISIONS.md` D107. The script is `scripts/release_ordering.py`; its tests are
-`tests/test_release_ordering.py`. No count, size or digest is typed here: they are in
-the generated files this page names.
+`docs/DECISIONS.md` D107, and D113 for which command decides what. The script is
+`scripts/release_ordering.py`; its tests are `tests/test_release_ordering.py`. No
+count, size or digest is typed here: they are in the generated files this page names.
+
+## Which command decides what
+
+D113. Before it, `make hf-fresh` printed `STALE` and failed at a head that
+`make release-order` called `CLOSED`, and both were right about different questions.
+One of them had to be named the verdict and the other made unable to contradict it.
+
+| question | command | exit 0 means | it does not mean |
+|---|---|---|---|
+| **Is HEAD a release head?** (the verdict, and the only one) | `make release-order` | `closed`: every layer holds at this commit | that anything is on the hub |
+| Is the committed closure record about HEAD? | `make release-closure-check` | `closed`, and `results/ci/RELEASE_CLOSURE.json` is about these contents | that the remotes are as the dry run found them |
+| Do the committed indexes describe the source of HEAD? | `make hf-fresh` | `CURRENT`: both indexes name one commit, no source path differs from it, the preflight quotes it | that the cross-gzip receipt or the CI receipts hold: it lists their paths and does not check them |
+| May this machine upload? | `make hf-publish` | an upload happened and `release/hf-v2.2/UPLOAD_RECEIPT.json` says so | exit 3 is not a failure of the head: it is a closed head on a machine without a credential |
+
+Rules that follow, each held by a test named `test_negative_control_*` or one beside
+them in `tests/test_release_ordering.py`:
+
+- `make hf-fresh` is computed from the reading of the tree that gives the verdict. It
+  says `STALE` when a source path changed since the indexes' commit, which is exactly
+  when the verdict is `stale`, or when the preflight quotes another commit. It says
+  `BROKEN` exactly when the verdict does. It never says `STALE` because of a path of a
+  layer that is committed after the index.
+- So the two cannot disagree in the direction that misled: a `closed` head is always
+  `CURRENT`. The converse is false on purpose. `CURRENT` with a red CI receipt is an
+  `open` head, and `make hf-fresh` prints the verdict and its next command under its
+  own answer.
+- D095's first reading of the question (HEAD is the indexes' commit plus `release/`
+  and the preflight, nothing else) is still computed and printed beside the answer.
+  It is true between steps 2 and 3 of the runbook and false at every closed head. It
+  is labelled as not a verdict; `make hf-fresh HF_FRESH_FLAGS=--strict` exits by it
+  for anyone who wants the old exit code.
+- An upload starts from a closed head only. `--allow-stale`, which skips the closure
+  check, is accepted together with `--dry-run` and refused without it. A credential
+  on the machine does not change what is refused.
+- `make release-order`, `make hf-fresh` and `make hf-publish` each print whether an
+  upload receipt is committed and whether this machine holds a Hugging Face
+  credential, with the name of where it would come from and never its value. No
+  command here treats an absent credential as a pass. Whether the machine that
+  closed a head held one is the `credentials_present` field of the dry run in
+  `results/ci/RELEASE_CLOSURE.json`.
+
+What is left, and why. `scripts/build_hf_artifacts.py fresh` and `publish` still exist
+with D095's wording, because that file is one of the builders whose hash the
+cross-gzip receipt names, and editing it makes that receipt stale until the builds
+of step 3 are rerun. No Makefile target or workflow runs either (tested). A person
+who calls `build_hf_artifacts.py publish --allow-stale` by hand, with a token,
+still bypasses the closure check; removing that needs the builder edited in a source
+commit, before step 1.
 
 ## The problem this closes
 
@@ -20,6 +68,7 @@ the checks on these files held together: `make hf-fresh` (D095) counts every pat
 outside `release/` and the preflight, so the cross-gzip receipt and the CI receipts,
 which must be committed after the index, made the index read as stale; and
 `make hf-publish` then needed `--allow-stale`, which checks nothing about the head.
+D113 changed both ends of that sentence (above).
 
 The rule that removes the circle: **a layer file names the source commit, or a hash of
 the tree without its own layer and the ones after it; it never names the commit that
@@ -103,13 +152,12 @@ Steps 2 and 3 do not read each other and may be swapped. Nothing else may.
 
 ## What stays as it was
 
-- `make hf-fresh` (D095) is unchanged and answers the narrower question: is HEAD the
-  index's commit plus index-derived paths. At a closed head it says no, by the paths
-  of steps 3 and 4, and that is correct for the question it asks.
+- `make hf-fresh` kept D095's wording until D113 and now reads the question by
+  layers; see "Which command decides what". The function D095 added (`freshness` in
+  `scripts/build_hf_artifacts.py`) is not edited and gives the first reading.
 - The publish gate of D079 is unchanged: byte equality between the rebuild and the
-  committed index. `--allow-stale` still exists and still publishes the commit the
-  index names without asking anything about HEAD; `make hf-publish` no longer needs
-  it at a closed head.
+  committed index. `make hf-publish` does not need `--allow-stale` at a closed head,
+  and since D113 the flag cannot reach an upload.
 - `make ci-receipt-check` (D080) is unchanged.
 - None of these is part of `make validate`, for D095's reason: a branch that changes
   any source file would fail until it is closed again. The test suite holds what is

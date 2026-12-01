@@ -318,7 +318,8 @@ def test_makefile_publishes_through_the_closure_check_and_validate_is_untouched(
     for target in ("release-order", "release-order-check", "release-close", "release-closure-check"):
         assert f"\n{target}:" in mk
     assert "validate: lint test privacy-gate provenance-gate" in mk
-    assert "build_hf_artifacts.py fresh" in mk               # make hf-fresh keeps D095's question
+    fresh = mk[mk.index("\nhf-fresh:"):].split("\n\n")[0]    # D113: D095's question, read by layers
+    assert "scripts/release_ordering.py fresh" in fresh and "build_hf_artifacts.py" not in fresh
 
 
 def test_this_branch_has_a_verdict_and_a_committed_record_is_never_taken_on_trust():
@@ -334,3 +335,177 @@ def test_this_branch_has_a_verdict_and_a_committed_record_is_never_taken_on_trus
         if not ro.check():                                    # a record about HEAD says so exactly
             assert rec["validated_tree_sha256"] == ro.validated_digest("HEAD")
             assert rec["source_commit"] == s["source_commit"]
+
+
+# ---------------------------------------------------------------- D113: one authority
+
+def no_credential(tmp_path) -> dict:
+    return {"HF_HOME": str(tmp_path / "no-hf-home")}
+
+
+def test_fresh_is_current_at_a_closed_head_while_the_first_reading_still_says_no(closed, tmp_path):
+    repo, src = closed
+    f = ro.fresh(repo, env=no_credential(tmp_path))
+    assert f["answer"] == "current" and f["reasons"] == [] and f["source_commit"] == src
+    assert f["authority"] == {"command": "make release-order", "verdict": "closed", "next_step": None}
+    assert set(f["later_layer_paths_changed_since"]) == {"cross_gzip", "ci"}
+    st = f["strict_d095"]                                     # D095's first reading, kept and labelled
+    assert st["fresh"] is False and st["is_a_verdict"] is False
+    assert st["later_layer_paths_it_counts"] == sorted(
+        p for v in f["later_layer_paths_changed_since"].values() for p in v)
+    assert st["fresh"] == ro.hf.freshness(repo / HF, repo=repo)["fresh"]
+    text = ro.render_fresh(f)
+    assert "CURRENT" in text and "STALE" not in text and "CLOSED" in text
+    assert "is not a verdict" in text and "credential on this machine: ABSENT" in text
+
+
+def test_fresh_and_the_verdict_agree_at_every_step_of_the_order(source, tmp_path):
+    repo, src = source
+    env = no_credential(tmp_path)
+    assert ro.fresh(repo, env=env)["answer"] == "broken"
+    for name in ro.LAYER_NAMES:
+        STEPS[name](repo, src)
+        f, s = ro.fresh(repo, env=env), ro.status(repo)
+        assert f["authority"]["verdict"] == s["verdict"] != "stale"
+        # current from the preflight on: the layers after it never make the index stale
+        assert f["answer"] == ("stale" if name == "index" else "current")
+        # the first reading holds until a later layer is committed, and never after
+        assert f["strict_d095"]["fresh"] == (name == "preflight")
+        if f["strict_d095"]["fresh"]:
+            assert f["answer"] == "current"                  # the first reading implies the answer
+    assert s["verdict"] == "closed" and f["answer"] == "current"
+
+
+@pytest.mark.parametrize("rel", ["docs/x.md", "results/release/other.json", "scripts/new.py",
+                                 "results/v22/SUMMARY.md", "paper/arxiv/MANIFEST.json"])
+def test_negative_control_a_source_path_makes_fresh_stale_whatever_the_receipts_say(closed, rel, tmp_path):
+    repo, _src = closed
+    write(repo, rel, "moved\n")
+    commit(repo, "a path that is in no layer")
+    f = ro.fresh(repo, env=no_credential(tmp_path))
+    assert f["answer"] == "stale" and f["source_paths_changed_since"] == [rel]
+    assert f["authority"]["verdict"] == "stale" and f["strict_d095"]["fresh"] is False
+    assert "STALE" in ro.render_fresh(f) and "CURRENT" not in ro.render_fresh(f)
+
+
+def test_negative_control_a_later_layer_never_makes_fresh_stale_and_never_closes_the_head(closed, tmp_path):
+    """The other direction: fresh exiting 0 certifies nothing about the receipts."""
+    repo, _src = closed
+    r = ro.read_json(repo, ro.ci.RECEIPTS[0])
+    write(repo, ro.ci.RECEIPTS[0], r | {"all_steps_passed": False})
+    write(repo, ro.cg.NOTE, "rewritten\n")
+    commit(repo, "a red receipt and a rewritten note")
+    f = ro.fresh(repo, env=no_credential(tmp_path))
+    assert f["answer"] == "current"
+    assert f["authority"]["verdict"] == "open" and "OPEN" in ro.render_fresh(f)
+    assert ro.check(repo) != []                               # and nothing publishes from here
+
+
+def test_negative_control_a_preflight_about_another_commit_is_stale(closed, tmp_path):
+    repo, _src = closed
+    rep = ro.read_json(repo, ro.hf.PREFLIGHT_REPORT)
+    for q in rep["checks"][0]["detail"].values():
+        q["source_commit"] = "0" * 40
+    write(repo, ro.hf.PREFLIGHT_REPORT, rep)
+    commit(repo, "preflight quotes another commit")
+    f = ro.fresh(repo, env=no_credential(tmp_path))
+    assert f["answer"] == "stale" and f["source_paths_changed_since"] == []
+    assert any("make paper-preflight" in r for r in f["reasons"])
+    assert f["authority"]["verdict"] == "open"
+
+
+def test_negative_control_indexes_that_disagree_or_name_a_foreign_commit_are_broken(closed, tmp_path):
+    repo, _src = closed
+    env = no_credential(tmp_path)
+    write(repo, f"{GH}/RELEASE.json", {"source": {"commit": "1" * 40}})
+    commit(repo, "one index renamed")
+    f = ro.fresh(repo, env=env)
+    assert f["answer"] == "broken" and f["strict_d095"] is None and "BROKEN" in ro.render_fresh(f)
+    for rel, key in ro.INDEXES.items():
+        write(repo, f"{rel}/{key}", {"source": {"commit": "1" * 40}})
+    commit(repo, "both name a commit that is not here")
+    f = ro.fresh(repo, env=env)
+    assert f["answer"] == "broken" and f["authority"]["verdict"] == "broken"
+
+
+def test_fresh_exit_codes_and_the_strict_switch(closed, monkeypatch, capsys, tmp_path):
+    repo, _src = closed
+    env = no_credential(tmp_path)
+    monkeypatch.setattr(ro, "fresh", lambda f=ro.fresh: f(repo, env=env))
+    out = tmp_path / "fresh.json"
+    assert ro.main(["fresh", "--json", str(out)]) == 0
+    assert json.loads(out.read_text())["schema"] == ro.FRESH_SCHEMA
+    assert ro.main(["fresh", "--strict"]) == 1               # D095's first reading, on request
+    assert "not a verdict" in capsys.readouterr().out
+    write(repo, "docs/x.md", "source, edited\n")
+    commit(repo, "source moves")
+    assert ro.main(["fresh"]) == 1 and ro.main(["fresh", "--strict"]) == 1
+
+
+def test_an_absent_credential_and_an_absent_receipt_are_said_and_a_token_is_never_printed(closed, tmp_path):
+    repo, _src = closed
+    absent = ro.publication(repo, env=no_credential(tmp_path))
+    assert absent == {"upload_receipt": f"{HF}/{ro.hf.RECEIPT}", "upload_receipt_present": False,
+                      "recorded_as_uploaded": False, "credentials_present": False,
+                      "credential_sources": []}
+    line = ro.render_publication(absent)
+    assert "nothing is recorded as uploaded" in line and "ABSENT" in line and "exit 3" in line
+    secret = "hf_" + "x" * 30                                 # not a token; the shape only
+    env = no_credential(tmp_path) | {"HF_TOKEN": secret}
+    present = ro.publication(repo, env=env)
+    assert present["credentials_present"] and present["credential_sources"] == ["HF_TOKEN"]
+    assert present["recorded_as_uploaded"] is False          # a credential is not an upload
+    text = ro.render_fresh(ro.fresh(repo, env=env)) + json.dumps(ro.fresh(repo, env=env))
+    assert secret not in text and "present (HF_TOKEN)" in text
+    assert "nothing is recorded as uploaded" in text
+    write(repo, f"{HF}/{ro.hf.RECEIPT}", {"uploaded": False})   # a receipt that does not say so
+    assert ro.publication(repo, env=env)["recorded_as_uploaded"] is False
+    write(repo, f"{HF}/{ro.hf.RECEIPT}", {"uploaded": True})
+    assert "records an upload" in ro.render_publication(ro.publication(repo, env=env))
+
+
+def test_allow_stale_cannot_upload_and_a_credential_does_not_open_the_gate(monkeypatch, capsys):
+    calls = []
+    monkeypatch.setattr(ro.subprocess, "run", lambda cmd, **kw: calls.append(cmd) or
+                        subprocess.CompletedProcess(cmd, 0))
+    monkeypatch.setattr(ro, "check", lambda: ["release ordering (D107): STALE; next: make x"])
+    secret = "hf_" + "y" * 30
+    monkeypatch.setenv("HF_TOKEN", secret)                    # a credential is present
+    with pytest.raises(SystemExit, match="accepted with --dry-run only"):
+        ro.main(["publish", "--allow-stale"])                # the path D107 left open
+    with pytest.raises(SystemExit, match="not a closed release head"):
+        ro.main(["publish"])                                  # stale head, credential or not
+    with pytest.raises(SystemExit, match="not a closed release head"):
+        ro.main(["publish", "--dry-run"])
+    out = capsys.readouterr().out
+    assert calls == [] and secret not in out and "present (HF_TOKEN)" in out
+    assert ro.main(["publish", "--allow-stale", "--dry-run"]) == 0
+    assert len(calls) == 1 and "--dry-run" in calls[0] and "--execute" not in calls[0]
+
+
+def test_no_target_or_workflow_runs_the_commands_this_consolidation_replaced():
+    mk = (ROOT / "Makefile").read_text()
+    texts = {"Makefile": mk} | {p.relative_to(ROOT).as_posix(): p.read_text()
+                                for p in sorted((ROOT / ".github/workflows").glob("*.y*ml"))}
+    for name, text in texts.items():
+        for gone in ("build_hf_artifacts.py fresh", "build_hf_artifacts.py publish", "--execute",
+                     "HF_PUBLISH_FLAGS=--allow-stale"):
+            assert gone not in text, (name, gone)
+    doc = (ROOT / "docs/RELEASE_ORDERING.md").read_text()
+    assert "## Which command decides what" in doc and "D113" in doc
+    assert "`make hf-fresh` (D095) is unchanged" not in doc
+
+
+def test_on_this_branch_fresh_is_derived_from_the_verdict():
+    s, f = ro.status(), ro.fresh()
+    assert f["authority"]["verdict"] == s["verdict"]
+    if s["verdict"] == "broken":
+        assert f["answer"] == "broken"
+        return
+    assert (s["verdict"] == "stale") == bool(f["source_paths_changed_since"])
+    if s["verdict"] == "stale":
+        assert f["answer"] == "stale"
+    if s["verdict"] == "closed":
+        assert f["answer"] == "current" and f["strict_d095"]["fresh"] is False
+    receipt = ro.read_json(ROOT, f"{HF}/{ro.hf.RECEIPT}")       # an upload is what a receipt says
+    assert f["publication"]["recorded_as_uploaded"] == bool(receipt and receipt.get("uploaded") is True)

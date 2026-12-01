@@ -194,8 +194,8 @@ hf-plan:     ## dry-run upload plan against the public remote state, with the CL
 	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX) --check-cli
 
 GH_INDEX_LABEL ?= v22-exploratory
-hf-fresh:    ## do the committed indexes describe HEAD, commits under release/ aside? (D095)
-	@uv run python scripts/build_hf_artifacts.py fresh --index $(HF_INDEX) --release-index release/$(GH_INDEX_LABEL)
+hf-fresh:    ## D095, D113: do the committed indexes describe the source of HEAD? Later layers (cross-gzip, CI receipts) are listed, not counted; prints the verdict of `make release-order`, which is the authority, and whether a credential is present
+	@uv run python scripts/release_ordering.py fresh $(HF_FRESH_FLAGS)
 
 release-refresh:  ## rebuild both committed indexes from HEAD and re-plan against the remotes; commit release/ afterwards
 	@test -z "$$(git status --porcelain -- . ':!release')" || (echo "commit or stash changes outside release/ first: the indexes are built from HEAD" && exit 1)
@@ -204,10 +204,10 @@ release-refresh:  ## rebuild both committed indexes from HEAD and re-plan agains
 	$(MAKE) hf-artifacts HF_REF=HEAD
 	$(MAKE) hf-check hf-plan
 
-hf-publish:  ## the one command (D095, D107): refuses a head that is not closed (make release-order); then rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them
+hf-publish:  ## the one command (D095, D107, D113): refuses a head that is not closed (make release-order); then rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them; --allow-stale only rehearses (needs --dry-run)
 	uv run python scripts/release_ordering.py publish --dir $(HF_OUT) --index $(HF_INDEX) $(HF_PUBLISH_FLAGS)
 
-release-order:  ## D107: where HEAD stands in the closing order (index, preflight, cross-gzip receipt, CI receipts) and the next command; exit 0 only when closed
+release-order:  ## D107, D113: the verdict for a release head, and the only one: where HEAD stands in the closing order (index, preflight, cross-gzip receipt, CI receipts) and the next command; exit 0 only when closed
 	@uv run python scripts/release_ordering.py status
 
 release-order-check:  ## D107: what holds on any branch: the layers are disjoint, the layer files name one commit, no prose claims a publish (also in the test suite)

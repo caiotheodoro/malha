@@ -44,15 +44,36 @@ it names S and a hash of the validated contents, never its own commit,
 and it lists the paths HEAD has that the published bundles lack or hold in an
 earlier state. `check` re-derives the commit-determined part and compares.
 
-Nothing here relaxes `make hf-fresh` (D095), which still answers the narrower
-question "is HEAD the index's commit plus index-derived paths", or the publish
-gate of D079: `publish` calls it after its own check.
+Which command decides what (D113). `status` is the verdict for HEAD and the only
+one: a release head is good when it says `closed`. `fresh` (`make hf-fresh`) asks
+less, "do the committed indexes describe the source of HEAD", and is derived
+from the same reading of the tree: it says STALE exactly when `status` says
+`stale`, or when the preflight quotes another commit; it never says STALE
+because of the cross-gzip receipt or the CI receipts, which are committed
+after the index by construction. D095's first reading counted those paths, so
+it said STALE at every closed head; that reading is still computed, printed
+beside the answer and selectable with `fresh --strict`, and it is labelled as
+what it is: true only before step 3, never a verdict. `fresh` exiting 0 says
+nothing about the later layers; the line it prints from `status` does.
+
+    uv run python scripts/release_ordering.py fresh       # make hf-fresh; exit 0 when the indexes describe HEAD's source
+
+An upload can start from a closed head only: `publish --allow-stale` is accepted
+with `--dry-run` and refused without it. Every one of `status`, `fresh` and
+`publish` prints whether an upload receipt is committed and whether this
+machine holds a Hugging Face credential (the sources, never the token).
+
+Nothing here relaxes the publish gate of D079: `publish` calls it after its own
+check. `scripts/build_hf_artifacts.py fresh` and `publish` are not edited (they
+are builders whose hashes the cross-gzip receipt names); no Makefile target
+runs either, and tests/test_release_ordering.py holds that.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -67,6 +88,8 @@ import hf_cross_gzip as cg
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-release-closure/1"
 DECISION = "D107"
+FRESH_DECISION = "D113"
+FRESH_SCHEMA = "malha-index-freshness/2"
 HF_INDEX = "release/hf-v2.2"
 GH_INDEX = "release/v22-exploratory"
 INDEXES = {HF_INDEX: "MANIFEST.json", GH_INDEX: "RELEASE.json"}
@@ -312,6 +335,101 @@ def render_status(s: dict) -> str:
     return "\n".join(lines)
 
 
+# ------------------------------------------ freshness under one authority
+
+def publication(repo: Path = ROOT, env=None) -> dict:
+    """What the committed files and this machine say about an upload. The token is never
+    read: `credentials_present` reports where one would come from and nothing else."""
+    receipt = read_json(repo, f"{HF_INDEX}/{hf.RECEIPT}")
+    creds = hf.credentials_present(os.environ if env is None else env)
+    return {"upload_receipt": f"{HF_INDEX}/{hf.RECEIPT}", "upload_receipt_present": receipt is not None,
+            "recorded_as_uploaded": bool(receipt and receipt.get("uploaded") is True),
+            "credentials_present": bool(creds["present"]),
+            "credential_sources": list(creds["sources"])}
+
+
+def render_publication(pub: dict) -> str:
+    done = (f"{pub['upload_receipt']} records an upload" if pub["recorded_as_uploaded"] else
+            f"nothing is recorded as uploaded ({pub['upload_receipt']} "
+            + ("does not say `uploaded`)" if pub["upload_receipt_present"] else "is absent)"))
+    cred = ("present (" + ", ".join(pub["credential_sources"]) + ")" if pub["credentials_present"]
+            else "ABSENT; `make hf-publish` stops after the dry run with exit 3")
+    return f"  Hugging Face: {done}; credential on this machine: {cred}"
+
+
+def fresh(repo: Path = ROOT, checks: dict | None = None, env=None) -> dict:
+    """Do the committed indexes describe the source of HEAD? (D095's question, D113's reading.)
+
+    Derived from `status`, so the two cannot disagree: `stale` here is a source path that
+    changed since the indexes' commit (the `stale` of `status`) or a preflight that quotes
+    another commit. Paths of the layers committed after the index are listed and not
+    counted. D095's first reading, which counts them, is reported beside the answer."""
+    s = status(repo, checks)
+    pub = publication(repo, env)
+    out = {"schema": FRESH_SCHEMA, "decision": FRESH_DECISION, "head": s["head"],
+           "source_commit": s["source_commit"], "indexes": sorted(INDEXES),
+           "question": "do the committed indexes describe the source of HEAD",
+           "authority": {"command": "make release-order", "verdict": s["verdict"],
+                         "next_step": s["next_step"]},
+           "publication": pub}
+    if s["verdict"] == "broken":
+        out.update({"answer": "broken", "reasons": list(s["layers"][0]["problems"]),
+                    "source_paths_changed_since": None, "later_layer_paths_changed_since": None,
+                    "strict_d095": None})
+        return out
+    by = s["layer_paths_changed_since"]
+    preflight = next(r for r in s["layers"] if r["layer"] == "preflight")["problems"]
+    source = s["source_paths_changed_since"]
+    reasons = [(f"{len(source)} source path(s) changed since {s['source_commit'][:12]}: "
+                f"{', '.join(source[:5])}{' ...' if len(source) > 5 else ''}")] if source else []
+    reasons += [f"{p}; run `make paper-preflight` and commit" for p in preflight]
+    counted = sorted(p for n in LAYER_NAMES for p in by[n] if not hf.index_derived(p))
+    strict = {rel: hf.freshness(repo / rel, repo=repo, key=key)["fresh"]
+              for rel, key in INDEXES.items()}
+    # the first reading counts source paths and later-layer paths, and nothing else
+    assert all(v == (not source and not counted) for v in strict.values()), (strict, source, counted)
+    out.update({
+        "answer": "stale" if reasons else "current", "reasons": reasons,
+        "source_paths_changed_since": source,
+        "later_layer_paths_changed_since": {n: by[n] for n in LAYER_NAMES
+                                            if any(not hf.index_derived(p) for p in by[n])},
+        "strict_d095": {
+            "reading": "HEAD is the indexes' commit plus release/ and the preflight, nothing else",
+            "fresh": all(strict.values()) and not preflight,
+            "later_layer_paths_it_counts": counted,
+            "is_a_verdict": False,
+            "why": ("the cross-gzip receipt and the CI receipts are committed after the index, "
+                    "so this reading is false at every closed head")}})
+    return out
+
+
+def render_fresh(f: dict) -> str:
+    src = str(f["source_commit"])[:12]
+    head = (f"index freshness (D095 as read by {FRESH_DECISION}): {f['answer'].upper()}; "
+            f"HEAD {f['head'][:12]}, source commit {src}")
+    lines = [head]
+    if f["answer"] == "current":
+        lines.append(f"  {' and '.join(f['indexes'])} describe {src}, the preflight quotes it, and "
+                     "no source path of HEAD differs from it")
+    lines += [f"  - {r}" for r in f["reasons"]]
+    if f["answer"] != "broken":
+        later = f["later_layer_paths_changed_since"]
+        if later:
+            lines.append("  committed after the index and not counted here: "
+                         + ", ".join(f"{n} {len(v)} path(s)" for n, v in later.items())
+                         + "; whether they hold is the verdict's question")
+        st = f["strict_d095"]
+        n = len(st["later_layer_paths_it_counts"])
+        lines.append(f"  D095's first reading ({st['reading']}): {'yes' if st['fresh'] else 'no'}"
+                     + (f"; it counts those {n} later-layer path(s), is false at every closed "
+                        "head, and is not a verdict" if n else ""))
+    a = f["authority"]
+    lines.append(f"  verdict for HEAD (the authority, `{a['command']}`): {a['verdict'].upper()}"
+                 + (f"; next: {a['next_step']}" if a["next_step"] else ""))
+    lines.append(render_publication(f["publication"]))
+    return "\n".join(lines)
+
+
 # ------------------------------------------------------------- invariants
 
 def claim_problems(repo: Path = ROOT) -> list[str]:
@@ -505,9 +623,23 @@ def render_record(rec: dict) -> str:
 def cmd_status(a) -> int:
     s = status()
     print(render_status(s))
+    print(render_publication(publication()))
     if a.json:
         Path(a.json).write_bytes(dumps(s))
     return 0 if s["verdict"] == "closed" else 1
+
+
+def cmd_fresh(a) -> int:
+    f = fresh()
+    print(render_fresh(f))
+    if a.json:
+        Path(a.json).write_bytes(dumps(f))
+    if a.strict:
+        ok = f["answer"] == "current" and f["strict_d095"]["fresh"]
+        print(f"  --strict: exit follows D095's first reading ({'yes' if ok else 'no'}), "
+              "which is not a verdict")
+        return 0 if ok else 1
+    return 0 if f["answer"] == "current" else 1
 
 
 def cmd_invariants(a) -> int:
@@ -572,14 +704,22 @@ def cmd_check(a) -> int:
 
 
 def cmd_publish(a) -> int:
-    """`make hf-publish`: a closed head publishes the commit its indexes name."""
+    """`make hf-publish`: a closed head publishes the commit its indexes name. An upload
+    starts from a closed head only (D113): --allow-stale rehearses and cannot upload."""
+    if a.allow_stale and not a.dry_run:
+        raise SystemExit(
+            "--allow-stale skips the closure check, so it is accepted with --dry-run only "
+            f"({FRESH_DECISION}): an upload starts from a head `make release-closure-check` "
+            "passes. Nothing was rebuilt, planned or uploaded.")
+    print(render_publication(publication()))
     bad = [] if a.allow_stale else check()
     if bad:
         print("\n".join(bad))
         raise SystemExit(
             "HEAD is not a closed release head, so nothing was rebuilt, planned or uploaded. "
-            "Follow docs/RELEASE_ORDERING.md from the step named above. --allow-stale skips this "
-            "check and publishes the commit the index names, as before D107.")
+            "Follow docs/RELEASE_ORDERING.md from the step named above. To rehearse the "
+            "publish of the commit the index names without closing HEAD, pass --allow-stale "
+            "--dry-run; that cannot upload.")
     cmd = [sys.executable, "scripts/build_hf_artifacts.py", "publish", "--index", a.index,
            "--dir", a.dir, "--allow-stale"] + (["--dry-run"] if a.dry_run else [])
     return subprocess.run(cmd, cwd=ROOT, check=False).returncode
@@ -590,6 +730,10 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("status", help="where HEAD stands in the closing order")
     s.add_argument("--json", default=None, help="also write the answer here")
+    f = sub.add_parser("fresh", help="do the committed indexes describe HEAD's source (make hf-fresh)")
+    f.add_argument("--json", default=None, help="also write the answer here")
+    f.add_argument("--strict", action="store_true",
+                   help="exit by D095's first reading, which is false at every closed head")
     sub.add_parser("invariants", help="what must hold on any branch")
     c = sub.add_parser("close", help="dry-run the publish and write the closure record")
     c.add_argument("--offline", action="store_true", help="do not rebuild or read the remotes")
@@ -599,9 +743,11 @@ def main(argv=None) -> int:
     p.add_argument("--dir", default="dist/hf/malha-v2.2")
     p.add_argument("--dry-run", action="store_true", help="stop before the upload")
     p.add_argument("--allow-stale", action="store_true",
-                   help="skip the closure check; publish the commit the index names (D095)")
+                   help="with --dry-run only: rehearse the publish of the commit the index "
+                        "names without the closure check; cannot upload (D113)")
     a = ap.parse_args(argv)
-    return {"status": cmd_status, "invariants": cmd_invariants, "close": cmd_close,
+    return {"status": cmd_status, "fresh": cmd_fresh, "invariants": cmd_invariants,
+            "close": cmd_close,
             "check": cmd_check, "publish": cmd_publish}[a.cmd](a)
 
 

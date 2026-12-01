@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D087",
-        "paper": "D087"
+        "decisions_md": "D088",
+        "paper": "D088"
       },
       "group": "metadata",
       "status": "pass"
@@ -387,7 +387,7 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "3f158446227b4daef4945bd193669dc46740e352c932b621276741324e0d4b98",
+      "detail": "378172c91dea7f54345084e3a96d85acdb88bc5964a884587f060a575a19429a",
       "group": "package",
       "status": "pass"
     },
@@ -410,27 +410,19 @@
           "paper_changed_since": [
             "paper/arxiv/MANIFEST.json",
             "paper/malha.pdf",
-            "paper/malha.tex",
             "paper/malha_v22_draft.pdf",
-            "paper/tables/prereg_v3_proof_macros.tex",
-            "paper/tables/provenance_macros.tex",
-            "paper/tables/v22_positional_macros.tex",
-            "paper/tables/v22_posthoc_positional.tex"
+            "paper/tables/provenance_macros.tex"
           ],
-          "source_commit": "7443f3db1d61f7003bbedde49a1be189034e67fe"
+          "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"
         },
         "release/v22-exploratory": {
           "paper_changed_since": [
             "paper/arxiv/MANIFEST.json",
             "paper/malha.pdf",
-            "paper/malha.tex",
             "paper/malha_v22_draft.pdf",
-            "paper/tables/prereg_v3_proof_macros.tex",
-            "paper/tables/provenance_macros.tex",
-            "paper/tables/v22_positional_macros.tex",
-            "paper/tables/v22_posthoc_positional.tex"
+            "paper/tables/provenance_macros.tex"
           ],
-          "source_commit": "53dfda637989698e7ab0953efd1a4898c21d78c7"
+          "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"
         }
       },
       "group": "package",
@@ -646,8 +638,8 @@
     },
     "package": {
       "arxiv_files": 52,
-      "arxiv_tarball_sha256": "f3d8ab9874d4e69793aac7196e080a22dcbd6cc354335acecd31fd3b6a6c0c78",
-      "committed_pdf_sha256": "3f158446227b4daef4945bd193669dc46740e352c932b621276741324e0d4b98",
+      "arxiv_tarball_sha256": "e00ba679cc60c88adda2187eeaf0b355665d605bc57d0193a719e37c2c902bd2",
+      "committed_pdf_sha256": "378172c91dea7f54345084e3a96d85acdb88bc5964a884587f060a575a19429a",
       "malha_tex_sha256": "edec0dbb60caa19380e9635dd3129742099a0e355a67e74e239db0a5262c0134"
     }
   },

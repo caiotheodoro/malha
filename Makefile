@@ -2,7 +2,7 @@
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
         provenance-gate frozen-gate export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
-        hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status overlay-replicate-check overlay-replicate-status \
+        hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status overlay-replicate-check overlay-replicate-status hf-cross-gzip hf-cross-gzip-check \
         ci-receipt ci-receipt-check ci-observe \
         fp-readiness fp-status \
         seed521-design seed521-design-check \
@@ -150,6 +150,13 @@ hf-check:    ## verify the built folder against its manifest and the committed i
 
 hf-plan:     ## dry-run upload plan against the public remote state; uploads nothing
 	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX)
+
+HF_OTHER_PYTHON ?=
+hf-cross-gzip:  ## D089: build the folder once per gzip implementation on this machine and record what moved; uploads nothing
+	uv run python scripts/hf_cross_gzip.py measure --index $(HF_INDEX) $(foreach p,$(HF_OTHER_PYTHON),--other-python $(p))
+
+hf-cross-gzip-check:  ## D089: re-derive the verdicts from the committed receipt; fails if the builder scripts changed since
+	@uv run python scripts/hf_cross_gzip.py check
 
 CI_TIER ?= full
 ci-receipt:  ## D080: run every step of CI_TIER (validate|repro|extended|full) separately, never stop at a failure, write results/ci/validation_receipt.json

@@ -21,7 +21,8 @@ The floors are programs: `scripts/run_vlm_ocr_floor.py eval` scores them from th
 |---|---|---|---|---|---|---|---|---|
 | `vlm/v22_subtle/noisy_scan` | 600 / 600 | `ocr_rules_vlm` | 30 | 16,713.28 | 16,713.28 | 12 / 2 / 63 | 65 | 90 / 0 |
 | `vlm/v22_subtle/noisy_scan` | 600 / 600 | `ocr_rules_book4_vlm` | 30 | 15,425.65 | 15,425.65 | 15 / 2 / 60 | 65 | 90 / 0 |
-| `vlm/v22/mild_scan` | 919 / 1200 | (cache incomplete: not scored) | | | | | | |
+| `vlm/v22/mild_scan` | 1200 / 1200 | `ocr_rules_vlm` | 60 | 2,737.90 | 2,737.90 | 104 / 7 / 19 | 632 | 180 / 0 |
+| `vlm/v22/mild_scan` | 1200 / 1200 | `ocr_rules_book4_vlm` | 60 | 681.85 | 681.85 | 121 / 7 / 2 | 632 | 180 / 0 |
 
 ## Paired contrasts on the same worlds
 

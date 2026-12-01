@@ -43,25 +43,23 @@
   },
   {
    "bad_cache_rows": 0,
-   "complete": false,
-   "direct_commands": [
-    "uv run python -u scripts/run_vlm_ocr_floor.py transcribe --noise mild_scan --pool-root results/v22/pool/confirmatory --pool-tag confirmatory --out-root results/v22/missing_cells/measured/vlm_ocr_shards --seeds 601-660 --workers 3   # after: cp -r results/v22/vlm_ocr_shards/cache/confirmatory results/v22/missing_cells/measured/vlm_ocr_shards/cache/ (the guarded command does this copy itself)"
-   ],
+   "complete": true,
+   "direct_commands": [],
    "estimate": {
-    "list_price_usd_mean": 0.1492,
-    "list_price_usd_worst": 0.23,
-    "provider_windows_upper_estimate": 1,
-    "requests": 281,
-    "tokens_mean": 745911,
-    "tokens_worst": 1031832,
+    "list_price_usd_mean": 0.0,
+    "list_price_usd_worst": 0.0,
+    "provider_windows_upper_estimate": 0,
+    "requests": 0,
+    "tokens_mean": 0,
+    "tokens_worst": 0,
     "unpriced_reason": null
    },
    "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells vlm/v22/mild_scan --max-usd <USD>",
    "id": "vlm/v22/mild_scan",
    "kind": "vlm",
-   "missing": 281,
+   "missing": 0,
    "noise": "mild_scan",
-   "ok": 919,
+   "ok": 1200,
    "planned": 1200,
    "pool": "v22",
    "prerequisites": {
@@ -82,23 +80,7 @@
     "error": 1893,
     "ok": 569
    },
-   "worlds_with_missing_scans": {
-    "646": 1,
-    "647": 20,
-    "648": 20,
-    "649": 20,
-    "650": 20,
-    "651": 20,
-    "652": 20,
-    "653": 20,
-    "654": 20,
-    "655": 20,
-    "656": 20,
-    "657": 20,
-    "658": 20,
-    "659": 20,
-    "660": 20
-   }
+   "worlds_with_missing_scans": {}
   },
   {
    "arm": "agent_v2_fixed+glm-flash",
@@ -1233,13 +1215,13 @@
    "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
    "agent/v22/noisy_scan/agent_v2_sql+deepseek"
   ],
-  "list_price_usd_mean_priced_cells": 4.189,
-  "list_price_usd_worst_priced_cells": 7.7193,
+  "list_price_usd_mean_priced_cells": 4.0398,
+  "list_price_usd_worst_priced_cells": 7.4893,
   "missing_agent_episodes": 141,
-  "missing_vlm_requests": 281,
-  "open_cells": 4,
+  "missing_vlm_requests": 0,
+  "open_cells": 3,
   "provider_windows_upper_estimate": 2,
-  "tokens_mean_estimate": 38437052
+  "tokens_mean_estimate": 37691141
  },
  "what": "cells of the v2.2 measurement that are not complete: counts from committed shards and transcript caches; cost and provider-window figures are estimates from named reference cells, not measurements of the missing cells"
 }

@@ -363,13 +363,38 @@
    "reference_arm_rows_identical_to_sealed": 90
   },
   {
-   "complete": false,
-   "floors": [],
+   "complete": true,
+   "completion_tokens": 171809,
+   "episodes_file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+   "floors": [
+    {
+     "arm": "ocr_rules_vlm",
+     "fn": 19,
+     "fp": 7,
+     "mean_loss_permissive": 2737.8991666666666,
+     "mean_loss_strict_cap3": 2737.8991666666666,
+     "n_worlds_scored": 60,
+     "tp": 104
+    },
+    {
+     "arm": "ocr_rules_book4_vlm",
+     "fn": 2,
+     "fp": 7,
+     "mean_loss_permissive": 681.852,
+     "mean_loss_strict_cap3": 681.852,
+     "n_worlds_scored": 60,
+     "tp": 121
+    }
+   ],
    "id": "vlm/v22/mild_scan",
-   "images_cached": 919,
+   "images_cached": 1200,
    "images_planned": 1200,
    "noise": "mild_scan",
-   "pool": "v22"
+   "pool": "v22",
+   "post_hoc_requests": 632,
+   "prompt_tokens": 1426579,
+   "reference_arm_rows_different_from_sealed": 0,
+   "reference_arm_rows_identical_to_sealed": 180
   }
  ],
  "what": "POST HOC: cells measured after the freeze, kept outside the sealed episode files; no registered point, interval, decision or status changes"

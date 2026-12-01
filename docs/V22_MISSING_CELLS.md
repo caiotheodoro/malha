@@ -9,7 +9,7 @@ Every registered cell (H1 to H5) is complete; nothing on this page changes a reg
 | cell | done / planned | missing | error rows so far | est. tokens (mean) | est. list price, mean / worst | est. windows | reference |
 |---|---|---|---|---|---|---|---|
 | `vlm/v22_subtle/noisy_scan` | 600 / 600 images | 0 | 272 transport/quota | 0 | $0.00 / $0.00 | 0 | `vlm/v22_subtle/noisy_scan` (n=535; the cell's own successful requests; one request per image, error rows are transport/quota failures and carry no usage) |
-| `vlm/v22/mild_scan` | 919 / 1,200 images | 281 | 1893 transport/quota | 745,911 | $0.15 / $0.23 | 1 | `vlm/v22/mild_scan` (n=569; the cell's own successful requests; one request per image, error rows are transport/quota failures and carry no usage) |
+| `vlm/v22/mild_scan` | 1,200 / 1,200 images | 0 | 1893 transport/quota | 0 | $0.00 / $0.00 | 0 | `vlm/v22/mild_scan` (n=569; the cell's own successful requests; one request per image, error rows are transport/quota failures and carry no usage) |
 | `agent/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash` | 30 / 30 episodes | 0 | none | 0 | $0.00 / $0.00 | 0 | `agent/v22/noisy_scan/agent_v2_fixed+glm-flash` (n=60; same arm and noise on the regenerated pool, not the subtle slice) |
 | `agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash` | 30 / 30 episodes | 0 | none | 0 | $0.00 / $0.00 | 0 | `agent/v22/noisy_scan/agent_v2_vlm+glm-flash` (n=60; same arm and noise on the regenerated pool, not the subtle slice) |
 | `agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash` | 30 / 30 episodes | 0 | none | 0 | $0.00 / $0.00 | 0 | `agent/v22/noisy_scan/agent_v2_vlm_book4+glm-flash` (n=60; same arm and noise on the regenerated pool, not the subtle slice) |
@@ -17,7 +17,7 @@ Every registered cell (H1 to H5) is complete; nothing on this page changes a reg
 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 9 / 30 episodes | 21 | 6 quota | 5,714,154 | no list price / no list price | 1 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; the cell's own successful rows (the first worlds in seed order)) |
 | `agent/v22/noisy_scan/agent_v2_sql+deepseek` | 0 / 30 episodes | 30 | none | 8,163,077 | no list price / no list price | 1 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; a different variant (ledger) of the same model; weak reference) |
 
-Open cells: 4. Missing: 141 agent episodes and 281 transcript requests. Estimated list price of the priced cells: $4.19 at the reference mean, $7.72 if every unit cost the reference maximum. Cells without a list price: `agent/v22/noisy_scan/agent_v2_ledger+deepseek`, `agent/v22/noisy_scan/agent_v2_sql+deepseek` (token estimate only). Prices are `TOKEN_PRICES` in `scripts/build_v2_tables.py`; the key used so far is a subscription allowance, so list price is a comparison figure, not an invoice.
+Open cells: 3. Missing: 141 agent episodes and 0 transcript requests. Estimated list price of the priced cells: $4.04 at the reference mean, $7.49 if every unit cost the reference maximum. Cells without a list price: `agent/v22/noisy_scan/agent_v2_ledger+deepseek`, `agent/v22/noisy_scan/agent_v2_sql+deepseek` (token estimate only). Prices are `TOKEN_PRICES` in `scripts/build_v2_tables.py`; the key used so far is a subscription allowance, so list price is a comparison figure, not an invoice.
 
 ## Provider usage window
 
@@ -56,20 +56,7 @@ bash scripts/v22_missing_cells_cloud.sh --cells <id> --max-usd <USD>   # fresh m
 
 ### `vlm/v22_subtle/noisy_scan`: complete
 
-### `vlm/v22/mild_scan`
-
-Transcripts for ocr_rules_vlm / ocr_rules_book4_vlm on the regenerated pool under mild_scan; the floors are scored only from a complete cache.
-
-- 281 images in 15 worlds have no valid transcript; 0 invalid cache rows
-
-```bash
-# pool, if results/v22/pool/confirmatory/mild_scan is absent:
-#   uv run python scripts/generate_v22_pool.py generate --slice confirmatory --noise mild_scan --workers 8
-# budget-guarded (recommended):
-uv run python scripts/v22_missing_cells.py run --cells vlm/v22/mild_scan --max-usd <USD>
-# the same work without the budget guard:
-uv run python -u scripts/run_vlm_ocr_floor.py transcribe --noise mild_scan --pool-root results/v22/pool/confirmatory --pool-tag confirmatory --out-root results/v22/missing_cells/measured/vlm_ocr_shards --seeds 601-660 --workers 3   # after: cp -r results/v22/vlm_ocr_shards/cache/confirmatory results/v22/missing_cells/measured/vlm_ocr_shards/cache/ (the guarded command does this copy itself)
-```
+### `vlm/v22/mild_scan`: complete
 
 ### `agent/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash`: complete
 

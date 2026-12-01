@@ -3650,3 +3650,98 @@ calls were made. The guard changes can be withdrawn separately by reverting
 `scripts/v22_missing_cells.py` to its D081 state; `--canary` is off by
 default. A later session that completes these cells must say that their rows
 span sessions.
+
+## D092 (wave-4 lane `fp-audit-instrument`) — POST HOC: the review instrument gets a committed record of a complete live image check, a check of the reading packet, and a measurement of how blind the blind sheet is; still no human verdict (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no shard, no sealed result input and no earlier entry of this
+file. The D064 population, sample, sheets, key, report and tables, the D071
+evidence and the D082 readiness files, checklists and practice set are
+byte-identical to before. No episode was run or rescored and no reported
+number changes. Numbers are not repeated here; each bullet names the artifact
+that holds them.
+
+- **What was open.** D082 left two things. (a) The comparison of the scan
+  images of a regenerated pool with the hashes in the evidence had only been
+  run on an incomplete pool, and its outcome was a sentence in a lane report,
+  not a file. (b) `docs/FP_AUDIT.md` says blinding is partial because the
+  claim is shown verbatim; nothing said how partial, and the only blinding
+  check was a search for arm names in the claim text.
+- **Live check, as a record.** `scripts/fp_review.py readiness --pool
+  <scratch> --receipt` regenerates or rehashes every world the sample and the
+  practice set need, stops unless each world hash equals the committed pool
+  manifest, compares every scan image the evidence names with the world's
+  file, and writes `results/v22/fp_audit/instrument/LIVE_IMAGE_CHECK.json`
+  and `.md`. With `--packet <dir>` it also checks the HTML reading packet of
+  `build_v22_fp_evidence.py --packet`: a page per item, every image present
+  with the recorded hash, no key, population or truth file, no arm or model
+  name on a page. The record holds counts, hashes of the image list and of the
+  evidence file, and the Tesseract and Python versions; it holds no path and
+  no date. Offline, `readiness` (with or without `--check`) fails if the
+  record is missing, did not pass, is incomplete, or is about evidence other
+  than the committed one. It cannot re-observe the images without a pool.
+- **Blinding, measured by a program.** `scripts/fp_blinding_audit.py` joins
+  the blind sheet with `sheets/key.csv` and asks how well two things can be
+  guessed from the columns a reviewer sees: whether a finding was handed over
+  by the deterministic pre-pass or originated with the model, and which arm
+  produced it. Output: `results/v22/fp_audit/blinding/BLINDING_AUDIT.json`
+  and `.md`. `fp_review.py` still never opens the key; a test checks that it
+  does not import the new script.
+- **Fixed by this entry, before any verdict or guess exists.** The guesser
+  (Bernoulli naive Bayes, add-one smoothing); the four nested column sets
+  (pool and noise; plus claimed class; plus the form of the claim; plus its
+  words); the scoring (every item guessed by a model fitted without any item
+  of its world, at any noise level); the baseline (most common class of the
+  training fold); the statistic (balanced accuracy); the permutation count
+  and seed, and the second permutation scheme within pool and noise; the
+  feature threshold and length bins. All are constants at the top of the
+  script. The reviewer question and its three answers (rule pre-pass, model,
+  cannot tell), that it is asked only after a signed attestation, and the
+  index computed from it (Bang's, per true origin).
+- **Blinding, asked of the reviewer.** `fp_blinding_audit.py guess --auditor
+  <id>` asks a reviewer, after the last verdict and the signed attestation,
+  which origin they believe each judged claim had, and writes
+  `blinding/<id>.origin_guess.csv`. The report scores the guesses against the
+  key. It needs a terminal and refuses an auditor id that names a model.
+  Nobody has guessed; the report says `not_done`.
+- **What the program found.** In `BLINDING_AUDIT.md`. The origin table is not
+  at the level of always answering the most common class; the reader should
+  take the sheet as not blind to origin. The arm table is nearer the
+  baseline, and part of what is there is already given by pool and noise
+  level, which the sheet must show.
+- **What follows for the audit, and what does not.** A verdict that differs
+  by origin cannot be read as free of the reviewer's expectation about
+  rule-made and model-made claims. The D064 estimate is by cell and code and
+  is unchanged; no weight, stratum or item changes. Nothing here says that a
+  reviewer will notice what a classifier does, or that noticing moves a
+  verdict; that needs verdicts and the reviewers' own guesses.
+- **Not written.** The report gives accuracies per column set. It names no
+  token, no cue, no per-item guess and no per-item label, so it does not
+  teach a reviewer to tell the origins apart; a test checks the files for
+  item ids, verdict codes and feature names. Naming which column set suffices
+  is the least that states the finding.
+- **What this is not.** No verdict was entered, by a person or a program;
+  `verdicts/`, `reconciliation/` and `blinding/` hold no reviewer file,
+  `fp_audit.json` says `not_done`. The guess sheets and scripted answers in
+  `tests/test_v22_fp_blinding.py` are fixtures in temporary directories with
+  answers chosen by position. The live record is one run on one machine.
+- **Limits.** The guesser is one simple model; a stronger one could do
+  better, so its accuracy is a floor on what the sheet gives away. The items
+  are the stratified sample, unweighted. The permutation p-value cannot be
+  smaller than one over the permutation count plus one. The packet check
+  looks for names and files, not for subtler leaks.
+
+Reversal clause: delete `scripts/fp_blinding_audit.py`,
+`results/v22/fp_audit/blinding/`, `instrument/LIVE_IMAGE_CHECK.{json,md}`,
+`tests/test_v22_fp_blinding.py`, the receipt and packet functions and flags
+of `scripts/fp_review.py` with their tests, the line in
+`scripts/rebuild_v22.sh`, the Makefile target and the paragraphs added to
+`docs/FP_AUDIT.md`, `docs/FP_AUDIT_INSTRUMENT.md` and
+`docs/FP_AUDIT_REVIEWER.md`; D064, D071 and D082 are then as they were. If
+the guesser, a column set or the permutation scheme must change after this
+entry, the old report is kept beside the new one and both are reported. If a
+reviewer has guessed and the question must change, the recorded guesses stay
+and are reported with the question they answered. If the evidence is rebuilt,
+the live record is stale by its own check and must be re-observed on a
+complete pool before a reviewer starts.

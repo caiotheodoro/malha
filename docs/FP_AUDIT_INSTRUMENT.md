@@ -15,11 +15,12 @@ Counts quoted nowhere on this page: they are in
 | step | who | command | writes |
 |---|---|---|---|
 | 1. Is the evidence complete? | program | `fp_review.py readiness` (`--check` in the rebuild) | `instrument/READINESS.{json,md}`, `checklists.jsonl` |
-| 2. Are the images the ones the evidence was built from? | program, needs regenerated worlds | `fp_review.py readiness --pool <scratch>` | nothing committed |
+| 2. Are the images the ones the evidence was built from? | program, needs regenerated worlds | `fp_review.py readiness --pool <scratch>` (`--receipt` to record a complete run, D092) | with `--receipt`: `instrument/LIVE_IMAGE_CHECK.{json,md}` |
 | 3. Practice | each reviewer | `fp_review.py rehearse --pool <scratch>` | a log under `results/generated/` (gitignored) |
 | 4. First rater | person | `fp_review.py review --auditor <id> --pool <scratch>` | `verdicts/<id>.csv`, `<id>.session.jsonl` |
 | 5. Second rater, without seeing step 4 | another person | `fp_review.py review --auditor <id2> --sheet reliability --pool <scratch>` | `verdicts/<id2>.csv`, … |
 | 6. Attestation | each person | `fp_review.py attest --auditor <id>` | `verdicts/<id>.attest.json` |
+| 6b. Which origin did you believe each claim had? (D092) | each person, after attesting | `fp_blinding_audit.py guess --auditor <id>` | `blinding/<id>.origin_guess.csv` |
 | 7. Intake check | program | `check_v22_fp_verdicts.py --strict` | — |
 | 8. Freeze the independent sheets | program | `fp_review.py reconcile lock --a <id> --b <id2>` | `reconciliation/<id>__<id2>.lock.json` |
 | 9. Discuss the disagreements | both people | `reconcile open`, fill the worksheet | `reconciliation/…worksheet.csv` |
@@ -60,6 +61,52 @@ not opened.
 `--pool` adds the one check that needs worlds: each scan image the evidence
 names exists in the regenerated world and has the recorded SHA-256. The review
 loop repeats that comparison per item and prints the result beside the path.
+
+## A complete live check, recorded (D092)
+
+`readiness --pool <scratch> --receipt` does the image comparison for the
+sample and the practice set on a complete pool and writes what it compared to
+`instrument/LIVE_IMAGE_CHECK.json` and `.md`: per set, the worlds whose hash
+equals the committed pool manifest, the image references and how many were
+identical, the hash of the image list and of the evidence file, and the
+Tesseract and Python versions. A world that is missing is generated first; a
+world or an image that differs stops the run and nothing is written. With
+`--packet <dir>` the reading packet built by `build_v22_fp_evidence.py
+--packet` is checked too: one page per item, each image present with the
+recorded hash, no key, population or truth file, no arm or model name on a
+page. The packet itself stays local.
+
+From then on `readiness`, with or without `--check`, fails when the record is
+missing, incomplete or about evidence other than the committed one. That is
+all it can say offline: it does not look at an image. The record is one run on
+one machine. A reviewer still runs `readiness --pool` on their own pool, and
+the review loop still compares each image as it is shown.
+
+## How blind the sheet is (D092)
+
+The sheet hides arm, model and mechanical category and shows the claim
+verbatim. `scripts/fp_blinding_audit.py` measures what that leaves, in two
+ways, and neither needs a verdict.
+
+- **A program guesses.** From the columns a reviewer sees, a naive Bayes
+  classifier guesses whether a finding was handed over by the deterministic
+  pre-pass or originated with the model, and which arm produced it. Every item
+  is guessed by a model fitted without any item of its world. The report
+  (`results/v22/fp_audit/blinding/BLINDING_AUDIT.md`) gives accuracy against
+  always answering the most common class, for four nested sets of columns, with
+  a permutation test. It names no cue and no item, so it can be read by a
+  reviewer. The script opens `sheets/key.csv`; `fp_review.py` still does not.
+- **The reviewer guesses.** After the signed attestation, `guess --auditor
+  <id>` shows each judged claim again and asks: rule pre-pass, model, or cannot
+  tell. The answers go to `blinding/<id>.origin_guess.csv`, which the estimator
+  does not read, and the report gives Bang's blinding index per true origin.
+  The command is refused before the attestation is signed, so a guess cannot
+  come before a verdict.
+
+Read the report before reading verdicts by origin. Where the program guesses
+the origin well, a difference between verdicts on rule-made and model-made
+claims may carry the reviewer's expectation, and the audit cannot separate the
+two. The estimate of D064 is by cell and code and does not change.
 
 ## Checklist
 
@@ -163,5 +210,10 @@ DECISIONS entry.
   classes as the sample.
 - The lock is a hash in a file. It shows that a sheet changed after the lock,
   not that the two people did not talk before it.
+- The blinding measurement is a program's. Its accuracy is a floor on what
+  the sheet gives away, and it does not show that a person notices the same
+  thing or that noticing moves a verdict. No reviewer has recorded a guess.
+- The live record says one regeneration reproduced the images. It does not
+  show that another machine or Tesseract build does.
 - The image comparison needs regenerated worlds and a Tesseract 5 binary for
   the noisy ones; without `--pool` the tool says so on every item.

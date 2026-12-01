@@ -101,6 +101,18 @@ reconcile. Reconciliation never edits a sheet under `verdicts/`, so the kappa
 and the estimate below stay on the independent verdicts.
 `docs/FP_AUDIT_INSTRUMENT.md`.
 
+## Live image record and blinding measurement (D092)
+
+Added after D082, with no verdict entered.
+`results/v22/fp_audit/instrument/LIVE_IMAGE_CHECK.md` records one complete
+comparison of the scan images of a regenerated pool with the hashes in the
+evidence. `scripts/fp_blinding_audit.py` measures how well the origin of a
+sampled finding (pre-pass or model) and its arm can be guessed from the
+columns of the blind sheet, and gives reviewers a way to record their own
+guess after attesting; the report is
+`results/v22/fp_audit/blinding/BLINDING_AUDIT.md`. Neither changes the
+sample, the key or the estimate.
+
 ## What the script does with verdicts
 
 It refuses ids outside the sample, codes outside the table, verdicts without an
@@ -125,4 +137,7 @@ and D058), not something a rebuild does on its own.
 - Blinding is partial. The sheet omits arm, model and category, but shows the
   claim text verbatim, and a finding handed over by a deterministic pre-pass
   can name the rule that produced it.
+  How partial is measured by a program in
+  `results/v22/fp_audit/blinding/BLINDING_AUDIT.md` (D092): read it before
+  comparing verdicts on pre-pass findings with verdicts on the model's.
 - The `deepseek` cell is partial and is in the population for completeness.

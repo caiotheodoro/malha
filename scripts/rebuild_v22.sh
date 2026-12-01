@@ -25,6 +25,8 @@ $PY scripts/fp_review.py readiness
 $PY scripts/build_v22_fp_rehearsal.py --check
 $PY scripts/fp_review.py rehearse --auto --set sample > /dev/null
 $PY scripts/fp_review.py rehearse --auto --set rehearsal > /dev/null
+# how blind the blind sheet is (D092): a program guesses origin and arm from the sheet's columns
+$PY scripts/fp_blinding_audit.py
 $PY scripts/build_v22_paper.py
 # post hoc robustness: world-level deltas, jackknife, interval methods, price sensitivity (D062)
 $PY scripts/build_v22_robustness.py

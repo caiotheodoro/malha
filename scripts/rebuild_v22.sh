@@ -25,6 +25,9 @@ $PY scripts/build_v22_paper.py
 $PY scripts/build_v22_robustness.py
 # post hoc date-tolerant floor: re-analyse its committed rows (D065; no world is read)
 $PY scripts/posthoc_date_floor.py build > /dev/null
+# post hoc positional guess on the delivery-cutoff class (D078; committed rows and the
+# committed scan inventory only, no world is read)
+$PY scripts/posthoc_positional_guess.py > /dev/null
 # D062-D065 carried into SUMMARY.md, the README block and the paper macros/tables (D072)
 $PY scripts/build_v22_posthoc_digest.py
 # prose macros and the two paper-side tables (reads the artifacts written above)

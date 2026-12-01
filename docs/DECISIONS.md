@@ -5282,3 +5282,80 @@ is in `docs/W5_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
 Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
+
+## D110 (wave-6 lane `hosted-frozen-base-correction`) — the frozen gate reads its bases from a committed record whose last entry is the previous integrated head (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run and none rescored; no registered
+point, interval, decision or status changes. No result figure is stated here.
+The commit ids below are read from `results/provenance/frozen_bases.json`,
+which `scripts/frozen_base.py advance` wrote from the refs of the clone.
+
+- **What it answers.** Residual 6 of the wave-4 verifier, repeated as item 3
+  of the wave-5 verifier's not-blocking list: the hosted frozen gate compared
+  with `origin/v22-exploratory-snapshot`, the default of
+  `scripts/ci_validate.py`, at every integrated head, and never with the
+  previous integrated head. Only the local receipt named another base, and
+  only because the person running it passed one.
+- **What the old gate showed, so that it is not undersold.** The snapshot is
+  an ancestor of every integrated head, and a pass against it says the
+  frozen files and the sealed inputs have the bytes they had there. That is
+  the longer span, not a weaker one. What it did not do: name the head the
+  wave started from; look at the commits in between; or rest on anything a
+  receipt can be held to, since the base was a remote branch name resolved
+  at run time.
+- **The record.** `results/provenance/frozen_bases.json` lists the bases by
+  commit id, oldest first: the snapshot, then the integrated head of each
+  wave. The last entry is the previous integrated head. The file is outside
+  `results/ci/`, so it is part of the content a receipt is about.
+- **The gate.** `scripts/frozen_base.py gate` is now what `make frozen-gate`
+  runs, and what the `frozen_gate` step of every tier runs when no base is
+  passed. It requires, and skips nothing: (1) every listed commit present
+  and an ancestor of HEAD; (2) the list a chain; (3) the frozen files and
+  sealed inputs at HEAD identical to every listed commit, with no
+  uncommitted change; (4) no commit after the previous integrated head that
+  touches one of those paths, also when a later commit put the bytes back;
+  (5) the record not stale, as far as the clone's refs can show. The paths
+  are the two lists of `scripts/release_gate.py`, imported.
+- **Coverage is added to, not exchanged.** The snapshot comparison still
+  runs: it is entry 0. `BASE=<ref>` and `--frozen-base <ref>` add one base
+  on top of the record; they no longer replace the default. An absent base
+  was a skip with exit 0 in `release_gate.py frozen` unless `--require-base`
+  was given; here it is a failure. `release_gate.py frozen` itself is
+  unchanged and still tested.
+- **The receipt.** `frozen_base` in a receipt keeps `ref` and `commit`, now
+  the previous integrated head, and adds `role`, `source`, the SHA-256 of
+  the record, the whole `chain`, and `also` when a base was passed.
+  `tests/test_frozen_base.py` holds every committed receipt that is about
+  the current tree to the record. Receipts written before this entry carry
+  the two old keys and are about another tree.
+- **Staleness, and its limit.** The gate fails when a ref named like an
+  integrated head of a later wave is a proper ancestor of HEAD, or when the
+  ref of the last listed wave has moved to another ancestor of HEAD. The ref
+  of the branch being built is left out. The hosted jobs fetch every branch,
+  so they see this. A fresh-clone run fetches one commit and no branch; it
+  can show nothing about staleness, and the gate's last line says how many
+  such refs it looked at. A record that is stale in a clone with no refs
+  passes there.
+- **What the next integration must do.** The first commit of a wave built on
+  a new integrated head runs `uv run python scripts/frozen_base.py advance
+  --ref origin/hillclimb/w<N>-integrated-malha`, which appends that head and
+  never rewrites an entry. Until then the hosted gate is red on every
+  branch built on it. That is intended: a red step names the command.
+- **Not changed.** `results/ci/closing_record.py` renders the wave-4 and
+  wave-5 records, whose sentence about the hosted base describes those
+  receipts and stays. A wave-6 record should read the base from its
+  receipts' `frozen_base`. The receipts under `results/ci/` at the commit
+  that adds this entry are the wave-5 ones and are stale against it, as
+  after any change outside `results/ci/`; which receipts this lane fetched
+  is said by the files there, not here.
+
+Reversal clause: restore `DEFAULT_FROZEN_BASE` in `scripts/ci_validate.py`
+and `scripts/fresh_clone_receipt.py`, the old `frozen-gate` recipe and
+`FROZEN_BASE` default in the `Makefile`, and delete `scripts/frozen_base.py`,
+`tests/test_frozen_base.py` and the record. If the staleness rule blocks work
+it should not, relax rule 5 to a warning by a dated entry and keep rules 1 to
+4. If an entry of the record is found to name a commit that was not the
+pushed integrated head of its wave, it is corrected by a new dated entry and
+a new file, not by editing the entry in place.

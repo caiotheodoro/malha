@@ -1,0 +1,83 @@
+{
+ "_note": "D110. The test suite as committed, run twice in this tree: importing src/, and importing a scratch copy of src/ with src.patch and gate.patch applied. A test listed here passes on the frozen source and fails or errors on the patched copy. The list is what adoption would have to re-pin or retire; it is not a defect list of the patch, and nothing here was changed to make a test pass.",
+ "_schema": "malha-gen3-draft-pinned-tests/1",
+ "by_file": {
+  "tests/test_generator_v22.py": 3,
+  "tests/test_legacy_seed521_diagnosis.py": 8,
+  "tests/test_repro_tooling.py": 1,
+  "tests/test_v22_fp_evidence.py": 1,
+  "tests/test_v3_coverage_design.py": 4,
+  "tests/test_v3_overlay_harness.py": 3,
+  "tests/test_v3_seed521_design.py": 11,
+  "tests/test_v3x_migration_check.py": 2,
+  "tests/test_v3x_seed521_overlay.py": 8
+ },
+ "frozen_source": {
+  "error": 0,
+  "failed": 4,
+  "passed": 939,
+  "skipped": 1
+ },
+ "frozen_source_failures": [
+  "tests/test_arxiv_package.py::test_committed_manifest_matches_the_paper_sources",
+  "tests/test_paper_preflight.py::test_committed_report_carries_the_static_checks_as_they_come_out_now",
+  "tests/test_paper_preflight.py::test_static_preflight_has_no_failure",
+  "tests/test_prereg_v3_remote_anchor.py::test_tree_without_git_checks_the_file_and_says_so"
+ ],
+ "patched_copy": {
+  "error": 0,
+  "failed": 45,
+  "passed": 898,
+  "skipped": 1
+ },
+ "patches_sha256": {
+  "gate.patch": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+  "src.patch": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8"
+ },
+ "tests_collected_on_one_side_only": [],
+ "tests_that_fail_on_the_frozen_source_and_pass_on_the_patched_copy": [],
+ "tests_that_fail_only_on_the_patched_copy": [
+  "tests/test_generator_v22.py::test_gen_version_is_2_2",
+  "tests/test_generator_v22.py::test_scan_defects_replace_never_append[104]",
+  "tests/test_generator_v22.py::test_scan_defects_replace_never_append[42]",
+  "tests/test_legacy_seed521_diagnosis.py::test_artifact_matches_this_tree",
+  "tests/test_legacy_seed521_diagnosis.py::test_committed_legacy_rows_carry_a_different_break",
+  "tests/test_legacy_seed521_diagnosis.py::test_current_generator_fails_the_gate_on_seed_521",
+  "tests/test_legacy_seed521_diagnosis.py::test_one_extra_draw_shifts_the_shared_injection_stream",
+  "tests/test_legacy_seed521_diagnosis.py::test_removing_the_extra_draw_from_the_stream_restores_the_legacy_row",
+  "tests/test_legacy_seed521_diagnosis.py::test_the_break_is_in_the_rendered_file",
+  "tests/test_legacy_seed521_diagnosis.py::test_the_missed_break_sits_on_a_row_the_invariant_never_reads",
+  "tests/test_legacy_seed521_diagnosis.py::test_tracing_proxy_does_not_disturb_the_stream",
+  "tests/test_repro_tooling.py::test_pool_check_reports_a_mismatch",
+  "tests/test_v22_fp_evidence.py::test_one_item_rebuilds_from_a_regenerated_world",
+  "tests/test_v3_coverage_design.py::test_contra_counterfactual_is_silent_only_under_the_proposed_ledger",
+  "tests/test_v3_coverage_design.py::test_guard_removes_a_row_the_break_would_not_move",
+  "tests/test_v3_coverage_design.py::test_j100_sweep_of_one_world_misses_exactly_the_synthetic_rows",
+  "tests/test_v3_coverage_design.py::test_proposed_ledger_subtracts_a_contra_account",
+  "tests/test_v3_overlay_harness.py::test_generation_is_deterministic_and_matches_the_committed_hashes",
+  "tests/test_v3_overlay_harness.py::test_overlay_worlds_are_marked_and_the_generator_is_restored",
+  "tests/test_v3_overlay_harness.py::test_the_unchanged_runner_refuses_an_overlay_world_as_2_2",
+  "tests/test_v3_seed521_design.py::test_contra_account_counterfactual_is_a_generator_problem_not_a_defect",
+  "tests/test_v3_seed521_design.py::test_every_candidate_row_of_one_world",
+  "tests/test_v3_seed521_design.py::test_frozen_modules_are_left_as_found",
+  "tests/test_v3_seed521_design.py::test_one_seed_agrees_with_the_artifact_and_is_deterministic",
+  "tests/test_v3_seed521_design.py::test_orchestrator_fed_the_shared_stream_is_the_frozen_inject[13]",
+  "tests/test_v3_seed521_design.py::test_orchestrator_fed_the_shared_stream_is_the_frozen_inject[521]",
+  "tests/test_v3_seed521_design.py::test_orchestrator_fed_the_shared_stream_is_the_frozen_inject[635]",
+  "tests/test_v3_seed521_design.py::test_orchestrator_fed_the_shared_stream_is_the_frozen_inject[8003]",
+  "tests/test_v3_seed521_design.py::test_seed_521_missed_by_the_frozen_oracle_recovered_by_the_proposed_one",
+  "tests/test_v3_seed521_design.py::test_the_two_confirmatory_misses_of_d054[635]",
+  "tests/test_v3_seed521_design.py::test_the_two_confirmatory_misses_of_d054[647]",
+  "tests/test_v3x_migration_check.py::test_patched_engine_charges_a_frozen_world_one_false_positive",
+  "tests/test_v3x_migration_check.py::test_patched_generate_gated_writes_the_overlay_world_and_the_floor_moves",
+  "tests/test_v3x_seed521_overlay.py::test_contra_account_world_is_silent_under_the_overlay_and_not_without_the_ledger",
+  "tests/test_v3x_seed521_overlay.py::test_every_candidate_row_of_one_overlay_world_is_cited_once",
+  "tests/test_v3x_seed521_overlay.py::test_frozen_j150_top_row_is_caught_and_overlay_row_is_not",
+  "tests/test_v3x_seed521_overlay.py::test_generate_refuses_and_leaves_nothing_when_the_gate_misses",
+  "tests/test_v3x_seed521_overlay.py::test_ledger_switch_alone_changes_only_the_j150_top_row",
+  "tests/test_v3x_seed521_overlay.py::test_noop_guard_never_picks_a_row_the_break_would_not_move",
+  "tests/test_v3x_seed521_overlay.py::test_precheck_refuses_a_seed_whose_defect_free_world_is_not_silent",
+  "tests/test_v3x_seed521_overlay.py::test_report_verdict_is_what_the_readings_say"
+ ],
+ "work_tree_changed_by_the_two_runs": false
+}

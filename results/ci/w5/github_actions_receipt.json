@@ -1,0 +1,128 @@
+{
+ "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
+ "decision": "D080",
+ "tier": "extended",
+ "commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+ "content_tree_sha256": "9336db99436794b3c2263dfa1fad8ec559c3912366f73974b9d0c5f25838184f",
+ "content_tree_excludes": "results/ci/",
+ "tree_clean_before": true,
+ "tree_clean_after": true,
+ "changed_by_validation": [],
+ "runner": "github-actions",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "cpu_count": 4,
+ "tmpdir": "inherited",
+ "omp_thread_limit": null,
+ "tools": {
+  "uv": "uv 0.13.10 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.12.3",
+  "tesseract": "tesseract 5.5.5",
+  "pdflatex": null,
+  "tectonic": null
+ },
+ "frozen_base": {
+  "ref": "origin/v22-exploratory-snapshot",
+  "commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916"
+ },
+ "steps": [
+  {
+   "step": "lint",
+   "command": "make lint",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "test",
+   "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 665,
+   "tests": {
+    "collected": 932,
+    "passed": 931,
+    "failed": [],
+    "errors": [],
+    "skipped": [
+     {
+      "test": "tests.test_fresh_clone_receipt::test_committed_record_matches_the_committed_local_receipt",
+      "reason": "no fresh-clone record is committed"
+     }
+    ],
+    "messages": {}
+   }
+  },
+  {
+   "step": "privacy_gate",
+   "command": "make privacy-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 25
+  },
+  {
+   "step": "provenance_gate",
+   "command": "make provenance-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 9
+  },
+  {
+   "step": "frozen_gate",
+   "command": "make frozen-gate BASE=origin/v22-exploratory-snapshot",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "repro_v22",
+   "command": "make repro-v22",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 459
+  },
+  {
+   "step": "repro_pool_sample",
+   "command": "make repro-pool",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 29
+  },
+  {
+   "step": "export_check",
+   "command": "make export-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 25
+  },
+  {
+   "step": "realism_check",
+   "command": "make realism-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 283
+  },
+  {
+   "step": "missing_cells_plan_check",
+   "command": "uv run python scripts/v22_missing_cells.py plan --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "missing_cells_backtest_check",
+   "command": "uv run python scripts/v22_missing_cells_backtest.py --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  }
+ ],
+ "failing_tests": [],
+ "skipped_tests": [
+  {
+   "test": "tests.test_fresh_clone_receipt::test_committed_record_matches_the_committed_local_receipt",
+   "reason": "no fresh-clone record is committed"
+  }
+ ],
+ "steps_not_passed": [],
+ "all_steps_passed": true
+}

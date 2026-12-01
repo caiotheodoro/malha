@@ -32,8 +32,8 @@
         "sha256": "2a895448321d45b6b1efa4b3358d7be8dd3df8fc6045ac16b86bc0765a475e33"
       },
       "malha.tex": {
-        "bytes": 145619,
-        "sha256": "edec0dbb60caa19380e9635dd3129742099a0e355a67e74e239db0a5262c0134"
+        "bytes": 152503,
+        "sha256": "041ec9a628e3ab4e12c26aa491e267a28fd96d9d78832da33c07f5e027a37704"
       },
       "refs.bib": {
         "bytes": 4364,
@@ -49,7 +49,7 @@
       },
       "tables/provenance_macros.tex": {
         "bytes": 1385,
-        "sha256": "daf468937fee20a3e4f2ef628af547a877fec4691496dfed95c45b9dff3168e0"
+        "sha256": "582fac20b86ca1694effb2141de12ece7080331351ebba5c5b31ef1eeaf1884b"
       },
       "tables/provenance_tags.tex": {
         "bytes": 670,
@@ -151,6 +151,10 @@
         "bytes": 1450,
         "sha256": "f488eb2e3dff821b2556bd74e320408c97e153170a9c40499e7e2ef7273824d1"
       },
+      "tables/v22_posthoc_tax_base.tex": {
+        "bytes": 1698,
+        "sha256": "1444e1d6c2a962c2d1c409c5c2e20096b2ea3421a1188060b62e535bd498ccc2"
+      },
       "tables/v22_primary_grid.tex": {
         "bytes": 2461,
         "sha256": "51036798f763d5c1b431961132202036efc3ef9ad0e9eff9d89231a96a96bc67"
@@ -183,6 +187,10 @@
         "bytes": 4649,
         "sha256": "471b8c66d3d3672e195e6ce6bcc95c37b89ac6eacbb21efebeea65e514d9dd64"
       },
+      "tables/v22_tax_base_macros.tex": {
+        "bytes": 4353,
+        "sha256": "e0d05218f4ad9461e92a1a0c51a4e7e3789b5cfe9d4b8091f0f799bc0c051446"
+      },
       "tables/v22_texture_fp_sensitivity.tex": {
         "bytes": 2076,
         "sha256": "0643d93363b6a3b8c99621ae348e292a8b8ee33c9ac9372d219b62e96a404a8c"
@@ -213,13 +221,13 @@
       }
     },
     "main": "malha.tex",
-    "tarball_bytes": 272393,
-    "tarball_sha256": "f3d8ab9874d4e69793aac7196e080a22dcbd6cc354335acecd31fd3b6a6c0c78"
+    "tarball_bytes": 276078,
+    "tarball_sha256": "9f47c111e32bf97ddc0599b8a3dff9795e7890c34626baa70a8f9c315a7c6c5b"
   },
   "schema": 1,
   "verification": {
     "bbl_reproduced_by_bibtex": true,
-    "committed_pdf_sha256": "3f158446227b4daef4945bd193669dc46740e352c932b621276741324e0d4b98",
+    "committed_pdf_sha256": "8a98fc873bff26ab12a42638cdddc1884ba9d838e268c4c2e59cbd08c8b917cd",
     "committed_pdf_text_equal": true,
     "deterministic_rebuild": true,
     "engines": {
@@ -228,8 +236,8 @@
       "tectonic": "tectonic 0.15.0"
     },
     "files_read_equal_files_shipped": true,
-    "pages_pdflatex": 55,
-    "pages_tectonic": 55,
+    "pages_pdflatex": 57,
+    "pages_tectonic": 57,
     "pending_boxes": 0,
     "sources_equal_head": true,
     "undefined_references": 0

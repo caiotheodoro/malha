@@ -1,0 +1,162 @@
+{
+ "decision": "D088",
+ "evidential_status": "a measurement of the review instrument. It holds no verdict, says nothing about whether any claim is right, and is not a result about any arm's accuracy",
+ "generated_by": "scripts/fp_blinding_audit.py",
+ "inputs": {
+  "results/v22/fp_audit/sheets/key.csv": "0f4a1b403c3cbff00d8b40d5de5444ca70dad70f58e7142e81d72d564e52c742",
+  "results/v22/fp_audit/sheets/sheet_primary.csv": "e5dcceb49de9c99dfa2ffbd83b6c34b918451944b8a806227c77f6b46c56f2a1"
+ },
+ "limits": [
+  "A program's guess is not a person's. A reviewer may see less than a classifier or more (layout of a number, a turn of phrase the tokenizer drops).",
+  "The guesser is one simple model fixed in advance. A stronger one could do better; the accuracies are a floor on what the sheet gives away, not a ceiling.",
+  "Guessable is not biased. Whether knowing the origin moves a verdict is not measured here and cannot be without verdicts.",
+  "The items are the stratified D064 sample, unweighted: the question is about the rows a reviewer reads, not about the population of false positives."
+ ],
+ "method": {
+  "baseline": "the most common class of the same training fold",
+  "guesser": "Bernoulli naive Bayes, add-one smoothing, binary features",
+  "length_bins_chars": [
+   1,
+   100,
+   300
+  ],
+  "min_items_per_feature": 2,
+  "permutation": "200 label permutations, seed 20261201; statistic: balanced accuracy; p = (b + 1) / (B + 1)",
+  "scoring": "leave-one-world-out: every item of a world (pool, seed) is guessed by a model fitted without that world, at any noise level"
+ },
+ "not_written": [
+  "a cue or token",
+  "a per-item guess",
+  "a per-item label"
+ ],
+ "program_guess": {
+  "arm": {
+   "classes": {
+    "agent_v2_fixed+glm-flash": 112,
+    "agent_v2_ledger+deepseek": 7,
+    "agent_v2_vlm+glm-flash": 47,
+    "agent_v2_vlm_book4+glm-flash": 52
+   },
+   "feature_sets": {
+    "design": {
+     "accuracy": 0.578,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.4152,
+     "columns": "pool and noise level, which the sheet must show to name the world",
+     "n_features": 4,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": null
+    },
+    "design+class": {
+     "accuracy": 0.6147,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.4695,
+     "columns": "and the claimed class",
+     "n_features": 12,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.0945
+    },
+    "design+class+form": {
+     "accuracy": 0.6651,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.5852,
+     "columns": "and the form of the claim: whether it has text, how long, how many citations, which record types and file kinds are cited",
+     "n_features": 38,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    },
+    "design+class+form+words": {
+     "accuracy": 0.5642,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.3688,
+     "columns": "and the words of the claim text",
+     "n_features": 432,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.1144
+    }
+   },
+   "n_items": 218,
+   "n_worlds_held_out_in_turn": 73,
+   "what": "which agent arm produced the finding"
+  },
+  "origin": {
+   "classes": {
+    "model": 185,
+    "rule_prepass": 33
+   },
+   "feature_sets": {
+    "design": {
+     "accuracy": 0.8486,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.5,
+     "columns": "pool and noise level, which the sheet must show to name the world",
+     "n_features": 4,
+     "p_labels_permuted_over_all_items": 0.8905,
+     "p_labels_permuted_within_pool_and_noise": null
+    },
+    "design+class": {
+     "accuracy": 0.9725,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.9091,
+     "columns": "and the claimed class",
+     "n_features": 12,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    },
+    "design+class+form": {
+     "accuracy": 0.9954,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.9973,
+     "columns": "and the form of the claim: whether it has text, how long, how many citations, which record types and file kinds are cited",
+     "n_features": 38,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    },
+    "design+class+form+words": {
+     "accuracy": 0.9954,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.9973,
+     "columns": "and the words of the claim text",
+     "n_features": 432,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    }
+   },
+   "n_items": 218,
+   "n_worlds_held_out_in_turn": 73,
+   "what": "whether the finding was handed over unchanged by the arm's deterministic pre-pass (mechanical category `inherited_prepass` of D064) or originated with the model"
+  }
+ },
+ "reviewer_guess": {
+  "n_reviewers": 0,
+  "note": "no reviewer has recorded a guess; whether a person can tell the origins apart on this sheet is not measured",
+  "status": "not_done"
+ },
+ "schema": "malha-v22-fp-blinding-1",
+ "status": "post_hoc",
+ "what": "how well the origin and the arm of a sampled false positive can be guessed from the columns of the blind sheet alone"
+}

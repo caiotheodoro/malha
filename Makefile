@@ -4,7 +4,7 @@
         realism-audit realism-check arxiv-package arxiv-check \
         hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status \
         ci-receipt ci-receipt-check ci-observe \
-        fp-readiness fp-status \
+        fp-readiness fp-status fp-live-receipt fp-blinding \
         seed521-design seed521-design-check \
         paper-preflight paper-preflight-check
 
@@ -156,6 +156,12 @@ ci-observe:  ## D080: record which GitHub Actions runs exist for CI_BRANCH (need
 fp-readiness:  ## D082: is every sampled false positive's evidence complete; with POOL=<scratch> also compare scan images
 	uv run python scripts/fp_review.py readiness --check $(if $(POOL),--pool $(POOL),)
 	uv run python scripts/build_v22_fp_rehearsal.py --check
+
+fp-live-receipt:  ## D088: POOL=<scratch> [PACKET=<dir>]: verify every world and scan image of the sample and practice set, write instrument/LIVE_IMAGE_CHECK.*
+	uv run python scripts/fp_review.py readiness --pool $(POOL) --receipt $(if $(PACKET),--packet $(PACKET),)
+
+fp-blinding:  ## D088: how well origin and arm can be guessed from the blind sheet's columns (reads the key; prints accuracies only)
+	uv run python scripts/fp_blinding_audit.py --check
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

@@ -1,6 +1,7 @@
 """Review instrument for the false-positive hand audit. It asks, records and checks; it never judges.
 
     uv run python scripts/fp_review.py readiness [--check] [--pool <scratch>]
+    uv run python scripts/fp_review.py readiness --pool <scratch> --receipt [--packet <dir>]
     uv run python scripts/fp_review.py checklist --item <audit_order|fp_id> [--set rehearsal]
     uv run python scripts/fp_review.py rehearse [--pool <scratch>]          # a person, practice items
     uv run python scripts/fp_review.py rehearse --auto [--set sample]       # a program walk, no person
@@ -385,6 +386,201 @@ def live_check(pool: Path, which: str = "sample") -> dict:
             "worlds_missing": sorted(missing_world), "images_missing": missing_img,
             "images_differing": differs,
             "ok": not (missing_world or missing_img or differs)}
+
+
+# ---------------------------------------------------------------------------
+# receipt of one complete live check (D088): what was compared, not where or when
+# ---------------------------------------------------------------------------
+LIVE_RECEIPT = f"{OUT_DIR}/LIVE_IMAGE_CHECK.json"
+LIVE_RECEIPT_MD = f"{OUT_DIR}/LIVE_IMAGE_CHECK.md"
+LIVE_SCHEMA = "malha-v22-fp-live-check-1"
+PACKET_FORBIDDEN = ("key.csv", "fp_population.jsonl", "defects.json", "world.json")
+
+
+def image_list(which: str) -> list[tuple[str, str, str]]:
+    """(world, file, sha256) for every distinct scan image the evidence of the set names."""
+    out = set()
+    for it in load_items(which):
+        ev = it["ev"]
+        if ev is None:
+            continue
+        w = f"{ev['pool']}/{ev['noise']}/seed{ev['seed']}"
+        out.update((w, im["file"], im["sha256"]) for im in images_of(ev))
+    return sorted(out)
+
+
+def image_list_sha256(which: str) -> str:
+    return hashlib.sha256("".join(f"{w}\t{f}\t{h}\n" for w, f, h in image_list(which))
+                          .encode()).hexdigest()
+
+
+def _set_fingerprint(which: str) -> dict:
+    """What a receipt is about, recomputed from committed files only."""
+    items = [it for it in load_items(which) if it["ev"]]
+    imgs = image_list(which)
+    return {"evidence_jsonl_sha256": sha256_file(SETS[which]["evidence"] / "evidence.jsonl"),
+            "image_list_sha256": image_list_sha256(which),
+            "n_items": len(items),
+            "n_image_references": sum(len(images_of(it["ev"])) for it in items),
+            "n_distinct_images": len(imgs),
+            "n_worlds": len({(it["ev"]["pool"], it["ev"]["noise"], it["ev"]["seed"])
+                             for it in items})}
+
+
+def packet_check(packet: Path) -> dict:
+    """The local reading packet of build_v22_fp_evidence.py --packet: one page per sampled
+    item, every scan the evidence names present with the recorded hash, nothing that unblinds."""
+    items = [it for it in load_items("sample") if it["ev"]]
+    toks = _arm_tokens()
+    no_page, no_img, differs, names_arm, n_img = [], [], [], [], 0
+    seen: set[Path] = set()
+    for it in items:
+        ev = it["ev"]
+        page = packet / (it["sheet_file"].name[:-3] + ".html")
+        if not page.is_file():
+            no_page.append(ev["fp_id"])
+            continue
+        text = page.read_text()
+        low = text.casefold()
+        if any(t.casefold() in low for t in toks):
+            names_arm.append(ev["fp_id"])
+        for im in images_of(ev):
+            p = packet / "scans" / f"{ev['pool']}_{ev['noise']}_seed{ev['seed']}" / Path(
+                im["file"]).name
+            if not p.is_file():
+                no_img.append(f"{ev['fp_id']}:{im['file']}")
+            elif sha256_file(p) != im["sha256"]:
+                differs.append(f"{ev['fp_id']}:{im['file']}")
+            elif p not in seen:
+                seen.add(p)
+                n_img += 1
+    files = sorted(p for p in packet.rglob("*") if p.is_file())
+    forbidden = sorted(str(p.relative_to(packet)) for p in files
+                       if p.name in PACKET_FORBIDDEN or "truth" in p.parts)
+    extra = sorted(str(p.relative_to(packet)) for p in files
+                   if p.suffix == ".png" and p not in seen)
+    return {"what": ("the HTML reading packet written by build_v22_fp_evidence.py --packet: "
+                     "a page per sampled item, each scan the evidence names present with the "
+                     "recorded SHA-256, no key, population or truth file, no arm or model name "
+                     "on any page"),
+            "n_pages": len(items) - len(no_page), "n_images_identical": n_img,
+            "n_files": len(files), "n_bytes": sum(p.stat().st_size for p in files),
+            "items_without_a_page": no_page, "images_missing": no_img,
+            "images_differing": differs, "images_not_named_by_the_evidence": extra,
+            "forbidden_files": forbidden, "pages_naming_an_arm_or_model": names_arm,
+            "index_present": (packet / "index.html").is_file(),
+            "ok": not (no_page or no_img or differs or extra or forbidden or names_arm)
+            and (packet / "index.html").is_file()}
+
+
+def live_receipt(pool: Path, packet: Path | None = None, workers: int = 4) -> dict:
+    """One complete live check as a committed record. Every world the two sets need is hashed
+    and compared with the committed pool manifest (a missing one is generated first), then
+    every scan image the evidence names is compared with the world's file."""
+    import platform
+    sets = {}
+    tess = None
+    for which in SETS:
+        rows = E.read_sheet(SETS[which]["sheet"])
+        worlds = E.ensure_worlds(pool, E.worlds_needed(rows), workers)   # stops on a mismatch
+        tess = worlds["tesseract_version"]
+        lv = live_check(pool, which)
+        sets[which] = {**_set_fingerprint(which),
+                       "n_worlds_equal_to_committed_manifest": len(worlds["world_hashes"]),
+                       "n_image_references_identical": lv["n_identical"],
+                       "worlds_missing": lv["worlds_missing"],
+                       "images_missing": lv["images_missing"],
+                       "images_differing": lv["images_differing"], "ok": lv["ok"]}
+    rec = {
+        "schema": LIVE_SCHEMA, "status": "post_hoc", "decision": "D088",
+        "generated_by": f"{SCRIPT} readiness --pool <scratch> --receipt",
+        "evidential_status": ("a record that one regeneration of the worlds reproduced the "
+                              "committed world hashes and the scan images the evidence was "
+                              "built from. It holds no verdict and no result about any arm"),
+        "what": ("for the audit sample and the practice set: each world hashed and compared "
+                 "with results/v22/pool/*/POOL_MANIFEST.json, each scan image named by the "
+                 "evidence compared by SHA-256 with the file in the regenerated world"),
+        "observed_on": {"tesseract_version": tess, "python": platform.python_version(),
+                        "system": platform.system(), "machine": platform.machine()},
+        "limits": ("one run on one machine; it does not show that another machine or another "
+                   "Tesseract build produces the same images. Offline, `readiness --check` "
+                   "only verifies that this record is about the evidence as committed now"),
+        "sets": sets,
+        "packet": packet_check(packet) if packet else None,
+    }
+    rec["ok"] = all(s["ok"] for s in sets.values()) and (rec["packet"] is None
+                                                         or rec["packet"]["ok"])
+    return rec
+
+
+def live_receipt_md(rec: dict) -> str:
+    o = rec["observed_on"]
+    L = ["# False-positive hand audit: the scan images of a regenerated pool", "",
+         (f"Written by `{SCRIPT} readiness --pool <scratch> --receipt`; do not edit. A program "
+         "regenerated the worlds, compared their hashes with the committed pool manifests and "
+         "compared every scan image the evidence names with the regenerated file. It judged "
+         f"nothing. Decision entry: {rec['decision']}."), "",
+         f"- result: {'every world and every image identical' if rec['ok'] else 'FAIL'}",
+         (f"- observed with Tesseract {o['tesseract_version']}, Python {o['python']}, "
+         f"{o['system']} {o['machine']}"),
+         f"- {rec['limits']}", "",
+         ("| set | items | worlds | worlds equal to the committed manifest | image references | "
+         "identical | distinct images |"), "|---|---:|---:|---:|---:|---:|---:|"]
+    for which, s in rec["sets"].items():
+        L.append(f"| `{which}` | {s['n_items']} | {s['n_worlds']} | "
+                 f"{s['n_worlds_equal_to_committed_manifest']} | {s['n_image_references']} | "
+                 f"{s['n_image_references_identical']} | {s['n_distinct_images']} |")
+    L.append("")
+    pk = rec["packet"]
+    if pk:
+        L += ["## Reading packet", "",
+              f"{pk['what']}.", "",
+              (f"- pages: {pk['n_pages']}; scan images, each identical to the evidence hash: "
+              f"{pk['n_images_identical']}"),
+              f"- files: {pk['n_files']}; bytes: {pk['n_bytes']}",
+              f"- key, population or truth files in the packet: {len(pk['forbidden_files'])}",
+              (f"- pages naming an arm or model: "
+              f"{len(pk['pages_naming_an_arm_or_model'])}"),
+              f"- result: {'ok' if pk['ok'] else 'FAIL'}", "",
+              ("The packet is a local copy and is not committed; this is a record that the "
+              "one built here was complete."), ""]
+    else:
+        L += ["No reading packet was checked in this run.", ""]
+    return "\n".join(L)
+
+
+def live_receipt_problems() -> list[str]:
+    """Offline: the committed receipt exists, says ok, and is about the evidence as it is now."""
+    p = REPO / LIVE_RECEIPT
+    if not p.is_file():
+        return [f"{LIVE_RECEIPT} is missing (run readiness --pool <scratch> --receipt)"]
+    rec = json.loads(p.read_text())
+    errs = []
+    if rec.get("schema") != LIVE_SCHEMA:
+        errs.append("live receipt: unknown schema")
+    if not rec.get("ok"):
+        errs.append("live receipt: the recorded run did not pass")
+    if sorted(rec.get("sets", {})) != sorted(SETS):
+        errs.append("live receipt: does not cover both sets")
+    for which in SETS:
+        s = rec.get("sets", {}).get(which, {})
+        for k, v in _set_fingerprint(which).items():
+            if s.get(k) != v:
+                errs.append(f"live receipt: {which}.{k} is not what the committed evidence "
+                            "gives now; the receipt is stale")
+        if s.get("n_image_references_identical") != s.get("n_image_references") \
+                or s.get("n_worlds_equal_to_committed_manifest") != s.get("n_worlds"):
+            errs.append(f"live receipt: {which} is not complete")
+    pk = rec.get("packet")
+    if pk is not None:
+        fp = _set_fingerprint("sample")
+        if not pk.get("ok") or pk.get("n_pages") != fp["n_items"] \
+                or pk.get("n_images_identical") != fp["n_distinct_images"]:
+            errs.append("live receipt: the packet record is not complete for the sample")
+    md = REPO / LIVE_RECEIPT_MD
+    if not md.is_file() or md.read_text() != live_receipt_md(rec):
+        errs.append(f"{LIVE_RECEIPT_MD} is not the rendering of the receipt")
+    return errs
 
 
 # ---------------------------------------------------------------------------
@@ -964,6 +1160,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--check", action="store_true", help="fail if the committed files are stale")
     p.add_argument("--pool", help="regenerated worlds: also compare every scan image by hash")
     p.add_argument("--live-out", help="with --pool: write the image comparison here")
+    p.add_argument("--receipt", action="store_true",
+                   help="with --pool: verify every world and image of both sets and write "
+                        "the committed record instrument/LIVE_IMAGE_CHECK.{json,md}")
+    p.add_argument("--packet", help="with --receipt: also check this reading packet")
+    p.add_argument("--workers", type=int, default=4)
     p = sub.add_parser("checklist")
     p.add_argument("--item", required=True)
     p.add_argument("--set", choices=sorted(SETS), default="sample")
@@ -1011,6 +1212,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"wrote {len(files)} files under {OUT_DIR}")
         print(f"fp readiness: {r['n_items']} items, {r['n_items_with_a_gap']} with a gap, "
               f"{len(r['set_level_gaps'])} set-level gaps: " + ("ready" if r["ready"] else "NOT READY"))
+        if not a.receipt:          # the committed record of a live run must still be current
+            for e in live_receipt_problems():
+                print(e)
+                rc = 1
         if pool:
             lv = live_check(pool)
             print(f"images: {lv['n_identical']} of {lv['n_image_references']} identical to the "
@@ -1019,6 +1224,17 @@ def main(argv: list[str] | None = None) -> int:
             if a.live_out:
                 Path(a.live_out).write_text(_dump(lv))
             rc = rc or (0 if lv["ok"] else 1)
+            if a.receipt:
+                rec = live_receipt(pool, Path(a.packet).resolve() if a.packet else None,
+                                   a.workers)
+                if not rec["ok"]:
+                    print("live receipt: FAIL; nothing written")
+                    return 1
+                (REPO / LIVE_RECEIPT).write_text(_dump(rec))
+                (REPO / LIVE_RECEIPT_MD).write_text(live_receipt_md(rec))
+                print(f"wrote {LIVE_RECEIPT} and {LIVE_RECEIPT_MD}")
+        elif a.receipt or a.packet:
+            raise SystemExit("--receipt needs --pool <scratch>")
         return rc or (0 if r["ready"] else 1)
     if a.cmd == "checklist":
         items = load_items(a.set)

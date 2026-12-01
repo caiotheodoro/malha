@@ -97,7 +97,8 @@ invocation, bootstrap exit 0); `tests/test_fresh_clone_receipt.py` does the
 same in `make validate` whenever a record is committed. Whether the receipt is
 green and current is still `make ci-receipt-check`.
 
-`FROZEN_BASE=<ref>` chooses the base of the frozen gate and `FRESH_WORKDIR=<dir>`
+`FROZEN_BASE=<ref>` adds one base to the frozen gate's committed list (D111; the
+default is the list alone) and `FRESH_WORKDIR=<dir>` chooses
 the parent of the run's directory (default: the temporary directory). On a
 machine whose `/tmp` is shared with other jobs, point `FRESH_WORKDIR` at a disk
 with room: the clone carries full history, an environment and Tesseract.
@@ -157,6 +158,44 @@ blocking. Each is taken up here.
   not look at commits in between. A gate against the previous integrated head
   is `make frozen-gate BASE=<ref>` or `ci_validate.py run --frozen-base <ref>`;
   the receipt records which base was used.
+  Since D111 this is no longer the case: see "The base of the frozen gate"
+  below.
+
+## The base of the frozen gate (D111)
+
+Until wave 6 the `frozen_gate` step of both hosted jobs compared with
+`origin/v22-exploratory-snapshot`, because the workflow passed no base and that
+was the default. Two verifier reports listed it. The step now runs
+`scripts/frozen_base.py gate`, which reads
+`results/provenance/frozen_bases.json`: the snapshot and every integrated head,
+by commit id, oldest first. The last entry is the previous integrated head.
+
+| the gate requires | before D111 |
+|---|---|
+| every listed commit is in the clone and an ancestor of HEAD | an absent base was a step not run (`ci_validate.py`) or a skip with exit 0 (`release_gate.py frozen`) |
+| frozen files and sealed inputs identical to every listed commit, the snapshot included | identical to one ref, the snapshot unless one was passed |
+| no commit after the previous integrated head touches a gated path | not looked at: a change put back later passed |
+| the record does not end before an integrated head that the clone's refs show in HEAD's history | no record |
+| `BASE=<ref>` / `--frozen-base <ref>` adds a base | replaced the default |
+
+The paths are `FROZEN_PATHS` and `SEALED_PATHS` of `scripts/release_gate.py`;
+`tests/test_frozen_base.py` fails if the list loses one it held at D111. The
+receipt's `frozen_base` names the previous integrated head (`ref`, `commit`,
+`role`), the record and its hash, and the whole chain.
+
+After an integration, the first commit built on the new head appends it:
+
+```bash
+uv run python scripts/frozen_base.py advance --ref origin/hillclimb/w<N>-integrated-malha
+```
+
+What this does not show. The staleness rule reads the clone's refs: both hosted
+jobs fetch every branch, a `make fresh-receipt` clone fetches none and can show
+nothing there. The gate compares file contents at HEAD with each listed commit
+and looks at the commits after the last one; it does not walk the commits
+between two older entries. The record's commit ids were read from the remote
+branches when each was appended; that a listed commit was the pushed head of
+its wave is checked against the remote branch only where a clone holds it.
 
 ## Limits
 

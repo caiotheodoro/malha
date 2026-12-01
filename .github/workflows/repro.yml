@@ -25,7 +25,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # full history: the frozen gate needs its base ref, and the release and
+          # full history: the frozen gate compares with every commit listed in
+          # results/provenance/frozen_bases.json, the last being the previous
+          # integrated head (D111), and the release and
           # Hugging Face index tests rebuild from the commit the index names
           # (they skip in a shallow clone)
           fetch-depth: 0

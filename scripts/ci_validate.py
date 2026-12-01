@@ -23,10 +23,13 @@ The receipt names the commit it was run on. It is committed in a later
 commit, so `check` compares content, not commit ids: the receipt holds a hash
 of the tracked tree without `results/ci/`, and `check` recomputes it at HEAD.
 A receipt for another tree is reported as stale, never as a pass. Two receipts
+A receipt for another tree is reported as stale, never as a pass. Three receipts
 can be committed: `validation_receipt.json`, written by `run` on this machine,
-and `github_actions_receipt.json`, the file the workflow uploaded, fetched
-byte for byte by `observe --fetch-receipt`. `check` requires every one present
-to be green and current.
+and one per job of the workflow (`github_actions_receipt.json` for the extended
+tier, `github_actions_full_receipt.json` for the full tier with TeX), each the
+file that job uploaded, fetched byte for byte by `observe --fetch-receipt`.
+`check` requires every one present to be green and current; `check --require-all`
+also fails when one of the three is absent.
 
 `observe` reads the Actions runs of this repository through the GitHub REST
 API. The token is read from the environment, sent only in the request header,
@@ -83,15 +86,24 @@ EXTENDED = [
      ["uv", "run", "python", "scripts/v22_missing_cells_backtest.py", "--check"], []),
 ]
 # needs a TeX installation, and the package hash depends on the installed plainnat.bst
-# (D075), so it is its own tier and not part of what the hosted runner is asked to pass
+# (D075), so it is its own tier. The workflow runs it in a second job on the Ubuntu
+# release whose TeX packages wrote the committed manifest (docs/CI-COVERAGE.md)
 TEX = [
     ("arxiv_check", ["make", "arxiv-check"], ["pdflatex", "bibtex", "pdftotext", "pdfinfo"]),
+    # the committed preflight report (D085) names the engines that built it and lists the
+    # paper files that differ from the commit each release index was built from, so it goes
+    # stale when the paper, an index or the TeX installation changes
+    ("paper_preflight_check", ["make", "paper-preflight-check"],
+     ["pdflatex", "bibtex", "pdftotext", "pdfinfo", "pdftoppm", "pdffonts"]),
 ]
 TIERS = {"validate": VALIDATE, "repro": VALIDATE + REPRO,
          "extended": VALIDATE + REPRO + EXTENDED,
          "full": VALIDATE + REPRO + EXTENDED + TEX}
 TIER_ORDER = ("validate", "repro", "extended", "full")
-RECEIPTS = (RECEIPT, ACTIONS_RECEIPT)
+# the workflow has one job per entry: the tier it runs and the committed copy of its receipt
+ACTIONS_RECEIPTS = {"extended": ACTIONS_RECEIPT,
+                    "full": f"{CI_DIR}/github_actions_full_receipt.json"}
+RECEIPTS = (RECEIPT, *ACTIONS_RECEIPTS.values())
 
 
 def git(*args: str, check: bool = True) -> str:
@@ -314,6 +326,11 @@ def cmd_check(a: argparse.Namespace) -> int:
         print(f"ci receipt: MISSING ({a.receipt or ' and '.join(RECEIPTS)})")
         return 1
     head_content, is_dirty, rc = content_tree_sha256("HEAD"), bool(dirty()), 0
+    if a.require_all and not a.receipt:
+        for p in RECEIPTS:
+            if p not in paths:
+                rc = 1
+                print(f"ci receipt: MISSING ({p})")
     for p in paths:
         r = json.loads((ROOT / p).read_text())
         problems = receipt_problems(r, head_content)
@@ -422,9 +439,12 @@ def observe(token: str | None, branches: list[str], now: str) -> dict:
 
 
 def fetch_actions_receipt(obs: dict, token: str) -> str:
-    """Store the receipt the workflow uploaded for the first listed branch's head, byte for
-    byte, as results/ci/github_actions_receipt.json. Only a completed run is read."""
+    """Store every receipt the workflow uploaded for the first listed branch's head, byte for
+    byte, under the name ACTIONS_RECEIPTS gives its tier. Only a completed run is read. A
+    receipt that names another commit, or a tier no job runs, is not stored."""
     b = obs["branches"][0]
+    stored: list[dict] = []
+    notes: list[str] = []
     for run in b["runs_at_remote_head"]:
         if run["status"] != "completed":
             continue
@@ -438,14 +458,32 @@ def fetch_actions_receipt(obs: dict, token: str) -> str:
                 if name is None:
                     continue
                 data = z.read(name)
-            if json.loads(data).get("commit") != b["remote_head"]:
-                return "artifact receipt names another commit; not stored"
-            (ROOT / ACTIONS_RECEIPT).write_bytes(data)
-            obs["actions_receipt"] = {"path": ACTIONS_RECEIPT, "run_id": run["id"],
-                                      "artifact": art["name"], "artifact_zip_digest": art["digest"],
-                                      "sha256": hashlib.sha256(data).hexdigest()}
-            return f"stored {ACTIONS_RECEIPT} from run {run['id']}"
-    return "no completed run with a receipt artifact at the branch head; nothing stored"
+            path = receipt_destination(json.loads(data), b["remote_head"])
+            if path is None:
+                notes.append(f"{art['name']}: names another commit or an unknown tier; not stored")
+                continue
+            if any(s["path"] == path for s in stored):
+                continue                      # an earlier run at this head already gave this tier
+            (ROOT / path).write_bytes(data)
+            stored.append({"path": path, "run_id": run["id"], "artifact": art["name"],
+                           "artifact_zip_digest": art["digest"],
+                           "sha256": hashlib.sha256(data).hexdigest()})
+    if stored:
+        obs["actions_receipts"] = stored
+    obs["actions_receipts_expected"] = sorted(ACTIONS_RECEIPTS.values())
+    obs["actions_receipts_missing"] = sorted(set(ACTIONS_RECEIPTS.values())
+                                             - {s["path"] for s in stored})
+    notes += [f"stored {s['path']} from run {s['run_id']}" for s in stored]
+    if not stored and not notes:
+        notes.append("no completed run with a receipt artifact at the branch head; nothing stored")
+    return "; ".join(notes)
+
+
+def receipt_destination(receipt: dict, remote_head: str | None) -> str | None:
+    """Where an uploaded receipt is committed, or None when it must not be."""
+    if receipt.get("commit") != remote_head:
+        return None
+    return ACTIONS_RECEIPTS.get(receipt.get("tier"))
 
 
 def cmd_observe(a: argparse.Namespace) -> int:
@@ -462,11 +500,15 @@ def cmd_observe(a: argparse.Namespace) -> int:
     for b in obs["branches"]:
         print(f"  {b['branch']} @ {str(b['remote_head'])[:12]}: {b['verdict']}")
     green = all(b["verdict"] == "green_at_head" for b in obs["branches"])
+    missing: list[str] = []
     if a.fetch_receipt:
         fetched = fetch_actions_receipt(obs, token)
+        missing = obs["actions_receipts_missing"]
         (ROOT / a.out).write_text(json.dumps(obs, indent=1) + "\n")
-        print(f"ci observe: receipt of the Actions run: {fetched}")
-    return 1 if a.require_green and not green else 0
+        print(f"ci observe: receipts of the Actions run: {fetched}")
+        for path in missing:
+            print(f"ci observe: no receipt for {path} at the branch head")
+    return 1 if a.require_green and (not green or missing) else 0
 
 
 def main() -> int:
@@ -480,6 +522,8 @@ def main() -> int:
     r.set_defaults(fn=cmd_run)
     c = sub.add_parser("check")
     c.add_argument("--receipt", default=None, help="default: every receipt under results/ci/")
+    c.add_argument("--require-all", action="store_true",
+                   help="also fail when the local receipt or a hosted job's receipt is absent")
     c.set_defaults(fn=cmd_check)
     s = sub.add_parser("summary")
     s.add_argument("--receipt", default=RECEIPT)
@@ -489,7 +533,8 @@ def main() -> int:
     o.add_argument("--out", default=OBSERVATION)
     o.add_argument("--require-green", action="store_true")
     o.add_argument("--fetch-receipt", action="store_true",
-                   help="also store the receipt uploaded by the run at the first branch's head")
+                   help="also store the receipts uploaded by the run at the first branch's head; "
+                        "with --require-green, fail unless every job's receipt was stored")
     o.set_defaults(fn=cmd_observe)
     a = ap.parse_args()
     return a.fn(a)

@@ -6,6 +6,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 REPO = Path(__file__).resolve().parent.parent
 
 
@@ -38,6 +40,24 @@ def test_committed_report_is_of_this_source_and_pdf_and_has_no_failure():
     assert m.DOC.read_text() == m.render_doc(report)
 
 
+def test_committed_report_carries_the_static_rows_this_tree_produces():
+    """The checks that need no TeX, recomputed, are the rows the committed report holds.
+    One of them lists the paper files that differ from the commit each release index was
+    built from; that list moves when an index is rebuilt, and at the wave-3 head the
+    committed report still held the list from before the rebuild while no CI tier and no
+    test compared it (`make paper-preflight-check` does, and needs TeX)."""
+    m = _load()
+    c = m.Checks()
+    m.static(c)
+    absent = [r["detail"] for r in c.rows if r["check"].startswith("release indexes")
+              and any(v.get("why") for v in r["detail"].values())]
+    if absent:
+        pytest.skip("shallow clone: a release index's source commit is not in this clone")
+    committed = {(r["group"], r["check"]): r for r in json.loads(m.REPORT.read_text())["checks"]}
+    differing = [r["check"] for r in c.rows if committed.get((r["group"], r["check"])) != r]
+    assert differing == [], "run `make paper-preflight` and commit the report"
+
+
 def test_a_float_missing_from_the_appendix_guide_is_reported():
     m = _load()
     tex = m.uncommented(m.TEX.read_text())
@@ -61,3 +81,9 @@ def test_cff_reader_reads_the_fields_the_checks_use():
     assert len(cff["authors"]) == 2 and all("orcid" in a for a in cff["authors"])
     assert isinstance(cff["abstract"], str) and "\n" not in cff["abstract"]
     assert isinstance(cff["keywords"], list) and cff["keywords"]
+
+
+def test_the_printed_tally_does_not_count_an_observation_as_a_check_that_holds():
+    m = _load()
+    rows = [{"status": "pass"}, {"status": "note"}, {"status": "note"}, {"status": "FAIL"}]
+    assert m.tally(rows) == "1 pass, 1 fail, 2 observations that gate nothing"

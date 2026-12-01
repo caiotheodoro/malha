@@ -4,6 +4,7 @@
         realism-audit realism-check arxiv-package arxiv-check \
         hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status overlay-replicate-check overlay-replicate-status hf-cross-gzip hf-cross-gzip-check \
         ci-receipt ci-receipt-check ci-observe \
+        ci-receipt-check-all ci-fetch \
         fp-readiness fp-status \
         seed521-design seed521-design-check \
         paper-preflight paper-preflight-check
@@ -165,9 +166,15 @@ ci-receipt:  ## D080: run every step of CI_TIER (validate|repro|extended|full) s
 ci-receipt-check:  ## D080: fail unless the committed receipt is green and is about the contents of HEAD
 	@uv run python scripts/ci_validate.py check
 
+ci-receipt-check-all:  ## same, and fail when the local receipt or the receipt of a hosted job is absent
+	@uv run python scripts/ci_validate.py check --require-all
+
 CI_BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
 ci-observe:  ## D080: record which GitHub Actions runs exist for CI_BRANCH (needs GITHUB_TOKEN; without one, records that nothing was observed)
 	@uv run python scripts/ci_validate.py observe --branch $(CI_BRANCH)
+
+ci-fetch:  ## record the Actions runs at the remote head of CI_BRANCH and store each job's uploaded receipt; fails unless the head is green and every job's receipt was stored (needs GITHUB_TOKEN)
+	@uv run python scripts/ci_validate.py observe --branch $(CI_BRANCH) --fetch-receipt --require-green
 
 fp-readiness:  ## D082: is every sampled false positive's evidence complete; with POOL=<scratch> also compare scan images
 	uv run python scripts/fp_review.py readiness --check $(if $(POOL),--pool $(POOL),)

@@ -3,6 +3,8 @@ name: repro
 # What a fresh clone can check without an API key (docs/REPRODUCTION.md, tiers 1-3),
 # run step by step by scripts/ci_validate.py (D080): a failing step does not hide the
 # steps after it, and the names of failing and skipped tests are in the receipt.
+# Two jobs, two machines: the extended tier on ubuntu-24.04 without TeX, the full tier
+# on ubuntu-22.04 with TeX. Each uploads its own receipt.
 on:
   push:
     branches: [main, "hillclimb/**"]
@@ -56,5 +58,58 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: validation-receipt-${{ github.sha }}
+          path: results/generated/ci/
+          if-no-files-found: warn
+
+  # The full tier: everything above plus the two checks that compile the paper
+  # (make arxiv-check, make paper-preflight-check). The arXiv package hash depends on
+  # the installed plainnat.bst (D075) and the preflight report names the engines that
+  # built it, so this job runs on the Ubuntu release, and installs the TeX packages,
+  # that wrote the committed manifest and report (docs/CI-COVERAGE.md). A different TeX
+  # is a failing step here, not a skipped one.
+  fresh-clone-tex:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - name: TeX Live and poppler from the distribution (no recommends, as on the machine that wrote the manifest)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-science texlive-pictures texlive-lang-greek \
+            lmodern poppler-utils
+          dpkg-query -W -f='${Package} ${Version}\n' 'texlive-*' lmodern poppler-utils | sort
+      - name: Bootstrap (locked env + pinned Tesseract 5)
+        run: bash scripts/bootstrap.sh --with-tesseract
+      - name: every step of the extended tier, then arxiv-check and paper-preflight-check
+        run: >
+          uv run python scripts/ci_validate.py run --tier full
+          --out results/generated/ci/validation_receipt.json
+          --logdir results/generated/ci/logs
+      - name: Job summary (step table, failing and skipped tests by name)
+        if: always()
+        run: |
+          if [ -f results/generated/ci/validation_receipt.json ]; then
+            uv run python scripts/ci_validate.py summary \
+              --receipt results/generated/ci/validation_receipt.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No receipt was written: the run stopped before scripts/ci_validate.py finished." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          {
+            echo
+            echo "Committed receipt (\`results/ci/validation_receipt.json\`) against this tree:"
+            echo '```'
+            uv run python scripts/ci_validate.py check || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload receipt, JUnit report and step logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-receipt-full-${{ github.sha }}
           path: results/generated/ci/
           if-no-files-found: warn

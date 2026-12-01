@@ -1,0 +1,132 @@
+{
+ "what": "GitHub Actions runs of this repository as returned by the REST API",
+ "decision": "D080",
+ "repository": "caiotheodoro/malha",
+ "observed_at_utc": "2026-12-01T00:07:10Z",
+ "workflow_file": ".github/workflows/repro.yml",
+ "observed": true,
+ "total_runs_in_repository": 3,
+ "runs_listed": 3,
+ "runs": [
+  {
+   "id": 46541329942,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "in_progress",
+   "conclusion": null,
+   "head_branch": "hillclimb/w3/malha-full-green-ci",
+   "head_sha": "0c5c8c577f181cc99b0133de7851ae732b58cb72",
+   "run_number": 3,
+   "run_attempt": 1,
+   "created_at": "2026-11-30T23:59:01Z",
+   "updated_at": "2026-11-30T23:59:05Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46541329942"
+  },
+  {
+   "id": 46536256622,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w3/malha-full-green-ci",
+   "head_sha": "4a505a095aab3ea88aba86984906f2ee31eca039",
+   "run_number": 2,
+   "run_attempt": 1,
+   "created_at": "2026-11-30T23:23:59Z",
+   "updated_at": "2026-11-30T23:36:25Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46536256622"
+  },
+  {
+   "id": 46468522487,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "hillclimb/w1/malha-repro",
+   "head_sha": "8f6e1a4b29e0fde59ec70ef2aee4d7cad93c547a",
+   "run_number": 1,
+   "run_attempt": 1,
+   "created_at": "2026-11-30T17:01:13Z",
+   "updated_at": "2026-11-30T17:15:07Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46468522487"
+  }
+ ],
+ "branches": [
+  {
+   "branch": "hillclimb/w3/malha-full-green-ci",
+   "remote_head": "0c5c8c577f181cc99b0133de7851ae732b58cb72",
+   "runs_on_branch": 2,
+   "runs_at_remote_head": [
+    {
+     "id": 46541329942,
+     "event": "push",
+     "status": "in_progress",
+     "conclusion": null,
+     "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46541329942",
+     "jobs": [
+      {
+       "name": "fresh-clone",
+       "status": "in_progress",
+       "conclusion": null,
+       "started_at": "2026-11-30T23:59:04Z",
+       "completed_at": null,
+       "runner_os_label": "ubuntu-24.04",
+       "steps": [
+        {
+         "name": "Set up job",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "Run actions/checkout@v4",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "Run astral-sh/setup-uv@v6",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "Bootstrap (locked env + pinned Tesseract 5)",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks",
+         "status": "in_progress",
+         "conclusion": null
+        },
+        {
+         "name": "Job summary (step table, failing and skipped tests by name)",
+         "status": "pending",
+         "conclusion": null
+        },
+        {
+         "name": "Upload receipt, JUnit report and step logs",
+         "status": "pending",
+         "conclusion": null
+        },
+        {
+         "name": "Post Run astral-sh/setup-uv@v6",
+         "status": "pending",
+         "conclusion": null
+        },
+        {
+         "name": "Post Run actions/checkout@v4",
+         "status": "pending",
+         "conclusion": null
+        }
+       ]
+      }
+     ],
+     "artifacts": []
+    }
+   ],
+   "verdict": "run_in_progress_at_head"
+  }
+ ]
+}

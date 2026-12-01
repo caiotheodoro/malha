@@ -1,27 +1,60 @@
 name: repro
 
-# What a fresh clone can check without an API key (docs/REPRODUCTION.md, tiers 1-3).
+# What a fresh clone can check without an API key (docs/REPRODUCTION.md, tiers 1-3),
+# run step by step by scripts/ci_validate.py (D080): a failing step does not hide the
+# steps after it, and the names of failing and skipped tests are in the receipt.
 on:
   push:
-    branches: [main, "hillclimb/w1/malha-repro"]
+    branches: [main, "hillclimb/**"]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: repro-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   fresh-clone:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          # full history: the frozen gate needs its base ref, and the release and
+          # Hugging Face index tests rebuild from the commit the index names
+          # (they skip in a shallow clone)
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v6
       - name: Bootstrap (locked env + pinned Tesseract 5)
         run: bash scripts/bootstrap.sh --with-tesseract
-      - name: make validate (lint, tests, privacy gate)
-        run: make validate
-      - name: Rebuild v2.2 analysis; tracked tree must stay byte-identical
-        run: make repro-v22
-      - name: Regenerate a pool sample; world hashes must equal the committed manifests
-        run: make repro-pool
+      - name: lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks
+        run: >
+          uv run python scripts/ci_validate.py run --tier extended
+          --out results/generated/ci/validation_receipt.json
+          --logdir results/generated/ci/logs
+      - name: Job summary (step table, failing and skipped tests by name)
+        if: always()
+        run: |
+          if [ -f results/generated/ci/validation_receipt.json ]; then
+            uv run python scripts/ci_validate.py summary \
+              --receipt results/generated/ci/validation_receipt.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No receipt was written: the run stopped before scripts/ci_validate.py finished." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          {
+            echo
+            echo "Committed receipt (\`results/ci/validation_receipt.json\`) against this tree:"
+            echo '```'
+            uv run python scripts/ci_validate.py check || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload receipt, JUnit report and step logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-receipt-${{ github.sha }}
+          path: results/generated/ci/
+          if-no-files-found: warn

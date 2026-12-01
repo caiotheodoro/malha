@@ -1,0 +1,108 @@
+{
+ "_schema": "malha-v3x-seed521-adoption-protocol/1",
+ "decision": "D110",
+ "evidence": {
+  "E1_d099_rules_hold": "results/v3x_seed521/REPORT.json is the file hashed below, its seven rules are true and no file hashed by its protocol changed",
+  "E2_design_pools_pass_the_gate": "the draft generator builds every world of both registered designs (same seeds, same class lists) and the draft oracle recovers every injected defect",
+  "E3_no_new_false_positive": "on those draft worlds every arm has the same number of false positives under the frozen and the draft engine, world by world",
+  "E4_floor_moves_only_where_predicted": "on those draft worlds malha_rules under the draft engine never has a higher loss than under the frozen engine, and a lower one exactly in the worlds whose J100 break is on a synthetic row",
+  "E5_engine_blind_arms_unmoved": "file_as_is and flag_everything have the same tp, fp, fn and loss under both engines in every world built here, frozen or draft"
+ },
+ "if_a_reading_goes_against_the_design": "it is reported and the verdict follows the rule above; the rule is not reworded and the pools are not replaced",
+ "lane": "seed521-adoption-decision",
+ "no_new_seed": "every seed built here is in a range already spent: 501-530, 601-660, 701-730, 801-860, 8001-8060, 8101-8160",
+ "preconditions": {
+  "P1_dated_entry_authorising_the_edit_under_src": {
+   "holds": false,
+   "why": "no entry authorises it; this lane's own constraint forbids it. Only the owner's entry makes this true"
+  },
+  "P2_registration_naming_disjoint_seeds": {
+   "holds": false,
+   "why": "no prereg-v4 exists; prereg-v3 is not pushed (D103)"
+  },
+  "P3_noisy_scans_gated": {
+   "holds": false,
+   "why": "mild_scan and noisy_scan worlds of the draft generator were never built (D099 §7); not built here either"
+  },
+  "P4_an_agent_measured_on_a_draft_world": {
+   "holds": false,
+   "why": "no agent arm has read a draft world; the pre-pass an agent receives changes with the engine"
+  }
+ },
+ "questions": {
+  "design_of_record": "WITHDRAW if any of E1-E5 is measured false. RETAIN if all are true. RETAIN_INCOMPLETE if none is false and one is unmeasured. A recommendation to whoever writes the next registration; it binds nothing",
+  "retroactive_use": "REJECT, on two independent grounds, both reported. (principle) D056 rejected re-gating a registered pool with an amended oracle and nothing has reversed it. (evidence) reject if X1 holds and X2 > 0 or X3 > 0; if X2 = 0 and X3 = 0 the evidence ground is 'none found' and the principle still rejects",
+  "src_adoption_now": "REJECT if any of E1-E5 is measured false. ADOPT only if E1-E5 are all true and P1-P4 are all true. Otherwise DEFER, with the unmet preconditions and unmeasured evidence listed. P1 and P2 cannot become true inside this lane, so ADOPT is not reachable here; the open outcomes are REJECT and DEFER"
+ },
+ "retroactive_readings": {
+  "X1_anchor": "the frozen generator's worlds, read by the frozen engine in this build, reproduce the committed clean rows of every scripted arm (world signature, tp, fp, fn, neutral loss). If not, the retroactive readings are not interpreted",
+  "X2_committed_floor_rows_would_change": "number of (world, arm) clean rows of the two registered pools whose tp, fp, fn or loss differs under the draft engine",
+  "X3_agent_rows_fed_by_the_frozen_engine": "number of committed agent rows of the two pools whose pre-pass is an arm that X2 shows moving; an agent cannot be re-read under another engine without a new run"
+ },
+ "sha256": {
+  "migration/gen3_draft/src.patch": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+  "results/v22/design/confirmatory_601_660.json": "f6e98b80ca744ab2615a36fbb101814e13dcbb1045cab6fc73f7f9552601f71f",
+  "results/v22/design/subtle_701_730.json": "e3e88fed262465f9d204d598e82597d2b0a6bdbfa74c45dcb5d8863552484e3d",
+  "results/v22/episodes_v22.jsonl": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a",
+  "results/v3x_seed521/PROTOCOL.json": "7dbdeb1296aece0c8221fefe6314837f2bb04dffe5f50f3c6ab4134477efd5bc",
+  "results/v3x_seed521/REPORT.json": "7ce0155dc91761951d38b3b5a6b84d3da41e71d164ab02814af2c33669497a57",
+  "scripts/v3_seed521_design.py": "020ea718630151370e3db2d80e5d31f58d513174f9ac2b79b7bf6ecfa0cee242",
+  "scripts/v3x_adoption.py": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
+  "scripts/v3x_overlay.py": "ee066dc5949f08c43aa5069aa79df3bc41a316f94a038ce200ba847a457deb20",
+  "scripts/v3x_overlay_report.py": "78f4d14540791c888cbe98ed8cc144edcb4814b6fa35f18a750b1fedc73add0c",
+  "src/malha/engine/invariants.py": "dd9e840b57b7d44538f143f3bd3b2f05224eab83780311f3199f2829d9b11da2",
+  "src/malha/engine/layout.py": "0975dbdb20f041f83d58a20870969f5e5a16b3aecd1ba64e9d1891840088cde7",
+  "src/malha/engine/malha.py": "0af340797e1d064cc2a75bc75b7ebe7b7ecba5d681a2315ba300ccaf6ffaf33b",
+  "src/malha/env/env.py": "cf6027955230563a3b1cdbc0649b65e781b2233532201909bfd238fd8fc1134e",
+  "src/malha/eval/arms.py": "b0e68680399a028dd8c93f02cdb916a1e273657ede5b2c44116cd4d4444b6203",
+  "src/malha/eval/loss.py": "9431fd8266e72077f48b1fa6ec4baa74eb6603a831d3717578fad433594747f6",
+  "src/malha/eval/scorer.py": "47f80c73ebccb14368c53b3f0a6415f92c092fc23b486a82bd1eb2a8548ed824",
+  "src/malha/forge/__init__.py": "38571b38f1f3d521d4377a0a4867e6e79c16f5a831df5f91a396967cb39e66da",
+  "src/malha/forge/defects.py": "2ea9d4c289ead1bb078d8f8a9428d7b48f0d6677897fc8329dbfed7979ebad4e",
+  "src/malha/forge/generator.py": "e860d1e09e6fd4dbf24a685defcf879c6ee0588eed15e8333c30a83391fabaa1",
+  "src/malha/forge/ledger.py": "8758a9e8c776c6e199d4aa43593aa19b68b7f1a130e0553be9e6512bded2077d",
+  "src/malha/oracle/oracle.py": "2e3f5a1009a82e58f2ed619ef8511857eab85cf5377dc752dd6051c6d78161d5"
+ },
+ "status": "exploratory, post hoc, not confirmatory",
+ "what_this_confers": "nothing on seeds 601-660 and 701-730 (D056): their worlds are rebuilt and read as a design check; no committed row, gate file or reported number changes",
+ "what_was_known_when_this_was_written": "results/v3x_seed521/REPORT.json (D099) was read. The report of the sibling lane seed521-overlay-implementation (pushed commit 18222fe4, not in this branch) was read: floors under both engines on 8001-8060 and 8101-8160 by the class draw, and the D054/D069 seeds. D084 gated the frozen worlds of both designs with the proposed oracle. Not known: any world of the two designs built by the draft generator, any floor of either engine on such a world, the draft engine's reading of the arms other than malha_rules on a frozen pool world, and the census of committed rows. The code below was run on three seeds of each design (`build --dev`) before this file was written.",
+ "worlds_built": {
+  "arms": [
+   "file_as_is",
+   "flag_everything",
+   "malha_rules",
+   "malha_rules_book4",
+   "ocr_rules",
+   "ocr_rules_book4"
+  ],
+  "class_lists": "the committed design rows (results/v22/design/*.json)",
+  "designs": {
+   "confirmatory_601_660": {
+    "committed_pool": "v22",
+    "lexical_profile": "overt",
+    "seeds": [
+     601,
+     660
+    ]
+   },
+   "subtle_701_730": {
+    "committed_pool": "v22_subtle",
+    "lexical_profile": "subtle",
+    "seeds": [
+     701,
+     730
+    ]
+   }
+  },
+  "engines": [
+   "frozen",
+   "draft"
+  ],
+  "generators": [
+   "frozen (src/ as committed)",
+   "draft (src/ copy + src.patch)"
+  ],
+  "loss_profile": "neutral",
+  "scan_noise": "clean"
+ }
+}

@@ -30,7 +30,7 @@
 >   names evaded tax. With the principal taken as a tax, H2 and H4 keep their
 >   readings and H1 and H5 do not at every rate. A later registration must fix the
 >   principal per class before a pool is seen.
->   The art. 12 pieces are not the article's amounts either (post hoc, D099,
+>   The art. 12 pieces are not the article's amounts either (post hoc, D101,
 >   `results/v22/posthoc_art12/SUMMARY.md`): they are charged unreduced and per
 >   missed defect, where `CONTRACTS.md` makes the halved amount the default and the
 >   article fines the period. Repriced, all five registered contrasts keep their

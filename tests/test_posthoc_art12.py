@@ -1,4 +1,4 @@
-"""D099: the registered contrasts with the art. 12 pieces read as the article states them.
+"""D101: the registered contrasts with the art. 12 pieces read as the article states them.
 
 The slow part (a fresh build compared with the committed artifact) is one test;
 the others read the committed artifact."""
@@ -116,7 +116,7 @@ def test_registered_readings_are_unchanged(art):
         p = reg["hypotheses"][h]["primary"]
         assert hy[h]["point"] == pytest.approx(p["point"]) and hy[h]["ci95"] == p["ci95"]
         assert hy[h]["decision"] == R.decide(h, p)
-    assert art["status"] == "post_hoc" and "D099" in art["decision_entry"]
+    assert art["status"] == "post_hoc" and "D101" in art["decision_entry"]
     assert [r["status"] for r in art["readings"]].count("registered") == 1
 
 
@@ -166,12 +166,12 @@ def test_paper_uses_generated_macros_and_withdraws_the_sentence(art):
     used = set(re.findall(r"\\(vat[A-Za-z]+)", tex))
     assert used and used <= defined, used - defined
     assert "the art.~12 amounts are the statute" not in flat
-    assert "the art.~12 pieces use the article's rates, unreduced and per defect (D099)" in flat
+    assert "the art.~12 pieces use the article's rates, unreduced and per defect (D101)" in flat
     lim = flat.split("\\section{Limitations}")[1].split("\\section{Conclusion}")[0]
     assert "neither the frozen contract's default nor the article's period" in lim
-    assert "(post hoc, D099)" in flat
+    assert "(post hoc, D101)" in flat
     for doc in ("README.md", "docs/HANDOFF.md", "docs/RED-TEAM.md", "docs/DECISIONS.md"):
-        assert "D099" in (REPO / doc).read_text(), doc
+        assert "D101" in (REPO / doc).read_text(), doc
     assert "posthoc_art12_reading.py" in (REPO / "scripts/rebuild_v22.sh").read_text()
 
 

@@ -25,7 +25,7 @@
     "statute_intimacao_factor": 0.75,
     "the_constant_is_applied_by_the_frozen_loss": false
   },
-  "decision_entry": "docs/DECISIONS.md D099",
+  "decision_entry": "docs/DECISIONS.md D101",
   "exposure_composition": {
     "legacy_v2": {
       "defects": 71,

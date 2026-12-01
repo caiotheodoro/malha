@@ -4297,7 +4297,7 @@ upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
 stale until it is rerun. If the integration is abandoned, the worker
 branches are unchanged and carry their original numbering.
 
-## D099 (wave-5 lane `adversarial-statutory-frame`) — POST HOC: the art. 12 pieces are charged unreduced and per defect, which is neither the contract's default nor the article's period; the registered contrasts are repriced and keep their readings (2026-12-01)
+## D101 (wave-5 lane `adversarial-statutory-frame`) — POST HOC: the art. 12 pieces are charged unreduced and per defect, which is neither the contract's default nor the article's period; the registered contrasts are repriced and keep their readings (2026-12-01)
 
 Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`, and no

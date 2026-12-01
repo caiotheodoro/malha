@@ -5,7 +5,7 @@
         hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status \
         ci-receipt ci-receipt-check ci-observe \
         fp-readiness fp-status \
-        seed521-design seed521-design-check \
+        seed521-design seed521-design-check coverage-design coverage-design-check \
         paper-preflight paper-preflight-check
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
@@ -61,6 +61,12 @@ seed521-design:  ## D084: rebuild the gen 3.0 design measurements (aggregate-row
 
 seed521-design-check:  ## D084: fail unless results/v3_design/seed521_design.json is what the script writes now
 	uv run python scripts/v3_seed521_design.py build --check --workers $${WORKERS:-4}
+
+coverage-design:  ## D088: rebuild the gen 3.0 target-coverage sweep, ledger and no-op guard measurements (minutes; no API)
+	uv run python scripts/v3_coverage_design.py build --workers $${WORKERS:-4}
+
+coverage-design-check:  ## D088: fail unless results/v3_design/coverage_sweep.json is what the script writes now
+	uv run python scripts/v3_coverage_design.py build --check --workers $${WORKERS:-4}
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

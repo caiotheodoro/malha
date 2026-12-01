@@ -399,7 +399,8 @@ def summary_md(h: dict) -> str:
         "| pool | worlds | slips per world | defects of the class | rank of the defect slip | on the last slip |",
         "|---|---|---|---|---|---|",
     ]
-    for pool, p in h["prior"].items():
+    for pool in sorted(h["prior"], key=lambda q: (q == "legacy_v2", q)):
+        p = h["prior"][pool]
         L.append(f"| `{pool}` | {p['worlds']} | "
                  + ", ".join(f"{k} slips: {v} worlds" for k, v in p["slips_per_world"].items())
                  + f" | {p['defects']} | "

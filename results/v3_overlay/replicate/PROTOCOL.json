@@ -1,0 +1,73 @@
+{
+ "attribution_rule": "by claimed class only; no reading of finding text, no rule chosen after the rows exist",
+ "bootstrap": "95% percentile bootstrap over pairs, 10000 resamples, random.Random('malha-v3-overlay:bootstrap:1')",
+ "cell": {
+  "arm": "agent_v2_fixed+glm-flash",
+  "episode_added": 1,
+  "episodes_per_world": 2,
+  "noise": "clean",
+  "prompt_tools_budget": "those of the arm in src/ (frozen)",
+  "runner": "scripts/run_v2_ablation.py api, unchanged"
+ },
+ "decision": "D088",
+ "episode_0": "the D078 shard files, byte for byte, as the prefix of the replicate shard files; not rerun, not rescored into a different number",
+ "extends": {
+  "decision": "D078",
+  "protocol": "results/v3_overlay/PROTOCOL.json",
+  "protocol_sha256": "8db1104b4e0a6a4d78f07b66216f0b2f5b87707825aa9e77328e0a3da8c19415"
+ },
+ "limits": [
+  "still one model family and one noise level",
+  "two episodes estimate run-to-run variance from one difference per world",
+  "episode 1 was launched hours after episode 0; only conditions inside an episode are paired in time",
+  "the overlay's description/treatment split (C2) has had no fiscal review (D068)"
+ ],
+ "min_units": 20,
+ "missing": "a seed enters a reading only when every row that reading needs is scored. Error rows are retried by rerunning, never imputed.",
+ "order": "seeds ascending, in blocks; both conditions of a block are launched together",
+ "question": "Does the D078 difference hold on a second, independent episode, and how large is the difference between two episodes on the same world?",
+ "readings": {
+  "pooled": {
+   "statistic": "mean over seeds of mean_e fp(overlay, e) - mean_e fp(control, e), e in {0, 1}, seeds with all four rows",
+   "verdict": {
+    "fewer_false_positives_on_overlay": "interval entirely below 0",
+    "inconclusive": "interval contains 0",
+    "more_false_positives_on_overlay": "interval entirely above 0",
+    "not_evaluated": "fewer than 20 complete pairs"
+   }
+  },
+  "replication": {
+   "secondary": "the D078 secondaries on episode 1: texture-linked, other classes, tp, fn, neutral loss",
+   "statistic": "mean over seeds of fp(overlay, episode 1) - fp(control, episode 1)",
+   "verdict": {
+    "fewer_false_positives_on_overlay": "interval entirely below 0",
+    "inconclusive": "interval contains 0",
+    "more_false_positives_on_overlay": "interval entirely above 0",
+    "not_evaluated": "fewer than 20 complete pairs"
+   }
+  },
+  "retest": {
+   "also_reported": "standard deviation and mean absolute value of the same-world difference, beside the standard deviation of the overlay-minus-control difference in each episode; descriptive, no verdict",
+   "reading": "the two episodes were run in different sessions, so a shift mixes agent variance with any provider change between sessions; this is why the comparison of conditions is only ever made inside one episode index or on both pooled",
+   "statistic": "per condition, mean over seeds of fp(episode 1) - fp(episode 0) on the same world",
+   "verdict": {
+    "no_shift_detected": "interval contains 0",
+    "not_evaluated": "fewer than 20 seeds",
+    "shift_between_episodes": "interval excludes 0"
+   }
+  },
+  "stability": {
+   "statistic": "mean over seeds of [fp(overlay,1) - fp(control,1)] - [fp(overlay,0) - fp(control,0)]",
+   "verdict": {
+    "effect_differs_between_episodes": "interval excludes 0",
+    "no_change_detected": "interval contains 0",
+    "not_evaluated": "fewer than 20 seeds"
+   }
+  }
+ },
+ "schema": "malha-v3-overlay-replicate-1",
+ "script": "scripts/v3_overlay_replicate.py",
+ "status": "POST HOC, exploratory. Not a registration; fixed before the first episode-1 row by being committed first. Written after the D078 result was seen: the choice to replicate was made knowing episode 0. It changes no registered hypothesis, pool, row or verdict, and it does not change D078's verdict.",
+ "stopping": "a run stops on the budget, on a provider usage window, or when every eligible pair is complete; never on a look at the result. A report on fewer pairs than are eligible is labelled interim.",
+ "worlds": "the D078 pool (results/v3_overlay/POOL_MANIFEST.json): same seeds, same eligibility, no replacement"
+}

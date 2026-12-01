@@ -2,7 +2,7 @@
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
         provenance-gate frozen-gate export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
-        hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status \
+        hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status overlay-replicate-check overlay-replicate-status \
         ci-receipt ci-receipt-check ci-observe \
         fp-readiness fp-status \
         seed521-design seed521-design-check \
@@ -55,6 +55,15 @@ overlay-check:  ## D078: design, protocol, plan and analysis are current; a samp
 
 overlay-status:  ## D078: rows, pairs and spend recorded so far
 	uv run python scripts/v3_overlay_harness.py status
+
+overlay-replicate-check:  ## D088: second-episode protocol, plan and analysis are current; the replicate shards begin with the D078 bytes
+	uv run python scripts/v3_overlay_replicate.py protocol --check
+	uv run python scripts/v3_overlay_replicate.py plan --check
+	uv run python scripts/v3_overlay_replicate.py seed
+	uv run python scripts/v3_overlay_replicate.py analyze --check
+
+overlay-replicate-status:  ## D088: episode-1 rows and added spend recorded so far
+	uv run python scripts/v3_overlay_replicate.py status
 
 seed521-design:  ## D084: rebuild the gen 3.0 design measurements (aggregate-row rule, per-injector streams; minutes; no API)
 	uv run python scripts/v3_seed521_design.py build --workers $${WORKERS:-4}

@@ -3444,3 +3444,55 @@ number is then left unused, not reassigned. Withdrawing D079 returns the
 Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
+
+## D088 (wave-4 lane `overlay-agent-harness`) — POST HOC: a second episode on the D078 overlay pairs, with a same-world retest (2026-12-01)
+
+D078 answered the question D068 left open with one episode per world and
+said so in its limits: the agent's run-to-run variance sat inside every pair
+difference, and nothing compared a world with itself. This entry adds the
+second episode and the readings that need it. Post hoc, exploratory,
+additive; not a registration, and decided after the D078 result was known.
+
+- **What was added.** `scripts/v3_overlay_replicate.py`,
+  `tests/test_v3_overlay_replicate.py`, a section in
+  `docs/V3_OVERLAY_HARNESS.md`, the generated files under
+  `results/v3_overlay/replicate/` (protocol, plan, shard rows, run journal,
+  analysis, report), and the `overlay-replicate-*` Makefile targets.
+- **What was not touched.** Nothing under `src/`, no taxonomy, contract,
+  registration, registered pool, row, table or paper source. Every file D078
+  wrote is byte-identical: its shards are read as the sealed episode-0 input,
+  its script is imported and not edited, and a test holds that its analysis
+  still rebuilds. The runner is `scripts/run_v2_ablation.py api`, unchanged.
+- **How episode 1 is added without rerunning episode 0.** The replicate shard
+  files start as byte copies of the D078 shards. The runner's resume key
+  includes the episode index, so asked for two episodes it appends only
+  episode 1. `run`, `analyze`, `status` and a test verify the prefix; `run`
+  refuses when an eligible seed has no scored episode-0 row in it.
+- **Readings fixed before any episode-1 row.**
+  `results/v3_overlay/replicate/PROTOCOL.json` names the D078 protocol by
+  hash and fixes: replication (D078's statistic, interval and verdict wording
+  on episode 1 alone), retest (episode 1 minus episode 0 on the same world,
+  per condition), pooled (both episodes), and stability (the pair difference
+  of episode 1 minus that of episode 0). The protocol commit is recorded in
+  every journal line and was pushed before the run started.
+- **Same guard as D078.** Budget cap on everything in the shard files,
+  copied rows included; probe; pool hash check against
+  `POOL_MANIFEST.json`; both conditions of a block launched together; error
+  rows retried, never imputed. Blocks were eight seeds wide here against
+  four in D078; the protocol fixes the order, not the width.
+- **Kept visible.** The retest reading is reported for both conditions with
+  true positives and loss beside false positives. A shift between episodes,
+  if the interval shows one, is stated as a shift and not explained away;
+  the two episodes ran in different sessions, so it would mix agent variance
+  with any provider change. Whatever the replication verdict is, D078's
+  verdict stands as the episode-0 result and is not rewritten.
+- **Not claimed.** Still one model family and one noise level. Not evidence
+  for or against any registered hypothesis; no registered number is
+  recomputed on overlay worlds; nothing here is cited in the paper. The
+  overlay's description/treatment split still has no fiscal review. Numbers
+  live in `results/v3_overlay/replicate/REPORT.md`, not here.
+
+Reversal clause: delete the paths above, the Makefile targets, the section in
+`docs/V3_OVERLAY_HARNESS.md` and this entry; D078 is unaffected. If a v3
+generator is registered, these rows are superseded with D078's and labelled
+as the exploratory run that preceded it.

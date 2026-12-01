@@ -119,6 +119,7 @@
 \input{tables/v22_positional_macros}
 % post hoc repricing of the substantive principal as a tax (scripts/posthoc_tax_base.py, D097)
 \input{tables/v22_tax_base_macros}
+\input{tables/v22_art12_macros}
 % tag state and decision range: generated from results/provenance/tag_audit.json
 \input{tables/provenance_macros}
 \input{tables/prereg_v3_proof_macros}
@@ -396,6 +397,17 @@ drafts did not state: it takes the document value $v_d$ itself as the principal.
 names evaded tax, and no federal rate reaches the full value of a document.
 \S\ref{sec:v22} reprices the registered v2.2 contrasts with the principal taken as a
 tax (post hoc, Table~\ref{tab:v22taxbase}).
+The art.~12 pieces are not the article's amounts in every respect either (post hoc,
+D101). They are charged unreduced and once per missed defect. The frozen contract
+makes the halved amount of the article's sole paragraph its default; the loss
+defines that factor and does not apply it. Item~I is a fine on the revenue of the
+period the bookkeeping covers, not on each defect, and the 1\% limit of item~II is
+a limit for that period. These pieces hold about \vatShareRegen{}\% of the exposure
+injected into the regenerated pool, \vatSharePresRegen{}\% in presentation fines
+alone. Charged once per world, or halved or reduced to 75\% either way, the five
+registered v2.2 contrasts keep their readings in \vatNKeptAll{} of \vatNArtOnly{}
+repricings (\texttt{results/v22/posthoc\_art12/SUMMARY.md}); the per-arm loss
+levels of every table scale with the factor and were not repriced.
 
 \begin{figure}[!htb]
 \centering
@@ -1197,8 +1209,9 @@ what base, is a legal judgment not made here. The false-positive price is held a
 its registered value, the art.~12 pieces are untouched (the presentation fine is
 still charged once per missed defect rather than once per filing period), and
 the legacy-pool tables of \S\ref{sec:results}, which use the same term, were not
-repriced. What the repricing withdraws is a description: the art.~12 amounts are
-the statute, but the term that prices the scan classes is a declared parameter
+repriced. What the repricing withdraws is a description: the art.~12 pieces use
+the article's rates, unreduced and per defect (D101), but the term that prices
+the scan classes is a declared parameter
 set above any statutory reading of it, and the H1 mean favours the hybrid only
 above a principal of about \vtbHoneSignPct{}\% of the document value. Neither
 rate named here reaches that; only their sum does, priced as tax and fine, a
@@ -1698,6 +1711,15 @@ keep their readings, the H1 mean changes sign below about \vtbHoneSignPct{}\% of
 the document value, and H5 is \vtbHfivePisVerdict{} at the PIS and COFINS rate. The
 v1, v2 and v2.1 tables use the same term and were not repriced; their rankings of
 agents against floors should be read as conditional on it.
+The art.~12 pieces are the unreduced amounts, charged per missed defect, which is
+neither the frozen contract's default nor the article's period. Repriced post hoc
+with the article's two reductions, per defect or once per world (D101), all five
+registered readings are kept (H1 \vatHoneHalfDelta{} \vatHoneHalfCI{} and H5
+\vatHfiveHalfDelta{} \vatHfiveHalfCI{} at the halved amount once per world); with
+the PIS and COFINS principal of D097 on top, H1 is \vatHonePisVerdict{}
+(\vatHonePisDelta{} \vatHonePisCI{}) and H5 \vatHfivePisVerdict{}, as under D097
+alone. Which reduction applies, and whether the two filings of a world are one
+period, are legal judgments not made here.
 
 \paragraph{Post-hoc status of v2.1.} The v2.1
 capability separation (D033) is a post-audit amended analysis after

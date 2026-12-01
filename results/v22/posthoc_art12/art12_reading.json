@@ -1,0 +1,1018 @@
+{
+  "classes_with_an_art12_piece": {
+    "apuracao_vs_dre": "operation",
+    "coa_referencial_gap": "presentation",
+    "control_total_forgery": "presentation",
+    "duplicate_posting": "operation",
+    "j100_vs_i155_break": "operation",
+    "layout_violation": "presentation",
+    "nfe_value_mismatch": "operation",
+    "participant_master_break": "presentation",
+    "scan_value_alteration": "operation_plus_autuacao",
+    "sequence_gap": "presentation",
+    "unbalanced_entry": "presentation",
+    "unrecorded_nfe": "operation_plus_autuacao"
+  },
+  "contract_versus_code_versus_statute": {
+    "contract_default": "so the **0.5 factor is the default profile**",
+    "contract_intimacao": "×0.25 when inside the intimação deadline",
+    "contract_intimacao_factor_matches_statute": false,
+    "contract_presentation_row": "| presentation | 0.5% × receita_bruta_periodo |",
+    "defects_checked_equal_at_factor_1": 9317,
+    "frozen_constant": "PRE_PROCEDURE_FACTOR",
+    "frozen_constant_value": 0.5,
+    "occurrences_of_the_constant_in_the_frozen_loss": 1,
+    "statute_intimacao_factor": 0.75,
+    "the_constant_is_applied_by_the_frozen_loss": false
+  },
+  "decision_entry": "docs/DECISIONS.md D101",
+  "exposure_composition": {
+    "legacy_v2": {
+      "defects": 71,
+      "defects_where_the_1pct_cap_binds": 0,
+      "defects_with_an_art12_piece": 44,
+      "exposure_in_art12_pieces_brl": 597486.33235,
+      "exposure_in_presentation_fines_brl": 530727.22585,
+      "exposure_once_per_world_brl": 1062170.56,
+      "exposure_registered_brl": 1172583.5,
+      "presentation_defects": 18,
+      "share_in_art12_pieces": 0.5095,
+      "share_in_presentation_fines": 0.4526,
+      "worlds": 30,
+      "worlds_where_once_per_world_lowers_the_injected_exposure": 4,
+      "worlds_with_more_than_one_presentation_defect": 4
+    },
+    "v22": {
+      "defects": 123,
+      "defects_where_the_1pct_cap_binds": 0,
+      "defects_with_an_art12_piece": 61,
+      "exposure_in_art12_pieces_brl": 867143.7054,
+      "exposure_in_presentation_fines_brl": 766555.1844,
+      "exposure_once_per_world_brl": 1528691.82,
+      "exposure_registered_brl": 1585809.67,
+      "presentation_defects": 25,
+      "share_in_art12_pieces": 0.5468,
+      "share_in_presentation_fines": 0.4834,
+      "worlds": 60,
+      "worlds_where_once_per_world_lowers_the_injected_exposure": 2,
+      "worlds_with_more_than_one_presentation_defect": 2
+    },
+    "v22_subtle": {
+      "defects": 75,
+      "defects_where_the_1pct_cap_binds": 0,
+      "defects_with_an_art12_piece": 12,
+      "exposure_in_art12_pieces_brl": 192498.11195,
+      "exposure_in_presentation_fines_brl": 182842.96445,
+      "exposure_once_per_world_brl": 708496.83,
+      "exposure_registered_brl": 708496.81,
+      "presentation_defects": 6,
+      "share_in_art12_pieces": 0.2717,
+      "share_in_presentation_fines": 0.2581,
+      "worlds": 30,
+      "worlds_where_once_per_world_lowers_the_injected_exposure": 0,
+      "worlds_with_more_than_one_presentation_defect": 0
+    }
+  },
+  "factors": {
+    "f050": {
+      "factor": 0.5,
+      "label": "halved (par. un., I)"
+    },
+    "f075": {
+      "factor": 0.75,
+      "label": "reduced to 75% (par. un., II)"
+    },
+    "f100": {
+      "factor": 1.0,
+      "label": "unreduced"
+    }
+  },
+  "generated_by": "scripts/posthoc_art12_reading.py",
+  "hypotheses": {
+    "H1": {
+      "a": "ocr_rules_book4",
+      "b": "agent_v2_vlm_book4+glm-flash",
+      "noise": "noisy_scan",
+      "pool": "v22",
+      "slice": "all"
+    },
+    "H2": {
+      "a": "agent_v2_vlm+glm-flash",
+      "b": "ocr_rules_book4_vlm",
+      "noise": "noisy_scan",
+      "pool": "v22",
+      "slice": "all"
+    },
+    "H3": {
+      "a": "agent_v2_fixed+glm-flash",
+      "b": "agent_v2_vlm+glm-flash",
+      "noise": "noisy_scan",
+      "pool": "v22",
+      "slice": "scan_classes"
+    },
+    "H4": {
+      "a": "ocr_rules_book4_reocr",
+      "b": "ocr_rules_book4_deskew",
+      "noise": "noisy_scan",
+      "pool": "v22",
+      "slice": "all"
+    },
+    "H5": {
+      "a": "ocr_rules_book4",
+      "b": "agent_v2_fixed+glm-flash",
+      "noise": "clean",
+      "pool": "v22_subtle",
+      "slice": "all"
+    }
+  },
+  "inputs": {
+    "contract": {
+      "path": "CONTRACTS.md",
+      "sha256": "9888740aa0e3432b8b5e4a732fd5b9a1c2f406c23a98f004aa3bb8d31272abbb"
+    },
+    "episodes": {
+      "path": "results/v22/episodes_v22.jsonl",
+      "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+    },
+    "frozen_loss": {
+      "path": "src/malha/eval/loss.py",
+      "sha256": "9431fd8266e72077f48b1fa6ec4baa74eb6603a831d3717578fad433594747f6"
+    },
+    "registered_analysis": {
+      "path": "results/v22/registered_analysis.json",
+      "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+    }
+  },
+  "limits": [
+    "Post hoc: the readings were chosen after the registered results and the D097 repricing were seen.",
+    "The factor is not separable from a probability that the art. 12 fine is assessed. The frozen loss prices that probability at one and P(autuacao) at 0.05 to 0.40; no reading here changes that asymmetry except through f.",
+    "Which reduction applies to a defect that was filed and then found is a legal judgment not made here: both factors of the paragrafo unico are applied to every class with an art. 12 piece.",
+    "'Once per world' treats the ECD and the EFD-Contribuicoes of a world as one filing with the annual revenue as base. Two filings would give up to two presentation fines; a monthly EFD-Contribuicoes base, which the committed rows do not carry, would lower the fine on that file.",
+    "Whether the art. 12, II fine is charged together with the 75% fine on the same operation is not examined.",
+    "The price of a false positive is held at the registered R$250.",
+    "Only the five registered primary contrasts of v2.2 are repriced. The legacy-pool (v1, v2, v2.1) tables use the same art. 12 pieces and were not.",
+    "Not reviewed by a tax professional."
+  ],
+  "not_a_registered_reading": "No registered point, interval or decision is changed (registered_analysis.json). The readings were chosen after the registered results and the D097 repricing were seen; they reprice committed rows and run no episode.",
+  "readings": [
+    {
+      "aggregation": "per_defect",
+      "factor": 1.0,
+      "hypotheses": {
+        "H1": {
+          "ci95": [
+            -94.64516666666667,
+            1608.7123333333334
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 4514.484333333334,
+          "mean_b": 3835.215166666667,
+          "n_a_cheaper": 45,
+          "n_b_cheaper": 9,
+          "n_tied": 6,
+          "n_worlds": 60,
+          "point": 679.2691666666667,
+          "same_reading_as_registered": true
+        },
+        "H2": {
+          "ci95": [
+            4155.242166666667,
+            9850.609666666667
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 7458.437333333333,
+          "mean_b": 681.852,
+          "n_a_cheaper": 0,
+          "n_b_cheaper": 53,
+          "n_tied": 7,
+          "n_worlds": 60,
+          "point": 6776.585333333333,
+          "same_reading_as_registered": true
+        },
+        "H3": {
+          "ci95": [
+            -1903.6941666666667,
+            2051.184333333333
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 5419.763,
+          "mean_b": 5422.479666666667,
+          "n_a_cheaper": 21,
+          "n_b_cheaper": 20,
+          "n_tied": 19,
+          "n_worlds": 60,
+          "point": -2.716666666666667,
+          "same_reading_as_registered": true
+        },
+        "H4": {
+          "ci95": [
+            918.8795,
+            4369.835666666667
+          ],
+          "decision": "effect_detected",
+          "excludes_zero": true,
+          "mean_a": 4514.484333333334,
+          "mean_b": 2058.9245,
+          "n_a_cheaper": 1,
+          "n_b_cheaper": 20,
+          "n_tied": 39,
+          "n_worlds": 60,
+          "point": 2455.5598333333332,
+          "same_reading_as_registered": true
+        },
+        "H5": {
+          "ci95": [
+            3481.106333333333,
+            11841.461666666666
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 15425.645666666667,
+          "mean_b": 7911.871,
+          "n_a_cheaper": 12,
+          "n_b_cheaper": 18,
+          "n_tied": 0,
+          "n_worlds": 30,
+          "point": 7513.774666666666,
+          "same_reading_as_registered": true
+        }
+      },
+      "key": "registered",
+      "label": "as registered: unreduced, per missed defect",
+      "multiplier": 1.0,
+      "status": "registered",
+      "tau_name": null
+    },
+    {
+      "aggregation": "per_defect",
+      "factor": 0.75,
+      "hypotheses": {
+        "H1": {
+          "ci95": [
+            -107.26366666666667,
+            1553.9403333333332
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 4239.3305,
+          "mean_b": 3590.9405,
+          "n_a_cheaper": 45,
+          "n_b_cheaper": 9,
+          "n_tied": 6,
+          "n_worlds": 60,
+          "point": 648.39,
+          "same_reading_as_registered": true
+        },
+        "H2": {
+          "ci95": [
+            4115.241666666667,
+            9695.6995
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 7189.068,
+          "mean_b": 518.6806666666666,
+          "n_a_cheaper": 0,
+          "n_b_cheaper": 53,
+          "n_tied": 7,
+          "n_worlds": 60,
+          "point": 6670.387333333333,
+          "same_reading_as_registered": true
+        },
+        "H3": {
+          "ci95": [
+            -1913.7813333333334,
+            1958.1095
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 5281.934833333334,
+          "mean_b": 5316.281666666667,
+          "n_a_cheaper": 21,
+          "n_b_cheaper": 20,
+          "n_tied": 19,
+          "n_worlds": 60,
+          "point": -34.346833333333336,
+          "same_reading_as_registered": true
+        },
+        "H4": {
+          "ci95": [
+            891.2905,
+            4205.9955
+          ],
+          "decision": "effect_detected",
+          "excludes_zero": true,
+          "mean_a": 4239.3305,
+          "mean_b": 1871.1728333333333,
+          "n_a_cheaper": 1,
+          "n_b_cheaper": 20,
+          "n_tied": 39,
+          "n_worlds": 60,
+          "point": 2368.1576666666665,
+          "same_reading_as_registered": true
+        },
+        "H5": {
+          "ci95": [
+            3499.9893333333334,
+            11854.316333333334
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 15425.645666666667,
+          "mean_b": 7891.202333333334,
+          "n_a_cheaper": 12,
+          "n_b_cheaper": 18,
+          "n_tied": 0,
+          "n_worlds": 30,
+          "point": 7534.443333333334,
+          "same_reading_as_registered": true
+        }
+      },
+      "key": "f075.per_defect",
+      "label": "reduced to 75% (par. un., II), per missed defect",
+      "multiplier": 1.0,
+      "status": "post_hoc",
+      "tau_name": null
+    },
+    {
+      "aggregation": "per_defect",
+      "factor": 0.5,
+      "hypotheses": {
+        "H1": {
+          "ci95": [
+            -118.96416666666667,
+            1500.6746666666666
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 3964.1766666666667,
+          "mean_b": 3346.666,
+          "n_a_cheaper": 45,
+          "n_b_cheaper": 9,
+          "n_tied": 6,
+          "n_worlds": 60,
+          "point": 617.5106666666667,
+          "same_reading_as_registered": true
+        },
+        "H2": {
+          "ci95": [
+            4066.657,
+            9506.497333333333
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 6919.698833333333,
+          "mean_b": 355.5095,
+          "n_a_cheaper": 0,
+          "n_b_cheaper": 53,
+          "n_tied": 7,
+          "n_worlds": 60,
+          "point": 6564.189333333334,
+          "same_reading_as_registered": true
+        },
+        "H3": {
+          "ci95": [
+            -1917.0133333333333,
+            1879.5865
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 5144.106666666667,
+          "mean_b": 5210.083666666666,
+          "n_a_cheaper": 21,
+          "n_b_cheaper": 20,
+          "n_tied": 19,
+          "n_worlds": 60,
+          "point": -65.977,
+          "same_reading_as_registered": true
+        },
+        "H4": {
+          "ci95": [
+            863.1561666666666,
+            4044.686
+          ],
+          "decision": "effect_detected",
+          "excludes_zero": true,
+          "mean_a": 3964.1766666666667,
+          "mean_b": 1683.4211666666667,
+          "n_a_cheaper": 1,
+          "n_b_cheaper": 20,
+          "n_tied": 39,
+          "n_worlds": 60,
+          "point": 2280.7555,
+          "same_reading_as_registered": true
+        },
+        "H5": {
+          "ci95": [
+            3530.009666666667,
+            11865.903333333334
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 15425.645666666667,
+          "mean_b": 7870.533666666666,
+          "n_a_cheaper": 12,
+          "n_b_cheaper": 18,
+          "n_tied": 0,
+          "n_worlds": 30,
+          "point": 7555.112,
+          "same_reading_as_registered": true
+        }
+      },
+      "key": "f050.per_defect",
+      "label": "halved (par. un., I), per missed defect",
+      "multiplier": 1.0,
+      "status": "post_hoc",
+      "tau_name": null
+    },
+    {
+      "aggregation": "per_world",
+      "factor": 1.0,
+      "hypotheses": {
+        "H1": {
+          "ci95": [
+            -94.64516666666667,
+            1608.7123333333334
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 4514.484333333334,
+          "mean_b": 3835.215166666667,
+          "n_a_cheaper": 45,
+          "n_b_cheaper": 9,
+          "n_tied": 6,
+          "n_worlds": 60,
+          "point": 679.2691666666667,
+          "same_reading_as_registered": true
+        },
+        "H2": {
+          "ci95": [
+            4155.242166666667,
+            9850.610166666667
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 7458.4375,
+          "mean_b": 681.852,
+          "n_a_cheaper": 0,
+          "n_b_cheaper": 53,
+          "n_tied": 7,
+          "n_worlds": 60,
+          "point": 6776.5855,
+          "same_reading_as_registered": true
+        },
+        "H3": {
+          "ci95": [
+            -1903.6941666666667,
+            2051.184333333333
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 5419.763,
+          "mean_b": 5422.479666666667,
+          "n_a_cheaper": 21,
+          "n_b_cheaper": 20,
+          "n_tied": 19,
+          "n_worlds": 60,
+          "point": -2.716666666666667,
+          "same_reading_as_registered": true
+        },
+        "H4": {
+          "ci95": [
+            918.8795,
+            4369.835666666667
+          ],
+          "decision": "effect_detected",
+          "excludes_zero": true,
+          "mean_a": 4514.484333333334,
+          "mean_b": 2058.9245,
+          "n_a_cheaper": 1,
+          "n_b_cheaper": 20,
+          "n_tied": 39,
+          "n_worlds": 60,
+          "point": 2455.5598333333332,
+          "same_reading_as_registered": true
+        },
+        "H5": {
+          "ci95": [
+            3481.1053333333334,
+            11841.461666666666
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 15425.646333333334,
+          "mean_b": 7911.8713333333335,
+          "n_a_cheaper": 12,
+          "n_b_cheaper": 18,
+          "n_tied": 0,
+          "n_worlds": 30,
+          "point": 7513.775,
+          "same_reading_as_registered": true
+        }
+      },
+      "key": "f100.per_world",
+      "label": "unreduced, once per world",
+      "multiplier": 1.0,
+      "status": "post_hoc",
+      "tau_name": null
+    },
+    {
+      "aggregation": "per_world",
+      "factor": 0.75,
+      "hypotheses": {
+        "H1": {
+          "ci95": [
+            -107.26366666666667,
+            1553.9403333333332
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 4239.3305,
+          "mean_b": 3590.9405,
+          "n_a_cheaper": 45,
+          "n_b_cheaper": 9,
+          "n_tied": 6,
+          "n_worlds": 60,
+          "point": 648.39,
+          "same_reading_as_registered": true
+        },
+        "H2": {
+          "ci95": [
+            4115.241666666667,
+            9695.699666666667
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 7189.068166666667,
+          "mean_b": 518.6806666666666,
+          "n_a_cheaper": 0,
+          "n_b_cheaper": 53,
+          "n_tied": 7,
+          "n_worlds": 60,
+          "point": 6670.3875,
+          "same_reading_as_registered": true
+        },
+        "H3": {
+          "ci95": [
+            -1913.7813333333334,
+            1958.1095
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 5281.934833333334,
+          "mean_b": 5316.281666666667,
+          "n_a_cheaper": 21,
+          "n_b_cheaper": 20,
+          "n_tied": 19,
+          "n_worlds": 60,
+          "point": -34.346833333333336,
+          "same_reading_as_registered": true
+        },
+        "H4": {
+          "ci95": [
+            891.2905,
+            4205.9955
+          ],
+          "decision": "effect_detected",
+          "excludes_zero": true,
+          "mean_a": 4239.3305,
+          "mean_b": 1871.1728333333333,
+          "n_a_cheaper": 1,
+          "n_b_cheaper": 20,
+          "n_tied": 39,
+          "n_worlds": 60,
+          "point": 2368.1576666666665,
+          "same_reading_as_registered": true
+        },
+        "H5": {
+          "ci95": [
+            3499.9886666666666,
+            11854.317333333332
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 15425.646333333334,
+          "mean_b": 7891.202666666667,
+          "n_a_cheaper": 12,
+          "n_b_cheaper": 18,
+          "n_tied": 0,
+          "n_worlds": 30,
+          "point": 7534.443666666667,
+          "same_reading_as_registered": true
+        }
+      },
+      "key": "f075.per_world",
+      "label": "reduced to 75% (par. un., II), once per world",
+      "multiplier": 1.0,
+      "status": "post_hoc",
+      "tau_name": null
+    },
+    {
+      "aggregation": "per_world",
+      "factor": 0.5,
+      "hypotheses": {
+        "H1": {
+          "ci95": [
+            -118.96416666666667,
+            1500.6746666666666
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 3964.1766666666667,
+          "mean_b": 3346.666,
+          "n_a_cheaper": 45,
+          "n_b_cheaper": 9,
+          "n_tied": 6,
+          "n_worlds": 60,
+          "point": 617.5106666666667,
+          "same_reading_as_registered": true
+        },
+        "H2": {
+          "ci95": [
+            4066.6568333333335,
+            9506.4975
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 6919.699166666666,
+          "mean_b": 355.5095,
+          "n_a_cheaper": 0,
+          "n_b_cheaper": 53,
+          "n_tied": 7,
+          "n_worlds": 60,
+          "point": 6564.189666666667,
+          "same_reading_as_registered": true
+        },
+        "H3": {
+          "ci95": [
+            -1917.0133333333333,
+            1879.5865
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 5144.106666666667,
+          "mean_b": 5210.083666666666,
+          "n_a_cheaper": 21,
+          "n_b_cheaper": 20,
+          "n_tied": 19,
+          "n_worlds": 60,
+          "point": -65.977,
+          "same_reading_as_registered": true
+        },
+        "H4": {
+          "ci95": [
+            863.1561666666666,
+            4044.686
+          ],
+          "decision": "effect_detected",
+          "excludes_zero": true,
+          "mean_a": 3964.1766666666667,
+          "mean_b": 1683.4211666666667,
+          "n_a_cheaper": 1,
+          "n_b_cheaper": 20,
+          "n_tied": 39,
+          "n_worlds": 60,
+          "point": 2280.7555,
+          "same_reading_as_registered": true
+        },
+        "H5": {
+          "ci95": [
+            3530.0093333333334,
+            11865.903666666667
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 15425.646333333334,
+          "mean_b": 7870.534,
+          "n_a_cheaper": 12,
+          "n_b_cheaper": 18,
+          "n_tied": 0,
+          "n_worlds": 30,
+          "point": 7555.1123333333335,
+          "same_reading_as_registered": true
+        }
+      },
+      "key": "f050.per_world",
+      "label": "halved (par. un., I), once per world",
+      "multiplier": 1.0,
+      "status": "post_hoc",
+      "tau_name": null
+    },
+    {
+      "aggregation": "per_world",
+      "factor": 0.5,
+      "hypotheses": {
+        "H1": {
+          "ci95": [
+            -349.2511666666667,
+            438.86383333333333
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 2078.826666666667,
+          "mean_b": 2067.5491666666667,
+          "n_a_cheaper": 46,
+          "n_b_cheaper": 8,
+          "n_tied": 6,
+          "n_worlds": 60,
+          "point": 11.2775,
+          "same_reading_as_registered": true
+        },
+        "H2": {
+          "ci95": [
+            2029.156,
+            4548.337333333333
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 3537.3265,
+          "mean_b": 355.5095,
+          "n_a_cheaper": 0,
+          "n_b_cheaper": 53,
+          "n_tied": 7,
+          "n_worlds": 60,
+          "point": 3181.817,
+          "same_reading_as_registered": true
+        },
+        "H3": {
+          "ci95": [
+            -837.2436666666666,
+            923.9983333333333
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 2459.291833333333,
+          "mean_b": 2447.1975,
+          "n_a_cheaper": 21,
+          "n_b_cheaper": 20,
+          "n_tied": 19,
+          "n_worlds": 60,
+          "point": 12.094333333333333,
+          "same_reading_as_registered": true
+        },
+        "H4": {
+          "ci95": [
+            441.08933333333334,
+            1970.419
+          ],
+          "decision": "effect_detected",
+          "excludes_zero": true,
+          "mean_a": 2078.826666666667,
+          "mean_b": 957.73,
+          "n_a_cheaper": 1,
+          "n_b_cheaper": 20,
+          "n_tied": 39,
+          "n_worlds": 60,
+          "point": 1121.0966666666666,
+          "same_reading_as_registered": true
+        },
+        "H5": {
+          "ci95": [
+            1265.6306666666667,
+            4916.204
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 6681.050333333334,
+          "mean_b": 3649.735,
+          "n_a_cheaper": 15,
+          "n_b_cheaper": 15,
+          "n_tied": 0,
+          "n_worlds": 30,
+          "point": 3031.3153333333335,
+          "same_reading_as_registered": true
+        }
+      },
+      "key": "f050.per_world.all_four",
+      "label": "halved (par. un., I), once per world; principal IRPJ+CSLL+PIS+COFINS (D097)",
+      "multiplier": 0.4325,
+      "status": "post_hoc",
+      "tau_name": "all_four"
+    },
+    {
+      "aggregation": "per_world",
+      "factor": 0.5,
+      "hypotheses": {
+        "H1": {
+          "ci95": [
+            -390.0468333333333,
+            266.37416666666667
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 1771.5228333333334,
+          "mean_b": 1859.0588333333333,
+          "n_a_cheaper": 46,
+          "n_b_cheaper": 8,
+          "n_tied": 6,
+          "n_worlds": 60,
+          "point": -87.536,
+          "same_reading_as_registered": true
+        },
+        "H2": {
+          "ci95": [
+            1696.4851666666666,
+            3737.849166666667
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 2986.015,
+          "mean_b": 355.5095,
+          "n_a_cheaper": 0,
+          "n_b_cheaper": 53,
+          "n_tied": 7,
+          "n_worlds": 60,
+          "point": 2630.5055,
+          "same_reading_as_registered": true
+        },
+        "H3": {
+          "ci95": [
+            -658.4418333333333,
+            771.2905
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 2021.6791666666666,
+          "mean_b": 1996.8596666666667,
+          "n_a_cheaper": 21,
+          "n_b_cheaper": 20,
+          "n_tied": 19,
+          "n_worlds": 60,
+          "point": 24.8195,
+          "same_reading_as_registered": true
+        },
+        "H4": {
+          "ci95": [
+            371.27183333333335,
+            1630.9546666666668
+          ],
+          "decision": "effect_detected",
+          "excludes_zero": true,
+          "mean_a": 1771.5228333333334,
+          "mean_b": 839.4453333333333,
+          "n_a_cheaper": 1,
+          "n_b_cheaper": 20,
+          "n_tied": 39,
+          "n_worlds": 60,
+          "point": 932.0775,
+          "same_reading_as_registered": true
+        },
+        "H5": {
+          "ci95": [
+            897.7323333333334,
+            3788.093
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 5255.719666666667,
+          "mean_b": 2961.7643333333335,
+          "n_a_cheaper": 15,
+          "n_b_cheaper": 15,
+          "n_tied": 0,
+          "n_worlds": 30,
+          "point": 2293.9553333333333,
+          "same_reading_as_registered": true
+        }
+      },
+      "key": "f050.per_world.irpj_csll",
+      "label": "halved (par. un., I), once per world; principal IRPJ+CSLL (D097)",
+      "multiplier": 0.34,
+      "status": "post_hoc",
+      "tau_name": "irpj_csll"
+    },
+    {
+      "aggregation": "per_world",
+      "factor": 0.5,
+      "hypotheses": {
+        "H1": {
+          "ci95": [
+            -505.70216666666664,
+            -181.95166666666665
+          ],
+          "decision": "opposite_direction",
+          "excludes_zero": true,
+          "mean_a": 949.2778333333333,
+          "mean_b": 1301.2061666666666,
+          "n_a_cheaper": 46,
+          "n_b_cheaper": 8,
+          "n_tied": 6,
+          "n_worlds": 60,
+          "point": -351.92833333333334,
+          "same_reading_as_registered": false
+        },
+        "H2": {
+          "ci95": [
+            796.0828333333334,
+            1592.4665
+          ],
+          "decision": "supported_direction",
+          "excludes_zero": true,
+          "mean_a": 1510.8833333333334,
+          "mean_b": 355.5095,
+          "n_a_cheaper": 0,
+          "n_b_cheaper": 53,
+          "n_tied": 7,
+          "n_worlds": 60,
+          "point": 1155.3738333333333,
+          "same_reading_as_registered": true
+        },
+        "H3": {
+          "ci95": [
+            -191.33183333333332,
+            365.64983333333333
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 850.7686666666667,
+          "mean_b": 791.9001666666667,
+          "n_a_cheaper": 21,
+          "n_b_cheaper": 20,
+          "n_tied": 19,
+          "n_worlds": 60,
+          "point": 58.8685,
+          "same_reading_as_registered": true
+        },
+        "H4": {
+          "ci95": [
+            183.215,
+            727.4971666666667
+          ],
+          "decision": "effect_detected",
+          "excludes_zero": true,
+          "mean_a": 949.2778333333333,
+          "mean_b": 522.9548333333333,
+          "n_a_cheaper": 0,
+          "n_b_cheaper": 21,
+          "n_tied": 39,
+          "n_worlds": 60,
+          "point": 426.323,
+          "same_reading_as_registered": true
+        },
+        "H5": {
+          "ci95": [
+            -106.095,
+            764.3096666666667
+          ],
+          "decision": "not_resolved",
+          "excludes_zero": false,
+          "mean_a": 1441.997,
+          "mean_b": 1120.975,
+          "n_a_cheaper": 15,
+          "n_b_cheaper": 15,
+          "n_tied": 0,
+          "n_worlds": 30,
+          "point": 321.022,
+          "same_reading_as_registered": false
+        }
+      },
+      "key": "f050.per_world.pis_cofins",
+      "label": "halved (par. un., I), once per world; principal PIS+COFINS (D097)",
+      "multiplier": 0.0925,
+      "status": "post_hoc",
+      "tau_name": "pis_cofins"
+    }
+  ],
+  "schema": "malha-v22-posthoc-art12-reading-1",
+  "sign_change": {
+    "H1": {
+      "delta_at_factor_0": 555.7523333333334,
+      "delta_at_factor_1": 679.2691666666667,
+      "sign_change_factor": null
+    },
+    "H2": {
+      "delta_at_factor_0": 6351.7936666666665,
+      "delta_at_factor_1": 6776.585333333333,
+      "sign_change_factor": null
+    },
+    "H3": {
+      "delta_at_factor_0": -129.2375,
+      "delta_at_factor_1": -2.716666666666667,
+      "sign_change_factor": null
+    },
+    "H4": {
+      "delta_at_factor_0": 2105.9513333333334,
+      "delta_at_factor_1": 2455.5598333333332,
+      "sign_change_factor": null
+    },
+    "H5": {
+      "delta_at_factor_0": 7596.448666666666,
+      "delta_at_factor_1": 7513.774666666666,
+      "sign_change_factor": null
+    }
+  },
+  "status": "post_hoc",
+  "statute": {
+    "article": "Lei 8.218/1991, art. 12 (wording of Lei 13.670/2018)",
+    "item_I": "multa equivalente a 0,5% (meio por cento) do valor da receita bruta da pessoa jurídica no período a que se refere a escrituração aos que não atenderem aos requisitos para a apresentação dos registros e respectivos arquivos",
+    "item_II": "multa equivalente a 5% (cinco por cento) sobre o valor da operação correspondente, limitada a 1% (um por cento) do valor da receita bruta da pessoa jurídica no período a que se refere a escrituração, aos que omitirem ou prestarem incorretamente as informações referentes aos registros e respectivos arquivos",
+    "page_sha256": "ef63741afba81431acaeddaf7f70da151669de3146f3491bbdad99e74c67a7dd",
+    "paragrafo_unico": "Para as pessoas jurídicas que utilizarem o Sistema Público de Escrituração Digital, as multas de que tratam o caput deste artigo serão reduzidas: I - à metade, quando a obrigação for cumprida após o prazo, mas antes de qualquer procedimento de ofício; e II - a 75% (setenta e cinco por cento), se a obrigação for cumprida no prazo fixado em intimação.",
+    "retrieved": "2026-12-01",
+    "source": "Camara dos Deputados, texto atualizado",
+    "source_url": "https://www2.camara.leg.br/legin/fed/lei/1991/lei-8218-29-agosto-1991-372129-normaatualizada-pl.html"
+  },
+  "what_is_varied": "A factor f on the art. 12 pieces (presentation; the 5% of the operation with its 1% cap, alone or inside operation_plus_autuacao) and whether they are charged per missed defect or once per world. The P_aut term and the false-positive price are as registered; the joint rows multiply the P_aut term by the D097 tax-and-fine multiplier."
+}

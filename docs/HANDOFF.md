@@ -30,6 +30,12 @@
 >   names evaded tax. With the principal taken as a tax, H2 and H4 keep their
 >   readings and H1 and H5 do not at every rate. A later registration must fix the
 >   principal per class before a pool is seen.
+>   The art. 12 pieces are not the article's amounts either (post hoc, D101,
+>   `results/v22/posthoc_art12/SUMMARY.md`): they are charged unreduced and per
+>   missed defect, where `CONTRACTS.md` makes the halved amount the default and the
+>   article fines the period. Repriced, all five registered contrasts keep their
+>   readings; loss levels scale with the factor and were not repriced. A later
+>   registration must apply the reduction it states and charge the period.
 > - Still not run, and outside the registered contrasts: agent arms on the subtle
 >   slice under scan noise, the hybrid on the legacy pool, the non-flash lane, and
 >   the VLM transcripts of two cells (`confirmatory/mild_scan`, `subtle/noisy_scan`;

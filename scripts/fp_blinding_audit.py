@@ -4,7 +4,7 @@
     uv run python scripts/fp_blinding_audit.py --check         # fail if stale
     uv run python scripts/fp_blinding_audit.py guess --auditor <id>   # a person, after attesting
 
-Why this exists (docs/DECISIONS.md D088). The sheet of D064 omits arm, model and
+Why this exists (docs/DECISIONS.md D092). The sheet of D064 omits arm, model and
 mechanical category, and docs/FP_AUDIT.md says that blinding is partial because
 the claim is shown verbatim. Nothing said how partial. This script measures it
 in the two ways a blinding claim is usually tested, and neither needs a verdict:
@@ -50,14 +50,14 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/fp_blinding_audit.py"
 SCHEMA = "malha-v22-fp-blinding-1"
-DECISION = "D088"
+DECISION = "D092"
 FP = REPO / "results" / "v22" / "fp_audit"
 OUT_DIR = "results/v22/fp_audit/blinding"
 GUESS_DIR = FP / "blinding"
 SHEET = FP / "sheets" / "sheet_primary.csv"
 KEY = FP / "sheets" / "key.csv"
 
-# Fixed by D088 before any verdict or guess exists.
+# Fixed by D092 before any verdict or guess exists.
 N_PERMUTATIONS = 200
 PERMUTATION_SEED = 20261201
 MIN_DOC_FREQ = 2                      # a feature seen on fewer items is dropped

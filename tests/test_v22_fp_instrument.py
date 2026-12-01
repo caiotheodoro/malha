@@ -157,7 +157,7 @@ def test_live_check_compares_image_hashes(tmp_path):
     assert any(x.startswith(it["ev"]["fp_id"]) for x in lv["images_differing"])
 
 
-# ---------------------------------------------------------------- live receipt (D088)
+# ---------------------------------------------------------------- live receipt (D092)
 def test_committed_live_receipt_is_complete_and_about_this_evidence():
     assert R.live_receipt_problems() == []
     rec = json.loads((REPO / R.LIVE_RECEIPT).read_text())

@@ -1,5 +1,5 @@
 {
- "decision": "D088",
+ "decision": "D092",
  "evidential_status": "a measurement of the review instrument. It holds no verdict, says nothing about whether any claim is right, and is not a result about any arm's accuracy",
  "generated_by": "scripts/fp_blinding_audit.py",
  "inputs": {

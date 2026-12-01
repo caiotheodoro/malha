@@ -1,5 +1,5 @@
 {
- "decision": "D088",
+ "decision": "D092",
  "evidential_status": "a record that one regeneration of the worlds reproduced the committed world hashes and the scan images the evidence was built from. It holds no verdict and no result about any arm",
  "generated_by": "scripts/fp_review.py readiness --pool <scratch> --receipt",
  "limits": "one run on one machine; it does not show that another machine or another Tesseract build produces the same images. Offline, `readiness --check` only verifies that this record is about the evidence as committed now",

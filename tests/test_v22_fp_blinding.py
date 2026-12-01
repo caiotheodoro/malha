@@ -1,4 +1,4 @@
-"""How blind the blind sheet is (D088): the program guess and the reviewers' guess.
+"""How blind the blind sheet is (D092): the program guess and the reviewers' guess.
 
 No answer in this file is a person's and none is a judgment of a claim. The scripted
 terminal answers and the guess sheets below are fixtures in a temporary directory, chosen
@@ -86,7 +86,7 @@ def test_report_names_no_item_no_cue_and_no_verdict():
     assert not any(c in text or c in md for c in C.CODES)
     assert "w=" not in text and "class=" not in text and "rec=" not in text
     assert rep["reviewer_guess"]["status"] == "not_done"
-    assert rep["status"] == "post_hoc" and rep["decision"] == "D088"
+    assert rep["status"] == "post_hoc" and rep["decision"] == "D092"
 
 
 def test_features_read_blind_columns_only():

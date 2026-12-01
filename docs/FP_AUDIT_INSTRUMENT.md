@@ -15,12 +15,12 @@ Counts quoted nowhere on this page: they are in
 | step | who | command | writes |
 |---|---|---|---|
 | 1. Is the evidence complete? | program | `fp_review.py readiness` (`--check` in the rebuild) | `instrument/READINESS.{json,md}`, `checklists.jsonl` |
-| 2. Are the images the ones the evidence was built from? | program, needs regenerated worlds | `fp_review.py readiness --pool <scratch>` (`--receipt` to record a complete run, D088) | with `--receipt`: `instrument/LIVE_IMAGE_CHECK.{json,md}` |
+| 2. Are the images the ones the evidence was built from? | program, needs regenerated worlds | `fp_review.py readiness --pool <scratch>` (`--receipt` to record a complete run, D092) | with `--receipt`: `instrument/LIVE_IMAGE_CHECK.{json,md}` |
 | 3. Practice | each reviewer | `fp_review.py rehearse --pool <scratch>` | a log under `results/generated/` (gitignored) |
 | 4. First rater | person | `fp_review.py review --auditor <id> --pool <scratch>` | `verdicts/<id>.csv`, `<id>.session.jsonl` |
 | 5. Second rater, without seeing step 4 | another person | `fp_review.py review --auditor <id2> --sheet reliability --pool <scratch>` | `verdicts/<id2>.csv`, … |
 | 6. Attestation | each person | `fp_review.py attest --auditor <id>` | `verdicts/<id>.attest.json` |
-| 6b. Which origin did you believe each claim had? (D088) | each person, after attesting | `fp_blinding_audit.py guess --auditor <id>` | `blinding/<id>.origin_guess.csv` |
+| 6b. Which origin did you believe each claim had? (D092) | each person, after attesting | `fp_blinding_audit.py guess --auditor <id>` | `blinding/<id>.origin_guess.csv` |
 | 7. Intake check | program | `check_v22_fp_verdicts.py --strict` | — |
 | 8. Freeze the independent sheets | program | `fp_review.py reconcile lock --a <id> --b <id2>` | `reconciliation/<id>__<id2>.lock.json` |
 | 9. Discuss the disagreements | both people | `reconcile open`, fill the worksheet | `reconciliation/…worksheet.csv` |
@@ -62,7 +62,7 @@ not opened.
 names exists in the regenerated world and has the recorded SHA-256. The review
 loop repeats that comparison per item and prints the result beside the path.
 
-## A complete live check, recorded (D088)
+## A complete live check, recorded (D092)
 
 `readiness --pool <scratch> --receipt` does the image comparison for the
 sample and the practice set on a complete pool and writes what it compared to
@@ -82,7 +82,7 @@ all it can say offline: it does not look at an image. The record is one run on
 one machine. A reviewer still runs `readiness --pool` on their own pool, and
 the review loop still compares each image as it is shown.
 
-## How blind the sheet is (D088)
+## How blind the sheet is (D092)
 
 The sheet hides arm, model and mechanical category and shows the claim
 verbatim. `scripts/fp_blinding_audit.py` measures what that leaves, in two

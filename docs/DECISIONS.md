@@ -3445,7 +3445,7 @@ Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
 
-## D088 (wave-4 lane `fp-audit-instrument`) — POST HOC: the review instrument gets a committed record of a complete live image check, a check of the reading packet, and a measurement of how blind the blind sheet is; still no human verdict (2026-12-01)
+## D092 (wave-4 lane `fp-audit-instrument`) — POST HOC: the review instrument gets a committed record of a complete live image check, a check of the reading packet, and a measurement of how blind the blind sheet is; still no human verdict (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no

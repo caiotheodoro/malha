@@ -101,7 +101,7 @@ reconcile. Reconciliation never edits a sheet under `verdicts/`, so the kappa
 and the estimate below stay on the independent verdicts.
 `docs/FP_AUDIT_INSTRUMENT.md`.
 
-## Live image record and blinding measurement (D088)
+## Live image record and blinding measurement (D092)
 
 Added after D082, with no verdict entered.
 `results/v22/fp_audit/instrument/LIVE_IMAGE_CHECK.md` records one complete
@@ -138,6 +138,6 @@ and D058), not something a rebuild does on its own.
   claim text verbatim, and a finding handed over by a deterministic pre-pass
   can name the rule that produced it.
   How partial is measured by a program in
-  `results/v22/fp_audit/blinding/BLINDING_AUDIT.md` (D088): read it before
+  `results/v22/fp_audit/blinding/BLINDING_AUDIT.md` (D092): read it before
   comparing verdicts on pre-pass findings with verdicts on the model's.
 - The `deepseek` cell is partial and is in the population for completeness.

@@ -389,7 +389,7 @@ def live_check(pool: Path, which: str = "sample") -> dict:
 
 
 # ---------------------------------------------------------------------------
-# receipt of one complete live check (D088): what was compared, not where or when
+# receipt of one complete live check (D092): what was compared, not where or when
 # ---------------------------------------------------------------------------
 LIVE_RECEIPT = f"{OUT_DIR}/LIVE_IMAGE_CHECK.json"
 LIVE_RECEIPT_MD = f"{OUT_DIR}/LIVE_IMAGE_CHECK.md"
@@ -492,7 +492,7 @@ def live_receipt(pool: Path, packet: Path | None = None, workers: int = 4) -> di
                        "images_missing": lv["images_missing"],
                        "images_differing": lv["images_differing"], "ok": lv["ok"]}
     rec = {
-        "schema": LIVE_SCHEMA, "status": "post_hoc", "decision": "D088",
+        "schema": LIVE_SCHEMA, "status": "post_hoc", "decision": "D092",
         "generated_by": f"{SCRIPT} readiness --pool <scratch> --receipt",
         "evidential_status": ("a record that one regeneration of the worlds reproduced the "
                               "committed world hashes and the scan images the evidence was "

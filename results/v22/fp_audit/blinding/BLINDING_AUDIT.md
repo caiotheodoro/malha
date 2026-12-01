@@ -1,6 +1,6 @@
 # False-positive hand audit: how blind is the blind sheet
 
-Written by `scripts/fp_blinding_audit.py`; do not edit. Decision entry: D088. A program tried to guess, from the columns a reviewer sees, where each sampled false positive came from. It judged no claim. Only accuracies are printed: no cue is named, so this page does not teach anyone to tell the origins apart.
+Written by `scripts/fp_blinding_audit.py`; do not edit. Decision entry: D092. A program tried to guess, from the columns a reviewer sees, where each sampled false positive came from. It judged no claim. Only accuracies are printed: no cue is named, so this page does not teach anyone to tell the origins apart.
 
 Method: Bernoulli naive Bayes, add-one smoothing, binary features; leave-one-world-out: every item of a world (pool, seed) is guessed by a model fitted without that world, at any noise level. Baseline: the most common class of the same training fold. 200 label permutations, seed 20261201; statistic: balanced accuracy; p = (b + 1) / (B + 1).
 

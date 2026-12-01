@@ -5283,7 +5283,7 @@ Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
 
-## D110 (wave-6 lane `hf-fresh-release-order-consolidation`) — `make release-order` is the verdict; `make hf-fresh` is derived from it and cannot contradict it; `--allow-stale` cannot reach an upload (2026-12-01)
+## D113 (wave-6 lane `hf-fresh-release-order-consolidation`) — `make release-order` is the verdict; `make hf-fresh` is derived from it and cannot contradict it; `--allow-stale` cannot reach an upload (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -5375,7 +5375,7 @@ Reversal clause: point the `hf-fresh` target back at
 release/$(GH_INDEX_LABEL)`, delete `fresh`, `publication` and their
 renderers from `scripts/release_ordering.py`, remove the `--dry-run`
 requirement on `--allow-stale`, restore the one changed assertion, and
-delete the D110 tests and the "Which command decides what" section. D095 and
+delete the D113 tests and the "Which command decides what" section. D095 and
 D107 are then as written. If an upload is ever made from a head this entry
 would refuse, the upload receipt and this entry disagree, and the receipt is
 what happened.

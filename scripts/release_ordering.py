@@ -44,7 +44,7 @@ it names S and a hash of the validated contents, never its own commit,
 and it lists the paths HEAD has that the published bundles lack or hold in an
 earlier state. `check` re-derives the commit-determined part and compares.
 
-Which command decides what (D110). `status` is the verdict for HEAD and the only
+Which command decides what (D113). `status` is the verdict for HEAD and the only
 one: a release head is good when it says `closed`. `fresh` (`make hf-fresh`) asks
 less, "do the committed indexes describe the source of HEAD", and is derived
 from the same reading of the tree: it says STALE exactly when `status` says
@@ -88,7 +88,7 @@ import hf_cross_gzip as cg
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-release-closure/1"
 DECISION = "D107"
-FRESH_DECISION = "D110"
+FRESH_DECISION = "D113"
 FRESH_SCHEMA = "malha-index-freshness/2"
 HF_INDEX = "release/hf-v2.2"
 GH_INDEX = "release/v22-exploratory"
@@ -358,7 +358,7 @@ def render_publication(pub: dict) -> str:
 
 
 def fresh(repo: Path = ROOT, checks: dict | None = None, env=None) -> dict:
-    """Do the committed indexes describe the source of HEAD? (D095's question, D110's reading.)
+    """Do the committed indexes describe the source of HEAD? (D095's question, D113's reading.)
 
     Derived from `status`, so the two cannot disagree: `stale` here is a source path that
     changed since the indexes' commit (the `stale` of `status`) or a preflight that quotes
@@ -705,7 +705,7 @@ def cmd_check(a) -> int:
 
 def cmd_publish(a) -> int:
     """`make hf-publish`: a closed head publishes the commit its indexes name. An upload
-    starts from a closed head only (D110): --allow-stale rehearses and cannot upload."""
+    starts from a closed head only (D113): --allow-stale rehearses and cannot upload."""
     if a.allow_stale and not a.dry_run:
         raise SystemExit(
             "--allow-stale skips the closure check, so it is accepted with --dry-run only "
@@ -744,7 +744,7 @@ def main(argv=None) -> int:
     p.add_argument("--dry-run", action="store_true", help="stop before the upload")
     p.add_argument("--allow-stale", action="store_true",
                    help="with --dry-run only: rehearse the publish of the commit the index "
-                        "names without the closure check; cannot upload (D110)")
+                        "names without the closure check; cannot upload (D113)")
     a = ap.parse_args(argv)
     return {"status": cmd_status, "fresh": cmd_fresh, "invariants": cmd_invariants,
             "close": cmd_close,

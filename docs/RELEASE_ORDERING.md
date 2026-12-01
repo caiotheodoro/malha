@@ -1,12 +1,12 @@
 # Closing a release head: the order, and what each step may name
 
-`docs/DECISIONS.md` D107, and D110 for which command decides what. The script is
+`docs/DECISIONS.md` D107, and D113 for which command decides what. The script is
 `scripts/release_ordering.py`; its tests are `tests/test_release_ordering.py`. No
 count, size or digest is typed here: they are in the generated files this page names.
 
 ## Which command decides what
 
-D110. Before it, `make hf-fresh` printed `STALE` and failed at a head that
+D113. Before it, `make hf-fresh` printed `STALE` and failed at a head that
 `make release-order` called `CLOSED`, and both were right about different questions.
 One of them had to be named the verdict and the other made unable to contradict it.
 
@@ -68,7 +68,7 @@ the checks on these files held together: `make hf-fresh` (D095) counts every pat
 outside `release/` and the preflight, so the cross-gzip receipt and the CI receipts,
 which must be committed after the index, made the index read as stale; and
 `make hf-publish` then needed `--allow-stale`, which checks nothing about the head.
-D110 changed both ends of that sentence (above).
+D113 changed both ends of that sentence (above).
 
 The rule that removes the circle: **a layer file names the source commit, or a hash of
 the tree without its own layer and the ones after it; it never names the commit that
@@ -152,12 +152,12 @@ Steps 2 and 3 do not read each other and may be swapped. Nothing else may.
 
 ## What stays as it was
 
-- `make hf-fresh` kept D095's wording until D110 and now reads the question by
+- `make hf-fresh` kept D095's wording until D113 and now reads the question by
   layers; see "Which command decides what". The function D095 added (`freshness` in
   `scripts/build_hf_artifacts.py`) is not edited and gives the first reading.
 - The publish gate of D079 is unchanged: byte equality between the rebuild and the
   committed index. `make hf-publish` does not need `--allow-stale` at a closed head,
-  and since D110 the flag cannot reach an upload.
+  and since D113 the flag cannot reach an upload.
 - `make ci-receipt-check` (D080) is unchanged.
 - None of these is part of `make validate`, for D095's reason: a branch that changes
   any source file would fail until it is closed again. The test suite holds what is

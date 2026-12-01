@@ -318,7 +318,7 @@ def test_makefile_publishes_through_the_closure_check_and_validate_is_untouched(
     for target in ("release-order", "release-order-check", "release-close", "release-closure-check"):
         assert f"\n{target}:" in mk
     assert "validate: lint test privacy-gate provenance-gate" in mk
-    fresh = mk[mk.index("\nhf-fresh:"):].split("\n\n")[0]    # D110: D095's question, read by layers
+    fresh = mk[mk.index("\nhf-fresh:"):].split("\n\n")[0]    # D113: D095's question, read by layers
     assert "scripts/release_ordering.py fresh" in fresh and "build_hf_artifacts.py" not in fresh
 
 
@@ -337,7 +337,7 @@ def test_this_branch_has_a_verdict_and_a_committed_record_is_never_taken_on_trus
             assert rec["source_commit"] == s["source_commit"]
 
 
-# ---------------------------------------------------------------- D110: one authority
+# ---------------------------------------------------------------- D113: one authority
 
 def no_credential(tmp_path) -> dict:
     return {"HF_HOME": str(tmp_path / "no-hf-home")}
@@ -492,7 +492,7 @@ def test_no_target_or_workflow_runs_the_commands_this_consolidation_replaced():
                      "HF_PUBLISH_FLAGS=--allow-stale"):
             assert gone not in text, (name, gone)
     doc = (ROOT / "docs/RELEASE_ORDERING.md").read_text()
-    assert "## Which command decides what" in doc and "D110" in doc
+    assert "## Which command decides what" in doc and "D113" in doc
     assert "`make hf-fresh` (D095) is unchanged" not in doc
 
 

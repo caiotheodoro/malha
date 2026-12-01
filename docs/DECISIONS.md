@@ -2692,7 +2692,7 @@ the ported clauses and test above, which use its macros. If the integration is
 abandoned, the worker branches are unchanged and carry their original
 numbering.
 
-## D078 — paper preflight: a generated report, three navigation corrections, deposit references regenerated (2026-11-30)
+## D085 — paper preflight: a generated report, three navigation corrections, deposit references regenerated (2026-11-30)
 
 A final read of `paper/malha.tex` and `paper/malha.pdf` was done as a program
 plus a look at every rendered page. Nothing was submitted, uploaded, deposited

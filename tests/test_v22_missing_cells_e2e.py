@@ -217,6 +217,24 @@ def test_token_cap_is_exit_5_with_spend_under_the_cap_then_resumes(cloud):
     _no_secret(t, r, r2)
 
 
+def test_stop_file_is_exit_6_with_an_end_row_then_the_same_command_resumes(cloud):
+    """D099: the stop the D091 runs lacked. The wrapper still recounts."""
+    t, run = cloud
+    stop = t / "results/generated/missing_cells.STOP"
+    stop.parent.mkdir(parents=True, exist_ok=True)
+    stop.write_text("")
+    r1 = run("--max-tokens", "40000000")
+    assert r1.returncode == 6 and "stopped between launches (exit 6" in r1.stdout
+    j = _journal(t)
+    assert j[-1]["event"] == "end" and j[-1]["exit"] == 6
+    assert j[-1]["outcomes"] == {CELL: "stop_file"} and not _rows(t)
+    assert stop.exists()
+    stop.unlink()
+    r2 = run("--max-tokens", "40000000")
+    assert r2.returncode == 0 and sorted(x["seed"] for x in _rows(t)) == SEEDS
+    _no_secret(t, r1, r2)
+
+
 def test_guard_killed_mid_line_leaves_a_run_without_end_and_resumes(cloud):
     t, run = cloud
     r1 = run("--max-tokens", "40000000", mode="kill")

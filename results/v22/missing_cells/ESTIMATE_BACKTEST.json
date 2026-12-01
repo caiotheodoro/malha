@@ -639,20 +639,6 @@
  ],
  "open_cells": [
   {
-   "id": "vlm/v22/mild_scan",
-   "list_price_usd_at_backtest_ratio_range": [
-    0.1474,
-    0.1552
-   ],
-   "pattern": "vlm_own_prefix",
-   "plan_list_price_usd_mean": 0.1492,
-   "plan_tokens_mean": 745911,
-   "tokens_at_backtest_ratio_range": [
-    735841,
-    766349
-   ]
-  },
-  {
    "id": "agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash",
    "not_backtested": "no measured cell pairs a k=1 reference on the regenerated pool with a k=3 target on the legacy pool",
    "pattern": null,

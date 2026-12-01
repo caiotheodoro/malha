@@ -4296,3 +4296,89 @@ number is then left unused, not reassigned. Withdrawing D095 returns the
 upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
 stale until it is rerun. If the integration is abandoned, the worker
 branches are unchanged and carry their original numbering.
+
+## D099 (wave-5 lane `missing-cells-measurement`) — POST HOC: the `vlm/v22/mild_scan` transcript cell is completed and its two floors are scored outside the sealed inputs; the guard gains a stop between launches (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`. No sealed
+result input is edited and no file under `results/v22/glm_agent_shards`,
+`results/v22/frontier_shards` or `results/v22/vlm_ocr_shards` is written. No
+registered point, interval, decision or status changes, and no table, macro or
+sentence of the paper or the README cites the new rows. Numbers are not
+repeated here; they are in the generated files named below.
+
+- **What was drawn, with the credential already present in the environment**
+  (never printed or written). One invocation of
+  `scripts/v22_missing_cells_cloud.sh --cells vlm/v22/mild_scan --max-usd 1
+  --canary` on a fresh clone: environment, `prepare` (the confirmatory
+  `mild_scan` pool regenerated in scratch, every world equal to its committed
+  `POOL_MANIFEST.json` hash, then linked), dry run, guarded run, recount. The
+  guarded run requested every transcript the cell still lacked and ended with
+  exit 0 and an `end` row; it wrote no error row and passed no cap. Caps,
+  charge and measured spend per launch, the commit it started from and the
+  open counts before and after are in
+  `results/v22/missing_cells/run_journal.jsonl`
+  (`scripts/v22_missing_cells.py journal --check` exits 0). The request rows
+  are appended to
+  `results/v22/missing_cells/measured/vlm_ocr_shards/usage_confirmatory.jsonl`
+  and the transcripts are under
+  `results/v22/missing_cells/measured/vlm_ocr_shards/cache/confirmatory/`.
+- **The cell is complete, and its transcripts span three sessions.** The cache
+  now holds the transcripts the lane obtained before the freeze, those of D091
+  and those of this run, on different dates through the same model route. The
+  provider may have changed the model behind the route in between, and nothing
+  here can tell. The usage rows carry no timestamp; the journal's batch rows
+  are the only clock for this run's requests.
+- **What was scored, with no model call.** `scripts/run_vlm_ocr_floor.py eval
+  --noise mild_scan --pool-root results/v22/pool/confirmatory --pool-tag
+  confirmatory --out-root results/v22/missing_cells/measured/vlm_ocr_shards
+  --seeds 601-660 --strict` wrote
+  `results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl`:
+  the two stateless VLM-OCR floors (`ocr_rules_vlm`, `ocr_rules_book4_vlm`)
+  and the three reference floors re-scored on the regenerated worlds. The
+  command then exited non-zero, as `--strict` makes it, because the four
+  Tesseract re-OCR arms have no cache under the post hoc directory; those arms
+  are not part of this cell and no row was written for them; the subtle file
+  of D081 holds the same five arms. `scripts/build_v22_missing_cells_measured.py` reads the file: counts,
+  means and how many re-scored reference rows equal the sealed ones are in
+  `results/v22/missing_cells/MEASURED.json` and
+  `docs/V22_MISSING_CELLS_MEASURED.md`. The report adds no contrast row for
+  this cell: its contrast table applies registered pairs only where an agent
+  arm was measured post hoc, and none was on `mild_scan`.
+- **Evidential status.** Post hoc and secondary. The floors are programs, so
+  the scores are reproducible from the committed transcripts without a
+  credential; the transcripts themselves are not reproducible without one.
+  `results/v22/vlm_ocr_shards/logs/finalize.sh` was not run: it writes into the
+  lane directory the sealed files were built from. The sealed episode file
+  therefore still has no `mild_scan` row for the two VLM floors, and the paper
+  still says what it said.
+- **Guard change** (`scripts/v22_missing_cells.py`; tests in
+  `tests/test_v22_missing_cells.py` and `tests/test_v22_missing_cells_e2e.py`,
+  no model call in any test). D091 named "no graceful stop other than the
+  caps" as a gap, after two of its runs were ended by terminating the runner
+  child. `run --max-wall-min <M>` now stops between launches once the elapsed
+  time plus the longest launch seen in the invocation would pass M minutes,
+  and so does the presence of a stop file (`--stop-file`, default
+  `results/generated/missing_cells.STOP`, never created or removed by the
+  guard). Both end with exit 6 and an `end` row; a launch that has started is
+  never interrupted. Batch rows carry `launch_wall_s` and the `end` row
+  `wall_s`. The transcript run above was made before this change, from the
+  commit its `start` row names.
+- **Known gaps left open.** A launch terminated from outside is still
+  journalled with zero measured spend; the wall limit is checked between
+  launches, so one launch can run past it; an overloaded-service 429 is still
+  treated as a closed window. The legacy-pool hybrid cell stays blocked (no
+  committed manifest, pool not regenerable from this tree).
+- **Not done.** The new rows are not merged into any sealed file, not added to
+  the Hugging Face or arXiv packages, and not cited in the paper.
+
+Reversal clause: delete
+`results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl`
+and the transcript files and usage rows this run added (the commit that added
+them lists them), and rerun `scripts/v22_missing_cells.py plan` and
+`scripts/build_v22_missing_cells_measured.py`; the ledger then shows the cell
+as D091 left it. The journal rows stay, as a record that the calls were made.
+The guard change can be withdrawn separately by reverting
+`scripts/v22_missing_cells.py` and `scripts/v22_missing_cells_cloud.sh` to
+their D091 state; both options are off by default and the stop file does not
+exist unless an operator creates it.

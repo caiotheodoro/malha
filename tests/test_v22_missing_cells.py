@@ -569,7 +569,7 @@ def test_committed_journal_has_no_unfinished_run_and_no_passed_cap():
         assert r["max_usd"] is not None or r["max_tokens"] is not None
 
 
-# ------------------------------------------------- provider window (D110)
+# ------------------------------------------------- provider window (D118)
 WEEKLY = ("RateLimitError: Error code: 429 - OpenCode Go usage limit reached (weekly, resets in "
           "5d 17h). To keep going now, turn on Extra Usage at https://x/console/acct-ACCOUNTID/go.")
 FIVE_H = "Error code: 429 - OpenCode Go usage limit reached (5-hour, resets in 2h 41m). More."

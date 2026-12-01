@@ -11,7 +11,7 @@
 #   1. the credential is present in the environment (its value is never
 #      echoed, logged or written);
 #   2. locked environment with the `api` extra, pinned Tesseract 5 in .tools/;
-#   2b. `window --probe` (D110): one 1-token request per model of the chosen
+#   2b. `window --probe` (D118): one 1-token request per model of the chosen
 #      cells, journalled. A closed usage window ends the script here with exit
 #      75, before any pool is regenerated, so asking again later costs one
 #      request and no pool build. Skipped with `--no-probe`.

@@ -5283,7 +5283,7 @@ Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
 
-## D110 (wave-6 lane `frontier-missing-cells-resumable`) — POST HOC: no open cell was advanced, because the provider's weekly usage window is still closed; the guard now reads and records what the provider says about its window, asks before any pool is built, and hashes trajectories (2026-12-01)
+## D118 (wave-6 lane `frontier-missing-cells-resumable`) — POST HOC: no open cell was advanced, because the provider's weekly usage window is still closed; the guard now reads and records what the provider says about its window, asks before any pool is built, and hashes trajectories (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`. No sealed

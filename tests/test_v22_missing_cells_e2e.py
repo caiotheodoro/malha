@@ -70,7 +70,7 @@ sys.exit(75 if mode == "quota" and len(todo) > 1 else 0)
 
 # Loaded by every python the wrapper starts (PYTHONPATH). With STUB_PROBE set it
 # replaces urllib's urlopen, so the real probe code of the guard runs against a
-# provider answer that is fixed here and no request leaves the machine (D110).
+# provider answer that is fixed here and no request leaves the machine (D118).
 SITE = r'''
 import io, os, urllib.error, urllib.request
 _mode = os.environ.get("STUB_PROBE")
@@ -286,7 +286,7 @@ def test_guard_killed_mid_line_leaves_a_run_without_end_and_resumes(cloud):
 
 
 def test_closed_window_is_met_before_any_pool_is_built_and_costs_one_request(cloud):
-    """D110: the wrapper asks the provider before `prepare`. Inside a closed
+    """D118: the wrapper asks the provider before `prepare`. Inside a closed
     window it regenerates no pool, launches nothing, journals what the provider
     said (not the body) and recounts; the same command then runs to the end."""
     t, run = cloud

@@ -1,0 +1,114 @@
+{
+  "title": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Theodoro, Caio",
+      "affiliation": "Avenza Cloud",
+      "orcid": "0009-0005-7343-981X"
+    },
+    {
+      "name": "Theodoro, Matheus",
+      "affiliation": "Avenza Cloud",
+      "orcid": "0009-0001-4061-4117"
+    }
+  ],
+  "publication_date": "2026-11-29",
+  "license": "cc-by-4.0",
+  "description": "A SPED-native environment that prices agent audits in statutory fines. Corrected v2.1 evidence: deterministic-first architecture and pixel vision improve hybrid agents and beat the original rules/naive OCR floors in specified cells, but the strengthened ocr_rules_book4 deterministic floor remains ahead of every measured agent. Legacy v1 and agent_v1 rows are exploratory because pre-correction filesystems exposed world.json defect metadata. 8B SFT/GRPO results are diagnostic only. Not peer reviewed. Code, pre-registrations, decision log, and Gate-4 artifacts: https://github.com/caiotheodoro/malha",
+  "notes": "Corrected draft after D042 anti-leakage and book4-floor correction; pre-registrations frozen at git tags prereg-v1/prereg-v2, with prereg-v2 local provenance documented in DECISIONS.",
+  "keywords": [
+    "AI agents",
+    "agentic evaluation",
+    "accounting audit",
+    "expected loss",
+    "RLVR",
+    "pre-registration"
+  ],
+  "language": "eng",
+  "references": [
+    "Xie, Tianbao et al. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments. NeurIPS Datasets and Benchmarks, 2024.",
+    "Drouin, Alexandre et al. WorkArena: Measuring Compositional Reasoning of Web Agents for Knowledge Work. ICML, 2024.",
+    "Yao, Shunyu et al.. tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045, 2024.",
+    "The Terminal-Bench Team. Terminal-Bench: A Benchmark for AI Agents in Terminal Environments. 2025.",
+    "OpenAI. GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks. 2025.",
+    "Zhou, Shuyan et al. WebArena: A Realistic Web Environment for Building Autonomous Agents. ICLR, 2024.",
+    "FinBalance Authors. FinBalance: Evaluating Accounting Agents on End-to-End Financial Bookkeeping. arXiv:2606.15949, 2026.",
+    "Mercor and Ramp. APEX-Accounting: Expert Accounting Benchmarks for Autonomous Agents. arXiv:2607.27189, 2026.",
+    "CAB Authors. CAB: Crypto Accounting Bench for Journal-Entry Reconstruction. arXiv:2609.14811, 2026.",
+    "Chen, Zhiyu et al. FinQA: A Dataset of Numerical Reasoning over Financial Data. EMNLP, 2021.",
+    "Loukas, Lefteris et al. FiNER: Financial Numeric Entity Recognition for XBRL Tagging. ACL, 2022.",
+    "Elkan, Charles. The Foundations of Cost-Sensitive Learning. IJCAI, 2001.",
+    "Shao, Zhihong et al. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. arXiv:2402.03300, 2024.",
+    "DeepSeek-AI. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv:2501.12948, 2025.",
+    "Yu, Qiying et al. DAPO: An Open-Source LLM Reinforcement Learning System at Scale. arXiv:2503.14476, 2025.",
+    "Liu, Zichen et al. Understanding R1-Zero-Like Training: A Critical Perspective. arXiv:2503.20783, 2025.",
+    "Chu, Tianzhe et al. SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-Training. arXiv:2501.17161, 2025.",
+    "Receita Federal do Brasil. Sistema Público de Escrituração Digital (SPED): layout da ECD e da EFD-Contribuições. 2024.",
+    "Presidência da República, Brasil. Lei nº 8.218, de 29 de agosto de 1991. 1991."
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementedBy",
+      "identifier": "https://github.com/caiotheodoro/malha",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2406.12045",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2606.15949",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2607.27189",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2609.14811",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2402.03300",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2501.12948",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2503.14476",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2503.20783",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2501.17161",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    }
+  ],
+  "version": "paper-v2.1"
+}

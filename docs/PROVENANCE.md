@@ -97,6 +97,19 @@ Read the table before any sentence elsewhere that names a tag.
   manifests and result shards, so the service's clock does not order the
   registration ahead of any measurement, and the file says so.
 
+- **The whole closure of the recorded tag is in the tree, and a program has
+  decided whether it may be pushed.** `scripts/prereg_v3_closure.py` holds
+  every commit and tree object the tag reaches in
+  `results/provenance/prereg_v3_closure.json` and resolves every file from
+  this tree, from `results/provenance/prereg_v3_closure_blobs/` or from a
+  public ref; `reconstruct` rebuilds the recorded tag object in an empty
+  repository and git verifies it, so the object no longer depends on the
+  machine that made it. `check` (in `make provenance-gate`) reruns the
+  release key-shape and privacy gates over the tagged history and re-derives
+  the push verdict. The verdict and its reasons are in the generated block of
+  `docs/PREREG_V3_TAG_RUNBOOK.md`, section A2. The tag has not been pushed;
+  the tag audit above is unchanged. None of this is a date.
+
 To re-observe, with the remote queried:
 
 ```bash
@@ -124,6 +137,7 @@ All are programs with an exit code. None prints matched text: a finding is
 | provider ids | `scrub_provider_ids.py --check` | tracked files | D055 workspace ids and lane-machine paths |
 | tag audit | `release_gate.py tags --check` | git objects, registrations, design files | see section 2 |
 | prereg-v3 proof | `prereg_v3_proof.py verify --check` | the record, the registration, contrasts, designs, pool manifests; an object bundle if supplied; prose that names the v3 registration | a recorded hash that does not match, a bundle that does not hash to the recorded identifiers, a `prereg-v3` tag that is not the recorded object, a stale generated file, a sentence that dates the registration without attribution |
+| prereg-v3 closure | `prereg_v3_closure.py check` | every commit, tree and file the recorded tag reaches; the embedded copies; the runbook block | an object that does not hash to its identifier, an object the tag reaches that is missing, an embedded file that is absent, altered or has a gate finding, gate findings or a push verdict that differ from what the bytes give, a stale block |
 | frozen files | `release_gate.py frozen --base <ref> [--sealed]` | `src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, `PRE-REGISTRATION*.md`; with `--sealed` also the registered contrasts, designs and episode files | any committed or uncommitted change against the base |
 
 `make privacy-gate` runs the first three; `make validate` adds the tag audit

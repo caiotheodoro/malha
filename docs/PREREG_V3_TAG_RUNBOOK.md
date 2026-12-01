@@ -18,6 +18,13 @@ hand, and nothing was sent to a timestamping service or a deposit. The same
 entry added a reading of the hosting service's ref log (section 4a), which is
 an observation and not an action on the remote.
 
+The wave-5 entry of `docs/DECISIONS.md` whose heading names the lane
+`preregv3-provenance-close` ran the inspection that case A2 (section 3) asks
+for before a push, as a program: `scripts/prereg_v3_closure.py export` read
+every object the tag reaches from the same checkout, again with reading
+commands only. The tag was **not** pushed. The release privacy gate fails on
+the tagged history, and the generated block in A2 says on what.
+
 ## 1. Where the evidence stands
 
 The block below is written by `scripts/prereg_v3_proof.py verify --write` from
@@ -165,6 +172,27 @@ machine that makes it.
 
 ### A2. Push the original tag object (larger disclosure)
 
+<!-- BEGIN GENERATED: prereg_v3_closure -->
+
+Written by `scripts/prereg_v3_closure.py export --write` from `results/provenance/prereg_v3_closure.json`.
+
+Push verdict: **`owner_waiver_required`** (one of: `gate_clean`, `owner_waiver_required`, `blocked_new_disclosure`).
+
+- The tag reaches 2 commits and 52 trees; with the tag object, all are in the closure file and each hashes to its identifier.
+- The tagged commit `23e95a464fa9` holds 262 files; it added 27, changed 19 and deleted 0 against its parent.
+- Files of generator-2.2 pools, shards, trajectories or episodes in either commit: 0.
+- The two commits hold 264 distinct files: 222 were tracked files of this tree at the same path when the closure was written, 40 are under `results/provenance/prereg_v3_closure_blobs/` (1577552 bytes), and 2 are resolved only from a commit on the public remote.
+- Files that were on no public ref before this package: 10 (919877 bytes); gate findings in them: 0.
+- Gate findings over every file of both commits: 2; in messages: 0; identity lines are the hosting service's no-reply address: yes.
+  - `results/v2/episodes_v21.jsonl`: rule `workspace_id`, 90 occurrences of one value (digest prefix `07972bae97d4`); already public on `v21-corrected-snapshot-20261129`.
+  - `results/v2/episodes_v21_leakfree.jsonl`: rule `workspace_id`, 1174 occurrences of one value (digest prefix `07972bae97d4`); already public on `v21-corrected-snapshot-20261129`.
+- Not tracked here because the privacy gate refuses them; `reconstruct` reads them from the public ref: `results/v2/episodes_v21.jsonl`, `results/v2/episodes_v21_leakfree.jsonl`.
+
+Reason: the release privacy and key-shape gates fail on the tagged history: 2 distinct findings (rules: workspace_id) in 2 files (results/v2/episodes_v21.jsonl, results/v2/episodes_v21_leakfree.jsonl).
+Reason: every one of those files is already on the public remote under another ref, so the push would publish no new match; it would add a tag that keeps them reachable.
+
+<!-- END GENERATED: prereg_v3_closure -->
+
 ```bash
 git -C "$DEV" push <public remote> refs/tags/prereg-v3:refs/tags/prereg-v3
 git fetch --tags origin
@@ -175,9 +203,37 @@ uv run python scripts/prereg_v3_proof.py verify --check
 
 Read this before running it: pushing the tag pushes the tagged commit **and
 every ancestor of it**, with all their files. That is the development
-history, which has not been through the release gates. Run
-`scripts/release_gate.py keys` and `privacy` on a checkout of that commit and
-inspect its history first. If that cannot be done, use A1 and stop.
+history. The generated block above is the release gates run over all of it
+(`scripts/release_gate.py` key shapes and privacy, on every file of every
+commit, on the messages and on the identity lines). Act on its verdict:
+
+- `gate_clean`: the push publishes nothing the gates object to.
+- `owner_waiver_required`: the gates fail on the tagged history, and every
+  finding is in a file that another public ref already holds. The push
+  publishes no match that is not already public, and it adds a tag that keeps
+  those files reachable for as long as the tag exists. That is the owner's
+  decision and nobody else's. If the owner accepts it, the decision entry that
+  reports the push (section 7) names the findings by rule and file, as the
+  block does, and says they were accepted.
+- `blocked_new_disclosure`: do not push. Use A1 and stop.
+
+The push does not need the development checkout any more. Every commit and
+tree object of the tag is in `results/provenance/prereg_v3_closure.json`,
+and every file is in this tree, under
+`results/provenance/prereg_v3_closure_blobs/`, or (the files the privacy gate
+refuses to track) on the public ref the block names:
+
+```bash
+git fetch origin <the ref the block names>        # only if `check` reports unresolved files
+uv run python scripts/prereg_v3_closure.py reconstruct --into /tmp/prereg-v3-rebuilt
+```
+
+`reconstruct` writes the objects into an empty bare repository, points
+`refs/tags/prereg-v3` there at the **recorded** object, and has git verify
+the result (`fsck --strict`, the object count, the identifiers). That is not
+case 1 of section 2: no object is made, the bytes are the recorded ones and
+the identifier is the recorded one. It pushes nothing and the script has no
+command that does. It prints the push command for the owner.
 
 What it adds: the remote holds the recorded object, and the tag audit reports
 the tag as present. The time the remote received it is the time of the push,
@@ -231,10 +287,13 @@ anchor from case B does not replace it.
 
 ## 5. Case C — the tag object is gone
 
-This case no longer applies to the objects: they are in the tree (A1). It
-applies to the ref. If no repository holds `refs/tags/prereg-v3` any more,
-do not recreate it (section 2); the committed bundle already carries what the
-tag object said, and a present-day anchor (case B) is still available.
+This case no longer applies to the objects: they are in the tree (A1), and
+since the wave-5 entry the whole closure of the tag is. If no repository
+holds `refs/tags/prereg-v3` any more, do not make a new tag (section 2).
+`scripts/prereg_v3_closure.py reconstruct` rebuilds the recorded object
+itself from this tree, byte for byte, and a present-day anchor (case B) is
+still available. A rebuilt object says what the original said and no more:
+its times are the ones the authors' machine wrote.
 
 ## 6. What prose may say
 
@@ -264,6 +323,8 @@ entries, dated reports and this runbook are not read.
 
 1. `uv run python scripts/prereg_v3_proof.py verify --write`
    (and `scripts/prereg_v3_remote_anchor.py observe --write` if the remote changed)
+   (and `scripts/prereg_v3_closure.py check`; rerun its `export --write` only from a
+   repository that holds the tag)
 2. `uv run python scripts/release_gate.py tags --remote origin --write`
 3. `uv run python scripts/provenance_consistency.py build`
 4. rebuild the PDFs, then `make arxiv-package`, `make validate`

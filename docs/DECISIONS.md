@@ -5282,3 +5282,97 @@ is in `docs/W5_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
 Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
+
+## D110 (wave-6 lane `adversarial-registered-boundary-review`) — POST HOC: the oracle gate is asked in the other direction; no lookalike outside the injection log, two engine classes matched without a key, and the gate's 100% is asserted on a transcript no arm reads (2026-12-02)
+
+**Status.** Post hoc, exploratory, not registered. No registered number, gate
+verdict, frozen file or sealed input changes. Nothing was tagged, uploaded,
+deposited, submitted or opened as a pull request.
+
+**The attack.** The registered gate (`PRE-REGISTRATION-V3.md` section 6.1,
+`results/v22/design/oracle_gate_*.json`) asks one question: is every injected
+defect recomputable from the artifacts. For the eight substantive classes the
+frozen oracle answers it at the site `defects.json` names, and the paper's
+limitations already say that injected metadata targets which evidence is
+recomputed. That sentence had no measurement behind it. Three questions a
+reviewer can ask were open:
+
+- A. Does the oracle's own predicate hold at a site that was not injected? If
+  it does, the answer key is incomplete by the oracle's own definition and an
+  arm that reports the site is charged a false positive.
+- B. For the engine classes, how was each injected defect matched, and what
+  does the engine emit that matches no injected defect? The gate counts
+  neither.
+- C. The gate reads the lossless transcript under `truth/`. On the OCR text an
+  arm is given, how many injected scan defects does the same predicate
+  recompute?
+
+**What was done.** `scripts/posthoc_oracle_converse.py` imports the frozen
+oracle and engine and calls them unchanged; it defines no predicate. For A it
+passes the frozen check one synthetic record per candidate site, a candidate
+being every place the artifacts link the way an injected site is linked
+(every ledger entry; every C100 number with a ledger document id carrying it;
+every scan by the number in its file name; every scan with each ledger entry
+citing its document id). The report states, per row, that every injected site
+is inside the examined set. Before turning the gate around the script
+reproduces it: its counts equal the sealed gate files, the two known misses
+included. Every world directory read was held to its hash in the committed
+`POOL_MANIFEST.json`; the worlds themselves are not committed (D055), so a
+rebuild needs a regenerated pool.
+
+**What it found.** Figures are generated and are not repeated here:
+`results/v22_oracle_converse/SUMMARY.md`, from
+`results/v22_oracle_converse/oracle_converse.json`.
+
+- A. On both pools and at every noise level, no site outside the injection
+  log satisfies a frozen sited check. The answer key is complete with respect
+  to the oracle's own predicates. This is a result in the project's favour and
+  is reported as measured. It is bounded: it cannot see a defect the oracle
+  has no predicate for (`docs/COVERAGE.md`), and the predicates share their
+  vocabulary with the injector, so it also says the generator's benign text
+  never uses that vocabulary.
+- B. Two engine classes, `layout_violation` and `control_total_forgery`, are
+  injected with anchors that carry no key. Under the gate's rule such a defect
+  is matched by any finding of the class on the same record type, so for
+  these two classes the gate certifies that the engine fired, not that it
+  cited the injected line. `unbalanced_entry` is matched by key at a record
+  other than the anchor's. The engine also emits `MALHA-SEQ-GAP` findings in
+  worlds with no injected `sequence_gap` (the mechanism D068 and D078 named:
+  an unrecorded document leaves a numbering hole); the gate does not count
+  them and the scorer does.
+- C. From the lossless transcript every injected scan defect is recomputed at
+  every noise level. From the OCR text under `docs/ocr` the same predicate
+  recomputes all of them only under clean scans, where that text is the
+  lossless transcript; under scan noise it recomputes a part on the original
+  wording and almost none on the reworded slice, and in a few cases the frozen
+  value check raises on an amount it cannot parse. The gate's 100% is
+  therefore a statement about what the page says, not about what a text arm
+  is handed. The paper says the gate reads the oracle cache; it did not give
+  the count on the other cache.
+
+**What it does not show.** That the worlds hold no error outside the taxonomy;
+that a human auditor would uphold the agents' false positives (D064, D102:
+still not judged); anything about a pixel arm, which reads the image. Part C
+is not an arm and is not a floor. No arm was rescored.
+
+**What is corrected.** One sentence each in `README.md`, `docs/COVERAGE.md`
+(a new section on what the gate does and does not certify) and
+`docs/RED-TEAM.md` (attacks 1 and 9, first entry for either). The paper is
+not edited here: its limitations sentence stands and is now backed by the
+report; carrying the three counts into the paper needs the generated-macro
+path and a rebuild of the deposit files, left to the integration.
+`make oracle-converse-check` holds the summary to the report and the report
+to the hashes of the frozen sources and manifests it read; with
+`POOL=<dir>` it recomputes the report from the worlds.
+
+**For a later registration.** Give every anchor a key, or state per class
+that the gate is class-level; make the gate count engine findings that match
+no injected defect; state on which text the scan-class agreement is asserted
+and report it on the arm-visible text as well; run the converse as part of
+the gate, since it costs one pass over the pool.
+
+**Reversal.** Delete `scripts/posthoc_oracle_converse.py`,
+`tests/test_posthoc_oracle_converse.py`, `results/v22_oracle_converse/`, the
+Makefile target, and the three prose additions. No other file depends on
+them. If a candidate-site definition is shown to miss a way the artifacts
+link a site, part A is withdrawn for the affected class and rerun.

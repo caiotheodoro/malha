@@ -1,0 +1,888 @@
+{
+ "schema": "malha-v22-posthoc-oracle-converse-1",
+ "script": "scripts/posthoc_oracle_converse.py",
+ "decision": "D110",
+ "status": "post hoc, not registered; changes no registered number and no gate verdict",
+ "pool_manifests": {
+  "confirmatory": {
+   "file": "results/v22/pool/confirmatory/POOL_MANIFEST.json",
+   "sha256": "6124454dbdcbd3f2d5d6733f4516f6aabda6a30ba0357c821d543aa2026ed55c",
+   "gen_version": "2.2",
+   "design_sha256": "92ddfc29620d166f2190de99f530eba7b52c45e52759ca560d72520ac010ab92"
+  },
+  "subtle": {
+   "file": "results/v22/pool/subtle/POOL_MANIFEST.json",
+   "sha256": "0cdb6549d74a617c06b07c7793200ebb3af78e461f57b344de97e1b8b8fda943",
+   "gen_version": "2.2",
+   "design_sha256": "30bc95055cf2374dfc1b40bbb96fe60d08db731c9685f59c72115d87b0a3f2e9"
+  }
+ },
+ "frozen_sources_sha256": {
+  "src/malha/oracle/oracle.py": "2e3f5a1009a82e58f2ed619ef8511857eab85cf5377dc752dd6051c6d78161d5",
+  "src/malha/forge/lexicon.py": "bcb03893b00465f37b6a9fee97be46910f41e90af3c973ddd0d3486801f51942",
+  "src/malha/engine/layout.py": "0975dbdb20f041f83d58a20870969f5e5a16b3aecd1ba64e9d1891840088cde7",
+  "src/malha/engine/invariants.py": "dd9e840b57b7d44538f143f3bd3b2f05224eab83780311f3199f2829d9b11da2",
+  "src/malha/engine/malha.py": "0af340797e1d064cc2a75bc75b7ebe7b7ecba5d681a2315ba300ccaf6ffaf33b"
+ },
+ "noise_levels": [
+  "clean",
+  "mild_scan",
+  "noisy_scan"
+ ],
+ "slices": {
+  "confirmatory": {
+   "worlds": 60,
+   "seeds": [
+    601,
+    660
+   ],
+   "lexical_profiles": [
+    "overt"
+   ],
+   "worlds_hash_verified": 180,
+   "seeds_whose_filings_ledger_and_defect_list_are_identical_across_noise": 60,
+   "seeds_whose_truth_transcripts_are_identical_across_noise": 0,
+   "registered_gate_reproduced": {
+    "defects_total": 123,
+    "defects_found": 121,
+    "missed_classes": {
+     "j100_vs_i155_break": 2
+    },
+    "committed_file": "results/v22/design/oracle_gate_confirmatory.json",
+    "committed_total": 123,
+    "committed_found": 121,
+    "equals_committed": true
+   },
+   "converse": [
+    {
+     "defect_class": "transitoria_parking",
+     "noise": "any",
+     "sites_examined": 27148,
+     "injected": 4,
+     "injected_inside_candidate_set": 4,
+     "injected_recomputed_at_its_site": 4,
+     "satisfied": 4,
+     "satisfied_and_injected": 4,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "expense_personal_mixed",
+     "noise": "any",
+     "sites_examined": 27148,
+     "injected": 4,
+     "injected_inside_candidate_set": 4,
+     "injected_recomputed_at_its_site": 4,
+     "satisfied": 4,
+     "satisfied_and_injected": 4,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "cutoff_violation",
+     "noise": "any",
+     "sites_examined": 9673,
+     "injected": 4,
+     "injected_inside_candidate_set": 4,
+     "injected_recomputed_at_its_site": 4,
+     "satisfied": 4,
+     "satisfied_and_injected": 4,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "pis_cofins_ineligible_credit",
+     "noise": "any",
+     "sites_examined": 9673,
+     "injected": 5,
+     "injected_inside_candidate_set": 5,
+     "injected_recomputed_at_its_site": 5,
+     "satisfied": 5,
+     "satisfied_and_injected": 5,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_personal_expense",
+     "noise": "clean",
+     "sites_examined": 1984,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_personal_expense",
+     "noise": "mild_scan",
+     "sites_examined": 1984,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_personal_expense",
+     "noise": "noisy_scan",
+     "sites_examined": 1984,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_cutoff_delivery",
+     "noise": "clean",
+     "sites_examined": 1200,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_cutoff_delivery",
+     "noise": "mild_scan",
+     "sites_examined": 1200,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_cutoff_delivery",
+     "noise": "noisy_scan",
+     "sites_examined": 1200,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_value_alteration",
+     "noise": "clean",
+     "sites_examined": 1200,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_value_alteration",
+     "noise": "mild_scan",
+     "sites_examined": 1200,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_value_alteration",
+     "noise": "noisy_scan",
+     "sites_examined": 1200,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_ineligible_credit_desc",
+     "noise": "clean",
+     "sites_examined": 1200,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_ineligible_credit_desc",
+     "noise": "mild_scan",
+     "sites_examined": 1200,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_ineligible_credit_desc",
+     "noise": "noisy_scan",
+     "sites_examined": 1200,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    }
+   ],
+   "converse_total": {
+    "sites_examined": 90394,
+    "injected": 197,
+    "injected_inside_candidate_set": 197,
+    "injected_recomputed_at_its_site": 197,
+    "satisfied": 197,
+    "satisfied_and_injected": 197,
+    "satisfied_not_injected": 0
+   },
+   "engine": {
+    "findings": 55,
+    "injected_engine_defects": 46,
+    "match_kinds": [
+     {
+      "defect_class": "apuracao_vs_dre",
+      "match": "record_and_key",
+      "n": 4
+     },
+     {
+      "defect_class": "coa_referencial_gap",
+      "match": "record_and_key",
+      "n": 4
+     },
+     {
+      "defect_class": "control_total_forgery",
+      "match": "record_type_only_anchor_has_no_key",
+      "n": 4
+     },
+     {
+      "defect_class": "duplicate_posting",
+      "match": "record_and_key",
+      "n": 5
+     },
+     {
+      "defect_class": "j100_vs_i155_break",
+      "match": "not_recovered",
+      "n": 2
+     },
+     {
+      "defect_class": "j100_vs_i155_break",
+      "match": "record_and_key",
+      "n": 2
+     },
+     {
+      "defect_class": "layout_violation",
+      "match": "record_type_only_anchor_has_no_key",
+      "n": 4
+     },
+     {
+      "defect_class": "nfe_value_mismatch",
+      "match": "record_and_key",
+      "n": 4
+     },
+     {
+      "defect_class": "participant_master_break",
+      "match": "record_and_key",
+      "n": 4
+     },
+     {
+      "defect_class": "sequence_gap",
+      "match": "record_and_key",
+      "n": 4
+     },
+     {
+      "defect_class": "unbalanced_entry",
+      "match": "key_at_another_record",
+      "n": 5
+     },
+     {
+      "defect_class": "unrecorded_nfe",
+      "match": "record_and_key",
+      "n": 4
+     }
+    ],
+    "match_kind_totals": {
+     "key_at_another_record": 5,
+     "not_recovered": 2,
+     "record_and_key": 31,
+     "record_type_only_anchor_has_no_key": 8
+    },
+    "findings_matching_no_injected_defect": 7,
+    "worlds_with_such_a_finding": 4,
+    "by_kind": {
+     "class_not_injected_in_world": 7
+    },
+    "detail": [
+     {
+      "kind": "class_not_injected_in_world",
+      "defect_class": "sequence_gap",
+      "rule_id": "MALHA-SEQ-GAP",
+      "n": 7
+     }
+    ]
+   },
+   "evidence_surface": {
+    "clean": {
+     "worlds": 60,
+     "ocr_backends": [
+      "perfect_layout:1.0"
+     ],
+     "worlds_where_visible_ocr_is_the_truth_transcript": 60,
+     "classes": {
+      "scan_personal_expense": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 15,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_cutoff_delivery": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 15,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_value_alteration": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 15,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_ineligible_credit_desc": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 15,
+       "check_raised_on_agent_visible_ocr": 0
+      }
+     },
+     "total": {
+      "injected": 60,
+      "from_truth_transcript": 60,
+      "from_agent_visible_ocr": 60,
+      "check_raised_on_agent_visible_ocr": 0
+     }
+    },
+    "mild_scan": {
+     "worlds": 60,
+     "ocr_backends": [
+      "tesseract:5.5.5+por+oem1+psm6"
+     ],
+     "worlds_where_visible_ocr_is_the_truth_transcript": 0,
+     "classes": {
+      "scan_personal_expense": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 15,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_cutoff_delivery": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 15,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_value_alteration": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 7,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_ineligible_credit_desc": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 6,
+       "check_raised_on_agent_visible_ocr": 0
+      }
+     },
+     "total": {
+      "injected": 60,
+      "from_truth_transcript": 60,
+      "from_agent_visible_ocr": 43,
+      "check_raised_on_agent_visible_ocr": 0
+     }
+    },
+    "noisy_scan": {
+     "worlds": 60,
+     "ocr_backends": [
+      "tesseract:5.5.5+por+oem1+psm6"
+     ],
+     "worlds_where_visible_ocr_is_the_truth_transcript": 0,
+     "classes": {
+      "scan_personal_expense": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 15,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_cutoff_delivery": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 15,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_value_alteration": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 3,
+       "check_raised_on_agent_visible_ocr": 2
+      },
+      "scan_ineligible_credit_desc": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 7,
+       "check_raised_on_agent_visible_ocr": 0
+      }
+     },
+     "total": {
+      "injected": 60,
+      "from_truth_transcript": 60,
+      "from_agent_visible_ocr": 40,
+      "check_raised_on_agent_visible_ocr": 2
+     }
+    }
+   }
+  },
+  "subtle": {
+   "worlds": 30,
+   "seeds": [
+    701,
+    730
+   ],
+   "lexical_profiles": [
+    "subtle"
+   ],
+   "worlds_hash_verified": 90,
+   "seeds_whose_filings_ledger_and_defect_list_are_identical_across_noise": 30,
+   "seeds_whose_truth_transcripts_are_identical_across_noise": 0,
+   "registered_gate_reproduced": {
+    "defects_total": 75,
+    "defects_found": 75,
+    "missed_classes": {},
+    "committed_file": "results/v22/design/oracle_gate_subtle.json",
+    "committed_total": 75,
+    "committed_found": 75,
+    "equals_committed": true
+   },
+   "converse": [
+    {
+     "defect_class": "transitoria_parking",
+     "noise": "any",
+     "sites_examined": 13519,
+     "injected": 1,
+     "injected_inside_candidate_set": 1,
+     "injected_recomputed_at_its_site": 1,
+     "satisfied": 1,
+     "satisfied_and_injected": 1,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "expense_personal_mixed",
+     "noise": "any",
+     "sites_examined": 13519,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "cutoff_violation",
+     "noise": "any",
+     "sites_examined": 4842,
+     "injected": 1,
+     "injected_inside_candidate_set": 1,
+     "injected_recomputed_at_its_site": 1,
+     "satisfied": 1,
+     "satisfied_and_injected": 1,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "pis_cofins_ineligible_credit",
+     "noise": "any",
+     "sites_examined": 4842,
+     "injected": 1,
+     "injected_inside_candidate_set": 1,
+     "injected_recomputed_at_its_site": 1,
+     "satisfied": 1,
+     "satisfied_and_injected": 1,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_personal_expense",
+     "noise": "clean",
+     "sites_examined": 990,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_personal_expense",
+     "noise": "mild_scan",
+     "sites_examined": 990,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_personal_expense",
+     "noise": "noisy_scan",
+     "sites_examined": 990,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_cutoff_delivery",
+     "noise": "clean",
+     "sites_examined": 600,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_cutoff_delivery",
+     "noise": "mild_scan",
+     "sites_examined": 600,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_cutoff_delivery",
+     "noise": "noisy_scan",
+     "sites_examined": 600,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_value_alteration",
+     "noise": "clean",
+     "sites_examined": 600,
+     "injected": 1,
+     "injected_inside_candidate_set": 1,
+     "injected_recomputed_at_its_site": 1,
+     "satisfied": 1,
+     "satisfied_and_injected": 1,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_value_alteration",
+     "noise": "mild_scan",
+     "sites_examined": 600,
+     "injected": 1,
+     "injected_inside_candidate_set": 1,
+     "injected_recomputed_at_its_site": 1,
+     "satisfied": 1,
+     "satisfied_and_injected": 1,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_value_alteration",
+     "noise": "noisy_scan",
+     "sites_examined": 600,
+     "injected": 1,
+     "injected_inside_candidate_set": 1,
+     "injected_recomputed_at_its_site": 1,
+     "satisfied": 1,
+     "satisfied_and_injected": 1,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_ineligible_credit_desc",
+     "noise": "clean",
+     "sites_examined": 600,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_ineligible_credit_desc",
+     "noise": "mild_scan",
+     "sites_examined": 600,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    },
+    {
+     "defect_class": "scan_ineligible_credit_desc",
+     "noise": "noisy_scan",
+     "sites_examined": 600,
+     "injected": 15,
+     "injected_inside_candidate_set": 15,
+     "injected_recomputed_at_its_site": 15,
+     "satisfied": 15,
+     "satisfied_and_injected": 15,
+     "satisfied_not_injected": 0,
+     "sites_satisfied_not_injected": []
+    }
+   ],
+   "converse_total": {
+    "sites_examined": 45092,
+    "injected": 156,
+    "injected_inside_candidate_set": 156,
+    "injected_recomputed_at_its_site": 156,
+    "satisfied": 156,
+    "satisfied_and_injected": 156,
+    "satisfied_not_injected": 0
+   },
+   "engine": {
+    "findings": 14,
+    "injected_engine_defects": 11,
+    "match_kinds": [
+     {
+      "defect_class": "apuracao_vs_dre",
+      "match": "record_and_key",
+      "n": 1
+     },
+     {
+      "defect_class": "coa_referencial_gap",
+      "match": "record_and_key",
+      "n": 1
+     },
+     {
+      "defect_class": "control_total_forgery",
+      "match": "record_type_only_anchor_has_no_key",
+      "n": 1
+     },
+     {
+      "defect_class": "duplicate_posting",
+      "match": "record_and_key",
+      "n": 1
+     },
+     {
+      "defect_class": "j100_vs_i155_break",
+      "match": "record_and_key",
+      "n": 1
+     },
+     {
+      "defect_class": "layout_violation",
+      "match": "record_type_only_anchor_has_no_key",
+      "n": 1
+     },
+     {
+      "defect_class": "nfe_value_mismatch",
+      "match": "record_and_key",
+      "n": 1
+     },
+     {
+      "defect_class": "participant_master_break",
+      "match": "record_and_key",
+      "n": 1
+     },
+     {
+      "defect_class": "sequence_gap",
+      "match": "record_and_key",
+      "n": 1
+     },
+     {
+      "defect_class": "unbalanced_entry",
+      "match": "key_at_another_record",
+      "n": 1
+     },
+     {
+      "defect_class": "unrecorded_nfe",
+      "match": "record_and_key",
+      "n": 1
+     }
+    ],
+    "match_kind_totals": {
+     "key_at_another_record": 1,
+     "record_and_key": 8,
+     "record_type_only_anchor_has_no_key": 2
+    },
+    "findings_matching_no_injected_defect": 2,
+    "worlds_with_such_a_finding": 1,
+    "by_kind": {
+     "class_not_injected_in_world": 2
+    },
+    "detail": [
+     {
+      "kind": "class_not_injected_in_world",
+      "defect_class": "sequence_gap",
+      "rule_id": "MALHA-SEQ-GAP",
+      "n": 2
+     }
+    ]
+   },
+   "evidence_surface": {
+    "clean": {
+     "worlds": 30,
+     "ocr_backends": [
+      "perfect_layout:1.0"
+     ],
+     "worlds_where_visible_ocr_is_the_truth_transcript": 30,
+     "classes": {
+      "scan_personal_expense": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 15,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_cutoff_delivery": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 15,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_value_alteration": {
+       "injected": 1,
+       "from_truth_transcript": 1,
+       "from_agent_visible_ocr": 1,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_ineligible_credit_desc": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 15,
+       "check_raised_on_agent_visible_ocr": 0
+      }
+     },
+     "total": {
+      "injected": 46,
+      "from_truth_transcript": 46,
+      "from_agent_visible_ocr": 46,
+      "check_raised_on_agent_visible_ocr": 0
+     }
+    },
+    "mild_scan": {
+     "worlds": 30,
+     "ocr_backends": [
+      "tesseract:5.5.5+por+oem1+psm6"
+     ],
+     "worlds_where_visible_ocr_is_the_truth_transcript": 0,
+     "classes": {
+      "scan_personal_expense": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 4,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_cutoff_delivery": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 0,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_value_alteration": {
+       "injected": 1,
+       "from_truth_transcript": 1,
+       "from_agent_visible_ocr": 1,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_ineligible_credit_desc": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 0,
+       "check_raised_on_agent_visible_ocr": 0
+      }
+     },
+     "total": {
+      "injected": 46,
+      "from_truth_transcript": 46,
+      "from_agent_visible_ocr": 5,
+      "check_raised_on_agent_visible_ocr": 0
+     }
+    },
+    "noisy_scan": {
+     "worlds": 30,
+     "ocr_backends": [
+      "tesseract:5.5.5+por+oem1+psm6"
+     ],
+     "worlds_where_visible_ocr_is_the_truth_transcript": 0,
+     "classes": {
+      "scan_personal_expense": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 0,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_cutoff_delivery": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 0,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_value_alteration": {
+       "injected": 1,
+       "from_truth_transcript": 1,
+       "from_agent_visible_ocr": 0,
+       "check_raised_on_agent_visible_ocr": 0
+      },
+      "scan_ineligible_credit_desc": {
+       "injected": 15,
+       "from_truth_transcript": 15,
+       "from_agent_visible_ocr": 0,
+       "check_raised_on_agent_visible_ocr": 0
+      }
+     },
+     "total": {
+      "injected": 46,
+      "from_truth_transcript": 46,
+      "from_agent_visible_ocr": 0,
+      "check_raised_on_agent_visible_ocr": 0
+     }
+    }
+   }
+  }
+ }
+}

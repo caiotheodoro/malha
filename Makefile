@@ -88,6 +88,12 @@ seed521-design-check:  ## D084: fail unless results/v3_design/seed521_design.jso
 coverage-design:  ## D094: rebuild the gen 3.0 target-coverage sweep, ledger and no-op guard measurements (minutes; no API)
 	uv run python scripts/v3_coverage_design.py build --workers $${WORKERS:-4}
 
+oracle-converse:  ## D110: the oracle gate asked in the other direction; needs the pool worlds: make oracle-converse POOL=<dir>
+	@uv run python scripts/posthoc_oracle_converse.py run --pool $(POOL)
+
+oracle-converse-check:  ## D110: summary == render(report), frozen sources and manifests unchanged; with POOL=<dir> the report is recomputed
+	@uv run python scripts/posthoc_oracle_converse.py --check $(if $(POOL),--pool $(POOL),)
+
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now
 	uv run python scripts/v3_coverage_design.py build --check --workers $${WORKERS:-4}
 

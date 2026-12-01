@@ -4297,7 +4297,7 @@ upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
 stale until it is rerun. If the integration is abandoned, the worker
 branches are unchanged and carry their original numbering.
 
-## D099 (wave-5 lane `preregv3-provenance-close`) — POST HOC: the whole closure of the recorded `prereg-v3` tag is committed and rebuilt by git; the release gates are run over the tagged history and fail; the tag is not pushed, and the registration is still not dated (2026-12-01)
+## D103 (wave-5 lane `preregv3-provenance-close`) — POST HOC: the whole closure of the recorded `prereg-v3` tag is committed and rebuilt by git; the release gates are run over the tagged history and fail; the tag is not pushed, and the registration is still not dated (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no

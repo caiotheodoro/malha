@@ -1,4 +1,4 @@
-"""The complete closure of the recorded prereg-v3 tag (D099): every identifier recomputed,
+"""The complete closure of the recorded prereg-v3 tag (D103): every identifier recomputed,
 every file resolved, the release gates rerun over the tagged history, and a push verdict
 that a program derives and a tampered file cannot change."""
 from __future__ import annotations

@@ -8,7 +8,7 @@ extracted into an empty directory and compiled there with every engine found
 (pdflatex + bibtex, which is what arXiv runs, and tectonic); a compile that
 leaves an undefined reference or a PENDING box fails.
 
-    uv run python scripts/package_arxiv.py [--out /tmp/malha-arxiv-src.tar.gz]
+    uv run python scripts/package_arxiv.py [--out dist/malha-arxiv-src.tar.gz]
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 ROOT = REPO / "paper"
+REPO_DIST = REPO / "dist"
 MAIN = "malha.tex"
 REF = re.compile(r"\{((?:tables|figures)/[A-Za-z0-9_.\-]+)\}")
 EXT = {"tables": (".tex",), "figures": (".pdf", ".png", ".jpg")}
@@ -110,10 +111,13 @@ def write_tar(src: Path, files: list[str], out: Path) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", default="/tmp/malha-arxiv-src.tar.gz")
+    # under the clone (dist/ is ignored), not one fixed name in the machine's /tmp that
+    # every clone on the machine would write
+    ap.add_argument("--out", default=str(REPO_DIST / "malha-arxiv-src.tar.gz"))
     ap.add_argument("--keep", default=None, help="directory to leave the verified compile in")
     a = ap.parse_args(argv)
     out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     files = [MAIN, "refs.bib"] + referenced(ROOT / MAIN)
     unused = sorted(p.relative_to(ROOT).as_posix()
                     for sub in ("tables", "figures") for p in (ROOT / sub).iterdir()

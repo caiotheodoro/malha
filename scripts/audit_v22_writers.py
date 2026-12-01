@@ -53,7 +53,16 @@ OUT = "results/v22/WRITERS.json"
 # names the steps (script paths, in order) that may leave it short of the
 # committed bytes, and why. The last writer is not listed: after it the file
 # must be the committed one. Adding a line here is a decision, not a fix.
-STAGED: dict[str, dict] = {}
+STAGED: dict[str, dict] = {
+    # observed by the first complete run of this audit (docs/DECISIONS.md D109)
+    "results/v22/SUMMARY.md": {
+        "writers_before_last": ["scripts/build_v22_paper.py"],
+        "reason": ("scripts/build_v22_paper.py writes the summary of the registered readings; "
+                   "scripts/build_v22_posthoc_digest.py, a later step, reads the post hoc "
+                   "artifacts built in between and appends its section (D072). Between the two "
+                   "steps the file lacks that section."),
+    },
+}
 
 
 def sha(p: Path) -> str:

@@ -5244,6 +5244,22 @@ is in `docs/W5_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
   it embeds that one file more and changes nothing else it derives. Any
   later change to a tracked file that the tagged history holds needs the
   same rerun, and `tests/test_prereg_v3_closure.py` fails until then.
+- **The D106 writers audit, run to its end for the first time.** D106
+  committed no report because its one run was stopped. Run on the merged
+  tree, the audit ended with nothing differing after the last step and one
+  undeclared transient divergence: `results/v22/SUMMARY.md` is written by
+  `scripts/build_v22_paper.py` and is not the committed file until
+  `scripts/build_v22_posthoc_digest.py`, some steps later, appends its
+  section. That staging is the design of D072, not a second writer of the
+  same content, so it is declared in the script's `STAGED` list with that
+  reason, which is what the list is for; the audit's rule was not changed
+  and the declaration is this entry's decision. The recorded observation
+  was reclassified with `--reclassify` (no step rerun) and
+  `results/v22/WRITERS.json` is committed. A rebuild stopped between those
+  two steps still leaves a summary without its post hoc section; the
+  declaration records that, it does not remove it. To withdraw the
+  declaration, empty `STAGED` and either make one script write the file or
+  accept a failing report.
 - **Regenerated at the integrated head.** The decision-range macro and tag
   statement (D073), the PDFs, the arXiv manifest (D075), and then, in the
   order of D107, the release indexes, the paper preflight, the cross-gzip
@@ -5260,8 +5276,8 @@ is in `docs/W5_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
 - **Not done.** The `prereg-v3` tag is not pushed (D103 states the owner
   waiver that would be needed). Nothing is on the Hugging Face hub. The
   seed-521 overlay (D099) composes a design and measures no agent. The D106
-  writers audit has a committed result only if `results/v22/WRITERS.json` is
-  in the tree.
+  writers audit is one run on one machine and is in no tier of the CI
+  receipts.
 
 Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its

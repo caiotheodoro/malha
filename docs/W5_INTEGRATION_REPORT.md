@@ -40,7 +40,7 @@ existing test.
 | D102 | `fp-blinding-correction` | `2500b326` | A blind view of the false-positive packet that withholds the labels the D092 audit found legible, and an audit of that view. | No reviewer has read it. No verdict exists. |
 | D103 | `preregv3-provenance-close` | `69f157a9` | The whole closure of the recorded `prereg-v3` tag embedded and checked without git; the push preflight run over it. | The tag is not pushed. The verdict is that an owner waiver is required. The registration is still not dated by a public ref. |
 | D104, D105 | `missing-cells-measurement` | `edf60ea1` | More transcripts of one missing cell, a bounded runner (`--max-wall-min`, `--stop-file`), the post hoc reports rebuilt. | The cell is not complete; every row is labelled post hoc and outside the registered analysis. |
-| D106 | `generated-builder-unification` | `1963d1c1` | One writer per generated v2.2 table; the arXiv packager's default leaves `/tmp`; a writers audit script. | The audit's result, unless `results/v22/WRITERS.json` is in the tree. |
+| D106 | `generated-builder-unification` | `1963d1c1` | One writer per generated v2.2 table; the arXiv packager's default leaves `/tmp`; a writers audit script. | A completed audit in the lane; the integration ran it (below). |
 | D107 | `hf-ordering-release` | `e1f98af6` | The order in which a head is closed (index, preflight, cross-gzip receipt, CI receipts), a verdict that can hold at one commit, `make hf-publish` asking for it. | Any upload. No command of the plan has been accepted by the hub. |
 | D108 | `fresh-repro-single-receipt` | `215480e3` | `make fresh-receipt`: one validation run in a fresh clone; three fixes it met. Entry written by the integration. | A finished fresh-clone run in the lane. Closes wave-4 residuals 4 and 5 as tooling. |
 
@@ -81,6 +81,16 @@ rebuild.
   closure was re-exported from a repository that holds the tag; it embeds
   that one file more. `tests/test_prereg_v3_closure.py` (the without-git
   test) failed before the re-export and found this.
+- D106's writers audit had never finished. It was run on the merged tree
+  (`make writers-audit`): nothing differs after the last step; one file,
+  `results/v22/SUMMARY.md`, is short of the committed bytes between the step
+  that writes it and the later step that appends the post hoc section
+  (D072's design). The audit reported that as an undeclared divergence and
+  failed. D109 declares it in the script's `STAGED` list, the observation
+  was reclassified without rerunning a step, and `results/v22/WRITERS.json`
+  is committed. This is a decision of the integration and is the one place
+  where it did more than wire lanes together; it is reversible by emptying
+  the list.
 - Generated files that more than one lane rebuilt (PDFs, arXiv manifest,
   paper preflight, decision-range macro, tag statement, release indexes)
   were taken from no lane and rebuilt at the integrated head, in the order

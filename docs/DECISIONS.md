@@ -3926,3 +3926,76 @@ is shown to change a 2.2 world's books, the corresponding reading is
 withdrawn by a dated entry. Removing the script, the test, the note, the
 artifact and the two Makefile targets restores the previous state; no
 registered artifact depends on them.
+
+## D095 (wave-4 lane `hf-release-execute`) — the Hugging Face publish is one command on top of the D079 gate; a freshness check for the committed indexes; nothing was uploaded (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored and no registered point,
+interval, decision or status changes. No number is repeated here; counts,
+sizes and digests are in the generated files under `release/`. Nothing was
+tagged, deposited, submitted or opened as a pull request, and **nothing was
+uploaded**: this machine holds no Hugging Face credential.
+
+Context. D087 did not merge the wave-3 lane of this name because it was
+written against the `malha-hf/1` folder and offered `--accept-machine-bytes`,
+which rewrote the committed index. The wave-3 verifier found the committed
+paper preflight older than the indexes it quotes, with no check that says so.
+This entry ports the parts D087 named as worth keeping onto the D079 folder
+and decides how strict the publish gate is.
+
+- **The publish gate is D079's, unrelaxed.** `make hf-publish`
+  (`scripts/build_hf_artifacts.py publish`) rebuilds the folder from the
+  commit the committed index names, with that commit's own builder in a
+  detached worktree, and requires the result to equal `release/hf-v2.2/`
+  byte for byte. A machine whose gzip writes other archive bytes is told
+  that the commit-invariant digest agrees and the archive bytes do not, and
+  stops. No option rewrites a committed file; `--accept-machine-bytes` does
+  not exist. The way out on such a machine is `make release-refresh`, a
+  commit, and a rerun.
+- **One command.** After the comparison, `publish` reads the dataset
+  repository (public API, no token) and the source repository
+  (`git ls-remote`, no token), runs each planned command through the pinned
+  CLI against an endpoint where nothing listens, and writes
+  `UPLOAD_PLAN.md`, `UPLOAD_PLAN.json` and `REMOTE_STATE.json`. Without a
+  credential it exits 3 there. With one it runs the plan and writes
+  `UPLOAD_RECEIPT.json` from what the remote says afterwards. A rerun
+  continues from the state the remote is in (`not_started`,
+  `uploaded_untagged`, `complete`, `blocked`).
+- **Two defects of the D076 plan, fixed.** The round trip compared the
+  download with the `SHA256SUMS` it had just downloaded; it now compares that
+  file with the local one first. A source commit that no branch or tag of the
+  public source repository reaches is a blocker, because the card links to it.
+- **Freshness.** `make hf-fresh` says whether each committed index describes
+  HEAD. An index cannot name its own commit, so paths written from an index
+  do not count: `release/`, and the paper preflight report and its rendering
+  (`paper/arxiv/PREFLIGHT.json`, `docs/PAPER_PREFLIGHT.md`), which quote the
+  index's commit. The same command checks, without TeX, that the committed
+  preflight quotes the commit of each committed index and lists the paper
+  files git lists. At the wave-3 head it reported both indexes stale by one
+  path and the preflight stale for both, which is the verifier's finding.
+  It is not part of `make validate`: a branch that changes any file would
+  fail until its indexes are rebuilt. The test suite holds the weaker
+  property that an index names a commit HEAD descends from.
+- **Indexes rebuilt.** `release/v22-exploratory/` and `release/hf-v2.2/` are
+  rebuilt from the commit that carries this entry (`make release-refresh`),
+  the preflight is regenerated after them, and `make hf-publish` was run on
+  this machine. What it observed is in `release/hf-v2.2/UPLOAD_PLAN.json`
+  (`remote_state`, `blockers`, `github`, `cli_check`, `credentials`).
+
+What this does not show. No command of the plan was accepted by the real
+hub: the syntax check proves the pinned CLI parses the arguments and nothing
+else, and the execution tests run against a directory that plays the hub.
+The first real run may fail on a permission, a size limit or a server-side
+rule. Archive equality across gzip implementations is still unmeasured; the
+gate refuses such a machine rather than assume it. The GitHub release that
+`release/v22-exploratory/README.md` describes was not created and has no
+executor. The bundles of an index hold the preflight report of the commit
+before it, which quotes the previous index; that regress is not removable.
+
+Reversal clause: remove the `fresh` and `publish` subcommands, the
+`hf-fresh`, `release-refresh` and `hf-publish` targets and their tests, and
+return `plan` to schema `malha-hf-upload-plan/1`; the folder, its manifest
+schema (`malha-hf/2`) and D079 are unaffected. If the first real upload
+shows a planned command to be wrong, the plan is corrected in a new entry and
+the receipt of the failed run is kept.

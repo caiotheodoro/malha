@@ -3,6 +3,7 @@
         provenance-gate frozen-gate export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
         hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status overlay-replicate-check overlay-replicate-status hf-cross-gzip hf-cross-gzip-check \
+        hf-fresh release-refresh hf-publish \
         ci-receipt ci-receipt-check ci-observe \
         ci-receipt-check-all ci-fetch \
         fp-readiness fp-status \
@@ -158,8 +159,22 @@ hf-artifacts:  ## v2.2 Hugging Face folder + manifest + checksums from a commit;
 hf-check:    ## verify the built folder against its manifest and the committed index
 	uv run python scripts/build_hf_artifacts.py verify --dir $(HF_OUT) --index $(HF_INDEX)
 
-hf-plan:     ## dry-run upload plan against the public remote state; uploads nothing
-	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX)
+hf-plan:     ## dry-run upload plan against the public remote state, with the CLI syntax check; uploads nothing
+	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX) --check-cli
+
+GH_INDEX_LABEL ?= v22-exploratory
+hf-fresh:    ## do the committed indexes describe HEAD, commits under release/ aside? (D095)
+	@uv run python scripts/build_hf_artifacts.py fresh --index $(HF_INDEX) --release-index release/$(GH_INDEX_LABEL)
+
+release-refresh:  ## rebuild both committed indexes from HEAD and re-plan against the remotes; commit release/ afterwards
+	@test -z "$$(git status --porcelain -- . ':!release')" || (echo "commit or stash changes outside release/ first: the indexes are built from HEAD" && exit 1)
+	$(MAKE) release-index RELEASE_REF=HEAD RELEASE_LABEL=$(GH_INDEX_LABEL)
+	uv run python scripts/build_release.py verify --dir dist/release --index release/$(GH_INDEX_LABEL)
+	$(MAKE) hf-artifacts HF_REF=HEAD
+	$(MAKE) hf-check hf-plan
+
+hf-publish:  ## the one command (D095): rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them
+	uv run python scripts/build_hf_artifacts.py publish --dir $(HF_OUT) --index $(HF_INDEX) $(HF_PUBLISH_FLAGS)
 
 HF_OTHER_PYTHON ?=
 hf-cross-gzip:  ## D089: build the folder once per gzip implementation on this machine and record what moved; uploads nothing

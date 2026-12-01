@@ -571,7 +571,7 @@ def test_committed_journal_has_no_unfinished_run_and_no_passed_cap():
 
 # ------------------------------------------------- provider window (D110)
 WEEKLY = ("RateLimitError: Error code: 429 - OpenCode Go usage limit reached (weekly, resets in "
-          "5d 17h). To keep going now, turn on Extra Usage at https://x/console/wrk_ACCOUNTID/go.")
+          "5d 17h). To keep going now, turn on Extra Usage at https://x/console/acct-ACCOUNTID/go.")
 FIVE_H = "Error code: 429 - OpenCode Go usage limit reached (5-hour, resets in 2h 41m). More."
 OVERLOADED = "RateLimitError: Error code: 429 - The inference service is overloaded. Please try again later."
 

@@ -85,7 +85,7 @@ if _mode:
                 def __exit__(self, *a): return False
             return R()
         msg = ("OpenCode Go usage limit reached (weekly, resets in 5d 13h). Turn on Extra "
-               "Usage at https://x/console/wrk_ACCOUNTID5f1c/go.")
+               "Usage at https://x/console/acct-ACCOUNTID5f1c/go.")
         raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {},
                                      io.BytesIO(msg.encode()))
     urllib.request.urlopen = _fake

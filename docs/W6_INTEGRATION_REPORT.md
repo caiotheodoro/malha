@@ -102,16 +102,47 @@ went:
 | local receipt skip count differs from hosted | not addressed |
 | open by design: `prereg-v3` unpushed, nothing on Hugging Face, no human FP verdict, frontier cells incomplete, seed-521 not adopted | still open; D117, D114, D116, D118, D110 each narrow one and close none |
 
-## 5. Validation
+## 5. Validation: incomplete
 
-Commands run on the integrated tree are listed in D120's companion files:
-the receipts under `results/ci/` name every step, its exit code and the
-tools of the machine. Outside the receipts, run by hand at integration:
-`make lint`, the full test suite, `make privacy-gate`, `make provenance-gate`,
-`make frozen-gate`, and the per-lane checks of §1.
+**The head is not closed and no receipt covers it.** `results/ci/W6_CLOSING.md`
+does not exist; the receipts under `results/ci/` are the wave-5 ones and are
+stale at this head. The integration was stopped on time before the closing
+order of D107 was finished. `make release-order` says where the head stands.
+
+What was run, by hand, on the integrated tree:
+
+- `make lint`, `make privacy-gate`, `make provenance-gate`,
+  `make frozen-gate`: passed, at the commit that rebuilt the arXiv manifest.
+  The first and the last two were not rerun after the later commits.
+- The full test suite, once, at commit `4f8bfb5c`, while
+  `make release-refresh` was rewriting `release/` beside it. Two tests
+  failed: `tests/test_hf_artifacts.py::test_committed_index_is_internally_consistent`
+  (it read the index mid-rewrite; it passed when rerun alone afterwards) and
+  `tests/test_prereg_v3_closure.py::test_committed_closure_passes_without_git_and_is_the_recorded_tag`
+  (real; fixed by the closure re-export of §3, after which the tests
+  selected by `prereg or provenance or owner or decision or receipt_archive
+  or frozen` passed). **The full suite was not rerun after that fix or after
+  any later commit.** The paper-preflight test failed in an earlier,
+  stopped run for the expected reason (the preflight is a later layer) and
+  passed when rerun after the preflight was written.
+- The per-lane checks of §1, all passing after the last source change
+  except `v22_missing_cells.py journal --check`, run once after the merges.
+- `make arxiv-package` (pdfLaTeX and tectonic builds agree on the page
+  count), `make hf-offline-proof`, `make fp-protocol`, `make writers-audit`,
+  the seed-521 adoption build (twice).
+- Closing order: `make release-refresh` and `make paper-preflight` were run
+  for the source commit before this section was rewritten; this edit moves
+  the source again, so both are stale at the head. `make hf-cross-gzip` was
+  run for an earlier source commit only. No fresh-clone receipt was
+  written, no hosted run was fetched, `make release-close` was not run.
+  The hosted workflow runs on each push of this branch; its result was not
+  read.
 
 ## 6. Not done
 
+- The closing order of D107 (see §5); a later wave or the verifier must run
+  it from `make release-refresh` on.
+- A full test run at the final head.
 - No agent episode was run or rescored.
 - `make writers-check` (a second full audit run) and
   `make seed521-adoption-check` (a third build) were not run after the

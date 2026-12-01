@@ -143,7 +143,7 @@ hf-plan:     ## dry-run upload plan against the public remote state, with the CL
 	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX) --check-cli
 
 GH_INDEX_LABEL ?= v22-exploratory
-hf-fresh:    ## do the committed indexes describe HEAD, commits under release/ aside? (D088)
+hf-fresh:    ## do the committed indexes describe HEAD, commits under release/ aside? (D095)
 	@uv run python scripts/build_hf_artifacts.py fresh --index $(HF_INDEX) --release-index release/$(GH_INDEX_LABEL)
 
 release-refresh:  ## rebuild both committed indexes from HEAD and re-plan against the remotes; commit release/ afterwards
@@ -153,7 +153,7 @@ release-refresh:  ## rebuild both committed indexes from HEAD and re-plan agains
 	$(MAKE) hf-artifacts HF_REF=HEAD
 	$(MAKE) hf-check hf-plan
 
-hf-publish:  ## the one command (D088): rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them
+hf-publish:  ## the one command (D095): rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them
 	uv run python scripts/build_hf_artifacts.py publish --dir $(HF_OUT) --index $(HF_INDEX) $(HF_PUBLISH_FLAGS)
 
 CI_TIER ?= full

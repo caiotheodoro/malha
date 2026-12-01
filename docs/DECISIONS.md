@@ -3445,7 +3445,7 @@ Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
 
-## D088 (wave-4 lane `hf-release-execute`) — the Hugging Face publish is one command on top of the D079 gate; a freshness check for the committed indexes; nothing was uploaded (2026-12-01)
+## D095 (wave-4 lane `hf-release-execute`) — the Hugging Face publish is one command on top of the D079 gate; a freshness check for the committed indexes; nothing was uploaded (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

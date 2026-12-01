@@ -413,7 +413,7 @@ def test_committed_index_carries_no_build_metadata_in_its_checked_files():
         assert json.loads((d / hf.BUILDINFO).read_text())["zlib"]  # beside the index, not in it
 
 
-# ----------------------------------------------------------------- D088: executing the plan
+# ----------------------------------------------------------------- D095: executing the plan
 FAKE_HF = r"""#!/usr/bin/env python3
 # A stand-in for the `hf` CLI that keeps a "hub" in a directory: enough of auth whoami,
 # repos tag create, upload and download to run the plan's commands unchanged.
@@ -685,7 +685,7 @@ def test_preflight_agreement_catches_a_report_older_than_the_index(built):
     assert "does not mention" in hf.preflight_agreement(idx, repo=repo)["problems"][0]
 
 
-# ------------------------------------------------- D088: the one command, with the D079 gate
+# ------------------------------------------------- D095: the one command, with the D079 gate
 def publishable(built, monkeypatch, tmp_path, gzip_level=None):
     """A repository whose HEAD is: source commit (with the builder scripts) + an index commit.
     With gzip_level, the committed index is written by a build whose gzip output differs."""

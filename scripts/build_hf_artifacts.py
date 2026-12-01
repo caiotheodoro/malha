@@ -44,7 +44,7 @@ also runs every planned command through the pinned CLI against an endpoint
 that cannot answer, which shows that the CLI accepts the arguments and nothing
 more. A token is never read into this process, printed or written.
 
-`publish` is the one command for a machine that holds credentials (D088): it
+`publish` is the one command for a machine that holds credentials (D095): it
 rebuilds the folder from the commit the committed index names, using that
 commit's own scripts in a detached worktree, requires the result to equal the
 committed index, reads both remotes, and then runs the plan and writes
@@ -1053,7 +1053,7 @@ PUBLISH_EXIT = {"published": 0, "dry_run": 0, "no_credentials": 3}
 
 
 def cmd_publish(a, repo: Path = ROOT) -> int:
-    """Rebuild, compare, read the remotes, plan; upload only with credentials (D088).
+    """Rebuild, compare, read the remotes, plan; upload only with credentials (D095).
 
     The gate is D079's, unrelaxed: the rebuilt folder must equal the committed
     index byte for byte. A machine whose gzip writes other archive bytes is

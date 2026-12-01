@@ -72,6 +72,7 @@ BUILDERS = ("scripts/build_release.py", "scripts/build_hf_artifacts.py",
             "scripts/release_ordering.py", "scripts/hf_offline_proof.py")
 MARK = "malha-marked-token-not-a-credential"  # stands for a token; not key-shaped on purpose
 V = hf.VERSION
+PINNED_CLI = hf.HF_CLI  # the child points hf.HF_CLI at the stand-in
 CLASSES = ("control", "caught_before_write", "caught_after_write", "not_caught")
 
 
@@ -491,7 +492,7 @@ class Ctx:
             if (set(mode) & set("wax+") or flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT)) \
                     and path != os.devnull:
                 self.writes.add(self.norm(path) if path.startswith(str(self.work))
-                                else "<outside>/" + Path(path).name)
+                                else "<a temporary directory>")
 
     def upload(self, execute=False, offline=False, check_cli=False, creds=True, folder=None):
         """The builder's `upload` command, unchanged, on this scenario's folder."""
@@ -799,7 +800,7 @@ def s_replay_committed_observation(c: Ctx) -> dict:
                  for n in ("UPLOAD_PLAN.json", "REMOTE_STATE.json")}
     plan = json.loads((c.index / "UPLOAD_PLAN.json").read_text())
     seen = json.loads((c.index / "REMOTE_STATE.json").read_text())
-    steps = [s["command"].replace(str(c.cli), hf.HF_CLI) for s in plan["steps"]]
+    steps = [s["command"].replace(str(c.cli), PINNED_CLI) for s in plan["steps"]]
     rows = [json.loads(ln) for ln in (c.hub / "syntax.jsonl").read_text().splitlines()]
     return {
         "listing_equals_the_committed_observation": all(

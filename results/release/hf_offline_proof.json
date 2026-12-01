@@ -1,0 +1,1301 @@
+{
+ "attacks": {
+  "fixture": {
+   "commits": [
+    "ecca3c5bbf2eb93cdc75b4c8011082b8197d2c25",
+    "f2c7453dad2adcf87c39bddc225e640b5bdbf5a9"
+   ],
+   "n_v21_paths_on_the_modelled_hub": 7,
+   "page_size_of_the_modelled_hub": 3
+  },
+  "rows": [
+   {
+    "answered_by": "the dry run",
+    "class": "control",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      0
+     ],
+     "files_written_by_this_process": [
+      "<work>/index/UPLOAD_PLAN.json",
+      "<work>/index/UPLOAD_PLAN.md"
+     ],
+     "hub_changed": false,
+     "plan": {
+      "blockers": 0,
+      "mode": "dry-run",
+      "remote_observed": false,
+      "state": "not_observed",
+      "steps": [
+       "whoami",
+       "tag v2.1",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     },
+     "programs_started": [],
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "sockets_opened_by_this_process": 0,
+     "verify_problems": 0
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "offline_dry_run",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      0
+     ],
+     "files_written_by_this_process": [
+      "<work>/index/UPLOAD_PLAN.json",
+      "<work>/index/UPLOAD_PLAN.md"
+     ],
+     "hub_changed": false,
+     "plan": {
+      "blockers": 0,
+      "mode": "dry-run",
+      "remote_observed": false,
+      "state": "not_observed",
+      "steps": [
+       "whoami",
+       "tag v2.1",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     },
+     "programs_started": [],
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "sockets_opened_by_this_process": 0,
+     "verify_problems": 0
+    },
+    "stale_state": "control: `upload --offline` with a token in the environment"
+   },
+   {
+    "answered_by": "check_cli strips the token and points at a dead endpoint",
+    "class": "control",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      0
+     ],
+     "hub_changed": false,
+     "planned_steps": 5,
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "sockets_opened_by_this_process": 0,
+     "syntax_calls": 6,
+     "token_in_syntax_env": false
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "offline_syntax_check",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      0
+     ],
+     "hub_changed": false,
+     "planned_steps": 5,
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "sockets_opened_by_this_process": 0,
+     "syntax_calls": 6,
+     "token_in_syntax_env": false
+    },
+    "stale_state": "control: `upload --offline --check-cli`; what the syntax-check children are given"
+   },
+   {
+    "answered_by": "remote_state follows the Link header; requests are unauthenticated GETs",
+    "class": "control",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      0
+     ],
+     "files_written_by_this_process": [
+      "<work>/index/REMOTE_STATE.json",
+      "<work>/index/UPLOAD_PLAN.json",
+      "<work>/index/UPLOAD_PLAN.md"
+     ],
+     "hub_changed": false,
+     "listing_complete": true,
+     "plan": {
+      "blockers": 0,
+      "mode": "dry-run",
+      "remote_observed": true,
+      "state": "not_started",
+      "steps": [
+       "whoami",
+       "tag v2.1",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     },
+     "requests": {
+      "hosts": [
+       "huggingface.co"
+      ],
+      "methods": [
+       "GET"
+      ],
+      "n": 5,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "sockets_opened_by_this_process": 0,
+     "tree_pages": 3
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "online_dry_run",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      0
+     ],
+     "files_written_by_this_process": [
+      "<work>/index/REMOTE_STATE.json",
+      "<work>/index/UPLOAD_PLAN.json",
+      "<work>/index/UPLOAD_PLAN.md"
+     ],
+     "hub_changed": false,
+     "listing_complete": true,
+     "plan": {
+      "blockers": 0,
+      "mode": "dry-run",
+      "remote_observed": true,
+      "state": "not_started",
+      "steps": [
+       "whoami",
+       "tag v2.1",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     },
+     "requests": {
+      "hosts": [
+       "huggingface.co"
+      ],
+      "methods": [
+       "GET"
+      ],
+      "n": 5,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "sockets_opened_by_this_process": 0,
+     "tree_pages": 3
+    },
+    "stale_state": "control: dry run against a remote that holds v2.1 only, listed over several pages"
+   },
+   {
+    "answered_by": "the plan; the receipt is what the remote says afterwards",
+    "class": "control",
+    "expected": {
+     "calls_of_the_rerun": [
+      "auth",
+      "download"
+     ],
+     "cli_calls": [
+      "auth",
+      "tag:v2.1",
+      "upload",
+      "tag:v2.2-exploratory",
+      "download"
+     ],
+     "exits": [
+      0,
+      0
+     ],
+     "first_receipt": {
+      "state_after": "complete",
+      "state_before": "not_started",
+      "uploaded": true
+     },
+     "hub_changed": false,
+     "hub_holds_the_folder_byte_for_byte": true,
+     "requests": {
+      "hosts": [
+       "huggingface.co"
+      ],
+      "methods": [
+       "GET"
+      ],
+      "n": 44,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "tags": [
+      "v2.1",
+      "v2.2-exploratory"
+     ],
+     "v21_file_untouched": true
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "execute_end_to_end",
+    "observed": {
+     "calls_of_the_rerun": [
+      "auth",
+      "download"
+     ],
+     "cli_calls": [
+      "auth",
+      "tag:v2.1",
+      "upload",
+      "tag:v2.2-exploratory",
+      "download"
+     ],
+     "exits": [
+      0,
+      0
+     ],
+     "first_receipt": {
+      "state_after": "complete",
+      "state_before": "not_started",
+      "uploaded": true
+     },
+     "hub_changed": false,
+     "hub_holds_the_folder_byte_for_byte": true,
+     "requests": {
+      "hosts": [
+       "huggingface.co"
+      ],
+      "methods": [
+       "GET"
+      ],
+      "n": 44,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "tags": [
+      "v2.1",
+      "v2.2-exploratory"
+     ],
+     "v21_file_untouched": true
+    },
+    "stale_state": "control: `--execute` on that remote, then the same command again"
+   },
+   {
+    "answered_by": "state uploaded_untagged: only the tag and the round trip run",
+    "class": "control",
+    "expected": {
+     "cli_calls": [
+      "auth",
+      "tag:v2.2-exploratory",
+      "download"
+     ],
+     "exits": [
+      0
+     ],
+     "receipt": {
+      "state_after": "complete",
+      "state_before": "uploaded_untagged",
+      "uploaded": true
+     }
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "resume_untagged",
+    "observed": {
+     "cli_calls": [
+      "auth",
+      "tag:v2.2-exploratory",
+      "download"
+     ],
+     "exits": [
+      0
+     ],
+     "receipt": {
+      "state_after": "complete",
+      "state_before": "uploaded_untagged",
+      "uploaded": true
+     }
+    },
+    "stale_state": "control: an earlier run uploaded the folder and stopped before the tag"
+   },
+   {
+    "answered_by": "verify, before any plan or request",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      "refused: the folder does not verify; no plan written"
+     ],
+     "hub_changed": false,
+     "plan": null,
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "verify_names_it": true
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "stale_extra_file",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      "refused: the folder does not verify; no plan written"
+     ],
+     "hub_changed": false,
+     "plan": null,
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "verify_names_it": true
+    },
+    "stale_state": "the folder holds a file left by an earlier build"
+   },
+   {
+    "answered_by": "verify, before any plan or request",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      "refused: the folder does not verify; no plan written"
+     ],
+     "hub_changed": false,
+     "plan": null,
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "verify_names_it": true
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "stale_file_content",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      "refused: the folder does not verify; no plan written"
+     ],
+     "hub_changed": false,
+     "plan": null,
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "verify_names_it": true
+    },
+    "stale_state": "one loose file of the folder is the version of another commit"
+   },
+   {
+    "answered_by": "verify --index only: the folder alone verifies",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      "refused: the folder does not verify; no plan written"
+     ],
+     "plan": null,
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "verify_without_index_problems": 0,
+     "with_index_says_commit_content": true
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "folder_of_another_commit",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      "refused: the folder does not verify; no plan written"
+     ],
+     "plan": null,
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     },
+     "verify_without_index_problems": 0,
+     "with_index_says_commit_content": true
+    },
+    "stale_state": "the whole folder is a consistent build of another commit than the committed index names"
+   },
+   {
+    "answered_by": "build replaces all three",
+    "class": "caught_before_write",
+    "expected": {
+     "building_directory_left": false,
+     "rebuild_vs_reference": "identical",
+     "stale_buildinfo_left": false
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "build_leftovers",
+    "observed": {
+     "building_directory_left": false,
+     "rebuild_vs_reference": "identical",
+     "stale_buildinfo_left": false
+    },
+    "stale_state": "an interrupted build left `.building`, an old output folder with other files and an old BUILDINFO beside it"
+   },
+   {
+    "answered_by": "release_ordering.index_layer (make release-order): a plan that read no remote does not close the index layer",
+    "class": "caught_before_write",
+    "expected": {
+     "exits": [
+      0,
+      0
+     ],
+     "index_layer_refuses": true,
+     "remote_state_file_left": true
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "offline_plan_as_observation",
+    "observed": {
+     "exits": [
+      0,
+      0
+     ],
+     "index_layer_refuses": true,
+     "remote_state_file_left": true
+    },
+    "stale_state": "the plan was rewritten with --offline; the REMOTE_STATE.json of an older observation is still beside it"
+   },
+   {
+    "answered_by": "release_ordering.index_layer compares the two heads",
+    "class": "caught_before_write",
+    "expected": {
+     "exits": [
+      0
+     ],
+     "index_layer_refuses": true
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "remote_state_of_another_observation",
+    "observed": {
+     "exits": [
+      0
+     ],
+     "index_layer_refuses": true
+    },
+    "stale_state": "REMOTE_STATE.json is from another observation than the plan"
+   },
+   {
+    "answered_by": "release_ordering.claim_problems: only a receipt for the committed MANIFEST.json backs the sentence",
+    "class": "caught_before_write",
+    "expected": {
+     "claims_flagged_with_a_receipt_for_another_manifest": 1,
+     "claims_flagged_with_no_receipt": 1,
+     "claims_flagged_with_the_receipt_of_this_manifest": 0,
+     "invariants_name_the_stale_receipt": true
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "stale_upload_receipt",
+    "observed": {
+     "claims_flagged_with_a_receipt_for_another_manifest": 1,
+     "claims_flagged_with_no_receipt": 1,
+     "claims_flagged_with_the_receipt_of_this_manifest": 0,
+     "invariants_name_the_stale_receipt": true
+    },
+    "stale_state": "UPLOAD_RECEIPT.json says `uploaded` for an earlier manifest and prose says the folder is published"
+   },
+   {
+    "answered_by": "plan blocker; --execute refuses",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "foreign_v22_path",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "stale_state": "the remote holds a path under v2.2/ from an earlier attempt"
+   },
+   {
+    "answered_by": "plan blocker; --execute refuses",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "stale_root_files",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "stale_state": "the remote holds this folder under v2.2/ and an older card at the root"
+   },
+   {
+    "answered_by": "plan blocker; --execute refuses",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "tag_exists_nothing_uploaded",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "stale_state": "the release tag exists on a remote without the folder"
+   },
+   {
+    "answered_by": "plan blocker; --execute refuses",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "tag_at_older_head",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "stale_state": "the folder is on the remote and the release tag is at an older head"
+   },
+   {
+    "answered_by": "--execute observes again and plans from that",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "dry_run_state_before_the_move": "not_started",
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "remote_moves_after_dry_run",
+    "observed": {
+     "cli_calls": [],
+     "dry_run_state_before_the_move": "not_started",
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "stale_state": "the remote changes between the dry run and --execute"
+   },
+   {
+    "answered_by": "`auth whoami` is the first step and stops the run",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [
+      "auth"
+     ],
+     "exits": [
+      "command failed: auth whoami"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "token_refused",
+    "observed": {
+     "cli_calls": [
+      "auth"
+     ],
+     "exits": [
+      "command failed: auth whoami"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "stale_state": "a token is present and the hub refuses it"
+   },
+   {
+    "answered_by": "refused after the unauthenticated read",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs Hugging Face credentials already on this machine (HF_TOKEN or `hf auth login`); none found, nothing uploaded"
+     ],
+     "hub_changed": false,
+     "receipt": null,
+     "requests": {
+      "hosts": [
+       "huggingface.co"
+      ],
+      "methods": [
+       "GET"
+      ],
+      "n": 5,
+      "with_authorization": 0,
+      "with_body": 0
+     }
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "execute_without_credentials",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs Hugging Face credentials already on this machine (HF_TOKEN or `hf auth login`); none found, nothing uploaded"
+     ],
+     "hub_changed": false,
+     "receipt": null,
+     "requests": {
+      "hosts": [
+       "huggingface.co"
+      ],
+      "methods": [
+       "GET"
+      ],
+      "n": 5,
+      "with_authorization": 0,
+      "with_body": 0
+     }
+    },
+    "stale_state": "--execute on a machine without a token"
+   },
+   {
+    "answered_by": "refused: no observation",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null,
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     }
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "execute_offline",
+    "observed": {
+     "cli_calls": [],
+     "exits": [
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null,
+     "requests": {
+      "hosts": [],
+      "methods": [],
+      "n": 0,
+      "with_authorization": 0,
+      "with_body": 0
+     }
+    },
+    "stale_state": "--execute --offline with a token"
+   },
+   {
+    "answered_by": "state not_observed; --execute refuses",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "dry_run_state": "not_observed",
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "receipt": null
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "remote_missing",
+    "observed": {
+     "cli_calls": [],
+     "dry_run_state": "not_observed",
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "receipt": null
+    },
+    "stale_state": "the remote repository does not exist (404)"
+   },
+   {
+    "answered_by": "plan blocker; --execute refuses",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "dry_run_blockers": 1,
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "source_commit_not_pushed",
+    "observed": {
+     "cli_calls": [],
+     "dry_run_blockers": 1,
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "stale_state": "the source commit is on no ref of the source remote"
+   },
+   {
+    "answered_by": "the last step removes the directory first; no receipt without a download; the rerun finds the release complete",
+    "class": "caught_after_write",
+    "expected": {
+     "cli_calls": [
+      "auth",
+      "tag:v2.1",
+      "upload",
+      "tag:v2.2-exploratory",
+      "download",
+      "auth",
+      "download"
+     ],
+     "exits": [
+      "command failed: download",
+      0
+     ],
+     "receipt": {
+      "state_after": "complete",
+      "state_before": "complete",
+      "uploaded": true
+     },
+     "stale_copy_left_after_failed_download": false
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "stale_round_trip_copy",
+    "observed": {
+     "cli_calls": [
+      "auth",
+      "tag:v2.1",
+      "upload",
+      "tag:v2.2-exploratory",
+      "download",
+      "auth",
+      "download"
+     ],
+     "exits": [
+      "command failed: download",
+      0
+     ],
+     "receipt": {
+      "state_after": "complete",
+      "state_before": "complete",
+      "uploaded": true
+     },
+     "stale_copy_left_after_failed_download": false
+    },
+    "stale_state": "a good copy from an earlier run is in the round-trip directory and the download fails"
+   },
+   {
+    "answered_by": "not preventable from the client; the receipt is the remote afterwards and says not uploaded",
+    "class": "caught_after_write",
+    "expected": {
+     "cli_calls": [
+      "auth",
+      "tag:v2.1",
+      "upload",
+      "tag:v2.2-exploratory",
+      "download"
+     ],
+     "exits": [
+      "refused: the commands ran but the remote reads as blocked, not complete; see <work>/index/UPLOAD_RECEIPT.json"
+     ],
+     "foreign_path_on_hub": true,
+     "receipt": {
+      "state_after": "blocked",
+      "state_before": "not_started",
+      "uploaded": false
+     }
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "race_inside_execute",
+    "observed": {
+     "cli_calls": [
+      "auth",
+      "tag:v2.1",
+      "upload",
+      "tag:v2.2-exploratory",
+      "download"
+     ],
+     "exits": [
+      "refused: the commands ran but the remote reads as blocked, not complete; see <work>/index/UPLOAD_RECEIPT.json"
+     ],
+     "foreign_path_on_hub": true,
+     "receipt": {
+      "state_after": "blocked",
+      "state_before": "not_started",
+      "uploaded": false
+     }
+    },
+    "stale_state": "another writer adds a path under v2.2/ after --execute has observed the remote"
+   },
+   {
+    "answered_by": "the round trip fails and no receipt is written; both tags were created and stay",
+    "class": "caught_after_write",
+    "expected": {
+     "exits": [
+      "command failed: download",
+      0
+     ],
+     "plan": {
+      "blockers": 1,
+      "mode": "dry-run",
+      "remote_observed": true,
+      "state": "blocked",
+      "steps": [
+       "whoami",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     },
+     "receipt": null,
+     "tags_left_on_hub": [
+      "v2.1",
+      "v2.2-exploratory"
+     ]
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "upload_does_nothing",
+    "observed": {
+     "exits": [
+      "command failed: download",
+      0
+     ],
+     "plan": {
+      "blockers": 1,
+      "mode": "dry-run",
+      "remote_observed": true,
+      "state": "blocked",
+      "steps": [
+       "whoami",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     },
+     "receipt": null,
+     "tags_left_on_hub": [
+      "v2.1",
+      "v2.2-exploratory"
+     ]
+    },
+    "stale_state": "the upload command exits 0 and writes nothing"
+   },
+   {
+    "answered_by": "nothing: the plan takes the tag as the freeze of the present head",
+    "class": "not_caught",
+    "expected": {
+     "exits": [
+      0
+     ],
+     "plan": {
+      "blockers": 0,
+      "mode": "dry-run",
+      "remote_observed": true,
+      "state": "not_started",
+      "steps": [
+       "whoami",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     },
+     "tag_is_at_head": false
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "stale_v21_tag",
+    "observed": {
+     "exits": [
+      0
+     ],
+     "plan": {
+      "blockers": 0,
+      "mode": "dry-run",
+      "remote_observed": true,
+      "state": "not_started",
+      "steps": [
+       "whoami",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     },
+     "tag_is_at_head": false
+    },
+    "stale_state": "a tag v2.1 exists and the remote head has moved since"
+   },
+   {
+    "answered_by": "nothing: the listing is not checked against another count",
+    "class": "not_caught",
+    "expected": {
+     "exits": [
+      0
+     ],
+     "foreign_path_seen": false,
+     "listing_complete": false,
+     "plan": {
+      "blockers": 0,
+      "mode": "dry-run",
+      "remote_observed": true,
+      "state": "not_started",
+      "steps": [
+       "whoami",
+       "tag v2.1",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     }
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "truncated_listing",
+    "observed": {
+     "exits": [
+      0
+     ],
+     "foreign_path_seen": false,
+     "listing_complete": false,
+     "plan": {
+      "blockers": 0,
+      "mode": "dry-run",
+      "remote_observed": true,
+      "state": "not_started",
+      "steps": [
+       "whoami",
+       "tag v2.1",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     }
+    },
+    "stale_state": "the hub returns the first page of the listing without a Link header; a foreign v2.2/ path is on a later page"
+   }
+  ],
+  "summary": {
+   "all_hold": true,
+   "by_class": {
+    "caught_after_write": 3,
+    "caught_before_write": 17,
+    "control": 5,
+    "not_caught": 2
+   },
+   "n_rows": 27,
+   "n_rows_that_hold": 27,
+   "not_caught": [
+    "stale_v21_tag",
+    "truncated_listing"
+   ],
+   "rows_with_the_marked_token": 0
+  }
+ },
+ "builders_sha256": {
+  "scripts/build_hf_artifacts.py": "9cc065024fb69131d99366897f18f887312f5f685325aa239c48933478e88fd8",
+  "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+  "scripts/hf_offline_proof.py": "8c90c20bf0dc5fbd7974208fbb8ed411cb4f674d143019233032f3afea318cf3",
+  "scripts/release_ordering.py": "6f4379bf5429094502e458d1dfc57eabfc0f334f2fed95a3b9c5b0965109a9f5"
+ },
+ "decision": "D110",
+ "observed_on_this_machine": {
+  "git": "git version 2.56.0",
+  "gzip": "gzip 1.10",
+  "python": "3.15.2",
+  "sha256sum": "sha256sum (GNU coreutils) 8.32",
+  "system": "Linux",
+  "zlib": "1.4"
+ },
+ "package": {
+  "against_the_committed_index": {
+   "archives_whose_tar_stream_differs": [],
+   "commit_invariant_equal": true,
+   "differing": [],
+   "differing_not_declared_gzip_dependent": [],
+   "n_compared": 4,
+   "n_differing": 0,
+   "only_in_first": [],
+   "only_in_second": [],
+   "scope": "the four root index files",
+   "verdict": "identical"
+  },
+  "audit": {
+   "checks": [
+    {
+     "check": "coreutils sha256sum accepts SHA256SUMS",
+     "n_lines": 385,
+     "ok": true
+    },
+    {
+     "check": "SHA256SUMS lists every other file of the folder and nothing else",
+     "n_files": 386,
+     "ok": true
+    },
+    {
+     "check": "no symlink, no BUILDINFO.json, nothing outside v2.2/ but the four root files",
+     "ok": true
+    },
+    {
+     "check": "the gzip program accepts every archive",
+     "n_archives": 7,
+     "ok": true
+    },
+    {
+     "check": "gzip headers carry no time and no file name",
+     "ok": true
+    },
+    {
+     "check": "bundle members are sorted by path, each path is in one bundle, all under one prefix",
+     "n_bundles": 6,
+     "n_members": 6922,
+     "ok": true
+    },
+    {
+     "check": "bundle members have one mtime and no owner",
+     "member_mtime": [
+      1796112880
+     ],
+     "ok": true
+    },
+    {
+     "check": "FILES.sha256 is the sha256 of every regular bundle member",
+     "n_lines": 6920,
+     "ok": true
+    },
+    {
+     "check": "every loose copy equals the bundle member of the same path",
+     "differing": [],
+     "n_loose": 370,
+     "ok": true
+    },
+    {
+     "check": "the bundles hold the tree of the source commit, blob for blob and mode for mode",
+     "commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
+     "differing": [],
+     "excluded_prefix": "release/",
+     "extra": [],
+     "missing": [],
+     "n_tracked": 6922,
+     "ok": true
+    },
+    {
+     "check": "the member mtime is the committer time and the manifest names the commit's tree",
+     "ok": true
+    },
+    {
+     "check": "every loose copy is the git blob of its path at the source commit",
+     "differing": [],
+     "n_loose": 370,
+     "ok": true
+    },
+    {
+     "check": "snapshot members that are tracked paths equal the commit's blobs",
+     "differing": [],
+     "members_that_are_not_tracked_paths": [
+      "malha-v2.2-slim/RELEASE_MANIFEST.json"
+     ],
+     "n_members": 2789,
+     "ok": true
+    }
+   ],
+   "commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
+   "compared_with_git": true,
+   "n_checks": 13,
+   "n_failed": 0,
+   "ok": true
+  },
+  "commit_invariant_sha256": "352d2f8a87f4200e3bd53fbeeac0c2a99756d5e3e561a6f6fef299aa677808d6",
+  "dry_run_replay": {
+   "cli_calls": [],
+   "exits": [
+    0
+   ],
+   "files_written_by_this_process": [
+    "<a temporary directory>",
+    "<work>/index/REMOTE_STATE.json",
+    "<work>/index/UPLOAD_PLAN.json",
+    "<work>/index/UPLOAD_PLAN.md"
+   ],
+   "hub_changed": false,
+   "listing_equals_the_committed_observation": true,
+   "marked_token_in_output_or_files": false,
+   "n_remote_paths": 5114,
+   "plan_fields_equal_to_the_committed_plan": [
+    "blockers",
+    "effect",
+    "local",
+    "manifest_sha256",
+    "remote_state",
+    "sha256sums_sha256",
+    "source_commit",
+    "target"
+   ],
+   "requests": {
+    "hosts": [
+     "huggingface.co"
+    ],
+    "methods": [
+     "GET"
+    ],
+    "n": 8,
+    "with_authorization": 0,
+    "with_body": 0
+   },
+   "sockets_opened_by_this_process": 0,
+   "steps_equal_the_committed_plan": true,
+   "syntax_calls": 6,
+   "token_in_syntax_env": false,
+   "tree_pages": 6
+  },
+  "index": "release/hf-v2.2",
+  "n_files": 386,
+  "rebuild_audit": {
+   "commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
+   "compared_with_git": true,
+   "n_checks": 13,
+   "n_failed": 0,
+   "ok": true
+  },
+  "rebuild_elsewhere": {
+   "archives_whose_tar_stream_differs": [],
+   "builder": "the scripts of the source commit, in the second clone",
+   "changed": [
+    "clone and path",
+    "umask 077",
+    "GZIP=-1",
+    "LANG=C",
+    "LC_ALL=C",
+    "PYTHONHASHSEED=97",
+    "SOURCE_DATE_EPOCH=1",
+    "TZ=Pacific/Kiritimati"
+   ],
+   "commit_invariant_equal": true,
+   "differing": [],
+   "differing_not_declared_gzip_dependent": [],
+   "n_compared": 386,
+   "n_differing": 0,
+   "only_in_first": [],
+   "only_in_second": [],
+   "scope": "every file",
+   "verdict": "identical"
+  },
+  "source": {
+   "commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
+   "commit_time": 1796112880,
+   "repository": "https://github.com/caiotheodoro/malha",
+   "tree": "4bb9c2b3b0bd33710efbfb693e3bf0fe2001bce7"
+  }
+ },
+ "schema": "malha-hf-offline-proof/1",
+ "uploaded": false
+}

@@ -5282,3 +5282,89 @@ is in `docs/W5_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
 Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
+
+## D110 (wave-6 lane `hf-offline-release-proof`) — what is shown about the Hugging Face release without a credential; three holes in the stale-state checks, two closed and two rows left open (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored and no registered point,
+interval, decision or status changes. No number is repeated here; counts,
+hashes and observations are in `results/release/hf_offline_proof.json` and
+its rendering `docs/HF_OFFLINE_PROOF.md`. Nothing was tagged, deposited,
+submitted or opened as a pull request, and **nothing was uploaded**: this
+machine holds no Hugging Face credential, and no command added here can
+upload.
+
+Context. D079, D089, D095 and D107 leave the release one credential away
+from the hub. Their checks are the builder's own (`verify` reads the folder
+with the code that wrote it), the upload path is tested against a stand-in
+that replaces `remote_state` whole, and no committed file lists which stale
+states the path survives and which it does not.
+
+- **`scripts/hf_offline_proof.py`.** `compare` classifies two folders, or a
+  folder and an index, as identical, gzip-only or different in content, with
+  exit codes. `audit` checks a folder with `sha256sum`, `gzip -t` and the tar
+  members read back and compared blob by blob with `git ls-tree` of the
+  source commit; it calls neither `verify`. `measure` builds the folder of
+  the index's commit a second time from another clone under another umask,
+  time zone, locale and hash seed, audits both, replays the committed
+  `REMOTE_STATE.json` through the unchanged `remote_state` and `upload` in a
+  child process under an audit hook with a marked token in the environment,
+  and runs the attack rows. `check` re-derives every verdict and fails when
+  a builder script changed.
+- **Attack rows.** Each row is a stale local, index or remote state on a
+  fixture repository with fixed commits, a hub modelled at the HTTP layer
+  (so the builder's listing and pagination code runs) and a stand-in CLI.
+  A row states its class before it runs: `control`, `caught_before_write`,
+  `caught_after_write`, `not_caught`. The test suite runs the rows again and
+  requires them to equal the committed ones.
+- **Found and closed (in `scripts/release_ordering.py`, which is not a
+  builder of D089).** Before this entry the three rows
+  `offline_plan_as_observation`, `remote_state_of_another_observation` and
+  `stale_upload_receipt` were observed as not caught: a plan written with
+  `--offline` has no blocker because it read nothing, and closed the index
+  layer; it leaves the `REMOTE_STATE.json` of an older observation beside
+  it, which nothing compared with the plan; and any `UPLOAD_RECEIPT.json`
+  with `uploaded: true`, also one left from an earlier index, switched the
+  prose claim check off. Now the index layer refuses a plan that read no
+  remote and a `REMOTE_STATE.json` whose head is not the plan's, and a
+  receipt backs a published sentence only if it names the committed
+  `MANIFEST.json`. One assertion of
+  `test_prose_cannot_say_the_folder_is_published_without_an_upload_receipt`
+  changed with it: a receipt that names no manifest no longer silences the
+  check. That is a tightening.
+- **Found and left open.** `stale_v21_tag`: a `v2.1` tag that is not at the
+  present remote head is taken as the freeze of that head. `truncated_listing`:
+  a listing cut short without a `Link` header is taken as complete. Both
+  are in `scripts/build_hf_artifacts.py`, whose hash the D089 receipt and
+  the committed index are tied to; changing it reopens the whole order of
+  D107 for a check that an operator can make by reading two fields. The
+  rows stay in the receipt as `not_caught`, `check` fails if they are
+  dropped, and the note gives the two operator checks.
+- **Targets.** `make hf-offline-proof` (measure), `make
+  hf-offline-proof-check` (check, with the rows run again). Neither is in
+  `make validate`; the rows and the receipt check are in the test suite.
+- **Layer.** The receipt is a source path, not a layer of D107. It names the
+  commit whose folder was measured and the hashes of four scripts, and its
+  check compares those hashes only, so a later index does not make it
+  stale; a change to one of the four scripts does, and is a source change
+  like any other.
+
+What this does not show. The hub is a model and the CLI a stand-in: no row
+says what the real hub answers or what the pinned CLI sends. The page size,
+the LFS rule and the failure modes of the model are assumptions. The audit
+hook sees this process, not its children. The package section is one
+measurement on one machine at the commit the index named then; the reference
+folder was the one built earlier in the same session by the same command and
+kept (`measure --reuse`), and it is audited against git and compared with
+the second build in the run itself. The attack list covers the states it
+names. `make hf-fresh` and `make release-order` are stale at this head, as
+at any head with a source change, until the order of D107 is walked again.
+
+Reversal clause: delete `scripts/hf_offline_proof.py`,
+`tests/test_hf_offline_proof.py`, `results/release/hf_offline_proof.json`,
+`docs/HF_OFFLINE_PROOF.md` and the two targets; revert the three checks in
+`scripts/release_ordering.py` and the test lines that go with them. D079,
+D089, D095 and D107 are unaffected. If the two open rows are closed in the
+builder, their class changes in a new entry and the D089 receipt and the
+indexes are redone in the order of D107.

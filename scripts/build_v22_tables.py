@@ -57,6 +57,19 @@ if str(REPO / "src") not in sys.path:
 SCRIPT = "scripts/build_v22_tables.py"
 SCHEMA = "malha-v22-analysis-1"
 
+# One writer per table file (docs/DECISIONS.md D099). TABLES are the files this
+# script writes under <out-dir>/tables/ and nobody else does. DRAFT_TABLES are
+# three tables whose file names under results/v22/tables/ and paper/tables/
+# belong to scripts/build_v22_paper.py, which builds them from more inputs (the
+# registered analysis, the transcription usage report, the frontier lane). This
+# script still has a version of each from analysis.json alone, for monitoring a
+# run before those inputs exist; it writes them only with --draft-tables, into
+# <out-dir>/tables/draft/, and never under the names the paper builder owns.
+TABLES = ("v22_primary_grid.tex", "v22_scan_noise.tex", "v22_sensitivity.tex",
+          "v22_strict_citation.tex", "v22_subtle.tex", "v22_legacy_new_arms.tex")
+DRAFT_TABLES = ("v22_contrasts.tex", "v22_api_costs.tex", "v22_frontier.tex")
+DRAFT_DIR = "draft"
+
 
 def _load(name: str):
     key = f"_malha_{name}"
@@ -890,6 +903,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--analysis-name", default="analysis.json")
     ap.add_argument("--paper-tables-dir", default=None,
                     help="also write v22_*.tex here (paper lane opt-in; off by default)")
+    ap.add_argument("--draft-tables", action="store_true",
+                    help="also write this script's analysis-only versions of v22_contrasts, "
+                         "v22_api_costs and v22_frontier to <out-dir>/tables/draft/ (monitoring; "
+                         "the files of those names elsewhere are scripts/build_v22_paper.py's)")
     ap.add_argument("--main-pool", default="v22")
     ap.add_argument("--subtle-pool", default="v22_subtle")
     ap.add_argument("--legacy-pool", default="legacy_v2")
@@ -928,35 +945,50 @@ def main(argv: list[str] | None = None) -> int:
     art = apath.as_posix()
     main_pa = pools.get(a.main_pool)
     tables: dict[str, str] = {}
+    drafts: dict[str, str] = {}
     if main_pa is not None:
         tables["v22_primary_grid.tex"] = tex_grid(a.main_pool, main_pa, art)
-        tables["v22_contrasts.tex"] = tex_contrasts(a.main_pool, main_pa, art)
+        drafts["v22_contrasts.tex"] = tex_contrasts(a.main_pool, main_pa, art)
         tables["v22_scan_noise.tex"] = tex_scan_recall(a.main_pool, main_pa, art)
         tables["v22_sensitivity.tex"] = tex_sensitivity(a.main_pool, main_pa, art)
         tables["v22_strict_citation.tex"] = tex_strict(a.main_pool, main_pa, art)
     else:
-        for name in ("v22_primary_grid.tex", "v22_contrasts.tex", "v22_scan_noise.tex",
+        missing = tabular("l", ["v2.2 regenerated pool"],
+                          [[f"not run — no rows for pool {tt(a.main_pool)}"]], art)
+        for name in ("v22_primary_grid.tex", "v22_scan_noise.tex",
                      "v22_sensitivity.tex", "v22_strict_citation.tex"):
-            tables[name] = tabular("l", ["v2.2 regenerated pool"],
-                                   [[f"not run — no rows for pool {tt(a.main_pool)}"]], art)
+            tables[name] = missing
+        drafts["v22_contrasts.tex"] = missing
     tables["v22_subtle.tex"] = tex_subtle(a.subtle_pool, pools.get(a.subtle_pool), art)
     tables["v22_legacy_new_arms.tex"] = tex_legacy_new(a.legacy_pool, pools.get(a.legacy_pool),
                                                        art)
-    tables["v22_api_costs.tex"] = tex_costs(pools, art)
-    tables["v22_frontier.tex"] = tex_frontier(
+    drafts["v22_api_costs.tex"] = tex_costs(pools, art)
+    drafts["v22_frontier.tex"] = tex_frontier(
         pools, [f for f in a.frontier_families.split(",") if f], art)
+    # the split is the contract, so a table added to one side without the other stops here
+    if set(tables) != set(TABLES) or set(drafts) != set(DRAFT_TABLES):
+        raise SystemExit(f"{SCRIPT}: tables written {sorted(tables)} / drafts {sorted(drafts)} "
+                         "do not match TABLES / DRAFT_TABLES (docs/DECISIONS.md D099)")
     dirs = [out_dir / "tables"] + ([Path(a.paper_tables_dir)] if a.paper_tables_dir else [])
     for d in dirs:
         d.mkdir(parents=True, exist_ok=True)
         for name, text in tables.items():
             (d / name).write_text(text)
+    if a.draft_tables:
+        dd = out_dir / "tables" / DRAFT_DIR
+        dd.mkdir(parents=True, exist_ok=True)
+        for name, text in drafts.items():
+            (dd / name).write_text(text)
+        dirs.append(dd)
 
     print(f"analysis: {sum(i['n_rows'] for i in analysis['inputs'])} rows, "
           f"pools {sorted(pools)} -> {apath}")
     for pool, pa in pools.items():
         st = Counter(c["status"] for c in pa["contrasts"].values())
         print(f"  {pool}: contrasts {dict(sorted(st.items()))}")
-    print(f"tables: {len(tables)} files -> {', '.join(str(d) for d in dirs)}")
+    print(f"tables: {len(tables)} files"
+          + (f" and {len(drafts)} drafts" if a.draft_tables else "")
+          + f" -> {', '.join(str(d) for d in dirs)}")
     return 0
 
 

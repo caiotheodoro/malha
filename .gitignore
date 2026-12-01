@@ -46,3 +46,9 @@ results/v22/continuation/logs/
 
 # user-space toolchain installed by scripts/install_tesseract5.sh (regenerable)
 .tools/
+
+# pool worlds linked from scratch by `scripts/v22_missing_cells.py prepare` (D078);
+# the committed evidence is POOL_MANIFEST.json, one hash per world
+results/v22/pool/*/clean
+results/v22/pool/*/mild_scan
+results/v22/pool/*/noisy_scan

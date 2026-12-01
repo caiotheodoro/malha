@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Operator-free run of open v2.2 cells on a fresh machine (docs/DECISIONS.md D078).
+#
+#   OPENCODE_API_KEY=... bash scripts/v22_missing_cells_cloud.sh \
+#       --cells <id>[,<id>...] --max-usd <USD> [--max-tokens <N>] [--headroom 1.5] [...]
+#
+# Every argument is passed to `scripts/v22_missing_cells.py run` unchanged; an
+# explicit budget is required there. The steps, in order, each of which stops
+# the script when it fails:
+#   1. the credential is present in the environment (its value is never
+#      echoed, logged or written);
+#   2. locked environment with the `api` extra, pinned Tesseract 5 in .tools/;
+#   3. `prepare`: the pools the cells need are regenerated in scratch, compared
+#      with the committed manifest hashes and linked only when every world
+#      matches (no model call);
+#   4. `run --dry-run`: the commands and what the caps admit (no model call);
+#   5. `run`: the budget-guarded resume. Exit 75 = provider usage window
+#      closed, exit 5 = budget reached; in both cases run the same command
+#      again later, finished units are skipped.
+#   6. `plan`: recount from the files on disk and rewrite the ledger.
+# The script commits nothing, pushes nothing and scores nothing. New rows are a
+# post-freeze change: record them in a dated DECISIONS entry before they are
+# read (docs/V22_MISSING_CELLS.md, "After any cell completes").
+set -uo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+cd "$ROOT"
+KEY_ENV=OPENCODE_API_KEY
+if [ -z "${!KEY_ENV:-}" ]; then
+  echo "$KEY_ENV is not set: nothing installed, nothing run, nothing written" >&2
+  exit 2
+fi
+CELLS=""
+prev=""
+for a in "$@"; do
+  [ "$prev" = "--cells" ] && CELLS=$a
+  case "$a" in --cells=*) CELLS=${a#--cells=} ;; --dry-run) echo "use v22_missing_cells.py run --dry-run directly" >&2; exit 2 ;; esac
+  prev=$a
+done
+step() { printf '\n##### %s  %s\n' "$(date -u +%FT%TZ)" "$1"; }
+
+step "2/6 environment"
+uv sync --locked --extra dev --extra api || exit 1
+bash scripts/install_tesseract5.sh || exit 1
+MALHA_TESSERACT_CMD=$(bash scripts/install_tesseract5.sh --print) || exit 1
+export MALHA_TESSERACT_CMD
+export OMP_THREAD_LIMIT=${OMP_THREAD_LIMIT:-1}
+PY=.venv/bin/python
+
+step "3/6 pools (regenerate in scratch, compare with committed hashes, link)"
+$PY scripts/v22_missing_cells.py prepare ${CELLS:+--cells "$CELLS"} --workers "${POOL_WORKERS:-4}"
+rc=$?
+if [ $rc -ne 0 ] && { [ $rc -ne 2 ] || [ -n "$CELLS" ]; }; then
+  echo "prepare failed (exit $rc): nothing run" >&2
+  exit $rc
+fi
+
+step "4/6 dry run"
+$PY scripts/v22_missing_cells.py run --dry-run "$@" || exit $?
+
+step "5/6 guarded run"
+$PY scripts/v22_missing_cells.py run "$@"
+rc=$?
+
+step "6/6 recount"
+$PY scripts/v22_missing_cells.py plan
+case $rc in
+  0)  echo "run finished: every chosen cell is complete or was already" ;;
+  5)  echo "budget reached (exit 5): rerun with a new budget; finished units are skipped" ;;
+  75) echo "provider usage window closed (exit 75): rerun the same command after the reset" ;;
+  *)  echo "run stopped with exit $rc: see results/v22/missing_cells/run_journal.jsonl" ;;
+esac
+exit $rc

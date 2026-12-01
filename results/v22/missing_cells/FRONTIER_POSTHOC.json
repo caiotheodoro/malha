@@ -1,0 +1,227 @@
+{
+ "H2v2_probe": {
+  "gate_fp_per_episode_sql": null,
+  "gate_met": false,
+  "reading": "not run / incomplete"
+ },
+ "analysis_program": {
+  "dropped": "the statements that write analysis.json and print",
+  "path": "results/v22/frontier_shards/analyze.py",
+  "redirected": "the statement that names the lane shard files",
+  "sha256": "a8ce8674cc7d4f66329afc2a70dc33a396b73c3407add89af83bb9796c73be6f"
+ },
+ "bootstrap": {
+  "interval": "percentile",
+  "n": 10000,
+  "seed": 11
+ },
+ "cells": {
+  "agent_v2_fixed+glm-flash": {
+   "completion_tokens": 509903,
+   "fn": 16,
+   "fp": 31,
+   "fp_per_episode": 1.0333,
+   "mean_neutral_loss": "7700.33",
+   "mean_tool_calls": 25.13,
+   "missing_seeds": [],
+   "n_worlds": 30,
+   "prompt_tokens": 5468366,
+   "recall_pooled": 0.7333,
+   "tp": 44,
+   "worlds_with_fp": 21
+  },
+  "agent_v2_ledger+deepseek": {
+   "completion_tokens": 176191,
+   "fn": 6,
+   "fp": 9,
+   "fp_per_episode": 1.0,
+   "mean_neutral_loss": "1388.85",
+   "mean_tool_calls": 25.78,
+   "missing_seeds": [
+    617,
+    621,
+    623,
+    625,
+    627,
+    629,
+    631,
+    633,
+    635,
+    637,
+    639,
+    641,
+    643,
+    645,
+    647,
+    649,
+    651,
+    653,
+    655,
+    657,
+    659
+   ],
+   "n_worlds": 9,
+   "prompt_tokens": 2369223,
+   "recall_pooled": 0.625,
+   "tp": 10,
+   "worlds_with_fp": 5
+  },
+  "agent_v2_sql+deepseek": {
+   "n_worlds": 0
+  },
+  "malha_rules": {
+   "completion_tokens": 0,
+   "fn": 40,
+   "fp": 2,
+   "fp_per_episode": 0.0667,
+   "mean_neutral_loss": "12900.37",
+   "mean_tool_calls": 2.83,
+   "missing_seeds": [],
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "recall_pooled": 0.3333,
+   "tp": 20,
+   "worlds_with_fp": 1
+  },
+  "ocr_rules_book4": {
+   "completion_tokens": 0,
+   "fn": 12,
+   "fp": 8,
+   "fp_per_episode": 0.2667,
+   "mean_neutral_loss": "5070.22",
+   "mean_tool_calls": 2.83,
+   "missing_seeds": [],
+   "n_worlds": 30,
+   "prompt_tokens": 0,
+   "recall_pooled": 0.8,
+   "tp": 48,
+   "worlds_with_fp": 6
+  }
+ },
+ "completeness": {
+  "agent_v2_ledger+deepseek": {
+   "complete": false,
+   "ok": 9,
+   "planned": 30
+  },
+  "agent_v2_sql+deepseek": {
+   "complete": false,
+   "ok": 0,
+   "planned": 30
+  }
+ },
+ "contrasts": {
+  "F1_book4_minus_ledger_deepseek": {
+   "ci95": [
+    -2417.4,
+    -177.6
+   ],
+   "complete": false,
+   "mean_diff": -1148.6,
+   "n_paired": 9,
+   "reading": "incomplete: fewer than 27 paired worlds; no reading",
+   "worlds_a_gt_b": 2,
+   "worlds_a_lt_b": 6
+  },
+  "F2_glmflash_fixed_minus_ledger_deepseek": {
+   "ci95": [
+    -1609.09,
+    -81.36
+   ],
+   "complete": false,
+   "mean_diff": -683.51,
+   "n_paired": 9,
+   "reading": "incomplete: fewer than 27 paired worlds; no reading",
+   "worlds_a_gt_b": 2,
+   "worlds_a_lt_b": 6
+  },
+  "H2v2_sql_minus_ledger_fp": {
+   "n_paired": 0,
+   "reading": "no paired world"
+  },
+  "H2v2_sql_minus_ledger_loss": {
+   "n_paired": 0,
+   "reading": "no paired world"
+  },
+  "context_malha_rules_minus_ledger_deepseek": {
+   "ci95": [
+    681.79,
+    15976.27
+   ],
+   "complete": false,
+   "mean_diff": 8151.56,
+   "n_paired": 9,
+   "reading": "incomplete: fewer than 27 paired worlds; no reading",
+   "worlds_a_gt_b": 5,
+   "worlds_a_lt_b": 3
+  }
+ },
+ "error_rows": {
+  "agent_v2_ledger+deepseek": {
+   "quota": 6
+  }
+ },
+ "generated_by": "scripts/build_v22_frontier_posthoc.py",
+ "inputs": [
+  {
+   "path": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
+   "sha256": "9765d8fc033638aea9dc604c8314702f97139fec2c2d3d6215fffcb46173071c"
+  },
+  {
+   "path": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+   "sha256": "14498bc66bb004f53144effec69a573fe39d4138e51343b7e34a1c18ab3d36c9"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-00-of-04.jsonl",
+   "sha256": "b2db996750af6c95893a0da80d7975c8a26997e159ce72ad1b31ebdc277b6d79"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-04.jsonl",
+   "sha256": "d69625bb9de1ecad14c81a3c0594b3ceb5caf1117701c1228402363feec384b4"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+   "sha256": "5bc9b3bfd97aa147d95185cc5fedbfc88fe203a5806cb0d33db77ef657734912"
+  },
+  {
+   "path": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-03-of-04.jsonl",
+   "sha256": "87c1021b26f03ecfb383032053311f359491afc0b15a85974cb1aa3150d17e00"
+  }
+ ],
+ "schema": "malha-v22-frontier-posthoc-1",
+ "seeds": [
+  601,
+  603,
+  605,
+  607,
+  609,
+  611,
+  613,
+  615,
+  617,
+  619,
+  621,
+  623,
+  625,
+  627,
+  629,
+  631,
+  633,
+  635,
+  637,
+  639,
+  641,
+  643,
+  645,
+  647,
+  649,
+  651,
+  653,
+  655,
+  657,
+  659
+ ],
+ "spec_sha256": "c3ee65d685e0ea73234513d14b875a13aca0dd967dfeafc1c034ff9d0f8470a0",
+ "spec_sha256_recorded_by_lane": "c3ee65d685e0ea73234513d14b875a13aca0dd967dfeafc1c034ff9d0f8470a0",
+ "what": "POST HOC, exploratory: SPEC.md readings of the non-registered frontier lane, computed by the lane's own analyze.py on rows completed after the freeze; no registered point, interval, decision or status changes"
+}

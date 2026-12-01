@@ -641,15 +641,15 @@
   {
    "id": "vlm/v22/mild_scan",
    "list_price_usd_at_backtest_ratio_range": [
-    0.3308,
-    0.3484
+    0.1474,
+    0.1552
    ],
    "pattern": "vlm_own_prefix",
-   "plan_list_price_usd_mean": 0.3349,
-   "plan_tokens_mean": 1674981,
+   "plan_list_price_usd_mean": 0.1492,
+   "plan_tokens_mean": 745911,
    "tokens_at_backtest_ratio_range": [
-    1652369,
-    1720875
+    735841,
+    766349
    ]
   },
   {
@@ -663,10 +663,10 @@
    "id": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
    "pattern": "own_prefix",
    "plan_list_price_usd_mean": null,
-   "plan_tokens_mean": 6258359,
+   "plan_tokens_mean": 5714154,
    "tokens_at_backtest_ratio_range": [
-    5543029,
-    6775299
+    5061026,
+    6186143
    ]
   },
   {

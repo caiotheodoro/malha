@@ -48,20 +48,20 @@
     "uv run python -u scripts/run_vlm_ocr_floor.py transcribe --noise mild_scan --pool-root results/v22/pool/confirmatory --pool-tag confirmatory --out-root results/v22/missing_cells/measured/vlm_ocr_shards --seeds 601-660 --workers 3   # after: cp -r results/v22/vlm_ocr_shards/cache/confirmatory results/v22/missing_cells/measured/vlm_ocr_shards/cache/ (the guarded command does this copy itself)"
    ],
    "estimate": {
-    "list_price_usd_mean": 0.3349,
-    "list_price_usd_worst": 0.5165,
+    "list_price_usd_mean": 0.1492,
+    "list_price_usd_worst": 0.23,
     "provider_windows_upper_estimate": 1,
-    "requests": 631,
-    "tokens_mean": 1674981,
-    "tokens_worst": 2317032,
+    "requests": 281,
+    "tokens_mean": 745911,
+    "tokens_worst": 1031832,
     "unpriced_reason": null
    },
    "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells vlm/v22/mild_scan --max-usd <USD>",
    "id": "vlm/v22/mild_scan",
    "kind": "vlm",
-   "missing": 631,
+   "missing": 281,
    "noise": "mild_scan",
-   "ok": 569,
+   "ok": 919,
    "planned": 1200,
    "pool": "v22",
    "prerequisites": {
@@ -83,35 +83,7 @@
     "ok": 569
    },
    "worlds_with_missing_scans": {
-    "601": 2,
-    "602": 4,
-    "603": 6,
-    "604": 5,
-    "605": 8,
-    "606": 7,
-    "607": 2,
-    "609": 1,
-    "610": 5,
-    "613": 2,
-    "618": 3,
-    "622": 1,
-    "623": 5,
-    "627": 3,
-    "632": 17,
-    "633": 20,
-    "634": 20,
-    "635": 20,
-    "636": 20,
-    "637": 20,
-    "638": 20,
-    "639": 20,
-    "640": 20,
-    "641": 20,
-    "642": 20,
-    "643": 20,
-    "644": 20,
-    "645": 20,
-    "646": 20,
+    "646": 1,
     "647": 20,
     "648": 20,
     "649": 20,
@@ -847,20 +819,20 @@
    ],
    "episodes_per_world": 1,
    "estimate": {
-    "episodes": 23,
+    "episodes": 21,
     "list_price_usd_mean": null,
     "list_price_usd_worst": null,
     "provider_windows_upper_estimate": 1,
-    "tokens_mean": 6258359,
-    "tokens_worst": 9299636,
+    "tokens_mean": 5714154,
+    "tokens_worst": 8490972,
     "unpriced_reason": "family `deepseek` has no entry in scripts/build_v2_tables.py::TOKEN_PRICES; rows carry cost_usd null"
    },
    "guarded_command": "uv run python scripts/v22_missing_cells.py run --cells agent/v22/noisy_scan/agent_v2_ledger+deepseek --max-tokens <TOKENS>",
    "id": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
    "kind": "agent",
-   "missing": 23,
+   "missing": 21,
    "noise": "noisy_scan",
-   "ok": 7,
+   "ok": 9,
    "planned": 30,
    "pool": "v22",
    "prerequisites": {
@@ -901,19 +873,20 @@
      },
      "file": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
      "never_started": 17,
-     "ok": 7,
-     "ok_after_error": [],
-     "pending": [
+     "ok": 9,
+     "ok_after_error": [
       [
        615,
        0
       ],
       [
-       617,
-       0
-      ],
-      [
        619,
+       0
+      ]
+     ],
+     "pending": [
+      [
+       617,
        0
       ],
       [
@@ -1000,15 +973,7 @@
      "pending_after_non_provider_error": [],
      "pending_after_provider_error": [
       [
-       615,
-       0
-      ],
-      [
        617,
-       0
-      ],
-      [
-       619,
        0
       ],
       [
@@ -1268,13 +1233,13 @@
    "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
    "agent/v22/noisy_scan/agent_v2_sql+deepseek"
   ],
-  "list_price_usd_mean_priced_cells": 4.3747,
-  "list_price_usd_worst_priced_cells": 8.0058,
-  "missing_agent_episodes": 143,
-  "missing_vlm_requests": 631,
+  "list_price_usd_mean_priced_cells": 4.189,
+  "list_price_usd_worst_priced_cells": 7.7193,
+  "missing_agent_episodes": 141,
+  "missing_vlm_requests": 281,
   "open_cells": 4,
   "provider_windows_upper_estimate": 2,
-  "tokens_mean_estimate": 39910327
+  "tokens_mean_estimate": 38437052
  },
  "what": "cells of the v2.2 measurement that are not complete: counts from committed shards and transcript caches; cost and provider-window figures are estimates from named reference cells, not measurements of the missing cells"
 }

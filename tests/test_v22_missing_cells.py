@@ -75,7 +75,9 @@ def test_vlm_counts_agree_with_the_integration_rule():
 
 def test_frontier_cell_matches_committed_rows():
     c = M.agent_cell(FRONTIER)
-    rows = M.read_rows(REPO / M.lane_file(FRONTIER, 0, 2))
+    # lane rows and post hoc rows (D081, D091) are counted together, each world once
+    rows = (M.read_rows(REPO / M.lane_file(FRONTIER, 0, 2))
+            + M.read_rows(REPO / M.shard_file(FRONTIER, 0, 2)))
     ok = {r["seed"] for r in rows if not M.is_error(r)}
     assert c["ok"] == len(ok) and c["missing"] == 30 - len(ok)
     st = c["shards"][0]
@@ -403,3 +405,90 @@ def test_resume_of_a_started_lane_copies_it_and_leaves_the_lane_untouched(tree, 
     st = M.shard_status(SUBTLE, 0, 2)
     assert st["ok"] == 15 and st["error_rows_by_kind"] == {"quota": 1}
     assert sum(1 for j in M.read_rows(tree / M.JOURNAL) if j.get("seeded_from_lane")) == 1
+
+
+# ------------------------------------------------------------------- D091
+def test_canary_bounds_the_reference_only_launch_to_one_unit(tree, monkeypatch):
+    """Reference maximum 0.10 USD. Every unit really costs 0.30. Without the
+    canary the first launch is four units charged 0.40 that measure 1.20
+    (previous test). With it the first launch is one unit charged 0.10 that
+    measures 0.30, and every later batch is charged at 0.30 per unit."""
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    big = {"prompt_tokens": 2700, "completion_tokens": 300, "cost_usd": 0.30, "family": "glm-flash"}
+    launch, _calls = _stub(lambda s, k: big)
+    assert M.cmd_run(_args(max_usd=2.0, canary=True), launch) == M.EXIT_BUDGET
+    batches = [j for j in M.read_rows(tree / M.JOURNAL) if j.get("batch")]
+    assert [b["batch"] for b in batches] == [1, 4]
+    assert batches[0]["charged_usd"] == pytest.approx(0.1)
+    assert batches[0]["batch_usd"] == pytest.approx(0.3)
+    assert batches[1]["charged_usd"] == pytest.approx(1.2) == pytest.approx(batches[1]["batch_usd"])
+    end = M.read_rows(tree / M.JOURNAL)[-1]
+    assert end["spent_usd"] == pytest.approx(1.5) and end["overshoot_usd"] == 0
+    start = M.read_rows(tree / M.JOURNAL)[0]
+    assert start["event"] == "start" and start["canary"] is True
+
+
+def test_canary_repeats_until_a_unit_succeeds_and_is_per_cell(tree, monkeypatch):
+    """An error row carries no usage: it does not end the canary phase."""
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    err = {"error": "boom 503", "error_kind": "transient"}
+    launch, calls = _stub(lambda s, k: err if k == 0 else OK)
+    assert M.cmd_run(_args(max_usd=10.0, canary=True), launch) == M.EXIT_OK
+    sizes = [int(c[c.index("--max-jobs") + 1]) for c in calls]
+    assert sizes[:3] == [1, 1, 4]
+    # the second shard is the same cell in the same invocation: no second canary
+    second = [int(c[c.index("--max-jobs") + 1]) for c in calls
+              if c[c.index("--shard") + 1] == "1/2"]
+    assert second[0] == 4
+    assert M.agent_cell(SUBTLE)["complete"]
+
+
+def test_end_row_states_the_measured_overshoot(tree, monkeypatch):
+    """One batch that costs three times its charge passes a cap of 1.0 by 0.2;
+    the journal says so instead of leaving it to be recomputed."""
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    big = {"prompt_tokens": 2700, "completion_tokens": 300, "cost_usd": 0.30, "family": "glm-flash"}
+    launch, _ = _stub(lambda s, k: big)
+    assert M.cmd_run(_args(max_usd=1.0, max_tokens=50_000), launch) == M.EXIT_BUDGET
+    end = M.read_rows(tree / M.JOURNAL)[-1]
+    assert end["event"] == "end" and end["overshoot_usd"] == pytest.approx(0.2)
+    assert end["overshoot_tokens"] == 0
+    (run,) = M.journal_summary(M.read_rows(tree / M.JOURNAL))
+    assert run["finished"] and run["overshoot_usd"] == pytest.approx(0.2)
+    assert run["launches"] == 1 and run["launches_over_their_charge"] == 1
+    assert M.cmd_journal(argparse.Namespace(check=True)) == 1
+    assert M.cmd_journal(argparse.Namespace(check=False)) == M.EXIT_OK
+
+
+def test_journal_summary_shows_a_killed_run_and_what_it_had_spent(tree, monkeypatch, capsys):
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    launch, calls = _stub(lambda s, k: OK)
+
+    def killed_on_second(argv):
+        if len(calls) == 1:
+            raise KeyboardInterrupt
+        return launch(argv)
+
+    with pytest.raises(KeyboardInterrupt):
+        M.cmd_run(_args(max_usd=10.0), killed_on_second)
+    (run,) = M.journal_summary(M.read_rows(tree / M.JOURNAL))
+    assert not run["finished"] and run["exit"] is None
+    assert run["launches"] == 1 and run["new_ok"] == 4
+    assert run["spent_usd"] == pytest.approx(0.4)  # from the last batch row, not an end row
+    assert M.cmd_journal(argparse.Namespace(check=True)) == 1
+    assert "unfinished" in capsys.readouterr().err
+    assert M.cmd_run(_args(max_usd=10.0), launch) == M.EXIT_OK
+    runs = M.journal_summary(M.read_rows(tree / M.JOURNAL))
+    assert [r["finished"] for r in runs] == [False, True]
+    assert runs[1]["new_ok"] == 26
+
+
+def test_committed_journal_has_no_unfinished_run_and_no_passed_cap():
+    """The runs that produced the committed post hoc rows: every invocation has
+    its `end` row and none measured more than a cap it was given."""
+    runs = M.journal_summary(M.read_rows(REPO / M.JOURNAL))
+    assert runs
+    for r in runs:
+        assert r["run_id"] and r["finished"], r["run_id"]
+        assert not r["overshoot_usd"] and not r["overshoot_tokens"], r["run_id"]
+        assert r["max_usd"] is not None or r["max_tokens"] is not None

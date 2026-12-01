@@ -21,6 +21,10 @@ missing" and results/v22/continuation/STATUS.json `not_in_scope_and_still_unrun`
          row itself: every row comes from the runner; a missing credential or a
          missing pool is exit 2 with nothing written.
 
+  journal  No model call. Summarises results/v22/missing_cells/run_journal.jsonl per
+         invocation: caps, launches, spend, overshoot, and whether an `end` row
+         exists. `journal --check` exits 1 on an unfinished run or a passed cap.
+
 This script computes no loss and no contrast. Estimates are estimates: they are
 never written into an episode file, a table or the paper.
 """
@@ -593,6 +597,12 @@ def render_doc(plan: dict) -> str:
         "it measured, and brackets every invocation with a `start` and an `end` row (caps, "
         "commit, open counts before and after, exit code); a run without an `end` row was "
         "killed."),
+        ("- With `--canary` (D091) a cell is launched one unit at a time until the invocation "
+        "has measured one successful unit of it, so the launch charged from the reference "
+        "alone is one unit rather than one batch. The `end` row records the measured spend "
+        "beyond each cap (`overshoot_usd`, `overshoot_tokens`; zero when under it). "
+        "`scripts/v22_missing_cells.py journal` summarises the journal per invocation and "
+        "`journal --check` exits 1 when a run has no `end` row or spent beyond a cap."),
         ("- `prepare` regenerates the pools the chosen cells need in "
         f"`{SCRATCH_POOL}/`, compares every world with the committed `POOL_MANIFEST.json` "
         "hash and links a pool only when all match. `scripts/v22_missing_cells_cloud.sh` "
@@ -745,6 +755,79 @@ def dry_run_admission(budget: Budget, units: int, batch: int, usd_per_unit: floa
     return admitted, launches
 
 
+def _batch_size(a, budget: Budget, key: str, size: int, pending: int) -> int:
+    """Units in the next launch. With `--canary` (D091) a cell is launched one
+    unit at a time until this invocation has measured a successful unit of it,
+    so the launch that is charged from the reference alone is one unit, not
+    one batch; every later batch is charged from what was measured (`worst`)."""
+    if getattr(a, "canary", False) and budget.seen.get(key, (0.0, 0))[1] <= 0:
+        return min(1, pending)
+    return min(size, pending)
+
+
+def overshoot(budget: Budget) -> dict:
+    """Measured spend of this invocation beyond each cap (0 when under it)."""
+    return {
+        "overshoot_usd": (None if budget.max_usd is None
+                          else round(max(0.0, budget.usd - budget.max_usd), 6)),
+        "overshoot_tokens": (None if budget.max_tokens is None
+                             else max(0, budget.tokens - budget.max_tokens)),
+    }
+
+
+def journal_summary(rows: list[dict]) -> list[dict]:
+    """One entry per invocation in the journal, in order of first appearance.
+    A run with a `start` row and no `end` row was killed or is still running;
+    nothing else is inferred. Rows written before run ids existed are grouped
+    under `run_id` None."""
+    runs: dict = {}
+    for r in rows:
+        e = runs.setdefault(r.get("run_id"), {
+            "run_id": r.get("run_id"), "started_utc": None, "ended_utc": None, "cells": None,
+            "max_usd": None, "max_tokens": None, "head": None, "exit": None, "outcomes": None,
+            "launches": 0, "new_ok": 0, "new_error_rows": 0, "spent_usd": None,
+            "spent_tokens": None, "launches_over_their_charge": 0, "finished": False})
+        if r.get("event") == "start":
+            e.update(started_utc=r.get("ts_utc"), cells=r.get("cells"), max_usd=r.get("max_usd"),
+                     max_tokens=r.get("max_tokens"), head=r.get("head"))
+        elif r.get("event") == "end":
+            e.update(ended_utc=r.get("ts_utc"), exit=r.get("exit"), outcomes=r.get("outcomes"),
+                     spent_usd=r.get("spent_usd"), spent_tokens=r.get("spent_tokens"),
+                     finished=True)
+        elif "batch" in r:
+            e["launches"] += 1
+            e["new_ok"] += r.get("new_ok") or 0
+            e["new_error_rows"] += (r["new_errors"] if "new_errors" in r
+                                    else (r.get("new_rows") or 0) - (r.get("new_ok") or 0))
+            over = ((r.get("batch_tokens") or 0) > (r.get("charged_tokens") or 0)
+                    or (r.get("batch_usd") or 0) > (r.get("charged_usd") or float("inf")))
+            e["launches_over_their_charge"] += int(over)
+            if not e["finished"]:
+                e["spent_usd"], e["spent_tokens"] = r.get("spent_usd"), r.get("spent_tokens")
+    out = []
+    for e in runs.values():
+        if e["run_id"] is not None:
+            b = Budget(e["max_usd"], e["max_tokens"])
+            b.usd, b.tokens = e["spent_usd"] or 0.0, e["spent_tokens"] or 0
+            e.update(overshoot(b))
+        out.append(e)
+    return out
+
+
+def cmd_journal(a) -> int:
+    """Print the summary of results/v22/missing_cells/run_journal.jsonl. With
+    `--check`, exit 1 when a run has no `end` row or spent beyond a cap."""
+    runs = journal_summary(read_rows(REPO / JOURNAL))
+    print(json.dumps(runs, indent=1, sort_keys=True))
+    if not a.check:
+        return EXIT_OK
+    bad = [e["run_id"] for e in runs if e["run_id"] is not None and (
+        not e["finished"] or e.get("overshoot_usd") or e.get("overshoot_tokens"))]
+    if bad:
+        print(f"unfinished or over a cap: {bad}", file=sys.stderr)
+    return 1 if bad else EXIT_OK
+
+
 RUN_ID: str | None = None  # set by cmd_run for a real run; every journal row carries it
 
 
@@ -815,7 +898,7 @@ def run_agent_shard(cell, i, n, st, ref, a, budget, prices, launch) -> str:
             return "done"
         if st["pending_after_non_provider_error"] and not a.retry_nonprovider:
             return "nonprovider"
-        batch = min(a.batch, len(st["pending"]))
+        batch = _batch_size(a, budget, cell["id"], a.batch, len(st["pending"]))
         argv = [*runner_argv(cell, i, n, a.workers), "--max-jobs", str(batch)]
         # an unpriced family without a token cap has no budget at all: refused below
         w_usd, w_tok = budget.worst(cell["id"], worst_usd, worst_tok)
@@ -870,7 +953,7 @@ def run_vlm_cell(cell, c, a, budget, prices, launch) -> str:
         c = vlm_cell(cell, prices)
         if c["complete"]:
             return "done"
-        batch = min(a.batch * 5, c["missing"])
+        batch = _batch_size(a, budget, cell["id"], a.batch * 5, c["missing"])
         argv = ["-u", "scripts/run_vlm_ocr_floor.py", "transcribe", "--noise", cell["noise"],
                 "--pool-root", pool["root"], "--pool-tag", cell["tag"],
                 "--out-root", str(MEASURED_VLM), "--seeds", pool["seeds"],
@@ -955,7 +1038,7 @@ def cmd_run(a, launch=_launch, probe_fn=probe) -> int:
         journal({"event": "start", "cells": [c["id"] for c in todo], "max_usd": a.max_usd,
                  "max_tokens": a.max_tokens, "headroom": headroom, "batch_size": a.batch,
                  "workers": a.workers, "retry_nonprovider": bool(a.retry_nonprovider),
-                 "head": _head(),
+                 "canary": bool(getattr(a, "canary", False)), "head": _head(),
                  "open_before": {c["id"]: plan[c["id"]]["missing"] for c in todo}})
     probed: set[str] = set()
     outcomes: dict[str, str] = {}
@@ -1001,7 +1084,8 @@ def cmd_run(a, launch=_launch, probe_fn=probe) -> int:
     if not a.dry_run:
         after = {c["id"]: c["missing"] for c in plan_cells({c["id"] for c in todo})}
         journal({"event": "end", "outcomes": outcomes, "exit": code, "open_after": after,
-                 "spent_usd": round(budget.usd, 6), "spent_tokens": budget.tokens})
+                 "spent_usd": round(budget.usd, 6), "spent_tokens": budget.tokens,
+                 **overshoot(budget)})
         RUN_ID = None
     spent = ("dry_run_charged_at_reference_max" if a.dry_run else "spent")
     print(json.dumps({"outcomes": outcomes, f"{spent}_usd_this_run": round(budget.usd, 6),
@@ -1085,12 +1169,19 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--no-probe", action="store_true")
     r.add_argument("--headroom", type=float, default=1.0,
                    help="multiply the per-unit worst case the guard charges (>= 1)")
+    r.add_argument("--canary", action="store_true",
+                   help="launch one unit at a time until this run has measured one "
+                        "successful unit of the cell (D091)")
     r.add_argument("--retry-nonprovider", action="store_true",
                    help="retry cells whose last row is a non-provider error (disclose: D054)")
     q = sub.add_parser("prepare")
     q.add_argument("--cells", default=None, help="comma list of cell ids (default: all open)")
     q.add_argument("--workers", type=int, default=4)
+    j = sub.add_parser("journal")
+    j.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
+    if a.cmd == "journal":
+        return cmd_journal(a)
     if a.cmd == "run":
         return cmd_run(a)
     if a.cmd == "prepare":

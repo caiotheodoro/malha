@@ -9,15 +9,15 @@ Every registered cell (H1 to H5) is complete; nothing on this page changes a reg
 | cell | done / planned | missing | error rows so far | est. tokens (mean) | est. list price, mean / worst | est. windows | reference |
 |---|---|---|---|---|---|---|---|
 | `vlm/v22_subtle/noisy_scan` | 600 / 600 images | 0 | 272 transport/quota | 0 | $0.00 / $0.00 | 0 | `vlm/v22_subtle/noisy_scan` (n=535; the cell's own successful requests; one request per image, error rows are transport/quota failures and carry no usage) |
-| `vlm/v22/mild_scan` | 569 / 1,200 images | 631 | 1893 transport/quota | 1,674,981 | $0.33 / $0.52 | 1 | `vlm/v22/mild_scan` (n=569; the cell's own successful requests; one request per image, error rows are transport/quota failures and carry no usage) |
+| `vlm/v22/mild_scan` | 919 / 1,200 images | 281 | 1893 transport/quota | 745,911 | $0.15 / $0.23 | 1 | `vlm/v22/mild_scan` (n=569; the cell's own successful requests; one request per image, error rows are transport/quota failures and carry no usage) |
 | `agent/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash` | 30 / 30 episodes | 0 | none | 0 | $0.00 / $0.00 | 0 | `agent/v22/noisy_scan/agent_v2_fixed+glm-flash` (n=60; same arm and noise on the regenerated pool, not the subtle slice) |
 | `agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash` | 30 / 30 episodes | 0 | none | 0 | $0.00 / $0.00 | 0 | `agent/v22/noisy_scan/agent_v2_vlm+glm-flash` (n=60; same arm and noise on the regenerated pool, not the subtle slice) |
 | `agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash` | 30 / 30 episodes | 0 | none | 0 | $0.00 / $0.00 | 0 | `agent/v22/noisy_scan/agent_v2_vlm_book4+glm-flash` (n=60; same arm and noise on the regenerated pool, not the subtle slice) |
 | `agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash` | 0 / 90 episodes | 90 | none | 23,813,910 | $4.04 / $7.49 | 2 | `agent/v22/noisy_scan/agent_v2_vlm_book4+glm-flash` (n=60; same arm and noise on the regenerated pool (gen 2.2), k=1 there) |
-| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 7 / 30 episodes | 23 | 6 quota | 6,258,359 | no list price / no list price | 1 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; the cell's own successful rows (the first worlds in seed order)) |
+| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 9 / 30 episodes | 21 | 6 quota | 5,714,154 | no list price / no list price | 1 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; the cell's own successful rows (the first worlds in seed order)) |
 | `agent/v22/noisy_scan/agent_v2_sql+deepseek` | 0 / 30 episodes | 30 | none | 8,163,077 | no list price / no list price | 1 | `agent/v22/noisy_scan/agent_v2_ledger+deepseek` (n=7; a different variant (ledger) of the same model; weak reference) |
 
-Open cells: 4. Missing: 143 agent episodes and 631 transcript requests. Estimated list price of the priced cells: $4.37 at the reference mean, $8.01 if every unit cost the reference maximum. Cells without a list price: `agent/v22/noisy_scan/agent_v2_ledger+deepseek`, `agent/v22/noisy_scan/agent_v2_sql+deepseek` (token estimate only). Prices are `TOKEN_PRICES` in `scripts/build_v2_tables.py`; the key used so far is a subscription allowance, so list price is a comparison figure, not an invoice.
+Open cells: 4. Missing: 141 agent episodes and 281 transcript requests. Estimated list price of the priced cells: $4.19 at the reference mean, $7.72 if every unit cost the reference maximum. Cells without a list price: `agent/v22/noisy_scan/agent_v2_ledger+deepseek`, `agent/v22/noisy_scan/agent_v2_sql+deepseek` (token estimate only). Prices are `TOKEN_PRICES` in `scripts/build_v2_tables.py`; the key used so far is a subscription allowance, so list price is a comparison figure, not an invoice.
 
 ## Provider usage window
 
@@ -38,6 +38,7 @@ The committed agent rows hold 57 quota error rows between 2026-11-30T07:15:27Z a
 - Estimates never enter an episode file, a table or the paper.
 - Since D081 the resume writes under `results/v22/missing_cells/measured/`, mirroring the lane layout, and never into the lane directories: `results/v22/episodes_v22.jsonl` and `results/v22/episodes_frontier.jsonl` are sealed and `scripts/rebuild_v22.sh` must keep reproducing them. A lane that had started is copied there once before its first launch, so finished units are not drawn again. This page counts lane and post hoc rows together; what the post hoc rows say is in `docs/V22_MISSING_CELLS_MEASURED.md` (`scripts/build_v22_missing_cells_measured.py`).
 - The guard charges each unit of the next batch at the larger of the reference maximum and the largest unit this invocation has measured in the same cell, times `--headroom` (default 1, never below 1). The first batch of a cell is still charged from the reference alone. The journal records, per batch, what was charged and what it measured, and brackets every invocation with a `start` and an `end` row (caps, commit, open counts before and after, exit code); a run without an `end` row was killed.
+- With `--canary` (D091) a cell is launched one unit at a time until the invocation has measured one successful unit of it, so the launch charged from the reference alone is one unit rather than one batch. The `end` row records the measured spend beyond each cap (`overshoot_usd`, `overshoot_tokens`; zero when under it). `scripts/v22_missing_cells.py journal` summarises the journal per invocation and `journal --check` exits 1 when a run has no `end` row or spent beyond a cap.
 - `prepare` regenerates the pools the chosen cells need in `results/generated/missing_cells_pool/`, compares every world with the committed `POOL_MANIFEST.json` hash and links a pool only when all match. `scripts/v22_missing_cells_cloud.sh` runs environment, `prepare`, dry run, guarded run and recount in that order with no operator step.
 - `run --dry-run` launches nothing and writes nothing. For each command it prints how many units the caps would admit if every unit cost the reference maximum, in run order and stopping at the first batch that does not fit, as a real run does.
 - How the estimator and the guard's per-unit worst case behaved on cells that are already measured is in `docs/V22_MISSING_CELLS_BACKTEST.md` (`scripts/v22_missing_cells_backtest.py`, D070). A reference maximum taken from few rows was exceeded by later units there; give such a cell a cap with margin.
@@ -59,7 +60,7 @@ bash scripts/v22_missing_cells_cloud.sh --cells <id> --max-usd <USD>   # fresh m
 
 Transcripts for ocr_rules_vlm / ocr_rules_book4_vlm on the regenerated pool under mild_scan; the floors are scored only from a complete cache.
 
-- 631 images in 43 worlds have no valid transcript; 0 invalid cache rows
+- 281 images in 15 worlds have no valid transcript; 0 invalid cache rows
 
 ```bash
 # pool, if results/v22/pool/confirmatory/mild_scan is absent:
@@ -99,7 +100,7 @@ uv run python scripts/run_v2_ablation.py api --pool-root results/v2/pool --pool-
 
 Non-registered frontier lane (frontier_shards/SPEC.md); incomplete below its own rule, no reading drawn.
 
-- shard 0/2: 7 / 30 done, 23 pending (17 never started, 6 after a provider error, 0 after a non-provider error)
+- shard 0/2: 9 / 30 done, 21 pending (17 never started, 4 after a provider error, 0 after a non-provider error)
 
 ```bash
 # pool, if results/v22/pool/confirmatory/noisy_scan is absent:

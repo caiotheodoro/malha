@@ -116,6 +116,44 @@
     ]
    },
    "role": "PRE-REGISTRATION-V3 s.3 table: subtle / noisy_scan, secondary (s.8); never used to declare support"
+  },
+  {
+   "arm": "agent_v2_ledger+deepseek",
+   "complete": false,
+   "id": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
+   "mean_loss_permissive": 2642.705,
+   "mean_loss_strict_cap3": 2642.705,
+   "n_worlds_scored": 2,
+   "noise": "noisy_scan",
+   "ok": 9,
+   "planned": 30,
+   "pool": "v22",
+   "post_hoc_rows": {
+    "completion_tokens": 44499,
+    "error_rows_by_kind": {},
+    "files": [
+     "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl"
+    ],
+    "fn": 2,
+    "fp": 2,
+    "gen_versions": [
+     "2.2"
+    ],
+    "ok_rows": 2,
+    "prompt_tokens": 596197,
+    "response_models": [
+     "deepseek-v4-pro"
+    ],
+    "runner_versions": [
+     "v22-runner-1"
+    ],
+    "tp": 3,
+    "ts_utc_range": [
+     "2026-12-01T02:58:11Z",
+     "2026-12-01T03:04:29Z"
+    ]
+   },
+   "role": "non-registered frontier lane (frontier_shards/SPEC.md); incomplete below its own rule, no reading drawn"
   }
  ],
  "contrasts": [
@@ -323,6 +361,15 @@
    "prompt_tokens": 140877,
    "reference_arm_rows_different_from_sealed": 0,
    "reference_arm_rows_identical_to_sealed": 90
+  },
+  {
+   "complete": false,
+   "floors": [],
+   "id": "vlm/v22/mild_scan",
+   "images_cached": 919,
+   "images_planned": 1200,
+   "noise": "mild_scan",
+   "pool": "v22"
   }
  ],
  "what": "POST HOC: cells measured after the freeze, kept outside the sealed episode files; no registered point, interval, decision or status changes"

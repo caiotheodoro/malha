@@ -192,7 +192,7 @@ def _toy(tmp: Path, steps: list[tuple[str, str]], committed: dict[str, str]) -> 
     for path, text in committed.items():
         (repo / path).write_text(text)
     for cmd in (["init", "-q"], ["add", "-A"],
-                ["-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                ["-c", "user.name=t", "-c", "user.email=t",
                  "-c", "commit.gpgsign=false", "commit", "-q", "-m", "toy"]):
         subprocess.run(["git", *cmd], cwd=repo, check=True, capture_output=True)
     return repo

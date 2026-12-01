@@ -95,7 +95,7 @@ def copy_tracked(repo: Path, dest: Path) -> None:
         shutil.copy2(src, dest / n)
     git(dest, "init", "-q")
     git(dest, "add", "-A")
-    git(dest, "-c", "user.name=audit", "-c", "user.email=audit@example.invalid",
+    git(dest, "-c", "user.name=audit", "-c", "user.email=audit",
         "-c", "commit.gpgsign=false", "commit", "-q", "-m", "audited tree")
 
 

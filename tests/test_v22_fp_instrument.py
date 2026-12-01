@@ -157,6 +157,89 @@ def test_live_check_compares_image_hashes(tmp_path):
     assert any(x.startswith(it["ev"]["fp_id"]) for x in lv["images_differing"])
 
 
+# ---------------------------------------------------------------- live receipt (D088)
+def test_committed_live_receipt_is_complete_and_about_this_evidence():
+    assert R.live_receipt_problems() == []
+    rec = json.loads((REPO / R.LIVE_RECEIPT).read_text())
+    assert rec["ok"] and sorted(rec["sets"]) == sorted(R.SETS)
+    r = R.readiness()
+    s = rec["sets"]["sample"]
+    assert s["n_items"] == r["n_items"] and s["n_worlds"] == r["worlds"]["n"]
+    assert s["n_image_references"] == sum(r["n_images_to_open"].values())
+    assert s["n_image_references_identical"] == s["n_image_references"]
+    assert rec["observed_on"]["tesseract_version"].startswith("5.")
+    assert not (set(_keys(rec)) & BANNED_KEYS)
+    key = {r["fp_id"]: r for r in csv.DictReader((OUT / "sheets" / "key.csv").open())}
+    text = (REPO / R.LIVE_RECEIPT).read_text() + (REPO / R.LIVE_RECEIPT_MD).read_text()
+    assert not any(r["arm"] in text or r["category"] in text for r in key.values())
+    assert not any(c in text for c in C.CODES)
+    assert "/home/" not in text and "results/generated" not in text
+
+
+def test_live_receipt_goes_stale_with_the_evidence(tmp_path, monkeypatch):
+    ev = tmp_path / "evidence"
+    shutil.copytree(OUT / "evidence", ev)
+    lines = (ev / "evidence.jsonl").read_text().splitlines()
+    n = next(i for i, x in enumerate(lines) if R.images_of(json.loads(x)))
+    e = json.loads(lines[n])
+    for c in e["citations"]:
+        if c.get("image_sha256"):
+            c["image_sha256"] = "0" * 64
+    for lk in e["linked"]:
+        for sc in lk["scans"]:
+            sc["image_sha256"] = "0" * 64
+    lines[n] = json.dumps(e, sort_keys=True, ensure_ascii=False)
+    (ev / "evidence.jsonl").write_text("\n".join(lines) + "\n")
+    monkeypatch.setitem(R.SETS, "sample", {"sheet": R.SETS["sample"]["sheet"], "evidence": ev})
+    probs = R.live_receipt_problems()
+    assert any("sample.image_list_sha256" in x and "stale" in x for x in probs)
+    assert any("sample.evidence_jsonl_sha256" in x for x in probs)
+
+
+def test_live_receipt_must_exist_and_pass(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "LIVE_RECEIPT", "results/generated/absent/LIVE_IMAGE_CHECK.json")
+    assert any("missing" in x for x in R.live_receipt_problems())
+    rec = json.loads((OUT / "instrument" / "LIVE_IMAGE_CHECK.json").read_text())
+    rec["ok"] = False
+    rec["sets"]["rehearsal"]["n_image_references_identical"] -= 1
+    rel = tmp_path.relative_to(tmp_path.anchor)
+    monkeypatch.setattr(R, "REPO", Path(tmp_path.anchor))
+    monkeypatch.setattr(R, "LIVE_RECEIPT", str(rel / "r.json"))
+    monkeypatch.setattr(R, "LIVE_RECEIPT_MD", str(rel / "r.md"))
+    (tmp_path / "r.json").write_text(json.dumps(rec))
+    probs = R.live_receipt_problems()
+    assert any("did not pass" in x for x in probs)
+    assert any("rehearsal is not complete" in x for x in probs)
+    assert any("not the rendering" in x for x in probs)
+
+
+def test_receipt_is_not_written_without_a_pool():
+    with pytest.raises(SystemExit, match="--receipt needs --pool"):
+        R.main(["readiness", "--check", "--receipt"])
+
+
+def test_packet_check_finds_what_is_wrong(tmp_path):
+    items = [it for it in R.load_items("sample") if it["ev"]]
+    with_img = next(it for it in items if R.images_of(it["ev"]))
+    for it in items[1:]:
+        (tmp_path / (it["sheet_file"].name[:-3] + ".html")).write_text("<pre>page</pre>")
+    ev = with_img["ev"]
+    d = tmp_path / "scans" / f"{ev['pool']}_{ev['noise']}_seed{ev['seed']}"
+    d.mkdir(parents=True)
+    (d / Path(R.images_of(ev)[0]["file"]).name).write_bytes(b"not the image")
+    (d / "stray.png").write_bytes(b"x")
+    (tmp_path / "key.csv").write_text("fp_id,arm\n")
+    page = tmp_path / (items[2]["sheet_file"].name[:-3] + ".html")
+    page.write_text("<pre>" + R._arm_tokens()[0] + "</pre>")
+    pk = R.packet_check(tmp_path)
+    assert not pk["ok"] and not pk["index_present"]
+    assert pk["items_without_a_page"] == [items[0]["ev"]["fp_id"]]
+    assert any(x.startswith(ev["fp_id"]) for x in pk["images_differing"])
+    assert pk["images_missing"] and "key.csv" in pk["forbidden_files"]
+    assert any(x.endswith("stray.png") for x in pk["images_not_named_by_the_evidence"])
+    assert pk["pages_naming_an_arm_or_model"] == [items[2]["ev"]["fp_id"]]
+
+
 # ---------------------------------------------------------------- checklist
 def test_checklist_covers_every_citation():
     items = R.load_items("sample")

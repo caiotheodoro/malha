@@ -11,6 +11,13 @@ on items outside the sample (no verdict is asked), `review --auditor <your-id>`
 to judge, `attest` to sign. Workflow: `docs/FP_AUDIT_INSTRUMENT.md`. Editing
 the CSV by hand, as described below, remains valid; the rules are the same.
 
+**After you attest (D088).** `uv run python scripts/fp_blinding_audit.py guess
+--auditor <your-id>` shows each claim you judged once more and asks whether you
+believe a rule pre-pass or a model produced it, or cannot tell. It measures how
+blind the sheet was. It changes no verdict and is not available before your
+attestation is signed. Answer what you believed while judging; do not look
+anything up.
+
 ## Who may judge
 
 A person. A model's reading of a claim is not a hand audit (AGENTS.md rule 7),

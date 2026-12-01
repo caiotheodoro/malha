@@ -57,6 +57,22 @@ The mean is linear in m up to cent rounding, so two evaluations fix the crossing
 | H4 | +412 | +2,456 | no crossing |
 | H5 | -458 | +7,514 | 0.057 |
 
+## Which side the mean is on, and where the interval excludes zero
+
+Over the 6 post hoc repricings only (the registered row is not counted). A mean on one side with an interval that includes zero is not a resolved reading; the two pairs of columns are separate statements.
+
+| hypothesis | b (a) | mean favours b | mean favours a | interval excludes zero in favour of b | interval excludes zero in favour of a |
+|---|---|---|---|---|---|
+| H1 | `agent_v2_vlm_book4+glm-flash` (`ocr_rules_book4`) | 1 | 5 | 0 | 2 |
+| H2 | `ocr_rules_book4_vlm` (`agent_v2_vlm+glm-flash`) | 6 | 0 | 6 | 0 |
+| H3 | `agent_v2_vlm+glm-flash` (`agent_v2_fixed+glm-flash`) | 6 | 0 | 0 | 0 |
+| H4 | `ocr_rules_book4_deskew` (`ocr_rules_book4_reocr`) | 6 | 0 | 6 | 0 |
+| H5 | `agent_v2_fixed+glm-flash` (`ocr_rules_book4`) | 5 | 1 | 4 | 0 |
+
+H1: the mean favours b under: IRPJ+CSLL+PIS+COFINS, tax and fine. The mean favours a under: IRPJ+CSLL, tax and fine; PIS+COFINS, tax and fine; IRPJ+CSLL+PIS+COFINS, fine only; IRPJ+CSLL, fine only; PIS+COFINS, fine only. The interval excludes zero in favour of b under: none. The interval excludes zero in favour of a under: PIS+COFINS, tax and fine; PIS+COFINS, fine only.
+
+H5: the mean favours b under: IRPJ+CSLL+PIS+COFINS, tax and fine; IRPJ+CSLL, tax and fine; PIS+COFINS, tax and fine; IRPJ+CSLL+PIS+COFINS, fine only; IRPJ+CSLL, fine only. The mean favours a under: PIS+COFINS, fine only. The interval excludes zero in favour of b under: IRPJ+CSLL+PIS+COFINS, tax and fine; IRPJ+CSLL, tax and fine; IRPJ+CSLL+PIS+COFINS, fine only; IRPJ+CSLL, fine only. The interval excludes zero in favour of a under: none.
+
 ## How much of the priced exposure is in the repriced term
 
 | pool | worlds | defects | exposure at the registered price, BRL | in the P_aut term | share | worlds with more than one presentation defect |

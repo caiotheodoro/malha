@@ -1,0 +1,61 @@
+{
+ "decision": "D088",
+ "evidential_status": "a record that one regeneration of the worlds reproduced the committed world hashes and the scan images the evidence was built from. It holds no verdict and no result about any arm",
+ "generated_by": "scripts/fp_review.py readiness --pool <scratch> --receipt",
+ "limits": "one run on one machine; it does not show that another machine or another Tesseract build produces the same images. Offline, `readiness --check` only verifies that this record is about the evidence as committed now",
+ "observed_on": {
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "system": "Linux",
+  "tesseract_version": "5.5.5"
+ },
+ "ok": true,
+ "packet": {
+  "forbidden_files": [],
+  "images_differing": [],
+  "images_missing": [],
+  "images_not_named_by_the_evidence": [],
+  "index_present": true,
+  "items_without_a_page": [],
+  "n_bytes": 122662481,
+  "n_files": 441,
+  "n_images_identical": 222,
+  "n_pages": 218,
+  "ok": true,
+  "pages_naming_an_arm_or_model": [],
+  "what": "the HTML reading packet written by build_v22_fp_evidence.py --packet: a page per sampled item, each scan the evidence names present with the recorded SHA-256, no key, population or truth file, no arm or model name on any page"
+ },
+ "schema": "malha-v22-fp-live-check-1",
+ "sets": {
+  "rehearsal": {
+   "evidence_jsonl_sha256": "988dace0fbbf800b516f65284538e2f4729b739f4fe54f83554c3febf8d65e9c",
+   "image_list_sha256": "b490f7a3e3d5486965f7a0e3247135abc311ae0b87e62f6b6beb02b2d879a82b",
+   "images_differing": [],
+   "images_missing": [],
+   "n_distinct_images": 7,
+   "n_image_references": 7,
+   "n_image_references_identical": 7,
+   "n_items": 8,
+   "n_worlds": 7,
+   "n_worlds_equal_to_committed_manifest": 7,
+   "ok": true,
+   "worlds_missing": []
+  },
+  "sample": {
+   "evidence_jsonl_sha256": "a171b0b8ebd115cfd52f38b3fd069c946402d00c2013f4494a29262b9b35d74e",
+   "image_list_sha256": "6eb4187a7031488ebf96621f2872041a57da819e87955610a556518751c19593",
+   "images_differing": [],
+   "images_missing": [],
+   "n_distinct_images": 222,
+   "n_image_references": 254,
+   "n_image_references_identical": 254,
+   "n_items": 218,
+   "n_worlds": 97,
+   "n_worlds_equal_to_committed_manifest": 97,
+   "ok": true,
+   "worlds_missing": []
+  }
+ },
+ "status": "post_hoc",
+ "what": "for the audit sample and the practice set: each world hashed and compared with results/v22/pool/*/POOL_MANIFEST.json, each scan image named by the evidence compared by SHA-256 with the file in the regenerated world"
+}

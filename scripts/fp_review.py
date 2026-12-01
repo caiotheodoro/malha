@@ -526,7 +526,7 @@ def live_receipt_md(rec: dict) -> str:
          f"- {rec['limits']}", "",
          ("| set | items | worlds | worlds equal to the committed manifest | image references | "
          "identical | distinct images |"), "|---|---:|---:|---:|---:|---:|---:|"]
-    for which, s in rec["sets"].items():
+    for which, s in sorted(rec["sets"].items(), key=lambda kv: list(SETS).index(kv[0])):
         L.append(f"| `{which}` | {s['n_items']} | {s['n_worlds']} | "
                  f"{s['n_worlds_equal_to_committed_manifest']} | {s['n_image_references']} | "
                  f"{s['n_image_references_identical']} | {s['n_distinct_images']} |")

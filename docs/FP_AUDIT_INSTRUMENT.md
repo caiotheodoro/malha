@@ -164,7 +164,7 @@ stdout are a terminal. That stops a pipeline from filling a sheet by accident.
 It does not prove a person typed; the attestation is the statement, and it is
 the person's.
 
-## The blind view (D099)
+## The blind view (D102)
 
 D092 found the origin guessable. One of the things that gives it away is put
 there by the pipeline, not by the claim: a label in front of a handed-over
@@ -216,7 +216,7 @@ one rater another's sheet, and `status` prints counts only.
    records) both to have judged every item of the reliability sheet. It writes
    the SHA-256 of both sheets and both attestations, the shared and the
    disagreeing ids, and the table of independent code pairs. A lock is never
-   rewritten. Since D099 it also wants each rater's origin-guess file and
+   rewritten. Since D102 it also wants each rater's origin-guess file and
    records its SHA-256: a guess made after the two have talked says what they
    told each other, not what the sheet gave away. `--allow-no-guess` locks
    without one; the lock names who had none, `check` warns (R04), and the

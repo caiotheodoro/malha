@@ -1,4 +1,4 @@
-"""The blind view of the false-positive hand audit (D099).
+"""The blind view of the false-positive hand audit (D102).
 
 No verdict in this file is a judgment of any claim and no answer is a person's. Filled
 sheets, guesses and terminal answers are fixtures in temporary directories, by position.
@@ -101,7 +101,7 @@ def test_committed_view_is_current_and_clean():
     for rel, text in files.items():
         assert (REPO / rel).read_text() == text, f"stale: {rel}"
     m = json.loads((OUT / "blind_view" / "BLIND_VIEW_MANIFEST.json").read_text())
-    assert m["ok"] and m["view"] == V.VIEW and m["decision"] == "D099"
+    assert m["ok"] and m["view"] == V.VIEW and m["decision"] == "D102"
     assert m["status"] == "post_hoc"
     for name, s in m["sheets"].items():
         assert s["source_sha256"] == hashlib.sha256(V.SOURCES[name].read_bytes()).hexdigest()

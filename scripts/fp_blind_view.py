@@ -5,7 +5,7 @@
     uv run python scripts/fp_blind_view.py packet --pool <scratch> --out <dir>   # local packet
     uv run python scripts/fp_blind_view.py packet-check --packet <dir>
 
-Why this exists (docs/DECISIONS.md D099). D092 measured that the origin of a
+Why this exists (docs/DECISIONS.md D102). D092 measured that the origin of a
 sampled false positive can be guessed from the blind sheet. Part of what gives
 it away is not the claim. When the environment hands a finding over it writes
 a wrapper in front of the finding's text: a rule identifier, the name of the
@@ -51,7 +51,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/fp_blind_view.py"
 SCHEMA = "malha-v22-fp-blind-view-1"
-DECISION = "D099"
+DECISION = "D102"
 VIEW = "blind-1"
 FP = REPO / "results" / "v22" / "fp_audit"
 OUT_DIR = "results/v22/fp_audit/blind_view"
@@ -65,7 +65,7 @@ SOURCES = {
 EVIDENCE_SHEETS = {"sample": FP / "evidence" / "sheets", "rehearsal": FP / "rehearsal" / "sheets"}
 CHECKLISTS = FP / "instrument" / "checklists.jsonl"
 
-# Fixed by D099 before any verdict or guess exists. The wrappers are the ones the environment
+# Fixed by D102 before any verdict or guess exists. The wrappers are the ones the environment
 # writes (src/malha/env/env.py, `result`): "<rule id>: ", "adjudicated <warning id>: ", and
 # the rule-set tag the pre-pass puts first in its own text. Rule ids are the families the
 # engine and the pre-pass use. Each pattern is anchored at the start of what is left.

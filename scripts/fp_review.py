@@ -122,7 +122,7 @@ def _load(name: str):
 
 C = _load("check_v22_fp_verdicts")      # codebook, columns, checker (D071)
 E = _load("build_v22_fp_evidence")      # sheet reader, citation parser, world paths (D071)
-V = _load("fp_blind_view")              # what a reviewer is shown of a claim (D099); opens no key
+V = _load("fp_blind_view")              # what a reviewer is shown of a claim (D102); opens no key
 GUESS_DIR = FP / "blinding"             # reviewers' origin guesses (D092); only hashed here
 CODES = C.CODES
 assert sorted(CODES) == sorted(c for _l, c, _t in DECISION_ORDER), "decision order != codebook"
@@ -704,7 +704,7 @@ def render_item(it: dict, pos: str, pool: Path | None) -> str:
          f"claimed class : {row['claimed_class']}", "citations     :"]
     L += [f"   {n}. {c['as_cited']}" + ("" if c["status"] == "resolved" else "   [not found]")
           for n, c in enumerate(ev["citations"], 1)]
-    shown = V.blind_detail(row["detail"])          # D099: never the text as issued
+    shown = V.blind_detail(row["detail"])          # D102: never the text as issued
     L += ["claim text    :" + ("" if shown else " (none)")]
     L += ["   " + x for x in textwrap.wrap(shown, 74)]
     L += ["", (f"evidence sheet: {it['sheet_file'].name} (press s at a step to read it here; "
@@ -725,7 +725,7 @@ def render_item(it: dict, pos: str, pool: Path | None) -> str:
 
 
 def shown_sheet(it: dict) -> str:
-    """The evidence sheet as a reviewer is shown it (D099)."""
+    """The evidence sheet as a reviewer is shown it (D102)."""
     return V.blind_sheet_md(it["sheet_file"].read_text(), it["row"]["detail"])
 
 
@@ -1026,7 +1026,7 @@ def recon_lock(verdicts: Path, a: str, b: str, out: Path, allow_partial: bool = 
                allow_no_guess: bool = False) -> Path:
     """Freeze the two independent sheets by hash. Refuses a sheet with checker errors, and,
     unless allowed, a pair that has not both judged every item of the reliability sheet.
-    D099: the raters' origin guesses are frozen with the sheets, because a guess made after
+    D102: the raters' origin guesses are frozen with the sheets, because a guess made after
     two people have talked no longer says what the sheet gave away."""
     guesses = _guess_files(guess_dir, a, b)
     absent = sorted(w for w, h in guesses.items() if h is None)

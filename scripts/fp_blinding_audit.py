@@ -385,7 +385,7 @@ def guess(io_, auditor: str, verdicts: Path, out: Path = GUESS_DIR,
     if not json.loads(att.read_text()).get("signed_on"):
         raise SystemExit(f"{auditor}: the attestation is not signed; guesses come after the "
                          "last verdict (fp_review.py attest)")
-    # D099: a lock freezes the guesses with the verdicts; after it the two raters may talk
+    # D102: a lock freezes the guesses with the verdicts; after it the two raters may talk
     locks = [p.name for p in sorted(recon.glob("*.lock.json"))
              if auditor in (json.loads(p.read_text()).get(k) for k in ("a", "b"))
              ] if recon.is_dir() else []

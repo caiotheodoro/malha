@@ -4297,7 +4297,7 @@ upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
 stale until it is rerun. If the integration is abandoned, the worker
 branches are unchanged and carry their original numbering.
 
-## D099 (wave-5 lane `fp-blinding-correction`) — POST HOC: reviewers read the false-positive claims without the label the pipeline puts in front of a handed-over finding; origin guesses are frozen with the verdicts; the program still guesses the origin, and that stays in the report; still no human verdict (2026-12-01)
+## D102 (wave-5 lane `fp-blinding-correction`) — POST HOC: reviewers read the false-positive claims without the label the pipeline puts in front of a handed-over finding; origin guesses are frozen with the verdicts; the program still guesses the origin, and that stays in the report; still no human verdict (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no

@@ -10,7 +10,7 @@ ignored. The codes and the procedure are in `docs/FP_AUDIT.md`. Do not open
 `../sheets/key.csv` before the sheet is filled.
 
 Read claims through the review tool or the blind packet, not in the CSV
-(D099, `../blind_view/README.md`); the attestation asks whether you did.
+(D102, `../blind_view/README.md`); the attestation asks whether you did.
 
 A model's judgment is not a hand audit (AGENTS.md rule 7). Do not place
 model-produced verdicts here.

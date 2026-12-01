@@ -18,7 +18,7 @@ blind the sheet was. It changes no verdict and is not available before your
 attestation is signed. Answer what you believed while judging; do not look
 anything up. If a second rater shares items with you, guess before
 `reconcile lock`: the lock freezes your guess file with your sheet, and the
-command is refused afterwards (D099).
+command is refused afterwards (D102).
 
 ## Who may judge
 
@@ -36,7 +36,7 @@ Open, for the world named on the row:
 - `efd_contrib.txt`, `ecd.txt`, `postings.jsonl`, `docs/nfe/*.xml`,
   `docs/scans/*.png`, `docs/ocr/*.json` — the files the agent had;
 - the evidence sheet of the row, as the review tool shows it (`s` at a step)
-  or as the blind packet shows it (D099, below);
+  or as the blind packet shows it (D102, below);
 - `taxonomy.json` and this guide.
 
 Do not open before your last verdict:
@@ -50,7 +50,7 @@ Do not open before your last verdict:
 
 If you opened one of them, keep going and say so in the attestation.
 
-**Read claims in the blind view (D099).** When the pipeline hands a finding
+**Read claims in the blind view (D102).** When the pipeline hands a finding
 over it writes a label in front of the finding's text. The label says nothing
 about the world and you do not need it. The review tool and the blind packet
 show every claim without it. The issued files still carry it: your own CSV,
@@ -157,7 +157,7 @@ computed on the independent verdicts, before any discussion.
 | W07 | rows judged out of order |
 | W08 | text on a row without a verdict |
 | W09 | the attestation discloses model assistance or an opened key |
-| W10 | the attestation says a claim was read outside the blind view (D099) |
+| W10 | the attestation says a claim was read outside the blind view (D102) |
 
 W03, W04 and W06 use the program's string matches as a prompt. They never
 set, change or score a verdict.

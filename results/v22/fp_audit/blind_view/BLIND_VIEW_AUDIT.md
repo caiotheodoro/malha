@@ -1,6 +1,6 @@
 # False-positive hand audit: what the blind view removes and what it leaves
 
-Written by `scripts/fp_blind_view_audit.py`; do not edit. Decision entry: D099. The view (`blind-1`, `scripts/fp_blind_view.py`) takes the pipeline's wrapper off the claim text a reviewer reads. A program counted the wrapper words and repeated the guess of D092 on the view. It judged no claim. Only counts and accuracies are printed: no cue, class or item is named.
+Written by `scripts/fp_blind_view_audit.py`; do not edit. Decision entry: D102. The view (`blind-1`, `scripts/fp_blind_view.py`) takes the pipeline's wrapper off the claim text a reviewer reads. A program counted the wrapper words and repeated the guess of D092 on the view. It judged no claim. Only counts and accuracies are printed: no cue, class or item is named.
 
 Method, unchanged from D092: Bernoulli naive Bayes, add-one smoothing, binary features; leave-one-world-out: every item of a world (pool, seed) is guessed by a model fitted without that world, at any noise level. 200 label permutations, seed 20261201; statistic: balanced accuracy; p = (b + 1) / (B + 1). The `as issued` columns are read from `results/v22/fp_audit/blinding/BLINDING_AUDIT.json`, not recomputed here.
 

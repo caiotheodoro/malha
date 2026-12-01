@@ -119,7 +119,7 @@
    "n_worlds_held_out_in_turn": 73
   }
  },
- "decision": "D099",
+ "decision": "D102",
  "evidential_status": "a measurement of the review instrument. It holds no verdict, says nothing about whether any claim is right, and is not a result about any arm's accuracy",
  "generated_by": "scripts/fp_blind_view_audit.py",
  "in_the_view": {

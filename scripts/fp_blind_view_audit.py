@@ -1,4 +1,4 @@
-"""What the blind view (D099) removes and what it leaves, measured with the guesser of D092.
+"""What the blind view (D102) removes and what it leaves, measured with the guesser of D092.
 
     uv run python scripts/fp_blind_view_audit.py            # write the report
     uv run python scripts/fp_blind_view_audit.py --check    # fail if stale
@@ -42,7 +42,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/fp_blind_view_audit.py"
 SCHEMA = "malha-v22-fp-blind-view-audit-1"
-DECISION = "D099"
+DECISION = "D102"
 FP = REPO / "results" / "v22" / "fp_audit"
 OUT_DIR = "results/v22/fp_audit/blind_view"
 D092_REPORT = FP / "blinding" / "BLINDING_AUDIT.json"
@@ -60,7 +60,7 @@ def _load(name: str):
 
 
 B = _load("fp_blinding_audit")      # guesser, column sets, scoring: fixed by D092
-V = _load("fp_blind_view")          # the view: fixed by D099
+V = _load("fp_blind_view")          # the view: fixed by D102
 
 
 def _dump(o) -> str:

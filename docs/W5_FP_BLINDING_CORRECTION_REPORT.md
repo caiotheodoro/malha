@@ -1,6 +1,6 @@
 # Wave 5, lane `fp-blinding-correction` — report
 
-Decision entry: D099. Branch: `hillclimb/w5/malha-fp-blinding-correction`,
+Decision entry: D102. Branch: `hillclimb/w5/malha-fp-blinding-correction`,
 from `hillclimb/w4-integrated-malha`. No human verdict or guess was created.
 
 ## What the blinding audit had found
@@ -29,7 +29,7 @@ supposed to hide, and says nothing a verdict needs.
 | `scripts/check_v22_fp_verdicts.py` | attestation key `read_a_claim_outside_the_blind_view`; warning W10 |
 | `results/v22/fp_audit/blind_view/` | sheets in the view, manifest, audit report |
 | `tests/test_v22_fp_blind_view.py` | new; fixtures of two older test files gained the new attestation answer and placeholder guess files |
-| docs | `FP_AUDIT.md`, `FP_AUDIT_INSTRUMENT.md`, `FP_AUDIT_REVIEWER.md`, three READMEs, D099 |
+| docs | `FP_AUDIT.md`, `FP_AUDIT_INSTRUMENT.md`, `FP_AUDIT_REVIEWER.md`, three READMEs, D102 |
 
 Not changed: the issued sheets, key, population, evidence, evidence sheets,
 readiness files, live image record and the D092 report. A verdict is still
@@ -63,7 +63,7 @@ outcomes; this file holds no number.
 - No reviewer has used the instrument. No verdict, no guess.
 - The live image record was not re-observed; the evidence it fingerprints is
   unchanged, so it is not stale.
-- A sibling lane may also have taken the number D099. On merge, renumber one
+- A sibling lane may also have taken the number D102. On merge, renumber one
   and rebuild `paper/tables/provenance_macros.tex` and
   `results/provenance/tag_statement.json`
   (`scripts/provenance_consistency.py build`).

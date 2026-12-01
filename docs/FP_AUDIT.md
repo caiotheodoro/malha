@@ -113,7 +113,7 @@ guess after attesting; the report is
 `results/v22/fp_audit/blinding/BLINDING_AUDIT.md`. Neither changes the
 sample, the key or the estimate.
 
-## Blind view of the claim text (D099)
+## Blind view of the claim text (D102)
 
 Part of what D092 measured is not the claim. The pipeline writes a label in
 front of a finding it hands over: a rule identifier, a rule-set name, or the
@@ -166,7 +166,7 @@ and D058), not something a rebuild does on its own.
   How partial is measured by a program in
   `results/v22/fp_audit/blinding/BLINDING_AUDIT.md` (D092): read it before
   comparing verdicts on pre-pass findings with verdicts on the model's.
-  The blind view (D099) removes the rule's name from what a reviewer reads
+  The blind view (D102) removes the rule's name from what a reviewer reads
   and leaves the rest; `results/v22/fp_audit/blind_view/BLIND_VIEW_AUDIT.md`
   shows the program's guess of origin is not lower for it. A comparison of
   verdicts by origin is not blind and must be labelled so.

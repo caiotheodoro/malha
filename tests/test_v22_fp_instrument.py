@@ -69,7 +69,7 @@ class Script:
 
 @pytest.fixture(autouse=True)
 def _fixture_guesses(tmp_path_factory, monkeypatch):
-    """D099: a lock wants each rater's origin-guess sheet. These are placeholder files in a
+    """D102: a lock wants each rater's origin-guess sheet. These are placeholder files in a
     temporary directory; the review program hashes them and never reads them."""
     g = tmp_path_factory.mktemp("fixture_guesses")
     for who in ("fixture_first", "fixture_second"):

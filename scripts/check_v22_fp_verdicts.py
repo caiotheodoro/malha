@@ -74,7 +74,7 @@ WARNINGS = {
     "W07": "rows were judged out of audit_order (unjudged rows precede judged ones)",
     "W08": "the row has text but no verdict",
     "W09": "the attestation discloses model assistance or an opened key; report it with the audit",
-    "W10": ("the attestation says a claim was read outside the blind view (D099): the reviewer "
+    "W10": ("the attestation says a claim was read outside the blind view (D102): the reviewer "
             "may have seen the pipeline's wrapper on a claim; report it with the audit"),
 }
 

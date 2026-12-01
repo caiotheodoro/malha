@@ -1170,13 +1170,21 @@ cheaper with the interval excluding zero (cheaper in \vtbHonePisACheaper{} world
 the hybrid in \vtbHonePisBCheaper{}). The false-positive price below which the mean
 favours the hybrid falls from R\$\vttHoneBreakEven{} to
 R\$\vtbHoneBreakEvenIrpj{} and R\$\vtbHoneBreakEvenPis{}. Across the
-\vtbNReadings{} repricings H1 favours the floor in \vtbHoneOpposite{}, is
-unresolved in \vtbHoneUnresolved{} and favours the hybrid in \vtbHoneSupported{}.
-H5 keeps its registered reading in \vtbHfiveSupported{} of them (\vtbHfiveIrpjDelta{}
+\vtbNReadings{} repricings the H1 interval excludes zero in the floor's favour in
+\vtbHoneOpposite{} and in the hybrid's favour in \vtbHoneSupported{}; H1 is
+unresolved in the other \vtbHoneUnresolved{}. The mean is on the floor's side in
+\vtbHoneMeanFloor{} of the \vtbNReadings{} and on the hybrid's side in
+\vtbHoneMeanHybrid{}, the ceiling priced as tax and fine (\vtbHoneCeilDelta{}
+\vtbHoneCeilCI{}, \vtbHoneCeilVerdict{}; the floor cheaper in
+\vtbHoneCeilACheaper{} worlds, the hybrid in \vtbHoneCeilBCheaper{}).
+H5 keeps its registered reading in \vtbHfiveSupported{} of the repricings (\vtbHfiveIrpjDelta{}
 \vtbHfiveIrpjCI{} at the IRPJ and CSLL rate) and is not resolved in
 \vtbHfiveUnresolved{}: at the PIS and COFINS rate it is \vtbHfivePisDelta{}
 \vtbHfivePisCI{}, the agent cheaper in \vtbHfivePisBCheaper{} worlds and the floor
-in \vtbHfivePisACheaper{}, and its mean changes sign near \vtbHfiveSignPct{}\%.
+in \vtbHfivePisACheaper{}, and its mean changes sign near \vtbHfiveSignPct{}\%:
+it is on the floor's side in \vtbHfiveMeanFloor{} of the \vtbNReadings{}
+repricings, PIS and COFINS priced as the fine alone (\vtbHfivePisFineDelta{}
+\vtbHfivePisFineCI{}, \vtbHfivePisFineVerdict{}).
 
 What this does and does not show. No registered reading changes, and nothing here
 is a corrected loss model. The multiplier acts on the same term as
@@ -1192,7 +1200,12 @@ the legacy-pool tables of \S\ref{sec:results}, which use the same term, were not
 repriced. What the repricing withdraws is a description: the art.~12 amounts are
 the statute, but the term that prices the scan classes is a declared parameter
 set above any statutory reading of it, and the H1 mean favours the hybrid only
-above a principal that no rate named here reaches.
+above a principal of about \vtbHoneSignPct{}\% of the document value. Neither
+rate named here reaches that; only their sum does, priced as tax and fine, a
+ceiling that charges every rate on the whole document value and is not a reading
+of any one class, and there the hybrid's lead on the mean is
+\vtbHoneCeilVerdict{}. Under no repricing does the H1 interval exclude zero in
+the hybrid's favour.
 
 \begin{sidewaystable}[p]
 \centering\footnotesize

@@ -2829,6 +2829,47 @@ change and keep this entry; the D077 (b) tolerance then returns with the
 fresh-clone failure it does not prevent. If a folder of schema `malha-hf/1`
 was ever published, keep its index beside the new one rather than rewriting it.
 
+## D080 (wave-3 lane `full-green-ci`; entry written by the integration) — validation receipt per step, workflow on the hillclimb branches, and a record of what GitHub Actions was seen to run (2026-11-30)
+
+Post-freeze entry. The lane wrote no entry of its own (its
+`docs/CI-COVERAGE.md` said so); the integration writes this one from the lane's
+files and gives it the number of its place in the merge order. Nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input is edited. No episode was run and no number of the
+paper changes. Numbers are not repeated here; they are in `results/ci/`.
+
+- **What was added.** `scripts/ci_validate.py` (`run`, `check`, `observe`,
+  `summary`), `tests/test_ci_validate.py`, the Makefile targets `ci-receipt`,
+  `ci-receipt-check` and `ci-observe`, `docs/CI-COVERAGE.md`, and the files
+  under `results/ci/`. `.github/workflows/repro.yml` now runs on pushes to
+  `hillclimb/**` with full history and calls `ci_validate.py run --tier
+  extended`.
+- **Why.** `make validate` stops at the first failing prerequisite, and the
+  wave-2 report could record only that one test failed, not which (D077 and
+  `docs/W2_INTEGRATION_REPORT.md`). A receipt runs every step of a tier as its
+  own command, never stops at a failure, and names failing and skipped tests.
+  No step is a weaker form of a gate: the `validate` tier is the four
+  prerequisites of `make validate` in order, and a test holds that equality.
+- **What a receipt is evidence of.** A receipt records the commit it ran on and
+  a hash of the tracked tree without `results/ci/`. `make ci-receipt-check`
+  fails unless every receipt under `results/ci/` is green and that hash equals
+  the one of HEAD. A receipt is therefore committed after the tree it
+  describes and can only be followed by commits that change `results/ci/`.
+- **What was observed on the lane.** GitHub Actions ran the workflow on the
+  lane branch. The receipt of its first run is red with one failing test,
+  which it names; that is the failure wave 2 could not name, and D079 removes
+  its cause. The lane itself had no green run, hosted or local.
+- **Limits.** The hosted runner uses the Python patch release it finds, which
+  the receipt records. `arxiv-check` is not asked of the hosted runner (it
+  needs TeX). The observation file is what the GitHub API returned at one
+  moment. Whether the receipts committed on the integrated branch are green
+  is stated by `make ci-receipt-check`, not by this entry.
+
+Reversal clause: delete `scripts/ci_validate.py`, its test, the three Makefile
+targets, `docs/CI-COVERAGE.md` and `results/ci/`, and restore the previous
+`.github/workflows/repro.yml`; `make validate` is unchanged by this entry and
+remains the exit condition.
+
 ## D081 — missing cells: guard hardened, four cells measured post hoc outside the sealed inputs (2026-11-30)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
@@ -3307,3 +3348,93 @@ Reversal clause: delete `scripts/posthoc_positional_guess.py`,
 `\vpp` macros, and restore the limitations sentence. If a registered pool
 later shows the prior absent or the guess unprofitable, this entry stays as a
 record of the regenerated pool only.
+
+## D087 — wave-3 integration: nine lanes merged, one not merged, entries renumbered (2026-11-30)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. The integration ran no episode and rescored none;
+no registered point, interval, decision or status changes. Numbers are not
+repeated here. Nothing was tagged, uploaded, deposited, submitted or opened as
+a pull request. What was validated on the integrated tree, and what was not,
+is in `docs/W3_INTEGRATION_REPORT.md` and in the receipts under `results/ci/`.
+
+- **What was merged.** As merge commits on `hillclimb/w3-integrated-malha`,
+  each from the wave-2 head (`228bb9ba`): `overlay-agent-harness`,
+  `hf-determinism-fix`, `full-green-ci`, `missing-cells-depth`,
+  `fp-audit-instrument`, `preregv3-provenance`, `seed521-v3-design`,
+  `paper-final-read`, `adversarial-v22`.
+- **Renumbering.** Nine lanes appended an entry numbered D078 and one
+  (`full-green-ci`) wrote none but used the number in its files. None edited
+  an earlier entry. By the D067 rule they are numbered in merge order: D078
+  overlay-agent-harness (unchanged), D079 hf-determinism-fix, D080
+  full-green-ci (entry written here), D081 missing-cells-depth, D082
+  fp-audit-instrument, D083 preregv3-provenance, D084 seed521-v3-design, D085
+  paper-final-read, D086 adversarial-v22. The overlay lane keeps D078 because
+  its protocol file carries the number and was committed before its agent
+  rows; its run journal names that commit, so its bytes are left alone. For
+  each other lane the number was changed in the files that lane added or
+  changed, in one commit on top of the lane head before the merge, and the
+  generators were rerun at the integrated head. Two files are exempt and keep
+  the lane's `D078` label: `results/ci/github_actions_receipt.json` and
+  `results/ci/github_observation.json` as the lane committed them are records
+  of a hosted run and are not edited; they are replaced only by a later
+  observation.
+- **Not merged: `hf-release-execute` (worker head cd3ccb56).** It adds an
+  index freshness check and a one-command publish path to
+  `scripts/build_hf_artifacts.py`. It was written against the `malha-hf/1`
+  folder that still holds `BUILDINFO.json`: its comparison of a rebuild with
+  the committed index tolerates machine-dependent bytes by a key list, and
+  `--accept-machine-bytes` rewrites the index. D079 removes that file from the
+  folder and compares the whole folder, so the two change the same functions
+  in opposite directions and the publish check would have to be rewritten
+  against the D079 digest, which is new work, not a merge. By its own entry
+  the lane's head fails `make hf-fresh` and one test, its index refresh did
+  not complete, and no command of its plan was accepted by the real hub. Its
+  entry is not in this log and has no number. Worth porting later: the
+  freshness check, the round trip against the local `SHA256SUMS`, and the
+  blocker that the source commit be reachable on GitHub.
+- **Conflicts.** `docs/DECISIONS.md` (appends, kept in merge order).
+  `Makefile` (targets of six lanes combined; `validate` keeps every gate and
+  `provenance-gate` gains the D083 proof check). `paper/malha.tex` merged
+  without conflict from D083, D085 and D086. Generated files that several
+  lanes rebuilt (both PDFs, `paper/arxiv/MANIFEST.json`,
+  `paper/tables/provenance_macros.tex`,
+  `results/provenance/tag_statement.json`) were regenerated at the integrated
+  head, not taken from a lane.
+- **Wiring between lanes.** D081 says the rows measured after the freeze are
+  not added to the Hugging Face package. The D076 builder copies
+  `results/v22/` as loose files, which would have included
+  `results/v22/missing_cells/measured/`. That prefix is added to the builder's
+  skip list, so no loose copy of it is made. The bundles are archives of the
+  whole commit and do contain those files, as they contain every tracked
+  file; the statement in D081 holds for the loose, viewer-readable copies
+  only. Other wiring edits, if a full test run on the merged tree required
+  any, are listed in the integration report.
+- **Regenerated at the integrated head.** The decision-range macro and tag
+  statement (D073), the prereg-v3 proof files (D083), the PDFs, the arXiv
+  manifest (D075), the paper preflight (D085), the release index (D074) and
+  the Hugging Face index under schema `malha-hf/2` (D079). The last two name
+  the commit they were built from, which is an ancestor of the commit that
+  stores them.
+- **Wave-2 open items (docs/W2_INTEGRATION_REPORT.md) and where they stand.**
+  The unnamed failing test of the wave-2 head is named (D080) and its cause
+  removed (D079). The GitHub Actions workflow was observed running (D080).
+  Four of the eight unmeasured cells were measured post hoc, outside the
+  sealed inputs (D081); four remain unmeasured. The hand audit of the sampled
+  false positives is still not done: D082 adds the review instrument, and a
+  person still has to judge. `prereg-v3` is still absent from the remote:
+  D083 makes the content-hash proof checkable without git and gives the owner
+  a runbook, and the registration date remains uncheckable. The legacy
+  seed-521 gate failure has a measured design for a fix outside `src/`
+  (D084); it is not adopted and `src/` is unchanged. The question D068 left
+  open has a pilot answer on one model family (D078). New and unfavourable:
+  the registered H5 margin is matched by a positional guess that opens no
+  scan (D086); the registered H5 reading is unchanged and the paper now says
+  both.
+
+Reversal clause: any lane can be withdrawn by its own reversal clause; its
+number is then left unused, not reassigned. Withdrawing D079 returns the
+Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
+If the integration is abandoned, the worker branches are unchanged and carry
+their original numbering.

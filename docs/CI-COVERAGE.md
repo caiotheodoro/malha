@@ -57,6 +57,6 @@ steps of each run at the branch head, in `results/ci/github_observation.json`.
 - The hosted runner resolves `.python-version` to the interpreter it finds; the
   receipt records which (`tools.python`). It was not the patch release used on
   the development machine.
-- No decision entry was written for this lane. Adding one changes the generated
-  decision range in the paper, which requires rebuilding the PDFs and the arXiv
-  manifest; that was not done here.
+- The lane wrote no decision entry. The integration wrote one, D080 in
+  `docs/DECISIONS.md`, and rebuilt the generated decision range, the PDFs and
+  the arXiv manifest with it (D087).

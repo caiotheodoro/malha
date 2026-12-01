@@ -79,7 +79,9 @@ COMPRESSOR_DEPENDENT_ROOT = ("README.md", "MANIFEST.json", "SHA256SUMS")  # VERS
 # Loose (viewer-readable) copies. Everything else of the commit is in v2.2/release/bundles.
 LOOSE_PREFIX = "results/v22/"
 LOOSE_SKIP = ("results/v22/floor_shards/", "results/v22/vlm_ocr_shards/",
-              "results/v22/glm_agent_shards/", "results/v22/frontier_shards/")
+              "results/v22/glm_agent_shards/", "results/v22/frontier_shards/",
+              # rows measured after the freeze (D081): in the bundles, never a loose copy (D087)
+              "results/v22/missing_cells/measured/")
 LOOSE_EXACT = (
     "LICENSE", "CITATION.cff", "taxonomy.json", "CONTRACTS.md", "PRE-REGISTRATION-V3.md",
     "docs/DECISIONS.md", "docs/REPRODUCTION.md", "docs/PROVENANCE.md", "docs/V22_GENERATOR.md",

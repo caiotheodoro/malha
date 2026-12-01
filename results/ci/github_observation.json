@@ -1,6 +1,6 @@
 {
  "what": "GitHub Actions runs of this repository as returned by the REST API",
- "decision": "D080",
+ "decision": "D078",
  "repository": "caiotheodoro/malha",
  "observed_at_utc": "2026-12-01T00:07:10Z",
  "workflow_file": ".github/workflows/repro.yml",

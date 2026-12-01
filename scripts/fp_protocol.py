@@ -10,7 +10,7 @@ finished review. It asks nobody anything and produces no verdict.
     uv run python scripts/fp_protocol.py close --a <id> [--b <id2>]
     uv run python scripts/fp_protocol.py verify               # where the review stands; fails on a broken order
 
-docs/DECISIONS.md D110. The pieces a review needs exist since D064, D071, D082, D092 and
+docs/DECISIONS.md D116. The pieces a review needs exist since D064, D071, D082, D092 and
 D102: sheets, evidence, the review loop, the intake check, the blind view, the lock and the
 reconciliation check. Four things were not held by a program.
 
@@ -58,7 +58,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/fp_protocol.py"
 SCHEMA = "malha-v22-fp-protocol-1"
-DECISION = "D110"
+DECISION = "D116"
 FP = REPO / "results" / "v22" / "fp_audit"
 OUT_DIR = "results/v22/fp_audit/protocol"
 PIN = f"{OUT_DIR}/ISSUED_PIN.json"

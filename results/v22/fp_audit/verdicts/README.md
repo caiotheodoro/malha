@@ -25,7 +25,7 @@ Guided entry at a terminal (D082): `uv run python scripts/fp_review.py review
 here. Reconciliation worksheets go to `../reconciliation/`, never here: every
 CSV in this directory is read by the estimator as an independent sheet.
 
-Order (D110): a rater's steps are on `../protocol/HANDOUT_first.md` or
+Order (D116): a rater's steps are on `../protocol/HANDOUT_first.md` or
 `HANDOUT_second.md`. The estimator is run by the coordinator after
 `scripts/fp_protocol.py close`; `scripts/fp_protocol.py verify` fails if the
 committed estimate holds verdicts no closure covers. A sheet whose id starts

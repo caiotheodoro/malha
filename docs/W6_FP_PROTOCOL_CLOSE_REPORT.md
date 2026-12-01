@@ -1,6 +1,6 @@
 # Wave 6, lane `fp-blind-review-protocol-close` — report
 
-Decision entry: D110. Branch: `hillclimb/w6/malha-fp-blind-review-protocol-close`,
+Decision entry: D116. Branch: `hillclimb/w6/malha-fp-blind-review-protocol-close`,
 from `hillclimb/w5-integrated-malha`. No human verdict or guess was created,
 and none from a program is committed.
 
@@ -17,7 +17,7 @@ close.
 | `results/v22/fp_audit/protocol/` | `ISSUED_PIN.json`, `PROTOCOL_MANIFEST.json`, `README.md`, four handouts, `DRY_RUN.json`, `DRY_RUN.md` |
 | `tests/test_v22_fp_protocol.py` | new |
 | `Makefile` | `fp-protocol`, `fp-protocol-check`, `fp-dry-run`, `fp-role-packet`, `fp-close` |
-| docs | `FP_AUDIT_INSTRUMENT.md` (section, table row, limit), `FP_AUDIT_REVIEWER.md` (a rater no longer runs the estimator; reconciliation goes through the lock), two READMEs, D110 |
+| docs | `FP_AUDIT_INSTRUMENT.md` (section, table row, limit), `FP_AUDIT_REVIEWER.md` (a rater no longer runs the estimator; reconciliation goes through the lock), two READMEs, D116 |
 
 Not changed: every issued file, `scripts/fp_review.py`, the estimator, the
 blind view, the two blinding reports, `scripts/rebuild_v22.sh`.
@@ -36,7 +36,7 @@ Read `results/v22/fp_audit/protocol/README.md` and `DRY_RUN.md`.
 
 ## For the integrator
 
-- Another wave-6 lane may also have taken D110. On merge, renumber one, set
+- Another wave-6 lane may also have taken D116. On merge, renumber one, set
   `DECISION` in `scripts/fp_protocol.py`, run `make fp-protocol`, and rebuild
   the decision-range macro and tag statement
   (`scripts/provenance_consistency.py build`).

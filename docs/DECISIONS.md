@@ -5283,7 +5283,7 @@ Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
 
-## D110 (wave-6 lane `fp-blind-review-protocol-close`) — POST HOC: the machine side of the false-positive blind review is closed: issued files pinned, one handout and one checkable packet per person, a dry run of every step on placeholder codes, a closure record; still no human verdict (2026-12-01)
+## D116 (wave-6 lane `fp-blind-review-protocol-close`) — POST HOC: the machine side of the false-positive blind review is closed: issued files pinned, one handout and one checkable packet per person, a dry run of every step on placeholder codes, a closure record; still no human verdict (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no

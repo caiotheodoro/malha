@@ -131,7 +131,7 @@ uv run python scripts/check_v22_fp_verdicts.py --strict   # warnings listed as f
 
 Do not run the estimator (`scripts/build_v22_fp_audit.py`) yourself, and do
 not reread `results/v22/fp_audit/REPORT.md` between your first verdict and
-the closure of the review (D110). The estimate prints results by experimental
+the closure of the review (D116). The estimate prints results by experimental
 cell, and you have still to say which origin you believed each claim had. The
 coordinator runs it after `scripts/fp_protocol.py close`. Your steps in order,
 and what you must not do meanwhile, are on one page:
@@ -147,7 +147,7 @@ is valid: unjudged rows are ignored and the report says how many were judged.
 A second rater judges `sheet_reliability.csv`
 (`--template <id> --sheet reliability`) without seeing the first rater's
 sheet, from a packet that holds the reliability items only
-(`scripts/fp_protocol.py packet --role second`, D110). The two sheets are
+(`scripts/fp_protocol.py packet --role second`, D116). The two sheets are
 frozen with `scripts/fp_review.py reconcile lock` before the two people talk;
 `reconcile open` then lists the items judged differently, with blank
 resolution columns to fill together. The reported κ is computed on the

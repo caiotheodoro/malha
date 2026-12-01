@@ -25,7 +25,7 @@ Counts quoted nowhere on this page: they are in
 | 8. Freeze the independent sheets | program | `fp_review.py reconcile lock --a <id> --b <id2>` | `reconciliation/<id>__<id2>.lock.json` |
 | 9. Discuss the disagreements | both people | `reconcile open`, fill the worksheet | `reconciliation/…worksheet.csv` |
 | 10. Check the reconciliation | program | `fp_review.py reconcile check --a <id> --b <id2>` | `reconciliation/…reconciliation.json` |
-| 10b. Close (D110) | program | `fp_protocol.py close --a <id> --b <id2>` | `reconciliation/<id>__<id2>.closure.json` |
+| 10b. Close (D116) | program | `fp_protocol.py close --a <id> --b <id2>` | `reconciliation/<id>__<id2>.closure.json` |
 | 11. Estimate, after the closure | program | `build_v22_fp_audit.py`, then `fp_protocol.py verify` | `fp_audit.json`, `REPORT.md` (D064) |
 
 `fp_review.py status` shows progress per filed sheet as counts. It prints no
@@ -241,7 +241,7 @@ that do not. The resolved codes are not fed to `build_v22_fp_audit.py`; an
 estimate from consensus codes would be a new analysis and needs its own
 DECISIONS entry.
 
-## The protocol as one thing (D110)
+## The protocol as one thing (D116)
 
 `scripts/fp_protocol.py` holds what the steps above did not hold between them.
 Its files are under `results/v22/fp_audit/protocol/`; the generated

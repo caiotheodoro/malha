@@ -1,4 +1,4 @@
-"""D110: the machine side of the false-positive review protocol. Pin, handouts, packets,
+"""D116: the machine side of the false-positive review protocol. Pin, handouts, packets,
 dry run, closure. Every sheet, guess, lock and closure here is a placeholder in a temporary
 directory; no test judges a claim and the repository holds no reviewer's file."""
 from __future__ import annotations

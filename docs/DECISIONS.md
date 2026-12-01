@@ -3513,8 +3513,8 @@ any hypothesis.
   summary, a changed builder digest, a receipt in which no archive differs
   and a commit-determined value that differs between rows are each refused.
 - **Limits.** One machine and the compressors it had. Steps that read only
-  the commit (reading the tree and the gates) run once per measurement and
-  are reused for each build. Two zlib builds writing equal archives is an
+  the commit (reading the tree and the gates) run once per process and are
+  reused there; the builds may run in forked worker processes. Two zlib builds writing equal archives is an
   observation about those two builds. No claim is made about a compressor
   that was not run. The upload has still never been executed.
 

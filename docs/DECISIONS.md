@@ -4064,3 +4064,84 @@ Reversal clause: revert the changes to `scripts/paper_preflight.py`,
 files listed above, and remove this entry's two sentences from
 `docs/CI-COVERAGE.md` and `docs/REPRODUCTION.md`. No result depends on any of
 it.
+
+## D097 (wave-4 lane `adversarial-v22`) — POST HOC: the substantive term prices the document value as the tax; the registered contrasts are repriced with the principal as a tax (2026-12-01)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`, and no
+sealed result input. No episode was run, rerun, dropped or rescored; no
+registered point, interval or decision changes. Numbers are not repeated here;
+they are in `results/v22/posthoc_tax_base/tax_base_sensitivity.json` and its
+generated `SUMMARY.md`.
+
+- **The hole.** `src/malha/eval/loss.py::defect_exposure` prices a missed
+  defect of a `substantive` class at `P_aut x (1 + 0.75) x vl_doc`, and adds
+  the same term to the art. 12 piece for the `operation_plus_autuacao` classes.
+  The document value stands as the principal. The frozen contract's row for
+  these classes names evaded tax and has no principal term
+  (`autuacao_principal`, `CONTRACTS.md`, fine table), the 75% fine is charged
+  on the tax not paid (Lei 9.430/1996, art. 44, I), and no federal rate reaches
+  the full value of a document. The implementation and the contract differ, no
+  earlier entry records it, and the paper described the loss as priced from
+  the statute. Every scan class is priced through this term, and the scan
+  classes carry the v2.2 contrasts, so the price ratio of a miss to a false
+  positive in those contrasts is a multiple of any statutory reading of it.
+- **What was done.** `scripts/posthoc_tax_base.py`, outside `src/`, restates
+  the frozen formula with one multiplier on the `P_aut` term and asserts that
+  at multiplier one it equals the frozen function on every defect of every
+  committed row and reproduces each registered point and interval. The frozen
+  module is imported and not patched. Which findings match is decided by the
+  registered scoring path; statistics are the registered ones. The readings
+  take the principal as a statutory rate on the document value (PIS and
+  COFINS, IRPJ with surcharge and CSLL, or their sum as a ceiling), priced as
+  tax and fine or as the fine alone, which is the contract row without SELIC.
+  The rates are the only typed figures, each with its article. No world is
+  read; `--check` compares the committed outputs with a fresh build.
+- **What it found (directions only).** (a) The two transcription readings, H2
+  and H4, keep their registered readings under every repricing, and H3 stays
+  unresolved. (b) The H1 mean, which favours the hybrid as registered, changes
+  sign inside the range of the rates; at the lowest rate the floor is ahead
+  with the interval excluding zero, and under no repricing is the hybrid
+  ahead. (c) H5 keeps its registered reading at the two higher rates and is
+  not resolved at the lowest. (d) The repriced term holds roughly half of the
+  injected exposure on the regenerated pool and most of it on the subtle
+  slice.
+- **What it means.** The art. 12 amounts in the loss are the statute. The term
+  that prices the scan classes is a declared parameter set above any statutory
+  reading of it, and the two registered contrasts in which an agent arm is
+  ahead on the mean are the two that depend on it. This agrees with, and
+  narrows, what the paper already concludes: what holds is about reading the
+  page.
+- **Limits.** Post hoc: the readings were chosen after the registered results
+  were seen. The multiplier acts on the same term as `P_aut`, so a lower base
+  and a lower enforcement probability cannot be told apart; the registered
+  conservative profile is the neutral profile at a multiplier of one third,
+  and only the readings below that are outside the registered grid. Each rate
+  is applied to every repriced class; which tax a class evades, and on what
+  base, is a legal judgment not made here and not reviewed by a tax
+  professional. SELIC is not priced. The false-positive price is held at its
+  registered value. The art. 12 pieces are untouched: the presentation fine is
+  charged per missed defect and the 1% cap per defect, not per filing period;
+  the artifact counts the worlds where that could matter and does not reprice
+  them. Only the five registered primary contrasts of v2.2 are repriced; the
+  v1, v2 and v2.1 tables use the same term and were not.
+- **Consequence for a later registration (adds to D056 (c)).** Before any
+  world of a new range is generated: fix, per class, the tax evaded and its
+  base, price the substantive term on that tax, state whether the principal is
+  part of the loss, and register the document-value pricing only as a labelled
+  sensitivity. `src/` and `CONTRACTS.md` stay as they are until then.
+- **Where it is carried.** `paper/malha.tex` (abstract, the loss-model
+  paragraph, one paragraph and Table `tab:v22taxbase` in the v2.2 section, the
+  pricing limitation, the conclusion), through generated macros
+  `paper/tables/v22_tax_base_macros.tex`; `docs/HANDOFF.md`, `README.md` and
+  `docs/RED-TEAM.md` point to the artifact without figures.
+  `scripts/rebuild_v22.sh` runs the builder; `tests/test_posthoc_tax_base.py`
+  checks the multiplier-one identity, the unchanged registered readings, the
+  inputs, the directions the prose states and the macros.
+
+Reversal clause: delete `scripts/posthoc_tax_base.py`,
+`results/v22/posthoc_tax_base/`, the two generated files under `paper/tables/`,
+the test, the rebuild line and the paper passages that use `\vtb` macros. If a
+tax professional's per-class reading of the principal is later registered, this
+entry stays as a record of the scalar repricing and is superseded for anything
+that reading covers.

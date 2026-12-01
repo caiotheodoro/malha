@@ -115,59 +115,17 @@
     {
       "check": "arXiv abstract field: the paper's own abstract, measured against 1920 characters (it does not fit; the field needs the shorter abstract)",
       "detail": {
-        "characters_about": 5360,
+        "characters_about": 5814,
         "fits": false
       },
       "group": "metadata",
       "status": "note"
     },
     {
-      "check": "every *_macros.tex file under paper/tables is read by the source, once",
-      "detail": {
-        "on_disk": [
-          "tables/prereg_v3_proof_macros.tex",
-          "tables/provenance_macros.tex",
-          "tables/v22_positional_macros.tex",
-          "tables/v22_posthoc_macros.tex",
-          "tables/v22_prose_macros.tex"
-        ],
-        "read": [
-          "tables/v22_prose_macros.tex",
-          "tables/v22_posthoc_macros.tex",
-          "tables/v22_positional_macros.tex",
-          "tables/provenance_macros.tex",
-          "tables/prereg_v3_proof_macros.tex"
-        ]
-      },
-      "group": "macros",
-      "status": "pass"
-    },
-    {
-      "check": "every macro file names its generator in its first line, and that script exists",
-      "detail": {
-        "tables/prereg_v3_proof_macros.tex": "scripts/prereg_v3_proof.py",
-        "tables/provenance_macros.tex": "scripts/provenance_consistency.py",
-        "tables/v22_positional_macros.tex": "scripts/posthoc_positional_guess.py",
-        "tables/v22_posthoc_macros.tex": "scripts/build_v22_posthoc_digest.py",
-        "tables/v22_prose_macros.tex": "paper/build_v22_prose.py"
-      },
-      "group": "macros",
-      "status": "pass"
-    },
-    {
-      "check": "every generated macro has a prefix this script looks for in the source (a macro outside them could be used or redefined unseen)",
-      "detail": {
-        "outside": {},
-        "prefixes": "(?:vtt|vph|vpp|prov|prv)"
-      },
-      "group": "macros",
-      "status": "pass"
-    },
-    {
       "check": "every generated macro the source uses is defined in a generated file",
       "detail": {
         "undefined": [],
-        "used": 234
+        "used": 197
       },
       "group": "macros",
       "status": "pass"
@@ -184,52 +142,14 @@
     {
       "check": "generated macros defined and not used by the source (they print nothing)",
       "detail": {
-        "by_file": {
-          "tables/prereg_v3_proof_macros.tex": {
-            "defined": 7,
-            "used": 1
-          },
-          "tables/provenance_macros.tex": {
-            "defined": 11,
-            "used": 10
-          },
-          "tables/v22_positional_macros.tex": {
-            "defined": 46,
-            "used": 36
-          },
-          "tables/v22_posthoc_macros.tex": {
-            "defined": 51,
-            "used": 46
-          },
-          "tables/v22_prose_macros.tex": {
-            "defined": 209,
-            "used": 141
-          }
-        },
-        "defined": 324,
+        "defined": 271,
         "names": [
           "provKindThree",
-          "prvThreeChainN",
-          "prvThreeChainOk",
-          "prvThreeContentN",
-          "prvThreeContentOk",
-          "prvThreeLevel",
-          "prvThreeObjects",
           "vphDateTolStrictCI",
           "vphDateTolStrictDelta",
           "vphHfiveGridSupportedPct",
           "vphHfiveTrimSign",
           "vphHoneTrimDecision",
-          "vppAgentNoisyHybridFP",
-          "vppAgentNoisyHybridTP",
-          "vppAgentNoisyPixelFP",
-          "vppAgentNoisyPixelTP",
-          "vppAgentNoisyTextFP",
-          "vppAgentNoisyTextTP",
-          "vppRegenCleanStrongFound",
-          "vppRegenN",
-          "vppRegenNoScanFP",
-          "vppTwoGridOpposite",
           "vttBookFixedACheaper",
           "vttBookFixedBCheaper",
           "vttBookFixedCI",
@@ -299,7 +219,7 @@
           "vttVlmFloorHybridN",
           "vttVlmFloorHybridTied"
         ],
-        "unused": 90
+        "unused": 74
       },
       "group": "macros",
       "status": "note"
@@ -309,7 +229,7 @@
       "detail": {
         "figures": 6,
         "missing": [],
-        "tables": 43
+        "tables": 45
       },
       "group": "macros",
       "status": "pass"
@@ -331,8 +251,10 @@
           "v22_perworld.tex",
           "v22_positional_macros.tex",
           "v22_posthoc_positional.tex",
+          "v22_posthoc_tax_base.tex",
           "v22_prose_macros.tex",
           "v22_replication.tex",
+          "v22_tax_base_macros.tex",
           "v2_api_costs.tex",
           "v2_contrasts.tex",
           "v2_primary_grid.tex",
@@ -409,7 +331,7 @@
     {
       "check": "every table and figure caption is on the page its \\pageref prints",
       "detail": {
-        "floats": 43,
+        "floats": 44,
         "wrong": []
       },
       "group": "navigation",
@@ -418,7 +340,7 @@
     {
       "check": "tables are numbered 1..n with no gap and no repeat",
       "detail": {
-        "n": 37
+        "n": 38
       },
       "group": "navigation",
       "status": "pass"
@@ -433,7 +355,7 @@
     },
     {
       "check": "the appendix guide is on the page the introduction names",
-      "detail": 35,
+      "detail": 37,
       "group": "navigation",
       "status": "pass"
     },
@@ -467,13 +389,13 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "eec114af73086c24a98660ab4a274b5ba1b0c287ffc5ae7f817d9af9b352fbaa",
+      "detail": "8a98fc873bff26ab12a42638cdddc1884ba9d838e268c4c2e59cbd08c8b917cd",
       "group": "package",
       "status": "pass"
     },
     {
       "check": "arXiv manifest hashes the present paper/malha.tex",
-      "detail": "edec0dbb60caa19380e9635dd3129742099a0e355a67e74e239db0a5262c0134",
+      "detail": "041ec9a628e3ab4e12c26aa491e267a28fd96d9d78832da33c07f5e027a37704",
       "group": "package",
       "status": "pass"
     },
@@ -490,8 +412,11 @@
           "paper_changed_since": [
             "paper/arxiv/MANIFEST.json",
             "paper/malha.pdf",
+            "paper/malha.tex",
             "paper/malha_v22_draft.pdf",
-            "paper/tables/provenance_macros.tex"
+            "paper/tables/provenance_macros.tex",
+            "paper/tables/v22_posthoc_tax_base.tex",
+            "paper/tables/v22_tax_base_macros.tex"
           ],
           "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"
         },
@@ -499,8 +424,11 @@
           "paper_changed_since": [
             "paper/arxiv/MANIFEST.json",
             "paper/malha.pdf",
+            "paper/malha.tex",
             "paper/malha_v22_draft.pdf",
-            "paper/tables/provenance_macros.tex"
+            "paper/tables/provenance_macros.tex",
+            "paper/tables/v22_posthoc_tax_base.tex",
+            "paper/tables/v22_tax_base_macros.tex"
           ],
           "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"
         }
@@ -511,15 +439,15 @@
     {
       "check": "the committed PDF has the text and page count of a build of this source",
       "detail": {
-        "pages_built": 55,
-        "pages_committed": 55
+        "pages_built": 57,
+        "pages_committed": 57
       },
       "group": "package",
       "status": "pass"
     },
     {
       "check": "page count equals the arXiv manifest's",
-      "detail": 55,
+      "detail": 57,
       "group": "package",
       "status": "pass"
     },
@@ -651,7 +579,7 @@
     {
       "check": "ink of every page stays 54pt inside the sides and top and 36pt above the foot (rendered at 36 dpi)",
       "detail": {
-        "pages": 55,
+        "pages": 57,
         "smallest": {
           "bottom": 44,
           "left": 72,
@@ -668,14 +596,14 @@
       "detail": {
         "by_page": {
           "14": 27,
-          "43": 74,
-          "44": 56,
-          "45": 126,
-          "51": 10,
-          "53": 11
+          "45": 74,
+          "46": 56,
+          "47": 126,
+          "53": 10,
+          "55": 11
         },
         "hyphen": 304,
-        "minus": 600
+        "minus": 640
       },
       "group": "layout",
       "status": "note"
@@ -683,7 +611,7 @@
   ],
   "facts": {
     "built": {
-      "arxiv_comments_field": "55 pages, 6 figures, 37 tables",
+      "arxiv_comments_field": "57 pages, 6 figures, 38 tables",
       "engines": {
         "pdflatex": "pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)",
         "pdftotext": "pdftotext version 22.02.0"
@@ -692,8 +620,8 @@
       "page_size": [
         "612 x 792 pts (letter)"
       ],
-      "pages": 55,
-      "tables": 37
+      "pages": 57,
+      "tables": 38
     },
     "metadata": {
       "citation_abstract_chars": 1434,
@@ -717,10 +645,10 @@
       }
     },
     "package": {
-      "arxiv_files": 52,
-      "arxiv_tarball_sha256": "e00ba679cc60c88adda2187eeaf0b355665d605bc57d0193a719e37c2c902bd2",
-      "committed_pdf_sha256": "eec114af73086c24a98660ab4a274b5ba1b0c287ffc5ae7f817d9af9b352fbaa",
-      "malha_tex_sha256": "edec0dbb60caa19380e9635dd3129742099a0e355a67e74e239db0a5262c0134"
+      "arxiv_files": 54,
+      "arxiv_tarball_sha256": "9f47c111e32bf97ddc0599b8a3dff9795e7890c34626baa70a8f9c315a7c6c5b",
+      "committed_pdf_sha256": "8a98fc873bff26ab12a42638cdddc1884ba9d838e268c4c2e59cbd08c8b917cd",
+      "malha_tex_sha256": "041ec9a628e3ab4e12c26aa491e267a28fd96d9d78832da33c07f5e027a37704"
     }
   },
   "note": "Generated by scripts/paper_preflight.py. Checks of the document and its package, compiled locally; no result is read and nothing was submitted.",

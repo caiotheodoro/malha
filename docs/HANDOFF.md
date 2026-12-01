@@ -24,6 +24,12 @@
 >   class a positional prior, and at the registered prices a guess on it pays. No
 >   agent arm scored that way. A new pool must remove the prior or register the guess
 >   as a floor.
+>   The H1 mean and the H5 reading also depend on a price that is not statutory
+>   (post hoc, D097, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
+>   term of the loss takes the document value as the principal where `CONTRACTS.md`
+>   names evaded tax. With the principal taken as a tax, H2 and H4 keep their
+>   readings and H1 and H5 do not at every rate. A later registration must fix the
+>   principal per class before a pool is seen.
 > - Still not run, and outside the registered contrasts: agent arms on the subtle
 >   slice under scan noise, the hybrid on the legacy pool, the non-flash lane, and
 >   the VLM transcripts of two cells (`confirmatory/mild_scan`, `subtle/noisy_scan`;

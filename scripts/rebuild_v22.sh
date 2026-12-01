@@ -37,6 +37,8 @@ $PY scripts/posthoc_date_floor.py build > /dev/null
 $PY scripts/posthoc_positional_guess.py > /dev/null
 # post hoc repricing of the substantive principal as a tax (D097; committed rows only)
 $PY scripts/posthoc_tax_base.py > /dev/null
+# post hoc reading of the art. 12 pieces: reductions and period (D099; committed rows only)
+$PY scripts/posthoc_art12_reading.py > /dev/null
 # D062-D065 carried into SUMMARY.md, the README block and the paper macros/tables (D072)
 $PY scripts/build_v22_posthoc_digest.py
 # prose macros and the two paper-side tables (reads the artifacts written above)

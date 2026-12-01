@@ -99,6 +99,8 @@ v2.2 (`PRE-REGISTRATION-V3.md`, registered as `prereg-v3`; which tags a clone ho
 
 **The price of a miss in the scan classes is not a statutory amount (post hoc, D097).** The loss takes the whole document value as the principal in the substantive classes, where `CONTRACTS.md` names evaded tax. Repriced with the principal as a tax on that value, H2 and H4 keep their readings; the H1 mean, which favours the hybrid as registered, changes sign, and H5 is not resolved at the lowest rate tried. No registered reading changes. Figures, generated: `results/v22/posthoc_tax_base/SUMMARY.md`.
 
+**The art. 12 fines are the article's rates, not its amounts (post hoc, D099).** The loss charges them unreduced and once per missed defect. `CONTRACTS.md` makes the halved amount its default and the loss does not apply it; the article's first fine is on the period's revenue, not on each defect; and the contract's factor for a correction inside a notice deadline is not the article's. Repriced with the article's reductions, per defect or once per world, all five registered contrasts keep their readings: this attack changes a description and no result. Loss levels in every table do scale with the factor and were not repriced. Figures, generated: `results/v22/posthoc_art12/SUMMARY.md`.
+
 **What is and is not reproducible from the repository**
 
 - `scripts/rebuild_v22.sh` regenerates every v2.2 analysis artifact, table, figure and prose macro from the committed shards with no API call and without the pool worlds: the scan lists the transcript completeness check needs are committed in `results/v22/merged/SCAN_INVENTORY.json` (D057).

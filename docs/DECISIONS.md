@@ -4296,3 +4296,112 @@ number is then left unused, not reassigned. Withdrawing D095 returns the
 upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
 stale until it is rerun. If the integration is abandoned, the worker
 branches are unchanged and carry their original numbering.
+
+## D099 (wave-5 lane `adversarial-statutory-frame`) — POST HOC: the art. 12 pieces are charged unreduced and per defect, which is neither the contract's default nor the article's period; the registered contrasts are repriced and keep their readings (2026-12-01)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`, and no
+sealed result input. No episode was run, rerun, dropped or rescored; no
+registered point, interval or decision changes. Numbers are not repeated here;
+they are in `results/v22/posthoc_art12/art12_reading.json` and its generated
+`SUMMARY.md`.
+
+- **The hole.** D097 repriced the substantive term and left the other half of
+  the loss alone with the sentence "The art. 12 amounts in the loss are the
+  statute"; the paper repeated it. Read against the frozen contract and the
+  article, three things in those pieces are not what either says. (a) The
+  contract states that the reduction for a defect regularised before an
+  official procedure "is the default profile" (`CONTRACTS.md`, the paragraph
+  under the fine table). `src/malha/eval/loss.py` defines that factor as
+  `PRE_PROCEDURE_FACTOR` and never applies it: every art. 12 piece is charged
+  at the unreduced amount. No earlier entry records the difference. (b) The
+  same contract paragraph gives a second factor for a defect corrected inside
+  the deadline of a notice. The article reduces the fine *to* 75% in that case
+  (Lei 8.218/1991, art. 12, parágrafo único, II, wording of Lei 13.670/2018);
+  the contract's figure reads it as a reduction *by* 75%. No code uses it. The
+  contract's table heading asks for the article to be cited and never
+  paraphrased. (c) Item I is a fine on the gross revenue of the period the
+  bookkeeping refers to, for not meeting the presentation requirements, and
+  the limit in item II is a share of that same revenue. The loss charges item
+  I once for each missed defect and applies the limit to each defect. D097
+  listed (c) among its limits and counted worlds; it did not reprice it.
+- **What was done.** `scripts/posthoc_art12_reading.py`, outside `src/`, splits
+  the frozen formula into its art. 12 piece and its `P_aut` piece and asserts
+  that, with nothing changed, it equals the frozen function on every defect of
+  every committed row and reproduces each registered point and interval. It
+  then prices the art. 12 pieces at the two factors of the parágrafo único
+  (the halved one is the frozen constant, imported; the 75% is the one typed
+  figure, with its article), per missed defect or once per world, and adds
+  three joint rows with the D097 tax-and-fine multipliers, which are imported
+  from `scripts/posthoc_tax_base.py` and not retyped. Matching goes through
+  the registered scoring path and statistics are the registered ones. The
+  article's text is quoted in the artifact with its source, retrieval date and
+  the hash of the page read. The build asserts that the contract sentences it
+  quotes are in `CONTRACTS.md` and that the constant's name occurs once in the
+  frozen loss. No world is read; `--check` compares the committed outputs with
+  a fresh build.
+- **What it found (directions only).** (a) Under every art. 12 reading tried,
+  with the substantive term as registered, all five registered contrasts keep
+  their registered readings; the points move by a small part of their
+  intervals. The attack does not change a result. (b) Charging once per world
+  instead of per defect lowers the injected exposure in a few worlds and
+  leaves every contrast where it was. (c) With the D097 principal on top, the
+  readings are the ones D097 reported for the same rates: H1 favours the floor
+  and H5 is not resolved at the lowest rate; at the two higher rates H1 is not
+  resolved and H5 is kept. (d) The art. 12 pieces hold about half of the
+  injected exposure on the regenerated pool, nearly all of it presentation
+  fines. Together with D097 this means neither half of the priced exposure is
+  a statutory amount as charged: one half sits above any statutory reading of
+  its principal, the other is the article's rate without its reduction and
+  without its period.
+- **What it means.** The sentence "the art. 12 amounts are the statute" is
+  withdrawn and replaced by what holds: the pieces use the article's rates.
+  The v2.2 contrasts do not depend on the difference. Loss *levels* do: every
+  per-arm expected loss, and every share of exposure recovered, in every table
+  scales with the factor on the part that is presentation and operation
+  fines. Those tables were not repriced and should be read as priced at the
+  unreduced amount per defect.
+- **Limits.** Post hoc: the readings were chosen after the registered results
+  and D097 were seen. The factor cannot be told apart from a probability that
+  the art. 12 fine is assessed at all, which the loss sets to one while it
+  sets `P_aut` between 0.05 and 0.40; that asymmetry is a declared feature of
+  the loss, not examined beyond the factor. Which reduction applies to a
+  defect that was filed and found later is a legal judgment not made here.
+  "Once per world" treats the ECD and the EFD-Contribuições of a world as one
+  filing on the annual revenue; two filings allow two presentation fines, and
+  the monthly base of the EFD-Contribuições, which the committed rows do not
+  carry, would lower the fine on that file. Whether the item II fine is
+  charged together with the 75% fine on the same operation is not examined.
+  The false-positive price is held at its registered value. Only the five
+  registered primary contrasts of v2.2 are repriced. Not reviewed by a tax
+  professional. The article was read from the Câmara dos Deputados' updated
+  text; the Planalto page the paper cites did not answer from this machine.
+- **Consequence for a later registration (adds to D056 (c) and D097).** Before
+  any world of a new range is generated: state which reduction of the
+  parágrafo único the loss applies and apply it in code; charge item I per
+  filing and period, with the period's revenue as base; state the probability
+  of assessment for the art. 12 pieces next to `P_aut`; correct the notice
+  factor in the contract. `src/` and `CONTRACTS.md` stay as they are until
+  then.
+- **Where it is carried.** `paper/malha.tex` (the loss-model paragraph, the
+  sentence of the D097 paragraph that said the amounts are the statute, the
+  pricing limitation), through generated macros
+  `paper/tables/v22_art12_macros.tex`; `README.md`, `docs/HANDOFF.md` and
+  `docs/RED-TEAM.md` point to the artifact without figures.
+  `scripts/rebuild_v22.sh` runs the builder; `scripts/paper_preflight.py`
+  learns the macro prefix; `tests/test_posthoc_art12.py` checks the identity
+  with the frozen function, the unchanged registered readings, the inputs, the
+  quoted contract sentences, the directions the prose states and the macros.
+  The abstract still says the audit is priced "in the fines the law charges";
+  it was left as it is and the loss-model paragraph now qualifies it.
+- **Numbering.** Written on the worker branch as the next free number. If the
+  integration renumbers it (D067 rule), the number changes in the files this
+  lane added or changed and nowhere else.
+
+Reversal clause: delete `scripts/posthoc_art12_reading.py`,
+`results/v22/posthoc_art12/`, `paper/tables/v22_art12_macros.tex`, the test,
+the rebuild line, the prefix in `scripts/paper_preflight.py` and the paper
+passages that use `\vat` macros, and restore the sentence of the D097
+paragraph. If a tax professional's reading of art. 12 for these filings is
+later registered, this entry stays as a record of the scalar repricing and is
+superseded for anything that reading covers.

@@ -3006,3 +3006,86 @@ sheet is reported with the tool it was filled with. If the practice rule must
 change after someone has rehearsed, the old practice set is kept beside the
 new one. If resolved codes are ever used in an estimate, that is a new entry
 under the reversal clauses of D057 and D058, with rule (e) superseded there.
+
+## D083 (wave-3 lane `preregv3-provenance`) — POST HOC: the `prereg-v3` record gets a proof that needs no git and no remote, an owner runbook, and a wording gate; nothing was tagged and the date is still not checkable (2026-11-30)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
+sealed result input and no earlier entry of this file. No episode was run or
+rescored and no result number changes. **No tag was created, signed, moved,
+deleted or pushed, no date was set by hand, and nothing was sent to a
+timestamping service, a deposit or a venue.** Counts are in the generated
+files named below, not here.
+
+- **The gap.** D060 and D073 established that `prereg-v3` is absent from the
+  clone and from the remote and that only its recorded content hashes can be
+  checked. Three things were still open. (a) That check ran through the git
+  binary inside a clone, so a reader of an archive could not make it. (b) The
+  tag audit did not compare a tag named `prereg-v3` with the recorded tag
+  object: a tag created later under that name, with any date written into it,
+  would have been reported as present. (c) Two sentences in the body of the
+  paper said without attribution that the registration was frozen before the
+  pools existed, which is the one thing the evidence does not carry.
+- **What was built.** `scripts/prereg_v3_proof.py`, standard library only.
+  `verify` recomputes the recorded hashes (registration SHA-256, registration
+  and contrasts git blob identifiers, the three design digests as embedded and
+  as recomputed) and the links between the record and the pool artifacts
+  (pool manifests name the recorded design digests and cover the designs'
+  seeds; the committed regeneration report; the authors' generation-state
+  file). It writes `results/provenance/prereg_v3_proof.json`,
+  `paper/tables/prereg_v3_proof_macros.tex` and the generated block of
+  `docs/PREREG_V3_TAG_RUNBOOK.md`. The proof file has no clock, no commit and
+  no path of the machine in it, so every clone and every archive of the same
+  tree produces the same bytes.
+- **Evidence levels.** `content_hash_only` is where the tree stands.
+  `recorded_objects_verified` is reachable only by the owner: `export` reads
+  the recorded tag, commit and tree objects from the repository that still
+  holds them into a bundle, and `verify` then recomputes the recorded
+  identifiers from the bundle and walks the recorded tree to the registration,
+  the contrasts and the designs. That would show the recorded identifiers name
+  this content. **Neither level is a date**: times inside git objects are
+  written by the machine that makes them. The proof file says so in
+  `not_shown` and `date_statement`.
+- **Against a false tag.** `verify --check` fails when a tag named `prereg-v3`
+  exists in the clone and is not the recorded object, and `export` refuses a
+  repository whose tag is not the recorded object. The runbook lists what must
+  not be done (a recreated tag, a date set by hand, a signature added to the
+  old tag, a rewritten history, an edited record) and the three owner cases:
+  the tag still exists (commit the objects, or push the original object with
+  the disclosure that entails), a present-day signed attestation under another
+  name whose message the script prints from the record, and the tag object is
+  lost. None of them was executed.
+- **Wording.** `verify --check` reads the paper, `.zenodo.json`,
+  `CITATION.cff`, `llms.txt`, `README.md`, `docs/PROVENANCE.md`, the blog and
+  the dataset, environment and reproduction documents. In a sentence that
+  names the v3 registration it refuses an order in time without attribution
+  and refuses "immutable", "timestamp", "public registration", "signed", "the
+  tag proves" and "independently verifiable" unless negated. It found the two
+  sentences of (c); both now say it is the authors' statement and point to the
+  appendix. The appendix paragraph on v2.2 registration provenance carries the
+  generated sentence `\prvThreeEvidence` and names the runbook. The gate is
+  wired into `make provenance-gate`, and so into `make validate`.
+- **Why this is post hoc and what it does not change.** The registration, the
+  record, the designs and every measurement were already in the tree this
+  entry was written on and are untouched. The entry adds checks and wording around them. It
+  strengthens no claim about timing; it removes two sentences that claimed
+  more than could be checked.
+- **Limits.** The wording gate matches sentence shapes: a claim worded
+  otherwise, or split so that one sentence names the registration and the next
+  gives the date, passes. Git identifiers are SHA-1; the proof relies on
+  nobody having built a collision for these objects. A verified bundle would
+  speak for the committed content of the recorded tree, not for the working
+  directory beside it. The links to the pools bind content and, the generator
+  being deterministic, say nothing about order. The object path of the
+  verifier is exercised on objects made by the tests and on the tags this
+  clone holds, not on the recorded `prereg-v3` objects, which nobody but the
+  owner has. The regeneration report is read, not rerun, by this script.
+
+Reversal clause: to withdraw, delete `scripts/prereg_v3_proof.py`, its test,
+`results/provenance/prereg_v3_proof.json`,
+`paper/tables/prereg_v3_proof_macros.tex`, `docs/PREREG_V3_TAG_RUNBOOK.md`
+and the `Makefile` line, remove the `\input` and the `\prvThreeEvidence`
+sentence from the paper, and keep this entry; the two attributed sentences
+should stay, since the unattributed ones were not supportable. If the owner
+supplies the object bundle or pushes the original tag, rerun the steps of the
+runbook's last section and report the new level as new, in a new entry.

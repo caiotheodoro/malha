@@ -70,6 +70,16 @@ Read the table before any sentence elsewhere that names a tag.
   frozen file differs from the generated block, the block is what a reader of
   the clone can verify.
 
+- **For `prereg-v3` there is a second check that needs neither git nor the
+  remote.** `scripts/prereg_v3_proof.py verify` recomputes the recorded hashes
+  and the links between the record and the pool artifacts with the standard
+  library, so it also runs on an extracted archive; the result is
+  `results/provenance/prereg_v3_proof.json`. It fails if a tag of that name
+  appears and is not the recorded object. `docs/PREREG_V3_TAG_RUNBOOK.md`
+  holds the current evidence level, the steps only the owner can take, the
+  steps nobody should take, and the sentences the wording gate refuses. None
+  of this makes the tagging time something a reader can check.
+
 To re-observe, with the remote queried:
 
 ```bash
@@ -96,9 +106,11 @@ All are programs with an exit code. None prints matched text: a finding is
 | privacy | `release_gate.py privacy` | same file set | e-mail addresses, machine home paths, provider workspace ids, and tracked paths that must never be tracked (`.env*`, `docs/private/`, key and credential files, model weights, trajectory and pool stores) |
 | provider ids | `scrub_provider_ids.py --check` | tracked files | D055 workspace ids and lane-machine paths |
 | tag audit | `release_gate.py tags --check` | git objects, registrations, design files | see section 2 |
+| prereg-v3 proof | `prereg_v3_proof.py verify --check` | the record, the registration, contrasts, designs, pool manifests; an object bundle if supplied; prose that names the v3 registration | a recorded hash that does not match, a bundle that does not hash to the recorded identifiers, a `prereg-v3` tag that is not the recorded object, a stale generated file, a sentence that dates the registration without attribution |
 | frozen files | `release_gate.py frozen --base <ref> [--sealed]` | `src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, `PRE-REGISTRATION*.md`; with `--sealed` also the registered contrasts, designs and episode files | any committed or uncommitted change against the base |
 
-`make privacy-gate` runs the first three; `make validate` adds the tag audit.
+`make privacy-gate` runs the first three; `make validate` adds the tag audit
+and the prereg-v3 proof.
 `make frozen-gate BASE=<ref>` is separate because the base is the caller's
 choice; it reports `SKIPPED` when the ref is not in the clone.
 

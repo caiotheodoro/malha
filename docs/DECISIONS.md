@@ -5697,3 +5697,108 @@ Reversal clause: delete `scripts/hf_offline_proof.py`,
 D089, D095 and D107 are unaffected. If the two open rows are closed in the
 builder, their class changes in a new entry and the D089 receipt and the
 indexes are redone in the order of D107.
+
+## D115 (wave-6 lane `writer-atomicity-staged-close`) — `results/v22/SUMMARY.md` has one writer; the `STAGED` declaration of D109 is withdrawn; generated text is put in place whole (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run and none rescored; no registered
+point, interval, decision or status changes. No committed table, figure,
+macro, digest, README block or summary changed by a byte: the two scripts
+this entry changes were run on this tree and left it as it was. The audit
+itself did not finish on this lane (below), so `results/v22/WRITERS.json`
+is still the report of D109 and no longer agrees with the emptied list.
+Numbers are not repeated here.
+
+- **What was open.** D109 declared `results/v22/SUMMARY.md` in the `STAGED`
+  list of `scripts/audit_v22_writers.py`: `scripts/build_v22_paper.py` wrote
+  the file without the D072 section and `scripts/build_v22_posthoc_digest.py`,
+  several steps later, read it back and appended the section. A rebuild
+  stopped between the two left, under the tracked name, a summary that was
+  complete in form and lacked the post hoc checks. D109 said the declaration
+  recorded that and did not remove it, and named the way out: empty the list
+  and make one script write the file. The wave-5 verifier listed it as its
+  non-blocking item 2.
+- **The rule now.** `scripts/build_v22_posthoc_digest.py` is the one writer of
+  the summary. `scripts/build_v22_paper.py` still renders the registered
+  part, so a build that cannot render it stops at the same step as before,
+  but it writes no summary; it exposes the text as `registered_summary`.
+  The digest calls that function, puts its own section after it, and writes
+  the whole file. It no longer reads the summary on disk, so a missing,
+  empty, short or edited summary does not survive the step; before, whatever
+  stood ahead of the section's heading was kept. `STAGED` is empty. Between
+  the paper step and the digest step the tree now holds the summary of the
+  last complete build, not a new file without a section.
+- **Writes.** `scripts/atomic_write.py` (new, standard library only) writes
+  the new bytes to a sibling file, flushes it, and renames it over the
+  target. Both scripts now build every text output in memory and hand the
+  set to its `commit`: every file is complete next to its target before the
+  first target is replaced. The digest used to write its JSON, its tables
+  and the summary before it rendered the README block, so an error there
+  left the earlier files new and the README old; now an error leaves all of
+  them as they were.
+- **What this does not give.** It is not one transaction over several
+  files. The second phase is one rename per file; a process killed inside
+  that loop leaves the first files new and the others old, each of them
+  whole, and a rerun completes the set. A process killed outright can leave
+  a `.<name>.<random>.part` sibling, which git does not ignore, so
+  `scripts/repro_check.sh` reports it. The two figures of the paper builder
+  are still written by matplotlib directly, after the tables. The other
+  steps of `scripts/rebuild_v22.sh` still use `write_text`: a kill in the
+  middle of one of their writes can leave a short file, and the audit, which
+  looks at the tree after each step and not during it, does not see that.
+  Only the two scripts named here were changed. Staleness between steps is
+  also unchanged and is not a defect of a writer: after a step whose inputs
+  moved, every file a later step writes is the previous build's until that
+  step runs.
+- **The audit, not rerun to its end.** `make writers-audit` was started on
+  this tree, once, on a machine shared with the other lanes, and was stopped
+  by the lane's time limit while still in the early steps of the rebuild. No
+  report was written. `results/v22/WRITERS.json` is therefore the report of
+  D109: it still declares the summary as staged and still names two writers
+  for it. Until the audit is run to its end and its report committed,
+  `make writers-check` and the tests that compare the committed report with
+  the `STAGED` list fail, and the claim that no step leaves the summary
+  short rests on the tests below and on the run of the two scripts, not on
+  the audit. `--reclassify` was not used to paper over this: it reuses the
+  step records of the old run, in which the paper builder still wrote the
+  summary. The audit's rule and its code are unchanged apart from the
+  emptied list.
+- **Tests.** `tests/test_writer_atomicity.py` (new). On `atomic_write`: a
+  failed write of any one of several files changes none of them and leaves
+  no sibling; an interruption between renames leaves every file whole and a
+  rerun finishes; a writer killed with SIGKILL at several moments never
+  leaves a short target. On the two scripts: the paper builder, run on the
+  committed artifacts with its commit captured, hands over the tables and
+  the cost summary and no summary; the digest's outputs equal the committed
+  files; run in a scratch root where the summary is absent, empty, the
+  registered part alone (the state D109 declared), edited, or carries the
+  section twice, the digest writes the committed summary; a digest that
+  cannot render its last output changes no file. On the audit: the committed
+  observation with the D109 pattern put back fails with the list empty, and
+  the D109 declaration applied to the real observation fails as stale; two
+  toy rebuilds run by the real audit, the old two-step layout and the new
+  one, fail and pass. No existing test was changed, removed or loosened.
+- **Regenerated because this entry moves the last decision number.** The
+  decision-range macro and the tag statement (D073), both PDFs (pdfLaTeX),
+  the arXiv manifest (`scripts/verify_arxiv_package.py`) and the preflight
+  report (`scripts/paper_preflight.py`), in that order. Nothing else in the
+  paper changed.
+- **Not done here.** The release indexes, the cross-gzip receipt, the
+  release closure record and the CI receipts describe the wave-5 head and
+  were not rebuilt; by D107 they are rebuilt once, at the integrated head,
+  and the preflight report says which paper files differ from the commit
+  the indexes were built from. The integration also renumbers this entry by
+  the D067 rule, which repeats the regeneration above. The full test suite
+  and `make repro-v22` were not run on this lane, on a machine shared with
+  the other lanes; the two rebuild steps changed here, the audit, and the
+  tests named in the lane report were.
+
+Reversal clause: restore the `write_text` of the summary in
+`scripts/build_v22_paper.py` and the read-and-append in the digest, put the
+D109 entry back into `STAGED`, and rerun `make writers-audit`; the committed
+summary does not change either way. `scripts/atomic_write.py` can be kept or
+withdrawn independently: replacing `commit(files)` by a loop of `write_text`
+gives the same bytes. If a later audit run shows a file differing after a
+step, the report fails and this entry's claim about the summary is
+withdrawn by a new dated entry, not by a declaration.

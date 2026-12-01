@@ -8,8 +8,12 @@ Reads, and never writes:
   results/v22/fp_audit/fp_audit.json                              (D064)
 
 Writes results/v22/posthoc_digest.json, three generated tables and a macro file
-(results/v22/tables and paper/tables), the last section of results/v22/SUMMARY.md
-(appended to what scripts/build_v22_paper.py wrote) and the generated block of README.md.
+(results/v22/tables and paper/tables), results/v22/SUMMARY.md and the generated
+block of README.md. It is the one writer of SUMMARY.md (docs/DECISIONS.md D115):
+the text of the registered readings comes from `registered_summary` of
+scripts/build_v22_paper.py, which no longer writes the file, and this script's
+section follows it. All outputs are built in memory and then put in place by
+scripts/atomic_write.py, so a stopped build leaves each file whole.
 It computes nothing: every figure is copied from one of the four artifacts, whose
 SHA-256 is recorded. `guards` stops the build when a direction word used in the
 hand-written prose around the macros no longer holds.
@@ -17,6 +21,7 @@ hand-written prose around the macros no longer holds.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -45,6 +50,20 @@ HYPS = ("H1", "H2", "H3", "H4", "H5")
 TOL, ANYDAY = "ocr_rules_book4_datetol", "ocr_rules_book4_datetol_anyday"
 WORD = {"not_resolved": "not resolved", "supported_direction": "supported",
         "opposite_direction": "opposite direction", "effect_detected": "effect detected"}
+
+
+def _load(name: str):
+    key = f"_malha_{name}"
+    if key in sys.modules:
+        return sys.modules[key]
+    s = importlib.util.spec_from_file_location(key, REPO / "scripts" / f"{name}.py")
+    mod = importlib.util.module_from_spec(s)
+    sys.modules[key] = mod
+    s.loader.exec_module(mod)
+    return mod
+
+
+commit = _load("atomic_write").commit
 
 
 def _contrast(c: dict) -> dict:
@@ -491,25 +510,43 @@ def readme_with_block(text: str, block: str) -> str:
 
 
 def summary_with_section(text: str, d: dict) -> str:
-    """results/v22/SUMMARY.md as scripts/build_v22_paper.py wrote it, plus this section."""
+    """`text` up to this script's section, then the section. `text` is the registered
+    part, or a whole summary (the section it already has is dropped)."""
     base = text.split(SUMMARY_HEAD)[0]
     return base + "\n".join(summary_lines(d))
 
 
-def main() -> int:
-    d = digest()
-    OUT.write_text(json.dumps(d, indent=1, sort_keys=True) + "\n")
+def outputs(root: Path = REPO) -> tuple[dict, dict[Path, str]]:
+    """The digest and every file this script writes, as text, for the tree at `root`.
+    Nothing is written. The summary is built from the artifacts, never from the
+    summary on disk, so a missing, short or edited SUMMARY.md cannot survive a build."""
+    v22, pt = root / "results" / "v22", root / "paper" / "tables"
+    d = digest(root)
     made = {"v22_posthoc_macros.tex": macros(d), "v22_posthoc_date_floor.tex": date_floor_table(d),
             "v22_posthoc_robustness.tex": robustness_table(d)}
+    if set(made) != set(TABLES):
+        raise SystemExit(f"{SCRIPT}: tables built {sorted(made)} do not match TABLES")
+    files: dict[Path, str] = {v22 / "posthoc_digest.json":
+                              json.dumps(d, indent=1, sort_keys=True) + "\n"}
     for name, text in made.items():
-        (V22 / "tables" / name).write_text(text)
-        (PT / name).write_text(text)
+        files[v22 / "tables" / name] = text
+        files[pt / name] = text
     for name in COPY:
-        (PT / name).write_text((V22 / "tables" / name).read_text())
-    SUMMARY.write_text(summary_with_section(SUMMARY.read_text(), d))
-    README.write_text(readme_with_block(README.read_text(), readme_block(d)))
-    print(f"wrote {OUT.relative_to(REPO)}, {len(made) + len(COPY)} tables, README block; "
-          f"{len(d['prose_guards'])} prose guards hold")
+        files[pt / name] = (v22 / "tables" / name).read_text()
+    registered = _load("build_v22_paper").registered_summary(root)
+    if SUMMARY_HEAD in registered:
+        raise SystemExit(f"{SCRIPT}: the registered summary already holds this script's section")
+    files[v22 / "SUMMARY.md"] = summary_with_section(registered, d)
+    readme = root / "README.md"
+    files[readme] = readme_with_block(readme.read_text(), readme_block(d))
+    return d, files
+
+
+def main() -> int:
+    d, files = outputs(REPO)
+    commit(files)        # each file complete next to its target, then one rename each
+    print(f"wrote {OUT.relative_to(REPO)}, {len(TABLES) + len(COPY)} tables, SUMMARY.md, "
+          f"README block; {len(d['prose_guards'])} prose guards hold")
     return 0
 
 

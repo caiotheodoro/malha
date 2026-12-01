@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import importlib.util
 import json
-import shutil
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -47,6 +46,7 @@ def _load(name: str):
 
 T = _load("build_v22_tables")
 esc, tt = T.esc, T.tt
+commit = _load("atomic_write").commit     # every text output goes through this (D115)
 COPY = list(T.TABLES)        # the builder's own tables, copied to the paper byte for byte
 if set(TABLES) & set(COPY) or not set(T.DRAFT_TABLES) <= set(TABLES):
     raise SystemExit(f"{SCRIPT}: table ownership overlaps with {T.SCRIPT} "
@@ -886,12 +886,23 @@ def summary_md(an: dict, reg: dict, post: dict | None = None,
                      + (summary_h5(h5) if h5 else []))
 
 
+def registered_summary(root: Path | None = None) -> str:
+    """The part of results/v22/SUMMARY.md that this script owns, as text: the
+    registered readings, the post hoc contrasts of analysis_posthoc.json and H5 by
+    class. This script does not write the file (docs/DECISIONS.md D115): its one
+    writer is scripts/build_v22_posthoc_digest.py, which calls this function and
+    puts its own section after it, so no step of the rebuild leaves a summary that
+    lacks a section."""
+    v22 = (Path(root) / "results" / "v22") if root is not None else V22
+    return summary_md(J(v22 / "analysis.json"), J(v22 / "registered_analysis.json"),
+                      J(v22 / "analysis_posthoc.json"), J(v22 / "h5_decomposition.json"))
+
+
 def main() -> int:
     an = J(V22 / "analysis.json")
     reg = J(V22 / "registered_analysis.json")
     post = J(V22 / "analysis_posthoc.json")
     h5 = J(V22 / "h5_decomposition.json")
-    PT.mkdir(parents=True, exist_ok=True)
     fr_tex, fr = frontier()
     cost_tex, cost = costs(an, fr)
     files = {"v22_design.tex": design(an, reg), "v22_scan_inventory.tex": scan_inventory(reg),
@@ -905,13 +916,17 @@ def main() -> int:
     if set(files) != set(TABLES):
         raise SystemExit(f"{SCRIPT}: tables built {sorted(files)} do not match TABLES "
                          "(docs/DECISIONS.md D106)")
+    summary_md(an, reg, post, h5)        # not written here (D115); a build that cannot
+    #                                      render it still stops at this step, as before
+    out: dict[Path, str | bytes] = {}
     for name, text in files.items():
-        (PT / name).write_text(text)
-        (V22 / "tables" / name).write_text(text)
+        out[PT / name] = text
+        out[V22 / "tables" / name] = text
     for name in COPY:
-        shutil.copyfile(V22 / "tables" / name, PT / name)
-    (V22 / "cost_summary.json").write_text(json.dumps(cost, indent=1, sort_keys=True) + "\n")
-    (V22 / "SUMMARY.md").write_text(summary_md(an, reg, post, h5))
+        out[PT / name] = (V22 / "tables" / name).read_bytes()
+    out[V22 / "cost_summary.json"] = json.dumps(cost, indent=1, sort_keys=True) + "\n"
+    # every file is complete next to its target before the first one is replaced
+    commit(out)
     figures(an, reg)
     print(f"wrote {len(files) + len(COPY)} tables, 2 figures, results/v22/cost_summary.json")
     return 0

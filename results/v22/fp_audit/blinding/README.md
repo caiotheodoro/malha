@@ -16,4 +16,10 @@ reviewer believes it came from a rule pre-pass, from a model, or cannot tell.
 The report then gives Bang's blinding index per true origin. A guess changes
 no verdict, and the estimator never reads this directory.
 
+Since D099 the claims are shown in the blind view (`../blind_view/`), and a
+guess is recorded before `reconcile lock`, which freezes this file by hash;
+after a lock that names the reviewer the command is refused. The report here
+is about the sheet as issued and is kept; the same measurement on the view is
+`../blind_view/BLIND_VIEW_AUDIT.md`.
+
 A model's guess is not a reviewer's. Do not place program-produced guesses here.

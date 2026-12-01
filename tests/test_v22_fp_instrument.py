@@ -67,6 +67,17 @@ class Script:
         return self.answers.pop(0)
 
 
+@pytest.fixture(autouse=True)
+def _fixture_guesses(tmp_path_factory, monkeypatch):
+    """D099: a lock wants each rater's origin-guess sheet. These are placeholder files in a
+    temporary directory; the review program hashes them and never reads them."""
+    g = tmp_path_factory.mktemp("fixture_guesses")
+    for who in ("fixture_first", "fixture_second"):
+        (g / f"{who}.origin_guess.csv").write_text(f"placeholder for {who}\n")
+    monkeypatch.setattr(R, "GUESS_DIR", g)
+    return g
+
+
 def _steps(which, n):
     items = R.load_items(which)
     rep = R.repeats_of(items)
@@ -340,7 +351,7 @@ def _scripted_review(tmp_path, who, sheet, n, shift=0):
 
 
 def _attest(tmp_path, who):
-    R.attest(Script(["y", "n", "none"]), who, tmp_path, today=lambda: "2026-01-02")
+    R.attest(Script(["y", "n", "none", "n"]), who, tmp_path, today=lambda: "2026-01-02")
 
 
 def test_review_loop_writes_a_sheet_the_checker_accepts(tmp_path):

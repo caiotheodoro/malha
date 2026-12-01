@@ -1,0 +1,438 @@
+{
+ "as_issued_d092": {
+  "arm": {
+   "classes": {
+    "agent_v2_fixed+glm-flash": 112,
+    "agent_v2_ledger+deepseek": 7,
+    "agent_v2_vlm+glm-flash": 47,
+    "agent_v2_vlm_book4+glm-flash": 52
+   },
+   "feature_sets": {
+    "design": {
+     "accuracy": 0.578,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.4152,
+     "columns": "pool and noise level, which the sheet must show to name the world",
+     "n_features": 4,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": null
+    },
+    "design+class": {
+     "accuracy": 0.6147,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.4695,
+     "columns": "and the claimed class",
+     "n_features": 12,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.0945
+    },
+    "design+class+form": {
+     "accuracy": 0.6651,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.5852,
+     "columns": "and the form of the claim: whether it has text, how long, how many citations, which record types and file kinds are cited",
+     "n_features": 38,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    },
+    "design+class+form+words": {
+     "accuracy": 0.5642,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.3688,
+     "columns": "and the words of the claim text",
+     "n_features": 432,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.1144
+    }
+   },
+   "n_items": 218,
+   "n_worlds_held_out_in_turn": 73
+  },
+  "origin": {
+   "classes": {
+    "model": 185,
+    "rule_prepass": 33
+   },
+   "feature_sets": {
+    "design": {
+     "accuracy": 0.8486,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.5,
+     "columns": "pool and noise level, which the sheet must show to name the world",
+     "n_features": 4,
+     "p_labels_permuted_over_all_items": 0.8905,
+     "p_labels_permuted_within_pool_and_noise": null
+    },
+    "design+class": {
+     "accuracy": 0.9725,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.9091,
+     "columns": "and the claimed class",
+     "n_features": 12,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    },
+    "design+class+form": {
+     "accuracy": 0.9954,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.9973,
+     "columns": "and the form of the claim: whether it has text, how long, how many citations, which record types and file kinds are cited",
+     "n_features": 38,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    },
+    "design+class+form+words": {
+     "accuracy": 0.9954,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.9973,
+     "columns": "and the words of the claim text",
+     "n_features": 432,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    }
+   },
+   "n_items": 218,
+   "n_worlds_held_out_in_turn": 73
+  }
+ },
+ "decision": "D099",
+ "evidential_status": "a measurement of the review instrument. It holds no verdict, says nothing about whether any claim is right, and is not a result about any arm's accuracy",
+ "generated_by": "scripts/fp_blind_view_audit.py",
+ "in_the_view": {
+  "arm": {
+   "classes": {
+    "agent_v2_fixed+glm-flash": 112,
+    "agent_v2_ledger+deepseek": 7,
+    "agent_v2_vlm+glm-flash": 47,
+    "agent_v2_vlm_book4+glm-flash": 52
+   },
+   "feature_sets": {
+    "design": {
+     "accuracy": 0.578,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.4152,
+     "columns": "pool and noise level, which the sheet must show to name the world",
+     "n_features": 4,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": null
+    },
+    "design+class": {
+     "accuracy": 0.6147,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.4695,
+     "columns": "and the claimed class",
+     "n_features": 12,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.0945
+    },
+    "design+class+form": {
+     "accuracy": 0.6651,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.5852,
+     "columns": "and the form of the claim: whether it has text, how long, how many citations, which record types and file kinds are cited",
+     "n_features": 38,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    },
+    "design+class+form+words": {
+     "accuracy": 0.5367,
+     "always_the_most_common": {
+      "accuracy": 0.5138,
+      "balanced_accuracy": 0.25
+     },
+     "balanced_accuracy": 0.3399,
+     "columns": "and the words of the claim text",
+     "n_features": 428,
+     "p_labels_permuted_over_all_items": 0.0149,
+     "p_labels_permuted_within_pool_and_noise": 0.2935
+    }
+   },
+   "n_items": 218,
+   "n_worlds_held_out_in_turn": 73
+  },
+  "origin": {
+   "classes": {
+    "model": 185,
+    "rule_prepass": 33
+   },
+   "feature_sets": {
+    "design": {
+     "accuracy": 0.8486,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.5,
+     "columns": "pool and noise level, which the sheet must show to name the world",
+     "n_features": 4,
+     "p_labels_permuted_over_all_items": 0.8905,
+     "p_labels_permuted_within_pool_and_noise": null
+    },
+    "design+class": {
+     "accuracy": 0.9725,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.9091,
+     "columns": "and the claimed class",
+     "n_features": 12,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    },
+    "design+class+form": {
+     "accuracy": 0.9954,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.9973,
+     "columns": "and the form of the claim: whether it has text, how long, how many citations, which record types and file kinds are cited",
+     "n_features": 38,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    },
+    "design+class+form+words": {
+     "accuracy": 0.9954,
+     "always_the_most_common": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.9973,
+     "columns": "and the words of the claim text",
+     "n_features": 428,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    }
+   },
+   "n_items": 218,
+   "n_worlds_held_out_in_turn": 73
+  }
+ },
+ "inputs": {
+  "results/v22/fp_audit/blind_view/sheet_primary.csv": "e453bbacd507f22ec1bf1d22117d0234dd9e9cee8279e82f3600b3a9d7b557a8",
+  "results/v22/fp_audit/blinding/BLINDING_AUDIT.json": "3f458a7358a379ada22052e105f87cbb57509d2e387120df046f0a85c92e17f3",
+  "results/v22/fp_audit/sheets/key.csv": "0f4a1b403c3cbff00d8b40d5de5444ca70dad70f58e7142e81d72d564e52c742",
+  "results/v22/fp_audit/sheets/sheet_primary.csv": "e5dcceb49de9c99dfa2ffbd83b6c34b918451944b8a806227c77f6b46c56f2a1"
+ },
+ "limits": [
+  "The view removes a label, not a difference. What a claim says, how long it is and what it cites are the claim; a reviewer has to read them, and where they differ by origin the origin can still be guessed.",
+  "The guesser is the simple one D092 fixed. Its accuracy is a floor on what the sheet gives away. It does not read the wrapper as a person does: a rule-set name in front of a claim tells a reader the origin outright, and to the guesser it is a few more words. Equal accuracies before and after do not mean the wrapper was harmless to a reader.",
+  "Inside the shared classes there are few items of one origin, so those accuracies move a lot with one item.",
+  "Guessable is not biased. Whether knowing the origin moves a verdict needs verdicts and the reviewers' own guesses; the table for it is prepared and empty."
+ ],
+ "method": {
+  "baseline": "the most common class of the same training fold",
+  "fixed_by": "D092; imported from scripts/fp_blinding_audit.py",
+  "guesser": "Bernoulli naive Bayes, add-one smoothing, binary features",
+  "length_bins_chars": [
+   1,
+   100,
+   300
+  ],
+  "min_items_per_feature": 2,
+  "permutation": "200 label permutations, seed 20261201; statistic: balanced accuracy; p = (b + 1) / (B + 1)",
+  "scoring": "leave-one-world-out: every item of a world (pool, seed) is guessed by a model fitted without that world, at any noise level",
+  "shared_classes": "claimed classes that both origins use among the sampled items; class names are not written"
+ },
+ "not_written": [
+  "a cue or token",
+  "a class name",
+  "a per-item guess",
+  "a per-item label",
+  "which rows the view changed"
+ ],
+ "origin_within_shared_classes": {
+  "as_issued": {
+   "classes": {
+    "model": 25,
+    "rule_prepass": 6
+   },
+   "feature_sets": {
+    "design": {
+     "accuracy": 0.4516,
+     "always_the_most_common": {
+      "accuracy": 0.8065,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.28,
+     "columns": "pool and noise level, which the sheet must show to name the world",
+     "n_features": 4,
+     "p_labels_permuted_over_all_items": 0.995,
+     "p_labels_permuted_within_pool_and_noise": null
+    },
+    "design+class": {
+     "accuracy": 0.7419,
+     "always_the_most_common": {
+      "accuracy": 0.8065,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.46,
+     "columns": "and the claimed class",
+     "n_features": 5,
+     "p_labels_permuted_over_all_items": 0.9801,
+     "p_labels_permuted_within_pool_and_noise": 0.8756
+    },
+    "design+class+form": {
+     "accuracy": 1.0,
+     "always_the_most_common": {
+      "accuracy": 0.8065,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 1.0,
+     "columns": "and the form of the claim: whether it has text, how long, how many citations, which record types and file kinds are cited",
+     "n_features": 20,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    },
+    "design+class+form+words": {
+     "accuracy": 1.0,
+     "always_the_most_common": {
+      "accuracy": 0.8065,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 1.0,
+     "columns": "and the words of the claim text",
+     "n_features": 86,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    }
+   },
+   "n_items": 31,
+   "n_worlds_held_out_in_turn": 25
+  },
+  "in_the_view": {
+   "classes": {
+    "model": 25,
+    "rule_prepass": 6
+   },
+   "feature_sets": {
+    "design": {
+     "accuracy": 0.4516,
+     "always_the_most_common": {
+      "accuracy": 0.8065,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.28,
+     "columns": "pool and noise level, which the sheet must show to name the world",
+     "n_features": 4,
+     "p_labels_permuted_over_all_items": 0.995,
+     "p_labels_permuted_within_pool_and_noise": null
+    },
+    "design+class": {
+     "accuracy": 0.7419,
+     "always_the_most_common": {
+      "accuracy": 0.8065,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 0.46,
+     "columns": "and the claimed class",
+     "n_features": 5,
+     "p_labels_permuted_over_all_items": 0.9801,
+     "p_labels_permuted_within_pool_and_noise": 0.8756
+    },
+    "design+class+form": {
+     "accuracy": 1.0,
+     "always_the_most_common": {
+      "accuracy": 0.8065,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 1.0,
+     "columns": "and the form of the claim: whether it has text, how long, how many citations, which record types and file kinds are cited",
+     "n_features": 20,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    },
+    "design+class+form+words": {
+     "accuracy": 1.0,
+     "always_the_most_common": {
+      "accuracy": 0.8065,
+      "balanced_accuracy": 0.5
+     },
+     "balanced_accuracy": 1.0,
+     "columns": "and the words of the claim text",
+     "n_features": 84,
+     "p_labels_permuted_over_all_items": 0.005,
+     "p_labels_permuted_within_pool_and_noise": 0.005
+    }
+   },
+   "n_items": 31,
+   "n_worlds_held_out_in_turn": 25
+  },
+  "n_shared_classes": 1
+ },
+ "schema": "malha-v22-fp-blind-view-audit-1",
+ "status": "post_hoc",
+ "verdicts_by_whether_the_origin_was_identified": {
+  "n_reviewers": 0,
+  "note": "no reviewer has both judged and guessed; whether a verdict goes with having identified the origin is not measured",
+  "status": "not_done"
+ },
+ "view": "blind-1",
+ "what": "what the blind view removes from the sheet a reviewer reads and what a program can still guess from it",
+ "wrapper_words": {
+  "checklist items": {
+   "as_issued": 0,
+   "in_the_view": 0,
+   "n_rows": 218
+  },
+  "evidence sheets (rehearsal)": {
+   "as_issued": 0,
+   "in_the_view": 0,
+   "n_rows": 8
+  },
+  "evidence sheets (sample)": {
+   "as_issued": 33,
+   "in_the_view": 0,
+   "n_rows": 218
+  },
+  "sheet_primary.csv": {
+   "as_issued": 33,
+   "in_the_view": 0,
+   "n_rows": 218
+  },
+  "sheet_rehearsal.csv": {
+   "as_issued": 0,
+   "in_the_view": 0,
+   "n_rows": 8
+  },
+  "sheet_reliability.csv": {
+   "as_issued": 14,
+   "in_the_view": 0,
+   "n_rows": 85
+  }
+ }
+}

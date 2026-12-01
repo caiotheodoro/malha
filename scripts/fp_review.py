@@ -104,6 +104,8 @@ RECON_WARNINGS = {
     "R02": ("every resolved item went to the same rater's code; say in the report whether the "
             "two people discussed or one deferred"),
     "R03": "an item is left unresolved",
+    "R04": ("this rater recorded no origin guess before the lock; how blind the sheet was to "
+            "them is not measured and cannot be measured after reconciliation"),
 }
 
 
@@ -120,6 +122,8 @@ def _load(name: str):
 
 C = _load("check_v22_fp_verdicts")      # codebook, columns, checker (D071)
 E = _load("build_v22_fp_evidence")      # sheet reader, citation parser, world paths (D071)
+V = _load("fp_blind_view")              # what a reviewer is shown of a claim (D099); opens no key
+GUESS_DIR = FP / "blinding"             # reviewers' origin guesses (D092); only hashed here
 CODES = C.CODES
 assert sorted(CODES) == sorted(c for _l, c, _t in DECISION_ORDER), "decision order != codebook"
 
@@ -700,9 +704,11 @@ def render_item(it: dict, pos: str, pool: Path | None) -> str:
          f"claimed class : {row['claimed_class']}", "citations     :"]
     L += [f"   {n}. {c['as_cited']}" + ("" if c["status"] == "resolved" else "   [not found]")
           for n, c in enumerate(ev["citations"], 1)]
-    L += ["claim text    :" + ("" if row["detail"] else " (none)")]
-    L += ["   " + x for x in textwrap.wrap(row["detail"], 74)]
-    L += ["", f"evidence sheet: {it['sheet_file'].relative_to(REPO)}"]
+    shown = V.blind_detail(row["detail"])          # D099: never the text as issued
+    L += ["claim text    :" + ("" if shown else " (none)")]
+    L += ["   " + x for x in textwrap.wrap(shown, 74)]
+    L += ["", (f"evidence sheet: {it['sheet_file'].name} (press s at a step to read it here; "
+               "read it in this tool or in the blind packet, not from the repository)")]
     if pool is not None:
         wd = world_path(pool, ev)
         L.append(f"world files   : {wd}" + ("" if wd.is_dir() else "   [NOT REGENERATED]"))
@@ -716,6 +722,11 @@ def render_item(it: dict, pos: str, pool: Path | None) -> str:
         L.append("world files   : no --pool given; images must be opened from a regenerated "
                  "world")
     return "\n".join(L)
+
+
+def shown_sheet(it: dict) -> str:
+    """The evidence sheet as a reviewer is shown it (D099)."""
+    return V.blind_sheet_md(it["sheet_file"].read_text(), it["row"]["detail"])
 
 
 def decision_table() -> str:
@@ -733,7 +744,7 @@ def walk_checklist(io_: Terminal, it: dict, steps: list[dict]) -> dict[str, bool
             a = io_.ask(f"  [{st['id']}]{tag} {st['text']}\n      done? y/n  (s sheet, g guide, "
                         "q stop) > ").strip().casefold()
             if a == "s":
-                io_.page(it["sheet_file"].read_text())
+                io_.page(shown_sheet(it))
             elif a == "g":
                 io_.say(decision_table())
             elif a == "q":
@@ -916,7 +927,7 @@ def review(io_: Terminal, auditor: str, sheet: str, verdicts: Path, pool: Path |
                      notes=notes)
             _write_csv(csv_path, rows)
             ev = {"fp_id": r["fp_id"], "started": t0, "finished": now(), "steps_done": done,
-                  "world_files_at_hand": pool is not None}
+                  "world_files_at_hand": pool is not None, "claim_view": V.VIEW}
             if previous:
                 ev["revised_from"] = previous
             _log(log, ev)
@@ -956,6 +967,9 @@ def attest(io_: Terminal, auditor: str, verdicts: Path,
         m = io_.ask('Model assistance while judging: "none", or one sentence on what a model '
                     "was used for > ").strip()
     a["model_assistance"] = m
+    a["read_a_claim_outside_the_blind_view"] = yn(
+        "Did you read any claim other than as this tool or the blind packet showed it (your "
+        "CSV, sheets/sheet_*.csv, the committed evidence sheets, the D071 packet)?")
     a["signed_on"] = today()
     p.write_text(json.dumps(a, indent=1) + "\n")
     io_.say(f"wrote {p}")
@@ -997,10 +1011,30 @@ def _pair_report(verdicts: Path, a: str, b: str) -> tuple[dict, dict, dict]:
     return rep, files[a], files[b]
 
 
+def _guess_files(guess_dir: Path | None, a: str, b: str) -> dict[str, str | None]:
+    """SHA-256 of each rater's origin-guess sheet (D092), or None. The file is hashed, never
+    parsed: this script does not score a guess and does not open the key."""
+    out = {}
+    for who in (a, b):
+        p = (guess_dir or GUESS_DIR) / f"{who}.origin_guess.csv"
+        out[who] = sha256_file(p) if p.is_file() else None
+    return out
+
+
 def recon_lock(verdicts: Path, a: str, b: str, out: Path, allow_partial: bool = False,
-               today=lambda: dt.date.today().isoformat()) -> Path:
+               today=lambda: dt.date.today().isoformat(), guess_dir: Path | None = None,
+               allow_no_guess: bool = False) -> Path:
     """Freeze the two independent sheets by hash. Refuses a sheet with checker errors, and,
-    unless allowed, a pair that has not both judged every item of the reliability sheet."""
+    unless allowed, a pair that has not both judged every item of the reliability sheet.
+    D099: the raters' origin guesses are frozen with the sheets, because a guess made after
+    two people have talked no longer says what the sheet gave away."""
+    guesses = _guess_files(guess_dir, a, b)
+    absent = sorted(w for w, h in guesses.items() if h is None)
+    if absent and not allow_no_guess:
+        raise SystemExit(f"no origin guess recorded by {', '.join(absent)}: guess before the "
+                         "lock (the `guess` command in docs/FP_AUDIT_REVIEWER.md), or lock "
+                         "with --allow-no-guess, which the lock records and which closes the "
+                         "guess for good")
     _rep, fa, fb = _pair_report(verdicts, a, b)
     for f in (fa, fb):
         if f["errors"]:
@@ -1026,6 +1060,8 @@ def recon_lock(verdicts: Path, a: str, b: str, out: Path, allow_partial: bool = 
         "n_reliability_items_not_judged_by_both": len(unjudged),
         "shared_ids": shared,
         "disagree_ids": [i for i in shared if fa["verdicts"][i] != fb["verdicts"][i]],
+        "origin_guess_files": guesses,
+        "locked_without_an_origin_guess_by": absent,
         "independent_table": [{"a": x, "b": y, "n": n} for (x, y), n in sorted(conf.items())],
         "rule": ("kappa and the D064 estimate are computed from the two CSVs as they are at "
                  "this lock. Reconciliation happens in a worksheet beside this file and never "
@@ -1034,7 +1070,8 @@ def recon_lock(verdicts: Path, a: str, b: str, out: Path, allow_partial: bool = 
     return lock
 
 
-def _lock_state(verdicts: Path, a: str, b: str, out: Path) -> tuple[dict, list[str]]:
+def _lock_state(verdicts: Path, a: str, b: str, out: Path,
+                guess_dir: Path | None = None) -> tuple[dict, list[str]]:
     lock = out / f"{a}__{b}.lock.json"
     if not lock.is_file():
         raise SystemExit(f"no lock {lock.name}: run `reconcile lock --a {a} --b {b}` first, "
@@ -1044,6 +1081,12 @@ def _lock_state(verdicts: Path, a: str, b: str, out: Path) -> tuple[dict, list[s
             "be edited during or after reconciliation"
             for n, p in sorted(_pair_files(verdicts, a, b).items())
             if not p.is_file() or sha256_file(p) != lk["files"][n]]
+    if "origin_guess_files" in lk:
+        now = _guess_files(guess_dir, a, b)
+        errs += [f"{who}.origin_guess.csv was " + ("added" if was is None else "changed or removed")
+                 + f" after the lock of {lk['locked_on']}: a guess made after the two raters "
+                 "may have talked is not a measurement of the sheet"
+                 for who, was in sorted(lk["origin_guess_files"].items()) if now[who] != was]
     return lk, errs
 
 
@@ -1053,8 +1096,9 @@ def _worksheet(verdicts: Path, a: str, b: str, lk: dict) -> str:
     return C.disagreements_csv({"files": [fa, fb], "pairs": [pair]}, verdicts)
 
 
-def recon_open(verdicts: Path, a: str, b: str, out: Path) -> Path:
-    lk, errs = _lock_state(verdicts, a, b, out)
+def recon_open(verdicts: Path, a: str, b: str, out: Path,
+               guess_dir: Path | None = None) -> Path:
+    lk, errs = _lock_state(verdicts, a, b, out, guess_dir)
     if errs:
         raise SystemExit("\n".join(errs))
     ws = out / f"{a}__{b}.worksheet.csv"
@@ -1064,15 +1108,18 @@ def recon_open(verdicts: Path, a: str, b: str, out: Path) -> Path:
     return ws
 
 
-def recon_check(verdicts: Path, a: str, b: str, out: Path) -> dict:
+def recon_check(verdicts: Path, a: str, b: str, out: Path,
+                guess_dir: Path | None = None) -> dict:
     """Validate the filled worksheet against the lock and summarise it. Counts only; the
     resolved codes are the two people's (or an adjudicator's), read from the worksheet."""
-    lk, errs = _lock_state(verdicts, a, b, out)
+    lk, errs = _lock_state(verdicts, a, b, out, guess_dir)
     warns: list[tuple[str, str]] = []
     ws = out / f"{a}__{b}.worksheet.csv"
     res = {"schema": SCHEMA, "kind": "reconciliation_report", "a": a, "b": b,
            "locked_on": lk["locked_on"], "n_shared": lk["n_shared"],
            "n_disagree": len(lk["disagree_ids"]), "errors": errs, "warnings": warns}
+    for who in lk.get("locked_without_an_origin_guess_by", []):
+        warns.append(("R04", who))
     if errs:
         return res
     if not ws.is_file():
@@ -1191,6 +1238,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--verdicts", default=str(C.VERDICTS))
     p.add_argument("--dir", default=str(RECON_DIR))
     p.add_argument("--allow-partial", action="store_true")
+    p.add_argument("--allow-no-guess", action="store_true",
+                   help="lock although a rater recorded no origin guess; the lock says so")
+    p.add_argument("--guesses", default=str(GUESS_DIR))
     p.add_argument("--strict", action="store_true", help="warnings fail too")
     a = ap.parse_args(argv)
     pool = Path(a.pool).resolve() if getattr(a, "pool", None) else None
@@ -1270,12 +1320,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     out, vd = Path(a.dir), Path(a.verdicts)
     if a.step == "lock":
-        print(f"wrote {recon_lock(vd, a.a, a.b, out, a.allow_partial)}")
+        print(f"wrote {recon_lock(vd, a.a, a.b, out, a.allow_partial,
+                                  guess_dir=Path(a.guesses), allow_no_guess=a.allow_no_guess)}")
         return 0
     if a.step == "open":
-        print(f"wrote {recon_open(vd, a.a, a.b, out)}")
+        print(f"wrote {recon_open(vd, a.a, a.b, out, Path(a.guesses))}")
         return 0
-    rep = recon_check(vd, a.a, a.b, out)
+    rep = recon_check(vd, a.a, a.b, out, Path(a.guesses))
     for e in rep["errors"]:
         print(f"ERROR {e}")
     for code, where in rep["warnings"]:

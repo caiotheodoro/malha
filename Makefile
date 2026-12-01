@@ -7,7 +7,7 @@
         ci-receipt ci-receipt-check ci-observe \
         ci-receipt-check-all ci-fetch \
         fp-readiness fp-status \
-        fp-live-receipt fp-blinding \
+        fp-live-receipt fp-blinding fp-blind-view fp-blind-view-audit fp-blind-packet \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         paper-preflight paper-preflight-check
@@ -209,6 +209,15 @@ fp-live-receipt:  ## D092: POOL=<scratch> [PACKET=<dir>]: verify every world and
 
 fp-blinding:  ## D092: how well origin and arm can be guessed from the blind sheet's columns (reads the key; prints accuracies only)
 	uv run python scripts/fp_blinding_audit.py --check
+
+fp-blind-view:  ## D099: the claim text a reviewer is shown has no pipeline label left; the committed view is current
+	uv run python scripts/fp_blind_view.py --check
+
+fp-blind-view-audit:  ## D099: what the view removes and what a program still guesses from it (reads the key; prints counts and accuracies only)
+	uv run python scripts/fp_blind_view_audit.py --check
+
+fp-blind-packet:  ## D099: POOL=<scratch> OUT=<dir>: write the reading packet in the blind view and check it
+	uv run python scripts/fp_blind_view.py packet --pool $(POOL) --out $(OUT)
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

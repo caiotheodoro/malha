@@ -158,12 +158,30 @@ blocking. Each is taken up here.
   is `make frozen-gate BASE=<ref>` or `ci_validate.py run --frozen-base <ref>`;
   the receipt records which base was used.
 
+## Receipts of earlier waves
+
+The receipts named above are a slot: the last closing run wrote them. The
+receipts of an earlier integrated head are kept, unchanged, under
+`results/ci/<wave>/`, and its closing record `results/ci/<WAVE>_CLOSING.md` is
+rendered against the commit those receipts were run on, not against HEAD
+(D110). A record's verdict is therefore a fact about that commit. It does not
+say whether the tree it is read in validates; `make ci-receipt-check-all` does.
+`results/ci/README.md` is generated and says, for each wave, what state it is
+in and how to read its verdict: an absent receipt is reported as absent,
+neither as a failed run nor as a pass. `make ci-archive-check` re-renders it
+and compares every archived file with the blob history has;
+`make ci-archive-status` prints which wave the slot holds at HEAD. The check is
+in the test suite (`tests/test_receipt_archive.py`) and is no step of a tier.
+
 ## Limits
 
 - A receipt is about a tree, not a commit: `check` accepts a receipt written at
   an ancestor whose files outside `results/ci/` are identical, and nothing else.
 - `results/ci/github_observation.json` is what the API returned when it was
   written. Runs started later are not in it.
+  The run a closing push starts is one of those; it is read afterwards into
+  `results/ci/<wave>/final_push_observation.json` and reported beside the
+  record, never merged into it.
 - The hosted TeX job reproduces the package hash and the preflight report only
   while Ubuntu 22.04 runners exist and the distribution's TeX packages stay at
   the versions the receipt's job log lists. When either changes the job goes

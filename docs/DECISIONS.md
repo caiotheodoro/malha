@@ -4194,3 +4194,98 @@ the test, the rebuild line and the paper passages that use `\vtb` macros. If a
 tax professional's per-class reading of the principal is later registered, this
 entry stays as a record of the scalar repricing and is superseded for anything
 that reading covers.
+
+## D098 — wave-4 integration: ten lanes merged, entries renumbered (2026-12-01)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. The integration ran no episode and rescored none;
+no registered point, interval, decision or status changes. Numbers are not
+repeated here. Nothing was tagged, uploaded, deposited, submitted or opened as
+a pull request. What was validated on the integrated tree, and what was not,
+is in `docs/W4_INTEGRATION_REPORT.md` and in the receipts under `results/ci/`.
+
+- **What was merged.** As merge commits on `hillclimb/w4-integrated-malha`,
+  each from the wave-3 head (`556a5f23`): `overlay-agent-harness`,
+  `hf-determinism-fix`, `full-green-ci`, `missing-cells-depth`,
+  `fp-audit-instrument`, `preregv3-provenance`, `seed521-v3-design`,
+  `hf-release-execute`, `paper-final-read`, `adversarial-v22`. None was left
+  out.
+- **Renumbering.** Nine lanes appended an entry numbered D088 and one
+  (`full-green-ci`) wrote none. None edited an earlier entry. By the D067
+  rule they are numbered in merge order: D088 overlay-agent-harness
+  (unchanged), D089 hf-determinism-fix, D090 full-green-ci (entry written
+  here), D091 missing-cells-depth, D092 fp-audit-instrument, D093
+  preregv3-provenance, D094 seed521-v3-design, D095 hf-release-execute, D096
+  paper-final-read, D097 adversarial-v22. The overlay lane keeps D088 because
+  its protocol file carries the number and was committed before its
+  episode-1 rows; its run journal names that commit, so its bytes are left
+  alone. For each other lane the number was changed in the files that lane
+  added or changed, in one commit on top of the lane head before the merge.
+  That includes the `decision` label of three generated records
+  (`results/v22/fp_audit/blinding/BLINDING_AUDIT.json`,
+  `results/v22/fp_audit/instrument/LIVE_IMAGE_CHECK.json`,
+  `results/v3_design/coverage_sweep.json`); the label is the only byte
+  changed in them and no measured value moved. The receipts under
+  `results/ci/` carry no decision number and were not edited.
+- **Conflicts.** `docs/DECISIONS.md` (appends, kept in merge order).
+  `Makefile` (targets of eight lanes combined; `validate` keeps every gate).
+  `scripts/paper_preflight.py`, `scripts/ci_validate.py` and
+  `tests/test_paper_preflight.py` were changed by both D090 and D096 for the
+  same finding: one `paper_preflight_check` step is kept, the three-count
+  summary is D090's `tally`, the macro check is D096's, and of the two tests
+  that compare the committed report's static rows with the tree the D096 one
+  is kept, because on a shallow clone it leaves out one row where the other
+  skipped the whole test. `paper/malha.tex` merged without conflict from D093
+  and D097. Generated files that several lanes rebuilt were regenerated at
+  the integrated head, not taken from a lane.
+- **Wiring between lanes.** The D096 macro check fails on a generated macro
+  whose prefix the script does not search for. D097 adds
+  `paper/tables/v22_tax_base_macros.tex` with a prefix D096 did not know, so
+  the prefix was added to the list; the check was not relaxed. The D089
+  cross-gzip receipt names the hashes of three scripts, and D095 changes one
+  of them (`scripts/build_hf_artifacts.py`), so the measurement was rerun at
+  the integrated head and the receipt and its note replaced; what was and
+  was not measured in that rerun is in `results/release/hf_cross_gzip.json`.
+- **Two closures that cannot both hold at one commit.** A CI receipt (D080,
+  D090) is about the tracked tree without `results/ci/`. A release index
+  (D074, D079, D095) names the commit it was built from, and `make hf-fresh`
+  counts every path outside `release/` and the preflight report that changed
+  since. An index rebuilt after the receipts makes the receipts stale; the
+  receipts committed after the index make `make hf-fresh` report the index
+  stale by the paths under `results/ci/`. The indexes are built first and the
+  receipts committed last. `make hf-fresh` was not changed to overlook
+  `results/ci/`: the bundles an index describes do lack those receipts.
+- **Regenerated at the integrated head.** The decision-range macro and tag
+  statement (D073), the prereg-v3 proof files (D083, D093), the PDFs, the
+  arXiv manifest (D075), the paper preflight (D085, D096), the cross-gzip
+  receipt (D089), the release index (D074) and the Hugging Face index under
+  schema `malha-hf/2` (D079, D095) with its plan.
+- **Wave-3 verifier residuals** (the not-blocking list of the verifier's
+  report on `hillclimb/w3-integrated-malha`) and where they stand. (1) The
+  stale paper preflight: regenerated, and gated without TeX in `make
+  validate` and with TeX in the full tier (D090, D096). (2) `make
+  ci-receipt-check`: the lane's procedure exists (D090); whether it was
+  completed at this head is in the integration report, not here. (3)
+  `docs/CI-COVERAGE.md` rewritten (D090). (4) The preflight summary no
+  longer counts observations as checks that hold (D090, D096). (5) A hosted
+  job now compiles the paper (D090); the hosted frozen base is still the
+  default snapshot. (6) Still open: no human verdict in the hand audit
+  (D092 measures the instrument and finds its sheet not blind to origin);
+  no unmeasured cell was completed (D091 advanced three); `prereg-v3` is
+  still absent from the remote and still not dated by a clock other than
+  the authors', with an upper bound from the hosting service that orders
+  nothing before measurement (D093); the seed-521 design is still not
+  adopted (D094); the Hugging Face upload was still never executed (D095);
+  cross-gzip archive equality is now measured on one machine (D089). (7)
+  Provider rows of D078, D081, D088 and D091 still cannot be reproduced
+  without credentials. New and unfavourable: under a statutory reading of
+  the substantive term the registered H1 mean changes sign and H5 is not
+  resolved at the lowest rate (D097); the registered readings are unchanged
+  and the paper says both.
+
+Reversal clause: any lane can be withdrawn by its own reversal clause; its
+number is then left unused, not reassigned. Withdrawing D095 returns the
+upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
+stale until it is rerun. If the integration is abandoned, the worker
+branches are unchanged and carry their original numbering.

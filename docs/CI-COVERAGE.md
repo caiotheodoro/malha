@@ -54,6 +54,11 @@ keeps the receipts current:
 4. Commit `results/ci/` alone and push. `make ci-receipt-check-all` passes at
    that commit and at no later one that changes another file.
 
+When the head also carries release indexes, these four steps are step 4 of
+`docs/RELEASE_ORDERING.md` (D099): the indexes, the paper preflight and the
+cross-gzip receipt are committed before C, and `make release-order` says which
+of them C is missing.
+
 The workflow runs again on the commit of step 4. Its job summary prints the
 output of `ci_validate.py check` against the committed receipts, so the Actions
 page of a closed head shows them as current. That print is informational: at

@@ -1,0 +1,609 @@
+"""The order in which a release head is closed, and whether HEAD is closed (D099).
+
+Five kinds of committed file are written about a commit and so cannot be part
+of it: the release indexes, the paper preflight that quotes them, the
+cross-gzip receipt measured from the index's commit, the CI receipts, and the
+closure record written by this script. D098 found that no two of the checks on
+them could hold at one commit, because each compared HEAD with a commit id or
+with a tree that included the files written after it.
+
+This script fixes the layers and what each may name, so that every check is a
+comparison of contents and all of them hold at one commit:
+
+    source      every tracked path that is in no layer below
+    index       release/                       names the source commit S
+    preflight   the paper preflight report     quotes S for each index
+    cross_gzip  the D089 receipt and its note  was measured from S
+    ci          results/ci/                    names the tree without results/ci/
+
+A layer file names S, or a hash of the tree without its own layer and the ones
+after it. It never names the commit that carries it. HEAD is `closed` when
+
+  - both indexes name one commit S that HEAD descends from,
+  - HEAD differs from S only in layer paths (equal source digests),
+  - the preflight quotes S, the cross-gzip receipt was measured from S with
+    the builders HEAD has, and
+  - the three CI receipts are green and about the contents of HEAD.
+
+Every check reads contents, so the order is enforced by the checks: redoing a
+layer changes what the later ones are about, and they stop holding until they
+are redone. `stale` means a source path changed since S (start again at the
+index); `open` names the first layer that does not hold and its command.
+
+    uv run python scripts/release_ordering.py status      # verdict for HEAD; exit 0 only when closed
+    uv run python scripts/release_ordering.py invariants  # what must hold on any branch (in the test suite)
+    uv run python scripts/release_ordering.py close       # dry-run the publish; write the closure record
+    uv run python scripts/release_ordering.py check       # closed, and the committed record is about HEAD
+    uv run python scripts/release_ordering.py publish     # make hf-publish: refuses a head that is not closed
+
+`close` rebuilds the folder from S, reads the public remotes without a token
+and stops before any upload, with a scratch copy of the index so that no
+committed file is rewritten. It uploads nothing, with or without credentials.
+The record it writes (results/ci/RELEASE_CLOSURE.json) is in the last layer:
+it names S and a hash of the validated contents, never its own commit,
+and it lists the paths HEAD has that the published bundles lack or hold in an
+earlier state. `check` re-derives the commit-determined part and compares.
+
+Nothing here relaxes `make hf-fresh` (D095), which still answers the narrower
+question "is HEAD the index's commit plus index-derived paths", or the publish
+gate of D079: `publish` calls it after its own check.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_hf_artifacts as hf
+import ci_validate as ci
+import hf_cross_gzip as cg
+
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMA = "malha-release-closure/1"
+DECISION = "D099"
+HF_INDEX = "release/hf-v2.2"
+GH_INDEX = "release/v22-exploratory"
+INDEXES = {HF_INDEX: "MANIFEST.json", GH_INDEX: "RELEASE.json"}
+CLOSURE = f"{ci.CI_DIR}/RELEASE_CLOSURE.json"
+CLOSURE_NOTE = f"{ci.CI_DIR}/RELEASE_CLOSURE.md"
+SCRATCH = "dist/release-closure"
+
+# name, path prefixes, exact paths, the command that writes it, what its files may name
+LAYERS = (
+    ("index", (hf.INDEX_ONLY_PREFIX,), (), "make release-refresh",
+     "the source commit"),
+    ("preflight", (), tuple(hf.INDEX_DERIVED_FILES), "make paper-preflight",
+     "the source commit, as each index quotes it"),
+    ("cross_gzip", (), (cg.RECEIPT, cg.NOTE), "make hf-cross-gzip",
+     "the source commit and the hashes of the builder scripts"),
+    ("ci", (ci.CI_DIR + "/",), (), "make ci-receipt CI_TIER=full && make ci-fetch",
+     f"the hash of the tree without {ci.CI_DIR}/"),
+)
+LAYER_NAMES = tuple(n for n, *_ in LAYERS)
+# Written by a publish run from what the remotes say at that moment. They sit under
+# release/, so the CI receipts cover them; a commit that changes only these after the
+# receipts were written is the record of a publish, not a change of what was validated.
+PUBLICATION = tuple(f"{HF_INDEX}/{n}" for n in
+                    ("UPLOAD_PLAN.json", "UPLOAD_PLAN.md", "REMOTE_STATE.json", hf.RECEIPT))
+
+# Prose that says the folder is on the hub. Without a committed upload receipt that
+# says `uploaded`, such a sentence is a claim nothing backs.
+CLAIM_SURFACES = ("README.md", "docs/HANDOFF.md", "docs/REPRODUCTION.md", "docs/DATASET-CARD.md",
+                  "docs/ENV-CARD.md", "docs/RELEASE_ORDERING.md", f"{HF_INDEX}/README.md",
+                  f"{GH_INDEX}/README.md", "CITATION.cff")
+CLAIM = re.compile(r"\b(?:uploaded|published|pushed|released|deposited)\s+(?:to|on|at)\s+"
+                   r"(?:the\s+)?(?:hugging\s?face|hub\b|dataset repository)", re.IGNORECASE)
+NOT_A_CLAIM = re.compile(r"\b(?:not|nothing|no|never|none|until|unless|before|once|when|if|"
+                         r"would|will|to be|can be|cannot|needs?|without|after)\b", re.IGNORECASE)
+
+
+def sha256(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def dumps(obj) -> bytes:
+    return (json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode()
+
+
+def git(*args: str, repo: Path = ROOT, check: bool = True) -> str:
+    p = subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, check=False)
+    if check and p.returncode != 0:
+        raise SystemExit(f"git {' '.join(args)}: {p.stderr.strip()}")
+    return p.stdout.strip()
+
+
+def layer_of(path: str) -> str | None:
+    """The one layer a path belongs to, or None for a source path."""
+    for name, prefixes, exact, _, _ in LAYERS:
+        if path in exact or any(path.startswith(p) for p in prefixes):
+            return name
+    return None
+
+
+def tree_digest(ref: str, drop, repo: Path = ROOT) -> str:
+    """SHA-256 over `git ls-tree -r` of the ref (mode, blob id, path) without the paths
+    `drop` selects. With drop = "under results/ci/" this is ci_validate's content hash."""
+    out = subprocess.run(["git", "ls-tree", "-r", "-z", ref], cwd=repo, capture_output=True,
+                         check=True).stdout
+    keep = [e for e in out.split(b"\0")
+            if e and not drop(e.split(b"\t", 1)[1].decode("utf-8", "surrogateescape"))]
+    return hashlib.sha256(b"\0".join(keep)).hexdigest()
+
+
+def source_digest(ref: str, repo: Path = ROOT) -> str:
+    """The tree without every layer: equal at two commits iff they differ in layer paths only."""
+    return tree_digest(ref, lambda p: layer_of(p) is not None, repo)
+
+
+def content_digest(ref: str, repo: Path = ROOT) -> str:
+    """What a CI receipt names (ci_validate.content_tree_sha256, for any clone)."""
+    return tree_digest(ref, lambda p: p.startswith(ci.CI_DIR + "/"), repo)
+
+
+def validated_digest(ref: str, repo: Path = ROOT) -> str:
+    """The content hash without the files a publish run writes."""
+    return tree_digest(ref, lambda p: p.startswith(ci.CI_DIR + "/") or p in PUBLICATION, repo)
+
+
+def has_commit(commit: str, repo: Path = ROOT) -> bool:
+    return subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"], cwd=repo,
+                          check=False, capture_output=True).returncode == 0
+
+
+def is_ancestor(a: str, b: str, repo: Path = ROOT) -> bool:
+    return subprocess.run(["git", "merge-base", "--is-ancestor", a, b], cwd=repo, check=False,
+                          capture_output=True).returncode == 0
+
+
+def read_json(repo: Path, rel: str):
+    p = repo / rel
+    return json.loads(p.read_text()) if p.is_file() else None
+
+
+# ------------------------------------------------------------------ layers
+
+def index_layer(repo: Path) -> tuple[str | None, list[str]]:
+    """The source commit both indexes name, and why the index layer does not hold."""
+    bad, named = [], {}
+    for rel, key in INDEXES.items():
+        m = read_json(repo, f"{rel}/{key}")
+        if m is None:
+            bad.append(f"{rel}/{key} is absent")
+            continue
+        named[rel] = m["source"]["commit"]
+    if bad:
+        return None, bad
+    if len(set(named.values())) != 1:
+        return None, ["the indexes name different commits: "
+                      + ", ".join(f"{k} {v[:12]}" for k, v in sorted(named.items()))]
+    src = named[HF_INDEX]
+    if not has_commit(src, repo):
+        return src, [(f"the source commit {src[:12]} is not in this clone (a shallow clone "
+                     "cannot tell)")]
+    if not is_ancestor(src, "HEAD", repo):
+        return src, [f"the source commit {src[:12]} is not an ancestor of HEAD"]
+    plan = read_json(repo, f"{HF_INDEX}/UPLOAD_PLAN.json")
+    if plan is None:
+        bad.append(f"{HF_INDEX}/UPLOAD_PLAN.json is absent: the index was not planned against "
+                   "the remotes")
+    else:
+        if plan.get("source_commit") != src:
+            bad.append(f"the committed upload plan is for {str(plan.get('source_commit'))[:12]}, "
+                       f"not for the index's commit {src[:12]}")
+        if plan.get("manifest_sha256") != sha256((repo / HF_INDEX / "MANIFEST.json").read_bytes()):
+            bad.append("the committed upload plan names another MANIFEST.json")
+        if plan.get("blockers"):
+            bad.append(f"the committed upload plan has {len(plan['blockers'])} blocker(s)")
+    return src, bad
+
+
+def preflight_layer(repo: Path, src: str) -> list[str]:
+    pf = hf.preflight_agreement(dict(INDEXES), repo=repo)
+    if not pf["checked"]:
+        return [f"paper preflight not checked: {pf['why']}"]
+    return list(pf["problems"])
+
+
+def cross_gzip_layer(repo: Path, src: str) -> list[str]:
+    r = read_json(repo, cg.RECEIPT)
+    if r is None:
+        return [f"{cg.RECEIPT} is absent"]
+    bad = []
+    if r.get("source", {}).get("commit") != src:
+        bad.append(f"{cg.RECEIPT} was measured from {str(r.get('source', {}).get('commit'))[:12]}"
+                   f", not from the index's commit {src[:12]}")
+    cim = r.get("committed_index_when_measured") or {}
+    if not (cim.get("same_commit") and cim.get("commit_invariant_equal")):
+        bad.append(f"{cg.RECEIPT} was not measured against the committed index")
+    if repo.resolve() == ROOT.resolve():  # the receipt's own check reads this clone's builders
+        bad += cg.check(repo / cg.RECEIPT, repo / cg.NOTE)
+    return bad
+
+
+def ci_layer(repo: Path, src: str) -> list[str]:
+    """Each of the three receipts must be green and about HEAD's contents. A receipt run at
+    a commit that HEAD differs from only in publish-run files is about the validated tree."""
+    bad = []
+    head_content = content_digest("HEAD", repo)
+    for rel in ci.RECEIPTS:
+        r = read_json(repo, rel)
+        if r is None:
+            bad.append(f"{rel} is absent")
+            continue
+        problems = ci.receipt_problems(r, head_content)
+        stale = [p for p in problems if p.startswith("stale")]
+        run_at = str(r.get("commit"))
+        if stale and has_commit(run_at, repo) and r.get("content_tree_sha256") == \
+                content_digest(run_at, repo) and \
+                validated_digest(run_at, repo) == validated_digest("HEAD", repo):
+            problems = [p for p in problems if p not in stale]
+        bad += [f"{rel}: {p}" for p in problems]
+    return bad
+
+
+CHECKS = {"preflight": preflight_layer, "cross_gzip": cross_gzip_layer, "ci": ci_layer}
+
+
+def dirty(repo: Path) -> list[str]:
+    lines = git("status", "--porcelain", "--untracked-files=all", repo=repo).splitlines()
+    return [ln[3:].strip('"') for ln in lines]
+
+
+def status(repo: Path = ROOT, checks: dict | None = None) -> dict:
+    """Where HEAD stands in the closing order. Reads git and committed files; builds nothing."""
+    checks = checks or CHECKS
+    src, index_bad = index_layer(repo)
+    out = {"schema": "malha-release-ordering/1", "decision": DECISION, "source_commit": src,
+           "indexes": sorted(INDEXES), "head": git("rev-parse", "HEAD", repo=repo),
+           "content_tree_sha256": content_digest("HEAD", repo),
+           "uncommitted_paths": dirty(repo)}
+    comparable = src is not None and has_commit(src, repo) and is_ancestor(src, "HEAD", repo)
+    layers = [{"layer": "index", "step": LAYERS[0][3], "holds": not index_bad,
+               "problems": index_bad}]
+    if not comparable:
+        out.update({"layers": layers, "verdict": "broken", "next_step": LAYERS[0][3],
+                    "source_paths_changed_since": None, "layer_paths_changed_since": None})
+        return out
+    changed = git("diff", "--name-only", src, "HEAD", repo=repo).splitlines()
+    by = {n: sorted(p for p in changed if layer_of(p) == n) for n in LAYER_NAMES}
+    outside = sorted(p for p in changed if layer_of(p) is None)
+    at_src, at_head = source_digest(src, repo), source_digest("HEAD", repo)
+    assert (at_src == at_head) == (not outside)
+    for name, _, _, step, _ in LAYERS[1:]:
+        bad = checks[name](repo, src)
+        layers.append({"layer": name, "step": step, "holds": not bad, "problems": bad})
+    out.update({"source_digest": {"at_source_commit": at_src, "at_head": at_head},
+                "source_paths_changed_since": outside, "layer_paths_changed_since": by,
+                "layers": layers})
+    first_open = next((r for r in layers if not r["holds"]), None)
+    if outside:
+        out.update({"verdict": "stale", "next_step": LAYERS[0][3]})
+    elif first_open:
+        out.update({"verdict": "open", "next_step": first_open["step"]})
+    elif out["uncommitted_paths"]:
+        out.update({"verdict": "open", "next_step": "commit or remove the uncommitted paths"})
+    else:
+        out.update({"verdict": "closed", "next_step": None})
+    return out
+
+
+def render_status(s: dict) -> str:
+    lines = [(f"release ordering ({DECISION}): {s['verdict'].upper()}; HEAD {s['head'][:12]}, "
+             f"source commit {str(s['source_commit'])[:12]}")]
+    if s.get("source_paths_changed_since"):
+        o = s["source_paths_changed_since"]
+        lines.append(f"  {len(o)} source path(s) changed since the source commit: "
+                     f"{', '.join(o[:5])}{' ...' if len(o) > 5 else ''}")
+    for r in s["layers"]:
+        n = len((s.get("layer_paths_changed_since") or {}).get(r["layer"], []))
+        lines.append(f"  {r['layer']:<10} {'holds' if r['holds'] else 'DOES NOT HOLD'}"
+                     f" ({n} path(s) differ from the source commit)")
+        lines += [f"    - {p}" for p in r["problems"]]
+    if s["uncommitted_paths"]:
+        lines.append(f"  {len(s['uncommitted_paths'])} uncommitted path(s): a verdict is about HEAD")
+    if s["next_step"]:
+        lines.append(f"  next: {s['next_step']}")
+    return "\n".join(lines)
+
+
+# ------------------------------------------------------------- invariants
+
+def claim_problems(repo: Path = ROOT) -> list[str]:
+    """Sentences that say the folder is on the hub while no committed receipt says so."""
+    receipt = read_json(repo, f"{HF_INDEX}/{hf.RECEIPT}")
+    if receipt and receipt.get("uploaded") is True:
+        return []
+    bad = []
+    for rel in CLAIM_SURFACES:
+        p = repo / rel
+        if not p.is_file():
+            continue
+        # a sentence may run over a line break; a blank line, a list item or a table row ends it
+        for block in re.split(r"\n\s*\n|\n(?=\s*[-*|])", p.read_text()):
+            for sentence in re.split(r"(?<=[.;:])\s+", " ".join(block.split())):
+                if CLAIM.search(sentence) and not NOT_A_CLAIM.search(sentence):
+                    bad.append(f"{rel}: says the folder is published, and {HF_INDEX}/{hf.RECEIPT} "
+                               f"does not: {sentence[:160]!r}")
+    return bad
+
+
+def invariants(repo: Path = ROOT) -> list[str]:
+    """What holds on every branch, closed or not: the layers are what the other scripts
+    treat as derived, the layer files name one commit, and no prose claims a publish."""
+    bad = []
+    probes = {hf.INDEX_ONLY_PREFIX + "x": "index", ci.CI_DIR + "/x": "ci", CLOSURE: "ci",
+              CLOSURE_NOTE: "ci", cg.RECEIPT: "cross_gzip", cg.NOTE: "cross_gzip",
+              **{p: "preflight" for p in hf.INDEX_DERIVED_FILES},
+              **{p: "index" for p in PUBLICATION}, **{p: "ci" for p in ci.RECEIPTS},
+              ci.OBSERVATION: "ci"}
+    for path, want in probes.items():
+        hits = [n for n, prefixes, exact, _, _ in LAYERS
+                if path in exact or any(path.startswith(p) for p in prefixes)]
+        if hits != [want]:
+            bad.append(f"{path} is in layers {hits}, expected exactly [{want!r}]")
+    for p in (*hf.INDEX_DERIVED_FILES, hf.INDEX_ONLY_PREFIX + "x"):
+        if not hf.index_derived(p):
+            bad.append(f"build_hf_artifacts no longer treats {p} as index-derived")
+    src, index_bad = index_layer(repo)
+    shallow = src is not None and not has_commit(src, repo)
+    bad += [] if shallow else index_bad
+    r = read_json(repo, cg.RECEIPT)
+    if src and r and r.get("source", {}).get("commit") != src:
+        bad.append(f"{cg.RECEIPT} was measured from another commit than the indexes name")
+    rec = read_json(repo, CLOSURE)
+    if rec is not None:
+        bad += record_shape_problems(rec)
+    return bad + claim_problems(repo)
+
+
+# ---------------------------------------------------------- closure record
+
+def record_shape_problems(rec: dict) -> list[str]:
+    """What makes a closure record unusable whatever HEAD is."""
+    bad = []
+    if rec.get("schema") != SCHEMA:
+        return [f"{CLOSURE}: schema is {rec.get('schema')!r}"]
+    if rec.get("verdict") != "closed":
+        bad.append(f"{CLOSURE}: records verdict {rec.get('verdict')!r}; only a closed head is recorded")
+    if "head" in rec or "commit" in rec:
+        bad.append(f"{CLOSURE}: names a commit of its own; it can only name the source commit "
+                   "and content hashes")
+    dr = rec.get("publish_dry_run") or {}
+    if dr.get("uploaded") is not False:
+        bad.append(f"{CLOSURE}: the dry run does not record that nothing was uploaded")
+    if dr.get("observed") and dr.get("source_commit") != rec.get("source_commit"):
+        bad.append(f"{CLOSURE}: the dry run was for another commit than the record's")
+    return bad
+
+
+def determined(repo: Path, s: dict) -> dict:
+    """The part of the record that is a function of HEAD's contents."""
+    own = (CLOSURE, CLOSURE_NOTE, *PUBLICATION)  # the record itself; what a publish run rewrites
+    files = {}
+    for name, prefixes, exact, _, _ in LAYERS:
+        listed = git("ls-files", "--", *prefixes, *exact, repo=repo).splitlines()
+        files[name] = {p: sha256((repo / p).read_bytes()) for p in sorted(listed) if p not in own}
+    after = {n: [p for p in v if p not in own]
+             for n, v in s["layer_paths_changed_since"].items()}
+    return {
+        "schema": SCHEMA, "decision": DECISION, "verdict": s["verdict"],
+        "source_commit": s["source_commit"], "source_digest": s["source_digest"]["at_head"],
+        "validated_tree_sha256": validated_digest("HEAD", repo),
+        "validated_tree_is": (f"the tree without {ci.CI_DIR}/ and without the files a publish "
+                              "run writes; before a publish the CI receipts name a hash of the "
+                              f"same contents plus those files"),
+        "publish_run_files": list(PUBLICATION),
+        "order": [{"layer": n, "written_by": step, "may_name": names}
+                  for n, _, _, step, names in LAYERS],
+        "layers_hold": {r["layer"]: r["holds"] for r in s["layers"]},
+        "layer_files_sha256": files,
+        "paths_that_differ_from_the_published_commit": after,
+        "what_the_published_bundles_hold": (
+            "the tree of source_commit: every path listed above is absent from the bundles or "
+            "is there as it was at that commit"),
+    }
+
+
+def dry_run(repo: Path, src: str, offline: bool = False) -> dict:
+    """Rebuild from S, compare with the index, read the remotes, plan; never upload.
+    The plan goes to a scratch copy of the index, so no committed file is rewritten."""
+    if offline:
+        return {"observed": False, "uploaded": False,
+                "why": "--offline: the publish was not dry-run for this record"}
+    scratch = repo / SCRATCH
+    if scratch.exists():
+        shutil.rmtree(scratch)
+    shutil.copytree(repo / HF_INDEX, scratch / "index")
+    p = subprocess.run([sys.executable, "scripts/build_hf_artifacts.py", "publish", "--index",
+                        str(scratch / "index"), "--dir", str(scratch / "folder"), "--allow-stale",
+                        "--dry-run"], cwd=repo, capture_output=True, text=True, check=False)
+    plan_file = scratch / "index" / "UPLOAD_PLAN.json"
+    if p.returncode != 0:
+        tail = (p.stdout + p.stderr).strip().splitlines()[-6:]
+        raise SystemExit("the publish dry run did not pass; no record written:\n" + "\n".join(tail))
+    plan = json.loads(plan_file.read_text())
+    committed = read_json(repo, f"{HF_INDEX}/UPLOAD_PLAN.json") or {}
+    same = ("source_commit", "target", "manifest_sha256", "sha256sums_sha256", "local", "steps",
+            "effect", "remote_state", "blockers")
+    moved = sorted(k for k in same if plan.get(k) != committed.get(k))
+    remote, gh = plan.get("remote") or {}, plan.get("github") or {}
+    return {
+        "observed": True, "uploaded": False, "command": "build_hf_artifacts.py publish "
+        "--allow-stale --dry-run, on a scratch copy of the index",
+        "rebuilt_folder_equals_committed_index": True,
+        "source_commit": plan["source_commit"], "manifest_sha256": plan["manifest_sha256"],
+        "sha256sums_sha256": plan["sha256sums_sha256"], "local": plan["local"],
+        "target": plan["target"], "remote_state": plan["remote_state"],
+        "blockers": plan["blockers"], "effect": plan["effect"],
+        "credentials_present": plan["credentials"]["present"],
+        "cli_arguments_accepted": (plan.get("cli_check") or {}).get("all_accepted"),
+        "remote": {k: remote.get(k) for k in ("repo_id", "sha", "last_modified", "n_files",
+                                              "private", "tags", "observed_at")},
+        "github": {k: gh.get(k) for k in ("url", "source_commit_reachable_from", "tags")},
+        "fields_that_differ_from_the_committed_plan": moved,
+        "note": ("the remotes were read without a token at observed_at; the CLI check shows the "
+                 "pinned CLI parses each command and nothing about what the hub accepts"),
+    }
+
+
+def render_record(rec: dict) -> str:
+    dr = rec["publish_dry_run"]
+    lines = [
+        "# Release closure record (generated)", "",
+        (f"Written by `scripts/release_ordering.py close` ({rec['decision']}); checked by `make "
+        "release-closure-check`. It is about the tree whose content hash is below, not about a "
+        "commit id: it stays true on any commit with the same contents outside `results/ci/` and "
+        "the files a publish run writes."), "",
+        "| | |", "|---|---|",
+        f"| verdict | `{rec['verdict']}` |",
+        f"| source commit (what the indexes name and a publish uploads) | `{rec['source_commit']}` |",
+        (f"| validated tree (without `results/ci/` and the publish-run files) | "
+        f"`{rec['validated_tree_sha256']}` |"),
+        f"| source digest (tree without every layer) | `{rec['source_digest']}` |", "",
+        "## Order", "", "| layer | written by | may name | holds | files | differ from the source commit |",
+        "|---|---|---|---|---|---|",
+    ]
+    for o in rec["order"]:
+        n = o["layer"]
+        lines.append(f"| {n} | `{o['written_by']}` | {o['may_name']} | "
+                     f"{'yes' if rec['layers_hold'][n] else 'no'} | "
+                     f"{len(rec['layer_files_sha256'][n])} | "
+                     f"{len(rec['paths_that_differ_from_the_published_commit'][n])} |")
+    lines += ["", ("The published bundles are the tree of the source commit. The paths counted in "
+              "the last column are not in them, or are in them as they were at that commit."), "",
+              "## Publish dry run", ""]
+    if not dr["observed"]:
+        lines += [f"Not observed: {dr['why']}.", ""]
+    else:
+        e = dr["effect"] or {}
+        lines += [
+            "| | |", "|---|---|",
+            f"| remotes read at | {dr['remote']['observed_at']} |",
+            f"| dataset repository | `{dr['target']['repo_id']}` at `{dr['remote']['sha']}` |",
+            f"| remote state | `{dr['remote_state']}` |",
+            f"| blockers | {len(dr['blockers'])} |",
+            f"| files in the folder | {dr['local']['n_files']} ({dr['local']['bytes']} bytes) |",
+            (f"| would add / overwrite / delete | {e.get('added')} / "
+            f"{len(e.get('overwritten') or [])} / {e.get('deleted')} |"),
+            (f"| source commit reachable on the public source repository from | "
+            f"{', '.join(dr['github']['source_commit_reachable_from'] or []) or 'nothing'} |"),
+            f"| credentials on this machine | {'present' if dr['credentials_present'] else 'absent'} |",
+            f"| pinned CLI parsed every planned command | {dr['cli_arguments_accepted']} |",
+            f"| uploaded | {dr['uploaded']} |",
+            (f"| plan fields that differ from the committed plan | "
+            f"{', '.join(dr['fields_that_differ_from_the_committed_plan']) or 'none'} |"), "",
+            dr["note"][0].upper() + dr["note"][1:] + ".", ""]
+    return "\n".join(lines)
+
+
+def cmd_status(a) -> int:
+    s = status()
+    print(render_status(s))
+    if a.json:
+        Path(a.json).write_bytes(dumps(s))
+    return 0 if s["verdict"] == "closed" else 1
+
+
+def cmd_invariants(a) -> int:
+    bad = invariants()
+    print("\n".join(bad) if bad else "release ordering invariants: ok")
+    return 1 if bad else 0
+
+
+def cmd_close(a) -> int:
+    for rel in (CLOSURE, CLOSURE_NOTE):  # an earlier record is not part of what is closed
+        if (ROOT / rel).is_file() and not git("ls-files", "--", rel):
+            (ROOT / rel).unlink()
+    s = status()
+    own = (CLOSURE, CLOSURE_NOTE)  # rewriting the record leaves these two uncommitted
+    left = [p for p in s["uncommitted_paths"] if p not in own]
+    if left or s["source_paths_changed_since"] or not all(r["holds"] for r in s["layers"]):
+        print(render_status(s))
+        raise SystemExit("HEAD is not closed; no record written")
+    s["verdict"] = "closed"
+    rec = determined(ROOT, s)
+    rec["publish_dry_run"] = dry_run(ROOT, s["source_commit"], offline=a.offline)
+    if [p for p in dirty(ROOT) if p not in own]:
+        raise SystemExit("the dry run changed a tracked or unignored path; no record written")
+    (ROOT / CLOSURE).write_bytes(dumps(rec))
+    (ROOT / CLOSURE_NOTE).write_text(render_record(rec))
+    dr = rec["publish_dry_run"]
+    print(f"closed: {CLOSURE} written for tree {rec['validated_tree_sha256'][:12]}, source commit "
+          f"{rec['source_commit'][:12]}; publish dry run "
+          + (f"remote state {dr['remote_state']}, {len(dr['blockers'])} blockers, nothing uploaded"
+             if dr["observed"] else "not observed") + f". Commit {ci.CI_DIR}/.")
+    return 0
+
+
+def check(repo: Path = ROOT, checks: dict | None = None) -> list[str]:
+    """Why HEAD is not a closed head with a record about it."""
+    s = status(repo, checks)
+    if s["verdict"] != "closed":
+        return [render_status(s)]
+    rec = read_json(repo, CLOSURE)
+    if rec is None:
+        return [f"{CLOSURE} is absent: HEAD is closed and has no record; run `make release-close`"]
+    bad = record_shape_problems(rec)
+    want = determined(repo, s)
+    for k in sorted(want):
+        if rec.get(k) != want[k]:
+            bad.append(f"{CLOSURE}: `{k}` is not what HEAD gives (the record is about another tree)")
+    note = repo / CLOSURE_NOTE
+    if not bad and (not note.is_file() or note.read_text() != render_record(rec)):
+        bad.append(f"{CLOSURE_NOTE} is not what the record renders to")
+    return bad
+
+
+def cmd_check(a) -> int:
+    bad = check()
+    if bad:
+        print("\n".join(bad))
+        return 1
+    rec = read_json(ROOT, CLOSURE)
+    print(f"release closure: ok; HEAD is closed over source commit {rec['source_commit'][:12]} "
+          f"and {CLOSURE} is about its contents")
+    return 0
+
+
+def cmd_publish(a) -> int:
+    """`make hf-publish`: a closed head publishes the commit its indexes name."""
+    bad = [] if a.allow_stale else check()
+    if bad:
+        print("\n".join(bad))
+        raise SystemExit(
+            "HEAD is not a closed release head, so nothing was rebuilt, planned or uploaded. "
+            "Follow docs/RELEASE_ORDERING.md from the step named above. --allow-stale skips this "
+            "check and publishes the commit the index names, as before D099.")
+    cmd = [sys.executable, "scripts/build_hf_artifacts.py", "publish", "--index", a.index,
+           "--dir", a.dir, "--allow-stale"] + (["--dry-run"] if a.dry_run else [])
+    return subprocess.run(cmd, cwd=ROOT, check=False).returncode
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("status", help="where HEAD stands in the closing order")
+    s.add_argument("--json", default=None, help="also write the answer here")
+    sub.add_parser("invariants", help="what must hold on any branch")
+    c = sub.add_parser("close", help="dry-run the publish and write the closure record")
+    c.add_argument("--offline", action="store_true", help="do not rebuild or read the remotes")
+    sub.add_parser("check", help="HEAD is closed and the committed record is about it")
+    p = sub.add_parser("publish", help="publish from a closed head (make hf-publish)")
+    p.add_argument("--index", default=HF_INDEX)
+    p.add_argument("--dir", default="dist/hf/malha-v2.2")
+    p.add_argument("--dry-run", action="store_true", help="stop before the upload")
+    p.add_argument("--allow-stale", action="store_true",
+                   help="skip the closure check; publish the commit the index names (D095)")
+    a = ap.parse_args(argv)
+    return {"status": cmd_status, "invariants": cmd_invariants, "close": cmd_close,
+            "check": cmd_check, "publish": cmd_publish}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

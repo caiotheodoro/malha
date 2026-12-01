@@ -9,6 +9,10 @@ missing" and results/v22/continuation/STATUS.json `not_in_scope_and_still_unrun`
            results/v22/missing_cells/PLAN.json
            docs/V22_MISSING_CELLS.md
          `plan --check` exits 1 when either file is stale.
+  prepare  No model call, no credential. Regenerates the pool worlds the chosen
+         open cells need in a scratch directory, compares each with the committed
+         manifest hash (scripts/verify_pool_repro.py) and links only matching
+         pools into results/v22/pool (D081).
   run    Launches the unchanged runners (scripts/run_v2_ablation.py api,
          scripts/run_vlm_ocr_floor.py transcribe) in small batches under an explicit
          budget (--max-usd and/or --max-tokens). It stops, never loops, on a provider
@@ -27,17 +31,23 @@ import importlib.util
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
+import uuid
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 OUT_DIR = Path("results/v22/missing_cells")
 PLAN = OUT_DIR / "PLAN.json"
 JOURNAL = OUT_DIR / "run_journal.jsonl"
+# D081: rows measured after the freeze are written here, never into the lane
+# directories that the sealed merged episode files were built from.
+MEASURED = OUT_DIR / "measured"
+MEASURED_VLM = MEASURED / "vlm_ocr_shards"
 DOC = Path("docs/V22_MISSING_CELLS.md")
 GLM = Path("results/v22/glm_agent_shards")
 FRONTIER = Path("results/v22/frontier_shards")
@@ -161,8 +171,28 @@ def shard_dir(cell: dict) -> Path:
     return base / cell["pool"] / cell["noise"] / arm
 
 
-def shard_file(cell: dict, i: int, n: int) -> Path:
+def lane_file(cell: dict, i: int, n: int) -> Path:
+    """The shard file of the original lane (read only since D081)."""
     return shard_dir(cell) / f"shard-{i:02d}-of-{n:02d}.jsonl"
+
+
+def shard_file(cell: dict, i: int, n: int) -> Path:
+    """Where the resume writes: the lane path mirrored under MEASURED."""
+    return MEASURED / lane_file(cell, i, n).relative_to("results/v22")
+
+
+def seed_from_lane(src: Path, dst: Path) -> bool:
+    """Copy committed lane bytes to the post hoc location once, so that the
+    unchanged runner sees the units the lane already finished. The lane file
+    is never written. Returns True when a copy was made."""
+    if dst.exists() or not src.exists():
+        return False
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if src.is_dir():
+        shutil.copytree(src, dst)
+    else:
+        shutil.copyfile(src, dst)
+    return True
 
 
 def traj_dir(cell: dict, i: int, n: int) -> Path:
@@ -187,7 +217,12 @@ def shard_status(cell: dict, i: int, n: int) -> dict:
     seeds = shard_seeds(parse_seeds(POOLS[cell["pool"]]["seeds"]), i, n)
     want = [(s, e) for s in seeds for e in range(cell["episodes"])]
     hist: dict[tuple, list[dict]] = {}
-    for r in read_rows(REPO / shard_file(cell, i, n)):
+    measured = read_rows(REPO / shard_file(cell, i, n))
+    # a seeded post hoc file starts with the lane rows: count each row once
+    lane = read_rows(REPO / lane_file(cell, i, n))
+    if measured[:len(lane)] == lane:
+        lane = []
+    for r in [*lane, *measured]:
         hist.setdefault((r.get("seed"), r.get("episode", 0)), []).append(r)
     ok = {k for k, rows in hist.items() if any(not is_error(r) for r in rows)}
     pending = [k for k in want if k not in ok]
@@ -269,12 +304,15 @@ def vlm_cache_dir(cell: dict) -> Path:
     return VLM_ROOT / "cache" / cell["tag"]
 
 
-def vlm_cell(cell: dict, prices: dict) -> dict:
+def vlm_cell(cell: dict, prices: dict, measured: bool = True) -> dict:
     """Same rule as scripts/integrate_v22.py::vlm_cache_cell (a test checks the
     totals agree): a scan is transcribed when a cache row has status ok and text."""
     inv = json.loads((REPO / INVENTORY).read_text())["cells"]
     by_seed = inv[f"{cell['pool']}|{cell['noise']}"]
-    vdirs = sorted(d for d in (REPO / vlm_cache_dir(cell)).glob("vlm_*") if d.is_dir())
+    roots = [REPO / vlm_cache_dir(cell)]
+    if measured:  # D081: transcripts requested after the freeze live under MEASURED
+        roots.append(REPO / MEASURED_VLM / "cache" / cell["tag"])
+    vdirs = sorted(d for root in roots for d in root.glob("vlm_*") if d.is_dir())
     n_scans = n_ok = n_bad = 0
     missing: dict[str, int] = {}
     for seed in sorted(by_seed, key=int):
@@ -372,7 +410,9 @@ def unit_commands(c: dict, cell: dict) -> list[str]:
         pool = POOLS[cell["pool"]]
         cmds.append("uv run python -u scripts/run_vlm_ocr_floor.py transcribe --noise "
                     f"{cell['noise']} --pool-root {pool['root']} --pool-tag {cell['tag']} "
-                    f"--out-root {VLM_ROOT} --seeds {pool['seeds']} --workers 3")
+                    f"--out-root {MEASURED_VLM} --seeds {pool['seeds']} --workers 3"
+                    f"   # after: cp -r {vlm_cache_dir(cell)} {MEASURED_VLM}/cache/ "
+                    "(the guarded command does this copy itself)")
     return cmds
 
 
@@ -453,7 +493,7 @@ def render_doc(plan: dict) -> str:
         ("Generated by `scripts/v22_missing_cells.py plan` from the committed shard files, "
         "transcript caches and `results/v22/merged/SCAN_INVENTORY.json`; the machine-readable "
         "form is `results/v22/missing_cells/PLAN.json`. Do not hand-edit; rerun the command. "
-        "Decision record: `docs/DECISIONS.md` D066."),
+        "Decision records: `docs/DECISIONS.md` D066, D070, D081."),
         "",
         ("Every registered cell (H1 to H5) is complete; nothing on this page changes a "
         "registered reading. The cells below are secondary, exploratory or non-registered. "
@@ -538,6 +578,26 @@ def render_doc(plan: dict) -> str:
         "no episode row; rows come only from the runners. Each batch is appended to "
         f"`{JOURNAL}`."),
         "- Estimates never enter an episode file, a table or the paper.",
+        (f"- Since D081 the resume writes under `{MEASURED}/`, mirroring the lane layout, and "
+        "never into the lane directories: `results/v22/episodes_v22.jsonl` and "
+        "`results/v22/episodes_frontier.jsonl` are sealed and `scripts/rebuild_v22.sh` must "
+        "keep reproducing them. A lane that had started is copied there once before its "
+        "first launch, so finished units are not drawn again. This page counts lane and post "
+        "hoc rows together; what the post hoc rows say is in "
+        "`docs/V22_MISSING_CELLS_MEASURED.md` "
+        "(`scripts/build_v22_missing_cells_measured.py`)."),
+        ("- The guard charges each unit of the next batch at the larger of the reference "
+        "maximum and the largest unit this invocation has measured in the same cell, times "
+        "`--headroom` (default 1, never below 1). The first batch of a cell is still charged "
+        "from the reference alone. The journal records, per batch, what was charged and what "
+        "it measured, and brackets every invocation with a `start` and an `end` row (caps, "
+        "commit, open counts before and after, exit code); a run without an `end` row was "
+        "killed."),
+        ("- `prepare` regenerates the pools the chosen cells need in "
+        f"`{SCRATCH_POOL}/`, compares every world with the committed `POOL_MANIFEST.json` "
+        "hash and links a pool only when all match. `scripts/v22_missing_cells_cloud.sh` "
+        "runs environment, `prepare`, dry run, guarded run and recount in that order with no "
+        "operator step."),
         ("- `run --dry-run` launches nothing and writes nothing. For each command it prints "
         "how many units the caps would admit if every unit cost the reference maximum, "
         "in run order and stopping at the first batch that does not fit, as a real run does."),
@@ -557,6 +617,7 @@ def render_doc(plan: dict) -> str:
         "uv run python scripts/v22_missing_cells.py plan          # rewrite this page and PLAN.json",
         "uv run python scripts/v22_missing_cells.py plan --check  # exit 1 if either is stale",
         "uv run python scripts/v22_missing_cells.py run --dry-run --max-usd 1  # commands and what the cap admits",
+        "bash scripts/v22_missing_cells_cloud.sh --cells <id> --max-usd <USD>   # fresh machine, end to end",
         "```",
         "",
     ]
@@ -626,12 +687,30 @@ class Budget:
     """Spend of this invocation against explicit caps. `allows` is asked with
     the reference maximum of the next batch. A batch that costs more than its
     reference maximum can pass a cap by the difference; how often that happened
-    on measured cells is in docs/V22_MISSING_CELLS_BACKTEST.md."""
+    on measured cells is in docs/V22_MISSING_CELLS_BACKTEST.md. Since D081 the
+    charge follows the largest unit seen in this invocation (`worst`), which
+    narrows that gap after the first expensive unit and does not close it: the
+    first batch of a cell is still charged from the reference alone."""
 
-    def __init__(self, max_usd: float | None, max_tokens: int | None):
+    def __init__(self, max_usd: float | None, max_tokens: int | None, headroom: float = 1.0):
         self.max_usd, self.max_tokens = max_usd, max_tokens
         self.usd, self.tokens = 0.0, 0
         self.dry_run_stopped = False
+        self.headroom = headroom
+        self.seen: dict[str, tuple[float, int]] = {}  # cell -> largest unit of this run
+
+    def observe(self, key: str, usd: float | None, tokens: int) -> None:
+        u, t = self.seen.get(key, (0.0, 0))
+        self.seen[key] = (max(u, usd or 0.0), max(t, tokens))
+
+    def worst(self, key: str, ref_usd: float | None, ref_tokens: float
+              ) -> tuple[float | None, float]:
+        """Per-unit charge for the next batch (D081): the larger of the reference
+        maximum and the largest unit this invocation has measured in the same
+        cell, times `--headroom`. Never below the reference maximum."""
+        u, t = self.seen.get(key, (0.0, 0))
+        usd = None if ref_usd is None else max(ref_usd, u) * self.headroom
+        return usd, max(ref_tokens, t) * self.headroom
 
     def allows(self, usd: float | None, tokens: float) -> bool:
         if self.max_tokens is not None and self.tokens + tokens > self.max_tokens:
@@ -666,12 +745,28 @@ def dry_run_admission(budget: Budget, units: int, batch: int, usd_per_unit: floa
     return admitted, launches
 
 
+RUN_ID: str | None = None  # set by cmd_run for a real run; every journal row carries it
+
+
 def journal(row: dict) -> None:
+    """One line per event, appended with a single write so that invocations
+    running side by side on different cells do not interleave inside a line."""
     p = REPO / JOURNAL
     p.parent.mkdir(parents=True, exist_ok=True)
+    rid = {"run_id": RUN_ID} if RUN_ID else {}
+    line = json.dumps({"ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                       **rid, **row}, sort_keys=True) + "\n"
     with p.open("a") as f:
-        f.write(json.dumps({"ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                            **row}, sort_keys=True) + "\n")
+        f.write(line)
+
+
+def _head() -> str | None:
+    try:
+        r = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True,
+                           text=True, check=False)
+    except OSError:
+        return None
+    return r.stdout.strip() or None
 
 
 def probe(model: str, base_url: str) -> int:
@@ -723,21 +818,31 @@ def run_agent_shard(cell, i, n, st, ref, a, budget, prices, launch) -> str:
         batch = min(a.batch, len(st["pending"]))
         argv = [*runner_argv(cell, i, n, a.workers), "--max-jobs", str(batch)]
         # an unpriced family without a token cap has no budget at all: refused below
+        w_usd, w_tok = budget.worst(cell["id"], worst_usd, worst_tok)
         if a.dry_run and (worst_usd is not None or budget.max_tokens is not None):
             n_pend = len(st["pending"])
-            adm, k = dry_run_admission(budget, n_pend, a.batch, worst_usd, worst_tok)
+            adm, k = dry_run_admission(budget, n_pend, a.batch, w_usd, w_tok)
             print("DRY-RUN", " ".join(argv), f"# pending={n_pend}; at the reference maximum "
                   f"the caps admit {adm} of {n_pend} episodes in {k} launches")
             return "dry_run" if adm == n_pend else f"dry_run:cap_admits_{adm}_of_{n_pend}"
-        if not budget.allows(None if worst_usd is None else batch * worst_usd, batch * worst_tok):
+        if not budget.allows(None if w_usd is None else batch * w_usd, batch * w_tok):
             return "budget"
+        if seed_from_lane(REPO / lane_file(cell, i, n), path):
+            journal({"cell": cell["id"], "shard": f"{i}/{n}",
+                     "seeded_from_lane": str(lane_file(cell, i, n))})
         before = len(read_rows(path))
         rc = launch(argv)
         new = read_rows(path)[before:]
         usd, tok = _row_spend(new, prices)
         budget.add(usd, tok)
+        for r in new:
+            budget.observe(cell["id"], *_row_spend([r], prices))
         n_ok = sum(1 for r in new if not is_error(r))
         journal({"cell": cell["id"], "shard": f"{i}/{n}", "batch": batch, "rc": rc,
+                 "charged_usd": None if w_usd is None else round(batch * w_usd, 6),
+                 "charged_tokens": math.ceil(batch * w_tok),
+                 "batch_usd": None if usd is None else round(usd, 6), "batch_tokens": tok,
+                 "pending_after": len(shard_status(cell, i, n)["pending"]),
                  "new_rows": len(new), "new_ok": n_ok,
                  "new_error_kinds": sorted({r.get("error_kind") or "error"
                                             for r in new if is_error(r)}),
@@ -756,7 +861,7 @@ def run_agent_shard(cell, i, n, st, ref, a, budget, prices, launch) -> str:
 
 def run_vlm_cell(cell, c, a, budget, prices, launch) -> str:
     pool = POOLS[cell["pool"]]
-    usage = REPO / VLM_ROOT / f"usage_{cell['tag']}.jsonl"
+    usage = REPO / MEASURED_VLM / f"usage_{cell['tag']}.jsonl"
     ref = c["reference"]
     if not ref["n_ok_rows"]:
         return "failed:no_reference"
@@ -768,27 +873,36 @@ def run_vlm_cell(cell, c, a, budget, prices, launch) -> str:
         batch = min(a.batch * 5, c["missing"])
         argv = ["-u", "scripts/run_vlm_ocr_floor.py", "transcribe", "--noise", cell["noise"],
                 "--pool-root", pool["root"], "--pool-tag", cell["tag"],
-                "--out-root", str(VLM_ROOT), "--seeds", pool["seeds"],
+                "--out-root", str(MEASURED_VLM), "--seeds", pool["seeds"],
                 "--workers", str(a.workers), "--limit", str(batch)]
+        w_usd, w_tok = budget.worst(cell["id"], ref["max_cost_usd_per_request"],
+                                    ref["max_tokens_per_request"])
         if a.dry_run:
-            adm, k = dry_run_admission(budget, c["missing"], a.batch * 5,
-                                       ref["max_cost_usd_per_request"],
-                                       ref["max_tokens_per_request"])
+            adm, k = dry_run_admission(budget, c["missing"], a.batch * 5, w_usd, w_tok)
             print("DRY-RUN", " ".join(argv), f"# missing={c['missing']}; at the reference "
                   f"maximum the caps admit {adm} of {c['missing']} requests in {k} launches")
             return "dry_run" if adm == c["missing"] else (
                 f"dry_run:cap_admits_{adm}_of_{c['missing']}")
-        if not budget.allows(batch * ref["max_cost_usd_per_request"],
-                             batch * ref["max_tokens_per_request"]):
+        if not budget.allows(batch * w_usd, batch * w_tok):
             return "budget"
+        for vd in sorted((REPO / vlm_cache_dir(cell)).glob("vlm_*")):
+            rel = Path(vd.name) / cell["noise"]
+            if seed_from_lane(vd / cell["noise"], REPO / MEASURED_VLM / "cache" / cell["tag"] / rel):
+                journal({"cell": cell["id"],
+                         "seeded_from_lane": str(vlm_cache_dir(cell) / rel)})
         before = len(read_rows(usage))
         rc = launch(argv)
         new = read_rows(usage)[before:]
         okrows = [r for r in new if r.get("status") == "ok"]
         usd, tok = _row_spend(okrows, prices, "glm-flash")
         budget.add(usd, tok)
+        for r in okrows:
+            budget.observe(cell["id"], *_row_spend([r], prices, "glm-flash"))
         quota = any("429" in str(r.get("error", "")) for r in new)
         journal({"cell": cell["id"], "batch": batch, "rc": rc, "new_ok": len(okrows),
+                 "charged_usd": round(batch * w_usd, 6), "charged_tokens": math.ceil(batch * w_tok),
+                 "batch_usd": None if usd is None else round(usd, 6), "batch_tokens": tok,
+                 "missing_after": vlm_cell(cell, prices)["missing"],
                  "new_errors": len(new) - len(okrows), "quota": quota,
                  "spent_usd": round(budget.usd, 6), "spent_tokens": budget.tokens})
         if quota:
@@ -828,7 +942,21 @@ def cmd_run(a, launch=_launch, probe_fn=probe) -> int:
             if est and est["list_price_usd_mean"] is None and a.max_tokens is None:
                 print(f"{cell['id']} has no list price: give --max-tokens", file=sys.stderr)
                 return EXIT_USAGE
-    budget = Budget(a.max_usd, a.max_tokens)
+    headroom = getattr(a, "headroom", 1.0)
+    if headroom < 1.0:
+        print("--headroom must be >= 1: the charge is never below the reference maximum",
+              file=sys.stderr)
+        return EXIT_USAGE
+    budget = Budget(a.max_usd, a.max_tokens, headroom)
+    global RUN_ID
+    RUN_ID = None
+    if not a.dry_run:
+        RUN_ID = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + uuid.uuid4().hex[:8]
+        journal({"event": "start", "cells": [c["id"] for c in todo], "max_usd": a.max_usd,
+                 "max_tokens": a.max_tokens, "headroom": headroom, "batch_size": a.batch,
+                 "workers": a.workers, "retry_nonprovider": bool(a.retry_nonprovider),
+                 "head": _head(),
+                 "open_before": {c["id"]: plan[c["id"]]["missing"] for c in todo}})
     probed: set[str] = set()
     outcomes: dict[str, str] = {}
     code = EXIT_OK
@@ -870,9 +998,75 @@ def cmd_run(a, launch=_launch, probe_fn=probe) -> int:
             res = outcomes[cell["id"]] = "dry_run"
         if res not in ("done", "dry_run") and not res.startswith("dry_run:"):
             code = EXIT_ERRORS
+    if not a.dry_run:
+        after = {c["id"]: c["missing"] for c in plan_cells({c["id"] for c in todo})}
+        journal({"event": "end", "outcomes": outcomes, "exit": code, "open_after": after,
+                 "spent_usd": round(budget.usd, 6), "spent_tokens": budget.tokens})
+        RUN_ID = None
     spent = ("dry_run_charged_at_reference_max" if a.dry_run else "spent")
     print(json.dumps({"outcomes": outcomes, f"{spent}_usd_this_run": round(budget.usd, 6),
                       f"{spent}_tokens_this_run": budget.tokens, "exit": code}, indent=1))
+    return code
+
+
+# ---------------------------------------------------------------------- prepare
+SCRATCH_POOL = Path("results/generated/missing_cells_pool")
+
+
+def _verify_pool(slice_name: str, noise: str, scratch: Path, workers: int) -> int:
+    return subprocess.run(
+        [sys.executable, "scripts/verify_pool_repro.py", "--slice", slice_name, "--noise", noise,
+         "--workers", str(workers), "--keep", "--pool", str(scratch),
+         "--out", str(scratch / f"repro_{slice_name}_{noise}.json")],
+        cwd=REPO, check=False).returncode
+
+
+def cmd_prepare(a, verify=_verify_pool) -> int:
+    """Put the pool worlds of the chosen open cells on disk without an operator
+    (D081). Each needed slice x noise is regenerated in a scratch directory by
+    scripts/verify_pool_repro.py, which compares every world with the committed
+    POOL_MANIFEST.json hash; only a slice x noise whose worlds all match is
+    linked into results/v22/pool. A mismatch links nothing (exit 4). The legacy
+    pool has no generator in this tree and is reported, not built (exit 2 if it
+    was asked for by name). No model call, no credential."""
+    ids = {c["id"] for c in CELLS}
+    wanted = a.cells.split(",") if a.cells else sorted(ids)
+    unknown = [w for w in wanted if w not in ids]
+    if unknown:
+        print(f"unknown cell(s): {unknown}", file=sys.stderr)
+        return EXIT_USAGE
+    plan = {c["id"]: c for c in plan_cells(set(wanted))}
+    need: dict[tuple[str, str], list[str]] = {}
+    blocked = []
+    for cell in CELLS:
+        if cell["id"] not in wanted or plan[cell["id"]]["complete"]:
+            continue
+        root = REPO / POOLS[cell["pool"]]["root"]
+        if any((root / cell["noise"]).glob("seed*")):
+            continue
+        if cell["pool"] == "legacy_v2":
+            blocked.append(cell["id"])
+            continue
+        need.setdefault((root.name, cell["noise"]), []).append(cell["id"])
+    code = EXIT_OK
+    for (slice_name, noise), cells in sorted(need.items()):
+        scratch = REPO / SCRATCH_POOL
+        scratch.mkdir(parents=True, exist_ok=True)
+        rc = verify(slice_name, noise, scratch, a.workers)
+        src = scratch / slice_name / noise
+        if rc != 0 or not any(src.glob("seed*")):
+            print(f"{slice_name}/{noise}: regeneration did not match the committed manifest "
+                  f"(rc={rc}); nothing linked. Needed by: {', '.join(cells)}", file=sys.stderr)
+            code = EXIT_ERRORS
+            continue
+        dst = REPO / "results/v22/pool" / slice_name / noise
+        dst.symlink_to(src.resolve(), target_is_directory=True)
+        print(f"{slice_name}/{noise}: every regenerated world matches the committed hash; "
+              f"linked {dst.relative_to(REPO)} -> {src}")
+    for cid in blocked:
+        print(f"{cid}: {POOLS['legacy_v2']['regenerate']}", file=sys.stderr)
+    if blocked and a.cells and code == EXIT_OK:
+        code = EXIT_USAGE
     return code
 
 
@@ -889,11 +1083,18 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--workers", type=int, default=2)
     r.add_argument("--dry-run", action="store_true")
     r.add_argument("--no-probe", action="store_true")
+    r.add_argument("--headroom", type=float, default=1.0,
+                   help="multiply the per-unit worst case the guard charges (>= 1)")
     r.add_argument("--retry-nonprovider", action="store_true",
                    help="retry cells whose last row is a non-provider error (disclose: D054)")
+    q = sub.add_parser("prepare")
+    q.add_argument("--cells", default=None, help="comma list of cell ids (default: all open)")
+    q.add_argument("--workers", type=int, default=4)
     a = ap.parse_args(argv)
     if a.cmd == "run":
         return cmd_run(a)
+    if a.cmd == "prepare":
+        return cmd_prepare(a)
     if a.cmd is None:
         a.check = False
     return cmd_plan(a)

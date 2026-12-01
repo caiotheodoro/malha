@@ -1,0 +1,329 @@
+{
+ "cells": [
+  {
+   "arm": "agent_v2_fixed+glm-flash",
+   "complete": true,
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash",
+   "mean_loss_permissive": 8444.534333333333,
+   "mean_loss_strict_cap3": 8444.534333333333,
+   "n_worlds_scored": 30,
+   "noise": "noisy_scan",
+   "ok": 30,
+   "planned": 30,
+   "pool": "v22_subtle",
+   "post_hoc_rows": {
+    "completion_tokens": 107171,
+    "error_rows_by_kind": {},
+    "files": [
+     "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/shard-00-of-02.jsonl",
+     "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-02.jsonl"
+    ],
+    "fn": 35,
+    "fp": 30,
+    "gen_versions": [
+     "2.2"
+    ],
+    "ok_rows": 30,
+    "prompt_tokens": 6293508,
+    "response_models": [
+     "glm-5.3-flash"
+    ],
+    "runner_versions": [
+     "v22-runner-1"
+    ],
+    "tp": 40,
+    "ts_utc_range": [
+     "2026-11-30T23:27:53Z",
+     "2026-11-30T23:49:04Z"
+    ]
+   },
+   "role": "PRE-REGISTRATION-V3 s.3 table: subtle / noisy_scan, secondary (s.8); never used to declare support"
+  },
+  {
+   "arm": "agent_v2_vlm+glm-flash",
+   "complete": true,
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash",
+   "mean_loss_permissive": 9010.341,
+   "mean_loss_strict_cap3": 9518.755,
+   "n_worlds_scored": 30,
+   "noise": "noisy_scan",
+   "ok": 30,
+   "planned": 30,
+   "pool": "v22_subtle",
+   "post_hoc_rows": {
+    "completion_tokens": 105884,
+    "error_rows_by_kind": {},
+    "files": [
+     "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash/shard-00-of-02.jsonl",
+     "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-02.jsonl"
+    ],
+    "fn": 32,
+    "fp": 40,
+    "gen_versions": [
+     "2.2"
+    ],
+    "ok_rows": 30,
+    "prompt_tokens": 6886105,
+    "response_models": [
+     "glm-5.3-flash"
+    ],
+    "runner_versions": [
+     "v22-runner-1"
+    ],
+    "tp": 43,
+    "ts_utc_range": [
+     "2026-11-30T23:27:51Z",
+     "2026-11-30T23:51:08Z"
+    ]
+   },
+   "role": "PRE-REGISTRATION-V3 s.3 table: subtle / noisy_scan, secondary (s.8); never used to declare support"
+  },
+  {
+   "arm": "agent_v2_vlm_book4+glm-flash",
+   "complete": true,
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash",
+   "mean_loss_permissive": 8857.324333333334,
+   "mean_loss_strict_cap3": 8992.024666666666,
+   "n_worlds_scored": 30,
+   "noise": "noisy_scan",
+   "ok": 30,
+   "planned": 30,
+   "pool": "v22_subtle",
+   "post_hoc_rows": {
+    "completion_tokens": 106785,
+    "error_rows_by_kind": {},
+    "files": [
+     "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-02.jsonl",
+     "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-01-of-02.jsonl"
+    ],
+    "fn": 30,
+    "fp": 71,
+    "gen_versions": [
+     "2.2"
+    ],
+    "ok_rows": 30,
+    "prompt_tokens": 7777421,
+    "response_models": [
+     "glm-5.3-flash"
+    ],
+    "runner_versions": [
+     "v22-runner-1"
+    ],
+    "tp": 45,
+    "ts_utc_range": [
+     "2026-11-30T23:28:09Z",
+     "2026-11-30T23:53:47Z"
+    ]
+   },
+   "role": "PRE-REGISTRATION-V3 s.3 table: subtle / noisy_scan, secondary (s.8); never used to declare support"
+  }
+ ],
+ "contrasts": [
+  {
+   "a": "ocr_rules_book4",
+   "b": "agent_v2_vlm_book4+glm-flash",
+   "both_cells_complete": true,
+   "ci95": [
+    3760.332,
+    11162.204333333333
+   ],
+   "evidential_status": "post hoc, secondary (s.8); no decision",
+   "expected_worlds": 30,
+   "lost_worlds_a": [],
+   "lost_worlds_b": [],
+   "mean_a_shared": 16009.025,
+   "mean_b_shared": 8857.324333333334,
+   "mode": "permissive",
+   "n_negative": 10,
+   "n_positive": 18,
+   "n_worlds": 30,
+   "n_worlds_a": 30,
+   "n_worlds_b": 30,
+   "noise": "noisy_scan",
+   "pair_taken_from": "H1",
+   "point": 7151.700666666667,
+   "pool": "v22_subtle",
+   "slice": "all",
+   "status": "ok"
+  },
+  {
+   "a": "ocr_rules_book4",
+   "b": "agent_v2_vlm_book4+glm-flash",
+   "both_cells_complete": true,
+   "ci95": [
+    3601.020666666667,
+    11056.750333333333
+   ],
+   "evidential_status": "post hoc, secondary (s.8); no decision",
+   "expected_worlds": 30,
+   "lost_worlds_a": [],
+   "lost_worlds_b": [],
+   "mean_a_shared": 16009.025,
+   "mean_b_shared": 8992.024666666666,
+   "mode": "strict_cap3",
+   "n_negative": 12,
+   "n_positive": 16,
+   "n_worlds": 30,
+   "n_worlds_a": 30,
+   "n_worlds_b": 30,
+   "noise": "noisy_scan",
+   "pair_taken_from": "H1",
+   "point": 7017.000333333333,
+   "pool": "v22_subtle",
+   "slice": "all",
+   "status": "ok"
+  },
+  {
+   "a": "agent_v2_vlm+glm-flash",
+   "b": "ocr_rules_book4_vlm",
+   "both_cells_complete": true,
+   "ci95": [
+    -10364.612666666666,
+    -2668.5336666666667
+   ],
+   "evidential_status": "post hoc, secondary (s.8); no decision",
+   "expected_worlds": 30,
+   "lost_worlds_a": [],
+   "lost_worlds_b": [],
+   "mean_a_shared": 9010.341,
+   "mean_b_shared": 15425.645666666667,
+   "mode": "permissive",
+   "n_negative": 16,
+   "n_positive": 14,
+   "n_worlds": 30,
+   "n_worlds_a": 30,
+   "n_worlds_b": 30,
+   "noise": "noisy_scan",
+   "pair_taken_from": "H2",
+   "point": -6415.304666666667,
+   "pool": "v22_subtle",
+   "slice": "all",
+   "status": "ok"
+  },
+  {
+   "a": "agent_v2_vlm+glm-flash",
+   "b": "ocr_rules_book4_vlm",
+   "both_cells_complete": true,
+   "ci95": [
+    -9851.755333333333,
+    -2251.5313333333334
+   ],
+   "evidential_status": "post hoc, secondary (s.8); no decision",
+   "expected_worlds": 30,
+   "lost_worlds_a": [],
+   "lost_worlds_b": [],
+   "mean_a_shared": 9518.755,
+   "mean_b_shared": 15425.645666666667,
+   "mode": "strict_cap3",
+   "n_negative": 15,
+   "n_positive": 15,
+   "n_worlds": 30,
+   "n_worlds_a": 30,
+   "n_worlds_b": 30,
+   "noise": "noisy_scan",
+   "pair_taken_from": "H2",
+   "point": -5906.890666666666,
+   "pool": "v22_subtle",
+   "slice": "all",
+   "status": "ok"
+  },
+  {
+   "a": "agent_v2_fixed+glm-flash",
+   "b": "agent_v2_vlm+glm-flash",
+   "both_cells_complete": true,
+   "ci95": [
+    -2624.5796666666665,
+    1199.0513333333333
+   ],
+   "evidential_status": "post hoc, secondary (s.8); no decision",
+   "expected_worlds": 30,
+   "lost_worlds_a": [],
+   "lost_worlds_b": [],
+   "mean_a_shared": 4110.15,
+   "mean_b_shared": 4578.549,
+   "mode": "permissive",
+   "n_negative": 12,
+   "n_positive": 9,
+   "n_worlds": 30,
+   "n_worlds_a": 30,
+   "n_worlds_b": 30,
+   "noise": "noisy_scan",
+   "pair_taken_from": "H3",
+   "point": -468.399,
+   "pool": "v22_subtle",
+   "slice": "scan_classes",
+   "status": "ok"
+  },
+  {
+   "a": "agent_v2_fixed+glm-flash",
+   "b": "agent_v2_vlm+glm-flash",
+   "both_cells_complete": true,
+   "ci95": [
+    -3300.1793333333335,
+    955.1483333333333
+   ],
+   "evidential_status": "post hoc, secondary (s.8); no decision",
+   "expected_worlds": 30,
+   "lost_worlds_a": [],
+   "lost_worlds_b": [],
+   "mean_a_shared": 4110.15,
+   "mean_b_shared": 5086.963,
+   "mode": "strict_cap3",
+   "n_negative": 13,
+   "n_positive": 8,
+   "n_worlds": 30,
+   "n_worlds_a": 30,
+   "n_worlds_b": 30,
+   "noise": "noisy_scan",
+   "pair_taken_from": "H3",
+   "point": -976.813,
+   "pool": "v22_subtle",
+   "slice": "scan_classes",
+   "status": "ok"
+  }
+ ],
+ "convention": "delta = EL(a) - EL(b); positive means b is cheaper",
+ "generated_by": "scripts/build_v22_missing_cells_measured.py",
+ "schema": "malha-v22-missing-cells-measured-1",
+ "scorer_modes": [
+  "permissive",
+  "strict_cap3"
+ ],
+ "vlm_cells": [
+  {
+   "complete": true,
+   "completion_tokens": 11217,
+   "episodes_file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_subtle.jsonl",
+   "floors": [
+    {
+     "arm": "ocr_rules_vlm",
+     "fn": 63,
+     "fp": 2,
+     "mean_loss_permissive": 16713.284,
+     "mean_loss_strict_cap3": 16713.284,
+     "n_worlds_scored": 30,
+     "tp": 12
+    },
+    {
+     "arm": "ocr_rules_book4_vlm",
+     "fn": 60,
+     "fp": 2,
+     "mean_loss_permissive": 15425.645666666667,
+     "mean_loss_strict_cap3": 15425.645666666667,
+     "n_worlds_scored": 30,
+     "tp": 15
+    }
+   ],
+   "id": "vlm/v22_subtle/noisy_scan",
+   "images_cached": 600,
+   "images_planned": 600,
+   "noise": "noisy_scan",
+   "pool": "v22_subtle",
+   "post_hoc_requests": 65,
+   "prompt_tokens": 140877,
+   "reference_arm_rows_different_from_sealed": 0,
+   "reference_arm_rows_identical_to_sealed": 90
+  }
+ ],
+ "what": "POST HOC: cells measured after the freeze, kept outside the sealed episode files; no registered point, interval, decision or status changes"
+}

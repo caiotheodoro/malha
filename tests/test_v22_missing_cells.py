@@ -51,17 +51,22 @@ def test_shard_partition_and_arguments_match_the_runner():
     assert cfg.lane_seeds() == M.shard_seeds(list(range(701, 731)), 0, 2)
     assert a.quota_breaker == 2 and a.family == "glm-flash" and a.episodes == 1
     # same output layout as the committed launchers
-    assert str(M.shard_file(SUBTLE, 0, 2)) == (
+    assert str(M.lane_file(SUBTLE, 0, 2)) == (
         "results/v22/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/"
         "shard-00-of-02.jsonl")
-    assert (REPO / M.shard_file(FRONTIER, 0, 2)).exists()
+    assert (REPO / M.lane_file(FRONTIER, 0, 2)).exists()
+    # D081: the resume writes under the post hoc root, never into the lane directories
+    assert str(M.shard_file(SUBTLE, 0, 2)) == (
+        "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/"
+        "agent_v2_fixed+glm-flash/shard-00-of-02.jsonl")
+    assert "missing_cells/measured" in " ".join(M.runner_argv(FRONTIER, 0, 2))
 
 
 def test_vlm_counts_agree_with_the_integration_rule():
     integ = _load("integrate_v22")
     prices = M.token_prices()
     for cell in (c for c in M.CELLS if c["kind"] == "vlm"):
-        mine = M.vlm_cell(cell, prices)
+        mine = M.vlm_cell(cell, prices, measured=False)   # the lane cache alone
         ref = integ.vlm_cache_cell(REPO / M.vlm_cache_dir(cell), cell["pool"], cell["noise"])
         assert (mine["planned"], mine["ok"]) == (ref["n_scans"], ref["n_transcripts_ok"])
         assert mine["complete"] == ref["complete"]
@@ -70,7 +75,7 @@ def test_vlm_counts_agree_with_the_integration_rule():
 
 def test_frontier_cell_matches_committed_rows():
     c = M.agent_cell(FRONTIER)
-    rows = M.read_rows(REPO / M.shard_file(FRONTIER, 0, 2))
+    rows = M.read_rows(REPO / M.lane_file(FRONTIER, 0, 2))
     ok = {r["seed"] for r in rows if not M.is_error(r)}
     assert c["ok"] == len(ok) and c["missing"] == 30 - len(ok)
     st = c["shards"][0]
@@ -240,4 +245,161 @@ def test_dry_run_reports_what_the_caps_admit_and_spends_nothing(tree, monkeypatc
     assert M.cmd_run(_args(max_tokens=5_000, dry_run=True), launch) == M.EXIT_OK
     assert "admit 4 of 15 episodes in 1 launches" in capsys.readouterr().out
     assert not calls and not (tree / M.JOURNAL).exists()
-    assert not list(tree.glob("results/v22/glm_agent_shards/v22_subtle/**/*.jsonl"))
+    assert not list(tree.glob("results/v22/**/v22_subtle/**/*.jsonl"))
+
+
+# ------------------------------------------------- D081: overshoot, journal, prepare
+def test_guard_charge_follows_the_largest_unit_seen_in_this_run(tree, monkeypatch):
+    """Reference maximum is 0.10 USD / 1000 tokens. The first batch costs three
+    times that per episode. Charged at the reference alone, a cap of 2.0 would
+    admit a second batch (1.2 + 0.4) and end at 2.4; charged at the largest
+    unit seen (1.2 + 1.2) the run stops at 1.2."""
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    big = {"prompt_tokens": 2700, "completion_tokens": 300, "cost_usd": 0.30, "family": "glm-flash"}
+    launch, calls = _stub(lambda s, k: big)
+    assert M.cmd_run(_args(max_usd=2.0), launch) == M.EXIT_BUDGET
+    assert len(calls) == 1
+    jr = M.read_rows(tree / M.JOURNAL)
+    batch = next(j for j in jr if j.get("batch"))
+    assert batch["charged_usd"] == pytest.approx(0.4) and batch["batch_usd"] == pytest.approx(1.2)
+    assert jr[-1]["spent_usd"] == pytest.approx(1.2) and jr[-1]["spent_usd"] <= 2.0
+    # the same holds for a token cap
+    for f in tree.glob("results/v22/missing_cells/measured/**/*.jsonl"):
+        f.unlink()
+    assert M.cmd_run(_args(max_tokens=20_000), launch) == M.EXIT_BUDGET
+    assert len(calls) == 2  # 12000 measured; 12000 more would pass 20000
+
+
+def test_headroom_scales_the_charge_and_is_never_below_one(tree, monkeypatch, capsys):
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    launch, calls = _stub(lambda s, k: OK)
+    assert M.cmd_run(_args(max_usd=1.0, headroom=0.5), launch) == M.EXIT_USAGE
+    assert not calls and not (tree / M.JOURNAL).exists()
+    # 4 x 0.10 x 2.0 = 0.8 per batch: one batch fits under 1.0 (0.4 measured), a second does not
+    assert M.cmd_run(_args(max_usd=1.0, headroom=2.0), launch) == M.EXIT_BUDGET
+    assert len(calls) == 1
+    capsys.readouterr()
+    assert M.cmd_run(_args(max_usd=1.0, headroom=2.0, dry_run=True), launch) == M.EXIT_OK
+    assert "admit 4 of 11 episodes in 1 launches" in capsys.readouterr().out
+
+
+def test_journal_brackets_a_run_and_is_enough_to_resume(tree, monkeypatch):
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    launch, _ = _stub(lambda s, k: OK)
+    assert M.cmd_run(_args(max_usd=1.0), launch) == M.EXIT_BUDGET
+    assert M.cmd_run(_args(max_usd=10.0), launch) == M.EXIT_OK
+    jr = M.read_rows(tree / M.JOURNAL)
+    runs = sorted({j["run_id"] for j in jr}, key=[j["run_id"] for j in jr].index)
+    assert all("run_id" in j and "ts_utc" in j for j in jr)
+    first = [j for j in jr if j["run_id"] == runs[0]]
+    assert first[0]["event"] == "start" and first[-1]["event"] == "end"
+    assert first[0]["max_usd"] == 1.0 and first[0]["open_before"] == {SUBTLE["id"]: 30}
+    assert first[-1]["exit"] == M.EXIT_BUDGET and first[-1]["open_after"] == {SUBTLE["id"]: 22}
+    assert first[-1]["outcomes"] == {SUBTLE["id"]: "budget"}
+    last = [j for j in jr if j["run_id"] != runs[0]]
+    assert last[0]["open_before"] == {SUBTLE["id"]: 22}  # the second run starts where the first ended
+    assert last[-1]["open_after"] == {SUBTLE["id"]: 0} and last[-1]["exit"] == M.EXIT_OK
+    # per batch: what was charged before the launch and what it measured after
+    for j in jr:
+        if j.get("batch"):
+            assert j["charged_usd"] >= j["batch_usd"] and "pending_after" in j
+    # no journal line carries a credential-shaped field
+    assert "test-not-a-key" not in (tree / M.JOURNAL).read_text()
+
+
+def test_a_run_killed_mid_batch_resumes_without_repeating_a_world(tree, monkeypatch):
+    """The runner is killed after writing two rows of a batch and half of a
+    third line. The next invocation counts the two, ignores the torn line and
+    draws every remaining world exactly once."""
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    launch, _calls = _stub(lambda s, k: OK)
+
+    def killed(argv):
+        out = M.REPO / argv[argv.index("--out") + 1]
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open("a") as f:
+            for s in (701, 703):
+                f.write(json.dumps({"seed": s, "episode": 0, **OK}) + "\n")
+            f.write('{"seed": 705, "episode": 0, "prompt_to')
+        raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        M.cmd_run(_args(max_usd=10.0), killed)
+    jr = M.read_rows(tree / M.JOURNAL)
+    assert jr[-1]["event"] == "start"  # no end row: the journal shows the run did not finish
+    assert M.shard_status(SUBTLE, 0, 2)["ok"] == 2
+    # the stub, like the runner, starts its append on a fresh line after a torn one
+    p = tree / M.shard_file(SUBTLE, 0, 2)
+    p.write_text(p.read_text() + "\n")
+    assert M.cmd_run(_args(max_usd=10.0), launch) == M.EXIT_OK
+    for i in (0, 1):
+        ok = [r["seed"] for r in M.read_rows(tree / M.shard_file(SUBTLE, i, 2))]
+        assert sorted(ok) == M.shard_seeds(list(range(701, 731)), i, 2)
+    assert M.read_rows(tree / M.JOURNAL)[-1]["open_after"] == {SUBTLE["id"]: 0}
+
+
+def test_prepare_links_only_a_pool_that_matched_the_committed_hashes(tree, capsys):
+    pool = tree / "results/v22/pool/subtle/noisy_scan"
+    (pool / "seed701").rmdir()
+    pool.rmdir()
+    seen = []
+
+    def verify(rc):
+        def f(slice_name, noise, scratch, workers):
+            seen.append((slice_name, noise))
+            (scratch / slice_name / noise / "seed701").mkdir(parents=True, exist_ok=True)
+            return rc
+        return f
+
+    a = argparse.Namespace(cells=SUBTLE["id"], workers=1)
+    assert M.cmd_prepare(a, verify(1)) == M.EXIT_ERRORS  # a mismatch links nothing
+    assert not pool.exists() and seen == [("subtle", "noisy_scan")]
+    assert M.cmd_prepare(a, verify(0)) == M.EXIT_OK
+    assert pool.is_symlink() and (pool / "seed701").is_dir()
+    assert M.SCRATCH_POOL.as_posix() in str(pool.resolve().as_posix())
+    assert M.cmd_prepare(a, verify(1)) == M.EXIT_OK and len(seen) == 2  # present: not rebuilt
+    # the legacy pool has no generator here: reported, never fabricated
+    legacy = next(c for c in M.CELLS if c["pool"] == "legacy_v2")
+    assert M.cmd_prepare(argparse.Namespace(cells=legacy["id"], workers=1), verify(0)) == M.EXIT_USAGE
+    assert "not regenerable" in capsys.readouterr().err and len(seen) == 2
+
+
+def test_cloud_wrapper_refuses_without_the_credential_and_never_prints_it(tmp_path):
+    import os
+    import subprocess
+    sh = REPO / "scripts" / "v22_missing_cells_cloud.sh"
+    text = sh.read_text()
+    env = {k: v for k, v in os.environ.items() if k != M.KEY_ENV}
+    r = subprocess.run(["bash", str(sh), "--cells", SUBTLE["id"], "--max-usd", "1"],
+                       env=env, capture_output=True, text=True, check=False, cwd=tmp_path)
+    assert r.returncode == 2 and "nothing run" in r.stderr and r.stdout == ""
+    # the wrapper names the variable and never expands it into a command, a log or a file
+    assert f"KEY_ENV={M.KEY_ENV}" in text
+    assert "$OPENCODE_API_KEY" not in text and "${OPENCODE_API_KEY" not in text
+    assert "set -x" not in text and "git push" not in text and "git commit" not in text
+    for step in ("prepare", "run --dry-run", "v22_missing_cells.py run \"$@\"", "plan"):
+        assert step in text
+
+
+def test_resume_of_a_started_lane_copies_it_and_leaves_the_lane_untouched(tree, monkeypatch):
+    """A cell the lane had started: its rows are copied to the post hoc file
+    once, the runner continues there, the lane file keeps its bytes, and the
+    count uses each row once."""
+    monkeypatch.setenv(M.KEY_ENV, "test-not-a-key")
+    lane = tree / M.lane_file(SUBTLE, 0, 2)
+    lane.parent.mkdir(parents=True)
+    lane.write_text(json.dumps({"seed": 701, "episode": 0, **OK}) + "\n"
+                    + json.dumps({"seed": 703, "episode": 0, "error": "429",
+                                  "error_kind": "quota"}) + "\n")
+    before = lane.read_bytes()
+    assert M.shard_status(SUBTLE, 0, 2)["ok"] == 1
+    launch, _calls = _stub(lambda s, k: OK)
+    assert M.cmd_run(_args(max_usd=10.0), launch) == M.EXIT_OK
+    assert lane.read_bytes() == before
+    rows = M.read_rows(tree / M.shard_file(SUBTLE, 0, 2))
+    assert rows[:2] == M.read_rows(lane)
+    assert sorted(r["seed"] for r in rows if not M.is_error(r)) == M.shard_seeds(
+        list(range(701, 731)), 0, 2)                       # 701 was not drawn again
+    st = M.shard_status(SUBTLE, 0, 2)
+    assert st["ok"] == 15 and st["error_rows_by_kind"] == {"quota": 1}
+    assert sum(1 for j in M.read_rows(tree / M.JOURNAL) if j.get("seeded_from_lane")) == 1

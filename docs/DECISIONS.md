@@ -3575,6 +3575,55 @@ Reversal clause: delete `scripts/hf_cross_gzip.py`,
 `docs/HF_CROSS_GZIP.md` and the two Makefile targets, and keep this entry; the
 D079 limit then stands as written.
 
+## D090 (wave-4 lane `full-green-ci`; entry written by the integration) — a second hosted job compiles the paper, each hosted job has its own committed receipt, and the full tier checks the paper preflight (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored and no registered point,
+interval, decision or status changes. The lane wrote no entry so that its
+hosted receipts would stay about its own tree; this one records what it
+changed. No number is repeated here; step counts and test counts are in the
+receipts under `results/ci/`.
+
+- **Second hosted job.** `.github/workflows/repro.yml` gains `fresh-clone-tex`
+  on `ubuntu-22.04` with the distribution's TeX Live and poppler. It runs the
+  `full` tier, so `make arxiv-check` is no longer verified on one machine
+  only. The first job is unchanged (extended tier, no TeX).
+- **The full tier checks the preflight.** `scripts/ci_validate.py` adds
+  `paper_preflight_check` (`make paper-preflight-check`) to the `full` tier.
+  D096 adds the same step; one copy is kept.
+- **One committed receipt per hosted job.**
+  `results/ci/github_actions_receipt.json` (extended) and
+  `results/ci/github_actions_full_receipt.json` (full). `observe
+  --fetch-receipt` stores each job's uploaded file byte for byte and refuses
+  one that names another commit or a tier no job runs. `check --require-all`
+  (`make ci-receipt-check-all`) also fails when the local receipt or a hosted
+  one is absent; `make ci-fetch` fails unless the head is green and every
+  job's receipt was stored.
+- **Preflight wording.** `scripts/paper_preflight.py` prints passes, failures
+  and observations as three counts. An observation gates nothing and is no
+  longer counted as a check that holds.
+- **Closing procedure.** `docs/CI-COVERAGE.md`, "Closing a branch head". A
+  receipt is about the tracked tree without `results/ci/`, so any later
+  commit that changes another file makes every committed receipt stale, and
+  `check` says so.
+
+What this does not show. The hosted TeX job passes only while the runner's
+TeX packages are the ones that wrote the committed arXiv manifest and
+preflight report; neither hosted job has `tectonic`. The receipts the lane
+committed are about the lane's tree and are replaced at the integrated head;
+whether that was done, and for which receipts, is in
+`docs/W4_INTEGRATION_REPORT.md`. A defect the lane found and did not fix
+stays: `dirty()` in `scripts/ci_validate.py` can misread the first line of
+`git status --porcelain` and report an unstaged change under `results/ci/`
+as a dirty tree. It errs toward a red receipt, never a green one.
+
+Reversal clause: delete the `fresh-clone-tex` job, the
+`paper_preflight_check` step, `ACTIONS_RECEIPTS`, the `ci-fetch` and
+`ci-receipt-check-all` targets and the static-row test in
+`tests/test_paper_preflight.py`; `results/ci/github_actions_full_receipt.json`
+is then removed with them and D080 stands as it was.
+
 ## D091 (wave-4 lane `missing-cells-depth`) — POST HOC: three open cells advanced and none completed; guard gains a canary launch, an overshoot record and a journal check; frontier readings computed outside the lane (2026-12-01)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no

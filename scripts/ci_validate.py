@@ -22,7 +22,6 @@ passed and the tracked tree is unchanged afterwards.
 The receipt names the commit it was run on. It is committed in a later
 commit, so `check` compares content, not commit ids: the receipt holds a hash
 of the tracked tree without `results/ci/`, and `check` recomputes it at HEAD.
-A receipt for another tree is reported as stale, never as a pass. Two receipts
 A receipt for another tree is reported as stale, never as a pass. Three receipts
 can be committed: `validation_receipt.json`, written by `run` on this machine,
 and one per job of the workflow (`github_actions_receipt.json` for the extended

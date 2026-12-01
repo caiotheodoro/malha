@@ -109,10 +109,6 @@ blocking. Each is taken up here.
   provider-backed arm are in no tier.
 - The hosted runners resolve `.python-version` to the interpreter they find;
   each receipt records which (`tools.python`).
-- No decision entry was written on this branch, so the decision range printed
-  in the paper, the PDFs and the arXiv manifest are untouched. D080 is the
-  entry for the receipt mechanism. The integration should add one for the
-  second job, the `full` tier's new step and the per-job receipts; its reversal
-  clause is to delete the `fresh-clone-tex` job, the `paper_preflight_check`
-  step, `ACTIONS_RECEIPTS`, the two Makefile targets and the new test in
-  `tests/test_paper_preflight.py`.
+- The lane wrote no decision entry, so that its hosted receipts stayed about
+  its own tree. The integration wrote it: `docs/DECISIONS.md` D090, with the
+  reversal clause. D080 is the entry for the receipt mechanism.

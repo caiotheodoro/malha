@@ -5283,7 +5283,7 @@ Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
 
-## D110 (wave-6 lane `seed521-adoption-decision`) — POST HOC: a rule for the seed-521 draft is written before its build; retroactive use is rejected on principle; the build that would decide adoption under `src/` and the design of record did NOT complete, so those two verdicts are pending; nothing is adopted (2026-12-01)
+## D110 (wave-6 lane `seed521-adoption-decision`) — POST HOC: a rule for the seed-521 draft is written before its build; retroactive use is rejected on principle; the lane's own build did NOT complete; the build run at integration returns defer for adoption under `src/` and retain for the design of record, and its anchor does not hold; nothing is adopted (2026-12-01)
 
 Post-freeze entry, exploratory, continuing D084, D094 and D099. No frozen
 file is edited: nothing under `src/`, no `PRE-REGISTRATION*.md`,
@@ -5309,15 +5309,31 @@ procedure, its protocol, and the measurement it needs.
   (`decision_by_rule`):
   - `retroactive_use`: reject (on principle; the rule returns this for any
     readings)
-  - `src_adoption_now`: pending
-  - `design_of_record`: pending
-- **The artifact is not committed.** The full build was started and stopped
-  before it finished, on a machine shared with many other jobs. Every
-  sentence below that cites a field of `ADOPTION.json` describes what the
-  build measures, not a result. No reading of the full build is reported.
-  Until `make seed521-adoption` completes and a dated entry states what
-  `decide()` returns, the state of the design is D099's: not adopted, no
-  verdict.
+  - `src_adoption_now`: defer
+  - `design_of_record`: retain
+- **The artifact was built at integration, not by the lane.** The lane's
+  full build was started and stopped before it finished, on a machine shared
+  with many other jobs, and the lane committed no artifact and wrote
+  "pending" for the two verdicts above. The wave-6 integration ran the
+  unchanged `scripts/v3x_adoption.py build` at the lane's commit, twice, and
+  committed `results/v3x_seed521/ADOPTION.json`; the two verdicts above are
+  what `decide()` returned and replace the lane's "pending" (D120 records
+  the edit). The protocol file and the script are the lane's, unchanged
+  (`protocol.hashed_files_changed_since_the_protocol`).
+- **The anchor does not hold, and that is reported, not explained away.**
+  `retroactive_readings.X1_anchor` is false: the frozen generator's worlds,
+  read by the frozen engine in this build, do not reproduce every committed
+  clean row
+  (`registered_pool_designs.*.frozen_generator_worlds.committed_rows_reproduced_by_the_frozen_engine`).
+  By the rule written before the build, `retroactive_use.on_evidence` is
+  therefore "not interpreted", and the rejection of retroactive use rests on
+  D056 alone. The rule does not make the other two verdicts depend on the
+  anchor; a reader should weigh `defer` and `retain` knowing the frozen side
+  of the comparison is not shown to be the committed pool row for row. The
+  cause of the unreproduced rows is not established here (D120 says what
+  the integration looked at). `src_adoption_now` is deferred on the
+  preconditions alone (`decision_by_rule.src_adoption_now.preconditions_unmet`);
+  no design reading is false or unmeasured.
 - **Retroactive use is rejected on two grounds kept apart.** On principle:
   D056 rejected re-gating a registered pool with an amended oracle, and
   stands. On evidence (`retroactive_readings`): the draft engine, reading the

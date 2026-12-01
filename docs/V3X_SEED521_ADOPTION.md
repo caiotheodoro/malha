@@ -1,6 +1,6 @@
 # Seed-521 draft: adopt, reject or defer
 
-Status: **exploratory, post hoc, nothing adopted; the full build has not completed, so two of the three verdicts are not yet computed** (§0); (`docs/DECISIONS.md`, lane
+Status: **exploratory, post hoc, nothing adopted; the artifact was built at the wave-6 integration and its anchor does not hold** (§0); (`docs/DECISIONS.md`, lane
 `seed521-adoption-decision`). Nothing under `src/` changed, no frozen or
 sealed file was edited, no committed row was rewritten and no agent was run.
 Seeds 601–660 and 701–730 are rebuilt and read here as a design check; that
@@ -15,14 +15,21 @@ artifact. The rule is `decide()` in the script and
 
 ## 0. State of this checkpoint
 
-The rule, the protocol, the script and the tests are committed. The artifact
-`results/v3x_seed521/ADOPTION.json` is **not**: the full build was started on
-a machine shared with many other jobs and was stopped before it finished. No
-reading of the full build is reported anywhere, and none is to be inferred
-from this note. `retroactive_use` is rejected by the rule whatever the
-readings are (D056); the other two verdicts are `PENDING` until
-`make seed521-adoption` completes. The sections below describe what the
-artifact will hold; the tests that read it skip while it is absent.
+The rule, the protocol, the script and the tests are the lane's. The lane's
+own full build was started on a machine shared with many other jobs and was
+stopped before it finished; the lane committed no artifact and wrote
+`PENDING` for two verdicts. The wave-6 integration ran the unchanged
+`make seed521-adoption` build at the lane's commit and committed
+`results/v3x_seed521/ADOPTION.json` (D110 as amended, D120). The verdicts in
+§1 are the ones `decide()` returned.
+
+**The anchor of §2 does not hold** (`retroactive_readings.X1_anchor` is
+false): the frozen–frozen cell does not reproduce every committed clean row
+(`registered_pool_designs.*.frozen_generator_worlds.committed_rows_reproduced_by_the_frozen_engine`
+gives the count per arm). By the rule, `retroactive_use.on_evidence` is not
+interpreted and the rejection rests on D056 alone. The rule does not tie the
+other two verdicts to the anchor; read them with that in mind. The cause is
+not established.
 
 ## 1. The verdicts
 
@@ -33,8 +40,8 @@ not get the same answer.
 | Question | Verdict by rule | Field |
 |---|---|---|
 | `retroactive_use` | **REJECT** | `decision_by_rule.retroactive_use` |
-| `src_adoption_now` | **PENDING** | `decision_by_rule.src_adoption_now` |
-| `design_of_record` | **PENDING** | `decision_by_rule.design_of_record` |
+| `src_adoption_now` | **DEFER** | `decision_by_rule.src_adoption_now` |
+| `design_of_record` | **RETAIN** | `decision_by_rule.design_of_record` |
 
 - `retroactive_use`: reading, gating or scoring a committed pool with the
   draft engine or the overlay oracle. Rejected on principle (D056, which

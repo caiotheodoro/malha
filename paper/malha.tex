@@ -120,6 +120,7 @@
 % tag state and decision range: generated from results/provenance/tag_audit.json
 \input{tables/provenance_macros}
 \input{tables/prereg_v3_proof_macros}
+\input{tables/prereg_v3_anchor_macros}
 % ---------------------------------------------------------------------------
 
 \title{Priced, not passed: what accounting agents actually lose\\in a SPED-native audit environment}
@@ -1856,8 +1857,9 @@ before the regenerated pools were built, in the private development repository, 
 it had not been pushed when it was made. The audit finds the tag itself as
 Table~\ref{tab:provtags} states, so a reader checks the freeze by content hash and
 not by date; like \texttt{prereg-v2} it is not an immutable public timestamp.
-\prvThreeEvidence{} The owner-side steps that would raise that level, and the ones that
-must not be taken, are in \path{docs/PREREG_V3_TAG_RUNBOOK.md}. Two decision entries
+\prvThreeEvidence{} \prvAnchorThree{} How that level was reached, the steps left to the
+repository owner and the ones that must not be taken are in
+\path{docs/PREREG_V3_TAG_RUNBOOK.md}. Two decision entries
 follow the freeze: D053 (generator 2.2 and the integration choices made at the
 freeze) and D054 (the failed oracle guard, the agent cells as they stood when the provider limit
 first stopped them, the ruling

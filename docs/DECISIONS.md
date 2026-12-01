@@ -3745,3 +3745,102 @@ reviewer has guessed and the question must change, the recorded guesses stay
 and are reported with the question they answered. If the evidence is rebuilt,
 the live record is stale by its own check and must be re-observed on a
 complete pool before a reviewer starts.
+
+## D093 (wave-4 lane `preregv3-provenance`) — POST HOC: the recorded `prereg-v3` objects are committed and verified, the hosting service's clock is read as an upper bound, and the wording gate reads sentence pairs; nothing was tagged and the registration is still not dated (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
+sealed result input and no earlier entry of this file. No episode was run or
+rescored and no result number changes. **No tag was created, signed, moved,
+deleted or pushed, no date was set by hand, and nothing was sent to a
+timestamping service, a deposit or a venue.** Counts and times are in the
+generated files named below, not here.
+
+- **What D083 left open.** D083 gave the record a proof at the level
+  `content_hash_only` and said that the recorded tag and commit objects were
+  held by nobody but the owner. Three things were open: whether those objects
+  still existed anywhere, whether any clock other than the authors' had seen
+  the registration text, and the gate's stated blind spot (the registration
+  named in one sentence and dated in the next).
+- **The objects existed, and are now in the tree.** The development checkout
+  on the machine the v2.2 measurements were run from still held
+  `refs/tags/prereg-v3`, and its object is the recorded one. `export` (D083,
+  runbook case A1) read the tag object, the commit object and the tree
+  objects on the paths to the registration, the contrasts and the designs
+  into `results/provenance/prereg_v3_objects.json`. It reads with
+  `rev-parse` and `cat-file` and writes nothing into that checkout.
+  `verify --write` then recomputed every identifier from the bundle with the
+  standard library: the level in `results/provenance/prereg_v3_proof.json` is
+  `recorded_objects_verified`, with every object check passing. What that
+  shows: the recorded tag and commit identifiers are hashes over this
+  registration text, these contrasts, these designs, the recorded parent and
+  the recorded times, and the committed content of the recorded commit has no
+  pool directory and no episode file. The bundle holds no file content.
+- **Why this lane committed it and did not leave it to the owner.** D083 made
+  the step the owner's because the bundle discloses the author line of the
+  recorded commit and the file names of its top directories. Both were
+  compared with the public branch before the commit: the author line is the
+  hosting service's no-reply address, which is already the author line of
+  commits on the public remote, and every name in the bundle is a path
+  component of the tracked tree. `tests/test_prereg_v3_proof.py` keeps the
+  second comparison, the shape of the address and the absence of any blob or
+  signature as tests. The tag object's message is the authors' sentence that
+  the text was frozen before the pools; it sits inside the bundle as part of
+  what is hashed and is not a finding of the proof.
+- **What the bundle does not do.** It is not a date. The times in the objects
+  were written by the authors' machine, and a commit says nothing about a
+  working directory. `not_shown` in the proof file still lists when the
+  registration was written, whether it preceded any world or run, and what was
+  in the working directory outside the commit; the generated paper sentence
+  (`\prvThreeEvidence`) says the times are not an independent date. The ref
+  `prereg-v3` is still absent from every clone and from the remote, and the
+  tag audit (`results/provenance/tag_audit.json`) is unchanged.
+- **The one clock that is not the authors'.**
+  `scripts/prereg_v3_remote_anchor.py observe` reads the hosting service's
+  log of ref creations and pushes and writes to
+  `results/provenance/prereg_v3_remote_anchor.json` the first entry whose
+  commit holds the registration text as the recorded blob, together with the
+  refs that are older in the log and whether their histories hold the file
+  (none does). That entry is an upper bound on when the text existed. It is
+  later than the recorded tagger time, so it cannot confirm that time, and
+  the commit it names also holds the pool manifests and the result shards.
+  **This is a negative result for ordering and is reported as one:** no
+  third-party clock places the registration ahead of any measurement, and
+  none can now be made to. The paper carries the generated sentence
+  `\prvAnchorThree` after `\prvThreeEvidence`. `check` (offline, in
+  `make provenance-gate`) re-derives from the clone the blob at that commit,
+  the measurement files in it and the absence of the registration from the
+  older refs; the service's timestamps can only be re-read from the service.
+- **Wording gate.** A sentence that dates something without attribution,
+  directly after a sentence that names the v3 registration, is now refused;
+  an attribution in either sentence clears it. The two release READMEs
+  (`release/hf-v2.2/README.md`, `release/v22-exploratory/README.md`) are added
+  to the files read. No existing sentence had to change for either rule.
+- **A defect found in D083's tool.** `export` crashed on a `python3` older
+  than 3.11 (`datetime.UTC`) before printing any check, and the runbook names
+  `python3` for that command. Fixed; a test holds it.
+- **Limits.** The bundle was read from a checkout on a shared machine, not
+  handed over by the owner; what vouches for it is that it hashes to the
+  identifiers that were already committed in the sealed record, not where it
+  came from. Git identifiers are SHA-1. The anchor is the service's log as
+  returned on the observation date to a token with read access; a ref the
+  service no longer lists, or a copy of the text in another repository, is not
+  covered, and a reader without access cannot re-read it. The pair rule looks
+  one sentence back; a date two sentences away, or worded outside the listed
+  shapes, still passes. The paper changed by one generated sentence and one
+  reworded sentence, so the PDFs, the arXiv package manifest and the preflight
+  report were regenerated; the release and Hugging Face indexes were not
+  rebuilt by this lane.
+
+Reversal clause: to withdraw the bundle, delete
+`results/provenance/prereg_v3_objects.json` and run
+`scripts/prereg_v3_proof.py verify --write`; the level returns to
+`content_hash_only` (a test holds that this is a pass, not a failure) and the
+paper sentence changes with it. To withdraw the anchor, delete
+`scripts/prereg_v3_remote_anchor.py`, its test, the anchor file, its macro
+file, the `Makefile` line and the `\input` and `\prvAnchorThree` in the paper.
+To withdraw the pair rule, remove the branch marked D093 in
+`wording_problems`. Keep this entry in every case. If the owner pushes the
+original tag object or adds a signed attestation (runbook cases A2 and B),
+report it as new, in a new entry; neither turns the bundle or the anchor into
+a date.

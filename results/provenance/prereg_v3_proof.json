@@ -13,7 +13,7 @@
   "recorded_tagger_date": "2026-11-30T06:19:23Z",
   "recorded_pushed": false
  },
- "evidence_level": "content_hash_only",
+ "evidence_level": "recorded_objects_verified",
  "evidence_levels": [
   "record_mismatch",
   "content_hash_only",
@@ -160,20 +160,135 @@
   "note": "The generator is deterministic, so these links bind the measured pools to the registered designs by content. They do not order anything in time."
  },
  "objects": {
-  "supplied": false,
+  "supplied": true,
   "file": "results/provenance/prereg_v3_objects.json",
-  "verified": false,
-  "checks": [],
-  "note": "No object bundle is in the tree. The recorded tag, commit, tree and parent identifiers cannot be recomputed from anything here."
+  "bundle_sha256": "376a2bcff9ecd62919cab389947eb40e821913dea4fb470d76f18b047333db78",
+  "n_objects": 6,
+  "verified": true,
+  "checks": [
+   {
+    "id": "objects_self_hash",
+    "what": "every object in the bundle hashes to the identifier it is filed under",
+    "recorded": 6,
+    "recomputed": 6,
+    "ok": true
+   },
+   {
+    "id": "tag_object",
+    "what": "the recorded tag object is in the bundle and hashes to its identifier",
+    "recorded": "301e2b3118b1b9a5cff44b753081c7b0c6efa9b4",
+    "recomputed": "301e2b3118b1b9a5cff44b753081c7b0c6efa9b4",
+    "ok": true
+   },
+   {
+    "id": "tag_points_at_commit",
+    "what": "the tag object names the recorded commit",
+    "recorded": "23e95a464fa9e5dc2cddcd1c0f0b367af9085a6e",
+    "recomputed": "23e95a464fa9e5dc2cddcd1c0f0b367af9085a6e",
+    "ok": true
+   },
+   {
+    "id": "tag_name",
+    "what": "the tag object carries the tag name",
+    "recorded": "prereg-v3",
+    "recomputed": "prereg-v3",
+    "ok": true
+   },
+   {
+    "id": "tagger_date",
+    "what": "tagger time written in the tag object (set by the tagger's clock; not an independent time)",
+    "recorded": "2026-11-30T06:19:23Z",
+    "recomputed": "2026-11-30T06:19:23Z",
+    "ok": true
+   },
+   {
+    "id": "commit_object",
+    "what": "the recorded commit object is in the bundle and hashes to its identifier",
+    "recorded": "23e95a464fa9e5dc2cddcd1c0f0b367af9085a6e",
+    "recomputed": "23e95a464fa9e5dc2cddcd1c0f0b367af9085a6e",
+    "ok": true
+   },
+   {
+    "id": "commit_tree",
+    "what": "the commit names the recorded tree",
+    "recorded": "9d4b161e034aac5e81302fe9f5d85a08dfde4630",
+    "recomputed": "9d4b161e034aac5e81302fe9f5d85a08dfde4630",
+    "ok": true
+   },
+   {
+    "id": "commit_parent",
+    "what": "the commit names the recorded parent",
+    "recorded": "eb459c23cb6a38072a59aa8cd5a6ab802c603cdc",
+    "recomputed": "eb459c23cb6a38072a59aa8cd5a6ab802c603cdc",
+    "ok": true
+   },
+   {
+    "id": "commit_date",
+    "what": "committer time written in the commit object (set by the committer's clock; not an independent time)",
+    "recorded": "2026-11-30T06:19:10Z",
+    "recomputed": "2026-11-30T06:19:10Z",
+    "ok": true
+   },
+   {
+    "id": "tree_holds:PRE-REGISTRATION-V3.md",
+    "what": "the recorded tree holds PRE-REGISTRATION-V3.md with the bytes that are in this tree",
+    "recorded": "adea52977a99763e6f4f70ac7bbfff49c73c2c9e",
+    "recomputed": "adea52977a99763e6f4f70ac7bbfff49c73c2c9e",
+    "ok": true,
+    "path": "PRE-REGISTRATION-V3.md"
+   },
+   {
+    "id": "tree_holds:results/v22/prereg_v3_contrasts.json",
+    "what": "the recorded tree holds results/v22/prereg_v3_contrasts.json with the bytes that are in this tree",
+    "recorded": "46972e7d8fb6b46897b97b7dae0e78644976952c",
+    "recomputed": "46972e7d8fb6b46897b97b7dae0e78644976952c",
+    "ok": true,
+    "path": "results/v22/prereg_v3_contrasts.json"
+   },
+   {
+    "id": "tree_holds:results/v22/design/confirmatory_601_660.json",
+    "what": "the recorded tree holds results/v22/design/confirmatory_601_660.json with the bytes that are in this tree",
+    "recorded": "3454fd40a5c6654ff394b72f309ebe809a4a041d",
+    "recomputed": "3454fd40a5c6654ff394b72f309ebe809a4a041d",
+    "ok": true,
+    "path": "results/v22/design/confirmatory_601_660.json"
+   },
+   {
+    "id": "tree_holds:results/v22/design/smoke_101_105.json",
+    "what": "the recorded tree holds results/v22/design/smoke_101_105.json with the bytes that are in this tree",
+    "recorded": "5fe93d7c02be30defb67d30d2f8d700d3ad68e39",
+    "recomputed": "5fe93d7c02be30defb67d30d2f8d700d3ad68e39",
+    "ok": true,
+    "path": "results/v22/design/smoke_101_105.json"
+   },
+   {
+    "id": "tree_holds:results/v22/design/subtle_701_730.json",
+    "what": "the recorded tree holds results/v22/design/subtle_701_730.json with the bytes that are in this tree",
+    "recorded": "9a837ff701e51aa27e548c7da03ad80c3281ead5",
+    "recomputed": "9a837ff701e51aa27e548c7da03ad80c3281ead5",
+    "ok": true,
+    "path": "results/v22/design/subtle_701_730.json"
+   },
+   {
+    "id": "tree_has_no_pool",
+    "what": "the recorded tree has no results/v22/pool and no results/v22/episodes_* entry (committed content only; a working directory is not in a tree)",
+    "recorded": [],
+    "recomputed": [],
+    "ok": true
+   }
+  ],
+  "note": "A verified bundle shows that the recorded identifiers are hashes over this registration text, these contrasts and these designs, over the recorded parent and over the times the authors' machine wrote. It does not show when that was."
  },
  "shown": [
   "the registration text, the registered contrasts and the designs in the tree are the ones the record describes",
-  "the pool manifests name the recorded design digests"
+  "the pool manifests name the recorded design digests",
+  "the recorded tag and commit identifiers are hashes over that content, the recorded parent and the recorded times",
+  "the committed content of the recorded tree has no pool directory and no episode file"
  ],
  "not_shown": [
-  "that the recorded commit or tag identifier names this content",
-  "when the registration was written, tagged or committed",
-  "that it preceded the generation of any world or the run of any arm"
+  "when the registration was written, tagged or committed (object times are the authors' clock)",
+  "that it preceded the generation of any world or the run of any arm",
+  "what was in the authors' working directory outside the commit"
  ],
  "date_statement": "No evidence level this script can reach turns the tagging time into something a reader can check. An unattributed sentence that the v3 registration was frozen before the pools existed is refused by `verify --check` at every level."
 }

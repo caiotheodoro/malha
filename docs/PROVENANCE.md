@@ -79,6 +79,23 @@ Read the table before any sentence elsewhere that names a tag.
   holds the current evidence level, the steps only the owner can take, the
   steps nobody should take, and the sentences the wording gate refuses. None
   of this makes the tagging time something a reader can check.
+- **The recorded objects are in the tree; the tag is still not on the remote.**
+  The entry of `docs/DECISIONS.md` whose heading names the wave-4 lane
+  `preregv3-provenance` committed the raw tag, commit and tree objects of the
+  record as `results/provenance/prereg_v3_objects.json`, read from the
+  development checkout that still held them. The proof recomputes the recorded
+  identifiers from those bytes, so the identifiers are shown to name the
+  registration text, the contrasts and the designs in this tree, and the
+  committed content of that commit is shown to hold no pool directory. The tag
+  audit above is unchanged by this: no ref named `prereg-v3` exists in a clone
+  or on the remote, and none was created.
+- **One clock here is not the authors'.**
+  `scripts/prereg_v3_remote_anchor.py` reads the hosting service's ref log
+  and records in `results/provenance/prereg_v3_remote_anchor.json` the first
+  entry whose commit holds the registration text. That entry is an upper
+  bound on when the text existed. The commit it names also holds pool
+  manifests and result shards, so the service's clock does not order the
+  registration ahead of any measurement, and the file says so.
 
 To re-observe, with the remote queried:
 

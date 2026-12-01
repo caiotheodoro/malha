@@ -1,0 +1,63 @@
+{
+ "schema": "malha-prereg-v3-remote-anchor/1",
+ "what": "The first entry of the hosting service's own ref log whose commit holds the v3 registration text as the recorded blob. Written by scripts/prereg_v3_remote_anchor.py observe --write; not edited by hand. The timestamps are the service's; everything else is re-derived from the clone by `check`.",
+ "service": {
+  "name": "GitHub",
+  "repo": "caiotheodoro/malha",
+  "endpoint": "GET /repos/caiotheodoro/malha/activity",
+  "observed_at_utc": "2026-12-01T02:15:17Z",
+  "entries_read": 100,
+  "authenticated": true
+ },
+ "registration": {
+  "file": "PRE-REGISTRATION-V3.md",
+  "recorded_blob_sha": "adea52977a99763e6f4f70ac7bbfff49c73c2c9e",
+  "recorded_tagger_date": "2026-11-30T06:19:23Z",
+  "recorded_pushed": false
+ },
+ "first_arrival": {
+  "timestamp": "2026-11-30T15:24:15Z",
+  "ref": "refs/heads/v22-exploratory-snapshot",
+  "activity_type": "branch_creation",
+  "commit": "133e9ccf089d15570fb1062b6a7168e42dc2c719",
+  "blob_at_commit": "adea52977a99763e6f4f70ac7bbfff49c73c2c9e",
+  "measured_files_in_same_commit": {
+   "pool_manifests": 2,
+   "result_shard_files": 3043
+  }
+ },
+ "earlier_refs": [
+  {
+   "ref": "refs/heads/main",
+   "entries": 42,
+   "last_timestamp": "2026-11-30T06:49:06Z",
+   "last_after": "9a4f9f382e71343a59dfec393aa1ef1fe8f6a942",
+   "force_pushes": 0,
+   "commits_touching_registration": 0
+  },
+  {
+   "ref": "refs/heads/v21-backup-snapshot",
+   "entries": 12,
+   "last_timestamp": "2026-11-29T18:40:54Z",
+   "last_after": "6bf8ddb9115bf04a94840b443fa80c15328de804",
+   "force_pushes": 0,
+   "commits_touching_registration": 0
+  },
+  {
+   "ref": "refs/heads/v21-corrected-snapshot-20261129",
+   "entries": 3,
+   "last_timestamp": "2026-11-30T05:05:42Z",
+   "last_after": "72bc7df6eb3b4360137f7c09dbaba0faa4900ad8",
+   "force_pushes": 0,
+   "commits_touching_registration": 0
+  }
+ ],
+ "earlier_entries_not_readable": [],
+ "hours_after_recorded_tagger_date": 9.08,
+ "limits": [
+  "An upper bound only: the text existed no later than the first arrival. It is not the date of the registration and it does not confirm the recorded tagger time.",
+  "The log is read as the service returned it on the observation date, with the access the token had. A ref the service no longer lists, or another repository, is not covered.",
+  "Earlier refs are checked through the history of their last logged commit and of the commit before each logged force push.",
+  "The timestamps cannot be recomputed from the tree; a reader re-reads them from the service."
+ ]
+}

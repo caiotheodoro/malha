@@ -37,8 +37,10 @@ def _tree_files() -> list[str]:
     return out
 
 
-def _copy(tmp: Path) -> Path:
-    for rel in _tree_files():
+def _copy(tmp: Path, objects: bool = True) -> Path:
+    """The files the proof reads, without git. `objects=False` leaves the committed bundle out:
+    the tree as it stood before D093, and the right start for a made repository with its own record."""
+    for rel in _tree_files() + ([P.OBJECTS] if objects else []):
         if (REPO / rel).is_file():
             (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(REPO / rel, tmp / rel)
@@ -46,17 +48,59 @@ def _copy(tmp: Path) -> Path:
 
 
 # ----------------------------------------------------------------- the committed tree
-def test_committed_tree_passes_and_is_content_hash_only():
+def test_committed_tree_passes_with_the_recorded_objects_and_still_no_date():
     assert P.problems(REPO, live=False) == []
     p = json.loads((REPO / P.PROOF).read_text())
-    # No object bundle is committed, so the level cannot be above content hashes, and the
-    # proof must say what that leaves unshown.
-    assert (REPO / P.OBJECTS).exists() is p["objects"]["supplied"]
-    if not p["objects"]["supplied"]:
-        assert p["evidence_level"] == "content_hash_only"
-        assert any("when the registration was written" in s for s in p["not_shown"])
+    # D093 committed the recorded objects. The level follows from them, and the proof must
+    # still say that no date is shown.
+    assert (REPO / P.OBJECTS).exists() and p["objects"]["supplied"] and p["objects"]["verified"]
+    assert p["evidence_level"] == "recorded_objects_verified"
+    assert [r["id"] for r in p["objects"]["checks"] if not r["ok"]] == []
+    assert any("when the registration was written" in s for s in p["not_shown"])
+    assert any("preceded the generation" in s for s in p["not_shown"])
+    assert "not an independent date" in P.evidence_sentence(p)
     assert p["content"]["n_ok"] == p["content"]["n"] > 0
     assert p["chain"]["n_ok"] == p["chain"]["n"] > 0
+
+
+def test_without_the_bundle_the_tree_is_content_hash_only(tmp_path):
+    """The reversal clause of D093: delete the bundle and the level is the earlier one, not a failure."""
+    root = _copy(tmp_path, objects=False)
+    p = P.build_proof(root)
+    assert p["evidence_level"] == "content_hash_only" and not p["objects"]["supplied"]
+    assert any("identifier names this content" in s for s in p["not_shown"])
+
+
+def test_committed_bundle_holds_objects_only_and_discloses_nothing_the_tree_does_not():
+    objs = P.load_bundle((REPO / P.OBJECTS).read_bytes())
+    rec = json.loads((REPO / P.RECORD).read_text())
+    kinds = sorted(k for k, _ in objs.values())
+    assert kinds.count("tag") == 1 and kinds.count("commit") == 1 and "blob" not in kinds
+    assert all(P.object_sha(k, body) == sha for sha, (k, body) in objs.items())
+    assert rec["tag_object_sha"] in objs and rec["commit_sha"] in objs and rec["tree_sha"] in objs
+    # file and directory names in the bundle are all path components of this tree
+    if HAVE_GIT:
+        tracked = subprocess.run(["git", "-C", str(REPO), "ls-files"], capture_output=True, text=True,
+                                 check=True).stdout.splitlines()
+    else:
+        tracked = [str(f.relative_to(REPO)) for f in REPO.rglob("*") if ".git" not in f.parts]
+    comps = {part for f in tracked for part in f.split("/")}
+    names = {n for k, body in objs.values() if k == "tree" for n in P.parse_tree(body)}
+    assert names and names - comps == set()
+    # one identity, and it is the hosting service's no-reply address, not a mailbox
+    idents = {ln.rsplit(" ", 2)[0] for k, body in objs.values() if k in ("tag", "commit")
+              for key in ("author", "committer", "tagger") for ln in P.parse_headers(body).get(key, [])}
+    assert len(idents) == 1 and next(iter(idents)).endswith("@users.noreply.github.com>")
+    # no signature in either object: the tag was not signed, then or since
+    assert not [1 for k, body in objs.values() if k in ("tag", "commit") and b"-----BEGIN" in body]
+
+
+def test_scripts_run_on_the_python_the_runbook_names():
+    """The runbook calls `python3 scripts/prereg_v3_proof.py export`; `datetime.UTC` needs 3.11 and the
+    export crashed on an older python3 before it could verify anything (found in D093)."""
+    for name in ("prereg_v3_proof.py", "prereg_v3_remote_anchor.py"):
+        assert "dt.UTC" not in (REPO / "scripts" / name).read_text()
+    assert P.ident_utc("T <t" + "@example.invalid> 0 +0000") == "1970-01-01T00:00:00Z"
 
 
 def test_proof_is_the_same_bytes_without_git(tmp_path):
@@ -144,17 +188,17 @@ def test_pool_under_another_design_breaks_the_chain(tmp_path):
     man["design_sha256"] = "0" * 64
     f.write_text(json.dumps(man))
     p = P.build_proof(root)
-    assert p["evidence_level"] == "content_hash_only"          # the record itself still matches
+    assert p["evidence_level"] == "recorded_objects_verified"  # the record and its objects still match
     assert any("pool_design:confirmatory" in x for x in P.problems(root, live=False))
 
 
 def test_stale_generated_files_fail(tmp_path):
     root = _copy(tmp_path)
-    (root / P.MACROS).write_text((root / P.MACROS).read_text().replace("content hash only", "tag verified"))
+    (root / P.MACROS).write_text((root / P.MACROS).read_text().replace("recorded objects verified", "tag verified"))
     assert any(P.MACROS in x and "stale" in x for x in P.problems(root, live=False))
     root2 = _copy(tmp_path / "b")
     rb = root2 / P.RUNBOOK
-    rb.write_text(rb.read_text().replace("**`content_hash_only`**", "**`recorded_objects_verified`**"))
+    rb.write_text(rb.read_text().replace("**`recorded_objects_verified`**", "**`content_hash_only`**"))
     assert any(P.RUNBOOK in x for x in P.problems(root2, live=False))
 
 
@@ -199,7 +243,7 @@ def _dev_repo(tmp: Path, with_pool: bool = False) -> tuple[Path, Path]:
     import datetime as dt
     for k in ("commit_date", "tagger_date"):
         rec[k] = dt.datetime.fromtimestamp(int(rec[k]), dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-    public = _copy(tmp / "public")
+    public = _copy(tmp / "public", objects=False)
     (public / P.RECORD).write_text(json.dumps(rec, indent=1) + "\n")
     return dev, public
 
@@ -359,6 +403,33 @@ def test_wording_gate_refuses(tmp_path, sentence):
     assert len(P.wording_problems(tmp_path, ["README.md"])) >= 1
 
 
+# D093: the registration named in one sentence and dated in the next
+BAD_PAIRS = [
+    "The study ran under prereg-v3. It was frozen before the pools existed.",
+    "PRE-REGISTRATION-V3.md fixes five hypotheses. The file was committed two days before any world was generated.",
+    "The third registration covers seeds 601 to 660. It predates every run.",
+]
+GOOD_PAIRS = [
+    "The study ran under prereg-v3. By the authors' account it was frozen before the pools existed.",
+    "By the authors' statement this is prereg-v3. It was frozen before the pools existed.",
+    "The study ran under prereg-v3. The floors were scored on 60 worlds.",
+    "The floors were frozen before the wording bank existed. The study ran under prereg-v3.",   # order matters
+]
+
+
+@pytest.mark.parametrize("pair", BAD_PAIRS)
+def test_wording_gate_refuses_a_date_in_the_next_sentence(tmp_path, pair):
+    (tmp_path / "README.md").write_text(f"Intro sentence. {pair} Another sentence.\n")
+    got = P.wording_problems(tmp_path, ["README.md"])
+    assert len(got) == 1 and "in the sentence after" in got[0]
+
+
+@pytest.mark.parametrize("pair", GOOD_PAIRS)
+def test_wording_gate_accepts_an_attributed_or_unrelated_pair(tmp_path, pair):
+    (tmp_path / "README.md").write_text(f"Intro sentence. {pair} Another sentence.\n")
+    assert P.wording_problems(tmp_path, ["README.md"]) == []
+
+
 @pytest.mark.parametrize("sentence", GOOD)
 def test_wording_gate_accepts(tmp_path, sentence):
     (tmp_path / "README.md").write_text(f"Intro sentence. {sentence} Another sentence.\n")
@@ -399,6 +470,7 @@ def test_gate_is_part_of_make_validate_and_frozen_files_are_not_scanned_or_writt
     mk = (REPO / "Makefile").read_text()
     gate = mk.split("\nprovenance-gate:")[1].split("\n\n")[0]
     assert "scripts/prereg_v3_proof.py verify --check" in gate
+    assert "scripts/prereg_v3_remote_anchor.py check" in gate
     assert "provenance-gate" in mk.split("\nvalidate:")[1].splitlines()[0]
     frozen = ("PRE-REGISTRATION", "CONTRACTS.md", "AGENTS.md", "taxonomy.json", "src/", "docs/DECISIONS.md")
     assert not [f for f in P.CLAIM_FILES if f.startswith(frozen)]
@@ -409,10 +481,14 @@ def test_gate_is_part_of_make_validate_and_frozen_files_are_not_scanned_or_writt
 def test_decision_entry_and_runbook_say_nothing_was_tagged():
     dec = (REPO / "docs/DECISIONS.md").read_text()
     heads = [ln for ln in dec.splitlines() if ln.startswith("## D") and "preregv3-provenance" in ln]
-    assert len(heads) == 1 and "POST HOC" in heads[0]
-    entry = dec.split(heads[0])[1].split("\n## D")[0]
-    assert "No tag was created, signed, moved," in entry and "Reversal clause" in entry
+    assert len(heads) == 2 and all("POST HOC" in h for h in heads)
+    assert "wave-3" in heads[0] and "wave-4" in heads[1]
+    for h in heads:
+        entry = dec.split(h)[1].split("\n## D")[0]
+        assert "No tag was created, signed, moved," in entry and "Reversal clause" in entry
+    w4 = dec.split(heads[1])[1].split("\n## D")[0]
+    assert P.OBJECTS in w4 and "upper bound" in w4 and "no date was set by hand" in w4
     rb = (REPO / P.RUNBOOK).read_text()
-    assert "Nothing in this file has been executed" in rb
+    assert "Nothing else in this file has been\nexecuted" in rb and "No tag was created, signed, moved or pushed" in rb
     for forbidden in ("Do not create a tag named `prereg-v3`", "Do not set a date by hand", "Do not sign the old tag"):
         assert forbidden in rb

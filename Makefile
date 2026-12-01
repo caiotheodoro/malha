@@ -6,6 +6,7 @@
         hf-fresh release-refresh hf-publish \
         ci-receipt ci-receipt-check ci-observe \
         ci-receipt-check-all ci-fetch \
+        fresh-receipt fresh-receipt-check \
         fp-readiness fp-status \
         fp-live-receipt fp-blinding \
         seed521-design seed521-design-check \
@@ -192,6 +193,14 @@ ci-receipt-check:  ## D080: fail unless the committed receipt is green and is ab
 
 ci-receipt-check-all:  ## same, and fail when the local receipt or the receipt of a hosted job is absent
 	@uv run python scripts/ci_validate.py check --require-all
+
+FROZEN_BASE ?= origin/v22-exploratory-snapshot
+FRESH_WORKDIR ?=
+fresh-receipt:  ## one command: clone HEAD with history into an empty directory, bootstrap, run CI_TIER there once; writes results/ci/validation_receipt.json and results/ci/fresh_clone_run.json
+	uv run python scripts/fresh_clone_receipt.py run --tier $(CI_TIER) --frozen-base $(FROZEN_BASE) --install $(if $(FRESH_WORKDIR),--workdir $(FRESH_WORKDIR),)
+
+fresh-receipt-check:  ## the committed local receipt is the file one fresh-clone run wrote (bytes, commit, one invocation)
+	@uv run python scripts/fresh_clone_receipt.py check
 
 CI_BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
 ci-observe:  ## D080: record which GitHub Actions runs exist for CI_BRANCH (needs GITHUB_TOKEN; without one, records that nothing was observed)

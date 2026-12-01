@@ -2692,7 +2692,7 @@ the ported clauses and test above, which use its macros. If the integration is
 abandoned, the worker branches are unchanged and carry their original
 numbering.
 
-## D078 (wave-3 lane `hf-release-execute`) — indexes rebuilt from the integrated head; the upload is one command and has still not run (2026-11-30)
+## D078 (wave-3 lane `hf-release-execute`) — index freshness check and one-command upload; the index refresh and the upload have not run (2026-11-30)
 
 Post-freeze entry. Nothing under `src/`, no `PRE-REGISTRATION*.md`,
 `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed result input is
@@ -2705,8 +2705,13 @@ files under `release/`.
   two index commits and one documentation commit behind the integrated head.
   `make hf-fresh` now reports this: an index is fresh when every path changed
   between the commit it names and HEAD is under `release/`. An index describes
-  its parent at best, so the check cannot ask for equality. Both indexes were
-  rebuilt (`make release-refresh`) from the commit that carries this entry.
+  its parent at best, so the check cannot ask for equality. `make
+  release-refresh` rebuilds both indexes from HEAD and re-plans against the
+  remotes. **It did not complete in this lane** (the shared machine was
+  overloaded and the run was stopped), so the committed indexes are still the
+  stale ones, `make hf-fresh` fails, and
+  `test_committed_index_is_internally_consistent` fails until the refresh is
+  run and `release/` is committed.
 - **One command.** `make hf-publish` rebuilds the folder from the commit the
   committed index names, with that commit's own scripts in a detached
   worktree, so the result does not depend on where the publishing clone's

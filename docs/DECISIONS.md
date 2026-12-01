@@ -5282,3 +5282,104 @@ is in `docs/W5_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
 Reversal clause: revert the merge commit of a lane to withdraw it; the later
 numbers are not reused. If a lane's entry is found to state more than its
 artifacts show, the entry is corrected by a new dated entry, not edited.
+
+## D110 (wave-6 lane `frontier-missing-cells-resumable`) — POST HOC: no open cell was advanced, because the provider's weekly usage window is still closed; the guard now reads and records what the provider says about its window, asks before any pool is built, and hashes trajectories (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`. No sealed
+result input is edited and no file under `results/v22/glm_agent_shards`,
+`results/v22/frontier_shards` or `results/v22/vlm_ocr_shards` is written. No
+episode row, transcript or usage row was added anywhere, so no count, score,
+contrast, registered reading, table, macro or sentence of the paper or the
+README changes. Numbers are not repeated here; they are in the generated
+files named below.
+
+- **What was asked of the provider, with the credential already present in
+  the environment** (never printed or written). Two invocations of
+  `scripts/v22_missing_cells.py window --probe`, each sending one 1-token
+  request per model: the first for the two `deepseek` frontier cells, from the
+  working tree of the commit that added the command; the second for every
+  open cell, from that commit with a clean tree, which also asked the model
+  route of the legacy-pool hybrid cell. Every request was refused with HTTP
+  429 and a message naming the weekly usage limit of the subscription. The
+  three `window_probe` rows are in
+  `results/v22/missing_cells/run_journal.jsonl`: status, kind of refusal,
+  the window named and the stated time to reset. The response bodies were not
+  stored; they embed the account's workspace identifier.
+- **Consequence, stated as it is.** The lane's task was to advance the
+  incomplete frontier cells. It advanced none. `agent_v2_ledger+deepseek`
+  and `agent_v2_sql+deepseek` stand exactly where D105 left them, and
+  `docs/V22_MISSING_CELLS_FRONTIER.md` still draws no reading. The weekly
+  limit is one allowance for both model routes that were asked, so no other
+  open cell could be drawn on this credential either. No pool was
+  regenerated and no runner was launched.
+- **What the ledger now says about the window.** `plan` reads the reset
+  statement out of the committed quota error rows and probe rows
+  (`provider_window_state` in `results/v22/missing_cells/PLAN.json`, the
+  section "What the provider last said" in `docs/V22_MISSING_CELLS.md`): how
+  many statements name which window, the last statement, and the interval in
+  which it puts the reset. The interval is the stated duration give or take
+  the smallest unit the message shows, because whether the provider rounds is
+  not observable. It is the provider's statement at a past moment and not a
+  measurement: the allowance can be changed on the account, and the tree
+  cannot see that. The section is a function of committed files; no clock is
+  read when it is written.
+- **Guard changes** (`scripts/v22_missing_cells.py`,
+  `scripts/v22_missing_cells_cloud.sh`; tests in
+  `tests/test_v22_missing_cells.py` and `tests/test_v22_missing_cells_e2e.py`,
+  no model call in any test).
+  - `window` compares the last committed statement with the clock and exits
+    75 while it says the window is closed. It needs no credential and writes
+    nothing.
+  - `window --probe` asks the provider and journals the answer as a
+    `window_probe` row, which is not an invocation and is ignored by
+    `journal --check`.
+  - The cloud wrapper probes after the environment step and before
+    `prepare`. Before this, a resume attempted inside a closed window
+    regenerated the pool first and met the refusal only at the run's own
+    probe; it now costs one request per model and no pool build. `--no-probe`
+    skips the step, as it skips the run's own probe.
+  - A probe distinguishes a 429 that names a usage window from an overloaded
+    service and from any other 429, and records which. Only the last two are
+    repeated, at most twice; a named window is never retried. This narrows
+    the gap D104 left ("an overloaded-service 429 is still treated as a closed
+    window") at the probe only. Inside a launch the unchanged runner still
+    files every 429 as `quota`; the ledger counts the committed quota rows
+    that carry no window statement.
+  - After each agent launch the guard appends the SHA-256 and size of the
+    trajectory file of every successful row to a `traj_digests` sidecar next
+    to the shard file, or records that the file was absent, and the batch row
+    counts them.
+- **A provenance loss this lane found and cannot repair.** Trajectories are
+  not committed (D054). The wave-5 lane directories are not on the shared
+  machine any more, so the trajectories of the post hoc agent rows drawn in
+  that wave (D105) are not available to this lane, and no digest of them is
+  committed. Whether a copy exists elsewhere this lane cannot tell. The rows themselves, their run
+  sidecars and the journal are unaffected. The digest sidecar applies from
+  the next launch on; no launch has been made with it, so the tree holds no
+  such file yet.
+- **Validation of this lane, stated as it is.** Run at the head: the four
+  missing-cells test files and `tests/test_v22_frontier_posthoc.py`; `ruff`
+  on the changed files; `plan --check`, `journal --check`, the backtest,
+  measured and frontier `--check`; the privacy gate; the provenance gate; the
+  frozen gate against the wave-5 head. The full test suite and the full CI
+  tier were not run in this lane: the machine is shared and the lane's
+  instructions leave broad validation to the integration.
+- **Left for the integration.** `PLAN.json`, `docs/V22_MISSING_CELLS.md` and
+  the journal changed, so the release indexes, the paper preflight, the
+  cross-gzip receipt and the CI receipts must be rebuilt in the order of
+  D107. This entry moves the decision-range macro (D073); the macro and the
+  tag statement were regenerated here, the PDFs and the arXiv manifest were
+  not.
+- **Still open.** Everything D105 listed. The same wrapper command resumes
+  after the reset; it now stops at the probe until the provider answers. The
+  legacy-pool hybrid cell stays blocked.
+
+Reversal clause: revert `scripts/v22_missing_cells.py`,
+`scripts/v22_missing_cells_cloud.sh` and the two test files to their D104
+state, keeping only the line of `journal_summary` that skips `window_probe`
+rows, and rerun `scripts/v22_missing_cells.py plan`; the ledger then reads as
+D105 left it. The three `window_probe` rows stay in the journal as a record
+that the requests were made. Without that one line the D104 test of the
+committed journal fails on them, because it expects every row to belong to a
+run.

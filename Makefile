@@ -10,6 +10,7 @@
         fp-live-receipt fp-blinding \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
+        seed521-overlay seed521-overlay-check seed521-overlay-world \
         paper-preflight paper-preflight-check
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
@@ -80,6 +81,15 @@ coverage-design:  ## D094: rebuild the gen 3.0 target-coverage sweep, ledger and
 
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now
 	uv run python scripts/v3_coverage_design.py build --check --workers $${WORKERS:-4}
+
+seed521-overlay:  ## D099: rebuild results/v3x_seed521/REPORT.json (overlay x521.1 on 8001-8060 and the held-out 8101-8160; minutes; no API)
+	uv run python scripts/v3x_overlay_report.py build --workers $${WORKERS:-4}
+
+seed521-overlay-check:  ## D099: fail unless results/v3x_seed521/REPORT.json is what the script writes now
+	uv run python scripts/v3x_overlay_report.py build --check --workers $${WORKERS:-4}
+
+seed521-overlay-world:  ## D099: SEED=<n> OUT=<dir>: one EXPLORATORY overlay world, precheck and gate inside; not a pool world
+	uv run python scripts/v3x_overlay.py generate --seed $(SEED) --out $(OUT)
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

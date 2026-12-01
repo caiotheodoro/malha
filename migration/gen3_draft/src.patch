@@ -1,0 +1,271 @@
+diff -ruN a/src/malha/engine/invariants.py b/src/malha/engine/invariants.py
+--- a/src/malha/engine/invariants.py
++++ b/src/malha/engine/invariants.py
+@@ -3,7 +3,10 @@
+ - INV-LCTO-BAL: every I200's postings (I250) balance Dr = Cr.
+ - INV-I155-ROLL: I155 closing = opening + debits - credits (natural direction).
+ - INV-J100-I155: J100 leaf rows equal I155 December closing balances.
+-- INV-J150-RESULT: J150 leaf rows equal result-account movement.
++- INV-J100-AGG: a J100 row on a synthetic account equals the debit-positive
++  roll-up of the December I155 closings of the analytic accounts below it.
++- INV-J150-I355: every J150 row equals the debit-positive roll-up of the I355
++  balances of the analytic accounts at or below it.
+ """
+ 
+ from __future__ import annotations
+@@ -104,4 +107,53 @@
+                 findings.append({"rule_id": "INV-J100-I155", "file": "ecd.txt", "record": "J100",
+                                  "key": cta,
+                                  "detail": f"J100 {cta}={vl}{ind} vs I155 {got[0]}{got[1]}"})
++
++    # ---- aggregate rows: roll-ups along the COD_CTA_SUP chain as filed ----
++    chart = {rec.fields[4]: (rec.fields[2], rec.fields[5])
++             for rec in recs if rec.reg == "I050" and len(rec.fields) > 5}
++
++    def below(cod: str) -> list[str]:
++        out = []
++        for acc, (kind, sup) in chart.items():
++            if kind != "A":
++                continue
++            cur, hops = sup, 0
++            while cur and hops <= len(chart):
++                if cur == cod:
++                    out.append(acc)
++                    break
++                cur, hops = chart.get(cur, ("", ""))[1], hops + 1
++        return out
++
++    def signed(vl: Decimal, ind: str) -> Decimal:
++        return vl if ind == "D" else -vl
++
++    # ---- INV-J100-AGG. The reference is I155, not the J100 rows below, so
++    # one broken row is one finding at any level. ----
++    for rec in recs:
++        if rec.reg != "J100" or chart.get(rec.fields[0], ("", ""))[0] != "S":
++            continue
++        cod = rec.fields[0]
++        row = signed(_dec(rec.fields[4]) if len(rec.fields) > 4 else D(0),
++                     rec.fields[5] if len(rec.fields) > 5 else "D")
++        rollup = sum((signed(*dec_close[a]) for a in below(cod) if a in dec_close), D(0))
++        if rollup != row:
++            findings.append({"rule_id": "INV-J100-AGG", "file": "ecd.txt", "line": rec.line,
++                             "record": "J100", "key": cod,
++                             "detail": f"J100 {cod}={row} vs I155 roll-up {rollup}"})
++
++    # ---- INV-J150-I355 ----
++    i355 = {rec.fields[0]: signed(_dec(rec.fields[2]), rec.fields[3])
++            for rec in recs if rec.reg == "I355" and len(rec.fields) > 3}
++    for rec in recs:
++        if rec.reg != "J150" or len(rec.fields) < 5 or rec.fields[0] not in chart:
++            continue
++        cod = rec.fields[0]
++        row = signed(_dec(rec.fields[3]), rec.fields[4])
++        accs = [cod] if chart[cod][0] == "A" else below(cod)
++        rollup = sum((i355.get(a, D(0)) for a in accs), D(0))
++        if rollup != row:
++            findings.append({"rule_id": "INV-J150-I355", "file": "ecd.txt", "line": rec.line,
++                             "record": "J150", "key": cod,
++                             "detail": f"J150 {cod}={row} vs I355 roll-up {rollup}"})
+     return findings
+diff -ruN a/src/malha/forge/__init__.py b/src/malha/forge/__init__.py
+--- a/src/malha/forge/__init__.py
++++ b/src/malha/forge/__init__.py
+@@ -9,6 +9,9 @@
+      4 NFS-e, 4 canhotos, planned before injection; scan-class defects replace
+      a planned scan, never append one) + `lexical_profile` (overt | subtle).
+      See docs/V22_GENERATOR.md. Test pools: seeds 601-660 and 701-730.
++3.0-draft  NOT A RELEASED VERSION (migration/gen3_draft, D099): one RNG stream
++     per injector, debit-positive J100/J150 aggregates, J100 break never a
++     no-op, INV-J100-AGG and INV-J150-I355 in the engine. No pool.
+ """
+ 
+-GEN_VERSION = "2.2"
++GEN_VERSION = "3.0-draft"
+diff -ruN a/src/malha/forge/defects.py b/src/malha/forge/defects.py
+--- a/src/malha/forge/defects.py
++++ b/src/malha/forge/defects.py
+@@ -272,10 +272,17 @@
+ 
+ def _post_j100_break(world: dict, rng: random.Random) -> dict:
+     """Post-derive: scale one J100 row's closing so balanço ≠ I155."""
+-    rows = [r for r in world["j100"] if Decimal(str(r["vl"])) != 0]
++    def scaled(r: dict) -> Decimal:
++        return (Decimal(str(r["vl"])) * Decimal("0.91")).quantize(Decimal("0.01"))
++
++    # a row of a few centavos does not move under the scaling: not a candidate
++    rows = [r for r in world["j100"]
++            if Decimal(str(r["vl"])) != 0 and scaled(r) != Decimal(str(r["vl"]))]
++    if not rows:
++        raise ValueError("j100_vs_i155_break: no row the break would move")
+     row = rng.choice(rows)
+     old = Decimal(str(row["vl"]))
+-    row["vl"] = (old * Decimal("0.91")).quantize(Decimal("0.01"))
++    row["vl"] = scaled(row)
+     return {
+         "defect_class": "j100_vs_i155_break",
+         "anchors": [{"file": "ecd.txt", "record": "J100", "key": row["cod_agl"]}],
+@@ -615,10 +622,24 @@
+ }
+ 
+ 
+-def inject(world: dict, classes: list[str] | None, rng: random.Random,
++def class_stream(seed: int, cls: str, occurrence: int = 0) -> random.Random:
++    """The stream of the `occurrence`-th injection of `cls` in world `seed`."""
++    return random.Random(f"{seed}:inject:{cls}:{occurrence}")
++
++
++def class_draw_stream(seed: int) -> random.Random:
++    return random.Random(f"{seed}:inject:classes")
++
++
++def inject(world: dict, classes: list[str] | None, seed: int,
+            rederive_fn=None) -> tuple[dict, list[dict]]:
+     """Return (defective_world, defects).
+ 
++    Streams (3.0-draft): the class draw and every injection have a stream of
++    their own, named by seed, class and occurrence. An injector that takes
++    more or fewer draws moves no other class's draws. Injectors still share
++    the world they mutate.
++
+     Order (v2.2): book-side posting-level injectors first, then the four
+     scan-class injectors, then `rederive_fn(w)` recomputes derived structures,
+     then POST injectors mutate the derived artifacts directly. Scan classes
+@@ -629,16 +650,24 @@
+     w = copy.deepcopy(world)
+     if classes is None:
+         impl = [k for k, v in REGISTRY.items() if v["implemented"]]
+-        classes = rng.sample(impl, k=rng.randint(1, min(3, len(impl))))
++        draw = class_draw_stream(seed)
++        classes = draw.sample(impl, k=draw.randint(1, min(3, len(impl))))
+     for cls in classes:
+         if cls not in INJECTORS and cls not in POST_INJECTORS:
+             raise ValueError(f"defect class '{cls}' is registered but not implemented")
++    seen: dict[str, int] = {}
++
++    def rng(cls: str) -> random.Random:
++        k = seen.get(cls, 0)
++        seen[cls] = k + 1
++        return class_stream(seed, cls, k)
++
+     defects = []
+     w["_touched_docs"], w["_touched_lctos"] = set(), set()
+     ordered = ([c for c in classes if c in INJECTORS and c not in SCAN_CLASSES]
+                + [c for c in classes if c in SCAN_CLASSES])
+     for cls in ordered:
+-        d = INJECTORS[cls](w, rng)
++        d = INJECTORS[cls](w, rng(cls))
+         defects.append(d)
+         params = d.get("params", {})
+         if params.get("doc_id"):
+@@ -651,5 +680,5 @@
+         rederive_fn(w)
+     for cls in classes:
+         if cls in POST_INJECTORS:
+-            defects.append(POST_INJECTORS[cls](w, rng))
++            defects.append(POST_INJECTORS[cls](w, rng(cls)))
+     return w, defects
+diff -ruN a/src/malha/forge/generator.py b/src/malha/forge/generator.py
+--- a/src/malha/forge/generator.py
++++ b/src/malha/forge/generator.py
+@@ -115,8 +115,7 @@
+     if lexical_profile == "subtle":
+         apply_subtle_texture(world, random.Random(f"{seed}:texture"))
+ 
+-    inj_rng = random.Random(seed ^ 0xDEFE)
+-    world, defects = inject(world, defect_classes, inj_rng,
++    world, defects = inject(world, defect_classes, seed,
+                             rederive_fn=lambda w: rederive(w, accounts, year, months))
+     # scan-class defects may only re-skin a planned scan (never add one)
+     planned_ids = {p["scan_id"] for p in world["scan_plans"]}
+diff -ruN a/src/malha/forge/ledger.py b/src/malha/forge/ledger.py
+--- a/src/malha/forge/ledger.py
++++ b/src/malha/forge/ledger.py
+@@ -96,49 +96,48 @@
+     return dict(bal)
+ 
+ 
++def _debit_positive(a: Account, vl: Decimal) -> Decimal:
++    return vl if a.ind_dc_default == "D" else -vl
++
++
++def _row_balance(a: Account, accounts: list[Account], closing: dict[str, Decimal]) -> Decimal:
++    """Balance of a J100/J150 row in the row account's own nature. An
++    aggregate adds the debit-positive balances of the analytic accounts below
++    it, so an account whose nature is opposite to the aggregate's subtracts."""
++    if a.ind_cta == "A":
++        return closing.get(a.cod_cta, D(0))
++    leaves = [x for x in accounts if x.ind_cta == "A" and x.cod_cta.startswith(a.cod_cta + ".")]
++    return _debit_positive(a, sum(
++        (_debit_positive(x, closing.get(x.cod_cta, D(0))) for x in leaves), D(0)))
++
++
+ def j100_rows(accounts: list[Account], closing: dict[str, Decimal]) -> list[dict]:
+     """Balanço patrimonial: 2-level aglutinação over patrimonial accounts."""
+     rows = []
+     for a in accounts:
+         if a.cod_nat not in ("01", "02", "03"):
+             continue
+-        if a.ind_cta == "A":
+-            vl = closing.get(a.cod_cta, D(0))
+-            rows.append({
+-                "cod_agl": a.cod_cta, "nivel": a.nivel, "ind_grp": "A" if a.cod_nat == "01" else "D",
+-                "descr": a.cta, "vl": abs(vl),
+-                "ind_dc": a.ind_dc_default if vl >= 0 else ("C" if a.ind_dc_default == "D" else "D"),
+-            })
+-        else:
+-            leaves = [x for x in accounts if x.ind_cta == "A" and x.cod_cta.startswith(a.cod_cta + ".")]
+-            vl = sum((closing.get(x.cod_cta, D(0)) for x in leaves), D(0))
+-            rows.append({
+-                "cod_agl": a.cod_cta, "nivel": a.nivel, "ind_grp": "A" if a.cod_nat == "01" else "D",
+-                "descr": a.cta, "vl": abs(vl),
+-                "ind_dc": a.ind_dc_default if vl >= 0 else ("C" if a.ind_dc_default == "D" else "D"),
+-            })
++        vl = _row_balance(a, accounts, closing)
++        rows.append({
++            "cod_agl": a.cod_cta, "nivel": a.nivel, "ind_grp": "A" if a.cod_nat == "01" else "D",
++            "descr": a.cta, "vl": abs(vl),
++            "ind_dc": a.ind_dc_default if vl >= 0 else ("C" if a.ind_dc_default == "D" else "D"),
++        })
+     return rows
+ 
+ 
+ def j150_rows(accounts: list[Account], closing: dict[str, Decimal]) -> list[dict]:
+-    """DRE: result accounts (cod_nat 04)."""
++    """DRE: result accounts (cod_nat 04). The flag follows the sign."""
+     rows = []
+     for a in accounts:
+         if a.cod_nat != "04":
+             continue
+-        if a.ind_cta == "A":
+-            vl = closing.get(a.cod_cta, D(0))
+-            rows.append({
+-                "cod_agl": a.cod_cta, "nivel": a.nivel, "descr": a.cta,
+-                "vl": abs(vl), "ind_vl": "R" if a.ind_dc_default == "C" else "D",
+-            })
+-        else:
+-            leaves = [x for x in accounts if x.ind_cta == "A" and x.cod_cta.startswith(a.cod_cta + ".")]
+-            vl = sum((closing.get(x.cod_cta, D(0)) for x in leaves), D(0))
+-            rows.append({
+-                "cod_agl": a.cod_cta, "nivel": a.nivel, "descr": a.cta,
+-                "vl": abs(vl), "ind_vl": "R" if a.ind_dc_default == "C" else "D",
+-            })
++        vl = _row_balance(a, accounts, closing)
++        credit = (a.ind_dc_default == "C") == (vl >= 0)
++        rows.append({
++            "cod_agl": a.cod_cta, "nivel": a.nivel, "descr": a.cta,
++            "vl": abs(vl), "ind_vl": "R" if credit else "D",
++        })
+     return rows
+ 
+ 
+diff -ruN a/src/malha/oracle/oracle.py b/src/malha/oracle/oracle.py
+--- a/src/malha/oracle/oracle.py
++++ b/src/malha/oracle/oracle.py
+@@ -22,6 +22,7 @@
+     "MALHA-DOC-DUP": "duplicate_posting",
+     "MALHA-APUR-BASE": "apuracao_vs_dre",
+     "INV-J100-I155": "j100_vs_i155_break",
++    "INV-J100-AGG": "j100_vs_i155_break",
+     "INV-COA-REF": "coa_referencial_gap",
+     "MALHA-SEQ-GAP": "sequence_gap",
+     "L1-FIELD-COUNT": "layout_violation",

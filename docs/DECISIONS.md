@@ -4296,3 +4296,94 @@ number is then left unused, not reassigned. Withdrawing D095 returns the
 upload plan to schema `malha-hf-upload-plan/1` and makes the D089 receipt
 stale until it is rerun. If the integration is abandoned, the worker
 branches are unchanged and carry their original numbering.
+
+## D099 — one writer per generated v2.2 table; the arXiv packager leaves /tmp (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run and none rescored; no registered
+point, interval, decision or status changes. No committed table, figure,
+macro or summary changed by a byte: the files this entry is about were
+already the ones the last writer leaves, and they still are. Numbers are not
+repeated here.
+
+- **What was wrong.** `scripts/rebuild_v22.sh` runs
+  `scripts/build_v22_tables.py` and, later, `scripts/build_v22_paper.py`. Both
+  wrote `results/v22/tables/v22_contrasts.tex`, `v22_api_costs.tex` and
+  `v22_frontier.tex`, from different inputs and with different columns: the
+  first from `results/v22/analysis.json` alone, the second also from the
+  registered analysis, the transcription usage report and the frontier
+  lane's rows. The committed files are the second script's, which is what
+  the paper reads. So between the two steps the tree held three tables that
+  are not the committed ones, and running the first script by itself, which
+  `docs/V22_RUNNER.md` documents, left `results/v22/tables/` differing from
+  the copies under `paper/tables/` and from the commit. `make repro-v22`
+  could not see it: it compares the tree once, after the last step. Of the
+  three, only `v22_contrasts.tex` was held to its generator by a test.
+- **The rule now.** One script writes each table file. The names each script
+  owns are a tuple in it (`TABLES` in both); `build_v22_paper.py` refuses to
+  load when the two overlap, and each script stops before writing when the
+  tables it built are not the tables it lists. `build_v22_tables.py` writes
+  its six and no longer writes the three. Its analysis-only versions of the
+  three remain, as drafts for watching a run before the other inputs exist:
+  `--draft-tables` writes them to `<out-dir>/tables/draft/`, never to
+  `--paper-tables-dir`; the rebuild does not pass the flag and no draft is
+  committed. This is an ownership change, not a merge of the two generators:
+  the two versions answer different questions and no attempt was made to make
+  them equal.
+- **The audit.** `scripts/audit_v22_writers.py` (`make writers-audit`, `make
+  writers-check`) copies the tracked tree into a scratch repository, runs
+  each step of `scripts/rebuild_v22.sh` alone and in order, and records after
+  each step the files it wrote and the files that differ from the audited
+  tree. A file that differs after any step fails unless the script's `STAGED`
+  list names it with its writers and the reason; a declaration nothing uses
+  fails too. The report it writes is `results/v22/WRITERS.json`; it carries no time,
+  host path or commit. **No report is committed with this entry.** The one
+  full run started for it was stopped during its third step, on a shared
+  machine too loaded to finish it in the time available, so the audit has
+  no result on this tree: neither a pass nor a fail. `STAGED` is empty
+  because nothing has been observed, not because nothing is staged.
+- **What the audit is not.** A run, on one machine, of the steps the
+  rebuild script lists. It says nothing about a script the rebuild does not
+  run, and nothing about whether a number is right. It was not run on the
+  tree before this change either, so there is no before-and-after pair; that
+  the two scripts' versions of the three tables differ is shown instead by a
+  test that builds the drafts from the committed analysis and compares them
+  with the committed files, and the audit's failure on that pattern by a test
+  on a two-step toy repository. The audit takes as long as the rebuild and is
+  not a prerequisite of `make validate` or a step of any tier of
+  `scripts/ci_validate.py`; `make validate` runs only the tests. While no report is
+  committed the test that reads it is skipped, with that reason; once one
+  is committed the test holds it to the current list of steps, so a step
+  added to `scripts/rebuild_v22.sh` then fails `make validate` until `make
+  writers-audit` is rerun. The full test suite and `make repro-v22` were
+  also not completed on this tree, for the same reason; the tests named
+  below were run and pass.
+- **Tests.** `tests/test_v22_table_writers.py`: the two lists are disjoint;
+  every committed table's first line names its one writer and the two copies
+  agree; the committed cost, frontier and contrast tables and
+  `results/v22/cost_summary.json` are what the paper builder writes now; the
+  table builder run on committed rows leaves files of the three names
+  untouched, with and without `--draft-tables`; moving one of the three
+  names back into the table builder's list stops both scripts.
+  `tests/test_v22_runner.py` reads the frontier draft where it read the
+  table. No test was removed or loosened.
+- **The arXiv packager.** `scripts/package_arxiv.py` wrote, by default, to
+  one fixed file under `/tmp`, so two runs on one machine, from any two
+  checkouts, wrote the same path (listed as a limit in
+  `docs/W4_INTEGRATION_REPORT.md`). The default is now
+  `results/generated/arxiv/malha-arxiv-src.tar.gz` inside the checkout, which
+  git ignores, and the tarball is written under a unique temporary name next
+  to its destination and renamed into place. `scripts/verify_arxiv_package.py`
+  always passed `--out` and is unchanged, as are the package's bytes and
+  `paper/arxiv/MANIFEST.json`. Other scripts that name `/tmp` in a usage
+  line or that belong to the retired v2 training chain were not changed.
+
+Reversal clause: delete the `TABLES` and `DRAFT_TABLES` tuples and the two
+checks, restore the three names to the table builder's output, and withdraw
+`scripts/audit_v22_writers.py`, `results/v22/WRITERS.json`, the two make
+targets and `tests/test_v22_table_writers.py`; the committed tables do not
+change, because the last writer is the same. Restore the packager's default
+by one line. If the two generators of a shared table are ever made equal,
+the draft and the test that says they differ should go with this entry's
+second bullet.

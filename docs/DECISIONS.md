@@ -3089,3 +3089,93 @@ sentence from the paper, and keep this entry; the two attributed sentences
 should stay, since the unattributed ones were not supportable. If the owner
 supplies the object bundle or pushes the original tag, rerun the steps of the
 runbook's last section and report the new level as new, in a new entry.
+
+## D084 (wave-3 lane `seed521-v3-design`) — POST HOC: the aggregate-row oracle check and per-injector streams are prototyped outside `src/` and measured; neither is adopted (2026-11-30)
+
+Post-freeze entry, design only. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. The oracle that gates every committed result is
+the frozen one. No gate file is rewritten, no episode was run or rescored and
+no reported number changes. Every reading below is a field of
+`results/v3_design/seed521_design.json`, written by
+`scripts/v3_seed521_design.py build`; the artifact is cited instead of the
+value wherever a value could go stale. The note is `docs/V3_SEED521_DESIGN.md`.
+
+D056 requires the aggregate-row check to be fixed in a dated entry, with the
+gate at 100% on a smoke range, before any world of a new registration is
+generated; D069 adds one stream per injector. This entry is the design for
+both and the evidence for and against it. It is not the fix: that is an edit
+under `src/` and a generator version bump, which this entry does not make.
+
+- **Proposed rule `INV-J100-AGG`.** A J100 row on a synthetic I050 account
+  must equal the debit-positive sum of the December I155 closings of the
+  analytic accounts below it (`COD_CTA_SUP` chain). The reference is I155 and
+  not the J100 rows below, so a broken row is cited once at any level.
+  Rebuilt `clean` with the frozen generator, the frozen gate equals the
+  committed one world by world on both 2.2 slices
+  (`aggregate_invariant.gates.*.frozen_gate_equals_committed_clean_gate_per_world`)
+  and fails where D054 and D069 say it fails (`frozen_oracle.failing_seeds`).
+  Frozen plus proposed recovers every injected defect on the five pools tried
+  (`proposed_oracle.failing_seeds`), reports the injected amount as the gap,
+  and emits no J100 finding on a row nobody broke
+  (`j100_findings_not_on_an_injected_row`, `silence`). With every candidate
+  row of a world broken in turn by the frozen injector, the frozen rule cites
+  the analytic rows and none of the synthetic ones
+  (`every_candidate_row_broken_in_turn`).
+- **A generator fault found on the way, not fixed.** `forge.ledger.j100_rows`
+  adds nature-signed balances, so a contra account is added to its aggregate
+  instead of subtracted. No 2.2 world has a contra balance. A legitimate
+  depreciation entry makes the proposed rule fire on a world with no defect
+  while the frozen engine stays silent
+  (`aggregate_invariant.contra_account_counterfactual`). The rule must not be
+  adopted without that fix. Also recorded: the J100 injector can produce a
+  break that changes nothing on a row of a few centavos (counted in
+  `breaks_that_change_nothing`), and `engine/invariants.py` names an
+  `INV-J150-RESULT` in its docstring that has no code.
+- **Proposed streams.** `Random(f"{seed}:inject:classes")` for the class draw
+  and `Random(f"{seed}:inject:{class}:{k}")` for the k-th injection of a
+  class. The prototype's orchestrator, fed the one shared stream, returns the
+  frozen `inject`'s defects and books
+  (`per_class_streams.orchestrator_fed_the_shared_stream_equals_frozen_inject`).
+  What the scheme buys is draw isolation: an injector that takes one more draw
+  after its work moves no other class's defect
+  (`one_injector_takes_one_more_draw_after_its_work`). What it does not buy is
+  state isolation: injectors still interact through the world they mutate, and
+  the artifact reports, for both schemes, how many other-class defects move
+  when the extra draw comes before the work and when a class is removed from
+  the list (`one_injector_takes_one_more_draw_before_its_work`,
+  `one_class_removed_from_the_list`).
+- **Seeds 8001–8060 are spent.** They were used to shape this design. A later
+  registration must not draw confirmatory seeds from them
+  (`inputs.design_seed_range_spent`); this is added to D056's list.
+- **Status of seeds 601–660: unchanged.** D056 rejected re-gating that pool
+  with an amended oracle. The prototype is such an oracle; its reading on
+  601–660 is a design check and confers nothing. The pool stays exploratory.
+- **Migration and registration consequences** are §5 and §6 of the note:
+  adoption rotates every pool (new `GEN_VERSION`), the deterministic floors
+  change with the engine, the committed pools reproduce from their own source
+  only, and a `prereg-v4` guard should state row coverage and run the gate at
+  generation.
+
+Not done, and not claimed:
+
+- The fix. `src/` is as it was; `make validate` gates the frozen oracle.
+- Any arm, floor or agent on any world built here. Worlds with per-class
+  streams are worlds of a generator that does not exist.
+- `mild_scan` and `noisy_scan`. Worlds were built `clean`; the gate reads the
+  book files and the perfect OCR cache.
+- The ledger fix, the no-op guard and a J150 rule: named, not prototyped.
+
+Tests: `tests/test_v3_seed521_design.py` (prototype equals the frozen code
+where it says it does; seeds 521, 635 and 647; every candidate row of one
+world; silence; the contra-account reading; draw isolation; the artifact's
+readings). `make seed521-design-check` rebuilds the artifact and fails on
+drift (minutes).
+
+Reversal clause: if the rule is found to fire on a defect-free world the
+frozen generator can produce, or to miss a `j100_vs_i155_break` it injects,
+the "recovers every injected defect" reading is withdrawn and this entry is
+amended by a dated entry. If a clone does not rebuild the artifact
+(`build --check`), the readings are withdrawn for that clone's platform.
+Removing the script, the test, the note and the artifact restores the
+previous state; no registered artifact depends on them.

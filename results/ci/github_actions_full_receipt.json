@@ -2,8 +2,8 @@
  "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
  "decision": "D080",
  "tier": "full",
- "commit": "afa73d845c76f325b5bf7421ebd28e362da5f486",
- "content_tree_sha256": "c1c6e7c3a2f06923976acaf6d8014982777263522af84965d79c90722084a57e",
+ "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110",
+ "content_tree_sha256": "b70988bb17421afc3e5b6f3b70b37e58e21e0dbfa1d895b91771535933db983c",
  "content_tree_excludes": "results/ci/",
  "tree_clean_before": true,
  "tree_clean_after": true,
@@ -35,10 +35,10 @@
    "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 580,
+   "seconds": 571,
    "tests": {
-    "collected": 662,
-    "passed": 662,
+    "collected": 782,
+    "passed": 782,
     "failed": [],
     "errors": [],
     "skipped": [],
@@ -50,7 +50,7 @@
    "command": "make privacy-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 24
+   "seconds": 23
   },
   {
    "step": "provenance_gate",
@@ -71,28 +71,28 @@
    "command": "make repro-v22",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 469
+   "seconds": 416
   },
   {
    "step": "repro_pool_sample",
    "command": "make repro-pool",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 33
+   "seconds": 31
   },
   {
    "step": "export_check",
    "command": "make export-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 25
+   "seconds": 24
   },
   {
    "step": "realism_check",
    "command": "make realism-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 302
+   "seconds": 288
   },
   {
    "step": "missing_cells_plan_check",

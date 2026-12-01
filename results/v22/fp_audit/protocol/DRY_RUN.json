@@ -33,7 +33,7 @@
    "dryrun_second"
   ]
  },
- "protocol_sha256": "6daccc48003dac28e88758cc3944145330b9d94531e8ec9ba3d547aeaf41161e",
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
  "refusals": [
   {
    "attempt": "start a sheet under a model's name",

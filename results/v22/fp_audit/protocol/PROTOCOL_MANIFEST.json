@@ -4,20 +4,20 @@
  "generated_by": "scripts/fp_protocol.py",
  "instrument": {
   "docs/FP_AUDIT.md": "a83e4a6becf85369a16972ecdc5810050bed8b54bb7bb79be7ac5b9bdb1ccf74",
-  "docs/FP_AUDIT_INSTRUMENT.md": "c275701878e52d950c02c75172fe4c6b782ed9819f424d163b0489186a972596",
-  "docs/FP_AUDIT_REVIEWER.md": "af5b208cfaa63b05ca83b30573069c199c0f6f83896f28c9f60f4a071c48ce52",
-  "results/v22/fp_audit/protocol/HANDOUT_adjudicator.md": "4aab2d58942fe86c33bad4bab4f391707c65f0157d4952db47421fc6ee6ed704",
-  "results/v22/fp_audit/protocol/HANDOUT_coordinator.md": "88587ee584aac2280362b9f83f5521e1df929f687c0dbbe09ce2ef3dac7e2e8f",
-  "results/v22/fp_audit/protocol/HANDOUT_first.md": "62d607a2414e07fab94df5b27bd1f94ca6789a1ad77bfe8004725c3fe3a88ee3",
-  "results/v22/fp_audit/protocol/HANDOUT_second.md": "b3d9bc405099b38e084d9e10b2c7c0e4a895858503c4447531444d46075fe79a",
+  "docs/FP_AUDIT_INSTRUMENT.md": "5ecfb85ebc575d3e625a053bf97b4aff4bceab31ee64fd3f30853b014488351d",
+  "docs/FP_AUDIT_REVIEWER.md": "e251a00cfd316b9fea97b8b7843bdac5e50288744266ae4a1c70017b06656056",
+  "results/v22/fp_audit/protocol/HANDOUT_adjudicator.md": "b851e82db39d67e078a8953bdfd7ab7562b7cd9409c952ce0d90a5801160f6ce",
+  "results/v22/fp_audit/protocol/HANDOUT_coordinator.md": "25d64583f45fc3ea5b65fbc8dc7ff33b2a4c8dcba89380dce1c7f84be2da97cc",
+  "results/v22/fp_audit/protocol/HANDOUT_first.md": "4ccb958ff6ca8f4c9287b0429e4f76e24c7df3f61bad81b16ad9d65533c4567b",
+  "results/v22/fp_audit/protocol/HANDOUT_second.md": "864f9df4296c25ab3960af2c96bef594ecb1b7a5b031ed2b1d83a54abb9bcd51",
   "scripts/build_v22_fp_audit.py": "fb24486929f21f0dfab378dea180cdac5e2b68a42d557e847e22912b37403815",
   "scripts/build_v22_fp_evidence.py": "db7569359e804811018a21272e6258673438af24d7b9605b13cfe79f857a950a",
   "scripts/build_v22_fp_rehearsal.py": "292f9ce3c7a92648916b36ce67d91d16f539a347c259e96ae0f3581ff6753dd1",
-  "scripts/check_v22_fp_verdicts.py": "322b073edda29515b851aa4e31d3bf3bb1f617b52f9bb75d92e0c0abb9cf45cf",
+  "scripts/check_v22_fp_verdicts.py": "00ca0c63e4752ad5dd9cf308dd97e334d7464532f1f16b398034cdd811bc1204",
   "scripts/fp_blind_view.py": "aaf7ce82f441387f8e1e545dd6f8cf6b956cb09d999f5c44fe583a1124621958",
   "scripts/fp_blind_view_audit.py": "92081b43ef8d590c00df347a9519ca0397eb82ad8867b925bbeb43632048a996",
   "scripts/fp_blinding_audit.py": "66cf36129002acdd2bfe62c51e4c2f3abe93e02b60b2f86ce4e1567e499ae255",
-  "scripts/fp_protocol.py": "921fa89e383a1f748b397215be8d620da7b76e89ba0a0c52cbf19239d7613d23",
+  "scripts/fp_protocol.py": "f7eddf96177023537423d29de7915f8d34f67ab4864b0b6ca4ee78d810b10318",
   "scripts/fp_review.py": "0a298f6ae9627144527565176cc548365cfd36026aef81a1c65b4faece9cf446"
  },
  "issued_pin": {
@@ -32,29 +32,29 @@
  ],
  "packets": {
   "first": {
-   "handout_sha256": "62d607a2414e07fab94df5b27bd1f94ca6789a1ad77bfe8004725c3fe3a88ee3",
+   "handout_sha256": "4ccb958ff6ca8f4c9287b0429e4f76e24c7df3f61bad81b16ad9d65533c4567b",
    "index_sha256": "2eff3581e802316e58805630050414d492ddbe8dcc50ad46b2133e2e2f85c735",
    "n_files": 442,
    "n_pages": 218,
    "n_scan_images": 222,
    "pages_sha256_of_listing": "2b935cd6dcdd2b889784a0477ac45f78a2aff814e6c2eb15ee21bd743b4d0d5c",
    "scans_sha256_of_listing": "8f68af9452d31d800bbb6d5c7221b46fb72954fd020bd384f5c96e7db2d6b3af",
-   "sha256_of_listing": "ce378664f899897cfc4c1ea552c9a7e765627f8d86174c72c7e1c45fadb378c6",
+   "sha256_of_listing": "3a84bbc01cb317092918dce5bbf3c0836d7688803e87d443fe8e6ff3c7507468",
    "sheet": "primary"
   },
   "second": {
-   "handout_sha256": "b3d9bc405099b38e084d9e10b2c7c0e4a895858503c4447531444d46075fe79a",
+   "handout_sha256": "864f9df4296c25ab3960af2c96bef594ecb1b7a5b031ed2b1d83a54abb9bcd51",
    "index_sha256": "41cda3eccc3282c28ef670da38ac5f87d35eb0e7aa12d447238b7f64b216948e",
    "n_files": 192,
    "n_pages": 85,
    "n_scan_images": 105,
    "pages_sha256_of_listing": "374d9ac959ce65482d1b3eeff5ebafaf07a12a0559238f8c6b4abd58dc911857",
    "scans_sha256_of_listing": "f514bbe19f5f9943059494e6ac1aed4f3f4b12e2ba55d5e803a5153e92c9ecbc",
-   "sha256_of_listing": "13365e1fcf940b752358bdcef9f869eefc3494294fa3e89d02fbe948ed2894f5",
+   "sha256_of_listing": "029de021ea7861881cdc1692204a576db9ce34bf901d2403869b3a8e99651996",
    "sheet": "reliability"
   }
  },
- "protocol_sha256": "6daccc48003dac28e88758cc3944145330b9d94531e8ec9ba3d547aeaf41161e",
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
  "roles": [
   "first",
   "second",

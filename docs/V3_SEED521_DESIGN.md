@@ -1,6 +1,6 @@
 # Gen 3.0 design: the aggregate-row oracle check and per-injector streams
 
-Status: **design, post hoc, not adopted** (`docs/DECISIONS.md` D078). Nothing
+Status: **design, post hoc, not adopted** (`docs/DECISIONS.md` D084). Nothing
 under `src/` changed. The oracle that gates every committed result is still
 the frozen one, guard §6.1 still fails on seeds 601–660, and those results
 stay exploratory (D054, D056). The prototype is `scripts/v3_seed521_design.py`;

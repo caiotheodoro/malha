@@ -2692,7 +2692,7 @@ the ported clauses and test above, which use its macros. If the integration is
 abandoned, the worker branches are unchanged and carry their original
 numbering.
 
-## D078 (wave-3 lane `seed521-v3-design`) — POST HOC: the aggregate-row oracle check and per-injector streams are prototyped outside `src/` and measured; neither is adopted (2026-11-30)
+## D084 (wave-3 lane `seed521-v3-design`) — POST HOC: the aggregate-row oracle check and per-injector streams are prototyped outside `src/` and measured; neither is adopted (2026-11-30)
 
 Post-freeze entry, design only. No frozen file is edited: nothing under
 `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`

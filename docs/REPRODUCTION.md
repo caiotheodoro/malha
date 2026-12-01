@@ -130,7 +130,7 @@ diff -r /tmp/w_a /tmp/w_b    # must print nothing
   `uv run python scripts/diagnose_legacy_seed521.py build --check` reruns the
   comparison against `results/repro/legacy_v2_seed521_diagnosis.json`.
   The two changes that diagnosis asks of a future generator are prototyped
-  outside `src/` and measured, not adopted (D078,
+  outside `src/` and measured, not adopted (D084,
   `docs/V3_SEED521_DESIGN.md`): `make seed521-design-check` rebuilds
   `results/v3_design/seed521_design.json` and fails on drift.
 - **Model arms** — tier 4 above.

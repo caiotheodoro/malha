@@ -1,4 +1,4 @@
-"""Gen 3.0 design prototype (D078): the proposed aggregate-row invariant and
+"""Gen 3.0 design prototype (D084): the proposed aggregate-row invariant and
 the proposed per-injector streams, checked against the frozen tree.
 
 Nothing under src/ is patched on disk. The tests pin (a) that the prototype

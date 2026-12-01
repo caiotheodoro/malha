@@ -39,10 +39,10 @@ realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay 
 realism-check:  ## D068: fail unless results/v22/realism is what the audit script writes now
 	uv run python scripts/audit_generator_realism.py --check
 
-seed521-design:  ## D078: rebuild the gen 3.0 design measurements (aggregate-row rule, per-injector streams; minutes; no API)
+seed521-design:  ## D084: rebuild the gen 3.0 design measurements (aggregate-row rule, per-injector streams; minutes; no API)
 	uv run python scripts/v3_seed521_design.py build --workers $${WORKERS:-4}
 
-seed521-design-check:  ## D078: fail unless results/v3_design/seed521_design.json is what the script writes now
+seed521-design-check:  ## D084: fail unless results/v3_design/seed521_design.json is what the script writes now
 	uv run python scripts/v3_seed521_design.py build --check --workers $${WORKERS:-4}
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key

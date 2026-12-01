@@ -5042,3 +5042,101 @@ change, because the last writer is the same. Restore the packager's default
 by one line. If the two generators of a shared table are ever made equal,
 the draft and the test that says they differ should go with this entry's
 second bullet.
+
+## D107 (wave-5 lane `hf-ordering-release`) — the order in which a release head is closed; a closure verdict that can hold at one commit; `make hf-publish` asks for it (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored and no registered point,
+interval, decision or status changes. No number is repeated here; hashes,
+counts and what the remotes held are in the generated files named below.
+Nothing was tagged, deposited, submitted or opened as a pull request, and
+**nothing was uploaded**: this machine holds no Hugging Face credential.
+
+Context. D098 recorded two closures that could not both hold at one commit:
+the CI receipts (D080, D090) and the cross-gzip receipt (D089) are committed
+after the release indexes (D074, D079), and `make hf-fresh` (D095) counts
+them as changes since the index. The wave-4 verifier found the head with
+`make ci-receipt-check` failing, `make hf-fresh` stale, and `make hf-publish`
+usable only with `--allow-stale`, which asks nothing about the head. D098 was
+right not to make `hf-fresh` overlook those paths. What was missing is a
+statement of which files are written about a commit, in what order, and what
+each of them is allowed to name.
+
+- **Layers.** `scripts/release_ordering.py` fixes four, in order: `index`
+  (`release/`), `preflight` (the two paper preflight files), `cross_gzip`
+  (the D089 receipt and its note), `ci` (`results/ci/`). Every other tracked
+  path is source. A layer file names the source commit, or a hash of the tree
+  without its own layer and the ones after it. It never names the commit
+  that carries it.
+- **Verdict.** `make release-order` reads git and the committed files, builds
+  nothing, and says `closed`, `open`, `stale` or `broken`. `closed` means:
+  both indexes name one commit that HEAD descends from; HEAD differs from it
+  only in layer paths; the committed upload plan is for that commit and has
+  no blocker; the preflight quotes it (D095's check); the cross-gzip receipt
+  was measured from it and holds with the builders HEAD has (D089's check);
+  the three CI receipts are green and about the contents of HEAD (D080's
+  check). These are the existing checks, unrelaxed, plus the comparison of
+  source digests. Because each reads contents, the order needs no separate
+  enforcement: a layer that is rebuilt changes what the later receipts are
+  about. At the wave-4 head the command reports `open`, by the CI layer
+  alone, which is the verifier's blocking finding.
+- **Closure record.** At a head where every layer holds, `make release-close`
+  rebuilds the folder from the index's commit, requires byte equality with
+  the committed index (D079), reads the dataset repository and the source
+  repository without a token, checks the planned commands against an
+  endpoint where nothing listens, and stops before any upload whether or not
+  a credential is present. It plans into a scratch copy of the index, so no
+  committed file is rewritten. It writes `results/ci/RELEASE_CLOSURE.json`
+  and its rendering. The record is in the last layer, names the source
+  commit and content hashes, and lists by layer the paths HEAD has that the
+  published bundles lack or hold as they were at the source commit.
+  `make release-closure-check` re-derives the commit-determined part and
+  refuses a record about another tree, a record that names a commit of its
+  own, and a record whose dry run does not say that nothing was uploaded.
+- **Publish.** `make hf-publish` now runs `release_ordering.py publish`, which
+  requires `make release-closure-check` to pass and then calls D095's
+  command for the commit the index names. `--allow-stale` remains and skips
+  the new check; it is no longer needed at a closed head. Four files that a
+  publish run writes under `release/hf-v2.2/` (the plan, its rendering, the
+  remote listing, the upload receipt) may change after the CI receipts
+  without reopening the head, because they record what a remote said and are
+  not what was validated; any other path does reopen it.
+- **What holds on every branch.** `tests/test_release_ordering.py` (so `make
+  validate`) and `make release-order-check`: each derived path is in exactly
+  one layer and the three scripts agree on which paths are derived; both
+  indexes and the cross-gzip receipt name one commit in the history of HEAD;
+  a committed closure record does not claim more than it can; and no
+  sentence on the README, the handoff, the cards, the reproduction guide or
+  an index README says the folder is on the hub while no committed upload
+  receipt says `uploaded`. The last is a pattern match over a short list of
+  phrasings and proves nothing about other wordings.
+- **Runbook.** `docs/RELEASE_ORDERING.md`: source, index, preflight,
+  cross-gzip receipt, CI receipts, closure record, one commit each, then the
+  publish. Whether this branch's own head was closed by it, and at which
+  step it stopped if not, is in the lane's last commits and in
+  `results/ci/`, not here.
+
+What this does not show. `make hf-fresh` still reports the indexes stale at a
+closed head, by the paths of the cross-gzip and CI layers; it answers D095's
+question and was not changed. `make ci-receipt-check` reports the receipts
+stale after a commit of publish-run files; only the new verdict reads that
+commit as closed. The bundles of an index hold the tree of the source
+commit, so they carry the receipts of the head before it and never the ones
+that close it; the record lists those paths and cannot put them in the
+bundles. The dry run reads public state at one moment: a remote can move
+after it, and no command of the plan has been accepted by the real hub. The
+order between layers is established by content checks, so two layers that do
+not read each other (preflight and cross-gzip) can be committed in either
+order without the script noticing. The claim check can be evaded by a
+wording it does not list.
+
+Reversal clause: delete `scripts/release_ordering.py`,
+`tests/test_release_ordering.py`, `docs/RELEASE_ORDERING.md`, the
+`release-order`, `release-order-check`, `release-close` and
+`release-closure-check` targets and `results/ci/RELEASE_CLOSURE.*`, and
+point `make hf-publish` back at `scripts/build_hf_artifacts.py publish`;
+D079, D080, D089 and D095 are unaffected, and the head is again described by
+D098's paragraph. If a later layer is added (a deposit receipt, a tag
+record), it is added to the ordered list in a new entry, and every closure
+record written before it is stale by construction.

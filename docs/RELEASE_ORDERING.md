@@ -1,0 +1,130 @@
+# Closing a release head: the order, and what each step may name
+
+`docs/DECISIONS.md` D107. The script is `scripts/release_ordering.py`; its tests are
+`tests/test_release_ordering.py`. No count, size or digest is typed here: they are in
+the generated files this page names.
+
+## The problem this closes
+
+Five kinds of committed file are written *about* a commit and so cannot be part of it:
+
+| layer | paths | written by | may name |
+|---|---|---|---|
+| index | `release/` | `make release-refresh` | the source commit |
+| preflight | `paper/arxiv/PREFLIGHT.json`, `docs/PAPER_PREFLIGHT.md` | `make paper-preflight` | the source commit, as each index quotes it |
+| cross_gzip | `results/release/hf_cross_gzip.json`, `docs/HF_CROSS_GZIP.md` | `make hf-cross-gzip` | the source commit and the hashes of the builder scripts |
+| ci | `results/ci/` | `make ci-receipt`, `make ci-fetch`, `make release-close` | the hash of the tree without `results/ci/` |
+
+Every other tracked path is *source*. D098 recorded that at the wave-4 head no two of
+the checks on these files held together: `make hf-fresh` (D095) counts every path
+outside `release/` and the preflight, so the cross-gzip receipt and the CI receipts,
+which must be committed after the index, made the index read as stale; and
+`make hf-publish` then needed `--allow-stale`, which checks nothing about the head.
+
+The rule that removes the circle: **a layer file names the source commit, or a hash of
+the tree without its own layer and the ones after it; it never names the commit that
+carries it.** Then every check is a comparison of contents, and all of them can hold
+at one commit. `make release-order` says whether they do:
+
+| verdict | meaning | what to do |
+|---|---|---|
+| `closed` | both indexes name one commit S that HEAD descends from; HEAD differs from S only in layer paths; the preflight quotes S; the cross-gzip receipt was measured from S with the builders HEAD has; the three CI receipts are green and about the contents of HEAD | step 5, then publish |
+| `open` | no source path changed since S, and a layer does not hold | run the command printed after `next:` |
+| `stale` | a source path changed since S | start again at step 1 |
+| `broken` | the indexes name different commits, or a commit that is not in the history of HEAD (a shallow clone reads as this) | step 1, in a full clone |
+
+The order is not enforced by looking at commit dates. It is enforced by what each
+check reads: rebuild a layer and the receipts written after it are about other
+contents, so they stop holding until they are redone
+(`test_redoing_a_layer_reopens_the_receipts_written_after_it`).
+
+## Runbook
+
+Each step is one commit that touches only the paths named. Run `make release-order`
+between steps; it prints the next command.
+
+0. **Source.** Commit everything that is not in the table above: code, text, decision
+   entry, and what a decision entry regenerates (`scripts/provenance_consistency.py
+   build`, the PDFs, `make arxiv-package`). `make lint`, the privacy gate and the provenance gate pass; the
+   test suite may fail here only in tests that read a layer file steps 1 to 3 rewrite
+   (a new decision entry, for one, makes the committed preflight's decision-range row
+   stale), and step 4 is where the whole suite is run and recorded. Push: the upload
+   plan blocks on a source commit that no branch or tag of the public source repository
+   reaches. Call this commit S.
+1. **Index.** `make release-refresh` at S. Commit `release/` alone.
+2. **Preflight.** `make paper-preflight` (needs TeX). Commit the two preflight files.
+3. **Cross-gzip receipt.** `make hf-cross-gzip`. Commit the receipt and its note.
+4. **CI receipts.** Push. `make ci-receipt CI_TIER=full` on a machine with TeX; wait for
+   both jobs of the workflow at the pushed head; `make ci-fetch`. Commit `results/ci/`
+   alone (`docs/CI-COVERAGE.md`, "Closing a branch head"). `make release-order` now
+   says `closed`.
+5. **Closure record.** `make release-close`. It rebuilds the folder from S with S's own
+   builder, requires it to equal the committed index byte for byte (D079), reads the
+   dataset repository and the source repository without a token, runs the planned
+   commands through the pinned CLI against an endpoint where nothing listens, and
+   stops. It uploads nothing, with or without credentials, and it plans into a scratch
+   copy of the index under `dist/`, so no committed file is rewritten and the receipts
+   of step 4 stay current. It writes `results/ci/RELEASE_CLOSURE.json` and its
+   rendering `results/ci/RELEASE_CLOSURE.md`. Commit those two and push.
+   `make release-closure-check` passes at that commit, and at any later commit with
+   the same contents outside `results/ci/` and the files of step 6.
+6. **Publish (needs a credential; not done here).** `make hf-publish` refuses a head
+   that `make release-closure-check` does not pass, then does what D095 describes.
+   With a token it writes `release/hf-v2.2/UPLOAD_RECEIPT.json` and rewrites the plan
+   and the remote listing from what the hub says afterwards. Commit those files
+   alone. They are under `release/`, which the CI receipts cover; a commit that
+   changes only those four files after the receipts were written is read as the
+   record of a publish and leaves the head `closed` and the closure record current
+   (`test_a_publish_record_after_the_receipts_keeps_them_and_any_other_path_does_not`).
+   `make ci-receipt-check` itself is not relaxed and reports the receipts stale at
+   that commit.
+
+Steps 2 and 3 do not read each other and may be swapped. Nothing else may.
+
+## What the closure record says, and what it cannot
+
+`results/ci/RELEASE_CLOSURE.json` has a part that is a function of HEAD's contents
+(`make release-closure-check` re-derives it and compares) and an observation
+(`publish_dry_run`: what the two public remotes said at `observed_at`).
+
+- It names the source commit and two content hashes (the tree without every layer,
+  and the tree without `results/ci/` and the four files a publish run writes). It does not name the commit
+  that carries it, and a record that does is refused.
+- `paths_that_differ_from_the_published_commit` lists, by layer, every path HEAD has
+  that the bundles do not, or that the bundles hold as it was at S. The bundles are
+  the tree of S: they carry the receipts of the head *before* S, not the ones that
+  close S. That regress is not removable; the record states it instead of hiding it.
+- A record about another tree is reported as such, never as a pass. On a branch that
+  has moved on, the committed record is stale in the same way the CI receipts are
+  (D080), and `make release-order` says `stale` or `open`.
+- `fields_that_differ_from_the_committed_plan` is the comparison of the dry run with
+  `release/hf-v2.2/UPLOAD_PLAN.json` on the fields that do not depend on the clock. A
+  non-empty list means a remote moved after step 1.
+
+## What stays as it was
+
+- `make hf-fresh` (D095) is unchanged and answers the narrower question: is HEAD the
+  index's commit plus index-derived paths. At a closed head it says no, by the paths
+  of steps 3 and 4, and that is correct for the question it asks.
+- The publish gate of D079 is unchanged: byte equality between the rebuild and the
+  committed index. `--allow-stale` still exists and still publishes the commit the
+  index names without asking anything about HEAD; `make hf-publish` no longer needs
+  it at a closed head.
+- `make ci-receipt-check` (D080) is unchanged.
+- None of these is part of `make validate`, for D095's reason: a branch that changes
+  any source file would fail until it is closed again. The test suite holds what is
+  true on every branch (`make release-order-check`): each derived path is in exactly
+  one layer, the scripts agree on which paths are derived, both indexes and the
+  cross-gzip receipt name one commit in the history of HEAD, a committed closure
+  record does not claim more than it can, and no sentence in the README, the handoff,
+  the cards or the index says the folder is on the hub while no committed upload
+  receipt says so. The last check is a pattern match and catches only the phrasings
+  listed in the script.
+
+## Not shown by any of this
+
+No command of the plan has been accepted by the real hub. The dry run shows that the
+folder rebuilt from S equals the committed index on this machine, what the public
+remotes held when they were read, and that the pinned CLI parses each planned
+command. Whether the upload, the tag or the round trip succeed is unknown until a
+person with a token runs step 6.

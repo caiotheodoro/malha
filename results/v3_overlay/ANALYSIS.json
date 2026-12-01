@@ -8,26 +8,26 @@
  "floors_on_complete_pairs": {
   "control": {
    "malha_rules": {
-    "fn": 0,
-    "fp": 0,
-    "tp": 0
+    "fn": 74,
+    "fp": 7,
+    "tp": 43
    },
    "ocr_rules_book4": {
     "fn": 0,
-    "fp": 0,
-    "tp": 0
+    "fp": 7,
+    "tp": 117
    }
   },
   "overlay": {
    "malha_rules": {
-    "fn": 0,
+    "fn": 74,
     "fp": 0,
-    "tp": 0
+    "tp": 43
    },
    "ocr_rules_book4": {
     "fn": 0,
     "fp": 0,
-    "tp": 0
+    "tp": 117
    }
   }
  },
@@ -35,135 +35,1539 @@
   "pool_manifest_sha256": "d71be202a9c1f16dd7b1207a598ae70c58e306490b528046e942c6b3e8adac2a",
   "protocol_sha256": "8db1104b4e0a6a4d78f07b66216f0b2f5b87707825aa9e77328e0a3da8c19415",
   "shard_control": {
-   "error_rows": 0,
+   "error_rows": 4,
    "path": "results/v3_overlay/shards/v3ov_control/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl",
-   "rows": 0,
-   "sha256": null
+   "rows": 62,
+   "sha256": "2bfd90bc69537f6bec8cc27710c14f1301142646fe1624eda99af64599d3816d"
   },
   "shard_overlay": {
-   "error_rows": 0,
+   "error_rows": 4,
    "path": "results/v3_overlay/shards/v3ov_overlay/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl",
-   "rows": 0,
-   "sha256": null
+   "rows": 62,
+   "sha256": "aa1ced93feab7f751d59527226f54dbd62856b84d70ef0ebff2e5512b7b7d136"
   }
  },
  "pairs": {
-  "complete": 0,
+  "complete": 58,
   "eligible": 58,
-  "incomplete_seeds": [
-   801,
-   802,
-   803,
-   804,
-   805,
-   806,
-   807,
-   808,
-   809,
-   810,
-   811,
-   812,
-   813,
-   814,
-   815,
-   817,
-   818,
-   819,
-   820,
-   821,
-   822,
-   823,
-   824,
-   825,
-   826,
-   827,
-   828,
-   829,
-   830,
-   831,
-   832,
-   833,
-   834,
-   836,
-   837,
-   838,
-   839,
-   840,
-   841,
-   842,
-   843,
-   844,
-   845,
-   846,
-   847,
-   848,
-   849,
-   850,
-   851,
-   852,
-   853,
-   854,
-   855,
-   856,
-   857,
-   858,
-   859,
-   860
-  ],
-  "interim": true,
+  "incomplete_seeds": [],
+  "interim": false,
   "seeds_in_design": 60
  },
- "per_pair": [],
+ "per_pair": [
+  {
+   "control": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "duplicate_posting": 1
+    },
+    "fp_other": 1,
+    "fp_texture": 0,
+    "loss": 250.0,
+    "tp": 1
+   },
+   "seed": 801
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 3,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1,
+     "scan_ineligible_credit_desc": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 3,
+    "loss": 15045.02,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "seed": 802
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "seed": 803
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 10015.99,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 9765.99,
+    "tp": 2
+   },
+   "seed": 804
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 3,
+    "fp_classes": {
+     "nfe_value_mismatch": 2,
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 3,
+    "loss": 750.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 1
+   },
+   "seed": 805
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 3,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1,
+     "sequence_gap": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 3,
+    "loss": 750.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "seed": 806
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 11738.25,
+    "tp": 0
+   },
+   "seed": 807
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 2,
+    "fp_classes": {
+     "nfe_value_mismatch": 1,
+     "scan_personal_expense": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 6086.78,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 4387.2,
+    "tp": 1
+   },
+   "seed": 808
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 3
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "expense_personal_mixed": 1
+    },
+    "fp_other": 1,
+    "fp_texture": 0,
+    "loss": 701.11,
+    "tp": 2
+   },
+   "seed": 809
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 2,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1,
+     "scan_personal_expense": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 5716.53,
+    "tp": 0
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 5466.53,
+    "tp": 0
+   },
+   "seed": 810
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "seed": 811
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 2,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1,
+     "scan_value_alteration": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 7677.61,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 3
+   },
+   "seed": 812
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 3,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1,
+     "scan_value_alteration": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 3,
+    "loss": 750.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 1
+   },
+   "seed": 813
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 2,
+    "fp_classes": {
+     "scan_ineligible_credit_desc": 1,
+     "scan_value_alteration": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 500.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 2,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 500.0,
+    "tp": 2
+   },
+   "seed": 814
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 16975.72,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "transitoria_parking": 1
+    },
+    "fp_other": 1,
+    "fp_texture": 0,
+    "loss": 17225.72,
+    "tp": 2
+   },
+   "seed": 815
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "scan_ineligible_credit_desc": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 3
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "unrecorded_nfe": 1
+    },
+    "fp_other": 1,
+    "fp_texture": 0,
+    "loss": 250.0,
+    "tp": 3
+   },
+   "seed": 817
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 2,
+    "fp_classes": {
+     "cutoff_violation": 1,
+     "nfe_value_mismatch": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 500.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 7438.34,
+    "tp": 0
+   },
+   "seed": 818
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 9723.14,
+    "tp": 1
+   },
+   "seed": 819
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 2,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1,
+     "scan_ineligible_credit_desc": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 4477.3,
+    "tp": 0
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 1
+   },
+   "seed": 820
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 3,
+    "fp_classes": {
+     "scan_value_alteration": 1,
+     "sequence_gap": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 3,
+    "loss": 750.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "seed": 821
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 6498.81,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 2,
+    "fp": 1,
+    "fp_classes": {
+     "scan_ineligible_credit_desc": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 1711.95,
+    "tp": 1
+   },
+   "seed": 822
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 1
+   },
+   "seed": 823
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "scan_value_alteration": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 2
+   },
+   "seed": 824
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 3,
+    "fp_classes": {
+     "nfe_value_mismatch": 2,
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 3,
+    "loss": 750.0,
+    "tp": 3
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 3
+   },
+   "seed": 825
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 2,
+    "fp_classes": {
+     "scan_value_alteration": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 3250.46,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 2,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 9591.18,
+    "tp": 0
+   },
+   "seed": 826
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 3
+   },
+   "overlay": {
+    "fn": 2,
+    "fp": 1,
+    "fp_classes": {
+     "unbalanced_entry": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 17079.95,
+    "tp": 1
+   },
+   "seed": 827
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 2,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1,
+     "scan_value_alteration": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 500.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 1
+   },
+   "seed": 828
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 3,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1,
+     "scan_personal_expense": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 3,
+    "loss": 28563.2,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 27813.2,
+    "tp": 1
+   },
+   "seed": 829
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 3,
+    "fp_classes": {
+     "layout_violation": 1,
+     "pis_cofins_ineligible_credit": 1,
+     "scan_value_alteration": 1
+    },
+    "fp_other": 1,
+    "fp_texture": 2,
+    "loss": 7449.74,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "scan_ineligible_credit_desc": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 6949.74,
+    "tp": 2
+   },
+   "seed": 830
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 1
+   },
+   "seed": 831
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 2,
+    "fp_classes": {
+     "cutoff_violation": 1,
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 500.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "seed": 832
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 3,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1,
+     "scan_value_alteration": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 3,
+    "loss": 750.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "seed": 833
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 2,
+    "fp_classes": {
+     "scan_personal_expense": 1,
+     "scan_value_alteration": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 5417.99,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 4917.99,
+    "tp": 2
+   },
+   "seed": 834
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "scan_value_alteration": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 5869.11,
+    "tp": 0
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 1
+   },
+   "seed": 836
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "seed": 837
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 2,
+    "fp_classes": {
+     "sequence_gap": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 500.0,
+    "tp": 3
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 3
+   },
+   "seed": 838
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "scan_personal_expense": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 5263.06,
+    "tp": 0
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 2,
+    "fp_classes": {
+     "scan_personal_expense": 1,
+     "unrecorded_nfe": 1
+    },
+    "fp_other": 1,
+    "fp_texture": 1,
+    "loss": 500.0,
+    "tp": 1
+   },
+   "seed": 839
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "scan_cutoff_delivery": 1
+    },
+    "fp_other": 1,
+    "fp_texture": 0,
+    "loss": 250.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 1
+   },
+   "seed": 840
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "scan_value_alteration": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 11507.97,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 11559.19,
+    "tp": 1
+   },
+   "seed": 841
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 3
+   },
+   "overlay": {
+    "fn": 2,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 5241.3,
+    "tp": 1
+   },
+   "seed": 842
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 2,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1,
+     "scan_value_alteration": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 20932.5,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "seed": 843
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 3
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 3
+   },
+   "seed": 844
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 2,
+    "fp_classes": {
+     "cutoff_violation": 1,
+     "scan_ineligible_credit_desc": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 21066.43,
+    "tp": 0
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "cutoff_violation": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 20816.43,
+    "tp": 0
+   },
+   "seed": 845
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "expense_personal_mixed": 1
+    },
+    "fp_other": 1,
+    "fp_texture": 0,
+    "loss": 18412.68,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 2
+   },
+   "seed": 846
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 832.03,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 582.03,
+    "tp": 2
+   },
+   "seed": 847
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "cutoff_violation": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 1
+   },
+   "seed": 848
+  },
+  {
+   "control": {
+    "fn": 2,
+    "fp": 2,
+    "fp_classes": {
+     "nfe_value_mismatch": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 8657.64,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 2,
+    "fp": 1,
+    "fp_classes": {
+     "scan_ineligible_credit_desc": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 8407.64,
+    "tp": 1
+   },
+   "seed": 849
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 2,
+    "fp_classes": {
+     "nfe_value_mismatch": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 13200.78,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 12700.78,
+    "tp": 1
+   },
+   "seed": 850
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "scan_ineligible_credit_desc": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 2
+   },
+   "seed": 851
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 3,
+    "fp_classes": {
+     "expense_personal_mixed": 1,
+     "scan_value_alteration": 1,
+     "sequence_gap": 1
+    },
+    "fp_other": 1,
+    "fp_texture": 2,
+    "loss": 750.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 2,
+    "fp_classes": {
+     "scan_ineligible_credit_desc": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 500.0,
+    "tp": 2
+   },
+   "seed": 852
+  },
+  {
+   "control": {
+    "fn": 2,
+    "fp": 2,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 2
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 3373.46,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 1687.24,
+    "tp": 2
+   },
+   "seed": 853
+  },
+  {
+   "control": {
+    "fn": 2,
+    "fp": 5,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 2,
+     "scan_value_alteration": 3
+    },
+    "fp_other": 0,
+    "fp_texture": 5,
+    "loss": 29687.17,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 12401.99,
+    "tp": 2
+   },
+   "seed": 854
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 2,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1,
+     "scan_personal_expense": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 10865.03,
+    "tp": 0
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 10365.03,
+    "tp": 0
+   },
+   "seed": 855
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "scan_personal_expense": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 2
+   },
+   "seed": 856
+  },
+  {
+   "control": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 4801.16,
+    "tp": 2
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 6320.35,
+    "tp": 2
+   },
+   "seed": 857
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 3
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 0,
+    "fp_classes": {},
+    "fp_other": 0,
+    "fp_texture": 0,
+    "loss": 0.0,
+    "tp": 3
+   },
+   "seed": 858
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 4,
+    "fp_classes": {
+     "nfe_value_mismatch": 3,
+     "scan_value_alteration": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 4,
+    "loss": 1000.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 0,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 250.0,
+    "tp": 1
+   },
+   "seed": 859
+  },
+  {
+   "control": {
+    "fn": 0,
+    "fp": 2,
+    "fp_classes": {
+     "nfe_value_mismatch": 1,
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 2,
+    "loss": 500.0,
+    "tp": 1
+   },
+   "overlay": {
+    "fn": 1,
+    "fp": 1,
+    "fp_classes": {
+     "pis_cofins_ineligible_credit": 1
+    },
+    "fp_other": 0,
+    "fp_texture": 1,
+    "loss": 27781.9,
+    "tp": 0
+   },
+   "seed": 860
+  }
+ ],
  "primary_fp_per_world": {
-  "n_pairs": 0
+  "ci95": [
+   -1.5172413793103448,
+   -0.8275862068965517
+  ],
+  "mean_difference": -1.1724137931034482,
+  "n_pairs": 58,
+  "pairs_equal": 11,
+  "pairs_higher_on_overlay": 7,
+  "pairs_lower_on_overlay": 40,
+  "sign_test_p_two_sided": 1.0709118214435875e-06
  },
  "problems": [],
  "run": {
-  "first_row_utc": null,
-  "last_row_utc": null,
-  "models": [],
-  "recorded_list_price_usd": 0.0,
-  "recorded_tokens": 0,
-  "response_models": []
+  "first_row_utc": "2026-11-30T23:35:14Z",
+  "last_row_utc": "2026-12-01T00:08:00Z",
+  "models": [
+   "opencode-go/glm-5.3-flash"
+  ],
+  "recorded_list_price_usd": 3.516295,
+  "recorded_tokens": 22508003,
+  "response_models": [
+   "glm-5.3-flash"
+  ]
  },
  "schema": "malha-v3-overlay-harness-1",
  "script": "scripts/v3_overlay_harness.py",
  "secondary": {
   "fn": {
-   "n_pairs": 0
+   "ci95": [
+    -0.1206896551724138,
+    0.20689655172413793
+   ],
+   "mean_difference": 0.034482758620689655,
+   "n_pairs": 58,
+   "pairs_equal": 40,
+   "pairs_higher_on_overlay": 9,
+   "pairs_lower_on_overlay": 9,
+   "sign_test_p_two_sided": 1.0
   },
   "fp_other_classes": {
-   "n_pairs": 0
+   "ci95": [
+    -0.08620689655172414,
+    0.1206896551724138
+   ],
+   "mean_difference": 0.017241379310344827,
+   "n_pairs": 58,
+   "pairs_equal": 49,
+   "pairs_higher_on_overlay": 5,
+   "pairs_lower_on_overlay": 4,
+   "sign_test_p_two_sided": 1.0
   },
   "fp_texture_linked": {
-   "n_pairs": 0
+   "ci95": [
+    -1.5172413793103448,
+    -0.8448275862068966
+   ],
+   "mean_difference": -1.1896551724137931,
+   "n_pairs": 58,
+   "pairs_equal": 11,
+   "pairs_higher_on_overlay": 6,
+   "pairs_lower_on_overlay": 41,
+   "sign_test_p_two_sided": 1.7716986633331544e-07
   },
   "neutral_loss_brl": {
-   "n_pairs": 0
+   "ci95": [
+    -2274.749655172414,
+    1345.19
+   ],
+   "mean_difference": -474.4827586206896,
+   "n_pairs": 58,
+   "pairs_equal": 7,
+   "pairs_higher_on_overlay": 14,
+   "pairs_lower_on_overlay": 37,
+   "sign_test_p_two_sided": 0.0017691971837869858
   },
   "tp": {
-   "n_pairs": 0
+   "ci95": [
+    -0.20689655172413793,
+    0.1206896551724138
+   ],
+   "mean_difference": -0.034482758620689655,
+   "n_pairs": 58,
+   "pairs_equal": 40,
+   "pairs_higher_on_overlay": 9,
+   "pairs_lower_on_overlay": 9,
+   "sign_test_p_two_sided": 1.0
   }
  },
  "totals_on_complete_pairs": {
   "control": {
-   "fn": 0,
-   "fp": 0,
-   "fp_classes": {},
-   "fp_other": 0,
-   "fp_texture": 0,
-   "tp": 0,
-   "worlds_with_fp": 0
+   "fn": 28,
+   "fp": 92,
+   "fp_classes": {
+    "cutoff_violation": 3,
+    "expense_personal_mixed": 2,
+    "layout_violation": 1,
+    "nfe_value_mismatch": 14,
+    "pis_cofins_ineligible_credit": 30,
+    "scan_cutoff_delivery": 1,
+    "scan_ineligible_credit_desc": 6,
+    "scan_personal_expense": 8,
+    "scan_value_alteration": 20,
+    "sequence_gap": 7
+   },
+   "fp_other": 4,
+   "fp_texture": 88,
+   "tp": 89,
+   "worlds_with_fp": 47
   },
   "overlay": {
-   "fn": 0,
-   "fp": 0,
-   "fp_classes": {},
-   "fp_other": 0,
-   "fp_texture": 0,
-   "tp": 0,
-   "worlds_with_fp": 0
+   "fn": 30,
+   "fp": 24,
+   "fp_classes": {
+    "cutoff_violation": 2,
+    "duplicate_posting": 1,
+    "expense_personal_mixed": 1,
+    "pis_cofins_ineligible_credit": 8,
+    "scan_ineligible_credit_desc": 6,
+    "scan_personal_expense": 1,
+    "scan_value_alteration": 1,
+    "transitoria_parking": 1,
+    "unbalanced_entry": 1,
+    "unrecorded_nfe": 2
+   },
+   "fp_other": 5,
+   "fp_texture": 19,
+   "tp": 87,
+   "worlds_with_fp": 21
   }
  },
- "verdict": "not_evaluated"
+ "verdict": "fewer_false_positives_on_overlay"
 }

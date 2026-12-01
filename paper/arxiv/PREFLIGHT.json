@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D087",
-        "paper": "D087"
+        "decisions_md": "D088",
+        "paper": "D088"
       },
       "group": "metadata",
       "status": "pass"
@@ -122,10 +122,52 @@
       "status": "note"
     },
     {
+      "check": "every *_macros.tex file under paper/tables is read by the source, once",
+      "detail": {
+        "on_disk": [
+          "tables/prereg_v3_proof_macros.tex",
+          "tables/provenance_macros.tex",
+          "tables/v22_positional_macros.tex",
+          "tables/v22_posthoc_macros.tex",
+          "tables/v22_prose_macros.tex"
+        ],
+        "read": [
+          "tables/v22_prose_macros.tex",
+          "tables/v22_posthoc_macros.tex",
+          "tables/v22_positional_macros.tex",
+          "tables/provenance_macros.tex",
+          "tables/prereg_v3_proof_macros.tex"
+        ]
+      },
+      "group": "macros",
+      "status": "pass"
+    },
+    {
+      "check": "every macro file names its generator in its first line, and that script exists",
+      "detail": {
+        "tables/prereg_v3_proof_macros.tex": "scripts/prereg_v3_proof.py",
+        "tables/provenance_macros.tex": "scripts/provenance_consistency.py",
+        "tables/v22_positional_macros.tex": "scripts/posthoc_positional_guess.py",
+        "tables/v22_posthoc_macros.tex": "scripts/build_v22_posthoc_digest.py",
+        "tables/v22_prose_macros.tex": "paper/build_v22_prose.py"
+      },
+      "group": "macros",
+      "status": "pass"
+    },
+    {
+      "check": "every generated macro has a prefix this script looks for in the source (a macro outside them could be used or redefined unseen)",
+      "detail": {
+        "outside": {},
+        "prefixes": "(?:vtt|vph|vpp|prov|prv)"
+      },
+      "group": "macros",
+      "status": "pass"
+    },
+    {
       "check": "every generated macro the source uses is defined in a generated file",
       "detail": {
         "undefined": [],
-        "used": 197
+        "used": 234
       },
       "group": "macros",
       "status": "pass"
@@ -142,14 +184,52 @@
     {
       "check": "generated macros defined and not used by the source (they print nothing)",
       "detail": {
-        "defined": 271,
+        "by_file": {
+          "tables/prereg_v3_proof_macros.tex": {
+            "defined": 7,
+            "used": 1
+          },
+          "tables/provenance_macros.tex": {
+            "defined": 11,
+            "used": 10
+          },
+          "tables/v22_positional_macros.tex": {
+            "defined": 46,
+            "used": 36
+          },
+          "tables/v22_posthoc_macros.tex": {
+            "defined": 51,
+            "used": 46
+          },
+          "tables/v22_prose_macros.tex": {
+            "defined": 209,
+            "used": 141
+          }
+        },
+        "defined": 324,
         "names": [
           "provKindThree",
+          "prvThreeChainN",
+          "prvThreeChainOk",
+          "prvThreeContentN",
+          "prvThreeContentOk",
+          "prvThreeLevel",
+          "prvThreeObjects",
           "vphDateTolStrictCI",
           "vphDateTolStrictDelta",
           "vphHfiveGridSupportedPct",
           "vphHfiveTrimSign",
           "vphHoneTrimDecision",
+          "vppAgentNoisyHybridFP",
+          "vppAgentNoisyHybridTP",
+          "vppAgentNoisyPixelFP",
+          "vppAgentNoisyPixelTP",
+          "vppAgentNoisyTextFP",
+          "vppAgentNoisyTextTP",
+          "vppRegenCleanStrongFound",
+          "vppRegenN",
+          "vppRegenNoScanFP",
+          "vppTwoGridOpposite",
           "vttBookFixedACheaper",
           "vttBookFixedBCheaper",
           "vttBookFixedCI",
@@ -219,7 +299,7 @@
           "vttVlmFloorHybridN",
           "vttVlmFloorHybridTied"
         ],
-        "unused": 74
+        "unused": 90
       },
       "group": "macros",
       "status": "note"
@@ -387,7 +467,7 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "3f158446227b4daef4945bd193669dc46740e352c932b621276741324e0d4b98",
+      "detail": "eec114af73086c24a98660ab4a274b5ba1b0c287ffc5ae7f817d9af9b352fbaa",
       "group": "package",
       "status": "pass"
     },
@@ -410,27 +490,19 @@
           "paper_changed_since": [
             "paper/arxiv/MANIFEST.json",
             "paper/malha.pdf",
-            "paper/malha.tex",
             "paper/malha_v22_draft.pdf",
-            "paper/tables/prereg_v3_proof_macros.tex",
-            "paper/tables/provenance_macros.tex",
-            "paper/tables/v22_positional_macros.tex",
-            "paper/tables/v22_posthoc_positional.tex"
+            "paper/tables/provenance_macros.tex"
           ],
-          "source_commit": "7443f3db1d61f7003bbedde49a1be189034e67fe"
+          "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"
         },
         "release/v22-exploratory": {
           "paper_changed_since": [
             "paper/arxiv/MANIFEST.json",
             "paper/malha.pdf",
-            "paper/malha.tex",
             "paper/malha_v22_draft.pdf",
-            "paper/tables/prereg_v3_proof_macros.tex",
-            "paper/tables/provenance_macros.tex",
-            "paper/tables/v22_positional_macros.tex",
-            "paper/tables/v22_posthoc_positional.tex"
+            "paper/tables/provenance_macros.tex"
           ],
-          "source_commit": "53dfda637989698e7ab0953efd1a4898c21d78c7"
+          "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"
         }
       },
       "group": "package",
@@ -646,8 +718,8 @@
     },
     "package": {
       "arxiv_files": 52,
-      "arxiv_tarball_sha256": "f3d8ab9874d4e69793aac7196e080a22dcbd6cc354335acecd31fd3b6a6c0c78",
-      "committed_pdf_sha256": "3f158446227b4daef4945bd193669dc46740e352c932b621276741324e0d4b98",
+      "arxiv_tarball_sha256": "e00ba679cc60c88adda2187eeaf0b355665d605bc57d0193a719e37c2c902bd2",
+      "committed_pdf_sha256": "eec114af73086c24a98660ab4a274b5ba1b0c287ffc5ae7f817d9af9b352fbaa",
       "malha_tex_sha256": "edec0dbb60caa19380e9635dd3129742099a0e355a67e74e239db0a5262c0134"
     }
   },

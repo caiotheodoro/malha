@@ -3409,8 +3409,14 @@ is in `docs/W3_INTEGRATION_REPORT.md` and in the receipts under `results/ci/`.
   skip list, so no loose copy of it is made. The bundles are archives of the
   whole commit and do contain those files, as they contain every tracked
   file; the statement in D081 holds for the loose, viewer-readable copies
-  only. Other wiring edits, if a full test run on the merged tree required
-  any, are listed in the integration report.
+  only. Second, the D070 backtest took its prefix shares from the plan's
+  current counts; with a cell completed by D081 the share became one, the
+  target empty, and the script raised (two tests failed on the merged tree,
+  and on the lane). It now takes the shares from the lane files as sealed, so
+  its backtest rows are unchanged and its list of open cells loses the four
+  cells that are no longer open. Removing the completed cell's share instead
+  would have narrowed the range reported for the cell still open; that was
+  not done.
 - **Regenerated at the integrated head.** The decision-range macro and tag
   statement (D073), the prereg-v3 proof files (D083), the PDFs, the arXiv
   manifest (D075), the paper preflight (D085), the release index (D074) and

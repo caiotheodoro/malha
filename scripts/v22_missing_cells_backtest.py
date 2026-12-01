@@ -140,7 +140,10 @@ def build() -> dict:
                       "note": "glm-flash cells; the open cell is deepseek",
                       **compare(u[:k], u[k:])})
 
-    open_vlm = [c for c in M.plan_cells() if c["kind"] == "vlm"]
+    # D087: the prefix shares are those of the lane files as they were sealed. A cell
+    # completed after the freeze (D081) would otherwise have a share of one and no target,
+    # and dropping it would narrow the range reported for the cell that is still open.
+    open_vlm = [M.vlm_cell(c, prices, measured=False) for c in M.CELLS if c["kind"] == "vlm"]
     shares = sorted({(c["id"], c["ok"], c["planned"]) for c in open_vlm})
     for tag, noise in (("subtle", "mild_scan"), ("confirmatory", "noisy_scan")):
         u = vlm_units(tag, noise, prices)

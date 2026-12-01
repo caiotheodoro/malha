@@ -1,4 +1,4 @@
-"""D088: the Hugging Face folder across gzip implementations. The measurement
+"""D089: the Hugging Face folder across gzip implementations. The measurement
 runs here on a small repository with every compressor this machine has; the
 committed receipt is the same measurement on the commit the index names."""
 from __future__ import annotations

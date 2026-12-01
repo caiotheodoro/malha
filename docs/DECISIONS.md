@@ -3445,7 +3445,7 @@ Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
 
-## D088 (wave-4 lane `hf-determinism-fix`) — POST HOC: the Hugging Face folder is built with other gzip implementations and the D079 statement is measured, not only asserted (2026-12-01)
+## D089 (wave-4 lane `hf-determinism-fix`) — POST HOC: the Hugging Face folder is built with other gzip implementations and the D079 statement is measured, not only asserted (2026-12-01)
 
 Post-freeze entry outside the frozen set. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,

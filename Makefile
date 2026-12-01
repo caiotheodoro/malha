@@ -143,10 +143,10 @@ hf-plan:     ## dry-run upload plan against the public remote state; uploads not
 	uv run python scripts/build_hf_artifacts.py upload --dir $(HF_OUT) --index $(HF_INDEX)
 
 HF_OTHER_PYTHON ?=
-hf-cross-gzip:  ## D088: build the folder once per gzip implementation on this machine and record what moved; uploads nothing
+hf-cross-gzip:  ## D089: build the folder once per gzip implementation on this machine and record what moved; uploads nothing
 	uv run python scripts/hf_cross_gzip.py measure --index $(HF_INDEX) $(foreach p,$(HF_OTHER_PYTHON),--other-python $(p))
 
-hf-cross-gzip-check:  ## D088: re-derive the verdicts from the committed receipt; fails if the builder scripts changed since
+hf-cross-gzip-check:  ## D089: re-derive the verdicts from the committed receipt; fails if the builder scripts changed since
 	@uv run python scripts/hf_cross_gzip.py check
 
 CI_TIER ?= full

@@ -648,7 +648,7 @@
   "same_commit": true,
   "source_commit": "d1fa7c52e887da31ebb0a0df37fae45370f274c5"
  },
- "decision": "D088",
+ "decision": "D089",
  "not_measured": [
   {
    "name": "stdlib-stored",

@@ -1,4 +1,4 @@
-"""Measure the Hugging Face folder across gzip implementations (D088).
+"""Measure the Hugging Face folder across gzip implementations (D089).
 
 D079 states that the folder is a function of the source commit and of the bytes
 gzip writes, and that the fields which follow from gzip are declared in
@@ -435,7 +435,7 @@ def _measure(ref: str, work: Path, repo: Path, extra: list[tuple],
         del _JOBS[:]
     out = {
         "schema": SCHEMA,
-        "decision": "D088",
+        "decision": "D089",
         "source": ref_m["source"],
         "builders_sha256": {p: sha256((ROOT / p).read_bytes()) for p in BUILDERS},
         "commit_determined": commit_determined,
@@ -463,7 +463,7 @@ def render(r: dict) -> str:
     lines = [
         "# Hugging Face folder across gzip implementations (generated)", "",
         f"Written by `scripts/hf_cross_gzip.py measure` from `{RECEIPT}`; do not edit by hand.",
-        "Post hoc engineering measurement (D088). It concerns the release packaging only: no",
+        "Post hoc engineering measurement (D089). It concerns the release packaging only: no",
         "episode, score or registered quantity is involved.", "",
         f"Source commit `{r['source']['commit']}`. The folder was built once per compressor from",
         "that commit; the first row is the release call and the reference for the others.", "",

@@ -1,7 +1,7 @@
 # Hugging Face folder across gzip implementations (generated)
 
 Written by `scripts/hf_cross_gzip.py measure` from `results/release/hf_cross_gzip.json`; do not edit by hand.
-Post hoc engineering measurement (D088). It concerns the release packaging only: no
+Post hoc engineering measurement (D089). It concerns the release packaging only: no
 episode, score or registered quantity is involved.
 
 Source commit `d1fa7c52e887da31ebb0a0df37fae45370f274c5`. The folder was built once per compressor from

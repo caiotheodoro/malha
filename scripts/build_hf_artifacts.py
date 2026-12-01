@@ -11,7 +11,7 @@ bundles). It is laid out as the root of the dataset repository it is meant for:
     v2.2/<repository path>    verbatim copies of selected tracked files (viewer-readable)
     v2.2/release/             the six deterministic bundles of the whole commit + their index
 
-Determinism (D078). The folder holds no description of the machine or clone that
+Determinism (D079). The folder holds no description of the machine or clone that
 built it: `BUILDINFO.json`, which `build_release.py` writes beside the bundles,
 is moved out to `<folder>.BUILDINFO.json` (and, with `--index`, copied into the
 committed index). So every byte of the folder is a function of the source
@@ -59,7 +59,7 @@ import build_release as br
 import release_gate as G
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = "malha-hf/2"  # /2 (D078): no build metadata in the folder; commit_invariant_sha256
+SCHEMA = "malha-hf/2"  # /2 (D079): no build metadata in the folder; commit_invariant_sha256
 VERSION = "v2.2"
 RELEASE_LABEL = "v2.2"
 REPO_ID = "caiotheodoro/malha-benchmark"  # the dataset repository of DECISIONS D022
@@ -69,7 +69,7 @@ NEW_TAG = "v2.2-exploratory"
 HF_CLI = "uvx --from huggingface_hub==2.5.0 hf"  # the CLI version whose syntax was checked
 ROOT_FILES = ("README.md", "VERSIONS.json", "MANIFEST.json", "SHA256SUMS")
 INDEX_FILES = ROOT_FILES  # committed under release/hf-v2.2/; the data stays in dist/
-BUILDINFO = "BUILDINFO.json"   # build machine and clone; never inside the folder (D078)
+BUILDINFO = "BUILDINFO.json"   # build machine and clone; never inside the folder (D079)
 # Files under v2.2/release/ whose bytes follow from gzip's output, by name: the
 # archives and the three index files that quote an archive's size or digest.
 # Every other file of the folder is a function of the commit alone.
@@ -357,7 +357,7 @@ def build(ref: str, out: Path, repo: Path = ROOT, repo_id: str = REPO_ID) -> dic
     if bad:
         raise SystemExit("bundles do not verify:\n" + "\n".join(bad))
     # The machine and clone description leaves the folder before anything is
-    # counted or hashed (D078); it is written beside the folder at the end.
+    # counted or hashed (D079); it is written beside the folder at the end.
     buildinfo = (base / "release" / BUILDINFO).read_bytes()
     (base / "release" / BUILDINFO).unlink()
     for e in loose:

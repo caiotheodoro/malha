@@ -192,7 +192,7 @@ def test_committed_index_is_internally_consistent():
 
 
 def test_committed_index_rebuilds_from_its_commit(tmp_path):
-    """Rebuild the folder from the commit the index names (D078). The
+    """Rebuild the folder from the commit the index names (D079). The
     commit-invariant view must match on any machine, with no entry excepted; the
     four index files must match byte for byte whenever gzip gives the same
     archives, whatever the Python, the zlib version string, the checked-out
@@ -222,7 +222,7 @@ def test_committed_index_rebuilds_from_its_commit(tmp_path):
             assert any("differ only in gzip-dependent bytes" in p for p in hf.verify(out, d))
 
 
-# ---------------------------------------------------------- determinism (D078)
+# ---------------------------------------------------------- determinism (D079)
 def folder_listing(d: Path) -> set[str]:
     return {p.relative_to(d).as_posix() for p in d.rglob("*") if p.is_file()}
 
@@ -239,7 +239,7 @@ def test_folder_holds_no_build_metadata_and_it_is_written_beside_it(built):
 
 
 def test_clone_state_and_build_machine_do_not_change_a_byte(built, tmp_path, monkeypatch):
-    """The blocker of D078, as a test: a tag in the building clone, a different
+    """The blocker of D079, as a test: a tag in the building clone, a different
     checked-out revision, and a build machine that reports another Python and
     another zlib version string (same gzip output) all change BUILDINFO.json.
     None may change a byte of the folder."""

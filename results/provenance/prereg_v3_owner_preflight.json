@@ -1,0 +1,77 @@
+{
+ "schema": "malha-prereg-v3-owner-observation/1",
+ "kind": "preflight",
+ "tag": "prereg-v3",
+ "observed_at_utc": "2026-12-01T10:45:08Z",
+ "observed_at_utc_note": "the clock of the machine that ran the check; an observation, not evidence about the registration",
+ "remote": "github.com/caiotheodoro/malha",
+ "observed_from_head": "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+ "remote_refs": {
+  "n": 63,
+  "sha256": "17cb70013b3370d28c0d090505668a0c853f16bb0e2aef2e55fee3222828af20",
+  "tags": {
+   "refs/tags/prereg-v1": "8a531f4d346ef300845828744dcf0dfd003b493d",
+   "refs/tags/prereg-v2": "9de307d04462dc33d93711a3ddf264432558d656",
+   "refs/tags/v2.1-corrected-artifacts": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c"
+  }
+ },
+ "recorded_tag_object": "301e2b3118b1b9a5cff44b753081c7b0c6efa9b4",
+ "push_verdict": "owner_waiver_required",
+ "findings_digest": "df5c20981cc53e4ca5e6696004952343ac59e9c3a29837912e1a2f12b7027345",
+ "remote_tag_state": "not_pushed",
+ "checks": [
+  {
+   "id": "proof_level",
+   "ok": true,
+   "detail": "recorded_objects_verified"
+  },
+  {
+   "id": "proof_gate",
+   "ok": true,
+   "detail": "no problem"
+  },
+  {
+   "id": "closure_gate",
+   "ok": true,
+   "detail": "no problem"
+  },
+  {
+   "id": "verdict_allows_push",
+   "ok": true,
+   "detail": "owner_waiver_required"
+  },
+  {
+   "id": "owner_decision",
+   "ok": false,
+   "detail": "results/provenance/prereg_v3_owner_decision.json does not exist: no owner decision is on file"
+  },
+  {
+   "id": "no_date_in_environment",
+   "ok": true,
+   "detail": "none set"
+  },
+  {
+   "id": "remote_read",
+   "ok": true,
+   "detail": "63 refs"
+  },
+  {
+   "id": "remote_has_no_tag",
+   "ok": true,
+   "detail": "the remote has no refs/tags/prereg-v3"
+  },
+  {
+   "id": "findings_still_public",
+   "ok": true,
+   "detail": "results/v2/episodes_v21.jsonl: refs/heads/v21-corrected-snapshot-20261129 descends from the commit the closure names; results/v2/episodes_v21_leakfree.jsonl: refs/heads/v21-corrected-snapshot-20261129 descends from the commit the closure names"
+  },
+  {
+   "id": "source_is_recorded_object",
+   "ok": true,
+   "detail": "recorded tag object, recorded commit and parent byte for byte; 319 objects; fsck clean"
+  }
+ ],
+ "go": false,
+ "push_command": null,
+ "nothing_was_written_to_the_remote": true
+}

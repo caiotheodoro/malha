@@ -110,6 +110,23 @@ Read the table before any sentence elsewhere that names a tag.
   `docs/PREREG_V3_TAG_RUNBOOK.md`, section A2. The tag has not been pushed;
   the tag audit above is unchanged. None of this is a date.
 
+- **The owner's decision has one page, and the checks around a push are
+  programs.** `scripts/prereg_v3_owner_package.py` writes
+  `results/provenance/prereg_v3_owner_package.json` and
+  `docs/PREREG_V3_OWNER_PACKAGE.md`: the recorded identifiers, one SHA-256
+  list over the evidence files, the choices (push the recorded object,
+  decline, an attestation under another name) with what each adds and does
+  not add, and the limitation on order in time. A push needs
+  `results/provenance/prereg_v3_owner_decision.json`, which the script
+  prints as a template and only a person can complete; no such file is in
+  the tree. `preflight` and `postflight` read the remote and write nothing
+  to it; the script has no command that pushes or makes a tag. Both were
+  run once and their observations are committed: the tag is not on the
+  remote, and preflight says no-go because no owner decision is on file.
+  `check` (in `make provenance-gate`) fails if the package is stale or if a
+  tag is reported on the remote with no valid decision behind it. No
+  choice on that page gives the registration a date.
+
 To re-observe, with the remote queried:
 
 ```bash
@@ -138,6 +155,7 @@ All are programs with an exit code. None prints matched text: a finding is
 | tag audit | `release_gate.py tags --check` | git objects, registrations, design files | see section 2 |
 | prereg-v3 proof | `prereg_v3_proof.py verify --check` | the record, the registration, contrasts, designs, pool manifests; an object bundle if supplied; prose that names the v3 registration | a recorded hash that does not match, a bundle that does not hash to the recorded identifiers, a `prereg-v3` tag that is not the recorded object, a stale generated file, a sentence that dates the registration without attribution |
 | prereg-v3 closure | `prereg_v3_closure.py check` | every commit, tree and file the recorded tag reaches; the embedded copies; the runbook block | an object that does not hash to its identifier, an object the tag reaches that is missing, an embedded file that is absent, altered or has a gate finding, gate findings or a push verdict that differ from what the bytes give, a stale block |
+| prereg-v3 owner package | `prereg_v3_owner_package.py check` | the package, its document, the owner decision file and the preflight and postflight observations, where present | a stale package or document, an evidence file that is missing, a decision file that is incomplete or was written for other findings, an observation whose verdict is not what its checks give, a tag reported on the remote without a valid owner decision, a tag of that name on the remote that is not the recorded object |
 | frozen files | `release_gate.py frozen --base <ref> [--sealed]` | `src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, `PRE-REGISTRATION*.md`; with `--sealed` also the registered contrasts, designs and episode files | any committed or uncommitted change against the base |
 
 `make privacy-gate` runs the first three; `make validate` adds the tag audit

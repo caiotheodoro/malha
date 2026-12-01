@@ -5901,3 +5901,123 @@ under. If a handout must change after a reviewer has started, the protocol
 hash changes and the closure records which one applied. A closure written
 under this entry is never edited; a correction is a new record beside it and
 a new entry.
+
+## D117 (wave-6 lane `preregv3-owner-action-package`) — POST HOC: the owner's decision about the unpushed `prereg-v3` tag gets one generated page, a decision file only a person can complete, and preflight and postflight checks that read the remote; nothing is pushed and nothing is decided (2026-12-01)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
+sealed result input and no earlier entry of this file. No episode was run or
+rescored and no result number changes. **No tag was created, signed, moved,
+deleted or pushed, no history was rewritten, no date was set by hand, no
+owner decision was written, and nothing was sent to a timestamping service,
+a deposit or a venue.** Counts and hashes are in the generated files named
+below, not here.
+
+- **What D103 left open.** D103 derived the push verdict
+  `owner_waiver_required` and left the push to the owner. Three things were
+  missing for that to be an auditable act. The evidence was in five files
+  and a runbook with no single hash list over them. Nothing recorded the
+  owner's choice in a form a gate could read, so a tag appearing on the
+  remote could not be told apart from an accident, and declining had no
+  record at all. And the runbook's "check first" and "after any step" were
+  prose: nothing checked, at the time of a push, that the remote had no tag
+  of that name, that the repository pushed from held the recorded object and
+  not one made later, or that the files with gate findings were still public
+  elsewhere, which is the condition the verdict rests on.
+- **One package.** `scripts/prereg_v3_owner_package.py build --write` writes
+  `results/provenance/prereg_v3_owner_package.json` and the page
+  `docs/PREREG_V3_OWNER_PACKAGE.md`. Both are recomputed from the tree with
+  the standard library, without git and without a network. They hold the
+  recorded identifiers, the evidence level as the D083 proof recomputes it,
+  the verdict as re-derived from the D103 closure, a SHA-256 list over the
+  evidence files with the hash of the list itself, and a digest over the tag
+  object, the verdict and the findings. `bundle` writes those files into one
+  tar file with the list, and verifies such a file against the package. The
+  two files the privacy gate refuses to track are not in it.
+- **The choices, and what none of them does.** Three are named: push the
+  recorded object (available under the verdict in force only with the
+  owner's acceptance of the findings), decline and keep the limitation, and
+  a present-day attestation under another name, which goes with either. For
+  each the package says what it adds, what it does not add, what it
+  discloses and whether it can be undone. The evidence level is the same
+  after every one of them, because the proof does not depend on a remote.
+  The page lists what must not be done. It repeats the runbook's list and
+  adds two ways of forcing a cleaner verdict: rewriting the tagged commits,
+  and deleting the public ref that holds the files with findings.
+- **The limitation on order in time is stated in the package and is not
+  reduced by it.** The package lists every time it has with the clock that
+  wrote it. All but one are the authors' machine. The one that is the
+  hosting service's (D093) names a commit that also carries measurement
+  files, so no clock other than the authors' is earlier than the
+  measurements; the package carries that count. A push made now would
+  add the day the remote receives the tag. That the registration preceded
+  the pools remains the authors' statement, and the D083 wording gate is run
+  over the new page as well.
+- **A decision only a person can complete.** `decision-template` prints
+  `results/provenance/prereg_v3_owner_decision.json` with the findings
+  digest, the findings by rule and file, and a sentence of acceptance (or of
+  declining) built from the closure. The name and the date are left empty,
+  and a file with either empty is not valid. A decision is also not valid
+  when the closure has changed since it was printed, when its sentence was
+  altered, or when it does not fit the verdict. **No decision file is in
+  the tree, and this lane did not write one.**
+- **Preflight and postflight.** `preflight` reruns the proof and closure
+  gates, reads the remote's refs, rebuilds the tag in a scratch directory
+  and compares its bytes with the recorded object, checks that the files
+  with findings are still reachable from the public ref the closure names,
+  and requires a valid decision to push. It prints the owner's command only
+  on go. `postflight` reads the remote again: the tag is absent, or is the
+  recorded object and peels to the recorded commit, or is another object
+  under the name; the earlier registration tags are where the tag audit saw
+  them; with the snapshot preflight wrote, no other ref was deleted or moved
+  other than by a fast-forward; and when the tag is there, it is fetched
+  into a scratch repository and compared byte for byte. The script has no
+  command that pushes, makes a tag, or writes a ref outside a scratch
+  directory, and a test reads its source for that.
+- **Both were run once against the public remote, and the result is the
+  expected negative one.** `results/provenance/prereg_v3_owner_preflight.json`:
+  every check passes except the owner decision, so the verdict is no-go and
+  no push command was printed. `results/provenance/prereg_v3_owner_postflight.json`:
+  the tag is not on the remote and no ref of the snapshot had changed. The
+  open item is therefore unchanged in substance: the tag is unpushed, and
+  the status the package derives is `awaiting_owner_decision`.
+- **The push path was exercised on disk only.** `tests/test_prereg_v3_owner_package.py`
+  runs the whole sequence against a scratch bare repository in a temporary
+  directory, with a decision file marked as a test fixture and kept outside
+  the tree: no-go without a decision, go with one, the push by the test,
+  postflight reading the recorded object back. It also makes a tag today
+  under the registered name on the recorded commit with the recorded time
+  set by hand, and checks that preflight refuses it.
+- **Gate.** `scripts/prereg_v3_owner_package.py check` is added to
+  `make provenance-gate`. It fails on a stale package or page, a missing
+  evidence file, an invalid decision file, an observation whose verdict is
+  not what its checks give, a tag reported on the remote (by the tag audit
+  or by the postflight observation) without a valid decision to push, and a
+  tag of that name on the remote that is not the recorded object.
+- **Limits.** A program cannot tell who wrote the decision file or who ran
+  a push; the file binds a name to the findings and the commit that adds it
+  is the owner's. The observations are one reading of the remote by one
+  machine, stamped with that machine's clock; they are not evidence about
+  the registration and they go stale with the next push of any branch,
+  which is why only a digest of the ref list and the tags are stored.
+  `check` runs offline and so does not see the remote: a tag pushed without
+  running postflight is seen by the next tag audit, not by this gate.
+  Whether a moved branch was a fast-forward is decided from the commits the
+  checking clone holds. The package list leaves out the runbook, the tag
+  statement and the gate scanners and says why; a change to an evidence
+  file makes the package stale by design, and it is rebuilt with one
+  command. The decision-range macro and tag statement (D073) were
+  regenerated for this entry; the PDFs and the arXiv manifest were not
+  rebuilt on this lane.
+
+Reversal clause: to withdraw the package, delete
+`scripts/prereg_v3_owner_package.py`, its test, the three files
+`results/provenance/prereg_v3_owner_package.json`,
+`results/provenance/prereg_v3_owner_preflight.json` and
+`results/provenance/prereg_v3_owner_postflight.json`,
+`docs/PREREG_V3_OWNER_PACKAGE.md`, the `Makefile` lines, the paragraph that
+names this entry in `docs/PREREG_V3_TAG_RUNBOOK.md` and the bullet and table
+row in `docs/PROVENANCE.md`; D083, D093 and D103 are untouched by that. Keep
+this entry in every case. If the owner pushes or declines, the decision file
+is committed by the owner and reported in a new entry that says what the
+package's own list asks for; this entry is not edited to say it.

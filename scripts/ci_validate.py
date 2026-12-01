@@ -86,6 +86,10 @@ EXTENDED = [
 # (D075), so it is its own tier and not part of what the hosted runner is asked to pass
 TEX = [
     ("arxiv_check", ["make", "arxiv-check"], ["pdflatex", "bibtex", "pdftotext", "pdfinfo"]),
+    # D088: the committed preflight report is the one this tree produces (it went stale
+    # at the wave-3 head with no tier running it)
+    ("paper_preflight_check", ["make", "paper-preflight-check"],
+     ["pdflatex", "bibtex", "pdftotext", "pdfinfo", "pdffonts", "pdftoppm"]),
 ]
 TIERS = {"validate": VALIDATE, "repro": VALIDATE + REPRO,
          "extended": VALIDATE + REPRO + EXTENDED,

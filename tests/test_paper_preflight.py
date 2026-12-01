@@ -38,6 +38,41 @@ def test_committed_report_is_of_this_source_and_pdf_and_has_no_failure():
     assert m.DOC.read_text() == m.render_doc(report)
 
 
+def test_committed_report_carries_the_static_checks_as_they_come_out_now():
+    """D088: no TeX needed. The committed report went stale at the wave-3 head (its
+    release-index row named files that no longer differed) and nothing in `make
+    validate` noticed; every static row must now be in the report exactly as a
+    static run writes it. An index commit absent from a shallow clone cannot be
+    compared and is the one row left out in that case."""
+    m = _load()
+    c = m.Checks()
+    m.static(c)
+    committed = {(r["group"], r["check"]): r
+                 for r in json.loads(m.REPORT.read_text())["checks"]}
+    stale = []
+    for r in c.rows:
+        if isinstance(r["detail"], dict) and any(
+                isinstance(v, dict) and v.get("why") == "commit not in this clone"
+                for v in r["detail"].values()):
+            continue
+        if committed.get((r["group"], r["check"])) != r:
+            stale.append(r["check"])
+    assert stale == [], "run `make paper-preflight` and commit its two outputs"
+
+
+def test_macro_files_are_the_ones_the_source_reads():
+    """D088: a macro file the source reads is checked without being listed in the script."""
+    m = _load()
+    tex = m.uncommented(m.TEX.read_text())
+    read = {f"{x}.tex" for x in m.MACRO_INPUT.findall(tex)}
+    assert read == {f"tables/{p.name}" for p in (m.PAPER / "tables").glob("*_macros.tex")}
+    c = m.Checks()
+    m.check_macros(c, tex.replace("\\vppSlips", "\\vppNoSuchMacro").replace(
+        "\\prvThreeEvidence", "\\prvThreeNoSuch"))
+    bad = [r for r in c.failed() if "defined in a generated file" in r["check"]]
+    assert bad and set(bad[0]["detail"]["undefined"]) == {"vppNoSuchMacro", "prvThreeNoSuch"}
+
+
 def test_a_float_missing_from_the_appendix_guide_is_reported():
     m = _load()
     tex = m.uncommented(m.TEX.read_text())

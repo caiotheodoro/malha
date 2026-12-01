@@ -3444,3 +3444,68 @@ number is then left unused, not reassigned. Withdrawing D079 returns the
 Hugging Face index to schema `malha-hf/1` and reopens the failure D080 names.
 If the integration is abandoned, the worker branches are unchanged and carry
 their original numbering.
+
+## D088 (wave-4 lane `paper-final-read`) — paper preflight: the report is regenerated and gated, and the macro check covers every macro file the source reads (2026-12-01)
+
+A second final read of `paper/malha.tex` and `paper/malha.pdf` at the wave-3
+integrated head, as the D085 program plus a look at every rendered page.
+Nothing was submitted, uploaded, deposited or tagged. No result, interval,
+decision, status or sentence about a result changed. No file under `src/`,
+`taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, `PRE-REGISTRATION*` or the
+sealed result inputs was touched, and `paper/malha.tex` was not edited. The
+generated files that changed are listed below; under `results/` the one
+changed file is `results/provenance/tag_statement.json`, which records the
+last entry of this log.
+
+- **What the wave-3 verifier found, and what closes it.** At the wave-3 head
+  `make paper-preflight-check` failed: `paper/arxiv/PREFLIGHT.json` and
+  `docs/PAPER_PREFLIGHT.md` had been written before the release indexes were
+  rebuilt, and their release-index row still listed paper files as changed.
+  No tier of `scripts/ci_validate.py` ran the check and
+  `tests/test_paper_preflight.py` compared only three hashes. Now (a) a test
+  that needs no TeX fails when any static row of the committed report differs
+  from what a static run writes, so `make validate` sees this kind of
+  staleness; (b) `make paper-preflight-check` is a step of the `full` tier,
+  after `arxiv-check`; (c) the two outputs are regenerated.
+- **A gap in the D085 check itself.** The script kept a list of three macro
+  files and looked for three macro prefixes. D083 and D086 each added a macro
+  file the source reads (`tables/prereg_v3_proof_macros.tex`,
+  `tables/v22_positional_macros.tex`) with prefixes outside that list, so
+  "every generated macro the source uses is defined in a generated file" was
+  not looking at those macros at all. The macro files are now taken from the
+  `\input{tables/..._macros}` lines of the source; the script fails if a
+  `*_macros.tex` file exists that the source does not read, if a macro file
+  does not name an existing generator in its first line, or if a generated
+  macro has a prefix the script does not search for. With the two files
+  covered the check holds; the counts are in the report. Whether a macro file
+  is what its generator writes now is not checked here: `make repro-v22` and
+  `make provenance-gate` do that.
+- **Wording of the summary line.** The script printed "N of N checks hold",
+  counting observations as checks that hold; the verifier noted the count was
+  quoted that way. It now prints passes, failures and observations
+  separately, as the generated document already did.
+- **The pages.** Every page of the committed PDF was rendered and looked at.
+  No PENDING box, no text outside the margins, no clipped table, no float
+  separated from its caption. Left as they are and already reported by the
+  program: negative numbers set with a hyphen in several generated tables
+  (D085 gives the reason they are not changed), loose lines, and float pages
+  with white space around a single float. Legibility of the smallest table
+  type was judged by eye at screen resolution only.
+- **Regenerated.** `paper/tables/provenance_macros.tex` and
+  `results/provenance/tag_statement.json` (the decision range now ends at
+  this entry), `paper/malha.pdf` and `paper/malha_v22_draft.pdf`,
+  `paper/arxiv/MANIFEST.json`, `paper/arxiv/PREFLIGHT.json`,
+  `docs/PAPER_PREFLIGHT.md`.
+- **Limits.** The release index and the Hugging Face index name the commit
+  they were built from; whether they were rebuilt after this entry is what
+  the release-index row of the report says, and it is the report, not this
+  entry, that is current. Compilation on arXiv's TeX Live was not run. The
+  hosted workflow has no TeX, so the new step runs only where the `full`
+  tier is run. The abstract is still longer than arXiv's abstract field; the
+  choice of text for that field is still the authors'.
+
+Reversal clause: revert the changes to `scripts/paper_preflight.py`,
+`scripts/ci_validate.py` and `tests/test_paper_preflight.py`, regenerate the
+files listed above, and remove this entry's two sentences from
+`docs/CI-COVERAGE.md` and `docs/REPRODUCTION.md`. No result depends on any of
+it.

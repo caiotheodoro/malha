@@ -1,0 +1,169 @@
+diff -ruN a/src/malha/cli.py b/src/malha/cli.py
+--- a/src/malha/cli.py
++++ b/src/malha/cli.py
+@@ -18,14 +18,19 @@
+              year: int = 2025, months: int = 12,
+              defects: str | None = None, scan_noise: str = "clean",
+              ocr_backend: str = "perfect"):
+-    """Generate one world (deterministic under seed)."""
+-    from .forge.generator import build_world, emit, world_hash
++    """Generate one world (deterministic under seed). The oracle gate runs
++    inside: a world the oracle does not read in full is not written."""
++    from .forge.gate import CoverageError, GateFailure, generate_gated
+     classes = defects.split(",") if defects else None
+-    world = build_world(seed=seed, year=year, months=months, defect_classes=classes)
+-    paths = emit(world, out, scan_noise=scan_noise, ocr_backend=ocr_backend)
+-    print(json.dumps({"world_id": world["world_id"], "signature": world["signature"],
+-                      "hash": world_hash(out), "defects": [d["defect_class"] for d in world["defects"]],
+-                      "files": [str(p) for p in paths.values()]}))
++    try:
++        r = generate_gated(seed, out, year=year, months=months, defect_classes=classes,
++                           scan_noise=scan_noise, ocr_backend=ocr_backend)
++    except (CoverageError, GateFailure) as e:
++        print(f"REFUSED: {e}", file=sys.stderr)
++        raise typer.Exit(1) from e
++    print(json.dumps({"world_id": r["world_id"], "signature": r["signature"],
++                      "hash": r["world_hash"], "defects": r["defect_classes"],
++                      "gate": [r["found"], r["total"]], "files": r["files"]}))
+ 
+ 
+ @app.command()
+diff -ruN a/src/malha/eval/runner.py b/src/malha/eval/runner.py
+--- a/src/malha/eval/runner.py
++++ b/src/malha/eval/runner.py
+@@ -10,7 +10,7 @@
+ from decimal import Decimal
+ from pathlib import Path
+ 
+-from ..forge.generator import build_world, emit
++from ..forge.gate import generate_gated
+ from .arms import evaluate_world
+ from .scorer import score
+ 
+@@ -22,7 +22,7 @@
+     for s in seeds:
+         d = root / f"seed{s}"
+         if not (d / "world.json").exists():
+-            emit(build_world(s, year=year, defect_classes=defect_classes), d)
++            generate_gated(s, d, year=year, defect_classes=defect_classes)
+         dirs.append(d)
+     return dirs
+ 
+diff -ruN a/src/malha/forge/gate.py b/src/malha/forge/gate.py
+--- a/src/malha/forge/gate.py
++++ b/src/malha/forge/gate.py
+@@ -0,0 +1,114 @@
++"""Generation gate (3.0-draft; migration/gen3_draft, D110). NOT RELEASED.
++
++A world is written only if (1) every J100 and J150 row of the seed's
++defect-free world is read by a named invariant and the engine is silent on
++that world, and (2) the oracle recovers every injected defect from the
++emitted files. On a miss nothing is left at the output path and the caller
++gets an exception: no arm can see a world the oracle does not read in full.
++
++The oracle recomputes from the emitted artifacts. `defects.json` is read only
++to compare, as `malha oracle` does.
++"""
++
++from __future__ import annotations
++
++import json
++import shutil
++from pathlib import Path
++
++from ..oracle.oracle import agreement, recompute
++from ..records import parse_file
++from .generator import build_world, emit, world_hash
++from .render import render_ecd, render_efd_contrib, render_postings_jsonl
++
++ENGINE_LAYERS = ("L1", "L2", "L3")
++ROW_RULES = {"J100": {"A": "INV-J100-I155", "S": "INV-J100-AGG"},
++             "J150": {"A": "INV-J150-I355", "S": "INV-J150-I355"}}
++
++
++class CoverageError(RuntimeError):
++    """The seed's defect-free world has a J100/J150 row no invariant reads, or
++    the engine is not silent on it. Raised before any defect is injected."""
++
++
++class GateFailure(RuntimeError):
++    """An injected defect was not recovered. The world directory is removed."""
++
++    def __init__(self, receipt: dict):
++        super().__init__(f"seed {receipt['seed']}: missed {receipt['missed']}")
++        self.receipt = receipt
++
++
++def coverage(ecd_text: str) -> dict:
++    """Which invariant reads each J100/J150 row. `unread` must be empty."""
++    recs = parse_file(ecd_text)
++    kind = {r.fields[4]: r.fields[2] for r in recs if r.reg == "I050" and len(r.fields) > 5}
++    read: dict[str, int] = {}
++    rows = {"J100": 0, "J150": 0}
++    unread = []
++    for r in recs:
++        if r.reg not in ROW_RULES:
++            continue
++        rows[r.reg] += 1
++        rule = ROW_RULES[r.reg].get(kind.get(r.fields[0]))
++        if rule is None:
++            unread.append(f"{r.reg}:{r.fields[0]}")
++        else:
++            read[rule] = read.get(rule, 0) + 1
++    return {"rows": rows, "read_by": dict(sorted(read.items())), "unread": sorted(unread)}
++
++
++def precheck(seed: int, year: int = 2025, months: int = 12,
++             lexical_profile: str = "overt") -> dict:
++    """Before any defect: the coverage statement of this seed's books."""
++    base = build_world(seed, year=year, months=months, defect_classes=[],
++                       lexical_profile=lexical_profile)
++    ecd = render_ecd(base)
++    findings = recompute(ecd, render_efd_contrib(base), render_postings_jsonl(base["lctos"]))
++    out = {"coverage": coverage(ecd),
++           "findings_on_defect_free_world": sorted(
++               f"{f['rule_id']}:{f.get('key', '')}" for f in findings
++               if f["layer"] in ENGINE_LAYERS)}
++    if out["coverage"]["unread"] or out["findings_on_defect_free_world"]:
++        raise CoverageError(f"seed {seed}: {json.dumps(out, sort_keys=True)}")
++    return out
++
++
++def gate_dir(world_dir: Path, lexical_profile: str = "overt") -> dict:
++    """The oracle gate over one emitted world."""
++    d = Path(world_dir)
++    efd, post = (d / "efd_contrib.txt").read_text(), (d / "postings.jsonl").read_text()
++    defects = json.loads((d / "defects.json").read_text())
++    ocr = {p.stem: json.loads(p.read_text()).get("full_text", "")
++           for p in sorted((d / "truth" / "ocr_perfect").glob("*.json"))}
++    findings = recompute((d / "ecd.txt").read_text(), efd, post)
++    g = agreement(defects, findings, efd, post, ocr, lexical_profile=lexical_profile)
++    return {"total": g["total"], "found": g["found"],
++            "missed": [p["defect_class"] for p in g["per_defect"] if not p["found"]],
++            "defect_classes": [x["defect_class"] for x in defects]}
++
++
++def generate_gated(seed: int, out_dir: Path, year: int = 2025, months: int = 12,
++                   defect_classes: list[str] | None = None,
++                   lexical_profile: str = "overt", scan_noise: str = "clean",
++                   ocr_backend: str = "perfect") -> dict:
++    """Precheck, build, emit, gate. Returns the receipt; on a coverage or gate
++    failure nothing is left at `out_dir`."""
++    out_dir = Path(out_dir)
++    pre = precheck(seed, year, months, lexical_profile)
++    world = build_world(seed, year=year, months=months, defect_classes=defect_classes,
++                        lexical_profile=lexical_profile)
++    tmp = out_dir.with_name(out_dir.name + ".ungated")
++    shutil.rmtree(tmp, ignore_errors=True)
++    paths = emit(world, tmp, scan_noise=scan_noise, ocr_backend=ocr_backend)
++    receipt = {"seed": seed, "world_id": world["world_id"], "signature": world["signature"],
++               "gen_version": world["gen_version"], "lexical_profile": lexical_profile,
++               "scan_noise": scan_noise, "precheck": pre, **gate_dir(tmp, lexical_profile)}
++    if receipt["found"] != receipt["total"]:
++        shutil.rmtree(tmp)
++        raise GateFailure(receipt)
++    receipt["world_hash"] = world_hash(tmp)
++    shutil.rmtree(out_dir, ignore_errors=True)
++    tmp.rename(out_dir)
++    receipt["files"] = [str(out_dir / p.relative_to(tmp)) for p in paths.values()]
++    return receipt

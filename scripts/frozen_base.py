@@ -1,4 +1,4 @@
-"""The base of the frozen gate, read from a committed record (D110).
+"""The base of the frozen gate, read from a committed record (D111).
 
 `make frozen-gate BASE=<ref>` compares the frozen files and the sealed inputs at HEAD
 with one ref. The hosted workflow never passed a ref, so it compared with the default,

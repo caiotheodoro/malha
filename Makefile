@@ -139,7 +139,7 @@ provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, t
 	@uv run python scripts/prereg_v3_closure.py check
 
 BASE ?=
-frozen-gate:  ## D110: frozen files and sealed inputs unchanged against every base of results/provenance/frozen_bases.json (the last is the previous integrated head); BASE=<ref> adds one
+frozen-gate:  ## D111: frozen files and sealed inputs unchanged against every base of results/provenance/frozen_bases.json (the last is the previous integrated head); BASE=<ref> adds one
 	@uv run python scripts/frozen_base.py gate $(if $(BASE),--base $(BASE),)
 
 export-check:  ## plan the slim snapshot (same engine as `release`) and gate its bytes; writes nothing

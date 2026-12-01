@@ -1,6 +1,6 @@
 {
- "what": "bases of the frozen gate by commit id, oldest first; the last entry is the previous integrated head (scripts/frozen_base.py, D110)",
- "decision": "D110",
+ "what": "bases of the frozen gate by commit id, oldest first; the last entry is the previous integrated head (scripts/frozen_base.py, D111)",
+ "decision": "D111",
  "integrated_ref_pattern": "hillclimb/w{wave}-integrated-malha",
  "how_to_extend": "uv run python scripts/frozen_base.py advance --ref origin/hillclimb/w<N>-integrated-malha; entries are appended, never rewritten",
  "bases": [

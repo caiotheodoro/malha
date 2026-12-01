@@ -61,7 +61,7 @@ ACTIONS_RECEIPT = f"{CI_DIR}/github_actions_receipt.json"
 REPO = "caiotheodoro/malha"
 WORKFLOW_FILE = ".github/workflows/repro.yml"
 # None: the bases listed in results/provenance/frozen_bases.json, whose last entry is the
-# previous integrated head (scripts/frozen_base.py, D110). Before D110 the default was
+# previous integrated head (scripts/frozen_base.py, D111). Before D111 the default was
 # origin/v22-exploratory-snapshot; that commit is the first entry of the list
 DEFAULT_FROZEN_BASE = None
 TAIL_LINES = 15
@@ -242,7 +242,7 @@ def cmd_run(a: argparse.Namespace) -> int:
         env["MALHA_TESSERACT_CMD"] = tess
     junit = logdir / "junit.xml"
     junit.unlink(missing_ok=True)
-    # no --frozen-base: every base of the committed record (D110). With one, that ref is
+    # no --frozen-base: every base of the committed record (D111). With one, that ref is
     # compared on top of the record, never instead of it
     explicit = getattr(a, "frozen_base", None)
     have_base = explicit is None or subprocess.run(

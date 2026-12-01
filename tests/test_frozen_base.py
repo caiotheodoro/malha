@@ -1,5 +1,5 @@
 """The base of the frozen gate comes from a committed record whose last entry is the
-previous integrated head (scripts/frozen_base.py, D110). Before it, the hosted gate
+previous integrated head (scripts/frozen_base.py, D111). Before it, the hosted gate
 compared with origin/v22-exploratory-snapshot at every integrated head."""
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 PATTERN = "hillclimb/w{wave}-integrated-malha"
-# the paths the gate held when D110 was written; the gate may hold more, never fewer
+# the paths the gate held when D111 was written; the gate may hold more, never fewer
 HELD_AT_D110 = {
     "src", "taxonomy.json", "CONTRACTS.md", "AGENTS.md", "PRE-REGISTRATION.md",
     "PRE-REGISTRATION-V2.md", "PRE-REGISTRATION-V3.md",
@@ -115,7 +115,7 @@ def test_a_changed_frozen_or_sealed_path_fails_against_every_base(toy):
 
 
 def test_a_change_that_was_reverted_after_the_previous_head_still_fails(toy):
-    # an end-to-end diff is empty here; the single-base gate before D110 passed this
+    # an end-to-end diff is empty here; the single-base gate before D111 passed this
     root, rec = toy
     (root / "src/a.py").write_text("x = 2\n")
     touched = _commit(root, "edit frozen")
@@ -253,7 +253,7 @@ def test_a_malformed_record_fails_the_gate(toy, edit, needle):
 def test_committed_record_is_well_formed_and_ends_at_an_integrated_head():
     rec = B.load()
     assert B.record_problems(rec) == []
-    assert rec["bases"][0]["ref"] == "v22-exploratory-snapshot"       # the base used before D110 stays
+    assert rec["bases"][0]["ref"] == "v22-exploratory-snapshot"       # the base used before D111 stays
     waves = [b["wave"] for b in rec["bases"][1:]]
     assert waves == list(range(1, len(waves) + 1))                    # no integrated head left out
     d = B.describe(rec)

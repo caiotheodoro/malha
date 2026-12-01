@@ -30,7 +30,7 @@ same commit, one invocation, bootstrap exit 0. Whether the receipt is green
 and about HEAD stays `ci_validate.py check`'s question.
 
 Without `--frozen-base` the clone's frozen gate uses its own committed list of bases
-(`results/provenance/frozen_bases.json`, D110), all of them in the history fetched; a
+(`results/provenance/frozen_bases.json`, D111), all of them in the history fetched; a
 commit from before that list is given the snapshot ref it used then.
 
 Nothing here relaxes a gate: the steps are `ci_validate.py`'s, a missing tool
@@ -55,10 +55,10 @@ CI_DIR = "results/ci"
 RECEIPT = f"{CI_DIR}/validation_receipt.json"
 RECORD = f"{CI_DIR}/fresh_clone_run.json"
 SCRATCH_OUT = "results/generated/fresh_receipt"
-# None: the clone's own results/provenance/frozen_bases.json (D110). Every commit it lists
+# None: the clone's own results/provenance/frozen_bases.json (D111). Every commit it lists
 # is an ancestor of the commit being validated, so the fetch of that commit brings them
 DEFAULT_FROZEN_BASE = None
-# what a commit from before D110 is given: its ci_validate.py needs one ref
+# what a commit from before D111 is given: its ci_validate.py needs one ref
 LEGACY_FROZEN_BASE = "origin/v22-exploratory-snapshot"
 # what the caller's shell must not hand to the clone: its environment, its tool choices
 SCRUBBED_ENV = ("VIRTUAL_ENV", "MALHA_TESSERACT_CMD", "UV_PROJECT_ENVIRONMENT", "PYTHONPATH")

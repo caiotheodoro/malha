@@ -97,7 +97,7 @@ invocation, bootstrap exit 0); `tests/test_fresh_clone_receipt.py` does the
 same in `make validate` whenever a record is committed. Whether the receipt is
 green and current is still `make ci-receipt-check`.
 
-`FROZEN_BASE=<ref>` adds one base to the frozen gate's committed list (D110; the
+`FROZEN_BASE=<ref>` adds one base to the frozen gate's committed list (D111; the
 default is the list alone) and `FRESH_WORKDIR=<dir>` chooses
 the parent of the run's directory (default: the temporary directory). On a
 machine whose `/tmp` is shared with other jobs, point `FRESH_WORKDIR` at a disk
@@ -158,10 +158,10 @@ blocking. Each is taken up here.
   not look at commits in between. A gate against the previous integrated head
   is `make frozen-gate BASE=<ref>` or `ci_validate.py run --frozen-base <ref>`;
   the receipt records which base was used.
-  Since D110 this is no longer the case: see "The base of the frozen gate"
+  Since D111 this is no longer the case: see "The base of the frozen gate"
   below.
 
-## The base of the frozen gate (D110)
+## The base of the frozen gate (D111)
 
 Until wave 6 the `frozen_gate` step of both hosted jobs compared with
 `origin/v22-exploratory-snapshot`, because the workflow passed no base and that
@@ -170,7 +170,7 @@ was the default. Two verifier reports listed it. The step now runs
 `results/provenance/frozen_bases.json`: the snapshot and every integrated head,
 by commit id, oldest first. The last entry is the previous integrated head.
 
-| the gate requires | before D110 |
+| the gate requires | before D111 |
 |---|---|
 | every listed commit is in the clone and an ancestor of HEAD | an absent base was a step not run (`ci_validate.py`) or a skip with exit 0 (`release_gate.py frozen`) |
 | frozen files and sealed inputs identical to every listed commit, the snapshot included | identical to one ref, the snapshot unless one was passed |
@@ -179,7 +179,7 @@ by commit id, oldest first. The last entry is the previous integrated head.
 | `BASE=<ref>` / `--frozen-base <ref>` adds a base | replaced the default |
 
 The paths are `FROZEN_PATHS` and `SEALED_PATHS` of `scripts/release_gate.py`;
-`tests/test_frozen_base.py` fails if the list loses one it held at D110. The
+`tests/test_frozen_base.py` fails if the list loses one it held at D111. The
 receipt's `frozen_base` names the previous integrated head (`ref`, `commit`,
 `role`), the record and its hash, and the whole chain.
 

@@ -217,3 +217,61 @@ in force.
   generator; both rules remain checks of this chart.
 - State coupling between injectors remains; the report gives its size on the
   held-out range and the overlay does not reduce it.
+
+## 8. Wave 6 additions (D110, exploratory, post hoc)
+
+Four items of §7 are now measured. Nothing in §1–§7 is edited and nothing is
+adopted. The artifact is `results/v3x_seed521/migration/REPORT.json`
+(`make seed521-migration-check` rebuilds it and fails on drift); its protocol,
+committed first, is `results/v3x_seed521/migration/PROTOCOL.json`.
+
+**8.1 Floors.** `file_as_is`, `flag_everything` and `malha_rules` on overlay
+worlds, each run by the frozen engine and by the engine of the patched copy.
+Rules M2–M5 of the protocol state what D084 predicted: the two engine-blind
+floors do not move; `malha_rules` is never worse, is better exactly where a
+J100 break is on a synthetic row, and gains no false positive. The verdict is
+`protocol.verdict`; the counts and priced totals are
+`held_out_range_8101_8160.all_pools.floors` and `.j100`, per pool under
+`class_draw_overt`, `class_draw_subtle` and `j100_alone_overt`. The
+J100-alone pool exists because the class draw alone gives few synthetic-row
+breaks; it is not a pool design anyone registered. These are scripted arms;
+the readings say nothing about an agent.
+
+**8.2 The gate, as a patch.** §5 item 2 is drafted:
+`migration/gen3_draft/gate.patch`, applied after `src.patch`.
+
+| File | Change | Overlay counterpart |
+|---|---|---|
+| `forge/gate.py` (new) | `coverage`, `precheck` (raises `CoverageError` before any defect), `gate_dir`, `generate_gated` (writes to `<out>.ungated`, removes it and raises `GateFailure` on a miss, renames on a pass) | `coverage`, `precheck`, `gate_dir`, `generate` |
+| `cli.py` | `malha generate` calls `generate_gated`; a refusal exits 1 and prints the gate reading | `v3x_overlay.py generate` |
+| `eval/runner.py` | `generate_pool` calls `generate_gated` | none |
+
+`gate_dir` reads `defects.json` only to compare, after `recompute` has been
+given the three books (AGENTS rule 5; a test pins it). Worlds written through
+the patched `generate_gated` are byte-equal to the overlay's but for
+`world.json` (`M1`, `<pool>.worlds_byte_equal_but_for_world_json`), and the
+counterfactuals of §4 are repeated inside the patched copy
+(`gate_patch.counterfactuals`, `M6`).
+
+**8.3 Old pools under the new engine.** §5 item 4 is measured:
+`development_range_8001_8060.frozen_generator_worlds_read_by_the_patched_engine`
+(`worlds_with_an_extra_false_positive`,
+`malha_rules_extra_false_positives_per_world`, `floors.malha_rules`) and
+`d054_d069_seeds_design_check.per_seed`. The patched engine both recovers a
+synthetic-row break and charges the J150 top row of every 2.2 world. A
+`malha_rules` number from a 2.2 pool read by the patched engine is therefore
+neither the frozen floor nor the floor of a regenerated pool.
+
+**8.4 Tests that pin 2.2.** §5 item 6 is enumerated:
+`migration/gen3_draft/PINNED_TESTS.json`
+(`tests_that_fail_only_on_the_patched_copy`, `by_file`), from
+`make seed521-pinned-tests`. One run, one machine, not in `make validate`.
+Tests of the D084/D094/D099/D110 prototypes are in the list where they
+import the patched copy; §5 item 3 says they are retired, not ported.
+
+**8.5 J150 in committed rows.** The open question of §2 is counted, not
+judged: `episodes_j150` (`citations_of_record_J150`,
+`other_findings_whose_text_names_J150`, `files_with_a_hit`).
+
+**Still not done:** everything in D110's "Not done" list. In particular no
+agent has been run on an overlay world and `src/` is unchanged.

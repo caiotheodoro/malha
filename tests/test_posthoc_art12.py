@@ -147,7 +147,9 @@ def test_stated_directions_hold_and_the_null_is_reported_as_a_null(art):
     assert any(c["worlds_where_once_per_world_lowers_the_injected_exposure"]
                for c in comp.values())
     for c in comp.values():
-        assert c["exposure_once_per_world_brl"] <= c["exposure_registered_brl"]
+        # the registered sum rounds each defect to the cent, the per-world sum rounds once:
+        # a pool with no aggregation effect can differ by cents, never by a real
+        assert c["exposure_once_per_world_brl"] <= c["exposure_registered_brl"] + 1
         assert 0 < c["share_in_presentation_fines"] <= c["share_in_art12_pieces"] < 1
     assert any("Post hoc" in x for x in art["limits"])
     assert any("probability that the art. 12 fine is assessed" in x for x in art["limits"])

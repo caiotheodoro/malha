@@ -6139,7 +6139,7 @@ that the requests were made. Without that one line the D104 test of the
 committed journal fails on them, because it expects every row to belong to a
 run.
 
-## D119 (wave-6 lane `adversarial-registered-boundary-review`) — POST HOC: the oracle gate is asked in the other direction; no lookalike outside the injection log, two engine classes matched without a key, and the gate's 100% is asserted on a transcript no arm reads (2026-12-02)
+## D119 (wave-6 lane `adversarial-registered-boundary-review`) — POST HOC: the oracle gate is asked in the other direction; no lookalike outside the injection log, two engine classes matched without a key, and the gate's 100% is asserted on a transcript no arm reads (2026-12-01)
 
 **Status.** Post hoc, exploratory, not registered. No registered number, gate
 verdict, frozen file or sealed input changes. Nothing was tagged, uploaded,

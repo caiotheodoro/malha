@@ -131,7 +131,9 @@ PUBLICATION = tuple(f"{HF_INDEX}/{n}" for n in
 # says `uploaded`, such a sentence is a claim nothing backs.
 CLAIM_SURFACES = ("README.md", "docs/HANDOFF.md", "docs/REPRODUCTION.md", "docs/DATASET-CARD.md",
                   "docs/ENV-CARD.md", "docs/RELEASE_ORDERING.md", f"{HF_INDEX}/README.md",
-                  f"{GH_INDEX}/README.md", "CITATION.cff")
+                  f"{GH_INDEX}/README.md", "CITATION.cff",
+                  # D164: read first by a person or a crawler, and not read here before
+                  "llms.txt", ".zenodo.json", "paper/blog.md")
 CLAIM = re.compile(r"\b(?:uploaded|published|pushed|released|deposited)\s+(?:to|on|at)\s+"
                    r"(?:the\s+)?(?:hugging\s?face|hub\b|dataset repository)", re.IGNORECASE)
 NOT_A_CLAIM = re.compile(r"\b(?:not|nothing|no|never|none|until|unless|before|once|when|if|"

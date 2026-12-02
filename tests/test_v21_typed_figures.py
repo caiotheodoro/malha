@@ -72,3 +72,37 @@ def test_negative_control_a_changed_digit_is_not_a_figure_of_the_file():
     wrong = readme_block().replace(f"R${floor[2]}", "R$4,938")
     assert f"**R${' / R$'.join(floor)}**" not in wrong
     assert "4,938" in amounts(wrong) and "4,938" not in {brl(v["mean_loss"]) for v in GRID.values()}
+
+
+def curated_leakfree_rows() -> list[dict]:
+    path = REPO / "results/v2/episodes_v21_leakfree_curated.jsonl"
+    return [json.loads(ln) for ln in path.read_text().splitlines() if ln.strip()]
+
+
+def test_the_counts_typed_beside_the_v21_amounts_are_counts_of_committed_files():
+    """D164: the amounts above were held; the counts in the same sentences were not."""
+    readme = (REPO / "README.md").read_text()
+    rows = curated_leakfree_rows()
+    assert {(r["arm"], r["noise"]) for r in rows} == {("agent_v1_postd042+glm-flash", "clean")}
+    cells = {(r["seed"], r["episode"]) for r in rows}
+    seeds = sorted({s for s, _ in cells})
+    k = len({e for _, e in cells})
+    assert len(cells) == len(rows) == len(seeds) * k and not any("error" in r for r in rows)
+    assert f"({len(rows)}/{len(seeds) * k} clean episodes)" in readme_block()
+    grid_seeds = GRID["agent_v1_postd042+glm-flash|clean"]["n_worlds"]
+    assert grid_seeds == len(seeds) and seeds == list(range(seeds[0], seeds[-1] + 1))
+    assert (f"- v2.1: {len(seeds)} locked v2 worlds (seeds {seeds[0]}\u2013{seeds[-1]}), "
+            f"{len(NOISES)} noise regimes") in readme
+    assert all(f"ocr_rules_book4|{n}" in GRID for n in NOISES)
+    classes = json.loads((REPO / "taxonomy.json").read_text())["defect_classes"]
+    assert f"- {len(classes)} defect classes:" in readme
+
+
+def test_the_raw_leak_free_file_is_kept_and_holds_the_attempts_that_failed():
+    """`90/90` counts the curated rows. The attempts that ended in a provider error are in
+    the raw file D050 keeps; the curated file is its error-free rows under another arm name."""
+    raw = [json.loads(ln) for ln in
+           (REPO / "results/v2/episodes_v21_leakfree.jsonl").read_text().splitlines() if ln.strip()]
+    ok = {(r["seed"], r["episode"]) for r in raw if "error" not in r}
+    assert ok == {(r["seed"], r["episode"]) for r in curated_leakfree_rows()}
+    assert any("error" in r for r in raw)

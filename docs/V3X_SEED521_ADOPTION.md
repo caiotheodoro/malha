@@ -276,3 +276,33 @@ rows; the merged branch's hashed files are the branch's blobs.
 **Not done.** `ADOPTION.json` is not rebuilt or replaced. Why the generator
 writes two different revenue figures is not established. The overlay ranges
 were not compared on this input. Nothing else of §7 changed.
+
+## 10. Correction: why the anchor reads false
+
+Added by the lane `d110-anchor-contradiction-correction` (`docs/DECISIONS.md`),
+after the wave-6 independent verifier report. Post hoc. Nothing above is
+edited; where this section and §0–§7 disagree, this section is the later
+statement.
+
+- §0 says the cause is not established. It is now:
+  `scripts/v3x_adoption.py` prices a world with `truth/company.json`
+  `receita_bruta_periodo`, and the committed rows were priced by the
+  registered runner with `world.json` `truth_fields.receita_bruta`.
+  `results/v3x_seed521/ANCHOR_CAUSE.json`
+  (`scripts/v3x_adoption_anchor.py build`, `make seed521-anchor-cause`,
+  compared by `make seed521-anchor-cause-check`) rebuilds the frozen worlds
+  of both designs and counts the anchor under each field (`anchor.as_built`,
+  `anchor.registered`, `cause_established_as_the_revenue_field`).
+- §1 says retroactive use is rejected "separately, on what §3 measures".
+  On the artifact of record the evidence ground is not interpreted; the
+  rejection rests on D056 alone. §3 describes fields of the artifact and is
+  not a ground of the verdict.
+- The adoption script is hashed by the protocol and is not corrected;
+  `results/v3x_seed521/ADOPTION.json` is not rebuilt and stays the artifact
+  of record with `X1_anchor` false. The entry gives the reasons and what a
+  corrected build would need.
+- With the anchor read on the registered field, the unchanged `decide()`
+  returns the same three verdicts
+  (`rule_on_the_registered_field_reading`). The table of §1 is unchanged.
+- The loss amounts of the three other cells of §2 were priced with the same
+  field as the anchor and are not repriced (`not_measured_here`).

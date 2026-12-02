@@ -1,0 +1,318 @@
+{
+ "X1_anchor": {
+  "as_built_here": false,
+  "recorded_in_the_adoption_artifact": false,
+  "with_the_registered_field": true
+ },
+ "_note": "Exploratory, post hoc, made after ADOPTION.json was read. Frozen-generator worlds of the two registered designs are rebuilt in scratch and deleted. scripts/v3x_adoption.py and ADOPTION.json are not changed; ADOPTION.json stays the artifact of record. No committed row or reported number is changed, no agent is run, src/ is not written, and nothing is conferred on seeds 601-660 or 701-730 (D056).",
+ "_schema": "malha-v3x-seed521-anchor-cause/1",
+ "arms": [
+  "file_as_is",
+  "flag_everything",
+  "malha_rules",
+  "malha_rules_book4",
+  "ocr_rules",
+  "ocr_rules_book4"
+ ],
+ "artifact_of_record": {
+  "decision_by_rule": {
+   "design_of_record": {
+    "verdict": "retain"
+   },
+   "retroactive_use": {
+    "on_evidence": "not interpreted: the anchor does not hold",
+    "on_principle": "D056",
+    "verdict": "reject"
+   },
+   "src_adoption_now": {
+    "evidence_false": [],
+    "evidence_unmeasured": [],
+    "preconditions_unmet": [
+     "P1_dated_entry_authorising_the_edit_under_src",
+     "P2_registration_naming_disjoint_seeds",
+     "P3_noisy_scans_gated",
+     "P4_an_agent_measured_on_a_draft_world"
+    ],
+    "verdict": "defer"
+   }
+  },
+  "file": "results/v3x_seed521/ADOPTION.json",
+  "hashed_files_changed_since_the_protocol": [],
+  "protocol_sha256": "6fe95f0dddb33edb49a5f2037485cf6f408733410ce0220774d8b878c4693de8",
+  "rebuilt_here": false,
+  "sha256": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d"
+ },
+ "cause_established_as_the_revenue_field": true,
+ "corrects_entry_of_lane": "seed521-adoption-decision",
+ "lane": "d110-anchor-contradiction-correction",
+ "loss_profile": "neutral",
+ "not_measured_here": [
+  "the three other cells of the adoption build (frozen worlds under the draft engine, draft worlds under either engine): their losses were priced with the as-built field in ADOPTION.json and are not repriced",
+  "any world outside the two registered designs",
+  "mild_scan and noisy_scan"
+ ],
+ "readers_on_this_tree": {
+  "scripts/run_v2_ablation.py": {
+   "reads": "registered",
+   "text_found": true
+  },
+  "scripts/v3x_adoption.py": {
+   "reads": "as_built",
+   "text_found": true
+  },
+  "src/malha/cli.py": {
+   "reads": "as_built",
+   "text_found": true
+  }
+ },
+ "registered_pool_designs": {
+  "confirmatory_601_660": {
+   "anchor": {
+    "as_built": {
+     "all": {
+      "committed_clean_rows": 360,
+      "reproduced": 358
+     },
+     "file_as_is": {
+      "committed_clean_rows": 60,
+      "reproduced": 59
+     },
+     "flag_everything": {
+      "committed_clean_rows": 60,
+      "reproduced": 59
+     },
+     "malha_rules": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "malha_rules_book4": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "ocr_rules": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "ocr_rules_book4": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     }
+    },
+    "registered": {
+     "all": {
+      "committed_clean_rows": 360,
+      "reproduced": 360
+     },
+     "file_as_is": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "flag_everything": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "malha_rules": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "malha_rules_book4": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "ocr_rules": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "ocr_rules_book4": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     }
+    }
+   },
+   "anchor_as_built_equals_the_adoption_artifact": true,
+   "committed_clean_rows_compared": 360,
+   "committed_pool": "v22",
+   "committed_rows_whose_defect_list_is_rebuilt": 360,
+   "committed_rows_whose_revenue_is_the_field": {
+    "as_built": 312,
+    "registered": 360
+   },
+   "committed_rows_whose_world_signature_is_rebuilt": 360,
+   "gen_version": [
+    "2.2"
+   ],
+   "n_worlds": 60,
+   "rows_not_reproduced": {
+    "as_built": [
+     {
+      "arm": "file_as_is",
+      "loss_equal": false,
+      "seed": 658,
+      "tp_fp_fn_equal": true,
+      "world_signature_equal": true
+     },
+     {
+      "arm": "flag_everything",
+      "loss_equal": false,
+      "seed": 658,
+      "tp_fp_fn_equal": true,
+      "world_signature_equal": true
+     }
+    ],
+    "registered": []
+   },
+   "rows_not_reproduced_as_built_are_exactly_the_rows_the_field_moves": true,
+   "seeds": [
+    601,
+    660
+   ],
+   "seeds_where_the_two_fields_differ": [
+    605,
+    606,
+    621,
+    629,
+    638,
+    652,
+    654,
+    658
+   ],
+   "world_arm_rows_whose_score_differs_between_the_fields": [
+    {
+     "arm": "file_as_is",
+     "seed": 658
+    },
+    {
+     "arm": "flag_everything",
+     "seed": 658
+    }
+   ],
+   "worlds_where_the_two_fields_differ": 8
+  },
+  "subtle_701_730": {
+   "anchor": {
+    "as_built": {
+     "all": {
+      "committed_clean_rows": 180,
+      "reproduced": 180
+     },
+     "file_as_is": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "flag_everything": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "malha_rules": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "malha_rules_book4": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "ocr_rules": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "ocr_rules_book4": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     }
+    },
+    "registered": {
+     "all": {
+      "committed_clean_rows": 180,
+      "reproduced": 180
+     },
+     "file_as_is": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "flag_everything": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "malha_rules": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "malha_rules_book4": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "ocr_rules": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "ocr_rules_book4": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     }
+    }
+   },
+   "anchor_as_built_equals_the_adoption_artifact": true,
+   "committed_clean_rows_compared": 180,
+   "committed_pool": "v22_subtle",
+   "committed_rows_whose_defect_list_is_rebuilt": 180,
+   "committed_rows_whose_revenue_is_the_field": {
+    "as_built": 168,
+    "registered": 180
+   },
+   "committed_rows_whose_world_signature_is_rebuilt": 180,
+   "gen_version": [
+    "2.2"
+   ],
+   "n_worlds": 30,
+   "rows_not_reproduced": {
+    "as_built": [],
+    "registered": []
+   },
+   "rows_not_reproduced_as_built_are_exactly_the_rows_the_field_moves": true,
+   "seeds": [
+    701,
+    730
+   ],
+   "seeds_where_the_two_fields_differ": [
+    704,
+    722
+   ],
+   "world_arm_rows_whose_score_differs_between_the_fields": [],
+   "worlds_where_the_two_fields_differ": 2
+  }
+ },
+ "revenue_fields": {
+  "as_built": "truth/company.json receita_bruta_periodo (scripts/v3x_adoption.py; src/malha/cli.py `eval`)",
+  "registered": "world.json truth_fields.receita_bruta (scripts/run_v2_ablation.py `_world_ctx`; the committed rows)"
+ },
+ "rule_on_the_registered_field_reading": {
+  "decision_by_rule": {
+   "design_of_record": {
+    "verdict": "retain"
+   },
+   "retroactive_use": {
+    "on_evidence": "reject",
+    "on_principle": "D056",
+    "verdict": "reject"
+   },
+   "src_adoption_now": {
+    "evidence_false": [],
+    "evidence_unmeasured": [],
+    "preconditions_unmet": [
+     "P1_dated_entry_authorising_the_edit_under_src",
+     "P2_registration_naming_disjoint_seeds",
+     "P3_noisy_scans_gated",
+     "P4_an_agent_measured_on_a_draft_world"
+    ],
+    "verdict": "defer"
+   }
+  },
+  "fields_that_differ_from_the_artifact_of_record": [
+   "retroactive_use.on_evidence"
+  ],
+  "status": "post hoc; not the artifact of record; what the unchanged decide() returns when X1 is the reading above and every other reading is the adoption artifact's",
+  "verdicts_that_differ_from_the_artifact_of_record": []
+ },
+ "scan_noise": "clean",
+ "whole_designs_built": true
+}

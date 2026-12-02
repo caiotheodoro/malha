@@ -6627,3 +6627,151 @@ of D121 is reversed by D121's own clause. If a later entry corrects
 supersedes this artifact and must say the adoption protocol's hashed file
 changed. If a reading here is found to state more than its artifact shows,
 the entry is corrected by a new dated entry, not edited.
+
+## D123 (wave-7 lane `d110-anchor-contradiction-correction`) — POST HOC: D110 contradicts its own artifact in one sentence, which is withdrawn here; the false anchor is an input mismatch in the adoption script, not a pool that fails to reproduce; the hashed script is not corrected and the artifact is not rebuilt (2026-12-02)
+
+Post-freeze entry, exploratory, correcting D110 (the wave-6 entry whose lane
+is named in `corrects_entry_of_lane` of the artifact below). It answers
+blocking finding 3 of the wave-6 independent verifier report and its
+non-blocking finding 1. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. The text of D110 is not edited; neither is
+`scripts/v3x_adoption.py`, `results/v3x_seed521/ADOPTION_PROTOCOL.json` or
+`results/v3x_seed521/ADOPTION.json`. No committed row is rewritten, no agent
+was run and no reported number changes. Every reading is a field of
+`results/v3x_seed521/ANCHOR_CAUSE.json`, written by
+`scripts/v3x_adoption_anchor.py build`; the artifact is cited instead of the
+value. If the integration renumbers this entry, the lane name in the heading
+is what the test and the artifact refer to.
+
+This entry authorises one addition outside the frozen paths: a second script
+that imports the adoption script unchanged, its artifact, its test, two
+Makefile targets and one appended section of `docs/V3X_SEED521_ADOPTION.md`.
+
+- **What D110 got wrong.** One bullet of D110 says the anchor does not hold
+  and that `retroactive_use.on_evidence` is therefore not interpreted. A
+  later bullet of the same entry says: "The frozen side of the comparison
+  reproduces the committed clean rows (`X1_anchor`); without that the
+  evidence ground would not be read." `results/v3x_seed521/ADOPTION.json`
+  has `retroactive_readings.X1_anchor` false and
+  `decision_by_rule.retroactive_use.on_evidence` "not interpreted". The
+  quoted sentence is false of the artifact D110 cites and is **withdrawn**.
+  The sentences before it in that bullet present the evidence ground as
+  read; on the artifact of record it is not read, and they are to be taken
+  as descriptions of fields, not as a ground of the verdict. The same holds
+  for the words "and, separately, on what §3 measures" in §1 of the note.
+  D110's first statement stands: on the artifact of record the rejection of
+  retroactive use rests on D056 alone. D110's text stays as written, so the
+  record shows what was said; this entry is its correction.
+- **The cause, which D110 and D120 left open.** `scripts/v3x_adoption.py`
+  prices each rebuilt world with `truth/company.json`
+  `receita_bruta_periodo`. The registered runner
+  (`scripts/run_v2_ablation.py`, `_world_ctx`) prices with `world.json`
+  `truth_fields.receita_bruta`, and each committed row carries the revenue
+  it was priced with (`revenue_fields`, `readers_on_this_tree`). The second
+  script rebuilds the frozen-generator worlds of both registered designs,
+  reads both fields, runs the six scripted arms once and scores the same
+  findings under each field with the frozen scorer:
+  - every committed clean row's world signature, defect list and revenue are
+    rebuilt, the revenue under the registered field
+    (`registered_pool_designs.*.committed_rows_whose_*`);
+  - priced as the adoption script priced it, the anchor count is the one in
+    the adoption artifact (`anchor.as_built`,
+    `anchor_as_built_equals_the_adoption_artifact`);
+  - priced with the registered field, every committed clean row is
+    reproduced (`anchor.registered`, `rows_not_reproduced.registered`);
+  - the rows lost as built have the same world and the same tp, fp and fn
+    and differ in the loss alone, and they are exactly the world-arm rows
+    whose score the choice of field moves (`rows_not_reproduced.as_built`,
+    `world_arm_rows_whose_score_differs_between_the_fields`).
+  `cause_established_as_the_revenue_field` is true only when all four hold on
+  the whole designs. So the registered rows reproduce. The frozen generator
+  and the frozen engine are deterministic here; the adoption build compared
+  them with the committed pool through a different input.
+- **Why the two fields differ.** The two fields differ in some worlds of
+  each design (`worlds_where_the_two_fields_differ`,
+  `seeds_where_the_two_fields_differ`), and the difference reaches a score
+  only where a loss depends on revenue. As the frozen source reads
+  (`src/malha/forge/generator.py`), `receita_bruta_periodo` is derived from
+  the ledger again after injection and `truth_fields.receita_bruta` is the
+  simulated sales total. That is a reading of the source, not a measurement
+  of this lane.
+- **Decision: `scripts/v3x_adoption.py` is not corrected and
+  `results/v3x_seed521/ADOPTION.json` is not rebuilt.** The artifact of
+  record keeps `X1_anchor` false and the evidence ground uninterpreted. The
+  reasons:
+  1. The script is hashed by
+     `results/v3x_seed521/ADOPTION_PROTOCOL.json`. The protocol's claim is
+     that the rule and the code were fixed before the build. Changing the
+     line that reads the revenue changes the hash; the artifact's own
+     `protocol.hashed_files_changed_since_the_protocol` would then name the
+     script, and
+     `tests/test_v3x_seed521_adoption.py::test_no_file_hashed_by_the_protocol_has_changed_since`
+     would fail, as it should.
+  2. A rebuilt artifact would be a second build, made after the first
+     outcome was read, by code changed because of that outcome. It could not
+     be presented under the first protocol. It would need a new protocol
+     file, committed before the rebuild and saying what was known, and a
+     dated entry naming the hashed file that changed.
+  3. The revenue enters every loss of the adoption build, not only the
+     anchor. A corrected script reprices the three other cells (frozen
+     worlds under the draft engine, draft worlds under either engine), so
+     loss readings of `ADOPTION.json` could move. That is not measured here
+     (`not_measured_here`).
+  4. Nothing is gained by it. With the anchor read on the registered field
+     and every other reading taken from the adoption artifact, the unchanged
+     `decide()` returns the same three verdicts; one field differs
+     (`rule_on_the_registered_field_reading.verdicts_that_differ_from_the_artifact_of_record`,
+     `.fields_that_differ_from_the_artifact_of_record`).
+- **The verdicts are unchanged**, as `decision_by_rule` of the artifact of
+  record gives them: `retroactive_use`: reject; `src_adoption_now`: defer;
+  `design_of_record`: retain. Nothing is adopted.
+- **What the reading on the registered field is, and is not.** It is post
+  hoc: made after `X1_anchor` was seen false, with a script written to
+  explain that. It does not replace the recorded reading and it does not
+  restore the withdrawn sentence. What it supports is narrower: D110's
+  caution that "the frozen side of the comparison is not shown to be the
+  committed pool row for row" is answered for the frozen-on-frozen cell (it
+  is the committed pool, under the registered field), and stays open for the
+  loss amounts of the other three cells, which were priced with the other
+  field and are not repriced.
+- **A second reader of the same field, in frozen source.**
+  `src/malha/cli.py` (`eval`) reads `receita_bruta_periodo`, as the adoption
+  script does (`readers_on_this_tree`). So `malha eval` and the registered
+  runner price a world differently wherever the fields differ and a loss
+  depends on revenue; among the committed clean rows of the two designs that
+  is the rows listed in
+  `world_arm_rows_whose_score_differs_between_the_fields`. `CONTRACTS.md`
+  names `receita_bruta_periodo` in its fine table; the committed rows were
+  priced with the other field. Which field is the contract's quantity on a
+  world where they differ is the owner's question and is not decided here.
+  No frozen file is edited for it, no committed row is repriced, and no
+  reported number is restated. It predates wave 6.
+- **Seeds.** Only the two registered designs are rebuilt, in scratch, and
+  deleted; the script asserts that no seed outside a spent range is built.
+  This is a design check on spent seeds and confers nothing on 601–660 or
+  701–730 (D056).
+
+Not done, and not claimed:
+
+- A corrected adoption build. Whoever wants one writes the protocol first
+  (reason 2).
+- Repricing of the three other cells of the adoption build; `mild_scan`,
+  `noisy_scan`; any world outside the two designs; any agent.
+- A statement about which revenue field is right, or any change to the
+  scorer, the CLI, the runner or a committed row.
+
+Tests: `tests/test_v3x_adoption_anchor.py` (one world is built, seed 658;
+the designs are read from the artifact). `make seed521-anchor-cause-check`
+rebuilds the artifact and fails on drift (minutes on an idle machine).
+
+Reversal clause: if a clone does not rebuild the artifact (`build --check`),
+or rebuilds `cause_established_as_the_revenue_field` false, the cause is
+withdrawn for that clone's platform and D110's "not established" stands
+again; the withdrawal of the quoted sentence does not depend on the build
+and stands either way. If the owner authorises a corrected adoption build by
+a dated entry with a new protocol, the artifact of record is what that build
+writes and this entry's reading on the registered field is superseded by it.
+Removing `scripts/v3x_adoption_anchor.py`, its test, its artifact, the two
+Makefile targets and §10 of the note restores the previous state; no
+registered artifact depends on them.

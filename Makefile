@@ -17,6 +17,7 @@
         seed521-adoption seed521-adoption-check seed521-adoption-status \
         seed521-migration seed521-migration-check seed521-pinned-tests \
         seed521-postanchor seed521-postanchor-check \
+        seed521-anchor-cause seed521-anchor-cause-check \
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight
@@ -134,6 +135,12 @@ seed521-migration-check:  ## lane seed521-overlay-implementation (D121): fail un
 
 seed521-pinned-tests:  ## lane seed521-overlay-implementation (D121): run the suite against a patched scratch copy of src/ and rewrite migration/gen3_draft/PINNED_TESTS.json (two full suite runs)
 	OMP_THREAD_LIMIT=$${OMP_THREAD_LIMIT:-1} uv run python scripts/v3x_migration_check.py pinned
+
+seed521-anchor-cause:  ## lane d110-anchor-contradiction-correction: rebuild results/v3x_seed521/ANCHOR_CAUSE.json (frozen worlds of both registered designs, priced under each revenue field; minutes; no API; ADOPTION.json is not rebuilt)
+	uv run python scripts/v3x_adoption_anchor.py build --workers $${WORKERS:-2}
+
+seed521-anchor-cause-check:  ## fail unless results/v3x_seed521/ANCHOR_CAUSE.json is what the script writes now
+	uv run python scripts/v3x_adoption_anchor.py build --check --workers $${WORKERS:-2}
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

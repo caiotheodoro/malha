@@ -91,6 +91,21 @@ uv run malha eval results/generated/seed42 --arms file_as_is,flag_everything,mal
 (`uv run malha eval --help`); `AGENTS.md` is frozen and keeps the old spelling
 (D059).
 
+`malha eval` on one world is not a reproduction of a registered row (D121).
+The command takes the revenue the fines are computed on from
+`truth/company.json`; the registered runner (`scripts/run_v2_ablation.py`)
+took it from `world.json`, and every committed row stores that value. The
+two differ in the worlds where an injected defect touched a revenue entry.
+To see one world priced through both:
+
+```bash
+uv run python scripts/posthoc_revenue_field.py price results/generated/seed42
+make revenue-field-check    # the committed report, recomputed (under a minute, no pool)
+```
+
+Where the difference reaches a committed loss:
+`results/v22_revenue_field/SUMMARY.md`.
+
 Determinism, as a property rather than a promise:
 
 ```bash

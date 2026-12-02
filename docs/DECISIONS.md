@@ -6336,3 +6336,174 @@ the commits that add `results/v3x_seed521/ADOPTION.json` (the note and D110
 then read "pending" again), `results/v22/WRITERS.json` of this wave (D115
 then reads as the lane wrote it and `make writers-check` fails), and the
 wave-6 entry of `results/ci/closing_record.py` with its test change.
+
+## D121 (wave-7 lane `anchor-revenue-field-rootcause`) — POST HOC: a world carries its gross revenue twice; the registered rows were priced on the `world.json` field, `malha eval` and the adoption script price on the `truth/company.json` field; the two unreproduced anchor rows are that difference; no registered number changes (2026-12-02)
+
+**Status.** Post hoc, exploratory, not registered. No registered number,
+committed row, frozen file, sealed input or protocol-hashed file changes.
+Nothing was tagged, uploaded, deposited, submitted or opened as a pull
+request. The number is the lane's; the integration may renumber it
+(`DECISION` in `scripts/posthoc_revenue_field.py` is the one place the
+generated files take it from).
+
+**What was open.** The wave-6 integration committed
+`results/v3x_seed521/ADOPTION.json` with `retroactive_readings.X1_anchor`
+false and wrote that the cause was not established (D110 as amended, D120).
+The wave-6 verifier traced it to the revenue passed to the scorer and asked
+for a dated entry. It also noted that `malha eval` reads the same field as
+the adoption script, so the frozen command and the registered runner price
+one world differently. Neither had a committed measurement.
+
+**The two fields.** Both are written by the frozen generator
+(`src/malha/forge/generator.py`), which is not changed here.
+
+- `world.json` `truth_fields.receita_bruta`: the sum of the simulated
+  monthly sales (`forge/economy.py`). It is set before defects are injected,
+  and the world signature hashes it.
+- `truth/company.json` `receita_bruta_periodo`: the net credit on the
+  revenue accounts of the ledger (`forge/ledger.py`), recomputed after
+  defects are injected.
+
+An injected defect that removes or changes a ledger entry on a revenue
+account moves the second and not the first. `CONTRACTS.md` names the fine
+base `receita_bruta_periodo`, in the world schema and in the fine table; it
+does not name `truth_fields`.
+
+**What was done.** `scripts/posthoc_revenue_field.py` defines no generator,
+loss or scorer. It imports the frozen ones and calls them unchanged, builds
+worlds in memory or in scratch, and rewrites no committed row. It hashes the
+frozen sources it calls and every committed file it reads, and its check
+fails when one moves. Six parts:
+
+- A. Every world of the two registered pool designs is built with its
+  registered class list and again with no injection; both fields are
+  recorded, and for a world where they differ, the ledger entries that moved
+  the revenue accounts and the injected defect each belongs to.
+- B. Every injected defect is priced by the frozen `defect_exposure` on each
+  field.
+- C. Every committed row of the two pools is rescored by the frozen scorer
+  from the findings and defects the row stores, on each field, and compared
+  with the stored loss.
+- D. The world part B singles out is emitted, held to its hash in the
+  committed pool manifest, and priced by the real `malha eval` command and
+  by the registered runner's own `_world_ctx`
+  (`scripts/run_v2_ablation.py`); both are compared with the committed clean
+  rows.
+- E. The clean rows that move in C are compared, per arm and design, with
+  the rows `ADOPTION.json` reports as not reproduced, and that file's
+  frozen-side totals with the committed rows summed on each field.
+- F. Every tracked file under `src/` and `scripts/` that reads either field,
+  by the field it reads.
+
+**What it found.** Figures are generated and are not repeated here:
+`results/v22_revenue_field/SUMMARY.md`, from
+`results/v22_revenue_field/revenue_field.json`.
+
+- Cause of the difference. Built without injection, the two fields are equal
+  in every registered world, and injection never changes the `world.json`
+  field. Where the fields differ, the difference equals the revenue moved by
+  the ledger entries an injected defect touched, to the cent, and every such
+  entry is attributed to one injected class: a sale whose posting was
+  dropped, a sale posted at another value, or, in one world, the line an
+  unbalanced entry scaled. The fields differ in a minority of the worlds of
+  each design; the count and the seeds are in part A and agree with the
+  verifier's.
+- Where it reaches a loss. The revenue enters the loss through the
+  presentation fine and through the cap of the operation fine. In the
+  registered pools the cap never binds differently on the two fields, and
+  exactly one injected defect has a different exposure: the unbalanced entry
+  of confirmatory seed 658, which is priced as presentation and is itself
+  the defect that moved the revenue. No world of the subtle design is
+  reached.
+- The committed rows. Every committed row of both pools stores the
+  `world.json` field and its stored loss is reproduced on that field from
+  the findings it stores. Repriced on the `truth/company.json` field, the
+  rows that move are those of seed 658 in the arms that miss the unbalanced
+  entry, at each noise level; each moves by the exposure difference of part
+  B. No other row and no row of the subtle design moves.
+- The two entry points. On the regenerated seed-658 world, whose hash is the
+  committed one, the registered runner returns the committed loss for each
+  of the three scripted arms. `malha eval` returns a different loss for the
+  two arms that miss the defect and the same loss for the engine arm, which
+  finds it. The counts are the same through both.
+- The anchor. The clean rows `ADOPTION.json` reports as not reproduced are,
+  arm by arm and design by design, the clean rows that move on the
+  `truth/company.json` field, and that file's frozen-side totals equal the
+  committed rows summed on that field for every arm. `X1_anchor: false` is
+  therefore an input difference in `scripts/v3x_adoption.py`, not
+  non-determinism and not a row that fails to reproduce. This agrees with
+  the verifier's reading and adds the committed measurement.
+- Who reads which. The registered runner and the scripts that post-process
+  its rows read the `world.json` field. `src/malha/cli.py` (`malha eval` and
+  `malha rollout`), `scripts/v3x_adoption.py` and two kernel scripts read
+  the `truth/company.json` field. Part F lists files and lines.
+
+**The resolution.**
+
+1. *The field of record for every registered v2.2 number is `world.json`
+   `truth_fields.receita_bruta`.* This is a statement of what the committed
+   rows were priced on, shown in part C, not a choice made now. No row is
+   repriced and no table changes.
+2. *The registered runner does not read the field `CONTRACTS.md` names.*
+   This is a deviation of the runner from the letter of the frozen contract.
+   It is declared here with its measured reach on the registered pools (part
+   C: the rows, the cells whose sums move, and by how much) and is not
+   fixed: the contract, `src/` and the registered rows are frozen. This
+   entry does not say which of the two the statute means. A property, not a
+   ruling: the `world.json` field does not depend on what was injected, so
+   on it the price of a missed presentation defect is the same whatever else
+   the world holds; on the other field the price of a miss depends on the
+   injection, including on the missed defect itself.
+3. *A script that claims to reproduce a committed row must take its revenue
+   the way the row did*, from `_world_ctx` of `scripts/run_v2_ablation.py`
+   or from the row's own `receita_bruta`. `scripts/v3x_adoption.py` did not.
+   That script is hashed by its protocol and is not edited here; a reading
+   of the adoption rule with the runner's input is a separate lane's dated
+   entry (wave-7 lane `seed521-adoption-postanchor`), and D110's sentence
+   that the frozen side reproduces the committed rows is corrected by the
+   lane that owns D110. This entry supplies the cause both need.
+4. *`malha eval` on one world is not a reproduction of a registered row.*
+   `src/malha/cli.py` is frozen and keeps its field. `docs/REPRODUCTION.md`
+   now says so next to the command, and
+   `scripts/posthoc_revenue_field.py price <world>` prints one world priced
+   through both entry points.
+
+**What it does not show.** Which field the statute means. Anything about the
+legacy pool rows (seeds 501-530): their generator version is not the
+tree's, so their second field cannot be rebuilt here. Anything about the
+two kernel scripts that read the `truth/company.json` field: what they
+produced was not re-examined. Other loss profiles than `neutral`. In part C
+the findings are the stored ones and no arm is rerun; only part D reruns
+arms, the three scripted ones, on one world under clean scans. Whether a
+future pool would be reached more often: the reach depends on which
+presentation-priced defect shares a world with a revenue-moving one, and
+that is a property of a class list, not of the generator.
+
+**What is added.** `scripts/posthoc_revenue_field.py`,
+`results/v22_revenue_field/` (report and generated summary),
+`tests/test_posthoc_revenue_field.py`, `make revenue-field` and
+`make revenue-field-check`, one paragraph in `README.md`, a section in
+`docs/COVERAGE.md`, a row in `docs/RED-TEAM.md` and a note in
+`docs/REPRODUCTION.md`. The tests type no figure: each expectation is a
+relation between generated values (every row stores the `world.json` field;
+the rows that move are the rows that miss a defect part B names, by that
+defect's difference; the unreproduced anchor rows are the rows that move),
+and two tests rebuild the one world and price it through both entry points
+again. The decision-range macro of the paper is not regenerated in this
+lane (the committed PDFs and the arXiv manifest depend on it); as in waves
+5 and 6 that is left to the integrated head, and until then
+`make provenance-gate` and the decision-range test report the new entry.
+
+**For a later registration.** Carry one revenue field, or name both and say
+which prices what. Have the contract, the runner and the CLI read the same
+one, and gate it: a test that prices one injected world through every entry
+point. Say whether the fine base is the revenue of the books as filed or of
+the economy before injection. Record the field's name, not only its value,
+in each row.
+
+**Reversal.** Delete `scripts/posthoc_revenue_field.py`,
+`tests/test_posthoc_revenue_field.py`, `results/v22_revenue_field/`, the two
+Makefile targets and the four prose additions. No other file depends on
+them, and no registered number moves either way. If a reader of either
+field is shown to be missing from part F, or a revenue-moving injection to
+be missing from part A, the affected part is withdrawn and rerun.

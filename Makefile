@@ -350,7 +350,7 @@ release-refresh:  ## rebuild both committed indexes from HEAD and re-plan agains
 hf-publish:  ## the one command (D095, D107, D113): refuses a head that is not closed (make release-order); then rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them; --allow-stale only rehearses (needs --dry-run)
 	uv run python scripts/release_ordering.py publish --dir $(HF_OUT) --index $(HF_INDEX) $(HF_PUBLISH_FLAGS)
 
-hf-offline-proof:  ## D114: build the folder twice, audit it against git without the builder's verify, replay the dry run, run the stale-state rows; uploads nothing
+hf-offline-proof:  ## D114, D156 (step 3b of the closing order): build the folder twice, audit it against git without the builder's verify, replay the dry run, run the stale-state rows; uploads nothing
 	uv run python scripts/hf_offline_proof.py measure --index $(HF_INDEX) $(HF_OFFLINE_PROOF_FLAGS)
 
 hf-remote-compare:  ## D129: read both public remotes again, without a token, and say whether they are still as the committed plan recorded them; writes nothing; exit 0 unchanged, 1 moved, 2 not read
@@ -372,7 +372,7 @@ HF_GATE_FLAGS ?=
 hf-upload-gate:  ## D140: go / no-go on this machine: files consistent, head closed, built folder audited, credential already present; asks for none; exit 0 ready, 3 ready without a credential, 2 not ready
 	@uv run python scripts/hf_readiness.py gate --dir $(HF_OUT) $(HF_GATE_FLAGS)
 
-release-order:  ## D107, D113: the verdict for a release head, and the only one: where HEAD stands in the closing order (index, preflight, cross-gzip receipt, CI receipts) and the next command; exit 0 only when closed
+release-order:  ## D107, D113: the verdict for a release head, and the only one: where HEAD stands in the closing order (index, preflight, cross-gzip receipt, offline proof, CI receipts) and the next command; exit 0 only when closed
 	@uv run python scripts/release_ordering.py status
 
 release-order-check:  ## D107: what holds on any branch: the layers are disjoint, the layer files name one commit, no prose claims a publish (also in the test suite)

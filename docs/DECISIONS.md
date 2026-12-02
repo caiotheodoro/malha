@@ -10151,3 +10151,126 @@ outcome file does not mention it, so that outcome is rendered again.
 `results/closure_posthoc/w9_stopped_calls.json` may stay or go, no gate reads
 it but its own. The reversal touches `tests/`, `docs/`, `scripts/` and the
 Makefile, which are source, and restarts the D107 order.
+
+## D156 (wave-10 lane `hf-offline-proof-lag-repair`) — POST HOC: the offline proof becomes a layer of the D107 closing order (step 3b), so a commit that carries its measurement keeps the index's source; `make release-order` calls no head closed while the package section is about another commit than the index's; the proof is measured again from the commit the index names; the `lagging` status stays readable on an open head and is refused by the closing order (2026-12-02)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No episode was run or rescored,
+no provider was called, and no registered point, interval, decision or
+status changes. No number is repeated here; every count, digest and commit
+is printed by the commands named below from the committed files. Nothing
+was tagged, deposited, submitted, uploaded or opened as a pull request, and
+no credential was read.
+
+Context. The wave-9 verifier's report lists, as not blocking, that
+`make hf-readiness` has one `lagging` row at the integrated head: the
+package section of `results/release/hf_offline_proof.json` is about an
+earlier commit than the index names, and the audited folder is not the
+folder the index names. D146 said why it would be so and named the change
+that would end it without making it: the receipt was a source path under
+D107, so the commit that carries a measurement had another source than the
+commit that was measured, and the next `make release-refresh` named the
+later one. This entry makes that change.
+
+- **The layer.** `scripts/release_ordering.py` gets a fifth layer,
+  `offline_proof`, holding the receipt and its note, written by
+  `make hf-offline-proof`, after `cross_gzip` and before `ci`. The two
+  paths leave the source digest, so a commit of them is a layer commit and
+  the indexes keep describing the source of HEAD. They stay inside the
+  content hash the CI receipts name, as the cross-gzip receipt does: the
+  receipts are about the tree that holds the measurement.
+- **What the layer requires.** The package section names the index's
+  commit; its comparison with the committed index reads `identical` with
+  equal commit-invariant views; the receipt says nothing was uploaded; and,
+  in the clone that holds the builders, the receipt's own check passes
+  (the rows, the summary, the rendered note, the hashes of the four
+  builder scripts of the tree). The layer check builds nothing and runs no
+  attack row; `make hf-offline-proof-check` runs them, as before. A head
+  whose section lags, was measured with other builders, or was not found
+  identical is `open` with `make hf-offline-proof` as the next command, and
+  `make release-closure-check`, `make hf-publish` and `make hf-upload-gate`
+  refuse it through the same verdict.
+- **The order as a program.** `results/ci/closure_runbook.py` walks every
+  layer before the receipts instead of the first three, and
+  `results/ci/closure_fixedpoint.py` has the step in its order. The step is
+  named 3b in `docs/RELEASE_ORDERING.md` and in the runbook's plan so that
+  steps 4 to 6 keep the numbers the earlier records and documents use. The
+  pushed-head entry of the wrapper is still the commit origin holds after
+  the layers before the receipts; that is now after step 3b.
+- **`make hf-readiness`.** Its statuses, its verdict and its exit codes are
+  unchanged, and so is every attack and control of D140 and D146: no line
+  is removed, renamed or given another expected status, and the control
+  that starts from `lagging` still starts there. What changes is the
+  reading of a lag: the proof's own output is no longer a source path, so
+  `lag minimal` now means that no source path differs between the two
+  commits, and a `lagging` row names step 3b. The row was kept and not
+  removed for a reason that can be checked: between `make release-refresh`
+  and step 3b the committed section is about the previous index's commit,
+  and that state has to read as something. It is `lagging` on a head the
+  closing order calls open; it is not readable on a closed head, because
+  the layer check refuses exactly the states in which the row is not
+  `holds`.
+- **The proof measured again.** `make hf-offline-proof` was run once in
+  this lane (its recipe, with the interpreter of an existing environment),
+  after the change to `scripts/release_ordering.py`, which is one of the
+  four builders the receipt hashes. `measure` builds from the commit the
+  committed index names, so the section is about that commit, and
+  `make hf-readiness` reads every row as `holds` at this lane's head. The
+  commit that carries the receipt differs from the commit before it in
+  layer paths only; `tests/test_release_ordering.py` holds that for the
+  step on a scratch repository, and `git diff --name-only` of that commit
+  shows it on the real tree.
+- **A generated audit moved with the definition.** The source digest is a
+  hash of the tree without every layer, so its value at any commit changes
+  when a layer is added. `results/audit/rejected_lanes/` (D132) quotes two
+  such digests; `scripts/rejected_lane_audit.py --check` reported the file
+  stale after the change and the file was written again by its script.
+  The two digests are the only lines that differ; the two commits still
+  have one digest, and no row, count or fate changed. The ledger of wave 9
+  (`results/ci/walks/w9.jsonl`) and the closure record of wave 9 hold
+  digests under the earlier definition. They are history of a closed wave
+  and are not rewritten; the checks that compare them with HEAD already
+  stop holding at the first source commit of a later wave.
+- **Tests.** `tests/test_release_ordering.py`: the layer names and their
+  order; the walk closes only after the step; redoing the step reopens the
+  receipts; an index rebuilt from a later commit leaves the proof not
+  holding. `tests/test_hf_readiness.py`: the two paths are in the new
+  layer and in the script that writes them; a section at the index's
+  commit is accepted by the layer check and the `lagging` one, the one not
+  found identical, the one that says uploaded, the one without a package
+  section and the absent file are each refused; the lag of a scratch
+  history no longer counts the proof's output. `tests/test_closure_runbook.py`
+  and `tests/test_closure_fixedpoint.py`: the step is run once, committed
+  alone as its own layer, and a failure of its command stops the order.
+
+Not shown, and what remains. The closing order was not walked on the real
+tree with the new step: this lane's head is not closed (source paths
+changed since the index's commit, and the CI receipts are about another
+tree), and the integration's walk is the first real use. That walk now
+includes one more build of the folder, twice, at step 3b. Until it is
+walked, `make hf-readiness` at an integrated head reads `lagging` after
+`make release-refresh`, as before, and `make release-order` now names the
+command. The entry's number is typed in `scripts/release_ordering.py` (a
+builder the receipt hashes), in the runbook, in `scripts/hf_readiness.py`
+and in two documents: if the integration renumbers this entry, those
+change with it and step 3b of its walk measures the proof with the
+renumbered builder. The receipt's own attack list is the one written in
+`scripts/hf_offline_proof.py`, unchanged; a state it does not name is not
+covered. The dry-run replay answers from the committed observation of the
+remote and opens no socket in the measuring process; nothing here shows
+what the hub accepts. This lane ran the test files of the scripts it
+edits, the linter on them and the cheap gates named in its report; it ran
+no full suite, no fresh-clone receipt and no closing order. The PDFs, the
+arXiv manifest and the paper preflight were not rebuilt.
+
+Reversal clause: revert the lane's commits to `scripts/release_ordering.py`,
+`results/ci/closure_runbook.py`, `results/ci/closure_fixedpoint.py`,
+`scripts/hf_readiness.py`, the four test files, the two documents and the
+Makefile help lines, and run `scripts/rejected_lane_audit.py` again; the
+receipt is then a source path, every closed head reads `lagging` as D146
+describes, and the committed receipt names a builder hash the tree no
+longer has, so `make hf-offline-proof` must be run once more. Reverting
+only the commit that measures the proof restores the wave-9 receipt, which
+the layer check refuses. Neither reversal touches D079, D089, D095, D114,
+D129, D140 or D146, and D107's other four layers are as they were.

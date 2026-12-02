@@ -134,7 +134,8 @@ FAILED_CONCLUSIONS = ("failure", "timed_out", "startup_failure")
 EVIDENCE_MAX_BYTES = 2_000_000
 EVIDENCE = {"local_receipt": (ci.RECEIPT, fc.RECORD)}
 BEGIN, END = "<!-- closing-outcome:begin -->", "<!-- closing-outcome:end -->"
-ORDER = ("guards", "ledger", "report", "walk", "index", "preflight", "cross_gzip", "slot", "pushed",
+ORDER = ("guards", "ledger", "report", "walk", "index", "preflight", "cross_gzip", "offline_proof",
+         "slot", "pushed",
          "pushed_head_entry", "entry_pushed", "local_receipt", "hosted_receipts", "closing_record",
          "outcome", "commit_receipts", "release_close", "tail_pushed")
 OWN = ("guards", "ledger", "report", "walk", "pushed_head_entry", "entry_pushed", "outcome",

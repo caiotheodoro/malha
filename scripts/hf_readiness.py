@@ -23,16 +23,21 @@ A row is `holds`, `lagging`, `stale`, `fails` or `not_checked`.
   - `stale`: a file is about another commit or another builder than the tree has;
     the row names the command that writes it again.
   - `lagging`: only the package section of the offline-proof receipt can have it.
-    That receipt is a source path under D107, so it is part of the commit the
-    index names and cannot have been measured from it. The row holds as `lagging`
-    when its commit is an ancestor of the index's and the two builder scripts are
-    the same blobs at both; what it measured (two builds agree, the audit passes)
-    is then about the same builder and an earlier tree, and `gate` asks for the
-    audit of the folder built from the index's commit on this machine. The row
-    says how far it lags (D146): `minimal` when the two commits differ, in source
-    paths, only by the receipt and its note (the measurement's own output; no
-    receipt can be closer), otherwise how many other source paths moved and
-    whether the audited folder had the contents the index names.
+    Until D156 that receipt was a source path under D107, so it was part of the
+    commit the index names and could not have been measured from it: every
+    closed head carried this row. Since D156 the receipt and its note are a
+    layer of the closing order (step 3b, `make hf-offline-proof`, after the
+    cross-gzip receipt), `make release-order` does not call a head closed while
+    the section is about another commit than the index's, and the row is
+    `lagging` only between `make release-refresh` and that step. It reads
+    `lagging` when its commit is an ancestor of the index's and the two builder
+    scripts are the same blobs at both; what it measured (two builds agree, the
+    audit passes) is then about the same builder and an earlier tree. The row
+    says how far it lags (D146): `minimal` when no source path differs between
+    the two commits (the receipt and its note are no longer source), otherwise
+    how many source paths moved and whether the audited folder had the contents
+    the index names. The verdict of this script still accepts the row; the
+    closing order is what refuses it.
   - `not_checked`: git could not answer (a clone without the commit).
 
 `gate` adds what only a machine can say: `make release-closure-check` passes, the
@@ -83,7 +88,8 @@ GH_INDEX = "release/v22-exploratory"
 CROSS_GZIP = "results/release/hf_cross_gzip.json"
 OFFLINE_PROOF = "results/release/hf_offline_proof.json"
 OFFLINE_PROOF_NOTE = "docs/HF_OFFLINE_PROOF.md"
-# what `make hf-offline-proof` writes: the only source paths a minimal lag may differ in
+# what `make hf-offline-proof` writes: the `offline_proof` layer of D107 since D156, so
+# these are not source paths and a lag is counted without them
 PROOF_OUTPUT = (OFFLINE_PROOF, OFFLINE_PROOF_NOTE)
 BUILT_DIR = "dist/hf/malha-v2.2"  # HF_OUT of the Makefile
 BUILD_BUILDERS = ("scripts/build_release.py", "scripts/build_hf_artifacts.py")
@@ -160,9 +166,9 @@ def source_paths_moved(repo: Path, a: str, b: str) -> list[str] | None:
 
 
 def lag(files: dict, facts: dict | None) -> dict:
-    """How far the package section is behind the index, for a `lagging` row. `minimal`: the
-    two commits differ in source only by what the measurement writes, so the receipt is as
-    close to the index's commit as a source path can be. `folder_contents_equal`: the folder
+    """How far the package section is behind the index, for a `lagging` row. `minimal`: no
+    source path differs between the two commits (what the measurement writes is a layer
+    since D156 and is taken out either way). `folder_contents_equal`: the folder
     that was audited and the folder the index names have one commit-invariant digest."""
     pk = (js(files, OFFLINE_PROOF) or {}).get("package") or {}
     man = js(files, f"{HF_INDEX}/MANIFEST.json") or {}
@@ -181,8 +187,8 @@ def _lag_text(g: dict) -> str:
     if g["kind"] == "not_measured":
         how = "which source paths moved between them was not read"
     elif g["kind"] == "minimal":
-        how = ("lag minimal: in source paths the two commits differ only by what `make hf-offline-proof` "
-               "writes (" + ", ".join(PROOF_OUTPUT) + "), so no receipt can be closer")
+        how = ("lag minimal: no source path differs between the two commits (what `make hf-offline-proof` "
+               "writes, " + ", ".join(PROOF_OUTPUT) + ", is a layer of the closing order and not source)")
     else:
         how = (f"lag not minimal: {g['n_other_than_the_proofs_own_output']} source paths other than the receipt "
                f"and its note differ between them (first: {', '.join(g['first_other_paths'])})")
@@ -403,7 +409,9 @@ def offline_proof_rows(files: dict, src: str | None, facts: dict | None, rows: l
         _row(rows, "offline_proof_package_commit", "offline_proof", what, "lagging",
              pair + f"; an ancestor, {facts.get('commits_between')} commits earlier, with the same "
              + " and ".join(BUILD_BUILDERS) + "; " + _lag_text(lag(files, facts))
-             + ". The folder of the index's commit is audited by `gate`, not by this receipt")
+             + ". The folder of the index's commit is audited by `gate`, not by this receipt; step 3b of "
+             "the closing order (`make hf-offline-proof`, D156) measures it again from the index's commit, "
+             "and `make release-order` calls no head closed before that")
 
 
 # ------------------------------------------------------------------ the planned commands

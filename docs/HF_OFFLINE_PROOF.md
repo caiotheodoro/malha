@@ -7,35 +7,35 @@ here can upload, and the hub in the attack rows is a model, not the hub.
 
 ## 1. The package
 
-Source commit `7e1494daa99ead7384f8703b65035da1f51bc0b1` (the commit `release/hf-v2.2` named when this was measured). Files in the folder: 406.
-Commit-invariant digest: `7b6b3dba67bc5e08a534cfc4ad156796249254e2e03dd4d5d0a7e8a71a5ecd2a`.
+Source commit `dfd0c051ff5c458aa20611f0b5d1bf857d19b514` (the commit `release/hf-v2.2` named when this was measured). Files in the folder: 416.
+Commit-invariant digest: `58ed05dfd90cdf7719f67396d142df9b4622984693d926d830f552c7c17aaa54`.
 
 Independent audit: none of these checks calls `verify` of the builder.
 
 | check | holds | detail |
 |---|---|---|
-| coreutils sha256sum accepts SHA256SUMS | yes | {"n_lines": 405} |
-| SHA256SUMS lists every other file of the folder and nothing else | yes | {"n_files": 406} |
-| SHA256SUMS and FILES.sha256 are in byte order of path and name no path twice | yes | {"n_lines": {"SHA256SUMS": 405, "v2.2/release/FILES.sha256": 7072}} |
+| coreutils sha256sum accepts SHA256SUMS | yes | {"n_lines": 415} |
+| SHA256SUMS lists every other file of the folder and nothing else | yes | {"n_files": 416} |
+| SHA256SUMS and FILES.sha256 are in byte order of path and name no path twice | yes | {"n_lines": {"SHA256SUMS": 415, "v2.2/release/FILES.sha256": 7130}} |
 | release/SHA256SUMS names no path twice and lists the archives in the order of RELEASE.json | yes | {"n_lines": 10, "order": "as RELEASE.json states it; not sorted by path"} |
 | the JSON index files are their own sorted-key serialisation, byte for byte | yes | {"files": ["MANIFEST.json", "VERSIONS.json", "v2.2/release/RELEASE.json"]} |
 | no symlink, no BUILDINFO.json, nothing outside v2.2/ but the four root files | yes |  |
 | the gzip program accepts every archive | yes | {"n_archives": 7} |
 | gzip headers carry no time and no file name | yes |  |
-| bundle members are sorted by path, each path is in one bundle, all under one prefix | yes | {"n_bundles": 6, "n_members": 7074} |
-| bundle members have one mtime and no owner | yes | {"member_mtime": [1796209636]} |
-| FILES.sha256 is the sha256 of every regular bundle member | yes | {"n_lines": 7072} |
-| every loose copy equals the bundle member of the same path | yes | {"n_loose": 390} |
-| the bundles hold the tree of the source commit, blob for blob and mode for mode | yes | {"commit": "7e1494daa99ead7384f8703b65035da1f51bc0b1", "excluded_prefix": "release/", "n_tracked": 7074} |
+| bundle members are sorted by path, each path is in one bundle, all under one prefix | yes | {"n_bundles": 6, "n_members": 7132} |
+| bundle members have one mtime and no owner | yes | {"member_mtime": [1796225570]} |
+| FILES.sha256 is the sha256 of every regular bundle member | yes | {"n_lines": 7130} |
+| every loose copy equals the bundle member of the same path | yes | {"n_loose": 400} |
+| the bundles hold the tree of the source commit, blob for blob and mode for mode | yes | {"commit": "dfd0c051ff5c458aa20611f0b5d1bf857d19b514", "excluded_prefix": "release/", "n_tracked": 7132} |
 | the member mtime is the committer time and the manifest names the commit's tree | yes |  |
-| every loose copy is the git blob of its path at the source commit | yes | {"n_loose": 390} |
-| snapshot members that are tracked paths equal the commit's blobs | yes | {"members_that_are_not_tracked_paths": ["malha-v2.2-slim/RELEASE_MANIFEST.json"], "n_members": 2941} |
+| every loose copy is the git blob of its path at the source commit | yes | {"n_loose": 400} |
+| snapshot members that are tracked paths equal the commit's blobs | yes | {"members_that_are_not_tracked_paths": ["malha-v2.2-slim/RELEASE_MANIFEST.json"], "n_members": 2999} |
 
 Checks: 16. Failed: 0.
 
 Against the committed index (the four root index files): **identical**, 4 files compared.
 
-Second build, from another clone with `clone and path`, `umask 077`, `GZIP=-1`, `LANG=C`, `LC_ALL=C`, `PYTHONHASHSEED=97`, `SOURCE_DATE_EPOCH=1`, `TZ=Pacific/Kiritimati`: **identical**, 406 files compared, 0 differing. Its own audit: 16 checks, 0 failed.
+Second build, from another clone with `clone and path`, `umask 077`, `GZIP=-1`, `LANG=C`, `LC_ALL=C`, `PYTHONHASHSEED=97`, `SOURCE_DATE_EPOCH=1`, `TZ=Pacific/Kiritimati`: **identical**, 416 files compared, 0 differing. Its own audit: 16 checks, 0 failed.
 
 Dry run on this folder, in a child process under an audit hook, with a marked token in
 the environment and the committed `REMOTE_STATE.json` served page by page by the model:

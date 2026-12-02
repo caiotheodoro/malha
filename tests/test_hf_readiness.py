@@ -272,18 +272,18 @@ def test_git_says_which_source_paths_moved_and_layer_paths_do_not_count(history)
     repo, p, s1, s2 = history
     f1 = rd.git_facts(repo, p, s1)
     assert f1["known"] and f1["proof_commit_is_ancestor_of_source"] and f1["builders_that_differ_between_them"] == []
-    # release/ and results/ci/ are layers of D107, not source
-    assert f1["source_paths_that_differ_between_them"] == sorted(rd.PROOF_OUTPUT)
+    # release/, results/ci/ and, since D156, the proof's own output are layers of D107, not source
+    assert f1["source_paths_that_differ_between_them"] == []
     f2 = rd.git_facts(repo, p, s2)
-    assert f2["source_paths_that_differ_between_them"] == sorted([*rd.PROOF_OUTPUT, "README.md"])
+    assert f2["source_paths_that_differ_between_them"] == ["README.md"]
     assert rd.git_facts(repo, s2, p)["proof_commit_is_ancestor_of_source"] is False
     assert rd.source_paths_moved(repo, p, "0" * 40) is None
     assert rd.git_facts(repo, "0" * 40, s1) == {"known": False}
 
 
 def test_a_lagging_row_says_how_far_it_lags(files, history):
-    """`minimal` only when the proof's own output is all that moved in source; anything
-    else is counted and named, and the row says whether the audited folder is the index's."""
+    """`minimal` only when no source path moved (the proof's own output is a layer since
+    D156); anything else is counted and named, and the row says whether the audited folder is the index's."""
     repo, p, s1, s2 = history
     f = _with_the_proof(files, "at an earlier commit")
     g1, g2 = rd.git_facts(repo, p, s1), rd.git_facts(repo, p, s2)
@@ -295,7 +295,7 @@ def test_a_lagging_row_says_how_far_it_lags(files, history):
     for g, needle in ((g1, "lag minimal"), (g2, "lag not minimal: 1 source paths"), (dict(rd.CLEAN_GIT), "was not read")):
         row = by_id(rd.consistency(f, g))[ROW]
         assert row["status"] == "lagging" and needle in row["detail"] and row["renew"] is None, needle
-        assert "audited by `gate`" in row["detail"]
+        assert "audited by `gate`" in row["detail"] and "step 3b" in row["detail"]
     # the two folders are compared by the digest each record carries
     man = json.loads(f[MAN])["commit_invariant_sha256"]
     for digest, same in ((man, True), ("0" * 64, False), (None, None)):
@@ -325,15 +325,50 @@ def test_the_reading_of_this_clone_reports_a_lag_only_for_a_lagging_row():
         assert pk["commit_invariant_sha256"] == man["commit_invariant_sha256"]
 
 
-def test_the_proofs_own_output_is_source_under_d107():
-    """Why a lag of zero commits cannot be committed: the receipt and its note are in no
-    layer, so a commit that carries a new measurement has another source than the one
-    that was measured."""
+def test_the_proofs_own_output_is_a_layer_of_d107_since_d155():
+    """Until D156 the receipt and its note were in no layer, so a commit that carried a new
+    measurement had another source than the one that was measured and every closed head
+    read `lagging`. They are a layer now: a commit that carries a measurement of the
+    index's commit leaves the source digest where it was."""
     import hf_offline_proof as op
     import release_ordering as ro
-    assert rd.PROOF_OUTPUT == (op.RECEIPT, op.NOTE)
-    assert all(ro.layer_of(p) is None for p in rd.PROOF_OUTPUT)
-    assert ro.layer_of(rd.CROSS_GZIP) == "cross_gzip"  # the receipt that can be about the index's commit
+    assert rd.PROOF_OUTPUT == (op.RECEIPT, op.NOTE) == (ro.OFFLINE_PROOF, ro.OFFLINE_PROOF_NOTE)
+    assert all(ro.layer_of(p) == "offline_proof" for p in rd.PROOF_OUTPUT)
+    assert ro.layer_of(rd.CROSS_GZIP) == "cross_gzip"
+    # after the cross-gzip receipt and before the CI receipts, which are about the tree that holds it
+    names = ro.LAYER_NAMES
+    assert names.index("cross_gzip") < names.index("offline_proof") < names.index("ci")
+
+
+def test_a_lagging_or_stale_proof_is_what_the_closing_order_refuses(files, history):
+    """The verdict of this script accepts a `lagging` row; the layer check of D156 does
+    not, so no closed head can carry one. Each refused state is paired with the accepted
+    one it was made from."""
+    import release_ordering as ro
+    repo, p, s1, _s2 = history
+    held = json.loads(_with_the_proof(files, "at the index commit")[rd.OFFLINE_PROOF])
+    src = held["package"]["source"]["commit"]
+
+    def layer(receipt):
+        (repo / rd.OFFLINE_PROOF).write_text(json.dumps(receipt))
+        return ro.offline_proof_layer(repo, src)
+
+    assert layer(held) == []                                            # control: accepted
+    lagging = json.loads(_with_the_proof(files, "at an earlier commit")[rd.OFFLINE_PROOF])
+    assert lagging["package"]["source"]["commit"] != src
+    assert by_id(rd.consistency(_with_the_proof(files, "at an earlier commit"),
+                                rd.git_facts(repo, p, s1)))[ROW]["status"] == "lagging"
+    assert any("not from the index's commit" in x for x in layer(lagging))
+    for change, needle in (
+            (lambda o: o["package"]["against_the_committed_index"].update(verdict="gzip_only"), "identical"),
+            (lambda o: o["package"]["against_the_committed_index"].update(commit_invariant_equal=False), "identical"),
+            (lambda o: o.update(uploaded=True), "nothing was uploaded"),
+            (lambda o: o.pop("package"), "not from the index's commit")):
+        o = json.loads(json.dumps(held))
+        change(o)
+        assert any(needle in x for x in layer(o)), needle
+    (repo / rd.OFFLINE_PROOF).unlink()
+    assert ro.offline_proof_layer(repo, src) == [f"{rd.OFFLINE_PROOF} is absent"]
 
 
 def test_verdict_and_exit_codes():

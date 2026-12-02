@@ -1,8 +1,9 @@
 """The order in which a release head is closed, and whether HEAD is closed (D107).
 
-Five kinds of committed file are written about a commit and so cannot be part
+Six kinds of committed file are written about a commit and so cannot be part
 of it: the release indexes, the paper preflight that quotes them, the
-cross-gzip receipt measured from the index's commit, the CI receipts, and the
+cross-gzip receipt measured from the index's commit, the offline proof
+measured from that commit too (a layer since D156), the CI receipts, and the
 closure record written by this script. D098 found that no two of the checks on
 them could hold at one commit, because each compared HEAD with a commit id or
 with a tree that included the files written after it.
@@ -14,6 +15,7 @@ comparison of contents and all of them hold at one commit:
     index       release/                       names the source commit S
     preflight   the paper preflight report     quotes S for each index
     cross_gzip  the D089 receipt and its note  was measured from S
+    offline_proof  the D114 receipt and its note  its package section was measured from S
     ci          results/ci/                    names the tree without results/ci/
 
 A layer file names S, or a hash of the tree without its own layer and the ones
@@ -21,8 +23,8 @@ after it. It never names the commit that carries it. HEAD is `closed` when
 
   - both indexes name one commit S that HEAD descends from,
   - HEAD differs from S only in layer paths (equal source digests),
-  - the preflight quotes S, the cross-gzip receipt was measured from S with
-    the builders HEAD has, and
+  - the preflight quotes S, the cross-gzip receipt and the package section of
+    the offline proof were measured from S with the builders HEAD has, and
   - the three CI receipts are green and about the contents of HEAD.
 
 Every check reads contents, so the order is enforced by the checks: redoing a
@@ -49,8 +51,8 @@ one: a release head is good when it says `closed`. `fresh` (`make hf-fresh`) ask
 less, "do the committed indexes describe the source of HEAD", and is derived
 from the same reading of the tree: it says STALE exactly when `status` says
 `stale`, or when the preflight quotes another commit; it never says STALE
-because of the cross-gzip receipt or the CI receipts, which are committed
-after the index by construction. D095's first reading counted those paths, so
+because of the cross-gzip receipt, the offline proof or the CI receipts,
+which are committed after the index by construction. D095's first reading counted those paths, so
 it said STALE at every closed head; that reading is still computed, printed
 beside the answer and selectable with `fresh --strict`, and it is labelled as
 what it is: true only before step 3, never a verdict. `fresh` exiting 0 says
@@ -91,6 +93,7 @@ import hf_cross_gzip as cg
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-release-closure/1"
 DECISION = "D107"
+LAYER_DECISION = "D156"  # the offline proof becomes a layer
 FRESH_DECISION = "D113"
 FRESH_SCHEMA = "malha-index-freshness/2"
 HF_INDEX = "release/hf-v2.2"
@@ -99,6 +102,10 @@ INDEXES = {HF_INDEX: "MANIFEST.json", GH_INDEX: "RELEASE.json"}
 CLOSURE = f"{ci.CI_DIR}/RELEASE_CLOSURE.json"
 CLOSURE_NOTE = f"{ci.CI_DIR}/RELEASE_CLOSURE.md"
 SCRATCH = "dist/release-closure"
+# What `make hf-offline-proof` writes. Typed here because scripts/hf_offline_proof.py imports
+# this module; `invariants` fails when the two names are not that script's RECEIPT and NOTE.
+OFFLINE_PROOF = "results/release/hf_offline_proof.json"
+OFFLINE_PROOF_NOTE = "docs/HF_OFFLINE_PROOF.md"
 
 # name, path prefixes, exact paths, the command that writes it, what its files may name
 LAYERS = (
@@ -107,6 +114,8 @@ LAYERS = (
     ("preflight", (), tuple(hf.INDEX_DERIVED_FILES), "make paper-preflight",
      "the source commit, as each index quotes it"),
     ("cross_gzip", (), (cg.RECEIPT, cg.NOTE), "make hf-cross-gzip",
+     "the source commit and the hashes of the builder scripts"),
+    ("offline_proof", (), (OFFLINE_PROOF, OFFLINE_PROOF_NOTE), "make hf-offline-proof",
      "the source commit and the hashes of the builder scripts"),
     ("ci", (ci.CI_DIR + "/",), (), "make ci-receipt CI_TIER=full && make ci-fetch",
      f"the hash of the tree without {ci.CI_DIR}/"),
@@ -273,6 +282,32 @@ def cross_gzip_layer(repo: Path, src: str) -> list[str]:
     return bad
 
 
+def offline_proof_layer(repo: Path, src: str) -> list[str]:
+    """D156. The package section of the D114 receipt must be about the folder of the
+    index's commit: measured from S, found identical to the committed index, and (in this
+    clone) holding by the receipt's own check, which also requires the builders HEAD has.
+    Nothing is built and no attack row is run here; `make hf-offline-proof-check` runs them."""
+    r = read_json(repo, OFFLINE_PROOF)
+    if r is None:
+        return [f"{OFFLINE_PROOF} is absent"]
+    bad = []
+    pkg = r.get("package") or {}
+    at = (pkg.get("source") or {}).get("commit")
+    if at != src:
+        bad.append(f"the package section of {OFFLINE_PROOF} was measured from {str(at)[:12]}"
+                   f", not from the index's commit {src[:12]}")
+    cmp_ = pkg.get("against_the_committed_index") or {}
+    if not (cmp_.get("verdict") == "identical" and cmp_.get("commit_invariant_equal") is True):
+        bad.append(f"{OFFLINE_PROOF}: the audited folder was not found identical to the "
+                   "committed index")
+    if r.get("uploaded") is not False:
+        bad.append(f"{OFFLINE_PROOF} does not record that nothing was uploaded")
+    if repo.resolve() == ROOT.resolve():  # the receipt's own check reads this clone's builders
+        import hf_offline_proof as op  # here: that script imports this module
+        bad += op.check(repo / OFFLINE_PROOF, repo / OFFLINE_PROOF_NOTE)
+    return bad
+
+
 def ci_layer(repo: Path, src: str) -> list[str]:
     """Each of the three receipts must be green and about HEAD's contents. A receipt run at
     a commit that HEAD differs from only in publish-run files is about the validated tree."""
@@ -294,7 +329,8 @@ def ci_layer(repo: Path, src: str) -> list[str]:
     return bad
 
 
-CHECKS = {"preflight": preflight_layer, "cross_gzip": cross_gzip_layer, "ci": ci_layer}
+CHECKS = {"preflight": preflight_layer, "cross_gzip": cross_gzip_layer,
+          "offline_proof": offline_proof_layer, "ci": ci_layer}
 
 
 def dirty(repo: Path) -> list[str]:
@@ -352,7 +388,7 @@ def render_status(s: dict) -> str:
                      f"{', '.join(o[:5])}{' ...' if len(o) > 5 else ''}")
     for r in s["layers"]:
         n = len((s.get("layer_paths_changed_since") or {}).get(r["layer"], []))
-        lines.append(f"  {r['layer']:<10} {'holds' if r['holds'] else 'DOES NOT HOLD'}"
+        lines.append(f"  {r['layer']:<13} {'holds' if r['holds'] else 'DOES NOT HOLD'}"
                      f" ({n} path(s) differ from the source commit)")
         lines += [f"    - {p}" for p in r["problems"]]
     if s["uncommitted_paths"]:
@@ -425,7 +461,8 @@ def fresh(repo: Path = ROOT, checks: dict | None = None, env=None) -> dict:
             "fresh": all(strict.values()) and not preflight,
             "later_layer_paths_it_counts": counted,
             "is_a_verdict": False,
-            "why": ("the cross-gzip receipt and the CI receipts are committed after the index, "
+            "why": ("the cross-gzip receipt, the offline proof and the CI receipts are "
+                    "committed after the index, "
                     "so this reading is false at every closed head")}})
     return out
 
@@ -491,6 +528,7 @@ def invariants(repo: Path = ROOT) -> list[str]:
     bad = []
     probes = {hf.INDEX_ONLY_PREFIX + "x": "index", ci.CI_DIR + "/x": "ci", CLOSURE: "ci",
               CLOSURE_NOTE: "ci", cg.RECEIPT: "cross_gzip", cg.NOTE: "cross_gzip",
+              OFFLINE_PROOF: "offline_proof", OFFLINE_PROOF_NOTE: "offline_proof",
               **{p: "preflight" for p in hf.INDEX_DERIVED_FILES},
               **{p: "index" for p in PUBLICATION}, **{p: "ci" for p in ci.RECEIPTS},
               ci.OBSERVATION: "ci"}
@@ -508,6 +546,11 @@ def invariants(repo: Path = ROOT) -> list[str]:
     r = read_json(repo, cg.RECEIPT)
     if src and r and r.get("source", {}).get("commit") != src:
         bad.append(f"{cg.RECEIPT} was measured from another commit than the indexes name")
+    if repo.resolve() == ROOT.resolve():
+        import hf_offline_proof as op  # here: that script imports this module
+        if (op.RECEIPT, op.NOTE) != (OFFLINE_PROOF, OFFLINE_PROOF_NOTE):
+            bad.append(f"the offline_proof layer is {OFFLINE_PROOF} and {OFFLINE_PROOF_NOTE}; "
+                       f"scripts/hf_offline_proof.py writes {op.RECEIPT} and {op.NOTE}")
     rec = read_json(repo, CLOSURE)
     if rec is not None:
         bad += record_shape_problems(rec)

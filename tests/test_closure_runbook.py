@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "tests"))
 import release_ordering as ro
-from test_release_ordering import STEPS, commit, source, write  # noqa: F401  (source: fixture)
+from test_release_ordering import STEPS, commit, proof_receipt, source, write  # noqa: F401  (source: fixture)
 from test_release_packaging import g
 
 _spec = importlib.util.spec_from_file_location("closure_runbook", ROOT / "results/ci/closure_runbook.py")
@@ -28,7 +28,7 @@ _spec.loader.exec_module(rb)
 ci, HF, GH, CI = ro.ci, ro.HF_INDEX, ro.GH_INDEX, rb.CI
 WAVE, BRANCH = "w9", "main"
 RECORD = rb.record_path(WAVE)
-ORDER = ["index", "preflight", "cross_gzip", "slot", "pushed", "local_receipt",
+ORDER = ["index", "preflight", "cross_gzip", "offline_proof", "slot", "pushed", "local_receipt",
          "hosted_receipts", "closing_record", "commit_receipts", "release_close"]
 
 
@@ -84,6 +84,9 @@ class World:
                                         "committed_index_when_measured": {
                                             "same_commit": True, "commit_invariant_equal": True}})
             write(repo, ro.cg.NOTE, "rendered\n")
+        elif cmd[:2] == ["make", "hf-offline-proof"]:
+            write(repo, ro.OFFLINE_PROOF, proof_receipt(src_of(repo)))
+            write(repo, ro.OFFLINE_PROOF_NOTE, "rendered\n")
         elif cmd[0] == "git" and cmd[1] == "push":
             self.remote = head(repo)
         elif cmd[:2] == ["make", "fresh-receipt"]:
@@ -141,14 +144,14 @@ def test_the_whole_order_runs_once_and_each_commit_holds_only_its_layer(world):
     rc, out = go(world, execute=True, push=True)
     assert rc == rb.OK, out
     assert world.calls == ["make release-refresh", "make paper-preflight", "make hf-cross-gzip",
-                           "push origin HEAD:refs/heads/main", "make fresh-receipt", "make ci-fetch",
+                           "make hf-offline-proof", "push origin HEAD:refs/heads/main", "make fresh-receipt", "make ci-fetch",
                            "results/ci/closing_record.py --wave w9", "make release-close"]
     assert state(world) == {"next": None, "done": ORDER}
     assert ro.status(world.repo)["verdict"] == "closed" and ro.check(world.repo) == []
     commits = ro.git("rev-list", "--reverse", f"{start}..HEAD", repo=world.repo).split()
     layers = [{ro.layer_of(p) for p in ro.git("show", "--name-only", "--format=", c,
                                               repo=world.repo).split()} for c in commits]
-    assert layers == [{"index"}, {"preflight"}, {"cross_gzip"}, {"ci"}, {"ci"}]
+    assert layers == [{"index"}, {"preflight"}, {"cross_gzip"}, {"offline_proof"}, {"ci"}, {"ci"}]
     assert ro.source_digest(start, world.repo) == ro.source_digest("HEAD", world.repo)
     # a closed head: calling again runs nothing
     n = len(world.calls)
@@ -172,9 +175,9 @@ def test_next_runs_one_step_and_a_later_call_resumes_where_it_stopped(world):
         if rc == rb.OK:
             break
     # `slot` has no command and holds from the start, so it never is the next step
-    assert seen == ["preflight", "cross_gzip", "pushed", "local_receipt", "hosted_receipts",
+    assert seen == ["preflight", "cross_gzip", "offline_proof", "pushed", "local_receipt", "hosted_receipts",
                     "closing_record", "commit_receipts", "release_close", None]
-    assert len(world.calls) == 8 and len(set(world.calls)) == 8      # nothing ran twice
+    assert len(world.calls) == 9 and len(set(world.calls)) == 9      # nothing ran twice
 
 
 def test_resuming_after_an_interruption_commits_what_was_written_without_running_it_again(world):
@@ -192,7 +195,7 @@ def test_resuming_after_an_interruption_commits_what_was_written_without_running
 
 
 def test_negative_control_no_push_without_the_flag(world):
-    for name in ro.LAYER_NAMES[:3]:
+    for name in ro.LAYER_NAMES[:-1]:
         STEPS[name](world.repo, src_of(world.repo) if name != "index" else head(world.repo))
     rc, out = go(world, execute=True)
     assert rc == rb.BLOCKED and "--push" in out and world.calls == []
@@ -222,7 +225,8 @@ def test_negative_control_a_pending_hosted_run_blocks_and_commits_nothing(world)
     assert world.calls[0] == "make ci-fetch" and "make fresh-receipt" not in world.calls
 
 
-@pytest.mark.parametrize("cmd", ["make release-refresh", "make hf-cross-gzip", "make fresh-receipt",
+@pytest.mark.parametrize("cmd", ["make release-refresh", "make hf-cross-gzip", "make hf-offline-proof",
+                                 "make fresh-receipt",
                                  "make release-close"])
 def test_negative_control_a_failed_command_stops_the_order_and_commits_nothing(world, cmd):
     world.red.add(cmd)
@@ -292,7 +296,7 @@ def test_negative_control_a_record_that_says_no_is_left_uncommitted(world):
 
 
 def test_negative_control_red_or_stale_receipts_are_never_committed_as_a_closing_set(world):
-    for name in ro.LAYER_NAMES[:3]:
+    for name in ro.LAYER_NAMES[:-1]:
         STEPS[name](world.repo, src_of(world.repo) if name != "index" else head(world.repo))
     world.remote = head(world.repo)
     world.run(["make", "fresh-receipt", "CI_TIER=full"], world.repo)
@@ -314,7 +318,7 @@ def test_negative_control_an_unarchived_slot_is_not_overwritten(world):
     old = receipt(repo, "full", content_tree_sha256="1" * 64)         # an earlier wave's receipt
     write(repo, ci.RECEIPT, old)
     commit(repo, "a receipt of an earlier head, in the slot, in no archive directory")
-    for name in ro.LAYER_NAMES[:3]:
+    for name in ro.LAYER_NAMES[:-1]:
         STEPS[name](repo, src_of(repo) if name != "index" else head(repo))
     world.remote = head(repo)
     assert state(world)["next"] == "slot"

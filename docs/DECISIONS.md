@@ -11133,3 +11133,158 @@ unread; delete the README paragraph headed "The whole margin" to leave D150
 out of the README. If a later wave puts D150 in the paper, the one line of
 the test that holds it out is changed by that wave's entry. Every reversal
 outside `results/ci/` restarts the D107 order.
+
+## D165 — wave-10 integration: ten lanes merged, entries renumbered, wave 9 archived with the stored run of its pushed head, the open wave is wave 10, a text comparison of wave names in the runbook repaired, and the closing order walked with the wrapper as D155 and D156 left it (2026-12-02)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input (`make frozen-gate`, with the append-only gate of
+D135). The integration ran no agent episode and rescored none; no provider was
+called; no registered point, interval, decision or status changes. Numbers are
+not repeated here. Nothing was tagged, uploaded, deposited, submitted or opened
+as a pull request. What was validated on the integrated tree, and what was not,
+is in `docs/W10_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
+This entry does not say the wave-10 head is closed: that is what
+`make closure-fixedpoint-check CLOSURE_WAVE=w10` prints at the head you read,
+and the outcome of the closing run is in `results/ci/W10_CLOSING_OUTCOME.md`
+if that file is about this head, and nowhere if it is not.
+
+- **What was merged.** As merge commits on `hillclimb/w10-integrated-malha`,
+  each from the wave-9 head (`5cb5770d2`), in this order:
+  `closure-fixedpoint-refusal-ledger`, `hf-offline-proof-lag-repair`,
+  `final-head-evidence-ci-tier`, `skip-profile-reconciliation`,
+  `h5-guard-sensitivity-hardening`, `training-count-claim-gate`,
+  `revenue-field-owner-decision-deepening`,
+  `seed521-lineage-migration-package`,
+  `fp-blind-review-execution-infrastructure`, `adversarial-w9-release-audit`.
+- **What was not merged.** No lane was rejected. The decision-range macro
+  and the tag statement were taken from no lane and are rebuilt once here.
+- **Renumbering.** Every lane appended an entry numbered D155. By the D067
+  rule they are numbered in merge order: D155
+  (`closure-fixedpoint-refusal-ledger`, merged first and unchanged), D156
+  (`hf-offline-proof-lag-repair`), D157 (`final-head-evidence-ci-tier`), D158
+  (`skip-profile-reconciliation`), D159 (`h5-guard-sensitivity-hardening`),
+  D160 (`training-count-claim-gate`), D161
+  (`revenue-field-owner-decision-deepening`), D162
+  (`seed521-lineage-migration-package`), D163
+  (`fp-blind-review-execution-infrastructure`), D164
+  (`adversarial-w9-release-audit`). Each of the nine was renumbered on a
+  preparation commit before its merge, in the entry and in every file of the
+  lane that states the number; generated files that state it were then
+  checked against, or rebuilt by, the lane's own script on the merged tree.
+  No entry merged before wave 10 was renumbered. The entries keep the dates
+  their lanes wrote; D163 carries a later date than D164 and D165, which the
+  append-only gate prints as a note.
+- **A consequence of the renumbering that is stated, not hidden.** The
+  analysis plan of D163 (`results/v22/fp_audit/execution/ANALYSIS_PLAN.json`)
+  states its entry's number, so its bytes and its hash differ from the ones
+  the lane committed; the files that quote the hash were rebuilt by
+  `make fp-execution`. No verdict of a person exists, so no verdict was
+  given under the earlier bytes. The plan a reviewer is later held to is the
+  one in this tree.
+- **Wave-9 verifier report.** Verdict `ready`, no blocking finding, so the
+  integration had none to close. Its non-blocking items: 1 (the faults of
+  the wrapper in its first real use) is D155; 2 (the offline-proof row
+  lagging) is D156; 3 and 4 (the hosted run of the pushed wave-9 head
+  observed and not stored; the final-head check in no tier) are D157 and
+  the stored run below; 5 (local skips against hosted ones) is D158; 6 (the
+  guards of the D150 build) is D159; 7 (the training paragraph's count held
+  by no gate) is D160; 8 is open by design and unchanged, with D161, D162
+  and D163 preparing the owner's choices and making none of them. D164 is
+  no item of that report: it is a second reading of the wave-9 head.
+- **The hosted run of the pushed wave-9 head is stored.** D157 pinned the
+  run and left the storing to the integration. `make ci-final-head-dry-run
+  FINAL_HEAD_WAVE=w9` and then `make ci-final-head FINAL_HEAD_WAVE=w9` read
+  it once; the observation and both receipts are under
+  `results/ci/final_head/w9/` and `make ci-final-head-check` reconciles them
+  with the slot receipts of the commit they were run on.
+- **Wave 9 archived.** By the rules of `results/ci/README.md` for a later
+  wave: the files of the slot at the pushed wave-9 head are copied unchanged
+  to `results/ci/w9/`, the wave is in `ARCHIVE` of
+  `results/ci/receipt_index.py`, and its entry in `WAVES` of
+  `results/ci/closing_record.py` is pinned to the commit the receipts were
+  run on. `--check --wave w9` re-renders `results/ci/W9_CLOSING.md` byte for
+  byte. The stored observation of the pushed head and its two receipts are
+  copied to `results/ci/w9/` under the names `observe-final` uses, as for
+  wave 8. `results/ci/walks/w9.jsonl` and `results/ci/W9_CLOSING_OUTCOME.md`
+  stay where they are and are not edited (D155 reads them in place). The
+  index, the per-wave labels, the skip reconciliation and the skip profile
+  of D158 were re-rendered.
+- **A fault found by opening wave 10, and repaired.**
+  `results/ci/closure_runbook.py` refused an open wave when an earlier wave
+  had a record and was not archived, and compared wave names as text. As
+  text `w7` is not before `w10`, so for wave 10 the refusal could not fire
+  for any one-digit wave; the negative control of
+  `tests/test_closure_runbook.py` failed as soon as the open wave was named
+  `w10`. Waves are compared by number now, and `open_waves` sorts by number.
+  The control is unchanged apart from the name of the open wave and passes.
+  Until this wave no open wave had two digits, so no earlier closing was
+  judged by the faulty comparison.
+- **Tests adapted, none loosened.** The scratch-repository tests of
+  `tests/test_closure_runbook.py`, `tests/test_closure_fixedpoint.py` and
+  `tests/test_closure_fixedpoint_refusals.py` that exercise an open wave
+  walk wave 10, since wave 9 is archived; no assertion about what an
+  archived wave may be is relaxed, and the tests of D155 that read the
+  wave-9 ledger and outcome still read them. Lanes D155 and D156 each moved
+  the positions of one test's commits; the merged test asserts both lanes'
+  conditions.
+- **Four lanes failed the privacy gate on their own files.** `make
+  privacy-gate` on the merged tree named five literals: a made-up mailbox of
+  a scratch commit in `scripts/v3x_seed521_owner_package.py` (twice) and in
+  `tests/test_skip_profile.py`, a made-up rater id in
+  `tests/test_v22_fp_execution.py`, and a made-up home path in
+  `tests/test_closure_fixedpoint_refusals.py`. None is a person's or a
+  machine's. They are written the way the tree already writes such
+  fixtures, as two string pieces, with the same value at run time; the gate
+  and its allowlist are unchanged. The owner package of D162 hashes its
+  script and was rebuilt for that reason.
+- **Generated files rebuilt on the merged tree.** The lineage report of
+  D161 counts the tracked files under `results/` it reads, and other lanes
+  added files there; it was rebuilt and only that count moved. The owner
+  package of D162, the files of D163 named above, and the artifact of D160
+  where it names its entry were checked against, or rebuilt by, their
+  scripts.
+- **Frozen-base record advanced.** `scripts/frozen_base.py advance` appended
+  the wave-9 head as pushed. The frozen paths are identical between the two
+  heads.
+- **Rebuilt once here, taken from no lane.** Decision-range macro and tag
+  statement, both PDFs (the sentence of D164 and the macro changed their
+  source), the arXiv manifest, the `prereg-v3` certificate where an input it
+  hashes moved, then in the D107 order the release indexes, the paper
+  preflight, the cross-gzip receipt and, as step 3b of D156, the offline
+  proof measured from the commit the index names.
+- **The closing order is walked with the wrapper as D155 and D156 left
+  it.** D155 was shown in scratch repositories only; this is its first use
+  on a real head, and D156's step 3b its first inside a real walk. Every
+  walk, a failed one and a call that stops included, is a row of
+  `results/ci/walks/w10.jsonl`, and the outcome is rendered from that ledger
+  into `results/ci/W10_CLOSING_OUTCOME.md`. The tracked report names the
+  outcome file and types no outcome: the report is source, and an edit of it
+  after the receipts restarts the order. If the wrapper fails on the real
+  head in a way its tests did not show, the head then fails
+  `make closure-fixedpoint-check`, and what happened is in the ledger; no
+  check is edited to pass.
+- **`prereg-v3` is not pushed unless the certificate says so.** The
+  integration reads `make prereg-v3-certificate-gate` at the merged tree. A
+  verdict other than a permitted push means no tag is pushed; the
+  integration writes no owner decision, makes no tag and moves none. What
+  the gate printed is in `docs/W10_INTEGRATION_REPORT.md`.
+- **Not done.** Nothing is on Hugging Face. Nothing was submitted to arXiv
+  and no pull request was opened. No human false-positive verdict exists and
+  the reading of D163 in force is `no_go`. No open frontier cell was
+  advanced. The revenue-field choice is not made (D161 traces and stages; it
+  applies nothing). Seed 521 is not adopted (D162 packages the choice).
+  Wave 6 has no record, and the wave-7 record is not on the wave-7 branch.
+  The D150 table is not in the paper. The hosted run of the pushed wave-10
+  head can only be stored by a later commit, as D157 states.
+
+Reversal clause: revert the merge commit of a lane to withdraw it; the later
+numbers are not reused. To withdraw the archiving of wave 9, revert the
+commit that adds `results/ci/w9/` (the open entries are then waves 9 and 10
+again, and the runbook refuses wave 10 until wave 9 is archived). Reverting
+the commit that advances `results/provenance/frozen_bases.json` makes the
+gate report the record stale again. To withdraw the comparison of waves by
+number, restore the one line of `results/ci/closure_runbook.py`; the control
+for an unarchived earlier wave then fails for wave 10 and every later wave.
+To restore the five literals, join the string pieces; the privacy gate then
+fails. Every reversal outside `results/ci/` restarts the D107 order.

@@ -6336,3 +6336,112 @@ the commits that add `results/v3x_seed521/ADOPTION.json` (the note and D110
 then read "pending" again), `results/v22/WRITERS.json` of this wave (D115
 then reads as the lane wrote it and `make writers-check` fails), and the
 wave-6 entry of `results/ci/closing_record.py` with its test change.
+
+## D121 (wave-7 lane `hf-release-candidate-closure`) — the two stale-state rows D114 left open are refused before a write; no command of the builder uploads from a head that is not closed; a read-only comparison of the public remotes with the committed plan; order checks in the independent audit (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored and no registered point,
+interval, decision or status changes. No number is repeated here; counts,
+hashes and observations are in `results/release/hf_offline_proof.json`,
+`results/release/hf_cross_gzip.json`, `release/hf-v2.2/UPLOAD_PLAN.json` and
+their renderings. Nothing was tagged, deposited, submitted or opened as a
+pull request, and **nothing was uploaded**: this machine holds no Hugging
+Face credential.
+
+Context. D114 left two rows as `not_caught` (`stale_v21_tag`,
+`truncated_listing`) because closing them means editing
+`scripts/build_hf_artifacts.py`, a builder whose hash the D089 receipt and
+the D114 receipt name, and its reversal clause says what follows if they are
+closed. D113 left one bypass for the same reason: the builder's own `publish
+--allow-stale`, called by hand with a token, did not ask whether the head is
+closed. This entry edits the builder once and for all three.
+
+- **Listing read twice.** `remote_state` compares the paged tree with the
+  file list of the repository info, and the head of the info with the head
+  of the refs. The plan blocks when the two listings do not name the same
+  files, when the info carries no file list (absent is not agreement), and
+  when the two heads differ. The plan records the comparison as
+  `remote.listing_check`.
+- **A `v2.1` tag behind the head.** The plan blocks when the tag `v2.1`
+  exists, is not at the remote head, and nothing of this release is on the
+  remote. After the plan's own upload the tag is behind the head by design
+  and the check does not ask (control row `v21_tag_kept_after_own_upload`).
+- **No upload from an open head.** The builder's `publish` and its `upload
+  --execute` on the command line call `check` of
+  `scripts/release_ordering.py` as the last thing before an upload.
+  `--allow-stale` skips the first reading of freshness and never this one. A
+  dry run is not gated, and the answer without a credential is exit 3 as
+  before. Calling the pinned CLI by hand, or `cmd_upload` from Python, is
+  outside every check; `docs/RELEASE_ORDERING.md` says so.
+- **Index layer.** `scripts/release_ordering.py` refuses a committed plan
+  whose reading of the remote carries no `listing_check` (written by the
+  earlier builder) or one that did not pass. A plan from before this entry
+  therefore does not close the index layer; `make release-refresh` writes a
+  new one.
+- **Attack rows.** `stale_v21_tag` and `truncated_listing` change class to
+  `caught_before_write`, each with the dry run's blocker and a refused
+  `--execute` that starts no CLI call and leaves the modelled hub as it
+  was. Two rows are added for the other two refusals
+  (`info_without_file_list`, `head_moves_during_read`) and one control. Two
+  rows are added as `not_caught`, the states the new checks cannot tell
+  apart: `listing_short_in_both_reads` (both listings are answers of one
+  hub) and `v21_tag_made_after_the_head_moved` (a tag at the head is taken
+  as the freeze; what v2.1 held is not known to the plan). `check` fails if
+  either is dropped.
+- **Order.** The independent audit gains three checks: the root
+  `SHA256SUMS` and `FILES.sha256` are in byte order of path and name no
+  path twice; `release/SHA256SUMS` names no path twice and lists the
+  archives in the order `RELEASE.json` states; the JSON index files equal
+  their own sorted-key serialisation. Written first as one check that
+  required every list to be sorted by path, it failed on
+  `release/SHA256SUMS`, which follows the builder's fixed bundle order and
+  is not sorted; the check now says what the order is instead. The order of
+  bundle members was already checked by D114.
+- **`scripts/hf_remote_compare.py`, `make hf-remote-compare`.** Reads the
+  dataset repository and the source repository again with the builder's own
+  functions and no token, and compares with the committed
+  `REMOTE_STATE.json` and plan: head, tags and their targets, paths by
+  name, the release's own entries by content id, visibility, the
+  reachability of the source commit. Exit 0 unchanged, 1 moved, 2 not read
+  or a listing that did not pass its check (never reported as unchanged).
+  It writes nothing unless `--json FILE` is given and its output is not
+  committed: it is an observation at the moment it runs, and a committed
+  copy would be a second, older plan.
+- **Operator steps.** `docs/HF_OFFLINE_PROOF.md` named `dist/hf-roundtrip`
+  for the audit of the downloaded copy; the plan's last step downloads to
+  `dist/hf/hf-roundtrip`. The path is now derived from the builder's
+  constant and tested. `docs/RELEASE_ORDERING.md` has step 6 command by
+  command, with the two checks an operator still makes by eye.
+- **Receipts and order.** The builder changed, so the D089 receipt, the D114
+  receipt and both indexes were stale by their own checks. They were redone
+  in the order of D107 as far as this lane goes: this source commit, `make
+  hf-offline-proof`, `make release-refresh`, `make hf-cross-gzip`. The
+  paper preflight, the CI receipts and the closure record were not redone
+  here (next paragraph).
+
+What this does not show, and what was not run. The hub in the rows is a
+model and the CLI a stand-in, as in D114; no row says what the real hub
+answers. That the repository info of the real hub lists every file is an
+assumption the plan tests on each read against the paged tree and cannot
+test further; the first plan written by the new builder
+(`release/hf-v2.2/UPLOAD_PLAN.json`) records what the two listings said. No
+command of the plan has been accepted by the real hub. The head of this
+lane is not closed under D107: `make release-order` does not say `closed`,
+no CI receipt is about it, and the full test suite was not run in the lane
+(focused test files only: `tests/test_hf_artifacts.py`,
+`tests/test_hf_offline_proof.py`, `tests/test_release_ordering.py`,
+`tests/test_hf_remote_compare.py`). The decision range and tag statement
+were regenerated for this entry (D073); the PDFs, the arXiv manifest and
+the paper preflight were not rebuilt in this lane, so the tests that
+compare them with the source fail here until the integration rebuilds them
+once for all entries of the wave. The cross-gzip measurement is on the gzip
+implementations this machine has; the receipt lists the ones it does not.
+
+Reversal clause: revert the commit that edits
+`scripts/build_hf_artifacts.py`, `scripts/release_ordering.py`,
+`scripts/hf_offline_proof.py` and their tests, delete
+`scripts/hf_remote_compare.py`, `tests/test_hf_remote_compare.py` and the
+`hf-remote-compare` target, and redo the receipts and indexes in the order
+of D107; the two rows then read `not_caught` again as D114 left them. D079,
+D089, D095, D107, D113 and D114 are otherwise unaffected.

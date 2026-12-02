@@ -44,13 +44,17 @@ them in `tests/test_release_ordering.py`:
   closed a head held one is the `credentials_present` field of the dry run in
   `results/ci/RELEASE_CLOSURE.json`.
 
-What is left, and why. `scripts/build_hf_artifacts.py fresh` and `publish` still exist
-with D095's wording, because that file is one of the builders whose hash the
-cross-gzip receipt names, and editing it makes that receipt stale until the builds
-of step 3 are rerun. No Makefile target or workflow runs either (tested). A person
-who calls `build_hf_artifacts.py publish --allow-stale` by hand, with a token,
-still bypasses the closure check; removing that needs the builder edited in a source
-commit, before step 1.
+What was left by D113, and what D121 did about it. `scripts/build_hf_artifacts.py
+publish --allow-stale`, called by hand with a token, bypassed the closure check,
+because the builder is one of the scripts whose hash the cross-gzip receipt names and
+D113 did not edit it. D121 edits it in a source commit: the builder's `publish` and
+its `upload --execute` on the command line ask `check` of
+`scripts/release_ordering.py` as the last thing before an upload, with or without
+`--allow-stale` (`test_no_command_uploads_from_a_head_that_is_not_closed`). A dry run
+is not gated. `scripts/build_hf_artifacts.py fresh` still exists with D095's first
+reading; no Makefile target or workflow runs it or the builder's `publish` (tested).
+What remains outside any check: a person who runs the pinned CLI by hand, or calls
+`cmd_upload` from Python, is not stopped by anything in this repository.
 
 ## The problem this closes
 
@@ -130,6 +134,44 @@ between steps; it prints the next command.
 
 Steps 2 and 3 do not read each other and may be swapped. Nothing else may.
 
+### Step 6, command by command (D121)
+
+For the person with the token. Every command is run from the repository root at the
+closed head. Nothing in steps a to d writes to a remote.
+
+a. `make release-order` and `make release-closure-check`: both exit 0. If not, the
+   head is not a release head and the output names the next command of the runbook.
+b. `make hf-offline-proof-check` and `make hf-cross-gzip-check`: both exit 0, so the
+   two receipts are about the builder scripts of this head.
+c. `make hf-remote-compare`: reads the dataset repository and the source repository
+   again, without a token. Exit 0: both are as `release/hf-v2.2/UPLOAD_PLAN.json`
+   recorded them. Exit 1: something moved, and the output says what; the publish
+   observes again in any case and refuses what the plan refuses, so this is a reason
+   to read the difference first, not a failure of the head. Exit 2: a remote could
+   not be read, or the listing did not pass its own check; run it again.
+d. The two states no check can tell apart (`docs/HF_OFFLINE_PROOF.md`, "Not
+   caught"), by eye on the dataset page: the file count of the page equals `n_files`
+   of `release/hf-v2.2/REMOTE_STATE.json`; and, if a tag `v2.1` exists, its revision
+   is the v2.1 state.
+e. `export HF_TOKEN=...` (write access to the dataset repository the plan names), or
+   log in once with the pinned CLI the plan names. The token is read by the CLI only;
+   no file of this repository stores it.
+f. `make hf-publish HF_PUBLISH_FLAGS=--dry-run`: the rehearsal. It rebuilds the folder
+   from the index's commit, compares it with the committed index, reads both remotes
+   and prints the plan. Exit 0 and "Blockers: None found" in
+   `release/hf-v2.2/UPLOAD_PLAN.md`, or stop here.
+g. `make hf-publish`. Exit 0 only with `release/hf-v2.2/UPLOAD_RECEIPT.json` saying
+   `uploaded`. Exit 3: no credential was found; nothing was written.
+h. Audit the copy that came back, with code that is not the builder's:
+   the two commands under "With a credential" in `docs/HF_OFFLINE_PROOF.md`.
+i. `git add release/hf-v2.2 && git commit`, those files alone, and push. `make
+   release-order` still says `closed`. Only now may prose say the folder is on the
+   hub; `make release-order-check` fails on such a sentence without the receipt.
+
+If a command stops, the list "If the run stops" in `docs/HF_OFFLINE_PROOF.md` gives
+the state of the remote and the next command for each message. No step deletes a
+remote path, and a rerun after a half-finished upload continues.
+
 ## What the closure record says, and what it cannot
 
 `results/ci/RELEASE_CLOSURE.json` has a part that is a function of HEAD's contents
@@ -157,7 +199,8 @@ Steps 2 and 3 do not read each other and may be swapped. Nothing else may.
   `scripts/build_hf_artifacts.py`) is not edited and gives the first reading.
 - The publish gate of D079 is unchanged: byte equality between the rebuild and the
   committed index. `make hf-publish` does not need `--allow-stale` at a closed head,
-  and since D113 the flag cannot reach an upload.
+  and since D113 the flag cannot reach an upload through the Makefile; since D121 it
+  cannot through the builder's own command line either.
 - `make ci-receipt-check` (D080) is unchanged.
 - None of these is part of `make validate`, for D095's reason: a branch that changes
   any source file would fail until it is closed again. The test suite holds what is

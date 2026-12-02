@@ -7717,3 +7717,127 @@ fresh-build test of `tests/test_posthoc_h5_depth.py` is again what keeps
 them current. If a later step comes to read an output of this one, or the
 date-tolerant rows are regenerated from a pool, the order and
 `COMMITTED_ROWS` are changed by a dated entry, not by editing this one.
+
+## D132 (wave-8 lane `release-order-rejected-audit`) — POST HOC: the rejected wave-7 lane `release-order-w6-closure` is read again; its files are rejected again on computed grounds; one idea of it is taken in another form: the open closing record types nothing about who wrote it (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored and no registered point,
+interval, decision or status changes. No number is repeated here; counts,
+digests and blob ids are in
+`results/audit/rejected_lanes/release-order-w6-closure.json` and its
+rendering beside it. Nothing was tagged, deposited, submitted, uploaded or
+opened as a pull request. No receipt was written, no closing record was
+written, and the wave-7 head is not closed by this entry: D107 at that head
+is still open in its last step, as the wave-7 verifier found.
+
+Context. The wave-7 integration did not merge
+`hillclimb/w7/malha-release-order-w6-closure` (`e5a633fc`). D130 and
+`docs/W7_INTEGRATION_REPORT.md` give the reason in prose: the lane rebuilt
+the D107 layer files for its own head and stopped before the receipts. The
+wave-7 verifier called the rejection sound. This lane asks what the branch
+holds that the integrated head does not, and whether any of it should be
+taken.
+
+What git decides (`scripts/rejected_lane_audit.py`, the two files under
+`results/audit/rejected_lanes/`):
+
+- The lane changed no path outside the D107 layers: its source digest
+  equals that of its branch point, the wave-6 head. It added no source, no
+  test and no gate.
+- Every path it changed has other, later bytes at the wave-7 integrated
+  head. No generated file was taken from it and none of its rebuilds is
+  missing at that head. Each generated copy of the lane names the wave-6
+  head as its source commit where the file names one; no copy at the
+  integrated head does. The integrated head changed the source after the
+  branch point, so the lane's copies describe a tree that no longer exists
+  as a head. Taking them would break the index layer of D107.
+- One changed path is code: `results/ci/closing_record.py`. None of the
+  lines the lane added to it is at the integrated head.
+
+The reading of that one file, which is not computed. The lane's commit
+changed three things in the wave-6 entry of the script:
+
+1. A header that names the lane as the author of a wave-6 record. Rejected
+   again, for a stronger reason than in D130: no wave-6 record exists or
+   will (D130; a missing receipt is not added afterwards), and the entry it
+   edits is gone from the script.
+2. A sentence computed from the layers of `scripts/release_ordering.py`:
+   whether the tree the record is rendered on has the source of the
+   integrated head. The idea is sound and nothing at the integrated head
+   does it. The lane's form of it is not taken: it imports
+   `scripts/release_ordering.py` from a script documented to load
+   `scripts/ci_validate.py` only, and `tests/test_receipt_archive.py` runs
+   that script in a checkout that holds `results/ci/` and that one file.
+   Rendering the lane's wave-6 record there fails on the import. This was
+   run once by hand in a scratch checkout of `e5a633fc`; the property is
+   held for the script as it is now by a test (below).
+3. A bullet that a receipt marked `stale` is a leftover of an earlier
+   closing run. Sound, but the lane typed where the leftover's bytes are
+   archived.
+
+What is taken, rewritten (`results/ci/closing_record.py`, under
+`results/ci/` only):
+
+- The wave-7 header said the record "was written by the wave-7 integration,
+  in the commit that adds the receipts". The wave-7 head was pushed without
+  a record, as the wave-6 head was, so that sentence is false in any record
+  written now. It is removed. In its place the header says what git says
+  where the record is rendered: whether the pushed integrated head
+  (`PUSHED_HEAD`) contained the record; how many receipts were in the slot
+  at that commit and how many were about its contents; and whether the tree
+  the record is rendered on differs from that commit under `results/ci/`
+  only, with the differing paths named when it does not. It names no author.
+  When the pushed head is not in the clone it says that nothing could be
+  computed.
+- The comparison is by the content hash of `scripts/ci_validate.py` (the
+  tree without `results/ci/`), which is what a receipt names, and not by
+  the D107 source digest. The script still loads that one file only.
+- A receipt in the open slot that names other contents than the tree gets
+  one bullet. Whether an archive directory holds a file with the same bytes
+  is compared, and the file is named or said to be absent.
+- The archived records are not touched: `closing_record.py --check` and
+  `--wave w4 --check` give the same bytes as before, and
+  `tests/test_receipt_archive.py` passes unchanged.
+
+Tests. `tests/test_closing_record_pushed_head.py` builds a small repository
+holding `results/ci/` and `scripts/ci_validate.py` and covers: the pushed
+head without a record, a slot closed by a commit under `results/ci/` only,
+a source change after the push, a tree that does not descend from the
+pushed head, a pushed head absent from the clone, a pushed head that held
+its record, the leftover bullet with and without an archived copy, and that
+the committed script types no author and loads one script.
+`tests/test_rejected_lane_audit.py` covers the three fates, a lane that did
+change source, a missing commit, and that the output depends on the three
+commits only. Neither file has a skip.
+
+What this does not show.
+
+- The audit decides bytes, not worth. "No line of the lane is at the head"
+  is a statement about text; the reading above is one person's reading of
+  one diff.
+- `scripts/rejected_lane_audit.py --check` needs the lane's head, which is
+  on its own branch and is not an ancestor of any integrated head. In a
+  clone without it the check says so and exits 3. It is not a step of
+  `make validate` or of any CI tier, and no Makefile target is added.
+- `PUSHED_HEAD` is a commit id typed in the script, as `W4_HEAD` and
+  `W5_RECEIPT_COMMIT` are. The script cannot know that it is what was
+  pushed; the wave-7 verifier's report is the evidence for that.
+- A wave-7 record rendered by the earlier script carries the removed
+  sentence and is stale against this one. Re-rendering it changes
+  `results/ci/` only and does not restart the D107 order.
+- This entry adds a source path (scripts, tests, this file), so the layer
+  files at this lane's head are stale by D107, and the decision-range macro
+  of the paper does not name this entry. Both are rebuilt by the
+  integration, not here.
+
+Reversal clause: revert the commit that changes
+`results/ci/closing_record.py` and adds
+`tests/test_closing_record_pushed_head.py`; the wave-7 header then carries
+the typed sentence again and a record rendered at that point has to be
+checked against it by hand. Revert the commit that adds
+`scripts/rejected_lane_audit.py`, its test and the two files under
+`results/audit/rejected_lanes/` to withdraw the audit; the rejection of the
+lane then rests on D130 alone, which stands either way. If the lane's
+branch is deleted from the remote the audit can no longer be recomputed and
+its two files stay as a record of what was computed on 2026-12-02.

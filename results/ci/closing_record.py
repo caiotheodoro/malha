@@ -54,12 +54,38 @@ WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
 # a record whose ref is a commit is history: --check only
 ARCHIVED = frozenset(w for w, (_, ref, _) in WAVES.items() if ref != "HEAD")
 
+W6_HEAD = "771203d0e14e71ac3329ca29db19bd8dd5f75b2d"
+
 spec = importlib.util.spec_from_file_location("ci_validate", ROOT / "scripts/ci_validate.py")
 ci = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ci)
 
 LABEL = {ci.RECEIPT: "local", ci.ACTIONS_RECEIPTS["extended"]: "hosted `fresh-clone`",
          ci.ACTIONS_RECEIPTS["full"]: "hosted `fresh-clone-tex`"}
+
+
+def w6_source_sentence(ref: str) -> str:
+    """Whether the tree the record is rendered on has the source of the wave-6 integrated
+    head, computed with the layers of scripts/release_ordering.py (D107), never typed."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import release_ordering as ro
+    finally:
+        sys.path.pop(0)
+    if not ro.has_commit(W6_HEAD):
+        return ("The wave-6 integrated head is not in this clone, so whether the tree this "
+                "file was rendered on has its source could not be computed.")
+    layers = "`release/`, the two preflight files, the cross-gzip receipt and its note, " \
+             f"`{ci.CI_DIR}/`"
+    if ro.source_digest(ref) == ro.source_digest(W6_HEAD):
+        return ("The tree this file was rendered on has the source of that head: the two "
+                f"differ only in the layers of D107 ({layers}; the digest of the tree without "
+                f"them is `{ro.source_digest(ref)}` at both). The receipts are therefore about "
+                "that head's source with the layers rebuilt from it, not about the bytes of "
+                "the wave-6 head itself.")
+    return ("The tree this file was rendered on does NOT have the source of that head: a path "
+            f"outside the layers of D107 ({layers}) differs. The receipts below are about "
+            "this tree and say nothing of the wave-6 integrated head.")
 
 
 def tests_of(r: dict) -> dict | None:
@@ -113,10 +139,13 @@ def render(wave: str = "w5") -> str:
           "directory; `--check --wave w6` re-renders it. No figure below is typed.")
         w("")
         w("`docs/W6_INTEGRATION_REPORT.md` and `docs/DECISIONS.md` D120 defer the outcome of the "
-          "closing run of `hillclimb/w6-integrated-malha` to this file. It was written by the "
-          "wave-6 integration, in the commit that adds the receipts; that commit changes "
-          f"`{ci.CI_DIR}/` only. The records of the wave-4 and wave-5 heads are archived "
-          f"(`{ci.CI_DIR}/README.md`).")
+          "closing run of `hillclimb/w6-integrated-malha` to this file. The wave-6 integrated "
+          f"head (`{W6_HEAD}`) did not contain it: the wave-6 verifier found the suite red "
+          "there in one test (the cross-gzip receipt named another commit than the indexes) "
+          "and the head not closed under D107, and listed both as blocking. This record was "
+          "written afterwards by the wave-7 lane `release-order-w6-closure`, not by the "
+          f"integration. {w6_source_sentence(ref)} The records of the wave-4 and wave-5 heads "
+          f"are archived (`{ci.CI_DIR}/README.md`).")
         w("")
     else:
         w("# Wave-5 closing record")
@@ -232,6 +261,10 @@ def render(wave: str = "w5") -> str:
               "present, is not shown to come from a fresh clone.")
         w("- When the table above has no row for a receipt, that run had not finished or had "
           "not been fetched when this file was rendered, and the verdict says no for that reason.")
+        w("- A row whose verdict line above says `stale` is a receipt of an earlier closing run "
+          "that is still in the slot (its commit is in the list above and its bytes are "
+          f"archived under `{ci.CI_DIR}/w5/`). It is not a failed run of this head and not a "
+          "run of this head at all; the verdict says no while one is there.")
         w("- Each row names the frozen base its run compared with (D111: the previous "
           "integrated head from `results/provenance/frozen_bases.json` unless a base was "
           "passed).")

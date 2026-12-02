@@ -1,0 +1,252 @@
+{
+ "base_is_merge_base_with_head": true,
+ "branch": "hillclimb/w7/malha-release-order-w6-closure",
+ "commits": {
+  "base": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d",
+  "head": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a",
+  "rejected": "e5a633fc21d65b6d00f3d603a8f46f70ce1d353d"
+ },
+ "decision": "D131",
+ "generated_paths_not_rebuilt_at_head": [],
+ "generated_paths_taken_from_lane": [],
+ "head_changed_source_since_base": true,
+ "lane": "release-order-w6-closure",
+ "lane_changed_source": false,
+ "lane_commits": [
+  {
+   "commit": "618fa3565db1ded0946b0f5eb2ddc75d6da46d34",
+   "is_ancestor_of_head": false,
+   "layers": [
+    "index"
+   ]
+  },
+  {
+   "commit": "e44eedc91c654f77d6856249c9f49c29a0b1e9a3",
+   "is_ancestor_of_head": false,
+   "layers": [
+    "preflight"
+   ]
+  },
+  {
+   "commit": "5a6b9adcc4de90d27e7d316169b690df636e208f",
+   "is_ancestor_of_head": false,
+   "layers": [
+    "cross_gzip"
+   ]
+  },
+  {
+   "commit": "e5a633fc21d65b6d00f3d603a8f46f70ce1d353d",
+   "is_ancestor_of_head": false,
+   "layers": [
+    "ci"
+   ]
+  }
+ ],
+ "machinery_paths": [
+  "results/ci/closing_record.py"
+ ],
+ "paths_by_fate": {
+  "rebuilt_at_head": 17
+ },
+ "paths_by_layer": {
+  "ci": 1,
+  "cross_gzip": 2,
+  "index": 12,
+  "preflight": 2
+ },
+ "paths_changed_by_lane": 17,
+ "rejected_in": "docs/W7_INTEGRATION_REPORT.md",
+ "rejected_is_ancestor_of_head": false,
+ "rows": [
+  {
+   "blob_base": "5fef3fb46cc2ac32d4b49bb3e76f917597d3ed78",
+   "blob_head": "516d6aed6458eb4526f55b9863b94b4eb4a6ae77",
+   "blob_rejected": "258e3951e967bf6c6fca0c5aadee9c9e77174b6e",
+   "fate": "rebuilt_at_head",
+   "layer": "cross_gzip",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 2,
+   "path": "docs/HF_CROSS_GZIP.md"
+  },
+  {
+   "blob_base": "04a7864f99889fec6c6cf20c456db4e8bfadacdd",
+   "blob_head": "aef9ed2532da19498a8c91b4d1f0e0cdf0de3ce0",
+   "blob_rejected": "747e6a43684f330c1f5eef480b8081032b60919a",
+   "fate": "rebuilt_at_head",
+   "layer": "preflight",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 2,
+   "path": "docs/PAPER_PREFLIGHT.md"
+  },
+  {
+   "blob_base": "37d9fd5f1cf426d9372fda84330e14a648c3eab0",
+   "blob_head": "aadad5c95bcb1d61928acf900cbead8ea1cecd75",
+   "blob_rejected": "a74082279d0b6d6e2e4457e96c3c6fc27808fab1",
+   "fate": "rebuilt_at_head",
+   "layer": "preflight",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 2,
+   "path": "paper/arxiv/PREFLIGHT.json"
+  },
+  {
+   "blob_base": "1eb77e5c616f1308f599007217749cf512bbfc02",
+   "blob_head": "737c66e09fe1600bfad8f2ccd775e21a7983f45a",
+   "blob_rejected": "d8a16fd8237cb7906f43f15c6f075327b20fc43a",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 1,
+   "path": "release/hf-v2.2/BUILDINFO.json"
+  },
+  {
+   "blob_base": "e1827bacbafc67d2208bec1a434580898196ab46",
+   "blob_head": "62d72c1754cb57d5099c66f92399afc0f2260ec7",
+   "blob_rejected": "7d9b46f5c869f03b37335de1c3877d03e27bb8c5",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 1,
+   "path": "release/hf-v2.2/MANIFEST.json"
+  },
+  {
+   "blob_base": "f29dbf4888f4a9d64f1cc6fc655d8cc8ba31390f",
+   "blob_head": "6a5b8d47d51de8d158746b4ba1fa8db7533aba8f",
+   "blob_rejected": "ea7f1e275c90918110810a91fe1f426a449289bc",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 2,
+   "path": "release/hf-v2.2/README.md"
+  },
+  {
+   "blob_base": "fbcb081295ec45c627b88c75115aa8fc9a656653",
+   "blob_head": "1a55ab50241e33122e5450b62dc113828154e4f3",
+   "blob_rejected": "f6c04d439f9b2b284434c523bd8951c86ae4a1c1",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 0,
+   "path": "release/hf-v2.2/REMOTE_STATE.json"
+  },
+  {
+   "blob_base": "055d3bb50189c3abfc50d497bb7f193a7517abdf",
+   "blob_head": "15669cf9eb4c1dd35e7acb08c64c453e93add007",
+   "blob_rejected": "ae06abdb9420fc914fbce3ede622c957b26746ad",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 0,
+   "path": "release/hf-v2.2/SHA256SUMS"
+  },
+  {
+   "blob_base": "8f0401d0abdc4290ccd3bcf4baa237c027964b05",
+   "blob_head": "6683edb4b86e7fbcca8f0d99a8171628025471c6",
+   "blob_rejected": "437a50c3da7dcd439d7739a7547c160a92848703",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 4,
+   "path": "release/hf-v2.2/UPLOAD_PLAN.json"
+  },
+  {
+   "blob_base": "a0b58dadf70b216d5b978b6ffc6c37b8f8e15ed5",
+   "blob_head": "a4005ca3ec9a86375b299d93190f6e800bd1eda8",
+   "blob_rejected": "410a4f5070309ddb394a01b4494b4fca42e33704",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 2,
+   "path": "release/hf-v2.2/UPLOAD_PLAN.md"
+  },
+  {
+   "blob_base": "bd64289a881eabf7469c371c8745a385ab47f504",
+   "blob_head": "4842b21fb4f5b23062ae6815bfb3be76b8b88d95",
+   "blob_rejected": "9978c9174ddd872e0495632150b43b6e8ce4f4b0",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 1,
+   "path": "release/hf-v2.2/VERSIONS.json"
+  },
+  {
+   "blob_base": "1eb77e5c616f1308f599007217749cf512bbfc02",
+   "blob_head": "737c66e09fe1600bfad8f2ccd775e21a7983f45a",
+   "blob_rejected": "d8a16fd8237cb7906f43f15c6f075327b20fc43a",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 1,
+   "path": "release/v22-exploratory/BUILDINFO.json"
+  },
+  {
+   "blob_base": "47630400119e01e686c70e60d4e97e246b50ea6f",
+   "blob_head": "7be37b625e392de90b1ca85c36e7d06de27d4cc4",
+   "blob_rejected": "77ae3b65d5ad3f3f1938fc29238159672e6fc390",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 3,
+   "path": "release/v22-exploratory/README.md"
+  },
+  {
+   "blob_base": "8dad4b06a3155a3b61c935b08054c30764622856",
+   "blob_head": "4306c3b859c56cc7c93bb87162d1002430addd87",
+   "blob_rejected": "d8c573d36838f1ced6bc206a96d11750135080af",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 1,
+   "path": "release/v22-exploratory/RELEASE.json"
+  },
+  {
+   "blob_base": "11f740a83f10293083aa40feab342f11a15b5f33",
+   "blob_head": "4bcaa7c336acb7de8012a5fe950c711e083bf78a",
+   "blob_rejected": "f06047743998360b7ed8bf14fd34139b597c8729",
+   "fate": "rebuilt_at_head",
+   "layer": "index",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 0,
+   "path": "release/v22-exploratory/SHA256SUMS"
+  },
+  {
+   "blob_base": "fea6a4573736beede4d1e40ce1d9111d6849aa55",
+   "blob_head": "bac5a38431947db8b3f724175cadcc029e73bc23",
+   "blob_rejected": "757c9b57d846b9a772354ea83e58266ca744c759",
+   "fate": "rebuilt_at_head",
+   "layer": "ci",
+   "lines_added_by_lane": 34,
+   "lines_added_by_lane_at_head": 0,
+   "machinery": true,
+   "path": "results/ci/closing_record.py"
+  },
+  {
+   "blob_base": "6d691a3f360be1d8685eb6a6261e2355229d10f2",
+   "blob_head": "c0cfc4edbf1da0416cedf09f294594c220c17c16",
+   "blob_rejected": "b27071ba70fe84daeb65e8178f575e14cd372469",
+   "fate": "rebuilt_at_head",
+   "layer": "cross_gzip",
+   "machinery": false,
+   "names_base_commit_in_head": 0,
+   "names_base_commit_in_rejected": 2,
+   "path": "results/release/hf_cross_gzip.json"
+  }
+ ],
+ "schema": "malha-rejected-lane-audit/1",
+ "source_digest_base": "548fad54f59aabbe75af306149dd1132346b3e51049f146581da575b451508aa",
+ "source_digest_rejected": "548fad54f59aabbe75af306149dd1132346b3e51049f146581da575b451508aa"
+}

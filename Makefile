@@ -23,6 +23,7 @@
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
         h5-depth h5-depth-check \
+        missing-cells-controller missing-cells-controller-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
@@ -99,6 +100,12 @@ coverage-design:  ## D094: rebuild the gen 3.0 target-coverage sweep, ledger and
 
 h5-depth:  ## D126 (wave-7 lane h5-dateformat-semantic-decomposition): POST HOC, the H5 cell by defect and the date-format reading stress-tested; committed rows only, no world, no API; writes results/v22/posthoc_h5_depth/ and three paper tables
 	uv run python scripts/posthoc_h5_depth.py
+
+missing-cells-controller:  ## resume manifest, journal/row audit and stub negative controls of the missing-cells guard (D131; no model call)
+	uv run python scripts/v22_missing_cells_controller.py all
+
+missing-cells-controller-check:  ## same build, write nothing, fail unless the committed files are current and hold
+	uv run python scripts/v22_missing_cells_controller.py all --check
 
 h5-depth-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes
 	uv run python scripts/posthoc_h5_depth.py --check

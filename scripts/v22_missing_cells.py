@@ -48,6 +48,15 @@ status), and goes on only when that request is answered; at most
 nothing while the committed statement says the window stays closed for more
 than M minutes, and otherwise waits once until the stated reset.
 
+Since D131 `window_state` keeps one episode per usage window (statements that
+agree on one reset instant) and the statement that binds is the live episode
+with the latest reset, so a later statement about a shorter window does not
+hide a longer one that is still closed. `run` reads that statement before it
+sends anything: while it says a window is closed, a real run exits 75 with no
+request, no launch and no journal row (`--ignore-window-statement` asks
+anyway). The resume manifest, the journal/row reconciliation and the negative
+controls are in scripts/v22_missing_cells_controller.py.
+
 This script computes no loss and no contrast. Estimates are estimates: they are
 never written into an episode file, a table or the paper.
 """
@@ -510,6 +519,58 @@ def _agent_shard_rows() -> list[tuple[str, dict]]:
     return out
 
 
+def window_episodes(stmts: list[dict], last_ok: str | None) -> list[dict]:
+    """Statements grouped per usage window into episodes (D131). Each statement
+    gives an interval for the reset: its time plus the stated duration, give or
+    take its resolution. Statements of one window whose intervals overlap are
+    one episode and its interval is their intersection. A statement made after
+    the episode's interval has passed starts a new episode. A statement made
+    before that whose interval does not overlap is counted as conflicting and
+    the episode then spans both intervals: the provider is not assumed to be
+    right twice. An episode is `live` unless a request succeeded after its
+    last statement. Nothing here is a measurement of the window: it is what
+    the committed statements say and whether they agree with each other."""
+    eps: dict[str, list[dict]] = {}
+    for st in sorted(stmts, key=lambda x: (x["ts_utc"], x["resets_in_s"])):
+        t = _epoch(st["ts_utc"])
+        lo, hi = (t + st["resets_in_s"] - st["resolution_s"],
+                  t + st["resets_in_s"] + st["resolution_s"])
+        cur = eps.setdefault(st["window"], [])
+        e = cur[-1] if cur else None
+        if e is not None and t <= e["_hi"]:
+            if lo <= e["_hi"] and hi >= e["_lo"]:
+                e["_lo"], e["_hi"] = max(e["_lo"], lo), min(e["_hi"], hi)
+            else:
+                e["conflicting_statements"] += 1
+                e["_lo"], e["_hi"] = min(e["_lo"], lo), max(e["_hi"], hi)
+            e["statements"] += 1
+            e["last_ts_utc"], e["source"] = st["ts_utc"], st["source"]
+        else:
+            cur.append({"window": st["window"], "statements": 1, "conflicting_statements": 0,
+                        "first_ts_utc": st["ts_utc"], "last_ts_utc": st["ts_utc"],
+                        "source": st["source"], "_lo": lo, "_hi": hi})
+    out = []
+    for w in sorted(eps):
+        for e in eps[w]:
+            lo, hi = e.pop("_lo"), e.pop("_hi")
+            out.append({**e, "reset_earliest_utc": _iso(lo), "reset_latest_utc": _iso(hi),
+                        "live": not (last_ok and last_ok > e["last_ts_utc"])})
+    return sorted(out, key=lambda e: (e["first_ts_utc"], e["window"]))
+
+
+def binding_statement(state: dict) -> dict | None:
+    """The statement a launch has to respect: the live episode with the latest
+    reset (D131), in the shape of `last_statement`. A state written before
+    D131 has no episodes; then it is the last statement when the state is
+    closed."""
+    b = state.get("binding")
+    if b:
+        return {**b, "ts_utc": b["last_ts_utc"]}
+    if "episodes" not in state and state.get("state") == "closed_as_of_last_statement":
+        return state.get("last_statement")
+    return None
+
+
 def window_state() -> dict:
     """What the provider last said about its usage window, from committed files
     only: quota error rows of the agent shards and the probe rows of the
@@ -550,6 +611,10 @@ def window_state() -> dict:
            "by_window": dict(sorted(by.items())), "last_success_ts_utc": last_ok,
            "probe_statements_by_retry_after": dict(sorted(retry_after.items())),
            "last_statement": None, "state": "no_statement"}
+    out["episodes"] = window_episodes(stmts, last_ok)
+    live = [e for e in out["episodes"] if e["live"]]
+    out["binding"] = max(live, key=lambda e: (e["reset_latest_utc"], e["last_ts_utc"]),
+                         default=None)
     if last:
         t = _epoch(last["ts_utc"]) + last["resets_in_s"]
         out["last_statement"] = {
@@ -564,8 +629,8 @@ def window_verdict(state: dict, now_epoch: float) -> str:
     """open_unknown | closed_per_statement | statement_expiring | statement_expired.
     Only `closed_per_statement` advises against a launch; none of them is a
     measurement (use `window --probe`)."""
-    ls = state.get("last_statement")
-    if not ls or state["state"] != "closed_as_of_last_statement":
+    ls = binding_statement(state)
+    if not ls:
         return "open_unknown"
     if now_epoch < _epoch(ls["reset_earliest_utc"]):
         return "closed_per_statement"
@@ -591,8 +656,8 @@ def resume_schedule(cells: list[dict], state: dict) -> dict:
         for cid, outcome in (e["outcomes"] or {}).items():
             last[cid] = {"run_id": e["run_id"], "outcome": outcome, "exit": e["exit"],
                          "ended_utc": e["ended_utc"]}
-    ls = state.get("last_statement")
-    closed = state.get("state") == "closed_as_of_last_statement"
+    ls = binding_statement(state)
+    closed = ls is not None
     queue = []
     for c in cells:
         if c["complete"]:
@@ -931,6 +996,37 @@ def render_doc(plan: dict) -> str:
              "compares the statement with the clock (exit 75 before the earliest reset) and "
              "`window --probe` asks the provider with one 1-token request per model."),
         ]
+    eps = w.get("episodes") or []
+    if eps:
+        bind = w.get("binding")
+        out += [
+            "",
+            "### Do the statements agree with each other",
+            "",
+            ("Each statement puts the reset in an interval: its time plus the stated duration, "
+             "give or take its resolution. Statements about one window whose intervals overlap "
+             "are one episode, and the episode's interval is their intersection (D131). A "
+             "statement whose interval does not overlap the others of a window that had not yet "
+             "reset is counted as conflicting. An episode is live when no request succeeded "
+             "after its last statement."),
+            "",
+            "| window | statements | conflicting | first | last | reset between | live |",
+            "|---|---|---|---|---|---|---|",
+            *[f"| `{e['window']}` | {e['statements']} | {e['conflicting_statements']} | "
+              f"{e['first_ts_utc']} | {e['last_ts_utc']} | {e['reset_earliest_utc']} and "
+              f"{e['reset_latest_utc']} | {'yes' if e['live'] else 'no'} |" for e in eps],
+            "",
+            ((f"The statement that binds a launch is the live episode with the latest reset: "
+              f"the `{bind['window']}` window, {bind['reset_earliest_utc']} to "
+              f"{bind['reset_latest_utc']}. ") if bind else
+             "No episode is live, so no statement binds a launch. ")
+            + ("A later statement about a shorter window does not replace it. While it says the "
+               "window is closed, `scripts/v22_missing_cells.py run` sends nothing and writes "
+               "nothing (exit 75); `--ignore-window-statement` asks anyway, and an answered "
+               "`window --probe` supersedes the statement. Agreement between statements shows "
+               "that the provider counted down to one instant while it was asked. It does not "
+               "show that the instant will hold: the allowance can be changed on the account."),
+        ]
     rs = plan["resume_schedule"]
     out += ["", "### When and how to resume", ""]
     nb = rs["not_before"]
@@ -1080,6 +1176,19 @@ def render_doc(plan: dict) -> str:
         "uv run python scripts/v22_missing_cells.py window         # the provider's last statement against the clock; exit 75 = closed",
         "uv run python scripts/v22_missing_cells.py window --probe # one 1-token request per model (needs the credential); journalled",
         "bash scripts/v22_missing_cells_cloud.sh --cells <id> --max-usd <USD>   # fresh machine, end to end",
+        "```",
+        "",
+        ("The controller checks around the guard (D131; no model call, no credential, stub "
+         "launchers only): the resume manifest in "
+         "`results/v22/missing_cells/RESUME_MANIFEST.json`, the reconciliation of every post "
+         "hoc row with the journal in `results/v22/missing_cells/MEASUREMENT_AUDIT.json`, and "
+         "the negative controls in `results/v22/missing_cells/NEGATIVE_CONTROLS.json`; all "
+         "three are rendered in `docs/V22_MISSING_CELLS_CONTROLLER.md`."),
+        "",
+        "```bash",
+        "uv run python scripts/v22_missing_cells_controller.py all          # rewrite the three files and the page",
+        "uv run python scripts/v22_missing_cells_controller.py all --check  # exit 1 if one is stale or does not hold",
+        "uv run python scripts/v22_missing_cells_controller.py manifest --against-rev <REV>  # no measured row lost or altered since REV",
         "```",
         "",
     ]
@@ -1682,7 +1791,21 @@ def _launch(argv: list[str]) -> int:
     return subprocess.run([sys.executable, *argv], cwd=REPO, check=False).returncode
 
 
-def cmd_run(a, launch=_launch, probe_fn=probe_detail) -> int:
+def statement_gate(now_epoch: float) -> dict:
+    """What the committed statements say about a launch at `now_epoch` (D131):
+    the verdict of `window_verdict` and, when a window is stated closed, which
+    one and until when. Read from committed files; no request is sent."""
+    st = window_state()
+    verdict = window_verdict(st, now_epoch)
+    b = binding_statement(st)
+    return {"as_of_utc": _iso(now_epoch), "verdict": verdict,
+            "refuses_a_real_run": verdict == "closed_per_statement",
+            **({"window": b["window"], "not_before_earliest_utc": b["reset_earliest_utc"],
+                "not_before_latest_utc": b["reset_latest_utc"],
+                "stated_at_utc": b["ts_utc"]} if b else {})}
+
+
+def cmd_run(a, launch=_launch, probe_fn=probe_detail, now=time.time) -> int:
     if a.max_usd is None and a.max_tokens is None:
         print("run needs an explicit budget: --max-usd and/or --max-tokens", file=sys.stderr)
         return EXIT_USAGE
@@ -1694,6 +1817,16 @@ def cmd_run(a, launch=_launch, probe_fn=probe_detail) -> int:
     prices = token_prices()
     plan = {c["id"]: c for c in plan_cells(set(wanted))}
     todo = [c for c in CELLS if c["id"] in wanted and not plan[c["id"]]["complete"]]
+    gate = statement_gate(now())
+    ignore = bool(getattr(a, "ignore_window_statement", False))
+    if a.dry_run:
+        print("WINDOW", json.dumps({**gate, "ignored_by_flag": ignore}, sort_keys=True))
+    elif todo and gate["refuses_a_real_run"] and not ignore:
+        # D131: inside a window the provider said is closed nothing is sent and
+        # nothing is written; `window --probe` is the request that can reopen it.
+        print(json.dumps({"refused_by_window_statement": gate, "requests_sent": 0,
+                          "launches": 0, "exit": EXIT_QUOTA}, indent=1, sort_keys=True))
+        return EXIT_QUOTA
     if not a.dry_run:
         if not os.environ.get(KEY_ENV):
             print(f"{KEY_ENV} is not set: nothing run, nothing written", file=sys.stderr)
@@ -1731,6 +1864,7 @@ def cmd_run(a, launch=_launch, probe_fn=probe_detail) -> int:
                  "canary": bool(getattr(a, "canary", False)), "head": _head(),
                  "max_wall_min": max_wall,
                  "overload_rechecks": getattr(a, "overload_rechecks", 0) or 0,
+                 "window_verdict": gate["verdict"], "ignore_window_statement": ignore,
                  "open_before": {c["id"]: plan[c["id"]]["missing"] for c in todo}})
     probed: set[str] = set()
     rechecks: dict = {}  # D128: overload rechecks spent in this invocation
@@ -1812,11 +1946,12 @@ def cmd_window(a, probe_fn=probe_detail, now=time.time, sleep=time.sleep) -> int
     waited = None
     if wait_max is not None and verdict in ("closed_per_statement", "statement_expiring"):
         # D128: one bounded wait, never a loop. Past the bound nothing is asked.
-        need = _epoch(st["last_statement"]["reset_latest_utc"]) - t
+        bind = binding_statement(st)
+        need = _epoch(bind["reset_latest_utc"]) - t
         if wait_max < 0 or need > wait_max * 60:
             print(json.dumps({"as_of_utc": _iso(t), "verdict": verdict, "asked": False,
                               "wait_needed_s": int(need), "wait_max_min": wait_max,
-                              "not_before_utc": st["last_statement"]["reset_latest_utc"]},
+                              "not_before_utc": bind["reset_latest_utc"]},
                              indent=1, sort_keys=True))
             return EXIT_QUOTA
         sleep(need)
@@ -1942,6 +2077,10 @@ def main(argv: list[str] | None = None) -> int:
                    help="after a launch that ended on 429 rows none of which names a usage "
                         "window, ask the provider once and go on if it answers; at most this "
                         "many times per invocation (0 = stop on every 429, as before D128)")
+    r.add_argument("--ignore-window-statement", action="store_true",
+                   help="send requests although the last committed provider statement says a "
+                        "usage window is closed (D131); without it such a run exits 75 with "
+                        "nothing sent and nothing written")
     r.add_argument("--retry-nonprovider", action="store_true",
                    help="retry cells whose last row is a non-provider error (disclose: D054)")
     q = sub.add_parser("prepare")

@@ -1,0 +1,57 @@
+{
+ "_schema": "malha-v3x-seed521-migration-protocol/1",
+ "arms": [
+  "file_as_is",
+  "flag_everything",
+  "malha_rules"
+ ],
+ "decision": "D110",
+ "if_a_rule_fails": "it is reported as failed in REPORT.json and in the decision entry; the range is not replaced and the rule is not reworded",
+ "if_the_code_changes_after_this_file": "REPORT.json lists every hashed file whose sha256 differs from the one below",
+ "loss_profile": "neutral",
+ "overlay": "x521.1",
+ "pass_rules": {
+  "M1_same_books": "every held-out world the patched copy writes through generate_gated (60 overt and 30 subtle by the class draw, 60 with the J100 break alone) is byte-equal to the overlay's, world.json aside, and has the same gate reading",
+  "M2_engine_blind_floors": "file_as_is and flag_everything have the same tp, fp, fn and loss under the frozen and the patched engine in every one of those worlds",
+  "M3_malha_rules_never_worse": "malha_rules under the patched engine has a loss no higher than under the frozen engine in every one of those worlds",
+  "M4_lower_exactly_on_synthetic_rows": "that loss is strictly lower exactly in the worlds whose J100 break is on a synthetic row; there the frozen engine does not match the J100 defect and the patched engine does; at least one such world exists",
+  "M5_no_new_false_positive": "malha_rules has the same number of false positives under both engines in every one of those worlds",
+  "M6_gate_counterfactuals": "in the patched copy: a J100 break forced onto a synthetic row with INV-J100-AGG unmapped raises GateFailure and leaves nothing on disk; mapped, the same world is written; with no rule named for J150 the precheck raises CoverageError and leaves nothing on disk"
+ },
+ "pools": {
+  "class_draw_overt": 60,
+  "class_draw_subtle": 30,
+  "j100_alone_overt": 60,
+  "scan_noise": "clean"
+ },
+ "reported_without_a_rule": [
+  "priced totals of each floor under each engine",
+  "the patched engine reading worlds of the frozen generator (8001-8060, and the D054/D069 seeds as a design check)",
+  "the tests that fail when the suite imports the patched copy",
+  "citations of J150 in committed episode rows",
+  "the same floors on 8001-8060 (development)"
+ ],
+ "seeds": {
+  "development": [
+   8001,
+   8060
+  ],
+  "held_out_by_D099": [
+   8101,
+   8160
+  ]
+ },
+ "sha256": {
+  "migration/gen3_draft/gate.patch": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+  "migration/gen3_draft/src.patch": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+  "results/v3x_seed521/PROTOCOL.json": "7dbdeb1296aece0c8221fefe6314837f2bb04dffe5f50f3c6ab4134477efd5bc",
+  "results/v3x_seed521/REPORT.json": "7ce0155dc91761951d38b3b5a6b84d3da41e71d164ab02814af2c33669497a57",
+  "scripts/v3_coverage_design.py": "b798b86970591a7e7d27bda6068ff19a7cc0275bafcd054be91385d1496929d8",
+  "scripts/v3_seed521_design.py": "020ea718630151370e3db2d80e5d31f58d513174f9ac2b79b7bf6ecfa0cee242",
+  "scripts/v3x_migration_check.py": "080fae57ca8aa58b61317ed16c6477630b54b69b446dbc3e7908f91f000e9f69",
+  "scripts/v3x_overlay.py": "ee066dc5949f08c43aa5069aa79df3bc41a316f94a038ce200ba847a457deb20",
+  "scripts/v3x_overlay_report.py": "78f4d14540791c888cbe98ed8cc144edcb4814b6fa35f18a750b1fedc73add0c"
+ },
+ "status": "exploratory, post hoc, not confirmatory",
+ "what_was_known_when_this_was_written": "D099 built and gated the held-out overlay worlds of the class draw; results/v3x_seed521/REPORT.json holds those readings and was read. No floor had been run on any overlay world, no world of the held-out range had been built with the J100 break alone, and the code below was developed on 8001-8060 only (`build --dev`). The range is therefore held out for the floor readings and for the J100-alone pool, not for generation. A first copy of this file, with the same rules, was committed in a work tree that was lost with a build under way and before any output of it was read; this is the second writing, from the same code."
+}

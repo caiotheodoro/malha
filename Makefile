@@ -15,6 +15,8 @@
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
         seed521-adoption seed521-adoption-check seed521-adoption-status \
+        seed521-migration seed521-migration-check seed521-pinned-tests \
+        seed521-postanchor seed521-postanchor-check \
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight
@@ -117,6 +119,21 @@ seed521-adoption-check:  ## fail unless results/v3x_seed521/ADOPTION.json is wha
 
 seed521-adoption-status:  ## the verdicts by rule, and which migration files the tree holds now (writes nothing)
 	uv run python scripts/v3x_adoption.py status
+
+seed521-postanchor:  ## lane seed521-adoption-postanchor (D122): rebuild results/v3x_seed521/ADOPTION_POSTANCHOR.json (the adoption build with the registered runner's revenue input; minutes; no API)
+	uv run python scripts/v3x_adoption_postanchor.py build --workers $${WORKERS:-2}
+
+seed521-postanchor-check:  ## lane seed521-adoption-postanchor (D122): fail unless results/v3x_seed521/ADOPTION_POSTANCHOR.json is what the script writes now
+	uv run python scripts/v3x_adoption_postanchor.py build --check --workers $${WORKERS:-2}
+
+seed521-migration:  ## lane seed521-overlay-implementation (D121): rebuild results/v3x_seed521/migration/REPORT.json (scripted floors under the frozen and the patched engine, the drafted gate patch; minutes; no API)
+	uv run python scripts/v3x_migration_check.py build --workers $${WORKERS:-4}
+
+seed521-migration-check:  ## lane seed521-overlay-implementation (D121): fail unless results/v3x_seed521/migration/REPORT.json is what the script writes now
+	uv run python scripts/v3x_migration_check.py build --check --workers $${WORKERS:-4}
+
+seed521-pinned-tests:  ## lane seed521-overlay-implementation (D121): run the suite against a patched scratch copy of src/ and rewrite migration/gen3_draft/PINNED_TESTS.json (two full suite runs)
+	OMP_THREAD_LIMIT=$${OMP_THREAD_LIMIT:-1} uv run python scripts/v3x_migration_check.py pinned
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

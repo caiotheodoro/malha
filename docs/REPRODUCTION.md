@@ -159,6 +159,13 @@ that `make ci-receipt-check` reads.
   a scratch copy of `src/`, are in `docs/V3X_SEED521_OVERLAY.md` (D099, post
   hoc, not adopted): `make seed521-overlay-check` rebuilds
   `results/v3x_seed521/REPORT.json` and fails on drift (minutes).
+  The scripted floors on those worlds under the frozen and the patched
+  engine, and the gate as a second draft patch (D121, post hoc, not
+  adopted): `make seed521-migration-check` rebuilds
+  `results/v3x_seed521/migration/REPORT.json` and fails on drift (minutes).
+  The adoption rule read with the registered runner's revenue input (D122,
+  post hoc, not adopted): `make seed521-postanchor-check` rebuilds
+  `results/v3x_seed521/ADOPTION_POSTANCHOR.json` and fails on drift (minutes).
 - **Model arms** — tier 4 above.
 - **Training runs** (`training/`, SFT/GRPO) are diagnostic, GPU-bound and not
   covered by any command here.

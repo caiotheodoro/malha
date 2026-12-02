@@ -10056,7 +10056,7 @@ wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
 
-## D155 (wave-10 lane `seed521-lineage-migration-package`) — POST HOC: the correction draft of the seed-521 adoption build is built over the whole designs and read cell by cell; both migration paths are walked forward and back in a scratch clone; the rule, the artifact and the owner's file are attacked with controls; the owner's choice is put in one generated package; nothing is adopted (2026-12-02)
+## D162 (wave-10 lane `seed521-lineage-migration-package`) — POST HOC: the correction draft of the seed-521 adoption build is built over the whole designs and read cell by cell; both migration paths are walked forward and back in a scratch clone; the rule, the artifact and the owner's file are attacked with controls; the owner's choice is put in one generated package; nothing is adopted (2026-12-02)
 
 **Status.** Post hoc, exploratory, not registered, continuing D110, D122,
 D123, D124 and D152. No frozen file is edited: nothing under `src/`, no

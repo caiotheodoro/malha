@@ -1021,7 +1021,7 @@
    "C8_the_lineage_artifact_it_extends_holds": true
   }
  },
- "decision": "D155",
+ "decision": "D162",
  "lane": "seed521-lineage-migration-package",
  "lane_reading": {
   "correction_draft": "K_keep: the build P_patch would produce was run here over the whole designs and restates ADOPTION_POSTANCHOR.json block by block, so P_patch adds a second file with no new reading and retires two guards",

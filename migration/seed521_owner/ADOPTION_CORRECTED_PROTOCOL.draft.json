@@ -6,7 +6,7 @@
   "sha256": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
   "status": "stays the artifact of record of results/v3x_seed521/ADOPTION_PROTOCOL.json"
  },
- "decision": "D155",
+ "decision": "D162",
  "expected": {
   "decision_by_rule": {
    "design_of_record": {
@@ -40,7 +40,7 @@
  "rule": "decide() of scripts/v3x_adoption.py, unchanged",
  "status": "DRAFT, generated, not in force. It becomes a protocol only if the owner chooses P_patch and commits it as results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json before the build",
  "this_build_is_not_blind": {
-  "a_whole_design_build_of_this_child_was_already_run": "results/v3x_seed521/OWNER_PACKAGE.json, W_whole_designs.draft_child (D155)",
+  "a_whole_design_build_of_this_child_was_already_run": "results/v3x_seed521/OWNER_PACKAGE.json, W_whole_designs.draft_child (D162)",
   "the_first_outcome_was_known": {
    "design_of_record": {
     "verdict": "retain"

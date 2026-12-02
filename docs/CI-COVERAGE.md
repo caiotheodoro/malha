@@ -212,6 +212,28 @@ and compares every archived file with the blob history has;
 `make ci-archive-status` prints which wave the slot holds at HEAD. The check is
 in the test suite (`tests/test_receipt_archive.py`) and is no step of a tier.
 
+## Reading a skip count (D121)
+
+Two receipts of one content hash can record different numbers of skipped
+tests. The number alone is not comparable. `scripts/skip_reconciliation.py`
+declares every place under `tests/` that can skip, each with a cause, and
+each cause with what it depends on:
+
+| Axis | A skip under it depends on | May differ between receipts of one content hash |
+|---|---|---|
+| `content` | a tracked file the content hash covers | no |
+| `ci_layer` | a file under `results/ci/` | yes |
+| `clone` | which commits, tags and objects the clone fetched | yes |
+| `machine` | a tool installed on the machine | yes |
+
+`make skip-reconcile-check` (also in the test suite) fails on a skip site
+without a declared cause, on a receipt skip no declared site explains, on a
+difference under the `content` axis, on a receipt that git contradicts, and
+on a stale rendering. `make skip-explain RECEIPTS="a.json b.json"` prints
+the same reading for any receipts. `results/ci/SKIP_RECONCILIATION.md` is
+the rendering for the archived receipts, with the wave-5 local and hosted
+difference test by test. A skip is still a check that did not run.
+
 ## Limits
 
 - A receipt is about a tree, not a commit: `check` accepts a receipt written at

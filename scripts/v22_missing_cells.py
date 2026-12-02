@@ -35,6 +35,19 @@ missing" and results/v22/continuation/STATUS.json `not_in_scope_and_still_unrun`
          when the window is closed. The cloud wrapper runs it before any pool is
          regenerated, so a resume inside a closed window costs one request.
 
+  provenance  No model call, nothing written. What the committed files show
+         about the raw material behind each post hoc row: trajectory digests of
+         agent rows, committed transcripts of VLM requests, and the class of
+         every provider refusal (D121). `--verify-local` compares the
+         trajectory files on this machine with the committed digests.
+
+Since D121 `run` asks the provider once after a launch that ended on 429 rows
+none of which names a usage window (an overloaded service returns the same
+status), and goes on only when that request is answered; at most
+`--overload-rechecks` times per invocation. `window --wait-max-min M` sends
+nothing while the committed statement says the window stays closed for more
+than M minutes, and otherwise waits once until the stated reset.
+
 This script computes no loss and no contrast. Estimates are estimates: they are
 never written into an episode file, a table or the paper.
 """
@@ -446,6 +459,30 @@ def parse_reset_hint(text) -> dict | None:
             "resolution_s": min(_UNIT_S[u] for _, u in parts)}
 
 
+RETRY_AFTER_SLACK_S = 60  # a convention, not a measurement: see refine_with_retry_after
+
+
+def refine_with_retry_after(hint: dict, headers) -> tuple[dict, str]:
+    """A probe's reset statement, sharpened by the `retry-after` header when the
+    provider sent one (D121). The message gives the time to reset in its
+    largest units ("4d 19h"); the header gives it in seconds. The header is
+    used only when it is a whole number of seconds that lies inside the
+    interval the message states; then the reset is the header value give or
+    take RETRY_AFTER_SLACK_S, an allowance for the unmeasured delay between
+    the response and the journal timestamp. A header that disagrees with the
+    message is not used and is counted. Returns (hint, absent | agrees |
+    disagrees | not_seconds)."""
+    ra = str((headers or {}).get("retry-after", "")).strip()
+    if not ra:
+        return hint, "absent"
+    if not ra.isdigit():
+        return hint, "not_seconds"
+    if abs(int(ra) - hint["resets_in_s"]) > hint["resolution_s"]:
+        return hint, "disagrees"
+    return {**hint, "resets_in_s": int(ra), "resolution_s": RETRY_AFTER_SLACK_S,
+            "resets_in_from": "retry_after_header"}, "agrees"
+
+
 def _epoch(ts: str) -> int:
     return calendar.timegm(time.strptime(ts, TS_FMT))
 
@@ -482,6 +519,7 @@ def window_state() -> dict:
     result is a function of the tree."""
     stmts, ok_ts = [], []
     untimed = 0
+    retry_after: dict[str, int] = {}
     for src, r in _agent_shard_rows():
         if not is_error(r):
             ok_ts.append(r["ts_utc"])
@@ -497,8 +535,10 @@ def window_state() -> dict:
         if r["probe_http"] == 200:
             ok_ts.append(r["ts_utc"])
         elif r.get("probe_reset_hint"):
-            stmts.append({"ts_utc": r["ts_utc"], "source": str(JOURNAL),
-                          **r["probe_reset_hint"]})
+            hint, ra = refine_with_retry_after(r["probe_reset_hint"],
+                                               r.get("probe_rate_headers"))
+            retry_after[ra] = retry_after.get(ra, 0) + 1
+            stmts.append({"ts_utc": r["ts_utc"], "source": str(JOURNAL), **hint})
     by: dict[str, dict] = {}
     for st in sorted(stmts, key=lambda x: x["ts_utc"]):
         e = by.setdefault(st["window"], {"statements": 0, "first_ts_utc": st["ts_utc"]})
@@ -508,6 +548,7 @@ def window_state() -> dict:
     last = max(stmts, key=lambda x: (x["ts_utc"], x["resets_in_s"]), default=None)
     out = {"statements": len(stmts), "quota_rows_without_a_reset_statement": untimed,
            "by_window": dict(sorted(by.items())), "last_success_ts_utc": last_ok,
+           "probe_statements_by_retry_after": dict(sorted(retry_after.items())),
            "last_statement": None, "state": "no_statement"}
     if last:
         t = _epoch(last["ts_utc"]) + last["resets_in_s"]
@@ -531,6 +572,170 @@ def window_verdict(state: dict, now_epoch: float) -> str:
     if now_epoch < _epoch(ls["reset_latest_utc"]):
         return "statement_expiring"
     return "statement_expired"
+
+
+# ----------------------------------------------------------------------- resume
+WRAPPER = "scripts/v22_missing_cells_cloud.sh"
+
+
+def resume_schedule(cells: list[dict], state: dict) -> dict:
+    """When and in which order the open cells can be resumed, from committed
+    files only (D121): the reset interval of the provider's last statement,
+    how each open cell last stopped according to the journal, and the cells
+    whose pool cannot be rebuilt by `prepare`. It schedules nothing by itself
+    and reads no clock; `window --wait-max-min` is the command that waits."""
+    rows = read_rows(REPO / JOURNAL)
+    runs = [e for e in journal_summary(rows) if e["run_id"] is not None]
+    last: dict[str, dict] = {}
+    for e in runs:
+        for cid, outcome in (e["outcomes"] or {}).items():
+            last[cid] = {"run_id": e["run_id"], "outcome": outcome, "exit": e["exit"],
+                         "ended_utc": e["ended_utc"]}
+    ls = state.get("last_statement")
+    closed = state.get("state") == "closed_as_of_last_statement"
+    queue = []
+    for c in cells:
+        if c["complete"]:
+            continue
+        blocked = c["pool"] == "legacy_v2"
+        queue.append({"cell": c["id"], "kind": c["kind"], "missing": c["missing"],
+                      "status": "blocked_pool_not_reproducible_by_prepare" if blocked else "ready",
+                      "last_stop": last.get(c["id"])})
+    ready = [q["cell"] for q in queue if q["status"] == "ready"]
+    return {
+        "not_before": ({"earliest_utc": ls["reset_earliest_utc"],
+                        "latest_utc": ls["reset_latest_utc"], "window": ls["window"],
+                        "stated_at_utc": ls["ts_utc"], "source": ls["source"]}
+                       if ls and closed else None),
+        "advice": ("wait_then_probe" if ls and closed else "probe"),
+        "queue": queue,
+        "unfinished_runs": [e["run_id"] for e in runs if not e["finished"]],
+        "command": (f"WINDOW_WAIT_MAX_MIN=<minutes> bash {WRAPPER} --cells {','.join(ready)} "
+                    "--max-tokens <TOKENS> --canary" if ready else None),
+        "limits": [
+            ("the interval is the provider's statement at a past moment; the allowance can be "
+             "changed on the account, and a probe is the only measurement"),
+            "the order is the order of the ledger; nothing here ranks cells by value",
+        ],
+    }
+
+
+# ------------------------------------------------------------------- provenance
+def _post_hoc_rows(cell: dict, i: int, n: int) -> list[dict]:
+    """Rows of the post hoc shard file that are not the seeded lane prefix."""
+    measured = read_rows(REPO / shard_file(cell, i, n))
+    lane = read_rows(REPO / lane_file(cell, i, n))
+    return measured[len(lane):] if lane and measured[:len(lane)] == lane else measured
+
+
+def transcript_provenance() -> dict:
+    """What the committed files can show about the raw material behind each
+    post hoc row (D121). Agent rows: a trajectory is not committed (D054), so a
+    row is `digest` when the sidecar holds the SHA-256 of its trajectory file,
+    `recorded_absent` when the sidecar says the file was not there, and
+    `no_record` when no sidecar row exists (every row drawn before D118). VLM
+    requests: the transcript itself is committed, so a successful usage row is
+    `transcript_matches` when the committed transcript of that document carries
+    the same image hash. No trajectory file is read here; `provenance
+    --verify-local` compares the ones present on this machine."""
+    agents, vlm = [], []
+    for cell in CELLS:
+        if cell["kind"] == "agent":
+            tot = {"ok_rows": 0, "digest": 0, "recorded_absent": 0, "no_record": 0,
+                   "provider_error_rows": 0, "refusals_by_class": {}}
+            seen = False
+            for i, n in cell["shards"]:
+                if not (REPO / shard_file(cell, i, n)).exists():
+                    continue
+                seen = True
+                dig = {(d.get("seed"), d.get("episode"), d.get("row_ts_utc")): d
+                       for d in read_rows(REPO / traj_digest_file(cell, i, n))}
+                for r in _post_hoc_rows(cell, i, n):
+                    if is_error(r):
+                        for x in new_refusals([r]):
+                            tot["provider_error_rows"] += 1
+                            k = x["class"]
+                            tot["refusals_by_class"][k] = tot["refusals_by_class"].get(k, 0) + 1
+                        continue
+                    tot["ok_rows"] += 1
+                    d = dig.get((r.get("seed"), r.get("episode"), r.get("ts_utc")))
+                    tot["digest" if d and d.get("sha256") else
+                        "recorded_absent" if d else "no_record"] += 1
+            if seen:
+                tot["refusals_by_class"] = dict(sorted(tot["refusals_by_class"].items()))
+                agents.append({"cell": cell["id"], **tot})
+        else:
+            usage = read_rows(REPO / MEASURED_VLM / f"usage_{cell['tag']}.jsonl")
+            rows = [r for r in usage if r.get("noise") == cell["noise"]]
+            if not rows:
+                continue
+            tot = {"ok_usage_rows": 0, "transcript_matches": 0, "transcript_differs": 0,
+                   "transcript_absent": 0, "error_usage_rows": 0, "refusals_by_class": {}}
+            for r in rows:
+                if r.get("status") != "ok":
+                    tot["error_usage_rows"] += 1
+                    k = refusal_fields(r.get("error"))["class"]
+                    tot["refusals_by_class"][k] = tot["refusals_by_class"].get(k, 0) + 1
+                    continue
+                tot["ok_usage_rows"] += 1
+                hits = sorted((REPO / MEASURED_VLM / "cache" / cell["tag"]).glob(
+                    f"vlm_*/{cell['noise']}/seed{r.get('seed')}/{r.get('doc_id')}.json"))
+                if not hits:
+                    tot["transcript_absent"] += 1
+                    continue
+                try:
+                    same = any(json.loads(h.read_text()).get("image_sha256")
+                               == r.get("image_sha256") for h in hits)
+                except (OSError, json.JSONDecodeError):
+                    same = False
+                tot["transcript_matches" if same else "transcript_differs"] += 1
+            tot["refusals_by_class"] = dict(sorted(tot["refusals_by_class"].items()))
+            vlm.append({"cell": cell["id"], **tot})
+    return {"agent_cells": agents, "vlm_cells": vlm,
+            "totals": {
+                "agent_ok_rows": sum(a["ok_rows"] for a in agents),
+                "agent_rows_with_trajectory_digest": sum(a["digest"] for a in agents),
+                "agent_rows_recorded_absent": sum(a["recorded_absent"] for a in agents),
+                "agent_rows_without_record": sum(a["no_record"] for a in agents),
+                "vlm_ok_usage_rows": sum(v["ok_usage_rows"] for v in vlm),
+                "vlm_rows_with_matching_committed_transcript":
+                    sum(v["transcript_matches"] for v in vlm)}}
+
+
+def verify_local_trajectories() -> dict:
+    """Compare every trajectory file present on this machine with the digest
+    committed for it. Depends on the machine, so it is printed, never written."""
+    out = {"digest_rows": 0, "present_and_equal": 0, "present_and_different": [],
+           "not_on_this_machine": 0}
+    for cell in CELLS:
+        if cell["kind"] != "agent":
+            continue
+        for i, n in cell["shards"]:
+            for d in read_rows(REPO / traj_digest_file(cell, i, n)):
+                if not d.get("sha256"):
+                    continue
+                out["digest_rows"] += 1
+                f = REPO / d["traj_file"]
+                if not f.is_file():
+                    out["not_on_this_machine"] += 1
+                elif hashlib.sha256(f.read_bytes()).hexdigest() == d["sha256"]:
+                    out["present_and_equal"] += 1
+                else:
+                    out["present_and_different"].append(d["traj_file"])
+    return out
+
+
+def cmd_provenance(a) -> int:
+    """No model call, no credential, nothing written. Prints the committed
+    provenance summary; with `--verify-local` also the comparison of local
+    trajectory files with their committed digests, exit 1 when one differs."""
+    out = {"committed": transcript_provenance()}
+    code = EXIT_OK
+    if a.verify_local:
+        out["local"] = verify_local_trajectories()
+        code = 1 if out["local"]["present_and_different"] else EXIT_OK
+    print(json.dumps(out, indent=1, sort_keys=True))
+    return code
 
 
 # ------------------------------------------------------------------------- plan
@@ -595,7 +800,9 @@ def build_plan() -> dict:
         "prices_usd_per_1m_in_out": {k: list(v) for k, v in sorted(prices.items())},
         "cells": cells,
         "provider_window_history": hist,
-        "provider_window_state": window_state(),
+        "provider_window_state": (state := window_state()),
+        "resume_schedule": resume_schedule(cells, state),
+        "transcript_provenance": transcript_provenance(),
         "totals": {
             "open_cells": len(open_cells),
             "missing_agent_episodes": sum(c["missing"] for c in open_cells if c["kind"] == "agent"),
@@ -711,13 +918,76 @@ def render_doc(plan: dict) -> str:
              f"carry {w['statements']} such statements ({kinds}). The last one, at "
              f"{ls['ts_utc']} in `{ls['source']}`, named the `{ls['window']}` window and said "
              f"it resets in {ls['resets_in']}: between {ls['reset_earliest_utc']} and "
-             f"{ls['reset_latest_utc']}, the stated duration give or take its smallest unit, "
-             f"because whether the message rounds is not observable. {tail} This is the "
+             f"{ls['reset_latest_utc']}, "
+             + ("the `retry-after` header of the same response in seconds, which lies inside "
+                "the interval the message states, give or take "
+                f"{ls['resolution_s']} s for the unmeasured delay before the journal timestamp"
+                if ls.get("resets_in_from") == "retry_after_header" else
+                "the stated duration give or take its smallest unit, "
+                "because whether the message rounds is not observable")
+             + f". {tail} This is the "
              "provider's statement at that moment, not a measurement of the window now: the "
              "allowance can be changed on the account. `scripts/v22_missing_cells.py window` "
              "compares the statement with the clock (exit 75 before the earliest reset) and "
              "`window --probe` asks the provider with one 1-token request per model."),
         ]
+    rs = plan["resume_schedule"]
+    out += ["", "### When and how to resume", ""]
+    nb = rs["not_before"]
+    if nb:
+        out.append(
+            f"The last statement puts the reset of the `{nb['window']}` window between "
+            f"{nb['earliest_utc']} and {nb['latest_utc']}. With `WINDOW_WAIT_MAX_MIN=<minutes>` "
+            "the wrapper sends no request while that statement says the window is closed for "
+            "longer than the given minutes (exit 75), and otherwise waits until the later bound "
+            "and then asks once. Without it the wrapper asks at once, as before.")
+    else:
+        out.append("No committed statement says a window is closed now; the wrapper asks the "
+                   "provider once before any pool is built.")
+    out += ["", "| open cell | missing | status | last stop in the journal |", "|---|---|---|---|"]
+    for q in rs["queue"]:
+        lstop = q["last_stop"]
+        out.append(f"| `{q['cell']}` | {q['missing']} | {q['status'].replace('_', ' ')} | "
+                   + (f"`{lstop['outcome']}` (exit {lstop['exit']}, {lstop['ended_utc']})"
+                      if lstop else "never launched by the guard") + " |")
+    if rs["unfinished_runs"]:
+        ids = ", ".join(f"`{x}`" for x in rs["unfinished_runs"])
+        out += ["", f"Runs with no `end` row: {ids}."]
+    if rs["command"]:
+        out += ["", "```bash", rs["command"], "```"]
+    out += ["", *[f"- {x[0].upper() + x[1:]}." for x in rs["limits"]]]
+    tp = plan["transcript_provenance"]
+    tt = tp["totals"]
+    out += [
+        "",
+        "## Raw material behind the post hoc rows",
+        "",
+        ("Trajectories of agent episodes are not committed (D054). Since D118 the guard writes "
+         "the SHA-256 of each trajectory next to the shard. Of the "
+         f"{tt['agent_ok_rows']} successful agent rows drawn post hoc, "
+         f"{tt['agent_rows_with_trajectory_digest']} have such a digest, "
+         f"{tt['agent_rows_recorded_absent']} are recorded as having had no trajectory file, and "
+         f"{tt['agent_rows_without_record']} have no record at all, because they were drawn "
+         "before the digest existed and their trajectories are not on the shared machine "
+         "(D118). VLM transcripts are committed: of the "
+         f"{tt['vlm_ok_usage_rows']} successful post hoc requests, "
+         f"{tt['vlm_rows_with_matching_committed_transcript']} have a committed transcript "
+         "with the same image hash. `scripts/v22_missing_cells.py provenance --verify-local` "
+         "compares the trajectory files on a machine with the committed digests."),
+        "",
+        "| cell | ok rows | digest | recorded absent | no record | provider error rows by class |",
+        "|---|---|---|---|---|---|",
+    ]
+    for x in tp["agent_cells"]:
+        cls = ", ".join(f"{k}: {v}" for k, v in x["refusals_by_class"].items()) or "-"
+        out.append(f"| `{x['cell']}` | {x['ok_rows']} | {x['digest']} | {x['recorded_absent']} | "
+                   f"{x['no_record']} | {cls} |")
+    out += ["", ("| transcript cell | ok requests | transcript matches | differs | absent | "
+                 "error rows by class |"), "|---|---|---|---|---|---|"]
+    for x in tp["vlm_cells"]:
+        cls = ", ".join(f"{k}: {v}" for k, v in x["refusals_by_class"].items()) or "-"
+        out.append(f"| `{x['cell']}` | {x['ok_usage_rows']} | {x['transcript_matches']} | "
+                   f"{x['transcript_differs']} | {x['transcript_absent']} | {cls} |")
     out += [
         "",
         "## Rules the resume follows",
@@ -1004,7 +1274,14 @@ def journal_summary(rows: list[dict]) -> list[dict]:
             "run_id": r.get("run_id"), "started_utc": None, "ended_utc": None, "cells": None,
             "max_usd": None, "max_tokens": None, "head": None, "exit": None, "outcomes": None,
             "launches": 0, "new_ok": 0, "new_error_rows": 0, "spent_usd": None,
-            "spent_tokens": None, "launches_over_their_charge": 0, "finished": False})
+            "spent_tokens": None, "launches_over_their_charge": 0, "finished": False,
+            "refusals_by_class": {}, "quota_rechecks": 0})
+        if r.get("event") == "quota_recheck":
+            e["quota_rechecks"] += 1
+            continue
+        for x in r.get("new_refusals") or []:
+            k = x.get("class") or "unclassified"
+            e["refusals_by_class"][k] = e["refusals_by_class"].get(k, 0) + 1
         if r.get("event") == "start":
             e.update(started_utc=r.get("ts_utc"), cells=r.get("cells"), max_usd=r.get("max_usd"),
                      max_tokens=r.get("max_tokens"), head=r.get("head"))
@@ -1090,7 +1367,85 @@ def classify_probe(http: int, body: str) -> tuple[str, dict | None]:
     return "http_error", None
 
 
-def _probe_once(model: str, base_url: str) -> tuple[int, str]:
+def refusal_fields(error) -> dict:
+    """What a stored provider error says, without the message itself (it embeds
+    an account identifier): the class `classify_probe` gives a 429 with that
+    text, and the window name and reset duration when the provider states
+    them. An error that does not mention 429 is `not_429`."""
+    txt = str(error or "")
+    if "429" not in txt:
+        return {"class": "not_429"}
+    kind, hint = classify_probe(429, txt)
+    return {"class": kind, **({k: hint[k] for k in ("window", "resets_in", "resets_in_s",
+                                                    "resolution_s")} if hint else {})}
+
+
+def new_refusals(new_rows: list[dict]) -> list[dict]:
+    """One entry per provider error row of a launch (D121): which unit was
+    refused, when, and what the refusal said. Journalled with the batch row, so
+    the journal alone shows why a launch ended, also when the shard file is
+    later rewritten by a retry of the same unit."""
+    out = []
+    for r in new_rows:
+        if not is_error(r):
+            continue
+        if r.get("error_kind") not in PROVIDER_KINDS and "429" not in str(r.get("error", "")):
+            continue
+        key = ({"doc_id": r["doc_id"]} if "doc_id" in r else {"episode": r.get("episode")})
+        out.append({"seed": r.get("seed"), **key, "row_ts_utc": r.get("ts_utc"),
+                    "error_kind": r.get("error_kind"), **refusal_fields(r.get("error"))})
+    return out
+
+
+def quota_recheck(cell, ref, rows: list[dict], a, probe_fn, state: dict) -> bool:
+    """True when a launch that ended on 429 rows may be followed by another
+    launch (D121). The unchanged runner files every 429 as `quota` and stops
+    the lane; an overloaded service returns the same status (D104, D118). The
+    run goes on only when (1) no 429 row of the launch names a usage window,
+    (2) fewer than `--overload-rechecks` rechecks were spent in this
+    invocation, and (3) one 1-token request to the same model is answered. A
+    refusal that names a window is never asked about again. Every recheck is
+    journalled with its answer."""
+    refs = new_refusals(rows)
+    limit = getattr(a, "overload_rechecks", 0) or 0
+    if (probe_fn is None or getattr(a, "no_probe", False) or not refs
+            or any(x["class"] == "usage_window" for x in refs)
+            or state.get("n", 0) >= limit):
+        return False
+    state["n"] = state.get("n", 0) + 1
+    model = (ref.get("models") or ["opencode-go/glm-5.3-flash"])[0]
+    url = (ref.get("api_base_urls") or ["https://opencode.ai/zen/v1"])[0]
+    row = _probe_row(probe_fn(model, url))
+    go_on = row["probe_http"] == 200
+    journal({"event": "quota_recheck", "cell": cell["id"], "probe_model": model,
+             "recheck": state["n"], "recheck_limit": limit,
+             "refusal_classes": sorted({x["class"] for x in refs}),
+             "continues": go_on, **row})
+    return go_on
+
+
+RATE_HEADER_RE = re.compile(r"^(retry-after|(x-)?ratelimit-[a-z0-9-]{1,40})$")
+RATE_VALUE_RE = re.compile(r"^[0-9A-Za-z .,:;=+-]{1,64}$")
+
+
+def rate_headers(headers) -> dict:
+    """The rate-limit headers of a provider response (D121): `retry-after` and
+    `ratelimit-*` / `x-ratelimit-*`, lower-cased. A value is kept only when it
+    is short and made of digits, letters and date punctuation, so nothing that
+    could carry an account identifier is stored. Every other header is dropped."""
+    try:
+        items = list(headers.items())
+    except Exception:  # noqa: BLE001
+        return {}
+    out = {}
+    for k, v in items:
+        k, v = str(k).lower(), str(v).strip()
+        if RATE_HEADER_RE.match(k) and RATE_VALUE_RE.match(v):
+            out[k] = v
+    return dict(sorted(out.items()))
+
+
+def _probe_once(model: str, base_url: str) -> tuple[int, str, dict]:
     body = json.dumps({"model": model, "max_tokens": 1,
                        "messages": [{"role": "user", "content": "ok"}]}).encode()
     req = urllib.request.Request(
@@ -1100,14 +1455,15 @@ def _probe_once(model: str, base_url: str) -> tuple[int, str]:
                  "user-agent": "curl/8.5.0"})
     try:
         with urllib.request.urlopen(req, timeout=90) as r:
-            return r.status, ""
+            return r.status, "", rate_headers(getattr(r, "headers", None))
     except urllib.error.HTTPError as e:
+        hdr = rate_headers(e.headers)
         try:
-            return e.code, e.read(4096).decode("utf-8", "replace")
+            return e.code, e.read(4096).decode("utf-8", "replace"), hdr
         except Exception:  # noqa: BLE001
-            return e.code, ""
+            return e.code, "", hdr
     except Exception:  # noqa: BLE001
-        return 0, ""
+        return 0, "", {}
 
 
 def probe_detail(model: str, base_url: str, retries: int = 2, wait_s: float = PROBE_WAIT_S,
@@ -1120,10 +1476,12 @@ def probe_detail(model: str, base_url: str, retries: int = 2, wait_s: float = PR
     attempts = 0
     while True:
         attempts += 1
-        http, body = once(model, base_url)
+        res = once(model, base_url)
+        http, body = res[0], res[1]
         kind, hint = classify_probe(http, body)
         if kind in ("ok", "usage_window", "http_error") or attempts > retries:
-            return {"http": http, "kind": kind, "reset_hint": hint, "attempts": attempts}
+            return {"http": http, "kind": kind, "reset_hint": hint, "attempts": attempts,
+                    **({"rate_headers": res[2]} if len(res) > 2 else {})}
         sleep(wait_s)
 
 
@@ -1137,7 +1495,8 @@ def _probe_row(res) -> dict:
     interface) carries no kind and no statement."""
     if isinstance(res, dict):
         return {"probe_http": res["http"], "probe_kind": res["kind"],
-                "probe_reset_hint": res["reset_hint"], "probe_attempts": res["attempts"]}
+                "probe_reset_hint": res["reset_hint"], "probe_attempts": res["attempts"],
+                "probe_rate_headers": res.get("rate_headers") or {}}
     return {"probe_http": res}
 
 
@@ -1191,10 +1550,12 @@ def _row_spend(rows: list[dict], prices: dict, family: str | None = None) -> tup
     return (usd if priced else None), tok
 
 
-def run_agent_shard(cell, i, n, st, ref, a, budget, prices, launch, stopper=None) -> str:
+def run_agent_shard(cell, i, n, st, ref, a, budget, prices, launch, stopper=None,
+                    probe_fn=None, rechecks: dict | None = None) -> str:
     """Returns done | budget | quota | locked | nonprovider | stalled | failed:<rc> |
     wall | stop_file."""
     stopper = stopper or Stopper(None, None)
+    rechecks = {} if rechecks is None else rechecks
     path = REPO / shard_file(cell, i, n)
     worst_tok = ref["tokens_per_episode"]["max"]
     worst_usd = (ref["cost_usd_per_episode"] or {}).get("max")
@@ -1240,9 +1601,15 @@ def run_agent_shard(cell, i, n, st, ref, a, budget, prices, launch, stopper=None
                  "new_rows": len(new), "new_ok": n_ok,
                  "new_error_kinds": sorted({r.get("error_kind") or "error"
                                             for r in new if is_error(r)}),
+                 "new_refusals": new_refusals(new),
                  "spent_usd": round(budget.usd, 6), "spent_tokens": budget.tokens,
                  "retry_nonprovider": bool(a.retry_nonprovider)})
         if rc == EXIT_QUOTA:
+            if quota_recheck(cell, ref, new, a, probe_fn, rechecks):
+                stalled = 0 if n_ok else stalled + 1
+                if stalled >= 2:
+                    return "stalled"
+                continue
             return "quota"
         if rc == EXIT_LOCKED:
             return "locked"
@@ -1297,6 +1664,7 @@ def run_vlm_cell(cell, c, a, budget, prices, launch, stopper=None) -> str:
             budget.observe(cell["id"], *_row_spend([r], prices, "glm-flash"))
         quota = any("429" in str(r.get("error", "")) for r in new)
         journal({"cell": cell["id"], "batch": batch, "rc": rc, "new_ok": len(okrows),
+                 "new_refusals": new_refusals([r for r in new if r.get("status") != "ok"]),
                  "launch_wall_s": wall,
                  "charged_usd": round(batch * w_usd, 6), "charged_tokens": math.ceil(batch * w_tok),
                  "batch_usd": None if usd is None else round(usd, 6), "batch_tokens": tok,
@@ -1362,8 +1730,10 @@ def cmd_run(a, launch=_launch, probe_fn=probe_detail) -> int:
                  "workers": a.workers, "retry_nonprovider": bool(a.retry_nonprovider),
                  "canary": bool(getattr(a, "canary", False)), "head": _head(),
                  "max_wall_min": max_wall,
+                 "overload_rechecks": getattr(a, "overload_rechecks", 0) or 0,
                  "open_before": {c["id"]: plan[c["id"]]["missing"] for c in todo}})
     probed: set[str] = set()
+    rechecks: dict = {}  # D121: overload rechecks spent in this invocation
     outcomes: dict[str, str] = {}
     code = EXIT_OK
     for cell in todo:
@@ -1392,7 +1762,8 @@ def cmd_run(a, launch=_launch, probe_fn=probe_detail) -> int:
             else:
                 res = "done"
                 for (i, n), st in zip(cell["shards"], c["shards"], strict=True):
-                    r = run_agent_shard(cell, i, n, st, ref, a, budget, prices, launch, stopper)
+                    r = run_agent_shard(cell, i, n, st, ref, a, budget, prices, launch, stopper,
+                                        probe_fn, rechecks)
                     if r.startswith("dry_run:"):
                         res = r if res in ("done", "dry_run") else res + "+" + r.split(":")[1]
                     elif r not in ("done", "dry_run"):
@@ -1421,7 +1792,7 @@ def cmd_run(a, launch=_launch, probe_fn=probe_detail) -> int:
 
 
 # ----------------------------------------------------------------------- window
-def cmd_window(a, probe_fn=probe_detail, now=time.time) -> int:
+def cmd_window(a, probe_fn=probe_detail, now=time.time, sleep=time.sleep) -> int:
     """Without `--probe`: no model call, no credential. Prints the provider's
     last committed statement about its window and how it compares with the
     clock; exit 75 while the statement says the window is closed, 0 otherwise.
@@ -1434,12 +1805,27 @@ def cmd_window(a, probe_fn=probe_detail, now=time.time) -> int:
     if unknown:
         print(f"unknown cell(s): {unknown}", file=sys.stderr)
         return EXIT_USAGE
-    if not a.probe:
-        st = window_state()
-        t = _epoch(a.now) if a.now else now()
+    st = window_state()
+    t = _epoch(a.now) if a.now else now()
+    verdict = window_verdict(st, t)
+    wait_max = getattr(a, "wait_max_min", None)
+    waited = None
+    if wait_max is not None and verdict in ("closed_per_statement", "statement_expiring"):
+        # D121: one bounded wait, never a loop. Past the bound nothing is asked.
+        need = _epoch(st["last_statement"]["reset_latest_utc"]) - t
+        if wait_max < 0 or need > wait_max * 60:
+            print(json.dumps({"as_of_utc": _iso(t), "verdict": verdict, "asked": False,
+                              "wait_needed_s": int(need), "wait_max_min": wait_max,
+                              "not_before_utc": st["last_statement"]["reset_latest_utc"]},
+                             indent=1, sort_keys=True))
+            return EXIT_QUOTA
+        sleep(need)
+        waited, t = int(need), t + need
         verdict = window_verdict(st, t)
-        print(json.dumps({"as_of_utc": _iso(t), "verdict": verdict, **st}, indent=1,
-                         sort_keys=True))
+    if not a.probe:
+        print(json.dumps({"as_of_utc": _iso(t), "verdict": verdict,
+                          **({"waited_s": waited} if waited is not None else {}), **st},
+                         indent=1, sort_keys=True))
         return EXIT_QUOTA if verdict == "closed_per_statement" else EXIT_OK
     if not os.environ.get(KEY_ENV):
         print(f"{KEY_ENV} is not set: nothing probed, nothing written", file=sys.stderr)
@@ -1457,7 +1843,7 @@ def cmd_window(a, probe_fn=probe_detail, now=time.time) -> int:
     for (model, url), cells in targets.items():
         row = _probe_row(probe_fn(model, url))
         journal({"event": "window_probe", "cells": cells, "probe_model": model,
-                 "head": _head(), **row})
+                 "head": _head(), **({"waited_s": waited} if waited is not None else {}), **row})
         results.append({"model": model, "cells": cells, **row})
         if row["probe_http"] == 429:
             code = EXIT_QUOTA
@@ -1552,6 +1938,10 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--stop-file", default=None,
                    help=f"stop between launches (exit 6) when this file exists "
                         f"(default {STOP_FILE})")
+    r.add_argument("--overload-rechecks", type=int, default=2,
+                   help="after a launch that ended on 429 rows none of which names a usage "
+                        "window, ask the provider once and go on if it answers; at most this "
+                        "many times per invocation (0 = stop on every 429, as before D121)")
     r.add_argument("--retry-nonprovider", action="store_true",
                    help="retry cells whose last row is a non-provider error (disclose: D054)")
     q = sub.add_parser("prepare")
@@ -1566,7 +1956,16 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--now", default=None,
                    help="compare the statement with this UTC time (YYYY-MM-DDTHH:MM:SSZ) "
                         "instead of the clock")
+    w.add_argument("--wait-max-min", type=float, default=None,
+                   help="when the last committed statement says the window is closed: wait "
+                        "for its later reset bound if that is at most this many minutes away, "
+                        "otherwise exit 75 without asking the provider (D121)")
+    v = sub.add_parser("provenance")
+    v.add_argument("--verify-local", action="store_true",
+                   help="also compare trajectory files on this machine with committed digests")
     a = ap.parse_args(argv)
+    if a.cmd == "provenance":
+        return cmd_provenance(a)
     if a.cmd == "journal":
         return cmd_journal(a)
     if a.cmd == "window":

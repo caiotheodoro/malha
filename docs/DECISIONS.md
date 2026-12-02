@@ -8855,3 +8855,107 @@ head.
 Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
+
+## D144 (wave-9 lane `hf-proof-attack-vacuity`) — POST HOC: the vacuous control of the stale-release attacks starts from a refused state; the attacks on git's answer no longer depend on whether the committed proof lags; the offline proof is measured again from the commit the index names; a lagging row says how far (2026-12-02)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No episode was run or rescored,
+no provider was called, and no registered point, interval, decision or
+status changes. No number is repeated here; every count, digest and commit
+is printed by the commands named below from the committed files. Nothing
+was tagged, deposited, submitted, uploaded or opened as a pull request.
+
+Context. The wave-8 verifier's report lists two items as not blocking.
+`make hf-readiness-attacks` exited non-zero on one line,
+`proof_older_with_the_same_builder`, marked `vacuous`. And
+`make hf-readiness` read one row as `lagging`: the package section of
+`results/release/hf_offline_proof.json` was about an earlier commit than
+the index names. This entry is about those two items and nothing else.
+
+- **Why the control was vacuous.** It was written in D140 as a line of the
+  attack list whose change is nothing and whose expected status is
+  `lagging`. On a tree whose committed proof lags, the row is `lagging`
+  before and after, so the line shows nothing, which is what `vacuous`
+  says. It could not have been otherwise: a line that changes nothing has
+  no state to move from.
+- **A second defect, found while measuring again.** The three attacks on
+  what git says about the proof's commit (another line of work, a builder
+  that changed, a commit the clone lacks) and the control were applied
+  without moving the proof's commit. When the committed section names the
+  index's own commit, the row holds without asking git, so none of the
+  four could be seen. That state is the one `make hf-offline-proof`
+  leaves until the next `make release-refresh`. It was reached in this
+  lane: with the receipt measured again and the script of D140 unchanged,
+  the command reported those four lines as not seen. The test of D140
+  would have failed on such a tree for the same reason.
+- **Change to `scripts/hf_readiness.py`.** The list has two kinds of line.
+  An attack starts from the committed files and its row must refuse it. A
+  control names a refused state, which the script sets up on the copy;
+  the control then removes the cause and the row must accept it. Its
+  status before is the status in that refused state, so it moves whatever
+  the committed files say, and a control whose starting state is not
+  refused is itself reported `vacuous`. `proof_older_with_the_same_builder`
+  is such a control now (a builder that changed between the two commits,
+  then the same builders again), and one control is added (a lagging
+  proof measured again from the index's commit with the manifest's
+  digest). The three attacks on git's answer first put the proof at
+  another commit than the index's when it is not already. No attack is
+  removed, renamed or given another expected status; the test file holds
+  their names and requires each to be made and refused. The command
+  prints attacks and controls on separate lines and exits non-zero on a
+  line that is vacuous, not seen or not applicable, as before.
+- **The proof measured again.** `make hf-offline-proof` was run once in
+  this lane (its recipe, with the interpreter of an existing environment,
+  on two cores). `measure` builds the folder from the commit the
+  committed index names, so the package section is now about that commit
+  and `make hf-readiness` reads the row as `holds` at this lane's head.
+  The four builder hashes the receipt names are unchanged, and
+  `scripts/hf_readiness.py` is not one of them.
+- **Why the row will read `lagging` again, and what it then says.** The
+  receipt and its note are source paths under D107, so the commit that
+  carries a measurement has another source than the commit that was
+  measured; the next `make release-refresh` names the later one. D140
+  advised running the command before the source commit of the closing
+  order. That gives a section about the previous index's commit, a lag of
+  the whole wave, and it is what the verifier read. A `lagging` row now
+  says which case it is. `lag minimal`: the two commits differ, in source
+  paths, only by the two files the command writes; no receipt can be
+  closer while it is a source path. Otherwise the row counts the other
+  source paths that moved, names the first, and says whether the audited
+  folder and the index's have one commit-invariant digest. The status,
+  the verdict and the exit code of `make hf-readiness` do not change with
+  the lag, and the gate's requirement (the audit of the folder built from
+  the index's commit on the operator's machine) is unchanged.
+  `docs/HF_UPLOAD_RUNBOOK.md` states the order that gives the minimal lag.
+- **Tests.** `tests/test_hf_readiness.py`: the attacks of D140 by name;
+  controls start from another status than the one they end in; the old
+  form of the control is kept as a fixture and must be reported vacuous
+  and fail the command; attacks and controls are seen with the proof at
+  the index's commit and at an earlier one; the lag is read from a
+  scratch repository with the shape of the closing order; the two files
+  the proof writes are in no layer of D107.
+
+Not shown, and what remains. The order that gives the minimal lag was not
+walked on the real tree; only its reading is tested, on a scratch
+repository. The receipt is still a source path: making it a layer of D107,
+like the cross-gzip receipt, would let it be about the index's commit at a
+closed head, and that is a change to `scripts/release_ordering.py`, which
+both receipts hash; it is not made here. The attack list is still the one
+written in the script, and a state it does not name is not covered. This
+lane ran its own test file, `tests/test_hf_offline_proof.py`, the linter on
+the two files it edits and the cheap gates named in its report; it ran no
+full suite and no closing order. Its head is not closed under D107: a
+script, a test, a note and a receipt changed, so the indexes describe an
+earlier source, and after the integration's `make release-refresh` the row
+reads `lagging` with whatever lag the integration's order leaves. The
+PDFs, the arXiv manifest and the paper preflight were not rebuilt.
+
+Reversal clause: revert the commits of this lane to `scripts/hf_readiness.py`,
+`tests/test_hf_readiness.py`, `docs/HF_UPLOAD_RUNBOOK.md` and the Makefile
+help line; the control is then a line that changes nothing, and the command
+exits non-zero on a tree whose proof lags and reports four lines as not
+seen on a tree whose proof does not. Reverting the commit that measures
+the proof again restores the receipt and note of the wave-8 head; the row
+then reads `lagging` at this head. Neither reversal touches D079, D089,
+D095, D107, D114, D129 or D140.

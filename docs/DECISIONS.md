@@ -9912,3 +9912,146 @@ Reversal clause: remove the script, its test, the two generated files, the
 observation, the four Makefile targets and the line of `provenance-gate`
 that runs the check. Nothing else reads them; the package and the pack are
 unchanged and stand as D117 and D139 left them.
+
+## D154 — wave-9 integration: ten lanes merged, entries renumbered, wave 8 archived with the stored run of its pushed head, the open wave is wave 9 and its closing order is walked with the wrapper of D148 (2026-12-02)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input (`make frozen-gate`, with the append-only gate of
+D135). The integration ran no agent episode and rescored none; no provider was
+called; no registered point, interval, decision or status changes. Numbers are
+not repeated here. Nothing was tagged, uploaded, deposited, submitted or opened
+as a pull request. What was validated on the integrated tree, and what was not,
+is in `docs/W9_INTEGRATION_REPORT.md` and in the files under `results/ci/`.
+This entry does not say the wave-9 head is closed: that is what
+`make closure-fixedpoint-check CLOSURE_WAVE=w9` prints at the head you read,
+and the outcome of the closing run is in `results/ci/W9_CLOSING_OUTCOME.md` if
+that file is about this head, and nowhere if it is not.
+
+- **What was merged.** As merge commits on `hillclimb/w9-integrated-malha`,
+  each from the wave-8 head (`105bd1d23`), in this order:
+  `fp-blind-packet-completion`, `observe-final-receipt-closure`,
+  `hf-proof-attack-vacuity`, `window-tie-skip-reconciliation`,
+  `closure-fixedpoint-hardening`, `adversarial-release-paper-audit`,
+  `h5-counterfactual-decomposition`, `revenue-field-decision-analysis`,
+  `seed521-adoption-rootcause`, `preregv3-execution-certificate`.
+- **What was not merged.** No lane was rejected. No lane's copy of a layer
+  file of D107 was taken; the decision-range macro and the tag statement are
+  rebuilt once here.
+- **Renumbering.** Every lane appended an entry numbered D144. By the D067
+  rule they are numbered in merge order: D144 (`fp-blind-packet-completion`,
+  merged first and unchanged, because a live record it committed is refused
+  under another number and its packets are not in the tree), D145
+  (`observe-final-receipt-closure`), D146 (`hf-proof-attack-vacuity`), D147
+  (`window-tie-skip-reconciliation`), D148 (`closure-fixedpoint-hardening`),
+  D149 (`adversarial-release-paper-audit`), D150
+  (`h5-counterfactual-decomposition`), D151
+  (`revenue-field-decision-analysis`), D152 (`seed521-adoption-rootcause`),
+  D153 (`preregv3-execution-certificate`). Each of the nine was renumbered on
+  a preparation commit before its merge, in the entry and in every file of
+  the lane that states the number; generated files that state it were then
+  checked against, or rebuilt by, the lane's own script on the merged tree.
+  No entry merged before wave 9 was renumbered.
+- **Wave-8 verifier report.** Verdict `ready`, no blocking finding, so the
+  integration had none to close. Its non-blocking items: 1 and 2 (a vacuous
+  control, a lagging offline-proof row) are D146; 4 (the hosted run of the
+  pushed wave-8 head not stored) is D145, and the stored run is now also in
+  the archive of wave 8; 5 and 6 (the one-second tie, local skips against
+  hosted ones) are D147; 7, 8 and 9 (failed walks leave no trace, two
+  sessions in one clone, the tracked report does not state the outcome) are
+  D148, used for the first time on a real head by this integration; 3 (the
+  wave-7 record is not on the wave-7 branch) and 10 (open by design) are
+  unchanged.
+- **Wave 8 archived.** By the rules of `results/ci/README.md` for a later
+  wave: the files of the slot at the pushed wave-8 head are copied unchanged
+  to `results/ci/w8/`, the wave is in `ARCHIVE` of
+  `results/ci/receipt_index.py`, and its entry in `WAVES` of
+  `results/ci/closing_record.py` is pinned to the commit the receipts were
+  run on. `--check --wave w8` re-renders `results/ci/W8_CLOSING.md` byte for
+  byte. The observation of the hosted run of the pushed head and its two
+  receipts, stored by D145 under `results/ci/final_head/w8/`, are copied to
+  `results/ci/w8/` under the names `observe-final` uses; the files of D145
+  stay where they are and its check still reads them. The index, the
+  per-wave labels and the skip reconciliation (with the execution cover of
+  D147, which applies to archived receipts) were re-rendered.
+- **The open wave is wave 9; its pushed-head entry is derived, not typed.**
+  As in D141, the head is pushed after step 3 without its record and the
+  commit pushed there is entered in `PUSHED_HEAD` by a commit under
+  `results/ci/` only. In wave 8 that line was typed by hand once per walk;
+  here `results/ci/closure_fixedpoint.py` derives it from origin and enters
+  it once. Between the source commit and that commit the D132 test
+  `test_the_committed_script_types_no_author_and_imports_one_script` fails
+  by design and is not changed.
+- **The closing order is walked with the wrapper of D148.** D148 had dry-run
+  controls only. The report carries the stanza the wrapper requires; every
+  walk, a failed one included, is a row of `results/ci/walks/w9.jsonl`, and
+  the outcome is rendered from that ledger into
+  `results/ci/W9_CLOSING_OUTCOME.md`, which the step-5 record names by hash.
+  The tracked report therefore names the outcome file and types no outcome:
+  the report is source, and an edit of it after the receipts restarts the
+  order. If the wrapper fails on the real head in a way its tests did not
+  show, the order is finished with `results/ci/closure_runbook.py` (D133),
+  the head then fails `make closure-fixedpoint-check`, and the report
+  outside the repository says so; no check is edited to pass.
+- **Tests adapted, none loosened.** The scratch-repository tests of
+  `tests/test_closure_runbook.py` and `tests/test_closure_fixedpoint.py`
+  that exercise an open wave walk wave 9, since wave 8 is archived; no
+  assertion about what an archived wave may be is relaxed. One test of
+  `tests/test_closure_fixedpoint.py` changed the working directory without
+  restoring it, and in the full suite three later tests of
+  `tests/test_v22_analysis_scripts.py` then ran from a deleted directory and
+  failed on relative paths; it uses `monkeypatch.chdir` now, with no
+  assertion changed.
+- **Generated files that read another lane's file.** The D124 report lists
+  every script that reads either revenue field; `scripts/v3x_adoption_lineage.py`
+  (D152) reads both and is now listed. The owner package (D136), the
+  decision analysis (D151) and the seed-521 lineage (D152) hash that report
+  and were rebuilt: reader lists and input hashes only, no priced figure
+  moves. `results/v22/WRITERS.json` is `make writers-audit` rerun on the
+  merged step list (D150 added a step).
+- **Frozen-base record advanced.** `scripts/frozen_base.py advance` appended
+  the wave-8 head as pushed. The frozen paths are identical between the two
+  heads. Every lane reported the gate as stale for this reason and none
+  touched the record.
+- **Rebuilt once here, taken from no lane.** Decision-range macro and tag
+  statement, both PDFs (the date line of D149 and the macro changed their
+  source), the arXiv manifest, the `prereg-v3` certificate where an input it
+  hashes moved, then in the D107 order the release indexes, the paper
+  preflight and the cross-gzip receipt. The offline proof (a source path) is
+  measured again only if `make hf-offline-proof-check` says a builder script
+  it hashes changed; after the index step its package row reads `lagging`
+  again, as D146 states, and the minimal-lag order of
+  `docs/HF_UPLOAD_RUNBOOK.md` was not walked.
+- **`prereg-v3` is not pushed.** The certificate of D153 holds in all six
+  sections and its verdict is `no_push`: no owner decision is on file. A
+  repository on the integration machine, outside this clone, holds a local
+  tag `prereg-v3`; `scripts/prereg_v3_execution_certificate.py verify-local`
+  read it and reports the recorded tag object, peeling to the recorded
+  commit. That is identity of the object, which the certificate already
+  showed from the committed bytes; it is not the condition that is missing.
+  The missing condition is `results/provenance/prereg_v3_owner_decision.json`,
+  whose statement is the owner's acceptance, in the first person, of two
+  named findings of the release gates on the tagged history, and whose
+  `decided_by` and `decided_on` are "filled in by the owner and by nobody
+  else" (D117). The integration did not write that file for the owner, made
+  no tag, moved none and pushed none. With the file committed by the owner,
+  the order is the one D153 gives, and `make prereg-v3-certificate-gate`
+  must exit 0 before the owner's command.
+- **Not done.** Nothing is on Hugging Face. Nothing was submitted to arXiv
+  and no pull request was opened. No human false-positive verdict exists
+  (D144 builds and checks the packets; no reviewer has one). No open
+  frontier cell was advanced. The revenue-field choice is not made (D151
+  measures it; D152 drafts a one-line correction and applies none). Seed 521
+  is not adopted. Wave 6 has no record. The D150 table is not in the paper.
+  `make ci-final-head-check` is in no tier of `scripts/ci_validate.py`; it
+  runs inside the test step through `tests/test_final_head_evidence.py`.
+
+Reversal clause: revert the merge commit of a lane to withdraw it; the later
+numbers are not reused. To withdraw the archiving of wave 8, revert the
+commit that adds `results/ci/w8/` (the open entries are then waves 8 and 9
+again, and the runbook of D133 refuses wave 9 until wave 8 is archived).
+Reverting the commit that advances `results/provenance/frozen_bases.json`
+makes the gate report the record stale again. To withdraw the use of the
+wrapper of D148 for this wave, remove the stanza from the report in a source
+commit and walk the order again with `results/ci/closure_runbook.py`; the
+ledger rows already committed stay in history.

@@ -1,0 +1,362 @@
+{
+ "decision": "D163",
+ "evidential_status": "exploratory",
+ "generated_by": "scripts/fp_execution.py",
+ "holds_a_code_or_an_item": false,
+ "import_attacks": [
+  {
+   "detected": true,
+   "expected_check": "I01",
+   "id": "X01",
+   "what": "a file that is not a tar archive"
+  },
+  {
+   "detected": true,
+   "expected_check": "I01",
+   "id": "X02",
+   "what": "a member whose path leaves the return"
+  },
+  {
+   "detected": true,
+   "expected_check": "I01",
+   "id": "X03",
+   "what": "a member that is a link"
+  },
+  {
+   "detected": true,
+   "expected_check": "I02",
+   "id": "X04",
+   "what": "the archive is not the one with the stated hash"
+  },
+  {
+   "detected": true,
+   "expected_check": "I01",
+   "id": "X05",
+   "what": "one more file in the return (the other rater's sheet)"
+  },
+  {
+   "detected": true,
+   "expected_check": "I01",
+   "id": "X06",
+   "what": "a file left out of the return"
+  },
+  {
+   "detected": true,
+   "expected_check": "I04",
+   "id": "X07",
+   "what": "a file changed after packing, the manifest as it was"
+  },
+  {
+   "detected": true,
+   "expected_check": "I03",
+   "id": "X08",
+   "what": "a return made under another protocol hash"
+  },
+  {
+   "detected": true,
+   "expected_check": "I03",
+   "id": "X09",
+   "what": "a return made under another issued pin"
+  },
+  {
+   "detected": true,
+   "expected_check": "I03",
+   "id": "X10",
+   "what": "the rater verified the other role's packet"
+  },
+  {
+   "detected": true,
+   "expected_check": "I03",
+   "id": "X11",
+   "what": "no verified packet, and the coordinator did not allow that"
+  },
+  {
+   "detected": true,
+   "expected_check": "I06",
+   "id": "X12",
+   "what": "a code that is not in the codebook"
+  },
+  {
+   "detected": true,
+   "expected_check": "I06",
+   "id": "X13",
+   "what": "one character added to an issued claim"
+  },
+  {
+   "detected": true,
+   "expected_check": "I06",
+   "id": "X14",
+   "what": "two rows exchanged"
+  },
+  {
+   "detected": true,
+   "expected_check": "I06",
+   "id": "X15",
+   "what": "an attestation that is not signed"
+  },
+  {
+   "detected": true,
+   "expected_check": "I07",
+   "id": "X16",
+   "what": "an attestation dated before the last verdict"
+  },
+  {
+   "detected": true,
+   "expected_check": "I08",
+   "id": "X17",
+   "what": "a judged item without an event in the session log"
+  },
+  {
+   "detected": true,
+   "expected_check": "I08",
+   "id": "X18",
+   "what": "a session event that says another view was shown"
+  },
+  {
+   "detected": true,
+   "expected_check": "I09",
+   "id": "X19",
+   "what": "a judged item without an origin guess"
+  },
+  {
+   "detected": true,
+   "expected_check": "I09",
+   "id": "X20",
+   "what": "an origin guess that is none of the three answers"
+  },
+  {
+   "detected": true,
+   "expected_check": "I03",
+   "id": "X21",
+   "what": "the second rater's return imported as the first rater's"
+  },
+  {
+   "detected": true,
+   "expected_check": "I01",
+   "id": "X22",
+   "what": "a return imported under another rater's id"
+  },
+  {
+   "detected": true,
+   "expected_check": "I05",
+   "id": "X23",
+   "what": "a return under an id that names a model"
+  },
+  {
+   "detected": true,
+   "expected_check": "I05",
+   "id": "X24",
+   "what": "a dry-run id, the destination taken to be the repository's"
+  },
+  {
+   "detected": true,
+   "expected_check": "I10",
+   "id": "X25",
+   "what": "the rater's sheet is already in place"
+  },
+  {
+   "detected": true,
+   "expected_check": "I10",
+   "id": "X26",
+   "what": "a lock that names the rater exists"
+  },
+  {
+   "detected": true,
+   "expected_check": "I10",
+   "id": "X27",
+   "what": "a closure that names the rater exists"
+  }
+ ],
+ "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "kind": "execution_dry_run",
+ "label_on_every_filled_row": "DRY RUN placeholder written by scripts/fp_execution.py; not a verdict, not a review, no person judged anything",
+ "n_files_written_there": 163,
+ "ok": true,
+ "packet_check_in_the_returns": "supplied by the dry run as the digest the protocol manifest expects; no packet was built here (the packets with real scan images are D144's record)",
+ "pattern": "mixed (D137): each rater's code is a hash of a fixed string, the rater id and the item id (the pattern of D116)",
+ "placeholder_ids": [
+  "dryrun_first",
+  "dryrun_second",
+  "dryrun_third"
+ ],
+ "plan_sha256": "7fef30ab5be06dba69ee3670ec994ebfe488e8e3688ef95112fc04b11c2be7c7",
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "reading_controls": [
+  {
+   "as_expected": true,
+   "id": "R01",
+   "what": "the second rater repeats the first: both bounds, the resolved and the second-rater reading equal the filed one"
+  },
+  {
+   "as_expected": true,
+   "id": "R02",
+   "what": "the first says not defensible everywhere, the second defensible: the lower bound is the filed share (0), the upper is above it in every cell with a shared item, and the resolved and second-rater readings equal the upper"
+  },
+  {
+   "as_expected": true,
+   "id": "R03",
+   "what": "every item `undecidable`: the filed share is 0 and the A1 reading is 1 in every cell, and one rater gives no bound, no resolved and no second reading"
+  },
+  {
+   "as_expected": true,
+   "id": "R04",
+   "what": "hash codes for both: lower <= filed <= upper <= upper with A1 in every cell"
+  },
+  {
+   "as_expected": true,
+   "id": "R05",
+   "what": "defensible in the first half of the sheet and not in the second: the position p is at its smallest possible value"
+  },
+  {
+   "as_expected": true,
+   "id": "R06",
+   "what": "one code everywhere: no position p is given"
+  },
+  {
+   "as_expected": true,
+   "id": "R07",
+   "what": "the same planted sheet: the first half reads 1 and the second 0 in every cell either half covers"
+  }
+ ],
+ "schema": "malha-v22-fp-execution-1",
+ "stages": [
+  {
+   "id": "E01",
+   "ok": true,
+   "what": "each placeholder rater works in a directory that holds no file of the other"
+  },
+  {
+   "id": "E02",
+   "ok": true,
+   "what": "a return is one archive whose bytes depend on its files only (packed twice, the same hash)"
+  },
+  {
+   "id": "E03",
+   "ok": true,
+   "what": "packing refuses a sheet the import would refuse (an unsigned attestation)"
+  },
+  {
+   "id": "E04",
+   "ok": true,
+   "what": "both returns are accepted, and every file in place has the rater's bytes"
+  },
+  {
+   "id": "E05",
+   "ok": true,
+   "what": "a second import of an accepted return is refused (I10)"
+  },
+  {
+   "id": "E06",
+   "ok": true,
+   "what": "the intake check finds no error in the imported sheets"
+  },
+  {
+   "id": "E07",
+   "ok": true,
+   "what": "after the lock the same return is refused (I10)"
+  },
+  {
+   "id": "E08",
+   "ok": true,
+   "what": "the placeholder sheets disagree across the defensible boundary on some items and within it on others, so both kinds are exercised"
+  },
+  {
+   "id": "E09",
+   "ok": true,
+   "what": "one disagreement across the boundary left open: `adjudicate` stops, `leave` does not, and both count it"
+  },
+  {
+   "id": "E10",
+   "ok": true,
+   "what": "a disagreement within the boundary left open does not stop `adjudicate`; the ones across it, settled by the third person, are counted as such"
+  },
+  {
+   "id": "E11",
+   "ok": true,
+   "what": "a resolution by a third person who is not the adjudicator the owner named is an error"
+  },
+  {
+   "id": "E12",
+   "ok": true,
+   "what": "the reconciliation check of D082 finds no error in the worksheet"
+  },
+  {
+   "id": "E13",
+   "ok": true,
+   "what": "the review closes, the trail is sealed against the closure, and the trail verifies"
+  },
+  {
+   "id": "E14",
+   "ok": true,
+   "what": "the readings are refused before the closure and computed after it, for every cell of the key, under the committed plan"
+  },
+  {
+   "id": "E15",
+   "ok": true,
+   "what": "the readings are refused once a file changed after the closure"
+  },
+  {
+   "id": "E16",
+   "ok": true,
+   "what": "the repository's verdict, reconciliation and guess directories are as they were, and `verify` says not_started"
+  }
+ ],
+ "status": "post_hoc",
+ "trail": {
+  "controls": [
+   {
+    "detected": true,
+    "id": "T01",
+    "what": "a rater's sheet changed after the closure"
+   },
+   {
+    "detected": true,
+    "id": "T02",
+    "what": "the last entry cut off the trail"
+   },
+   {
+    "detected": true,
+    "id": "T03",
+    "what": "the trail rewritten whole with every hash recomputed"
+   },
+   {
+    "detected": true,
+    "id": "T04",
+    "what": "the closure edited after the seal"
+   },
+   {
+    "detected": true,
+    "id": "T05",
+    "what": "the anchor removed from a closed review"
+   },
+   {
+    "detected": true,
+    "id": "T06",
+    "what": "the trail read as a real review's (another starting hash)"
+   },
+   {
+    "detected": true,
+    "id": "T07",
+    "what": "a second seal is refused"
+   },
+   {
+    "detected": true,
+    "id": "T08",
+    "what": "an entry appended after the seal"
+   }
+  ],
+  "every_entry_carries_the_dry_run_label": true,
+  "n_entries": 7,
+  "steps": [
+   "IMPORT",
+   "IMPORT",
+   "S09",
+   "S10",
+   "S11",
+   "S12",
+   "S13"
+  ]
+ },
+ "what": "the return, the trail, the adjudication count and the plan's readings, run by a program on placeholder codes with each rater in a directory of its own; says nothing about any claim or arm",
+ "written_in": "a temporary directory, deleted"
+}

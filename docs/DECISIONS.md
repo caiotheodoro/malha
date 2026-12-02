@@ -10489,3 +10489,133 @@ entry adds to `docs/CI-COVERAGE.md`. Nothing else reads them; D127 and D147
 are untouched and stay in force. If the record is found not to hold on a
 later replay of the same commit, the record stays in history and a dated
 entry says which of the two is wrong.
+
+## D159 (wave-10 lane `h5-guard-sensitivity-hardening`) — POST HOC: the guards of the D150 build are a table with a kind each; an unreadable field or an empty slice is a guard that does not hold; one guard is added for a sentence D150 already carried; a second script mutates the artifact and the rows and records what is refused, what requires rewording and what is accepted, all of it still post hoc (2026-12-02)
+
+Post-freeze entry, exploratory, continuing D150 and answering item 6 of the
+wave-9 verifier's non-blocking list ("D150 guards stop the build unless the
+expected readings hold; stated as post hoc, but they would need rewording if
+rows ever changed"). No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No committed row is edited; every mutation below is made
+in memory. No episode was run and no agent or API was called. The two outputs
+of D150 (`results/v22/posthoc_h5_counterfactual/`) are byte for byte what they
+were: the guards are not part of the artifact, and `make
+h5-counterfactual-check` was run on this tree. D150's text is not edited. If
+the integration renumbers this entry, the lane name in the heading identifies
+it; the script and its artifact name the lane and not the number.
+
+- **Why.** The D150 build stops with `prose guard: ...` when a direction the
+  entry states in words is no longer what the build gives. That is the right
+  behaviour and it stays. What was missing: nothing said which changes reach
+  a guard at all, what a stopped build is supposed to lead to, or how close
+  each guard is to stopping; a field the guards read that was absent or null
+  ended in a traceback instead of a named guard; and three count guards held
+  over an empty slice.
+- **Three outcomes** (the `outcomes` field of
+  `results/v22_h5_guard_sensitivity/guard_sensitivity.json`). *Refused*: an
+  assertion inside `analyse()` stops the build before any guard is read,
+  because the inputs disagree with each other or with the registered
+  analysis; no entry makes that pass, the inputs have to be made consistent.
+  *Requires rewording*: the analysis completes and a guard does not hold;
+  nothing is written, and the route is a new dated entry that states the new
+  reading and changes the guard in the same commit. *Accepted*: the analysis
+  completes and every guard holds; outputs that differ from the committed
+  bytes are stale under `--check` and are rebuilt, and no sentence of D150
+  changes. In all three the readings stay post hoc and the registered H5 is
+  not touched; no guard reads the status or the registered contrast, so a
+  guard that holds promotes nothing.
+- **What changed in `scripts/posthoc_h5_counterfactual.py`.** The guards are
+  a table (`GUARDS`): an id, a kind, the message, one predicate over the
+  artifact. `guards()` returns the same messages as before. The kinds
+  (`GUARD_KINDS`) are an exact count over the cell, the reading of an
+  interval against zero, and a point or an interval end against a stated
+  threshold. `guard_report()` evaluates every guard and turns an absent,
+  null or mistyped field into that guard not holding, with the field error
+  in the message. A stopped build now also prints each failing guard's id
+  and kind and the route above (`GUARD_ROUTE`). The guards are not weakened:
+  every message the wave-9 build could print is still a guard, in the same
+  order, with the same comparison (`tests/test_h5_guard_sensitivity.py`
+  lists them), and `--no-guards` still writes nothing. Three things are
+  stricter. The three guards over date defects and the guard over worlds no
+  longer hold when the count they range over is zero: "from none to all" and
+  "in every world" said nothing over an empty slice and passed. A new guard,
+  `semantic_slice_every_interval`, holds the sentence "the semantic slice
+  favours the agent under each of the four intervals", of which only the
+  percentile interval had a guard. And a predicate that does not evaluate to
+  a truth value does not hold.
+- **Margins** (`guards[].margin`). For every guard, the distance of the
+  committed artifact from the value at which it stops holding, read off the
+  fields the guard reads: in the units of the field, and over the width of
+  the interval concerned. A count guard has no slack and says how many items
+  it counts. `guards_nearest_their_threshold` orders the others. It is a
+  distance, not a probability of failing on new data, and the artifact says
+  so. Read it before leaning on a sentence of D150: the guards nearest their
+  threshold are the sentences a small change of rows would send to a new
+  entry first.
+- **Artifact mutations** (`artifact_mutations`). The committed artifact is
+  edited in one place and the guards are read. Three groups. One edit per
+  clause of each guard, moving a field to the threshold the guard names or
+  by one unit: each stops the guard of that sentence and no other (the
+  percentile reading of the semantic slice stops two, because two sentences
+  read it). Edits the guards are meant to let through: every term scaled,
+  one more defect or world read like the others, a class or a recall row
+  added later, the per-class recall readings unresolved, the unguarded
+  resample shares reversed, the share's point and lower end moved half way
+  to their thresholds, texts and limits edited; none stops a guard. Absent,
+  empty or malformed fields: each stops the guards that read them and none
+  raises. `guards_without_one` is required to be empty.
+- **Row mutations** (`row_mutations`). The rows `analyse()` loads are edited
+  in memory and the whole analysis is run again, assertions included. Rows
+  outside the H5 cell and its companion cell (a pool or an arm run later,
+  the other scan conditions) are accepted and give the committed bytes. A
+  row of the H5 cell that changes, a world dropped, an episode duplicated or
+  a changed D065 row is refused by an assertion, never handed to a guard;
+  the artifact names the assertion. Rows of the companion cell reach the
+  guards: one episode missing one class it had matched is accepted and
+  makes the outputs stale; the agent losing its findings of the semantic
+  classes there, or the frozen floor its date findings, requires rewording,
+  and the artifact names the guards.
+- **What this says about the verifier's item.** The rows of the H5 cell
+  cannot evolve under D150 at all: they are held by the registered analysis
+  and by the D065 and D126 artifacts, and D150's reversal clause already
+  says that a new slice replaces these readings instead of rebuilding them.
+  Rows elsewhere do not reach the artifact. The companion cell does, and
+  there the guards separate a change of size, which needs a rebuild, from a
+  change of direction, which needs an entry. That separation is the
+  intended one and is now tested; no guard was relaxed to make a rebuild
+  easier.
+- **Declared after the fact.** Each mutation declares its outcome and the
+  script exits non-zero when the observed one differs. The declarations
+  were written after a first build was seen, and one row mutation was
+  replaced after that build showed it changed nothing (the finding it
+  removed was not the one that matched the defect). They are a regression
+  test of the guards, not a prediction.
+- **Commands.** `make h5-guard-sensitivity` writes
+  `results/v22_h5_guard_sensitivity/guard_sensitivity.json` and `SUMMARY.md`
+  (`scripts/posthoc_h5_guard_sensitivity.py`; one run of the D150 analysis
+  per row mutation, minutes on one core); `make h5-guard-sensitivity-check` rebuilds
+  both in memory and compares. `tests/test_h5_guard_sensitivity.py` reads
+  the committed artifact, reruns every artifact mutation and one refused
+  row mutation, and holds this entry.
+- **Not done here.** The outputs are outside `results/v22/` and the script
+  is not a step of `scripts/rebuild_v22.sh`, so the writers report and the
+  D131 chain are unchanged and neither check target is in a CI tier; adding
+  them is the integration's choice. The guards of the other post hoc
+  scripts that stop with `prose guard:` (D126 and earlier) keep their flat
+  form. The paper, the README and `docs/REPRODUCTION.md` are not edited.
+- **Limits.** Those of the artifact's `limits` field: post hoc, and about a
+  post hoc build, so no reading of D150 is strengthened; an artifact
+  mutation moves one field where rows would move several; the guards are
+  reached through rows only from the companion cell; the edits are
+  counterfactuals in memory, since the episode files are sealed; a margin
+  is not a probability.
+
+Reversal clause: delete `scripts/posthoc_h5_guard_sensitivity.py`,
+`results/v22_h5_guard_sensitivity/`, `tests/test_h5_guard_sensitivity.py`,
+the two Makefile targets and the pointer in `docs/HANDOFF.md`. To go back to
+the flat guard function, restore `guards()` in
+`scripts/posthoc_h5_counterfactual.py` from the commit before this entry; the
+D150 outputs do not change either way. Removing the stricter clauses (empty
+slice, the four intervals) is a weakening and needs its own entry saying
+why. Nothing registered and no other artifact depends on any of this.

@@ -1,0 +1,319 @@
+{
+ "a_file_in_both_packets": {
+  "n_files_in_both_packets": 190,
+  "n_with_different_bytes": 0
+ },
+ "decision": "D144",
+ "evidential_status": "a record that on one machine the two rater packets, built from regenerated worlds, passed the checks listed and that each listed damage was reported. It holds no verdict and no result about any arm; nobody read a packet",
+ "generated_by": "scripts/fp_packet_completion.py live --packets <dir>",
+ "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "kind": "live_packet_checks",
+ "limits": "one run on one machine. The archive hash is a function of the packet's files and of the tar header as Python's tarfile writes it; the scan images come from the regenerated worlds, so another machine gets the same archive only if its images are the ones the evidence recorded, which the packet check tests. The packets and archives are not committed; no per-page hash is recorded (D102). The search for names and paths in an image reads bytes, not pixels: what is printed on a scanned document is the evidence itself and is not searched",
+ "observed_on": {
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "system": "Linux"
+ },
+ "ok": true,
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "roles": {
+  "first": {
+   "archive": {
+    "format": "tar (USTAR), not compressed",
+    "n_bytes": 123054080,
+    "n_members": 443,
+    "same_bytes_from_a_copy_with_other_times_and_order": true,
+    "sha256": "90e5d4b4c2f0561cad8bec81f38c3320ac5f21c779f4795c2c78ffc6001cb798",
+    "unpacked_again_it_verifies": true,
+    "unpacked_listing_equals_the_protocol_manifest": true
+   },
+   "archive_controls": [
+    {
+     "damage": "one bit of the archive changed, the stated hash given",
+     "id": "A01",
+     "refused": true
+    },
+    {
+     "damage": "the same archive with no hash given: the packet check must refuse it",
+     "id": "A02",
+     "refused": true
+    },
+    {
+     "damage": "the archive cut in half",
+     "id": "A03",
+     "refused": true
+    },
+    {
+     "damage": "a member that leaves the directory",
+     "id": "A04",
+     "refused": true
+    },
+    {
+     "damage": "a member outside `packet/`",
+     "id": "A05",
+     "refused": true
+    },
+    {
+     "damage": "a member that is a link",
+     "id": "A06",
+     "refused": true
+    },
+    {
+     "damage": "the other rater's archive",
+     "id": "A07",
+     "refused": true
+    },
+    {
+     "damage": "a well-formed archive of the packet with a key file added",
+     "id": "A08",
+     "refused": true
+    },
+    {
+     "damage": "none: the archive as written (must be accepted)",
+     "id": "A00",
+     "refused": false
+    }
+   ],
+   "content": {
+    "n_files_of_another_kind": 0,
+    "n_images_with": {},
+    "n_images_with_chunk_type": {
+     "IDAT": 222,
+     "IEND": 222,
+     "IHDR": 222
+    },
+    "n_key_values_searched_for": 37,
+    "n_links": 0,
+    "n_pages": 218,
+    "n_pages_not_the_blind_view": 0,
+    "n_scan_images": 222,
+    "n_text_files": 221,
+    "n_text_files_with": {},
+    "ok": true
+   },
+   "content_controls": [
+    {
+     "content_check_refuses": true,
+     "damage": "a text chunk naming an arm put into a scan image, checksums right",
+     "id": "C01",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "a text chunk holding a local path",
+     "id": "C02",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "one bit of the image data changed",
+     "id": "C03",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "bytes appended after the image",
+     "id": "C04",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "a local path written on a page",
+     "id": "C05",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "a value of the key written on a page",
+     "id": "C06",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "a rule identifier written on a page",
+     "id": "C07",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "a page showing the claim as issued instead of the blind view",
+     "id": "C08",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": false,
+     "damage": "none: the packet after every damage is undone (must be accepted)",
+     "id": "C00",
+     "packet_check_refuses": false,
+     "reported": false
+    }
+   ],
+   "ok": true,
+   "packet_check": {
+    "n_files_present": 442,
+    "ok": true,
+    "sha256_of_listing": "3a84bbc01cb317092918dce5bbf3c0836d7688803e87d443fe8e6ff3c7507468",
+    "sha256_of_listing_in_protocol_manifest": "3a84bbc01cb317092918dce5bbf3c0836d7688803e87d443fe8e6ff3c7507468"
+   },
+   "sheet": "primary"
+  },
+  "second": {
+   "archive": {
+    "format": "tar (USTAR), not compressed",
+    "n_bytes": 61552640,
+    "n_members": 193,
+    "same_bytes_from_a_copy_with_other_times_and_order": true,
+    "sha256": "4aa6c0fe36c9051aa67f0acc196487219a7d3def5af0ea515972980f01d1dded",
+    "unpacked_again_it_verifies": true,
+    "unpacked_listing_equals_the_protocol_manifest": true
+   },
+   "archive_controls": [
+    {
+     "damage": "one bit of the archive changed, the stated hash given",
+     "id": "A01",
+     "refused": true
+    },
+    {
+     "damage": "the same archive with no hash given: the packet check must refuse it",
+     "id": "A02",
+     "refused": true
+    },
+    {
+     "damage": "the archive cut in half",
+     "id": "A03",
+     "refused": true
+    },
+    {
+     "damage": "a member that leaves the directory",
+     "id": "A04",
+     "refused": true
+    },
+    {
+     "damage": "a member outside `packet/`",
+     "id": "A05",
+     "refused": true
+    },
+    {
+     "damage": "a member that is a link",
+     "id": "A06",
+     "refused": true
+    },
+    {
+     "damage": "the other rater's archive",
+     "id": "A07",
+     "refused": true
+    },
+    {
+     "damage": "a well-formed archive of the packet with a key file added",
+     "id": "A08",
+     "refused": true
+    },
+    {
+     "damage": "none: the archive as written (must be accepted)",
+     "id": "A00",
+     "refused": false
+    }
+   ],
+   "content": {
+    "n_files_of_another_kind": 0,
+    "n_images_with": {},
+    "n_images_with_chunk_type": {
+     "IDAT": 105,
+     "IEND": 105,
+     "IHDR": 105
+    },
+    "n_key_values_searched_for": 37,
+    "n_links": 0,
+    "n_pages": 85,
+    "n_pages_not_the_blind_view": 0,
+    "n_scan_images": 105,
+    "n_text_files": 88,
+    "n_text_files_with": {},
+    "ok": true
+   },
+   "content_controls": [
+    {
+     "content_check_refuses": true,
+     "damage": "a text chunk naming an arm put into a scan image, checksums right",
+     "id": "C01",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "a text chunk holding a local path",
+     "id": "C02",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "one bit of the image data changed",
+     "id": "C03",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "bytes appended after the image",
+     "id": "C04",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "a local path written on a page",
+     "id": "C05",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "a value of the key written on a page",
+     "id": "C06",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "a rule identifier written on a page",
+     "id": "C07",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": true,
+     "damage": "a page showing the claim as issued instead of the blind view",
+     "id": "C08",
+     "packet_check_refuses": true,
+     "reported": true
+    },
+    {
+     "content_check_refuses": false,
+     "damage": "none: the packet after every damage is undone (must be accepted)",
+     "id": "C00",
+     "packet_check_refuses": false,
+     "reported": false
+    }
+   ],
+   "ok": true,
+   "packet_check": {
+    "n_files_present": 192,
+    "ok": true,
+    "sha256_of_listing": "029de021ea7861881cdc1692204a576db9ce34bf901d2403869b3a8e99651996",
+    "sha256_of_listing_in_protocol_manifest": "029de021ea7861881cdc1692204a576db9ce34bf901d2403869b3a8e99651996"
+   },
+   "sheet": "reliability"
+  }
+ },
+ "schema": "malha-v22-fp-packet-completion-1",
+ "status": "post_hoc"
+}

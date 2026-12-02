@@ -1,0 +1,221 @@
+{
+ "decision": "D137",
+ "evidential_status": "a record that on one machine both rater packets were built from regenerated worlds, equalled the digest the protocol manifest expects, and failed verification under each listed damage. It holds no verdict and no result about any arm; nobody read a packet",
+ "generated_by": "scripts/fp_machine_dry_run.py packets --pool <scratch>",
+ "kind": "role_packet_receipt",
+ "limits": "one run on one machine; it does not show that another machine or another Tesseract build produces the same images. The packets were deleted or left in a scratch directory; none is committed. No per-page hash is recorded (D102). Offline, `verify` only checks that this record is about the protocol manifest as committed now",
+ "observed_on": {
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "system": "Linux",
+  "tesseract_version": "5.5.5"
+ },
+ "ok": true,
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "review_screens_with_the_worlds_at_hand": {
+  "first": {
+   "n_image_lines": 254,
+   "n_image_lines_identical_to_the_evidence": 254,
+   "n_items_rendered": 218,
+   "n_worlds_not_regenerated": 0,
+   "ok": true
+  },
+  "second": {
+   "n_image_lines": 109,
+   "n_image_lines_identical_to_the_evidence": 109,
+   "n_items_rendered": 85,
+   "n_worlds_not_regenerated": 0,
+   "ok": true
+  }
+ },
+ "roles": {
+  "first": {
+   "damage": [
+    {
+     "damage": "one byte appended to a page",
+     "id": "K01",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_differing"
+    },
+    {
+     "damage": "one byte appended to a scan image",
+     "id": "K02",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_differing"
+    },
+    {
+     "damage": "a page removed",
+     "id": "K03",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_missing"
+    },
+    {
+     "damage": "a scan image removed",
+     "id": "K04",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_missing"
+    },
+    {
+     "damage": "a page of the other rater's packet added",
+     "id": "K05",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_not_expected"
+    },
+    {
+     "damage": "a file named like the key added",
+     "id": "K06",
+     "refused": true,
+     "reported": true,
+     "reported_under": "forbidden_files"
+    },
+    {
+     "damage": "a truth directory added",
+     "id": "K07",
+     "refused": true,
+     "reported": true,
+     "reported_under": "forbidden_files"
+    },
+    {
+     "damage": "an arm or model name written into a page",
+     "id": "K08",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_naming_an_arm_or_model"
+    },
+    {
+     "damage": "the handout replaced by the other rater's",
+     "id": "K09",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_differing"
+    },
+    {
+     "damage": "the packet's own manifest names the other role",
+     "id": "K10",
+     "refused": true,
+     "reported": true,
+     "reported_under": "packet_says_role"
+    }
+   ],
+   "n_damage": 10,
+   "n_damage_refused": 10,
+   "n_files_differing": 0,
+   "n_files_expected": 442,
+   "n_files_missing": 0,
+   "n_files_naming_an_arm_or_model": 0,
+   "n_files_not_expected": 0,
+   "n_files_present": 442,
+   "n_files_with_a_wrapper_word": 0,
+   "n_forbidden_files": 0,
+   "n_scan_images": 222,
+   "n_worlds": 97,
+   "n_worlds_equal_to_committed_manifest": 97,
+   "ok": true,
+   "sha256_of_listing": "3a84bbc01cb317092918dce5bbf3c0836d7688803e87d443fe8e6ff3c7507468",
+   "sha256_of_listing_in_protocol_manifest": "3a84bbc01cb317092918dce5bbf3c0836d7688803e87d443fe8e6ff3c7507468",
+   "sheet": "primary",
+   "the_other_raters_packet_is_refused": true,
+   "verifies_again_after_every_damage_is_undone": true
+  },
+  "second": {
+   "damage": [
+    {
+     "damage": "one byte appended to a page",
+     "id": "K01",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_differing"
+    },
+    {
+     "damage": "one byte appended to a scan image",
+     "id": "K02",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_differing"
+    },
+    {
+     "damage": "a page removed",
+     "id": "K03",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_missing"
+    },
+    {
+     "damage": "a scan image removed",
+     "id": "K04",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_missing"
+    },
+    {
+     "damage": "a page of the other rater's packet added",
+     "id": "K05",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_not_expected"
+    },
+    {
+     "damage": "a file named like the key added",
+     "id": "K06",
+     "refused": true,
+     "reported": true,
+     "reported_under": "forbidden_files"
+    },
+    {
+     "damage": "a truth directory added",
+     "id": "K07",
+     "refused": true,
+     "reported": true,
+     "reported_under": "forbidden_files"
+    },
+    {
+     "damage": "an arm or model name written into a page",
+     "id": "K08",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_naming_an_arm_or_model"
+    },
+    {
+     "damage": "the handout replaced by the other rater's",
+     "id": "K09",
+     "refused": true,
+     "reported": true,
+     "reported_under": "files_differing"
+    },
+    {
+     "damage": "the packet's own manifest names the other role",
+     "id": "K10",
+     "refused": true,
+     "reported": true,
+     "reported_under": "packet_says_role"
+    }
+   ],
+   "n_damage": 10,
+   "n_damage_refused": 10,
+   "n_files_differing": 0,
+   "n_files_expected": 192,
+   "n_files_missing": 0,
+   "n_files_naming_an_arm_or_model": 0,
+   "n_files_not_expected": 0,
+   "n_files_present": 192,
+   "n_files_with_a_wrapper_word": 0,
+   "n_forbidden_files": 0,
+   "n_scan_images": 105,
+   "n_worlds": 58,
+   "n_worlds_equal_to_committed_manifest": 58,
+   "ok": true,
+   "sha256_of_listing": "029de021ea7861881cdc1692204a576db9ce34bf901d2403869b3a8e99651996",
+   "sha256_of_listing_in_protocol_manifest": "029de021ea7861881cdc1692204a576db9ce34bf901d2403869b3a8e99651996",
+   "sheet": "reliability",
+   "the_other_raters_packet_is_refused": true,
+   "verifies_again_after_every_damage_is_undone": true
+  }
+ },
+ "schema": "malha-v22-fp-machine-dry-run-1",
+ "status": "post_hoc"
+}

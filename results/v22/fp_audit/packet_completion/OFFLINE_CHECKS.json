@@ -1,0 +1,540 @@
+{
+ "answer_sheet": {
+  "label_on_every_filled_row": "DRY RUN placeholder written by scripts/fp_packet_completion.py; not a verdict, not a judgment",
+  "ok": true,
+  "placeholder_id": "dryrun_packet_completion",
+  "schema_file": "results/v22/fp_audit/packet_completion/ANSWER_SHEET_SCHEMA.json",
+  "schema_id": "malha-v22-fp-answer-sheet-1",
+  "schema_sha256": "f6f1bf74881786698801fd89a7264c2808bcc44ffd457ca94d1a8f6372c54765",
+  "sheets": {
+   "primary": {
+    "accepted": [
+     {
+      "intake_check_accepts": true,
+      "schema_accepts": true,
+      "what": "the issued sheet, nothing filled"
+     },
+     {
+      "intake_check_accepts": true,
+      "schema_accepts": true,
+      "what": "every row filled with a placeholder code and the label"
+     }
+    ],
+    "defects": [
+     {
+      "defect": "a column removed",
+      "id": "S01",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a column added",
+      "id": "S02",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "two columns exchanged",
+      "id": "S03",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a code outside the codebook",
+      "id": "S04",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a judged row without a date",
+      "id": "S05",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a date that is not YYYY-MM-DD",
+      "id": "S06",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a judged row that does not say what was opened",
+      "id": "S07",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a judged row under another auditor's id",
+      "id": "S08",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a row removed",
+      "id": "S09",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a row twice",
+      "id": "S10",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "two rows exchanged",
+      "id": "S11",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "one character added to an issued claim",
+      "id": "S12",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an issued citation altered",
+      "id": "S13",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an item id that is not on the sheet",
+      "id": "S14",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "no attestation beside a judged sheet",
+      "id": "S15",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation with an answer left null",
+      "id": "S16",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation that does not say a person judged",
+      "id": "S17",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation about the other sheet",
+      "id": "S18",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation signed on something that is not a date",
+      "id": "S19",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation that is not JSON",
+      "id": "S20",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation under another id",
+      "id": "S21",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a file named after a model",
+      "id": "S22",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "the placeholder sheet taken to be in the repository's verdict directory",
+      "id": "S23",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     }
+    ],
+    "n_defects": 23,
+    "n_defects_refused_by_both": 23,
+    "n_rows": 218,
+    "ok": true
+   },
+   "reliability": {
+    "accepted": [
+     {
+      "intake_check_accepts": true,
+      "schema_accepts": true,
+      "what": "the issued sheet, nothing filled"
+     },
+     {
+      "intake_check_accepts": true,
+      "schema_accepts": true,
+      "what": "every row filled with a placeholder code and the label"
+     }
+    ],
+    "defects": [
+     {
+      "defect": "a column removed",
+      "id": "S01",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a column added",
+      "id": "S02",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "two columns exchanged",
+      "id": "S03",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a code outside the codebook",
+      "id": "S04",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a judged row without a date",
+      "id": "S05",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a date that is not YYYY-MM-DD",
+      "id": "S06",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a judged row that does not say what was opened",
+      "id": "S07",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a judged row under another auditor's id",
+      "id": "S08",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a row removed",
+      "id": "S09",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a row twice",
+      "id": "S10",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "two rows exchanged",
+      "id": "S11",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "one character added to an issued claim",
+      "id": "S12",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an issued citation altered",
+      "id": "S13",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an item id that is not on the sheet",
+      "id": "S14",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "no attestation beside a judged sheet",
+      "id": "S15",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation with an answer left null",
+      "id": "S16",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation that does not say a person judged",
+      "id": "S17",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation about the other sheet",
+      "id": "S18",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation signed on something that is not a date",
+      "id": "S19",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation that is not JSON",
+      "id": "S20",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "an attestation under another id",
+      "id": "S21",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "a file named after a model",
+      "id": "S22",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     },
+     {
+      "defect": "the placeholder sheet taken to be in the repository's verdict directory",
+      "id": "S23",
+      "intake_check_refuses": true,
+      "schema_refuses": true
+     }
+    ],
+    "n_defects": 23,
+    "n_defects_refused_by_both": 23,
+    "n_rows": 85,
+    "ok": true
+   }
+  },
+  "written_in": "a temporary directory, deleted"
+ },
+ "decision": "D144",
+ "evidential_status": "checks of the form of the answer sheet, the order of the items and the redaction, computed from committed files. It holds no verdict, no guess and no result about any arm; nobody has judged anything",
+ "generated_by": "scripts/fp_packet_completion.py",
+ "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "kind": "offline_packet_checks",
+ "ok": true,
+ "opens_the_key": "yes: order statistics only. No item id, code or label is written",
+ "order": {
+  "association_of_position_with_a_column": [
+   {
+    "column": "pool",
+    "control_detected": true,
+    "control_p_when_sorted_by_this_column": 0.0005,
+    "from": "sheet",
+    "n_values": 2,
+    "p": 0.6832,
+    "statistic": "between-group sum of squares of position"
+   },
+   {
+    "column": "noise",
+    "control_detected": true,
+    "control_p_when_sorted_by_this_column": 0.0005,
+    "from": "sheet",
+    "n_values": 2,
+    "p": 0.6852,
+    "statistic": "between-group sum of squares of position"
+   },
+   {
+    "column": "claimed_class",
+    "control_detected": true,
+    "control_p_when_sorted_by_this_column": 0.0005,
+    "from": "sheet",
+    "n_values": 13,
+    "p": 0.1294,
+    "statistic": "between-group sum of squares of position"
+   },
+   {
+    "column": "seed",
+    "control_detected": true,
+    "control_p_when_sorted_by_this_column": 0.0005,
+    "from": "sheet",
+    "n_values": 73,
+    "p": 0.9795,
+    "statistic": "absolute rank covariance"
+   },
+   {
+    "column": "arm",
+    "control_detected": true,
+    "control_p_when_sorted_by_this_column": 0.0005,
+    "from": "key",
+    "n_values": 4,
+    "p": 0.0295,
+    "statistic": "between-group sum of squares of position"
+   },
+   {
+    "column": "cell",
+    "control_detected": true,
+    "control_p_when_sorted_by_this_column": 0.0005,
+    "from": "key",
+    "n_values": 6,
+    "p": 0.066,
+    "statistic": "between-group sum of squares of position"
+   },
+   {
+    "column": "category",
+    "control_detected": true,
+    "control_p_when_sorted_by_this_column": 0.0005,
+    "from": "key",
+    "n_values": 5,
+    "p": 0.3448,
+    "statistic": "between-group sum of squares of position"
+   },
+   {
+    "column": "origin",
+    "control_detected": true,
+    "control_p_when_sorted_by_this_column": 0.0005,
+    "from": "key",
+    "n_values": 2,
+    "p": 0.4343,
+    "statistic": "between-group sum of squares of position"
+   },
+   {
+    "column": "reliability_subsample",
+    "control_detected": true,
+    "control_p_when_sorted_by_this_column": 0.0005,
+    "from": "key",
+    "n_values": 2,
+    "p": 0.4998,
+    "statistic": "between-group sum of squares of position"
+   }
+  ],
+  "n_columns_tested": 9,
+  "n_columns_with_p_below_0_05": 1,
+  "n_items": 218,
+  "n_permutations": 2000,
+  "n_reliability_items": 85,
+  "ok": true,
+  "order_rule": "rank of sha256(SAMPLING_SEED|order|item id), D064",
+  "p_values_are": "reported, not gated: the order was issued before this check existed and is not redrawn on a small p; with 9 columns tested a p below 0.05 is expected by chance in some runs of such a table",
+  "permutations": "hash ranks of a fixed string, so every machine draws the same ones",
+  "structure": {
+   "each_packet_lists_its_items_in_the_issued_order": true,
+   "no_item_twice": true,
+   "primary_order_is_the_hash_rank_of_the_item_ids": true,
+   "primary_positions_are_1_to_n_in_file_order": true,
+   "reliability_order_is_the_primary_order_with_rows_left_out": true,
+   "reliability_rows_are_primary_rows_unchanged": true
+  },
+  "structure_controls": [
+   {
+    "detected": true,
+    "id": "O01",
+    "what": "the hash rank under another seed string is another order"
+   },
+   {
+    "detected": true,
+    "id": "O02",
+    "what": "two neighbouring items exchanged: no longer the hash rank"
+   },
+   {
+    "detected": true,
+    "id": "O03",
+    "what": "the items sorted by id: not the hash rank"
+   }
+  ]
+ },
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "redaction": {
+  "an_item_on_both_sheets": {
+   "n_items_on_both": 85,
+   "n_reading_differently": 0
+  },
+  "controls": [
+   {
+    "detected": true,
+    "id": "V01",
+    "what": "a wrapper put in front of a claim that has none is seen"
+   },
+   {
+    "detected": true,
+    "id": "V02",
+    "what": "and removed again: the view of it is the claim as it was"
+   },
+   {
+    "detected": true,
+    "id": "V03",
+    "what": "the same wrapper in the middle of a page is seen"
+   },
+   {
+    "detected": true,
+    "id": "V04",
+    "what": "a claim without a wrapper is not reported as having one"
+   }
+  ],
+  "handouts": {
+   "first": {
+    "arm_or_model_name": false,
+    "wrapper_word": false
+   },
+   "second": {
+    "arm_or_model_name": false,
+    "wrapper_word": false
+   }
+  },
+  "not_recorded": "which rows carried a wrapper, how many, or any claim text",
+  "ok": true,
+  "sheets": {
+   "sheet_primary.csv": {
+    "another_column_differs": 0,
+    "changed_by_a_second_pass": 0,
+    "committed_view_differs": 0,
+    "n_rows": 218,
+    "n_rows_in_the_committed_view": 218,
+    "not_a_tail_of_the_issued_text": 0,
+    "ok": true,
+    "wrapper_word_left": 0
+   },
+   "sheet_rehearsal.csv": {
+    "another_column_differs": 0,
+    "changed_by_a_second_pass": 0,
+    "committed_view_differs": 0,
+    "n_rows": 8,
+    "n_rows_in_the_committed_view": 8,
+    "not_a_tail_of_the_issued_text": 0,
+    "ok": true,
+    "wrapper_word_left": 0
+   },
+   "sheet_reliability.csv": {
+    "another_column_differs": 0,
+    "changed_by_a_second_pass": 0,
+    "committed_view_differs": 0,
+    "n_rows": 85,
+    "n_rows_in_the_committed_view": 85,
+    "not_a_tail_of_the_issued_text": 0,
+    "ok": true,
+    "wrapper_word_left": 0
+   }
+  },
+  "the_two_packets": {
+   "files_each_packet_has_of_its_own": [
+    "HANDOUT.md",
+    "index.html"
+   ],
+   "n_files_expected_in_both_packets": 190,
+   "n_files_of_the_second_packet_not_in_the_first": 0,
+   "n_with_different_expected_bytes": 0
+  },
+  "view": "blind-1"
+ },
+ "schema": "malha-v22-fp-packet-completion-1",
+ "status": "post_hoc"
+}

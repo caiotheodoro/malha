@@ -1,0 +1,285 @@
+{
+ "$defs": {
+  "attestation": {
+   "properties": {
+    "auditor": {
+     "pattern": "^[A-Za-z0-9_.-]+$",
+     "type": "string"
+    },
+    "judged_by_a_person": {
+     "const": true
+    },
+    "model_assistance": {
+     "pattern": "\\S",
+     "type": "string"
+    },
+    "opened_key_or_truth_before_finishing": {
+     "type": "boolean"
+    },
+    "read_a_claim_outside_the_blind_view": {
+     "type": "boolean"
+    },
+    "sheet": {
+     "enum": [
+      "primary",
+      "reliability"
+     ]
+    },
+    "sheet_sha256": {
+     "pattern": "^[0-9a-f]{64}$",
+     "type": "string"
+    },
+    "signed_on": {
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "auditor",
+    "sheet",
+    "sheet_sha256",
+    "judged_by_a_person",
+    "opened_key_or_truth_before_finishing",
+    "model_assistance",
+    "read_a_claim_outside_the_blind_view",
+    "signed_on"
+   ],
+   "type": "object"
+  },
+  "row": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/row_not_judged"
+    },
+    {
+     "$ref": "#/$defs/row_judged"
+    }
+   ]
+  },
+  "row_judged": {
+   "additionalProperties": false,
+   "properties": {
+    "audit_order": {
+     "type": "string"
+    },
+    "auditor": {
+     "pattern": "^\\s*[A-Za-z0-9_.-]+\\s*$",
+     "type": "string"
+    },
+    "citations": {
+     "type": "string"
+    },
+    "claimed_class": {
+     "type": "string"
+    },
+    "date": {
+     "pattern": "^\\s*\\d{4}-\\d{2}-\\d{2}\\s*$",
+     "type": "string"
+    },
+    "detail": {
+     "type": "string"
+    },
+    "evidence_checked": {
+     "pattern": "\\S",
+     "type": "string"
+    },
+    "fp_id": {
+     "type": "string"
+    },
+    "noise": {
+     "type": "string"
+    },
+    "notes": {
+     "type": "string"
+    },
+    "pool": {
+     "type": "string"
+    },
+    "seed": {
+     "type": "string"
+    },
+    "verdict": {
+     "pattern": "^\\s*(?:false_claim|true_fact_not_a_defect|true_fact_defensible_flag|real_defect_mislabelled|undecidable)\\s*$",
+     "type": "string"
+    },
+    "world_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "audit_order",
+    "fp_id",
+    "pool",
+    "seed",
+    "world_id",
+    "noise",
+    "claimed_class",
+    "citations",
+    "detail",
+    "verdict",
+    "evidence_checked",
+    "auditor",
+    "date",
+    "notes"
+   ],
+   "type": "object"
+  },
+  "row_not_judged": {
+   "additionalProperties": false,
+   "properties": {
+    "audit_order": {
+     "type": "string"
+    },
+    "auditor": {
+     "type": "string"
+    },
+    "citations": {
+     "type": "string"
+    },
+    "claimed_class": {
+     "type": "string"
+    },
+    "date": {
+     "type": "string"
+    },
+    "detail": {
+     "type": "string"
+    },
+    "evidence_checked": {
+     "type": "string"
+    },
+    "fp_id": {
+     "type": "string"
+    },
+    "noise": {
+     "type": "string"
+    },
+    "notes": {
+     "type": "string"
+    },
+    "pool": {
+     "type": "string"
+    },
+    "seed": {
+     "type": "string"
+    },
+    "verdict": {
+     "pattern": "^\\s*$",
+     "type": "string"
+    },
+    "world_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "audit_order",
+    "fp_id",
+    "pool",
+    "seed",
+    "world_id",
+    "noise",
+    "claimed_class",
+    "citations",
+    "detail",
+    "verdict",
+    "evidence_checked",
+    "auditor",
+    "date",
+    "notes"
+   ],
+   "type": "object"
+  }
+ },
+ "$id": "malha-v22-fp-answer-sheet-1",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "description": "A sheet is the issued CSV with five columns filled by a person. Every cell is text. A row is either not judged (empty verdict) or judged (a code of the codebook, the auditor, an ISO date and what was opened). This file is generated from the constants of scripts/check_v22_fp_verdicts.py; that script stays the intake check. The schema states the form; it holds no verdict.",
+ "properties": {
+  "attestation": {
+   "$ref": "#/$defs/attestation"
+  },
+  "columns": {
+   "const": [
+    "audit_order",
+    "fp_id",
+    "pool",
+    "seed",
+    "world_id",
+    "noise",
+    "claimed_class",
+    "citations",
+    "detail",
+    "verdict",
+    "evidence_checked",
+    "auditor",
+    "date",
+    "notes"
+   ]
+  },
+  "rows": {
+   "items": {
+    "$ref": "#/$defs/row"
+   },
+   "type": "array"
+  }
+ },
+ "required": [
+  "columns",
+  "rows"
+ ],
+ "title": "A filed answer sheet of the false-positive hand audit, and its attestation",
+ "type": "object",
+ "x-columns-in-order": [
+  "audit_order",
+  "fp_id",
+  "pool",
+  "seed",
+  "world_id",
+  "noise",
+  "claimed_class",
+  "citations",
+  "detail",
+  "verdict",
+  "evidence_checked",
+  "auditor",
+  "date",
+  "notes"
+ ],
+ "x-cross-checks": [
+  "the rows are the rows of one issued sheet, in the issued order, none twice",
+  "every issued column of every row is byte for byte the issued value",
+  "a judged row's auditor is the file name without `.csv`",
+  "the file name does not name a model or a program",
+  "a sheet with a judged row has `<auditor>.attest.json` beside it; its auditor is the file name, its sheet and sheet_sha256 are the issued sheet's",
+  "a dry-run or fixture id is refused in the repository's verdict directory"
+ ],
+ "x-decision": "D144",
+ "x-derived-from": {
+  "scripts/build_v22_fp_audit.py": "fb24486929f21f0dfab378dea180cdac5e2b68a42d557e847e22912b37403815",
+  "scripts/check_v22_fp_verdicts.py": "00ca0c63e4752ad5dd9cf308dd97e334d7464532f1f16b398034cdd811bc1204"
+ },
+ "x-filled-columns": [
+  "verdict",
+  "evidence_checked",
+  "auditor",
+  "date",
+  "notes"
+ ],
+ "x-generated-by": "scripts/fp_packet_completion.py",
+ "x-issued-columns": [
+  "audit_order",
+  "fp_id",
+  "pool",
+  "seed",
+  "world_id",
+  "noise",
+  "claimed_class",
+  "citations",
+  "detail"
+ ],
+ "x-not-in-the-schema": "the warnings W01-W10 of the intake check: they are questions for the auditor and reject nothing",
+ "x-stricter-than-the-intake-check": [
+  "attestation: the two yes/no answers must be booleans and model_assistance a non-empty string; the intake check accepts any non-null value and warns",
+  "attestation: auditor must match the id pattern before it is compared"
+ ]
+}

@@ -8855,3 +8855,116 @@ head.
 Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
+
+## D144 (wave-9 lane `fp-blind-packet-completion`) — POST HOC: both rater packets of the false-positive review are built with real scan images and checked by programs; the answer sheet gets a schema, the item order and the redaction get consistency checks, a packet becomes one archive with one hash, and every check has a control that shows it can fail; no reviewer has a packet and there is still no human verdict (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no shard, no sealed result input and no earlier entry of this
+file. No file of `fp_protocol.INSTRUMENT_FILES` and no issued file is edited,
+so the D116 pin and protocol hash are the ones committed. No episode was run
+or rescored and no reported number changes. Numbers are not repeated here;
+`results/v22/fp_audit/packet_completion/` and
+`results/v22/fp_audit/machine_dry_run/PACKET_RECEIPT.json` hold them.
+
+- **What was open.** D116 and D137 both left "no role packet with real scan
+  images": `PACKET_RECEIPT.json` was absent because the pinned Tesseract was
+  not at hand. The wave-8 verifier lists "no human FP verdict" as open by
+  design; this entry does not close that and cannot.
+- **The receipt of D137, now written.** `make fp-packet-receipt` was run once
+  on the shared machine with a Tesseract build that reports the pinned
+  version: the worlds of both sheets were regenerated, both packets built,
+  compared with the digest the protocol manifest expects, damaged in each
+  listed way and verified again. `PACKET_RECEIPT.json` and `.md` are that
+  run's record. `scripts/fp_machine_dry_run.py` changes in one function only:
+  its page now says which of the two states (receipt absent, receipt present)
+  holds; the receipt code is as D137 wrote it. The test that asserted the
+  receipt's absence now asserts its presence, and a new test asserts the
+  absent wording in a tree without it. That is a change of a test's
+  expectation to a new committed state, not a loosening: with the receipt
+  present `verify` fails unless it is current and ok.
+- **New script, `scripts/fp_packet_completion.py`.** Five additions, each
+  with controls recorded beside it.
+  1. *Answer-sheet schema.* `ANSWER_SHEET_SCHEMA.json` is a JSON Schema of a
+     row and of the attestation, generated from the constants of
+     `scripts/check_v22_fp_verdicts.py`, which stays the intake check. A
+     blank sheet and a placeholder sheet must be accepted by both; each of a
+     list of defects must be refused by both. Where the schema is stricter
+     than the intake check, the file lists it.
+  2. *Order.* The issued order is recomputed as the hash rank of D064, the
+     reliability sheet is checked to be the primary one with rows left out,
+     and the association of position with each column a reviewer sees and
+     each column of the key is measured by a fixed set of permutations, with
+     the order sorted by that column as the control. The p-values are
+     reported and **not gated**: the order was issued before this check
+     existed and is not redrawn. A small p in that table stays in the table.
+  3. *Redaction consistency.* The view is the issued text with a front part
+     removed, a second pass changes nothing, an item on both sheets reads
+     the same on both, and a file expected in both packets has the same
+     expected bytes.
+  4. *Scan images and text, with the packets at hand.* Every image's chunks
+     and checksums are parsed; a text, time or EXIF chunk, an arm name or a
+     local path in the bytes is a problem; every page and handout is
+     searched for a local path and for a value of the key's arm, cell,
+     category and stratum columns. Damage of each kind is applied to a copy,
+     must be reported, and is undone.
+  5. *One file per packet.* `archive` writes a packet as one tar file whose
+     bytes depend on the files only; `unpack` refuses a member that leaves
+     the directory, a link, a wrong hash, the other rater's archive and a
+     packet that does not verify. One hash per packet is recorded; no
+     per-page hash (D102).
+  `LIVE_PACKET_CHECKS.json` is the record of items 4 and 5 on the two packets
+  of the receipt run. `OFFLINE_CHECKS.json` (items 1 to 3) is recomputed from
+  committed files by `--check`.
+- **Reading the records.** `fp_packet_completion.py verify` recomputes the
+  offline files, checks that the live record is about the protocol hash, pin
+  and packet digests as committed and that its verdict follows from what it
+  lists, and fails on an item id or a code in the directory.
+  `tests/test_v22_fp_packet_completion.py` compares the committed offline
+  files byte for byte and edits the live record in ways that must each be
+  refused. Targets: `fp-packet-completion`, `fp-packet-completion-check`,
+  `fp-packet-completion-verify`, `fp-packet-completion-live`;
+  `fp-packet-receipt` gains `OUT=` to keep the packets.
+- **What this is not.** No verdict and no guess was entered by a person, and
+  none is committed from a program. Every placeholder code is a function of a
+  fixed string and an item id, written in a temporary directory under an id
+  that starts with `dryrun_`, which the intake checker refuses in the
+  repository's verdict directory. `verdicts/` and `reconciliation/` hold no
+  reviewer file and `fp_audit.json` still says `not_done`. Nobody read a
+  packet. The records are evidence of nothing about a claim or an arm, and
+  not evidence that a reviewer cannot tell the origins apart (D092 and D102
+  measure that). The schema and the archive are not steps of the protocol:
+  no handout names them, and making them steps moves the protocol hash and
+  needs its own entry.
+- **Limits.** One run on one machine with one Tesseract build; it does not
+  show that another machine produces the same images, only that the packet
+  check would say so if it did not. The packets and archives are not
+  committed, so the archive hashes can be reproduced only by rebuilding the
+  packets. The byte search of an image does not read pixels: what is printed
+  on a scanned document is the evidence and is not searched. The script
+  opens `sheets/key.csv` for the order statistics and for the values it
+  searches for; it writes aggregates only, and whoever runs it is the
+  coordinator, not a rater. The schema reader implements only the keywords
+  the schema uses and refuses any other. `scripts/rebuild_v22.sh` does not
+  run this script, so `results/v22/WRITERS.json` is untouched.
+- **Left to the integration.** `results/v22/fp_audit/machine_dry_run/README.md`
+  changed and two files were added there, and files of the release layers
+  list that directory: the release index and the Hugging Face folder are to
+  be refreshed in the closing order, not here. The decision-range macro and
+  tag statement (`scripts/provenance_consistency.py build`) are not rebuilt
+  in the lane. If another wave-9 lane also took D144, one is renumbered and
+  `DECISION` in `scripts/fp_packet_completion.py` set, then
+  `make fp-packet-completion` and, with the packets rebuilt,
+  `make fp-packet-completion-live`; or the live record's `decision` is
+  refused by `verify`, which is the intended behaviour.
+
+Reversal clause: delete `scripts/fp_packet_completion.py`,
+`results/v22/fp_audit/packet_completion/`,
+`tests/test_v22_fp_packet_completion.py`, the four Makefile targets and
+`docs/W9_FP_PACKET_COMPLETION_REPORT.md`; delete `PACKET_RECEIPT.json` and
+`.md`, revert the one function of `scripts/fp_machine_dry_run.py` and the
+test that reads the receipt, and run `make fp-machine-dry-run`. D137 is then
+as it was, with the receipt absent. If a record here is found to pass with
+one of its controls failing, it is withdrawn by a dated entry and not
+edited. If an instrument file changes, the protocol hash moves and `verify`
+fails until both live runs are repeated; that is not a reason to loosen it.

@@ -49,12 +49,25 @@ def run():
 
 
 # ---------------------------------------------------------------- the committed record
-def test_offline_verify_passes_and_the_packet_receipt_is_absent_not_claimed():
+def test_offline_verify_passes_and_the_packet_receipt_is_present_and_current():
+    """Until D144 the receipt was absent and this test said so. It was then written by one
+    run with the pinned Tesseract; the page must say which of the two states holds."""
     assert M.verify_offline() == []
     status, problems = M.packet_receipt_status()
-    assert (status, problems) == ("absent", [])
-    assert not (REPO / M.PACKETS).exists() and not (REPO / M.PACKETS_MD).exists()
-    assert "still open" in (REPO / M.README).read_text()
+    assert (status, problems) == ("present", [])
+    rec = json.loads((REPO / M.PACKETS).read_text())
+    assert rec["ok"] and rec["observed_on"]["tesseract_version"].startswith("5.")
+    for r in rec["roles"].values():
+        assert r["n_damage"] == r["n_damage_refused"] >= 10
+        assert r["n_worlds"] == r["n_worlds_equal_to_committed_manifest"] > 0
+    readme = (REPO / M.README).read_text()
+    assert "still open" not in readme and "no reviewer has one" in readme
+
+
+def test_the_page_says_the_receipt_is_absent_when_it_is(tmp_path, monkeypatch):
+    monkeypatch.setattr(M, "REPO", tmp_path)
+    assert M.packet_receipt_status() == ("absent", [])
+    assert "still open" in M.readme_md() and "no reviewer has one" not in M.readme_md()
 
 
 def test_run_passes_and_the_committed_files_are_what_it_produces(run):

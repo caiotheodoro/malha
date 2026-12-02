@@ -8959,3 +8959,14 @@ seen on a tree whose proof does not. Reverting the commit that measures
 the proof again restores the receipt and note of the wave-8 head; the row
 then reads `lagging` at this head. Neither reversal touches D079, D089,
 D095, D107, D114, D129 or D140.
+
+Wording, same entry and same day, before the lane's branch was pushed. The
+heading and the third item above say a control starts from a refused
+state. That is exact for `proof_older_with_the_same_builder`, whose
+starting state the row reads as `stale`. The added control,
+`proof_measured_again_at_the_index_commit`, starts from `lagging`, which
+the verdict accepts, and ends in `holds`. What the script requires of
+every control is that its row has, in the starting state, another status
+than the one the control ends in; the test file asserts both pairs of
+statuses by name. The script's comments, the runbook and the Makefile help
+line say it that way. No behaviour changed with this paragraph.

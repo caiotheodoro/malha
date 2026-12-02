@@ -76,8 +76,9 @@ Every command is run from the repository root. Steps 1 to 6 write to no remote.
    `make hf-cross-gzip-check`: all exit 0. The first shows, on this machine, that
    each stale-release state in its list moves a row of step 2. Its list has two
    kinds of line (D144). An attack starts from the committed files and its row must
-   refuse it. A control starts from a refused state it sets up itself, removes the
-   cause, and its row must accept it. A line marked `vacuous` shows nothing (the row
+   refuse it. A control starts from a state it sets up itself, in which its row has
+   another status than the one the control ends in (`stale` for the first, `lagging`
+   for the second), removes the cause, and its row must accept it. A line marked `vacuous` shows nothing (the row
    had the expected status before the change) and makes the command exit 1, as a
    line that is `NOT SEEN` does.
 4. `make hf-remote-compare`: the public remotes are as the committed plan recorded

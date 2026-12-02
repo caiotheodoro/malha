@@ -1,7 +1,7 @@
 """D140: the committed Hugging Face release files read together, the planned commands
 and their credential scope, the stale-release attacks, and the gate that never uploads.
-D144: attacks and controls are told apart, a control starts from a refused state, the
-attacks on git's answer are seen whether or not the committed proof lags, and a lagging
+D144: attacks and controls are told apart, a control starts from a state its row reads
+otherwise, the attacks on git's answer are seen whether or not the committed proof lags, and a lagging
 row says how far.
 
 Nothing here builds the folder, contacts a remote or starts the pinned CLI."""
@@ -155,7 +155,7 @@ def test_a_control_that_changes_nothing_is_reported_and_fails_the_command(files,
     (r,) = rd.run_attacks(lagging)
     assert r["vacuous"] and r["status_before"] == r["observed"] == "lagging"
     assert not rd.attacks_ok([r]) and "vacuous" in rd.render_attacks([r])
-    # a control whose starting state is not refused is vacuous too
+    # a control whose starting state already has the expected status is vacuous too
     monkeypatch.setattr(rd, "ATTACKS", ((*old, lambda f, g: rd._proof_elsewhere(f)),))
     (r,) = rd.run_attacks(files)
     assert r["kind"] == "control" and r["vacuous"] and not rd.attacks_ok([r])

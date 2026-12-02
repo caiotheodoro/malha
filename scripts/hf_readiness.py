@@ -43,9 +43,11 @@ ready, none present (the exit code `make hf-publish` gives for the same reason).
 Exit 2: not ready; a credential does not change that.
 
 `attacks` lists attacks and controls (D144). An attack starts from the committed
-files and must be refused by its row. A control starts from a refused state it
-sets up itself, removes the cause, and must be accepted; its row therefore moves
-whatever the committed files say. An attack on what git says about the proof's
+files and must be refused by its row. A control starts from a state it sets up
+itself, in which its row has another status than the one the control ends in
+(`stale` for the first control, which the verdict refuses; `lagging` for the
+second, which it accepts), removes the cause, and must be accepted; its row
+therefore moves whatever the committed files say. An attack on what git says about the proof's
 commit first puts the proof at another commit than the index's, so it is seen
 both when the committed receipt lags and when it was measured from the index's
 commit.
@@ -715,7 +717,8 @@ def _first_row(d):
 
 
 # name, the stale or foreign state, mutation, the row that must see it, the status it must take;
-# a control has a sixth field, the refused state it starts from (see CONTROLS below)
+# a control has a sixth field, the state it starts from, which its row reads as another status
+# than the one the control ends in (see CONTROLS below)
 ATTACKS = (
     ("index_of_another_commit", "the manifest, version table and release index are of another commit than the plan",
      _older_index, "index_commits", "fails"),
@@ -858,11 +861,12 @@ def run_attacks(files: dict) -> list[dict]:
     by the state of this clone.
 
     An `attack` starts from the committed files and must be refused. A `control` (D144)
-    first sets up the refused state it names, then removes the cause, and must be accepted;
-    `status_before` is the row's status in that refused state, not in the committed files.
+    first sets up the state it names (`stale`, which the verdict refuses, or `lagging`, which
+    it accepts and the control then moves to `holds`), then removes the cause, and must be
+    accepted; `status_before` is the row's status in that state, not in the committed files.
     `vacuous`: the row had the expected status before the mutation, so seeing it there shows
     nothing. For an attack that happens when the committed files are stale; for a control it
-    means the state it starts from was not refused."""
+    means the state it starts from already had the status it must end in."""
     base = {r["id"]: r["status"] for r in consistency(files, dict(CLEAN_GIT))}
     out = []
     for name, what, mutate, row, want, *start in ATTACKS:

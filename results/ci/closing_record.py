@@ -26,8 +26,19 @@ was true of that commit's contents; it says nothing about the tree it is read in
 archived record is checked and never rewritten: without `--check` the script refuses.
 A later wave adds its own entry to WAVES with ref "HEAD" and its own header text.
 
+The header of the open wave's record says nothing typed about who wrote it or when
+(D131). An earlier header said "written by the wave-N integration, in the commit that
+adds the receipts"; the wave-6 and wave-7 integrated heads were both pushed without a
+record, so that sentence would have been false in any record written for them later.
+What the header says instead is computed from git where it is rendered: whether the
+pushed integrated head (PUSHED_HEAD) contained the record, how many slot receipts at
+that commit were about its contents, and whether the tree the record is rendered on
+differs from that commit under results/ci/ only. A receipt left in the slot by an
+earlier closing run is named as that, with the archive file that has its bytes.
+
 It imports scripts/ci_validate.py for the content hash and the receipt rules and changes
-nothing in it. `--check` is not a gate of `make validate`; `make ci-receipt-check-all` is
+nothing in it. It imports nothing else from scripts/: it has to run in a checkout that
+holds results/ci/ and that one script (tests/test_receipt_archive.py). `--check` is not a gate of `make validate`; `make ci-receipt-check-all` is
 the gate, and the record repeats its output.
 """
 from __future__ import annotations
@@ -36,6 +47,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -56,6 +68,9 @@ WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
          "w7": (HERE, "HEAD", HERE / "W7_CLOSING.md")}
 # a record whose ref is a commit is history: --check only
 ARCHIVED = frozenset(w for w, (_, ref, _) in WAVES.items() if ref != "HEAD")
+# open wave -> the integrated head as it was pushed and as its verifier read it (D131).
+# The record is compared with this commit; nothing about it is typed in the record.
+PUSHED_HEAD = {"w7": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"}
 
 spec = importlib.util.spec_from_file_location("ci_validate", ROOT / "scripts/ci_validate.py")
 ci = importlib.util.module_from_spec(spec)
@@ -63,6 +78,102 @@ spec.loader.exec_module(ci)
 
 LABEL = {ci.RECEIPT: "local", ci.ACTIONS_RECEIPTS["extended"]: "hosted `fresh-clone`",
          ci.ACTIONS_RECEIPTS["full"]: "hosted `fresh-clone-tex`"}
+
+
+def _git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=False)
+
+
+def pushed_head_facts(wave: str, ref: str) -> dict | None:
+    """What git says about the pushed integrated head of an open wave and the tree the
+    record is rendered on (D131). None for a wave with no PUSHED_HEAD entry. Every value
+    is recomputed where the record is rendered or checked; none is typed."""
+    pushed = PUSHED_HEAD.get(wave)
+    if pushed is None:
+        return None
+    out = WAVES[wave][2].relative_to(ROOT).as_posix()
+    facts: dict = {"pushed_head": pushed, "record": out, "in_clone": False}
+    if _git("cat-file", "-e", f"{pushed}^{{commit}}").returncode != 0:
+        return facts
+    facts["in_clone"] = True
+    facts["record_at_pushed_head"] = _git("cat-file", "-e", f"{pushed}:{out}").returncode == 0
+    pushed_content = ci.content_tree_sha256(pushed)
+    present = about = 0
+    for p in ci.RECEIPTS:
+        blob = _git("show", f"{pushed}:{p}")
+        if blob.returncode != 0:
+            continue
+        present += 1
+        try:
+            about += json.loads(blob.stdout).get("content_tree_sha256") == pushed_content
+        except ValueError:
+            pass
+    facts["receipts_expected"] = len(ci.RECEIPTS)
+    facts["receipts_at_pushed_head"] = present
+    facts["receipts_about_pushed_head"] = about
+    facts["pushed_content"] = pushed_content
+    facts["same_content"] = ci.content_tree_sha256(ref) == pushed_content
+    facts["pushed_is_ancestor"] = _git("merge-base", "--is-ancestor", pushed, ref).returncode == 0
+    names = _git("diff", "--name-only", "-z", "--no-renames", pushed, ref).stdout.split(b"\0")
+    outside = sorted(n.decode("utf-8", "surrogateescape") for n in names
+                     if n and not n.startswith(ci.CI_DIR.encode() + b"/"))
+    facts["paths_differing_outside_ci"] = outside
+    return facts
+
+
+def pushed_head_sentences(facts: dict) -> str:
+    """The header sentences about the pushed integrated head, from pushed_head_facts."""
+    head = f"`{facts['pushed_head']}`"
+    if not facts["in_clone"]:
+        return (f"The integrated head as pushed ({head}) is not in the clone this file was "
+                "rendered in, so whether it contained this record, and whether the tree this "
+                "file was rendered on has its contents, could not be computed.")
+    s = [f"The integrated head as pushed ({head}) "
+         + ("contained" if facts["record_at_pushed_head"] else "did not contain")
+         + f" `{facts['record']}`; of {facts['receipts_expected']} expected receipts, "
+         f"{facts['receipts_at_pushed_head']} were in the slot at that commit and "
+         f"{facts['receipts_about_pushed_head']} of those were about its contents."]
+    if not facts["record_at_pushed_head"]:
+        s.append("This record was therefore written after that push; which commit added it is "
+                 f"what `git log --diff-filter=A -- {facts['record']}` prints, and it is not "
+                 "typed here.")
+    if facts["same_content"]:
+        s.append("The tree this file was rendered on has the contents of that commit outside "
+                 f"`{ci.CI_DIR}/` (content hash `{facts['pushed_content']}` at both), so a "
+                 "receipt about this tree is about the pushed head's contents too.")
+    else:
+        n = facts["paths_differing_outside_ci"]
+        shown = ", ".join(f"`{x}`" for x in n[:5]) + (" and others" if len(n) > 5 else "")
+        s.append("The tree this file was rendered on does NOT have the contents of that commit: "
+                 f"{len(n)} path(s) outside `{ci.CI_DIR}/` differ ({shown}); that commit "
+                 + ("is" if facts["pushed_is_ancestor"] else "is not")
+                 + " an ancestor of it. The receipts below are about this tree and say nothing "
+                 "of the integrated head as pushed.")
+    return " ".join(s)
+
+
+def stale_slot_lines(src: Path, head_content: str) -> list[str]:
+    """One bullet per receipt in the open slot that names other contents than the tree the
+    record is rendered on: it is a leftover of an earlier closing run, not a run of this
+    tree. Whether an archive directory holds the same bytes is compared, not typed."""
+    lines = []
+    for p in ci.RECEIPTS:
+        f = src / Path(p).name
+        if not f.is_file():
+            continue
+        r = json.loads(f.read_text())
+        if r.get("content_tree_sha256") == head_content:
+            continue
+        same = sorted(a.relative_to(ROOT).as_posix() for a in HERE.glob(f"w*/{f.name}")
+                      if a.read_bytes() == f.read_bytes())
+        where = ("its bytes are those of " + ", ".join(f"`{a}`" for a in same) if same
+                 else "no archive directory holds a file with its bytes")
+        lines.append(f"- `{f.name}` is marked `stale` in the verdict block: it was run on "
+                     f"`{str(r.get('commit'))[:12]}`, for other contents than this tree, and "
+                     f"{where}. It is a receipt of an earlier closing run still in the slot, "
+                     "not a failed run of this tree and not a run of this tree at all; the "
+                     "verdict says no while it is there.")
+    return lines
 
 
 def tests_of(r: dict) -> dict | None:
@@ -116,11 +227,10 @@ def render(wave: str = "w5") -> str:
           "directory; `--check --wave w7` re-renders it. No figure below is typed.")
         w("")
         w("`docs/W7_INTEGRATION_REPORT.md` and `docs/DECISIONS.md` D130 defer the outcome of the "
-          "closing run of `hillclimb/w7-integrated-malha` to this file. It was written by the "
-          "wave-7 integration, in the commit that adds the receipts; that commit changes "
-          f"`{ci.CI_DIR}/` only. The records of the wave-4 and wave-5 heads are archived "
-          f"(`{ci.CI_DIR}/README.md`). Wave 6 has no record: its integrated head was pushed "
-          "without receipts and none is added afterwards.")
+          f"closing run of `hillclimb/w7-integrated-malha` to this file. "
+          f"{pushed_head_sentences(pushed_head_facts(wave, ref))} The records of the wave-4 "
+          f"and wave-5 heads are archived (`{ci.CI_DIR}/README.md`). Wave 6 has no record: "
+          "its integrated head was pushed without receipts and none is added afterwards.")
         w("")
     else:
         w("# Wave-5 closing record")
@@ -236,6 +346,7 @@ def render(wave: str = "w5") -> str:
               "present, is not shown to come from a fresh clone.")
         w("- When the table above has no row for a receipt, that run had not finished or had "
           "not been fetched when this file was rendered, and the verdict says no for that reason.")
+        L.extend(stale_slot_lines(src, head_content))
         w("- Each row names the frozen base its run compared with (D111: the previous "
           "integrated head from `results/provenance/frozen_bases.json` unless a base was "
           "passed).")

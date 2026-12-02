@@ -1,0 +1,60 @@
+{
+ "_schema": "malha-v3x-seed521-adoption-postanchor-protocol/1",
+ "checks": {
+  "A1_anchor_holds_with_the_registered_input": "with world.json truth_fields.receita_bruta as the revenue, the frozen generator's worlds read by the frozen engine reproduce every committed clean row of every scripted arm in both designs (X1 of the adoption protocol)",
+  "A2_the_input_is_the_only_difference": "the same build, priced with the lane's input instead, gives exactly the `registered_pool_designs` and `committed_rows_census` blocks of the committed results/v3x_seed521/ADOPTION.json",
+  "A3_design_readings_unchanged": "E1-E5 have the same values under the registered input as in the committed artifact",
+  "A4_loss_moves_only_where_the_fields_differ": "an arm's loss differs between the two inputs only in worlds whose two revenue fields differ"
+ },
+ "decision": "D122",
+ "if_a_check_fails": {
+  "A1": "the anchor is still not explained; `retroactive_use.on_evidence` stays 'not interpreted' and this lane says so",
+  "A2": "the committed artifact differs from this build in more than the input; the corrected readings are reported but not offered as a replacement for it",
+  "A3": "the verdicts are what decide() returns on the new readings; a reject or withdraw is reported as such",
+  "A4": "the difference is listed by seed and arm and left unexplained"
+ },
+ "lane": "seed521-adoption-postanchor",
+ "rule": {
+  "adoption_protocol_sha256": "6fe95f0dddb33edb49a5f2037485cf6f408733410ce0220774d8b878c4693de8",
+  "source": "scripts/v3x_adoption.py::decide and results/v3x_seed521/ADOPTION_PROTOCOL.json, both unchanged; this file adds no rule for the three questions and rewords none"
+ },
+ "sha256": {
+  "results/v22/episodes_v22.jsonl": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a",
+  "results/v3x_seed521/ADOPTION.json": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
+  "results/v3x_seed521/ADOPTION_PROTOCOL.json": "6fe95f0dddb33edb49a5f2037485cf6f408733410ce0220774d8b878c4693de8",
+  "scripts/run_v2_ablation.py": "660813c20ce98a1e0eeb78681ea9114d2760d45466cb41259239f943de4b6d53",
+  "scripts/v3x_adoption.py": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
+  "scripts/v3x_adoption_postanchor.py": "687d511005130f997b17e8c4010de339bd45b982129587b8f4ae87872a688542"
+ },
+ "status": "exploratory, post hoc, not confirmatory",
+ "the_one_change": {
+  "child_source_sha256": {
+   "lane": "64c1069ec08dfa6d42fe43f206aa3e6aa5c75429c125eed2f3a09c3008a1ad01",
+   "registered": "41764a27a131c6c15ba7fd93e86bdad2fce61a0186a2514ecdbceedcc70a2bda"
+  },
+  "inputs": {
+   "lane": {
+    "field": "receita_bruta_periodo",
+    "file": "truth/company.json",
+    "read_by": "scripts/v3x_adoption.py (child source)"
+   },
+   "registered": {
+    "field": "truth_fields.receita_bruta",
+    "file": "world.json",
+    "read_by": "scripts/run_v2_ablation.py::_world_ctx"
+   }
+  },
+  "lines_replaced": [
+   {
+    "is": "    receita_lane = Decimal(str(truth.get(\"receita_bruta_periodo\", truth.get(\"receita_bruta\", \"0\"))))\n    receita = Decimal(man[\"truth_fields\"][\"receita_bruta\"])\n    row[\"receita\"] = {\"registered\": str(receita), \"lane\": str(receita_lane)}\n    row[\"loss_lane\"] = {}\n",
+    "was": "    receita = Decimal(str(truth.get(\"receita_bruta_periodo\", truth.get(\"receita_bruta\", \"0\"))))\n"
+   },
+   {
+    "is": "        s = score(defects, fs, receita, \"neutral\")\n        row[\"loss_lane\"][arm] = score(defects, fs, receita_lane, \"neutral\")[\"expected_loss_brl\"]\n",
+    "was": "        s = score(defects, fs, receita, \"neutral\")\n"
+   }
+  ]
+ },
+ "what_this_confers": "nothing on seeds 601-660 and 701-730 (D056), and no adoption: P1-P4 of the adoption protocol are read as the lane wrote them and none can become true here",
+ "what_was_known_when_this_was_written": "The committed results/v3x_seed521/ADOPTION.json was read. The wave-6 verifier's report was read: it names the two fields, says they differ in some worlds of both designs, and reports that on one confirmatory seed the frozen scorer returns the committed losses of file_as_is and flag_everything with the registered field. So A1 and A4 are expected to hold and were observed by someone else on one seed before this file was written. Not known: the anchor over all rows with the registered input, whether the lane-input view of a fresh build equals the committed artifact (A2), and E1-E5 under the registered input (A3). The code below was run on three seeds of each design (`build --dev`) before this file was written; none of those seeds is the one the verifier names."
+}

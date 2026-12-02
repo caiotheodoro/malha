@@ -1,6 +1,6 @@
 """D140: the committed Hugging Face release files read together, the planned commands
 and their credential scope, the stale-release attacks, and the gate that never uploads.
-D144: attacks and controls are told apart, a control starts from a state its row reads
+D146: attacks and controls are told apart, a control starts from a state its row reads
 otherwise, the attacks on git's answer are seen whether or not the committed proof lags, and a lagging
 row says how far.
 
@@ -24,7 +24,7 @@ import hf_readiness as rd
 PLAN = f"{rd.HF_INDEX}/UPLOAD_PLAN.json"
 MAN = f"{rd.HF_INDEX}/MANIFEST.json"
 ROW = "offline_proof_package_commit"
-# The attacks of D140, by name. D144 changes how three of them are set up and none of what
+# The attacks of D140, by name. D146 changes how three of them are set up and none of what
 # they must show; a name leaving this list is an attack that is no longer made.
 D140_ATTACKS = [
     "index_of_another_commit", "plan_of_an_older_manifest", "manifest_rebuilt_after_the_plan",
@@ -115,7 +115,7 @@ def test_every_stale_release_attack_is_seen(files):
 
 
 def test_the_attacks_of_d140_are_all_still_made_and_still_refused(files):
-    """D144 reclassified one row as a control and added one; it removed no attack."""
+    """D146 reclassified one row as a control and added one; it removed no attack."""
     assert len(D140_ATTACKS) == len(set(D140_ATTACKS)) >= 50
     rows = {r["name"]: r for r in rd.run_attacks(files)}
     assert [n for n, r in rows.items() if r["kind"] == "attack"] == D140_ATTACKS

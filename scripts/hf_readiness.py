@@ -29,7 +29,7 @@ A row is `holds`, `lagging`, `stale`, `fails` or `not_checked`.
     the same blobs at both; what it measured (two builds agree, the audit passes)
     is then about the same builder and an earlier tree, and `gate` asks for the
     audit of the folder built from the index's commit on this machine. The row
-    says how far it lags (D144): `minimal` when the two commits differ, in source
+    says how far it lags (D146): `minimal` when the two commits differ, in source
     paths, only by the receipt and its note (the measurement's own output; no
     receipt can be closer), otherwise how many other source paths moved and
     whether the audited folder had the contents the index names.
@@ -42,7 +42,7 @@ logs in and reads no token value. Exit 0: ready, a credential is present. Exit 3
 ready, none present (the exit code `make hf-publish` gives for the same reason).
 Exit 2: not ready; a credential does not change that.
 
-`attacks` lists attacks and controls (D144). An attack starts from the committed
+`attacks` lists attacks and controls (D146). An attack starts from the committed
 files and must be refused by its row. A control starts from a state it sets up
 itself, in which its row has another status than the one the control ends in
 (`stale` for the first control, which the verdict refuses; `lagging` for the
@@ -77,7 +77,7 @@ import build_hf_artifacts as hf
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-hf-readiness/1"
 DECISION = "D140"
-ATTACKS_DECISION = "D144"
+ATTACKS_DECISION = "D146"
 HF_INDEX = "release/hf-v2.2"
 GH_INDEX = "release/v22-exploratory"
 CROSS_GZIP = "results/release/hf_cross_gzip.json"
@@ -687,7 +687,7 @@ def _add_step(command: str):
 def _proof_elsewhere(files, facts=None):
     """Put the proof's package section at another commit than the index's, unless it already
     is. With the two equal the row does not ask git anything, so an attack on git's answer
-    would be applied to a state where it cannot be seen (D144)."""
+    would be applied to a state where it cannot be seen (D146)."""
     src = ((js(files, M) or {}).get("source") or {}).get("commit")
     if (((js(files, OP) or {}).get("package") or {}).get("source") or {}).get("commit") == src:
         _edit(files, OP, lambda o: o["package"]["source"].update(commit=OTHER))
@@ -860,7 +860,7 @@ def run_attacks(files: dict) -> list[dict]:
     ancestor with the same builders), so a row about them is moved by its attack and not
     by the state of this clone.
 
-    An `attack` starts from the committed files and must be refused. A `control` (D144)
+    An `attack` starts from the committed files and must be refused. A `control` (D146)
     first sets up the state it names (`stale`, which the verdict refuses, or `lagging`, which
     it accepts and the control then moves to `holds`), then removes the cause, and must be
     accepted; `status_before` is the row's status in that state, not in the committed files.

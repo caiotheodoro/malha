@@ -8856,7 +8856,7 @@ Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
 
-## D144 (wave-9 lane `hf-proof-attack-vacuity`) — POST HOC: the vacuous control of the stale-release attacks starts from a refused state; the attacks on git's answer no longer depend on whether the committed proof lags; the offline proof is measured again from the commit the index names; a lagging row says how far (2026-12-02)
+## D146 (wave-9 lane `hf-proof-attack-vacuity`) — POST HOC: the vacuous control of the stale-release attacks starts from a refused state; the attacks on git's answer no longer depend on whether the committed proof lags; the offline proof is measured again from the commit the index names; a lagging row says how far (2026-12-02)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,

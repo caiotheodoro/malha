@@ -1,6 +1,6 @@
 # Hugging Face upload: the operator's runbook
 
-`docs/DECISIONS.md` D140, D144. For the person who holds the token. The script is
+`docs/DECISIONS.md` D140, D146. For the person who holds the token. The script is
 `scripts/hf_readiness.py`; its tests are `tests/test_hf_readiness.py`. This page
 types no digest, commit or count: each command below prints them from the committed
 files. Nothing has been uploaded, and no command on this page before step 7 can
@@ -42,7 +42,7 @@ change in between, and the gate then requires the same audit on the folder built
 from the index's commit. When the builder changed in between, the row is `stale`
 and `make hf-offline-proof` is the next command.
 
-How far it lags (D144). `make hf-offline-proof` builds the folder from the commit
+How far it lags (D146). `make hf-offline-proof` builds the folder from the commit
 the committed index names at that moment, not from HEAD. Run before
 `make release-refresh`, as D140 advised, it measures the commit of the previous
 index: the section then lags by every source path the wave changed, and the folder
@@ -56,7 +56,7 @@ two cases it is:
   `make release-refresh` again: the first index names the commit that is measured,
   the second names the commit that carries the measurement. Between the two commands
   the row reads `holds`. This order was not walked on the real tree by the lane of
-  D144; the reading of it is tested on a scratch repository.
+  D146; the reading of it is tested on a scratch repository.
 - `lag not minimal`: other source paths moved; the row counts them, names the first
   ones, and says whether the audited folder and the index's have one
   commit-invariant digest.
@@ -75,7 +75,7 @@ Every command is run from the repository root. Steps 1 to 6 write to no remote.
 3. `make hf-readiness-attacks`, `make hf-offline-proof-check` and
    `make hf-cross-gzip-check`: all exit 0. The first shows, on this machine, that
    each stale-release state in its list moves a row of step 2. Its list has two
-   kinds of line (D144). An attack starts from the committed files and its row must
+   kinds of line (D146). An attack starts from the committed files and its row must
    refuse it. A control starts from a state it sets up itself, in which its row has
    another status than the one the control ends in (`stale` for the first, `lagging`
    for the second), removes the cause, and its row must accept it. A line marked `vacuous` shows nothing (the row

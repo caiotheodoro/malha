@@ -48,7 +48,7 @@ status), and goes on only when that request is answered; at most
 nothing while the committed statement says the window stays closed for more
 than M minutes, and otherwise waits once until the stated reset.
 
-Since D131 `window_state` keeps one episode per usage window (statements that
+Since D138 `window_state` keeps one episode per usage window (statements that
 agree on one reset instant) and the statement that binds is the live episode
 with the latest reset, so a later statement about a shorter window does not
 hide a longer one that is still closed. `run` reads that statement before it
@@ -520,7 +520,7 @@ def _agent_shard_rows() -> list[tuple[str, dict]]:
 
 
 def window_episodes(stmts: list[dict], last_ok: str | None) -> list[dict]:
-    """Statements grouped per usage window into episodes (D131). Each statement
+    """Statements grouped per usage window into episodes (D138). Each statement
     gives an interval for the reset: its time plus the stated duration, give or
     take its resolution. Statements of one window whose intervals overlap are
     one episode and its interval is their intersection. A statement made after
@@ -560,8 +560,8 @@ def window_episodes(stmts: list[dict], last_ok: str | None) -> list[dict]:
 
 def binding_statement(state: dict) -> dict | None:
     """The statement a launch has to respect: the live episode with the latest
-    reset (D131), in the shape of `last_statement`. A state written before
-    D131 has no episodes; then it is the last statement when the state is
+    reset (D138), in the shape of `last_statement`. A state written before
+    D138 has no episodes; then it is the last statement when the state is
     closed."""
     b = state.get("binding")
     if b:
@@ -1005,7 +1005,7 @@ def render_doc(plan: dict) -> str:
             "",
             ("Each statement puts the reset in an interval: its time plus the stated duration, "
              "give or take its resolution. Statements about one window whose intervals overlap "
-             "are one episode, and the episode's interval is their intersection (D131). A "
+             "are one episode, and the episode's interval is their intersection (D138). A "
              "statement whose interval does not overlap the others of a window that had not yet "
              "reset is counted as conflicting. An episode is live when no request succeeded "
              "after its last statement."),
@@ -1178,7 +1178,7 @@ def render_doc(plan: dict) -> str:
         "bash scripts/v22_missing_cells_cloud.sh --cells <id> --max-usd <USD>   # fresh machine, end to end",
         "```",
         "",
-        ("The controller checks around the guard (D131; no model call, no credential, stub "
+        ("The controller checks around the guard (D138; no model call, no credential, stub "
          "launchers only): the resume manifest in "
          "`results/v22/missing_cells/RESUME_MANIFEST.json`, the reconciliation of every post "
          "hoc row with the journal in `results/v22/missing_cells/MEASUREMENT_AUDIT.json`, and "
@@ -1792,7 +1792,7 @@ def _launch(argv: list[str]) -> int:
 
 
 def statement_gate(now_epoch: float) -> dict:
-    """What the committed statements say about a launch at `now_epoch` (D131):
+    """What the committed statements say about a launch at `now_epoch` (D138):
     the verdict of `window_verdict` and, when a window is stated closed, which
     one and until when. Read from committed files; no request is sent."""
     st = window_state()
@@ -1822,7 +1822,7 @@ def cmd_run(a, launch=_launch, probe_fn=probe_detail, now=time.time) -> int:
     if a.dry_run:
         print("WINDOW", json.dumps({**gate, "ignored_by_flag": ignore}, sort_keys=True))
     elif todo and gate["refuses_a_real_run"] and not ignore:
-        # D131: inside a window the provider said is closed nothing is sent and
+        # D138: inside a window the provider said is closed nothing is sent and
         # nothing is written; `window --probe` is the request that can reopen it.
         print(json.dumps({"refused_by_window_statement": gate, "requests_sent": 0,
                           "launches": 0, "exit": EXIT_QUOTA}, indent=1, sort_keys=True))
@@ -2079,7 +2079,7 @@ def main(argv: list[str] | None = None) -> int:
                         "many times per invocation (0 = stop on every 429, as before D128)")
     r.add_argument("--ignore-window-statement", action="store_true",
                    help="send requests although the last committed provider statement says a "
-                        "usage window is closed (D131); without it such a run exits 75 with "
+                        "usage window is closed (D138); without it such a run exits 75 with "
                         "nothing sent and nothing written")
     r.add_argument("--retry-nonprovider", action="store_true",
                    help="retry cells whose last row is a non-provider error (disclose: D054)")

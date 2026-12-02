@@ -7615,7 +7615,7 @@ found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
 
-## D131 (wave-8 lane `frontier-quota-controller-hardening`) — POST HOC: no open cell advanced and no provider request sent; the guard now refuses a real run inside a window the provider said is closed, keeps one episode per usage window, and the tree gains a resume manifest, a journal/row reconciliation and stub negative controls (2026-12-02)
+## D138 (wave-8 lane `frontier-quota-controller-hardening`) — POST HOC: no open cell advanced and no provider request sent; the guard now refuses a real run inside a window the provider said is closed, keeps one episode per usage window, and the tree gains a resume manifest, a journal/row reconciliation and stub negative controls (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`. No sealed
@@ -7727,7 +7727,7 @@ and `docs/`.
   named by the CI receipts; the integration decides. This entry moves the
   decision-range macro (D073); the macro was regenerated here, the PDFs and
   the arXiv manifest were not. Sibling lanes of this wave may also have
-  numbered an entry D131; the integration renumbers, and the number is also
+  numbered an entry D138; the integration renumbers, and the number is also
   the constant `DECISION` of the controller script and appears in
   `scripts/v22_missing_cells.py`.
 - **Still open.** Everything D105, D118 and D128 listed. The same wrapper

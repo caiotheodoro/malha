@@ -1,4 +1,4 @@
-"""Controller checks around the missing-cells guard (docs/DECISIONS.md D131):
+"""Controller checks around the missing-cells guard (docs/DECISIONS.md D138):
 window episodes and the statement that binds, the refusal of `run` inside a
 stated closed window, the resume manifest, the journal/row audit and the
 negative controls.
@@ -71,7 +71,7 @@ def test_a_success_after_the_last_statement_makes_the_episode_not_live():
     assert eps[0]["live"] is False
     same = M.window_episodes([_st("2026-01-05T00:00:00Z", "weekly", 86400, 60)],
                              "2026-01-05T00:00:00Z")
-    assert same[0]["live"] is True  # as before D131: only a later success supersedes
+    assert same[0]["live"] is True  # as before D138: only a later success supersedes
 
 
 def test_binding_is_the_live_episode_with_the_latest_reset():

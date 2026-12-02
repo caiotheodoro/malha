@@ -1103,7 +1103,7 @@
  },
  "resume_command": "WINDOW_WAIT_MAX_MIN=<minutes> bash scripts/v22_missing_cells_cloud.sh --cells agent/v22/noisy_scan/agent_v2_ledger+deepseek,agent/v22/noisy_scan/agent_v2_sql+deepseek --max-tokens <TOKENS> --canary",
  "schema": "malha.v22.missing_cells.resume_manifest/1",
- "what": "What a resume of the open v2.2 cells starts from, as the committed files stand. Counts and digests only; no estimate, no loss, no contrast. docs/DECISIONS.md D131.",
+ "what": "What a resume of the open v2.2 cells starts from, as the committed files stand. Counts and digests only; no estimate, no loss, no contrast. docs/DECISIONS.md D138.",
  "window": {
   "binding": {
    "reset_earliest_utc": "2026-12-06T23:59:00Z",

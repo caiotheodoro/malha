@@ -325,5 +325,5 @@
   "negative": 15,
   "positive": 2
  },
- "what": "The missing-cells guard and its two checks, run in a temporary tree against stub launchers and stub probes. No provider request, no credential, no pool. The observations are of stubs: they say what the code does, never what the provider does. Times in the scenarios are made up. docs/DECISIONS.md D131."
+ "what": "The missing-cells guard and its two checks, run in a temporary tree against stub launchers and stub probes. No provider request, no credential, no pool. The observations are of stubs: they say what the code does, never what the provider does. Times in the scenarios are made up. docs/DECISIONS.md D138."
 }

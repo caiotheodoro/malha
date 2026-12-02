@@ -1,4 +1,4 @@
-"""Controller checks around the missing-cells guard (docs/DECISIONS.md D131).
+"""Controller checks around the missing-cells guard (docs/DECISIONS.md D138).
 No model call, no credential, no pool. Nothing here writes an episode row, a
 transcript, a usage row or a journal row in the tree.
 
@@ -49,7 +49,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SELF = "scripts/v22_missing_cells_controller.py"
-DECISION = "D131"
+DECISION = "D138"
 MANIFEST_NAME = "RESUME_MANIFEST.json"
 AUDIT_NAME = "MEASUREMENT_AUDIT.json"
 CONTROLS_NAME = "NEGATIVE_CONTROLS.json"

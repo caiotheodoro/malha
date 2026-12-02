@@ -34,7 +34,7 @@ The provider names the window it closes. Committed quota rows and probe rows car
 
 ### Do the statements agree with each other
 
-Each statement puts the reset in an interval: its time plus the stated duration, give or take its resolution. Statements about one window whose intervals overlap are one episode, and the episode's interval is their intersection (D131). A statement whose interval does not overlap the others of a window that had not yet reset is counted as conflicting. An episode is live when no request succeeded after its last statement.
+Each statement puts the reset in an interval: its time plus the stated duration, give or take its resolution. Statements about one window whose intervals overlap are one episode, and the episode's interval is their intersection (D138). A statement whose interval does not overlap the others of a window that had not yet reset is counted as conflicting. An episode is live when no request succeeded after its last statement.
 
 | window | statements | conflicting | first | last | reset between | live |
 |---|---|---|---|---|---|---|
@@ -107,7 +107,7 @@ uv run python scripts/v22_missing_cells.py window --probe # one 1-token request 
 bash scripts/v22_missing_cells_cloud.sh --cells <id> --max-usd <USD>   # fresh machine, end to end
 ```
 
-The controller checks around the guard (D131; no model call, no credential, stub launchers only): the resume manifest in `results/v22/missing_cells/RESUME_MANIFEST.json`, the reconciliation of every post hoc row with the journal in `results/v22/missing_cells/MEASUREMENT_AUDIT.json`, and the negative controls in `results/v22/missing_cells/NEGATIVE_CONTROLS.json`; all three are rendered in `docs/V22_MISSING_CELLS_CONTROLLER.md`.
+The controller checks around the guard (D138; no model call, no credential, stub launchers only): the resume manifest in `results/v22/missing_cells/RESUME_MANIFEST.json`, the reconciliation of every post hoc row with the journal in `results/v22/missing_cells/MEASUREMENT_AUDIT.json`, and the negative controls in `results/v22/missing_cells/NEGATIVE_CONTROLS.json`; all three are rendered in `docs/V22_MISSING_CELLS_CONTROLLER.md`.
 
 ```bash
 uv run python scripts/v22_missing_cells_controller.py all          # rewrite the three files and the page

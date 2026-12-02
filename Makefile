@@ -101,7 +101,7 @@ coverage-design:  ## D094: rebuild the gen 3.0 target-coverage sweep, ledger and
 h5-depth:  ## D126 (wave-7 lane h5-dateformat-semantic-decomposition): POST HOC, the H5 cell by defect and the date-format reading stress-tested; committed rows only, no world, no API; writes results/v22/posthoc_h5_depth/ and three paper tables
 	uv run python scripts/posthoc_h5_depth.py
 
-missing-cells-controller:  ## resume manifest, journal/row audit and stub negative controls of the missing-cells guard (D131; no model call)
+missing-cells-controller:  ## resume manifest, journal/row audit and stub negative controls of the missing-cells guard (D138; no model call)
 	uv run python scripts/v22_missing_cells_controller.py all
 
 missing-cells-controller-check:  ## same build, write nothing, fail unless the committed files are current and hold

@@ -33,7 +33,7 @@
 #      With `--canary` (D091) each cell starts one unit at a time until one
 #      unit of it has been measured in this invocation.
 #   6. `plan`: recount from the files on disk and rewrite the ledger.
-#   6b. controller checks (D131, no model call): every post hoc row against
+#   6b. controller checks (D138, no model call): every post hoc row against
 #      the journal, and the tree against the resume manifest committed at
 #      HEAD (no measured row lost or altered, the journal only appended to).
 #      A failure is printed and turns exit 0 into exit 1; it changes no file.

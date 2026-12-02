@@ -1,38 +1,41 @@
 # Hugging Face release: what is shown without a credential (generated)
 
 Written by `scripts/hf_offline_proof.py measure` from `results/release/hf_offline_proof.json`; do not edit by hand.
-Post hoc engineering measurement (D114). It concerns the release packaging only: no
+Post hoc engineering measurement (D114, D121). It concerns the release packaging only: no
 episode, score or registered quantity is involved. **Nothing was uploaded**: no command
 here can upload, and the hub in the attack rows is a model, not the hub.
 
 ## 1. The package
 
-Source commit `a6eed6d119be38b5ee9e50c37893ae029e8bf4fa` (the commit `release/hf-v2.2` named when this was measured). Files in the folder: 386.
-Commit-invariant digest: `352d2f8a87f4200e3bd53fbeeac0c2a99756d5e3e561a6f6fef299aa677808d6`.
+Source commit `b634cb0e937c0e4022f2d20dc1f03431f58061c1` (the commit `release/hf-v2.2` named when this was measured). Files in the folder: 395.
+Commit-invariant digest: `ad8ce778a39475e6aedc14eceab141549b46a1b4b066d9eb79f1be18738495ec`.
 
 Independent audit: none of these checks calls `verify` of the builder.
 
 | check | holds | detail |
 |---|---|---|
-| coreutils sha256sum accepts SHA256SUMS | yes | {"n_lines": 385} |
-| SHA256SUMS lists every other file of the folder and nothing else | yes | {"n_files": 386} |
+| coreutils sha256sum accepts SHA256SUMS | yes | {"n_lines": 394} |
+| SHA256SUMS lists every other file of the folder and nothing else | yes | {"n_files": 395} |
+| SHA256SUMS and FILES.sha256 are in byte order of path and name no path twice | yes | {"n_lines": {"SHA256SUMS": 394, "v2.2/release/FILES.sha256": 6980}} |
+| release/SHA256SUMS names no path twice and lists the archives in the order of RELEASE.json | yes | {"n_lines": 10, "order": "as RELEASE.json states it; not sorted by path"} |
+| the JSON index files are their own sorted-key serialisation, byte for byte | yes | {"files": ["MANIFEST.json", "VERSIONS.json", "v2.2/release/RELEASE.json"]} |
 | no symlink, no BUILDINFO.json, nothing outside v2.2/ but the four root files | yes |  |
 | the gzip program accepts every archive | yes | {"n_archives": 7} |
 | gzip headers carry no time and no file name | yes |  |
-| bundle members are sorted by path, each path is in one bundle, all under one prefix | yes | {"n_bundles": 6, "n_members": 6922} |
-| bundle members have one mtime and no owner | yes | {"member_mtime": [1796112880]} |
-| FILES.sha256 is the sha256 of every regular bundle member | yes | {"n_lines": 6920} |
-| every loose copy equals the bundle member of the same path | yes | {"n_loose": 370} |
-| the bundles hold the tree of the source commit, blob for blob and mode for mode | yes | {"commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa", "excluded_prefix": "release/", "n_tracked": 6922} |
+| bundle members are sorted by path, each path is in one bundle, all under one prefix | yes | {"n_bundles": 6, "n_members": 6982} |
+| bundle members have one mtime and no owner | yes | {"member_mtime": [1796128778]} |
+| FILES.sha256 is the sha256 of every regular bundle member | yes | {"n_lines": 6980} |
+| every loose copy equals the bundle member of the same path | yes | {"n_loose": 379} |
+| the bundles hold the tree of the source commit, blob for blob and mode for mode | yes | {"commit": "b634cb0e937c0e4022f2d20dc1f03431f58061c1", "excluded_prefix": "release/", "n_tracked": 6982} |
 | the member mtime is the committer time and the manifest names the commit's tree | yes |  |
-| every loose copy is the git blob of its path at the source commit | yes | {"n_loose": 370} |
-| snapshot members that are tracked paths equal the commit's blobs | yes | {"members_that_are_not_tracked_paths": ["malha-v2.2-slim/RELEASE_MANIFEST.json"], "n_members": 2789} |
+| every loose copy is the git blob of its path at the source commit | yes | {"n_loose": 379} |
+| snapshot members that are tracked paths equal the commit's blobs | yes | {"members_that_are_not_tracked_paths": ["malha-v2.2-slim/RELEASE_MANIFEST.json"], "n_members": 2849} |
 
-Checks: 13. Failed: 0.
+Checks: 16. Failed: 0.
 
 Against the committed index (the four root index files): **identical**, 4 files compared.
 
-Second build, from another clone with `clone and path`, `umask 077`, `GZIP=-1`, `LANG=C`, `LC_ALL=C`, `PYTHONHASHSEED=97`, `SOURCE_DATE_EPOCH=1`, `TZ=Pacific/Kiritimati`: **identical**, 386 files compared, 0 differing. Its own audit: 13 checks, 0 failed.
+Second build, from another clone with `clone and path`, `umask 077`, `GZIP=-1`, `LANG=C`, `LC_ALL=C`, `PYTHONHASHSEED=97`, `SOURCE_DATE_EPOCH=1`, `TZ=Pacific/Kiritimati`: **identical**, 395 files compared, 0 differing. Its own audit: 16 checks, 0 failed.
 
 Dry run on this folder, in a child process under an audit hook, with a marked token in
 the environment and the committed `REMOTE_STATE.json` served page by page by the model:
@@ -83,10 +86,15 @@ command unchanged in its own process.
 | `stale_round_trip_copy` | a good copy from an earlier run is in the round-trip directory and the download fails | the last step removes the directory first; no receipt without a download; the rerun finds the release complete | caught after write | yes |
 | `race_inside_execute` | another writer adds a path under v2.2/ after --execute has observed the remote | not preventable from the client; the receipt is the remote afterwards and says not uploaded | caught after write | yes |
 | `upload_does_nothing` | the upload command exits 0 and writes nothing | the round trip fails and no receipt is written; both tags were created and stay | caught after write | yes |
-| `stale_v21_tag` | a tag v2.1 exists and the remote head has moved since | nothing: the plan takes the tag as the freeze of the present head | not caught | yes |
-| `truncated_listing` | the hub returns the first page of the listing without a Link header; a foreign v2.2/ path is on a later page | nothing: the listing is not checked against another count | not caught | yes |
+| `stale_v21_tag` | a tag v2.1 exists and the remote head has moved since | plan blocker (D121): the tag is not at the head and nothing of the release is on the remote; --execute refuses | caught before write | yes |
+| `truncated_listing` | the hub returns the first page of the listing without a Link header; a foreign v2.2/ path is on a later page | plan blocker (D121): the paged listing and the file list of the repository info do not name the same files; --execute refuses | caught before write | yes |
+| `info_without_file_list` | the repository info carries no file list to compare with | plan blocker (D121): an absent second listing is not read as agreement; --execute refuses | caught before write | yes |
+| `head_moves_during_read` | the remote head changes between the request that lists the files and the one that reads the tags | plan blocker (D121): the two requests name different heads; --execute refuses | caught before write | yes |
+| `v21_tag_kept_after_own_upload` | control: the release is complete on the remote, so the tag v2.1 is one commit behind the head | the tag check asks only while nothing of the release is on the remote | control | yes |
+| `listing_short_in_both_reads` | the hub leaves a foreign v2.2/ path out of the paged listing and out of the file list of the repository info alike | nothing: the two listings are answers of one hub, and agree | not caught | yes |
+| `v21_tag_made_after_the_head_moved` | the head gained a file after v2.1 and the tag v2.1 was created at that later head | nothing: a tag at the head is taken as the freeze; what v2.1 held is not known to the plan | not caught | yes |
 
-Rows: 27. Observed as expected: 27. control: 5; caught before write: 17; caught after write: 3; not caught: 2. Rows in which the marked token reached an output or a file: 0.
+Rows: 32. Observed as expected: 32. control: 6; caught before write: 21; caught after write: 3; not caught: 2. Rows in which the marked token reached an output or a file: 0.
 
 `caught before write`: refused before any command reaches the hub. `caught after write`:
 something was written and the run ends without an `uploaded` receipt. `not caught`: the
@@ -94,8 +102,8 @@ plan goes ahead; a row of this class holds when that is what was observed.
 
 ### Not caught
 
-- `stale_v21_tag`: a tag v2.1 exists and the remote head has moved since. Observed: `{"exits": [0], "plan": {"blockers": 0, "mode": "dry-run", "remote_observed": true, "state": "not_started", "steps": ["whoami", "upload", "tag v2.2-exploratory", "download"], "uploaded": false}, "tag_is_at_head": false}`.
-- `truncated_listing`: the hub returns the first page of the listing without a Link header; a foreign v2.2/ path is on a later page. Observed: `{"exits": [0], "foreign_path_seen": false, "listing_complete": false, "plan": {"blockers": 0, "mode": "dry-run", "remote_observed": true, "state": "not_started", "steps": ["whoami", "tag v2.1", "upload", "tag v2.2-exploratory", "download"], "uploaded": false}}`.
+- `listing_short_in_both_reads`: the hub leaves a foreign v2.2/ path out of the paged listing and out of the file list of the repository info alike. Observed: `{"exits": [0], "listing_check_same_files": true, "listing_complete": false, "plan": {"blockers": 0, "mode": "dry-run", "remote_observed": true, "state": "not_started", "steps": ["whoami", "tag v2.1", "upload", "tag v2.2-exploratory", "download"], "uploaded": false}}`.
+- `v21_tag_made_after_the_head_moved`: the head gained a file after v2.1 and the tag v2.1 was created at that later head. Observed: `{"exits": [0], "plan": {"blockers": 0, "mode": "dry-run", "remote_observed": true, "state": "not_started", "steps": ["whoami", "upload", "tag v2.2-exploratory", "download"], "uploaded": false}, "tag_is_at_head": true}`.
 
 ## 3. Operator steps
 
@@ -109,19 +117,30 @@ Without a credential (everything above; uploads nothing):
 
 Before publishing, read `release/hf-v2.2/REMOTE_STATE.json` for the two rows that are not caught:
 
-- if `tags` holds `v2.1`, `tag_targets.v2.1` must equal `sha`; if it does not, the present head
-  is not the one the tag froze, and the tag has to be moved or the difference accepted by hand;
-- `n_files` must equal the file count the dataset page shows; a smaller number is a truncated listing.
+- `n_files` must equal the file count the dataset page shows in a browser; the plan compares two listings
+  of the API (`listing_check`) and cannot see a path that both leave out;
+- if `tags` holds `v2.1`, open that revision on the hub and confirm it is the v2.1 state: the plan
+  refuses a tag that is behind the head, and cannot tell a tag that was created at a head that had already moved.
+
+`make hf-remote-compare` reads both public remotes again without a token, writes nothing,
+and says whether they are still as the committed `REMOTE_STATE.json` and `UPLOAD_PLAN.json` recorded them.
 
 With a credential (`HF_TOKEN` with write access, or `hf auth login`):
 
+    make hf-remote-compare        # exit 0: the remotes are as the committed plan recorded them
+    make hf-publish HF_PUBLISH_FLAGS=--dry-run   # the rehearsal: everything but the upload
     make hf-publish               # exit 0 only with UPLOAD_RECEIPT.json saying uploaded
-    uv run python scripts/hf_offline_proof.py audit dist/hf-roundtrip --no-git
-    uv run python scripts/hf_offline_proof.py compare dist/hf/malha-v2.2 dist/hf-roundtrip
+    uv run python scripts/hf_offline_proof.py audit dist/hf/hf-roundtrip --no-git
+    uv run python scripts/hf_offline_proof.py compare dist/hf/malha-v2.2 dist/hf/hf-roundtrip
     git add release/hf-v2.2 && git commit   # the publish record; only then may prose say published
 
 If the run stops:
 
+- `HEAD is not a closed release head`: nothing was rebuilt or written; `make release-order` names the next command;
+- `the paged listing names ...` or `the remote head was ...`: the read was cut short or the remote moved
+  during it; nothing was written; rerun, and if it repeats, compare `listing_check` with the dataset page;
+- `the tag v2.1 is at ...`: nothing was written; compare the tag's revision with the head on the hub,
+  delete the tag there if the present head is the one to freeze, then rerun;
 - `command failed: auth whoami`: nothing was written; fix the token and rerun;
 - after the upload, before the tag: rerun; the plan reads `uploaded_untagged` and only tags and downloads;
 - the download or the comparison fails: no receipt is written. If the remote lacks the folder and has the tag `v2.2-exploratory`,

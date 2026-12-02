@@ -195,7 +195,7 @@ privacy-gate:  ## fail if private material leaked outside docs/private
 	@uv run python scripts/release_gate.py keys
 	@uv run python scripts/release_gate.py privacy
 
-provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093); complete closure of the tag and its push verdict (D103); the owner's package, decision file and observations (D117); the execution pack: object by hand, the owner's command, no program that pushes or tags, where the records stand (D131)
+provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093); complete closure of the tag and its push verdict (D103); the owner's package, decision file and observations (D117); the execution pack: object by hand, the owner's command, no program that pushes or tags, where the records stand (D139)
 	@uv run python scripts/release_gate.py tags --check
 	@uv run python scripts/provenance_consistency.py check
 	@uv run python scripts/prereg_v3_proof.py verify --check
@@ -216,16 +216,16 @@ prereg-v3-preflight:  ## D117: before a push of the recorded tag; reads the remo
 prereg-v3-postflight:  ## D117: read the remote again: is the tag there, is it the recorded object, did another registration tag move; writes nothing to the remote
 	uv run python scripts/prereg_v3_owner_package.py postflight --remote origin
 
-prereg-v3-execution-pack:  ## D131: rebuild the execution pack for the unpushed prereg-v3 tag (object, the owner's command, guard, migration state, rollback); writes two files, touches no remote
+prereg-v3-execution-pack:  ## D139: rebuild the execution pack for the unpushed prereg-v3 tag (object, the owner's command, guard, migration state, rollback); writes two files, touches no remote
 	uv run python scripts/prereg_v3_execution_pack.py build --write
 
-prereg-v3-execution-check:  ## D131: offline; the pack is what the tree gives, the recorded objects hash to their identifiers, no program of the tree runs a push or makes a tag, the records do not disagree
+prereg-v3-execution-check:  ## D139: offline; the pack is what the tree gives, the recorded objects hash to their identifiers, no program of the tree runs a push or makes a tag, the records do not disagree
 	uv run python scripts/prereg_v3_execution_pack.py check
 
-prereg-v3-verify-object:  ## D131: the recorded tag object byte for byte, without git; REPO=<dir> compares a git repository with it; exit 0 or 2
+prereg-v3-verify-object:  ## D139: the recorded tag object byte for byte, without git; REPO=<dir> compares a git repository with it; exit 0 or 2
 	uv run python scripts/prereg_v3_execution_pack.py verify-object $(if $(REPO),--repo $(REPO),)
 
-prereg-v3-stage:  ## D131: preflight, the tag rebuilt into INTO=<empty dir> with the guard hook installed; reads the remote, pushes nothing; exit 0 go, 2 no-go
+prereg-v3-stage:  ## D139: preflight, the tag rebuilt into INTO=<empty dir> with the guard hook installed; reads the remote, pushes nothing; exit 0 go, 2 no-go
 	uv run python scripts/prereg_v3_execution_pack.py stage --into $(or $(INTO),/tmp/prereg-v3-staged) --remote origin
 
 BASE ?=

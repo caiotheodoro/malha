@@ -7615,7 +7615,7 @@ found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
 
-## D131 (wave-8 lane `preregv3-owner-execution-pack`) — POST HOC: the owner's push of the recorded `prereg-v3` tag gets an execution pack: the object checked by hand, the exact command, a guard that refuses anything else, the state of the records, and a rollback; the remote was read again and has no such tag; nothing is pushed and nothing is decided (2026-12-02)
+## D139 (wave-8 lane `preregv3-owner-execution-pack`) — POST HOC: the owner's push of the recorded `prereg-v3` tag gets an execution pack: the object checked by hand, the exact command, a guard that refuses anything else, the state of the records, and a rollback; the remote was read again and has no such tag; nothing is pushed and nothing is decided (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no

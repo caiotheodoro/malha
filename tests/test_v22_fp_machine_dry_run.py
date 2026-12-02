@@ -155,11 +155,11 @@ def test_committed_trail_is_a_chain_from_the_protocol_and_pin_to_the_recorded_he
     assert M.trail_problems(es, _genesis(), anchor) == []
     assert all(e["label"] == M.LABEL for e in es) and not any(c in text for c in C.CODES)
     steps = [e["step"] for e in es]
-    assert steps == sorted(steps) and steps[-1] == "S14" and "S13" in steps
+    assert steps[0] == "S05" and steps[-2:] == ["S13", "S14"] and "S10" in steps
 
 
 def test_every_alteration_changes_the_trail_and_is_caught_with_the_anchor():
-    text, es, _anchor = _trail()
+    text, _es, _anchor = _trail()
     got = {x["id"]: x for x in M.trail_attacks(text, _genesis())}
     assert sorted(got) == [f"T0{n}" for n in range(1, 10)]
     for x in got.values():
@@ -209,7 +209,7 @@ def test_append_refuses_a_broken_trail_and_a_frozen_file_cannot_change(tmp_path)
 
 
 def test_trail_verify_command(capsys):
-    _text, es, anchor = _trail()
+    _text, _es, anchor = _trail()
     args = ["trail-verify", str(REPO / M.TRAIL)]
     assert M.main(args) == 0
     assert "no anchor given" in capsys.readouterr().out
@@ -297,9 +297,9 @@ def test_forced_expectations_tell_the_patterns_apart():
                                     "kappa": None, "shares": [0.0, None]},
         "single": None,
     }
-    for name in facts:
-        if facts[name] is not None:
-            assert M.forced_holds(pol[name]["forced"], facts[name]), name
+    for name, f in facts.items():
+        if f is not None:
+            assert M.forced_holds(pol[name]["forced"], f), name
     x = M.cross_pattern_control(pol, facts)
     assert x["ok"] and x["n_pairings"] == 20 == x["n_rejected"]
     # an expectation too weak to tell two patterns apart is reported, not passed over

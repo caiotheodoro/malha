@@ -15,6 +15,7 @@
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
         seed521-adoption seed521-adoption-check seed521-adoption-status \
+        seed521-anchor-cause seed521-anchor-cause-check \
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight
@@ -117,6 +118,12 @@ seed521-adoption-check:  ## fail unless results/v3x_seed521/ADOPTION.json is wha
 
 seed521-adoption-status:  ## the verdicts by rule, and which migration files the tree holds now (writes nothing)
 	uv run python scripts/v3x_adoption.py status
+
+seed521-anchor-cause:  ## lane d110-anchor-contradiction-correction: rebuild results/v3x_seed521/ANCHOR_CAUSE.json (frozen worlds of both registered designs, priced under each revenue field; minutes; no API; ADOPTION.json is not rebuilt)
+	uv run python scripts/v3x_adoption_anchor.py build --workers $${WORKERS:-2}
+
+seed521-anchor-cause-check:  ## fail unless results/v3x_seed521/ANCHOR_CAUSE.json is what the script writes now
+	uv run python scripts/v3x_adoption_anchor.py build --check --workers $${WORKERS:-2}
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

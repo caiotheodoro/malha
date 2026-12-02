@@ -265,6 +265,18 @@ the same reading for any receipts. `results/ci/SKIP_RECONCILIATION.md` is
 the rendering for the archived receipts, with the wave-5 local and hosted
 difference test by test. A skip is still a check that did not run.
 
+`scripts/skip_profile.py` (D155) adds two things. It follows each declared
+site to the tests it can stop, and `make skip-profile-check` (also in the
+test suite) fails on a recorded skip of a test its site does not reach.
+And `make skip-profile-replay COMMIT=<sha>` builds the three kinds of clone
+of one commit from the objects of the repository (the local fresh clone,
+the hosted checkout, an ordinary `git clone`), asks each what its object
+store holds, and runs only the tests reached by the sites of
+`closure_object_not_fetched`. `results/ci/skip_profile/README.md` is the
+rendering, with the receipts run on the replayed commit beside the profile
+that stands for their clone. It is not a validation run, the hosted jobs
+are not rerun, and the other clone-axis causes are not replayed.
+
 ## Limits
 
 - A receipt is about a tree, not a commit: `check` accepts a receipt written at

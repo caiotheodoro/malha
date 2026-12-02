@@ -1280,10 +1280,10 @@
   }
  },
  "builders_sha256": {
-  "scripts/build_hf_artifacts.py": "be5fba21a18bad953fd8db0955c57b449faefe77a8a9c492c6a9fc54efeb7d68",
+  "scripts/build_hf_artifacts.py": "76d6307ab3b8671a9ad94820947ca28219275cc474075bd654b4a550d752c7a3",
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
-  "scripts/hf_offline_proof.py": "c467c8652902d5c2ef3cad5d99394481a5ba9a023cf1c62ef7c2152898aac5b6",
-  "scripts/release_ordering.py": "9207edada0d31a99e076e1e9187a3bfd813d94807723e578267e9e24e72d2278"
+  "scripts/hf_offline_proof.py": "9fa4c5aa5bc1ee2574d8ef48f5d64211a8b3364b7af27bbf7c8ce67898cca7a2",
+  "scripts/release_ordering.py": "d51e2642425b7c7aec15e57b5ac9c1b166771c05f0421bb2b8c05eb53fc6efad"
  },
  "decision": "D114, D129",
  "observed_on_this_machine": {

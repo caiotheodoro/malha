@@ -1,0 +1,1320 @@
+{
+ "_note": "Exploratory, post hoc. The measurement of results/v3x_seed521/ADOPTION.json repeated with the revenue input of the registered runner; scripts/v3x_adoption.py and its protocol are unchanged and decide() is the same function. Worlds are rebuilt in scratch and deleted; src/ is not written. No committed row, gate file or reported number is changed, no agent is run, nothing is adopted, and nothing is conferred on seeds 601-660 or 701-730 (D056). ADOPTION.json is not replaced by this file.",
+ "_schema": "malha-v3x-seed521-adoption-postanchor/1",
+ "against_the_committed_artifact": {
+  "file": "results/v3x_seed521/ADOPTION.json",
+  "lane_input_view_of_this_build": {
+   "decision_by_rule": {
+    "design_of_record": {
+     "verdict": "retain"
+    },
+    "retroactive_use": {
+     "on_evidence": "not interpreted: the anchor does not hold",
+     "on_principle": "D056",
+     "verdict": "reject"
+    },
+    "src_adoption_now": {
+     "evidence_false": [],
+     "evidence_unmeasured": [],
+     "preconditions_unmet": [
+      "P1_dated_entry_authorising_the_edit_under_src",
+      "P2_registration_naming_disjoint_seeds",
+      "P3_noisy_scans_gated",
+      "P4_an_agent_measured_on_a_draft_world"
+     ],
+     "verdict": "defer"
+    }
+   },
+   "paths_that_differ_from_the_committed_artifact": [],
+   "retroactive_readings": {
+    "X1_anchor": false,
+    "X2_committed_floor_rows_would_change": 360,
+    "X3_agent_rows_fed_by_the_frozen_engine": 270
+   }
+  },
+  "registered_input_against_committed": {
+   "decision_by_rule": {
+    "committed": {
+     "design_of_record": {
+      "verdict": "retain"
+     },
+     "retroactive_use": {
+      "on_evidence": "not interpreted: the anchor does not hold",
+      "on_principle": "D056",
+      "verdict": "reject"
+     },
+     "src_adoption_now": {
+      "evidence_false": [],
+      "evidence_unmeasured": [],
+      "preconditions_unmet": [
+       "P1_dated_entry_authorising_the_edit_under_src",
+       "P2_registration_naming_disjoint_seeds",
+       "P3_noisy_scans_gated",
+       "P4_an_agent_measured_on_a_draft_world"
+      ],
+      "verdict": "defer"
+     }
+    },
+    "here": {
+     "design_of_record": {
+      "verdict": "retain"
+     },
+     "retroactive_use": {
+      "on_evidence": "reject",
+      "on_principle": "D056",
+      "verdict": "reject"
+     },
+     "src_adoption_now": {
+      "evidence_false": [],
+      "evidence_unmeasured": [],
+      "preconditions_unmet": [
+       "P1_dated_entry_authorising_the_edit_under_src",
+       "P2_registration_naming_disjoint_seeds",
+       "P3_noisy_scans_gated",
+       "P4_an_agent_measured_on_a_draft_world"
+      ],
+      "verdict": "defer"
+     }
+    }
+   },
+   "evidence": {
+    "committed": {
+     "E1_d099_rules_hold": true,
+     "E2_design_pools_pass_the_gate": true,
+     "E3_no_new_false_positive": true,
+     "E4_floor_moves_only_where_predicted": true,
+     "E5_engine_blind_arms_unmoved": true
+    },
+    "here": {
+     "E1_d099_rules_hold": true,
+     "E2_design_pools_pass_the_gate": true,
+     "E3_no_new_false_positive": true,
+     "E4_floor_moves_only_where_predicted": true,
+     "E5_engine_blind_arms_unmoved": true
+    }
+   },
+   "paths_that_differ": [
+    "registered_pool_designs.confirmatory_601_660.draft_generator_worlds.arms_frozen_engine_against_draft_engine.file_as_is.loss_brl_draft_engine",
+    "registered_pool_designs.confirmatory_601_660.draft_generator_worlds.arms_frozen_engine_against_draft_engine.file_as_is.loss_brl_frozen_engine",
+    "registered_pool_designs.confirmatory_601_660.draft_generator_worlds.arms_frozen_engine_against_draft_engine.flag_everything.loss_brl_draft_engine",
+    "registered_pool_designs.confirmatory_601_660.draft_generator_worlds.arms_frozen_engine_against_draft_engine.flag_everything.loss_brl_frozen_engine",
+    "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.arms_frozen_engine_against_draft_engine.file_as_is.loss_brl_draft_engine",
+    "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.arms_frozen_engine_against_draft_engine.file_as_is.loss_brl_frozen_engine",
+    "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.arms_frozen_engine_against_draft_engine.flag_everything.loss_brl_draft_engine",
+    "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.arms_frozen_engine_against_draft_engine.flag_everything.loss_brl_frozen_engine",
+    "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.committed_rows_reproduced_by_the_frozen_engine.all.reproduced",
+    "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.committed_rows_reproduced_by_the_frozen_engine.file_as_is.reproduced",
+    "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.committed_rows_reproduced_by_the_frozen_engine.flag_everything.reproduced",
+    "retroactive_readings.X1_anchor",
+    "decision_by_rule.retroactive_use.on_evidence"
+   ],
+   "retroactive_readings": {
+    "committed": {
+     "X1_anchor": false,
+     "X2_committed_floor_rows_would_change": 360,
+     "X3_agent_rows_fed_by_the_frozen_engine": 270
+    },
+    "here": {
+     "X1_anchor": true,
+     "X2_committed_floor_rows_would_change": 360,
+     "X3_agent_rows_fed_by_the_frozen_engine": 270
+    }
+   },
+   "verdicts_changed": []
+  },
+  "sha256": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d"
+ },
+ "arms": [
+  "file_as_is",
+  "flag_everything",
+  "malha_rules",
+  "malha_rules_book4",
+  "ocr_rules",
+  "ocr_rules_book4"
+ ],
+ "checks": {
+  "A1_anchor_holds_with_the_registered_input": true,
+  "A2_the_input_is_the_only_difference": true,
+  "A3_design_readings_unchanged": true,
+  "A4_loss_moves_only_where_the_fields_differ": true
+ },
+ "committed_rows_census": {
+  "confirmatory_601_660": {
+   "agent_arms_fed": {
+    "agent_v2_fixed+glm-flash": 120,
+    "agent_v2_vlm+glm-flash": 60,
+    "agent_v2_vlm_book4+glm-flash": 60
+   },
+   "agent_rows": 240,
+   "agent_rows_whose_prepass_is_such_an_arm": 240,
+   "clean_world_arm_rows_that_move": 240,
+   "committed_rows": 2160,
+   "rows_of_arms_not_read_under_the_draft_engine_here": 840,
+   "scripted_arms_whose_clean_reading_moves_under_the_draft_engine": [
+    "malha_rules",
+    "malha_rules_book4",
+    "ocr_rules",
+    "ocr_rules_book4"
+   ]
+  },
+  "subtle_701_730": {
+   "agent_arms_fed": {
+    "agent_v2_fixed+glm-flash": 30
+   },
+   "agent_rows": 30,
+   "agent_rows_whose_prepass_is_such_an_arm": 30,
+   "clean_world_arm_rows_that_move": 120,
+   "committed_rows": 990,
+   "rows_of_arms_not_read_under_the_draft_engine_here": 420,
+   "scripted_arms_whose_clean_reading_moves_under_the_draft_engine": [
+    "malha_rules",
+    "malha_rules_book4",
+    "ocr_rules",
+    "ocr_rules_book4"
+   ]
+  }
+ },
+ "decision": "D122",
+ "decision_by_rule": {
+  "design_of_record": {
+   "verdict": "retain"
+  },
+  "retroactive_use": {
+   "on_evidence": "reject",
+   "on_principle": "D056",
+   "verdict": "reject"
+  },
+  "src_adoption_now": {
+   "evidence_false": [],
+   "evidence_unmeasured": [],
+   "preconditions_unmet": [
+    "P1_dated_entry_authorising_the_edit_under_src",
+    "P2_registration_naming_disjoint_seeds",
+    "P3_noisy_scans_gated",
+    "P4_an_agent_measured_on_a_draft_world"
+   ],
+   "verdict": "defer"
+  }
+ },
+ "evidence": {
+  "E1_d099_rules_hold": true,
+  "E2_design_pools_pass_the_gate": true,
+  "E3_no_new_false_positive": true,
+  "E4_floor_moves_only_where_predicted": true,
+  "E5_engine_blind_arms_unmoved": true
+ },
+ "lane": "seed521-adoption-postanchor",
+ "loss_profile": "neutral",
+ "migration_files_in_this_tree": {
+  "counted_by_the_rule": false,
+  "files_hashed_by_the_migration_protocol_that_differ_in_this_tree": [],
+  "gate_patch_drafted": true,
+  "migration_report_present": true,
+  "migration_rules": {
+   "M1_same_books": true,
+   "M2_engine_blind_floors": true,
+   "M3_malha_rules_never_worse": true,
+   "M4_lower_exactly_on_synthetic_rows": true,
+   "M5_no_new_false_positive": true,
+   "M6_gate_counterfactuals": true
+  },
+  "pinned_tests_listed": true
+ },
+ "preconditions": {
+  "P1_dated_entry_authorising_the_edit_under_src": false,
+  "P2_registration_naming_disjoint_seeds": false,
+  "P3_noisy_scans_gated": false,
+  "P4_an_agent_measured_on_a_draft_world": false
+ },
+ "protocol": {
+  "checks": 4,
+  "checks_passed": 4,
+  "file": "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json",
+  "files_hashed_by_the_adoption_protocol_that_differ_in_this_tree": [],
+  "hashed_files_changed_since_the_protocol": [],
+  "sha256": "0c8a50f6affa8f530cf7a2dff91791b6b0236dcdc4d0cf9416414f2f9767e5e1"
+ },
+ "registered_pool_designs": {
+  "confirmatory_601_660": {
+   "committed_pool": "v22",
+   "draft_generator_worlds": {
+    "arms_frozen_engine_against_draft_engine": {
+     "file_as_is": {
+      "loss_brl_draft_engine": "1732309.99",
+      "loss_brl_frozen_engine": "1732309.99",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       0,
+       0,
+       123
+      ],
+      "tp_fp_fn_frozen_engine": [
+       0,
+       0,
+       123
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "flag_everything": {
+      "loss_brl_draft_engine": "2017309.99",
+      "loss_brl_frozen_engine": "2017309.99",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       0,
+       1140,
+       123
+      ],
+      "tp_fp_fn_frozen_engine": [
+       0,
+       1140,
+       123
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "malha_rules": {
+      "loss_brl_draft_engine": "836740.68",
+      "loss_brl_frozen_engine": "836740.68",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       46,
+       8,
+       77
+      ],
+      "tp_fp_fn_frozen_engine": [
+       46,
+       8,
+       77
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "malha_rules_book4": {
+      "loss_brl_draft_engine": "734181.62",
+      "loss_brl_frozen_engine": "734181.62",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       63,
+       8,
+       60
+      ],
+      "tp_fp_fn_frozen_engine": [
+       63,
+       8,
+       60
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "ocr_rules": {
+      "loss_brl_draft_engine": "104559.06",
+      "loss_brl_frozen_engine": "104559.06",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       106,
+       8,
+       17
+      ],
+      "tp_fp_fn_frozen_engine": [
+       106,
+       8,
+       17
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "ocr_rules_book4": {
+      "loss_brl_draft_engine": "2000.00",
+      "loss_brl_frozen_engine": "2000.00",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       123,
+       8,
+       0
+      ],
+      "tp_fp_fn_frozen_engine": [
+       123,
+       8,
+       0
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     }
+    },
+    "gate_draft_oracle": {
+     "defects_recovered": 123,
+     "defects_total": 123,
+     "failing_seeds": [],
+     "missed_classes": {},
+     "refused": [],
+     "worlds_generated": 60
+    },
+    "gate_frozen_oracle": {
+     "defects_recovered": 123,
+     "defects_total": 123,
+     "failing_seeds": [],
+     "missed_classes": {},
+     "refused": [],
+     "worlds_generated": 60
+    },
+    "gen_version": [
+     "3.0-draft"
+    ],
+    "j100": {
+     "rows": [],
+     "seeds_with_a_break_on_a_synthetic_row": [],
+     "worlds_with_a_j100_break": 4
+    },
+    "malha_rules_under_the_draft_engine": {
+     "findings_added_by_rule": {},
+     "worlds_with_an_added_finding_by_rule": {}
+    },
+    "worlds_compared_with_the_frozen_generator": 60,
+    "worlds_whose_defect_file_differs_from_the_frozen_generator": 58,
+    "worlds_whose_hash_differs_from_the_frozen_generator": 60
+   },
+   "frozen_generator_worlds": {
+    "arms_frozen_engine_against_draft_engine": {
+     "file_as_is": {
+      "loss_brl_draft_engine": "1585809.67",
+      "loss_brl_frozen_engine": "1585809.67",
+      "lower_exactly_where_a_synthetic_row_is_broken": false,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       0,
+       0,
+       123
+      ],
+      "tp_fp_fn_frozen_engine": [
+       0,
+       0,
+       123
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "flag_everything": {
+      "loss_brl_draft_engine": "1870809.67",
+      "loss_brl_frozen_engine": "1870809.67",
+      "lower_exactly_where_a_synthetic_row_is_broken": false,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       0,
+       1140,
+       123
+      ],
+      "tp_fp_fn_frozen_engine": [
+       0,
+       1140,
+       123
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "malha_rules": {
+      "loss_brl_draft_engine": "741918.98",
+      "loss_brl_frozen_engine": "766080.10",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "-20897.57",
+       "250.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [
+       635,
+       647
+      ],
+      "tp_fp_fn_draft_engine": [
+       46,
+       67,
+       77
+      ],
+      "tp_fp_fn_frozen_engine": [
+       44,
+       7,
+       79
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 58,
+      "worlds_where_draft_loss_is_lower": 2,
+      "worlds_where_fp_differs": 60,
+      "worlds_with_any_difference": 60
+     },
+     "malha_rules_book4": {
+      "loss_brl_draft_engine": "618556.15",
+      "loss_brl_frozen_engine": "642717.27",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "-20897.57",
+       "250.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [
+       635,
+       647
+      ],
+      "tp_fp_fn_draft_engine": [
+       63,
+       67,
+       60
+      ],
+      "tp_fp_fn_frozen_engine": [
+       61,
+       7,
+       62
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 58,
+      "worlds_where_draft_loss_is_lower": 2,
+      "worlds_where_fp_differs": 60,
+      "worlds_with_any_difference": 60
+     },
+     "ocr_rules": {
+      "loss_brl_draft_engine": "140112.83",
+      "loss_brl_frozen_engine": "164273.95",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "-20897.57",
+       "250.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [
+       635,
+       647
+      ],
+      "tp_fp_fn_draft_engine": [
+       106,
+       67,
+       17
+      ],
+      "tp_fp_fn_frozen_engine": [
+       104,
+       7,
+       19
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 58,
+      "worlds_where_draft_loss_is_lower": 2,
+      "worlds_where_fp_differs": 60,
+      "worlds_with_any_difference": 60
+     },
+     "ocr_rules_book4": {
+      "loss_brl_draft_engine": "16750.00",
+      "loss_brl_frozen_engine": "40911.12",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "-20897.57",
+       "250.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [
+       635,
+       647
+      ],
+      "tp_fp_fn_draft_engine": [
+       123,
+       67,
+       0
+      ],
+      "tp_fp_fn_frozen_engine": [
+       121,
+       7,
+       2
+      ],
+      "worlds_compared": 60,
+      "worlds_where_draft_loss_is_higher": 58,
+      "worlds_where_draft_loss_is_lower": 2,
+      "worlds_where_fp_differs": 60,
+      "worlds_with_any_difference": 60
+     }
+    },
+    "committed_rows_reproduced_by_the_frozen_engine": {
+     "all": {
+      "committed_clean_rows": 360,
+      "reproduced": 360
+     },
+     "file_as_is": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "flag_everything": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "malha_rules": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "malha_rules_book4": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "ocr_rules": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     },
+     "ocr_rules_book4": {
+      "committed_clean_rows": 60,
+      "reproduced": 60
+     }
+    },
+    "gate_draft_oracle": {
+     "defects_recovered": 123,
+     "defects_total": 123,
+     "failing_seeds": [],
+     "missed_classes": {},
+     "refused": [],
+     "worlds_generated": 60
+    },
+    "gate_frozen_oracle": {
+     "defects_recovered": 121,
+     "defects_total": 123,
+     "failing_seeds": [
+      635,
+      647
+     ],
+     "missed_classes": {
+      "j100_vs_i155_break": 2
+     },
+     "refused": [],
+     "worlds_generated": 60
+    },
+    "gen_version": [
+     "2.2"
+    ],
+    "j100": {
+     "rows": [
+      "1",
+      "1.01"
+     ],
+     "seeds_with_a_break_on_a_synthetic_row": [
+      635,
+      647
+     ],
+     "worlds_with_a_j100_break": 4
+    },
+    "malha_rules_under_the_draft_engine": {
+     "findings_added_by_rule": {
+      "INV-J100-AGG": 2,
+      "INV-J150-I355": 60
+     },
+     "worlds_with_an_added_finding_by_rule": {
+      "INV-J100-AGG": 2,
+      "INV-J150-I355": 60
+     }
+    }
+   },
+   "lexical_profile": "overt",
+   "n_worlds": 60,
+   "seeds": [
+    601,
+    660
+   ]
+  },
+  "subtle_701_730": {
+   "committed_pool": "v22_subtle",
+   "draft_generator_worlds": {
+    "arms_frozen_engine_against_draft_engine": {
+     "file_as_is": {
+      "loss_brl_draft_engine": "733763.28",
+      "loss_brl_frozen_engine": "733763.28",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       0,
+       0,
+       75
+      ],
+      "tp_fp_fn_frozen_engine": [
+       0,
+       0,
+       75
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "flag_everything": {
+      "loss_brl_draft_engine": "876263.28",
+      "loss_brl_frozen_engine": "876263.28",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       0,
+       570,
+       75
+      ],
+      "tp_fp_fn_frozen_engine": [
+       0,
+       570,
+       75
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "malha_rules": {
+      "loss_brl_draft_engine": "543353.89",
+      "loss_brl_frozen_engine": "543353.89",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       11,
+       2,
+       64
+      ],
+      "tp_fp_fn_frozen_engine": [
+       11,
+       2,
+       64
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "malha_rules_book4": {
+      "loss_brl_draft_engine": "497613.49",
+      "loss_brl_frozen_engine": "497613.49",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       14,
+       2,
+       61
+      ],
+      "tp_fp_fn_frozen_engine": [
+       14,
+       2,
+       61
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "ocr_rules": {
+      "loss_brl_draft_engine": "540200.11",
+      "loss_brl_frozen_engine": "540200.11",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       12,
+       2,
+       63
+      ],
+      "tp_fp_fn_frozen_engine": [
+       12,
+       2,
+       63
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "ocr_rules_book4": {
+      "loss_brl_draft_engine": "494459.71",
+      "loss_brl_frozen_engine": "494459.71",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       15,
+       2,
+       60
+      ],
+      "tp_fp_fn_frozen_engine": [
+       15,
+       2,
+       60
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     }
+    },
+    "gate_draft_oracle": {
+     "defects_recovered": 75,
+     "defects_total": 75,
+     "failing_seeds": [],
+     "missed_classes": {},
+     "refused": [],
+     "worlds_generated": 30
+    },
+    "gate_frozen_oracle": {
+     "defects_recovered": 75,
+     "defects_total": 75,
+     "failing_seeds": [],
+     "missed_classes": {},
+     "refused": [],
+     "worlds_generated": 30
+    },
+    "gen_version": [
+     "3.0-draft"
+    ],
+    "j100": {
+     "rows": [],
+     "seeds_with_a_break_on_a_synthetic_row": [],
+     "worlds_with_a_j100_break": 1
+    },
+    "malha_rules_under_the_draft_engine": {
+     "findings_added_by_rule": {},
+     "worlds_with_an_added_finding_by_rule": {}
+    },
+    "worlds_compared_with_the_frozen_generator": 30,
+    "worlds_whose_defect_file_differs_from_the_frozen_generator": 29,
+    "worlds_whose_hash_differs_from_the_frozen_generator": 30
+   },
+   "frozen_generator_worlds": {
+    "arms_frozen_engine_against_draft_engine": {
+     "file_as_is": {
+      "loss_brl_draft_engine": "708496.81",
+      "loss_brl_frozen_engine": "708496.81",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       0,
+       0,
+       75
+      ],
+      "tp_fp_fn_frozen_engine": [
+       0,
+       0,
+       75
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "flag_everything": {
+      "loss_brl_draft_engine": "850996.81",
+      "loss_brl_frozen_engine": "850996.81",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "0.00",
+       "0.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       0,
+       570,
+       75
+      ],
+      "tp_fp_fn_frozen_engine": [
+       0,
+       570,
+       75
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 0,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 0,
+      "worlds_with_any_difference": 0
+     },
+     "malha_rules": {
+      "loss_brl_draft_engine": "524399.90",
+      "loss_brl_frozen_engine": "516899.90",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "250.00",
+       "250.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       11,
+       32,
+       64
+      ],
+      "tp_fp_fn_frozen_engine": [
+       11,
+       2,
+       64
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 30,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 30,
+      "worlds_with_any_difference": 30
+     },
+     "malha_rules_book4": {
+      "loss_brl_draft_engine": "485770.75",
+      "loss_brl_frozen_engine": "478270.75",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "250.00",
+       "250.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       14,
+       32,
+       61
+      ],
+      "tp_fp_fn_frozen_engine": [
+       14,
+       2,
+       61
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 30,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 30,
+      "worlds_with_any_difference": 30
+     },
+     "ocr_rules": {
+      "loss_brl_draft_engine": "508898.52",
+      "loss_brl_frozen_engine": "501398.52",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "250.00",
+       "250.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       12,
+       32,
+       63
+      ],
+      "tp_fp_fn_frozen_engine": [
+       12,
+       2,
+       63
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 30,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 30,
+      "worlds_with_any_difference": 30
+     },
+     "ocr_rules_book4": {
+      "loss_brl_draft_engine": "470269.37",
+      "loss_brl_frozen_engine": "462769.37",
+      "lower_exactly_where_a_synthetic_row_is_broken": true,
+      "per_world_loss_change_brl_min_max": [
+       "250.00",
+       "250.00"
+      ],
+      "seeds_where_draft_loss_is_lower": [],
+      "tp_fp_fn_draft_engine": [
+       15,
+       32,
+       60
+      ],
+      "tp_fp_fn_frozen_engine": [
+       15,
+       2,
+       60
+      ],
+      "worlds_compared": 30,
+      "worlds_where_draft_loss_is_higher": 30,
+      "worlds_where_draft_loss_is_lower": 0,
+      "worlds_where_fp_differs": 30,
+      "worlds_with_any_difference": 30
+     }
+    },
+    "committed_rows_reproduced_by_the_frozen_engine": {
+     "all": {
+      "committed_clean_rows": 180,
+      "reproduced": 180
+     },
+     "file_as_is": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "flag_everything": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "malha_rules": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "malha_rules_book4": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "ocr_rules": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     },
+     "ocr_rules_book4": {
+      "committed_clean_rows": 30,
+      "reproduced": 30
+     }
+    },
+    "gate_draft_oracle": {
+     "defects_recovered": 75,
+     "defects_total": 75,
+     "failing_seeds": [],
+     "missed_classes": {},
+     "refused": [],
+     "worlds_generated": 30
+    },
+    "gate_frozen_oracle": {
+     "defects_recovered": 75,
+     "defects_total": 75,
+     "failing_seeds": [],
+     "missed_classes": {},
+     "refused": [],
+     "worlds_generated": 30
+    },
+    "gen_version": [
+     "2.2"
+    ],
+    "j100": {
+     "rows": [],
+     "seeds_with_a_break_on_a_synthetic_row": [],
+     "worlds_with_a_j100_break": 1
+    },
+    "malha_rules_under_the_draft_engine": {
+     "findings_added_by_rule": {
+      "INV-J150-I355": 30
+     },
+     "worlds_with_an_added_finding_by_rule": {
+      "INV-J150-I355": 30
+     }
+    }
+   },
+   "lexical_profile": "subtle",
+   "n_worlds": 30,
+   "seeds": [
+    701,
+    730
+   ]
+  }
+ },
+ "retroactive_readings": {
+  "X1_anchor": true,
+  "X2_committed_floor_rows_would_change": 360,
+  "X3_agent_rows_fed_by_the_frozen_engine": 270
+ },
+ "revenue_input": {
+  "by_design": {
+   "confirmatory_601_660": {
+    "draft_generator_worlds": {
+     "arm_losses_that_depend_on_the_input": {
+      "635": {
+       "file_as_is": {
+        "draft_engine": {
+         "lane_input": "49199.78",
+         "registered_input": "49127.88"
+        },
+        "frozen_engine": {
+         "lane_input": "49199.78",
+         "registered_input": "49127.88"
+        }
+       },
+       "flag_everything": {
+        "draft_engine": {
+         "lane_input": "53949.78",
+         "registered_input": "53877.88"
+        },
+        "frozen_engine": {
+         "lane_input": "53949.78",
+         "registered_input": "53877.88"
+        }
+       }
+      }
+     },
+     "every_such_world_has_differing_fields": true,
+     "revenue_by_seed_where_they_differ": {
+      "606": {
+       "lane": "6056782.70",
+       "registered": "6176963.27"
+      },
+      "621": {
+       "lane": "6495941.74",
+       "registered": "6562689.88"
+      },
+      "635": {
+       "lane": "6260120.62",
+       "registered": "6245739.54"
+      },
+      "638": {
+       "lane": "5140121.45",
+       "registered": "5204515.46"
+      },
+      "652": {
+       "lane": "5708332.08",
+       "registered": "5791395.35"
+      },
+      "654": {
+       "lane": "5865687.87",
+       "registered": "5862171.01"
+      }
+     },
+     "seeds_whose_two_revenue_fields_differ": [
+      606,
+      621,
+      635,
+      638,
+      652,
+      654
+     ],
+     "worlds": 60,
+     "worlds_where_an_arm_loss_depends_on_the_input": 1,
+     "worlds_whose_two_revenue_fields_differ": 6
+    },
+    "frozen_generator_worlds": {
+     "arm_losses_that_depend_on_the_input": {
+      "658": {
+       "file_as_is": {
+        "draft_engine": {
+         "lane_input": "68049.08",
+         "registered_input": "68047.34"
+        },
+        "frozen_engine": {
+         "lane_input": "68049.08",
+         "registered_input": "68047.34"
+        }
+       },
+       "flag_everything": {
+        "draft_engine": {
+         "lane_input": "72799.08",
+         "registered_input": "72797.34"
+        },
+        "frozen_engine": {
+         "lane_input": "72799.08",
+         "registered_input": "72797.34"
+        }
+       }
+      }
+     },
+     "every_such_world_has_differing_fields": true,
+     "revenue_by_seed_where_they_differ": {
+      "605": {
+       "lane": "5695819.89",
+       "registered": "5695673.22"
+      },
+      "606": {
+       "lane": "6148442.87",
+       "registered": "6176963.27"
+      },
+      "621": {
+       "lane": "6517849.36",
+       "registered": "6562689.88"
+      },
+      "629": {
+       "lane": "6821647.01",
+       "registered": "6818967.66"
+      },
+      "638": {
+       "lane": "5186208.01",
+       "registered": "5204515.46"
+      },
+      "652": {
+       "lane": "5768186.02",
+       "registered": "5791395.35"
+      },
+      "654": {
+       "lane": "5868476.98",
+       "registered": "5862171.01"
+      },
+      "658": {
+       "lane": "5100108.13",
+       "registered": "5099760.80"
+      }
+     },
+     "seeds_whose_two_revenue_fields_differ": [
+      605,
+      606,
+      621,
+      629,
+      638,
+      652,
+      654,
+      658
+     ],
+     "worlds": 60,
+     "worlds_where_an_arm_loss_depends_on_the_input": 1,
+     "worlds_whose_two_revenue_fields_differ": 8
+    }
+   },
+   "subtle_701_730": {
+    "draft_generator_worlds": {
+     "arm_losses_that_depend_on_the_input": {},
+     "every_such_world_has_differing_fields": true,
+     "revenue_by_seed_where_they_differ": {
+      "722": {
+       "lane": "5519076.54",
+       "registered": "5539303.56"
+      }
+     },
+     "seeds_whose_two_revenue_fields_differ": [
+      722
+     ],
+     "worlds": 30,
+     "worlds_where_an_arm_loss_depends_on_the_input": 0,
+     "worlds_whose_two_revenue_fields_differ": 1
+    },
+    "frozen_generator_worlds": {
+     "arm_losses_that_depend_on_the_input": {},
+     "every_such_world_has_differing_fields": true,
+     "revenue_by_seed_where_they_differ": {
+      "704": {
+       "lane": "5951069.43",
+       "registered": "5947794.74"
+      },
+      "722": {
+       "lane": "5531383.50",
+       "registered": "5539303.56"
+      }
+     },
+     "seeds_whose_two_revenue_fields_differ": [
+      704,
+      722
+     ],
+     "worlds": 30,
+     "worlds_where_an_arm_loss_depends_on_the_input": 0,
+     "worlds_whose_two_revenue_fields_differ": 2
+    }
+   }
+  },
+  "child_source_sha256": {
+   "lane": "64c1069ec08dfa6d42fe43f206aa3e6aa5c75429c125eed2f3a09c3008a1ad01",
+   "registered": "41764a27a131c6c15ba7fd93e86bdad2fce61a0186a2514ecdbceedcc70a2bda"
+  },
+  "used_by_the_committed_artifact": {
+   "field": "receita_bruta_periodo",
+   "file": "truth/company.json",
+   "read_by": "scripts/v3x_adoption.py (child source)"
+  },
+  "used_here": {
+   "field": "truth_fields.receita_bruta",
+   "file": "world.json",
+   "read_by": "scripts/run_v2_ablation.py::_world_ctx"
+  }
+ },
+ "scan_noise": "clean",
+ "seeds": {
+  "ranges_built_here": [
+   "confirmatory_601_660",
+   "subtle_701_730"
+  ],
+  "seeds_built_outside_a_spent_range": 0,
+  "spent_ranges": {
+   "confirmatory_601_660": [
+    601,
+    660
+   ],
+   "design_8001_8060": [
+    8001,
+    8060
+   ],
+   "held_out_8101_8160": [
+    8101,
+    8160
+   ],
+   "legacy_501_530": [
+    501,
+    530
+   ],
+   "overlay_801_860": [
+    801,
+    860
+   ],
+   "subtle_701_730": [
+    701,
+    730
+   ]
+  }
+ }
+}

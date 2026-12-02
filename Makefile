@@ -24,6 +24,7 @@
         seed521-migration seed521-migration-check seed521-pinned-tests \
         seed521-postanchor seed521-postanchor-check \
         seed521-anchor-cause seed521-anchor-cause-check \
+        seed521-lineage seed521-lineage-check seed521-lineage-patch \
         revenue-field revenue-field-check revenue-field-owner revenue-field-owner-check \
         revenue-field-decision revenue-field-decision-check \
         paper-preflight paper-preflight-check \
@@ -198,6 +199,15 @@ seed521-anchor-cause:  ## lane d110-anchor-contradiction-correction: rebuild res
 
 seed521-anchor-cause-check:  ## fail unless results/v3x_seed521/ANCHOR_CAUSE.json is what the script writes now
 	uv run python scripts/v3x_adoption_anchor.py build --check --workers $${WORKERS:-2}
+
+seed521-lineage:  ## lane seed521-adoption-rootcause (D152): rebuild results/v3x_seed521/ADOPTION_LINEAGE.json, docs/V3X_SEED521_LINEAGE.md and the draft patch (both designs under both generators in memory, the reached worlds through the adoption child; about a minute; no API; nothing is applied)
+	uv run python scripts/v3x_adoption_lineage.py build
+
+seed521-lineage-check:  ## lane seed521-adoption-rootcause (D152): fail unless the artifact, its rendering and the draft patch are what the script writes now, and scripts/v3x_adoption.py is still the file its protocol hashes
+	uv run python scripts/v3x_adoption_lineage.py build --check
+
+seed521-lineage-patch:  ## lane seed521-adoption-rootcause (D152): print the correction draft for scripts/v3x_adoption.py (not applied; applying it needs the owner's dated entry and a new protocol)
+	@uv run python scripts/v3x_adoption_lineage.py patch
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

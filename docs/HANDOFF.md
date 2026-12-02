@@ -31,6 +31,12 @@
 >   a step of `scripts/rebuild_v22.sh` since D131, after the three steps whose output it
 >   reads; `make h5-depth-chain-check` holds that order, its inputs and its one-writer
 >   rows in `results/v22/WRITERS.json`.
+>   The two explanations of that margin are in one account since D150 (post hoc,
+>   `results/v22/posthoc_h5_counterfactual/SUMMARY.md`, `make h5-counterfactual-check`):
+>   the margin is split per world into a parser term and a residual on shared resamples,
+>   stamp normalisation alone, class exclusion and the D065 floor give one residual, and
+>   the agent's recall on the semantic classes is put against the original wording.
+>   Read the share's interval there before saying the whole margin is the parser.
 >   The H1 mean and the H5 reading also depend on a price that is not statutory
 >   (post hoc, D097, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
 >   term of the loss takes the document value as the principal where `CONTRACTS.md`

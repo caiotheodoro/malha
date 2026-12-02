@@ -28,6 +28,7 @@
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
         h5-depth h5-depth-check h5-depth-chain-check \
+        h5-counterfactual h5-counterfactual-check \
         missing-cells-controller missing-cells-controller-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight \
         prereg-v3-execution-pack prereg-v3-execution-check prereg-v3-verify-object prereg-v3-stage
@@ -116,8 +117,14 @@ missing-cells-controller-check:  ## same build, write nothing, fail unless the c
 h5-depth-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes
 	uv run python scripts/posthoc_h5_depth.py --check
 
-h5-depth-chain-check:  ## D131 (wave-8 lane h5-depth-rebuild-integration): the D126 script is one step of scripts/rebuild_v22.sh, after every step whose output it reads; its inputs are the files the artifact was built from; WRITERS.json names it the one writer of its five outputs; writes nothing; REBUILD=1 also rebuilds the outputs in memory and compares
-	uv run python scripts/check_h5_depth_chain.py $(if $(REBUILD),--rebuild)
+h5-counterfactual:  ## D150 (wave-9 lane h5-counterfactual-decomposition): POST HOC, the registered H5 margin split into a parser term and a residual: normalisation only, class excluded, semantic only, on shared resamples; committed rows only, no world, no API; writes results/v22/posthoc_h5_counterfactual/
+	uv run python scripts/posthoc_h5_counterfactual.py
+
+h5-counterfactual-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes
+	uv run python scripts/posthoc_h5_counterfactual.py --check
+
+h5-depth-chain-check:  ## D131 (wave-8 lane h5-depth-rebuild-integration), since D150 for the D150 step too (STEP=depth|counterfactual picks one): the D126 script is one step of scripts/rebuild_v22.sh, after every step whose output it reads; its inputs are the files the artifact was built from; WRITERS.json names it the one writer of its five outputs; writes nothing; REBUILD=1 also rebuilds the outputs in memory and compares
+	uv run python scripts/check_h5_depth_chain.py $(if $(REBUILD),--rebuild) $(if $(STEP),--step $(STEP))
 
 oracle-converse:  ## D119: the oracle gate asked in the other direction; needs the pool worlds: make oracle-converse POOL=<dir>
 	@uv run python scripts/posthoc_oracle_converse.py run --pool $(POOL)

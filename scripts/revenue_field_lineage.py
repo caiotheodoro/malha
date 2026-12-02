@@ -43,7 +43,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/revenue_field_lineage.py"
 SCHEMA = "malha-revenue-field-lineage-1"
-DECISION = "D155"            # the lane's number; the integration may renumber
+DECISION = "D161"            # the lane's number; the integration may renumber
 LANE = "revenue-field-owner-decision-deepening"
 BUILDS_ON = ("D101", "D124", "D136", "D151")
 OUT = "results/revenue_field_lineage/lineage.json"

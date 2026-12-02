@@ -1,7 +1,7 @@
 {
  "_schema": "malha-revenue-field-lineage-1",
  "_note": "Post hoc, not registered. Nothing is decided, applied or repriced.",
- "decision": "D155",
+ "decision": "D161",
  "lane": "revenue-field-owner-decision-deepening",
  "builds_on": [
   "D101",

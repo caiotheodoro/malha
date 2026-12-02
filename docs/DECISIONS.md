@@ -10056,7 +10056,7 @@ wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
 
-## D155 (wave-10 lane `revenue-field-owner-decision-deepening`) — POST HOC: the two revenue fields of D124 are traced into the filings each world emits; every committed priced row under `results/` is read, not only the files D151 scored; the v1 worlds are looked for and not found; each option of the D136 draft is applied and reversed on a scratch copy and a staged order is drafted; nothing is decided (2026-12-02)
+## D161 (wave-10 lane `revenue-field-owner-decision-deepening`) — POST HOC: the two revenue fields of D124 are traced into the filings each world emits; every committed priced row under `results/` is read, not only the files D151 scored; the v1 worlds are looked for and not found; each option of the D136 draft is applied and reversed on a scratch copy and a staged order is drafted; nothing is decided (2026-12-02)
 
 **Status.** Post hoc, exploratory, not registered. No registered number,
 committed row, frozen file, sealed input or protocol-hashed file changes. No

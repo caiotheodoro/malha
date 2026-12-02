@@ -1,0 +1,1003 @@
+{
+ "_note": "Exploratory, post hoc (D110). The frozen generator, engine and oracle are unchanged and gate every committed result. Worlds are built in a scratch directory and deleted; none is a pool world. Only scripted floors were run; no agent and no API.",
+ "_schema": "malha-v3x-seed521-migration/1",
+ "arms": [
+  "file_as_is",
+  "flag_everything",
+  "malha_rules"
+ ],
+ "d054_d069_seeds_design_check": {
+  "per_seed": {
+   "521": {
+    "j100_rows_broken": [
+     {
+      "cod_agl": "1",
+      "kind": "S"
+     }
+    ],
+    "malha_rules_frozen_engine": {
+     "fn": 2,
+     "fp": 0,
+     "loss": "35603.30",
+     "tp": 1
+    },
+    "malha_rules_patched_engine": {
+     "fn": 1,
+     "fp": 1,
+     "loss": "12712.36",
+     "tp": 2
+    }
+   },
+   "635": {
+    "j100_rows_broken": [
+     {
+      "cod_agl": "1",
+      "kind": "S"
+     }
+    ],
+    "malha_rules_frozen_engine": {
+     "fn": 2,
+     "fp": 0,
+     "loss": "28996.78",
+     "tp": 1
+    },
+    "malha_rules_patched_engine": {
+     "fn": 1,
+     "fp": 1,
+     "loss": "11233.23",
+     "tp": 2
+    }
+   },
+   "647": {
+    "j100_rows_broken": [
+     {
+      "cod_agl": "1.01",
+      "kind": "S"
+     }
+    ],
+    "malha_rules_frozen_engine": {
+     "fn": 2,
+     "fp": 0,
+     "loss": "35114.74",
+     "tp": 1
+    },
+    "malha_rules_patched_engine": {
+     "fn": 1,
+     "fp": 1,
+     "loss": "14217.17",
+     "tp": 2
+    }
+   }
+  },
+  "seeds": [
+   521,
+   635,
+   647
+  ],
+  "status": "worlds rebuilt in memory with the frozen generator; no committed episode, floor shard or reported number is read or changed"
+ },
+ "development_range_8001_8060": {
+  "class_draw_overt": {
+   "classes": "the class draw",
+   "coverage_statements_of_generate_gated": [
+    {
+     "read_by": {
+      "INV-J100-AGG": 8,
+      "INV-J100-I155": 13,
+      "INV-J150-I355": 15
+     },
+     "rows": {
+      "J100": 21,
+      "J150": 15
+     },
+     "unread": []
+    }
+   ],
+   "defects_total": 115,
+   "floors": {
+    "file_as_is": {
+     "loss_brl_frozen_engine": "1827676.90",
+     "loss_brl_patched_engine": "1827676.90",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      0,
+      115
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      0,
+      115
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "flag_everything": {
+     "loss_brl_frozen_engine": "2112676.90",
+     "loss_brl_patched_engine": "2112676.90",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      1140,
+      115
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      1140,
+      115
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "malha_rules": {
+     "loss_brl_frozen_engine": "619792.58",
+     "loss_brl_patched_engine": "619792.58",
+     "tp_fp_fn_frozen_engine": [
+      64,
+      11,
+      51
+     ],
+     "tp_fp_fn_patched_engine": [
+      64,
+      11,
+      51
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    }
+   },
+   "j100": {
+    "on_a_synthetic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 0,
+     "j100_defect_matched_by_malha_rules_patched_engine": 0,
+     "malha_rules_loss_brl_frozen_engine": "0",
+     "malha_rules_loss_brl_patched_engine": "0",
+     "seeds": [],
+     "worlds": 0,
+     "worlds_where_patched_loss_is_lower": 0
+    },
+    "on_an_analytic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 4,
+     "j100_defect_matched_by_malha_rules_patched_engine": 4,
+     "worlds": 4,
+     "worlds_where_patched_loss_is_lower": 0
+    },
+    "worlds_with_a_j100_break": 4,
+    "worlds_without_a_synthetic_row_break_where_patched_loss_is_lower": 0
+   },
+   "lexical_profile": "overt",
+   "n_worlds": 60,
+   "refused": [],
+   "seeds": [
+    8001,
+    8060
+   ],
+   "worlds_byte_equal_but_for_world_json": 60,
+   "worlds_compared": 60,
+   "worlds_with_the_same_gate_reading": 60
+  },
+  "frozen_generator_worlds_read_by_the_patched_engine": {
+   "engine_of_the_second_reading": "3.0-draft",
+   "floors": {
+    "file_as_is": {
+     "loss_brl_frozen_engine": "1917062.01",
+     "loss_brl_patched_engine": "1917062.01",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      0,
+      129
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      0,
+      129
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "flag_everything": {
+     "loss_brl_frozen_engine": "2202062.01",
+     "loss_brl_patched_engine": "2202062.01",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      1140,
+      129
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      1140,
+      129
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "malha_rules": {
+     "loss_brl_frozen_engine": "492444.11",
+     "loss_brl_patched_engine": "446990.50",
+     "tp_fp_fn_frozen_engine": [
+      67,
+      4,
+      62
+     ],
+     "tp_fp_fn_patched_engine": [
+      71,
+      64,
+      58
+     ],
+     "worlds_where_fp_differs": 60,
+     "worlds_where_patched_loss_is_higher": 56,
+     "worlds_where_patched_loss_is_lower": 4,
+     "worlds_with_any_difference": 60
+    }
+   },
+   "gen_version_of_the_worlds": [
+    "2.2"
+   ],
+   "j100": {
+    "on_a_synthetic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 0,
+     "j100_defect_matched_by_malha_rules_patched_engine": 4,
+     "malha_rules_loss_brl_frozen_engine": "81994.10",
+     "malha_rules_loss_brl_patched_engine": "22540.49",
+     "seeds": [
+      8002,
+      8016,
+      8022,
+      8039
+     ],
+     "worlds": 4,
+     "worlds_where_patched_loss_is_lower": 4
+    },
+    "on_an_analytic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 5,
+     "j100_defect_matched_by_malha_rules_patched_engine": 5,
+     "worlds": 5,
+     "worlds_where_patched_loss_is_lower": 0
+    },
+    "worlds_with_a_j100_break": 9,
+    "worlds_without_a_synthetic_row_break_where_patched_loss_is_lower": 0
+   },
+   "malha_rules_extra_false_positives_per_world": [
+    1
+   ],
+   "n_worlds": 60,
+   "worlds_with_an_extra_false_positive": 60
+  },
+  "gate_patch": {
+   "applied_to": "a scratch copy of src/ (src/ itself is not written)",
+   "counterfactual_seed": 8001,
+   "counterfactuals": {
+    "agg_mapped": {
+     "gate": [
+      1,
+      1
+     ],
+     "row_broken": "1.01",
+     "written": true
+    },
+    "agg_unmapped": {
+     "entries_left_on_disk": 0,
+     "missed": [
+      "j100_vs_i155_break"
+     ],
+     "raised": "GateFailure"
+    },
+    "j150_rule_unnamed": {
+     "all_unread_are_j150": true,
+     "entries_left_on_disk": 0,
+     "raised": "CoverageError",
+     "rows_unread": 15
+    }
+   },
+   "files_changed_or_added_by_the_two_patches": [
+    "malha/cli.py",
+    "malha/engine/invariants.py",
+    "malha/eval/runner.py",
+    "malha/forge/__init__.py",
+    "malha/forge/defects.py",
+    "malha/forge/gate.py",
+    "malha/forge/generator.py",
+    "malha/forge/ledger.py",
+    "malha/oracle/oracle.py"
+   ],
+   "patched_gen_version": "3.0-draft",
+   "patches": [
+    "migration/gen3_draft/src.patch",
+    "migration/gen3_draft/gate.patch"
+   ],
+   "row_forced": "1.01",
+   "sha256": {
+    "gate.patch": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+    "src.patch": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8"
+   },
+   "worlds_refused": 0,
+   "worlds_written_through_generate_gated": 120
+  },
+  "j100_alone_overt": {
+   "classes": [
+    "j100_vs_i155_break"
+   ],
+   "coverage_statements_of_generate_gated": [
+    {
+     "read_by": {
+      "INV-J100-AGG": 8,
+      "INV-J100-I155": 13,
+      "INV-J150-I355": 15
+     },
+     "rows": {
+      "J100": 21,
+      "J150": 15
+     },
+     "unread": []
+    }
+   ],
+   "defects_total": 60,
+   "floors": {
+    "file_as_is": {
+     "loss_brl_frozen_engine": "363355.64",
+     "loss_brl_patched_engine": "363355.64",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      0,
+      60
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      0,
+      60
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "flag_everything": {
+     "loss_brl_frozen_engine": "648355.64",
+     "loss_brl_patched_engine": "648355.64",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      1140,
+      60
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      1140,
+      60
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "malha_rules": {
+     "loss_brl_frozen_engine": "273189.25",
+     "loss_brl_patched_engine": "0.00",
+     "tp_fp_fn_frozen_engine": [
+      31,
+      0,
+      29
+     ],
+     "tp_fp_fn_patched_engine": [
+      60,
+      0,
+      0
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 29,
+     "worlds_with_any_difference": 29
+    }
+   },
+   "j100": {
+    "on_a_synthetic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 0,
+     "j100_defect_matched_by_malha_rules_patched_engine": 29,
+     "malha_rules_loss_brl_frozen_engine": "273189.25",
+     "malha_rules_loss_brl_patched_engine": "0.00",
+     "seeds": [
+      8004,
+      8005,
+      8007,
+      8008,
+      8010,
+      8011,
+      8014,
+      8018,
+      8019,
+      8020,
+      8024,
+      8025,
+      8028,
+      8032,
+      8034,
+      8035,
+      8036,
+      8037,
+      8040,
+      8041,
+      8043,
+      8044,
+      8045,
+      8047,
+      8048,
+      8050,
+      8053,
+      8054,
+      8059
+     ],
+     "worlds": 29,
+     "worlds_where_patched_loss_is_lower": 29
+    },
+    "on_an_analytic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 31,
+     "j100_defect_matched_by_malha_rules_patched_engine": 31,
+     "worlds": 31,
+     "worlds_where_patched_loss_is_lower": 0
+    },
+    "worlds_with_a_j100_break": 60,
+    "worlds_without_a_synthetic_row_break_where_patched_loss_is_lower": 0
+   },
+   "lexical_profile": "overt",
+   "n_worlds": 60,
+   "refused": [],
+   "seeds": [
+    8001,
+    8060
+   ],
+   "worlds_byte_equal_but_for_world_json": 60,
+   "worlds_compared": 60,
+   "worlds_with_the_same_gate_reading": 60
+  }
+ },
+ "engines": {
+  "frozen_engine": "src/ as committed, read by this interpreter",
+  "patched_engine": "a scratch copy of src/ with src.patch and gate.patch, read by a child interpreter"
+ },
+ "episodes_j150": {
+  "citations_of_record_J150": 3,
+  "files_with_a_hit": {
+   "results/v2/episodes_v21.jsonl": {
+    "citations_of_J150": 1,
+    "other_findings_naming_J150": 1
+   },
+   "results/v2/episodes_v21_leakfree.jsonl": {
+    "citations_of_J150": 1,
+    "other_findings_naming_J150": 1
+   },
+   "results/v2/episodes_v21_leakfree_curated.jsonl": {
+    "citations_of_J150": 1,
+    "other_findings_naming_J150": 1
+   }
+  },
+  "findings": 43449,
+  "other_findings_whose_text_names_J150": 3,
+  "reading": "a count of citations in committed rows; no row is rescored and no verdict on any finding is given",
+  "rows": 16360,
+  "tracked_jsonl_files_with_finding_rows": 57
+ },
+ "held_out_range_8101_8160": {
+  "all_pools": {
+   "floors": {
+    "file_as_is": {
+     "loss_brl_frozen_engine": "3422282.37",
+     "loss_brl_patched_engine": "3422282.37",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      0,
+      239
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      0,
+      239
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "flag_everything": {
+     "loss_brl_frozen_engine": "4134782.37",
+     "loss_brl_patched_engine": "4134782.37",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      2850,
+      239
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      2850,
+      239
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "malha_rules": {
+     "loss_brl_frozen_engine": "968166.67",
+     "loss_brl_patched_engine": "649863.88",
+     "tp_fp_fn_frozen_engine": [
+      152,
+      25,
+      87
+     ],
+     "tp_fp_fn_patched_engine": [
+      175,
+      25,
+      64
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 23,
+     "worlds_with_any_difference": 23
+    }
+   },
+   "j100": {
+    "on_a_synthetic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 0,
+     "j100_defect_matched_by_malha_rules_patched_engine": 23,
+     "malha_rules_loss_brl_frozen_engine": "336210.11",
+     "malha_rules_loss_brl_patched_engine": "17907.32",
+     "seeds": [
+      8117,
+      8140,
+      8145,
+      8117,
+      8101,
+      8102,
+      8105,
+      8111,
+      8112,
+      8116,
+      8117,
+      8119,
+      8128,
+      8129,
+      8131,
+      8134,
+      8140,
+      8145,
+      8146,
+      8147,
+      8149,
+      8151,
+      8159
+     ],
+     "worlds": 23,
+     "worlds_where_patched_loss_is_lower": 23
+    },
+    "on_an_analytic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 47,
+     "j100_defect_matched_by_malha_rules_patched_engine": 47,
+     "worlds": 47,
+     "worlds_where_patched_loss_is_lower": 0
+    },
+    "worlds_with_a_j100_break": 70,
+    "worlds_without_a_synthetic_row_break_where_patched_loss_is_lower": 0
+   },
+   "worlds": 150
+  },
+  "class_draw_overt": {
+   "classes": "the class draw",
+   "coverage_statements_of_generate_gated": [
+    {
+     "read_by": {
+      "INV-J100-AGG": 8,
+      "INV-J100-I155": 13,
+      "INV-J150-I355": 15
+     },
+     "rows": {
+      "J100": 21,
+      "J150": 15
+     },
+     "unread": []
+    }
+   ],
+   "defects_total": 122,
+   "floors": {
+    "file_as_is": {
+     "loss_brl_frozen_engine": "2060407.17",
+     "loss_brl_patched_engine": "2060407.17",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      0,
+      122
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      0,
+      122
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "flag_everything": {
+     "loss_brl_frozen_engine": "2345407.17",
+     "loss_brl_patched_engine": "2345407.17",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      1140,
+      122
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      1140,
+      122
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "malha_rules": {
+     "loss_brl_frozen_engine": "501412.78",
+     "loss_brl_patched_engine": "455740.96",
+     "tp_fp_fn_frozen_engine": [
+      75,
+      15,
+      47
+     ],
+     "tp_fp_fn_patched_engine": [
+      78,
+      15,
+      44
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 3,
+     "worlds_with_any_difference": 3
+    }
+   },
+   "j100": {
+    "on_a_synthetic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 0,
+     "j100_defect_matched_by_malha_rules_patched_engine": 3,
+     "malha_rules_loss_brl_frozen_engine": "63579.14",
+     "malha_rules_loss_brl_patched_engine": "17907.32",
+     "seeds": [
+      8117,
+      8140,
+      8145
+     ],
+     "worlds": 3,
+     "worlds_where_patched_loss_is_lower": 3
+    },
+    "on_an_analytic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 4,
+     "j100_defect_matched_by_malha_rules_patched_engine": 4,
+     "worlds": 4,
+     "worlds_where_patched_loss_is_lower": 0
+    },
+    "worlds_with_a_j100_break": 7,
+    "worlds_without_a_synthetic_row_break_where_patched_loss_is_lower": 0
+   },
+   "lexical_profile": "overt",
+   "n_worlds": 60,
+   "refused": [],
+   "seeds": [
+    8101,
+    8160
+   ],
+   "worlds_byte_equal_but_for_world_json": 60,
+   "worlds_compared": 60,
+   "worlds_with_the_same_gate_reading": 60
+  },
+  "class_draw_subtle": {
+   "classes": "the class draw",
+   "coverage_statements_of_generate_gated": [
+    {
+     "read_by": {
+      "INV-J100-AGG": 8,
+      "INV-J100-I155": 13,
+      "INV-J150-I355": 15
+     },
+     "rows": {
+      "J100": 21,
+      "J150": 15
+     },
+     "unread": []
+    }
+   ],
+   "defects_total": 57,
+   "floors": {
+    "file_as_is": {
+     "loss_brl_frozen_engine": "982814.25",
+     "loss_brl_patched_engine": "982814.25",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      0,
+      57
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      0,
+      57
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "flag_everything": {
+     "loss_brl_frozen_engine": "1125314.25",
+     "loss_brl_patched_engine": "1125314.25",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      570,
+      57
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      570,
+      57
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "malha_rules": {
+     "loss_brl_frozen_engine": "213794.80",
+     "loss_brl_patched_engine": "194122.92",
+     "tp_fp_fn_frozen_engine": [
+      36,
+      10,
+      21
+     ],
+     "tp_fp_fn_patched_engine": [
+      37,
+      10,
+      20
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 1,
+     "worlds_with_any_difference": 1
+    }
+   },
+   "j100": {
+    "on_a_synthetic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 0,
+     "j100_defect_matched_by_malha_rules_patched_engine": 1,
+     "malha_rules_loss_brl_frozen_engine": "19671.88",
+     "malha_rules_loss_brl_patched_engine": "0.00",
+     "seeds": [
+      8117
+     ],
+     "worlds": 1,
+     "worlds_where_patched_loss_is_lower": 1
+    },
+    "on_an_analytic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 2,
+     "j100_defect_matched_by_malha_rules_patched_engine": 2,
+     "worlds": 2,
+     "worlds_where_patched_loss_is_lower": 0
+    },
+    "worlds_with_a_j100_break": 3,
+    "worlds_without_a_synthetic_row_break_where_patched_loss_is_lower": 0
+   },
+   "lexical_profile": "subtle",
+   "n_worlds": 30,
+   "refused": [],
+   "seeds": [
+    8101,
+    8130
+   ],
+   "worlds_byte_equal_but_for_world_json": 30,
+   "worlds_compared": 30,
+   "worlds_with_the_same_gate_reading": 30
+  },
+  "gate_patch": {
+   "applied_to": "a scratch copy of src/ (src/ itself is not written)",
+   "counterfactual_seed": 8101,
+   "counterfactuals": {
+    "agg_mapped": {
+     "gate": [
+      1,
+      1
+     ],
+     "row_broken": "1.01",
+     "written": true
+    },
+    "agg_unmapped": {
+     "entries_left_on_disk": 0,
+     "missed": [
+      "j100_vs_i155_break"
+     ],
+     "raised": "GateFailure"
+    },
+    "j150_rule_unnamed": {
+     "all_unread_are_j150": true,
+     "entries_left_on_disk": 0,
+     "raised": "CoverageError",
+     "rows_unread": 15
+    }
+   },
+   "files_changed_or_added_by_the_two_patches": [
+    "malha/cli.py",
+    "malha/engine/invariants.py",
+    "malha/eval/runner.py",
+    "malha/forge/__init__.py",
+    "malha/forge/defects.py",
+    "malha/forge/gate.py",
+    "malha/forge/generator.py",
+    "malha/forge/ledger.py",
+    "malha/oracle/oracle.py"
+   ],
+   "patched_gen_version": "3.0-draft",
+   "patches": [
+    "migration/gen3_draft/src.patch",
+    "migration/gen3_draft/gate.patch"
+   ],
+   "row_forced": "1.01",
+   "sha256": {
+    "gate.patch": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+    "src.patch": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8"
+   },
+   "worlds_refused": 0,
+   "worlds_written_through_generate_gated": 150
+  },
+  "j100_alone_overt": {
+   "classes": [
+    "j100_vs_i155_break"
+   ],
+   "coverage_statements_of_generate_gated": [
+    {
+     "read_by": {
+      "INV-J100-AGG": 8,
+      "INV-J100-I155": 13,
+      "INV-J150-I355": 15
+     },
+     "rows": {
+      "J100": 21,
+      "J150": 15
+     },
+     "unread": []
+    }
+   ],
+   "defects_total": 60,
+   "floors": {
+    "file_as_is": {
+     "loss_brl_frozen_engine": "379060.95",
+     "loss_brl_patched_engine": "379060.95",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      0,
+      60
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      0,
+      60
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "flag_everything": {
+     "loss_brl_frozen_engine": "664060.95",
+     "loss_brl_patched_engine": "664060.95",
+     "tp_fp_fn_frozen_engine": [
+      0,
+      1140,
+      60
+     ],
+     "tp_fp_fn_patched_engine": [
+      0,
+      1140,
+      60
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 0,
+     "worlds_with_any_difference": 0
+    },
+    "malha_rules": {
+     "loss_brl_frozen_engine": "252959.09",
+     "loss_brl_patched_engine": "0.00",
+     "tp_fp_fn_frozen_engine": [
+      41,
+      0,
+      19
+     ],
+     "tp_fp_fn_patched_engine": [
+      60,
+      0,
+      0
+     ],
+     "worlds_where_fp_differs": 0,
+     "worlds_where_patched_loss_is_higher": 0,
+     "worlds_where_patched_loss_is_lower": 19,
+     "worlds_with_any_difference": 19
+    }
+   },
+   "j100": {
+    "on_a_synthetic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 0,
+     "j100_defect_matched_by_malha_rules_patched_engine": 19,
+     "malha_rules_loss_brl_frozen_engine": "252959.09",
+     "malha_rules_loss_brl_patched_engine": "0.00",
+     "seeds": [
+      8101,
+      8102,
+      8105,
+      8111,
+      8112,
+      8116,
+      8117,
+      8119,
+      8128,
+      8129,
+      8131,
+      8134,
+      8140,
+      8145,
+      8146,
+      8147,
+      8149,
+      8151,
+      8159
+     ],
+     "worlds": 19,
+     "worlds_where_patched_loss_is_lower": 19
+    },
+    "on_an_analytic_row": {
+     "j100_defect_matched_by_malha_rules_frozen_engine": 41,
+     "j100_defect_matched_by_malha_rules_patched_engine": 41,
+     "worlds": 41,
+     "worlds_where_patched_loss_is_lower": 0
+    },
+    "worlds_with_a_j100_break": 60,
+    "worlds_without_a_synthetic_row_break_where_patched_loss_is_lower": 0
+   },
+   "lexical_profile": "overt",
+   "n_worlds": 60,
+   "refused": [],
+   "seeds": [
+    8101,
+    8160
+   ],
+   "worlds_byte_equal_but_for_world_json": 60,
+   "worlds_compared": 60,
+   "worlds_with_the_same_gate_reading": 60
+  },
+  "seeds": [
+   8101,
+   8160
+  ]
+ },
+ "loss_profile": "neutral",
+ "overlay": {
+  "gen_label": "2.2+x521.1",
+  "gen_version_of_frozen_src": "2.2",
+  "id": "x521.1"
+ },
+ "protocol": {
+  "confers": "nothing: the patches are drafts applied to a copy, and the range is a smoke range of an exploratory path",
+  "file": "results/v3x_seed521/migration/PROTOCOL.json",
+  "hashed_files_changed_since_the_protocol": [],
+  "rules": 6,
+  "rules_passed": 6,
+  "sha256": "50d40edc5cab186e740ced5f6097a1e275a2698b477a1bb003ecd6f6fdc2d31a",
+  "verdict": {
+   "M1_same_books": true,
+   "M2_engine_blind_floors": true,
+   "M3_malha_rules_never_worse": true,
+   "M4_lower_exactly_on_synthetic_rows": true,
+   "M5_no_new_false_positive": true,
+   "M6_gate_counterfactuals": true
+  }
+ }
+}

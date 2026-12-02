@@ -221,6 +221,28 @@ pushed head recorded, read later by commit id and stored under
 record and no state is derived from it. `make ci-archive-check` fails if a
 record or a receipt is added to that wave afterwards.
 
+## The run of the last pushed commit
+
+The closing order ends with commits that change `results/ci/` only, so the
+receipts in the slot name an earlier commit than the last one pushed, and the
+workflow run that the last push starts is in no file of that commit: it
+begins after the push. `results/ci/final_head_evidence.py` (D145) stores that
+run for a wave whose last commit and run id are pinned in the script:
+`make ci-final-head` reads the run, the uploaded receipts and the remote head
+of the branch once, and writes everything or nothing under
+`results/ci/final_head/<wave>/` (the directory `results/ci/<wave>/` is the
+archive's and does not exist while a wave is open). It refuses a run of another commit or branch, a branch
+that has moved, a run, job or receipt that is not green, an artifact whose
+bytes are not the digest the API gives, and a receipt that does not agree
+with the slot receipt of the same tier on contents, steps, tests collected
+and frozen base. `make ci-final-head-check` repeats those rules from the
+stored files and from git objects of the pinned commits, with no network;
+`results/ci/final_head/<wave>/FINAL_HEAD_EVIDENCE.md` is its rendering. The check is in
+the test suite (`tests/test_final_head_evidence.py`) and is no step of a
+tier. The stored run is reported beside the closing record: it is not a
+receipt of the wave, the record is not rendered from it, and it does not
+archive the wave.
+
 ## Reading a skip count (D127)
 
 Two receipts of one content hash can record different numbers of skipped

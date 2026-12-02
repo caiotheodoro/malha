@@ -120,15 +120,22 @@ world.json `truth_fields.receita_bruta`:
 - `scripts/grpo_v2_kernel.py` (line 154)
 - `scripts/measure_citation_stuffing.py` (line 88)
 - `scripts/modal_v2.py` (line 96)
+- `scripts/posthoc_revenue_base.py` (lines 82, 151)
 - `scripts/run_v2_ablation.py` (line 318)
 - `scripts/run_vlm_ocr_floor.py` (line 288)
 - `scripts/synth_expert_traces.py` (line 293)
+- `scripts/v3x_adoption_anchor.py` (lines 54, 91)
+- `scripts/v3x_adoption_postanchor.py` (lines 70, 84)
 
 truth/company.json `receita_bruta_periodo`:
 
 - `scripts/grpo_kernel_train.py` (line 100)
+- `scripts/posthoc_revenue_base.py` (lines 85, 88, 94, 152)
 - `scripts/qwen_eval_kernel.py` (line 90)
 - `scripts/v3x_adoption.py` (line 282)
+- `scripts/v3x_adoption_anchor.py` (lines 52, 53, 90)
+- `scripts/v3x_adoption_postanchor.py` (lines 65, 68, 79)
+- `scripts/v3x_migration_check.py` (lines 207, 309)
 - `src/malha/cli.py` (lines 75, 96)
 
 Files that define the fields, or this script, are not listed: `scripts/posthoc_revenue_field.py`, `src/malha/forge/company.py`, `src/malha/forge/economy.py`, `src/malha/forge/generator.py`.

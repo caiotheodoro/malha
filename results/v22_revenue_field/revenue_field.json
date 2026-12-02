@@ -825,6 +825,13 @@
     ]
    },
    {
+    "file": "scripts/posthoc_revenue_base.py",
+    "lines": [
+     82,
+     151
+    ]
+   },
+   {
     "file": "scripts/run_v2_ablation.py",
     "lines": [
      318
@@ -841,6 +848,20 @@
     "lines": [
      293
     ]
+   },
+   {
+    "file": "scripts/v3x_adoption_anchor.py",
+    "lines": [
+     54,
+     91
+    ]
+   },
+   {
+    "file": "scripts/v3x_adoption_postanchor.py",
+    "lines": [
+     70,
+     84
+    ]
    }
   ],
   "read_company_json_receita_bruta_periodo": [
@@ -848,6 +869,15 @@
     "file": "scripts/grpo_kernel_train.py",
     "lines": [
      100
+    ]
+   },
+   {
+    "file": "scripts/posthoc_revenue_base.py",
+    "lines": [
+     85,
+     88,
+     94,
+     152
     ]
    },
    {
@@ -860,6 +890,29 @@
     "file": "scripts/v3x_adoption.py",
     "lines": [
      282
+    ]
+   },
+   {
+    "file": "scripts/v3x_adoption_anchor.py",
+    "lines": [
+     52,
+     53,
+     90
+    ]
+   },
+   {
+    "file": "scripts/v3x_adoption_postanchor.py",
+    "lines": [
+     65,
+     68,
+     79
+    ]
+   },
+   {
+    "file": "scripts/v3x_migration_check.py",
+    "lines": [
+     207,
+     309
     ]
    },
    {

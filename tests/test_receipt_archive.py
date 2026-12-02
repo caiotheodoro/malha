@@ -232,7 +232,8 @@ def test_an_archived_record_is_not_rewritten(later):
         p = _run(later, "results/ci/closing_record.py", "--wave", wave)
         assert p.returncode == 2 and "archived" in p.stdout
         assert out.read_bytes() == data
-    assert _run(later, "results/ci/closing_record.py", "--wave", "w7").returncode == 2
+    # a wave the script does not know (w7 was that name until wave 7 took the open slot, D130)
+    assert _run(later, "results/ci/closing_record.py", "--wave", "w99").returncode == 2
 
 
 @pytest.mark.parametrize("victim, how", [

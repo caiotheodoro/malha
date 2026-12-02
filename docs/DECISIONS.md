@@ -7495,3 +7495,115 @@ Reversal clause: revert the commit that edits
 `hf-remote-compare` target, and redo the receipts and indexes in the order
 of D107; the two rows then read `not_caught` again as D114 left them. D079,
 D089, D095, D107, D113 and D114 are otherwise unaffected.
+
+## D130 — wave-7 integration: eight lanes merged, entries renumbered, the wave-6 verifier's blocking findings answered (2026-12-02)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input (`make frozen-gate`). The integration ran no agent
+episode and rescored none; no registered point, interval, decision or status
+changes. Numbers are not repeated here. Nothing was tagged, uploaded,
+deposited, submitted or opened as a pull request. What was validated on the
+integrated tree, and what was not, is in `docs/W7_INTEGRATION_REPORT.md` and
+in the files under `results/ci/`; the outcome of the closing run is in
+`results/ci/W7_CLOSING.md` and `results/ci/RELEASE_CLOSURE.md`, not here.
+
+- **What was merged.** As merge commits on `hillclimb/w7-integrated-malha`,
+  each from the wave-6 head (`771203d0`), in this order:
+  `seed521-adoption-postanchor`, `d110-anchor-contradiction-correction`,
+  `anchor-revenue-field-rootcause`, `adversarial-paper-provenance-review`,
+  `h5-dateformat-semantic-decomposition`,
+  `hosted-local-skipcount-reconciliation`,
+  `frontier-quota-measurement-hardening`, `hf-release-candidate-closure`.
+- **What was not merged.** `fp-blind-review-dryrun`: its committed record
+  says the dry run did not pass, it adds no test, target or entry, and its
+  own report says not to cite it as passing. `release-order-w6-closure`: it
+  rewrote the layer files of D107 for its own head; every merge above
+  changes what those files are built from, so they are rebuilt once at the
+  integrated head and the lane's copies are not taken. Its remark that the
+  wave-6 closing record was never written is used below.
+- **Renumbering.** Seven lanes appended an entry numbered D121; one of them
+  also wrote D122. By the D067 rule the entries are numbered in merge order
+  and a lane whose committed, hashed files carry the number keeps it:
+  `seed521-adoption-postanchor` merged the wave-6 branch
+  `seed521-overlay-implementation` as D121 and wrote D122, and its protocol
+  files name both, so it was merged first and unchanged. The others are D123
+  (`d110-anchor-contradiction-correction`), D124
+  (`anchor-revenue-field-rootcause`), D125
+  (`adversarial-paper-provenance-review`), D126
+  (`h5-dateformat-semantic-decomposition`), D127
+  (`hosted-local-skipcount-reconciliation`), D128
+  (`frontier-quota-measurement-hardening`) and D129
+  (`hf-release-candidate-closure`). Each was renumbered on a preparation
+  commit before its merge, in the entry and in every file of the lane that
+  states the number; generated files that state it were then rebuilt by the
+  lane's own script on the merged tree. No entry merged before wave 7 was
+  renumbered. Section 8 of `docs/V3X_SEED521_ADOPTION.md` as the D123 lane
+  wrote it is section 10 here, after the two sections D122 added.
+- **Wave-6 verifier, blocking finding 3 (D110 contradicts its artifact).**
+  Answered by dated entries, as the verifier asked: D123 and D125 each
+  withdraw the same sentence of D110 against
+  `results/v3x_seed521/ADOPTION.json`. They were written independently and
+  say the same thing; read them as one withdrawal. D110 and D120 are not
+  edited. The cause D120 called "not established" is given three times and
+  the three agree: D122 (the rule read again with the runner's revenue
+  input), D123 (`results/v3x_seed521/ANCHOR_CAUSE.json`) and D124
+  (`results/v22_revenue_field/`). D124 and D125 count the committed rows of
+  the confirmatory design differently because they read different files
+  (D124 reads the frontier row file as well); the rows that move are the
+  same rows in both.
+- **Wave-6 verifier, blocking finding 1 (suite red at the pushed head).**
+  The failing test reads the layer files of D107, which at the wave-6 head
+  were measured from an earlier commit. They are rebuilt here in the D107
+  order after the last source commit. No test was removed or loosened for
+  it.
+- **Wave-6 verifier, blocking finding 2 (head not closed; no receipt; no
+  wave-6 record).** `results/ci/W6_CLOSING.md` was never written and no
+  receipt exists for the wave-6 head. By the rule of `results/ci/README.md`
+  a missing receipt is not added afterwards, so wave 6 has no record and
+  gets none. The open entry of `results/ci/closing_record.py` is now wave 7
+  (`--wave w7`, `results/ci/W7_CLOSING.md`); the slot it overwrites held
+  byte copies of the wave-5 files already archived under `results/ci/w5/`.
+  The sentence of D120 that points to `results/ci/W6_CLOSING.md` points to
+  a file that does not exist. Whether the wave-7 head is closed is what
+  `make release-order` and `make release-closure-check` print at that head.
+- **Frozen-base record advanced.** `results/provenance/frozen_bases.json`
+  ended at wave 5, and D111's gate reports that as stale at any descendant
+  of the wave-6 head (it did, on the hosted run of a wave-7 lane).
+  `scripts/frozen_base.py advance` appended the wave-6 head. The frozen
+  paths are identical between the two heads.
+- **One test made deterministic, not loosened.**
+  `tests/test_v22_missing_cells_e2e.py::test_closed_window_is_met_before_any_pool_is_built_and_costs_one_request`
+  compares two journal timestamps of one-second resolution strictly and
+  failed once on a hosted runner when both fell in one second. The test now
+  waits out the second between its two runs. No assertion changed, and
+  `scripts/v22_missing_cells.py` is not changed for it: a probe answered in
+  the same second as the refusal still reads as not later, which is the
+  conservative reading.
+- **One test constant renamed.** `tests/test_receipt_archive.py` used `w7`
+  as its example of a wave the closing-record script does not know. It now
+  uses another name. Every assertion about an archived wave is unchanged.
+- **Two prefixes in one pattern.** D125 and D126 each added a macro prefix
+  to `MACRO_PREFIX` of `scripts/paper_preflight.py`; the merged pattern
+  holds both.
+- **Rebuilt once here, taken from no lane.** Decision-range macro and tag
+  statement, both PDFs, the arXiv manifest, the paper preflight, the
+  release indexes, the cross-gzip receipt, and every generated file of a
+  merged lane that hashes a file another lane changed.
+- **Not done.** The `prereg-v3` tag is not pushed. Nothing is on Hugging
+  Face (D129 uploads nothing). No human false-positive verdict exists. No
+  open frontier cell was advanced (D128). The seed-521 design is not
+  adopted (D121, D122). The contract and the runner still name different
+  revenue fields; neither is called correct and neither is edited (D124,
+  D125).
+
+Reversal clause: revert the merge commit of a lane to withdraw it; the later
+numbers are not reused. To withdraw the integration's own additions, revert
+the commit that advances `results/provenance/frozen_bases.json` (the gate
+then reports the record stale again), the commit that adds the wait to the
+end-to-end test, and the wave-7 entry of `results/ci/closing_record.py` with
+its test change (the open entry is then wave 6 again and
+`results/ci/W7_CLOSING.md` is removed with it). If D123 and D125 are ever
+found to disagree about D110, D123 is the reading of record, because its
+artifact is checked by a test, and the disagreeing part of D125 is withdrawn
+by a dated entry.

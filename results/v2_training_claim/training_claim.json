@@ -1,0 +1,172 @@
+{
+  "arms": {
+    "qwen3-8b-base": {
+      "episodes": 30,
+      "episodes_with_at_most_one_wellformed_call": 10,
+      "episodes_with_zero_model_origin_findings": 18,
+      "mean_neutral_loss": "17787.37566666666666666666667",
+      "median_tool_calls": 26.0,
+      "model_origin_findings": 22,
+      "noise": [
+        "clean"
+      ],
+      "rejected_flags": 93,
+      "seed_first": 501,
+      "seed_last": 530,
+      "seeds_contiguous": true,
+      "wellformed_calls": 497
+    },
+    "qwen3-8b-v2-grpo": {
+      "episodes": 30,
+      "episodes_with_at_most_one_wellformed_call": 3,
+      "episodes_with_zero_model_origin_findings": 30,
+      "mean_neutral_loss": "19644.583",
+      "median_tool_calls": 26.0,
+      "model_origin_findings": 0,
+      "noise": [
+        "clean"
+      ],
+      "rejected_flags": 0,
+      "seed_first": 501,
+      "seed_last": 530,
+      "seeds_contiguous": true,
+      "wellformed_calls": 678
+    },
+    "qwen3-8b-v2-sft": {
+      "episodes": 30,
+      "episodes_with_at_most_one_wellformed_call": 0,
+      "episodes_with_zero_model_origin_findings": 30,
+      "mean_neutral_loss": "19644.583",
+      "median_tool_calls": 26.0,
+      "model_origin_findings": 0,
+      "noise": [
+        "clean"
+      ],
+      "rejected_flags": 0,
+      "seed_first": 501,
+      "seed_last": 530,
+      "seeds_contiguous": true,
+      "wellformed_calls": 747
+    }
+  },
+  "cross_checks": [
+    {
+      "arm": "qwen3-8b-base",
+      "fields_equal": [
+        "model_origin_findings",
+        "n",
+        "rejected",
+        "wellformed",
+        "zero_model_origin_rows"
+      ],
+      "file": "results/v2/qwen8b_postfix_analysis.json"
+    },
+    {
+      "arm": "qwen3-8b-v2-sft",
+      "fields_equal": [
+        "model_origin_findings",
+        "n",
+        "rejected",
+        "wellformed",
+        "zero_model_origin_rows"
+      ],
+      "file": "results/v2/qwen8b_postfix_analysis.json"
+    },
+    {
+      "fields_equal": [
+        "mean_loss",
+        "n_worlds"
+      ],
+      "file": "results/v2/analysis.json",
+      "key": "grid/neutral_r250/qwen3-8b-base|clean"
+    },
+    {
+      "fields_equal": [
+        "mean_loss",
+        "n_worlds"
+      ],
+      "file": "results/v2/analysis.json",
+      "key": "grid/neutral_r250/qwen3-8b-v2-sft|clean"
+    },
+    {
+      "fields_equal": [
+        "mean_loss",
+        "n_worlds"
+      ],
+      "file": "results/v2/analysis.json",
+      "key": "grid/neutral_r250/qwen3-8b-v2-grpo|clean"
+    },
+    {
+      "fields_equal": [
+        "n_worlds",
+        "point and interval are zero"
+      ],
+      "file": "results/v2/analysis.json",
+      "key": "h4/sft_minus_grpo"
+    }
+  ],
+  "decision": "D155",
+  "grpo_vs_sft": {
+    "worlds": 30,
+    "worlds_with_equal_neutral_loss": 30
+  },
+  "inputs": {
+    "PRE-REGISTRATION-V2.md": "21a00cbeb8bc01f1820860c04605225db5e96ba1538389f464461d009d4ca223",
+    "results/v2/analysis.json": "08dcddacabf9b95f3187864a73bfa7ed98703414ff1d454711890981c3d85e94",
+    "results/v2/episodes_8b.jsonl": "66859136314027bd41b5af43769961a92aae0bc4e5e720eb06ecdfabe7932854",
+    "results/v2/qwen8b_postfix_analysis.json": "ccb51363cc2e3a325981b118e77fd54864b4ab6cb5d9ec48bf809def28e83c2e"
+  },
+  "origin_rule": "a finding with receipt_ids, or whose detail begins 'adjudicated ', is model-origin; every other finding is the deterministic pre-pass's",
+  "priced_loss": "the neutral_loss field each row carries (not recomputed here)",
+  "schema": "malha-v2-training-claim-1",
+  "script": "scripts/training_claim_gate.py",
+  "shape_gate": {
+    "grpo_median_tool_calls": 26.0,
+    "median_tool_calls_at_most": 10,
+    "source": "PRE-REGISTRATION-V2.md",
+    "verdict": "fail"
+  },
+  "spans": [
+    {
+      "file": "README.md",
+      "id": "readme_training_evidence"
+    },
+    {
+      "file": "paper/malha.tex",
+      "id": "abstract_trainability"
+    },
+    {
+      "file": "paper/malha.tex",
+      "id": "paper_trainability_summary"
+    },
+    {
+      "file": "paper/malha.tex",
+      "id": "paper_limitations_h4"
+    },
+    {
+      "file": "paper/malha.tex",
+      "id": "paper_appendix_sft"
+    },
+    {
+      "file": "paper/malha.tex",
+      "id": "paper_appendix_grpo_count"
+    },
+    {
+      "file": "paper/malha.tex",
+      "id": "paper_appendix_grpo_shape"
+    },
+    {
+      "file": "paper/blog.md",
+      "id": "blog_8b_training"
+    },
+    {
+      "file": "docs/TRAINING_DIAGNOSTIC.md",
+      "id": "training_diagnostic"
+    },
+    {
+      "file": "docs/V2_STATUS.md",
+      "id": "v2_status_behavior"
+    }
+  ],
+  "status": "POST HOC. A count of committed rows for a sentence that was typed by hand. No episode was run or rescored; no registered reading is made or changed."
+}

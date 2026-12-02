@@ -31,6 +31,7 @@
         writers-audit writers-check \
         h5-depth h5-depth-check h5-depth-chain-check \
         h5-counterfactual h5-counterfactual-check \
+        training-claim training-claim-check \
         missing-cells-controller missing-cells-controller-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight \
         prereg-v3-execution-pack prereg-v3-execution-check prereg-v3-verify-object prereg-v3-stage \
@@ -125,6 +126,12 @@ h5-counterfactual:  ## D150 (wave-9 lane h5-counterfactual-decomposition): POST 
 
 h5-counterfactual-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes
 	uv run python scripts/posthoc_h5_counterfactual.py --check
+
+training-claim:  ## D155 (wave-10 lane training-count-claim-gate): POST HOC, the training paragraph's episode count built from the committed rows of results/v2/episodes_8b.jsonl; no episode run or rescored; writes results/v2_training_claim/training_claim.json
+	uv run python scripts/training_claim_gate.py
+
+training-claim-check:  ## same build, write nothing; fail unless the artifact is current, README, abstract and the other registered spans carry its sentence and no other number, nothing else restates the count, and paper/malha.pdf is the PDF of the source that was read
+	uv run python scripts/training_claim_gate.py --check
 
 h5-depth-chain-check:  ## D131 (wave-8 lane h5-depth-rebuild-integration), since D150 for the D150 step too (STEP=depth|counterfactual picks one): the D126 script is one step of scripts/rebuild_v22.sh, after every step whose output it reads; its inputs are the files the artifact was built from; WRITERS.json names it the one writer of its five outputs; writes nothing; REBUILD=1 also rebuilds the outputs in memory and compares
 	uv run python scripts/check_h5_depth_chain.py $(if $(REBUILD),--rebuild) $(if $(STEP),--step $(STEP))

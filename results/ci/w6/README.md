@@ -47,4 +47,4 @@ Failing tests those receipts record:
 
 These files are what the hosted jobs uploaded. They are stored under `final_push/`, never as a receipt of the wave, and no state is derived from them.
 
-**Where the gap went.** The finding was carried to wave 7. That wave is not archived here; while its receipts are the top-level slot, only `make ci-receipt-check-all` and `make release-closure-check`, run at that head, say whether it is closed.
+**Where the gap went.** The finding was carried to wave 7. That wave is archived above.

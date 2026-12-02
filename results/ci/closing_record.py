@@ -27,7 +27,7 @@ archived record is checked and never rewritten: without `--check` the script ref
 A later wave adds its own entry to WAVES with ref "HEAD" and its own header text.
 
 The header of the open wave's record says nothing typed about who wrote it or when
-(D131). An earlier header said "written by the wave-N integration, in the commit that
+(D132). An earlier header said "written by the wave-N integration, in the commit that
 adds the receipts"; the wave-6 and wave-7 integrated heads were both pushed without a
 record, so that sentence would have been false in any record written for them later.
 What the header says instead is computed from git where it is rendered: whether the
@@ -57,26 +57,32 @@ W4_HEAD = "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
 # the commit the wave-5 receipts were run on; the pushed wave-5 head differs from it
 # under results/ci/ only (results/ci/receipt_index.py recomputes that)
 W5_RECEIPT_COMMIT = "7f03ebcfab18b065f997f6f8ed59137708de341d"
+# the commit the wave-7 receipts were run on: the wave-7 integrated head as it was pushed
+W7_RECEIPT_COMMIT = "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
 # wave -> (directory of its receipts, ref whose contents they should be about, output)
 WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
          "w5": (HERE / "w5", W5_RECEIPT_COMMIT, HERE / "W5_CLOSING.md"),
-         # wave 7: the receipts are the top-level slot and the record is about HEAD until
-         # a later wave archives them (results/ci/README.md, rules for a later wave).
-         # Wave 6 had this entry and never ran it: no receipt was written for the wave-6
-         # head and results/ci/W6_CLOSING.md does not exist (D130). The slot it would
-         # have overwritten still held the wave-5 files, which are archived in w5/.
-         "w7": (HERE, "HEAD", HERE / "W7_CLOSING.md"),
-         # wave 8: open beside wave 7, because the wave-7 head was pushed with steps 1 to 3
-         # of D107 walked and no receipt (the wave-7 verifier report). One slot serves one
-         # wave: results/ci/closure_runbook.py refuses wave 8 while W7_CLOSING.md exists and
-         # wave 7 is not archived. If wave 7 is closed first, archive it here and in
-         # receipt_index.py; if it never is, delete its entry as wave 6's was.
+         # wave 7: closed after the fact. Its integrated head was pushed with steps 1 to 3
+         # of D107 walked and no receipt; the closing run was made during the wave-8
+         # integration, on commits that change results/ci/ only, and its files are archived
+         # in w7/ (results/ci/receipt_index.py). The record is about W7_RECEIPT_COMMIT.
+         # Wave 6 has no entry: no receipt was written for the wave-6 head and
+         # results/ci/W6_CLOSING.md does not exist (D130, D134).
+         "w7": (HERE / "w7", W7_RECEIPT_COMMIT, HERE / "W7_CLOSING.md"),
+         # wave 8: the open wave. The receipts are the top-level slot and the record is
+         # about HEAD until a later wave archives them (results/ci/README.md, rules for a
+         # later wave). One slot serves one wave: results/ci/closure_runbook.py refuses a
+         # wave while the record of an earlier one exists and that wave is not archived.
          "w8": (HERE, "HEAD", HERE / "W8_CLOSING.md")}
 # a record whose ref is a commit is history: --check only
 ARCHIVED = frozenset(w for w, (_, ref, _) in WAVES.items() if ref != "HEAD")
-# open wave -> the integrated head as it was pushed and as its verifier read it (D131).
+# open wave -> the integrated head as it was pushed and as its verifier read it (D132).
 # The record is compared with this commit; nothing about it is typed in the record.
-PUSHED_HEAD = {"w7": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"}
+PUSHED_HEAD: dict[str, str] = {}
+# archived wave -> the same commit for a record that was rendered with those sentences
+# while its wave was open. They are recomputed against the commit the record is pinned
+# to, so they do not move with HEAD (D141). Waves 4 and 5 have no such sentences.
+PUSHED_AT_ARCHIVE = {"w7": W7_RECEIPT_COMMIT}
 
 spec = importlib.util.spec_from_file_location("ci_validate", ROOT / "scripts/ci_validate.py")
 ci = importlib.util.module_from_spec(spec)
@@ -92,11 +98,21 @@ def _git(*args: str) -> subprocess.CompletedProcess:
 
 def pushed_head_facts(wave: str, ref: str) -> dict | None:
     """What git says about the pushed integrated head of an open wave and the tree the
-    record is rendered on (D131). None for a wave with no PUSHED_HEAD entry. Every value
+    record is rendered on (D132). None for a wave with no PUSHED_HEAD entry. Every value
     is recomputed where the record is rendered or checked; none is typed."""
     pushed = PUSHED_HEAD.get(wave)
     if pushed is None:
         return None
+    return _head_facts(wave, pushed, ref)
+
+
+def archived_head_facts(wave: str) -> dict:
+    """The same facts for an archived record that carries the sentences, against the
+    commit the record is pinned to and never against HEAD (D141)."""
+    return _head_facts(wave, PUSHED_AT_ARCHIVE[wave], WAVES[wave][1])
+
+
+def _head_facts(wave: str, pushed: str, ref: str) -> dict:
     out = WAVES[wave][2].relative_to(ROOT).as_posix()
     facts: dict = {"pushed_head": pushed, "record": out, "in_clone": False}
     if _git("cat-file", "-e", f"{pushed}^{{commit}}").returncode != 0:
@@ -234,7 +250,8 @@ def render(wave: str = "w5") -> str:
         w("")
         w("`docs/W7_INTEGRATION_REPORT.md` and `docs/DECISIONS.md` D130 defer the outcome of the "
           f"closing run of `hillclimb/w7-integrated-malha` to this file. "
-          f"{pushed_head_sentences(pushed_head_facts(wave, ref))} The records of the wave-4 "
+          f"{pushed_head_sentences(pushed_head_facts(wave, ref) or archived_head_facts(wave))} "
+          "The records of the wave-4 "
           f"and wave-5 heads are archived (`{ci.CI_DIR}/README.md`). Wave 6 has no record: "
           "its integrated head was pushed without receipts and none is added afterwards.")
         w("")

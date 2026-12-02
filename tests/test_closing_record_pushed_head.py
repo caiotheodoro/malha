@@ -66,6 +66,10 @@ def repo(tmp_path):
     spec = importlib.util.spec_from_file_location("_cr_d131", d / "results/ci/closing_record.py")
     cr = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cr)
+    # wave 7 is archived in the committed script (pinned to a commit this scratch repository
+    # does not hold); here it is opened again, as it was when these sentences were written
+    cr.WAVES["w7"] = (cr.HERE, "HEAD", cr.HERE / "W7_CLOSING.md")
+    cr.ARCHIVED = frozenset(cr.ARCHIVED - {"w7"})
     cr.PUSHED_HEAD = {"w7": pushed}
     return d, cr, pushed
 
@@ -164,14 +168,18 @@ def test_the_committed_script_types_no_author_and_imports_one_script():
     spec = importlib.util.spec_from_file_location("_cr_d131_here", ROOT / "results/ci/closing_record.py")
     cr = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cr)
-    # an archived wave is history: no pushed-head sentence is computed into its record
+    # an archived wave is history: nothing about it is computed against HEAD. A record
+    # archived with the sentences keeps them against the commit it is pinned to (D141)
     assert not set(cr.PUSHED_HEAD) & cr.ARCHIVED
     assert all(cr.pushed_head_facts(w, "HEAD") is None for w in cr.ARCHIVED)
+    assert set(cr.PUSHED_AT_ARCHIVE) <= cr.ARCHIVED
+    for w, pushed in cr.PUSHED_AT_ARCHIVE.items():
+        assert cr.WAVES[w][1] != "HEAD" and cr.archived_head_facts(w)["pushed_head"] == pushed
     # every open wave has an entry, so no open record falls back to a typed sentence
     assert {w for w in cr.WAVES if w not in cr.ARCHIVED} == set(cr.PUSHED_HEAD)
     src = (ROOT / "results/ci/closing_record.py").read_text()
     body = src.split('"""', 2)[2]
-    for wave in cr.PUSHED_HEAD:
+    for wave in [*cr.PUSHED_HEAD, *cr.PUSHED_AT_ARCHIVE]:
         n = wave.lstrip("w")
         assert f"written by the wave-{n} integration" not in " ".join(body.split())
         assert f'written by the " "wave-{n} integration' not in " ".join(body.split())

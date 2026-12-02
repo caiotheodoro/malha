@@ -296,13 +296,16 @@ def test_negative_control_an_unarchived_slot_is_not_overwritten(world):
     assert state(world)["next"] == "local_receipt"
 
 
-def test_negative_control_wave_and_branch_are_checked_before_anything_is_read(world):
+def test_negative_control_wave_and_branch_are_checked_before_anything_is_read(world, monkeypatch):
     for wave, branch, said in (("w99", BRANCH, "holds no wave"), ("w5", BRANCH, "archived"),
                                (WAVE, None, "not on `hillclimb/w8-integrated-malha`")):
         lines = []
         rc = rb.advance(world.repo, wave, branch, execute=True, runner=world.run, out=lines.append)
         assert rc == rb.REFUSED and said in "\n".join(lines) and world.calls == []
-    # an earlier open wave whose record exists owns the slot until it is archived
+    # an earlier open wave whose record exists owns the slot until it is archived. Wave 7
+    # is archived in the committed script (D141); it is opened again here for the control
+    monkeypatch.setitem(rb.cr.WAVES, "w7", (rb.cr.HERE, "HEAD", rb.cr.HERE / "W7_CLOSING.md"))
+    monkeypatch.setattr(rb.cr, "ARCHIVED", rb.cr.ARCHIVED - {"w7"})
     write(world.repo, rb.record_path("w7"), "x\n")
     commit(world.repo, "w7 record")
     rc, out = go(world, execute=True, push=True)
@@ -318,7 +321,8 @@ def test_the_first_dirty_path_is_read_whole(world):
 
 def test_this_branch_holds_the_runbook_where_it_changes_no_content_hash():
     assert ro.layer_of("results/ci/closure_runbook.py") == "ci"
-    assert {"w7", "w8"} <= set(rb.open_waves()) and not set(rb.open_waves()) & rb.cr.ARCHIVED
+    # wave 7 was closed and archived at the wave-8 integration (D141); wave 8 is the open one
+    assert rb.open_waves() == ["w8"] and "w7" in rb.cr.ARCHIVED
     text = (ROOT / "docs/RELEASE_ORDERING.md").read_text() + (ROOT / "Makefile").read_text()
     for cmd in ("closure-plan", "closure-run", "closure-verify"):
         assert cmd in text
@@ -331,9 +335,12 @@ def test_the_record_of_an_open_wave_names_the_earlier_waves_that_have_none(monke
     obs = {"observed_at_utc": "t", "branches": []}
     (tmp_path / "github_observation.json").write_text(json.dumps(obs))
     monkeypatch.setitem(cr.WAVES, "w8", (tmp_path, "HEAD", tmp_path / "W8_CLOSING.md"))
+    # wave 7 is archived in the committed script (D141); first as it was while still open
+    archived = cr.ARCHIVED
+    monkeypatch.setattr(cr, "ARCHIVED", archived - {"w7"})
     text = cr.render("w8")
     assert text.startswith("# Wave-8 closing record") and "hillclimb/w8-integrated-malha" in text
     assert "No record exists for waves 6 and 7" in text and "**no**" in text and rb.YES not in text
     assert "MISSING results/ci/validation_receipt.json" in text
-    monkeypatch.setattr(cr, "ARCHIVED", cr.ARCHIVED | {"w7"})
-    assert "No record exists for wave 6:" in cr.render("w8")
+    monkeypatch.setattr(cr, "ARCHIVED", archived)
+    assert "w7" in archived and "No record exists for wave 6:" in cr.render("w8")

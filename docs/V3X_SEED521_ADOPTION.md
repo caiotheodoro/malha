@@ -329,3 +329,27 @@ adopted.
 - A one-line correction of `scripts/v3x_adoption.py` is drafted under
   `migration/adoption_revenue_draft/` and not applied; §10 says what
   applying it would take (`C_correction_draft`).
+
+## 12. The owner's package (wave 10)
+
+Lane `seed521-lineage-migration-package` (`docs/DECISIONS.md`, the entry of
+that lane) adds `results/v3x_seed521/OWNER_PACKAGE.json`
+(`scripts/v3x_seed521_owner_package.py build`, `make seed521-owner-package`),
+rendered as `docs/V3X_SEED521_OWNER_PACKAGE.md`. Nothing above is edited and
+nothing is adopted.
+
+- §11 left a build of the correction draft over the whole designs as an
+  expectation. It was run, in memory, beside a build with the committed
+  child: the first is `ADOPTION.json` byte for byte, the second equals the
+  reading of §9 in every block, and the cells that differ between them are
+  the ones §11 predicted (`W_whole_designs`).
+- Both migration paths, the correction draft and the generator drafts, are
+  walked forward and back in a scratch clone, with what each guard said
+  (`M_migration_rehearsal`). Reverse-applying the generator drafts is not a
+  clean rollback; the package gives the one that is.
+- The rule, the artifact and the owner's file are attacked with controls
+  (`A_attacks`).
+- The options, their commands and their rollbacks are in `O_options`. The
+  owner's file is `migration/seed521_owner/OWNER_DECISION.json`;
+  `make seed521-owner-check` reports `awaiting_owner_decision` until a person
+  writes it.

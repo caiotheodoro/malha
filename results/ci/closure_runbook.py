@@ -371,7 +371,7 @@ def run_step(repo: Path, p: dict, *, runner=default_runner, push: bool = False,
         # commit before it as its source, until that commit was on the remote.
         _, bad = ro.index_layer(repo)
         if bad:
-            raise Refused(f"step `index` wrote an index that does not hold:\n  - "
+            raise Refused("step `index` wrote an index that does not hold:\n  - "
                           + "\n  - ".join(bad[:6]) + "\nnothing committed, nothing reverted, so "
                           "the source commit is still HEAD; remove the cause (a source commit "
                           "that is not on the remote is pushed first) and call again")

@@ -11,6 +11,7 @@
         ci-receipt-check-all ci-fetch ci-archive-check ci-archive-status \
         ci-final-head ci-final-head-check ci-final-head-dry-run \
         skip-reconcile skip-reconcile-check skip-explain \
+        skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         fresh-receipt fresh-receipt-check \
         fp-readiness fp-status \
         fp-live-receipt fp-blinding fp-blind-view fp-blind-view-audit fp-blind-packet \
@@ -453,6 +454,20 @@ skip-reconcile-check:  ## D127: fail on a skip site under tests/ without a decla
 RECEIPTS ?= results/ci/validation_receipt.json results/ci/github_actions_receipt.json results/ci/github_actions_full_receipt.json
 skip-explain:  ## D127: RECEIPTS="a.json b.json": print each skip with its cause and reconcile the receipts against each other and against git; writes nothing
 	@uv run python scripts/skip_reconciliation.py explain $(RECEIPTS)
+
+SKIP_PROFILE_PYTHON ?=
+SKIP_PROFILE_WORKDIR ?=
+skip-profile-replay:  ## D158: COMMIT=sha: build the three kinds of clone of that commit (commit+base+tags, hosted checkout, plain clone) from this repository's objects, probe each object store and run only the tests reached by a skip site of the replayed cause (closure_object_not_fetched); writes results/ci/skip_profile/replay_<sha>.json and README.md. Not a validation run
+	uv run python scripts/skip_profile.py replay --commit $(COMMIT) $(if $(SKIP_PROFILE_PYTHON),--python $(SKIP_PROFILE_PYTHON)) $(if $(SKIP_PROFILE_WORKDIR),--workdir $(SKIP_PROFILE_WORKDIR))
+
+skip-profile-check:  ## D158: fail on a declared skip site that reaches no test, a recorded skip of a test its site does not reach, a replay whose skips are not the predicted ones or not those of the receipts run on its commit, or a stale rendering; runs no test and builds no clone (also in the test suite)
+	@uv run python scripts/skip_profile.py --check
+
+skip-profile-reach:  ## D158: print every declared skip site with the tests it can stop; writes nothing
+	@uv run python scripts/skip_profile.py reach
+
+skip-profile-render:  ## D158: re-render results/ci/skip_profile/README.md from the records and the receipts
+	@uv run python scripts/skip_profile.py render
 
 FROZEN_BASE ?=
 FRESH_WORKDIR ?=

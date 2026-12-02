@@ -10387,3 +10387,105 @@ test. The check then requires every pin stored again and is no step of a
 tier. If the integration has stored the wave-9 run by then, the pin and
 `results/ci/final_head/w9/` stay: they are D145's kind of evidence and do
 not depend on this entry.
+
+## D158 (wave-10 lane `skip-profile-reconciliation`) — POST HOC: a declared skip site is followed to the tests it can stop, and the local, hosted and outside-reader clones of the wave-9 receipt commit are rebuilt from the objects and asked what they skip; the difference between the receipts is reproduced and is the fetch, not the contents (2026-12-02)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No receipt, closing record, archived file or existing
+test is changed; `scripts/skip_reconciliation.py` and its two generated files
+are the same bytes. No episode was run or rescored and no provider was
+called. No registered point, interval, decision or status changes. The two
+generated files that carry the number of the last decision
+(`paper/tables/provenance_macros.tex`, `results/provenance/tag_statement.json`)
+are not rebuilt in this lane; the integration renumbers the wave's entries
+(D067) and rebuilds them. This entry answers note 5 of the independent
+verifier of the wave-9 head, which was not blocking: the local receipt of
+the slot records skips, the hosted receipts and the verifier's own run
+record none, and `make skip-reconcile-check` passes.
+
+- **What was already known, and what was not.** D127 puts every recorded
+  skip under a declared cause and D147 says why the local and hosted counts
+  differ: the local fresh clone fetches the commit, the frozen base and the
+  tags, the hosted checkout fetches every branch, and tests that need two
+  files only another public branch holds skip in the first. Three things
+  stayed open. The reading for the wave-9 receipts is printed by
+  `make skip-explain` and is in no committed file until the wave is
+  archived. The verifier's run, a third kind of clone, left no receipt, so
+  nothing committed says what an ordinary clone skips. And a receipt's skip
+  is matched to a site by test file and reason text only: a skip of another
+  test of the same file with the same words would be accepted.
+- **Reach.** `scripts/skip_profile.py` follows each declared site through
+  its test file to the tests it can stop: a fixture by argument, a marker by
+  decorator, a helper by the names a function loads, each transitively;
+  `pytestmark` and autouse fixtures reach every test. The gate
+  (`make skip-profile-check`, also `tests/test_skip_profile.py`) fails on a
+  declared site that reaches no test, and on a recorded skip, in any receipt
+  under `results/ci/`, of a test that no site declared for its reason
+  reaches in the test file of the commit the receipt ran on. Tests inside
+  classes are not modelled; the sited files have none. Reach is the set a
+  skip can stop, not the set it does stop.
+- **Replay.** `make skip-profile-replay COMMIT=<sha>` builds a stand-in for
+  the remote in a scratch directory (the branches this clone last fetched
+  and its tags; the network is not read) and from it three clones of the
+  commit: `commit_base_tags`, made by `make_clone` of
+  `scripts/fresh_clone_receipt.py` called as is; `hosted_checkout`, the
+  fetch `actions/checkout` does with `fetch-depth: 0`; `plain_clone`, a
+  `git clone`. In each it asks git whether the files the closure needs are
+  in the object store, and runs in one pytest process exactly the tests
+  reached by the sites of `closure_object_not_fetched`, the one cause with a
+  rule here and the only cause the receipts of that commit record. The
+  prediction is ancestry alone: the cause is active when the commit that
+  holds the files is an ancestor of nothing the profile fetches.
+- **What it found, for the commit the three slot receipts were run on.** The
+  record is `results/ci/skip_profile/replay_c928b7f80f1f.json` and its
+  rendering `results/ci/skip_profile/README.md`; the counts are there and
+  not here. In the `commit_base_tags` clone the object store lacks the
+  files, the prediction says so, and the tests skipped are the tests the
+  local receipt lists, with the same reasons. In the other two clones the
+  files are present and every replayed test ran and passed. The two hosted
+  receipts skip none of them. No skip of the local receipt lies outside the
+  replayed tests. So the difference the verifier noted is decided by what
+  the clone fetched, it is reproduced on one machine with one interpreter
+  from one set of objects, and the contents the three receipts share do not
+  enter it.
+- **The boundary.** The replay is not a validation run: it runs the replayed
+  tests and no other. The other clone-axis causes (`history_absent`,
+  `tag_absent`) have no prediction rule and were not replayed; the record
+  counts their sites; no receipt of the replayed commit records a skip under
+  them, and the gate fails if one does. `plain_clone` shows what a clone
+  like the verifier's skips; it is not the verifier's run, which stays
+  outside the repository. The hosted jobs were not rerun and GitHub was not
+  read. The interpreter is the one the replay was given, not the locked one:
+  a clone-axis skip does not depend on it, a pass might. The stand-in has
+  the branches of the last fetch. The local receipt still did not run those
+  tests; the cover of D147 is what says a hosted receipt of the same
+  contents did. A first replay that selected every test reached by a
+  clone-axis site was stopped by the lane after about two minutes, before it
+  wrote a result, because some of those tests rebuild release files and the
+  machine was shared; nothing of it is recorded.
+- **What the gate holds a record to.** Its skips are the predicted ones in
+  each profile; the object probe, the prediction and the skips agree; no
+  failure, no error, no shallow or dirty clone; every receipt run on its
+  commit, wherever it is filed (the slot now, the wave's directory once
+  archived), skips the same replayed tests with the same reasons as the
+  profile that stands for its clone; the sites and the closure recomputed
+  from git at that commit are the recorded ones; the rendering is current.
+  It builds no clone and runs no test. `tests/test_skip_profile.py` builds a
+  small repository with a file only a side branch holds, makes the three
+  clones from it and runs a real pytest in each; eight alterations of the
+  committed record are each refused.
+- **Not done.** `make skip-profile-check` is in no tier of
+  `scripts/ci_validate.py`; it runs inside the test step. The lane ran its
+  own test file, the two test files of D127 and D147, `ruff` on the files it
+  touched, `scripts/skip_reconciliation.py --check` and
+  `results/ci/receipt_index.py --check`; it ran no full suite and no
+  `make validate`.
+
+Reversal clause: delete `scripts/skip_profile.py`,
+`tests/test_skip_profile.py`, `results/ci/skip_profile/` and the four
+`skip-profile-*` targets of the `Makefile`, and remove the paragraph this
+entry adds to `docs/CI-COVERAGE.md`. Nothing else reads them; D127 and D147
+are untouched and stay in force. If the record is found not to hold on a
+later replay of the same commit, the record stays in history and a dated
+entry says which of the two is wrong.

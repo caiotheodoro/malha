@@ -1,0 +1,239 @@
+{
+ "clone_axis_sites_not_replayed": 15,
+ "closure": {
+  "blobs": [
+   "a4d250d74cf59b0e9d59f424b70cfe4b3cf42604",
+   "b2bb07359310c2157697bd5378b979c64f5b27f7"
+  ],
+  "holding_commits": [
+   "7bb2a9ff1096c0a6dd1a19c7410c394d9bbe4ffe"
+  ],
+  "in_tree_or_embedded": false,
+  "public_refs": [
+   "v21-corrected-snapshot-20261129"
+  ]
+ },
+ "commit": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
+ "content_tree_sha256": "bd03ff14e63832bc975012ccfb5b01b85c7d1b44060f1a68cc25ea262d710084",
+ "decision": "D158",
+ "frozen_base_commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
+ "limits": [
+  "Only the tests reached by a site of the replayed causes were run: this is not a validation run and says nothing about the other tests, those of the other clone-axis causes included.",
+  "The interpreter is the one the replay was given, not the locked one of the receipts; a skip under the clone axis does not depend on it, a pass or a failure may.",
+  "The stand-in remote has the branches of the last fetch. A branch deleted from or added to the remote since is not seen."
+ ],
+ "prediction": {
+  "commit_base_tags": {
+   "closure_object_not_fetched": true,
+   "decidable": true,
+   "tips": 5
+  },
+  "hosted_checkout": {
+   "closure_object_not_fetched": false,
+   "decidable": true,
+   "tips": 88
+  },
+  "plain_clone": {
+   "closure_object_not_fetched": false,
+   "decidable": true,
+   "tips": 88
+  }
+ },
+ "profile_definitions": {
+  "commit_base_tags": {
+   "made_by": "`scripts/fresh_clone_receipt.py` `make_clone`, called as is: `git init`, then one fetch of the commit, of the frozen base and of `refs/tags/*`",
+   "stands_for": "the clone the local receipt was written in"
+  },
+  "hosted_checkout": {
+   "made_by": "`git init`, then one fetch of `+refs/heads/*:refs/remotes/origin/*` and of `refs/tags/*`, then a detached checkout of the commit",
+   "stands_for": "`actions/checkout` with `fetch-depth: 0`, the checkout of the hosted jobs"
+  },
+  "plain_clone": {
+   "made_by": "`git clone` of the remote, then a detached checkout of the commit",
+   "stands_for": "the clone an outside reader makes; the independent verifier's run, which left no receipt"
+  }
+ },
+ "profiles": {
+  "commit_base_tags": {
+   "made": true,
+   "predicted": {
+    "skip": [
+     "tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable",
+     "tests.test_prereg_v3_execution_pack::test_guarded_push_and_rollback_against_a_scratch_remote",
+     "tests.test_prereg_v3_owner_package::test_postflight_after_a_push_to_a_scratch_remote",
+     "tests.test_prereg_v3_owner_package::test_preflight_is_no_go_without_a_decision_and_go_with_one",
+     "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_set_date_a_tag_already_there_and_a_finding_no_longer_public",
+     "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_source_whose_tag_is_another_object"
+    ],
+    "undecided": []
+   },
+   "probe": {
+    "clean_after_checkout": true,
+    "closure_files_in_object_store": 0,
+    "closure_files_needed": 2,
+    "holding_commits_present": false,
+    "refs": 3,
+    "shallow": false,
+    "tracked_files": 7144
+   },
+   "tests": {
+    "clean_after_tests": true,
+    "collected": 6,
+    "errors": [],
+    "exit_code": 0,
+    "failed": [],
+    "junit_written": true,
+    "passed": 0,
+    "skipped": [
+     {
+      "reason": "the public ref that holds the gate-refused files is not fetched here",
+      "test": "tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable"
+     },
+     {
+      "reason": "the public ref that holds two files of the closure is not fetched here",
+      "test": "tests.test_prereg_v3_execution_pack::test_guarded_push_and_rollback_against_a_scratch_remote"
+     },
+     {
+      "reason": "the public ref that holds two files of the closure is not fetched here",
+      "test": "tests.test_prereg_v3_owner_package::test_postflight_after_a_push_to_a_scratch_remote"
+     },
+     {
+      "reason": "the public ref that holds two files of the closure is not fetched here",
+      "test": "tests.test_prereg_v3_owner_package::test_preflight_is_no_go_without_a_decision_and_go_with_one"
+     },
+     {
+      "reason": "the public ref that holds two files of the closure is not fetched here",
+      "test": "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_set_date_a_tag_already_there_and_a_finding_no_longer_public"
+     },
+     {
+      "reason": "the public ref that holds two files of the closure is not fetched here",
+      "test": "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_source_whose_tag_is_another_object"
+     }
+    ]
+   }
+  },
+  "hosted_checkout": {
+   "made": true,
+   "predicted": {
+    "skip": [],
+    "undecided": []
+   },
+   "probe": {
+    "clean_after_checkout": true,
+    "closure_files_in_object_store": 2,
+    "closure_files_needed": 2,
+    "holding_commits_present": true,
+    "refs": 87,
+    "shallow": false,
+    "tracked_files": 7144
+   },
+   "tests": {
+    "clean_after_tests": true,
+    "collected": 6,
+    "errors": [],
+    "exit_code": 0,
+    "failed": [],
+    "junit_written": true,
+    "passed": 6,
+    "skipped": []
+   }
+  },
+  "plain_clone": {
+   "made": true,
+   "predicted": {
+    "skip": [],
+    "undecided": []
+   },
+   "probe": {
+    "clean_after_checkout": true,
+    "closure_files_in_object_store": 2,
+    "closure_files_needed": 2,
+    "holding_commits_present": true,
+    "refs": 89,
+    "shallow": false,
+    "tracked_files": 7144
+   },
+   "tests": {
+    "clean_after_tests": true,
+    "collected": 6,
+    "errors": [],
+    "exit_code": 0,
+    "failed": [],
+    "junit_written": true,
+    "passed": 6,
+    "skipped": []
+   }
+  }
+ },
+ "remote_stand_in": {
+  "branches": 84,
+  "digest_sha256": "62f0ea98c2c2b556609aaa80257a32faaab034c187ca3a5e72a137c3a7c92c2b",
+  "public_refs_the_closure_names": {
+   "v21-corrected-snapshot-20261129": "72bc7df6eb3b4360137f7c09dbaba0faa4900ad8"
+  },
+  "tags": [
+   "prereg-v1",
+   "prereg-v2",
+   "v2.1-corrected-artifacts"
+  ],
+  "what": "the branches this clone last fetched from its remote and its tags; the network was not read"
+ },
+ "replayed_axis": "clone",
+ "replayed_causes": [
+  "closure_object_not_fetched"
+ ],
+ "schema": "malha-skip-profile-replay/1",
+ "selected_tests": [
+  "tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable",
+  "tests.test_prereg_v3_execution_pack::test_guarded_push_and_rollback_against_a_scratch_remote",
+  "tests.test_prereg_v3_owner_package::test_postflight_after_a_push_to_a_scratch_remote",
+  "tests.test_prereg_v3_owner_package::test_preflight_is_no_go_without_a_decision_and_go_with_one",
+  "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_set_date_a_tag_already_there_and_a_finding_no_longer_public",
+  "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_source_whose_tag_is_another_object"
+ ],
+ "sites": [
+  {
+   "axis": "clone",
+   "cause": "closure_object_not_fetched",
+   "file": "tests/test_prereg_v3_closure.py",
+   "file_present": true,
+   "reason": "the public ref that holds the gate-refused files is not fetched here",
+   "scope": "test_dropping_a_finding_is_caught_when_the_file_is_resolvable",
+   "tests": [
+    "test_dropping_a_finding_is_caught_when_the_file_is_resolvable"
+   ]
+  },
+  {
+   "axis": "clone",
+   "cause": "closure_object_not_fetched",
+   "file": "tests/test_prereg_v3_owner_package.py",
+   "file_present": true,
+   "reason": "the public ref that holds two files of the closure is not fetched here",
+   "scope": "rebuilt",
+   "tests": [
+    "test_postflight_after_a_push_to_a_scratch_remote",
+    "test_preflight_is_no_go_without_a_decision_and_go_with_one",
+    "test_preflight_refuses_a_set_date_a_tag_already_there_and_a_finding_no_longer_public",
+    "test_preflight_refuses_a_source_whose_tag_is_another_object"
+   ]
+  },
+  {
+   "axis": "clone",
+   "cause": "closure_object_not_fetched",
+   "file": "tests/test_prereg_v3_execution_pack.py",
+   "file_present": true,
+   "reason": "the public ref that holds two files of the closure is not fetched here",
+   "scope": "test_guarded_push_and_rollback_against_a_scratch_remote",
+   "tests": [
+    "test_guarded_push_and_rollback_against_a_scratch_remote"
+   ]
+  }
+ ],
+ "tools": {
+  "git": "git version 2.56.0",
+  "platform": "Linux",
+  "pytest": "pytest 9.2.0",
+  "python": "Python 3.15.2"
+ },
+ "what": "three kinds of clone of one commit, built from this repository's objects by scripts/skip_profile.py; in each, what git holds and which of the tests reached by a skip site of the replayed causes were skipped; about the commit named here, not about HEAD"
+}

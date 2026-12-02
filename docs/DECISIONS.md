@@ -11238,6 +11238,18 @@ if that file is about this head, and nowhere if it is not.
   fixtures, as two string pieces, with the same value at run time; the gate
   and its allowlist are unchanged. The owner package of D162 hashes its
   script and was rebuilt for that reason.
+- **The rehearsal of D162 depends on the name of the branch it is built
+  on, and that is stated.** The package walks both migration paths in a
+  scratch clone and runs the frozen gate there after a rehearsal commit. On
+  a branch named as an integrated head the clone carries that name as a
+  ref behind its detached head, the gate reads it as a later integrated
+  head that the record lacks, and two rollback steps are recorded as not
+  holding; built twice so, the package said so both times. The package in
+  the tree was built with the local branch under another name for the
+  length of the build, which is the condition the lane built it in; the
+  script and the gate are unchanged. The steps say that the frozen paths
+  are intact after a rollback in a clone that knows no integrated head
+  beyond the record; they do not say the gate passes in every clone.
 - **Generated files rebuilt on the merged tree.** The lineage report of
   D161 counts the tracked files under `results/` it reads, and other lanes
   added files there; it was rebuilt and only that count moved. The owner

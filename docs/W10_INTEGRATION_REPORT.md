@@ -85,7 +85,10 @@ refuses (made-up mailboxes, a made-up rater id, a made-up home path).
   same test, both lanes' assertions are kept.
 - **Generated files rebuilt on the merged tree**: the lineage report of
   D161 (its count of files read), the owner package of D162 (it hashes its
-  script), the files of D163 that quote the hash of the analysis plan (the
+  script; its rehearsal clone fails the frozen gate after a rehearsal commit
+  when the branch it is built on is named as an integrated head, so it was
+  built with the local branch under another name for the length of the
+  build, as D165 states), the files of D163 that quote the hash of the analysis plan (the
   plan states its entry's number, so its hash moved with the renumbering;
   no verdict exists under either), the skip profile and the skip
   reconciliation after the archive.

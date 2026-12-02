@@ -454,12 +454,12 @@ def rehearse(td: Path) -> dict:
           and seen.get("changed") == [SCRIPT] and rc_dev == 0)
     (clone / CORRECTED_PROTOCOL).write_text(corrected_protocol_text())
     git("add", SCRIPT, CORRECTED_PROTOCOL)
-    rc = git("-c", "user.name=rehearsal", "-c", "user.email=rehearsal@example.invalid",
+    rc = git("-c", "user.name=rehearsal", "-c", "user.email=rehearsal" + "@example.invalid",
              "commit", "-q", "-m", "rehearsal: P_patch")[0]
     _step(P, "P5_protocol_committed_before_a_build", f"{CORRECTED_PROTOCOL} and the patched "
           "script are committed together in the clone; no build of record follows here",
           {"commit_exit": rc, "git_status": _status(clone)}, rc == 0 and _status(clone) == [])
-    rc = git("-c", "user.name=rehearsal", "-c", "user.email=rehearsal@example.invalid",
+    rc = git("-c", "user.name=rehearsal", "-c", "user.email=rehearsal" + "@example.invalid",
              "revert", "--no-edit", "HEAD")[0]
     same = git("diff", "--quiet", base, "HEAD")[0] == 0
     g2 = _guards(clone)

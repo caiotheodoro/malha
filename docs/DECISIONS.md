@@ -8855,3 +8855,110 @@ head.
 Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
+
+## D144 — the one-second tie of the usage-window guard is kept and stated; the verdict reads every live episode; a skip no receipt differs in is a gate failure in the archive (2026-12-02)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no provider was called,
+no journal row was written, and no registered point, interval, decision or
+status changes. The plan, the resume manifest, the controller's files and
+the skip reconciliation are the same bytes
+(`scripts/v22_missing_cells.py plan --check`,
+`scripts/v22_missing_cells_controller.py all --check`,
+`scripts/skip_reconciliation.py --check`). The two generated files that
+carry the number of the last decision
+(`paper/tables/provenance_macros.tex`,
+`results/provenance/tag_statement.json`) are not rebuilt in this lane: the
+integration renumbers the wave's entries (D067) and rebuilds them with the
+arXiv manifest that hashes the first, so `make provenance-gate` reports both
+as stale on the lane's branch. This entry answers notes 5 and 6
+of the independent verifier of the wave-8 head; neither was blocking.
+
+- **Note 5, the tie: kept, and the reason is now in the code.** `ts_utc` is
+  a time cut to the whole second. Cutting never inverts an order, so two
+  stamps that differ prove which event came first, and two equal stamps
+  prove nothing. An episode therefore ends only on a success stamped
+  strictly later than its last statement (D138), and a success stamped in
+  the same second leaves the window stated closed. The comparison in
+  `scripts/v22_missing_cells.py` is not changed. The order of the rows in
+  the journal is not used to break the tie: the stamp is taken before the
+  write, and invocations on other cells append to the same file, so row
+  order is not event order. What the tie costs is one probe answered in a
+  later second; what the other reading could cost is a launch inside a
+  window the provider had just called closed. The wait D142 put in the
+  end-to-end test stays: it is the test meeting this rule, not a defect of
+  the rule.
+- **Found while writing the tests, and changed: the verdict read one
+  episode.** Since D138 the launch verdict was taken from the binding
+  episode alone, the live episode whose interval ends last. An episode with
+  a wide interval ("weekly", stated to the hour) whose interval has begun
+  reads as `statement_expiring`, which does not refuse; a second live
+  episode with a narrow interval inside it ("5-hour", stated to the minute)
+  could still state its window closed, and a real run was let through.
+  `window_verdict` now reads every live episode: closed while any of them
+  states its window closed, expiring while none does and some interval has
+  not ended, expired when all have ended. The verdict is never less cautious
+  than before and is the same whenever one episode is live. `statement_gate`
+  names the refusing window under `closed_window` when it is not the binding
+  one; its other fields, `binding_statement`, the bounded wait and the
+  resume schedule are unchanged. No committed statement is in that shape, so
+  nothing recorded would have been decided differently.
+- **Also changed: the order statements are taken in is total.** Two
+  statements of one window in one second with one stated duration and
+  different resolutions (a row, and a probe read with its `retry-after`
+  header) were taken in the order of the files, and the interval of an
+  episode with a conflicting statement could depend on that order. They are
+  now ordered by resolution, source and window after time and duration. The
+  order makes the result a function of the set of statements; it does not
+  say which statement is right.
+- **What is not changed and is a stated limit.** The instants compared with
+  the clock are the stated ones. A statement stamped to the second was made
+  up to one second after its stamp, so a boundary of an interval can be
+  read up to one second early. No second is added: it would move every
+  interval in the committed plan, and the resolution the provider states is
+  never below one second.
+- **Note 6, the skips: the difference is correct, and one hole behind it is
+  closed.** The local fresh clone fetches the commit, the frozen base and
+  the tags; the hosted checkout fetches every branch. Tests that need two
+  files only another public branch holds skip in the first and run in the
+  second (cause `closure_object_not_fetched`, axis `clone`, D127), and git
+  agrees with each receipt: `make skip-explain` on the three receipts of the
+  slot prints it, and the generated reconciliation will carry it once the
+  wave is archived. That is why the counts differ and why the gate passes.
+  D127 reconciles differences only: a test that every receipt of one content
+  skipped is no difference, and no command failed on it. If the hosted
+  checkout stopped fetching every branch, the same tests would skip in all
+  three receipts and the gate would stay green. `execution_cover` in
+  `scripts/skip_reconciliation.py` now says, per content hash, which
+  receipts ran each test some receipt skipped; the gate fails on an archived
+  test that every receipt of its content skipped under a cause that may
+  differ between receipts. A skip the content decides is reported and does
+  not fail. The slot is not held to it, because the local receipt is
+  committed before the hosted ones exist; `explain` prints the cover for any
+  receipts. The archive as committed has no such test, and the rendering is
+  unchanged.
+- **Tests.** `tests/test_window_tie_semantics.py` and
+  `tests/test_skip_execution_cover.py`: generated cases from a seeded
+  `random`, no model call, no credential, no clock. Each of the following
+  changes to `scripts/v22_missing_cells.py` was made by hand and makes at
+  least one of them fail: `>` to `>=` in the episode, the same in `state`,
+  the verdict taken from the binding alone, the old partial order. The two
+  files and the existing files of the guard and of the reconciliation were
+  run one at a time; the full suite and the closing order were not run in
+  this lane.
+- **What this does not show.** Nothing about the provider's window: every
+  case is generated, and the guard has still met no real reset. `ran` in the
+  cover means collected and not listed as skipped by a receipt; a receipt
+  names its skipped tests and counts the rest, so it is not a statement
+  that the test passed, and a receipt of a tier that collects fewer tests
+  would be read as having run them.
+
+Reversal clause: revert the commit that changes `window_verdict`,
+`statement_gate` and the statement order to return to the binding-only
+verdict of D138; the tests of the shorter window and of the order then fail
+and are reverted with it, while the tests of the strict comparison stand on
+their own. Revert the commit that adds `execution_cover` to return the skip
+gate to D127; neither reversal changes a generated file. The strict comparison
+itself is D138's and is reversed there, not here. Any reversal is outside
+`results/ci/` and restarts the D107 order.

@@ -10055,3 +10055,116 @@ makes the gate report the record stale again. To withdraw the use of the
 wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
+
+## D155 (wave-10 lane `final-head-evidence-ci-tier`) — POST HOC: the wave-9 final head is pinned and not stored; a pinned run that is not stored is pending while its wave is open and a failure once it is archived; the final-head check becomes a step of the extended and full tiers; a committed receipt is held to the step list of the commit it names (2026-12-02)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No episode was run or rescored,
+no provider was called, and no registered point, interval, decision or
+status changes. No number is repeated here: the commit and the run of a pin
+are the typed identifiers in `results/ci/final_head_evidence.py`, and every
+count and digest is printed by the commands named below. Nothing was tagged,
+deposited, submitted, uploaded or opened as a pull request.
+
+Context. The wave-9 verifier found the head ready and listed, as not
+blocking, two items about D145: the hosted run of the last pushed commit of
+wave 9 is green and is not stored (the receipts are of an earlier commit
+with the same contents outside `results/ci/`), and `make
+ci-final-head-check` is in no tier of `scripts/ci_validate.py`, so no
+receipt names it and it runs only where the test suite runs. D145's tool
+held one pin, required every pin to be stored, and had no way to try a
+fetch without writing.
+
+- **The wave-9 pin, and no stored run.** `FINAL_HEADS` gains the branch,
+  the last pushed commit and the run id of wave 9. This lane stores
+  nothing for it: no observation, no receipt and no rendering is written,
+  and `results/ci/final_head/` holds what it held. The integration that
+  archives wave 9 runs `make ci-final-head FINAL_HEAD_WAVE=w9` once. A
+  receipt typed or copied by hand would be refused by the check (the bytes
+  are held to the digest the observation records, and the observation to
+  the pinned run); none was made.
+- **Pending.** `check` used to fail for any pin without a stored run. It
+  now prints such a wave as `pending`, with the words NOT stored, after
+  checking from git that the pinned commit is in the clone and that the
+  slot receipts at it are green, name one ancestor commit and differ from
+  the pinned commit under `results/ci/` only; any of those failing is a
+  failure, not a pending line. Pending exits 0, and 2 with
+  `--require-stored` (`make ci-final-head-check STRICT=1`). A directory of
+  the store that holds anything is never pending: it is judged as stored
+  evidence, as before. This is a relaxation of D145's rule for one case, a
+  pin of a wave that is still open, and it is the only one.
+- **What replaces it.** Pending ends when the wave is archived: once
+  `receipt_index.py` lists the wave, a pin without a stored run fails. An
+  archived wave from wave 8 on (the first with a stored run) that has no pin
+  fails, so the next wave cannot be archived without the run of its pushed
+  head. The pinned commit must equal the integrated head the archive table
+  holds and the commit `results/provenance/frozen_bases.json` names for the
+  wave, where they name one, and the branch must be the archive's. The
+  copies of the observation and receipts under `results/ci/<wave>/` must be
+  the stored bytes. These rules read the tree they run in; they are printed
+  by `check` and are in no stored file, so `FINAL_HEAD_EVIDENCE.json` of
+  wave 8 is byte for byte what D145 committed and still says
+  `depends_on_head` false.
+- **Dry run.** `fetch --dry-run` (`make ci-final-head-dry-run`) makes the
+  requests of `fetch`, applies every rule of it through the same function,
+  prints the run, the receipts, their digests and whether they equal bytes
+  already stored, and writes nothing. It was run in this lane for both
+  pins, with a token, read-only: the wave-9 run was accepted with both
+  receipts reconciled against the slot receipts and reported as not stored;
+  the wave-8 run was accepted and its receipts are the stored bytes. That is
+  a statement about the API at the time of the lane and is in no committed
+  file; the integration's `fetch` is the observation.
+- **Tier.** `ci_final_head_check` (`make ci-final-head-check`) is the last
+  step of the `extended` tier and therefore of `full`: both hosted jobs and
+  the local full-tier receipt run it. It is not in `make validate`, which
+  stays the four gates it was and needs no history. The workflow file is
+  unchanged; it already checks out full history, which the step needs.
+- **A test changed, and how.** `tests/test_ci_validate.py` asserted that
+  every receipt in the slot has exactly the steps of its tier in the tree
+  under test. The slot holds the previous closing run until the next one
+  replaces it, and that next run executes the test suite, so with that
+  assertion a tier could never gain a step. The assertion is now: the steps
+  of a receipt are those of its tier in `scripts/ci_validate.py` as
+  committed at the commit the receipt names; when that commit is not in the
+  clone, or the receipt is about the contents of HEAD, the list of this
+  tree is required as before. A test shows the list read at the wave-8 head
+  differs from this tree's by the new step. Whether a receipt is current is
+  `make ci-receipt-check`, which compares content hashes and is not
+  touched. The pair rule of D145 (a hosted receipt of the final head and
+  the slot receipt of its tier record the same steps) is not touched
+  either: both receipts of a wave are written by one step list.
+- **Checked here.** `tests/test_final_head_evidence.py` (the D145 tests
+  unchanged; new ones for pending, the archived-without-store and
+  archived-without-pin failures, a pin against the archive table and the
+  frozen-base record, the archive copies, the dry run on every refusal of
+  `fetch`, and the tier placement) and `tests/test_ci_validate.py`, one
+  process each; `make ci-final-head-check` on this tree; `ruff`. The full
+  suite, the frozen gate with every base, and a run of the extended tier
+  were not run in the lane; the hosted run of the lane branch is the first
+  run of the new step.
+- **Left for the integration.** Store the wave-9 run and archive wave 9 in
+  the order `docs/CI-COVERAGE.md` gives. `scripts/ci_validate.py`,
+  `Makefile`, `docs/CI-COVERAGE.md`, two test files and this file are
+  source paths, so the release indexes, the paper preflight, the cross-gzip
+  receipt and the CI receipts are rebuilt in the order of D107. This entry
+  moves the decision-range macro (D073); the macro was regenerated here,
+  the PDFs and the arXiv manifest were not. Sibling lanes may have numbered
+  an entry D155; the integration renumbers, and the number also appears in
+  `results/ci/final_head_evidence.py`, `scripts/ci_validate.py`, the
+  `Makefile`, `docs/CI-COVERAGE.md` and the two test files.
+- **Still open.** The verifier's other items: the refusals of the D148
+  wrapper are not ledger rows, the offline-proof row lags, the local and
+  hosted skip counts differ, and everything listed as open by design.
+
+Reversal clause: remove the wave-9 entry of `FINAL_HEADS`, the functions
+under "where a pin stands", `dry_run` and the two flags from
+`results/ci/final_head_evidence.py`, the step from `EXTENDED` in
+`scripts/ci_validate.py`, the `ci-final-head-dry-run` target and the
+`STRICT` clause from the `Makefile`, the D155 paragraphs of
+`docs/CI-COVERAGE.md` and the tests this entry names; restore the
+assertion of `tests/test_ci_validate.py` to the list of the tree under
+test. The check then requires every pin stored again and is no step of a
+tier. If the integration has stored the wave-9 run by then, the pin and
+`results/ci/final_head/w9/` stay: they are D145's kind of evidence and do
+not depend on this entry.

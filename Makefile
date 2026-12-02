@@ -9,7 +9,7 @@
         closure-fixedpoint-plan closure-fixedpoint-run closure-fixedpoint-check closure-fixedpoint-stanza \
         ci-receipt ci-receipt-check ci-observe \
         ci-receipt-check-all ci-fetch ci-archive-check ci-archive-status \
-        ci-final-head ci-final-head-check \
+        ci-final-head ci-final-head-check ci-final-head-dry-run \
         skip-reconcile skip-reconcile-check skip-explain \
         fresh-receipt fresh-receipt-check \
         fp-readiness fp-status \
@@ -435,8 +435,11 @@ FINAL_HEAD_WAVE ?= w8
 ci-final-head:  ## D145: read the pinned hosted run of the last pushed commit of FINAL_HEAD_WAVE once and store it with its receipts under results/ci/final_head/<wave>/; all or nothing: refuses a run of another commit, a moved branch, a run or receipt that is not green, and receipts that do not reconcile with the slot receipts of that commit (needs GITHUB_TOKEN; exit 3 without one, 2 when refused)
 	@uv run python results/ci/final_head_evidence.py fetch --wave $(FINAL_HEAD_WAVE)
 
-ci-final-head-check:  ## D145: the stored hosted run of each pinned final head is green, is of that commit, its receipts are the stored bytes and reconcile with the slot receipts of that commit, whose own commit differs from it under results/ci/ only; from the stored files and git, no network, never about HEAD
-	@uv run python results/ci/final_head_evidence.py check
+ci-final-head-check:  ## D145: the stored hosted run of each pinned final head is green, is of that commit, its receipts are the stored bytes and reconcile with the slot receipts of that commit, whose own commit differs from it under results/ci/ only; from the stored files and git, no network. D155: a step of the extended and full tiers; a pinned run that is not stored is reported as pending while its wave is not archived and fails once it is (STRICT=1: fails while pending too); an archived wave from wave 8 on without a pin fails
+	@uv run python results/ci/final_head_evidence.py check $(if $(STRICT),--require-stored,)
+
+ci-final-head-dry-run:  ## D155: every request and every rule of ci-final-head for FINAL_HEAD_WAVE, printing what would be stored; writes nothing and replaces nothing (needs GITHUB_TOKEN; exit 3 without one, 2 when refused)
+	@uv run python results/ci/final_head_evidence.py fetch --wave $(FINAL_HEAD_WAVE) --dry-run
 
 skip-reconcile:  ## D127: write results/ci/SKIP_RECONCILIATION.{json,md}: every skip of every archived receipt under its declared cause, and why receipts of one content hash skip different tests; about the archive, never HEAD
 	uv run python scripts/skip_reconciliation.py

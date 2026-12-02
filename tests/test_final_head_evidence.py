@@ -15,6 +15,7 @@ import copy
 import importlib.util
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -542,3 +543,195 @@ def test_the_check_reads_nothing_from_the_slot_in_the_working_tree(copy_of_the_e
     monkeypatch.setattr(Path, "read_bytes", guarded)
     monkeypatch.setattr(Path, "read_text", lambda self, *a, **k: guarded(self).decode())
     assert fh.check([WAVE], ci_dir=copy_of_the_evidence, out=lambda _: None) == 0
+
+
+# ------------------------------------------------------------ where a pin stands (D155)
+
+
+ARCHIVED = {WAVE: {"branch": PIN["branch"], "integrated_head": FINAL}}
+
+
+def _check(waves, d: Path, **kw) -> tuple[int, list[str]]:
+    lines: list[str] = []
+    return fh.check(waves, ci_dir=d, out=lines.append, **kw), lines
+
+
+def test_every_pin_in_this_tree_is_stored_or_is_pending_on_an_open_wave():
+    """The committed state, whichever wave a later integration has stored or archived:
+    no pin is misplaced, and a pin without a stored run is of a wave that is not archived."""
+    archive = fh.archived_waves()
+    assert fh.coverage_problems() == []
+    for wave in fh.FINAL_HEADS:
+        where, problems = fh.placement(wave)
+        assert problems == [], problems
+        assert where["stored"] or wave not in archive
+        if not where["stored"]:
+            line, bad = fh.pending(wave)
+            assert bad == [] and "NOT stored" in line
+            assert not (CI / fh.STORE / wave).exists() or not any((CI / fh.STORE / wave).iterdir())
+    lines: list[str] = []
+    assert fh.check(list(fh.FINAL_HEADS), out=lines.append, coverage=True) == 0, lines
+
+
+def test_a_pin_that_is_not_stored_is_pending_only_while_the_wave_is_open(tmp_path):
+    rc, lines = _check([WAVE], tmp_path, archive={})
+    assert rc == 0 and len(lines) == 1, lines
+    assert "pending" in lines[0] and "NOT stored" in lines[0] and f"run {RID}" in lines[0]
+    assert "ok" not in lines[0].split("(")[0]
+    assert _files(tmp_path) == []                     # pending writes nothing
+    rc, lines = _check([WAVE], tmp_path, archive={}, require_stored=True)
+    assert rc == fh.REFUSED and any("--require-stored" in x for x in lines), lines
+    rc, lines = _check([WAVE], tmp_path, archive=ARCHIVED)
+    assert rc == 1, lines
+    assert any("is archived and the run of its pushed head is not stored" in x for x in lines)
+    assert _files(tmp_path) == []
+
+
+def test_a_partly_stored_wave_is_never_pending(copy_of_the_evidence):
+    (copy_of_the_evidence / fh.STORE / WAVE / fh.FINAL_OBS).unlink()
+    rc, lines = _check([WAVE], copy_of_the_evidence, archive={})
+    assert rc == 1 and any("the run was not stored" in x for x in lines), lines
+    assert not any("pending" in x for x in lines)
+
+
+def test_a_pending_pin_whose_slot_does_not_reconcile_fails(tmp_path, monkeypatch):
+    run_on = fh.slot_facts(FINAL)[0]["receipts_commit"]
+    monkeypatch.setitem(fh.FINAL_HEADS, WAVE, {**PIN, "final_head": _git("rev-parse", f"{run_on}^")})
+    rc, lines = _check([WAVE], tmp_path, archive={})
+    assert rc == 1 and any("stale" in x for x in lines), lines
+    assert not any("pending" in x for x in lines)
+    monkeypatch.setitem(fh.FINAL_HEADS, WAVE, {**PIN, "final_head": "1" * 40})
+    rc, lines = _check([WAVE], tmp_path, archive={})
+    assert rc == 1 and any("not in this clone" in x for x in lines), lines
+
+
+def test_an_archived_wave_without_a_pin_fails(tmp_path, monkeypatch):
+    later = f"w{max(fh.wave_number(w) for w in fh.FINAL_HEADS) + 1}"
+    archive = {**fh.archived_waves(), later: {"branch": "b", "integrated_head": "2" * 40}}
+    found = fh.coverage_problems(archive)
+    assert len(found) == 1 and found[0].startswith(f"{later} is archived and has no pinned")
+    rc, lines = _check([], tmp_path, archive=archive, coverage=True)
+    assert rc == 1 and later in lines[0]
+    # waves archived before the first stored run are not asked for one
+    early = {w: a for w, a in fh.archived_waves().items()
+             if fh.wave_number(w) < fh.REQUIRED_FROM}
+    assert early and fh.coverage_problems(early) == []
+    # and removing a pin of an archived wave is found
+    monkeypatch.delitem(fh.FINAL_HEADS, WAVE)
+    assert any(WAVE in p for p in fh.coverage_problems())
+
+
+@pytest.mark.parametrize("kw,expected", [
+    ({"archive": {WAVE: {**ARCHIVED[WAVE], "integrated_head": "3" * 40}}},
+     "the archive holds"),
+    ({"archive": {WAVE: {**ARCHIVED[WAVE], "branch": "hillclimb/other"}}}, "the archive names"),
+    ({"archive": ARCHIVED, "frozen": "4" * 40}, "frozen_bases.json names"),
+], ids=["archive_head", "archive_branch", "frozen_base"])
+def test_a_pin_that_is_not_the_commit_the_tree_names_for_the_wave_fails(copy_of_the_evidence,
+                                                                       kw, expected):
+    assert fh.placement(WAVE, copy_of_the_evidence, archive=ARCHIVED)[1] == []
+    problems = fh.placement(WAVE, copy_of_the_evidence, **kw)[1]
+    assert any(expected in p for p in problems), problems
+    if "frozen" not in kw:
+        rc, lines = _check([WAVE], copy_of_the_evidence, archive=kw["archive"])
+        assert rc == 1 and any(expected in x for x in lines), lines
+
+
+def test_the_frozen_base_record_names_the_pinned_commit_where_it_names_the_wave():
+    named = {w: fh.frozen_base_of_wave(w) for w in fh.FINAL_HEADS}
+    assert named[WAVE] == FINAL
+    assert all(c in (None, fh.FINAL_HEADS[w]["final_head"]) for w, c in named.items()), named
+
+
+def test_the_archive_copy_must_be_the_stored_bytes(copy_of_the_evidence):
+    d = copy_of_the_evidence
+    assert fh.archive_copy_problems(WAVE, d) == []            # no archive directory: nothing asked
+    (d / WAVE / fh.FINAL_DIR).mkdir(parents=True)
+    assert any("holds no copy of the stored observation" in p
+               for p in fh.archive_copy_problems(WAVE, d))
+    shutil.copy(d / fh.STORE / WAVE / fh.FINAL_OBS, d / WAVE / fh.FINAL_OBS)
+    name = next(iter(STORED))
+    shutil.copy(d / fh.STORE / WAVE / fh.FINAL_DIR / name, d / WAVE / fh.FINAL_DIR / name)
+    assert fh.archive_copy_problems(WAVE, d) == []
+    assert _check([WAVE], d, archive=ARCHIVED)[0] == 0
+    for f in (d / WAVE / fh.FINAL_OBS, d / WAVE / fh.FINAL_DIR / name):
+        data = f.read_bytes()
+        f.write_bytes(data + b"\n")
+        rc, lines = _check([WAVE], d, archive=ARCHIVED)
+        assert rc == 1 and any("is not the bytes stored under" in x for x in lines), lines
+        f.write_bytes(data)
+    # the committed archive of every stored and archived wave holds the stored bytes
+    for wave in fh.FINAL_HEADS:
+        assert fh.archive_copy_problems(wave) == []
+    assert (CI / WAVE / fh.FINAL_OBS).read_bytes() == (CI / fh.STORE / WAVE / fh.FINAL_OBS).read_bytes()
+
+
+# ------------------------------------------------------------ the dry run (D155)
+
+
+def _dry(h: Hosted, d: Path) -> tuple[int, list[str]]:
+    lines: list[str] = []
+    return fh.dry_run(WAVE, h.api, h.download, h.remote, ci_dir=d, now=NOW, out=lines.append), lines
+
+
+def test_the_dry_run_applies_the_rules_of_fetch_and_writes_nothing(tmp_path, copy_of_the_evidence):
+    rc, lines = _dry(Hosted(), tmp_path / "empty")
+    assert rc == fh.OK and not (tmp_path / "empty").exists(), lines
+    assert sum("not stored" in x for x in lines) == len(STORED)
+    assert "nothing was written" in lines[-1]
+    # on a stored wave it says whether the bytes read are the stored ones, and replaces none
+    before = {f: (copy_of_the_evidence / f).read_bytes() for f in _files(copy_of_the_evidence)}
+    rc, lines = _dry(Hosted(), copy_of_the_evidence)
+    assert rc == fh.OK and sum("equal to the stored bytes" in x for x in lines) == len(STORED)
+    h = Hosted()
+    h.raw = {n: json.dumps(json.loads(b), indent=2).encode() for n, b in STORED.items()}
+    rc, lines = _dry(h, copy_of_the_evidence)
+    assert rc == fh.OK and sum("NOT the stored bytes" in x for x in lines) == len(STORED)
+    assert before == {f: (copy_of_the_evidence / f).read_bytes()
+                      for f in _files(copy_of_the_evidence)}
+
+
+@pytest.mark.parametrize("edit,expected,reads_artifacts", REFUSALS,
+                         ids=[e.__name__.lstrip("_") for e, _, _ in REFUSALS])
+def test_the_dry_run_refuses_what_fetch_refuses(tmp_path, edit, expected, reads_artifacts):
+    h = Hosted()
+    edit(h)
+    rc, lines = _dry(h, tmp_path)
+    assert rc == fh.REFUSED and _files(tmp_path) == [], lines
+    assert any(expected in x for x in lines), lines
+    assert bool(h.downloads) == reads_artifacts
+
+
+def test_the_dry_run_without_a_token_queries_nothing(monkeypatch, capsys):
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.delenv("GH_TOKEN", raising=False)
+    monkeypatch.setattr(sys, "argv", ["final_head_evidence.py", "fetch", "--wave", WAVE, "--dry-run"])
+    monkeypatch.setattr(ci, "api", lambda *a, **k: pytest.fail("the API was called"))
+    assert fh.main() == fh.BLOCKED
+    assert "nothing was queried" in capsys.readouterr().out
+
+
+# ------------------------------------------------------------ the tier (D155)
+
+
+def test_the_check_is_a_step_of_every_hosted_tier_and_of_no_narrower_one():
+    step = ("ci_final_head_check", ["make", "ci-final-head-check"], [])
+    for tier in ci.ACTIONS_RECEIPTS:
+        assert step in ci.TIERS[tier], tier
+    wf = (ROOT / ".github/workflows/repro.yml").read_text()
+    assert sorted(re.findall(r"ci_validate\.py run --tier (\w+)", wf)) == sorted(ci.ACTIONS_RECEIPTS)
+    assert "fetch-depth: 0" in wf                  # the pinned commits are read from history
+    mk = (ROOT / "Makefile").read_text()
+    recipe = re.search(r"^ci-final-head-check:.*\n\t(.*)$", mk, re.MULTILINE).group(1)
+    assert "results/ci/final_head_evidence.py check" in recipe and "|| true" not in recipe
+    assert "--require-stored" in recipe            # STRICT=1 only adds a refusal
+    # `make validate` is unchanged: it is the local exit condition and needs no history
+    assert step not in ci.TIERS["validate"]
+
+
+def test_the_step_as_the_tier_runs_it_exits_zero_on_this_tree():
+    p = subprocess.run([sys.executable, str(CI / "final_head_evidence.py"), "check"], cwd=ROOT,
+                       capture_output=True, text=True, check=False)
+    assert p.returncode == 0, p.stdout + p.stderr
+    for wave in fh.FINAL_HEADS:
+        assert f"final head {wave}: " in p.stdout

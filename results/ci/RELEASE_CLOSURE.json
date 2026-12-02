@@ -2,36 +2,53 @@
  "decision": "D107",
  "layer_files_sha256": {
   "ci": {
+   "results/ci/INDEX.json": "5bb54aa28aa8787145a825f5ffecd893ecf7f3de7e04491b9db6e8d154484b3d",
+   "results/ci/README.md": "983e4308e59c2dc233d4653354a1948faa74b903c680547660a047106555c6af",
+   "results/ci/SKIP_RECONCILIATION.json": "119d7c71f89d0a6e2632403144aabbc83f26b089fbf111e184c267fea53bb587",
+   "results/ci/SKIP_RECONCILIATION.md": "46d825bb33284ff1848b1302d906bb9f67c614bd5ee80d485d1426855a7c9329",
    "results/ci/W4_CLOSING.md": "dc7f987380290c2886db600e5e7363bf8f92e96149f0d2d83650fea8c0e9cc27",
    "results/ci/W5_CLOSING.md": "fa44d0ae7dbe03bdb23d51df19561657268e61f6328257039a0ad9656bb482d9",
-   "results/ci/closing_record.py": "4aab79553bf2ec4600f9cc0c7d05dd3c44b793730a131106d202e8c816f4a971",
-   "results/ci/fresh_clone_run.json": "28a665e1ddb21d15267dd2c21a8d7434df4d8d42f2c0b5800f4aaee020eeeb97",
-   "results/ci/github_actions_full_receipt.json": "9a55f6fd57e552f26c9f95b5bdfdfc5c0d7850de32d8cda053829bd3f93066c2",
-   "results/ci/github_actions_receipt.json": "4cd463a34d9e80682b45801f6837c4c6e38eb28938a2f1f3fd6d851267b1b922",
-   "results/ci/github_observation.json": "f311d5d06655ebe571c95cd0b5b6af73e0536ef00ab75f7621547b8b23b0063d",
-   "results/ci/validation_receipt.json": "fcafaa87ff9fee31e4dc1826a24e96599e6c3eec6acb2ea74b4ed60dc3a0dec9",
+   "results/ci/W7_CLOSING.md": "d82086e1968a6c2dd2d2038b07ef41c9c3d8714b8fda62fffeb59a976f5be672",
+   "results/ci/closing_record.py": "377634505270ca4371fbd5f7ea38cec115e92a31c78d01f856a971f361e98a21",
+   "results/ci/closure_runbook.py": "2e426dbbba478857f162eab15d814228bdadc77e075b1f09fcacaa891462507d",
+   "results/ci/fresh_clone_run.json": "26acbb42eff5c6e14b5db741e815f61106b8aa9039b56af85c43a16bbbc66a12",
+   "results/ci/github_actions_full_receipt.json": "3b1e643ec288b6a8018a766acbe64b5c1dbdc06ed0ea6c75b84db2f8a2d5fbdf",
+   "results/ci/github_actions_receipt.json": "68008f488d08fc74869a1751466f3b00f75ac8c1e072b447c1970ef6b14e15ae",
+   "results/ci/github_observation.json": "1d4aa997b23d26f14979e83659e004fcadc65451679b0ba854dd328f1ac96f18",
+   "results/ci/receipt_index.py": "b138a3c3602152f50946e25f69a0510bcb63c3a6c69fd748ab4da76dce772b56",
+   "results/ci/validation_receipt.json": "dea8703944b37c2e269a52239db80c0920a4946c9b69c6d4f07f59ecd9527d2b",
+   "results/ci/w4/README.md": "4839e8ff84a3bf6696e7fcff44043290667aa533a2137926fbee5d663d70273e",
    "results/ci/w4/github_actions_full_receipt.json": "666610788b4d78a862af59bcf815e1bb37d687403d72439b8ba47d6944b27466",
    "results/ci/w4/github_actions_receipt.json": "aa44052f5afe73de5ec86b2a40c24a3d0592bf6b433c51fa47ddf044d3339cb7",
-   "results/ci/w4/github_observation.json": "fc5de016be160802391756164c9d4ded1c7d61d1bbab5bcc822e7df5fdedf28e"
+   "results/ci/w4/github_observation.json": "fc5de016be160802391756164c9d4ded1c7d61d1bbab5bcc822e7df5fdedf28e",
+   "results/ci/w5/README.md": "2308e5e769dba986dcf12f68add62f1dd0d637e94f0b095c9887895ed6430bd0",
+   "results/ci/w5/final_push/github_actions_full_receipt.json": "ffa5277bddc18dba03ee1715ac8b81ee2f3610c9743215fd7d0475412ad20819",
+   "results/ci/w5/final_push/github_actions_receipt.json": "536fc8bdb8ae9924fa278a4537479a29733e9eb7f4c24a649b4fdc0dba443860",
+   "results/ci/w5/final_push_observation.json": "328798eff8b61913f0d424050cad99527ffdff460c2f98a046ae11f863a3ee14",
+   "results/ci/w5/fresh_clone_run.json": "28a665e1ddb21d15267dd2c21a8d7434df4d8d42f2c0b5800f4aaee020eeeb97",
+   "results/ci/w5/github_actions_full_receipt.json": "9a55f6fd57e552f26c9f95b5bdfdfc5c0d7850de32d8cda053829bd3f93066c2",
+   "results/ci/w5/github_actions_receipt.json": "4cd463a34d9e80682b45801f6837c4c6e38eb28938a2f1f3fd6d851267b1b922",
+   "results/ci/w5/github_observation.json": "f311d5d06655ebe571c95cd0b5b6af73e0536ef00ab75f7621547b8b23b0063d",
+   "results/ci/w5/validation_receipt.json": "fcafaa87ff9fee31e4dc1826a24e96599e6c3eec6acb2ea74b4ed60dc3a0dec9"
   },
   "cross_gzip": {
-   "docs/HF_CROSS_GZIP.md": "b2c2593e539c3402f54aba4064251cdf3ab3eee304a2cc67282a5dec6f4f93ac",
-   "results/release/hf_cross_gzip.json": "163c464cd770f1b8ad2f6e95e74638cb2fca3427b48a28bda2b7048fb9ffc0c7"
+   "docs/HF_CROSS_GZIP.md": "17bf0ec296b0b234b0b574e82555333c6933883621c4c42157cdcdb396432fde",
+   "results/release/hf_cross_gzip.json": "8e12a07c6fa4942a645d62940f140ea0f03996d9a6e154161a45904233661df3"
   },
   "index": {
-   "release/hf-v2.2/BUILDINFO.json": "0f46a3defe5235ceb3cfe78ccdf26f859dcbade6fca442d448e9ae7c326fc3f7",
-   "release/hf-v2.2/MANIFEST.json": "880a0defc03492016b611678f3dc06d4b6e30e188c5abce3ad84145e14e076a4",
-   "release/hf-v2.2/README.md": "f9db67404b717905287967477add987db9547073624c93caf365d4df901f0fdc",
-   "release/hf-v2.2/SHA256SUMS": "94165d7d1e6d32a166e1297b3be0b48df7a45bb3eca777d6e792485f9ca17cda",
-   "release/hf-v2.2/VERSIONS.json": "e5db9820765c81cff28891f8b1d71b8e34727178bd7389768ca42f2559440f08",
-   "release/v22-exploratory/BUILDINFO.json": "0f46a3defe5235ceb3cfe78ccdf26f859dcbade6fca442d448e9ae7c326fc3f7",
-   "release/v22-exploratory/README.md": "02d74de21ff8a643b515977a98378fed3ec78cfd94a5b460f02beb30d6226814",
-   "release/v22-exploratory/RELEASE.json": "fdf17ea40c8c5d89bf2b0c17468536826d9d0ca6dd49f0fdf7b5f4fbc153fdca",
-   "release/v22-exploratory/SHA256SUMS": "4ce450f3633ccc9423b36ddfb1f05117ba239234683cf66f26f31dc776a3aa2c"
+   "release/hf-v2.2/BUILDINFO.json": "d15b8dd5b0228cfc42615c54b3d1edbc2f3754140e868f78e0ddd324c142359a",
+   "release/hf-v2.2/MANIFEST.json": "235a61d0b74922e91f4cb7508ea560b220f426340fa2c9346f79f607af7cbd48",
+   "release/hf-v2.2/README.md": "d0bd8e698e0a300763245f3fc261dec5b0fceeb98342192419aa1e3d17b045f2",
+   "release/hf-v2.2/SHA256SUMS": "aabea3b8488621f679d1905115a99d07b35187f8d7e022e781a660d783f7c2eb",
+   "release/hf-v2.2/VERSIONS.json": "e90ae470db537b66f7e9c0b92a5f2b9cf724b187acbfb349e419c83563d7b60f",
+   "release/v22-exploratory/BUILDINFO.json": "d15b8dd5b0228cfc42615c54b3d1edbc2f3754140e868f78e0ddd324c142359a",
+   "release/v22-exploratory/README.md": "c4a62373a54abfd6bf73c93d30ed7bf44f3304c480f0e5e55367cdfd67aaa08f",
+   "release/v22-exploratory/RELEASE.json": "828517447b1c52f14af7aa57bdb8bf403d43397c75f94e793f35e3c0e2da4958",
+   "release/v22-exploratory/SHA256SUMS": "2e251787aa6afb2a3028e56212230f476bdec9cff8c3642b8b7042ef968cc22e"
   },
   "preflight": {
-   "docs/PAPER_PREFLIGHT.md": "f7a61a2bf487cafb6c5c90e1767cdf466ff4573635db967aa2077db8b3d8327a",
-   "paper/arxiv/PREFLIGHT.json": "6babd0a857f3be73b83d9a1a14239612cbe9219ed72b3d2702a49905906fc2a1"
+   "docs/PAPER_PREFLIGHT.md": "543c8e90d34fdf7944e060d6bb7bfec13800e232a4bdd78f04b975edacbcd22c",
+   "paper/arxiv/PREFLIGHT.json": "4ac5b6a6d49e9203355f4a149e3e1297f840917c1fd2d44b070079af632246db"
   }
  },
  "layers_hold": {
@@ -64,16 +81,14 @@
  ],
  "paths_that_differ_from_the_published_commit": {
   "ci": [
-   "results/ci/W5_CLOSING.md",
+   "results/ci/W7_CLOSING.md",
    "results/ci/closing_record.py",
+   "results/ci/closure_runbook.py",
    "results/ci/fresh_clone_run.json",
    "results/ci/github_actions_full_receipt.json",
    "results/ci/github_actions_receipt.json",
    "results/ci/github_observation.json",
-   "results/ci/validation_receipt.json",
-   "results/ci/w4/github_actions_full_receipt.json",
-   "results/ci/w4/github_actions_receipt.json",
-   "results/ci/w4/github_observation.json"
+   "results/ci/validation_receipt.json"
   ],
   "cross_gzip": [
    "docs/HF_CROSS_GZIP.md",
@@ -101,7 +116,7 @@
   "command": "build_hf_artifacts.py publish --allow-stale --dry-run, on a scratch copy of the index",
   "credentials_present": false,
   "effect": {
-   "added": 385,
+   "added": 398,
    "already_identical": 0,
    "deleted": 0,
    "overwritten": [
@@ -112,7 +127,17 @@
   "fields_that_differ_from_the_committed_plan": [],
   "github": {
    "source_commit_reachable_from": [
-    "refs/heads/hillclimb/w5-integrated-malha"
+    "refs/heads/hillclimb/w7-integrated-malha",
+    "refs/heads/hillclimb/w8/malha-adversarial-integration-audit",
+    "refs/heads/hillclimb/w8/malha-d107-closure-automation",
+    "refs/heads/hillclimb/w8/malha-fp-blind-review-completion",
+    "refs/heads/hillclimb/w8/malha-frontier-quota-controller-hardening",
+    "refs/heads/hillclimb/w8/malha-h5-depth-rebuild-integration",
+    "refs/heads/hillclimb/w8/malha-hf-upload-operator-runbook",
+    "refs/heads/hillclimb/w8/malha-preregv3-owner-execution-pack",
+    "refs/heads/hillclimb/w8/malha-release-order-rejected-audit",
+    "refs/heads/hillclimb/w8/malha-revenue-field-owner-decision",
+    "refs/heads/hillclimb/w8/malha-wave6-closing-record-backfill"
    ],
    "tags": [
     "prereg-v1",
@@ -122,25 +147,25 @@
    "url": "https://github.com/caiotheodoro/malha.git"
   },
   "local": {
-   "bytes": 58346917,
-   "n_files": 386
+   "bytes": 59582725,
+   "n_files": 399
   },
-  "manifest_sha256": "880a0defc03492016b611678f3dc06d4b6e30e188c5abce3ad84145e14e076a4",
+  "manifest_sha256": "235a61d0b74922e91f4cb7508ea560b220f426340fa2c9346f79f607af7cbd48",
   "note": "the remotes were read without a token at observed_at; the CLI check shows the pinned CLI parses each command and nothing about what the hub accepts",
   "observed": true,
   "rebuilt_folder_equals_committed_index": true,
   "remote": {
    "last_modified": "2026-11-30T05:05:14.000Z",
    "n_files": 5114,
-   "observed_at": "2026-12-01T08:54:34Z",
+   "observed_at": "2026-12-02T09:00:49Z",
    "private": false,
    "repo_id": "caiotheodoro/malha-benchmark",
    "sha": "f862c83141bb74d348ee811998b80ab2331444e1",
    "tags": []
   },
   "remote_state": "not_started",
-  "sha256sums_sha256": "94165d7d1e6d32a166e1297b3be0b48df7a45bb3eca777d6e792485f9ca17cda",
-  "source_commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
+  "sha256sums_sha256": "aabea3b8488621f679d1905115a99d07b35187f8d7e022e781a660d783f7c2eb",
+  "source_commit": "ca26600405bf94c65621752a7de9a5f0d0a75f15",
   "target": {
    "new_tag": "v2.2-exploratory",
    "path_in_repo": ".",
@@ -157,10 +182,10 @@
   "release/hf-v2.2/UPLOAD_RECEIPT.json"
  ],
  "schema": "malha-release-closure/1",
- "source_commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
- "source_digest": "3afcde2bf8ee6b43a2107b387dbf2ecf9c17ff392154c748eb158b0724420fcd",
+ "source_commit": "ca26600405bf94c65621752a7de9a5f0d0a75f15",
+ "source_digest": "80d263d88cf05429f23ac0e08f9e25dd349e9faade2faf2a6f34fc582b88125e",
  "validated_tree_is": "the tree without results/ci/ and without the files a publish run writes; before a publish the CI receipts name a hash of the same contents plus those files",
- "validated_tree_sha256": "2159a28241736c5f6da6b92204433ff009398c4afc63d754ba3530c61b8cef8e",
+ "validated_tree_sha256": "1cd571c75ad971962c154356232eb6f14d6589e9a5295985f840f740c9ccd777",
  "verdict": "closed",
  "what_the_published_bundles_hold": "the tree of source_commit: every path listed above is absent from the bundles or is there as it was at that commit"
 }

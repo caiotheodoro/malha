@@ -10056,7 +10056,7 @@ wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
 
-## D155 (wave-10 lane `h5-guard-sensitivity-hardening`) — POST HOC: the guards of the D150 build are a table with a kind each; an unreadable field or an empty slice is a guard that does not hold; one guard is added for a sentence D150 already carried; a second script mutates the artifact and the rows and records what is refused, what requires rewording and what is accepted, all of it still post hoc (2026-12-02)
+## D159 (wave-10 lane `h5-guard-sensitivity-hardening`) — POST HOC: the guards of the D150 build are a table with a kind each; an unreadable field or an empty slice is a guard that does not hold; one guard is added for a sentence D150 already carried; a second script mutates the artifact and the rows and records what is refused, what requires rewording and what is accepted, all of it still post hoc (2026-12-02)
 
 Post-freeze entry, exploratory, continuing D150 and answering item 6 of the
 wave-9 verifier's non-blocking list ("D150 guards stop the build unless the

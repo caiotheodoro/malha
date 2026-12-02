@@ -38,7 +38,7 @@
 >   the agent's recall on the semantic classes is put against the original wording.
 >   Read the share's interval there before saying the whole margin is the parser.
 >   What the guards of that build refuse, what requires a new entry and what they let
->   through is in `results/v22_h5_guard_sensitivity/SUMMARY.md` (post hoc, D155, lane
+>   through is in `results/v22_h5_guard_sensitivity/SUMMARY.md` (post hoc, D159, lane
 >   `h5-guard-sensitivity-hardening`, `make h5-guard-sensitivity-check`), with the
 >   distance of each guard from its threshold; a guard that stops the build means a new
 >   dated entry, not a switch.

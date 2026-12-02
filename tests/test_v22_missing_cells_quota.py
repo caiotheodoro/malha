@@ -149,6 +149,19 @@ def test_batch_row_names_every_refused_unit_and_no_other_row(tree, capsys):
     _clean(tree, capsys.readouterr().out)
 
 
+def test_transcript_refusals_are_keyed_by_document_and_ok_rows_are_left_out():
+    """The transcript lane journals the same fields; a usage row has a document
+    and no episode. A row without an error is never listed."""
+    rows = [{"seed": 701, "doc_id": "nf-1", "status": "ok", "ts_utc": "2026-01-01T00:00:00Z"},
+            {"seed": 701, "doc_id": "nf-2", "status": "error", "error": OVERLOADED,
+             "ts_utc": "2026-01-01T00:00:01Z"},
+            {"seed": 702, "doc_id": "nf-3", "status": "error", "error": "timeout"}]
+    got = M.new_refusals([r for r in rows if r.get("status") != "ok"])
+    assert got == [{"seed": 701, "doc_id": "nf-2", "row_ts_utc": "2026-01-01T00:00:01Z",
+                    "error_kind": None, "class": "overloaded"}]
+    assert ACCOUNT not in json.dumps(got)
+
+
 # ------------------------------------------------------------ overload recheck
 def test_overloaded_429_is_rechecked_once_and_the_run_goes_on_when_answered(tree, capsys):
     # the first launch ends on an overloaded 429 (exit 75), later launches succeed

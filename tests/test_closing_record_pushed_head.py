@@ -1,4 +1,4 @@
-"""D131: the open wave's closing record types nothing about who wrote it or when.
+"""D132: the open wave's closing record types nothing about who wrote it or when.
 
 What it says about the pushed integrated head is computed from git where it is rendered,
 and a receipt left in the slot by an earlier closing run is named as that. Every test

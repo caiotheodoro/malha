@@ -7615,7 +7615,7 @@ found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
 
-## D131 (wave-8 lane `release-order-rejected-audit`) — POST HOC: the rejected wave-7 lane `release-order-w6-closure` is read again; its files are rejected again on computed grounds; one idea of it is taken in another form: the open closing record types nothing about who wrote it (2026-12-02)
+## D132 (wave-8 lane `release-order-rejected-audit`) — POST HOC: the rejected wave-7 lane `release-order-w6-closure` is read again; its files are rejected again on computed grounds; one idea of it is taken in another form: the open closing record types nothing about who wrote it (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

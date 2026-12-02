@@ -1,4 +1,4 @@
-"""D131: what a rejected lane holds that the integrated head does not is computed from
+"""D132: what a rejected lane holds that the integrated head does not is computed from
 three commits. Each test makes its own small repository; none needs this one's history."""
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""What a rejected lane branch holds that the integrated head does not (D131).
+"""What a rejected lane branch holds that the integrated head does not (D132).
 
     uv run python scripts/rejected_lane_audit.py            # write the audit of the lane below
     uv run python scripts/rejected_lane_audit.py --check    # recompute and compare
@@ -16,7 +16,7 @@ the change:
 A path is `machinery` when it is code or a build file; for those the lines the lane
 added are counted, and how many of them the integrated head has. Nothing here reads a
 line for meaning: which added lines are worth taking is a reading, and the reading for
-this lane is in docs/DECISIONS.md D131. The three commits are fixed, so the output is
+this lane is in docs/DECISIONS.md D132. The three commits are fixed, so the output is
 the same at any later head. A clone without one of them cannot recompute it: `--check`
 says so and exits 3, and it is not a step of `make validate` for that reason (the lane's
 head is not an ancestor of any integrated head).
@@ -34,7 +34,7 @@ import release_ordering as ro
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-rejected-lane-audit/1"
-DECISION = "D131"
+DECISION = "D132"
 OUT_DIR = "results/audit/rejected_lanes"
 MACHINERY_SUFFIXES = (".py", ".sh", ".yml", ".yaml", ".toml", ".mk")
 MACHINERY_NAMES = ("Makefile",)

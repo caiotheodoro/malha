@@ -233,7 +233,7 @@ def test_guarded_push_and_rollback_against_a_scratch_remote(tmp_path):
     shutil.copytree(staged, fake)
     _git(fake, "update-ref", "-d", O.REF)
     _git(fake, "tag", "-a", O.TAG, "-m", "prereg-v3", RECORD["commit_sha"],
-         env={"GIT_COMMITTER_NAME": "x", "GIT_COMMITTER_EMAIL": "x@example.invalid"})
+         env={"GIT_COMMITTER_NAME": "x", "GIT_COMMITTER_EMAIL": "x" + "@example.invalid"})
     assert E.repo_problems(fake, CLOSURE, RECORD)
     r = _git(fake, *push, check=False)
     assert r.returncode != 0 and "another object" in r.stderr

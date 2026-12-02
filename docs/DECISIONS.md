@@ -8013,3 +8013,103 @@ receipt's content hash; the changes under `tests/`, `docs/` and the Makefile
 do, as in any commit. If a later entry decides that a wave without a closing run should be
 left out of the index altogether, this entry is withdrawn by that entry and
 the stored observation is deleted with it, not edited.
+
+## D135 (wave-8 lane `adversarial-integration-audit`) — POST HOC: the wave-7 integrated head read against its own claims; the lanes stand; "append-only" gets a gate; two sentences of the wave-7 report are corrected; the head is still not closed and this lane does not close it (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no world was built, no
+provider was called, and no registered number, interval or reading changes.
+Nothing was tagged, uploaded, deposited or opened as a pull request. What was
+rerun and what was not is in `docs/W8_ADVERSARIAL_AUDIT.md`; no count is
+repeated here.
+
+- **Why.** The wave-7 verifier's report is `needs-fix` with one blocking
+  item: the head `89d2064e` is not closed under D107. This lane was asked to
+  read the same head for weak lanes and unbacked claims and to make the
+  smallest corrections. It was not allowed to run the suite, a fresh-clone
+  receipt or a release rebuild, so it cannot close the head and does not say
+  it did.
+- **What the reading found about the lanes.** Nothing that withdraws one.
+  The eight accepted lane heads and the merged wave-6 overlay branch are in
+  the history; the two rejected heads are not. The generated files of the
+  three lanes whose `--check` is cheap (D124, D125, D126) are current, and a
+  digit changed by hand in a generated summary, a generated JSON file or a
+  generated macro file fails the lane's `--check` in each case tried. D126's
+  headline was read against the fields of its artifact it names and agrees
+  with them. D128 remains what its entry says: tooling tested against stubs,
+  no cell advanced. The three heavy rebuild checks (D121, D122, D123) were
+  not rerun here; the verifier reran them.
+- **Gap 1: "append-only" was a statement, not a check.**
+  `docs/DECISIONS.md` opens with "append-only" and each integration report
+  says `git diff --numstat` shows no deleted line. A person read that each
+  wave. The frozen gate (D111) does not list the decision log, so an edited
+  earlier entry failed no command. The property does hold at this head
+  against every listed base; it was not enforced. Deleting a row of
+  `results/v22/missing_cells/run_journal.jsonl` made `plan --check` report
+  the plan stale, and rerunning `plan` would then accept the shorter
+  journal. `results/provenance/frozen_bases.json` says its entries are
+  "appended, never rewritten" and only `advance` kept to that.
+- **What is added.** `scripts/append_only_gate.py` and
+  `tests/test_append_only_gate.py`. For the three files it requires that the
+  working-tree file begins with the file at every base of
+  `results/provenance/frozen_bases.json` that carries it (the list of bases
+  is compared as a list), and that the same is true at every commit
+  descending from the previous integrated head, so a change that was later
+  restored is seen. A base missing from the clone is a failure. In the part
+  of the decision log after the previous integrated head, each heading is
+  numbered on without a gap, ends with its date and states a reversal; an
+  entry dated before the latest date above it is printed as a note and does
+  not fail, because lanes are merged in merge order (D067) and not by date.
+  `make append-only-gate` runs it
+  and `make frozen-gate` now runs it after the frozen comparison, so it is
+  part of the `frozen_gate` step of a receipt without a change to
+  `scripts/ci_validate.py`. The test of the committed tree that needs no
+  history runs everywhere; the comparison with history is the gate step, as
+  for the frozen gate, and no skip site is added.
+- **What the gate found on its first run, and what was done.** (1) Read
+  over every commit after the wave-6 head it reported rewrites, all on
+  commits of the wave-6 overlay branch, which forked before that head and
+  was merged in wave 7. Those commits never held the wave-6 head's files, so
+  that was a defect of the first draft of the gate and not a rewrite; the
+  gate reads the commits that descend from the previous head and a test
+  holds the case. (2) D125 is dated 2026-12-01 under D124, dated 2026-12-02.
+  The commit that first carries D125's text (`f33fed633`) has an author date
+  of 2026-12-02. The heading is not edited: it is below no listed base yet,
+  but the rule here is that an entry is corrected by a later one. The gate
+  prints it as a note; the date to read for D125 is 2026-12-02. The wave-7 verifier listed this as not
+  blocking.
+- **Gap 2: two sentences of `docs/W7_INTEGRATION_REPORT.md`.** Its preamble
+  says of `results/ci/W7_CLOSING.md` and `results/ci/RELEASE_CLOSURE.md`
+  that "if either file is absent at the head you read, that layer was not
+  closed". `RELEASE_CLOSURE.md` is present at `89d2064e` and reads `closed`:
+  it is the wave-5 record, about another tree, and
+  `make release-closure-check` exits non-zero on it. Presence of that file
+  shows nothing; the check is the test. Its §4 row 2 says the D107 order was
+  "walked at the wave-7 head"; steps 1 to 3 were, steps 4 and 5 were not
+  (`make release-order` prints `OPEN` with the CI layer not holding). Both
+  sentences are withdrawn here, and a section stating this is appended to
+  the report; no existing line of it is changed. D130 defers to the same two
+  files in the same way and is read with this correction.
+- **Not done, and why.** The blocking item is not closed. It needs a
+  full-tier fresh-clone receipt, the hosted receipts and the closure record,
+  in that order, at the head that carries every wave-8 source commit; this
+  commit is itself a source commit, so the order starts again after it. The
+  PDFs, the arXiv manifest, the release indexes, the preflight and the
+  cross-gzip receipt are not rebuilt in this lane. Only the decision-range
+  macro and the tag statement are regenerated
+  (`scripts/provenance_consistency.py build`), so `make arxiv-check` and
+  `make paper-preflight-check` are stale until the integration rebuilds
+  them. If the integration renumbers this entry, the lane name in the
+  heading identifies it and the Makefile help text, the gate's docstring, the
+  report's appended section and `docs/W8_ADVERSARIAL_AUDIT.md` follow the
+  new number.
+
+Reversal clause: delete `scripts/append_only_gate.py`,
+`tests/test_append_only_gate.py`, the `append-only-gate` target and the
+second line of the `frozen-gate` target; the frozen gate is then what D111
+left. If the gate fails on an honest history (a rebase of a lane onto a
+later head is the likely case), fix the gate by a dated entry and do not
+edit the record to satisfy it. If a file should stop being append-only,
+remove it from `RECORDS` by a dated entry that says what replaces the
+property.

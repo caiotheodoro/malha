@@ -127,3 +127,21 @@ succeeded. Read `results/ci/W7_CLOSING.md`, `make release-order` and
   (D124, D125). The difference in committed rows is in
   `results/v22_revenue_field/SUMMARY.md`.
 - D123 and D125 withdraw the same sentence twice.
+
+## 7. Correction added in wave 8 (D135)
+
+Appended by the wave-8 lane `adversarial-integration-audit`. No line above is
+changed. Two sentences above are withdrawn:
+
+- The preamble: "If either file is absent at the head you read, that layer
+  was not closed." `results/ci/RELEASE_CLOSURE.md` is present at the wave-7
+  head and reads `closed`. It is the wave-5 record and is about another tree.
+  Its presence shows nothing. The test is `make release-closure-check`, which
+  fails at the wave-7 head, and `make release-order`, which prints `OPEN`.
+  `results/ci/W7_CLOSING.md` was never written.
+- §4, finding 2: "the D107 order walked at the wave-7 head (§5)". Steps 1 to
+  3 were walked. Steps 4 and 5 (the receipts and the closure record) were
+  not. The wave-7 head is not closed under D107.
+
+The independent verifier of wave 7 reported both. See
+`docs/W8_ADVERSARIAL_AUDIT.md`.

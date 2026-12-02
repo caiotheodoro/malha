@@ -10055,3 +10055,148 @@ makes the gate report the record stale again. To withdraw the use of the
 wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
+
+## D155 (wave-10 lane `seed521-lineage-migration-package`) — POST HOC: the correction draft of the seed-521 adoption build is built over the whole designs and read cell by cell; both migration paths are walked forward and back in a scratch clone; the rule, the artifact and the owner's file are attacked with controls; the owner's choice is put in one generated package; nothing is adopted (2026-12-02)
+
+**Status.** Post hoc, exploratory, not registered, continuing D110, D122,
+D123, D124 and D152. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. `scripts/v3x_adoption.py`, its protocol, `ADOPTION.json`,
+`ADOPTION_POSTANCHOR.json`, `ANCHOR_CAUSE.json` and `ADOPTION_LINEAGE.json`
+are byte for byte what they were. No agent or API was called, no committed
+row is rewritten and no reported number changes. Every reading is a field of
+`results/v3x_seed521/OWNER_PACKAGE.json`, written by
+`scripts/v3x_seed521_owner_package.py build`; figures are in its rendering,
+`docs/V3X_SEED521_OWNER_PACKAGE.md`, and are not repeated here. The number is
+the lane's; the integration may renumber it (`DECISION` in the script is the
+one place the generated files take it from).
+
+**What was open.** D152 closed the cause of the false anchor as an analysis
+and left three things as expectations. A build of the correction draft over
+the whole designs was "expected, not built". The prediction was checked on
+the worlds D152's field measurement reaches, so a world that measurement does
+not see would have been missed. And the drafts under `migration/` had been
+applied to scratch copies but never taken back, so no rollback had been
+shown. The wave-9 verifier lists seed 521 as open with the owner; there was
+no single file saying what the owner can choose and what each choice runs.
+
+**What was done.** One script, four parts; it defines no generator, loss,
+scorer or rule and imports the committed ones.
+
+- W. `build_artifact` of `scripts/v3x_adoption.py`, unchanged, is run over
+  both designs twice: with the child as committed and with the child the
+  draft produces (substituted in memory; the file on disk stays the hashed
+  one). The first build is compared with `ADOPTION.json` as bytes. The second
+  is compared block by block with `ADOPTION_POSTANCHOR.json`. The per-world
+  rows of the two builds are compared in every generator, engine, world and
+  arm cell, and the set of cells whose loss differs, with the amounts, is
+  compared with the cells `ADOPTION_LINEAGE.json` predicts. A placebo edit of
+  the revenue line (another hash, the same field) is read on the reached
+  worlds and on one world per design whose fields are equal.
+- M. A sparse clone of the repository at HEAD is made under
+  `results/generated/` and both paths are walked in it: the correction draft
+  (apply, reverse, apply, what the guards say, the patched file's own child
+  and a three-seed build of it, the new protocol committed before a build,
+  the commit reverted), and the generator drafts (apply both, what the guards
+  say, two smoke seeds, reverse-apply, checkout and clean). Each step records
+  what was observed; a guard that stays silent is recorded as silent.
+- A. Attacks, each group with controls: `decide()` against a restatement of
+  the protocol's rule over every combination of readings, and mutants of it;
+  tampered copies of `ADOPTION.json` against seven checks that rebuild no
+  world; forged owner files against the rules below; the placebo and the
+  control worlds of W. An attack whose target text is missing, or a control
+  that fails, is `vacuous` and the build exits non-zero.
+- O. Four options (`K_keep`, `P_patch`, `G_adopt_gen3`, `W_withdraw`) with
+  what each requires, the commands forward and back, and the step of M or W
+  where it is rehearsed. The owner's file is
+  `migration/seed521_owner/OWNER_DECISION.json`; a person writes it. `run`
+  refuses without it.
+
+**What it found** (`closure.checks`; all hold).
+
+- This environment rebuilds the artifact of record. The committed child's
+  build is `ADOPTION.json` byte for byte
+  (`W_whole_designs.committed_child`); this is the positive control of
+  everything W compares.
+- The draft over the whole designs restates the registered-input reading.
+  Every block equals `ADOPTION_POSTANCHOR.json`, no verdict differs from the
+  artifact of record, and the leaves at which the build differs from
+  `ADOPTION.json` are the ones D152 explained (`W_whole_designs.draft_child`).
+  D152's expectation is now a measurement.
+- No cell outside the predicted ones moves. Across every cell read under
+  both children the losses that differ are exactly the cells and amounts the
+  lineage artifact predicts, nothing but the loss differs anywhere, and no
+  world outside the reached ones has a moved cell
+  (`W_whole_designs.cell_by_cell`). This reading goes through the emitted
+  files and the adoption child, not through D124's `measure_world`, so the
+  caveat D152 stated about that function is closed for the two designs.
+- The effect is the field, not the edit. The placebo child reads every world
+  as the committed child does; the draft child moves the reached worlds and
+  no control world (`W_whole_designs.placebo`).
+- Both paths can be taken back, and one stated rollback was wrong.
+  Reverse-applying the generator drafts with `git apply -R` exits zero and
+  leaves an empty `src/malha/forge/gate.py` behind (step `G4`); the rollback
+  that restores the tree is a checkout and a clean (step `G5`). The package
+  gives that one.
+- Two guards are narrower than their names. `scripts/v3x_adoption.py build`
+  does not refuse a changed script: it checks the protocol file only and
+  records the change in the artifact (step `P4`). The frozen gate does not
+  cover that script; the lineage check and the protocol-hash test are what
+  see the draft applied (step `P3`). With the generator drafts applied the
+  frozen gate refuses (step `G2`).
+- Every attack is refused and every control accepted
+  (`A_attacks.summary`). One refusal is by the hash pin alone: the same
+  tamper written into both `ADOPTION.json` and `ADOPTION_POSTANCHOR.json`
+  passes every check that compares them; a tamper that also rewrote the pins
+  would be seen only by a rebuild, which W ran for the first file.
+
+**The resolution.**
+
+1. *Nothing is adopted and no draft is applied.* `ADOPTION.json` stays the
+   artifact of record with `X1_anchor` false; `src_adoption_now` stays
+   deferred on its four preconditions; seed 521 and D056's condition are
+   where D099 left them. `make seed521-owner-check` reports
+   `awaiting_owner_decision` and fails if a draft is applied without a valid
+   owner file.
+2. *The lineage question is closed for the two designs at clean scans and
+   the neutral profile.* What stays open is the owner's: the option, and
+   with it the revenue field (D136).
+3. *The lane's reading is recorded as a reading* (`lane_reading`): keep for
+   the correction draft, now on a measurement instead of an expectation;
+   defer for the generator drafts, which is what the rule returns.
+4. *The whole-design build of the draft child here is not the build D123
+   asked a protocol for.* It was run in memory to check an expectation, it
+   was not blind, and it writes no artifact of its own; if the owner chooses
+   `P_patch`, the protocol draft under `migration/seed521_owner/` says so.
+
+**What it does not show.** `mild_scan` and `noisy_scan`; any agent; any
+profile other than `neutral`; the suite against the patched generator at
+this head; the legacy pool 501-530 under its own generator version. Seed 521
+is read here as a smoke seed by this tree's two generators with the class
+draw, which is not the legacy world D069 traced; its readings are in step
+`G0` and `G3` and nothing is concluded from them. The owner file's
+`decided_by` is not verified: it is whoever committed it. `run` was
+exercised on this tree only as a refusal. The worlds were built with the
+interpreter of a sibling checkout's environment, read-only; the artifact
+holds no platform reading.
+
+**What is added.** `scripts/v3x_seed521_owner_package.py`,
+`results/v3x_seed521/OWNER_PACKAGE.json`,
+`docs/V3X_SEED521_OWNER_PACKAGE.md` (generated),
+`migration/seed521_owner/ADOPTION_CORRECTED_PROTOCOL.draft.json` (generated,
+not in force), `tests/test_v3x_seed521_owner_package.py`, four Makefile
+targets (`seed521-owner-package`, `seed521-owner-check`,
+`seed521-owner-rehearse`, `seed521-owner-status`) and §12 of
+`docs/V3X_SEED521_ADOPTION.md`. The tests type no figure, build no world and
+make no clone. The decision-range macro of the paper is not regenerated in
+this lane; as in earlier waves that is left to the integrated head, and
+until then `make provenance-gate` and the decision-range test report the new
+entry.
+
+**Reversal.** If a clone does not rebuild the artifact (`build --check`), or
+rebuilds a closure check false, the affected finding is withdrawn for that
+clone's platform and D152 stands as it was, expectations included. If the
+owner writes a decision file, that file and its dated entry supersede the
+lane's reading. Removing the script, the test, the artifact, the generated
+note, `migration/seed521_owner/`, the four targets and §12 restores the
+previous state; no registered artifact depends on them.

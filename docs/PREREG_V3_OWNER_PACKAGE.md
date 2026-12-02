@@ -12,22 +12,22 @@ Status: **`awaiting_owner_decision`** (no owner decision is on file and the tag 
 - Push verdict: `owner_waiver_required` (one of: `gate_clean`, `owner_waiver_required`, `blocked_new_disclosure`).
 - The committed tag audit (`results/provenance/tag_audit.json`) has the tag on the remote: no (`tag_absent_content_hash_only`).
 - Owner decision (`results/provenance/prereg_v3_owner_decision.json`): none on file.
-- Last preflight (`results/provenance/prereg_v3_owner_preflight.json`), observed 2026-12-01T10:45:08Z on the checking machine's clock, remote `github.com/caiotheodoro/malha`: state of the tag on the remote `not_pushed`; `go`: **false**.
+- Last preflight (`results/provenance/prereg_v3_owner_preflight.json`), observed 2026-12-02T07:17:48Z on the checking machine's clock, remote `github.com/caiotheodoro/malha`: state of the tag on the remote `not_pushed`; `go`: **false**.
   - `proof_level`: ok. recorded_objects_verified
   - `proof_gate`: ok. no problem
   - `closure_gate`: ok. no problem
   - `verdict_allows_push`: ok. owner_waiver_required
   - `owner_decision`: NO. results/provenance/prereg_v3_owner_decision.json does not exist: no owner decision is on file
   - `no_date_in_environment`: ok. none set
-  - `remote_read`: ok. 63 refs
+  - `remote_read`: ok. 88 refs
   - `remote_has_no_tag`: ok. the remote has no refs/tags/prereg-v3
   - `findings_still_public`: ok. results/v2/episodes_v21.jsonl: refs/heads/v21-corrected-snapshot-20261129 descends from the commit the closure names; results/v2/episodes_v21_leakfree.jsonl: refs/heads/v21-corrected-snapshot-20261129 descends from the commit the closure names
   - `source_is_recorded_object`: ok. recorded tag object, recorded commit and parent byte for byte; 319 objects; fsck clean
-- Last postflight (`results/provenance/prereg_v3_owner_postflight.json`), observed 2026-12-01T10:45:09Z on the checking machine's clock, remote `github.com/caiotheodoro/malha`: state of the tag on the remote `not_pushed`; `ok`: **true**.
-  - `remote_read`: ok. 63 refs
+- Last postflight (`results/provenance/prereg_v3_owner_postflight.json`), observed 2026-12-02T07:17:48Z on the checking machine's clock, remote `github.com/caiotheodoro/malha`: state of the tag on the remote `not_pushed`; `ok`: **true**.
+  - `remote_read`: ok. 88 refs
   - `tag_is_recorded_or_absent`: ok. the remote has no refs/tags/prereg-v3
   - `registration_tags_unchanged`: ok. as audited
-  - `no_ref_rewritten`: ok. 63 refs of the snapshot unchanged or advanced (0 fast-forwards)
+  - `no_ref_rewritten`: ok. 88 refs of the snapshot unchanged or advanced (0 fast-forwards)
   - `fetched_objects_are_recorded`: not checked. the tag is not on the remote
   - `owner_decision`: not checked. no decision on file; none is needed while the tag is not on the remote
 

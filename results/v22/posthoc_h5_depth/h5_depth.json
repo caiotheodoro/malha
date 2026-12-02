@@ -1,0 +1,3104 @@
+{
+ "cell": {
+  "agent": "agent_v2_fixed+glm-flash",
+  "bootstrap": {
+   "n_resamples": 10000,
+   "seed": 11
+  },
+  "floor": "ocr_rules_book4",
+  "fp_rework_brl": "250",
+  "n_worlds": 30,
+  "noise": "clean",
+  "pool": "v22_subtle",
+  "profile": "neutral",
+  "scorer_mode": "permissive",
+  "tolerant_floor": "ocr_rules_book4_datetol"
+ },
+ "convention": "Delta = EL(a) - EL(b), BRL per world, a the floor and b the agent: positive means the agent is cheaper. Exposure of a defect = the loss of missing it alone under the primary profile",
+ "count_vs_price": {
+  "by_kind": {
+   "other": {
+    "agent_only_defects": 0,
+    "agent_only_exposure_per_world": "0",
+    "agent_only_exposure_per_world_at_group_mean": "0",
+    "mean_exposure_of_a_defect_of_the_group": "16415.16266666666666666666667",
+    "mean_exposure_of_agent_only_defect": null
+   },
+   "semantic": {
+    "agent_only_defects": 20,
+    "agent_only_exposure_per_world": "1252.501666666666666666666667",
+    "agent_only_exposure_per_world_at_group_mean": "3097.046666666666666666666667",
+    "mean_exposure_of_a_defect_of_the_group": "4645.57",
+    "mean_exposure_of_agent_only_defect": "1878.7525"
+   },
+   "surface_form": {
+    "agent_only_defects": 15,
+    "agent_only_exposure_per_world": "8440.624",
+    "agent_only_exposure_per_world_at_group_mean": "8440.624",
+    "mean_exposure_of_a_defect_of_the_group": "16881.248",
+    "mean_exposure_of_agent_only_defect": "16881.248"
+   }
+  },
+  "by_semantic_class": {
+   "expense_personal_mixed": {
+    "agent_only_defects": 2,
+    "agent_only_exposure_per_world": "23.611",
+    "agent_only_exposure_per_world_at_group_mean": "443.0294666666666666666666667",
+    "mean_exposure_of_a_defect_of_the_group": "6645.442",
+    "mean_exposure_of_agent_only_defect": "354.165"
+   },
+   "scan_ineligible_credit_desc": {
+    "agent_only_defects": 4,
+    "agent_only_exposure_per_world": "1074.967",
+    "agent_only_exposure_per_world_at_group_mean": "929.0370666666666666666666667",
+    "mean_exposure_of_a_defect_of_the_group": "6967.778",
+    "mean_exposure_of_agent_only_defect": "8062.2525"
+   },
+   "scan_personal_expense": {
+    "agent_only_defects": 14,
+    "agent_only_exposure_per_world": "153.9236666666666666666666667",
+    "agent_only_exposure_per_world_at_group_mean": "150.962",
+    "mean_exposure_of_a_defect_of_the_group": "323.49",
+    "mean_exposure_of_agent_only_defect": "329.8364285714285714285714286"
+   }
+  },
+  "false_positive_term_per_world": "-375",
+  "false_positives": {
+   "agent": 47,
+   "floor": 2
+  },
+  "net_defects": {
+   "other": -4,
+   "semantic": 20,
+   "surface_form": 15
+  },
+  "net_exposure_per_world": {
+   "other": "-1804.351",
+   "semantic": "1252.501666666666666666666667",
+   "surface_form": "8440.624"
+  },
+  "semantic_to_date_ratio": {
+   "in_defects_gained": 1.3333333333333333,
+   "in_exposure_gained": 0.14838970041393465
+  },
+  "what": "the same gain counted in defects and in BRL. agent_only = defects the agent matched and the frozen floor did not; floor_only = the reverse"
+ },
+ "decision_entry": "docs/DECISIONS.md D121",
+ "generated_by": "scripts/posthoc_h5_depth.py",
+ "inputs": {
+  "date_floor_counterfactual": {
+   "path": "results/v22/posthoc_date_floor/date_floor_counterfactual.json",
+   "sha256": "2b3471ea889df4252b0e80f508f3f651c039b04d477d3569ff99cbfc8802c196"
+  },
+  "date_floor_rows": {
+   "path": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+   "sha256": "2f37c42bb6792db3caaa3ad66f676ffa46ebe9289a3e406f7af507f2ab730c4b"
+  },
+  "episodes": {
+   "path": "results/v22/episodes_v22.jsonl",
+   "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+  },
+  "h5_decomposition": {
+   "path": "results/v22/h5_decomposition.json",
+   "sha256": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0"
+  },
+  "registered_analysis": {
+   "path": "results/v22/registered_analysis.json",
+   "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+  }
+ },
+ "ledger": {
+  "checks": [
+   "every arm's scored loss = exposure of its unmatched defects + rework price x its false positives, in every world",
+   "class counts and recovered exposure equal h5_decomposition.json",
+   "recall term + false-positive term = the registered H5 point"
+  ],
+  "entries": [
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "11820.92",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 701
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "7359.80",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 1,
+    "kind": "surface_form",
+    "seed": 701
+   },
+   {
+    "defect_class": "layout_violation",
+    "exposure": "31341.45",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 702
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "22979.96",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 702
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "346.20",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 2,
+    "kind": "semantic",
+    "seed": 702
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "9900.60",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 703
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "7489.60",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 703
+   },
+   {
+    "defect_class": "nfe_value_mismatch",
+    "exposure": "2339.07",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 704
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "407.38",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 704
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "18877.37",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 2,
+    "kind": "surface_form",
+    "seed": 704
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "808.08",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 705
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "30517.19",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 1,
+    "kind": "surface_form",
+    "seed": 705
+   },
+   {
+    "defect_class": "pis_cofins_ineligible_credit",
+    "exposure": "2188.43",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 706
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "7049.55",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 706
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "14772.52",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 2,
+    "kind": "surface_form",
+    "seed": 706
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "490.76",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 707
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "9806.56",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 707
+   },
+   {
+    "defect_class": "unbalanced_entry",
+    "exposure": "33706.39",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 708
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "234.64",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 708
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "2147.79",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 2,
+    "kind": "semantic",
+    "seed": 708
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "5019.99",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 709
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "8009.22",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 709
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "1780.72",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 710
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "6759.19",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 710
+   },
+   {
+    "defect_class": "apuracao_vs_dre",
+    "exposure": "263.33",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 2,
+    "kind": "other",
+    "seed": 710
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "1468.50",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 711
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "2758.57",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 711
+   },
+   {
+    "defect_class": "coa_referencial_gap",
+    "exposure": "30421.15",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 712
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "9641.69",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 712
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "24378.54",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 2,
+    "kind": "surface_form",
+    "seed": 712
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "746.47",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 713
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "11302.85",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 1,
+    "kind": "surface_form",
+    "seed": 713
+   },
+   {
+    "defect_class": "scan_value_alteration",
+    "exposure": "15501.38",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 714
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "447.52",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 714
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "12633.18",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 2,
+    "kind": "surface_form",
+    "seed": 714
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "15527.17",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 715
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "27771.21",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 1,
+    "kind": "surface_form",
+    "seed": 715
+   },
+   {
+    "defect_class": "transitoria_parking",
+    "exposure": "10976.32",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 716
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "2406.38",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 716
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "419.54",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 2,
+    "kind": "semantic",
+    "seed": 716
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "307.20",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 717
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "29397.72",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 1,
+    "kind": "surface_form",
+    "seed": 717
+   },
+   {
+    "defect_class": "cutoff_violation",
+    "exposure": "25464.40",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 718
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "5321.49",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 718
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "17338.87",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 2,
+    "kind": "surface_form",
+    "seed": 718
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "1926.81",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 719
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "156.87",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 719
+   },
+   {
+    "defect_class": "duplicate_posting",
+    "exposure": "441.45",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 720
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "309.07",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 720
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "5132.98",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 2,
+    "kind": "semantic",
+    "seed": 720
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "235.07",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 721
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "9723.44",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 1,
+    "kind": "surface_form",
+    "seed": 721
+   },
+   {
+    "defect_class": "unrecorded_nfe",
+    "exposure": "2475.02",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 722
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "467.81",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 722
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "17931.08",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 2,
+    "kind": "semantic",
+    "seed": 722
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "133.93",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 723
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "15002.42",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 1,
+    "kind": "surface_form",
+    "seed": 723
+   },
+   {
+    "defect_class": "control_total_forgery",
+    "exposure": "27177.43",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 724
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "23175.73",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 724
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "7530.62",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 2,
+    "kind": "surface_form",
+    "seed": 724
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "2908.40",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 725
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "215.05",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 725
+   },
+   {
+    "defect_class": "sequence_gap",
+    "exposure": "27986.94",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 726
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "4940.13",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 726
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "408.19",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 2,
+    "kind": "semantic",
+    "seed": 726
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "9898.69",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 727
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "18480.62",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 1,
+    "kind": "surface_form",
+    "seed": 727
+   },
+   {
+    "defect_class": "participant_master_break",
+    "exposure": "32209.60",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 0,
+    "kind": "other",
+    "seed": 728
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "194.25",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 728
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "382.49",
+    "found": {
+     "agent_v2_fixed+glm-flash": false,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 2,
+    "kind": "semantic",
+    "seed": 728
+   },
+   {
+    "defect_class": "scan_personal_expense",
+    "exposure": "486.25",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 729
+   },
+   {
+    "defect_class": "scan_cutoff_delivery",
+    "exposure": "8132.37",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 1,
+    "kind": "surface_form",
+    "seed": 729
+   },
+   {
+    "defect_class": "expense_personal_mixed",
+    "exposure": "300.95",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 0,
+    "kind": "semantic",
+    "seed": 730
+   },
+   {
+    "defect_class": "scan_ineligible_credit_desc",
+    "exposure": "5751.21",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": false,
+     "ocr_rules_book4_datetol": false
+    },
+    "index": 1,
+    "kind": "semantic",
+    "seed": 730
+   },
+   {
+    "defect_class": "j100_vs_i155_break",
+    "exposure": "3735.08",
+    "found": {
+     "agent_v2_fixed+glm-flash": true,
+     "ocr_rules_book4": true,
+     "ocr_rules_book4_datetol": true
+    },
+    "index": 2,
+    "kind": "other",
+    "seed": 730
+   }
+  ],
+  "n_defects": 75,
+  "per_class": {
+   "apuracao_vs_dre": {
+    "agent": {
+     "found": 1,
+     "found_exposure": "263.33",
+     "mean_exposure_found": "263.33",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "8.777666666666666666666666667",
+    "exposure_total": "263.33",
+    "floor": {
+     "found": 1,
+     "found_exposure": "263.33",
+     "mean_exposure_found": "263.33",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "263.33",
+    "net_defects_agent_minus_floor": 0,
+    "net_exposure_agent_minus_floor_per_world": "0"
+   },
+   "coa_referencial_gap": {
+    "agent": {
+     "found": 1,
+     "found_exposure": "30421.15",
+     "mean_exposure_found": "30421.15",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "1014.038333333333333333333333",
+    "exposure_total": "30421.15",
+    "floor": {
+     "found": 1,
+     "found_exposure": "30421.15",
+     "mean_exposure_found": "30421.15",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "30421.15",
+    "net_defects_agent_minus_floor": 0,
+    "net_exposure_agent_minus_floor_per_world": "0"
+   },
+   "control_total_forgery": {
+    "agent": {
+     "found": 1,
+     "found_exposure": "27177.43",
+     "mean_exposure_found": "27177.43",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "905.9143333333333333333333333",
+    "exposure_total": "27177.43",
+    "floor": {
+     "found": 1,
+     "found_exposure": "27177.43",
+     "mean_exposure_found": "27177.43",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "27177.43",
+    "net_defects_agent_minus_floor": 0,
+    "net_exposure_agent_minus_floor_per_world": "0"
+   },
+   "cutoff_violation": {
+    "agent": {
+     "found": 0,
+     "found_exposure": "0",
+     "mean_exposure_found": null,
+     "mean_exposure_missed": "25464.40",
+     "recall_by_count": 0.0,
+     "recall_by_exposure": 0.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "848.8133333333333333333333333",
+    "exposure_total": "25464.40",
+    "floor": {
+     "found": 1,
+     "found_exposure": "25464.40",
+     "mean_exposure_found": "25464.40",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 1,
+     "exposure": "25464.40"
+    },
+    "mean_exposure_per_defect": "25464.40",
+    "net_defects_agent_minus_floor": -1,
+    "net_exposure_agent_minus_floor_per_world": "-848.8133333333333333333333333"
+   },
+   "duplicate_posting": {
+    "agent": {
+     "found": 1,
+     "found_exposure": "441.45",
+     "mean_exposure_found": "441.45",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "14.715",
+    "exposure_total": "441.45",
+    "floor": {
+     "found": 1,
+     "found_exposure": "441.45",
+     "mean_exposure_found": "441.45",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "441.45",
+    "net_defects_agent_minus_floor": 0,
+    "net_exposure_agent_minus_floor_per_world": "0"
+   },
+   "expense_personal_mixed": {
+    "agent": {
+     "found": 2,
+     "found_exposure": "708.33",
+     "mean_exposure_found": "354.165",
+     "mean_exposure_missed": "7613.330769230769230769230769",
+     "recall_by_count": 0.13333333333333333,
+     "recall_by_exposure": 0.007105923127460897
+    },
+    "agent_only": {
+     "defects": 2,
+     "exposure": "708.33"
+    },
+    "defects": 15,
+    "exposure_per_world": "3322.721",
+    "exposure_total": "99681.63",
+    "floor": {
+     "found": 0,
+     "found_exposure": "0",
+     "mean_exposure_found": null,
+     "mean_exposure_missed": "6645.442",
+     "recall_by_count": 0.0,
+     "recall_by_exposure": 0.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "6645.442",
+    "net_defects_agent_minus_floor": 2,
+    "net_exposure_agent_minus_floor_per_world": "23.611"
+   },
+   "j100_vs_i155_break": {
+    "agent": {
+     "found": 1,
+     "found_exposure": "3735.08",
+     "mean_exposure_found": "3735.08",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "124.5026666666666666666666667",
+    "exposure_total": "3735.08",
+    "floor": {
+     "found": 1,
+     "found_exposure": "3735.08",
+     "mean_exposure_found": "3735.08",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "3735.08",
+    "net_defects_agent_minus_floor": 0,
+    "net_exposure_agent_minus_floor_per_world": "0"
+   },
+   "layout_violation": {
+    "agent": {
+     "found": 1,
+     "found_exposure": "31341.45",
+     "mean_exposure_found": "31341.45",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "1044.715",
+    "exposure_total": "31341.45",
+    "floor": {
+     "found": 1,
+     "found_exposure": "31341.45",
+     "mean_exposure_found": "31341.45",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "31341.45",
+    "net_defects_agent_minus_floor": 0,
+    "net_exposure_agent_minus_floor_per_world": "0"
+   },
+   "nfe_value_mismatch": {
+    "agent": {
+     "found": 1,
+     "found_exposure": "2339.07",
+     "mean_exposure_found": "2339.07",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "77.969",
+    "exposure_total": "2339.07",
+    "floor": {
+     "found": 1,
+     "found_exposure": "2339.07",
+     "mean_exposure_found": "2339.07",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "2339.07",
+    "net_defects_agent_minus_floor": 0,
+    "net_exposure_agent_minus_floor_per_world": "0"
+   },
+   "participant_master_break": {
+    "agent": {
+     "found": 1,
+     "found_exposure": "32209.60",
+     "mean_exposure_found": "32209.60",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "1073.653333333333333333333333",
+    "exposure_total": "32209.60",
+    "floor": {
+     "found": 1,
+     "found_exposure": "32209.60",
+     "mean_exposure_found": "32209.60",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "32209.60",
+    "net_defects_agent_minus_floor": 0,
+    "net_exposure_agent_minus_floor_per_world": "0"
+   },
+   "pis_cofins_ineligible_credit": {
+    "agent": {
+     "found": 0,
+     "found_exposure": "0",
+     "mean_exposure_found": null,
+     "mean_exposure_missed": "2188.43",
+     "recall_by_count": 0.0,
+     "recall_by_exposure": 0.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "72.94766666666666666666666667",
+    "exposure_total": "2188.43",
+    "floor": {
+     "found": 1,
+     "found_exposure": "2188.43",
+     "mean_exposure_found": "2188.43",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 1,
+     "exposure": "2188.43"
+    },
+    "mean_exposure_per_defect": "2188.43",
+    "net_defects_agent_minus_floor": -1,
+    "net_exposure_agent_minus_floor_per_world": "-72.94766666666666666666666667"
+   },
+   "scan_cutoff_delivery": {
+    "agent": {
+     "found": 15,
+     "found_exposure": "253218.72",
+     "mean_exposure_found": "16881.248",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 15,
+     "exposure": "253218.72"
+    },
+    "defects": 15,
+    "exposure_per_world": "8440.624",
+    "exposure_total": "253218.72",
+    "floor": {
+     "found": 0,
+     "found_exposure": "0",
+     "mean_exposure_found": null,
+     "mean_exposure_missed": "16881.248",
+     "recall_by_count": 0.0,
+     "recall_by_exposure": 0.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "16881.248",
+    "net_defects_agent_minus_floor": 15,
+    "net_exposure_agent_minus_floor_per_world": "8440.624"
+   },
+   "scan_ineligible_credit_desc": {
+    "agent": {
+     "found": 4,
+     "found_exposure": "32249.01",
+     "mean_exposure_found": "8062.2525",
+     "mean_exposure_missed": "6569.787272727272727272727273",
+     "recall_by_count": 0.26666666666666666,
+     "recall_by_exposure": 0.3085537455412615
+    },
+    "agent_only": {
+     "defects": 4,
+     "exposure": "32249.01"
+    },
+    "defects": 15,
+    "exposure_per_world": "3483.889",
+    "exposure_total": "104516.67",
+    "floor": {
+     "found": 0,
+     "found_exposure": "0",
+     "mean_exposure_found": null,
+     "mean_exposure_missed": "6967.778",
+     "recall_by_count": 0.0,
+     "recall_by_exposure": 0.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "6967.778",
+    "net_defects_agent_minus_floor": 4,
+    "net_exposure_agent_minus_floor_per_world": "1074.967"
+   },
+   "scan_personal_expense": {
+    "agent": {
+     "found": 14,
+     "found_exposure": "4617.71",
+     "mean_exposure_found": "329.8364285714285714285714286",
+     "mean_exposure_missed": "234.64",
+     "recall_by_count": 0.9333333333333333,
+     "recall_by_exposure": 0.9516440487598792
+    },
+    "agent_only": {
+     "defects": 14,
+     "exposure": "4617.71"
+    },
+    "defects": 15,
+    "exposure_per_world": "161.745",
+    "exposure_total": "4852.35",
+    "floor": {
+     "found": 0,
+     "found_exposure": "0",
+     "mean_exposure_found": null,
+     "mean_exposure_missed": "323.49",
+     "recall_by_count": 0.0,
+     "recall_by_exposure": 0.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "323.49",
+    "net_defects_agent_minus_floor": 14,
+    "net_exposure_agent_minus_floor_per_world": "153.9236666666666666666666667"
+   },
+   "scan_value_alteration": {
+    "agent": {
+     "found": 0,
+     "found_exposure": "0",
+     "mean_exposure_found": null,
+     "mean_exposure_missed": "15501.38",
+     "recall_by_count": 0.0,
+     "recall_by_exposure": 0.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "516.7126666666666666666666667",
+    "exposure_total": "15501.38",
+    "floor": {
+     "found": 1,
+     "found_exposure": "15501.38",
+     "mean_exposure_found": "15501.38",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 1,
+     "exposure": "15501.38"
+    },
+    "mean_exposure_per_defect": "15501.38",
+    "net_defects_agent_minus_floor": -1,
+    "net_exposure_agent_minus_floor_per_world": "-516.7126666666666666666666667"
+   },
+   "sequence_gap": {
+    "agent": {
+     "found": 1,
+     "found_exposure": "27986.94",
+     "mean_exposure_found": "27986.94",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "932.898",
+    "exposure_total": "27986.94",
+    "floor": {
+     "found": 1,
+     "found_exposure": "27986.94",
+     "mean_exposure_found": "27986.94",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "27986.94",
+    "net_defects_agent_minus_floor": 0,
+    "net_exposure_agent_minus_floor_per_world": "0"
+   },
+   "transitoria_parking": {
+    "agent": {
+     "found": 0,
+     "found_exposure": "0",
+     "mean_exposure_found": null,
+     "mean_exposure_missed": "10976.32",
+     "recall_by_count": 0.0,
+     "recall_by_exposure": 0.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "365.8773333333333333333333333",
+    "exposure_total": "10976.32",
+    "floor": {
+     "found": 1,
+     "found_exposure": "10976.32",
+     "mean_exposure_found": "10976.32",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 1,
+     "exposure": "10976.32"
+    },
+    "mean_exposure_per_defect": "10976.32",
+    "net_defects_agent_minus_floor": -1,
+    "net_exposure_agent_minus_floor_per_world": "-365.8773333333333333333333333"
+   },
+   "unbalanced_entry": {
+    "agent": {
+     "found": 1,
+     "found_exposure": "33706.39",
+     "mean_exposure_found": "33706.39",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "1123.546333333333333333333333",
+    "exposure_total": "33706.39",
+    "floor": {
+     "found": 1,
+     "found_exposure": "33706.39",
+     "mean_exposure_found": "33706.39",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "33706.39",
+    "net_defects_agent_minus_floor": 0,
+    "net_exposure_agent_minus_floor_per_world": "0"
+   },
+   "unrecorded_nfe": {
+    "agent": {
+     "found": 1,
+     "found_exposure": "2475.02",
+     "mean_exposure_found": "2475.02",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 1,
+    "exposure_per_world": "82.50066666666666666666666667",
+    "exposure_total": "2475.02",
+    "floor": {
+     "found": 1,
+     "found_exposure": "2475.02",
+     "mean_exposure_found": "2475.02",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "2475.02",
+    "net_defects_agent_minus_floor": 0,
+    "net_exposure_agent_minus_floor_per_world": "0"
+   }
+  },
+  "per_kind": {
+   "all": {
+    "agent": {
+     "found": 46,
+     "found_exposure": "482890.68",
+     "mean_exposure_found": "10497.62347826086956521739130",
+     "mean_exposure_missed": "7779.521724137931034482758621",
+     "recall_by_count": 0.6133333333333333,
+     "recall_by_exposure": 0.6815707187164329
+    },
+    "agent_only": {
+     "defects": 35,
+     "exposure": "290793.77"
+    },
+    "defects": 75,
+    "exposure_per_world": "23616.56033333333333333333333",
+    "exposure_total": "708496.81",
+    "floor": {
+     "found": 15,
+     "found_exposure": "246227.44",
+     "mean_exposure_found": "16415.16266666666666666666667",
+     "mean_exposure_missed": "7704.4895",
+     "recall_by_count": 0.2,
+     "recall_by_exposure": 0.3475350016043121
+    },
+    "floor_only": {
+     "defects": 4,
+     "exposure": "54130.53"
+    },
+    "mean_exposure_per_defect": "9446.624133333333333333333333",
+    "net_defects_agent_minus_floor": 31,
+    "net_exposure_agent_minus_floor_per_world": "7888.774666666666666666666667"
+   },
+   "other": {
+    "agent": {
+     "found": 11,
+     "found_exposure": "192096.91",
+     "mean_exposure_found": "17463.35545454545454545454545",
+     "mean_exposure_missed": "13532.6325",
+     "recall_by_count": 0.7333333333333333,
+     "recall_by_exposure": 0.7801604484049381
+    },
+    "agent_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "defects": 15,
+    "exposure_per_world": "8207.581333333333333333333333",
+    "exposure_total": "246227.44",
+    "floor": {
+     "found": 15,
+     "found_exposure": "246227.44",
+     "mean_exposure_found": "16415.16266666666666666666667",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "floor_only": {
+     "defects": 4,
+     "exposure": "54130.53"
+    },
+    "mean_exposure_per_defect": "16415.16266666666666666666667",
+    "net_defects_agent_minus_floor": -4,
+    "net_exposure_agent_minus_floor_per_world": "-1804.351"
+   },
+   "semantic": {
+    "agent": {
+     "found": 20,
+     "found_exposure": "37575.05",
+     "mean_exposure_found": "1878.7525",
+     "mean_exposure_missed": "6859.024",
+     "recall_by_count": 0.4444444444444444,
+     "recall_by_exposure": 0.1797413688979202
+    },
+    "agent_only": {
+     "defects": 20,
+     "exposure": "37575.05"
+    },
+    "defects": 45,
+    "exposure_per_world": "6968.355",
+    "exposure_total": "209050.65",
+    "floor": {
+     "found": 0,
+     "found_exposure": "0",
+     "mean_exposure_found": null,
+     "mean_exposure_missed": "4645.57",
+     "recall_by_count": 0.0,
+     "recall_by_exposure": 0.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "4645.57",
+    "net_defects_agent_minus_floor": 20,
+    "net_exposure_agent_minus_floor_per_world": "1252.501666666666666666666667"
+   },
+   "surface_form": {
+    "agent": {
+     "found": 15,
+     "found_exposure": "253218.72",
+     "mean_exposure_found": "16881.248",
+     "mean_exposure_missed": null,
+     "recall_by_count": 1.0,
+     "recall_by_exposure": 1.0
+    },
+    "agent_only": {
+     "defects": 15,
+     "exposure": "253218.72"
+    },
+    "defects": 15,
+    "exposure_per_world": "8440.624",
+    "exposure_total": "253218.72",
+    "floor": {
+     "found": 0,
+     "found_exposure": "0",
+     "mean_exposure_found": null,
+     "mean_exposure_missed": "16881.248",
+     "recall_by_count": 0.0,
+     "recall_by_exposure": 0.0
+    },
+    "floor_only": {
+     "defects": 0,
+     "exposure": "0"
+    },
+    "mean_exposure_per_defect": "16881.248",
+    "net_defects_agent_minus_floor": 15,
+    "net_exposure_agent_minus_floor_per_world": "8440.624"
+   }
+  }
+ },
+ "limits": [
+  "post hoc: every slice was chosen after the registered result and D058/D065/D086",
+  "one cell, clean scans, one agent arm, one episode per world, 30 worlds",
+  "the tolerant floor of D065 was written knowing the stamp format",
+  "the wording comparison is across different worlds and class mixes, unpaired",
+  "exposure is the registered price of a miss; a count is not a registered endpoint",
+  "false positives were not audited by hand (D064, D116)"
+ ],
+ "not_a_registered_reading": "H5 as registered is unchanged (registered_analysis.json). Every slice, the ledger and the swap curve were chosen after the registered result, D058, D065 and D086 were known; per-class contrasts on this slice are descriptive (PRE-REGISTRATION-V3.md s.9.4).",
+ "regex_reading_stress": {
+  "frozen_pattern": {
+   "pattern": "0[1-9]/01/(\\d{4})",
+   "quoted_literal_found_in_source": true,
+   "source": "src/malha/eval/arms.py"
+  },
+  "reading_under_test": "the registered margin exists because the frozen floor's stamp pattern does not match the reworded date format, not because the agent reads delivery stamps better than a rule can",
+  "recall_under_both_wordings": {
+   "original": {
+    "expense_personal_mixed": {
+     "agent": {
+      "found": 4,
+      "recall_by_count": 1.0,
+      "recall_by_exposure": 1.0
+     },
+     "defects": 4,
+     "floor": {
+      "found": 4,
+      "recall_by_count": 1.0,
+      "recall_by_exposure": 1.0
+     }
+    },
+    "n_worlds": 60,
+    "noise": "clean",
+    "pool": "v22",
+    "scan_cutoff_delivery": {
+     "agent": {
+      "found": 13,
+      "recall_by_count": 0.8666666666666667,
+      "recall_by_exposure": 0.8689762655066468
+     },
+     "defects": 15,
+     "floor": {
+      "found": 15,
+      "recall_by_count": 1.0,
+      "recall_by_exposure": 1.0
+     }
+    },
+    "scan_ineligible_credit_desc": {
+     "agent": {
+      "found": 7,
+      "recall_by_count": 0.4666666666666667,
+      "recall_by_exposure": 0.4055927778982618
+     },
+     "defects": 15,
+     "floor": {
+      "found": 15,
+      "recall_by_count": 1.0,
+      "recall_by_exposure": 1.0
+     }
+    },
+    "scan_personal_expense": {
+     "agent": {
+      "found": 15,
+      "recall_by_count": 1.0,
+      "recall_by_exposure": 1.0
+     },
+     "defects": 15,
+     "floor": {
+      "found": 15,
+      "recall_by_count": 1.0,
+      "recall_by_exposure": 1.0
+     }
+    },
+    "semantic": {
+     "agent": {
+      "found": 26,
+      "recall_by_count": 0.7647058823529411,
+      "recall_by_exposure": 0.5652096393949926
+     },
+     "defects": 34,
+     "floor": {
+      "found": 34,
+      "recall_by_count": 1.0,
+      "recall_by_exposure": 1.0
+     }
+    },
+    "surface_form": {
+     "agent": {
+      "found": 13,
+      "recall_by_count": 0.8666666666666667,
+      "recall_by_exposure": 0.8689762655066468
+     },
+     "defects": 15,
+     "floor": {
+      "found": 15,
+      "recall_by_count": 1.0,
+      "recall_by_exposure": 1.0
+     }
+    }
+   },
+   "reworded": {
+    "expense_personal_mixed": {
+     "agent": {
+      "found": 2,
+      "recall_by_count": 0.13333333333333333,
+      "recall_by_exposure": 0.007105923127460897
+     },
+     "defects": 15,
+     "floor": {
+      "found": 0,
+      "recall_by_count": 0.0,
+      "recall_by_exposure": 0.0
+     }
+    },
+    "n_worlds": 30,
+    "noise": "clean",
+    "pool": "v22_subtle",
+    "scan_cutoff_delivery": {
+     "agent": {
+      "found": 15,
+      "recall_by_count": 1.0,
+      "recall_by_exposure": 1.0
+     },
+     "defects": 15,
+     "floor": {
+      "found": 0,
+      "recall_by_count": 0.0,
+      "recall_by_exposure": 0.0
+     }
+    },
+    "scan_ineligible_credit_desc": {
+     "agent": {
+      "found": 4,
+      "recall_by_count": 0.26666666666666666,
+      "recall_by_exposure": 0.3085537455412615
+     },
+     "defects": 15,
+     "floor": {
+      "found": 0,
+      "recall_by_count": 0.0,
+      "recall_by_exposure": 0.0
+     }
+    },
+    "scan_personal_expense": {
+     "agent": {
+      "found": 14,
+      "recall_by_count": 0.9333333333333333,
+      "recall_by_exposure": 0.9516440487598792
+     },
+     "defects": 15,
+     "floor": {
+      "found": 0,
+      "recall_by_count": 0.0,
+      "recall_by_exposure": 0.0
+     }
+    },
+    "semantic": {
+     "agent": {
+      "found": 20,
+      "recall_by_count": 0.4444444444444444,
+      "recall_by_exposure": 0.1797413688979202
+     },
+     "defects": 45,
+     "floor": {
+      "found": 0,
+      "recall_by_count": 0.0,
+      "recall_by_exposure": 0.0
+     }
+    },
+    "surface_form": {
+     "agent": {
+      "found": 15,
+      "recall_by_count": 1.0,
+      "recall_by_exposure": 1.0
+     },
+     "defects": 15,
+     "floor": {
+      "found": 0,
+      "recall_by_count": 0.0,
+      "recall_by_exposure": 0.0
+     }
+    }
+   },
+   "what": "recall of the frozen floor and of the agent on the reworded classes, original wording (companion cell) against reworded (H5 cell). Different worlds and a different class mix: descriptive, unpaired, no interval"
+  },
+  "stamps_of_the_injected_defects": {
+   "original": {
+    "defects": 15,
+    "shapes": {
+     "99/99/9999": 15
+    },
+    "stamps_the_frozen_pattern_matches": 15
+   },
+   "reworded": {
+    "defects": 15,
+    "shapes": {
+     "99 AAA 9999": 15
+    },
+    "stamps_the_frozen_pattern_matches": 0
+   }
+  },
+  "swap_curve": {
+   "curve": [
+    {
+     "k": 0,
+     "largest_exposure_first": {
+      "ci95": [
+       3481.106333333333,
+       11841.461666666666
+      ],
+      "ci95_bca": [
+       3779.575,
+       12222.155333333332
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 12,
+      "n_b_cheaper": 18,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.000999900009999,
+      "point": 7513.774666666666,
+      "sign_test_p": 0.361594608053565
+     },
+     "mean_point_over_all_subsets": 7513.774666666666,
+     "smallest_exposure_first": {
+      "ci95": [
+       3481.106333333333,
+       11841.461666666666
+      ],
+      "ci95_bca": [
+       3779.575,
+       12222.155333333332
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 12,
+      "n_b_cheaper": 18,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.000999900009999,
+      "point": 7513.774666666666,
+      "sign_test_p": 0.361594608053565
+     }
+    },
+    {
+     "k": 1,
+     "largest_exposure_first": {
+      "ci95": [
+       2738.507666666667,
+       10552.354333333333
+      ],
+      "ci95_bca": [
+       3009.023,
+       10963.575
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 13,
+      "n_b_cheaper": 17,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.0020997900209979003,
+      "point": 6496.535,
+      "sign_test_p": 0.584664711728692
+     },
+     "mean_point_over_all_subsets": 6951.0664,
+     "smallest_exposure_first": {
+      "ci95": [
+       3256.8733333333334,
+       11652.412333333334
+      ],
+      "ci95_bca": [
+       3549.3589999999995,
+       12010.623666666668
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 12,
+      "n_b_cheaper": 17,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.0014998500149985001,
+      "point": 7268.448,
+      "sign_test_p": 0.45825831964612007
+     }
+    },
+    {
+     "k": 2,
+     "largest_exposure_first": {
+      "ci95": [
+       2036.489,
+       9300.126
+      ],
+      "ci95_bca": [
+       2332.4093333333335,
+       9741.210666666668
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 13,
+      "n_b_cheaper": 17,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.003999600039996,
+      "point": 5516.611,
+      "sign_test_p": 0.584664711728692
+     },
+     "mean_point_over_all_subsets": 6388.358133333333,
+     "smallest_exposure_first": {
+      "ci95": [
+       3032.2633333333333,
+       11376.899
+      ],
+      "ci95_bca": [
+       3354.8343333333332,
+       11832.428333333333
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 13,
+      "n_b_cheaper": 16,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.001999800019998,
+      "point": 7017.427333333333,
+      "sign_test_p": 0.711071103811264
+     }
+    },
+    {
+     "k": 3,
+     "largest_exposure_first": {
+      "ci95": [
+       1439.3526666666667,
+       8156.373666666666
+      ],
+      "ci95_bca": [
+       1692.8656666666668,
+       8678.093
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 14,
+      "n_b_cheaper": 16,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.0082991700829917,
+      "point": 4590.904,
+      "sign_test_p": 0.855535551905632
+     },
+     "mean_point_over_all_subsets": 5825.649866666667,
+     "smallest_exposure_first": {
+      "ci95": [
+       2701.2246666666665,
+       11180.792
+      ],
+      "ci95_bca": [
+       3067.8103333333333,
+       11570.898333333334
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 13,
+      "n_b_cheaper": 16,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.0030996900309969004,
+      "point": 6746.348333333333,
+      "sign_test_p": 0.711071103811264
+     }
+    },
+    {
+     "k": 4,
+     "largest_exposure_first": {
+      "ci95": [
+       1082.0996666666667,
+       6583.276666666667
+      ],
+      "ci95_bca": [
+       1217.5873333333334,
+       6754.327333333334
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 14,
+      "n_b_cheaper": 16,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.009999000099990002,
+      "point": 3778.286,
+      "sign_test_p": 0.855535551905632
+     },
+     "mean_point_over_all_subsets": 5262.9416,
+     "smallest_exposure_first": {
+      "ci95": [
+       2333.0043333333333,
+       10887.710333333333
+      ],
+      "ci95_bca": [
+       2682.061,
+       11248.812666666667
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 13,
+      "n_b_cheaper": 16,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.004999500049995001,
+      "point": 6422.233666666667,
+      "sign_test_p": 0.711071103811264
+     }
+    },
+    {
+     "k": 5,
+     "largest_exposure_first": {
+      "ci95": [
+       733.863,
+       5740.912333333334
+      ],
+      "ci95_bca": [
+       860.5603333333332,
+       5890.327666666666
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 15,
+      "n_b_cheaper": 15,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.0198980101989801,
+      "point": 3149.0403333333334,
+      "sign_test_p": 1.0
+     },
+     "mean_point_over_all_subsets": 4700.233333333334,
+     "smallest_exposure_first": {
+      "ci95": [
+       1982.4293333333333,
+       10525.659666666666
+      ],
+      "ci95_bca": [
+       2329.851666666667,
+       11014.308666666668
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 14,
+      "n_b_cheaper": 15,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.0086991300869913,
+      "point": 6045.472,
+      "sign_test_p": 1.0
+     }
+    },
+    {
+     "k": 6,
+     "largest_exposure_first": {
+      "ci95": [
+       328.2343333333333,
+       4941.479
+      ],
+      "ci95_bca": [
+       396.8573333333333,
+       5044.22
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 16,
+      "n_b_cheaper": 14,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.041495850414958506,
+      "point": 2533.0196666666666,
+      "sign_test_p": 0.855535551905632
+     },
+     "mean_point_over_all_subsets": 4137.525066666667,
+     "smallest_exposure_first": {
+      "ci95": [
+       1360.7583333333334,
+       10228.409333333333
+      ],
+      "ci95_bca": [
+       1670.5989999999997,
+       10615.782333333333
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 14,
+      "n_b_cheaper": 15,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.021397860213978603,
+      "point": 5624.366,
+      "sign_test_p": 1.0
+     }
+    },
+    {
+     "k": 7,
+     "largest_exposure_first": {
+      "ci95": [
+       -1025.478,
+       4759.139666666667
+      ],
+      "ci95_bca": [
+       -1387.7703333333334,
+       4516.032
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 16,
+      "n_b_cheaper": 14,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.20387961203879612,
+      "point": 1955.0573333333334,
+      "sign_test_p": 0.855535551905632
+     },
+     "mean_point_over_all_subsets": 3574.8168,
+     "smallest_exposure_first": {
+      "ci95": [
+       1016.501,
+       9697.461333333333
+      ],
+      "ci95_bca": [
+       1352.7659999999998,
+       10123.445333333333
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 14,
+      "n_b_cheaper": 15,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.030996900309969003,
+      "point": 5131.948666666666,
+      "sign_test_p": 1.0
+     }
+    },
+    {
+     "k": 8,
+     "largest_exposure_first": {
+      "ci95": [
+       -1418.9903333333334,
+       4124.518666666667
+      ],
+      "ci95_bca": [
+       -1797.079666666667,
+       3865.258333333333
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 16,
+      "n_b_cheaper": 14,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.32026797320267975,
+      "point": 1454.9766666666667,
+      "sign_test_p": 0.855535551905632
+     },
+     "mean_point_over_all_subsets": 3012.1085333333335,
+     "smallest_exposure_first": {
+      "ci95": [
+       540.6373333333333,
+       9110.313666666667
+      ],
+      "ci95_bca": [
+       931.677,
+       9748.444333333335
+      ],
+      "decision": "supported_direction",
+      "n_a_cheaper": 14,
+      "n_b_cheaper": 15,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.045795420457954206,
+      "point": 4631.868,
+      "sign_test_p": 1.0
+     }
+    },
+    {
+     "k": 9,
+     "largest_exposure_first": {
+      "ci95": [
+       -1673.9303333333332,
+       3263.1286666666665
+      ],
+      "ci95_bca": [
+       -2269.921333333333,
+       2926.1496666666667
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 16,
+      "n_b_cheaper": 14,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.47755224477552244,
+      "point": 962.5593333333334,
+      "sign_test_p": 0.855535551905632
+     },
+     "mean_point_over_all_subsets": 2449.4002666666665,
+     "smallest_exposure_first": {
+      "ci95": [
+       -487.10066666666665,
+       8828.169666666667
+      ],
+      "ci95_bca": [
+       -206.97833333333358,
+       9124.233
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 14,
+      "n_b_cheaper": 15,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.10478952104789521,
+      "point": 4053.9056666666665,
+      "sign_test_p": 1.0
+     }
+    },
+    {
+     "k": 10,
+     "largest_exposure_first": {
+      "ci95": [
+       -2309.9216666666666,
+       3086.4456666666665
+      ],
+      "ci95_bca": [
+       -2849.4930000000004,
+       2735.047
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 16,
+      "n_b_cheaper": 14,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.7057294270572942,
+      "point": 541.4533333333334,
+      "sign_test_p": 0.855535551905632
+     },
+     "mean_point_over_all_subsets": 1886.692,
+     "smallest_exposure_first": {
+      "ci95": [
+       -988.493,
+       8245.027333333333
+      ],
+      "ci95_bca": [
+       -667.9463333333334,
+       8627.131333333333
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 15,
+      "n_b_cheaper": 14,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.15958404159584041,
+      "point": 3437.885,
+      "sign_test_p": 1.0
+     }
+    },
+    {
+     "k": 11,
+     "largest_exposure_first": {
+      "ci95": [
+       -2592.4476666666665,
+       2534.1516666666666
+      ],
+      "ci95_bca": [
+       -3193.4060000000004,
+       2240.5409999999997
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 17,
+      "n_b_cheaper": 13,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.9057094290570943,
+      "point": 164.69166666666666,
+      "sign_test_p": 0.584664711728692
+     },
+     "mean_point_over_all_subsets": 1323.9837333333332,
+     "smallest_exposure_first": {
+      "ci95": [
+       -1428.641,
+       7470.515
+      ],
+      "ci95_bca": [
+       -1100.7803333333334,
+       7952.593666666667
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 16,
+      "n_b_cheaper": 13,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.24177582241775822,
+      "point": 2808.6393333333335,
+      "sign_test_p": 0.711071103811264
+     }
+    },
+    {
+     "k": 12,
+     "largest_exposure_first": {
+      "ci95": [
+       -2882.530333333333,
+       2155.3136666666664
+      ],
+      "ci95_bca": [
+       -3456.152666666667,
+       1813.8123333333335
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 17,
+      "n_b_cheaper": 13,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.9136086391360864,
+      "point": -159.423,
+      "sign_test_p": 0.584664711728692
+     },
+     "mean_point_over_all_subsets": 761.2754666666667,
+     "smallest_exposure_first": {
+      "ci95": [
+       -1845.4873333333333,
+       6069.336666666667
+      ],
+      "ci95_bca": [
+       -1594.6066666666668,
+       6372.649666666666
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 16,
+      "n_b_cheaper": 13,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.3518648135186481,
+      "point": 1996.0213333333334,
+      "sign_test_p": 0.711071103811264
+     }
+    },
+    {
+     "k": 13,
+     "largest_exposure_first": {
+      "ci95": [
+       -3060.1183333333333,
+       1811.507
+      ],
+      "ci95_bca": [
+       -3802.3920000000003,
+       1456.1699999999998
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 17,
+      "n_b_cheaper": 13,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.7622237776222378,
+      "point": -430.502,
+      "sign_test_p": 0.584664711728692
+     },
+     "mean_point_over_all_subsets": 198.5672,
+     "smallest_exposure_first": {
+      "ci95": [
+       -2409.391,
+       4743.796
+      ],
+      "ci95_bca": [
+       -2243.6133333333337,
+       4936.950333333332
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 17,
+      "n_b_cheaper": 12,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.5844415558444156,
+      "point": 1070.3143333333333,
+      "sign_test_p": 0.45825831964612007
+     }
+    },
+    {
+     "k": 14,
+     "largest_exposure_first": {
+      "ci95": [
+       -3279.866,
+       1499.722
+      ],
+      "ci95_bca": [
+       -3955.1670000000004,
+       1155.4593333333332
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 18,
+      "n_b_cheaper": 12,
+      "n_tied": 0,
+      "n_worlds": 30,
+      "perm_p": 0.6231376862313769,
+      "point": -681.5226666666666,
+      "sign_test_p": 0.361594608053565
+     },
+     "mean_point_over_all_subsets": -364.1410666666667,
+     "smallest_exposure_first": {
+      "ci95": [
+       -2973.5183333333334,
+       3186.9773333333333
+      ],
+      "ci95_bca": [
+       -2891.711666666667,
+       3267.1699999999996
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 17,
+      "n_b_cheaper": 12,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.9433056694330567,
+      "point": 90.39033333333333,
+      "sign_test_p": 0.45825831964612007
+     }
+    },
+    {
+     "k": 15,
+     "largest_exposure_first": {
+      "ci95": [
+       -3454.811,
+       1189.8906666666667
+      ],
+      "ci95_bca": [
+       -4204.919666666667,
+       873.7773333333333
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 18,
+      "n_b_cheaper": 11,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.5064493550644935,
+      "point": -926.8493333333333,
+      "sign_test_p": 0.26493089646101
+     },
+     "mean_point_over_all_subsets": -926.8493333333333,
+     "smallest_exposure_first": {
+      "ci95": [
+       -3454.811,
+       1189.8906666666667
+      ],
+      "ci95_bca": [
+       -4204.919666666667,
+       873.7773333333333
+      ],
+      "decision": "not_resolved",
+      "n_a_cheaper": 18,
+      "n_b_cheaper": 11,
+      "n_tied": 1,
+      "n_worlds": 30,
+      "perm_p": 0.5064493550644935,
+      "point": -926.8493333333333,
+      "sign_test_p": 0.26493089646101
+     }
+    }
+   ],
+   "first_k_not_supported": {
+    "largest_exposure_first": 7,
+    "smallest_exposure_first": 9
+   },
+   "first_k_point_not_positive": {
+    "largest_exposure_first": 12,
+    "smallest_exposure_first": 15
+   },
+   "n_date_worlds": 15,
+   "what": "the frozen floor's loss is replaced by the D065 tolerant floor's in k of the worlds that hold a date-format defect (one defect per such world); k = 0 is the registered H5, k = all is D065. The two orders bracket the point of every subset of size k; the intervals and readings are those of the two orders"
+  },
+  "tolerant_floor_from_d065": {
+   "class_false_positives": 0,
+   "findings_added_on_h5_cell": 15,
+   "original_wording_worlds": 60,
+   "original_wording_worlds_with_identical_findings": 60,
+   "source": "results/v22/posthoc_date_floor/date_floor_counterfactual.json"
+  },
+  "tolerant_floor_vs_agent_by_world_split": {
+   "frozen_floor_same_split": {
+    "with": {
+     "ci95": [
+      8999.25,
+      20830.506
+     ],
+     "decision": "supported_direction",
+     "n_worlds": 15,
+     "point": 14984.873333333333
+    },
+    "without": {
+     "ci95": [
+      -2005.464,
+      2179.6313333333333
+     ],
+     "decision": "not_resolved",
+     "n_worlds": 15,
+     "point": 42.676
+    }
+   },
+   "worlds_with_date_defect": {
+    "ci95": [
+     -6337.623333333333,
+     1557.2613333333334
+    ],
+    "ci95_bca": [
+     -8032.350666666667,
+     1000.0346666666667
+    ],
+    "decision": "not_resolved",
+    "n_a_cheaper": 8,
+    "n_b_cheaper": 6,
+    "n_tied": 1,
+    "n_worlds": 15,
+    "perm_p": 0.39176082391760825,
+    "point": -1896.3746666666666,
+    "sign_test_p": 0.79052734375
+   },
+   "worlds_without_date_defect": {
+    "ci95": [
+     -2005.464,
+     2179.6313333333333
+    ],
+    "ci95_bca": [
+     -2056.108666666667,
+     2126.947333333333
+    ],
+    "decision": "not_resolved",
+    "n_a_cheaper": 10,
+    "n_b_cheaper": 5,
+    "n_tied": 0,
+    "n_worlds": 15,
+    "perm_p": 0.999000099990001,
+    "point": 42.676,
+    "sign_test_p": 0.3017578125
+   }
+  }
+ },
+ "registered_h5": {
+  "ci95": [
+   3481.106333333333,
+   11841.461666666666
+  ],
+  "ci95_bca": [
+   3779.575,
+   12222.155333333332
+  ],
+  "decision": "supported_direction",
+  "n_a_cheaper": 12,
+  "n_b_cheaper": 18,
+  "n_tied": 0,
+  "n_worlds": 30,
+  "perm_p": 0.000999900009999,
+  "point": 7513.774666666666,
+  "sign_test_p": 0.361594608053565,
+  "status": "registered (H5)"
+ },
+ "schema": "malha-v22-posthoc-h5-depth-1",
+ "semantic_slice_stress": {
+  "base": {
+   "ci95": [
+    298.27066666666667,
+    2325.9476666666665
+   ],
+   "ci95_bca": [
+    399.576,
+    2614.8936666666664
+   ],
+   "decision": "supported_direction",
+   "n_a_cheaper": 5,
+   "n_b_cheaper": 16,
+   "n_tied": 9,
+   "n_worlds": 30,
+   "perm_p": 0.0017998200179982,
+   "point": 1194.1683333333333,
+   "sign_test_p": 0.02660369873046875
+  },
+  "grid_decisions": {
+   "not_resolved": 2,
+   "supported_direction": 4
+  },
+  "leave_one_world_out": {
+   "ci95_low_range": [
+    115.40413793103448,
+    325.8710344827586
+   ],
+   "decisions": {
+    "supported_direction": 30
+   },
+   "n": 30,
+   "point_range": [
+    880.2665517241379,
+    1252.5879310344828
+   ],
+   "worlds_whose_removal_changes_the_reading": []
+  },
+  "one_class_at_a_time": {
+   "expense_personal_mixed": {
+    "ci95": [
+     -16.666666666666668,
+     54.31733333333333
+    ],
+    "ci95_bca": [
+     -14.968333333333334,
+     62.49966666666667
+    ],
+    "decision": "not_resolved",
+    "n_a_cheaper": 1,
+    "n_b_cheaper": 2,
+    "n_tied": 27,
+    "n_worlds": 30,
+    "perm_p": 0.4904509549045096,
+    "point": 15.277666666666667,
+    "sign_test_p": 1.0
+   },
+   "scan_ineligible_credit_desc": {
+    "ci95": [
+     150.04033333333334,
+     2151.5453333333335
+    ],
+    "ci95_bca": [
+     251.8853333333333,
+     2431.2819999999997
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 4,
+    "n_b_cheaper": 4,
+    "n_tied": 22,
+    "n_worlds": 30,
+    "perm_p": 0.12738726127387262,
+    "point": 1033.3003333333334,
+    "sign_test_p": 1.0
+   },
+   "scan_personal_expense": {
+    "ci95": [
+     75.634,
+     217.883
+    ],
+    "ci95_bca": [
+     77.57,
+     220.328
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 1,
+    "n_b_cheaper": 14,
+    "n_tied": 15,
+    "n_worlds": 30,
+    "perm_p": 0.0006999300069993001,
+    "point": 145.59033333333332,
+    "sign_test_p": 0.0009765625
+   }
+  },
+  "price_grid": {
+   "aggressive_r1500": {
+    "ci95": [
+     537.3846666666667,
+     6037.346666666666
+    ],
+    "ci95_bca": [
+     825.1286666666667,
+     6806.681333333333
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 6,
+    "n_b_cheaper": 15,
+    "n_tied": 9,
+    "n_worlds": 30,
+    "perm_p": 0.051794820517948204,
+    "point": 2990.0046666666667,
+    "sign_test_p": 0.0783538818359375
+   },
+   "aggressive_r250": {
+    "ci95": [
+     912.802,
+     6278.107
+    ],
+    "ci95_bca": [
+     1186.2473333333332,
+     7054.161000000001
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 3,
+    "n_b_cheaper": 18,
+    "n_tied": 9,
+    "n_worlds": 30,
+    "perm_p": 0.00029997000299970003,
+    "point": 3281.671333333333,
+    "sign_test_p": 0.0014896392822265625
+   },
+   "conservative_r1500": {
+    "ci95": [
+     -392.042,
+     538.0
+    ],
+    "ci95_bca": [
+     -366.7336666666667,
+     565.212
+    ],
+    "decision": "not_resolved",
+    "n_a_cheaper": 6,
+    "n_b_cheaper": 15,
+    "n_tied": 9,
+    "n_worlds": 30,
+    "perm_p": 0.7874212578742126,
+    "point": 67.50033333333333,
+    "sign_test_p": 0.0783538818359375
+   },
+   "conservative_r250": {
+    "ci95": [
+     45.894,
+     743.4026666666666
+    ],
+    "ci95_bca": [
+     88.43966666666667,
+     840.4386666666667
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 6,
+    "n_b_cheaper": 15,
+    "n_tied": 9,
+    "n_worlds": 30,
+    "perm_p": 0.0800919908009199,
+    "point": 359.167,
+    "sign_test_p": 0.0783538818359375
+   },
+   "neutral_r1500": {
+    "ci95": [
+     -88.133,
+     2088.7323333333334
+    ],
+    "ci95_bca": [
+     28.731666666666644,
+     2345.92
+    ],
+    "decision": "not_resolved",
+    "n_a_cheaper": 6,
+    "n_b_cheaper": 15,
+    "n_tied": 9,
+    "n_worlds": 30,
+    "perm_p": 0.128987101289871,
+    "point": 902.5016666666667,
+    "sign_test_p": 0.0783538818359375
+   },
+   "neutral_r250": {
+    "ci95": [
+     298.27066666666667,
+     2325.9476666666665
+    ],
+    "ci95_bca": [
+     399.576,
+     2614.8936666666664
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 5,
+    "n_b_cheaper": 16,
+    "n_tied": 9,
+    "n_worlds": 30,
+    "perm_p": 0.0017998200179982,
+    "point": 1194.1683333333333,
+    "sign_test_p": 0.02660369873046875
+   }
+  },
+  "strict_cap3": {
+   "ci95": [
+    252.677,
+    2299.1983333333333
+   ],
+   "ci95_bca": [
+    358.4796666666667,
+    2606.576
+   ],
+   "decision": "supported_direction",
+   "n_a_cheaper": 7,
+   "n_b_cheaper": 14,
+   "n_tied": 9,
+   "n_worlds": 30,
+   "perm_p": 0.014198580141985802,
+   "point": 1155.7216666666666,
+   "sign_test_p": 0.18924713134765625
+  },
+  "what": "the three semantic classes only: defects and findings of other classes removed from both arms (the slice of D058), then perturbed",
+  "with_every_false_positive_charged": {
+   "r1500": {
+    "ci95": [
+     -2263.575,
+     423.901
+    ],
+    "ci95_bca": [
+     -2151.5956666666666,
+     639.545
+    ],
+    "decision": "not_resolved",
+    "n_a_cheaper": 22,
+    "n_b_cheaper": 7,
+    "n_tied": 1,
+    "n_worlds": 30,
+    "perm_p": 0.16698330166983302,
+    "point": -997.4983333333333,
+    "sign_test_p": 0.008130058646202087
+   },
+   "r250": {
+    "ci95": [
+     -52.98233333333334,
+     2043.2123333333334
+    ],
+    "ci95_bca": [
+     67.53000000000002,
+     2322.2476666666666
+    ],
+    "decision": "not_resolved",
+    "n_a_cheaper": 16,
+    "n_b_cheaper": 13,
+    "n_tied": 1,
+    "n_worlds": 30,
+    "perm_p": 0.12738726127387262,
+    "point": 877.5016666666667,
+    "sign_test_p": 0.711071103811264
+   },
+   "what": "semantic misses of each arm plus the rework price of ALL its false positives, whatever class they name; neutral profile"
+  },
+  "without_one_class": {
+   "expense_personal_mixed": {
+    "ci95": [
+     285.6263333333333,
+     2299.371
+    ],
+    "ci95_bca": [
+     391.47,
+     2604.229
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 5,
+    "n_b_cheaper": 15,
+    "n_tied": 10,
+    "n_worlds": 30,
+    "perm_p": 0.0022997700229977,
+    "point": 1178.8906666666667,
+    "sign_test_p": 0.04138946533203125
+   },
+   "scan_ineligible_credit_desc": {
+    "ci95": [
+     92.067,
+     230.43533333333335
+    ],
+    "ci95_bca": [
+     92.32466666666666,
+     230.696
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 1,
+    "n_b_cheaper": 16,
+    "n_tied": 13,
+    "n_worlds": 30,
+    "perm_p": 0.0004999500049995,
+    "point": 160.868,
+    "sign_test_p": 0.000274658203125
+   },
+   "scan_personal_expense": {
+    "ci95": [
+     159.985,
+     2173.9266666666667
+    ],
+    "ci95_bca": [
+     251.8853333333333,
+     2471.0409999999997
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 5,
+    "n_b_cheaper": 5,
+    "n_tied": 20,
+    "n_worlds": 30,
+    "perm_p": 0.11798820117988201,
+    "point": 1048.578,
+    "sign_test_p": 1.0
+   }
+  },
+  "world_deltas": {
+   "largest_positive_worlds": [
+    {
+     "delta": "10297.32",
+     "seed": 707
+    },
+    {
+     "delta": "9641.69",
+     "seed": 712
+    },
+    {
+     "delta": "7049.55",
+     "seed": 706
+    }
+   ],
+   "n_agent_cheaper": 16,
+   "n_floor_cheaper": 5,
+   "n_tied": 9,
+   "share_of_positive_sum_in_top_3": 0.7310852413942558,
+   "sum_negative": "-1090.70",
+   "sum_positive": "36915.75"
+  }
+ },
+ "status": "post_hoc",
+ "within_class_exposure_of_found_defects": {
+  "per_class": {
+   "expense_personal_mixed": {
+    "agent_found": 2,
+    "defects": 15,
+    "exact_share_of_equal_size_subsets_with_exposure_at_most_found": {
+     "n_at_most_observed": 1,
+     "n_subsets": 105,
+     "share": 0.009523809523809525
+    },
+    "found_exposure": "708.33",
+    "ranks_of_found_by_exposure_ascending": [
+     1,
+     2
+    ]
+   },
+   "scan_ineligible_credit_desc": {
+    "agent_found": 4,
+    "defects": 15,
+    "exact_share_of_equal_size_subsets_with_exposure_at_most_found": {
+     "n_at_most_observed": 944,
+     "n_subsets": 1365,
+     "share": 0.6915750915750916
+    },
+    "found_exposure": "32249.01",
+    "ranks_of_found_by_exposure_ascending": [
+     7,
+     9,
+     12,
+     13
+    ]
+   },
+   "scan_personal_expense": {
+    "agent_found": 14,
+    "defects": 15,
+    "exact_share_of_equal_size_subsets_with_exposure_at_most_found": {
+     "n_at_most_observed": 11,
+     "n_subsets": 15,
+     "share": 0.7333333333333333
+    },
+    "found_exposure": "4617.71",
+    "ranks_of_found_by_exposure_ascending": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "what": "for each semantic class, where the defects the agent found sit when the class's defects are ordered by exposure, and the exact share of subsets of the same size whose exposure is at most theirs. Descriptive; three looks"
+ }
+}

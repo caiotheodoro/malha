@@ -6337,7 +6337,7 @@ then read "pending" again), `results/v22/WRITERS.json` of this wave (D115
 then reads as the lane wrote it and `make writers-check` fails), and the
 wave-6 entry of `results/ci/closing_record.py` with its test change.
 
-## D121 (wave-7 lane `hosted-local-skipcount-reconciliation`) — POST HOC: a skip in a receipt is read under a declared cause; the wave-5 local and hosted receipts differ for two causes, neither in the committed contents (2026-12-02)
+## D127 (wave-7 lane `hosted-local-skipcount-reconciliation`) — POST HOC: a skip in a receipt is read under a declared cause; the wave-5 local and hosted receipts differ for two causes, neither in the committed contents (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

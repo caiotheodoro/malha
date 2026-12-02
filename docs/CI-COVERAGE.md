@@ -212,7 +212,7 @@ and compares every archived file with the blob history has;
 `make ci-archive-status` prints which wave the slot holds at HEAD. The check is
 in the test suite (`tests/test_receipt_archive.py`) and is no step of a tier.
 
-## Reading a skip count (D121)
+## Reading a skip count (D127)
 
 Two receipts of one content hash can record different numbers of skipped
 tests. The number alone is not comparable. `scripts/skip_reconciliation.py`

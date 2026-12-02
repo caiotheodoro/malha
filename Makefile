@@ -270,14 +270,14 @@ ci-archive-check:  ## D112: the archived receipts of earlier waves are the blobs
 ci-archive-status:  ## D112: print which wave the top-level slot of results/ci/ holds and what the gate says of it at HEAD; writes nothing
 	@uv run python results/ci/receipt_index.py status
 
-skip-reconcile:  ## D121: write results/ci/SKIP_RECONCILIATION.{json,md}: every skip of every archived receipt under its declared cause, and why receipts of one content hash skip different tests; about the archive, never HEAD
+skip-reconcile:  ## D127: write results/ci/SKIP_RECONCILIATION.{json,md}: every skip of every archived receipt under its declared cause, and why receipts of one content hash skip different tests; about the archive, never HEAD
 	uv run python scripts/skip_reconciliation.py
 
-skip-reconcile-check:  ## D121: fail on a skip site under tests/ without a declared cause, a receipt skip no site explains, a skip difference the content decides, or a stale rendering (also in the test suite)
+skip-reconcile-check:  ## D127: fail on a skip site under tests/ without a declared cause, a receipt skip no site explains, a skip difference the content decides, or a stale rendering (also in the test suite)
 	@uv run python scripts/skip_reconciliation.py --check
 
 RECEIPTS ?= results/ci/validation_receipt.json results/ci/github_actions_receipt.json results/ci/github_actions_full_receipt.json
-skip-explain:  ## D121: RECEIPTS="a.json b.json": print each skip with its cause and reconcile the receipts against each other and against git; writes nothing
+skip-explain:  ## D127: RECEIPTS="a.json b.json": print each skip with its cause and reconcile the receipts against each other and against git; writes nothing
 	@uv run python scripts/skip_reconciliation.py explain $(RECEIPTS)
 
 FROZEN_BASE ?=

@@ -1,4 +1,4 @@
-"""D121: a skip count in a receipt is read through declared causes, not compared as a number.
+"""D127: a skip count in a receipt is read through declared causes, not compared as a number.
 
 The first block holds the declaration against tests/ itself. The second holds the committed
 reconciliation of the archived receipts against a rebuild. The third feeds the reconciler

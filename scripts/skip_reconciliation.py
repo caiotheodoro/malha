@@ -1,4 +1,4 @@
-"""Why two receipts of the same tree can skip a different number of tests (D121).
+"""Why two receipts of the same tree can skip a different number of tests (D127).
 
 A receipt of scripts/ci_validate.py names each skipped test and the reason pytest gave.
 The count alone is not comparable between receipts: a skip can depend on the committed
@@ -44,7 +44,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D121"
+DECISION = "D127"
 SCHEMA = "malha-skip-reconciliation/1"
 CI_DIR = "results/ci"
 OUT_JSON = f"{CI_DIR}/SKIP_RECONCILIATION.json"

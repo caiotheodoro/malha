@@ -8855,3 +8855,106 @@ head.
 Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
+
+## D144 (wave-9 lane `revenue-field-decision-analysis`) — POST HOC: the revenue-field choice of D136 is measured on what D136 left out (the legacy pool, every loss profile, both paths on every registered world where the fields differ); every committed row whose loss differs between the fields is listed by file and line; one draft per migration path; the lane's reading is computed from stated conditions; nothing is decided, applied or repriced (2026-12-02)
+
+**Status.** Post hoc, exploratory, not registered. No registered number,
+committed row, frozen file, sealed input or protocol-hashed file changes. No
+provider was called. Nothing was tagged, uploaded, deposited, submitted or
+opened as a pull request. The number is the lane's; the integration may
+renumber it (`DECISION` in `scripts/revenue_field_decision_analysis.py` is
+the one place the generated files take it from).
+
+**What was open.** D136 put the choice between the two revenue fields to the
+owner and said what it had not shown: any pool other than the two registered
+designs, any loss profile other than `neutral`, and the effect of an option
+on a world other than the one it priced. Its row counts were read from the
+D124 and D125 reports and no row was scored again. The legacy rows, which
+the same runner priced on the same field, were counted and set aside.
+
+**What was done.** `scripts/revenue_field_decision_analysis.py` writes
+`results/revenue_field_decision/decision_analysis.json`, its rendering
+`docs/REVENUE_FIELD_DECISION_ANALYSIS.md`, and two generated path drafts
+under `migration/revenue_field_paths/`. Figures are generated and are not
+repeated here.
+
+- Worlds. The registered worlds are built in memory by the frozen generator
+  through the D124 script's own function. The legacy pool is built by the
+  source of the tags `prereg-v2` and `v2.1-corrected-artifacts`, read with
+  `git archive` into scratch; the two builds are compared, and the rows that
+  carry a world signature are held to it.
+- Rows. Every committed row of `results/v2/` and `results/v22/` that stores
+  its defects, findings and revenue is scored by the frozen scorer on each
+  field under each loss profile and compared with its stored revenue and
+  stored loss. Each row whose loss differs is listed by file, line and line
+  hash. The difference is also predicted from the missed presentation-priced
+  defects alone and the two are compared. The registered-design part is
+  compared with the D124 report.
+- Legacy contrasts. The `contrasts` block of `results/v2/analysis.json` is
+  recomputed by the functions of `scripts/build_v2_tables.py` on the stored
+  revenue, where it must reproduce the committed block, and on the other
+  field.
+- Paths. W (the contract follows the runner) and C (the runner follows the
+  contract) are the D136 draft's patches applied to scratch copies. Every
+  registered world where the fields differ is emitted, held to the committed
+  pool manifest and priced through both entry points by default and with
+  each flag; the rows are compared with the committed ones.
+
+**What it found.** In the document, sections 2 to 6. In words: the fields
+differ in worlds of the legacy pool too, and the rows that move there move
+by more than the rows of the registered designs do. Every row scored stores
+the pre-injection field. Every difference is that of the missed
+presentation-priced defects and is the same under every profile. The legacy
+contrasts are reproduced on the stored revenue; some points move on the
+other field and each keeps its sign and its reading against zero. Under W
+the default of both entry points gives the committed rows priced; under C
+the runner's default does not give all of them and the flag does. One
+condition written before the run does not hold and stays in the table: the
+head scorer does not give the stored loss of some legacy rows on either
+field. Those rows differ by the rework price of findings the stored row
+counts as false positives and the head scorer does not (D028), and none is
+given on the contract's field only; the reading rests on those two
+conditions instead, and the document says so.
+
+**The resolution.**
+
+1. *Nothing is decided.* The choice is the owner's (D136, resolution 1).
+   `check` fails if `src/malha/eval/revenue.py` or an owner decision file
+   exists, because the report is of the tree before either.
+2. *The lane's reading is a recommendation and is computed.* The same as
+   D136's: K now, W at the next edit of `src/` the owner authorises for
+   another reason. The script withdraws it and says the evidence is
+   insufficient when a condition it rests on fails, or when the paths
+   measured do not separate W from C.
+3. *The path drafts add no patch.* They name the D136 patches by hash, give
+   the measured consequences, the rows each path leaves on the other field,
+   the readers left on the field that stops being the default, the files to
+   rebuild, and a draft of the owner's entry that is marked as a draft and is
+   not in this file.
+
+**What it does not show.** Which field the statute means; no tax
+professional reviewed this. The v1 tables, the error lines and every line
+that does not store its findings. The paths on the legacy pool, under scan
+noise or on an arm that calls a provider. That the rebuilt legacy worlds are
+the directories the rows were priced on, beyond the signature, the defect
+list and the stored revenue of each row. The full suite was not run on a
+patched copy. The D124 and D136 checks that rebuild were not rerun in this
+lane; the script is kept out of the D124 reader list by reading the fields
+through the D124 script's function, and a test holds it to that.
+
+**What is added.** `scripts/revenue_field_decision_analysis.py`,
+`results/revenue_field_decision/decision_analysis.json`,
+`docs/REVENUE_FIELD_DECISION_ANALYSIS.md` (generated),
+`migration/revenue_field_paths/PATH_W.md` and `PATH_C.md` (generated),
+`tests/test_revenue_field_decision_analysis.py`, `make revenue-field-decision`
+and `make revenue-field-decision-check`, one paragraph in `docs/COVERAGE.md`
+and one in `docs/REPRODUCTION.md`. The tests type no figure. The
+decision-range macro of the paper is not regenerated in this lane.
+
+**Reversal.** Delete the script, the test, `results/revenue_field_decision/`,
+`migration/revenue_field_paths/`, the generated document, the two Makefile
+targets and the two prose additions. No other file depends on them and no
+registered number moves either way. If a row that moves is shown to be
+missing from the list, or a legacy world to differ from the one a row was
+priced on, the affected part is withdrawn and rebuilt. If the owner writes a
+decision, it is a new dated entry and this one is not edited.

@@ -112,6 +112,12 @@ file and line, four options, and a migration draft under
 `migration/revenue_field_draft/` that is measured on scratch copies and not
 applied; `make revenue-field-owner-check` rebuilds it.
 
+The legacy pool, the other loss profiles and both paths on every registered
+world where the fields differ (D144):
+`docs/REVENUE_FIELD_DECISION_ANALYSIS.md`; `make revenue-field-decision-check`
+rebuilds it (about two minutes; it needs the tags `prereg-v2` and
+`v2.1-corrected-artifacts` in the clone, `git fetch origin 'refs/tags/*:refs/tags/*'`).
+
 Determinism, as a property rather than a promise:
 
 ```bash

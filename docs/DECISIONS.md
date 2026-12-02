@@ -8856,7 +8856,7 @@ Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
 
-## D144 (wave-9 lane `observe-final-receipt-closure`) — POST HOC: the hosted run of the wave-8 final head is stored and reconciled with the slot receipts of the commit before it; a stale or mismatched run, receipt or slot is refused; nothing historical is rewritten and the wave is not archived (2026-12-02)
+## D145 (wave-9 lane `observe-final-receipt-closure`) — POST HOC: the hosted run of the wave-8 final head is stored and reconciled with the slot receipts of the commit before it; a stale or mismatched run, receipt or slot is refused; nothing historical is rewritten and the wave is not archived (2026-12-02)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,

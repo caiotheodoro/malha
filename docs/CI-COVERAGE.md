@@ -226,7 +226,7 @@ record or a receipt is added to that wave afterwards.
 The closing order ends with commits that change `results/ci/` only, so the
 receipts in the slot name an earlier commit than the last one pushed, and the
 workflow run that the last push starts is in no file of that commit: it
-begins after the push. `results/ci/final_head_evidence.py` (D144) stores that
+begins after the push. `results/ci/final_head_evidence.py` (D145) stores that
 run for a wave whose last commit and run id are pinned in the script:
 `make ci-final-head` reads the run, the uploaded receipts and the remote head
 of the branch once, and writes everything or nothing under

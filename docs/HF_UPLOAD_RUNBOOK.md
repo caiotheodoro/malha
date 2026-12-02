@@ -1,6 +1,6 @@
 # Hugging Face upload: the operator's runbook
 
-`docs/DECISIONS.md` D140. For the person who holds the token. The script is
+`docs/DECISIONS.md` D140, D144. For the person who holds the token. The script is
 `scripts/hf_readiness.py`; its tests are `tests/test_hf_readiness.py`. This page
 types no digest, commit or count: each command below prints them from the committed
 files. Nothing has been uploaded, and no command on this page before step 7 can
@@ -40,8 +40,29 @@ passes, the dry run sends no credential) is about the commit the index named whe
 was measured. The reading accepts that as `lagging` only while the builder did not
 change in between, and the gate then requires the same audit on the folder built
 from the index's commit. When the builder changed in between, the row is `stale`
-and `make hf-offline-proof` is the next command; run it before the source commit of
-the closing order, because its receipt is source.
+and `make hf-offline-proof` is the next command.
+
+How far it lags (D144). `make hf-offline-proof` builds the folder from the commit
+the committed index names at that moment, not from HEAD. Run before
+`make release-refresh`, as D140 advised, it measures the commit of the previous
+index: the section then lags by every source path the wave changed, and the folder
+it audited is not the folder the new index names. A `lagging` row now says which of
+two cases it is:
+
+- `lag minimal`: between the proof's commit and the index's, the only source paths
+  that differ are the two files `make hf-offline-proof` writes. A receipt cannot be
+  closer than that while it is a source path. The order that gives it is
+  `make release-refresh`, commit, `make hf-offline-proof`, commit,
+  `make release-refresh` again: the first index names the commit that is measured,
+  the second names the commit that carries the measurement. Between the two commands
+  the row reads `holds`. This order was not walked on the real tree by the lane of
+  D144; the reading of it is tested on a scratch repository.
+- `lag not minimal`: other source paths moved; the row counts them, names the first
+  ones, and says whether the audited folder and the index's have one
+  commit-invariant digest.
+
+Either case is `lagging`, exits 0 and leaves the audit of the index's folder to
+step 5 and step 6. The lag is information for the operator, not a second gate.
 
 ## The order
 
@@ -53,7 +74,12 @@ Every command is run from the repository root. Steps 1 to 6 write to no remote.
    Exit 2 is a contradiction between committed files; nothing below is safe.
 3. `make hf-readiness-attacks`, `make hf-offline-proof-check` and
    `make hf-cross-gzip-check`: all exit 0. The first shows, on this machine, that
-   each stale-release state in its list moves a row of step 2.
+   each stale-release state in its list moves a row of step 2. Its list has two
+   kinds of line (D144). An attack starts from the committed files and its row must
+   refuse it. A control starts from a refused state it sets up itself, removes the
+   cause, and its row must accept it. A line marked `vacuous` shows nothing (the row
+   had the expected status before the change) and makes the command exit 1, as a
+   line that is `NOT SEEN` does.
 4. `make hf-remote-compare`: the public remotes are as the committed plan recorded
    them (exit 0), or it says what moved. Then the two states no check can tell apart,
    by eye on the dataset page (`docs/HF_OFFLINE_PROOF.md`, "Not caught").

@@ -1,5 +1,8 @@
 """D140: the committed Hugging Face release files read together, the planned commands
 and their credential scope, the stale-release attacks, and the gate that never uploads.
+D144: attacks and controls are told apart, a control starts from a refused state, the
+attacks on git's answer are seen whether or not the committed proof lags, and a lagging
+row says how far.
 
 Nothing here builds the folder, contacts a remote or starts the pinned CLI."""
 from __future__ import annotations
@@ -7,6 +10,7 @@ from __future__ import annotations
 import ast
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -18,6 +22,28 @@ import build_hf_artifacts as hf
 import hf_readiness as rd
 
 PLAN = f"{rd.HF_INDEX}/UPLOAD_PLAN.json"
+MAN = f"{rd.HF_INDEX}/MANIFEST.json"
+ROW = "offline_proof_package_commit"
+# The attacks of D140, by name. D144 changes how three of them are set up and none of what
+# they must show; a name leaving this list is an attack that is no longer made.
+D140_ATTACKS = [
+    "index_of_another_commit", "plan_of_an_older_manifest", "manifest_rebuilt_after_the_plan",
+    "checksums_of_another_build", "plan_page_of_another_plan", "listing_of_another_observation", "offline_plan",
+    "plan_says_uploaded", "receipt_of_an_older_release", "cross_gzip_of_an_older_commit",
+    "cross_gzip_other_invariant", "cross_gzip_other_tar", "cross_gzip_other_archive",
+    "cross_gzip_build_fails_under_a_green_summary", "builder_edited_after_cross_gzip",
+    "builder_edited_after_offline_proof", "receipts_of_different_builders",
+    "proof_row_fails_under_a_green_summary", "proof_row_edited_to_pass", "proof_leaked_the_token",
+    "proof_says_uploaded", "proof_replay_sent_a_credential", "proof_second_build_differed",
+    "proof_of_another_line_of_work", "proof_of_an_older_builder", "proof_commit_unknown_to_git",
+    "proof_at_the_index_commit_with_another_digest", "upload_to_another_repository",
+    "upload_as_a_model_repository", "upload_that_deletes", "upload_to_a_branch", "upload_as_a_pull_request",
+    "upload_of_another_folder", "upload_of_another_commit", "token_on_the_command_line", "token_shaped_string",
+    "login_step", "unpinned_cli", "old_tag_not_pinned", "old_tag_unpinned", "release_tag_pinned_elsewhere",
+    "foreign_tag", "repository_deletion_step", "tag_deletion_step", "second_upload",
+    "shell_after_the_round_trip", "piped_command", "round_trip_of_main", "no_account_check",
+    "release_tag_before_upload",
+]
 
 
 @pytest.fixture(scope="module")
@@ -70,19 +96,114 @@ def test_the_printed_commands_are_the_plans_and_carry_no_credential(files):
 
 def test_every_stale_release_attack_is_seen(files):
     rows = rd.run_attacks(files)
-    assert len(rows) == len(rd.ATTACKS) >= 50 and len({r["name"] for r in rows}) == len(rows)
+    assert len(rows) == len(rd.ATTACKS) and len({r["name"] for r in rows}) == len(rows)
     assert [r["name"] for r in rows if r["applicable"] and not r["seen"]] == []
     base = by_id(rd.consistency(files, dict(rd.CLEAN_GIT)))
-    for r in rows:
+    attacks = [r for r in rows if r["kind"] == "attack"]
+    for r in attacks:
         if not r["applicable"]:
             continue
+        assert r["status_before"] == base[r["row"]]["status"], r["name"]
         # where the committed row holds, the attack is what moved it
         if base[r["row"]]["status"] == "holds":
             assert r["seen"] and not r["vacuous"], r["name"]
-    seen_rows = {r["row"] for r in rows if r["seen"] and not r["vacuous"]}
+    seen_rows = {r["row"] for r in attacks if r["seen"] and not r["vacuous"]}
     # every row of the reading has at least one attack that moves it
     assert {i for i, row in base.items() if row["status"] == "holds"} <= seen_rows | {"index_readable"}
-    assert {r["expected"] for r in rows} == {"fails", "stale", "not_checked", "lagging"}
+    # an attack is a refusal: no attack expects a status the verdict lets through
+    assert {r["expected"] for r in attacks} == {"fails", "stale", "not_checked"}
+
+
+def test_the_attacks_of_d140_are_all_still_made_and_still_refused(files):
+    """D144 reclassified one row as a control and added one; it removed no attack."""
+    assert len(D140_ATTACKS) == len(set(D140_ATTACKS)) >= 50
+    rows = {r["name"]: r for r in rd.run_attacks(files)}
+    assert [n for n, r in rows.items() if r["kind"] == "attack"] == D140_ATTACKS
+    for n in D140_ATTACKS:
+        r = rows[n]
+        assert r["applicable"] and r["seen"] and r["observed"] == r["expected"], n
+        assert rd.verdict([{"status": r["observed"]}]) != "consistent", n
+    assert sorted(rd.CONTROLS) == sorted(n for n, r in rows.items() if r["kind"] == "control")
+    assert "proof_older_with_the_same_builder" in rd.CONTROLS
+
+
+def test_a_control_starts_from_a_refused_state_and_is_never_vacuous(files):
+    """The control of D140 changed nothing and expected the status the committed row
+    already had, so it showed nothing (the wave-8 verifier's `vacuous`). A control now
+    sets up the state its row refuses or reads otherwise, removes the cause, and the row
+    must move; that does not depend on what the committed files say."""
+    rows = {r["name"]: r for r in rd.run_attacks(files) if r["kind"] == "control"}
+    assert set(rows) == set(rd.CONTROLS) and len(rows) >= 2
+    for n, r in rows.items():
+        assert r["applicable"] and r["seen"] and not r["vacuous"], n
+        assert r["status_before"] != r["expected"] and r["row"] == ROW, n
+        # what a control ends in is a state the verdict accepts
+        assert rd.verdict([{"status": r["observed"]}]) == "consistent", n
+    c = rows["proof_older_with_the_same_builder"]
+    assert (c["status_before"], c["observed"]) == ("stale", "lagging")
+    c = rows["proof_measured_again_at_the_index_commit"]
+    assert (c["status_before"], c["observed"]) == ("lagging", "holds")
+
+
+def test_a_control_that_changes_nothing_is_reported_and_fails_the_command(files, monkeypatch):
+    """The form the control had under D140, kept as a fixture: no starting state, no change."""
+    old = ("control_that_changes_nothing", "the proof's commit is an ancestor with the same builders",
+           lambda f, g: rd._proof_elsewhere(f), ROW, "lagging")
+    lagging = dict(files)
+    rd._proof_elsewhere(lagging)
+    monkeypatch.setattr(rd, "ATTACKS", (old,))
+    (r,) = rd.run_attacks(lagging)
+    assert r["vacuous"] and r["status_before"] == r["observed"] == "lagging"
+    assert not rd.attacks_ok([r]) and "vacuous" in rd.render_attacks([r])
+    # a control whose starting state is not refused is vacuous too
+    monkeypatch.setattr(rd, "ATTACKS", ((*old, lambda f, g: rd._proof_elsewhere(f)),))
+    (r,) = rd.run_attacks(files)
+    assert r["kind"] == "control" and r["vacuous"] and not rd.attacks_ok([r])
+    # and one that is not accepted is not seen
+    monkeypatch.setattr(rd, "ATTACKS", ((*old[:4], "holds", rd._git_says(known=False)),))
+    (r,) = rd.run_attacks(files)
+    assert not r["seen"] and not r["vacuous"] and not rd.attacks_ok([r])
+    assert "NOT SEEN" in rd.render_attacks([r])
+
+
+def _with_the_proof(files, where):
+    f = dict(files)
+    if where == "at the index commit":
+        rd._proof_at_the_index_commit(f, None)
+    else:
+        rd._proof_elsewhere(f)
+    same = json.loads(f[rd.OFFLINE_PROOF])["package"]["source"]["commit"] == json.loads(f[MAN])["source"]["commit"]
+    assert same == (where == "at the index commit")
+    return f
+
+
+@pytest.mark.parametrize("where", ["at the index commit", "at an earlier commit"])
+def test_attacks_and_controls_are_seen_in_both_states_of_the_committed_proof(files, where):
+    """After `make hf-offline-proof` the section names the index's commit and the row holds
+    without asking git; after `make release-refresh` it lags. Under D140 the three attacks
+    on git's answer and the control were applied without moving the proof, so with a fresh
+    receipt none of them could be seen. Each now holds in both states."""
+    f = _with_the_proof(files, where)
+    base = by_id(rd.consistency(f, dict(rd.CLEAN_GIT)))
+    assert base[ROW]["status"] == ("holds" if where == "at the index commit" else "lagging")
+    rows = rd.run_attacks(f)
+    on_row = [r for r in rows if r["row"] == ROW]
+    assert {r["name"] for r in on_row} >= {"proof_of_another_line_of_work", "proof_of_an_older_builder",
+                                           "proof_commit_unknown_to_git", *rd.CONTROLS}
+    for r in on_row:
+        assert r["applicable"] and r["seen"] and not r["vacuous"], (where, r["name"], r["status_before"], r["observed"])
+    assert rd.attacks_ok(rows) == rd.attacks_ok(rd.run_attacks(files))
+    out = rd.render_attacks(rows)
+    assert "\nattacks: " in out and "\ncontrols: " in out and "refused" in out and "accepted" in out
+
+
+def test_the_attacks_command_exits_zero_only_when_everything_is_seen(files, capsys):
+    rows = rd.run_attacks(files)
+    assert rd.main(["attacks"]) == (0 if rd.attacks_ok(rows) else 1)
+    assert capsys.readouterr().out.strip() == rd.render_attacks(rows)
+    for flip in ({"seen": False}, {"vacuous": True}, {"applicable": False}):
+        assert not rd.attacks_ok([{"applicable": True, "seen": True, "vacuous": False, **flip}])
+    assert rd.attacks_ok([{"applicable": True, "seen": True, "vacuous": False}])
 
 
 def test_attacks_do_not_touch_the_files_they_are_given(files):
@@ -112,6 +233,107 @@ def test_the_offline_proof_lags_only_behind_the_same_builder(files):
     facts = rd.git_facts(ROOT, proof, src)
     got = by_id(rd.consistency(files, facts))["offline_proof_package_commit"]["status"]
     assert got in ("holds", "lagging", "stale", "not_checked")
+
+
+def _g(repo, *args):
+    return subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+
+
+@pytest.fixture()
+def history(tmp_path):
+    """A scratch repository with the shape of the closing order: P, where the proof is
+    measured; S1, which differs from P by the proof's own output and by layer paths only;
+    S2, where another source path moved too."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _g(repo, "init", "-q")
+    _g(repo, "config", "user.name", "t")           # the scratch repository's own identity (D143)
+    _g(repo, "config", "user.email", "t" + "@example.invalid")
+    _g(repo, "config", "commit.gpgsign", "false")
+
+    def commit(changes):
+        for rel, text in changes.items():
+            (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+            (repo / rel).write_text(text)
+        _g(repo, "add", "-A")
+        _g(repo, "commit", "-q", "-m", "c")
+        return _g(repo, "rev-parse", "HEAD")
+
+    builders = {b: "builder\n" for b in rd.BUILD_BUILDERS}
+    p = commit({**builders, rd.OFFLINE_PROOF: "{}\n", rd.OFFLINE_PROOF_NOTE: "old\n", "README.md": "a\n",
+                f"{rd.HF_INDEX}/MANIFEST.json": "{}\n"})
+    s1 = commit({rd.OFFLINE_PROOF: '{"measured": "P"}\n', rd.OFFLINE_PROOF_NOTE: "new\n",
+                 f"{rd.HF_INDEX}/MANIFEST.json": '{"names": "P"}\n', "results/ci/receipt.json": "{}\n"})
+    s2 = commit({"README.md": "b\n"})
+    return repo, p, s1, s2
+
+
+def test_git_says_which_source_paths_moved_and_layer_paths_do_not_count(history):
+    repo, p, s1, s2 = history
+    f1 = rd.git_facts(repo, p, s1)
+    assert f1["known"] and f1["proof_commit_is_ancestor_of_source"] and f1["builders_that_differ_between_them"] == []
+    # release/ and results/ci/ are layers of D107, not source
+    assert f1["source_paths_that_differ_between_them"] == sorted(rd.PROOF_OUTPUT)
+    f2 = rd.git_facts(repo, p, s2)
+    assert f2["source_paths_that_differ_between_them"] == sorted([*rd.PROOF_OUTPUT, "README.md"])
+    assert rd.git_facts(repo, s2, p)["proof_commit_is_ancestor_of_source"] is False
+    assert rd.source_paths_moved(repo, p, "0" * 40) is None
+    assert rd.git_facts(repo, "0" * 40, s1) == {"known": False}
+
+
+def test_a_lagging_row_says_how_far_it_lags(files, history):
+    """`minimal` only when the proof's own output is all that moved in source; anything
+    else is counted and named, and the row says whether the audited folder is the index's."""
+    repo, p, s1, s2 = history
+    f = _with_the_proof(files, "at an earlier commit")
+    g1, g2 = rd.git_facts(repo, p, s1), rd.git_facts(repo, p, s2)
+    l1, l2 = rd.lag(f, g1), rd.lag(f, g2)
+    assert (l1["kind"], l1["n_other_than_the_proofs_own_output"], l1["commits"]) == ("minimal", 0, "1")
+    assert (l2["kind"], l2["n_other_than_the_proofs_own_output"], l2["first_other_paths"], l2["commits"]) == \
+        ("source_moved", 1, ["README.md"], "2")
+    assert rd.lag(f, dict(rd.CLEAN_GIT))["kind"] == "not_measured" == rd.lag(f, None)["kind"]
+    for g, needle in ((g1, "lag minimal"), (g2, "lag not minimal: 1 source paths"), (dict(rd.CLEAN_GIT), "was not read")):
+        row = by_id(rd.consistency(f, g))[ROW]
+        assert row["status"] == "lagging" and needle in row["detail"] and row["renew"] is None, needle
+        assert "audited by `gate`" in row["detail"]
+    # the two folders are compared by the digest each record carries
+    man = json.loads(f[MAN])["commit_invariant_sha256"]
+    for digest, same in ((man, True), ("0" * 64, False), (None, None)):
+        rd._edit(f, rd.OFFLINE_PROOF, lambda o, d=digest: o["package"].update(commit_invariant_sha256=d))
+        assert rd.lag(f, g1)["folder_contents_equal"] is same
+        assert ("one commit-invariant digest" in by_id(rd.consistency(f, g1))[ROW]["detail"]) == (same is True)
+    # how far a row lags never changes its status: a builder that moved is still stale
+    g2["builders_that_differ_between_them"] = ["scripts/build_release.py"]
+    assert by_id(rd.consistency(f, g2))[ROW]["status"] == "stale"
+
+
+def test_the_reading_of_this_clone_reports_a_lag_only_for_a_lagging_row():
+    rep = rd.read(ROOT)
+    row = by_id(rep["rows"])[ROW]
+    if row["status"] == "lagging":
+        g = rep["offline_proof_lag"]
+        assert g["kind"] in ("minimal", "source_moved", "not_measured")
+        assert g["commits"] == rep["git"]["commits_between"]
+        assert ("lag minimal" in row["detail"]) == (g["kind"] == "minimal")
+        assert ("lag not minimal" in row["detail"]) == (g["kind"] == "source_moved")
+    else:
+        assert rep["offline_proof_lag"] is None
+    if row["status"] == "holds":  # measured from the index's commit: the digests are the manifest's
+        pk = json.loads((ROOT / rd.OFFLINE_PROOF).read_text())["package"]
+        man = json.loads((ROOT / MAN).read_text())
+        assert pk["source"]["commit"] == man["source"]["commit"] == rep["source_commit"]
+        assert pk["commit_invariant_sha256"] == man["commit_invariant_sha256"]
+
+
+def test_the_proofs_own_output_is_source_under_d107():
+    """Why a lag of zero commits cannot be committed: the receipt and its note are in no
+    layer, so a commit that carries a new measurement has another source than the one
+    that was measured."""
+    import hf_offline_proof as op
+    import release_ordering as ro
+    assert rd.PROOF_OUTPUT == (op.RECEIPT, op.NOTE)
+    assert all(ro.layer_of(p) is None for p in rd.PROOF_OUTPUT)
+    assert ro.layer_of(rd.CROSS_GZIP) == "cross_gzip"  # the receipt that can be about the index's commit
 
 
 def test_verdict_and_exit_codes():
@@ -209,7 +431,7 @@ def test_the_runbook_names_the_commands_and_types_no_figure():
     for needle in ("make hf-readiness", "make hf-readiness-attacks", "make hf-commands", "make hf-upload-gate",
                    "make hf-offline-proof", "make hf-cross-gzip-check", "make release-closure-check",
                    "make hf-remote-compare", "HF_PUBLISH_FLAGS=--dry-run", "MALHA_HF_TOKEN_FILE",
-                   "lagging", rd.DECISION):
+                   "lagging", rd.DECISION, rd.ATTACKS_DECISION, "minimal", "control"):
         assert needle in doc, needle
     # no digest, no commit and no count is typed: they are in the files the commands read
     assert not re.search(r"\b[0-9a-f]{12,}\b", doc)

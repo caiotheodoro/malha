@@ -321,7 +321,7 @@ hf-offline-proof-check:  ## D114: re-derive the verdicts of the committed receip
 hf-readiness:  ## D140: read the index, the plan, the cross-gzip receipt and the offline proof together; builds and contacts nothing; exit 0 consistent, 1 stale (names the next command), 2 two files cannot both be true
 	@uv run python scripts/hf_readiness.py check
 
-hf-readiness-attacks:  ## D140: apply each stale-release mutation to a copy of the committed files in memory; exit 0 only if every one is seen
+hf-readiness-attacks:  ## D140, D144: apply each stale-release mutation to a copy of the committed files in memory; exit 0 only if every attack is refused and every control, started from a refused state, is accepted
 	@uv run python scripts/hf_readiness.py attacks
 
 hf-commands:  ## D140: print each planned command with what it writes and the credential it needs; runs none of them

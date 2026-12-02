@@ -22,6 +22,10 @@ nothing:
 `--rebuild` adds the script's own `--check` (about half a minute): the outputs are what
 the committed inputs give now.
 
+Since docs/DECISIONS.md D144 the same five links are held for a second step,
+`scripts/posthoc_h5_counterfactual.py` (two outputs, no paper table; it reads the D126
+artifact, so it runs after the D126 step). `--step` picks one; the default is both.
+
 What this is not. It runs no rebuild step other than, on request, the last one. That
 every step run alone leaves the committed bytes is `make writers-check`; that the whole
 rebuild is byte-identical is `make repro-v22`. No number is read, typed or judged here.
@@ -50,6 +54,24 @@ COMMITTED_ROWS = {
 }
 
 
+# The steps this program holds. `outputs` and `reads` are attributes of the step's own
+# module, so the check follows the script and not a list typed here. `paper_tables` is
+# how many of the outputs (the last ones) paper/malha.tex must read.
+SPECS: dict[str, dict] = {
+    "depth": {
+        "step": STEP, "module": "posthoc_h5_depth", "decision": DECISION,
+        "make": "h5-depth", "paper_tables": 3, "rows": COMMITTED_ROWS,
+        "outputs": lambda m: (m.OUT, m.SUMMARY, m.TABLE_LEDGER, m.TABLE_SWAP, m.MACROS),
+        "reads": lambda m: (m.EPISODES, m.REGISTERED, m.H5_ART, m.DATE_ROWS, m.DATE_ART)},
+    "counterfactual": {
+        "step": "scripts/posthoc_h5_counterfactual.py", "module": "posthoc_h5_counterfactual",
+        "decision": "D144", "make": "h5-counterfactual", "paper_tables": 0,
+        "rows": COMMITTED_ROWS,
+        "outputs": lambda m: (m.OUT, m.SUMMARY),
+        "reads": lambda m: tuple(path for _name, path in m.INPUTS)},
+}
+
+
 def _load(name: str):
     key = f"_malha_{name}"
     if key in sys.modules:
@@ -71,15 +93,19 @@ def tracked(repo: Path, names: list[str]) -> set[str]:
     return {n for n in r.stdout.split("\0") if n}
 
 
-def check(repo: Path = REPO, committed_rows: dict[str, str] | None = None) -> dict:
-    """The findings, as data. `problems` empty means the chain holds."""
-    rows = COMMITTED_ROWS if committed_rows is None else committed_rows
+def check(repo: Path = REPO, committed_rows: dict[str, str] | None = None,
+          spec: str = "depth") -> dict:
+    """The findings for one step of `SPECS`, as data. `problems` empty means the chain
+    holds."""
+    sp = SPECS[spec]
+    STEP, DECISION = sp["step"], sp["decision"]          # this step's, not the module's
+    rows = sp["rows"] if committed_rows is None else committed_rows
     A = _load("audit_v22_writers")
-    P = _load("posthoc_h5_depth")
+    P = _load(sp["module"])
     problems: list[str] = []
     rel = lambda p: p.relative_to(REPO).as_posix()
-    outputs = [rel(p) for p in (P.OUT, P.SUMMARY, P.TABLE_LEDGER, P.TABLE_SWAP, P.MACROS)]
-    reads = sorted(rel(p) for p in (P.EPISODES, P.REGISTERED, P.H5_ART, P.DATE_ROWS, P.DATE_ART))
+    outputs = [rel(p) for p in sp["outputs"](P)]
+    reads = sorted(rel(p) for p in sp["reads"](P))
 
     # 1. one step of the rebuild, and it writes
     text = (repo / A.REBUILD).read_text()
@@ -109,7 +135,7 @@ def check(repo: Path = REPO, committed_rows: dict[str, str] | None = None) -> di
                 problems.append(f"input {e['path']} is missing")
             elif sha(f) != e["sha256"]:
                 problems.append(f"input {e['path']} is not the file the artifact was built "
-                                f"from: rerun `make h5-depth` ({name})")
+                                f"from: rerun `make {sp['make']}` ({name})")
 
     # 4. the writers report is about this rebuild script and gives each output one writer
     rep_path = repo / A.OUT
@@ -161,42 +187,50 @@ def check(repo: Path = REPO, committed_rows: dict[str, str] | None = None) -> di
     if unused:
         problems.append(f"COMMITTED_ROWS names files the step does not read: {unused}")
 
-    # 5. the paper reads the three generated tables
-    tex = (repo / "paper" / "malha.tex").read_text()
-    for n in outputs[2:]:
+    # 5. the paper reads the generated tables (a step may have none)
+    tables = outputs[len(outputs) - sp["paper_tables"]:]
+    tex = (repo / "paper" / "malha.tex").read_text() if tables else ""
+    for n in tables:
         stem = n.removeprefix("paper/").removesuffix(".tex")
         if f"{{{stem}}}" not in tex:
             problems.append(f"paper/malha.tex does not read {stem}")
 
-    return {"checked_by": SCRIPT, "decision": DECISION, "step": STEP, "step_number": at,
+    return {"checked_by": SCRIPT, "decision": DECISION, "spec": spec, "step": STEP,
+            "step_number": at,
             "n_steps": len(steps), "outputs": outputs, "inputs": order, "problems": problems}
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--step", choices=[*SPECS, "all"], default="all",
+                    help="which step's chain to check (default: every one)")
     ap.add_argument("--rebuild", action="store_true",
-                    help=f"also run `{STEP} --check` (about half a minute)")
+                    help="also run each step's `--check` (about half a minute each)")
     ap.add_argument("--json", action="store_true", help="print the findings as JSON")
     a = ap.parse_args(argv)
-    res = check()
-    if a.rebuild and not res["problems"]:
-        r = subprocess.run([sys.executable, str(REPO / STEP), "--check"], cwd=REPO,
-                           check=False, capture_output=True, text=True)
-        if r.returncode != 0:
-            res["problems"].append(f"`{STEP} --check` exited {r.returncode}: "
-                                   f"{(r.stdout + r.stderr).strip()[-400:]}")
-        res["rebuilt_and_compared"] = r.returncode == 0
+    found = []
+    for name in (SPECS if a.step == "all" else [a.step]):
+        res = check(spec=name)
+        if a.rebuild and not res["problems"]:
+            r = subprocess.run([sys.executable, str(REPO / res["step"]), "--check"], cwd=REPO,
+                               check=False, capture_output=True, text=True)
+            if r.returncode != 0:
+                res["problems"].append(f"`{res['step']} --check` exited {r.returncode}: "
+                                       f"{(r.stdout + r.stderr).strip()[-400:]}")
+            res["rebuilt_and_compared"] = r.returncode == 0
+        found.append(res)
     if a.json:
-        print(json.dumps(res, indent=1, sort_keys=True))
-    for p in res["problems"]:
-        print(f"h5 depth chain: {p}", file=sys.stderr)
-    if res["problems"]:
-        return 1
-    if not a.json:
-        print(f"h5 depth chain: ok; step {res['step_number']} of {res['n_steps']}, "
-              f"{len(res['outputs'])} outputs with one writer, {len(res['inputs'])} inputs "
-              f"current" + (", outputs rebuilt and equal" if a.rebuild else ""))
-    return 0
+        print(json.dumps(found[0] if a.step != "all" else found, indent=1, sort_keys=True))
+    bad = False
+    for res in found:
+        for p in res["problems"]:
+            print(f"h5 {res['spec']} chain: {p}", file=sys.stderr)
+        bad = bad or bool(res["problems"])
+        if not res["problems"] and not a.json:
+            print(f"h5 {res['spec']} chain: ok; step {res['step_number']} of {res['n_steps']}, "
+                  f"{len(res['outputs'])} outputs with one writer, {len(res['inputs'])} inputs "
+                  f"current" + (", outputs rebuilt and equal" if a.rebuild else ""))
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

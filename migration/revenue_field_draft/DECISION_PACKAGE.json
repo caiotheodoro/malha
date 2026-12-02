@@ -27,7 +27,7 @@
   "migration/revenue_field_draft/contracts_option_B.patch": "df17c4c8ec19db5549a5b0d0d4e85d37b883eabb4cdd7e1690825a895735bd4c",
   "migration/revenue_field_draft/contracts_option_C.patch": "4c4f2cb25b93b9e02ec01ffb5bd6fdd02b22da16d8248ded2f8ab78cb6e2070d",
   "migration/revenue_field_draft/contracts_option_W.patch": "e911c6b2cb44e304476887f784d27cb54fb1afb1ce789fc1dcd7351d08824c7f",
-  "migration/revenue_field_draft/test_revenue_entry_points.py": "dc2e65774df4404dd0ed8e734d955c4d4522de55e6760993e3dd7b54a51d7048"
+  "migration/revenue_field_draft/test_revenue_entry_points.py": "4162410641573cb70fd3949e0c1c525c633c1060c9db025abae2b8bd96c58352"
  },
  "owner_decision_file": "migration/revenue_field_draft/OWNER_DECISION.json",
  "discrepancy": {

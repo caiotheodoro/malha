@@ -32,6 +32,17 @@ The committed agent rows hold 57 quota error rows between 2026-11-30T07:15:27Z a
 
 The provider names the window it closes. Committed quota rows and probe rows carry 61 such statements (`5-hour`: 53 between 2026-11-30T07:32:16Z and 2026-11-30T07:37:45Z; `weekly`: 8 between 2026-12-01T06:57:24Z and 2026-12-02T04:29:55Z). The last one, at 2026-12-02T04:29:55Z in `results/v22/missing_cells/run_journal.jsonl`, named the `weekly` window and said it resets in 4d 19h: between 2026-12-06T23:59:00Z and 2026-12-07T00:01:00Z, the `retry-after` header of the same response in seconds, which lies inside the interval the message states, give or take 60 s for the unmeasured delay before the journal timestamp. No successful row or probe is committed after it, so the window is closed as far as the tree knows. This is the provider's statement at that moment, not a measurement of the window now: the allowance can be changed on the account. `scripts/v22_missing_cells.py window` compares the statement with the clock (exit 75 before the earliest reset) and `window --probe` asks the provider with one 1-token request per model.
 
+### Do the statements agree with each other
+
+Each statement puts the reset in an interval: its time plus the stated duration, give or take its resolution. Statements about one window whose intervals overlap are one episode, and the episode's interval is their intersection (D131). A statement whose interval does not overlap the others of a window that had not yet reset is counted as conflicting. An episode is live when no request succeeded after its last statement.
+
+| window | statements | conflicting | first | last | reset between | live |
+|---|---|---|---|---|---|---|
+| `5-hour` | 53 | 0 | 2026-11-30T07:32:16Z | 2026-11-30T07:37:45Z | 2026-11-30T10:58:20Z and 2026-11-30T10:59:22Z | no |
+| `weekly` | 8 | 0 | 2026-12-01T06:57:24Z | 2026-12-02T04:29:55Z | 2026-12-06T23:59:00Z and 2026-12-07T00:01:00Z | yes |
+
+The statement that binds a launch is the live episode with the latest reset: the `weekly` window, 2026-12-06T23:59:00Z to 2026-12-07T00:01:00Z. A later statement about a shorter window does not replace it. While it says the window is closed, `scripts/v22_missing_cells.py run` sends nothing and writes nothing (exit 75); `--ignore-window-statement` asks anyway, and an answered `window --probe` supersedes the statement. Agreement between statements shows that the provider counted down to one instant while it was asked. It does not show that the instant will hold: the allowance can be changed on the account.
+
 ### When and how to resume
 
 The last statement puts the reset of the `weekly` window between 2026-12-06T23:59:00Z and 2026-12-07T00:01:00Z. With `WINDOW_WAIT_MAX_MIN=<minutes>` the wrapper sends no request while that statement says the window is closed for longer than the given minutes (exit 75), and otherwise waits until the later bound and then asks once. Without it the wrapper asks at once, as before.
@@ -94,6 +105,14 @@ uv run python scripts/v22_missing_cells.py run --dry-run --max-usd 1  # commands
 uv run python scripts/v22_missing_cells.py window         # the provider's last statement against the clock; exit 75 = closed
 uv run python scripts/v22_missing_cells.py window --probe # one 1-token request per model (needs the credential); journalled
 bash scripts/v22_missing_cells_cloud.sh --cells <id> --max-usd <USD>   # fresh machine, end to end
+```
+
+The controller checks around the guard (D131; no model call, no credential, stub launchers only): the resume manifest in `results/v22/missing_cells/RESUME_MANIFEST.json`, the reconciliation of every post hoc row with the journal in `results/v22/missing_cells/MEASUREMENT_AUDIT.json`, and the negative controls in `results/v22/missing_cells/NEGATIVE_CONTROLS.json`; all three are rendered in `docs/V22_MISSING_CELLS_CONTROLLER.md`.
+
+```bash
+uv run python scripts/v22_missing_cells_controller.py all          # rewrite the three files and the page
+uv run python scripts/v22_missing_cells_controller.py all --check  # exit 1 if one is stale or does not hold
+uv run python scripts/v22_missing_cells_controller.py manifest --against-rev <REV>  # no measured row lost or altered since REV
 ```
 
 ### `vlm/v22_subtle/noisy_scan`: complete

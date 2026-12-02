@@ -1,0 +1,329 @@
+{
+ "controls": [
+  {
+   "expect": {
+    "exit": 0,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0
+   },
+   "holds": true,
+   "id": "dry_run_sends_and_writes_nothing",
+   "kind": "negative",
+   "observed": {
+    "exit": 0,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0
+   },
+   "what": "a dry run with a budget that admits everything"
+  },
+  {
+   "expect": {
+    "exit": 0,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0,
+    "says": "cap_admits_0_of_"
+   },
+   "holds": true,
+   "id": "dry_run_reports_a_cap_that_admits_nothing",
+   "kind": "negative",
+   "observed": {
+    "exit": 0,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0,
+    "says": "cap_admits_0_of_"
+   },
+   "what": "a dry run whose token cap is below one unit at the reference maximum"
+  },
+  {
+   "expect": {
+    "exit": 0,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0,
+    "says": "\"refuses_a_real_run\": true"
+   },
+   "holds": true,
+   "id": "dry_run_inside_a_stated_closed_window_says_so",
+   "kind": "negative",
+   "observed": {
+    "exit": 0,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0,
+    "says": "\"refuses_a_real_run\": true"
+   },
+   "what": "a dry run while the last committed statement says the weekly window is closed"
+  },
+  {
+   "expect": {
+    "exit": 2,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0
+   },
+   "holds": true,
+   "id": "run_without_a_budget_is_refused",
+   "kind": "negative",
+   "observed": {
+    "exit": 2,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0
+   },
+   "what": "a real run with no cap"
+  },
+  {
+   "expect": {
+    "exit": 2,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0
+   },
+   "holds": true,
+   "id": "run_without_the_credential_is_refused",
+   "kind": "negative",
+   "observed": {
+    "exit": 2,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0
+   },
+   "what": "a real run with the credential absent from the environment"
+  },
+  {
+   "expect": {
+    "exit": 2,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0
+   },
+   "holds": true,
+   "id": "run_without_the_pool_is_refused",
+   "kind": "negative",
+   "observed": {
+    "exit": 2,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0
+   },
+   "what": "a real run when the pool worlds of the cell are not on disk"
+  },
+  {
+   "expect": {
+    "exit": 75,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0,
+    "says": "refused_by_window_statement"
+   },
+   "holds": true,
+   "id": "run_inside_a_stated_closed_window_sends_nothing",
+   "kind": "negative",
+   "observed": {
+    "exit": 75,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0,
+    "says": "refused_by_window_statement"
+   },
+   "what": "a real run while the last committed statement says the weekly window is closed"
+  },
+  {
+   "expect": {
+    "exit": 75,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0,
+    "says": "\"window\": \"weekly\""
+   },
+   "holds": true,
+   "id": "a_later_short_window_statement_does_not_hide_the_weekly_one",
+   "kind": "negative",
+   "observed": {
+    "exit": 75,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0,
+    "says": "\"window\": \"weekly\""
+   },
+   "what": "a real run after a later 5-hour statement has expired, the weekly one has not"
+  },
+  {
+   "expect": {
+    "exit": 75,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0,
+    "sleeps": 0
+   },
+   "holds": true,
+   "id": "window_probe_past_the_wait_bound_asks_nothing",
+   "kind": "negative",
+   "observed": {
+    "exit": 75,
+    "files_changed": 0,
+    "journal_rows_written": 0,
+    "launches": 0,
+    "probes": 0,
+    "sleeps": 0
+   },
+   "what": "`window --probe --wait-max-min 0` inside a stated closed window"
+  },
+  {
+   "expect": {
+    "account_id_in_tree": false,
+    "exit": 75,
+    "launches": 0,
+    "probes": 1
+   },
+   "holds": true,
+   "id": "a_refused_probe_stops_before_any_launch",
+   "kind": "negative",
+   "observed": {
+    "account_id_in_tree": false,
+    "exit": 75,
+    "launches": 0,
+    "probes": 1
+   },
+   "what": "a real run whose first probe is refused with a usage-window 429"
+  },
+  {
+   "expect": {
+    "account_id_in_tree": false,
+    "exit": 75,
+    "launches": 1,
+    "probes": 1
+   },
+   "holds": true,
+   "id": "a_usage_window_429_is_not_asked_about_again",
+   "kind": "negative",
+   "observed": {
+    "account_id_in_tree": false,
+    "exit": 75,
+    "launches": 1,
+    "probes": 1
+   },
+   "what": "a launch that ends on 429 rows naming the weekly window"
+  },
+  {
+   "expect": {
+    "audit_holds": true,
+    "exit": 0,
+    "post_hoc_ok_rows": 30,
+    "probes": 1,
+    "resume_violations": 0
+   },
+   "holds": true,
+   "id": "positive_a_journalled_stub_run_passes_audit_and_manifest",
+   "kind": "positive",
+   "observed": {
+    "audit_holds": true,
+    "exit": 0,
+    "post_hoc_ok_rows": 30,
+    "probes": 1,
+    "resume_violations": 0
+   },
+   "what": "a stub run that finishes the cell through the guard"
+  },
+  {
+   "expect": {
+    "exit": 0,
+    "probes": 1
+   },
+   "holds": true,
+   "id": "positive_an_expired_statement_does_not_refuse",
+   "kind": "positive",
+   "observed": {
+    "exit": 0,
+    "probes": 1
+   },
+   "what": "a real stub run after the stated weekly reset"
+  },
+  {
+   "expect": {
+    "audit_holds": false
+   },
+   "holds": true,
+   "id": "audit_catches_a_row_no_launch_wrote",
+   "kind": "negative",
+   "observed": {
+    "audit_holds": false
+   },
+   "what": "a successful-looking row appended to a shard file outside the guard"
+  },
+  {
+   "expect": {
+    "audit_holds": false,
+    "resume_violations_found": true
+   },
+   "holds": true,
+   "id": "audit_and_manifest_catch_an_edited_row",
+   "kind": "negative",
+   "observed": {
+    "audit_holds": false,
+    "resume_violations_found": true
+   },
+   "what": "the token count of one successful row changed after the run"
+  },
+  {
+   "expect": {
+    "audit_holds": false,
+    "resume_violations_found": true
+   },
+   "holds": true,
+   "id": "audit_and_manifest_catch_a_removed_row",
+   "kind": "negative",
+   "observed": {
+    "audit_holds": false,
+    "resume_violations_found": true
+   },
+   "what": "one successful row removed after the run"
+  },
+  {
+   "expect": {
+    "audit_holds": false,
+    "resume_violations_found": true
+   },
+   "holds": true,
+   "id": "audit_and_manifest_catch_a_truncated_journal",
+   "kind": "negative",
+   "observed": {
+    "audit_holds": false,
+    "resume_violations_found": true
+   },
+   "what": "the `end` row of the run removed from the journal"
+  }
+ ],
+ "generated_by": "scripts/v22_missing_cells_controller.py controls",
+ "holds": true,
+ "provider_requests_sent": 0,
+ "schema": "malha.v22.missing_cells.negative_controls/1",
+ "totals": {
+  "controls": 17,
+  "holding": 17,
+  "negative": 15,
+  "positive": 2
+ },
+ "what": "The missing-cells guard and its two checks, run in a temporary tree against stub launchers and stub probes. No provider request, no credential, no pool. The observations are of stubs: they say what the code does, never what the provider does. Times in the scenarios are made up. docs/DECISIONS.md D131."
+}

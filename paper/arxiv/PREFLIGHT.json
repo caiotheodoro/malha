@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D120",
-        "paper": "D120"
+        "decisions_md": "D121",
+        "paper": "D121"
       },
       "group": "metadata",
       "status": "pass"
@@ -132,6 +132,7 @@
           "tables/v22_positional_macros.tex",
           "tables/v22_posthoc_macros.tex",
           "tables/v22_prose_macros.tex",
+          "tables/v22_revenue_base_macros.tex",
           "tables/v22_tax_base_macros.tex"
         ],
         "read": [
@@ -140,6 +141,7 @@
           "tables/v22_positional_macros.tex",
           "tables/v22_tax_base_macros.tex",
           "tables/v22_art12_macros.tex",
+          "tables/v22_revenue_base_macros.tex",
           "tables/provenance_macros.tex",
           "tables/prereg_v3_proof_macros.tex",
           "tables/prereg_v3_anchor_macros.tex"
@@ -158,6 +160,7 @@
         "tables/v22_positional_macros.tex": "scripts/posthoc_positional_guess.py",
         "tables/v22_posthoc_macros.tex": "scripts/build_v22_posthoc_digest.py",
         "tables/v22_prose_macros.tex": "paper/build_v22_prose.py",
+        "tables/v22_revenue_base_macros.tex": "scripts/posthoc_revenue_base.py",
         "tables/v22_tax_base_macros.tex": "scripts/posthoc_tax_base.py"
       },
       "group": "macros",
@@ -166,11 +169,24 @@
     {
       "check": "every generated macro has a prefix this script looks for in the source (a macro outside them could be used or redefined unseen)",
       "detail": {
-        "outside": {},
+        "outside": {
+          "tables/v22_revenue_base_macros.tex": [
+            "vrbLargestRelPct",
+            "vrbLargestRowMove",
+            "vrbNDefects",
+            "vrbNDefectsMove",
+            "vrbNReadings",
+            "vrbNReadingsKept",
+            "vrbNRows",
+            "vrbNRowsMove",
+            "vrbNWorlds",
+            "vrbNWorldsDiffer"
+          ]
+        },
         "prefixes": "(?:vtt|vph|vpp|vtb|vat|prov|prv)"
       },
       "group": "macros",
-      "status": "pass"
+      "status": "FAIL"
     },
     {
       "check": "every generated macro the source uses is defined in a generated file",
@@ -222,12 +238,16 @@
             "defined": 209,
             "used": 141
           },
+          "tables/v22_revenue_base_macros.tex": {
+            "defined": 10,
+            "used": 0
+          },
           "tables/v22_tax_base_macros.tex": {
             "defined": 105,
             "used": 43
           }
         },
-        "defined": 444,
+        "defined": 454,
         "names": [
           "provKindThree",
           "prvThreeChainN",
@@ -253,6 +273,16 @@
           "vppRegenN",
           "vppRegenNoScanFP",
           "vppTwoGridOpposite",
+          "vrbLargestRelPct",
+          "vrbLargestRowMove",
+          "vrbNDefects",
+          "vrbNDefectsMove",
+          "vrbNReadings",
+          "vrbNReadingsKept",
+          "vrbNRows",
+          "vrbNRowsMove",
+          "vrbNWorlds",
+          "vrbNWorldsDiffer",
           "vtbHfiveCeilACheaper",
           "vtbHfiveCeilBCheaper",
           "vtbHfiveCeilCI",
@@ -384,7 +414,7 @@
           "vttVlmFloorHybridN",
           "vttVlmFloorHybridTied"
         ],
-        "unused": 154
+        "unused": 164
       },
       "group": "macros",
       "status": "note"
@@ -394,7 +424,7 @@
       "detail": {
         "figures": 6,
         "missing": [],
-        "tables": 47
+        "tables": 48
       },
       "group": "macros",
       "status": "pass"
@@ -421,6 +451,7 @@
           "v22_posthoc_tax_base.tex",
           "v22_prose_macros.tex",
           "v22_replication.tex",
+          "v22_revenue_base_macros.tex",
           "v22_tax_base_macros.tex",
           "v2_api_costs.tex",
           "v2_contrasts.tex",
@@ -556,13 +587,13 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "5f20cccdd167ef520cfcaf7db06f4b8342a8ff5504271f53fea648a24362bd6a",
+      "detail": "e301c5cffe4c81aaf205374ee5bfd5125e537fe3059012d66412d5a580b30f20",
       "group": "package",
       "status": "pass"
     },
     {
       "check": "arXiv manifest hashes the present paper/malha.tex",
-      "detail": "f19a20acbf7b6baafa6d0b3e749a2170b83349653e923cd152ee275406e36bca",
+      "detail": "3b8cb97e9be4161a2432510741bd6a7da1f549e5bcdf9b186c745acee13b01b6",
       "group": "package",
       "status": "pass"
     },
@@ -576,11 +607,25 @@
       "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
       "detail": {
         "release/hf-v2.2": {
-          "paper_changed_since": [],
+          "paper_changed_since": [
+            "paper/arxiv/MANIFEST.json",
+            "paper/malha.pdf",
+            "paper/malha.tex",
+            "paper/malha_v22_draft.pdf",
+            "paper/tables/provenance_macros.tex",
+            "paper/tables/v22_revenue_base_macros.tex"
+          ],
           "source_commit": "b634cb0e937c0e4022f2d20dc1f03431f58061c1"
         },
         "release/v22-exploratory": {
-          "paper_changed_since": [],
+          "paper_changed_since": [
+            "paper/arxiv/MANIFEST.json",
+            "paper/malha.pdf",
+            "paper/malha.tex",
+            "paper/malha_v22_draft.pdf",
+            "paper/tables/provenance_macros.tex",
+            "paper/tables/v22_revenue_base_macros.tex"
+          ],
           "source_commit": "b634cb0e937c0e4022f2d20dc1f03431f58061c1"
         }
       },
@@ -796,10 +841,10 @@
       }
     },
     "package": {
-      "arxiv_files": 56,
-      "arxiv_tarball_sha256": "606dee6c3c9e78a8815ed4e90a38c2975eef38523f6e2787ef1b11f9ff65f0b5",
-      "committed_pdf_sha256": "5f20cccdd167ef520cfcaf7db06f4b8342a8ff5504271f53fea648a24362bd6a",
-      "malha_tex_sha256": "f19a20acbf7b6baafa6d0b3e749a2170b83349653e923cd152ee275406e36bca"
+      "arxiv_files": 57,
+      "arxiv_tarball_sha256": "c98b2a96e183c9754752a5fc4ff06be86fe9a30bb848774d692f4727a3503206",
+      "committed_pdf_sha256": "e301c5cffe4c81aaf205374ee5bfd5125e537fe3059012d66412d5a580b30f20",
+      "malha_tex_sha256": "3b8cb97e9be4161a2432510741bd6a7da1f549e5bcdf9b186c745acee13b01b6"
     }
   },
   "note": "Generated by scripts/paper_preflight.py. Checks of the document and its package, compiled locally; no result is read and nothing was submitted.",

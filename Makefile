@@ -25,6 +25,7 @@
         seed521-postanchor seed521-postanchor-check \
         seed521-anchor-cause seed521-anchor-cause-check \
         revenue-field revenue-field-check revenue-field-owner revenue-field-owner-check \
+        revenue-field-decision revenue-field-decision-check \
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
         h5-depth h5-depth-check h5-depth-chain-check \
@@ -149,6 +150,12 @@ revenue-field-owner:  ## D136: rebuild the owner's package for the revenue-field
 
 revenue-field-owner-check:  ## D136: the package is what the script writes now, the document is its rendering, no draft patch is applied without an owner decision on file
 	@uv run python scripts/revenue_field_owner_decision.py check
+
+revenue-field-decision:  ## lane revenue-field-decision-analysis: rebuild results/revenue_field_decision/decision_analysis.json, docs/REVENUE_FIELD_DECISION_ANALYSIS.md and the two path drafts under migration/revenue_field_paths/ (legacy pool from the tags' source in scratch, every committed row on both fields, both paths on scratch copies; about two minutes; no pool, no API)
+	@uv run python scripts/revenue_field_decision_analysis.py build
+
+revenue-field-decision-check:  ## same build; write nothing; fail unless the committed report, document and path drafts are what the script writes now and no path is applied or decided
+	@uv run python scripts/revenue_field_decision_analysis.py check
 
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now
 	uv run python scripts/v3_coverage_design.py build --check --workers $${WORKERS:-4}

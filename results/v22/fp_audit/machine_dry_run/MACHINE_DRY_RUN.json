@@ -1,0 +1,818 @@
+{
+ "decision": "D121",
+ "evidential_status": "a program took the review's steps on placeholder codes in a temporary directory that no longer exists. It holds no verdict, is not a review, and says nothing about any claim, any arm or how a person fares with the instrument",
+ "files_opened": {
+  "estimate_was_seen_opening_the_key": false,
+  "files_opened": {
+   "coordinator": [
+    "docs/FP_AUDIT.md",
+    "docs/FP_AUDIT_INSTRUMENT.md",
+    "docs/FP_AUDIT_REVIEWER.md",
+    "results/v22/fp_audit/blind_view/BLIND_VIEW_MANIFEST.json",
+    "results/v22/fp_audit/blind_view/sheet_primary.csv",
+    "results/v22/fp_audit/blind_view/sheet_rehearsal.csv",
+    "results/v22/fp_audit/blind_view/sheet_reliability.csv",
+    "results/v22/fp_audit/evidence/EVIDENCE_MANIFEST.json",
+    "results/v22/fp_audit/evidence/INDEX.md",
+    "results/v22/fp_audit/evidence/evidence.jsonl",
+    "results/v22/fp_audit/evidence/sheets/001_ad5b3b8c74d0.md",
+    "results/v22/fp_audit/evidence/sheets/002_2437063e2465.md",
+    "results/v22/fp_audit/evidence/sheets/003_3398210fd08c.md",
+    "results/v22/fp_audit/evidence/sheets/004_e290685c1c80.md",
+    "results/v22/fp_audit/evidence/sheets/005_412a5aed74e7.md",
+    "results/v22/fp_audit/evidence/sheets/006_e2a1e22b92cf.md",
+    "results/v22/fp_audit/evidence/sheets/007_72c72425a2b8.md",
+    "results/v22/fp_audit/evidence/sheets/008_45e65f30535c.md",
+    "results/v22/fp_audit/evidence/sheets/009_185fda06f295.md",
+    "results/v22/fp_audit/evidence/sheets/010_46bfd53a03a0.md",
+    "results/v22/fp_audit/evidence/sheets/011_dafaa1be9539.md",
+    "results/v22/fp_audit/evidence/sheets/012_5dc38dc27742.md",
+    "results/v22/fp_audit/evidence/sheets/013_28757400c5ad.md",
+    "results/v22/fp_audit/evidence/sheets/014_7402202cc7ae.md",
+    "results/v22/fp_audit/evidence/sheets/015_684566d9c122.md",
+    "results/v22/fp_audit/evidence/sheets/016_9c9b712ac761.md",
+    "results/v22/fp_audit/evidence/sheets/017_1e0ee8e9b9b5.md",
+    "results/v22/fp_audit/evidence/sheets/018_1cecd8d49fbc.md",
+    "results/v22/fp_audit/evidence/sheets/019_c47a7d3e70b1.md",
+    "results/v22/fp_audit/evidence/sheets/020_055098687c51.md",
+    "results/v22/fp_audit/evidence/sheets/021_79519e4e031f.md",
+    "results/v22/fp_audit/evidence/sheets/022_da3e1a2eabe8.md",
+    "results/v22/fp_audit/evidence/sheets/023_35c2ad96b2aa.md",
+    "results/v22/fp_audit/evidence/sheets/024_e62e83c50b37.md",
+    "results/v22/fp_audit/evidence/sheets/025_7993610e873e.md",
+    "results/v22/fp_audit/evidence/sheets/026_24a883cb00bc.md",
+    "results/v22/fp_audit/evidence/sheets/027_6f9690f3c14a.md",
+    "results/v22/fp_audit/evidence/sheets/028_984d2a9ba008.md",
+    "results/v22/fp_audit/evidence/sheets/029_aa895dc69aaa.md",
+    "results/v22/fp_audit/evidence/sheets/030_89532ae252ea.md",
+    "results/v22/fp_audit/evidence/sheets/031_61a8d863808c.md",
+    "results/v22/fp_audit/evidence/sheets/032_b58f9627939c.md",
+    "results/v22/fp_audit/evidence/sheets/033_354d86dbdd71.md",
+    "results/v22/fp_audit/evidence/sheets/034_cf04e9d005f8.md",
+    "results/v22/fp_audit/evidence/sheets/035_d777fb20fc7d.md",
+    "results/v22/fp_audit/evidence/sheets/036_b516e3300f2f.md",
+    "results/v22/fp_audit/evidence/sheets/037_dfcdeac8ffed.md",
+    "results/v22/fp_audit/evidence/sheets/038_2c9dfe61ab23.md",
+    "results/v22/fp_audit/evidence/sheets/039_1ea4a75b70b3.md",
+    "results/v22/fp_audit/evidence/sheets/040_cfa45e251e41.md",
+    "results/v22/fp_audit/evidence/sheets/041_e284cb14df9e.md",
+    "results/v22/fp_audit/evidence/sheets/042_6f73b8a30067.md",
+    "results/v22/fp_audit/evidence/sheets/043_0afc17e68dd3.md",
+    "results/v22/fp_audit/evidence/sheets/044_ba9a8b0ecde0.md",
+    "results/v22/fp_audit/evidence/sheets/045_b5e7f91043bd.md",
+    "results/v22/fp_audit/evidence/sheets/046_1d61602290da.md",
+    "results/v22/fp_audit/evidence/sheets/047_b6df5142615d.md",
+    "results/v22/fp_audit/evidence/sheets/048_ab1ddecea93f.md",
+    "results/v22/fp_audit/evidence/sheets/049_c3520e033f23.md",
+    "results/v22/fp_audit/evidence/sheets/050_4ee627c813e9.md",
+    "results/v22/fp_audit/evidence/sheets/051_cd31f21bdfab.md",
+    "results/v22/fp_audit/evidence/sheets/052_54419a3e6ba0.md",
+    "results/v22/fp_audit/evidence/sheets/053_0650bee3d1aa.md",
+    "results/v22/fp_audit/evidence/sheets/054_808684c2e927.md",
+    "results/v22/fp_audit/evidence/sheets/055_24d69fbc4e99.md",
+    "results/v22/fp_audit/evidence/sheets/056_4ff47fff9013.md",
+    "results/v22/fp_audit/evidence/sheets/057_172bdab6166c.md",
+    "results/v22/fp_audit/evidence/sheets/058_6d182692d366.md",
+    "results/v22/fp_audit/evidence/sheets/059_058411f41c30.md",
+    "results/v22/fp_audit/evidence/sheets/060_2cf588c4503e.md",
+    "results/v22/fp_audit/evidence/sheets/061_f13d0f0d7329.md",
+    "results/v22/fp_audit/evidence/sheets/062_7c0b4f3dfcf9.md",
+    "results/v22/fp_audit/evidence/sheets/063_f1778e749bb7.md",
+    "results/v22/fp_audit/evidence/sheets/064_c8a143326b0b.md",
+    "results/v22/fp_audit/evidence/sheets/065_6f34d82d59c8.md",
+    "results/v22/fp_audit/evidence/sheets/066_28d88391115c.md",
+    "results/v22/fp_audit/evidence/sheets/067_cf37fe77415e.md",
+    "results/v22/fp_audit/evidence/sheets/068_1cf30593ba29.md",
+    "results/v22/fp_audit/evidence/sheets/069_4f54dd7f9b1c.md",
+    "results/v22/fp_audit/evidence/sheets/070_cfe8e9554a65.md",
+    "results/v22/fp_audit/evidence/sheets/071_ac19dd961327.md",
+    "results/v22/fp_audit/evidence/sheets/072_d3d12f42fc36.md",
+    "results/v22/fp_audit/evidence/sheets/073_1af69a355911.md",
+    "results/v22/fp_audit/evidence/sheets/074_4a4d659f0f9e.md",
+    "results/v22/fp_audit/evidence/sheets/075_b5273f7e081b.md",
+    "results/v22/fp_audit/evidence/sheets/076_2d1a522f28cd.md",
+    "results/v22/fp_audit/evidence/sheets/077_8cf594aa5c80.md",
+    "results/v22/fp_audit/evidence/sheets/078_bfb25bf72563.md",
+    "results/v22/fp_audit/evidence/sheets/079_d2a7302189f3.md",
+    "results/v22/fp_audit/evidence/sheets/080_8f9a3287715e.md",
+    "results/v22/fp_audit/evidence/sheets/081_f85cf2f5c8f2.md",
+    "results/v22/fp_audit/evidence/sheets/082_96ad33feb559.md",
+    "results/v22/fp_audit/evidence/sheets/083_d980dd0eddaa.md",
+    "results/v22/fp_audit/evidence/sheets/084_0215bcd15c33.md",
+    "results/v22/fp_audit/evidence/sheets/085_27cff2b22b83.md",
+    "results/v22/fp_audit/evidence/sheets/086_f33de322c8cf.md",
+    "results/v22/fp_audit/evidence/sheets/087_8b5ce073786e.md",
+    "results/v22/fp_audit/evidence/sheets/088_b77605d75c35.md",
+    "results/v22/fp_audit/evidence/sheets/089_67163ba41736.md",
+    "results/v22/fp_audit/evidence/sheets/090_f049313f1ac2.md",
+    "results/v22/fp_audit/evidence/sheets/091_23ab8fae6bf6.md",
+    "results/v22/fp_audit/evidence/sheets/092_3f9d0fa6fb0d.md",
+    "results/v22/fp_audit/evidence/sheets/093_12f69058594e.md",
+    "results/v22/fp_audit/evidence/sheets/094_0b6166588f7c.md",
+    "results/v22/fp_audit/evidence/sheets/095_e40ac2fa35fb.md",
+    "results/v22/fp_audit/evidence/sheets/096_43bd8f7ea972.md",
+    "results/v22/fp_audit/evidence/sheets/097_5b018b05bf50.md",
+    "results/v22/fp_audit/evidence/sheets/098_397e4d90d863.md",
+    "results/v22/fp_audit/evidence/sheets/099_4149727fb5c9.md",
+    "results/v22/fp_audit/evidence/sheets/100_6f4b1a08dac5.md",
+    "results/v22/fp_audit/evidence/sheets/101_30abd0851554.md",
+    "results/v22/fp_audit/evidence/sheets/102_3475fb609040.md",
+    "results/v22/fp_audit/evidence/sheets/103_8dc05c626e80.md",
+    "results/v22/fp_audit/evidence/sheets/104_bb5bd959f02e.md",
+    "results/v22/fp_audit/evidence/sheets/105_43c9a028df6e.md",
+    "results/v22/fp_audit/evidence/sheets/106_bba9505f7c93.md",
+    "results/v22/fp_audit/evidence/sheets/107_fba0143b3fc3.md",
+    "results/v22/fp_audit/evidence/sheets/108_74af331a8639.md",
+    "results/v22/fp_audit/evidence/sheets/109_6f47b53f69b0.md",
+    "results/v22/fp_audit/evidence/sheets/110_cfd06e4eaa74.md",
+    "results/v22/fp_audit/evidence/sheets/111_24ed164292e1.md",
+    "results/v22/fp_audit/evidence/sheets/112_299b53e77dee.md",
+    "results/v22/fp_audit/evidence/sheets/113_94e40f8d6951.md",
+    "results/v22/fp_audit/evidence/sheets/114_98b2b0da811d.md",
+    "results/v22/fp_audit/evidence/sheets/115_a10b0e5cbde4.md",
+    "results/v22/fp_audit/evidence/sheets/116_da75317e2455.md",
+    "results/v22/fp_audit/evidence/sheets/117_eb3af8b6ba46.md",
+    "results/v22/fp_audit/evidence/sheets/118_25d69fb98925.md",
+    "results/v22/fp_audit/evidence/sheets/119_b6b4de1ca87f.md",
+    "results/v22/fp_audit/evidence/sheets/120_5670821f02e2.md",
+    "results/v22/fp_audit/evidence/sheets/121_a3cf215e4863.md",
+    "results/v22/fp_audit/evidence/sheets/122_b246d9d7d349.md",
+    "results/v22/fp_audit/evidence/sheets/123_b43343c456bd.md",
+    "results/v22/fp_audit/evidence/sheets/124_83ab0bf45117.md",
+    "results/v22/fp_audit/evidence/sheets/125_892936d9395c.md",
+    "results/v22/fp_audit/evidence/sheets/126_cdecc964e42b.md",
+    "results/v22/fp_audit/evidence/sheets/127_41b4a7577f95.md",
+    "results/v22/fp_audit/evidence/sheets/128_257cb7ac1799.md",
+    "results/v22/fp_audit/evidence/sheets/129_de65760f4b1d.md",
+    "results/v22/fp_audit/evidence/sheets/130_77de79eb04d1.md",
+    "results/v22/fp_audit/evidence/sheets/131_1d48a2290213.md",
+    "results/v22/fp_audit/evidence/sheets/132_58fbeac42639.md",
+    "results/v22/fp_audit/evidence/sheets/133_4fb99f256447.md",
+    "results/v22/fp_audit/evidence/sheets/134_33c4bcd8aee6.md",
+    "results/v22/fp_audit/evidence/sheets/135_64a9941fd4e1.md",
+    "results/v22/fp_audit/evidence/sheets/136_2c0739fa206e.md",
+    "results/v22/fp_audit/evidence/sheets/137_9eaf57e75801.md",
+    "results/v22/fp_audit/evidence/sheets/138_00b9d1215822.md",
+    "results/v22/fp_audit/evidence/sheets/139_0b8f10e3c479.md",
+    "results/v22/fp_audit/evidence/sheets/140_bad22939493b.md",
+    "results/v22/fp_audit/evidence/sheets/141_b30cc85ae863.md",
+    "results/v22/fp_audit/evidence/sheets/142_325f37213207.md",
+    "results/v22/fp_audit/evidence/sheets/143_1aa519bcb069.md",
+    "results/v22/fp_audit/evidence/sheets/144_64a92f19e9c0.md",
+    "results/v22/fp_audit/evidence/sheets/145_ce537ba20b0d.md",
+    "results/v22/fp_audit/evidence/sheets/146_0402627e9c64.md",
+    "results/v22/fp_audit/evidence/sheets/147_9881ac2e6abf.md",
+    "results/v22/fp_audit/evidence/sheets/148_47b5f5519c94.md",
+    "results/v22/fp_audit/evidence/sheets/149_4684f9340d7c.md",
+    "results/v22/fp_audit/evidence/sheets/150_4791bfc5a1a6.md",
+    "results/v22/fp_audit/evidence/sheets/151_0641205dcbe6.md",
+    "results/v22/fp_audit/evidence/sheets/152_5a852c9352b5.md",
+    "results/v22/fp_audit/evidence/sheets/153_5dc2b04d62e7.md",
+    "results/v22/fp_audit/evidence/sheets/154_bc6ead9fe670.md",
+    "results/v22/fp_audit/evidence/sheets/155_e65e0cbcc5e1.md",
+    "results/v22/fp_audit/evidence/sheets/156_071674f518e3.md",
+    "results/v22/fp_audit/evidence/sheets/157_7c5fabd357c6.md",
+    "results/v22/fp_audit/evidence/sheets/158_c27d40af189a.md",
+    "results/v22/fp_audit/evidence/sheets/159_67ae59a93c0d.md",
+    "results/v22/fp_audit/evidence/sheets/160_2269a0031c1a.md",
+    "results/v22/fp_audit/evidence/sheets/161_a3f67b3d460c.md",
+    "results/v22/fp_audit/evidence/sheets/162_ca5c9600750d.md",
+    "results/v22/fp_audit/evidence/sheets/163_61d3c513b0bc.md",
+    "results/v22/fp_audit/evidence/sheets/164_6a1bf1328fdc.md",
+    "results/v22/fp_audit/evidence/sheets/165_ff422b204b90.md",
+    "results/v22/fp_audit/evidence/sheets/166_37a294002bbe.md",
+    "results/v22/fp_audit/evidence/sheets/167_c8a529669a1e.md",
+    "results/v22/fp_audit/evidence/sheets/168_b12433e93c53.md",
+    "results/v22/fp_audit/evidence/sheets/169_6d209bff18b9.md",
+    "results/v22/fp_audit/evidence/sheets/170_c8f1ffb9323c.md",
+    "results/v22/fp_audit/evidence/sheets/171_b3275dabe391.md",
+    "results/v22/fp_audit/evidence/sheets/172_92527f45c6dd.md",
+    "results/v22/fp_audit/evidence/sheets/173_e2d3764c33aa.md",
+    "results/v22/fp_audit/evidence/sheets/174_651ea878abef.md",
+    "results/v22/fp_audit/evidence/sheets/175_9635136821e7.md",
+    "results/v22/fp_audit/evidence/sheets/176_b8d7df5f3181.md",
+    "results/v22/fp_audit/evidence/sheets/177_e2f93024f76a.md",
+    "results/v22/fp_audit/evidence/sheets/178_fa94adc695c1.md",
+    "results/v22/fp_audit/evidence/sheets/179_a0e4bea0ad5f.md",
+    "results/v22/fp_audit/evidence/sheets/180_218e5fd3aa94.md",
+    "results/v22/fp_audit/evidence/sheets/181_7cdfa80e0c85.md",
+    "results/v22/fp_audit/evidence/sheets/182_28e16be3ad5e.md",
+    "results/v22/fp_audit/evidence/sheets/183_93c5df56c191.md",
+    "results/v22/fp_audit/evidence/sheets/184_e0d6d08346cc.md",
+    "results/v22/fp_audit/evidence/sheets/185_32613d6cb172.md",
+    "results/v22/fp_audit/evidence/sheets/186_4c784c029026.md",
+    "results/v22/fp_audit/evidence/sheets/187_c84c777e91c8.md",
+    "results/v22/fp_audit/evidence/sheets/188_f87f2a5eb8a1.md",
+    "results/v22/fp_audit/evidence/sheets/189_6c2e8527ff59.md",
+    "results/v22/fp_audit/evidence/sheets/190_04c37f85bee1.md",
+    "results/v22/fp_audit/evidence/sheets/191_e89a334eca58.md",
+    "results/v22/fp_audit/evidence/sheets/192_fbb1326ba251.md",
+    "results/v22/fp_audit/evidence/sheets/193_4fadff570c7e.md",
+    "results/v22/fp_audit/evidence/sheets/194_8b7b3359202a.md",
+    "results/v22/fp_audit/evidence/sheets/195_09f0f430b45c.md",
+    "results/v22/fp_audit/evidence/sheets/196_504653746663.md",
+    "results/v22/fp_audit/evidence/sheets/197_7bde164b996e.md",
+    "results/v22/fp_audit/evidence/sheets/198_222accf55e55.md",
+    "results/v22/fp_audit/evidence/sheets/199_ac78fb441662.md",
+    "results/v22/fp_audit/evidence/sheets/200_e858823da0fe.md",
+    "results/v22/fp_audit/evidence/sheets/201_d42e1cc88710.md",
+    "results/v22/fp_audit/evidence/sheets/202_d1e8bcaca8f1.md",
+    "results/v22/fp_audit/evidence/sheets/203_d856ada47fff.md",
+    "results/v22/fp_audit/evidence/sheets/204_ea198260be92.md",
+    "results/v22/fp_audit/evidence/sheets/205_5cb4106a5032.md",
+    "results/v22/fp_audit/evidence/sheets/206_4d03c2676898.md",
+    "results/v22/fp_audit/evidence/sheets/207_d26a6dc620e7.md",
+    "results/v22/fp_audit/evidence/sheets/208_929aa9fa4b56.md",
+    "results/v22/fp_audit/evidence/sheets/209_7e9d3ba55dc4.md",
+    "results/v22/fp_audit/evidence/sheets/210_d214d042e91e.md",
+    "results/v22/fp_audit/evidence/sheets/211_f2edcd8b534e.md",
+    "results/v22/fp_audit/evidence/sheets/212_1f6881f5d6fe.md",
+    "results/v22/fp_audit/evidence/sheets/213_0c0ad503b609.md",
+    "results/v22/fp_audit/evidence/sheets/214_f7864286196d.md",
+    "results/v22/fp_audit/evidence/sheets/215_5c9580801635.md",
+    "results/v22/fp_audit/evidence/sheets/216_86bc71e1b5c6.md",
+    "results/v22/fp_audit/evidence/sheets/217_bf6d64ca2782.md",
+    "results/v22/fp_audit/evidence/sheets/218_832a3cf13575.md",
+    "results/v22/fp_audit/fp_population.jsonl",
+    "results/v22/fp_audit/instrument/LIVE_IMAGE_CHECK.json",
+    "results/v22/fp_audit/instrument/checklists.jsonl",
+    "results/v22/fp_audit/protocol/ISSUED_PIN.json",
+    "results/v22/fp_audit/rehearsal/REHEARSAL_MANIFEST.json",
+    "results/v22/fp_audit/rehearsal/evidence.jsonl",
+    "results/v22/fp_audit/rehearsal/sheet_rehearsal.csv",
+    "results/v22/fp_audit/rehearsal/sheets/001_262205336dd7.md",
+    "results/v22/fp_audit/rehearsal/sheets/002_6df98250d0da.md",
+    "results/v22/fp_audit/rehearsal/sheets/003_bc0b9000367e.md",
+    "results/v22/fp_audit/rehearsal/sheets/004_aeeb163afc47.md",
+    "results/v22/fp_audit/rehearsal/sheets/005_9b12e56c9a0c.md",
+    "results/v22/fp_audit/rehearsal/sheets/006_a5af49af08a3.md",
+    "results/v22/fp_audit/rehearsal/sheets/007_4d16e6232bc3.md",
+    "results/v22/fp_audit/rehearsal/sheets/008_369d3ffcc2b4.md",
+    "results/v22/fp_audit/sheets/key.csv",
+    "results/v22/fp_audit/sheets/sheet_primary.csv",
+    "results/v22/fp_audit/sheets/sheet_reliability.csv",
+    "scripts/build_v22_fp_audit.py",
+    "scripts/build_v22_fp_evidence.py",
+    "scripts/build_v22_fp_rehearsal.py",
+    "scripts/check_v22_fp_verdicts.py",
+    "scripts/fp_blind_view.py",
+    "scripts/fp_blind_view_audit.py",
+    "scripts/fp_blinding_audit.py",
+    "scripts/fp_protocol.py",
+    "scripts/fp_review.py"
+   ],
+   "rater": [
+    "results/v22/fp_audit/evidence/evidence.jsonl",
+    "results/v22/fp_audit/sheets/sheet_primary.csv",
+    "results/v22/fp_audit/sheets/sheet_reliability.csv"
+   ]
+  },
+  "forbidden_files_opened": {
+   "coordinator": [
+    "results/v22/fp_audit/fp_population.jsonl",
+    "results/v22/fp_audit/sheets/key.csv"
+   ],
+   "rater": []
+  },
+  "how": "a Python audit hook on `open`, switched on for one pattern (`mixed`) from before its first step; paths under the repository",
+  "must_not_open": [
+   "results/v22/fp_audit/REPORT.md",
+   "results/v22/fp_audit/blind_view/BLIND_VIEW_AUDIT.json",
+   "results/v22/fp_audit/blind_view/BLIND_VIEW_AUDIT.md",
+   "results/v22/fp_audit/blinding/BLINDING_AUDIT.json",
+   "results/v22/fp_audit/blinding/BLINDING_AUDIT.md",
+   "results/v22/fp_audit/fp_audit.json",
+   "results/v22/fp_audit/fp_population.jsonl",
+   "results/v22/fp_audit/sheets/key.csv",
+   "any path with a `truth` directory",
+   "any defects.json or world.json"
+  ],
+  "n_files_opened": {
+   "coordinator": 255,
+   "estimate": 4,
+   "rater": 3
+  },
+  "ok": false,
+  "phases": {
+   "coordinator": "intake, lock, worksheet, reconciliation check, closure (S09 to S13)",
+   "estimate": "scripts/build_v22_fp_audit.py reading the temporary directory (S14)",
+   "rater": "review loop, attestation, origin guess (S05 to S08)"
+  }
+ },
+ "generated_by": "scripts/fp_machine_dry_run.py",
+ "instrument_unchanged": "no file of fp_protocol.INSTRUMENT_FILES is edited by this entry; the protocol hash is the one in protocol/PROTOCOL_MANIFEST.json",
+ "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "kind": "machine_dry_run",
+ "limits": [
+  "The codes are functions of an item id. Nothing here is evidence about a claim.",
+  "The trail is tamper-evident, not immutable: a file cut at the end or rewritten whole with every hash recomputed verifies on its own. Those two are caught only against the entry count and head hash kept elsewhere (here: this record, in git).",
+  "The trail is not a step of the protocol: no handout names it and `fp_protocol.py close` does not read it. Adding it changes the protocol hash and needs its own entry.",
+  "The opened-files list covers Python `open` in this process for one pattern. It does not cover what a person opens.",
+  "An unresolved disagreement does not stop a closure; the closure records how many were left. Whether that is wanted is the owner's call."
+ ],
+ "n_checks": 69,
+ "n_checks_ok": 69,
+ "n_scenarios": 6,
+ "n_scenarios_ok": 6,
+ "ok": false,
+ "placeholders": {
+  "adjudicator": "dryrun_third",
+  "codes": "a function of the item id (and for two patterns of nothing at all); the claim, the key and the population are not inputs",
+  "dates": {
+   "attest": "2000-01-02",
+   "close": "2000-01-05",
+   "lock": "2000-01-03",
+   "resolve": "2000-01-04",
+   "review": "2000-01-01"
+  },
+  "label_on_every_row_attestation_and_trail_entry": "DRY RUN placeholder written by scripts/fp_machine_dry_run.py; not a verdict, not a review, no person judged anything",
+  "not_recorded": [
+   "a code",
+   "a count of codes",
+   "a count of disagreements",
+   "an agreement statistic",
+   "an estimate",
+   "a guess",
+   "an item id"
+  ],
+  "raters": [
+   "dryrun_first",
+   "dryrun_second"
+  ]
+ },
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "repository_left_as_it_was": true,
+ "scenarios": {
+  "agree": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "the second sheet holds the pattern's code for every row of the reliability sheet",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the lock names every reliability item as shared and exactly the items on which the two sheets differ as disagreements",
+     "ok": true
+    },
+    {
+     "check": "disagreements are what the pattern forces (none)",
+     "ok": true
+    },
+    {
+     "check": "the worksheet has one row per disagreement, in the lock's order, with each rater's code as filed",
+     "ok": true
+    },
+    {
+     "check": "the reconciliation check finds no error, every disagreement is resolved, and the independent sheets and guesses have the locked bytes",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "the agreement entry is over every shared item and is what the pattern forces",
+     "ok": true
+    }
+   ],
+   "observed": [],
+   "ok": true,
+   "raters": [
+    "dryrun_first",
+    "dryrun_second"
+   ],
+   "trail": {
+    "head_sha256": "c129a70393dc78ea4731100ca86d024be2754940e9a5df1465f61d54bda4991b",
+    "n_entries": 12
+   },
+   "trail_problems": [],
+   "what": "the second rater's code is the first rater's on every shared item"
+  },
+  "mixed": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "the second sheet holds the pattern's code for every row of the reliability sheet",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the lock names every reliability item as shared and exactly the items on which the two sheets differ as disagreements",
+     "ok": true
+    },
+    {
+     "check": "disagreements are what the pattern forces (some)",
+     "ok": true
+    },
+    {
+     "check": "the worksheet has one row per disagreement, in the lock's order, with each rater's code as filed",
+     "ok": true
+    },
+    {
+     "check": "a resolution that is neither rater's code is accepted and flagged on every row (R01)",
+     "ok": true
+    },
+    {
+     "check": "resolutions that all go to one rater are accepted and flagged (R02)",
+     "ok": true
+    },
+    {
+     "check": "a row left blank is counted as unresolved and flagged (R03), not an error",
+     "ok": true
+    },
+    {
+     "check": "the reconciliation check finds no error, every disagreement is resolved, and the independent sheets and guesses have the locked bytes",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "the agreement entry is over every shared item and is what the pattern forces",
+     "ok": true
+    }
+   ],
+   "observed": [
+    {
+     "holds": true,
+     "what": "a review with an unresolved disagreement can be closed; the closure records the number left unresolved"
+    }
+   ],
+   "ok": true,
+   "raters": [
+    "dryrun_first",
+    "dryrun_second"
+   ],
+   "trail": {
+    "head_sha256": "31e76828e6ce85c4f867a66b0d9de66cf33443f9d7f37dd0dce70bf456da433f",
+    "n_entries": 12
+   },
+   "trail_problems": [],
+   "what": "each rater's code is a hash of a fixed string, the rater id and the item id (the pattern of D116)"
+  },
+  "one_code_defensible": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "the second sheet holds the pattern's code for every row of the reliability sheet",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the lock names every reliability item as shared and exactly the items on which the two sheets differ as disagreements",
+     "ok": true
+    },
+    {
+     "check": "disagreements are what the pattern forces (none)",
+     "ok": true
+    },
+    {
+     "check": "the worksheet has one row per disagreement, in the lock's order, with each rater's code as filed",
+     "ok": true
+    },
+    {
+     "check": "the reconciliation check finds no error, every disagreement is resolved, and the independent sheets and guesses have the locked bytes",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "the agreement entry is over every shared item and is what the pattern forces",
+     "ok": true
+    },
+    {
+     "check": "every cell's share of defensible claims is what one code for every item forces",
+     "ok": true
+    }
+   ],
+   "observed": [],
+   "ok": true,
+   "raters": [
+    "dryrun_first",
+    "dryrun_second"
+   ],
+   "trail": {
+    "head_sha256": "3bb6e8cfe19393a019aaba9db9757d18366f4e4dc5f47cef73dbe4cf97fa5d8e",
+    "n_entries": 12
+   },
+   "trail_problems": [],
+   "what": "both raters give every item the same code, one the codebook marks as defensible"
+  },
+  "one_code_not_defensible": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "the second sheet holds the pattern's code for every row of the reliability sheet",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the lock names every reliability item as shared and exactly the items on which the two sheets differ as disagreements",
+     "ok": true
+    },
+    {
+     "check": "disagreements are what the pattern forces (none)",
+     "ok": true
+    },
+    {
+     "check": "the worksheet has one row per disagreement, in the lock's order, with each rater's code as filed",
+     "ok": true
+    },
+    {
+     "check": "the reconciliation check finds no error, every disagreement is resolved, and the independent sheets and guesses have the locked bytes",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "the agreement entry is over every shared item and is what the pattern forces",
+     "ok": true
+    },
+    {
+     "check": "every cell's share of defensible claims is what one code for every item forces",
+     "ok": true
+    }
+   ],
+   "observed": [],
+   "ok": true,
+   "raters": [
+    "dryrun_first",
+    "dryrun_second"
+   ],
+   "trail": {
+    "head_sha256": "75a6b10381bbf88aba1dcd90fe1d96ba21bebf70ad0df11419715c1613d9157b",
+    "n_entries": 12
+   },
+   "trail_problems": [],
+   "what": "both raters give every item the same code, one the codebook marks as not defensible"
+  },
+  "oppose": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "the second sheet holds the pattern's code for every row of the reliability sheet",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the lock names every reliability item as shared and exactly the items on which the two sheets differ as disagreements",
+     "ok": true
+    },
+    {
+     "check": "disagreements are what the pattern forces (all)",
+     "ok": true
+    },
+    {
+     "check": "the worksheet has one row per disagreement, in the lock's order, with each rater's code as filed",
+     "ok": true
+    },
+    {
+     "check": "a resolution that is neither rater's code is accepted and flagged on every row (R01)",
+     "ok": true
+    },
+    {
+     "check": "resolutions that all go to one rater are accepted and flagged (R02)",
+     "ok": true
+    },
+    {
+     "check": "a row left blank is counted as unresolved and flagged (R03), not an error",
+     "ok": true
+    },
+    {
+     "check": "the reconciliation check finds no error, every disagreement is resolved, and the independent sheets and guesses have the locked bytes",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "the agreement entry is over every shared item and is what the pattern forces",
+     "ok": true
+    }
+   ],
+   "observed": [
+    {
+     "holds": true,
+     "what": "a review with an unresolved disagreement can be closed; the closure records the number left unresolved"
+    }
+   ],
+   "ok": true,
+   "raters": [
+    "dryrun_first",
+    "dryrun_second"
+   ],
+   "trail": {
+    "head_sha256": "ecabb1175be88b256cdc41b42cc288a35156ce22ed174efb951a11ff5ed536a9",
+    "n_entries": 12
+   },
+   "trail_problems": [],
+   "what": "the second rater's code is the next code of the codebook after the first rater's, on every shared item"
+  },
+  "single": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "one rater: the estimator reports no agreement entry",
+     "ok": true
+    }
+   ],
+   "observed": [],
+   "ok": true,
+   "raters": [
+    "dryrun_first"
+   ],
+   "trail": {
+    "head_sha256": "9b5541f39e813526a12b8faf17c04e78665c3a78ce2a345c98ed3c62359500d4",
+    "n_entries": 6
+   },
+   "trail_problems": [],
+   "what": "one rater only, the hash pattern; no second sheet, no lock"
+  }
+ },
+ "schema": "malha-v22-fp-machine-dry-run-1",
+ "status": "post_hoc",
+ "trail": {
+  "alterations": [
+   {
+    "alteration": "change a field of one entry",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "id": "T01"
+   },
+   {
+    "alteration": "change a recorded file hash",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "id": "T02"
+   },
+   {
+    "alteration": "remove an entry from the middle",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "id": "T03"
+   },
+   {
+    "alteration": "swap two neighbouring entries",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "id": "T04"
+   },
+   {
+    "alteration": "append an entry that does not follow the head",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "id": "T05"
+   },
+   {
+    "alteration": "start the chain from another protocol and pin, every hash recomputed",
+    "caught_from_the_file_alone": false,
+    "caught_with_the_anchor": false,
+    "id": "T06"
+   },
+   {
+    "alteration": "record other bytes for a frozen file in a later entry, every hash recomputed",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "id": "T07"
+   },
+   {
+    "alteration": "cut the last entry off",
+    "caught_from_the_file_alone": false,
+    "caught_with_the_anchor": true,
+    "id": "T08"
+   },
+   {
+    "alteration": "change an entry and recompute every hash after it",
+    "caught_from_the_file_alone": false,
+    "caught_with_the_anchor": true,
+    "id": "T09"
+   }
+  ],
+  "anchor": {
+   "head_sha256": "31e76828e6ce85c4f867a66b0d9de66cf33443f9d7f37dd0dce70bf456da433f",
+   "n_entries": 12
+  },
+  "every_entry_is_labelled_a_dry_run": true,
+  "file": "results/v22/fp_audit/machine_dry_run/AUDIT_TRAIL.jsonl",
+  "genesis": "SHA-256 of the trail schema, the protocol hash, the issued pin's hash and the dry-run label",
+  "genesis_sha256": "35508eefbb0b9c0911fad5876e3e03ec85dac136e4866efc8d83dfaf6e95ef48",
+  "holds_no_code": true,
+  "n_alterations": 9,
+  "n_caught_from_the_file_alone": 6,
+  "n_caught_with_the_anchor": 8,
+  "ok": false,
+  "problems": [],
+  "scenario": "mixed",
+  "schema": "malha-v22-fp-trail-1",
+  "steps_in_order": [
+   "S05",
+   "S06",
+   "S07",
+   "S08",
+   "S07",
+   "S08",
+   "S09",
+   "S10",
+   "S11",
+   "S12",
+   "S13",
+   "S14"
+  ]
+ }
+}

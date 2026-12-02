@@ -2,13 +2,13 @@
  "schema": "malha-prereg-v3-owner-observation/1",
  "kind": "postflight",
  "tag": "prereg-v3",
- "observed_at_utc": "2026-12-01T10:45:09Z",
+ "observed_at_utc": "2026-12-02T07:17:48Z",
  "observed_at_utc_note": "the clock of the machine that ran the check; an observation, not evidence about the registration",
  "remote": "github.com/caiotheodoro/malha",
- "observed_from_head": "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+ "observed_from_head": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a",
  "remote_refs": {
-  "n": 63,
-  "sha256": "17cb70013b3370d28c0d090505668a0c853f16bb0e2aef2e55fee3222828af20",
+  "n": 88,
+  "sha256": "090ec4ed4aca51f41001f29653c383b0a97c902ee060ebe608da7fbf87565673",
   "tags": {
    "refs/tags/prereg-v1": "8a531f4d346ef300845828744dcf0dfd003b493d",
    "refs/tags/prereg-v2": "9de307d04462dc33d93711a3ddf264432558d656",
@@ -21,7 +21,7 @@
   {
    "id": "remote_read",
    "ok": true,
-   "detail": "63 refs"
+   "detail": "88 refs"
   },
   {
    "id": "tag_is_recorded_or_absent",
@@ -36,7 +36,7 @@
   {
    "id": "no_ref_rewritten",
    "ok": true,
-   "detail": "63 refs of the snapshot unchanged or advanced (0 fast-forwards)"
+   "detail": "88 refs of the snapshot unchanged or advanced (0 fast-forwards)"
   },
   {
    "id": "fetched_objects_are_recorded",

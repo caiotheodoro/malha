@@ -145,6 +145,10 @@ SITES = (
     ("tests/test_prereg_v3_owner_package.py", "needs_git", "needs git and a clone", "git_absent"),
     ("tests/test_prereg_v3_owner_package.py", "rebuilt",
      "the public ref that holds two files of the closure is not fetched here", "closure_object_not_fetched"),
+    # the wave-8 execution pack (lane `preregv3-owner-execution-pack`): the same two causes
+    ("tests/test_prereg_v3_execution_pack.py", "needs_git", "needs git and a clone", "git_absent"),
+    ("tests/test_prereg_v3_execution_pack.py", "test_guarded_push_and_rollback_against_a_scratch_remote",
+     "the public ref that holds two files of the closure is not fetched here", "closure_object_not_fetched"),
     ("tests/test_prereg_v3_proof.py", "test_hand_computed_blob_identifiers_are_gits",
      "needs the git binary and a clone", "git_absent"),
     ("tests/test_prereg_v3_proof.py", "test_object_code_on_real_tags_of_this_clone",

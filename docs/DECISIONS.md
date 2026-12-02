@@ -8449,3 +8449,103 @@ under `results/v22/missing_cells/`, and rerun
 without reverting anything. If a later probe shows that a window reopened
 before the interval its statements gave, the refusal inside a stated window
 becomes opt-in by a dated entry and the default returns to asking.
+
+## D139 (wave-8 lane `preregv3-owner-execution-pack`) — POST HOC: the owner's push of the recorded `prereg-v3` tag gets an execution pack: the object checked by hand, the exact command, a guard that refuses anything else, the state of the records, and a rollback; the remote was read again and has no such tag; nothing is pushed and nothing is decided (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
+sealed result input and no earlier entry of this file. No episode was run or
+rescored and no result number changes. **No tag was created, signed, moved,
+deleted or pushed on any repository other than scratch directories on disk,
+no history was rewritten, no date was set by hand, no owner decision was
+written.** Hashes, counts and times are in the generated files named below,
+not here. The wave-7 verifier's blocking finding (the head not closed under
+D107) is not this lane's and is not touched by it.
+
+- **What D117 left.** D117 made the decision one page with a preflight and a
+  postflight. Five things about carrying it out were still prose or absent:
+  comparing a repository with the recorded object needed git and a rebuild;
+  the owner's command had a placeholder for the remote and had only been run
+  inside a test of the package; nothing said which records of the tree change
+  after a push and which had; "can it be undone" was one sentence; and
+  nothing but that sentence stood between a tag made today and the remote.
+- **The object, by hand.** `scripts/prereg_v3_execution_pack.py verify-object`
+  recomputes the recorded tag object from the bytes in the D103 closure with
+  the standard library: the tag hashes to the recorded identifier, names the
+  recorded commit under the registered name, the commit has the recorded tree
+  and one parent that is a root, neither carries a signature, and every
+  object of the closure hashes to its identifier. The pack carries the
+  SHA-256 of the tag's bytes and four one-line commands with what each
+  prints, so the comparison can be made in any repository without this
+  tree's code; `--repo` runs it.
+- **The command.** The pack writes the owner's command in full: the remote is
+  the one the committed tag audit names, there is one refspec with the
+  registered name on both sides, and no option that sends another ref or
+  overwrites one. A rehearsal with `--dry-run` comes first. `lint-command`
+  refuses any other shape, and `check` runs it over the pack's own command.
+  `stage` runs the D117 preflight, rebuilds the tag into an empty directory,
+  installs the guard there and writes the remote's refs beside it; it prints
+  the commands only on go.
+- **The guard.** A `pre-push` hook, installed in the staged repository by
+  `stage` and in a working clone by `install-guard`. It does not judge a push
+  that does not name the registered tag. One that does is refused unless the
+  object is the recorded one, it goes alone, the remote has no tag of that
+  name, and a valid owner decision to push is on file. A deletion of the name
+  is refused unless a variable holds the recorded identifier. `check` also
+  reads every program under `Makefile`, `scripts/`, `.github/` and `src/` for
+  a call that pushes, makes a tag or writes a ref; one site is found, the
+  D103 rebuild into a directory it has just made, and it is declared.
+- **Where the records stand.** The pack derives one migration state from the
+  committed files and lists the steps in order with who does each and which
+  one writes to the remote (one does, and it is the owner's). The state in
+  force is `not_started`. A record that has the tag on the remote without a
+  valid decision, or a tag of that name that is another object, is
+  `inconsistent` and fails the gate.
+- **Rollback.** For each state the pack says what is undone and how; after a
+  push it is the deletion of the one name by the owner and `verify-rollback`,
+  which reads the remote and fails if the name is still there or any other
+  ref of the snapshot was deleted or rewritten. The pack lists what a
+  rollback does not undo: copies made meanwhile, the objects served by
+  identifier, the hosting service's log, the committed decision. History is
+  not rewritten in either direction.
+- **Rehearsed on disk only.** `tests/test_prereg_v3_execution_pack.py` runs
+  the sequence against a scratch bare repository with a decision marked as a
+  test fixture and kept outside the tree: the hook refuses the recorded
+  object without a decision, a tag made today under the name, and the
+  recorded object sent with a second ref; the rehearsal sends nothing; the
+  command prints the line the pack says and the remote lists the two lines
+  the pack says; the deletion is refused without the variable and, with it,
+  leaves the other ref where it was.
+- **The remote was read again.** `stage` and `postflight` were run once
+  against the public remote from this lane's head and rewrote
+  `results/provenance/prereg_v3_owner_preflight.json` and
+  `results/provenance/prereg_v3_owner_postflight.json`: every preflight check
+  passes except the owner decision, so the verdict is no-go; the tag is not
+  on the remote, the earlier registration tags are where the audit saw them,
+  and no ref of the snapshot changed between the two readings. The D117
+  package was rebuilt for the new observations.
+- **Limits.** A hook is a local file: `--no-verify`, another clone or another
+  machine is not stopped by it, and it cannot tell who wrote the decision
+  file. A tag that reached the remote some other way is seen by the
+  postflight and the tag audit afterwards, not prevented. The scan reads call
+  sites by name and shape, not what a program does at run time, and it does
+  not read `tests/`. The migration state reads committed files, not the
+  remote. The observations are one machine's reading on one day. **None of
+  this dates the registration:** a push would add the day the remote
+  receives the tag, which is after the measurements, and the evidence level
+  is the same before a push, after it and after a rollback. Two skip sites
+  of the new test are declared for the D127 gate and its rendering was
+  rebuilt. The decision-range macro and the tag statement (D073) were
+  regenerated for this entry; the PDFs, the arXiv manifest and the release
+  indexes were not rebuilt on this lane.
+
+Reversal clause: to withdraw the pack, delete
+`scripts/prereg_v3_execution_pack.py`, its test,
+`results/provenance/prereg_v3_execution_pack.json`,
+`docs/PREREG_V3_EXECUTION_PACK.md`, the `Makefile` lines, the two rows in
+`scripts/skip_reconciliation.py`, and the paragraphs that name this entry in
+`docs/PREREG_V3_TAG_RUNBOOK.md` and `docs/PROVENANCE.md`; D117 and its
+package are untouched by that, and the two observation files may stay as the
+later reading they are. Keep this entry in every case. If the owner pushes,
+declines or rolls back, that is reported in a new entry; this one is not
+edited to say it.

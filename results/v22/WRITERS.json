@@ -6,7 +6,7 @@
  "n_files_written": 128,
  "n_steps": 27,
  "rebuild_script": "scripts/rebuild_v22.sh",
- "rebuild_script_sha256": "5c14f336caeea2b865068d7df87e61a50e21611e071f925575c597c9a1c1ae13",
+ "rebuild_script_sha256": "ca4f2ce4a844295ecdcb0071883746db1661775bd7e1bcd8b65737e52815f883",
  "schema": "malha-v22-writers-1",
  "scope": [
   "results",

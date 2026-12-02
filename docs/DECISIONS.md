@@ -7517,7 +7517,7 @@ in the files under `results/ci/`; the outcome of the closing run is in
   `frontier-quota-measurement-hardening`, `hf-release-candidate-closure`.
 - **What was not merged.** `fp-blind-review-dryrun`: its committed record
   says the dry run did not pass, it adds no test, target or entry, and its
-  own report says not to cite it as passing. `release-order-w6-closure`: it
+  own report calls it partial and not a checkpoint. `release-order-w6-closure`: it
   rewrote the layer files of D107 for its own head; every merge above
   changes what those files are built from, so they are rebuilt once at the
   integrated head and the lane's copies are not taken. Its remark that the
@@ -7583,6 +7583,13 @@ in the files under `results/ci/`; the outcome of the closing run is in
 - **One test constant renamed.** `tests/test_receipt_archive.py` used `w7`
   as its example of a wave the closing-record script does not know. It now
   uses another name. Every assertion about an archived wave is unchanged.
+- **Skip sites of one lane declared in another's list.** D127 requires
+  every skip under `tests/` to be declared with a cause in
+  `scripts/skip_reconciliation.py`. The tests of the D121/D122 lane hold
+  six skips the D127 lane could not have seen. They are declared here: five
+  under causes D127 already has, one under a cause added for it
+  (`artifact_names_no_case`, on the content axis, so it cannot differ
+  between two receipts of one content hash). The check was not relaxed.
 - **Two prefixes in one pattern.** D125 and D126 each added a macro prefix
   to `MACRO_PREFIX` of `scripts/paper_preflight.py`; the merged pattern
   holds both.

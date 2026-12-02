@@ -113,6 +113,13 @@ CAUSES = {
         "hosted": "the same on every runner: it depends on the tree",
         "local_fresh_clone": "the same on every runner",
     },
+    # added at the wave-7 integration (D130) for one site of the D122 lane's tests
+    "artifact_names_no_case": {
+        "axis": "content",
+        "what": "a committed artifact lists no case of the kind the test needs to pick one from",
+        "hosted": "the same on every runner: it depends on the tree",
+        "local_fresh_clone": "the same on every runner",
+    },
 }
 
 # (file, enclosing function or assigned name, reason with `*` for each formatted part, cause)
@@ -162,6 +169,20 @@ SITES = (
      "history_absent"),
     ("tests/test_v3x_seed521_overlay.py", "test_protocol_was_committed_before_the_report", "history not available (shallow or uncommitted)",
      "history_absent"),
+    # sites of the D121/D122 lane's tests, declared at the wave-7 integration (D130): the
+    # lane that wrote them and the lane that wrote this list did not see each other
+    ("tests/test_v3x_migration_check.py", "test_protocol_was_committed_before_the_report",
+     "history not available (shallow or uncommitted)", "history_absent"),
+    ("tests/test_v3x_migration_check.py", "test_pinned_tests_file_is_for_the_committed_patches",
+     "migration/gen3_draft/PINNED_TESTS.json not built", "artifact_not_committed"),
+    ("tests/test_v3x_seed521_postanchor.py", "art",
+     "results/v3x_seed521/ADOPTION_POSTANCHOR.json is not built yet", "artifact_not_committed"),
+    ("tests/test_v3x_seed521_postanchor.py", "test_protocol_was_committed_before_the_artifact",
+     "history not available (shallow or uncommitted)", "history_absent"),
+    ("tests/test_v3x_seed521_postanchor.py", "test_one_world_the_artifact_names_is_priced_by_both_inputs",
+     "the artifact names no frozen world whose loss depends on the input", "artifact_names_no_case"),
+    ("tests/test_v3x_seed521_postanchor.py", "test_overlay_files_equal_the_blobs_of_the_merged_branch",
+     "history not available (shallow, or the merge was flattened)", "history_absent"),
 )
 
 

@@ -6,7 +6,7 @@ compared here: these are checks of the document and its package.
 
 - Source `paper/malha.tex`: sha256 `3b8cb97e9be4161a2432510741bd6a7da1f549e5bcdf9b186c745acee13b01b6`
 - Committed `paper/malha.pdf`: sha256 `e301c5cffe4c81aaf205374ee5bfd5125e537fe3059012d66412d5a580b30f20`
-- arXiv source package (`paper/arxiv/MANIFEST.json`): 57 files, tarball sha256 `c98b2a96e183c9754752a5fc4ff06be86fe9a30bb848774d692f4727a3503206`
+- arXiv source package (`paper/arxiv/MANIFEST.json`): 57 files, tarball sha256 `ef0b5a024739400d3daaf8913c3f89b8aafc7cbd9730a97c4b889bfdd51a4513`
 - Built: 57 pages, 6 figures, 38 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
 

@@ -754,61 +754,154 @@ def summary_md(h: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
+# guards: the directions `docs/DECISIONS.md` D150 states in words
+# ---------------------------------------------------------------------------
+# One entry per stated direction. `kind` says what sort of reading it is, and so what
+# moves it (see `GUARD_KINDS`); `message` is what the build prints when it no longer
+# holds; `holds` reads the artifact as written and nothing else. Since the entry that
+# introduces `scripts/posthoc_h5_guard_sensitivity.py`:
+#   - a field a guard reads that is absent, null or of another type is that guard not
+#     holding (named in the message), not a traceback;
+#   - a count guard does not hold over an empty slice (no date defect, no world);
+#   - the sentence "under each of the four intervals" has a guard of its own.
+# No guard was removed or loosened, and none can be switched off in a build that writes.
+GUARD_KINDS = {
+    "cell_fact": ("an exact count over the defects or worlds of this cell; one defect or "
+                  "one world reading otherwise is enough to move it"),
+    "interval_reading": ("the reading of a resampled interval against zero; it moves when "
+                         "an end of the interval crosses zero"),
+    "point_or_bound": ("the sign of a point or an end of a ratio's interval against a "
+                       "stated threshold"),
+}
+GUARD_ROUTE = (
+    "A guard that does not hold means docs/DECISIONS.md D150 states a direction this build "
+    "no longer gives. Nothing is written. The readings stay post hoc either way and the "
+    "registered H5 is not touched. The route is a new dated entry that states the new "
+    "reading and changes the guard with it; `--no-guards` prints the summary and the "
+    "guards that fail and writes nothing.")
+SEM_INTERVALS = ("percentile", "bca", "stratified_by_scan_class_signature",
+                 "stratified_by_date_defect_presence")
+
+
+def _guard_table() -> list[dict]:
+    N = lambda h: h["normalisation_only"]
+    SR = lambda h: N(h)["stamps"]["reworded"]
+    SO = lambda h: N(h)["stamps"]["original"]
+    TM = lambda h: N(h)["decomposition"]["terms"]
+    SH = lambda h: N(h)["decomposition"]["shares"]
+    AN = lambda h: h["class_excluded"]["against_normalisation_only"]
+    SM = lambda h: h["semantic_only"]
+    RA = lambda h: SM(h)["recall_under_both_wordings"]["agent"]
+    g = lambda i, kind, message, holds: {"id": i, "kind": kind, "message": message,
+                                         "holds": holds}
+    return [
+        g("stamps_none_to_all", "cell_fact",
+          "normalisation no longer takes the frozen rule from none to all reworded stamps",
+          lambda h: SR(h)["defects"] > 0 and SR(h)["frozen_rule_fires_as_printed"] == 0
+          and SR(h)["frozen_rule_fires_after_normalisation"] == SR(h)["defects"]),
+        g("normalised_rule_is_tolerant_floor", "cell_fact",
+          "the rule after normalisation no longer agrees with the tolerant floor",
+          lambda h: SR(h)["defects"] > 0
+          and SR(h)["after_normalisation_agrees_with_tolerant_floor"] == SR(h)["defects"]),
+        g("original_stamps_untouched", "cell_fact",
+          "the normalisation changes an original stamp, or the rule as printed "
+          "disagrees with the frozen floor there",
+          lambda h: SO(h)["defects"] > 0 and SO(h)["stamps_changed_by_normalisation"] == 0
+          and SO(h)["as_printed_agrees_with_frozen_floor"] == SO(h)["defects"]),
+        g("parser_term_excludes_zero", "interval_reading",
+          "the parser term no longer excludes zero",
+          lambda h: TM(h)["parser_term"]["decision"] == "supported_direction"),
+        g("residual_unresolved_negative", "interval_reading",
+          "the residual is no longer unresolved with a negative point",
+          lambda h: TM(h)["residual"]["decision"] == "not_resolved"
+          and TM(h)["residual"]["point"] < 0),
+        g("parser_share_point_above_one", "point_or_bound",
+          "the parser term is no longer larger than the registered margin",
+          lambda h: SH(h)["parser_term_over_registered_margin"]["point"] > 1),
+        g("parser_share_lower_end_above_half", "point_or_bound",
+          "the parser term's share interval no longer sits above one half",
+          lambda h: SH(h)["parser_term_over_registered_margin"]["ci95"][0] > 0.5),
+        g("semantic_recall_term_positive", "interval_reading",
+          "recall on the semantic classes is no longer positive in the residual",
+          lambda h: TM(h)["residual_recall_semantic"]["decision"] == "supported_direction"),
+        g("other_recall_term_against_agent", "interval_reading",
+          "recall on the classes not reworded no longer goes against the agent",
+          lambda h: TM(h)["residual_recall_other"]["decision"] == "opposite_direction"),
+        g("semantic_over_parser_upper_end_below_one", "point_or_bound",
+          "the semantic recall term is no longer smaller than the parser term",
+          lambda h: SH(h)["semantic_recall_over_parser_term"]["ci95"][1] < 1),
+        g("exclusion_equals_normalisation_every_world", "cell_fact",
+          "class exclusion and normalisation no longer agree in every world",
+          lambda h: AN(h)["n_worlds"] > 0 and AN(h)["n_worlds_equal"] == AN(h)["n_worlds"]),
+        g("date_class_only_class_that_changes_reading", "cell_fact",
+          "the date class is no longer the one class whose exclusion changes the reading",
+          lambda h: h["class_excluded"][
+              "classes_whose_exclusion_changes_the_registered_reading"] == [SURFACE]),
+        g("semantic_slice_favours_agent", "interval_reading",
+          "the semantic slice no longer favours the agent",
+          lambda h: SM(h)["decision_by_interval"]["percentile"] == "supported_direction"),
+        g("semantic_slice_every_interval", "interval_reading",
+          "the semantic slice no longer favours the agent under each of the four intervals",
+          lambda h: all(SM(h)["decision_by_interval"][k] == "supported_direction"
+                        for k in SEM_INTERVALS)),
+        g("floor_recovers_no_semantic_defect", "cell_fact",
+          "the frozen floor recovers a reworded semantic defect",
+          lambda h: SM(h)["accounting"]["terms"]["floor_recovered_exposure"]["point"] == 0),
+        g("semantic_recall_by_exposure_lower", "interval_reading",
+          "the agent's semantic recall by exposure is no longer lower under rewording",
+          lambda h: RA(h)["exposure"]["change_reworded_minus_original"]["reading"]
+          == "lower_under_rewording"),
+        g("semantic_recall_by_count_point_lower", "point_or_bound",
+          "the agent's semantic recall by count is no longer lower under rewording",
+          lambda h: RA(h)["count"]["change_reworded_minus_original"]["point"] < 0),
+    ]
+
+
+GUARDS = _guard_table()
+
+
+def guard_report(h: dict) -> list[dict]:
+    """Every guard on one artifact: whether it holds, and when a field it reads is
+    absent or malformed, which (the guard then does not hold)."""
+    out = []
+    for g in GUARDS:
+        unreadable = None
+        try:
+            ok = g["holds"](h)
+            if not isinstance(ok, bool):
+                ok, unreadable = False, f"not a truth value: {type(ok).__name__}"
+        except (KeyError, IndexError, TypeError, ValueError, AttributeError) as e:
+            ok, unreadable = False, f"{type(e).__name__}: {e}"
+        out.append({"id": g["id"], "kind": g["kind"], "message": g["message"],
+                    "holds": ok, "unreadable": unreadable})
+    return out
+
+
 def guards(h: dict) -> list[str]:
     """The directions `docs/DECISIONS.md` D150 states in words. A build that no longer
     gives them stops here, so the entry cannot stay in place over other numbers."""
-    bad = []
-    n, x, s = h["normalisation_only"], h["class_excluded"], h["semantic_only"]
-    sr, so = n["stamps"]["reworded"], n["stamps"]["original"]
-    t = n["decomposition"]["terms"]
-    sh = n["decomposition"]["shares"]
-    if sr["frozen_rule_fires_as_printed"] or \
-            sr["frozen_rule_fires_after_normalisation"] != sr["defects"]:
-        bad.append("normalisation no longer takes the frozen rule from none to all reworded stamps")
-    if sr["after_normalisation_agrees_with_tolerant_floor"] != sr["defects"]:
-        bad.append("the rule after normalisation no longer agrees with the tolerant floor")
-    if so["stamps_changed_by_normalisation"] or \
-            so["as_printed_agrees_with_frozen_floor"] != so["defects"]:
-        bad.append("the normalisation changes an original stamp, or the rule as printed "
-                   "disagrees with the frozen floor there")
-    if t["parser_term"]["decision"] != "supported_direction":
-        bad.append("the parser term no longer excludes zero")
-    if t["residual"]["decision"] != "not_resolved" or not t["residual"]["point"] < 0:
-        bad.append("the residual is no longer unresolved with a negative point")
-    if not sh["parser_term_over_registered_margin"]["point"] > 1:
-        bad.append("the parser term is no longer larger than the registered margin")
-    if not sh["parser_term_over_registered_margin"]["ci95"][0] > 0.5:
-        bad.append("the parser term's share interval no longer sits above one half")
-    if t["residual_recall_semantic"]["decision"] != "supported_direction":
-        bad.append("recall on the semantic classes is no longer positive in the residual")
-    if t["residual_recall_other"]["decision"] != "opposite_direction":
-        bad.append("recall on the classes not reworded no longer goes against the agent")
-    if not sh["semantic_recall_over_parser_term"]["ci95"][1] < 1:
-        bad.append("the semantic recall term is no longer smaller than the parser term")
-    an = x["against_normalisation_only"]
-    if an["n_worlds_equal"] != an["n_worlds"]:
-        bad.append("class exclusion and normalisation no longer agree in every world")
-    if x["classes_whose_exclusion_changes_the_registered_reading"] != [SURFACE]:
-        bad.append("the date class is no longer the one class whose exclusion changes the reading")
-    if s["decision_by_interval"]["percentile"] != "supported_direction":
-        bad.append("the semantic slice no longer favours the agent")
-    ac = s["accounting"]["terms"]
-    if ac["floor_recovered_exposure"]["point"] != 0:
-        bad.append("the frozen floor recovers a reworded semantic defect")
-    ra = s["recall_under_both_wordings"]["agent"]
-    if ra["exposure"]["change_reworded_minus_original"]["reading"] != "lower_under_rewording":
-        bad.append("the agent's semantic recall by exposure is no longer lower under rewording")
-    if not ra["count"]["change_reworded_minus_original"]["point"] < 0:
-        bad.append("the agent's semantic recall by count is no longer lower under rewording")
-    return bad
+    return [r["message"] + (f" (the field it reads is unreadable: {r['unreadable']})"
+                            if r["unreadable"] else "")
+            for r in guard_report(h) if not r["holds"]]
+
+
+def guard_failure_text(report: list[dict]) -> str:
+    """What a stopped build prints: each failing guard with its id and kind, then the route."""
+    bad = [r for r in report if not r["holds"]]
+    lines = ["prose guard: " + "; ".join(
+        r["message"] + (f" (the field it reads is unreadable: {r['unreadable']})"
+                        if r["unreadable"] else "") for r in bad)]
+    lines += [f"  - {r['id']} [{r['kind']}: {GUARD_KINDS[r['kind']]}]" for r in bad]
+    lines.append(GUARD_ROUTE)
+    return "\n".join(lines)
 
 
 def outputs() -> dict[Path, str]:
     text = P._json(analyse())
     h = json.loads(text)
-    bad = guards(h)
-    if bad:
-        raise SystemExit("prose guard: " + "; ".join(bad))
+    report = guard_report(h)
+    if not all(r["holds"] for r in report):
+        raise SystemExit(guard_failure_text(report))
     return {OUT: text, SUMMARY: summary_md(h)}
 
 

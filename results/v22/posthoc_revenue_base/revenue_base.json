@@ -1,0 +1,1013 @@
+{
+  "committed_neutral_loss_reproduced_on_the_registered_figure": 3150,
+  "committed_rows": {
+    "v22": {
+      "by_arm_and_noise": [
+        {
+          "arm": "agent_v2_fixed+glm-flash",
+          "noise": "clean",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "agent_v2_fixed+glm-flash",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "agent_v2_vlm+glm-flash",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "agent_v2_vlm_book4+glm-flash",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "file_as_is",
+          "noise": "clean",
+          "rows": 60,
+          "rows_that_move": 1,
+          "seeds": [
+            658
+          ]
+        },
+        {
+          "arm": "file_as_is",
+          "noise": "mild_scan",
+          "rows": 60,
+          "rows_that_move": 1,
+          "seeds": [
+            658
+          ]
+        },
+        {
+          "arm": "file_as_is",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 1,
+          "seeds": [
+            658
+          ]
+        },
+        {
+          "arm": "flag_everything",
+          "noise": "clean",
+          "rows": 60,
+          "rows_that_move": 1,
+          "seeds": [
+            658
+          ]
+        },
+        {
+          "arm": "flag_everything",
+          "noise": "mild_scan",
+          "rows": 60,
+          "rows_that_move": 1,
+          "seeds": [
+            658
+          ]
+        },
+        {
+          "arm": "flag_everything",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 1,
+          "seeds": [
+            658
+          ]
+        },
+        {
+          "arm": "malha_rules",
+          "noise": "clean",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "malha_rules",
+          "noise": "mild_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "malha_rules",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "malha_rules_book4",
+          "noise": "clean",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "malha_rules_book4",
+          "noise": "mild_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "malha_rules_book4",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules",
+          "noise": "clean",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules",
+          "noise": "mild_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4",
+          "noise": "clean",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4",
+          "noise": "mild_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_deskew",
+          "noise": "clean",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_deskew",
+          "noise": "mild_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_deskew",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_reocr",
+          "noise": "clean",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_reocr",
+          "noise": "mild_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_reocr",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_vlm",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_deskew",
+          "noise": "clean",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_deskew",
+          "noise": "mild_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_deskew",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_reocr",
+          "noise": "clean",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_reocr",
+          "noise": "mild_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_reocr",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_vlm",
+          "noise": "noisy_scan",
+          "rows": 60,
+          "rows_that_move": 0,
+          "seeds": []
+        }
+      ],
+      "largest_move_brl": "1.74",
+      "rows": 2160,
+      "rows_whose_loss_moves": 6,
+      "worlds_with_a_row_that_moves": [
+        658
+      ]
+    },
+    "v22_subtle": {
+      "by_arm_and_noise": [
+        {
+          "arm": "agent_v2_fixed+glm-flash",
+          "noise": "clean",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "file_as_is",
+          "noise": "clean",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "file_as_is",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "file_as_is",
+          "noise": "noisy_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "flag_everything",
+          "noise": "clean",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "flag_everything",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "flag_everything",
+          "noise": "noisy_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "malha_rules",
+          "noise": "clean",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "malha_rules",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "malha_rules",
+          "noise": "noisy_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "malha_rules_book4",
+          "noise": "clean",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "malha_rules_book4",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "malha_rules_book4",
+          "noise": "noisy_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules",
+          "noise": "clean",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules",
+          "noise": "noisy_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4",
+          "noise": "clean",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4",
+          "noise": "noisy_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_deskew",
+          "noise": "clean",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_deskew",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_deskew",
+          "noise": "noisy_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_reocr",
+          "noise": "clean",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_reocr",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_reocr",
+          "noise": "noisy_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_book4_vlm",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_deskew",
+          "noise": "clean",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_deskew",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_deskew",
+          "noise": "noisy_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_reocr",
+          "noise": "clean",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_reocr",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_reocr",
+          "noise": "noisy_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        },
+        {
+          "arm": "ocr_rules_vlm",
+          "noise": "mild_scan",
+          "rows": 30,
+          "rows_that_move": 0,
+          "seeds": []
+        }
+      ],
+      "largest_move_brl": "0",
+      "rows": 990,
+      "rows_whose_loss_moves": 0,
+      "worlds_with_a_row_that_moves": []
+    }
+  },
+  "decision_entry": "docs/DECISIONS.md, lane `adversarial-paper-provenance-review`",
+  "generated_by": "scripts/posthoc_revenue_base.py",
+  "hypotheses": {
+    "H1": {
+      "a": "ocr_rules_book4",
+      "b": "agent_v2_vlm_book4+glm-flash",
+      "noise": "noisy_scan",
+      "point_moves_by_brl": 0.0,
+      "pool": "v22",
+      "post_injection": {
+        "ci95": [
+          -94.64516666666667,
+          1608.7123333333334
+        ],
+        "decision": "not_resolved",
+        "n_a_cheaper": 45,
+        "n_b_cheaper": 9,
+        "n_worlds": 60,
+        "point": 679.2691666666667
+      },
+      "registered": {
+        "ci95": [
+          -94.64516666666667,
+          1608.7123333333334
+        ],
+        "decision": "not_resolved",
+        "n_a_cheaper": 45,
+        "n_b_cheaper": 9,
+        "n_worlds": 60,
+        "point": 679.2691666666667
+      },
+      "same_per_world_counts": true,
+      "same_reading_as_registered": true,
+      "slice": "all"
+    },
+    "H2": {
+      "a": "agent_v2_vlm+glm-flash",
+      "b": "ocr_rules_book4_vlm",
+      "noise": "noisy_scan",
+      "point_moves_by_brl": 0.0,
+      "pool": "v22",
+      "post_injection": {
+        "ci95": [
+          4155.242166666667,
+          9850.609666666667
+        ],
+        "decision": "supported_direction",
+        "n_a_cheaper": 0,
+        "n_b_cheaper": 53,
+        "n_worlds": 60,
+        "point": 6776.585333333333
+      },
+      "registered": {
+        "ci95": [
+          4155.242166666667,
+          9850.609666666667
+        ],
+        "decision": "supported_direction",
+        "n_a_cheaper": 0,
+        "n_b_cheaper": 53,
+        "n_worlds": 60,
+        "point": 6776.585333333333
+      },
+      "same_per_world_counts": true,
+      "same_reading_as_registered": true,
+      "slice": "all"
+    },
+    "H3": {
+      "a": "agent_v2_fixed+glm-flash",
+      "b": "agent_v2_vlm+glm-flash",
+      "noise": "noisy_scan",
+      "point_moves_by_brl": 0.0,
+      "pool": "v22",
+      "post_injection": {
+        "ci95": [
+          -1903.6941666666667,
+          2051.184333333333
+        ],
+        "decision": "not_resolved",
+        "n_a_cheaper": 21,
+        "n_b_cheaper": 20,
+        "n_worlds": 60,
+        "point": -2.716666666666667
+      },
+      "registered": {
+        "ci95": [
+          -1903.6941666666667,
+          2051.184333333333
+        ],
+        "decision": "not_resolved",
+        "n_a_cheaper": 21,
+        "n_b_cheaper": 20,
+        "n_worlds": 60,
+        "point": -2.716666666666667
+      },
+      "same_per_world_counts": true,
+      "same_reading_as_registered": true,
+      "slice": "scan_classes"
+    },
+    "H4": {
+      "a": "ocr_rules_book4_reocr",
+      "b": "ocr_rules_book4_deskew",
+      "noise": "noisy_scan",
+      "point_moves_by_brl": 0.0,
+      "pool": "v22",
+      "post_injection": {
+        "ci95": [
+          918.8795,
+          4369.835666666667
+        ],
+        "decision": "effect_detected",
+        "n_a_cheaper": 1,
+        "n_b_cheaper": 20,
+        "n_worlds": 60,
+        "point": 2455.5598333333332
+      },
+      "registered": {
+        "ci95": [
+          918.8795,
+          4369.835666666667
+        ],
+        "decision": "effect_detected",
+        "n_a_cheaper": 1,
+        "n_b_cheaper": 20,
+        "n_worlds": 60,
+        "point": 2455.5598333333332
+      },
+      "same_per_world_counts": true,
+      "same_reading_as_registered": true,
+      "slice": "all"
+    },
+    "H5": {
+      "a": "ocr_rules_book4",
+      "b": "agent_v2_fixed+glm-flash",
+      "noise": "clean",
+      "point_moves_by_brl": 0.0,
+      "pool": "v22_subtle",
+      "post_injection": {
+        "ci95": [
+          3481.106333333333,
+          11841.461666666666
+        ],
+        "decision": "supported_direction",
+        "n_a_cheaper": 12,
+        "n_b_cheaper": 18,
+        "n_worlds": 30,
+        "point": 7513.774666666666
+      },
+      "registered": {
+        "ci95": [
+          3481.106333333333,
+          11841.461666666666
+        ],
+        "decision": "supported_direction",
+        "n_a_cheaper": 12,
+        "n_b_cheaper": 18,
+        "n_worlds": 30,
+        "point": 7513.774666666666
+      },
+      "same_per_world_counts": true,
+      "same_reading_as_registered": true,
+      "slice": "all"
+    }
+  },
+  "injected_defects": {
+    "v22": {
+      "defects": 123,
+      "defects_whose_miss_price_moves": 1,
+      "injected_exposure_post_injection_brl": "1585811.41",
+      "injected_exposure_registered_brl": "1585809.67",
+      "largest_move_brl": "1.74",
+      "moved_by_pricing_basis": {
+        "presentation": 1
+      }
+    },
+    "v22_subtle": {
+      "defects": 75,
+      "defects_whose_miss_price_moves": 0,
+      "injected_exposure_post_injection_brl": "708496.81",
+      "injected_exposure_registered_brl": "708496.81",
+      "largest_move_brl": "0",
+      "moved_by_pricing_basis": {}
+    }
+  },
+  "inputs": {
+    "designs": {
+      "v22": {
+        "path": "results/v22/design/confirmatory_601_660.json",
+        "sha256": "f6e98b80ca744ab2615a36fbb101814e13dcbb1045cab6fc73f7f9552601f71f"
+      },
+      "v22_subtle": {
+        "path": "results/v22/design/subtle_701_730.json",
+        "sha256": "e3e88fed262465f9d204d598e82597d2b0a6bdbfa74c45dcb5d8863552484e3d"
+      }
+    },
+    "episodes": {
+      "path": "results/v22/episodes_v22.jsonl",
+      "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+    },
+    "frozen_loss": {
+      "path": "src/malha/eval/loss.py",
+      "sha256": "9431fd8266e72077f48b1fa6ec4baa74eb6603a831d3717578fad433594747f6"
+    },
+    "registered_analysis": {
+      "path": "results/v22/registered_analysis.json",
+      "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+    },
+    "seed521_adoption": {
+      "path": "results/v3x_seed521/ADOPTION.json",
+      "sha256": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d"
+    }
+  },
+  "limits": [
+    "Post hoc: chosen after the registered results were seen.",
+    "Which figure the article means is a legal judgment not made here. Neither pricing is called correct; not reviewed by a tax professional.",
+    "Only the two regenerated pools are rebuilt. The legacy pool (generator 2.0; the v2 and v2.1 tables and the legacy rows of v2.2) is priced by the same runner on the same field and was not checked.",
+    "The v1 tables were produced by `malha rollout`, which reads the post-injection figure. They were not repriced on the other one.",
+    "The worlds are rebuilt in memory and compared with the committed rows on signature, generator version, defect list and revenue. No world directory is written, so `truth/company.json` is read as the field `emit` writes to it.",
+    "Only the five registered primary contrasts are recomputed. Loss levels in the per-arm tables move by the row counts given here and were not rebuilt."
+  ],
+  "not_a_registered_reading": "No registered point, interval or decision is changed (registered_analysis.json). The comparison was chosen after the registered results were seen; it reprices committed rows and runs no episode.",
+  "schema": "malha-v22-posthoc-revenue-base-1",
+  "seed521_adoption_anchor": {
+    "v22": {
+      "adoption_artifact": "results/v3x_seed521/ADOPTION.json",
+      "adoption_design": "confirmatory_601_660",
+      "adoption_reproduced": {
+        "committed_clean_rows": 360,
+        "reproduced": 358
+      },
+      "counts_equal_arm_by_arm": true,
+      "per_arm": {
+        "file_as_is": {
+          "adoption_rows_not_reproduced": 1,
+          "clean_rows_that_move_with_the_revenue_field": 1,
+          "seeds": [
+            658
+          ]
+        },
+        "flag_everything": {
+          "adoption_rows_not_reproduced": 1,
+          "clean_rows_that_move_with_the_revenue_field": 1,
+          "seeds": [
+            658
+          ]
+        },
+        "malha_rules": {
+          "adoption_rows_not_reproduced": 0,
+          "clean_rows_that_move_with_the_revenue_field": 0,
+          "seeds": []
+        },
+        "malha_rules_book4": {
+          "adoption_rows_not_reproduced": 0,
+          "clean_rows_that_move_with_the_revenue_field": 0,
+          "seeds": []
+        },
+        "ocr_rules": {
+          "adoption_rows_not_reproduced": 0,
+          "clean_rows_that_move_with_the_revenue_field": 0,
+          "seeds": []
+        },
+        "ocr_rules_book4": {
+          "adoption_rows_not_reproduced": 0,
+          "clean_rows_that_move_with_the_revenue_field": 0,
+          "seeds": []
+        }
+      }
+    },
+    "v22_subtle": {
+      "adoption_artifact": "results/v3x_seed521/ADOPTION.json",
+      "adoption_design": "subtle_701_730",
+      "adoption_reproduced": {
+        "committed_clean_rows": 180,
+        "reproduced": 180
+      },
+      "counts_equal_arm_by_arm": true,
+      "per_arm": {
+        "file_as_is": {
+          "adoption_rows_not_reproduced": 0,
+          "clean_rows_that_move_with_the_revenue_field": 0,
+          "seeds": []
+        },
+        "flag_everything": {
+          "adoption_rows_not_reproduced": 0,
+          "clean_rows_that_move_with_the_revenue_field": 0,
+          "seeds": []
+        },
+        "malha_rules": {
+          "adoption_rows_not_reproduced": 0,
+          "clean_rows_that_move_with_the_revenue_field": 0,
+          "seeds": []
+        },
+        "malha_rules_book4": {
+          "adoption_rows_not_reproduced": 0,
+          "clean_rows_that_move_with_the_revenue_field": 0,
+          "seeds": []
+        },
+        "ocr_rules": {
+          "adoption_rows_not_reproduced": 0,
+          "clean_rows_that_move_with_the_revenue_field": 0,
+          "seeds": []
+        },
+        "ocr_rules_book4": {
+          "adoption_rows_not_reproduced": 0,
+          "clean_rows_that_move_with_the_revenue_field": 0,
+          "seeds": []
+        }
+      }
+    }
+  },
+  "sources": {
+    "cli_eval_reads_the_post_injection_figure": {
+      "file": "src/malha/cli.py",
+      "line": 75,
+      "sha256": "acbe56ab857045b4fa2b0db7c8d5fedf1e68eea10dc6f8fbd48aa1a94ad865ff",
+      "text": "receita = Decimal(str(truth.get(\"receita_bruta_periodo\", truth.get(\"receita_bruta\", \"0\"))))"
+    },
+    "cli_rollout_reads_the_post_injection_figure": {
+      "file": "src/malha/cli.py",
+      "line": 96,
+      "sha256": "acbe56ab857045b4fa2b0db7c8d5fedf1e68eea10dc6f8fbd48aa1a94ad865ff",
+      "text": "[\"receita_bruta_periodo\"])) for d in dirs}"
+    },
+    "contract_names_the_company_figure_in_the_fine_table": {
+      "file": "CONTRACTS.md",
+      "line": 106,
+      "sha256": "9888740aa0e3432b8b5e4a732fd5b9a1c2f406c23a98f004aa3bb8d31272abbb",
+      "text": "| presentation | 0.5% × receita_bruta_periodo |"
+    },
+    "generator_fixes_truth_fields_from_the_simulated_sales": {
+      "file": "src/malha/forge/generator.py",
+      "line": 130,
+      "sha256": "e860d1e09e6fd4dbf24a685defcf879c6ee0588eed15e8333c30a83391fabaa1",
+      "text": "\"receita_bruta\": str(world[\"stats\"][\"receita_bruta\"]),"
+    },
+    "generator_rederives_the_company_figure_after_injection": {
+      "file": "src/malha/forge/generator.py",
+      "line": 274,
+      "sha256": "e860d1e09e6fd4dbf24a685defcf879c6ee0588eed15e8333c30a83391fabaa1",
+      "text": "world[\"company\"][\"receita_bruta_periodo\"] = str(d[\"receita\"])"
+    },
+    "registered_runner_reads_the_pre_injection_figure": {
+      "file": "scripts/run_v2_ablation.py",
+      "line": 318,
+      "sha256": "660813c20ce98a1e0eeb78681ea9114d2760d45466cb41259239f943de4b6d53",
+      "text": "receita = Decimal(manifest[\"truth_fields\"][\"receita_bruta\"])"
+    }
+  },
+  "status": "post_hoc",
+  "the_two_figures": {
+    "post_injection": {
+      "field": "truth/company.json receita_bruta_periodo",
+      "what": "revenue re-derived from the ledger after injection"
+    },
+    "registered": {
+      "field": "world.json truth_fields.receita_bruta",
+      "what": "sales the generator simulated, fixed before injection"
+    }
+  },
+  "worlds": {
+    "v22": {
+      "design": "results/v22/design/confirmatory_601_660.json",
+      "differing_worlds": [
+        {
+          "defect_classes": [
+            "nfe_value_mismatch"
+          ],
+          "post_injection": "5695819.89",
+          "post_injection_minus_registered": "146.67",
+          "registered": "5695673.22",
+          "relative": 2.5751126220685814e-05,
+          "seed": 605
+        },
+        {
+          "defect_classes": [
+            "duplicate_posting",
+            "unrecorded_nfe"
+          ],
+          "post_injection": "6148442.87",
+          "post_injection_minus_registered": "-28520.40",
+          "registered": "6176963.27",
+          "relative": -0.004617220267200974,
+          "seed": 606
+        },
+        {
+          "defect_classes": [
+            "unrecorded_nfe",
+            "scan_personal_expense"
+          ],
+          "post_injection": "6517849.36",
+          "post_injection_minus_registered": "-44840.52",
+          "registered": "6562689.88",
+          "relative": -0.006832643446500934,
+          "seed": 621
+        },
+        {
+          "defect_classes": [
+            "nfe_value_mismatch",
+            "scan_value_alteration"
+          ],
+          "post_injection": "6821647.01",
+          "post_injection_minus_registered": "2679.35",
+          "registered": "6818967.66",
+          "relative": 0.00039292604593464225,
+          "seed": 629
+        },
+        {
+          "defect_classes": [
+            "nfe_value_mismatch",
+            "unrecorded_nfe",
+            "scan_personal_expense"
+          ],
+          "post_injection": "5186208.01",
+          "post_injection_minus_registered": "-18307.45",
+          "registered": "5204515.46",
+          "relative": -0.003517608918775313,
+          "seed": 638
+        },
+        {
+          "defect_classes": [
+            "apuracao_vs_dre",
+            "unrecorded_nfe"
+          ],
+          "post_injection": "5768186.02",
+          "post_injection_minus_registered": "-23209.33",
+          "registered": "5791395.35",
+          "relative": -0.004007554068986155,
+          "seed": 652
+        },
+        {
+          "defect_classes": [
+            "cutoff_violation",
+            "pis_cofins_ineligible_credit",
+            "nfe_value_mismatch"
+          ],
+          "post_injection": "5868476.98",
+          "post_injection_minus_registered": "6305.97",
+          "registered": "5862171.01",
+          "relative": 0.0010757055686780451,
+          "seed": 654
+        },
+        {
+          "defect_classes": [
+            "unbalanced_entry",
+            "scan_cutoff_delivery",
+            "scan_ineligible_credit_desc"
+          ],
+          "post_injection": "5100108.13",
+          "post_injection_minus_registered": "347.33",
+          "registered": "5099760.80",
+          "relative": 6.810711592590774e-05,
+          "seed": 658
+        }
+      ],
+      "largest_relative_difference": 0.006832643446500934,
+      "of_those_post_injection_is_lower": 4,
+      "worlds_equal_to_the_committed_rows": 60,
+      "worlds_rebuilt": 60,
+      "worlds_where_the_two_figures_differ": 8
+    },
+    "v22_subtle": {
+      "design": "results/v22/design/subtle_701_730.json",
+      "differing_worlds": [
+        {
+          "defect_classes": [
+            "nfe_value_mismatch",
+            "expense_personal_mixed",
+            "scan_cutoff_delivery"
+          ],
+          "post_injection": "5951069.43",
+          "post_injection_minus_registered": "3274.69",
+          "registered": "5947794.74",
+          "relative": 0.0005505721268383918,
+          "seed": 704
+        },
+        {
+          "defect_classes": [
+            "unrecorded_nfe",
+            "scan_personal_expense",
+            "scan_ineligible_credit_desc"
+          ],
+          "post_injection": "5531383.50",
+          "post_injection_minus_registered": "-7920.06",
+          "registered": "5539303.56",
+          "relative": -0.001429793459450704,
+          "seed": 722
+        }
+      ],
+      "largest_relative_difference": 0.001429793459450704,
+      "of_those_post_injection_is_lower": 1,
+      "worlds_equal_to_the_committed_rows": 30,
+      "worlds_rebuilt": 30,
+      "worlds_where_the_two_figures_differ": 2
+    }
+  }
+}

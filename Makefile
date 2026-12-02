@@ -107,6 +107,12 @@ revenue-field:  ## D124: the two revenue fields of a world and which one priced 
 revenue-field-check:  ## D124: summary == render(report), hashed inputs unchanged, and the report is what the script writes now
 	@uv run python scripts/posthoc_revenue_field.py --check
 
+revenue-base:  ## lane adversarial-paper-provenance-review: rebuild the 90 registered v2.2 worlds in memory and price every committed row on both revenue figures (about a minute; no API)
+	@uv run python scripts/posthoc_revenue_base.py
+
+revenue-base-check:  ## same build; write nothing; fail unless results/v22/posthoc_revenue_base and its macros are what the script writes now
+	@uv run python scripts/posthoc_revenue_base.py --check
+
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now
 	uv run python scripts/v3_coverage_design.py build --check --workers $${WORKERS:-4}
 

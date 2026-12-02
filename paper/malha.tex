@@ -120,6 +120,8 @@
 % post hoc repricing of the substantive principal as a tax (scripts/posthoc_tax_base.py, D097)
 \input{tables/v22_tax_base_macros}
 \input{tables/v22_art12_macros}
+% post hoc: which revenue figure the rows are priced on (scripts/posthoc_revenue_base.py)
+\input{tables/v22_revenue_base_macros}
 % tag state and decision range: generated from results/provenance/tag_audit.json
 \input{tables/provenance_macros}
 \input{tables/prereg_v3_proof_macros}
@@ -374,7 +376,7 @@ Lei 8.218/1991, art.~12 \citep{lei8218}:
 \mathcal{L} = \sum_{d \notin \mathcal{M}} E(d; R, p) + c_{\text{fp}} \cdot n_{\text{fp}},
 \end{equation}
 where $\mathcal{M}$ is the set of matched defects, $R$ is annual gross revenue
-(\texttt{receita\_bruta\_periodo}), $n_{\text{fp}}$ is the number of unmatched findings,
+(two figures exist; see the end of this paragraph), $n_{\text{fp}}$ is the number of unmatched findings,
 and $c_{\text{fp}} = \text{R\$}250.00$ is the professional rework cost per false
 positive. Missed-defect exposure $E(d; R, p)$ follows the statutory basis of each class
 (Table~\ref{tab:taxonomy}):
@@ -408,6 +410,19 @@ alone. Charged once per world, or halved or reduced to 75\% either way, the five
 registered v2.2 contrasts keep their readings in \vatNKeptAll{} of \vatNArtOnly{}
 repricings (\texttt{results/v22/posthoc\_art12/SUMMARY.md}); the per-arm loss
 levels of every table scale with the factor and were not repriced.
+Earlier drafts named $R$ by the contract's field,
+\texttt{receita\_bruta\_periodo}. That is not the figure the v2 and v2.2 rows are
+priced on (post hoc). A world carries the sales simulated before injection and the
+revenue re-derived from the books after it; the registered runner prices on the
+first, and the command-line scorer (\texttt{malha eval}) and the contract's fine
+table name the second. The two differ in \vrbNWorldsDiffer{} of the \vrbNWorlds{}
+regenerated worlds, by at most \vrbLargestRelPct{}\%. The choice moves the miss price
+of \vrbNDefectsMove{} of \vrbNDefects{} injected defects and \vrbNRowsMove{} of
+\vrbNRows{} committed rows, by at most R\$\vrbLargestRowMove{}, and
+\vrbNReadingsKept{} of the \vrbNReadings{} registered contrasts keep their reading
+(\texttt{results/v22/posthoc\_revenue\_base/SUMMARY.md}). A reader who rescores a
+registered world with \texttt{malha eval} can therefore get a loss that is not the
+table's. The legacy pool and the v1 tables were not checked.
 
 \begin{figure}[!htb]
 \centering

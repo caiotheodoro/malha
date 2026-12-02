@@ -265,7 +265,7 @@ the same reading for any receipts. `results/ci/SKIP_RECONCILIATION.md` is
 the rendering for the archived receipts, with the wave-5 local and hosted
 difference test by test. A skip is still a check that did not run.
 
-`scripts/skip_profile.py` (D155) adds two things. It follows each declared
+`scripts/skip_profile.py` (D158) adds two things. It follows each declared
 site to the tests it can stop, and `make skip-profile-check` (also in the
 test suite) fails on a recorded skip of a test its site does not reach.
 And `make skip-profile-replay COMMIT=<sha>` builds the three kinds of clone

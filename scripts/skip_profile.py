@@ -1,4 +1,4 @@
-"""Which tests a clone skips is a function of what the clone fetched; this replays it (D155).
+"""Which tests a clone skips is a function of what the clone fetched; this replays it (D158).
 
 scripts/skip_reconciliation.py (D127, D147) puts each recorded skip under a declared cause
 and reconciles the receipts of one content hash against each other. Two things it leaves
@@ -58,7 +58,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D155"
+DECISION = "D158"
 SCHEMA = "malha-skip-profile-replay/1"
 OUT_DIR = "results/ci/skip_profile"
 RENDERING = f"{OUT_DIR}/README.md"

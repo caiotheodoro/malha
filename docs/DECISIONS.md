@@ -10056,7 +10056,7 @@ wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
 
-## D155 (wave-10 lane `skip-profile-reconciliation`) — POST HOC: a declared skip site is followed to the tests it can stop, and the local, hosted and outside-reader clones of the wave-9 receipt commit are rebuilt from the objects and asked what they skip; the difference between the receipts is reproduced and is the fetch, not the contents (2026-12-02)
+## D158 (wave-10 lane `skip-profile-reconciliation`) — POST HOC: a declared skip site is followed to the tests it can stop, and the local, hosted and outside-reader clones of the wave-9 receipt commit are rebuilt from the objects and asked what they skip; the difference between the receipts is reproduced and is the fetch, not the contents (2026-12-02)
 
 Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
 no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

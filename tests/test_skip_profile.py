@@ -1,4 +1,4 @@
-"""D155: a declared skip site is followed to the tests it can stop, and the kinds of clone
+"""D158: a declared skip site is followed to the tests it can stop, and the kinds of clone
 that skip different tests are built and asked (scripts/skip_profile.py).
 
 The first block holds the reach on generated source. The second builds a small repository

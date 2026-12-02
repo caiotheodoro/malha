@@ -451,16 +451,16 @@ skip-explain:  ## D127: RECEIPTS="a.json b.json": print each skip with its cause
 
 SKIP_PROFILE_PYTHON ?=
 SKIP_PROFILE_WORKDIR ?=
-skip-profile-replay:  ## D155: COMMIT=sha: build the three kinds of clone of that commit (commit+base+tags, hosted checkout, plain clone) from this repository's objects, probe each object store and run only the tests reached by a skip site of the replayed cause (closure_object_not_fetched); writes results/ci/skip_profile/replay_<sha>.json and README.md. Not a validation run
+skip-profile-replay:  ## D158: COMMIT=sha: build the three kinds of clone of that commit (commit+base+tags, hosted checkout, plain clone) from this repository's objects, probe each object store and run only the tests reached by a skip site of the replayed cause (closure_object_not_fetched); writes results/ci/skip_profile/replay_<sha>.json and README.md. Not a validation run
 	uv run python scripts/skip_profile.py replay --commit $(COMMIT) $(if $(SKIP_PROFILE_PYTHON),--python $(SKIP_PROFILE_PYTHON)) $(if $(SKIP_PROFILE_WORKDIR),--workdir $(SKIP_PROFILE_WORKDIR))
 
-skip-profile-check:  ## D155: fail on a declared skip site that reaches no test, a recorded skip of a test its site does not reach, a replay whose skips are not the predicted ones or not those of the receipts run on its commit, or a stale rendering; runs no test and builds no clone (also in the test suite)
+skip-profile-check:  ## D158: fail on a declared skip site that reaches no test, a recorded skip of a test its site does not reach, a replay whose skips are not the predicted ones or not those of the receipts run on its commit, or a stale rendering; runs no test and builds no clone (also in the test suite)
 	@uv run python scripts/skip_profile.py --check
 
-skip-profile-reach:  ## D155: print every declared skip site with the tests it can stop; writes nothing
+skip-profile-reach:  ## D158: print every declared skip site with the tests it can stop; writes nothing
 	@uv run python scripts/skip_profile.py reach
 
-skip-profile-render:  ## D155: re-render results/ci/skip_profile/README.md from the records and the receipts
+skip-profile-render:  ## D158: re-render results/ci/skip_profile/README.md from the records and the receipts
 	@uv run python scripts/skip_profile.py render
 
 FROZEN_BASE ?=

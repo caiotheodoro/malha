@@ -26,7 +26,7 @@ included) has a skip no declared site explains, when receipts of one content has
 in a skip whose cause is the committed contents, when the evidence computed from git
 contradicts what a receipt recorded, or when the committed files are not this rendering.
 
-Since D144 the gate also fails when a test is skipped in every archived receipt of one
+Since D147 the gate also fails when a test is skipped in every archived receipt of one
 content hash under a cause that may differ between receipts: a difference is explained by
 its cause, but a skip no receipt differs in was not run by anyone on that content, and the
 reconciliation of differences never sees it. The slot is not held to this (the local
@@ -504,7 +504,7 @@ def reconcile(receipts: list[dict]) -> dict:
 
 def execution_cover(receipts: list[dict]) -> list[dict]:
     """Per content hash, each test some receipt skipped, with how many receipts of that
-    content ran it (D144). A receipt lists its skipped tests by name and the others by
+    content ran it (D147). A receipt lists its skipped tests by name and the others by
     count, so `ran` means collected by a receipt that does not list the test as skipped;
     it does not mean passed. `unexecuted` is a test every receipt of the content skipped."""
     groups: dict[str, list[dict]] = {}

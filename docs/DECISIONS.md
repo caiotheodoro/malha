@@ -8856,7 +8856,7 @@ Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
 
-## D144 — the one-second tie of the usage-window guard is kept and stated; the verdict reads every live episode; a skip no receipt differs in is a gate failure in the archive (2026-12-02)
+## D147 — the one-second tie of the usage-window guard is kept and stated; the verdict reads every live episode; a skip no receipt differs in is a gate failure in the archive (2026-12-02)
 
 Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
 no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

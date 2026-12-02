@@ -1,4 +1,4 @@
-"""D144: a skip that differs between receipts is explained by its cause (D127); a skip that
+"""D147: a skip that differs between receipts is explained by its cause (D127); a skip that
 no receipt differs in was run by nobody. `execution_cover` says, per content hash, which
 receipts ran each test some receipt skipped, and the gate fails on an archived test that
 every receipt of its content skipped for a cause another clone or machine would not have.

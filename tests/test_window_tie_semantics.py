@@ -1,5 +1,5 @@
 """The one-second tie of the usage-window guard and the verdict over every live
-episode (docs/DECISIONS.md D142, D144; scripts/v22_missing_cells.py).
+episode (docs/DECISIONS.md D142, D147; scripts/v22_missing_cells.py).
 
 Journal and row timestamps are whole seconds. These tests state what the guard
 may conclude from them and check it on generated cases: a seeded `random`, so
@@ -71,7 +71,7 @@ def _state(stmts: list[dict], last_ok: str | None) -> dict:
 
 
 def _binding_only_verdict(state: dict, now: float) -> str:
-    """The reading before D144, kept here as the reference it is compared with."""
+    """The reading before D147, kept here as the reference it is compared with."""
     ls = M.binding_statement(state)
     if not ls:
         return "open_unknown"

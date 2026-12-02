@@ -57,7 +57,7 @@ request, no launch and no journal row (`--ignore-window-statement` asks
 anyway). The resume manifest, the journal/row reconciliation and the negative
 controls are in scripts/v22_missing_cells_controller.py.
 
-Since D144 the verdict on a launch reads every live episode, not only the
+Since D147 the verdict on a launch reads every live episode, not only the
 binding one: a launch is refused while any live episode states its window
 closed, so an episode with a wide interval that has begun to expire does not
 let a request through inside a shorter window that is still stated closed.
@@ -528,7 +528,7 @@ def _agent_shard_rows() -> list[tuple[str, dict]]:
 
 
 def _statement_order(st: dict) -> tuple:
-    """A total order of statements (D144). Time and stated duration came first
+    """A total order of statements (D147). Time and stated duration came first
     before; two statements of one second with one duration and different
     resolutions (a row and a probe read with its header) were then taken in
     the order of the files, and the interval of a conflicting episode could
@@ -549,7 +549,7 @@ def window_episodes(stmts: list[dict], last_ok: str | None) -> list[dict]:
     last statement. Nothing here is a measurement of the window: it is what
     the committed statements say and whether they agree with each other.
 
-    The one-second tie (D142, D144). `ts_utc` is a time cut to the whole
+    The one-second tie (D142, D147). `ts_utc` is a time cut to the whole
     second, so two events t1 < t2 never get stamps in the other order, and
     stamps that differ prove the order of the events. Equal stamps prove
     nothing: the success may have come before the refusal. `live` therefore
@@ -666,7 +666,7 @@ def live_episodes(state: dict) -> list[dict] | None:
 
 def closed_statement(state: dict, now_epoch: float) -> dict | None:
     """The live episode that states its window closed at `now_epoch` and reopens
-    last (D144): the latest `reset_earliest_utc`, then the latest
+    last (D147): the latest `reset_earliest_utc`, then the latest
     `reset_latest_utc`, then the window name, so equal instants do not leave
     the choice to the order of the rows. None when no live episode says closed.
     It can differ from `binding_statement`, which is the episode with the
@@ -685,7 +685,7 @@ def window_verdict(state: dict, now_epoch: float) -> str:
     Only `closed_per_statement` advises against a launch; none of them is a
     measurement (use `window --probe`).
 
-    Since D144 the verdict is taken over every live episode: closed while any
+    Since D147 the verdict is taken over every live episode: closed while any
     of them states its window closed, expiring while none does and some
     interval has not ended, expired when all have ended. Adding a live episode
     can therefore only move the verdict towards closed. The instants compared
@@ -1873,7 +1873,7 @@ def statement_gate(now_epoch: float) -> dict:
             **({"window": b["window"], "not_before_earliest_utc": b["reset_earliest_utc"],
                 "not_before_latest_utc": b["reset_latest_utc"],
                 "stated_at_utc": b["ts_utc"]} if b else {}),
-            # D144: named only when the window that refuses is not the binding one
+            # D147: named only when the window that refuses is not the binding one
             **({"closed_window": {"window": c["window"],
                                   "not_before_earliest_utc": c["reset_earliest_utc"],
                                   "not_before_latest_utc": c["reset_latest_utc"],

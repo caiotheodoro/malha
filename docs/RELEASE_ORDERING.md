@@ -172,6 +172,63 @@ If a command stops, the list "If the run stops" in `docs/HF_OFFLINE_PROOF.md` gi
 the state of the remote and the next command for each message. No step deletes a
 remote path, and a rerun after a half-finished upload continues.
 
+### The same order as one resumable command (D131)
+
+The wave-6 and wave-7 integrated heads were pushed with steps 1 to 3 walked and
+steps 4 and 5 not. `results/ci/closure_runbook.py` is the runbook above as a program,
+so that the closing sequence is one command that can be interrupted and called again.
+It adds no check and relaxes none: each step is "done" when the scripts above say so,
+the verdict is still `make release-order`, and the gate is still
+`make release-closure-check`.
+
+| command | does |
+|---|---|
+| `make closure-plan CLOSURE_WAVE=w8` | prints every step, which hold, the next command and the paths its commit may contain; runs, writes and commits nothing |
+| `make closure-run CLOSURE_WAVE=w8 CLOSURE_FLAGS=--push` | runs the steps from where HEAD stands, one commit per step of that step's paths only; stops at the first refusal or block |
+| `make closure-verify CLOSURE_WAVE=w8` | runs the gates of a closed head, read-only |
+
+Its steps, in order: `index`, `preflight`, `cross_gzip` (steps 1 to 3); `slot` (the
+committed top-level receipts are archived byte for byte or already about HEAD, so
+nothing is lost when they are overwritten); `pushed` (origin holds these contents, so
+the hosted jobs run on them); `local_receipt` (`make fresh-receipt CI_TIER=full`);
+`hosted_receipts` (`make ci-fetch`); `closing_record`
+(`results/ci/closing_record.py --wave <wave>`); `commit_receipts` (`results/ci/`
+alone); `release_close` (step 5).
+
+There is no state file. Each call derives the state from git and the files, so a call
+that was killed, or that stopped because the hosted run was still in progress, is
+continued by calling again; a step whose files are written and only lack their commit
+is committed without being run again. Exit 0: every step holds. Exit 1: a dry run
+found an open step. Exit 2: refused, and calling again will not help. Exit 3: blocked
+on something outside the machine (a push not allowed with `--push`, no `GITHUB_TOKEN`
+for `make ci-fetch`, a hosted run that is not green or has not uploaded its receipts).
+
+What it refuses, each held by a `test_negative_control_*` in
+`tests/test_closure_runbook.py`: a wave `closing_record.py` does not hold as open, or
+another branch than the wave's; a change in the working tree outside the next step's
+paths; a committed slot receipt that is in no archive directory and is not about HEAD;
+a command that fails, or that leaves a change outside its step's paths (nothing is
+committed and nothing is reverted); a closing record whose verdict line is not yes
+(left in the working tree, not committed); receipts that are red, stale or absent;
+and a source change, which sends the order back to step 1 whatever receipts exist.
+
+What it does not do. It does not archive a slot: that is typed commit ids in
+`closing_record.py` and `receipt_index.py` and stays a person's edit
+(`results/ci/README.md`, "Rules for a later wave"). It does not observe the run the
+last push starts (`receipt_index.py observe-final`). It does not publish. Its tests
+replace every command by a function that writes what the command writes, in a scratch
+repository; they show the order, the refusals and the resumption, and they are not
+evidence that a closing run passes at any head. That evidence is the receipts.
+
+Closing the wave-7 head after the fact. The script and the two-wave entry of
+`closing_record.py` are under `results/ci/`, which no content hash and no source
+digest reads. Taken onto `hillclimb/w7-integrated-malha` by a commit that changes
+`results/ci/` only, they leave steps 1 to 3 of that head as they are, and
+`closure_runbook.py run --wave w7 --apply` continues at `local_receipt`. If that is
+done, wave 7 is archived before wave 8 overwrites the slot, and the runbook refuses
+wave 8 until it is. If it is not done, wave 7 stays without a record, as wave 6 did,
+and the wave-8 record says so.
+
 ## What the closure record says, and what it cannot
 
 `results/ci/RELEASE_CLOSURE.json` has a part that is a function of HEAD's contents

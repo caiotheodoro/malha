@@ -7614,3 +7614,77 @@ its test change (the open entry is then wave 6 again and
 found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
+
+## D131 (wave-8 lane `d107-closure-automation`) — the D107 closing order as one resumable command with refusals; wave 8 opened beside wave 7 in the closing record; one path-reading defect of `release_ordering.py` repaired (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored and no registered point,
+interval, decision or status changes. No number is repeated here. Nothing
+was tagged, deposited, submitted, uploaded or opened as a pull request.
+
+**This entry closes no head.** No receipt was written, fetched or committed
+by this lane, `results/ci/W7_CLOSING.md` and `results/ci/W8_CLOSING.md` do
+not exist, and `make release-closure-check` is as red at this commit as the
+wave-7 verifier found it. The closing run of a head is made at that head, by
+the integration. This entry adds the tool it is made with.
+
+Context. The wave-6 and the wave-7 verifier each reported the same blocking
+finding: the integrated head was pushed with steps 1 to 3 of
+`docs/RELEASE_ORDERING.md` walked and steps 4 and 5 not. The steps left are
+commands in a fixed order, one of which runs the whole suite in a fresh
+clone and one of which waits for a hosted run; twice the sequence was not
+finished before the push.
+
+What is added.
+
+- **`results/ci/closure_runbook.py`** (`make closure-plan`, `closure-run`,
+  `closure-verify`). The order as a program: a fixed list of steps, each "done" by what
+  `scripts/release_ordering.py`, `scripts/ci_validate.py` and
+  `scripts/fresh_clone_receipt.py` already say of the tree. It keeps no
+  state file, so an interrupted call is continued by calling again. Without
+  `--apply` it runs, writes and commits nothing. With it, each step is one
+  commit of that step's paths only. It adds no check and relaxes none; the
+  verdict for a head is still `make release-order`.
+- **Refusals**, each with a test named `test_negative_control_*` in
+  `tests/test_closure_runbook.py`: an unknown or archived wave, or another
+  branch; a change outside the next step's paths; a slot receipt whose only
+  copy would be overwritten; a failed command; a command that writes outside
+  its layer; a closing record that says no; red, stale or absent receipts; a
+  source change after the receipts. Blocks, which a later call gets past: no
+  push without `--push`, no `GITHUB_TOKEN`, a hosted run still in progress.
+- **Wave 8 in `results/ci/closing_record.py`**, open beside wave 7, with a
+  header that names no report and no decision entry it cannot know, and that
+  computes which earlier waves have no record. The wave-7 header no longer
+  says the wave-7 integration wrote the record, because it did not.
+- **`scripts/release_ordering.py`, `dirty()`**: it read `git status` through
+  a helper that strips the output, so a first line that begins with a space
+  lost the first character of its path. `scripts/ci_validate.py` had the
+  same defect and was repaired earlier. The effect here was that
+  `make release-close`, called again while a rewritten closure record was
+  uncommitted, did not recognise its own file and refused. No verdict of a
+  clean tree changes. Test: `test_the_first_dirty_path_is_read_whole`.
+
+What this is not. The tests replace every command of the order by a function
+that writes what the command writes, in a scratch repository. They show the
+order, the refusals and the resumption. They are not evidence that a closing
+run passes at any head, and the runbook was not executed at one by this
+lane; only its dry run was read at the wave-7 head. The runbook does not
+archive a slot, observe the run a push starts, or publish.
+
+Why the script is under `results/ci/`. For the reason `closing_record.py`
+is: a receipt is about the tracked tree without `results/ci/` (D080), so the
+file changes no content hash and no source digest. The commit that adds it
+and the wave-8 entry changes `results/ci/` only and can be taken onto the
+wave-7 head without reopening steps 1 to 3 there. The tests, the Makefile
+targets, this entry and the repair of `dirty()` are source and belong to the
+next head, where the order starts again at step 1 in any case.
+
+Reversal clause: delete `results/ci/closure_runbook.py`, its tests and the
+three Makefile targets; the hand runbook of `docs/RELEASE_ORDERING.md` is
+unchanged and sufficient. Remove the `w8` entry of `closing_record.py` to
+return to one open wave. Revert the `dirty()` commit separately if the
+stripped reading is ever wanted back; `closure_runbook.py` does not depend
+on it. If a closing run made with the runbook is found to have committed a
+path outside its step's layer, the runbook is withdrawn by a dated entry and
+that head is closed again by hand.

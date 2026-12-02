@@ -298,8 +298,11 @@ CHECKS = {"preflight": preflight_layer, "cross_gzip": cross_gzip_layer, "ci": ci
 
 
 def dirty(repo: Path) -> list[str]:
-    lines = git("status", "--porcelain", "--untracked-files=all", repo=repo).splitlines()
-    return [ln[3:].strip('"') for ln in lines]
+    # not through git(): it strips the output, and the status of the first line can begin
+    # with a space (" M path"), which shifted that line's path by one character (D131)
+    out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=repo,
+                         capture_output=True, text=True, check=True).stdout
+    return [ln[3:].strip('"') for ln in out.splitlines()]
 
 
 def status(repo: Path = ROOT, checks: dict | None = None) -> dict:

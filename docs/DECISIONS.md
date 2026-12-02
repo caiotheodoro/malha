@@ -8855,3 +8855,77 @@ head.
 Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
+
+## D144 (wave-9 lane `closure-fixedpoint-hardening`) — POST HOC: the D133 closing order gets a wrapper that lets one integrator walk it, keeps a failed walk as failed evidence, derives the pushed-head entry once and writes the closing outcome where the integration report can name it; shown by dry-run negative controls only; no closing run was made with it (2026-12-02)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no provider was called,
+and no registered point, interval, decision or status changes. No receipt was
+run, fetched or committed, and this entry does not say that any head is
+closed.
+
+- **Why.** The wave-8 verifier report
+  (`hillclimb-notes/w8-reports/malha-verifier.md`, outside this repository)
+  lists as not blocking: the closure took three walks and no receipt of a
+  failed walk is committed (7); two integrator sessions shared one clone and
+  one ran `git stash` and `git stash pop` in the other's worktree (8); the
+  tracked `docs/W8_INTEGRATION_REPORT.md` does not state the closing outcome
+  (9). D141 and D143 also record that the pushed-head entry of
+  `results/ci/closing_record.py` was typed by hand, once per walk.
+- **What is added.** `results/ci/closure_fixedpoint.py`, four Makefile
+  targets (`closure-fixedpoint-plan`, `-run`, `-check`, `-stanza`),
+  `docs/CLOSURE_FIXEDPOINT_RUNBOOK.md`, a paragraph in
+  `docs/RELEASE_ORDERING.md`, and `tests/test_closure_fixedpoint.py`.
+  `results/ci/closure_runbook.py` is not changed: each of its steps is still
+  run by its `run_step` and judged by its `plan`, in its order, and a test
+  holds that.
+  - *One integrator.* A writing call needs a session name and holds a lease
+    created exclusively in the git common directory, plus a kernel lock for
+    the length of the call. A stash entry in the clone, a head that does not
+    descend from the one the lease last saw, and an origin branch that is
+    not in the history of HEAD are refused before anything runs.
+  - *Failed walks.* `results/ci/walks/<wave>.jsonl` is a hash-chained ledger
+    with no clock time. A command of the order that exits non-zero is a row;
+    the receipt a failed local run left in the slot is copied under
+    `results/ci/walks/<wave>/walk-<n>/`, named by its hash, and committed
+    there, never in the slot. A hosted run that completed without success
+    is recorded by its run id.
+  - *One pushed-head entry.* The entry is the commit origin holds after
+    step 3, checked to be an ancestor of HEAD with HEAD's contents outside
+    `results/ci/`. A duplicate wave, two waves on one commit, a commit
+    entered before, and a head that already carries an entry for these
+    contents are refused. A second call makes no second commit.
+  - *The outcome.* `results/ci/<WAVE>_CLOSING_OUTCOME.md` is rendered from
+    the ledger before the receipts are committed, so the step-5 record names
+    it by hash. The integration report carries, in its source commit, a
+    fixed stanza that names that file and the check. A walk is not opened
+    without the stanza.
+  - *Fixed point.* `closure-fixedpoint-check` exits 0 only when every step
+    holds; at that head a further run does nothing.
+- **A choice that is not what the finding literally asks.** Finding 9 asks
+  for the outcome in the tracked report. It is not typed there, because the
+  report is source: an edit after the receipts restarts the order. A test
+  shows that, and shows that a file written under `results/ci/` after step 5
+  makes the step-5 record be about another tree. The report states where the
+  outcome is and claims none of its own.
+- **Evidence, and its limit.** The tests run in scratch repositories with
+  every command of the order replaced by a function that writes what the
+  command writes. They are negative controls of the wrapper. They are not
+  evidence that a real closing run passes, that `make fresh-receipt` or
+  `make ci-fetch` leave what the stand-ins leave, or that the lease holds
+  against a person typing git or a second clone. The script was never run
+  against a real head with `--apply`. The full suite was not run in this
+  lane; the integration runs it.
+- **What stays open.** The wave-8 head is not a fixed point of this script
+  (no ledger, no outcome file, no stanza in its report) and is not made one:
+  `docs/W8_INTEGRATION_REPORT.md` is not edited. Red hosted receipts are not
+  fetched; the row holds run ids only. Archiving a slot stays a person's
+  edit. `observe-final` is another lane's subject.
+
+Reversal clause: delete `results/ci/closure_fixedpoint.py`, its test, its
+runbook, the four targets and the paragraph in `docs/RELEASE_ORDERING.md`.
+`closure_runbook.py` closes a head as before. A ledger, an outcome file or
+failed evidence committed by a later wave under `results/ci/walks/` stays as
+history. The reversal touches `tests/`, `docs/` and the Makefile, which are
+source, and restarts the D107 order.

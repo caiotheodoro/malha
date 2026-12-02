@@ -168,12 +168,12 @@ def test_a_dry_run_runs_nothing_writes_nothing_and_takes_no_lease(world):
     assert checked(world)[0] == fx.OPEN
 
 
-def test_the_ledger_and_the_outcome_carry_no_clock_time_and_the_outcome_is_a_function_of_the_rows(world, tmp_path):
+def test_the_ledger_and_the_outcome_carry_no_clock_time_and_the_outcome_is_a_function_of_the_rows(world, tmp_path, monkeypatch):
     assert run(world)[0] == fx.OK
     got = rows(world)
     assert not [k for r in got for k in r if k in ("at", "time", "date", "timestamp") or k.endswith("_utc")]
     text = (world.repo / OUTCOME).read_text()
-    os.chdir(tmp_path)                                                 # no repository is read
+    monkeypatch.chdir(tmp_path)                                        # no repository is read; undone after the test
     assert fx.render_outcome(WAVE, got) == text == fx.render_outcome(WAVE, json.loads(json.dumps(got)))
     assert "Walks of the order: 1. Walks with a failed step: 0." in text and "None recorded." in text
     assert registry(world)[WAVE] in text

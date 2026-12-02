@@ -30,7 +30,40 @@ The committed agent rows hold 57 quota error rows between 2026-11-30T07:15:27Z a
 
 ### What the provider last said
 
-The provider names the window it closes. Committed quota rows and probe rows carry 59 such statements (`5-hour`: 53 between 2026-11-30T07:32:16Z and 2026-11-30T07:37:45Z; `weekly`: 6 between 2026-12-01T06:57:24Z and 2026-12-01T10:50:41Z). The last one, at 2026-12-01T10:50:41Z in `results/v22/missing_cells/run_journal.jsonl`, named the `weekly` window and said it resets in 5d 13h: between 2026-12-06T22:50:41Z and 2026-12-07T00:50:41Z, the stated duration give or take its smallest unit, because whether the message rounds is not observable. No successful row or probe is committed after it, so the window is closed as far as the tree knows. This is the provider's statement at that moment, not a measurement of the window now: the allowance can be changed on the account. `scripts/v22_missing_cells.py window` compares the statement with the clock (exit 75 before the earliest reset) and `window --probe` asks the provider with one 1-token request per model.
+The provider names the window it closes. Committed quota rows and probe rows carry 61 such statements (`5-hour`: 53 between 2026-11-30T07:32:16Z and 2026-11-30T07:37:45Z; `weekly`: 8 between 2026-12-01T06:57:24Z and 2026-12-02T04:29:55Z). The last one, at 2026-12-02T04:29:55Z in `results/v22/missing_cells/run_journal.jsonl`, named the `weekly` window and said it resets in 4d 19h: between 2026-12-06T23:59:00Z and 2026-12-07T00:01:00Z, the `retry-after` header of the same response in seconds, which lies inside the interval the message states, give or take 60 s for the unmeasured delay before the journal timestamp. No successful row or probe is committed after it, so the window is closed as far as the tree knows. This is the provider's statement at that moment, not a measurement of the window now: the allowance can be changed on the account. `scripts/v22_missing_cells.py window` compares the statement with the clock (exit 75 before the earliest reset) and `window --probe` asks the provider with one 1-token request per model.
+
+### When and how to resume
+
+The last statement puts the reset of the `weekly` window between 2026-12-06T23:59:00Z and 2026-12-07T00:01:00Z. With `WINDOW_WAIT_MAX_MIN=<minutes>` the wrapper sends no request while that statement says the window is closed for longer than the given minutes (exit 75), and otherwise waits until the later bound and then asks once. Without it the wrapper asks at once, as before.
+
+| open cell | missing | status | last stop in the journal |
+|---|---|---|---|
+| `agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash` | 90 | blocked pool not reproducible by prepare | never launched by the guard |
+| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 11 | ready | `quota` (exit 75, 2026-12-01T06:57:31Z) |
+| `agent/v22/noisy_scan/agent_v2_sql+deepseek` | 30 | ready | `failed:-15` (exit 4, 2026-12-01T03:07:46Z) |
+
+```bash
+WINDOW_WAIT_MAX_MIN=<minutes> bash scripts/v22_missing_cells_cloud.sh --cells agent/v22/noisy_scan/agent_v2_ledger+deepseek,agent/v22/noisy_scan/agent_v2_sql+deepseek --max-tokens <TOKENS> --canary
+```
+
+- The interval is the provider's statement at a past moment; the allowance can be changed on the account, and a probe is the only measurement.
+- The order is the order of the ledger; nothing here ranks cells by value.
+
+## Raw material behind the post hoc rows
+
+Trajectories of agent episodes are not committed (D054). Since D118 the guard writes the SHA-256 of each trajectory next to the shard. Of the 102 successful agent rows drawn post hoc, 0 have such a digest, 0 are recorded as having had no trajectory file, and 102 have no record at all, because they were drawn before the digest existed and their trajectories are not on the shared machine (D118). VLM transcripts are committed: of the 696 successful post hoc requests, 696 have a committed transcript with the same image hash. `scripts/v22_missing_cells.py provenance --verify-local` compares the trajectory files on a machine with the committed digests.
+
+| cell | ok rows | digest | recorded absent | no record | provider error rows by class |
+|---|---|---|---|---|---|
+| `agent/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash` | 30 | 0 | 0 | 30 | - |
+| `agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash` | 30 | 0 | 0 | 30 | - |
+| `agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash` | 30 | 0 | 0 | 30 | - |
+| `agent/v22/noisy_scan/agent_v2_ledger+deepseek` | 12 | 0 | 0 | 12 | usage_window: 3 |
+
+| transcript cell | ok requests | transcript matches | differs | absent | error rows by class |
+|---|---|---|---|---|---|
+| `vlm/v22_subtle/noisy_scan` | 65 | 65 | 0 | 0 | - |
+| `vlm/v22/mild_scan` | 631 | 631 | 0 | 0 | overloaded: 1 |
 
 ## Rules the resume follows
 

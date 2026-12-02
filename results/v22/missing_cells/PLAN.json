@@ -1190,24 +1190,78 @@
    },
    "weekly": {
     "first_ts_utc": "2026-12-01T06:57:24Z",
-    "last_ts_utc": "2026-12-01T10:50:41Z",
-    "statements": 6
+    "last_ts_utc": "2026-12-02T04:29:55Z",
+    "statements": 8
    }
   },
   "last_statement": {
-   "reset_earliest_utc": "2026-12-06T22:50:41Z",
-   "reset_latest_utc": "2026-12-07T00:50:41Z",
-   "resets_in": "5d 13h",
-   "resets_in_s": 478800,
-   "resolution_s": 3600,
+   "reset_earliest_utc": "2026-12-06T23:59:00Z",
+   "reset_latest_utc": "2026-12-07T00:01:00Z",
+   "resets_in": "4d 19h",
+   "resets_in_from": "retry_after_header",
+   "resets_in_s": 415805,
+   "resolution_s": 60,
    "source": "results/v22/missing_cells/run_journal.jsonl",
-   "ts_utc": "2026-12-01T10:50:41Z",
+   "ts_utc": "2026-12-02T04:29:55Z",
    "window": "weekly"
   },
   "last_success_ts_utc": "2026-12-01T06:57:16Z",
+  "probe_statements_by_retry_after": {
+   "absent": 3,
+   "agrees": 2
+  },
   "quota_rows_without_a_reset_statement": 4,
   "state": "closed_as_of_last_statement",
-  "statements": 59
+  "statements": 61
+ },
+ "resume_schedule": {
+  "advice": "wait_then_probe",
+  "command": "WINDOW_WAIT_MAX_MIN=<minutes> bash scripts/v22_missing_cells_cloud.sh --cells agent/v22/noisy_scan/agent_v2_ledger+deepseek,agent/v22/noisy_scan/agent_v2_sql+deepseek --max-tokens <TOKENS> --canary",
+  "limits": [
+   "the interval is the provider's statement at a past moment; the allowance can be changed on the account, and a probe is the only measurement",
+   "the order is the order of the ledger; nothing here ranks cells by value"
+  ],
+  "not_before": {
+   "earliest_utc": "2026-12-06T23:59:00Z",
+   "latest_utc": "2026-12-07T00:01:00Z",
+   "source": "results/v22/missing_cells/run_journal.jsonl",
+   "stated_at_utc": "2026-12-02T04:29:55Z",
+   "window": "weekly"
+  },
+  "queue": [
+   {
+    "cell": "agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash",
+    "kind": "agent",
+    "last_stop": null,
+    "missing": 90,
+    "status": "blocked_pool_not_reproducible_by_prepare"
+   },
+   {
+    "cell": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
+    "kind": "agent",
+    "last_stop": {
+     "ended_utc": "2026-12-01T06:57:31Z",
+     "exit": 75,
+     "outcome": "quota",
+     "run_id": "20261201T062807Z-27016e23"
+    },
+    "missing": 11,
+    "status": "ready"
+   },
+   {
+    "cell": "agent/v22/noisy_scan/agent_v2_sql+deepseek",
+    "kind": "agent",
+    "last_stop": {
+     "ended_utc": "2026-12-01T03:07:46Z",
+     "exit": 4,
+     "outcome": "failed:-15",
+     "run_id": "20261201T025218Z-67fc9036"
+    },
+    "missing": 30,
+    "status": "ready"
+   }
+  ],
+  "unfinished_runs": []
  },
  "schema": "malha-v22-missing-cells-1",
  "totals": {
@@ -1222,6 +1276,78 @@
   "open_cells": 3,
   "provider_windows_upper_estimate": 2,
   "tokens_mean_estimate": 34970115
+ },
+ "transcript_provenance": {
+  "agent_cells": [
+   {
+    "cell": "agent/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash",
+    "digest": 0,
+    "no_record": 30,
+    "ok_rows": 30,
+    "provider_error_rows": 0,
+    "recorded_absent": 0,
+    "refusals_by_class": {}
+   },
+   {
+    "cell": "agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash",
+    "digest": 0,
+    "no_record": 30,
+    "ok_rows": 30,
+    "provider_error_rows": 0,
+    "recorded_absent": 0,
+    "refusals_by_class": {}
+   },
+   {
+    "cell": "agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash",
+    "digest": 0,
+    "no_record": 30,
+    "ok_rows": 30,
+    "provider_error_rows": 0,
+    "recorded_absent": 0,
+    "refusals_by_class": {}
+   },
+   {
+    "cell": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
+    "digest": 0,
+    "no_record": 12,
+    "ok_rows": 12,
+    "provider_error_rows": 3,
+    "recorded_absent": 0,
+    "refusals_by_class": {
+     "usage_window": 3
+    }
+   }
+  ],
+  "totals": {
+   "agent_ok_rows": 102,
+   "agent_rows_recorded_absent": 0,
+   "agent_rows_with_trajectory_digest": 0,
+   "agent_rows_without_record": 102,
+   "vlm_ok_usage_rows": 696,
+   "vlm_rows_with_matching_committed_transcript": 696
+  },
+  "vlm_cells": [
+   {
+    "cell": "vlm/v22_subtle/noisy_scan",
+    "error_usage_rows": 0,
+    "ok_usage_rows": 65,
+    "refusals_by_class": {},
+    "transcript_absent": 0,
+    "transcript_differs": 0,
+    "transcript_matches": 65
+   },
+   {
+    "cell": "vlm/v22/mild_scan",
+    "error_usage_rows": 1,
+    "ok_usage_rows": 631,
+    "refusals_by_class": {
+     "overloaded": 1
+    },
+    "transcript_absent": 0,
+    "transcript_differs": 0,
+    "transcript_matches": 631
+   }
+  ]
  },
  "what": "cells of the v2.2 measurement that are not complete: counts from committed shards and transcript caches; cost and provider-window figures are estimates from named reference cells, not measurements of the missing cells"
 }

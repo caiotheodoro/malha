@@ -335,3 +335,27 @@ def test_no_credential_means_no_install_no_pool_no_row(cloud):
     assert r.returncode == 2 and r.stdout == ""
     assert not (t / "calls.log").exists() and not _journal(t) and not _rows(t)
     assert not (t / "results/v22/pool/confirmatory/noisy_scan").exists()
+
+
+def test_wait_bound_makes_the_wrapper_send_no_request_inside_a_stated_closed_window(
+        cloud, monkeypatch):
+    """D128: with WINDOW_WAIT_MAX_MIN the wrapper reads the provider's last
+    journalled statement first. While it says the window stays closed for
+    longer than the bound, the second attempt sends no request at all, builds
+    no pool and adds no journal row, even though the provider would answer."""
+    t, run = cloud
+    r1 = run("--max-tokens", "40000000", probe="weekly")
+    assert r1.returncode == 75
+    assert len((t / "probes.log").read_text().splitlines()) == 1
+    monkeypatch.setenv("WINDOW_WAIT_MAX_MIN", "1")
+    r2 = run("--max-tokens", "40000000", probe="open")
+    assert r2.returncode == 75, r2.stdout + r2.stderr
+    assert '"asked": false' in r2.stdout and "no pool built, nothing launched" in r2.stdout
+    assert len((t / "probes.log").read_text().splitlines()) == 1  # still the one request
+    assert len(_journal(t)) == 1 and not _rows(t)
+    assert not (t / "results/v22/pool/confirmatory/noisy_scan").exists()
+    monkeypatch.delenv("WINDOW_WAIT_MAX_MIN")
+    r3 = run("--max-tokens", "40000000", probe="open")  # without the bound it asks, as before
+    assert r3.returncode == 0, r3.stdout + r3.stderr
+    assert sorted(x["seed"] for x in _rows(t)) == SEEDS
+    _no_secret(t, r1, r2, r3)

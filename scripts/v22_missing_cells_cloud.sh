@@ -15,6 +15,10 @@
 #      cells, journalled. A closed usage window ends the script here with exit
 #      75, before any pool is regenerated, so asking again later costs one
 #      request and no pool build. Skipped with `--no-probe`.
+#      With WINDOW_WAIT_MAX_MIN=<minutes> in the environment (D128) the step
+#      first reads the provider's last committed statement: while it says the
+#      window stays closed for longer than that, no request is sent (exit 75);
+#      otherwise the step waits once until the stated reset and then asks.
 #   3. `prepare`: the pools the cells need are regenerated in scratch, compared
 #      with the committed manifest hashes and linked only when every world
 #      matches (no model call);
@@ -22,7 +26,10 @@
 #   5. `run`: the budget-guarded resume. Exit 75 = provider usage window
 #      closed, exit 5 = budget reached, exit 6 = stopped between launches by
 #      --max-wall-min or the stop file (D104); in each case run the same
-#      command again later, finished units are skipped.
+#      command again later, finished units are skipped. A launch that ends
+#      on 429 rows none of which names a usage window is followed by one
+#      1-token request, and the run goes on only when it is answered
+#      (`--overload-rechecks`, default 2 per invocation, D128).
 #      With `--canary` (D091) each cell starts one unit at a time until one
 #      unit of it has been measured in this invocation.
 #   6. `plan`: recount from the files on disk and rewrite the ledger.
@@ -57,7 +64,8 @@ PY=.venv/bin/python
 
 if [ $PROBE -eq 1 ]; then
   step "2b/6 provider window (one 1-token request per model; no pool is built inside a closed window)"
-  $PY scripts/v22_missing_cells.py window --probe ${CELLS:+--cells "$CELLS"}
+  $PY scripts/v22_missing_cells.py window --probe ${CELLS:+--cells "$CELLS"} \
+    ${WINDOW_WAIT_MAX_MIN:+--wait-max-min "$WINDOW_WAIT_MAX_MIN"}
   rc=$?
   if [ $rc -ne 0 ]; then
     $PY scripts/v22_missing_cells.py plan

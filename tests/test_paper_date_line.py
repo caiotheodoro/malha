@@ -1,4 +1,4 @@
-"""The paper's date line is not earlier than a decision the paper cites (D144).
+"""The paper's date line is not earlier than a decision the paper cites (D149).
 
 At the wave-8 head the line ended with 30 November 2026 while the text cited D101 and
 D126 by number, entries dated 1 and 2 December, and CITATION.cff and .zenodo.json

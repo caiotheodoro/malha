@@ -248,7 +248,7 @@ def test_negative_control_a_command_that_writes_outside_its_layer_is_not_committ
 
 
 def test_negative_control_an_index_that_does_not_hold_is_not_committed_and_the_source_stays(world):
-    """D144. The second walk of wave 8 committed step `index` three times in a row: the
+    """D149. The second walk of wave 8 committed step `index` three times in a row: the
     plan carried a blocker (the source commit was not on the remote), the step was committed
     all the same, and the next call indexed that commit."""
     real, blocked, before = world.run, {"on": True}, head(world.repo)

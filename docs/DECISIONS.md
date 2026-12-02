@@ -8856,7 +8856,7 @@ Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
 
-## D144 (wave-9 lane `adversarial-release-paper-audit`) — POST HOC: the wave-8 integrated head read against its own claims; the head stands as closed; the runbook no longer commits an index that does not hold; the typed v2.1 figures and the paper's date line get a test each (2026-12-02)
+## D149 (wave-9 lane `adversarial-release-paper-audit`) — POST HOC: the wave-8 integrated head read against its own claims; the head stands as closed; the runbook no longer commits an index that does not hold; the typed v2.1 figures and the paper's date line get a test each (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

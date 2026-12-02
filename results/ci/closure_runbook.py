@@ -365,7 +365,7 @@ def run_step(repo: Path, p: dict, *, runner=default_runner, push: bool = False,
         raise Refused(f"step `{st['id']}` left changes outside {', '.join(st['paths'])}: "
                       f"{', '.join(stray[:8])}; nothing committed, nothing reverted")
     if st["id"] == "index":
-        # D144: an index that does not hold is not committed. Committing it moved HEAD, and
+        # D149: an index that does not hold is not committed. Committing it moved HEAD, and
         # the next call of `make release-refresh` indexed that commit: in the second walk of
         # wave 8 the step was committed three times in a row, each index naming the index
         # commit before it as its source, until that commit was on the remote.

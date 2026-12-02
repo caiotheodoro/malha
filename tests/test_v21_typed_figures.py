@@ -1,4 +1,4 @@
-"""The v2.1 figures typed in README.md and in the paper's abstract (D144).
+"""The v2.1 figures typed in README.md and in the paper's abstract (D149).
 
 The v2.2 section of the README is held to results/v22/SUMMARY.md by
 tests/test_v22_analysis_scripts.py. The v2.1 block above it and the second paragraph of

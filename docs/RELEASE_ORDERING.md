@@ -212,7 +212,7 @@ committed and nothing is reverted); a closing record whose verdict line is not y
 (left in the working tree, not committed); receipts that are red, stale or absent;
 and a source change, which sends the order back to step 1 whatever receipts exist.
 
-Since D144 it also refuses to commit step `index` when the index just written does not
+Since D149 it also refuses to commit step `index` when the index just written does not
 hold (a plan with a blocker is the case met: the source commit was not on the remote).
 Before that, the step was committed and then reported as not holding; the next call
 indexed the new commit, so the source commit moved onto an index commit with every

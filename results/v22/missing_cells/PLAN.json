@@ -1182,6 +1182,17 @@
   "tokens_per_window_lower_bound": 20504528
  },
  "provider_window_state": {
+  "binding": {
+   "conflicting_statements": 0,
+   "first_ts_utc": "2026-12-01T06:57:24Z",
+   "last_ts_utc": "2026-12-02T04:29:55Z",
+   "live": true,
+   "reset_earliest_utc": "2026-12-06T23:59:00Z",
+   "reset_latest_utc": "2026-12-07T00:01:00Z",
+   "source": "results/v22/missing_cells/run_journal.jsonl",
+   "statements": 8,
+   "window": "weekly"
+  },
   "by_window": {
    "5-hour": {
     "first_ts_utc": "2026-11-30T07:32:16Z",
@@ -1194,6 +1205,30 @@
     "statements": 8
    }
   },
+  "episodes": [
+   {
+    "conflicting_statements": 0,
+    "first_ts_utc": "2026-11-30T07:32:16Z",
+    "last_ts_utc": "2026-11-30T07:37:45Z",
+    "live": false,
+    "reset_earliest_utc": "2026-11-30T10:58:20Z",
+    "reset_latest_utc": "2026-11-30T10:59:22Z",
+    "source": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-02-of-04.jsonl",
+    "statements": 53,
+    "window": "5-hour"
+   },
+   {
+    "conflicting_statements": 0,
+    "first_ts_utc": "2026-12-01T06:57:24Z",
+    "last_ts_utc": "2026-12-02T04:29:55Z",
+    "live": true,
+    "reset_earliest_utc": "2026-12-06T23:59:00Z",
+    "reset_latest_utc": "2026-12-07T00:01:00Z",
+    "source": "results/v22/missing_cells/run_journal.jsonl",
+    "statements": 8,
+    "window": "weekly"
+   }
+  ],
   "last_statement": {
    "reset_earliest_utc": "2026-12-06T23:59:00Z",
    "reset_latest_utc": "2026-12-07T00:01:00Z",

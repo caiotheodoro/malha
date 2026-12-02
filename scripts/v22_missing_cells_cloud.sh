@@ -33,6 +33,12 @@
 #      With `--canary` (D091) each cell starts one unit at a time until one
 #      unit of it has been measured in this invocation.
 #   6. `plan`: recount from the files on disk and rewrite the ledger.
+#   6b. controller checks (D138, no model call): every post hoc row against
+#      the journal, and the tree against the resume manifest committed at
+#      HEAD (no measured row lost or altered, the journal only appended to).
+#      A failure is printed and turns exit 0 into exit 1; it changes no file.
+#      `run` itself sends nothing while the last committed provider statement
+#      says a usage window is closed (exit 75).
 # The script commits nothing, pushes nothing and scores nothing. New rows are a
 # post-freeze change: record them in a dated DECISIONS entry before they are
 # read (docs/V22_MISSING_CELLS.md, "After any cell completes").
@@ -94,6 +100,28 @@ rc=$?
 
 step "6/6 recount"
 $PY scripts/v22_missing_cells.py plan
+if [ -f scripts/v22_missing_cells_controller.py ]; then
+step "6b/6 controller checks (journal against rows; tree against the manifest at HEAD)"
+ctl=0
+$PY - <<'PYEOF' || ctl=1
+import importlib.util, json, sys
+s = importlib.util.spec_from_file_location("_ctl", "scripts/v22_missing_cells_controller.py")
+c = importlib.util.module_from_spec(s); sys.modules["_ctl"] = c; s.loader.exec_module(c)
+a = c.build_audit(c.load_guard())
+print(json.dumps({"audit_holds": a["holds"], "failures": a["failures"]}))
+sys.exit(0 if a["holds"] else 1)
+PYEOF
+$PY scripts/v22_missing_cells_controller.py manifest --against-rev HEAD
+mrc=$?
+[ $mrc -eq 1 ] && ctl=1
+[ $mrc -eq 2 ] && echo "no manifest committed at HEAD: the tree was not compared with one"
+if [ $ctl -ne 0 ]; then
+  echo "CONTROLLER CHECK FAILED: do not read the new rows; see the lines above" >&2
+  [ $rc -eq 0 ] && rc=1
+fi
+else
+  echo "scripts/v22_missing_cells_controller.py is absent: controller checks not run"
+fi
 case $rc in
   0)  echo "run finished: every chosen cell is complete or was already" ;;
   5)  echo "budget reached (exit 5): rerun with a new budget; finished units are skipped" ;;

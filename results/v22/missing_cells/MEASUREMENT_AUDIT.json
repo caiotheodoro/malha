@@ -1,0 +1,282 @@
+{
+ "cells": [
+  {
+   "holds": true,
+   "id": "vlm/v22_subtle/noisy_scan",
+   "journal_launches": 4,
+   "journal_ok": 65,
+   "journal_rows": 65,
+   "journal_tokens": 152094,
+   "kind": "vlm",
+   "ok_rows_without_tokens": 0,
+   "ok_tokens": 152094,
+   "ok_usage_rows": 65,
+   "usage_rows": 65
+  },
+  {
+   "holds": true,
+   "id": "vlm/v22/mild_scan",
+   "journal_launches": 37,
+   "journal_ok": 631,
+   "journal_rows": 632,
+   "journal_tokens": 1598388,
+   "kind": "vlm",
+   "ok_rows_without_tokens": 0,
+   "ok_tokens": 1598388,
+   "ok_usage_rows": 631,
+   "usage_rows": 632
+  },
+  {
+   "holds": true,
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash",
+   "kind": "agent",
+   "shards": [
+    {
+     "holds": true,
+     "journal_launches": 3,
+     "journal_ok": 15,
+     "journal_rows": 15,
+     "journal_tokens": 3180102,
+     "lane_prefix_intact": null,
+     "ok_rows_without_tokens": 0,
+     "post_hoc_ok": 15,
+     "post_hoc_rows": 15,
+     "post_hoc_tokens": 3180102,
+     "rows_outside_a_journalled_run": 0,
+     "rows_without_timestamp": 0,
+     "shard": "0/2",
+     "units_successful_more_than_once": 0
+    },
+    {
+     "holds": true,
+     "journal_launches": 3,
+     "journal_ok": 15,
+     "journal_rows": 15,
+     "journal_tokens": 3220577,
+     "lane_prefix_intact": null,
+     "ok_rows_without_tokens": 0,
+     "post_hoc_ok": 15,
+     "post_hoc_rows": 15,
+     "post_hoc_tokens": 3220577,
+     "rows_outside_a_journalled_run": 0,
+     "rows_without_timestamp": 0,
+     "shard": "1/2",
+     "units_successful_more_than_once": 0
+    }
+   ]
+  },
+  {
+   "holds": true,
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash",
+   "kind": "agent",
+   "shards": [
+    {
+     "holds": true,
+     "journal_launches": 3,
+     "journal_ok": 15,
+     "journal_rows": 15,
+     "journal_tokens": 3497576,
+     "lane_prefix_intact": null,
+     "ok_rows_without_tokens": 0,
+     "post_hoc_ok": 15,
+     "post_hoc_rows": 15,
+     "post_hoc_tokens": 3497576,
+     "rows_outside_a_journalled_run": 0,
+     "rows_without_timestamp": 0,
+     "shard": "0/2",
+     "units_successful_more_than_once": 0
+    },
+    {
+     "holds": true,
+     "journal_launches": 3,
+     "journal_ok": 15,
+     "journal_rows": 15,
+     "journal_tokens": 3494413,
+     "lane_prefix_intact": null,
+     "ok_rows_without_tokens": 0,
+     "post_hoc_ok": 15,
+     "post_hoc_rows": 15,
+     "post_hoc_tokens": 3494413,
+     "rows_outside_a_journalled_run": 0,
+     "rows_without_timestamp": 0,
+     "shard": "1/2",
+     "units_successful_more_than_once": 0
+    }
+   ]
+  },
+  {
+   "holds": true,
+   "id": "agent/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash",
+   "kind": "agent",
+   "shards": [
+    {
+     "holds": true,
+     "journal_launches": 3,
+     "journal_ok": 15,
+     "journal_rows": 15,
+     "journal_tokens": 3970308,
+     "lane_prefix_intact": null,
+     "ok_rows_without_tokens": 0,
+     "post_hoc_ok": 15,
+     "post_hoc_rows": 15,
+     "post_hoc_tokens": 3970308,
+     "rows_outside_a_journalled_run": 0,
+     "rows_without_timestamp": 0,
+     "shard": "0/2",
+     "units_successful_more_than_once": 0
+    },
+    {
+     "holds": true,
+     "journal_launches": 3,
+     "journal_ok": 15,
+     "journal_rows": 15,
+     "journal_tokens": 3913898,
+     "lane_prefix_intact": null,
+     "ok_rows_without_tokens": 0,
+     "post_hoc_ok": 15,
+     "post_hoc_rows": 15,
+     "post_hoc_tokens": 3913898,
+     "rows_outside_a_journalled_run": 0,
+     "rows_without_timestamp": 0,
+     "shard": "1/2",
+     "units_successful_more_than_once": 0
+    }
+   ]
+  },
+  {
+   "holds": true,
+   "id": "agent/legacy_v2/noisy_scan/agent_v2_vlm_book4+glm-flash",
+   "kind": "agent",
+   "shards": [
+    {
+     "holds": true,
+     "journal_launches": 0,
+     "journal_ok": 0,
+     "journal_rows": 0,
+     "journal_tokens": 0,
+     "lane_prefix_intact": null,
+     "ok_rows_without_tokens": 0,
+     "post_hoc_ok": 0,
+     "post_hoc_rows": 0,
+     "post_hoc_tokens": 0,
+     "rows_outside_a_journalled_run": 0,
+     "rows_without_timestamp": 0,
+     "shard": "0/3",
+     "units_successful_more_than_once": 0
+    },
+    {
+     "holds": true,
+     "journal_launches": 0,
+     "journal_ok": 0,
+     "journal_rows": 0,
+     "journal_tokens": 0,
+     "lane_prefix_intact": null,
+     "ok_rows_without_tokens": 0,
+     "post_hoc_ok": 0,
+     "post_hoc_rows": 0,
+     "post_hoc_tokens": 0,
+     "rows_outside_a_journalled_run": 0,
+     "rows_without_timestamp": 0,
+     "shard": "1/3",
+     "units_successful_more_than_once": 0
+    },
+    {
+     "holds": true,
+     "journal_launches": 0,
+     "journal_ok": 0,
+     "journal_rows": 0,
+     "journal_tokens": 0,
+     "lane_prefix_intact": null,
+     "ok_rows_without_tokens": 0,
+     "post_hoc_ok": 0,
+     "post_hoc_rows": 0,
+     "post_hoc_tokens": 0,
+     "rows_outside_a_journalled_run": 0,
+     "rows_without_timestamp": 0,
+     "shard": "2/3",
+     "units_successful_more_than_once": 0
+    }
+   ]
+  },
+  {
+   "holds": true,
+   "id": "agent/v22/noisy_scan/agent_v2_ledger+deepseek",
+   "kind": "agent",
+   "shards": [
+    {
+     "holds": true,
+     "journal_launches": 6,
+     "journal_ok": 12,
+     "journal_rows": 15,
+     "journal_tokens": 3245292,
+     "lane_prefix_intact": true,
+     "ok_rows_without_tokens": 0,
+     "post_hoc_ok": 12,
+     "post_hoc_rows": 15,
+     "post_hoc_tokens": 3245292,
+     "rows_outside_a_journalled_run": 0,
+     "rows_without_timestamp": 0,
+     "shard": "0/2",
+     "units_successful_more_than_once": 0
+    }
+   ]
+  },
+  {
+   "holds": true,
+   "id": "agent/v22/noisy_scan/agent_v2_sql+deepseek",
+   "kind": "agent",
+   "shards": [
+    {
+     "holds": true,
+     "journal_launches": 1,
+     "journal_ok": 0,
+     "journal_rows": 0,
+     "journal_tokens": 0,
+     "lane_prefix_intact": null,
+     "ok_rows_without_tokens": 0,
+     "post_hoc_ok": 0,
+     "post_hoc_rows": 0,
+     "post_hoc_tokens": 0,
+     "rows_outside_a_journalled_run": 0,
+     "rows_without_timestamp": 0,
+     "shard": "0/2",
+     "units_successful_more_than_once": 0
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "generated_by": "scripts/v22_missing_cells_controller.py audit",
+ "holds": true,
+ "journal": {
+  "holds": true,
+  "rows": 101,
+  "rows_out_of_time_order_within_a_run": 0,
+  "runs": 9,
+  "runs_over_a_cap": [],
+  "runs_without_end_row": [],
+  "spend_rows_not_the_running_sum": 0
+ },
+ "limits": [
+  "two committed files are compared with each other; a row and a journal line written together by hand would pass. The check shows that no row was added, removed or re-tokened outside a journalled launch, not that the provider produced the row",
+  "usage rows of transcript requests carry no timestamp; they are counted, not dated",
+  "no trajectory is read: what stands behind a successful agent row is in `transcript_provenance` of PLAN.json"
+ ],
+ "schema": "malha.v22.missing_cells.measurement_audit/1",
+ "totals": {
+  "post_hoc_agent_ok_rows": 102,
+  "post_hoc_agent_rows": 105,
+  "post_hoc_ok_usage_rows": 696,
+  "post_hoc_usage_rows": 697,
+  "units_checked": 13,
+  "units_holding": 13
+ },
+ "what": "Every post hoc row of the missing-cells resume against the run journal. Counts only; no loss, no contrast. docs/DECISIONS.md D138.",
+ "window_evidence": {
+  "conflicting_statements": 0,
+  "episodes": 2,
+  "note": "reported, not gated: a request already in flight when a window closes can be answered after the first refusal",
+  "post_hoc_ok_rows_stamped_inside_a_stated_closed_interval": 0,
+  "statements": 61
+ }
+}

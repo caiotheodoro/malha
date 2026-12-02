@@ -8318,3 +8318,134 @@ found to pass with one of its controls failing, the record is withdrawn by a
 dated entry and not edited. If an instrument file changes, the protocol hash
 moves and `verify` fails until the run is repeated; that is the intended
 behaviour and not a reason to loosen the check.
+
+## D138 (wave-8 lane `frontier-quota-controller-hardening`) — POST HOC: no open cell advanced and no provider request sent; the guard now refuses a real run inside a window the provider said is closed, keeps one episode per usage window, and the tree gains a resume manifest, a journal/row reconciliation and stub negative controls (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`. No sealed
+result input is edited and no file under `results/v22/glm_agent_shards`,
+`results/v22/frontier_shards`, `results/v22/vlm_ocr_shards` or
+`results/v22/missing_cells/measured` is written. No episode row, transcript,
+usage row or journal row was added, so no count, score, contrast, registered
+reading, table, macro value other than the decision range, or sentence of the
+paper or the README changes. Numbers are not repeated here; they are in the
+generated files named below. Every addition is outside the frozen paths:
+`scripts/v22_missing_cells.py`, `scripts/v22_missing_cells_cloud.sh`, the new
+`scripts/v22_missing_cells_controller.py`, `tests/test_v22_missing_cells_controller.py`,
+two `Makefile` targets, and generated files under `results/v22/missing_cells/`
+and `docs/`.
+
+- **No request was sent, on purpose.** The credential was present in the
+  environment of this lane (never printed or written). The last committed
+  statement (D128) says the weekly window is closed for days, and the point
+  of this entry is that the controller does not ask inside such a window.
+  The one real invocation of `scripts/v22_missing_cells.py run` made here, on
+  an open frontier cell with a token cap, was refused by the committed
+  statement with exit 75 before any request, launch or journal row. The
+  journal is byte-identical to the wave-7 head. No cell was advanced:
+  `agent_v2_ledger+deepseek` and `agent_v2_sql+deepseek` stand where D105
+  left them, the legacy-pool hybrid cell stays blocked, and
+  `docs/V22_MISSING_CELLS_FRONTIER.md` still draws no reading.
+- **Window episodes, from the committed 429 statements.** `window_state` now
+  groups the statements of each usage window into episodes: statements whose
+  reset intervals overlap are one episode, whose interval is their
+  intersection; a statement made after that interval starts a new episode; a
+  statement that does not overlap inside it is counted as conflicting and
+  widens the episode. The committed statements and what they form are in
+  `provider_window_state.episodes` of `results/v22/missing_cells/PLAN.json`
+  and in the section "Do the statements agree with each other" of
+  `docs/V22_MISSING_CELLS.md`. Agreement shows that the provider counted down
+  to one instant while it was asked; it does not show that the instant will
+  hold, because the allowance can be changed on the account.
+- **The statement that binds.** Before this entry the last statement alone
+  decided, so a later statement about a shorter window would have replaced an
+  earlier one about a longer window that was still closed. The binding
+  statement is now the live episode with the latest reset (`binding`); an
+  episode is live until a request succeeds after its last statement.
+  `window_verdict`, `window --wait-max-min` and `resume_schedule` read it. On
+  the committed files the binding interval equals the D128 interval, so
+  `resume_schedule.not_before` does not move.
+- **`run` reads the statement first.** A real `run` whose chosen cells are
+  open exits 75 while the binding statement says a window is closed: no
+  request, no launch, no `start` row, and before the credential and pool
+  checks. `--ignore-window-statement` asks anyway and the `start` row records
+  that and the verdict. An answered `window --probe` supersedes the statement
+  as before. `run --dry-run` prints the same verdict on a `WINDOW` line and
+  sends nothing. D128's behaviour is restored by passing the flag.
+- **Resume manifest.** `results/v22/missing_cells/RESUME_MANIFEST.json`
+  (`scripts/v22_missing_cells_controller.py manifest`): digest and length of
+  the journal, per shard the digest of the sealed lane file and of the post
+  hoc file, the digest of every successful post hoc row, the pending units
+  and the runner arguments, and the binding statement. It reads no clock.
+  `manifest --against-rev REV` compares an earlier manifest with the tree and
+  exits 1 when the journal or a usage file no longer starts with the bytes it
+  had, a successful row is gone or altered, a sealed lane file differs, or a
+  finished unit is pending again. The wrapper runs it against `HEAD` after
+  its recount step.
+- **Every post hoc row against the journal.**
+  `results/v22/missing_cells/MEASUREMENT_AUDIT.json` (`audit`): per shard and
+  per usage file, the rows, the successful rows and the tokens in the file
+  against what the journalled launches recorded; every timestamped row inside
+  a journalled run that names its cell; successful rows carry tokens; no unit
+  succeeds twice; the lane prefix intact; per run, the spend column is the
+  running sum and every run has an `end` row. The audit holds on the
+  committed files; the counts are in the file. Its limit, stated in the file:
+  it compares two committed files with each other, so it shows that no row
+  was added, removed or re-tokened outside a journalled launch, not that the
+  provider produced the row. A row and a journal line forged together pass.
+- **Negative controls.** `results/v22/missing_cells/NEGATIVE_CONTROLS.json`
+  (`controls`): the guard, the audit and the manifest check run in temporary
+  trees against a stub launcher and a stub probe. Each control states what
+  must be refused and what was observed (exit, launches, probes, journal
+  rows written, files changed); two positive controls show the same stubs
+  pass when nothing is wrong. The controls and their outcomes are in the
+  file and in `docs/V22_MISSING_CELLS_CONTROLLER.md`. They are observations
+  of stubs with made-up times: they say what the code does, not what the
+  provider does, and none of them is a measurement.
+- **Not exercised against the provider.** The refusal has met the real
+  committed statement once (above) and stubs otherwise. No real reset, no
+  real answered probe after a closed window and no real resume happened in
+  this lane, so the path from a reopened window to new rows is still covered
+  by stub tests only. D128's overload recheck and bounded wait are in the
+  same state as D128 left them.
+- **Validation of this lane, stated as it is.** Run one file at a time:
+  `tests/test_v22_missing_cells_controller.py`,
+  `tests/test_v22_missing_cells_quota.py`, `tests/test_v22_missing_cells.py`,
+  `tests/test_v22_missing_cells_e2e.py`,
+  `tests/test_v22_missing_cells_measured.py`,
+  `tests/test_v22_missing_cells_backtest.py`; `ruff` on the changed files;
+  `plan --check`, `journal --check` and
+  `scripts/v22_missing_cells_controller.py all --check`. The full test suite,
+  `make validate` and the CI tiers were not run: the machine is shared and
+  the lane's instructions leave broad validation to the integration. Step 6b
+  of the wrapper was run by hand at the repository root, not through the
+  wrapper's end-to-end test, whose tree does not hold the controller script
+  (the wrapper skips the step there and says so). The wave-7 verifier's
+  blocking finding (the head is not closed under D107) is outside this lane
+  and is not touched by it.
+- **Left for the integration.** `PLAN.json`, `docs/V22_MISSING_CELLS.md`,
+  this file and four new generated files changed, so the release indexes,
+  the paper preflight, the cross-gzip receipt and the CI receipts must be
+  rebuilt in the order of D107. `scripts/ci_validate.py` was not given a
+  step for `make missing-cells-controller-check`, because its step list is
+  named by the CI receipts; the integration decides. This entry moves the
+  decision-range macro (D073); the macro was regenerated here, the PDFs and
+  the arXiv manifest were not. Sibling lanes of this wave may also have
+  numbered an entry D138; the integration renumbers, and the number is also
+  the constant `DECISION` of the controller script and appears in
+  `scripts/v22_missing_cells.py`.
+- **Still open.** Everything D105, D118 and D128 listed. The same wrapper
+  command resumes after the reset.
+
+Reversal clause: revert `scripts/v22_missing_cells.py` and
+`scripts/v22_missing_cells_cloud.sh` to their D128 state, delete
+`scripts/v22_missing_cells_controller.py`,
+`tests/test_v22_missing_cells_controller.py`, the two `Makefile` targets,
+`docs/V22_MISSING_CELLS_CONTROLLER.md` and the three files
+`RESUME_MANIFEST.json`, `MEASUREMENT_AUDIT.json` and `NEGATIVE_CONTROLS.json`
+under `results/v22/missing_cells/`, and rerun
+`scripts/v22_missing_cells.py plan`; the ledger then reads as D128 left it.
+`--ignore-window-statement` alone restores the D128 behaviour of `run`
+without reverting anything. If a later probe shows that a window reopened
+before the interval its statements gave, the refusal inside a stated window
+becomes opt-in by a dated entry and the default returns to asking.

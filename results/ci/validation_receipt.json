@@ -2,8 +2,8 @@
  "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
  "decision": "D080",
  "tier": "full",
- "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a",
- "content_tree_sha256": "63a8cce90ddcd53ccd5d27fc3ff847d537bfa76af252eceb2cd2513d0a362da5",
+ "commit": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6",
+ "content_tree_sha256": "d89f0173ee60f6d6b452a596231fd3434aac81dced03567a69d01783041982c3",
  "content_tree_excludes": "results/ci/",
  "tree_clean_before": true,
  "tree_clean_after": true,
@@ -21,11 +21,11 @@
   "tectonic": "tectonic 0.15.0Tectonic 0.15.0"
  },
  "frozen_base": {
-  "ref": "hillclimb/w6-integrated-malha",
-  "commit": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d",
+  "ref": "hillclimb/w7-integrated-malha",
+  "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a",
   "role": "previous_integrated_head",
   "source": "results/provenance/frozen_bases.json",
-  "source_sha256": "38dd03ac42a1a700d2b2f2d5a71d37e549e7e6e60b4f9355370781b3726b33e3",
+  "source_sha256": "7ffe16c6114a1cf3ff03bb478c0792b434610aa2e2f0e24744b6f53984cdd260",
   "chain": [
    {
     "ref": "v22-exploratory-snapshot",
@@ -61,6 +61,11 @@
     "ref": "hillclimb/w6-integrated-malha",
     "wave": 6,
     "commit": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d"
+   },
+   {
+    "ref": "hillclimb/w7-integrated-malha",
+    "wave": 7,
+    "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
    }
   ]
  },
@@ -77,16 +82,20 @@
    "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 938,
+   "seconds": 988,
    "tests": {
-    "collected": 1239,
-    "passed": 1234,
+    "collected": 1407,
+    "passed": 1401,
     "failed": [],
     "errors": [],
     "skipped": [
      {
       "test": "tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable",
       "reason": "the public ref that holds the gate-refused files is not fetched here"
+     },
+     {
+      "test": "tests.test_prereg_v3_execution_pack::test_guarded_push_and_rollback_against_a_scratch_remote",
+      "reason": "the public ref that holds two files of the closure is not fetched here"
      },
      {
       "test": "tests.test_prereg_v3_owner_package::test_postflight_after_a_push_to_a_scratch_remote",
@@ -113,49 +122,49 @@
    "command": "make privacy-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 34
+   "seconds": 26
   },
   {
    "step": "provenance_gate",
    "command": "make provenance-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 10
+   "seconds": 11
   },
   {
    "step": "frozen_gate",
    "command": "make frozen-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "step": "repro_v22",
    "command": "make repro-v22",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 680
+   "seconds": 563
   },
   {
    "step": "repro_pool_sample",
    "command": "make repro-pool",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 43
+   "seconds": 25
   },
   {
    "step": "export_check",
    "command": "make export-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 35
+   "seconds": 27
   },
   {
    "step": "realism_check",
    "command": "make realism-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 218
+   "seconds": 150
   },
   {
    "step": "missing_cells_plan_check",
@@ -176,14 +185,14 @@
    "command": "make arxiv-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 36
+   "seconds": 34
   },
   {
    "step": "paper_preflight_check",
    "command": "make paper-preflight-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 5
+   "seconds": 4
   }
  ],
  "failing_tests": [],
@@ -191,6 +200,10 @@
   {
    "test": "tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable",
    "reason": "the public ref that holds the gate-refused files is not fetched here"
+  },
+  {
+   "test": "tests.test_prereg_v3_execution_pack::test_guarded_push_and_rollback_against_a_scratch_remote",
+   "reason": "the public ref that holds two files of the closure is not fetched here"
   },
   {
    "test": "tests.test_prereg_v3_owner_package::test_postflight_after_a_push_to_a_scratch_remote",

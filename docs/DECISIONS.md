@@ -6490,3 +6490,140 @@ merged here from that head. What the merge changed, and nothing else:
   not enter a verdict; the loss totals in the report are in the lane's
   input, not the registered runner's. How often the two fields differ on
   overlay worlds was not measured.
+
+## D122 (wave-7 lane `seed521-adoption-postanchor`) — POST HOC: the seed-521 adoption rule read again with the registered runner's revenue input; the anchor holds, the earlier artifact's failure is that input and nothing else, no verdict moves; the unmerged overlay branch is merged as D121; nothing is adopted (2026-12-02)
+
+Post-freeze entry, exploratory, not confirmatory, continuing D110 and D121.
+No frozen file is edited: nothing under `src/`, no `PRE-REGISTRATION*.md`,
+`CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed result input.
+`scripts/v3x_adoption.py`, `results/v3x_seed521/ADOPTION_PROTOCOL.json` and
+`results/v3x_seed521/ADOPTION.json` are byte-for-byte what D110 left; no text
+of D110 is edited. No agent or API was called, no committed row was rescored
+and no reported number changes. Every reading below is a field of
+`results/v3x_seed521/ADOPTION_POSTANCHOR.json`, written by
+`scripts/v3x_adoption_postanchor.py build` (`make seed521-postanchor`,
+compared by `make seed521-postanchor-check`); the artifact is cited instead
+of the value. The note is `docs/V3X_SEED521_ADOPTION.md` §8 and §9. If the
+integration renumbers this entry, the lane name in the heading is the
+reference; the script, the protocol and the artifact say "D122" and are
+hashed, so they keep it.
+
+**Why.** D110's artifact has `retroactive_readings.X1_anchor` false, and the
+rule then leaves `retroactive_use.on_evidence` uninterpreted. The wave-6
+verifier traced the unreproduced rows to one input: the child of
+`scripts/v3x_adoption.py` prices a world with `truth/company.json`
+`receita_bruta_periodo`, and the registered runner
+(`scripts/run_v2_ablation.py::_world_ctx`) prices it with `world.json`
+`truth_fields.receita_bruta`. The verifier showed this on one seed. This
+entry measures it over both registered designs and asks the lane's question
+again: adopt, reject or defer.
+
+**How, without editing a hashed file.** The new script imports
+`scripts/v3x_adoption.py`, replaces the revenue line of its child source
+(each replacement is asserted to apply exactly once), and passes the
+readings to the same `decide()`. The child also prices every arm with the
+lane's input, so one build gives both views. The four checks below, and what
+is concluded if each fails, were committed in
+`results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json` before the build;
+`build` refuses otherwise. The protocol states what was known then
+(`what_was_known_when_this_was_written`): the verifier's report had been
+read, so `A1` and `A4` were expected, and the code had been run on a few
+seeds of each design that do not include the seed the verifier names.
+
+**The checks** (`checks`):
+
+- `A1`: holds. With the registered input, the frozen generator's worlds read
+  by the frozen engine reproduce every committed clean row of every scripted
+  arm in both designs
+  (`registered_pool_designs.*.frozen_generator_worlds.committed_rows_reproduced_by_the_frozen_engine`).
+- `A2`: holds. The same build priced with the lane's input equals the
+  committed `ADOPTION.json` in every block the rule reads
+  (`against_the_committed_artifact.lane_input_view_of_this_build.paths_that_differ_from_the_committed_artifact`
+  is empty). So the input is the only difference between D110's artifact and
+  this one, and D110's build was otherwise reproduced a second time.
+- `A3`: holds. The five design readings (`evidence`) have the values D110's
+  artifact has.
+- `A4`: holds. An arm's loss differs between the two inputs only in worlds
+  whose two revenue fields differ (`revenue_input.by_design`, which lists the
+  seeds, both revenues, and each loss that depends on the input).
+
+**The verdicts** (`decision_by_rule`, the unchanged rule):
+
+- `retroactive_use`: reject. It was rejected on principle (D056) in D110 and
+  still is. What changes is `on_evidence`: with the anchor holding, the rule
+  reads `X2_committed_floor_rows_would_change` and
+  `X3_agent_rows_fed_by_the_frozen_engine`, both non-zero, and returns reject
+  on evidence as well. This is the stronger form of the rejection D110 could
+  not state: reading a committed pool with the draft engine would change
+  committed floor rows, and committed agent rows were fed by the frozen
+  engine's output.
+- `src_adoption_now`: defer. No design reading is false; the four
+  preconditions (`preconditions`) are unmet as before. None of them can be
+  met by a lane: two need the owner.
+- `design_of_record`: retain.
+
+No verdict differs from D110's
+(`against_the_committed_artifact.registered_input_against_committed.verdicts_changed`).
+The loss totals of `file_as_is` and `flag_everything` on the confirmatory
+design differ from D110's artifact in the fields listed in
+`...registered_input_against_committed.paths_that_differ`. The same list
+holds the anchor's reproduced-row counts for those two arms and the two
+fields the anchor decides. No other field differs: no gate reading, no
+J100 reading and no reading of an arm that uses the engine.
+
+**What this adds to the root cause.** The two revenue fields differ in a
+minority of worlds of each design, and in a different set of seeds under the
+draft generator than under the frozen one
+(`revenue_input.by_design.*.{frozen,draft}_generator_worlds.seeds_whose_two_revenue_fields_differ`).
+In the artifact a loss depends on the input only for `file_as_is` and
+`flag_everything`; the verifier attributes that to a defect those arms are
+charged for whose loss is computed from revenue, which this build does not
+test. In the frozen-generator worlds it is one seed of the confirmatory
+design, the seed the verifier found, and none of the subtle design. Why the two fields differ inside the frozen generator is not
+established here. `src/malha/cli.py` reads the same field as D110's script,
+so `malha eval` prices such a world differently from the registered runner;
+that is frozen source and is not edited.
+
+**The overlay branch.** The lane's other question was the unmerged wave-6
+branch `hillclimb/w6/malha-seed521-overlay-implementation`. It is merged at
+its pushed head as D121, renumbered, with its hashed files unchanged and the
+regenerated paper files not taken; D121's merge note says what was and was
+not checked. It is merged because it is additive, outside every frozen path,
+and its protocol hashes still hold in this tree
+(`migration_files_in_this_tree`). Merging it adopts nothing: the rule does
+not count those files (`migration_files_in_this_tree.counted_by_the_rule`),
+and `make seed521-migration-check` was not rerun here.
+
+Not done, and not claimed:
+
+- The fix. `src/` is as it was. Seed 521 and D056's condition are where D099
+  left them. Nothing is conferred on seeds 601–660 or 701–730.
+- D110's text and artifact are not corrected or replaced. `ADOPTION.json`
+  still says the anchor does not hold, which is true of the input it used;
+  this entry and its artifact are the reading with the registered input.
+  Which of the two a later document cites is for the integration, and the
+  D110 sentence the verifier quoted as contradicting its artifact is left to
+  the entry that corrects it.
+- `mild_scan`, `noisy_scan`, external-transcript arms, any agent on a draft
+  world: as in D110.
+- The revenue fields on overlay worlds (seeds 8001–8060, 8101–8160) were not
+  compared. D121's floors are in the lane's input; its rules compare two
+  engines on the same world, so the input does not enter a verdict there.
+- `PINNED_TESTS.json` was not rerun at this tree (two full suite runs).
+- The decision-range macro, the PDFs, the arXiv manifest, the paper
+  preflight, the release indexes and the receipts are not regenerated in
+  this lane; the integrated head rebuilds them once.
+- The full suite and `make validate` were not run in this lane (shared
+  machine); `tests/test_v3x_seed521_postanchor.py` and
+  `tests/test_v3x_seed521_adoption.py` were.
+
+Reversal clause: delete `scripts/v3x_adoption_postanchor.py`,
+`tests/test_v3x_seed521_postanchor.py`,
+`results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`,
+`results/v3x_seed521/ADOPTION_POSTANCHOR.json`, §8 and §9 of the note and the
+two make targets; D110's artifact and rule do not depend on them. The merge
+of D121 is reversed by D121's own clause. If a later entry corrects
+`scripts/v3x_adoption.py` itself and rebuilds `ADOPTION.json`, that entry
+supersedes this artifact and must say the adoption protocol's hashed file
+changed. If a reading here is found to state more than its artifact shows,
+the entry is corrected by a new dated entry, not edited.

@@ -192,3 +192,87 @@ registered designs are read from the artifact, never built by a test.
 - The rule was written after D099's report and the sibling lane's pushed
   report had been read (`what_was_known_when_this_was_written` in the
   protocol). It is a rule fixed before this build, not before the design.
+
+## 8. The sibling lane, merged (wave 7)
+
+§7 says the gate-at-generation code and the pinned-test list are in a branch
+that is not in this one. Lane `seed521-adoption-postanchor` merged that
+branch at its pushed head (`docs/DECISIONS.md`, lane
+`seed521-overlay-implementation`, with a merge note). The tree now holds
+`migration/gen3_draft/gate.patch`, `migration/gen3_draft/PINNED_TESTS.json`
+and `results/v3x_seed521/migration/REPORT.json`, described in
+`docs/V3X_SEED521_OVERLAY.md` §8.
+
+This changes no verdict. The rule does not count those files
+(`migration_files_in_this_tree.counted_by_the_rule` in
+`results/v3x_seed521/ADOPTION_POSTANCHOR.json`); the four preconditions it
+counts are still unmet. What an adopting entry would have to rerun at its
+own head is in the merge note: the pinned list is one run of the suite as it
+stood on the worker branch.
+
+## 9. The rule read with the registered runner's revenue input (wave 7)
+
+Status: **exploratory, post hoc, nothing adopted.** Lane
+`seed521-adoption-postanchor`. This section supersedes two sentences of §0:
+"the anchor does not hold" is true only of the input §0's artifact used, and
+"the cause is not established" is no longer the case. §0 to §7 are left as
+written; the artifact they cite is unchanged.
+
+Every reading in this section is a field of
+`results/v3x_seed521/ADOPTION_POSTANCHOR.json`, written by
+`scripts/v3x_adoption_postanchor.py build` (`make seed521-postanchor`,
+compared by `make seed521-postanchor-check`). The checks were committed in
+`results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json` before the build.
+
+**The cause.** `scripts/v3x_adoption.py` prices a world with
+`truth/company.json` `receita_bruta_periodo`. The registered runner prices it
+with `world.json` `truth_fields.receita_bruta`. The two differ in some worlds
+(`revenue_input.by_design`). The wave-6 verifier found this on one seed; the
+build here covers both designs, both generators and both engines.
+
+**What was done.** The adoption script and its protocol are hashed and are
+not edited. The new script imports the old one, replaces the revenue line in
+its child source, and calls the same `decide()`. The child prices each arm
+with both inputs, so one build gives the registered view and the lane's view.
+
+| Check | Reading | Field |
+|---|---|---|
+| `A1` anchor holds with the registered input | holds | `checks.A1_anchor_holds_with_the_registered_input`, `retroactive_readings.X1_anchor` |
+| `A2` the input is the only difference from §0's artifact | holds | `against_the_committed_artifact.lane_input_view_of_this_build` |
+| `A3` design readings unchanged | holds | `evidence` |
+| `A4` a loss moves only where the two fields differ | holds | `revenue_input.by_design.*.*.every_such_world_has_differing_fields` |
+
+**The verdicts.** The table of §1 stands: reject, defer, retain
+(`decision_by_rule`; `...registered_input_against_committed.verdicts_changed`
+is empty). One field under it changes. `retroactive_use.on_evidence` was not
+interpreted in §0's artifact because the anchor failed. With the anchor
+holding the rule reads the census of §3 and returns reject on evidence too.
+So the rejection of retroactive use now has two grounds, D056 and the
+measured rows, where §0 had one.
+
+**What the reader should take from it.**
+
+- `src_adoption_now` stays deferred for the reason §1 gives: the
+  preconditions, two of which only the owner can supply. The corrected
+  anchor removes the one doubt §0 attached to the design readings; it does
+  not make adoption reachable.
+- The loss totals of `file_as_is` and `flag_everything` differ between this
+  artifact and §0's on the confirmatory design. The fields are listed in
+  `...registered_input_against_committed.paths_that_differ`, with the
+  anchor's reproduced-row counts for those arms and the two fields the
+  anchor decides. No gate reading differs.
+- The seeds whose two revenue fields differ are not the same under the draft
+  generator as under the frozen one
+  (`seeds_whose_two_revenue_fields_differ`). A later registration should name
+  the revenue field its scorer reads.
+
+**Tests** (`tests/test_v3x_seed521_postanchor.py`): the child differs from
+the lane's in the revenue input only; the adoption script and protocol are
+unedited; the protocol precedes the artifact in history; the verdicts are
+what the unchanged rule returns on the artifact's readings; one world the
+artifact names is rebuilt and priced with both inputs against its committed
+rows; the merged branch's hashed files are the branch's blobs.
+
+**Not done.** `ADOPTION.json` is not rebuilt or replaced. Why the generator
+writes two different revenue figures is not established. The overlay ranges
+were not compared on this input. Nothing else of §7 changed.

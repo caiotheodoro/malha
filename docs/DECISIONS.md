@@ -8855,3 +8855,95 @@ head.
 Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
+
+## D144 (wave-9 lane `observe-final-receipt-closure`) — POST HOC: the hosted run of the wave-8 final head is stored and reconciled with the slot receipts of the commit before it; a stale or mismatched run, receipt or slot is refused; nothing historical is rewritten and the wave is not archived (2026-12-02)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No episode was run or rescored,
+no provider was called, and no registered point, interval, decision or
+status changes. No number is repeated here: every count, digest, commit and
+run id is in the generated `results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md` or is
+printed by the commands named below. Nothing was tagged, deposited,
+submitted, uploaded or opened as a pull request.
+
+Context. The wave-8 verifier found the head ready and listed, as not
+blocking: the hosted run of the last pushed commit is green and is not stored
+by `observe-final`; the receipts are of an earlier commit with the same
+contents outside `results/ci/`. Both halves follow from the closing order
+(D107): the receipts are run on one commit, the commits that add them, the
+closing record and the closure record change `results/ci/` only and come
+after it, and the workflow runs once more on the last of them, after the
+push. `receipt_index.py observe-final` stores such a run for an archived wave
+only, stores whatever the run uploaded and refuses nothing; wave 8 is the
+open wave and archiving it is a step of the next integration, not of a lane.
+
+- **What is added.** `results/ci/final_head_evidence.py`, with a branch, a
+  commit id and a run id pinned per wave (`FINAL_HEADS`; one entry, wave 8).
+  `fetch` (`make ci-final-head`, needs a token) reads the pinned run, every
+  run listed for the commit, the artifacts and the remote head of the
+  branch, and writes everything or nothing. `check`
+  (`make ci-final-head-check`) repeats every rule from the stored files and
+  from git objects of the pinned commits, with no network and nothing read
+  from HEAD or from the slot in the working tree.
+- **What it refuses.** A run of another commit or branch, or started by
+  another workflow file; a run that is not completed, not a success, or has
+  a job or workflow step that is not; any other run of the commit that is
+  not a completed success; a remote branch that no longer points at the
+  pinned commit; a hosted tier with no unexpired artifact named for the
+  commit; downloaded bytes that are not the digest the API gives; an
+  uploaded receipt that names another commit or tier, is not green, or is
+  about other contents; slot receipts at the pinned commit that are absent,
+  not green, name more than one commit, name a commit that is not an
+  ancestor, or whose commit differs from the pinned one outside
+  `results/ci/`; and a hosted receipt that disagrees with the slot receipt
+  of its tier on the step list, a step status, the number of tests collected
+  or the frozen base. A second `fetch` is refused: an observation is made
+  once. The slot receipts offered as the run of the final head (same
+  contents, green, the earlier commit) are refused as stale; that case is a
+  test.
+- **What was run.** One `fetch` of the wave-8 pin, on the lane's machine,
+  with the remote branch at the pinned commit. It was accepted and wrote
+  `results/ci/final_head/w8/final_push_observation.json`, the two uploaded receipts
+  under `results/ci/final_head/w8/final_push/` byte for byte, and the generated
+  `FINAL_HEAD_EVIDENCE.json` and `.md`. The commit that adds them adds files
+  under `results/ci/` and changes none.
+- **Layout.** The stored files are under `results/ci/final_head/w8/`, not
+  `results/ci/w8/`: that directory is the archive's and an existing test
+  requires it to be absent while the wave is open. The observation and the
+  receipts have the file names and the keys `observe-final` writes, so
+  `receipt_index.final_observation` reads them unchanged when pointed at
+  that directory (`tests/test_final_head_evidence.py` calls it so); an
+  integration that archives wave 8 with that commit as its integrated head
+  can copy them. The two reconciliation files are beside them and are read
+  by nothing else.
+- **What this does not do or show.** It does not archive wave 8, add an
+  entry to `ARCHIVE` or `WAVES`, or change the slot, `W8_CLOSING.md`,
+  `INDEX.json`, `results/ci/README.md` or an archived file; the closing
+  record still says its hosted run "is not fetched here", which was true
+  where it was rendered. It derives no state of the wave and adds no receipt
+  to it: the stored run is a second run on the same contents. It is not a
+  step of a tier, of `make validate` as a target, or of
+  `closure-verify`; it runs inside the test step. It says nothing about HEAD
+  or any commit after the pinned one: this lane's own commits change files
+  outside `results/ci/`, so the wave-8 receipts are not about this lane's
+  head and the lane does not say they are. The local receipt has no
+  counterpart in a hosted run and is reconciled only as a slot receipt. The
+  other items of the verifier's list are untouched.
+- **Not run by the lane.** The full test suite, `make validate`, a
+  fresh-clone receipt, the paper preflight. Run by the lane:
+  `tests/test_final_head_evidence.py`, `tests/test_receipt_archive.py`,
+  `make ci-final-head-check`, `make ci-archive-check`, the append-only
+  gate, the frozen gate, the provenance consistency check, lint and the
+  privacy gate; what each printed is in the lane's report, not here. The
+  frozen gate finds the frozen paths identical to every base and to the
+  wave-8 head, and fails on one thing the lane leaves to the integration:
+  the list of frozen bases does not yet end at the wave-8 head.
+
+Reversal clause: delete `results/ci/final_head_evidence.py`,
+`tests/test_final_head_evidence.py`, the two Makefile targets, the section
+of `docs/CI-COVERAGE.md` and the files under `results/ci/final_head/` that the lane
+added. Nothing else reads them; the verifier's item then stands as it was
+written. If the next integration archives wave 8 it may keep the
+observation and the two receipts, which are the files `observe-final` would
+write, and drop the script.

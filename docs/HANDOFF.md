@@ -37,6 +37,11 @@
 >   stamp normalisation alone, class exclusion and the D065 floor give one residual, and
 >   the agent's recall on the semantic classes is put against the original wording.
 >   Read the share's interval there before saying the whole margin is the parser.
+>   What the guards of that build refuse, what requires a new entry and what they let
+>   through is in `results/v22_h5_guard_sensitivity/SUMMARY.md` (post hoc, D155, lane
+>   `h5-guard-sensitivity-hardening`, `make h5-guard-sensitivity-check`), with the
+>   distance of each guard from its threshold; a guard that stops the build means a new
+>   dated entry, not a switch.
 >   The H1 mean and the H5 reading also depend on a price that is not statutory
 >   (post hoc, D097, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
 >   term of the loss takes the document value as the principal where `CONTRACTS.md`

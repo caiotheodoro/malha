@@ -1,0 +1,1326 @@
+{
+ "about": {
+  "artifact": "results/v22/posthoc_h5_counterfactual/h5_counterfactual.json",
+  "decision": "D150",
+  "script": "scripts/posthoc_h5_counterfactual.py",
+  "sha256": "12ec7ff4ede1734384590970c63cb8afbb921a0397f5359f3eafd5f909198903"
+ },
+ "all_guards_hold_on_the_committed_artifact": true,
+ "artifact_mutations": {
+  "all_as_expected": true,
+  "by_group": {
+   "absent_or_malformed": {
+    "accepted": 0,
+    "n": 12,
+    "refused": 0,
+    "requires_rewording": 12
+   },
+   "reading_flips": {
+    "accepted": 0,
+    "n": 25,
+    "refused": 0,
+    "requires_rewording": 25
+   },
+   "tolerated": {
+    "accepted": 15,
+    "n": 15,
+    "refused": 0,
+    "requires_rewording": 0
+   }
+  },
+  "guards_with_a_mutation_that_stops_them": [
+   "date_class_only_class_that_changes_reading",
+   "exclusion_equals_normalisation_every_world",
+   "floor_recovers_no_semantic_defect",
+   "normalised_rule_is_tolerant_floor",
+   "original_stamps_untouched",
+   "other_recall_term_against_agent",
+   "parser_share_lower_end_above_half",
+   "parser_share_point_above_one",
+   "parser_term_excludes_zero",
+   "residual_unresolved_negative",
+   "semantic_over_parser_upper_end_below_one",
+   "semantic_recall_by_count_point_lower",
+   "semantic_recall_by_exposure_lower",
+   "semantic_recall_term_positive",
+   "semantic_slice_every_interval",
+   "semantic_slice_favours_agent",
+   "stamps_none_to_all"
+  ],
+  "guards_without_one": [],
+  "mutations": [
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "stamps_none_to_all"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "stamps_none_to_all"
+    ],
+    "id": "a_reworded_stamp_fires_as_printed",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the frozen rule fires on one reworded stamp as printed"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "stamps_none_to_all"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "stamps_none_to_all"
+    ],
+    "id": "a_reworded_stamp_does_not_fire_after_normalisation",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the frozen rule misses one reworded stamp after the month is rewritten"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "normalised_rule_is_tolerant_floor"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "normalised_rule_is_tolerant_floor"
+    ],
+    "id": "normalised_rule_disagrees_with_tolerant_floor_once",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the rule after normalisation and the D065 floor disagree on one defect"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "original_stamps_untouched"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "original_stamps_untouched"
+    ],
+    "id": "an_original_stamp_is_changed",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the normalisation changes one stamp of the original wording"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "original_stamps_untouched"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "original_stamps_untouched"
+    ],
+    "id": "rule_as_printed_disagrees_with_frozen_floor_once",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "on the original wording the rule as printed and the frozen floor disagree once"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "parser_term_excludes_zero"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "parser_term_excludes_zero"
+    ],
+    "id": "parser_term_not_resolved",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the parser term's interval includes zero"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "residual_unresolved_negative"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "residual_unresolved_negative"
+    ],
+    "id": "residual_against_the_agent",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the residual's interval is wholly below zero (the agent is resolved worse than the tolerant floor)"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "residual_unresolved_negative"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "residual_unresolved_negative"
+    ],
+    "id": "residual_for_the_agent",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the residual's interval is wholly above zero (an agent advantage over the tolerant floor)"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "residual_unresolved_negative"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "residual_unresolved_negative"
+    ],
+    "id": "residual_point_not_negative",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the residual's point is zero, still unresolved"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "parser_share_point_above_one"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "parser_share_point_above_one"
+    ],
+    "id": "parser_share_point_at_one",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the parser term equals the registered margin instead of exceeding it"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "parser_share_lower_end_above_half"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "parser_share_lower_end_above_half"
+    ],
+    "id": "parser_share_lower_end_at_half",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the lower end of the parser term's share of the margin is one half"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_recall_term_positive"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "semantic_recall_term_positive"
+    ],
+    "id": "semantic_recall_term_not_resolved",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the semantic recall term's interval includes zero"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "other_recall_term_against_agent"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "other_recall_term_against_agent"
+    ],
+    "id": "other_recall_term_not_resolved",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the term for the classes not reworded no longer excludes zero"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_over_parser_upper_end_below_one"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "semantic_over_parser_upper_end_below_one"
+    ],
+    "id": "semantic_over_parser_upper_end_at_one",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the upper end of the semantic term's ratio to the parser term is one"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "exclusion_equals_normalisation_every_world"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "exclusion_equals_normalisation_every_world"
+    ],
+    "id": "exclusion_differs_in_one_world",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "class exclusion and normalisation differ in one world"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "date_class_only_class_that_changes_reading"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "date_class_only_class_that_changes_reading"
+    ],
+    "id": "no_class_changes_the_reading",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "excluding the date class no longer changes the registered reading"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "date_class_only_class_that_changes_reading"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "date_class_only_class_that_changes_reading"
+    ],
+    "id": "a_second_class_changes_the_reading",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "excluding another class changes the registered reading too"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "date_class_only_class_that_changes_reading"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "date_class_only_class_that_changes_reading"
+    ],
+    "id": "another_class_changes_the_reading_instead",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "another class, and not the date class, changes the registered reading"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_slice_every_interval",
+     "semantic_slice_favours_agent"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "semantic_slice_every_interval",
+     "semantic_slice_favours_agent"
+    ],
+    "id": "semantic_slice_percentile_not_resolved",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the semantic slice's percentile interval includes zero"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_slice_every_interval"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "semantic_slice_every_interval"
+    ],
+    "id": "semantic_slice_bca_not_resolved",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the semantic slice's `bca` interval includes zero, the percentile one does not"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_slice_every_interval"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "semantic_slice_every_interval"
+    ],
+    "id": "semantic_slice_stratified_by_scan_class_signature_not_resolved",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the semantic slice's `stratified_by_scan_class_signature` interval includes zero, the percentile one does not"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_slice_every_interval"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "semantic_slice_every_interval"
+    ],
+    "id": "semantic_slice_stratified_by_date_defect_presence_not_resolved",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the semantic slice's `stratified_by_date_defect_presence` interval includes zero, the percentile one does not"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "floor_recovers_no_semantic_defect"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "floor_recovers_no_semantic_defect"
+    ],
+    "id": "floor_recovers_a_semantic_defect",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the frozen floor recovers some exposure on the reworded semantic classes"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_recall_by_exposure_lower"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "semantic_recall_by_exposure_lower"
+    ],
+    "id": "recall_by_exposure_not_resolved",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the change of the agent's semantic recall by exposure is not resolved"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_recall_by_count_point_lower"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "reading_flips",
+    "guards_not_holding": [
+     "semantic_recall_by_count_point_lower"
+    ],
+    "id": "recall_by_count_point_at_zero",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the agent's semantic recall by count does not change under the rewording"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "every_term_halved",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "every term of the decomposition, point and intervals, at half its size; readings against zero unchanged"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "every_term_doubled",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "every term of the decomposition at twice its size; readings unchanged"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "one_more_reworded_date_defect",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "one more reworded date defect, read like the others (none as printed, found after the rewrite, agreeing with the tolerant floor)"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "one_more_original_date_defect",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "one more date defect under the original wording, read like the others"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "one_more_world",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "one more world in the cell, the two deltas equal there too"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "a_new_class_that_does_not_change_the_reading",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "a class added to the taxonomy later, whose exclusion leaves the reading as it is"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "per_class_recall_readings_unresolved",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "every per-class and equal-weight recall change reads not resolved (D150: the per-class readings are fields and are not all resolved)"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "a_new_per_class_recall_row",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "a recall row for a semantic class added later"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "parser_share_point_halfway_to_one",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "the parser term's share of the margin half as far above one"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "parser_share_lower_end_halfway_to_half",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "the lower end of that share's interval half as far above one half"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "parser_share_reaches_one_in_half_the_resamples",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "the share of resamples in which the parser term reaches the margin is one half (D150: a field to be read, with no guard)"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "joint_resample_shares_reversed",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "every share under `joint_resamples` replaced by its complement (reported, not guarded)"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "residual_point_halfway_to_zero",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "the residual's point half as far below zero, interval unchanged"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "one_more_agent_false_positive",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "the agent's false-positive count one higher"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "group": "tolerated",
+    "guards_not_holding": [],
+    "id": "texts_and_limits_edited",
+    "observed_outcome": "accepted",
+    "unreadable": [],
+    "what": "a limit appended and a description reworded"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "date_class_only_class_that_changes_reading",
+     "exclusion_equals_normalisation_every_world",
+     "floor_recovers_no_semantic_defect",
+     "normalised_rule_is_tolerant_floor",
+     "original_stamps_untouched",
+     "other_recall_term_against_agent",
+     "parser_share_lower_end_above_half",
+     "parser_share_point_above_one",
+     "parser_term_excludes_zero",
+     "residual_unresolved_negative",
+     "semantic_over_parser_upper_end_below_one",
+     "semantic_recall_by_count_point_lower",
+     "semantic_recall_by_exposure_lower",
+     "semantic_recall_term_positive",
+     "semantic_slice_every_interval",
+     "semantic_slice_favours_agent",
+     "stamps_none_to_all"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "date_class_only_class_that_changes_reading",
+     "exclusion_equals_normalisation_every_world",
+     "floor_recovers_no_semantic_defect",
+     "normalised_rule_is_tolerant_floor",
+     "original_stamps_untouched",
+     "other_recall_term_against_agent",
+     "parser_share_lower_end_above_half",
+     "parser_share_point_above_one",
+     "parser_term_excludes_zero",
+     "residual_unresolved_negative",
+     "semantic_over_parser_upper_end_below_one",
+     "semantic_recall_by_count_point_lower",
+     "semantic_recall_by_exposure_lower",
+     "semantic_recall_term_positive",
+     "semantic_slice_every_interval",
+     "semantic_slice_favours_agent",
+     "stamps_none_to_all"
+    ],
+    "id": "empty_artifact",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [
+     "date_class_only_class_that_changes_reading",
+     "exclusion_equals_normalisation_every_world",
+     "floor_recovers_no_semantic_defect",
+     "normalised_rule_is_tolerant_floor",
+     "original_stamps_untouched",
+     "other_recall_term_against_agent",
+     "parser_share_lower_end_above_half",
+     "parser_share_point_above_one",
+     "parser_term_excludes_zero",
+     "residual_unresolved_negative",
+     "semantic_over_parser_upper_end_below_one",
+     "semantic_recall_by_count_point_lower",
+     "semantic_recall_by_exposure_lower",
+     "semantic_recall_term_positive",
+     "semantic_slice_every_interval",
+     "semantic_slice_favours_agent",
+     "stamps_none_to_all"
+    ],
+    "what": "an artifact with no field at all"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "date_class_only_class_that_changes_reading",
+     "exclusion_equals_normalisation_every_world"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "date_class_only_class_that_changes_reading",
+     "exclusion_equals_normalisation_every_world"
+    ],
+    "id": "class_excluded_section_absent",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [
+     "date_class_only_class_that_changes_reading",
+     "exclusion_equals_normalisation_every_world"
+    ],
+    "what": "the `class_excluded` section is absent"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "parser_share_lower_end_above_half"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "parser_share_lower_end_above_half"
+    ],
+    "id": "parser_share_interval_undefined",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [
+     "parser_share_lower_end_above_half"
+    ],
+    "what": "the parser term's share has no interval (what `ratio_stats` writes when no resample has a positive margin)"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_over_parser_upper_end_below_one"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "semantic_over_parser_upper_end_below_one"
+    ],
+    "id": "semantic_over_parser_interval_undefined",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [
+     "semantic_over_parser_upper_end_below_one"
+    ],
+    "what": "the semantic term's ratio to the parser term has no interval"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "normalised_rule_is_tolerant_floor",
+     "stamps_none_to_all"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "normalised_rule_is_tolerant_floor",
+     "stamps_none_to_all"
+    ],
+    "id": "no_reworded_date_defect",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the reworded slice holds no date defect: every count is zero, so 'none to all' and 'agrees on every defect' would hold over nothing"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "original_stamps_untouched"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "original_stamps_untouched"
+    ],
+    "id": "no_original_date_defect",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the original-wording control holds no date defect"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "exclusion_equals_normalisation_every_world"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "exclusion_equals_normalisation_every_world"
+    ],
+    "id": "no_world",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the world-by-world comparison counts no world"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "stamps_none_to_all"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "stamps_none_to_all"
+    ],
+    "id": "a_count_written_as_text",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the count of stamps firing after normalisation is a string of the same digits"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "parser_term_excludes_zero"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "parser_term_excludes_zero"
+    ],
+    "id": "a_decision_in_another_case",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [],
+    "what": "the parser term's reading is spelt with a capital"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "residual_unresolved_negative"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "residual_unresolved_negative"
+    ],
+    "id": "residual_point_absent",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [
+     "residual_unresolved_negative"
+    ],
+    "what": "the residual has no point"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_slice_every_interval"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "semantic_slice_every_interval"
+    ],
+    "id": "an_interval_reading_absent",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [
+     "semantic_slice_every_interval"
+    ],
+    "what": "one of the four readings of the semantic slice is absent"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_recall_by_count_point_lower",
+     "semantic_recall_by_exposure_lower"
+    ],
+    "expected_outcome": "requires_rewording",
+    "group": "absent_or_malformed",
+    "guards_not_holding": [
+     "semantic_recall_by_count_point_lower",
+     "semantic_recall_by_exposure_lower"
+    ],
+    "id": "recall_table_absent",
+    "observed_outcome": "requires_rewording",
+    "unreadable": [
+     "semantic_recall_by_count_point_lower",
+     "semantic_recall_by_exposure_lower"
+    ],
+    "what": "the recall table of the agent is absent"
+   }
+  ],
+  "n": 52,
+  "what": "the committed artifact edited in one place, guards read on the result; one field moves where a change of rows would move several"
+ },
+ "decision_entry": "docs/DECISIONS.md, lane `h5-guard-sensitivity-hardening`",
+ "generated_by": "scripts/posthoc_h5_guard_sensitivity.py",
+ "guard_kinds": {
+  "cell_fact": "an exact count over the defects or worlds of this cell; one defect or one world reading otherwise is enough to move it",
+  "interval_reading": "the reading of a resampled interval against zero; it moves when an end of the interval crosses zero",
+  "point_or_bound": "the sign of a point or an end of a ratio's interval against a stated threshold"
+ },
+ "guards": [
+  {
+   "holds": true,
+   "id": "stamps_none_to_all",
+   "kind": "cell_fact",
+   "margin": {
+    "basis": "every stamp must change reading",
+    "counted": 15,
+    "slack": 0,
+    "slack_over_interval_width": null,
+    "unit": "date defects, reworded"
+   },
+   "message": "normalisation no longer takes the frozen rule from none to all reworded stamps",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "normalised_rule_is_tolerant_floor",
+   "kind": "cell_fact",
+   "margin": {
+    "basis": "agreement on every defect",
+    "counted": 15,
+    "slack": 0,
+    "slack_over_interval_width": null,
+    "unit": "date defects, reworded"
+   },
+   "message": "the rule after normalisation no longer agrees with the tolerant floor",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "original_stamps_untouched",
+   "kind": "cell_fact",
+   "margin": {
+    "basis": "no stamp changed, agreement on every defect",
+    "counted": 15,
+    "slack": 0,
+    "slack_over_interval_width": null,
+    "unit": "date defects, original wording"
+   },
+   "message": "the normalisation changes an original stamp, or the rule as printed disagrees with the frozen floor there",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "parser_term_excludes_zero",
+   "kind": "interval_reading",
+   "margin": {
+    "basis": "lower end of the interval above zero",
+    "slack": 4939.515,
+    "slack_over_interval_width": 0.6861313270402154,
+    "unit": "BRL per world"
+   },
+   "message": "the parser term no longer excludes zero",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "residual_unresolved_negative",
+   "kind": "interval_reading",
+   "margin": {
+    "basis": "the smaller of: upper end above zero, point below zero",
+    "slack": 926.8493333333333,
+    "slack_over_interval_width": 0.1995498096217877,
+    "unit": "BRL per world"
+   },
+   "message": "the residual is no longer unresolved with a negative point",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "parser_share_point_above_one",
+   "kind": "point_or_bound",
+   "margin": {
+    "basis": "point above one",
+    "slack": 0.1233533575933694,
+    "slack_over_interval_width": 0.13378307746041485,
+    "unit": "ratio"
+   },
+   "message": "the parser term is no longer larger than the registered margin",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "parser_share_lower_end_above_half",
+   "kind": "point_or_bound",
+   "margin": {
+    "basis": "lower end of the interval above one half",
+    "slack": 0.3658939486491898,
+    "slack_over_interval_width": 0.39683085592039724,
+    "unit": "ratio"
+   },
+   "message": "the parser term's share interval no longer sits above one half",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "semantic_recall_term_positive",
+   "kind": "interval_reading",
+   "margin": {
+    "basis": "lower end of the interval above zero",
+    "slack": 368.6816666666667,
+    "slack_over_interval_width": 0.18412424185017023,
+    "unit": "BRL per world"
+   },
+   "message": "recall on the semantic classes is no longer positive in the residual",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "other_recall_term_against_agent",
+   "kind": "interval_reading",
+   "margin": {
+    "basis": "upper end of the interval below zero",
+    "slack": 72.94766666666666,
+    "slack_over_interval_width": 0.018330773280994236,
+    "unit": "BRL per world"
+   },
+   "message": "recall on the classes not reworded no longer goes against the agent",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "semantic_over_parser_upper_end_below_one",
+   "kind": "point_or_bound",
+   "margin": {
+    "basis": "upper end of the interval below one",
+    "slack": 0.6695527245628485,
+    "slack_over_interval_width": 2.309330251216537,
+    "unit": "ratio"
+   },
+   "message": "the semantic recall term is no longer smaller than the parser term",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "exclusion_equals_normalisation_every_world",
+   "kind": "cell_fact",
+   "margin": {
+    "basis": "the two deltas equal in every world",
+    "counted": 30,
+    "slack": 0,
+    "slack_over_interval_width": null,
+    "unit": "worlds"
+   },
+   "message": "class exclusion and normalisation no longer agree in every world",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "date_class_only_class_that_changes_reading",
+   "kind": "cell_fact",
+   "margin": {
+    "basis": "exactly one class changes the reading",
+    "counted": 19,
+    "slack": 0,
+    "slack_over_interval_width": null,
+    "unit": "classes"
+   },
+   "message": "the date class is no longer the one class whose exclusion changes the reading",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "semantic_slice_favours_agent",
+   "kind": "interval_reading",
+   "margin": {
+    "basis": "lower end of the percentile interval above zero",
+    "slack": 298.27066666666667,
+    "slack_over_interval_width": 0.1470996942149399,
+    "unit": "BRL per world"
+   },
+   "message": "the semantic slice no longer favours the agent",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "semantic_slice_every_interval",
+   "kind": "interval_reading",
+   "margin": {
+    "basis": "the lowest lower end of the four intervals above zero",
+    "nearest_interval": "percentile",
+    "slack": 298.27066666666667,
+    "slack_over_interval_width": 0.1470996942149399,
+    "unit": "BRL per world"
+   },
+   "message": "the semantic slice no longer favours the agent under each of the four intervals",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "floor_recovers_no_semantic_defect",
+   "kind": "cell_fact",
+   "margin": {
+    "basis": "the floor recovers none",
+    "counted": 45,
+    "slack": 0,
+    "slack_over_interval_width": null,
+    "unit": "semantic defects, reworded"
+   },
+   "message": "the frozen floor recovers a reworded semantic defect",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "semantic_recall_by_exposure_lower",
+   "kind": "interval_reading",
+   "margin": {
+    "basis": "upper end of the change's interval below zero",
+    "slack": 0.06803352755880326,
+    "slack_over_interval_width": 0.11281172494807265,
+    "unit": "recall (share)"
+   },
+   "message": "the agent's semantic recall by exposure is no longer lower under rewording",
+   "unreadable": null
+  },
+  {
+   "holds": true,
+   "id": "semantic_recall_by_count_point_lower",
+   "kind": "point_or_bound",
+   "margin": {
+    "basis": "point of the change below zero",
+    "slack": 0.3202614379084967,
+    "slack_over_interval_width": 0.8074510140219365,
+    "unit": "recall (share)"
+   },
+   "message": "the agent's semantic recall by count is no longer lower under rewording",
+   "unreadable": null
+  }
+ ],
+ "guards_nearest_their_threshold": [
+  "other_recall_term_against_agent",
+  "semantic_recall_by_exposure_lower",
+  "parser_share_point_above_one",
+  "semantic_slice_favours_agent",
+  "semantic_slice_every_interval",
+  "semantic_recall_term_positive",
+  "residual_unresolved_negative",
+  "parser_share_lower_end_above_half",
+  "parser_term_excludes_zero",
+  "semantic_recall_by_count_point_lower",
+  "semantic_over_parser_upper_end_below_one"
+ ],
+ "inputs": {
+  "date_floor_counterfactual": {
+   "path": "results/v22/posthoc_date_floor/date_floor_counterfactual.json",
+   "sha256": "2b3471ea889df4252b0e80f508f3f651c039b04d477d3569ff99cbfc8802c196"
+  },
+  "date_floor_rows": {
+   "path": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+   "sha256": "2f37c42bb6792db3caaa3ad66f676ffa46ebe9289a3e406f7af507f2ab730c4b"
+  },
+  "episodes": {
+   "path": "results/v22/episodes_v22.jsonl",
+   "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+  },
+  "h5_decomposition": {
+   "path": "results/v22/h5_decomposition.json",
+   "sha256": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0"
+  },
+  "h5_depth": {
+   "path": "results/v22/posthoc_h5_depth/h5_depth.json",
+   "sha256": "14993d01a8e9bd02f1ce7ff04ad25fa10f4dda39672e0b5a3cb8a3b7e4f2219c"
+  },
+  "registered_analysis": {
+   "path": "results/v22/registered_analysis.json",
+   "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+  }
+ },
+ "limits": [
+  "post hoc, and about a post hoc build: no reading of D150 is strengthened by it",
+  "an artifact mutation edits one field; it shows that a guard reads that field, not what a change of rows would do to the other fields",
+  "every row of the H5 cell is held by the registered analysis and by the D065 and D126 artifacts, so a row mutation there is refused before any guard is read; the guards are reached through the rows only from the companion cell. What the guards would say about an H5 cell that changed together with those artifacts is covered by artifact mutations alone",
+  "the committed episode files are sealed: none of these edits is a change the repository allows to be committed. They are counterfactuals in memory",
+  "a margin is the distance of the committed interval from a threshold, in the units of the field; it is not a probability that the guard would fail on new data",
+  "the expected outcomes were declared after the first build was seen"
+ ],
+ "not_a_registered_reading": "Nothing here is a result about the agent or the floor. It describes when the build of a post hoc artifact stops. H5 as registered is unchanged, and no outcome below makes a reading of D150 anything other than post hoc.",
+ "outcomes": {
+  "accepted": "the analysis completes and every guard holds; outputs that differ from the committed bytes are stale and are rebuilt, and no sentence has to change",
+  "refused": "an assertion inside analyse() stops the build before any guard is read: the inputs disagree with each other or with the registered analysis. No entry makes it pass",
+  "requires_rewording": "the analysis completes and at least one guard does not hold: nothing is written until a new dated entry states the new reading and changes the guard"
+ },
+ "route_when_a_guard_does_not_hold": "A guard that does not hold means docs/DECISIONS.md D150 states a direction this build no longer gives. Nothing is written. The readings stay post hoc either way and the registered H5 is not touched. The route is a new dated entry that states the new reading and changes the guard with it; `--no-guards` prints the summary and the guards that fail and writes nothing.",
+ "row_mutations": {
+  "all_as_expected": true,
+  "by_outcome": {
+   "accepted": 5,
+   "refused": 4,
+   "requires_rewording": 2
+  },
+  "completed_runs_still_post_hoc_with_registered_h5_unchanged": true,
+  "mutations": [
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "id": "no_change",
+    "observed": {
+     "guards_not_holding": [],
+     "outcome": "accepted",
+     "outputs_equal_committed_bytes": true,
+     "registered_h5_unchanged": true,
+     "status": "post_hoc"
+    },
+    "what": "the committed rows as they are (control)"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "id": "a_new_pool_is_appended",
+    "observed": {
+     "guards_not_holding": [],
+     "outcome": "accepted",
+     "outputs_equal_committed_bytes": true,
+     "registered_h5_unchanged": true,
+     "status": "post_hoc"
+    },
+    "what": "rows of a slice run later, under a pool name of its own"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "id": "a_new_arm_is_appended_to_the_cell",
+    "observed": {
+     "guards_not_holding": [],
+     "outcome": "accepted",
+     "outputs_equal_committed_bytes": true,
+     "registered_h5_unchanged": true,
+     "status": "post_hoc"
+    },
+    "what": "rows of an arm run later on the worlds of the H5 cell"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "id": "rows_of_the_other_scan_conditions_change",
+    "observed": {
+     "guards_not_holding": [],
+     "outcome": "accepted",
+     "outputs_equal_committed_bytes": true,
+     "registered_h5_unchanged": true,
+     "status": "post_hoc"
+    },
+    "what": "every finding removed from the H5 pool's rows of the other scan conditions"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "refused",
+    "id": "an_agent_row_of_the_cell_loses_its_findings",
+    "observed": {
+     "assertion": {
+      "function": "analyse",
+      "message": "the ledger differs from results/v22/posthoc_h5_depth/h5_depth.json",
+      "script": "scripts/posthoc_h5_counterfactual.py",
+      "statement": "assert json.loads(P._json({\"e\": led}))[\"e\"] == dp[\"ledger\"][\"entries\"],"
+     },
+     "outcome": "refused"
+    },
+    "what": "one agent episode of the H5 cell with its findings removed"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "refused",
+    "id": "a_world_of_the_cell_is_dropped",
+    "observed": {
+     "assertion": {
+      "function": "analyse",
+      "message": "",
+      "script": "scripts/posthoc_h5_counterfactual.py",
+      "statement": "assert n_w == p[\"n_worlds\"] and all(sorted(c) == seeds for c in cells.values())"
+     },
+     "outcome": "refused"
+    },
+    "what": "every row of one world of the H5 cell removed, in both row files"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "refused",
+    "id": "an_episode_of_the_cell_is_duplicated",
+    "observed": {
+     "assertion": {
+      "function": "cell",
+      "message": "one episode per world expected: agent_v2_fixed+glm-flash",
+      "script": "scripts/posthoc_h5_counterfactual.py",
+      "statement": "assert len(out) == len(sel), f\"one episode per world expected: {arm}\""
+     },
+     "outcome": "refused"
+    },
+    "what": "one agent episode of the H5 cell appended a second time"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "refused",
+    "id": "a_tolerant_floor_row_loses_its_findings",
+    "observed": {
+     "assertion": {
+      "function": "analyse",
+      "message": "the ledger differs from results/v22/posthoc_h5_depth/h5_depth.json",
+      "script": "scripts/posthoc_h5_counterfactual.py",
+      "statement": "assert json.loads(P._json({\"e\": led}))[\"e\"] == dp[\"ledger\"][\"entries\"],"
+     },
+     "outcome": "refused"
+    },
+    "what": "one D065 tolerant-floor episode of the cell with its findings removed"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [],
+    "expected_outcome": "accepted",
+    "id": "companion_agent_misses_one_semantic_class_in_one_world",
+    "observed": {
+     "guards_not_holding": [],
+     "outcome": "accepted",
+     "outputs_equal_committed_bytes": false,
+     "registered_h5_unchanged": true,
+     "status": "post_hoc"
+    },
+    "what": "in one agent episode of the companion cell (original wording), the findings of one semantic class it had matched are removed"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "semantic_recall_by_count_point_lower",
+     "semantic_recall_by_exposure_lower"
+    ],
+    "expected_outcome": "requires_rewording",
+    "id": "companion_agent_loses_every_semantic_finding",
+    "observed": {
+     "guards_not_holding": [
+      "semantic_recall_by_count_point_lower",
+      "semantic_recall_by_exposure_lower"
+     ],
+     "outcome": "requires_rewording",
+     "outputs_equal_committed_bytes": false,
+     "registered_h5_unchanged": true,
+     "status": "post_hoc"
+    },
+    "what": "every finding of a semantic class removed from the agent's episodes of the companion cell"
+   },
+   {
+    "as_expected": true,
+    "expected_guards": [
+     "original_stamps_untouched"
+    ],
+    "expected_outcome": "requires_rewording",
+    "id": "companion_floor_loses_its_date_findings",
+    "observed": {
+     "guards_not_holding": [
+      "original_stamps_untouched"
+     ],
+     "outcome": "requires_rewording",
+     "outputs_equal_committed_bytes": false,
+     "registered_h5_unchanged": true,
+     "status": "post_hoc"
+    },
+    "what": "every finding of the date class removed from the frozen floor's episodes of the companion cell"
+   }
+  ],
+  "n": 11,
+  "what": "the rows analyse() loads edited in memory and the whole analysis run again, assertions included; no file is edited"
+ },
+ "schema": "malha-v22-posthoc-h5-guard-sensitivity-1",
+ "status": "post_hoc"
+}

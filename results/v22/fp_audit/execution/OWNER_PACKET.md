@@ -56,7 +56,7 @@ Two raters who share one checkout need no return; the import exists for the case
 
 ## What was fixed before any verdict
 
-`results/v22/fp_audit/execution/ANALYSIS_PLAN.json` (hash `7fef30ab5be06dba69ee3670ec994ebfe488e8e3688ef95112fc04b11c2be7c7`), post hoc and exploratory:
+`results/v22/fp_audit/execution/ANALYSIS_PLAN.json` (hash `5a5ed665a47cc4750d5740fab4d689bd3c28e163cab214c72f00dc4263218c9e`), post hoc and exploratory:
 
 - **A1_undecidable**: `undecidable` counts as not defensible in the estimate, as the codebook has it. Beside it: the same estimate with every `undecidable` counted as defensible. The two are the range `undecidable` leaves open.
 - **A2_disagreement_bounds**: on an item both raters judged, lower: defensible only if both said so; upper: defensible if either did. Elsewhere the first rater's code. No item is dropped.

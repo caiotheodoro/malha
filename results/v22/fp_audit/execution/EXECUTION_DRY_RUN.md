@@ -4,7 +4,7 @@ Written by `scripts/fp_execution.py`; do not edit. A program ran every step belo
 
 - result: ok
 - protocol hash: `52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815`
-- analysis plan: `7fef30ab5be06dba69ee3670ec994ebfe488e8e3688ef95112fc04b11c2be7c7` (`results/v22/fp_audit/execution/ANALYSIS_PLAN.json`)
+- analysis plan: `5a5ed665a47cc4750d5740fab4d689bd3c28e163cab214c72f00dc4263218c9e` (`results/v22/fp_audit/execution/ANALYSIS_PLAN.json`)
 - pattern of the placeholder codes: mixed (D137): each rater's code is a hash of a fixed string, the rater id and the item id (the pattern of D116)
 - the packet check inside a return: supplied by the dry run as the digest the protocol manifest expects; no packet was built here (the packets with real scan images are D144's record)
 

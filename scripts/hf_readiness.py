@@ -28,7 +28,11 @@ A row is `holds`, `lagging`, `stale`, `fails` or `not_checked`.
     when its commit is an ancestor of the index's and the two builder scripts are
     the same blobs at both; what it measured (two builds agree, the audit passes)
     is then about the same builder and an earlier tree, and `gate` asks for the
-    audit of the folder built from the index's commit on this machine.
+    audit of the folder built from the index's commit on this machine. The row
+    says how far it lags (D146): `minimal` when the two commits differ, in source
+    paths, only by the receipt and its note (the measurement's own output; no
+    receipt can be closer), otherwise how many other source paths moved and
+    whether the audited folder had the contents the index names.
   - `not_checked`: git could not answer (a clone without the commit).
 
 `gate` adds what only a machine can say: `make release-closure-check` passes, the
@@ -37,6 +41,16 @@ index, and a Hugging Face credential already exists. It never asks for one, neve
 logs in and reads no token value. Exit 0: ready, a credential is present. Exit 3:
 ready, none present (the exit code `make hf-publish` gives for the same reason).
 Exit 2: not ready; a credential does not change that.
+
+`attacks` lists attacks and controls (D146). An attack starts from the committed
+files and must be refused by its row. A control starts from a state it sets up
+itself, in which its row has another status than the one the control ends in
+(`stale` for the first control, which the verdict refuses; `lagging` for the
+second, which it accepts), removes the cause, and must be accepted; its row
+therefore moves whatever the committed files say. An attack on what git says about the proof's
+commit first puts the proof at another commit than the index's, so it is seen
+both when the committed receipt lags and when it was measured from the index's
+commit.
 
 Limits. The command check is a grammar written here from the plan the builder
 writes today: it shows the commands stay inside the plan's target, not that the hub
@@ -63,10 +77,14 @@ import build_hf_artifacts as hf
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-hf-readiness/1"
 DECISION = "D140"
+ATTACKS_DECISION = "D146"
 HF_INDEX = "release/hf-v2.2"
 GH_INDEX = "release/v22-exploratory"
 CROSS_GZIP = "results/release/hf_cross_gzip.json"
 OFFLINE_PROOF = "results/release/hf_offline_proof.json"
+OFFLINE_PROOF_NOTE = "docs/HF_OFFLINE_PROOF.md"
+# what `make hf-offline-proof` writes: the only source paths a minimal lag may differ in
+PROOF_OUTPUT = (OFFLINE_PROOF, OFFLINE_PROOF_NOTE)
 BUILT_DIR = "dist/hf/malha-v2.2"  # HF_OUT of the Makefile
 BUILD_BUILDERS = ("scripts/build_release.py", "scripts/build_hf_artifacts.py")
 JSON_FILES = (f"{HF_INDEX}/MANIFEST.json", f"{HF_INDEX}/VERSIONS.json", f"{HF_INDEX}/UPLOAD_PLAN.json",
@@ -127,7 +145,51 @@ def git_facts(repo: Path, proof_commit: str | None, source_commit: str | None) -
              if _git(repo, "rev-parse", f"{proof_commit}:{b}") != _git(repo, "rev-parse", f"{source_commit}:{b}")]
     return {"known": True, "proof_commit_is_ancestor_of_source": anc,
             "builders_that_differ_between_them": moved,
-            "commits_between": _git(repo, "rev-list", "--count", f"{proof_commit}..{source_commit}")}
+            "commits_between": _git(repo, "rev-list", "--count", f"{proof_commit}..{source_commit}"),
+            "source_paths_that_differ_between_them": source_paths_moved(repo, proof_commit, source_commit)}
+
+
+def source_paths_moved(repo: Path, a: str, b: str) -> list[str] | None:
+    """The source paths (D107: the paths in no layer) whose blob differs between two commits;
+    None when git cannot say."""
+    import release_ordering as ro
+    out = _git(repo, "-c", "core.quotepath=off", "diff", "--name-only", "--no-renames", a, b)
+    if out is None:
+        return None
+    return sorted(p for p in out.splitlines() if p and ro.layer_of(p) is None)
+
+
+def lag(files: dict, facts: dict | None) -> dict:
+    """How far the package section is behind the index, for a `lagging` row. `minimal`: the
+    two commits differ in source only by what the measurement writes, so the receipt is as
+    close to the index's commit as a source path can be. `folder_contents_equal`: the folder
+    that was audited and the folder the index names have one commit-invariant digest."""
+    pk = (js(files, OFFLINE_PROOF) or {}).get("package") or {}
+    man = js(files, f"{HF_INDEX}/MANIFEST.json") or {}
+    moved = (facts or {}).get("source_paths_that_differ_between_them")
+    other = None if moved is None else sorted(set(moved) - set(PROOF_OUTPUT))
+    a, b = pk.get("commit_invariant_sha256"), man.get("commit_invariant_sha256")
+    return {"commits": (facts or {}).get("commits_between"),
+            "kind": "not_measured" if other is None else "minimal" if not other else "source_moved",
+            "n_source_paths_moved": None if moved is None else len(moved),
+            "n_other_than_the_proofs_own_output": None if other is None else len(other),
+            "first_other_paths": None if other is None else other[:5],
+            "folder_contents_equal": None if not (a and b) else a == b}
+
+
+def _lag_text(g: dict) -> str:
+    if g["kind"] == "not_measured":
+        how = "which source paths moved between them was not read"
+    elif g["kind"] == "minimal":
+        how = ("lag minimal: in source paths the two commits differ only by what `make hf-offline-proof` "
+               "writes (" + ", ".join(PROOF_OUTPUT) + "), so no receipt can be closer")
+    else:
+        how = (f"lag not minimal: {g['n_other_than_the_proofs_own_output']} source paths other than the receipt "
+               f"and its note differ between them (first: {', '.join(g['first_other_paths'])})")
+    same = {True: "the audited folder and the index's have one commit-invariant digest",
+            False: "the audited folder is not the folder the index names (another commit-invariant digest)",
+            None: "the two commit-invariant digests could not be compared"}[g["folder_contents_equal"]]
+    return f"{how}; {same}"
 
 
 # ------------------------------------------------------------------ rows
@@ -340,7 +402,8 @@ def offline_proof_rows(files: dict, src: str | None, facts: dict | None, rows: l
     else:
         _row(rows, "offline_proof_package_commit", "offline_proof", what, "lagging",
              pair + f"; an ancestor, {facts.get('commits_between')} commits earlier, with the same "
-             + " and ".join(BUILD_BUILDERS) + ". The folder of the index's commit is audited by `gate`, not by this receipt")
+             + " and ".join(BUILD_BUILDERS) + "; " + _lag_text(lag(files, facts))
+             + ". The folder of the index's commit is audited by `gate`, not by this receipt")
 
 
 # ------------------------------------------------------------------ the planned commands
@@ -515,8 +578,10 @@ def read(repo: Path = ROOT) -> dict:
     proof = (((js(files, OFFLINE_PROOF) or {}).get("package") or {}).get("source") or {}).get("commit")
     facts = git_facts(repo, proof, src)
     rows = consistency(files, facts)
+    lagging = any(r["id"] == "offline_proof_package_commit" and r["status"] == "lagging" for r in rows)
     return {"schema": SCHEMA, "decision": DECISION, "uploaded": False, "source_commit": src,
-            "offline_proof_commit": proof, "git": facts, "rows": rows, "verdict": verdict(rows)}
+            "offline_proof_commit": proof, "git": facts, "rows": rows, "verdict": verdict(rows),
+            "offline_proof_lag": lag(files, facts) if lagging else None}
 
 
 def render_rows(rep: dict) -> str:
@@ -619,11 +684,41 @@ def _add_step(command: str):
     return go
 
 
+def _proof_elsewhere(files, facts=None):
+    """Put the proof's package section at another commit than the index's, unless it already
+    is. With the two equal the row does not ask git anything, so an attack on git's answer
+    would be applied to a state where it cannot be seen (D146)."""
+    src = ((js(files, M) or {}).get("source") or {}).get("commit")
+    if (((js(files, OP) or {}).get("package") or {}).get("source") or {}).get("commit") == src:
+        _edit(files, OP, lambda o: o["package"]["source"].update(commit=OTHER))
+
+
+def _git_says(**answer):
+    """An attack on what git says about the proof's commit, with the proof at another commit."""
+    def go(files, facts):
+        _proof_elsewhere(files)
+        if answer.get("known") is False:
+            facts.clear()
+        facts.update(answer)
+    return go
+
+
+def _proof_at_the_index_commit(files, facts):
+    """The benign state after `make hf-offline-proof`: the section names the index's commit
+    with the manifest's digest and file count."""
+    m = json.loads(files[M])
+    _edit(files, OP, lambda o: (o["package"]["source"].update(commit=m["source"]["commit"]),
+                                o["package"].update(commit_invariant_sha256=m["commit_invariant_sha256"],
+                                                    n_files=m["totals"]["n_files"])))
+
+
 def _first_row(d):
     return d["attacks"]["rows"][0]
 
 
-# name, the stale or foreign state, mutation, the row that must see it, the status it must take
+# name, the stale or foreign state, mutation, the row that must see it, the status it must take;
+# a control has a sixth field, the state it starts from, which its row reads as another status
+# than the one the control ends in (see CONTROLS below)
 ATTACKS = (
     ("index_of_another_commit", "the manifest, version table and release index are of another commit than the plan",
      _older_index, "index_commits", "fails"),
@@ -681,16 +776,23 @@ ATTACKS = (
      lambda f, g: _edit(f, OP, lambda o: o["package"]["rebuild_elsewhere"].update(verdict="gzip_only")),
      "offline_proof_package_holds", "fails"),
     ("proof_of_another_line_of_work", "the proof's commit is not in the history of the index's commit",
-     lambda f, g: g.update(known=True, proof_commit_is_ancestor_of_source=False, builders_that_differ_between_them=[]),
+     _git_says(known=True, proof_commit_is_ancestor_of_source=False, builders_that_differ_between_them=[]),
      "offline_proof_package_commit", "fails"),
     ("proof_of_an_older_builder", "the builder changed between the proof's commit and the index's",
-     lambda f, g: g.update(known=True, proof_commit_is_ancestor_of_source=True,
-                           builders_that_differ_between_them=["scripts/build_release.py"]),
+     _git_says(known=True, proof_commit_is_ancestor_of_source=True,
+               builders_that_differ_between_them=["scripts/build_release.py"]),
      "offline_proof_package_commit", "stale"),
     ("proof_commit_unknown_to_git", "the clone does not hold the proof's commit",
-     lambda f, g: (g.clear(), g.update(known=False)), "offline_proof_package_commit", "not_checked"),
-    ("proof_older_with_the_same_builder", "control: the proof's commit is an ancestor with the same builders",
-     lambda f, g: None, "offline_proof_package_commit", "lagging"),
+     _git_says(known=False), "offline_proof_package_commit", "not_checked"),
+    ("proof_older_with_the_same_builder",
+     ("control: the builder that had changed between the proof's commit and the index's is the same again; "
+      "the proof's commit is an ancestor with the same builders"),
+     lambda f, g: g.update(builders_that_differ_between_them=[]), "offline_proof_package_commit", "lagging",
+     _git_says(known=True, proof_commit_is_ancestor_of_source=True,
+               builders_that_differ_between_them=["scripts/build_release.py"])),
+    ("proof_measured_again_at_the_index_commit",
+     "control: the lagging proof is measured again from the index's commit and gives the manifest's digest",
+     _proof_at_the_index_commit, "offline_proof_package_commit", "holds", _git_says()),
     ("proof_at_the_index_commit_with_another_digest", "the proof names the index's commit and another invariant digest",
      lambda f, g: _edit(f, OP, lambda o: (o["package"]["source"].update(commit=json.loads(f[M])["source"]["commit"]),
                                           o["package"].update(commit_invariant_sha256=OTHER))),
@@ -749,40 +851,61 @@ ATTACKS = (
 
 CLEAN_GIT = {"known": True, "proof_commit_is_ancestor_of_source": True,
              "builders_that_differ_between_them": [], "commits_between": "some"}
+CONTROLS = tuple(a[0] for a in ATTACKS if len(a) == 6)
 
 
 def run_attacks(files: dict) -> list[dict]:
     """Apply each mutation to a copy of the committed files; the named row must take the
     named status. The git answers start from the clean case (the proof's commit is an
     ancestor with the same builders), so a row about them is moved by its attack and not
-    by the state of this clone. `vacuous`: the row had that status before the attack, so
-    seeing it there shows nothing; that happens when the committed files are stale."""
+    by the state of this clone.
+
+    An `attack` starts from the committed files and must be refused. A `control` (D146)
+    first sets up the state it names (`stale`, which the verdict refuses, or `lagging`, which
+    it accepts and the control then moves to `holds`), then removes the cause, and must be
+    accepted; `status_before` is the row's status in that state, not in the committed files.
+    `vacuous`: the row had the expected status before the mutation, so seeing it there shows
+    nothing. For an attack that happens when the committed files are stale; for a control it
+    means the state it starts from already had the status it must end in."""
     base = {r["id"]: r["status"] for r in consistency(files, dict(CLEAN_GIT))}
     out = []
-    for name, what, mutate, row, want in ATTACKS:
+    for name, what, mutate, row, want, *start in ATTACKS:
         f, g = dict(files), copy.deepcopy(CLEAN_GIT)
-        applicable = True
+        applicable, before, got = True, base.get(row), None
         try:
+            if start:
+                start[0](f, g)
+                before = {r["id"]: r["status"] for r in consistency(f, g)}.get(row)
             mutate(f, g)
+            got = {r["id"]: r["status"] for r in consistency(f, g)}.get(row)
         except (StopIteration, KeyError, IndexError, TypeError, ValueError):
             applicable = False  # the committed plan has no such step (a resumed release has fewer)
-        got = {r["id"]: r["status"] for r in consistency(f, g)}.get(row) if applicable else None
-        out.append({"name": name, "state": what, "row": row, "expected": want, "observed": got,
-                    "status_before": base.get(row), "applicable": applicable,
-                    "seen": applicable and got == want, "vacuous": applicable and base.get(row) == want})
+        out.append({"name": name, "kind": "control" if start else "attack", "state": what, "row": row,
+                    "expected": want, "observed": got if applicable else None,
+                    "status_before": before, "applicable": applicable,
+                    "seen": applicable and got == want, "vacuous": applicable and before == want})
     return out
 
 
+def attacks_ok(rows: list[dict]) -> bool:
+    return all(r["applicable"] and r["seen"] and not r["vacuous"] for r in rows)
+
+
 def render_attacks(rows: list[dict]) -> str:
-    lines = [f"stale-release attacks on the committed files ({DECISION}); each is applied to a copy in memory"]
+    lines = [(f"stale-release attacks on the committed files ({DECISION}, {ATTACKS_DECISION}); "
+              "each is applied to a copy in memory")]
     for r in rows:
         mark = ("not applicable" if not r["applicable"] else "vacuous" if r["vacuous"]
                 else "seen" if r["seen"] else "NOT SEEN")
-        lines.append(f"  {mark:<14} {r['name']}: {r['state']} -> {r['row']} {r['status_before']} -> {r['observed']}")
-    lines.append(f"attacks: {len(rows)}; seen: {sum(r['seen'] and not r['vacuous'] for r in rows)}; "
-                 f"vacuous: {sum(r['vacuous'] for r in rows)}; "
-                 f"not applicable: {sum(not r['applicable'] for r in rows)}; "
-                 f"not seen: {sum(r['applicable'] and not r['seen'] for r in rows)}. Nothing was written or uploaded.")
+        lines.append(f"  {mark:<14} {r['kind']:<7} {r['name']}: {r['state']} -> {r['row']} "
+                     f"{r['status_before']} -> {r['observed']}")
+    for kind, verb in (("attack", "refused"), ("control", "accepted")):
+        k = [r for r in rows if r["kind"] == kind]
+        lines.append(f"{kind}s: {len(k)}; {verb}: {sum(r['seen'] and not r['vacuous'] for r in k)}; "
+                     f"vacuous: {sum(r['vacuous'] for r in k)}; "
+                     f"not applicable: {sum(not r['applicable'] for r in k)}; "
+                     f"not seen: {sum(r['applicable'] and not r['seen'] for r in k)}.")
+    lines.append("Nothing was written or uploaded.")
     return "\n".join(lines)
 
 
@@ -871,7 +994,7 @@ def main(argv=None) -> int:
     if a.cmd == "attacks":
         rows = run_attacks(load())
         print(json.dumps(rows, indent=1, sort_keys=True) if a.json else render_attacks(rows))
-        return 1 if any(not r["applicable"] or not r["seen"] or r["vacuous"] for r in rows) else 0
+        return 0 if attacks_ok(rows) else 1
     g = gate(folder=ROOT / a.dir)
     print(json.dumps(g, indent=1, sort_keys=True) if a.json else render_gate(g))
     return GATE_EXIT[g["verdict"]]

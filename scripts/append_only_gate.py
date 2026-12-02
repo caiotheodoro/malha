@@ -30,9 +30,10 @@ entries below it are held by rule 1 as they are, whatever their form):
 
 5. every new heading is `## Dnnn`, numbered on from the last one without a gap;
 6. it ends with its date, `(YYYY-MM-DD)`;
-7. the entry states a reversal;
-8. its date is not before the latest date above it, unless the entry is listed in
-   `DATE_EXCEPTIONS` with the entry that records why.
+7. the entry states a reversal.
+
+A new entry dated before the latest date above it is printed as a note and does not
+fail the gate: lanes are merged in merge order (D067), not in the order of their dates.
 
 What it does not do: it does not read what an entry says, and it cannot tell an
 honest append from a dishonest one. A wave's own entries may be rewritten before the
@@ -57,8 +58,6 @@ RECORDS = [
     {"path": JOURNAL, "kind": "bytes"},
     {"path": BASES, "kind": "json_list", "key": "bases"},
 ]
-# heading id -> the entry that records why its date is before the one above it
-DATE_EXCEPTIONS = {"D125": "D131"}
 HEADING = re.compile(r"^## (.*)$", re.MULTILINE)
 ENTRY_ID = re.compile(r"D(\d{3})\b")
 DATE_AT_END = re.compile(r"\((\d{4}-\d{2}-\d{2})\)\s*$")
@@ -106,11 +105,10 @@ def extends(record: dict, old: bytes, new: bytes) -> str | None:
     return f"entry {n} of `{record['key']}` was changed or removed"
 
 
-def new_entry_problems(new_part: str, last_id: int | None, last_date: str | None,
-                       exceptions: dict[str, str] | None = None) -> tuple[list[str], list[str]]:
+def new_entry_problems(new_part: str, last_id: int | None,
+                       last_date: str | None) -> tuple[list[str], list[str]]:
     """Problems and notes for the headings of `new_part`, the text after the previous
     integrated head. `last_id` and `last_date` are those of the last `## Dnnn` above it."""
-    exceptions = DATE_EXCEPTIONS if exceptions is None else exceptions
     problems, notes = [], []
     heads = list(HEADING.finditer(new_part))
     for i, m in enumerate(heads):
@@ -128,11 +126,7 @@ def new_entry_problems(new_part: str, last_id: int | None, last_date: str | None
         if not dm:
             problems.append(f"{eid}: the heading does not end with its date, (YYYY-MM-DD)")
         elif last_date is not None and dm.group(1) < last_date:
-            if eid in exceptions:
-                notes.append(f"{eid} is dated {dm.group(1)}, before {last_date} above it "
-                             f"(declared; see {exceptions[eid]})")
-            else:
-                problems.append(f"{eid} is dated {dm.group(1)}, before {last_date} above it")
+            notes.append(f"{eid} is dated {dm.group(1)}, before {last_date} above it")
         else:
             last_date = dm.group(1)
         if "reversal" not in body.lower():
@@ -155,8 +149,7 @@ def last_entry(text: str) -> tuple[int | None, str | None]:
 
 
 def gate(rec: dict, root: Path = ROOT, records: list[dict] | None = None,
-         decisions: str | None = DECISIONS, exceptions: dict[str, str] | None = None,
-         out=print) -> int:
+         decisions: str | None = DECISIONS, out=print) -> int:
     records = RECORDS if records is None else records
     bases = [(b["ref"], b["commit"]) for b in rec.get("bases") or []]
     if not bases:
@@ -213,7 +206,7 @@ def gate(rec: dict, root: Path = ROOT, records: list[dict] | None = None,
             last_id, last_date = last_entry(old.decode())
             new_part = now[len(old):].decode()
             n_new = sum(1 for m in HEADING.finditer(new_part))
-            problems, notes = new_entry_problems(new_part, last_id, last_date, exceptions)
+            problems, notes = new_entry_problems(new_part, last_id, last_date)
             for p in problems:
                 out(f"ENTRY: {p}")
             bad = bad or bool(problems)
@@ -228,8 +221,7 @@ def gate(rec: dict, root: Path = ROOT, records: list[dict] | None = None,
 def show(rec: dict, root: Path = ROOT) -> dict:
     lines: list[str] = []
     rc = gate(rec, root=root, out=lines.append)
-    return {"records": RECORDS, "date_exceptions": DATE_EXCEPTIONS,
-            "bases": [b["commit"] for b in rec.get("bases") or []], "exit": rc, "output": lines}
+    return {"records": RECORDS, "bases": [b["commit"] for b in rec.get("bases") or []], "exit": rc, "output": lines}
 
 
 def main(argv: list[str] | None = None) -> int:

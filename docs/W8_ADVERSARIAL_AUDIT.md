@@ -24,7 +24,7 @@ found and closed by a gate. Two sentences of the wave-7 report are corrected.
 | 2 | `docs/DECISIONS.md` is called append-only and no command failed on an edited earlier entry. The same for the run journal and the list of frozen bases | gap in enforcement; the property itself holds at this head | `scripts/append_only_gate.py`, run by `make frozen-gate` and `make append-only-gate`; `tests/test_append_only_gate.py` |
 | 3 | The wave-7 report says an absent `results/ci/RELEASE_CLOSURE.md` means "not closed". The file is present and reads `closed`; it is the wave-5 record | misleading sentence | withdrawn by D131; a section is appended to the report, no line changed |
 | 4 | The wave-7 report §4 row 2 says the D107 order was walked at the head. Steps 4 and 5 were not | overstated sentence | the same |
-| 5 | D125 is dated one day before D124 above it; the commit that first carries it is dated the later day | clerical | not edited; declared in the gate's `DATE_EXCEPTIONS`, D131 gives the date to read |
+| 5 | D125 is dated one day before D124 above it; the commit that first carries it is dated the later day | clerical | not edited; the gate prints it as a note and does not fail on it; D131 gives the date to read |
 | 6 | In the early part of the decision log two numbers head two sections each, and the first entries are not headings | pre-existing, below every listed base | left as it is; the gate fixes those bytes and applies its form rules only after the previous integrated head |
 | 7 | D128 is tooling tested against stubs; no open cell was advanced | weak, and its entry says so | kept; no claim rests on it |
 
@@ -70,9 +70,11 @@ less exposure) was read against `count_vs_price.semantic_to_date_ratio` and
 
 | check | result |
 |---|---|
-| `scripts/append_only_gate.py gate` | ok; one note, the declared date of D125 |
+| `scripts/append_only_gate.py gate` | ok; one note, the date of D125 |
 | the same after one character added to a line of D110, and after one journal row deleted (both reverted) | exit 1 each time, naming the file and the line |
-| `pytest tests/test_append_only_gate.py tests/test_frozen_base.py tests/test_skip_reconciliation.py tests/test_provenance_consistency.py` | all pass |
+| `pytest tests/test_append_only_gate.py tests/test_release_ordering.py tests/test_skip_reconciliation.py tests/test_provenance_consistency.py tests/test_ci_validate.py` | all pass |
+| `pytest tests/test_frozen_base.py` | one failure, `test_committed_record_against_this_clone`, and `scripts/frozen_base.py gate` fails with it: the record of bases ends at wave 6 and this clone holds the wave-7 head as an ancestor. It is the gate working as D111 wrote it, at every descendant of the wave-7 head; the integration advances the record (`scripts/frozen_base.py advance`), as it did in wave 7. No frozen or sealed path differs from any listed base |
+| both gates with the record advanced to the wave-7 head in memory and in a scratch copy of the file (restored afterwards) | both exit 0; the append-only gate then compares with one more base and checks the one new heading |
 | `ruff check src tests scripts` | ok |
 | `scripts/release_gate.py keys`, `privacy`; `scripts/scrub_provider_ids.py --check` | ok |
 | `scripts/skip_reconciliation.py --check` | ok; the new test file adds no skip site |

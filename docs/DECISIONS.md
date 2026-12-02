@@ -7659,8 +7659,10 @@ repeated here.
   descending from the previous integrated head, so a change that was later
   restored is seen. A base missing from the clone is a failure. In the part
   of the decision log after the previous integrated head, each heading is
-  numbered on without a gap, ends with its date, states a reversal, and is
-  not dated before the latest date above it. `make append-only-gate` runs it
+  numbered on without a gap, ends with its date and states a reversal; an
+  entry dated before the latest date above it is printed as a note and does
+  not fail, because lanes are merged in merge order (D067) and not by date.
+  `make append-only-gate` runs it
   and `make frozen-gate` now runs it after the frozen comparison, so it is
   part of the `frozen_gate` step of a receipt without a change to
   `scripts/ci_validate.py`. The test of the committed tree that needs no
@@ -7675,9 +7677,8 @@ repeated here.
   holds the case. (2) D125 is dated 2026-12-01 under D124, dated 2026-12-02.
   The commit that first carries D125's text (`f33fed633`) has an author date
   of 2026-12-02. The heading is not edited: it is below no listed base yet,
-  but the rule here is that an entry is corrected by a later one. It is
-  listed in `DATE_EXCEPTIONS` of the gate, pointing to this entry; the date
-  to read for D125 is 2026-12-02. The wave-7 verifier listed this as not
+  but the rule here is that an entry is corrected by a later one. The gate
+  prints it as a note; the date to read for D125 is 2026-12-02. The wave-7 verifier listed this as not
   blocking.
 - **Gap 2: two sentences of `docs/W7_INTEGRATION_REPORT.md`.** Its preamble
   says of `results/ci/W7_CLOSING.md` and `results/ci/RELEASE_CLOSURE.md`
@@ -7701,7 +7702,7 @@ repeated here.
   (`scripts/provenance_consistency.py build`), so `make arxiv-check` and
   `make paper-preflight-check` are stale until the integration rebuilds
   them. If the integration renumbers this entry, the lane name in the
-  heading identifies it and `DATE_EXCEPTIONS`, the Makefile help text, the
+  heading identifies it and the Makefile help text, the gate's docstring, the
   report's appended section and `docs/W8_ADVERSARIAL_AUDIT.md` follow the
   new number.
 

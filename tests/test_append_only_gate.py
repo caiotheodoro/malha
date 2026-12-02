@@ -82,7 +82,6 @@ def toy(tmp_path):
 
 def _gate(root, rec, **kw) -> tuple[int, str]:
     lines: list[str] = []
-    kw.setdefault("exceptions", {})
     rc = A.gate(rec, root=root, records=RECORDS, decisions=LOG, out=lines.append, **kw)
     return rc, "\n".join(lines)
 
@@ -194,7 +193,6 @@ def test_a_branch_that_forked_before_the_previous_head_is_not_read_as_a_rewrite(
     (_entry(4, "2026-01-05"), "D004 follows D004"),
     ("\n## D005 — no date at the end\n\nReversal: none.\n", "does not end with its date"),
     (_entry(5, "2026-01-05", body="Nothing about undoing it."), "states no reversal"),
-    (_entry(5, "2026-01-03"), "D005 is dated 2026-01-03, before 2026-01-04"),
     ("\n## Notes\n\nReversal: none.\n", "not an entry"),
 ])
 def test_a_malformed_new_entry_fails(toy, tail, needle):
@@ -205,18 +203,14 @@ def test_a_malformed_new_entry_fails(toy, tail, needle):
     assert rc == 1 and needle in out, out
 
 
-def test_a_declared_date_exception_is_a_note_and_only_for_that_entry(toy):
+def test_an_entry_dated_before_the_one_above_it_is_a_note_not_a_failure(toy):
+    """Lanes are merged in merge order (D067), not by date; the gate says it and passes."""
     root, rec = toy
     with (root / LOG).open("a") as f:
         f.write(_entry(5, "2026-01-03") + _entry(6, "2026-01-04"))
-    rc, out = _gate(root, rec, exceptions={"D005": "D006"})
-    assert rc == 0 and "note: D005 is dated 2026-01-03, before 2026-01-04" in out, out
-    assert _gate(root, rec, exceptions={"D007": "D006"})[0] == 1
-    # the exception does not lower the bar for the entry after it
-    with (root / LOG).open("a") as f:
-        f.write(_entry(7, "2026-01-03"))
-    rc, out = _gate(root, rec, exceptions={"D005": "D006"})
-    assert rc == 1 and "D007 is dated 2026-01-03" in out
+    rc, out = _gate(root, rec)
+    assert rc == 0, out
+    assert out.count("note: ") == 1 and "note: D005 is dated 2026-01-03, before 2026-01-04" in out
 
 
 def test_entries_of_the_wave_may_be_rewritten_before_its_head_is_listed(toy):
@@ -247,10 +241,7 @@ def test_committed_log_is_well_formed_without_reading_history():
     start = text.index("\n## D110 ")
     problems, notes = A.new_entry_problems(text[start:], 109, None)
     assert problems == [], problems
-    # each declared exception is used, and the entry it points to exists
-    assert {n.split()[0] for n in notes} == set(A.DATE_EXCEPTIONS)
-    for why in A.DATE_EXCEPTIONS.values():
-        assert re.search(rf"^## {why}\b", text, re.MULTILINE), why
+    assert all(re.match(r"D\d{3} is dated ", n) for n in notes)
 
 
 def test_the_frozen_gate_target_runs_this_gate_too():

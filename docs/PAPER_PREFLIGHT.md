@@ -10,7 +10,7 @@ compared here: these are checks of the document and its package.
 - Built: 57 pages, 6 figures, 38 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
 
-Checks: 51 pass, 1 fail, 11 observations (an observation gates nothing).
+Checks: 52 pass, 0 fail, 11 observations (an observation gates nothing).
 
 ## metadata
 
@@ -36,8 +36,8 @@ Checks: 51 pass, 1 fail, 11 observations (an observation gates nothing).
 |---|---|---|
 | pass | every *_macros.tex file under paper/tables is read by the source, once | `{"on_disk": ["tables/prereg_v3_anchor_macros.tex", "tables/prereg_v3_proof_macros.tex", "tables/provenance_macros.tex", "tables/v22_art12_macros.tex", "tables/v22_positional_macros.tex", "tables/v22_posthoc_macros.tex", "tables/v22_prose_macros.tex", "tables/v22_revenue_base_macros.tex", "tables/...` |
 | pass | every macro file names its generator in its first line, and that script exists | `{"tables/prereg_v3_anchor_macros.tex": "scripts/prereg_v3_remote_anchor.py", "tables/prereg_v3_proof_macros.tex": "scripts/prereg_v3_proof.py", "tables/provenance_macros.tex": "scripts/provenance_consistency.py", "tables/v22_art12_macros.tex": "scripts/posthoc_art12_reading.py", "tables/v22_posit...` |
-| FAIL | every generated macro has a prefix this script looks for in the source (a macro outside them could be used or redefined unseen) | `{"outside": {"tables/v22_revenue_base_macros.tex": ["vrbLargestRelPct", "vrbLargestRowMove", "vrbNDefects", "vrbNDefectsMove", "vrbNReadings", "vrbNReadingsKept", "vrbNRows", "vrbNRowsMove", "vrbNWorlds", "vrbNWorldsDiffer"]}, "prefixes": "(?:vtt\|vph\|vpp\|vtb\|vat\|prov\|prv)"}` |
-| pass | every generated macro the source uses is defined in a generated file | `{"undefined": [], "used": 290}` |
+| pass | every generated macro has a prefix this script looks for in the source (a macro outside them could be used or redefined unseen) | `{"outside": {}, "prefixes": "(?:vtt\|vph\|vpp\|vtb\|vat\|vrb\|prov\|prv)"}` |
+| pass | every generated macro the source uses is defined in a generated file | `{"undefined": [], "used": 300}` |
 | pass | no generated macro is defined twice or redefined in the source | `{"in_source": [], "twice": []}` |
 | note | generated macros defined and not used by the source (they print nothing) | `{"by_file": {"tables/prereg_v3_anchor_macros.tex": {"defined": 1, "used": 1}, "tables/prereg_v3_proof_macros.tex": {"defined": 7, "used": 1}, "tables/provenance_macros.tex": {"defined": 11, "used": 10}, "tables/v22_art12_macros.tex": {"defined": 14, "used": 12}, "tables/v22_positional_macros.tex"...` |
 | pass | every table and figure file the source names exists (no PENDING box) | `{"figures": 6, "missing": [], "tables": 48}` |

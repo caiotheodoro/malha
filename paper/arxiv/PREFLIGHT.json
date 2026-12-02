@@ -169,30 +169,17 @@
     {
       "check": "every generated macro has a prefix this script looks for in the source (a macro outside them could be used or redefined unseen)",
       "detail": {
-        "outside": {
-          "tables/v22_revenue_base_macros.tex": [
-            "vrbLargestRelPct",
-            "vrbLargestRowMove",
-            "vrbNDefects",
-            "vrbNDefectsMove",
-            "vrbNReadings",
-            "vrbNReadingsKept",
-            "vrbNRows",
-            "vrbNRowsMove",
-            "vrbNWorlds",
-            "vrbNWorldsDiffer"
-          ]
-        },
-        "prefixes": "(?:vtt|vph|vpp|vtb|vat|prov|prv)"
+        "outside": {},
+        "prefixes": "(?:vtt|vph|vpp|vtb|vat|vrb|prov|prv)"
       },
       "group": "macros",
-      "status": "FAIL"
+      "status": "pass"
     },
     {
       "check": "every generated macro the source uses is defined in a generated file",
       "detail": {
         "undefined": [],
-        "used": 290
+        "used": 300
       },
       "group": "macros",
       "status": "pass"
@@ -240,7 +227,7 @@
           },
           "tables/v22_revenue_base_macros.tex": {
             "defined": 10,
-            "used": 0
+            "used": 10
           },
           "tables/v22_tax_base_macros.tex": {
             "defined": 105,
@@ -273,16 +260,6 @@
           "vppRegenN",
           "vppRegenNoScanFP",
           "vppTwoGridOpposite",
-          "vrbLargestRelPct",
-          "vrbLargestRowMove",
-          "vrbNDefects",
-          "vrbNDefectsMove",
-          "vrbNReadings",
-          "vrbNReadingsKept",
-          "vrbNRows",
-          "vrbNRowsMove",
-          "vrbNWorlds",
-          "vrbNWorldsDiffer",
           "vtbHfiveCeilACheaper",
           "vtbHfiveCeilBCheaper",
           "vtbHfiveCeilCI",
@@ -414,7 +391,7 @@
           "vttVlmFloorHybridN",
           "vttVlmFloorHybridTied"
         ],
-        "unused": 164
+        "unused": 154
       },
       "group": "macros",
       "status": "note"

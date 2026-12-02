@@ -1,6 +1,6 @@
 .PHONY: spec sync sync-all validate test lint generate verify privacy-gate \
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
-        provenance-gate frozen-gate export-check release release-check release-index \
+        provenance-gate frozen-gate append-only-gate export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
         hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status overlay-replicate-check overlay-replicate-status hf-cross-gzip hf-cross-gzip-check \
         hf-fresh release-refresh hf-publish hf-offline-proof hf-offline-proof-check hf-remote-compare \
@@ -217,6 +217,10 @@ prereg-v3-postflight:  ## D117: read the remote again: is the tag there, is it t
 BASE ?=
 frozen-gate:  ## D111: frozen files and sealed inputs unchanged against every base of results/provenance/frozen_bases.json (the last is the previous integrated head); BASE=<ref> adds one
 	@uv run python scripts/frozen_base.py gate $(if $(BASE),--base $(BASE),)
+	@uv run python scripts/append_only_gate.py gate
+
+append-only-gate:  ## D131: docs/DECISIONS.md, the run journal and the list of frozen bases begin with what every listed base holds, at HEAD and at every commit since the previous integrated head; new decision headings are numbered on, dated, and state a reversal (also run by frozen-gate)
+	@uv run python scripts/append_only_gate.py gate
 
 export-check:  ## plan the slim snapshot (same engine as `release`) and gate its bytes; writes nothing
 	@uv run python scripts/export_release_snapshot.py --check

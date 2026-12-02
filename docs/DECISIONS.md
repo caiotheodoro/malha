@@ -8856,7 +8856,7 @@ Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
 
-## D144 (wave-9 lane `revenue-field-decision-analysis`) — POST HOC: the revenue-field choice of D136 is measured on what D136 left out (the legacy pool, every loss profile, both paths on every registered world where the fields differ); every committed row whose loss differs between the fields is listed by file and line; one draft per migration path; the lane's reading is computed from stated conditions; nothing is decided, applied or repriced (2026-12-02)
+## D151 (wave-9 lane `revenue-field-decision-analysis`) — POST HOC: the revenue-field choice of D136 is measured on what D136 left out (the legacy pool, every loss profile, both paths on every registered world where the fields differ); every committed row whose loss differs between the fields is listed by file and line; one draft per migration path; the lane's reading is computed from stated conditions; nothing is decided, applied or repriced (2026-12-02)
 
 **Status.** Post hoc, exploratory, not registered. No registered number,
 committed row, frozen file, sealed input or protocol-hashed file changes. No

@@ -61,7 +61,7 @@ sys.path.insert(0, str(REPO / "src"))
 
 SCRIPT = "scripts/revenue_field_decision_analysis.py"
 SCHEMA = "malha-revenue-field-decision-analysis-1"
-DECISION = "D144"            # the lane's number; the integration may renumber
+DECISION = "D151"            # the lane's number; the integration may renumber
 LANE = "revenue-field-decision-analysis"
 BUILDS_ON = ("D124", "D125", "D136")
 OUT = "results/revenue_field_decision/decision_analysis.json"

@@ -1,0 +1,1274 @@
+{
+ "cell": {
+  "agent": "agent_v2_fixed+glm-flash",
+  "bootstrap": {
+   "n_resamples": 10000,
+   "seed": 11
+  },
+  "floor": "ocr_rules_book4",
+  "fp_rework_brl": "250",
+  "n_worlds": 30,
+  "noise": "clean",
+  "pool": "v22_subtle",
+  "profile": "neutral",
+  "scorer_mode": "permissive",
+  "tolerant_floor": "ocr_rules_book4_datetol"
+ },
+ "class_excluded": {
+  "against_normalisation_only": {
+   "agent_date_defects_found": 15,
+   "date_defects": 15,
+   "largest_absolute_difference": "0.00",
+   "n_worlds": 30,
+   "n_worlds_equal": 30,
+   "what": "the class-excluded delta and the normalisation-only residual, world by world. They are the same number in a world when the agent finds every date defect there and neither arm has a false positive of the class"
+  },
+  "classes_whose_exclusion_changes_the_registered_reading": [
+   "scan_cutoff_delivery"
+  ],
+  "date_class_only": {
+   "ci95": [
+    4939.515,
+    12138.596
+   ],
+   "ci95_bca": [
+    5168.694666666666,
+    12442.320666666667
+   ],
+   "ci95_stratified": [
+    6912.247666666666,
+    10072.529333333334
+   ],
+   "decision": "supported_direction",
+   "n_a_cheaper": 0,
+   "n_b_cheaper": 15,
+   "n_strata": 7,
+   "n_tied": 15,
+   "n_worlds": 30,
+   "perm_p": 0.00019998000199980003,
+   "point": 8440.624,
+   "sign_test_p": 6.103515625e-05
+  },
+  "each_class_excluded_in_turn": {
+   "apuracao_vs_dre": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   },
+   "coa_referencial_gap": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   },
+   "control_total_forgery": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   },
+   "cutoff_violation": {
+    "ci95": [
+     4508.105333333333,
+     12598.225
+    ],
+    "ci95_bca": [
+     4722.496333333333,
+     12943.650333333333
+    ],
+    "ci95_stratified": [
+     6561.455333333333,
+     10348.716333333334
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 11,
+    "n_b_cheaper": 19,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.00019998000199980003,
+    "point": 8404.254666666666,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.20048842206597328
+   },
+   "duplicate_posting": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   },
+   "expense_personal_mixed": {
+    "ci95": [
+     3467.5813333333335,
+     11822.567666666666
+    ],
+    "ci95_bca": [
+     3776.5409999999997,
+     12180.891
+    ],
+    "ci95_stratified": [
+     4615.760333333334,
+     10065.795666666667
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "semantic",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7498.497,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   },
+   "j100_vs_i155_break": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   },
+   "layout_violation": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   },
+   "nfe_value_mismatch": {
+    "ci95": [
+     3572.0056666666665,
+     11906.348666666667
+    ],
+    "ci95_bca": [
+     3894.9156666666668,
+     12275.944333333335
+    ],
+    "ci95_stratified": [
+     4704.569333333333,
+     10181.073333333334
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 11,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 1,
+    "n_worlds": 30,
+    "perm_p": 0.0007999200079992001,
+    "point": 7605.441333333333,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.26493089646101
+   },
+   "participant_master_break": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   },
+   "pis_cofins_ineligible_credit": {
+    "ci95": [
+     3671.4383333333335,
+     12051.898666666666
+    ],
+    "ci95_bca": [
+     3975.649,
+     12411.663
+    ],
+    "ci95_stratified": [
+     4832.852666666667,
+     10272.852666666668
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 11,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 1,
+    "n_worlds": 30,
+    "perm_p": 0.0006999300069993001,
+    "point": 7720.055666666667,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.26493089646101
+   },
+   "scan_cutoff_delivery": {
+    "ci95": [
+     -3454.811,
+     1189.8906666666667
+    ],
+    "ci95_bca": [
+     -4204.919666666667,
+     873.7773333333333
+    ],
+    "ci95_stratified": [
+     -3150.7093333333332,
+     865.3763333333334
+    ],
+    "decision": "not_resolved",
+    "has_injected_defects": true,
+    "kind": "surface_form",
+    "n_a_cheaper": 18,
+    "n_b_cheaper": 11,
+    "n_strata": 7,
+    "n_tied": 1,
+    "n_worlds": 30,
+    "perm_p": 0.5064493550644935,
+    "point": -926.8493333333333,
+    "reading_differs_from_registered": true,
+    "sign_test_p": 0.26493089646101
+   },
+   "scan_ineligible_credit_desc": {
+    "ci95": [
+     2721.7653333333333,
+     10510.658
+    ],
+    "ci95_bca": [
+     2986.2309999999998,
+     10841.959333333332
+    ],
+    "ci95_stratified": [
+     3867.8436666666666,
+     8841.677
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "semantic",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.0024997500249975004,
+    "point": 6480.474333333334,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   },
+   "scan_personal_expense": {
+    "ci95": [
+     3293.829,
+     11701.771666666667
+    ],
+    "ci95_bca": [
+     3610.539333333333,
+     12080.049666666666
+    ],
+    "ci95_stratified": [
+     4472.824,
+     9939.457666666665
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "semantic",
+    "n_a_cheaper": 15,
+    "n_b_cheaper": 15,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.0012998700129987,
+    "point": 7368.184333333334,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 1.0
+   },
+   "scan_value_alteration": {
+    "ci95": [
+     4096.799333333333,
+     12377.462666666666
+    ],
+    "ci95_bca": [
+     4335.298666666667,
+     12743.530999999999
+    ],
+    "ci95_stratified": [
+     5170.086666666667,
+     10653.969666666668
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 11,
+    "n_b_cheaper": 19,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.00029997000299970003,
+    "point": 8072.154,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.20048842206597328
+   },
+   "sequence_gap": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   },
+   "transitoria_parking": {
+    "ci95": [
+     4010.5563333333334,
+     12072.45
+    ],
+    "ci95_bca": [
+     4366.897,
+     12434.058666666668
+    ],
+    "ci95_stratified": [
+     5048.243,
+     10385.679666666667
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 11,
+    "n_b_cheaper": 19,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.0004999500049995,
+    "point": 7887.985333333333,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.20048842206597328
+   },
+   "unbalanced_entry": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   },
+   "unrecorded_nfe": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "decision": "supported_direction",
+    "has_injected_defects": true,
+    "kind": "other",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "reading_differs_from_registered": false,
+    "sign_test_p": 0.361594608053565
+   }
+  },
+  "what": "defects and findings of one class removed from both arms; nothing is repaired. Without the date class is the contrast of D058",
+  "without_date_class": {
+   "ci95": [
+    -3454.811,
+    1189.8906666666667
+   ],
+   "ci95_bca": [
+    -4204.919666666667,
+    873.7773333333333
+   ],
+   "ci95_stratified": [
+    -3150.7093333333332,
+    865.3763333333334
+   ],
+   "decision": "not_resolved",
+   "n_a_cheaper": 18,
+   "n_b_cheaper": 11,
+   "n_strata": 7,
+   "n_tied": 1,
+   "n_worlds": 30,
+   "perm_p": 0.5064493550644935,
+   "point": -926.8493333333333,
+   "sign_test_p": 0.26493089646101
+  }
+ },
+ "convention": "Delta = EL(a) - EL(b), BRL per world, a the floor and b the agent: positive means the agent is cheaper. Exposure of a defect = the loss of missing it alone under the primary profile",
+ "decision_entry": "docs/DECISIONS.md D144",
+ "generated_by": "scripts/posthoc_h5_counterfactual.py",
+ "inputs": {
+  "date_floor_counterfactual": {
+   "path": "results/v22/posthoc_date_floor/date_floor_counterfactual.json",
+   "sha256": "2b3471ea889df4252b0e80f508f3f651c039b04d477d3569ff99cbfc8802c196"
+  },
+  "date_floor_rows": {
+   "path": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+   "sha256": "2f37c42bb6792db3caaa3ad66f676ffa46ebe9289a3e406f7af507f2ab730c4b"
+  },
+  "episodes": {
+   "path": "results/v22/episodes_v22.jsonl",
+   "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+  },
+  "h5_decomposition": {
+   "path": "results/v22/h5_decomposition.json",
+   "sha256": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0"
+  },
+  "h5_depth": {
+   "path": "results/v22/posthoc_h5_depth/h5_depth.json",
+   "sha256": "14993d01a8e9bd02f1ce7ff04ad25fa10f4dda39672e0b5a3cb8a3b7e4f2219c"
+  },
+  "registered_analysis": {
+   "path": "results/v22/registered_analysis.json",
+   "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+  }
+ },
+ "limits": [
+  "post hoc: every view was chosen after the registered result and D058/D065/D086/D126",
+  "one cell, clean scans, one agent arm, one episode per world, 30 worlds",
+  "the normalisation reads the defect records to know which stamps to rewrite: it is not an arm and cannot raise a false positive; the false positives of a parsing floor are the measurement of D065 (which was written knowing the stamp format)",
+  "the month table and the tolerant floor were both written knowing the reworded format; neither says what a floor written before the rewording would have read",
+  "the frozen floor finds no reworded semantic defect, so the semantic slice measures what the agent recovers there against a rule that recovers nothing, not against a rule repaired for the new wording; no such rule exists in the tree",
+  "the wording comparison is across different worlds and class mixes, unpaired",
+  "shares are ratios of resampled means; an interval of a ratio is wide at 30 worlds",
+  "false positives were not audited by hand (D064, D116)"
+ ],
+ "normalisation_only": {
+  "decomposition": {
+   "false_positives": {
+    "agent": 47,
+    "frozen_floor": 2,
+    "tolerant_floor": 2
+   },
+   "joint_resamples": {
+    "n": 10000,
+    "resamples_residual_positive": 0.2263,
+    "resamples_semantic_recall_above_its_offsets": 0.2263,
+    "resamples_semantic_recall_above_parser_term": 0.0
+   },
+   "shares": {
+    "parser_term_over_registered_margin": {
+     "ci95": [
+      0.8658939486491898,
+      1.7879340148142733
+     ],
+     "n_resamples": 10000,
+     "n_resamples_denominator_not_positive": 1,
+     "point": 1.1233533575933694,
+     "share_of_resamples_above_one_half": 1.0,
+     "share_of_resamples_at_least_one": 0.7736773677367736
+    },
+    "semantic_recall_over_parser_term": {
+     "ci95": [
+      0.040513549323212855,
+      0.33044727543715147
+     ],
+     "n_resamples": 10000,
+     "n_resamples_denominator_not_positive": 0,
+     "point": 0.14838970041393465,
+     "share_of_resamples_above_one_half": 0.0005,
+     "share_of_resamples_at_least_one": 0.0
+    },
+    "semantic_recall_over_registered_margin": {
+     "ci95": [
+      0.051351532859118754,
+      0.35492106280260727
+     ],
+     "n_resamples": 10000,
+     "n_resamples_denominator_not_positive": 1,
+     "point": 0.1666940681922677,
+     "share_of_resamples_above_one_half": 0.004000400040004,
+     "share_of_resamples_at_least_one": 0.00020002000200020003
+    }
+   },
+   "terms": {
+    "parser_term": {
+     "ci95": [
+      4939.515,
+      12138.596
+     ],
+     "ci95_bca": [
+      5168.694666666666,
+      12442.320666666667
+     ],
+     "ci95_stratified": [
+      6912.247666666666,
+      10072.529333333334
+     ],
+     "decision": "supported_direction",
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 15,
+     "n_strata": 7,
+     "n_tied": 15,
+     "n_worlds": 30,
+     "perm_p": 0.00019998000199980003,
+     "point": 8440.624,
+     "sign_test_p": 6.103515625e-05
+    },
+    "registered_margin": {
+     "ci95": [
+      3481.106333333333,
+      11841.461666666666
+     ],
+     "ci95_bca": [
+      3779.575,
+      12222.155333333332
+     ],
+     "ci95_stratified": [
+      4617.287333333333,
+      10087.921
+     ],
+     "decision": "supported_direction",
+     "n_a_cheaper": 12,
+     "n_b_cheaper": 18,
+     "n_strata": 7,
+     "n_tied": 0,
+     "n_worlds": 30,
+     "perm_p": 0.000999900009999,
+     "point": 7513.774666666666,
+     "sign_test_p": 0.361594608053565
+    },
+    "residual": {
+     "ci95": [
+      -3454.811,
+      1189.8906666666667
+     ],
+     "ci95_bca": [
+      -4204.919666666667,
+      873.7773333333333
+     ],
+     "ci95_stratified": [
+      -3150.7093333333332,
+      865.3763333333334
+     ],
+     "decision": "not_resolved",
+     "n_a_cheaper": 18,
+     "n_b_cheaper": 11,
+     "n_strata": 7,
+     "n_tied": 1,
+     "n_worlds": 30,
+     "perm_p": 0.5064493550644935,
+     "point": -926.8493333333333,
+     "sign_test_p": 0.26493089646101
+    },
+    "residual_false_positives": {
+     "ci95": [
+      -483.3333333333333,
+      -275.0
+     ],
+     "ci95_bca": [
+      -500.0,
+      -283.3333333333333
+     ],
+     "ci95_stratified": [
+      -466.6666666666667,
+      -283.3333333333333
+     ],
+     "decision": "opposite_direction",
+     "n_a_cheaper": 24,
+     "n_b_cheaper": 0,
+     "n_strata": 7,
+     "n_tied": 6,
+     "n_worlds": 30,
+     "perm_p": 9.999000099990002e-05,
+     "point": -375.0,
+     "sign_test_p": 1.1920928955078125e-07
+    },
+    "residual_recall_other": {
+     "ci95": [
+      -4052.467,
+      -72.94766666666666
+     ],
+     "ci95_bca": [
+      -5233.380999999999,
+      -516.7126666666667
+     ],
+     "ci95_stratified": [
+      -3501.9776666666667,
+      -589.6603333333333
+     ],
+     "decision": "opposite_direction",
+     "n_a_cheaper": 4,
+     "n_b_cheaper": 0,
+     "n_strata": 7,
+     "n_tied": 26,
+     "n_worlds": 30,
+     "perm_p": 0.12708729127087293,
+     "point": -1804.351,
+     "sign_test_p": 0.125
+    },
+    "residual_recall_semantic": {
+     "ci95": [
+      368.6816666666667,
+      2371.0343333333335
+     ],
+     "ci95_bca": [
+      474.6546666666666,
+      2675.688333333333
+     ],
+     "ci95_stratified": [
+      396.8786666666667,
+      2231.6876666666667
+     ],
+     "decision": "supported_direction",
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 18,
+     "n_strata": 7,
+     "n_tied": 12,
+     "n_worlds": 30,
+     "perm_p": 0.00019998000199980003,
+     "point": 1252.5016666666668,
+     "sign_test_p": 7.62939453125e-06
+    },
+    "residual_recall_surface_form": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci95_bca": null,
+     "ci95_stratified": [
+      0.0,
+      0.0
+     ],
+     "decision": "not_resolved",
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 0,
+     "n_strata": 7,
+     "n_tied": 30,
+     "n_worlds": 30,
+     "perm_p": 1.0,
+     "point": 0.0,
+     "sign_test_p": null
+    }
+   },
+   "what": "per world and exactly: registered margin = parser term + residual; parser term = loss(frozen floor) - loss(tolerant floor); residual = loss(tolerant floor) - loss(agent) = recall on the date class + recall on the semantic classes + recall on the classes not reworded + false positives. Each term is a mean per world with the interval of a registered contrast; the residual is the D065 contrast"
+  },
+  "frozen_pattern": {
+   "pattern": "0[1-9]/01/(\\d{4})",
+   "source": "src/malha/eval/arms.py"
+  },
+  "month_abbreviations_typed_here": [
+   "JAN",
+   "FEV",
+   "MAR",
+   "ABR",
+   "MAI",
+   "JUN",
+   "JUL",
+   "AGO",
+   "SET",
+   "OUT",
+   "NOV",
+   "DEZ"
+  ],
+  "stamps": {
+   "original": {
+    "as_printed_agrees_with_frozen_floor": 15,
+    "defects": 15,
+    "frozen_floor_found": 15,
+    "frozen_rule_fires_after_normalisation": 15,
+    "frozen_rule_fires_as_printed": 15,
+    "n_worlds": 60,
+    "noise": "clean",
+    "normalised_shapes": {
+     "99/99/9999": 15
+    },
+    "pool": "v22",
+    "shapes": {
+     "99/99/9999": 15
+    },
+    "stamps_changed_by_normalisation": 0
+   },
+   "reworded": {
+    "after_normalisation_agrees_with_tolerant_floor": 15,
+    "as_printed_agrees_with_frozen_floor": 15,
+    "defects": 15,
+    "frozen_floor_found": 0,
+    "frozen_rule_fires_after_normalisation": 15,
+    "frozen_rule_fires_as_printed": 0,
+    "n_worlds": 30,
+    "noise": "clean",
+    "normalised_shapes": {
+     "99/99/9999": 15
+    },
+    "pool": "v22_subtle",
+    "shapes": {
+     "99 AAA 9999": 15
+    },
+    "stamps_changed_by_normalisation": 15,
+    "tolerant_floor_found": 15
+   }
+  },
+  "what": "the injected date stamps rewritten to the slashed form by a typed table of month abbreviations, then the frozen pattern and the frozen predicate; compared with what the frozen floor and the D065 tolerant floor found in the worlds. Told where the defects are: an analysis, not an arm"
+ },
+ "not_a_registered_reading": "H5 as registered is unchanged (registered_analysis.json). Every view here was chosen after the registered result, D058, D065, D086 and D126 were known; per-class contrasts on this slice are descriptive (PRE-REGISTRATION-V3.md s.9.4).",
+ "registered_h5": {
+  "ci95": [
+   3481.106333333333,
+   11841.461666666666
+  ],
+  "ci95_bca": [
+   3779.575,
+   12222.155333333332
+  ],
+  "ci95_stratified": [
+   4617.287333333333,
+   10087.921
+  ],
+  "decision": "supported_direction",
+  "n_a_cheaper": 12,
+  "n_b_cheaper": 18,
+  "n_strata": 7,
+  "n_tied": 0,
+  "n_worlds": 30,
+  "perm_p": 0.000999900009999,
+  "point": 7513.774666666666,
+  "sign_test_p": 0.361594608053565,
+  "status": "registered (H5)"
+ },
+ "schema": "malha-v22-posthoc-h5-counterfactual-1",
+ "semantic_only": {
+  "accounting": {
+   "false_positives_naming_a_semantic_class": {
+    "agent": 7,
+    "floor": 0
+   },
+   "terms": {
+    "agent_false_positive_charge": {
+     "ci95": [
+      16.666666666666668,
+      108.33333333333333
+     ],
+     "ci95_bca": [
+      16.666666666666668,
+      108.33333333333333
+     ],
+     "ci95_stratified": [
+      25.0,
+      100.0
+     ],
+     "decision": "supported_direction",
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 6,
+     "n_strata": 7,
+     "n_tied": 24,
+     "n_worlds": 30,
+     "perm_p": 0.031096890310968902,
+     "point": 58.333333333333336,
+     "sign_test_p": 0.03125
+    },
+    "agent_recovered_exposure": {
+     "ci95": [
+      368.6816666666667,
+      2371.0343333333335
+     ],
+     "ci95_bca": [
+      474.6546666666666,
+      2675.688333333333
+     ],
+     "ci95_stratified": [
+      396.8786666666667,
+      2231.6876666666667
+     ],
+     "decision": "supported_direction",
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 18,
+     "n_strata": 7,
+     "n_tied": 12,
+     "n_worlds": 30,
+     "perm_p": 0.00019998000199980003,
+     "point": 1252.5016666666668,
+     "sign_test_p": 7.62939453125e-06
+    },
+    "floor_false_positive_charge": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci95_bca": null,
+     "ci95_stratified": [
+      0.0,
+      0.0
+     ],
+     "decision": "not_resolved",
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 0,
+     "n_strata": 7,
+     "n_tied": 30,
+     "n_worlds": 30,
+     "perm_p": 1.0,
+     "point": 0.0,
+     "sign_test_p": null
+    },
+    "floor_recovered_exposure": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci95_bca": null,
+     "ci95_stratified": [
+      0.0,
+      0.0
+     ],
+     "decision": "not_resolved",
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 0,
+     "n_strata": 7,
+     "n_tied": 30,
+     "n_worlds": 30,
+     "perm_p": 1.0,
+     "point": 0.0,
+     "sign_test_p": null
+    }
+   },
+   "what": "the slice's delta in every world = exposure the agent recovered - exposure the floor recovered - the agent's false positives of these classes at the rework price + the floor's. Means per world"
+  },
+  "contrast": {
+   "ci95": [
+    298.27066666666667,
+    2325.9476666666665
+   ],
+   "ci95_bca": [
+    399.576,
+    2614.8936666666664
+   ],
+   "ci95_stratified": [
+    336.7536666666667,
+    2175.669
+   ],
+   "decision": "supported_direction",
+   "n_a_cheaper": 5,
+   "n_b_cheaper": 16,
+   "n_strata": 7,
+   "n_tied": 9,
+   "n_worlds": 30,
+   "perm_p": 0.0017998200179982,
+   "point": 1194.1683333333333,
+   "sign_test_p": 0.02660369873046875
+  },
+  "decision_by_interval": {
+   "bca": "supported_direction",
+   "percentile": "supported_direction",
+   "stratified_by_date_defect_presence": "supported_direction",
+   "stratified_by_scan_class_signature": "supported_direction"
+  },
+  "recall_under_both_wordings": {
+   "agent": {
+    "count": {
+     "change_reworded_minus_original": {
+      "ci95": [
+       -0.515,
+       -0.11836734693877549
+      ],
+      "point": -0.3202614379084967,
+      "reading": "lower_under_rewording"
+     },
+     "n_resamples_undefined": 0,
+     "n_resamples_used": 10000,
+     "original": {
+      "ci95": [
+       0.625,
+       0.9
+      ],
+      "point": 0.7647058823529411
+     },
+     "reworded": {
+      "ci95": [
+       0.30434782608695654,
+       0.5897435897435898
+      ],
+      "point": 0.4444444444444444
+     }
+    },
+    "count_equal_class_weights": {
+     "change_reworded_minus_original": {
+      "ci95": [
+       -0.5216619981325863,
+       -0.2222222222222221
+      ],
+      "point": -0.3777777777777779,
+      "reading": "lower_under_rewording"
+     },
+     "n_resamples_undefined": 141,
+     "n_resamples_used": 9859,
+     "original": {
+      "ci95": [
+       0.7333333333333334,
+       0.9111111111111111
+      ],
+      "point": 0.8222222222222223
+     },
+     "reworded": {
+      "ci95": [
+       0.3315233785822021,
+       0.573529411764706
+      ],
+      "point": 0.4444444444444444
+     }
+    },
+    "count|expense_personal_mixed": {
+     "change_reworded_minus_original": {
+      "ci95": [
+       -1.0,
+       -0.6666666666666667
+      ],
+      "point": -0.8666666666666667,
+      "reading": "lower_under_rewording"
+     },
+     "n_resamples_undefined": 141,
+     "n_resamples_used": 9859,
+     "original": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "point": 1.0
+     },
+     "reworded": {
+      "ci95": [
+       0.0,
+       0.3333333333333333
+      ],
+      "point": 0.13333333333333333
+     }
+    },
+    "count|scan_ineligible_credit_desc": {
+     "change_reworded_minus_original": {
+      "ci95": [
+       -0.5473684210526315,
+       0.15079365079365076
+      ],
+      "point": -0.2,
+      "reading": "not_resolved"
+     },
+     "n_resamples_undefined": 0,
+     "n_resamples_used": 10000,
+     "original": {
+      "ci95": [
+       0.2,
+       0.7333333333333333
+      ],
+      "point": 0.4666666666666667
+     },
+     "reworded": {
+      "ci95": [
+       0.0625,
+       0.5
+      ],
+      "point": 0.26666666666666666
+     }
+    },
+    "count|scan_personal_expense": {
+     "change_reworded_minus_original": {
+      "ci95": [
+       -0.2222222222222222,
+       0.0
+      ],
+      "point": -0.06666666666666665,
+      "reading": "not_resolved"
+     },
+     "n_resamples_undefined": 0,
+     "n_resamples_used": 10000,
+     "original": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "point": 1.0
+     },
+     "reworded": {
+      "ci95": [
+       0.7777777777777778,
+       1.0
+      ],
+      "point": 0.9333333333333333
+     }
+    },
+    "exposure": {
+     "change_reworded_minus_original": {
+      "ci95": [
+       -0.6711049511197776,
+       -0.06803352755880326
+      ],
+      "point": -0.3854682704970724,
+      "reading": "lower_under_rewording"
+     },
+     "n_resamples_undefined": 0,
+     "n_resamples_used": 10000,
+     "original": {
+      "ci95": [
+       0.30835039182052576,
+       0.8183370169420018
+      ],
+      "point": 0.5652096393949926
+     },
+     "reworded": {
+      "ci95": [
+       0.050996932482783794,
+       0.36130316881487473
+      ],
+      "point": 0.1797413688979202
+     }
+    }
+   },
+   "frozen_floor": {
+    "original": {
+     "count": 1.0,
+     "exposure": 1.0
+    },
+    "reworded": {
+     "count": 0.0,
+     "exposure": 0.0
+    }
+   },
+   "pools": {
+    "original": {
+     "n_worlds": 60,
+     "noise": "clean",
+     "pool": "v22",
+     "semantic_defects": 34
+    },
+    "reworded": {
+     "n_worlds": 30,
+     "noise": "clean",
+     "pool": "v22_subtle",
+     "semantic_defects": 45
+    }
+   },
+   "what": "the agent's recall on the semantic classes, original wording (companion cell) against reworded (H5 cell): pooled by count, pooled by exposure, per class, and by count with the three classes weighted equally (the class mix differs between the pools). Worlds resampled, the two pools independently. Different worlds: unpaired, descriptive"
+  },
+  "stratified_by_date_defect_presence": {
+   "ci95_stratified": [
+    298.6773333333333,
+    2325.997666666667
+   ],
+   "decision": "supported_direction",
+   "n_strata": 2,
+   "what": "the same contrast with worlds resampled inside the half that holds a date defect and inside the half that does not",
+   "worlds_with_date_defect": {
+    "ci95": [
+     36.650666666666666,
+     2874.276
+    ],
+    "ci95_bca": [
+     103.91066666666666,
+     3454.4846666666667
+    ],
+    "ci95_stratified": [
+     55.318666666666665,
+     2484.2426666666665
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 2,
+    "n_b_cheaper": 8,
+    "n_strata": 4,
+    "n_tied": 5,
+    "n_worlds": 15,
+    "perm_p": 0.06409359064093591,
+    "point": 1197.2393333333334,
+    "sign_test_p": 0.109375
+   },
+   "worlds_without_date_defect": {
+    "ci95": [
+     72.40466666666667,
+     2900.532
+    ],
+    "ci95_bca": [
+     126.84533333333334,
+     3580.6259999999997
+    ],
+    "ci95_stratified": [
+     72.434,
+     2665.1259999999997
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 3,
+    "n_b_cheaper": 8,
+    "n_strata": 3,
+    "n_tied": 4,
+    "n_worlds": 15,
+    "perm_p": 0.017998200179982,
+    "point": 1191.0973333333334,
+    "sign_test_p": 0.2265625
+   }
+  },
+  "what": "the three semantic classes only: defects and findings of other classes removed from both arms (the slice of D058)"
+ },
+ "status": "post_hoc"
+}

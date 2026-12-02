@@ -239,9 +239,9 @@ def test_observation_verdicts(monkeypatch):
 def _tier_steps_at(commit: str, tier: str, tmp: Path) -> list[str]:
     """The step names of a tier in scripts/ci_validate.py as committed at `commit`: the
     list the run that wrote a receipt had. A receipt in the slot is of an earlier commit
-    until the closing run replaces it, and a tier may have gained a step since (D155).
+    until the closing run replaces it, and a tier may have gained a step since (D157).
     A commit that is not in this clone has no list to read, and the list of this tree
-    is required, as it was for every receipt before D155."""
+    is required, as it was for every receipt before D157."""
     blob = subprocess.run(["git", "show", f"{commit}:scripts/ci_validate.py"], cwd=ROOT,
                           capture_output=True, check=False)
     if blob.returncode != 0:

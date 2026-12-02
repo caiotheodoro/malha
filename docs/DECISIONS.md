@@ -10056,7 +10056,7 @@ wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
 
-## D155 (wave-10 lane `final-head-evidence-ci-tier`) — POST HOC: the wave-9 final head is pinned and not stored; a pinned run that is not stored is pending while its wave is open and a failure once it is archived; the final-head check becomes a step of the extended and full tiers; a committed receipt is held to the step list of the commit it names (2026-12-02)
+## D157 (wave-10 lane `final-head-evidence-ci-tier`) — POST HOC: the wave-9 final head is pinned and not stored; a pinned run that is not stored is pending while its wave is open and a failure once it is archived; the final-head check becomes a step of the extended and full tiers; a committed receipt is held to the step list of the commit it names (2026-12-02)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
@@ -10150,7 +10150,7 @@ fetch without writing.
   receipt and the CI receipts are rebuilt in the order of D107. This entry
   moves the decision-range macro (D073); the macro was regenerated here,
   the PDFs and the arXiv manifest were not. Sibling lanes may have numbered
-  an entry D155; the integration renumbers, and the number also appears in
+  an entry D157; the integration renumbers, and the number also appears in
   `results/ci/final_head_evidence.py`, `scripts/ci_validate.py`, the
   `Makefile`, `docs/CI-COVERAGE.md` and the two test files.
 - **Still open.** The verifier's other items: the refusals of the D148
@@ -10161,7 +10161,7 @@ Reversal clause: remove the wave-9 entry of `FINAL_HEADS`, the functions
 under "where a pin stands", `dry_run` and the two flags from
 `results/ci/final_head_evidence.py`, the step from `EXTENDED` in
 `scripts/ci_validate.py`, the `ci-final-head-dry-run` target and the
-`STRICT` clause from the `Makefile`, the D155 paragraphs of
+`STRICT` clause from the `Makefile`, the D157 paragraphs of
 `docs/CI-COVERAGE.md` and the tests this entry names; restore the
 assertion of `tests/test_ci_validate.py` to the list of the tree under
 test. The check then requires every pin stored again and is no step of a

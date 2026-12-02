@@ -49,7 +49,7 @@ It refuses, and writes nothing, when
 pinned commits. It needs no token, reads nothing from HEAD or the working tree outside
 results/ci/final_head/<wave>/, and fails when a stored byte or the rendering moved.
 
-What `check` adds since D155 is about where a pin stands, and that part does read the
+What `check` adds since D157 is about where a pin stands, and that part does read the
 tree it runs in: the table of archived waves in receipt_index.py, the frozen-base record
 and the archive directory of the wave. It is printed by `check` and is in no stored file,
 so FINAL_HEAD_EVIDENCE.json stays a statement about the pinned commits only.
@@ -107,7 +107,7 @@ FINAL_HEADS = {
     "w8": {"branch": "hillclimb/w8-integrated-malha",
            "final_head": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
            "run_id": 46875658455},
-    # pinned by D155 and not stored by it: the integration that archives wave 9 runs
+    # pinned by D157 and not stored by it: the integration that archives wave 9 runs
     # `fetch` once. Until then `check` reports the wave as pending
     "w9": {"branch": "hillclimb/w9-integrated-malha",
            "final_head": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",

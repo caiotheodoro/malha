@@ -545,7 +545,7 @@ def test_the_check_reads_nothing_from_the_slot_in_the_working_tree(copy_of_the_e
     assert fh.check([WAVE], ci_dir=copy_of_the_evidence, out=lambda _: None) == 0
 
 
-# ------------------------------------------------------------ where a pin stands (D155)
+# ------------------------------------------------------------ where a pin stands (D157)
 
 
 ARCHIVED = {WAVE: {"branch": PIN["branch"], "integrated_head": FINAL}}
@@ -666,7 +666,7 @@ def test_the_archive_copy_must_be_the_stored_bytes(copy_of_the_evidence):
     assert (CI / WAVE / fh.FINAL_OBS).read_bytes() == (CI / fh.STORE / WAVE / fh.FINAL_OBS).read_bytes()
 
 
-# ------------------------------------------------------------ the dry run (D155)
+# ------------------------------------------------------------ the dry run (D157)
 
 
 def _dry(h: Hosted, d: Path) -> tuple[int, list[str]]:
@@ -711,7 +711,7 @@ def test_the_dry_run_without_a_token_queries_nothing(monkeypatch, capsys):
     assert "nothing was queried" in capsys.readouterr().out
 
 
-# ------------------------------------------------------------ the tier (D155)
+# ------------------------------------------------------------ the tier (D157)
 
 
 def test_the_check_is_a_step_of_every_hosted_tier_and_of_no_narrower_one():

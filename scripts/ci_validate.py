@@ -87,7 +87,7 @@ EXTENDED = [
      ["uv", "run", "python", "scripts/v22_missing_cells.py", "plan", "--check"], []),
     ("missing_cells_backtest_check",
      ["uv", "run", "python", "scripts/v22_missing_cells_backtest.py", "--check"], []),
-    # D155: the stored hosted run of the pushed head of each pinned wave, and that no
+    # D157: the stored hosted run of the pushed head of each pinned wave, and that no
     # wave is archived without one. From stored files and git objects, no network, so it
     # needs the full history the frozen gate needs. It was reached only through
     # tests/test_final_head_evidence.py before; as a step, a receipt names it

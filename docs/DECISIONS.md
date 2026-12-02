@@ -8644,3 +8644,120 @@ Reversal clause: delete `scripts/hf_readiness.py`,
 `tests/test_hf_readiness.py`, `docs/HF_UPLOAD_RUNBOOK.md` and the four
 targets. Nothing else reads them; D079, D089, D095, D107, D113, D114 and
 D129 are unaffected, and the four records are again checked one at a time.
+
+## D141 — wave-8 integration: ten lanes merged, entries renumbered, wave 7 closed after the fact and archived, the open wave is wave 8 (2026-12-02)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input (`make frozen-gate`, which now also runs the
+append-only gate of D135). The integration ran no agent episode and rescored
+none; no provider was called; no registered point, interval, decision or
+status changes. Numbers are not repeated here. Nothing was tagged, uploaded,
+deposited, submitted or opened as a pull request. What was validated on the
+integrated tree, and what was not, is in `docs/W8_INTEGRATION_REPORT.md` and
+in the files under `results/ci/`; the outcome of the wave-8 closing run is in
+`results/ci/W8_CLOSING.md` and `results/ci/RELEASE_CLOSURE.md` if those files
+are about this head, and nowhere if they are not. This entry does not say the
+wave-8 head is closed.
+
+- **What was merged.** As merge commits on `hillclimb/w8-integrated-malha`,
+  each from the wave-7 head (`89d2064e`), in this order:
+  `h5-depth-rebuild-integration`, `release-order-rejected-audit`,
+  `d107-closure-automation`, `wave6-closing-record-backfill`,
+  `adversarial-integration-audit`, `revenue-field-owner-decision`,
+  `fp-blind-review-completion`, `frontier-quota-controller-hardening`,
+  `preregv3-owner-execution-pack`, `hf-upload-operator-runbook`.
+- **What was not merged.** No lane was rejected. No lane's copy of a layer
+  file of D107, of the decision-range macro or of the tag statement was
+  taken; those are rebuilt once here.
+- **Renumbering.** Every lane appended an entry numbered D131. By the D067
+  rule they are numbered in merge order: D131
+  (`h5-depth-rebuild-integration`, merged first and unchanged, because its
+  committed, hashed files carry the number), D132
+  (`release-order-rejected-audit`), D133 (`d107-closure-automation`), D134
+  (`wave6-closing-record-backfill`), D135 (`adversarial-integration-audit`),
+  D136 (`revenue-field-owner-decision`), D137 (`fp-blind-review-completion`),
+  D138 (`frontier-quota-controller-hardening`), D139
+  (`preregv3-owner-execution-pack`), D140 (`hf-upload-operator-runbook`).
+  Each of the nine was renumbered on a preparation commit before its merge,
+  in the entry and in every file of the lane that states the number;
+  generated files that state it were then rebuilt by the lane's own script
+  on the merged tree. No entry merged before wave 8 was renumbered.
+- **Wave-7 verifier, the blocking finding (head `89d2064e` not closed under
+  D107; no receipt; `results/ci/W7_CLOSING.md` absent).** Step 4 and step 5
+  of the order were run afterwards on a branch that descends from the pushed
+  wave-7 head by commits under `results/ci/` only: the fresh-clone receipt
+  of the full tier, the two hosted receipts fetched from the run the push of
+  that head had started, the record, then the closure record. Those commits
+  are merged here (`d413723d0` through `2421195d3`, then `7661d05bf` and
+  `f0e2c3cb0` through `c01fe917a`). The record itself says it was written
+  after the push and that the pushed head did not contain it; that sentence
+  is computed (D132), not typed. `hillclimb/w7-integrated-malha` on the
+  remote is not moved: it stays the commit `results/provenance/frozen_bases.json`
+  lists for wave 7, because D111's gate reports a listed base that moves to
+  another ancestor of HEAD as stale and `advance` appends only. So the
+  wave-7 branch as pushed still does not contain its own record; the record,
+  its receipts and the closure record about it are in the history of this
+  branch and nowhere else. The sentence of `docs/W7_INTEGRATION_REPORT.md`
+  that the verifier called an overclaim is not edited; D135 withdrew it and
+  appended a section to that report.
+- **Wave 7 archived.** By the rules of `results/ci/README.md` for a later
+  wave: the five files of the slot are copied unchanged to `results/ci/w7/`,
+  the wave is in `ARCHIVE` of `results/ci/receipt_index.py`, and its entry
+  in `WAVES` of `results/ci/closing_record.py` is pinned to the commit the
+  receipts were run on, which is the pushed wave-7 head. `--check --wave w7`
+  re-renders `results/ci/W7_CLOSING.md` byte for byte. The sentences of D132
+  about the pushed head were computed against HEAD while the wave was open;
+  for the archived record they are computed against the pinned commit
+  (`PUSHED_AT_ARCHIVE`), so the record no longer moves with HEAD. The
+  index, the per-wave labels and the skip reconciliation were re-rendered.
+- **The open wave is wave 8, and it has no pushed-head entry.** D133 opened
+  wave 8 beside wave 7. `PUSHED_HEAD` is now empty: the wave-8 record is
+  rendered with the generic header, which makes no statement about which
+  commit added it. If the wave-8 head is pushed without its record, a later
+  entry adds the pushed commit there, as D132 did for wave 7.
+- **Tests adapted, none loosened.** Four tests assumed wave 7 open: two of
+  `tests/test_closure_runbook.py` and the fixture and one test of
+  `tests/test_closing_record_pushed_head.py`. The ones that exercise an open
+  wave 7 open it again inside the test; the one that reads the committed
+  script now asserts that wave 8 is the only open wave, that wave 7 is
+  archived, and that an archived record carrying the sentences is pinned to
+  a commit. Every assertion about what an archived wave may be is unchanged.
+  `tests/test_prereg_v3_execution_pack.py` built a scratch committer address
+  as one literal, which `make privacy-gate` reads as a mailbox; it is built
+  from two strings, as the other tests do. The gate was not changed.
+- **Frozen-base record advanced.** `scripts/frozen_base.py advance` appended
+  the wave-7 head as pushed. The frozen paths are identical between the two
+  heads.
+- **Wave-7 verifier, non-blocking findings that a lane answered.** The
+  contract and the runner naming different revenue fields: D136 puts the
+  choice to the owner and applies neither. `scripts/posthoc_h5_depth.py`
+  outside the governed rebuild: D131. The integration report being absent
+  from the remote: `docs/W8_INTEGRATION_REPORT.md` is committed with this
+  entry.
+- **Left as the lane left it.** `scripts/ci_validate.py` has no step for
+  `make missing-cells-controller-check` (D138): the receipts name its step
+  list, and the archived receipts of wave 7 were written with the list as it
+  is. The check is a make target and a test.
+- **Rebuilt once here, taken from no lane.** Decision-range macro and tag
+  statement, both PDFs, the arXiv manifest, the offline proof (D133 changed
+  a script it hashes), then in the D107 order the release indexes, the paper
+  preflight and the cross-gzip receipt; and every generated file of a merged
+  lane that hashes a file another lane changed.
+- **Not done.** The `prereg-v3` tag is not pushed (D139 prepares the owner's
+  push and runs none). Nothing is on Hugging Face (D140 uploads nothing). No
+  human false-positive verdict exists and the packet receipt with real scan
+  images is not written (D137). No open frontier cell was advanced (D138).
+  The revenue-field choice is not made (D136). Wave 6 has no record and
+  gets none (D134). `make writers-audit` was not rerun by the integration:
+  no lane other than D131's changed `scripts/rebuild_v22.sh`.
+
+Reversal clause: revert the merge commit of a lane to withdraw it; the later
+numbers are not reused. To withdraw the archiving of wave 7, revert the
+commit that adds `results/ci/w7/` (the open entries are then waves 7 and 8
+again, and the runbook of D133 refuses wave 8 until wave 7 is archived). To
+withdraw the wave-7 closing run itself, revert the merges `2421195d3` and
+`c01fe917a`; `results/ci/W7_CLOSING.md` is then removed and wave 7 is, as
+before, a head pushed without a record. Reverting the commit that advances
+`results/provenance/frozen_bases.json` makes the gate report the record
+stale again.

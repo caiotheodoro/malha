@@ -247,6 +247,32 @@ def test_negative_control_a_command_that_writes_outside_its_layer_is_not_committ
     assert rc == rb.REFUSED and "uncommitted paths outside" in out and len(world.calls) == n
 
 
+def test_negative_control_an_index_that_does_not_hold_is_not_committed_and_the_source_stays(world):
+    """D144. The second walk of wave 8 committed step `index` three times in a row: the
+    plan carried a blocker (the source commit was not on the remote), the step was committed
+    all the same, and the next call indexed that commit."""
+    real, blocked, before = world.run, {"on": True}, head(world.repo)
+
+    def run(cmd, repo):
+        rc = real(cmd, repo)
+        if blocked["on"] and cmd[:2] == ["make", "release-refresh"]:
+            plan = json.loads((repo / HF / "UPLOAD_PLAN.json").read_text())
+            write(repo, f"{HF}/UPLOAD_PLAN.json", {**plan, "blockers": ["source commit not pushed"]})
+        return rc
+
+    world.run = run
+    for _ in range(3):  # however often it is called again, HEAD does not move
+        rc, out = go(world, execute=True, once=True)
+        assert rc == rb.REFUSED and "does not hold" in out and "nothing committed" in out
+        assert head(world.repo) == before
+    assert world.calls == ["make release-refresh"] * 3
+    assert src_of(world.repo) == before  # the written index still names the source commit
+    blocked["on"] = False  # the cause removed: the same call indexes the same commit
+    rc, _ = go(world, execute=True, once=True)
+    assert rc == rb.OPEN and state(world)["done"] == ["index"]
+    assert src_of(world.repo) == before and ro.git("rev-parse", "HEAD~1", repo=world.repo) == before
+
+
 def test_negative_control_a_source_change_sends_the_order_back_to_step_one(world):
     assert go(world, execute=True, push=True)[0] == rb.OK
     write(world.repo, "docs/x.md", "source, edited\n")

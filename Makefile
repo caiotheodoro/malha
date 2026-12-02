@@ -4,6 +4,7 @@
         realism-audit realism-check arxiv-package arxiv-check \
         hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status overlay-replicate-check overlay-replicate-status hf-cross-gzip hf-cross-gzip-check \
         hf-fresh release-refresh hf-publish hf-offline-proof hf-offline-proof-check hf-remote-compare \
+        hf-readiness hf-readiness-attacks hf-commands hf-upload-gate \
         release-order release-order-check release-close release-closure-check \
         ci-receipt ci-receipt-check ci-observe \
         ci-receipt-check-all ci-fetch ci-archive-check ci-archive-status \
@@ -281,6 +282,19 @@ hf-remote-compare:  ## D129: read both public remotes again, without a token, an
 
 hf-offline-proof-check:  ## D114: re-derive the verdicts of the committed receipt and run the stale-state rows again; fails if a builder script changed since
 	@uv run python scripts/hf_offline_proof.py check --rerun
+
+hf-readiness:  ## D131: read the index, the plan, the cross-gzip receipt and the offline proof together; builds and contacts nothing; exit 0 consistent, 1 stale (names the next command), 2 two files cannot both be true
+	@uv run python scripts/hf_readiness.py check
+
+hf-readiness-attacks:  ## D131: apply each stale-release mutation to a copy of the committed files in memory; exit 0 only if every one is seen
+	@uv run python scripts/hf_readiness.py attacks
+
+hf-commands:  ## D131: print each planned command with what it writes and the credential it needs; runs none of them
+	@uv run python scripts/hf_readiness.py commands
+
+HF_GATE_FLAGS ?=
+hf-upload-gate:  ## D131: go / no-go on this machine: files consistent, head closed, built folder audited, credential already present; asks for none; exit 0 ready, 3 ready without a credential, 2 not ready
+	@uv run python scripts/hf_readiness.py gate --dir $(HF_OUT) $(HF_GATE_FLAGS)
 
 release-order:  ## D107, D113: the verdict for a release head, and the only one: where HEAD stands in the closing order (index, preflight, cross-gzip receipt, CI receipts) and the next command; exit 0 only when closed
 	@uv run python scripts/release_ordering.py status

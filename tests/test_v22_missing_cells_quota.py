@@ -1,6 +1,6 @@
 """Quota-window detection, 429 journalling, the bounded wait, the resume
 schedule and the transcript provenance of the missing-cells guard
-(docs/DECISIONS.md D121).
+(docs/DECISIONS.md D128).
 
 No test makes a model call or reads the credential: the launcher is a stub
 that appends rows the way the real runner does, the probe is a function given

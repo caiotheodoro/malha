@@ -339,7 +339,7 @@ def test_no_credential_means_no_install_no_pool_no_row(cloud):
 
 def test_wait_bound_makes_the_wrapper_send_no_request_inside_a_stated_closed_window(
         cloud, monkeypatch):
-    """D121: with WINDOW_WAIT_MAX_MIN the wrapper reads the provider's last
+    """D128: with WINDOW_WAIT_MAX_MIN the wrapper reads the provider's last
     journalled statement first. While it says the window stays closed for
     longer than the bound, the second attempt sends no request at all, builds
     no pool and adds no journal row, even though the provider would answer."""

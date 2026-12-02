@@ -38,10 +38,10 @@ missing" and results/v22/continuation/STATUS.json `not_in_scope_and_still_unrun`
   provenance  No model call, nothing written. What the committed files show
          about the raw material behind each post hoc row: trajectory digests of
          agent rows, committed transcripts of VLM requests, and the class of
-         every provider refusal (D121). `--verify-local` compares the
+         every provider refusal (D128). `--verify-local` compares the
          trajectory files on this machine with the committed digests.
 
-Since D121 `run` asks the provider once after a launch that ended on 429 rows
+Since D128 `run` asks the provider once after a launch that ended on 429 rows
 none of which names a usage window (an overloaded service returns the same
 status), and goes on only when that request is answered; at most
 `--overload-rechecks` times per invocation. `window --wait-max-min M` sends
@@ -464,7 +464,7 @@ RETRY_AFTER_SLACK_S = 60  # a convention, not a measurement: see refine_with_ret
 
 def refine_with_retry_after(hint: dict, headers) -> tuple[dict, str]:
     """A probe's reset statement, sharpened by the `retry-after` header when the
-    provider sent one (D121). The message gives the time to reset in its
+    provider sent one (D128). The message gives the time to reset in its
     largest units ("4d 19h"); the header gives it in seconds. The header is
     used only when it is a whole number of seconds that lies inside the
     interval the message states; then the reset is the header value give or
@@ -580,7 +580,7 @@ WRAPPER = "scripts/v22_missing_cells_cloud.sh"
 
 def resume_schedule(cells: list[dict], state: dict) -> dict:
     """When and in which order the open cells can be resumed, from committed
-    files only (D121): the reset interval of the provider's last statement,
+    files only (D128): the reset interval of the provider's last statement,
     how each open cell last stopped according to the journal, and the cells
     whose pool cannot be rebuilt by `prepare`. It schedules nothing by itself
     and reads no clock; `window --wait-max-min` is the command that waits."""
@@ -630,7 +630,7 @@ def _post_hoc_rows(cell: dict, i: int, n: int) -> list[dict]:
 
 def transcript_provenance() -> dict:
     """What the committed files can show about the raw material behind each
-    post hoc row (D121). Agent rows: a trajectory is not committed (D054), so a
+    post hoc row (D128). Agent rows: a trajectory is not committed (D054), so a
     row is `digest` when the sidecar holds the SHA-256 of its trajectory file,
     `recorded_absent` when the sidecar says the file was not there, and
     `no_record` when no sidecar row exists (every row drawn before D118). VLM
@@ -1381,7 +1381,7 @@ def refusal_fields(error) -> dict:
 
 
 def new_refusals(new_rows: list[dict]) -> list[dict]:
-    """One entry per provider error row of a launch (D121): which unit was
+    """One entry per provider error row of a launch (D128): which unit was
     refused, when, and what the refusal said. Journalled with the batch row, so
     the journal alone shows why a launch ended, also when the shard file is
     later rewritten by a retry of the same unit."""
@@ -1399,7 +1399,7 @@ def new_refusals(new_rows: list[dict]) -> list[dict]:
 
 def quota_recheck(cell, ref, rows: list[dict], a, probe_fn, state: dict) -> bool:
     """True when a launch that ended on 429 rows may be followed by another
-    launch (D121). The unchanged runner files every 429 as `quota` and stops
+    launch (D128). The unchanged runner files every 429 as `quota` and stops
     the lane; an overloaded service returns the same status (D104, D118). The
     run goes on only when (1) no 429 row of the launch names a usage window,
     (2) fewer than `--overload-rechecks` rechecks were spent in this
@@ -1429,7 +1429,7 @@ RATE_VALUE_RE = re.compile(r"^[0-9A-Za-z .,:;=+-]{1,64}$")
 
 
 def rate_headers(headers) -> dict:
-    """The rate-limit headers of a provider response (D121): `retry-after` and
+    """The rate-limit headers of a provider response (D128): `retry-after` and
     `ratelimit-*` / `x-ratelimit-*`, lower-cased. A value is kept only when it
     is short and made of digits, letters and date punctuation, so nothing that
     could carry an account identifier is stored. Every other header is dropped."""
@@ -1733,7 +1733,7 @@ def cmd_run(a, launch=_launch, probe_fn=probe_detail) -> int:
                  "overload_rechecks": getattr(a, "overload_rechecks", 0) or 0,
                  "open_before": {c["id"]: plan[c["id"]]["missing"] for c in todo}})
     probed: set[str] = set()
-    rechecks: dict = {}  # D121: overload rechecks spent in this invocation
+    rechecks: dict = {}  # D128: overload rechecks spent in this invocation
     outcomes: dict[str, str] = {}
     code = EXIT_OK
     for cell in todo:
@@ -1811,7 +1811,7 @@ def cmd_window(a, probe_fn=probe_detail, now=time.time, sleep=time.sleep) -> int
     wait_max = getattr(a, "wait_max_min", None)
     waited = None
     if wait_max is not None and verdict in ("closed_per_statement", "statement_expiring"):
-        # D121: one bounded wait, never a loop. Past the bound nothing is asked.
+        # D128: one bounded wait, never a loop. Past the bound nothing is asked.
         need = _epoch(st["last_statement"]["reset_latest_utc"]) - t
         if wait_max < 0 or need > wait_max * 60:
             print(json.dumps({"as_of_utc": _iso(t), "verdict": verdict, "asked": False,
@@ -1941,7 +1941,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--overload-rechecks", type=int, default=2,
                    help="after a launch that ended on 429 rows none of which names a usage "
                         "window, ask the provider once and go on if it answers; at most this "
-                        "many times per invocation (0 = stop on every 429, as before D121)")
+                        "many times per invocation (0 = stop on every 429, as before D128)")
     r.add_argument("--retry-nonprovider", action="store_true",
                    help="retry cells whose last row is a non-provider error (disclose: D054)")
     q = sub.add_parser("prepare")
@@ -1959,7 +1959,7 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--wait-max-min", type=float, default=None,
                    help="when the last committed statement says the window is closed: wait "
                         "for its later reset bound if that is at most this many minutes away, "
-                        "otherwise exit 75 without asking the provider (D121)")
+                        "otherwise exit 75 without asking the provider (D128)")
     v = sub.add_parser("provenance")
     v.add_argument("--verify-local", action="store_true",
                    help="also compare trajectory files on this machine with committed digests")

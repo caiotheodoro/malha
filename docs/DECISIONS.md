@@ -6337,7 +6337,7 @@ then read "pending" again), `results/v22/WRITERS.json` of this wave (D115
 then reads as the lane wrote it and `make writers-check` fails), and the
 wave-6 entry of `results/ci/closing_record.py` with its test change.
 
-## D121 (wave-7 lane `frontier-quota-measurement-hardening`) — POST HOC: still no open cell advanced, the weekly window is still closed; the guard now tells an overloaded service from a closed window inside a run, journals each refusal, keeps the provider's `retry-after`, can wait a bounded time, and the ledger states the resume order and what raw material stands behind each post hoc row (2026-12-02)
+## D128 (wave-7 lane `frontier-quota-measurement-hardening`) — POST HOC: still no open cell advanced, the weekly window is still closed; the guard now tells an overloaded service from a closed window inside a run, journals each refusal, keeps the provider's `retry-after`, can wait a bounded time, and the ledger states the resume order and what raw material stands behind each post hoc row (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`. No sealed
@@ -6452,7 +6452,7 @@ files named below.
   cross-gzip receipt and the CI receipts must be rebuilt in the order of
   D107. This entry moves the decision-range macro (D073); the macro was
   regenerated here, the PDFs and the arXiv manifest were not. Sibling lanes
-  of this wave may also have numbered an entry D121; the integration
+  of this wave may also have numbered an entry D128; the integration
   renumbers.
 - **Still open.** Everything D105 and D118 listed. The same wrapper command
   resumes after the reset.

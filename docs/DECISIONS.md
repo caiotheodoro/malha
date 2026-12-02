@@ -7614,3 +7614,98 @@ its test change (the open entry is then wave 6 again and
 found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
+
+## D131 (wave-8 lane `hf-upload-operator-runbook`) — POST HOC: the four committed records of the Hugging Face folder are read together; the offline proof's package section is found to be about an older builder than the index's; each planned command is checked against the plan's target and given its credential scope; one go / no-go command that asks for no credential (2026-12-02)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No episode was run or rescored
+and no registered point, interval, decision or status changes. No number is
+repeated here; every count, digest and commit is printed by the commands
+named below from the committed files. Nothing was tagged, deposited,
+submitted or opened as a pull request, and **nothing was uploaded**: this
+machine holds no Hugging Face credential, and the script added here has no
+upload code.
+
+Context. The index (D079), the upload plan with the remote listing (D095,
+D129), the cross-gzip receipt (D089) and the offline proof (D114, D129) are
+written by four commands and each has a check of its own. No check read
+another record. `make hf-offline-proof-check` compares the hashes of the
+builder scripts with the tree and does not ask from which commit the package
+section was measured; the offline proof is not a layer of D107, so
+`make release-order` does not read it. The wave-7 verifier ran both checks
+and both exit 0.
+
+- **Addition.** `scripts/hf_readiness.py`, `tests/test_hf_readiness.py`,
+  `docs/HF_UPLOAD_RUNBOOK.md` and four Makefile targets: `hf-readiness`,
+  `hf-readiness-attacks`, `hf-commands`, `hf-upload-gate`. No existing
+  script, test, receipt, index or generated note is edited, so the hashes
+  the D089 and D114 receipts name are unchanged and neither receipt is
+  made stale by this entry.
+- **What `make hf-readiness` found at this head.** Every row that compares
+  the index, the plan, the listing and the cross-gzip receipt holds, among
+  them two that no check made before: the archives of the release call in
+  the cross-gzip receipt are, byte count and digest, the archives the
+  manifest lists, and `UPLOAD_PLAN.md` is what `UPLOAD_PLAN.json` renders
+  to. One row does not hold: the package section of
+  `results/release/hf_offline_proof.json` was measured from an earlier
+  commit than the index names, and `scripts/build_hf_artifacts.py` changed
+  between the two (the edit of D129). So the sentences of
+  `docs/HF_OFFLINE_PROOF.md` section 1 (two builds identical, the audit
+  passes, the folder equals the committed index) are about the builder
+  before D129 and the index before the wave-7 one. The receipt says which
+  commit it measured; nothing compared that with the index. The row is
+  `stale` and names `make hf-offline-proof`. It was not run in this lane
+  (two builds in two clones; the lane was limited to focused checks). The
+  stale-state rows of the receipt (section 2) use a fixture repository and
+  are repeated by `make hf-offline-proof-check`; they are not affected.
+- **`lagging`.** The offline-proof receipt is a source path, so it is in
+  the tree of the commit the index names and can never have been measured
+  from it. The reading accepts an earlier commit as `lagging` only when it
+  is an ancestor of the index's commit and the two builder scripts are the
+  same blobs at both; the gate then requires the independent audit on the
+  folder built from the index's commit on the operator's machine. A
+  builder that changed in between is `stale`; a commit outside the history
+  `fails`; a commit the clone lacks is `not_checked` and counts as stale.
+- **Planned commands.** Each command of the committed plan is parsed
+  against a grammar (the pinned CLI; the account check first, the round
+  trip last; tags and one upload on the plan's repository and type; the
+  old-state tag pinned to the observed head; no option that deletes,
+  redirects, opens a pull request or carries a token; no other hub command
+  or shell). `make hf-commands` prints each with what it writes and
+  whether it needs a token that can write to the plan's repository, any
+  valid token, or none. It runs none of them.
+- **Stale-release attacks.** `make hf-readiness-attacks` applies each
+  mutation of its list to a copy of the committed files in memory and
+  requires the named row to take the named status; the test suite does the
+  same and requires every row that holds to be moved by at least one
+  attack. The list and its outcome are printed by the command.
+- **No upload without an existing credential.** `make hf-upload-gate` is
+  ready only if the reading is consistent, `make release-closure-check`
+  passes, the committed plan observed the remote and has no blocker, and
+  the built folder passes the audit, equals the index and was built from
+  the index's commit. It then exits 0 with a credential already present
+  and 3 without, the exit code of `make hf-publish` for the same reason.
+  It never asks for a credential, logs in or reads a token's value, and a
+  credential never turns `not ready` into `ready` (tested). At this head
+  it says `not ready`.
+
+Not shown, and what remains. No command of the plan has been accepted by
+the real hub. The grammar is written from today's plan and shows scope, not
+acceptance. Whether a token has the scope a step needs is known to the hub
+only. The attacks mutate committed files and rebuild nothing; a state the
+list does not name is not covered. The head of this lane is not closed
+under D107 (the wave-7 verifier's blocking item is another lane's), no CI
+receipt is about it, and only the focused test file of this lane was run.
+For the integration: run `make hf-offline-proof` once, before the source
+commit of the closing order, so the package section is about the present
+builder; `make hf-readiness` then reads `lagging` after the index is
+rebuilt and exits 0. The decision range and tag statement were
+regenerated for this entry (D073); the PDFs, the arXiv manifest and the
+paper preflight were not rebuilt in this lane, so the tests that compare
+them with the source fail here until the integration rebuilds them once.
+
+Reversal clause: delete `scripts/hf_readiness.py`,
+`tests/test_hf_readiness.py`, `docs/HF_UPLOAD_RUNBOOK.md` and the four
+targets. Nothing else reads them; D079, D089, D095, D107, D113, D114 and
+D129 are unaffected, and the four records are again checked one at a time.

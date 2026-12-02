@@ -8855,3 +8855,94 @@ head.
 Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
+
+## D144 (wave-9 lane `preregv3-execution-certificate`) — POST HOC: the unpushed `prereg-v3` tag gets a push / no-push certificate, a second reading of the records by a script that imports none of the scripts that wrote them; the verdict in force is `no_push`; the remote was read again and has no such tag; nothing is pushed and nothing is decided (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
+sealed result input and no earlier entry of this file. No episode was run or
+rescored and no result number changes. **No tag was created, signed, moved,
+deleted or pushed, in any repository or scratch directory; no history was
+rewritten, no date was set by hand, no owner decision was written.** Hashes,
+counts and times are in the generated files named below, not here. The
+wave-8 verifier reported no blocking finding; this lane closes none.
+
+- **What D139 left.** The owner's package (D117) and the execution pack
+  (D139) are one chain of code: the pack imports the package, the package
+  imports the closure and the proof. A defect in a shared function would be
+  in all of them and would be seen by none. And nothing in the tree answers
+  the one question a program can ask before the owner's command, "may the
+  recorded object go to the remote now", with one value and one exit code.
+- **The certificate.** `scripts/prereg_v3_execution_certificate.py` reads
+  the committed files with the standard library and imports no script of
+  the tree; a test reads its imports. It recomputes six sections: the tag
+  object from its bytes; the commit it names, its tree and its parent; the
+  registration text, the contrasts, the designs and every frozen file of
+  the tagged tree against the files in this tree, by git blob identifier;
+  the migration state against the one the pack states; the pack's rollback
+  line by line; the owner's command word by word. It writes
+  `results/provenance/prereg_v3_execution_certificate.json` and
+  `docs/PREREG_V3_EXECUTION_CERTIFICATE.md`.
+- **The verdict.** `push` or `no_push`, with a class and every reason for a
+  `no_push` by name. `push` needs all six sections, a decision to push on
+  file, the pack at `ready_to_push`, a preflight that says go and is not
+  older than the decision, and no committed reading of the remote with a
+  tag of that name. The verdict in force is `no_push`, class
+  `awaiting_owner_decision`: all six sections hold and no owner decision is
+  on file. The owner's command is printed as permitted only with `push`.
+  `gate` gives the verdict as an exit code; `verify` does the same for a
+  certificate file given by path. A `push` verdict is a permission by the
+  records. It is not a push, it does not say the owner should push, and it
+  dates nothing.
+- **Machine-checkable.** The certificate carries the SHA-256 of each file it
+  read and of its own body. `check` rebuilds it and fails on any difference,
+  on a failed section, and, where git and a clone are there, when git's own
+  hashing of the recorded bytes gives another identifier or the clone holds
+  another object under the registered name. `make provenance-gate` runs it.
+  The tag statement is read and not hashed, because it is rebuilt with
+  every new entry of this file; what is taken from it is in the certificate.
+- **The remote, read again.** `observe` lists the tags of the remote and
+  records the reading in
+  `results/provenance/prereg_v3_certificate_observation.json` with the time
+  and the head it was made from. It is a read. The reading has no
+  `refs/tags/prereg-v3`.
+- **A clone that holds the tag.** `verify-local --repo` says whether a
+  repository holds the recorded object under the name and the recorded
+  registration blob under it. This clone has no such tag, so the object was
+  verified from the bytes in the D103 closure and the D093 bundle, and by
+  git's hashing of those bytes with nothing written to an object store. The
+  repository where the tag was made was not read by this lane.
+- **Tests.** `tests/test_prereg_v3_execution_certificate.py` copies the
+  inputs to a temporary directory and damages them one at a time: a byte of
+  the tag object, each recorded identifier, a byte added to the
+  registration text or to a frozen file, a forced or widened command,
+  another remote, a rollback that deletes another ref or rewrites history,
+  a pack state ahead of the records, a record that has the tag on the
+  remote with no decision, a reading that saw another object. Each fails a
+  named check and the verdict is `no_push`. The `push` verdict is reached
+  only in a temporary directory, with a decision marked as a test fixture.
+  No test makes a tag, in a scratch repository or anywhere: a repository
+  that holds one is played by a stand-in for git's answers.
+- **Found and not changed.** The pack has no rollback section of its own
+  for `decision_invalid`, `declined` and `inconsistent`. Nothing has gone
+  to the remote in any of them. The certificate lists them; the pack is not
+  edited by this lane.
+- **What this does not show.** When the registration was written. Who
+  wrote a decision file. The state of the remote after the committed
+  reading. That the release gates pass on the tagged history: the push
+  verdict of the closure (`owner_waiver_required`) is quoted, not
+  recomputed. The certificate's reading of a decision file is weaker than
+  the package's, which rebuilds the sentence the owner signs; a `push`
+  verdict therefore also requires the pack's own state and the preflight's
+  own go. The two readers share the committed inputs: an error in the D103
+  export itself would be in both, and what stands against it is git's
+  hashing and the tree walk to the registration blob.
+- **Owner's item, still open.** The decision and the push. After a decision
+  file is committed: `stage` (D139), then `make prereg-v3-observe`,
+  `make prereg-v3-execution-pack`, `make prereg-v3-certificate`, and
+  `make prereg-v3-certificate-gate` must exit 0 before the owner's command.
+
+Reversal clause: remove the script, its test, the two generated files, the
+observation, the four Makefile targets and the line of `provenance-gate`
+that runs the check. Nothing else reads them; the package and the pack are
+unchanged and stand as D117 and D139 left them.

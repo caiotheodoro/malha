@@ -24,7 +24,7 @@
 >   class a positional prior, and at the registered prices a guess on it pays. No
 >   agent arm scored that way. A new pool must remove the prior or register the guess
 >   as a floor.
->   The same cell by defect (post hoc, D121, `results/v22/posthoc_h5_depth/SUMMARY.md`,
+>   The same cell by defect (post hoc, D126, `results/v22/posthoc_h5_depth/SUMMARY.md`,
 >   `scripts/posthoc_h5_depth.py`): the agent's semantic gain is larger in defects than
 >   in BRL, the semantic slice is not resolved once every false positive is charged to
 >   it, and the registered reading is lost before every stamp is parsed. The script is

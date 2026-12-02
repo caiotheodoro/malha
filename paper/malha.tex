@@ -120,7 +120,7 @@
 % post hoc repricing of the substantive principal as a tax (scripts/posthoc_tax_base.py, D097)
 \input{tables/v22_tax_base_macros}
 \input{tables/v22_art12_macros}
-% post hoc: the H5 cell by defect and the date-format reading stress-tested (scripts/posthoc_h5_depth.py, D121)
+% post hoc: the H5 cell by defect and the date-format reading stress-tested (scripts/posthoc_h5_depth.py, D126)
 \input{tables/v22_h5_depth_macros}
 % tag state and decision range: generated from results/provenance/tag_audit.json
 \input{tables/provenance_macros}
@@ -1533,7 +1533,7 @@ percentile 95\% interval.}
 \end{table}
 
 \emph{Counts against prices, and how much of the margin the unparsed stamp must
-carry (post hoc, D121).} Three questions were left by the paragraphs above, and the
+carry (post hoc, D126).} Three questions were left by the paragraphs above, and the
 committed rows answer them without a new episode. They are taken from a ledger with
 one entry per injected defect of the cell (\vhdDefects{} defects), in which every
 arm's scored loss in every world equals the exposure of the defects it did not match
@@ -2462,7 +2462,7 @@ the one reported in Table~\ref{tab:v22h5texture}.}
 \centering\footnotesize
 \vtwotwowidetable[L{150pt}rR{48pt}R{34pt}R{34pt}R{48pt}R{52pt}R{52pt}R{52pt}R{40pt}R{52pt}]{tables/v22_h5_depth_ledger}{The H5 cell by defect: counts, exposure and
 recall by count and by exposure for the floor and the agent, per class.}
-\caption{Post hoc (D121): the H5 cell (subtle slice, \texttt{clean}; strong floor
+\caption{Post hoc (D126): the H5 cell (subtle slice, \texttt{clean}; strong floor
 against the text agent) from a ledger with one entry per injected defect. Exposure
 is the loss of missing that defect alone under the primary profile, BRL. ``Net''
 is agent minus floor: defects found by one arm and not the other, and their
@@ -2477,7 +2477,7 @@ Descriptive (\S9.4).}
 \centering\footnotesize
 \vtwotwotable[L{50pt}R{112pt}L{62pt}R{112pt}L{62pt}R{48pt}]{tables/v22_h5_depth_swap}{The H5 contrast with the tolerant floor's loss in k of the
 date-defect worlds.}
-\caption{Post hoc (D121): the H5 contrast when the floor is scored with the
+\caption{Post hoc (D126): the H5 contrast when the floor is scored with the
 format-tolerant date rule of D065 in $k$ of the \vhdSwapN{} worlds that hold a date-format
 defect and as frozen in the others. The two orders bracket the point of every
 subset of size $k$; the last column is the mean point over all of them. Only the

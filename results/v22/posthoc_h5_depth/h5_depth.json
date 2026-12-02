@@ -83,7 +83,7 @@
   },
   "what": "the same gain counted in defects and in BRL. agent_only = defects the agent matched and the frozen floor did not; floor_only = the reverse"
  },
- "decision_entry": "docs/DECISIONS.md D121",
+ "decision_entry": "docs/DECISIONS.md D126",
  "generated_by": "scripts/posthoc_h5_depth.py",
  "inputs": {
   "date_floor_counterfactual": {

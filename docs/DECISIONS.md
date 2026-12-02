@@ -6337,7 +6337,7 @@ then read "pending" again), `results/v22/WRITERS.json` of this wave (D115
 then reads as the lane wrote it and `make writers-check` fails), and the
 wave-6 entry of `results/ci/closing_record.py` with its test change.
 
-## D121 (wave-7 lane `h5-dateformat-semantic-decomposition`) — POST HOC: the H5 cell is taken apart by defect; the semantic gain is larger in defects than in BRL; the reading "the floor's pattern stops matching" is put against four checks and none contradicts it (2026-12-02)
+## D126 (wave-7 lane `h5-dateformat-semantic-decomposition`) — POST HOC: the H5 cell is taken apart by defect; the semantic gain is larger in defects than in BRL; the reading "the floor's pattern stops matching" is put against four checks and none contradicts it (2026-12-02)
 
 Post-freeze entry, exploratory, continuing D058, D065 and D086. No frozen file is edited:
 nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
@@ -6351,7 +6351,7 @@ Every reading below is a field of `results/v22/posthoc_h5_depth/h5_depth.json`
 (written by `scripts/posthoc_h5_depth.py`); the artifact is cited instead of
 the value. If the integration renumbers this entry, the lane name in the
 heading is what identifies it, and `DECISION` in the script, the generated
-headers and the paper's "(post hoc, D121)" follow the new number.
+headers and the paper's "(post hoc, D126)" follow the new number.
 
 - **Why.** D058 gave recall per class in counts and the contrast in BRL. D065
   measured a floor that parses the new stamp. D086 matched the margin with a

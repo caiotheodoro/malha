@@ -92,7 +92,7 @@ seed521-design-check:  ## D084: fail unless results/v3_design/seed521_design.jso
 coverage-design:  ## D094: rebuild the gen 3.0 target-coverage sweep, ledger and no-op guard measurements (minutes; no API)
 	uv run python scripts/v3_coverage_design.py build --workers $${WORKERS:-4}
 
-h5-depth:  ## D121 (wave-7 lane h5-dateformat-semantic-decomposition): POST HOC, the H5 cell by defect and the date-format reading stress-tested; committed rows only, no world, no API; writes results/v22/posthoc_h5_depth/ and three paper tables
+h5-depth:  ## D126 (wave-7 lane h5-dateformat-semantic-decomposition): POST HOC, the H5 cell by defect and the date-format reading stress-tested; committed rows only, no world, no API; writes results/v22/posthoc_h5_depth/ and three paper tables
 	uv run python scripts/posthoc_h5_depth.py
 
 h5-depth-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes

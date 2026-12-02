@@ -1,4 +1,4 @@
-"""D121 (wave-7 lane `h5-dateformat-semantic-decomposition`): the H5 cell by defect,
+"""D126 (wave-7 lane `h5-dateformat-semantic-decomposition`): the H5 cell by defect,
 and the date-format reading stress-tested. Post hoc; committed rows only.
 
 The slow part (a fresh build compared with the committed outputs) is one test;

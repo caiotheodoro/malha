@@ -3,7 +3,7 @@
     uv run python scripts/posthoc_h5_depth.py            # artifact, summary, tables, macros
     uv run python scripts/posthoc_h5_depth.py --check    # write nothing; fail if stale
 
-Why this exists (docs/DECISIONS.md D121). D058 reported H5 by class and found the
+Why this exists (docs/DECISIONS.md D126). D058 reported H5 by class and found the
 registered margin on the date-format class; D065 measured a floor that parses the
 new stamp; D086 matched the margin with a guess. Three questions were left that
 the committed rows can answer and that no artifact asked:
@@ -49,7 +49,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/posthoc_h5_depth.py"
 SCHEMA = "malha-v22-posthoc-h5-depth-1"
-DECISION = "D121"
+DECISION = "D126"
 V22 = REPO / "results" / "v22"
 OUT_DIR = V22 / "posthoc_h5_depth"
 OUT = OUT_DIR / "h5_depth.json"

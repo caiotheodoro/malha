@@ -212,6 +212,13 @@ committed and nothing is reverted); a closing record whose verdict line is not y
 (left in the working tree, not committed); receipts that are red, stale or absent;
 and a source change, which sends the order back to step 1 whatever receipts exist.
 
+Since D149 it also refuses to commit step `index` when the index just written does not
+hold (a plan with a blocker is the case met: the source commit was not on the remote).
+Before that, the step was committed and then reported as not holding; the next call
+indexed the new commit, so the source commit moved onto an index commit with every
+call. Three consecutive `index` commits of the second walk of wave 8 are that
+(`docs/W9_ADVERSARIAL_AUDIT.md`, finding 1). Push the source commit before step 1.
+
 What it does not do. It does not archive a slot: that is typed commit ids in
 `closing_record.py` and `receipt_index.py` and stays a person's edit
 (`results/ci/README.md`, "Rules for a later wave"). It does not observe the run the

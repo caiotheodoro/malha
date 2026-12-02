@@ -9356,3 +9356,81 @@ runbook, the four targets and the paragraph in `docs/RELEASE_ORDERING.md`.
 failed evidence committed by a later wave under `results/ci/walks/` stays as
 history. The reversal touches `tests/`, `docs/` and the Makefile, which are
 source, and restarts the D107 order.
+
+## D149 (wave-9 lane `adversarial-release-paper-audit`) — POST HOC: the wave-8 integrated head read against its own claims; the head stands as closed; the runbook no longer commits an index that does not hold; the typed v2.1 figures and the paper's date line get a test each (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no world was built, no
+provider was called, and no registered number, interval or reading changes.
+Nothing was tagged, uploaded, deposited, submitted or opened as a pull
+request. What was read, what was run and what was not is in
+`docs/W9_ADVERSARIAL_AUDIT.md`; no count is repeated here.
+
+- **Why.** The wave-8 verifier's report is `ready` with no blocking
+  finding. This lane was asked to read the same head as an opponent would:
+  the release order, index commits that look like duplicates, typed
+  numbers, the framing of negative and exploratory results, the Hugging
+  Face and arXiv packages, the skip counts and the owner's open items.
+- **Three consecutive `index` commits.** In the second walk of the wave-8
+  closing order, `d97299c91`, `a2a229739` and `43d207c40` carry one message
+  and have no source commit between them. Each index names the commit
+  before it as its source commit, so the second and the third index an
+  index commit. The committed plans of the first two carry one blocker: the
+  source commit was not on the remote. `results/ci/closure_runbook.py`
+  committed the paths of a step before it asked whether the step held, so
+  an index with a blocker was committed, HEAD moved, and the next call
+  indexed the new HEAD. D133's sentence "each step is done when the scripts
+  say so" was true of what the runbook reported and not of what it
+  committed. The closed head is not affected: the third walk pushed its
+  source commit first and has one `index` commit over a source commit. D142
+  and the wave-8 report do not mention the three commits; this entry is the
+  record of them and no earlier entry is edited.
+- **What changes in the runbook.** After the command of step `index` and
+  before the commit, the runbook reads the index layer as
+  `scripts/release_ordering.py` does. If it does not hold, the call is
+  refused, nothing is committed and nothing is reverted, so HEAD is still
+  the commit to index and the same call succeeds once the cause is removed.
+  No check is relaxed, no step is skipped and no other step changes. The
+  file is under `results/ci/`, so no content hash moves by it; the test is
+  outside and is a source change.
+- **Typed v2.1 figures.** The BRL figures and the episode count of the
+  README's v2.1 block and of the abstract's second paragraph were typed by
+  hand and read by no test. Each agrees with `results/v2/analysis.json`.
+  `tests/test_v21_typed_figures.py` holds them to that file. No figure
+  changed.
+- **The paper's date line.** It ended with 30 November 2026, and
+  `CITATION.cff` and `.zenodo.json` carried that date, while the text cites
+  entries dated 1 and 2 December by number. The line now also names
+  2 December 2026 as the date until which post hoc sections were added, the
+  two metadata files carry that date, and `tests/test_paper_date_line.py`
+  holds that the last date of the line is not earlier than the newest
+  decision the text cites. The date is read from this log, not chosen.
+- **Left as found, with reasons in the audit note.** The vacuous control
+  and the lagging row of `scripts/hf_readiness.py`; the skip counts, which
+  reconcile; the framing, where no overclaim was found; the arXiv manifest,
+  which agreed with the tree at the wave-8 head.
+- **What this does not show.** That a real closing run behaves as the
+  stubbed one does. That the committed PDFs carry the new date line: they
+  are not rebuilt in this lane, and neither are the arXiv manifest, the
+  preflight, the release indexes, the offline proof or the cross-gzip
+  receipt, so `make arxiv-check` and `make paper-preflight-check` are
+  stale on this branch until the integration rebuilds them. Only the
+  decision-range macro and the tag statement are regenerated
+  (`scripts/provenance_consistency.py build`). The suite was not run. If
+  the integration renumbers this entry, the lane name in the heading
+  identifies it, and the comment in `results/ci/closure_runbook.py`, the
+  docstrings of the two new test files and of the new control, the
+  paragraph in `docs/RELEASE_ORDERING.md` and
+  `docs/W9_ADVERSARIAL_AUDIT.md` follow the new number.
+
+Reversal clause: remove the block of `run_step` in
+`results/ci/closure_runbook.py` that reads the index layer before the
+commit, and its control in `tests/test_closure_runbook.py`; the runbook is
+then what D133 left, and it commits an index that does not hold. Delete
+`tests/test_v21_typed_figures.py` to leave the v2.1 figures unread again.
+If the owner dates the draft otherwise, change the `\date` line,
+`CITATION.cff` and `.zenodo.json` together by a dated entry;
+`tests/test_paper_date_line.py` fails only on a date earlier than a decision
+the text cites, and deleting it restores what the preflight alone holds.
+Every reversal outside `results/ci/` restarts the D107 order.

@@ -364,6 +364,17 @@ def run_step(repo: Path, p: dict, *, runner=default_runner, push: bool = False,
     if stray:
         raise Refused(f"step `{st['id']}` left changes outside {', '.join(st['paths'])}: "
                       f"{', '.join(stray[:8])}; nothing committed, nothing reverted")
+    if st["id"] == "index":
+        # D149: an index that does not hold is not committed. Committing it moved HEAD, and
+        # the next call of `make release-refresh` indexed that commit: in the second walk of
+        # wave 8 the step was committed three times in a row, each index naming the index
+        # commit before it as its source, until that commit was on the remote.
+        _, bad = ro.index_layer(repo)
+        if bad:
+            raise Refused("step `index` wrote an index that does not hold:\n  - "
+                          + "\n  - ".join(bad[:6]) + "\nnothing committed, nothing reverted, so "
+                          "the source commit is still HEAD; remove the cause (a source commit "
+                          "that is not on the remote is pushed first) and call again")
     if st["id"] == "closing_record" and YES not in (repo / record_path(p["wave"])).read_text():
         raise Refused(f"{record_path(p['wave'])} was rendered and its verdict line is not yes; "
                       "it is left in the working tree and not committed")

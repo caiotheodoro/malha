@@ -214,7 +214,7 @@ privacy-gate:  ## fail if private material leaked outside docs/private
 	@uv run python scripts/release_gate.py keys
 	@uv run python scripts/release_gate.py privacy
 
-provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093); complete closure of the tag and its push verdict (D103); the owner's package, decision file and observations (D117); the execution pack: object by hand, the owner's command, no program that pushes or tags, where the records stand (D139); the push / no-push certificate, a second reading that imports none of those scripts (D144)
+provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093); complete closure of the tag and its push verdict (D103); the owner's package, decision file and observations (D117); the execution pack: object by hand, the owner's command, no program that pushes or tags, where the records stand (D139); the push / no-push certificate, a second reading that imports none of those scripts (D153)
 	@uv run python scripts/release_gate.py tags --check
 	@uv run python scripts/provenance_consistency.py check
 	@uv run python scripts/prereg_v3_proof.py verify --check
@@ -248,16 +248,16 @@ prereg-v3-verify-object:  ## D139: the recorded tag object byte for byte, withou
 prereg-v3-stage:  ## D139: preflight, the tag rebuilt into INTO=<empty dir> with the guard hook installed; reads the remote, pushes nothing; exit 0 go, 2 no-go
 	uv run python scripts/prereg_v3_execution_pack.py stage --into $(or $(INTO),/tmp/prereg-v3-staged) --remote origin
 
-prereg-v3-certificate:  ## D144: rebuild the push / no-push certificate for the unpushed prereg-v3 tag (object, commit, frozen text, migration state, rollback, command, verdict); writes two files, touches no remote
+prereg-v3-certificate:  ## D153: rebuild the push / no-push certificate for the unpushed prereg-v3 tag (object, commit, frozen text, migration state, rollback, command, verdict); writes two files, touches no remote
 	uv run python scripts/prereg_v3_execution_certificate.py build --write
 
-prereg-v3-certificate-check:  ## D144: offline; the certificate is what the tree gives and no section fails (a no_push verdict is not a failure); git's own hashing agrees where git is there
+prereg-v3-certificate-check:  ## D153: offline; the certificate is what the tree gives and no section fails (a no_push verdict is not a failure); git's own hashing agrees where git is there
 	uv run python scripts/prereg_v3_execution_certificate.py check
 
-prereg-v3-certificate-gate:  ## D144: the verdict as an exit code: 0 push permitted by the records, 2 no_push, 1 the certificate is not valid; pushes nothing
+prereg-v3-certificate-gate:  ## D153: the verdict as an exit code: 0 push permitted by the records, 2 no_push, 1 the certificate is not valid; pushes nothing
 	uv run python scripts/prereg_v3_execution_certificate.py gate
 
-prereg-v3-observe:  ## D144: read the tags of the remote and record the reading (a read; nothing is sent); rebuild the certificate after it
+prereg-v3-observe:  ## D153: read the tags of the remote and record the reading (a read; nothing is sent); rebuild the certificate after it
 	uv run python scripts/prereg_v3_execution_certificate.py observe --remote origin --write
 
 BASE ?=

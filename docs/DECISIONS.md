@@ -8856,7 +8856,7 @@ Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
 
-## D144 (wave-9 lane `preregv3-execution-certificate`) — POST HOC: the unpushed `prereg-v3` tag gets a push / no-push certificate, a second reading of the records by a script that imports none of the scripts that wrote them; the verdict in force is `no_push`; the remote was read again and has no such tag; nothing is pushed and nothing is decided (2026-12-02)
+## D153 (wave-9 lane `preregv3-execution-certificate`) — POST HOC: the unpushed `prereg-v3` tag gets a push / no-push certificate, a second reading of the records by a script that imports none of the scripts that wrote them; the verdict in force is `no_push`; the remote was read again and has no such tag; nothing is pushed and nothing is decided (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no

@@ -14,6 +14,7 @@
         fp-live-receipt fp-blinding fp-blind-view fp-blind-view-audit fp-blind-packet \
         fp-protocol fp-protocol-check fp-dry-run fp-role-packet fp-close \
         fp-machine-dry-run fp-machine-dry-run-check fp-machine-dry-run-verify fp-packet-receipt \
+        fp-packet-completion fp-packet-completion-check fp-packet-completion-verify fp-packet-completion-live \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
@@ -447,8 +448,20 @@ fp-machine-dry-run-check:  ## D137: the same run; fails unless the committed fil
 fp-machine-dry-run-verify:  ## D137: offline, seconds: the record's verdict recomputed, the trail against the protocol, pin and recorded head
 	uv run python scripts/fp_machine_dry_run.py verify
 
-fp-packet-receipt:  ## D137: POOL=<scratch>: regenerate the worlds, build and damage both rater packets, write PACKET_RECEIPT.* (needs the pinned Tesseract; not run yet)
-	uv run python scripts/fp_machine_dry_run.py packets --pool $(POOL)
+fp-packet-receipt:  ## D137, D144: POOL=<scratch> [OUT=<new dir>]: regenerate the worlds, build and damage both rater packets, write PACKET_RECEIPT.* (needs the pinned Tesseract); OUT keeps the packets
+	uv run python scripts/fp_machine_dry_run.py packets --pool $(POOL) $(if $(OUT),--out $(OUT),)
+
+fp-packet-completion:  ## D144: write the answer-sheet schema, the offline checks of order and redaction, and their page
+	uv run python scripts/fp_packet_completion.py
+
+fp-packet-completion-check:  ## D144: the same; fails unless the committed files are what it produces
+	uv run python scripts/fp_packet_completion.py --check
+
+fp-packet-completion-verify:  ## D144: offline, seconds: the files current and the live record of the packets valid
+	uv run python scripts/fp_packet_completion.py verify
+
+fp-packet-completion-live:  ## D144: PACKETS=<dir with first/ and second/>: every scan image and text file, one archive per packet, the damage controls; writes LIVE_PACKET_CHECKS.*
+	uv run python scripts/fp_packet_completion.py live --packets $(PACKETS)
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

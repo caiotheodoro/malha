@@ -8856,7 +8856,7 @@ Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
 
-## D144 (wave-9 lane `seed521-adoption-rootcause`) — POST HOC: the revenue input of the seed-521 adoption build is traced line by line and on the draft generator's worlds; every leaf at which `ADOPTION.json` differs from its registered-input reading is predicted from one defect per generator; a one-line correction is drafted and not applied; nothing is adopted (2026-12-02)
+## D152 (wave-9 lane `seed521-adoption-rootcause`) — POST HOC: the revenue input of the seed-521 adoption build is traced line by line and on the draft generator's worlds; every leaf at which `ADOPTION.json` differs from its registered-input reading is predicted from one defect per generator; a one-line correction is drafted and not applied; nothing is adopted (2026-12-02)
 
 **Status.** Post hoc, exploratory, not registered, continuing D110, D122,
 D123 and D124. No frozen file is edited: nothing under `src/`, no

@@ -1,0 +1,21 @@
+--- a/CONTRACTS.md
++++ b/CONTRACTS.md
+@@ -111,6 +111,18 @@
+ | autuacao_principal | P_aut × (0.75 × evaded_tax + SELIC_accrual) | **parameter** — profiles below |
+ | state_parameter | state ICMS schedule | **parameter** — profiles below |
+ 
++**Revenue field (draft, option W: the pre-injection field prices).** A world directory carries its gross revenue twice: `world.json`
++`truth_fields.receita_bruta` (the simulated sales, fixed before injection) and
++`truth/company.json` `receita_bruta_periodo` (the net credit on the revenue
++accounts of the ledger, after injection). Every entry point that prices a
++world reads its revenue through `malha.eval.revenue` and takes
++`--revenue-field world_json|company_json`.
++In the fine table above, `receita_bruta_periodo` is the `world_json` field for
++every entry point unless the flag names the other. A row or report without `receita_field` was priced on the historical
++field of the entry point that wrote it: `world_json` for the registered runner
++(`scripts/run_v2_ablation.py`), `company_json` for `malha eval` and
++`malha rollout`. Rows written before this paragraph are not repriced.
++
+ Reductions (art. 12 parágrafo único; IN RFB 2.003/2021 arts. 11–12): ×0.5 when
+ regularized before procedimento de ofício; ×0.25 when inside the intimação
+ deadline. `auditoria` mode evaluates a pre-filing review, so the **0.5 factor

@@ -106,6 +106,12 @@ make revenue-field-check    # the committed report, recomputed (under a minute, 
 Where the difference reaches a committed loss:
 `results/v22_revenue_field/SUMMARY.md`.
 
+What to do about the two fields is the owner's choice and is not made
+(D136). `docs/REVENUE_FIELD_OWNER_DECISION.md` lists the affected rows by
+file and line, four options, and a migration draft under
+`migration/revenue_field_draft/` that is measured on scratch copies and not
+applied; `make revenue-field-owner-check` rebuilds it.
+
 Determinism, as a property rather than a promise:
 
 ```bash

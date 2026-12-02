@@ -1,0 +1,220 @@
+--- a/scripts/run_v2_ablation.py
++++ b/scripts/run_v2_ablation.py
+@@ -45,13 +45,13 @@
+ import threading
+ import time
+ from dataclasses import dataclass, field
+-from decimal import Decimal
+ from pathlib import Path
+ 
+ REPO = Path(__file__).resolve().parent.parent
+ if str(REPO / "src") not in sys.path:
+     sys.path.insert(0, str(REPO / "src"))
+ 
++from malha.eval import revenue
+ from malha.eval.scorer import score
+ from malha.forge.generator import build_world, emit
+ 
+@@ -188,6 +188,7 @@
+     max_jobs: int | None = None
+     noise_cost_control: bool = True  # legacy: sql / v1 variants on clean only
+     extended: bool = False  # explicit v2.2 lane: extended provenance + run log
++    revenue_field: str | None = None  # None: malha.eval.revenue.DEFAULT["registered_runner"]
+ 
+     def world_dir(self, seed: int, noise: str) -> Path:
+         return Path(self.pool_root) / noise / f"seed{seed}"
+@@ -312,11 +313,17 @@
+ # ---------------------------------------------------------------------------
+ # JSONL plumbing: lane lock, repair, done keys, locked append
+ # ---------------------------------------------------------------------------
+-def _world_ctx(d: Path):
++def _world_ctx(d: Path, revenue_field: str | None = None):
+     defects = json.loads((d / "defects.json").read_text())
+     manifest = json.loads((d / "world.json").read_text())
+-    receita = Decimal(manifest["truth_fields"]["receita_bruta"])
++    receita = revenue.read_revenue(d, revenue.resolve("registered_runner", revenue_field))
+     return defects, receita, manifest["world_id"], manifest
++
++
++def _revenue_record(cfg: RunConfig) -> dict:
++    """Empty on the historical field, so the historical row shape is kept."""
++    return revenue.record("registered_runner",
++                          revenue.resolve("registered_runner", cfg.revenue_field))
+ 
+ 
+ def read_rows(path: Path) -> tuple[list[dict], int]:
+@@ -498,7 +505,7 @@
+     if not (d / "world.json").exists():
+         return {**base, "pool": cfg.pool_label, "runner_version": RUNNER_VERSION,
+                 "error": f"world missing: {d}", "error_kind": "world_missing"}
+-    defects, receita, wid, manifest = _world_ctx(d)
++    defects, receita, wid, manifest = _world_ctx(d, cfg.revenue_field)
+     prov = _world_prov(manifest, cfg, d)
+     bad = _check_world(d, manifest, noise, cfg)
+     if bad:
+@@ -525,7 +532,7 @@
+     findings = [f.model_dump() if hasattr(f, "model_dump") else f for f in res.findings]
+     s = score(defects, findings, receita, "neutral")
+     row = {**base, "world_id": wid, "findings": findings, "defects": defects,
+-           "receita_bruta": str(receita),
++           "receita_bruta": str(receita), **_revenue_record(cfg),
+            "gen_version": prov["gen_version"], "scan_noise": prov["scan_noise"],
+            "ocr_backend": prov["ocr_backend"],
+            "n_tool_calls": res.n_tool_calls, "n_rejected": 0,
+@@ -728,7 +735,7 @@
+     if not (d / "world.json").exists():
+         return {**base, "pool": cfg.pool_label, "runner_version": RUNNER_VERSION,
+                 **arm_prov, "error": f"world missing: {d}", "error_kind": "world_missing"}
+-    defects, receita, wid, manifest = _world_ctx(d)
++    defects, receita, wid, manifest = _world_ctx(d, cfg.revenue_field)
+     prov = _world_prov(manifest, cfg, d)
+     bad = _check_world(d, manifest, job["noise"], cfg)
+     if bad:
+@@ -771,7 +778,7 @@
+     cost, price = episode_cost_usd(family, pt, ct)
+     return {
+         **base, "world_id": wid, "findings": res["findings"],
+-        "defects": defects, "receita_bruta": str(receita),
++        "defects": defects, "receita_bruta": str(receita), **_revenue_record(cfg),
+         **prov, **arm_prov,
+         "n_tool_calls": res["n_tool_calls"], "n_rejected": res.get("n_rejected", 0),
+         "wall_s": round(time.time() - t0, 1),
+@@ -942,6 +949,8 @@
+     ap.add_argument("--quota-breaker", type=int, default=8,
+                     help="consecutive 429 rows before the lane stops (0 = never)")
+     ap.add_argument("--dry-run", action="store_true")
++    ap.add_argument("--revenue-field", default=None, choices=list(revenue.FIELDS),
++                    help="gross revenue the rows are priced on (default: the runner's)")
+     return ap
+ 
+ 
+@@ -968,7 +977,8 @@
+         prepass_override=a.prepass, env_factory=a.env_factory, arm_factory=a.arm_factory,
+         ocr_cache_root=Path(a.ocr_cache_root) if a.ocr_cache_root else None,
+         quota_breaker=a.quota_breaker, max_jobs=a.max_jobs,
+-        noise_cost_control=not a.all_noises, extended=explicit)
++        noise_cost_control=not a.all_noises, extended=explicit,
++        revenue_field=a.revenue_field)
+     return cfg
+ 
+ 
+--- a/src/malha/cli.py
++++ b/src/malha/cli.py
+@@ -4,7 +4,6 @@
+ 
+ import json
+ import sys
+-from decimal import Decimal
+ from pathlib import Path
+ from typing import Annotated
+ 
+@@ -66,14 +65,16 @@
+ 
+ @app.command()
+ def eval(world_dir: Path, arms: str = "file_as_is,flag_everything,stratified_random,malha_rules",
+-         profile: str = "neutral", seed: int = 0):
++         profile: str = "neutral", seed: int = 0, revenue_field: str | None = None):
+     """Score scripted arms on one world."""
++    from .eval import revenue
+     from .eval.arms import evaluate_world
+     w = Path(world_dir)
+     defects = json.loads((w / "defects.json").read_text())
+-    truth = json.loads((w / "truth" / "company.json").read_text())
+-    receita = Decimal(str(truth.get("receita_bruta_periodo", truth.get("receita_bruta", "0"))))
+-    rows = [evaluate_world(w, defects, receita, a.strip(), seed, profile)
++    field = revenue.resolve("malha_eval", revenue_field)
++    receita = revenue.read_revenue(w, field)
++    rows = [{**evaluate_world(w, defects, receita, a.strip(), seed, profile),
++             **revenue.record("malha_eval", field)}
+             for a in arms.split(",")]
+     print(json.dumps(rows, indent=1))
+ 
+@@ -81,19 +82,21 @@
+ @app.command()
+ def rollout(seeds: str = "42", arms: str = "malha_rules,gemini-2.5-flash",
+             out: Path = Path("results/rollout.json"), profile: str = "neutral",
+-            year: int = 2025, defects: str | None = None, episodes: int = 1):
++            year: int = 2025, defects: str | None = None, episodes: int = 1,
++            revenue_field: str | None = None):
+     """Generate a world pool and run arms across it; writes priced table +
+     paired bootstrap intervals."""
+     import json as _json
+ 
++    from .eval import revenue
+     from .eval.runner import generate_pool, paired_bootstrap, run_arms
+     seed_list = [int(s) for s in seeds.split(",")]
+     classes = defects.split(",") if defects else None
+     pool_root = out.parent / "generated"
+     dirs = generate_pool(seed_list, pool_root, year, classes)
+     defects_by = {d.name: _json.loads((d / "defects.json").read_text()) for d in dirs}
+-    receita_by = {d.name: Decimal(str(_json.loads((d / "truth" / "company.json").read_text())
+-                                     ["receita_bruta_periodo"])) for d in dirs}
++    field = revenue.resolve("malha_rollout", revenue_field)
++    receita_by = {d.name: revenue.read_revenue(d, field) for d in dirs}
+     arm_list = [a.strip() for a in arms.split(",")]
+     rows = run_arms(dirs, defects_by, receita_by, arm_list,
+                     profile=profile, traj_root=out.parent / "trajectories",
+@@ -103,7 +106,7 @@
+         if arm != "file_as_is":
+             intervals[f"{arm}_vs_file_as_is"] = paired_bootstrap(rows, arm, "file_as_is")
+     report = {"seeds": seed_list, "arms": arm_list, "profile": profile,
+-              "rows": rows, "intervals": intervals}
++              "rows": rows, "intervals": intervals, **revenue.record("malha_rollout", field)}
+     out.parent.mkdir(parents=True, exist_ok=True)
+     out.write_text(_json.dumps(report, indent=1))
+     print(_json.dumps({"rows": len(rows), "out": str(out), "intervals": intervals}, indent=1))
+--- /dev/null
++++ b/src/malha/eval/revenue.py
+@@ -0,0 +1,52 @@
++"""Which gross revenue a world is priced on, by name.
++
++A world directory carries its gross revenue twice:
++
++  world_json    `world.json` `truth_fields.receita_bruta`: the simulated
++                sales, fixed before defects are injected.
++  company_json  `truth/company.json` `receita_bruta_periodo`: the net credit
++                on the revenue accounts of the ledger, after injection.
++
++Every entry point that prices a world reads its revenue here. HISTORICAL is
++the field each entry point read before this module existed and never changes.
++DEFAULT is the field it reads when the caller names none. A row records the
++field's name only when it is not the historical one, so a row without the
++key was priced on the historical field of the entry point that wrote it.
++"""
++from __future__ import annotations
++
++import json
++from decimal import Decimal
++from pathlib import Path
++
++FIELDS = ("world_json", "company_json")
++ROW_KEY = "receita_field"
++
++HISTORICAL = {
++    "malha_eval": "company_json",
++    "malha_rollout": "company_json",
++    "registered_runner": "world_json",
++}
++DEFAULT = dict(HISTORICAL)
++
++
++def resolve(entry_point: str, field: str | None = None) -> str:
++    field = field or DEFAULT[entry_point]
++    if field not in FIELDS:
++        raise ValueError(f"revenue field '{field}' is not one of {FIELDS}")
++    return field
++
++
++def read_revenue(world_dir: str | Path, field: str) -> Decimal:
++    w = Path(world_dir)
++    if field == "world_json":
++        manifest = json.loads((w / "world.json").read_text())
++        return Decimal(manifest["truth_fields"]["receita_bruta"])
++    if field == "company_json":
++        truth = json.loads((w / "truth" / "company.json").read_text())
++        return Decimal(str(truth.get("receita_bruta_periodo", truth.get("receita_bruta", "0"))))
++    raise ValueError(f"revenue field '{field}' is not one of {FIELDS}")
++
++
++def record(entry_point: str, field: str) -> dict:
++    return {} if field == HISTORICAL[entry_point] else {ROW_KEY: field}

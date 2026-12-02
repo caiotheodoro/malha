@@ -7915,3 +7915,101 @@ stripped reading is ever wanted back; `closure_runbook.py` does not depend
 on it. If a closing run made with the runbook is found to have committed a
 path outside its step's layer, the runbook is withdrawn by a dated entry and
 that head is closed again by hand.
+
+## D134 (wave-8 lane `wave6-closing-record-backfill`) — POST HOC, RETROSPECTIVE: wave 6 gets no closing record and no receipt; what history and the hosted run of its pushed head show is indexed under its own state, with the time it was read (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run and none rescored; no registered
+point, interval, decision or status changes. No archived receipt or closing
+record is changed, and `results/ci/closing_record.py` is not touched. No
+count is stated here; every count, hash, time and run id is in
+`results/ci/w6/README.md` and `results/ci/INDEX.json`, which
+`results/ci/receipt_index.py` writes from git and from the stored
+observation.
+
+- **What was missing.** D120 and `docs/W6_INTEGRATION_REPORT.md` defer the
+  outcome of the wave-6 closing run to `results/ci/W6_CLOSING.md`. That file
+  was never written. D130 says so and rules that wave 6 "has no record and
+  gets none". The wave-7 verifier lists it under open by design: wave 6 has
+  no closing record. The index of `results/ci/` had no row for wave 6 at
+  all, so a reader of `results/ci/README.md` could not tell a wave that was
+  never closed from a wave that never existed.
+- **What is not done, on purpose.** `results/ci/W6_CLOSING.md` is still not
+  written, and no file is placed in the receipt slot of wave 6. A closing
+  record written now would be a rendering made after the fact and would read
+  as a timely one. D130's ruling and the rule of `results/ci/README.md` (a
+  missing receipt is not added afterwards) both stand. The index now fails
+  if that record, or any receipt outside `final_push/`, appears under wave 6
+  later.
+- **What is added.** `results/ci/receipt_index.py` gets a second list,
+  `RETROSPECTIVE`, beside `ARCHIVE`, with wave 6 in it, and a fourth state,
+  `not_closed_no_closing_run`. The state is assigned only to a wave of that
+  list; the function that reads the receipts of a closing run cannot return
+  it. For wave 6 the script recomputes, from git objects of the integrated
+  head only: that no receipt about the head's contents and no record is in
+  its tree; which top-level files of the slot were still the blobs of the
+  wave-5 integrated head; and which files of the head name the absent
+  record.
+- **The hosted run, read late.** The push of the wave-6 head started a
+  workflow run. `observe-final --wave w6` read it once through the GitHub
+  REST API, by commit id, during wave 8, and stored the observation and the
+  two receipts the hosted jobs uploaded, byte for byte, under
+  `results/ci/w6/final_push/`. The run is of its own time; the reading is
+  not. The observation file carries a `retrospective` field, both times are
+  in it, and the rendering prints the distance between them. The run is not
+  green, and the rendering says which step and which test; that agrees with
+  blocking finding 1 of the wave-6 verifier, which read the same run when it
+  was made. Nothing is rendered as a pass.
+- **A sentence of D130 made exact.** D130 says "no receipt exists for the
+  wave-6 head". No receipt was committed for it, and none is now a receipt
+  of the wave. Two receipts did exist as artifacts of the hosted run; they
+  are the files stored here. They are kept beside the state and no state is
+  derived from them, the same rule as for the run on the pushed wave-5 head
+  (D112). D130 is not edited.
+- **Why a new state and not one of the three.** `not_closed_receipt_absent`
+  says the receipts that exist are green and about the commit; wave 6 has
+  none. `not_closed_receipt_not_green` says a receipt of the closing run is
+  red; wave 6 made no closing run that was committed, and the red receipts
+  are of the push run. Either label would say something the files do not.
+- **Generated files that follow.** `results/ci/README.md`,
+  `results/ci/INDEX.json`, and `results/ci/w6/README.md` are the rendering.
+  `results/ci/SKIP_RECONCILIATION.{json,md}` (D127) read every receipt under
+  `results/ci/<wave>/` and are regenerated for the two stored receipts; its
+  check passes and reports no problem.
+- **Tests.** `tests/test_receipt_archive.py` gains tests for the wave-6
+  entry, for the slot comparison recomputed independently from git, for the
+  two times of the observation, and for the refusal of a record or receipt
+  added afterwards. Two existing tests are adapted, not loosened: the test
+  that every archived file is the blob history has now iterates over the
+  archived waves only and asserts they are exactly `ARCHIVE`; the test of
+  the state names lists the fourth state and adds that the receipt rule
+  never returns it.
+- **What this does not show.** It does not close wave 6, and it does not
+  show that the wave-6 tree validates: the one run recorded is red. It says
+  nothing about the wave-7 head, whose receipts are the top-level slot;
+  `make ci-receipt-check-all` and `make release-closure-check` answer that
+  where they are run. No local fresh-clone run of the wave-6 head was made
+  for this entry, and one made now would not be stored as its receipt. The
+  hosted artifacts are read once; if the provider expires them the stored
+  bytes cannot be fetched again, and the artifact digests in the observation
+  are then the only link.
+- **Not rebuilt in this lane.** This entry moves the decision range the
+  paper prints. `paper/tables/provenance_macros.tex` and
+  `results/provenance/tag_statement.json`, the PDFs, the arXiv manifest, the
+  paper preflight and the release indexes are left to the integration and
+  are stale on this branch until then. Only `tests/test_receipt_archive.py`
+  and `tests/test_skip_reconciliation.py` were run; the full suite and
+  `make validate` were not.
+
+Reversal clause: remove `results/ci/w6/`, the `RETROSPECTIVE` list with the
+state `not_closed_no_closing_run` and its rendering from
+`results/ci/receipt_index.py`, the wave-6 tests and the two adaptations in
+`tests/test_receipt_archive.py`, and regenerate `results/ci/README.md`,
+`results/ci/INDEX.json` and `results/ci/SKIP_RECONCILIATION.{json,md}`. The
+index then has no row for wave 6 again, as at the wave-7 head. No archived
+record moves either way. The files under `results/ci/` do not enter a
+receipt's content hash; the changes under `tests/`, `docs/` and the Makefile
+do, as in any commit. If a later entry decides that a wave without a closing run should be
+left out of the index altogether, this entry is withdrawn by that entry and
+the stored observation is deleted with it, not edited.

@@ -1,5 +1,5 @@
 """Do the committed Hugging Face release files agree with each other, what does each
-planned command need, and may this machine start the upload? (D131)
+planned command need, and may this machine start the upload? (D140)
 
 Four things are committed about the v2.2 folder, by four commands, at four moments:
 the index (`release/hf-v2.2`, `release/v22-exploratory`), the upload plan with the
@@ -62,7 +62,7 @@ import build_hf_artifacts as hf
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-hf-readiness/1"
-DECISION = "D131"
+DECISION = "D140"
 HF_INDEX = "release/hf-v2.2"
 GH_INDEX = "release/v22-exploratory"
 CROSS_GZIP = "results/release/hf_cross_gzip.json"

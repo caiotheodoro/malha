@@ -1,4 +1,4 @@
-"""D131: the committed Hugging Face release files read together, the planned commands
+"""D140: the committed Hugging Face release files read together, the planned commands
 and their credential scope, the stale-release attacks, and the gate that never uploads.
 
 Nothing here builds the folder, contacts a remote or starts the pinned CLI."""

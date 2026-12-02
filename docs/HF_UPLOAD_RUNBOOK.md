@@ -1,6 +1,6 @@
 # Hugging Face upload: the operator's runbook
 
-`docs/DECISIONS.md` D131. For the person who holds the token. The script is
+`docs/DECISIONS.md` D140. For the person who holds the token. The script is
 `scripts/hf_readiness.py`; its tests are `tests/test_hf_readiness.py`. This page
 types no digest, commit or count: each command below prints them from the committed
 files. Nothing has been uploaded, and no command on this page before step 7 can

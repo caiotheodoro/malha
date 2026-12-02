@@ -7615,7 +7615,7 @@ found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
 
-## D131 (wave-8 lane `hf-upload-operator-runbook`) — POST HOC: the four committed records of the Hugging Face folder are read together; the offline proof's package section is found to be about an older builder than the index's; each planned command is checked against the plan's target and given its credential scope; one go / no-go command that asks for no credential (2026-12-02)
+## D140 (wave-8 lane `hf-upload-operator-runbook`) — POST HOC: the four committed records of the Hugging Face folder are read together; the offline proof's package section is found to be about an older builder than the index's; each planned command is checked against the plan's target and given its credential scope; one go / no-go command that asks for no credential (2026-12-02)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,

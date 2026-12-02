@@ -38,7 +38,7 @@ REGISTRY_TEXT = '"""a stand-in for closing_record.py"""\nPUSHED_HEAD: dict[str, 
 PUSH = "push origin HEAD:refs/heads/main"
 CALLS = ["make release-refresh", "make paper-preflight", "make hf-cross-gzip", PUSH, PUSH,
          "make fresh-receipt", "make ci-fetch", "results/ci/closing_record.py --wave w9",
-         "make release-close"]
+         "make release-close", PUSH]
 
 
 def head(repo: Path) -> str:
@@ -142,7 +142,7 @@ def test_the_order_closes_once_and_a_second_call_is_a_no_op(world):
     assert ro.source_digest(start, repo) == ro.source_digest("HEAD", repo)
     # the entry is the commit origin held after step 3, not the commit that carries it
     entry = registry(world)[WAVE]
-    assert entry == made[3] and world.remote == made[4]
+    assert entry == made[3] and world.remote == made[6] == head(repo)  # the tail is on origin (D155)
     assert fx.registry_at(repo, entry) == {} and fx.registry_at(repo, made[4]) == {WAVE: entry}
     # the step-5 record names the outcome and the ledger by hash
     named = json.loads((repo / ro.CLOSURE).read_text())["layer_files_sha256"]["ci"]
@@ -497,7 +497,8 @@ def test_negative_control_anything_written_under_results_ci_after_step_five_unma
     n = len(world.calls)
     world.remote_before = world.remote
     assert run(world)[0] == fx.OK                                      # the script redoes step 5 and only it
-    assert world.calls[n:] == ["make release-close"] and ro.check(repo) == []
+    assert world.calls[n:] == ["make release-close", PUSH] and ro.check(repo) == []
+    assert world.remote == head(repo)                                  # and pushes what it committed
     assert events(world).count("receipts_closed") == 1
 
 

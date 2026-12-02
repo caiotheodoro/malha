@@ -245,6 +245,12 @@ and entered once, and a generated outcome file that the integration report names
 `docs/CLOSURE_FIXEDPOINT_RUNBOOK.md` is its runbook. Its tests are dry-run negative
 controls in scratch repositories; no closing run was made with it.
 
+The wave-9 closing run was made with it and showed three faults (D155): a step judged
+with a module older than the file the script had rewritten, the last commits left
+unpushed with `--push` given, and refused calls in no ledger row. The repairs, their
+reproductions and their limits are in the same runbook, section "After the first real
+use".
+
 ## What the closure record says, and what it cannot
 
 `results/ci/RELEASE_CLOSURE.json` has a part that is a function of HEAD's contents

@@ -10055,3 +10055,99 @@ makes the gate report the record stale again. To withdraw the use of the
 wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
+
+## D155 (wave-10 lane `closure-fixedpoint-refusal-ledger`) — POST HOC: the wrapper of D148 judges with the files on disk, pushes the last commits or says which are missing, and writes a call that stops inside a walk as a ledger row; the three faults of its first real use are reproduced in scratch repositories; the wave-9 ledger and outcome are not touched (2026-12-02)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no provider was called,
+and no registered point, interval, decision or status changes. No receipt was
+run, fetched or committed, no closing run was made, and this entry does not
+say that any head is closed.
+
+- **Why.** The wave-9 verifier report
+  (`hillclimb-notes/w9-reports/malha-verifier.md`, outside this repository)
+  lists as not blocking (1): `results/ci/closure_fixedpoint.py`, on its first
+  real use, exited 2 at `closing_record` with "ran and still does not hold"
+  while a fresh process read the step as holding; `--push` left the last two
+  `results/ci/` commits unpushed; and neither refused call is a ledger row,
+  so `results/ci/W9_CLOSING_OUTCOME.md` reports no failed step for a closing
+  that took more than one call. It asks for the stale read and the push tail
+  to be fixed and refusals recorded, in a dated entry.
+- **The cause of the false refusal.** `closure_runbook.record_problems`
+  compares the record with `cr.render(wave)`, where `cr` is the module
+  `closing_record` imported when the process started. The wrapper writes
+  `PUSHED_HEAD` into `closing_record.py` during the walk (step
+  `pushed_head_entry`). The command of step `closing_record` is a new process
+  and renders with the entry; the judge renders without it. The dry-run
+  controls of D148 could not see this: the runbook makes the comparison only
+  in the repository it runs from, and the scratch repositories stood in for
+  the registry with a file that renders nothing.
+- **What changes.** `results/ci/closure_fixedpoint.py` only;
+  `closure_runbook.py` and `closing_record.py` are not changed.
+  - *Fresh, consistent reads.* Each read of the state reloads
+    `closing_record.py` when its bytes are not the bytes the loaded module
+    was made from; refuses at `guards` when another file of the program
+    differs on disk from what the process loaded; asks origin once and judges
+    every step against that answer; and is repeated when HEAD, the status,
+    the registry or the ledger moved under it, and refused when they moved
+    under every attempt.
+  - *The tail.* A last step, `tail_pushed`: origin holds HEAD itself. With
+    `--push` it pushes and reads origin back; without, the call exits 3 and
+    names the commits origin lacks. `check` fails until origin holds HEAD.
+    Nothing is forced.
+  - *Stops are rows.* A refusal inside a walk, and a step that ran and still
+    does not hold, is a row `call_stopped`, committed alone. The same stop on
+    the same contents is one row. The outcome file states them, and renders a
+    ledger without such rows to the bytes it rendered to before.
+- **A change of meaning, stated.** A head whose last commits are not on origin
+  was a fixed point under D148 and is not one now. The wave-9 head was pushed
+  by hand and is on origin, so it is not affected. A stop row written after
+  `receipts_closed` reopens the outcome step, and `commit_receipts` and
+  `release_close` are redone; no receipt is run again or rewritten.
+- **What is not a row, by choice.** A stop before a walk is entered (lease,
+  guards, a broken ledger, the report, opening the walk): the script writes
+  nothing there, and the negative controls of D148 that hold that are kept as
+  they were. A blocked call (exit 3): it waits, it did not fail. So the
+  ledger still does not count calls; it counts stops inside a walk.
+- **Wave 9.** The wave-9 ledger is closed, is named by hash in the wave-9
+  step-5 record, and is not appended to; `W9_CLOSING_OUTCOME.md` is not
+  edited and still says nothing of the two calls. They are recorded post hoc
+  in `results/closure_posthoc/w9_stopped_calls.json`, outside `results/ci/`,
+  written by `scripts/closure_stopped_calls_posthoc.py` from the integrator's
+  captured output of each call. The captures are outside the repository (they
+  hold paths of the machine) and are named by SHA-256 and size; the record
+  cannot be derived again from the tree, and
+  `make closure-stopped-calls-posthoc-check` says so unless it is given them.
+  It is a reading of captures, not a ledger row and not a receipt.
+- **Evidence, and its limit.** `tests/test_closure_fixedpoint_refusals.py`:
+  each fault is reproduced with the repair switched off (the reload replaced
+  by a no-op; the order without its last step) and asserted against what the
+  wave-9 run printed, then shown gone. The stale read is reproduced in a
+  scratch repository that holds copies of both scripts and a registry that
+  renders, with the closing-record command run as a second process. Negative
+  controls: a program file changed on disk, a registry that does not load, a
+  clone that keeps moving, a rejected tail push, a stop before a walk, a
+  blocked call, a malformed stop row, an edited post hoc record. Three
+  assertions of `tests/test_closure_fixedpoint.py` change with the tail: the
+  list of calls gains the last push, and origin is asserted to hold HEAD
+  where it was asserted to hold the entry commit. Every other command of the
+  order is a stand-in. No closing run was made with the changed script; the
+  first is the wave-10 integration, if the integrator uses it. The full suite
+  was not run in this lane; the integration runs it.
+- **What stays open.** The consistency mark does not cover origin moving
+  between two reads. A program file changed by something other than this
+  script is refused, not reloaded. A second session that is refused the lease
+  leaves no trace. The editing of `results/ci/closure_fixedpoint.py` makes the
+  wave-9 step-5 record be about another tree at this lane's head, as any
+  change under `results/ci/` does; the integration walks the order again.
+
+Reversal clause: revert the commits of this lane. The order then ends at
+`release_close`, a head with unpushed last commits passes the check again,
+the closing record is judged with the module of the process, and a stop
+inside a walk is in no row. A ledger that already holds a `call_stopped` row
+keeps it as history: the older script reads it as a row of its walk and its
+outcome file does not mention it, so that outcome is rendered again.
+`results/closure_posthoc/w9_stopped_calls.json` may stay or go, no gate reads
+it but its own. The reversal touches `tests/`, `docs/`, `scripts/` and the
+Makefile, which are source, and restarts the D107 order.

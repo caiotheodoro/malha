@@ -58,6 +58,9 @@ Steps of this script are marked *own*; the others are the runbook's, run by
 9. `outcome` (own): a `receipts_closed` row names the slot files by hash;
    `results/ci/<WAVE>_CLOSING_OUTCOME.md` is rendered from the ledger.
 10. `commit_receipts`, `release_close`: `results/ci/` committed as one set; D107 step 5.
+11. `tail_pushed` (own, D155): origin holds HEAD itself. With `--push` the commits made
+    after the entry was pushed are pushed and origin is read back; without it the call
+    exits 3 and names the commits origin lacks.
 
 ## Why the outcome is not typed into the report
 
@@ -100,6 +103,66 @@ Limits. The hosted jobs' own receipts of a red run are not fetched (`make ci-fet
 stores green ones only); the row holds the run ids. A copy above 2 MB is recorded by
 hash and not copied. The ledger carries no clock time; rows are in the order of events.
 
+## After the first real use (D155, wave-10 lane `closure-fixedpoint-refusal-ledger`)
+
+The wave-9 closing run was the first real use. Its verifier report lists three faults
+of the script; `tests/test_closure_fixedpoint_refusals.py` reproduces each in a scratch
+repository with the repair switched off, and shows it gone with the repair on.
+
+**The stale read.** The runbook judges the closing record with the module
+`closing_record` it imported when the process started. This script rewrites
+`PUSHED_HEAD` in that file during the walk. The command, a new process, rendered the
+record with the entry; the judge rendered it without and said "ran and still does not
+hold". A read of the state now (a) reloads `closing_record.py` when its bytes on disk
+are not the bytes the loaded module was made from, (b) refuses at `guards` when any
+other file of the program (`closure_fixedpoint.py`, `closure_runbook.py`,
+`release_ordering.py`, `ci_validate.py`, `fresh_clone_receipt.py`) differs on disk from
+what the process loaded, (c) asks origin once, so every step of one state is judged
+against one answer, and (d) is made again when HEAD, the status, the registry or the
+ledger moved while it was made, and refused after three such reads. A scratch
+repository that only stands in for the registry cannot show this, because the runbook
+compares the record with the rendering only in the repository it runs from; the
+reproduction therefore copies both scripts into the scratch repository, loads them
+from there, and runs the closing-record command as a real second process.
+
+**The tail.** `entry_pushed` held at the entry commit and nothing after it asked
+origin again, so the run ended, with `--push` given, with the receipts commit and the
+step-5 commit on one machine. `tail_pushed` is now the last step; `check` fails until
+origin holds HEAD and its `ok` line names the branch origin holds it as. A push is
+still never forced.
+
+**Stops are rows.** A call that entered a walk and stopped with no command of the order
+exiting non-zero is a row `call_stopped` (`kind`: `refused`, or
+`not_holding_after_run`), with the step, the lines of the reason (paths of the clone
+removed), the head and the contents, committed alone like a `step_failed` row. The same
+stop on the same contents is one row: the key is the reason with commit ids, digests
+and counts removed. The outcome file gains a count on its first line and a section
+`Stopped calls`, and only when such a row exists: a ledger without one renders to the
+bytes it rendered to before, which a test holds against the committed wave-9 files.
+
+What is not a row, by choice: a stop before a walk is entered (the lease, `guards`,
+`ledger`, `report`, opening the walk), where the script writes nothing; and a blocked
+call (exit 3), which is waiting and not a failure. A row's commit moves HEAD (under
+`results/ci/` only); the message says so, because a refusal of the runbook may name HEAD
+as the commit to push. A row written after `receipts_closed` reopens `outcome`: the
+outcome is rendered again and `commit_receipts` and `release_close` are redone. No
+receipt is run again or rewritten; a test compares their hashes.
+
+**Wave 9, post hoc.** The wave-9 ledger is closed and is not appended to. The calls of
+that run that stopped are recorded beside it, outside `results/ci/`, in
+`results/closure_posthoc/w9_stopped_calls.json`, derived by
+`scripts/closure_stopped_calls_posthoc.py` from the integrator's captures and named by
+their hashes. The captures are outside the repository, so the committed record cannot
+be re-derived from the tree; `make closure-stopped-calls-posthoc-check` says which of
+the two it did. `results/ci/W9_CLOSING_OUTCOME.md` is unchanged and still does not
+mention them.
+
+**Limits.** Scratch repositories and stand-in commands, as before: no closing run was
+made with the changed script. The reload covers the one file this script writes; a
+program file changed by something else is refused, not reloaded. The consistency mark
+does not cover origin moving between two reads. A stop row needs the lease, so a
+refused second session leaves no trace.
+
 ## One pushed-head entry
 
 Refused: a `PUSHED_HEAD` literal that is not exactly one one-line literal of full
@@ -112,8 +175,8 @@ head whose entry holds makes no commit.
 ## Fixed point
 
 `check` exits 0 when every step holds, the ledger is a chain, the outcome file is the
-rendering of the ledger and is about HEAD's contents, the report carries the stanza
-and nothing is uncommitted. At that head `run --apply` runs no command, appends no
+rendering of the ledger and is about HEAD's contents, the report carries the stanza,
+origin holds HEAD itself (D155) and nothing is uncommitted. At that head `run --apply` runs no command, appends no
 row and makes no commit.
 
 ## For the integrator of a wave
@@ -123,4 +186,6 @@ row and makes no commit.
    `docs/<WAVE>_INTEGRATION_REPORT.md` in the source commit.
 3. `make closure-fixedpoint-plan`, then `make closure-fixedpoint-run` with a session
    name, from one worktree. On exit 3 call again later. On exit 2 read the message.
-4. `make closure-fixedpoint-check`, `make closure-verify`, push.
+4. `make closure-fixedpoint-check`, `make closure-verify`. With `CLOSURE_FLAGS=--push`
+   the run has pushed HEAD; without it the run exits 3 at `tail_pushed` and the check
+   fails until HEAD is pushed.

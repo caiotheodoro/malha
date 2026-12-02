@@ -1943,7 +1943,7 @@
   "scripts/run_v2_ablation.py": "660813c20ce98a1e0eeb78681ea9114d2760d45466cb41259239f943de4b6d53",
   "scripts/v3x_adoption.py": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
   "scripts/v3x_adoption_anchor.py": "0e9a5007bb32949dbe2cfe63c3b083cb753c801baeafe2360cb37c216213c0bd",
-  "scripts/v3x_adoption_lineage.py": "6dfa7b08285261659f986cf44f2814cd9b1979a109b13664cf04f11743990b99",
+  "scripts/v3x_adoption_lineage.py": "bce143ba1e7e0942dec368d6bf737f22d7f3957e564619ecfceefb6d40731961",
   "scripts/v3x_adoption_postanchor.py": "687d511005130f997b17e8c4010de339bd45b982129587b8f4ae87872a688542",
   "src/malha/cli.py": "acbe56ab857045b4fa2b0db7c8d5fedf1e68eea10dc6f8fbd48aa1a94ad865ff",
   "src/malha/eval/loss.py": "9431fd8266e72077f48b1fa6ec4baa74eb6603a831d3717578fad433594747f6",

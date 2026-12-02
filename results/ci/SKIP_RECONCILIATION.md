@@ -22,6 +22,15 @@ Declared in the script: 32 skip sites under `tests/`, 8 causes. The causes the a
   - hosted job: skips on the commit the receipts were run on; runs on the commit that carries the record
   - local fresh clone: the same: it depends on the tree, not on the clone
 
+## Content `d89f0173ee60`
+
+Commits: `105bd1d23a34`. Skip counts differ: no. Skips the content decides are the same in every receipt: yes. Every difference explained: yes.
+
+| receipt | runner | tier | run on | clone | collected | passed | skipped | `content` | `ci_layer` | `clone` | `machine` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `results/ci/final_head/w8/final_push/github_actions_full_receipt.json` | github-actions | full | `105bd1d23a34` | `hosted` | 1407 | 1407 | 0 | 0 | 0 | 0 | 0 |
+| `results/ci/final_head/w8/final_push/github_actions_receipt.json` | github-actions | extended | `105bd1d23a34` | `hosted` | 1407 | 1407 | 0 | 0 | 0 | 0 | 0 |
+
 ## Content `b70988bb1742`
 
 Commits: `ea90a7094d9b`. Skip counts differ: no. Skips the content decides are the same in every receipt: yes. Every difference explained: yes.

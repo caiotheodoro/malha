@@ -8856,7 +8856,7 @@ Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
 
-## D144 (wave-9 lane `closure-fixedpoint-hardening`) — POST HOC: the D133 closing order gets a wrapper that lets one integrator walk it, keeps a failed walk as failed evidence, derives the pushed-head entry once and writes the closing outcome where the integration report can name it; shown by dry-run negative controls only; no closing run was made with it (2026-12-02)
+## D148 (wave-9 lane `closure-fixedpoint-hardening`) — POST HOC: the D133 closing order gets a wrapper that lets one integrator walk it, keeps a failed walk as failed evidence, derives the pushed-head entry once and writes the closing outcome where the integration report can name it; shown by dry-run negative controls only; no closing run was made with it (2026-12-02)
 
 Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
 no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

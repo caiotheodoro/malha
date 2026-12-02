@@ -356,16 +356,16 @@ closure-verify:  ## D133: the gates of a closed head, one after the other (relea
 	uv run python results/ci/closure_runbook.py verify $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
 
 CLOSURE_SESSION ?=
-closure-fixedpoint-plan:  ## D144: the D133 order as a fixed point, read only: guards, ledger, report stanza, walk, the runbook's steps, the pushed-head entry and its push, the outcome; exit 0 only when a further run would do nothing
+closure-fixedpoint-plan:  ## D148: the D133 order as a fixed point, read only: guards, ledger, report stanza, walk, the runbook's steps, the pushed-head entry and its push, the outcome; exit 0 only when a further run would do nothing
 	@uv run python results/ci/closure_fixedpoint.py plan $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
-closure-fixedpoint-run:  ## D144: CLOSURE_SESSION=<name>: walk the order under a lease one integrator holds; a failed command is a ledger row with what it left in the slot, kept as failed evidence; the pushed-head entry is derived and entered once; closed (0), refused (2), blocked (3); CLOSURE_FLAGS=--push lets it push
+closure-fixedpoint-run:  ## D148: CLOSURE_SESSION=<name>: walk the order under a lease one integrator holds; a failed command is a ledger row with what it left in the slot, kept as failed evidence; the pushed-head entry is derived and entered once; closed (0), refused (2), blocked (3); CLOSURE_FLAGS=--push lets it push
 	uv run python results/ci/closure_fixedpoint.py run --apply $(if $(CLOSURE_SESSION),--session $(CLOSURE_SESSION),) $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
-closure-fixedpoint-check:  ## D144: fail unless HEAD is the fixed point: every step holds, the ledger is a chain, the outcome file is its rendering and about these contents, the report carries the stanza; reads only (and origin)
+closure-fixedpoint-check:  ## D148: fail unless HEAD is the fixed point: every step holds, the ledger is a chain, the outcome file is its rendering and about these contents, the report carries the stanza; reads only (and origin)
 	@uv run python results/ci/closure_fixedpoint.py check $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
-closure-fixedpoint-stanza:  ## D144: print the closing-outcome stanza the wave's integration report must carry in its source commit
+closure-fixedpoint-stanza:  ## D148: print the closing-outcome stanza the wave's integration report must carry in its source commit
 	@uv run python results/ci/closure_fixedpoint.py stanza $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
 
 HF_OTHER_PYTHON ?=

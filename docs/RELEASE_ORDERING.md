@@ -229,7 +229,7 @@ done, wave 7 is archived before wave 8 overwrites the slot, and the runbook refu
 wave 8 until it is. If it is not done, wave 7 stays without a record, as wave 6 did,
 and the wave-8 record says so.
 
-### One integrator, failed walks kept, the outcome written (D144)
+### One integrator, failed walks kept, the outcome written (D148)
 
 `results/ci/closure_fixedpoint.py` wraps the command above and changes nothing in it:
 a lease so that one session walks the order, a ledger of walks in which a failed

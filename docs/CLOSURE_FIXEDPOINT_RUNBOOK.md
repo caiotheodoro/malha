@@ -1,4 +1,4 @@
-# The closing order as a fixed point (D144, wave-9 lane `closure-fixedpoint-hardening`)
+# The closing order as a fixed point (D148, wave-9 lane `closure-fixedpoint-hardening`)
 
 `results/ci/closure_fixedpoint.py` wraps `results/ci/closure_runbook.py` (D133) and
 changes nothing in it. It answers three non-blocking findings of the wave-8 verifier

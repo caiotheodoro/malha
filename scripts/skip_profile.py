@@ -323,8 +323,8 @@ def build_remote(standin: Path, root: Path = ROOT) -> None:
     src = "file://" + git("rev-parse", "--path-format=absolute", "--git-common-dir", cwd=root)
     git("init", "-q", "--bare", str(standin))
     git("-c", "protocol.file.allow=always", "fetch", "-q", src,
-        "+refs/remotes/origin/*:refs/heads/*", "+refs/tags/*:refs/tags/*", cwd=standin)
-    git("update-ref", "-d", "refs/heads/HEAD", cwd=standin, check=False)
+        "+refs/remotes/origin/*:refs/heads/*", "^refs/remotes/origin/HEAD",
+        "+refs/tags/*:refs/tags/*", cwd=standin)
     main = "refs/heads/main" if git_rc("rev-parse", "-q", "--verify", "refs/heads/main", cwd=standin) == 0 else None
     if main:
         git("symbolic-ref", "HEAD", main, cwd=standin)

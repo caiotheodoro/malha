@@ -11238,6 +11238,14 @@ if that file is about this head, and nowhere if it is not.
   fixtures, as two string pieces, with the same value at run time; the gate
   and its allowlist are unchanged. The owner package of D162 hashes its
   script and was rebuilt for that reason.
+- **One lane failed the provenance gate on its own file.** The scan of
+  D139 for a program that writes a ref named `scripts/skip_profile.py`
+  (D158): it deleted one ref in the stand-in repository it has just
+  initialised, after a fetch that had copied the remote's `HEAD` pointer as
+  a branch. The fetch now excludes that pointer with a negative refspec and
+  writes no ref by hand; the stand-in holds the same refs. The scan and its
+  list of declared sites are unchanged, and `make skip-profile-check` reads
+  the committed replay record as consistent.
 - **The rehearsal of D162 depends on the name of the branch it is built
   on, and that is stated.** The package walks both migration paths in a
   scratch clone and runs the frozen gate there after a rehearsal commit. On

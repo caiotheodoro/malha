@@ -6337,7 +6337,7 @@ then read "pending" again), `results/v22/WRITERS.json` of this wave (D115
 then reads as the lane wrote it and `make writers-check` fails), and the
 wave-6 entry of `results/ci/closing_record.py` with its test change.
 
-## D121 (wave-7 lane `adversarial-paper-provenance-review`) — POST HOC: the registered v2.2 rows are priced on the revenue fixed before injection, not on the `receita_bruta_periodo` the contract and the paper name; the two figures are measured against each other; one sentence of D110 is corrected against its own artifact (2026-12-01)
+## D125 (wave-7 lane `adversarial-paper-provenance-review`) — POST HOC: the registered v2.2 rows are priced on the revenue fixed before injection, not on the `receita_bruta_periodo` the contract and the paper name; the two figures are measured against each other; one sentence of D110 is corrected against its own artifact (2026-12-01)
 
 Post-freeze entry, exploratory. No frozen file is edited: nothing under
 `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`

@@ -20,7 +20,9 @@ protocol hash is unchanged. No frozen file is touched.
 `MACHINE_DRY_RUN.json` has `ok: false`. It is committed as produced. After the
 run the script received lint-only edits (parentheses around joined strings,
 `max`/`min` for `sorted()[..]` in the packet code, which the run did not
-reach); the committed pages still equal the script's rendering of the record.
+reach). Rendering the page again from the committed JSON gives the same
+sections in another order (the JSON is key-sorted, the run was not), so the
+offline `verify` would also fail on that until the page sorts its patterns.
 Read the record for the counts.
 
 - Every check of every pattern holds, and the repository was left as it was.

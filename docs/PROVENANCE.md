@@ -126,6 +126,16 @@ Read the table before any sentence elsewhere that names a tag.
   `check` (in `make provenance-gate`) fails if the package is stale or if a
   tag is reported on the remote with no valid decision behind it. No
   choice on that page gives the registration a date.
+- **Carrying the decision out has its own generated page.**
+  `scripts/prereg_v3_execution_pack.py` writes
+  `results/provenance/prereg_v3_execution_pack.json` and
+  `docs/PREREG_V3_EXECUTION_PACK.md`: the recorded tag object recomputed
+  from its bytes without git, the owner's command in full, a `pre-push`
+  guard, the state of the records before and after a push, and a rollback
+  with what it does not undo. Its `check` (in `make provenance-gate`) also
+  fails if a program of the tree runs a push or makes a tag outside a
+  declared scratch site. The remote was read again for that entry: the tag
+  is not there. Nothing on that page gives the registration a date either.
 
 To re-observe, with the remote queried:
 

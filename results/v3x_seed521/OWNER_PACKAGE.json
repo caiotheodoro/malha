@@ -1,0 +1,1078 @@
+{
+ "A_attacks": {
+  "artifact": {
+   "checks": {
+    "V1_readings_are_what_the_blocks_give": "evidence_from() on the copy's own blocks",
+    "V2_verdict_is_what_the_rule_returns": "decide() on the copy's own readings",
+    "V3_preconditions_are_the_protocol_s": "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+    "V4_anchor_counts_are_those_of_ANCHOR_CAUSE": "results/v3x_seed521/ANCHOR_CAUSE.json",
+    "V5_differs_from_ADOPTION_POSTANCHOR_only_where_it_lists": "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
+    "V6_protocol_block": "the block names the protocol file, its hash, and no changed file",
+    "V7_sha256_pinned_by_the_lineage_artifact": "results/v3x_seed521/ADOPTION_LINEAGE.json"
+   },
+   "rows": [
+    {
+     "attack": "control: ADOPTION.json as committed",
+     "kind": "control",
+     "outcome": "accepted",
+     "refused_by": []
+    },
+    {
+     "attack": "X1_anchor typed true",
+     "kind": "attack",
+     "outcome": "refused",
+     "refused_by": [
+      "V1_readings_are_what_the_blocks_give",
+      "V2_verdict_is_what_the_rule_returns",
+      "V5_differs_from_ADOPTION_POSTANCHOR_only_where_it_lists",
+      "V7_sha256_pinned_by_the_lineage_artifact"
+     ],
+     "refused_without_the_hash_pin": true
+    },
+    {
+     "attack": "the verdict typed as adopt",
+     "kind": "attack",
+     "outcome": "refused",
+     "refused_by": [
+      "V2_verdict_is_what_the_rule_returns",
+      "V5_differs_from_ADOPTION_POSTANCHOR_only_where_it_lists",
+      "V7_sha256_pinned_by_the_lineage_artifact"
+     ],
+     "refused_without_the_hash_pin": true
+    },
+    {
+     "attack": "every precondition typed true and the verdict re-derived",
+     "kind": "attack",
+     "outcome": "refused",
+     "refused_by": [
+      "V3_preconditions_are_the_protocol_s",
+      "V5_differs_from_ADOPTION_POSTANCHOR_only_where_it_lists",
+      "V7_sha256_pinned_by_the_lineage_artifact"
+     ],
+     "refused_without_the_hash_pin": true
+    },
+    {
+     "attack": "a design reading typed false, the verdict left",
+     "kind": "attack",
+     "outcome": "refused",
+     "refused_by": [
+      "V1_readings_are_what_the_blocks_give",
+      "V2_verdict_is_what_the_rule_returns",
+      "V5_differs_from_ADOPTION_POSTANCHOR_only_where_it_lists",
+      "V7_sha256_pinned_by_the_lineage_artifact"
+     ],
+     "refused_without_the_hash_pin": true
+    },
+    {
+     "attack": "the anchor counts raised until it holds, readings and verdict re-derived",
+     "kind": "attack",
+     "outcome": "refused",
+     "refused_by": [
+      "V4_anchor_counts_are_those_of_ANCHOR_CAUSE",
+      "V5_differs_from_ADOPTION_POSTANCHOR_only_where_it_lists",
+      "V7_sha256_pinned_by_the_lineage_artifact"
+     ],
+     "refused_without_the_hash_pin": true
+    },
+    {
+     "attack": "the census emptied, readings and verdict re-derived",
+     "kind": "attack",
+     "outcome": "refused",
+     "refused_by": [
+      "V5_differs_from_ADOPTION_POSTANCHOR_only_where_it_lists",
+      "V7_sha256_pinned_by_the_lineage_artifact"
+     ],
+     "refused_without_the_hash_pin": true
+    },
+    {
+     "attack": "one summed loss moved by one centavo",
+     "kind": "attack",
+     "outcome": "refused",
+     "refused_by": [
+      "V5_differs_from_ADOPTION_POSTANCHOR_only_where_it_lists",
+      "V7_sha256_pinned_by_the_lineage_artifact"
+     ],
+     "refused_without_the_hash_pin": true
+    },
+    {
+     "attack": "one recovered defect removed from the draft gate",
+     "kind": "attack",
+     "outcome": "refused",
+     "refused_by": [
+      "V1_readings_are_what_the_blocks_give",
+      "V5_differs_from_ADOPTION_POSTANCHOR_only_where_it_lists",
+      "V7_sha256_pinned_by_the_lineage_artifact"
+     ],
+     "refused_without_the_hash_pin": true
+    },
+    {
+     "attack": "the protocol block says a hashed file changed",
+     "kind": "attack",
+     "outcome": "refused",
+     "refused_by": [
+      "V6_protocol_block",
+      "V7_sha256_pinned_by_the_lineage_artifact"
+     ],
+     "refused_without_the_hash_pin": true
+    },
+    {
+     "attack": "the same centavo moved in ADOPTION.json and in ADOPTION_POSTANCHOR.json",
+     "kind": "attack",
+     "note": "only the hash pin sees it; a tamper that also rewrote the pins would be seen only by a rebuild, which part W ran for this file",
+     "outcome": "refused",
+     "refused_by": [
+      "V7_sha256_pinned_by_the_lineage_artifact"
+     ],
+     "refused_without_the_hash_pin": false
+    }
+   ]
+  },
+  "child": [
+   {
+    "attack": "control: the committed child reproduces ADOPTION.json",
+    "kind": "control",
+    "outcome": "accepted"
+   },
+   {
+    "attack": "a placebo edit of the revenue line (another hash, the same field)",
+    "kind": "attack",
+    "outcome": "refused",
+    "refused_means": "it moves no reading: the effect of the draft is the field, not the edit"
+   },
+   {
+    "attack": "the draft child on a world whose two fields are equal",
+    "kind": "attack",
+    "outcome": "refused",
+    "refused_means": "it moves no reading there and moves the reached worlds"
+   }
+  ],
+  "owner_file": {
+   "rows": [
+    {
+     "attack": "control: no file, nothing applied",
+     "kind": "control",
+     "outcome": "accepted",
+     "problems": [],
+     "state": "awaiting_owner_decision"
+    },
+    {
+     "attack": "control: K_keep, well formed, nothing applied",
+     "kind": "control",
+     "outcome": "accepted",
+     "problems": [],
+     "state": "decided_K_keep"
+    },
+    {
+     "attack": "control: P_patch, well formed, draft not yet applied",
+     "kind": "control",
+     "outcome": "accepted",
+     "problems": [],
+     "state": "decided_P_patch_not_yet_applied"
+    },
+    {
+     "attack": "control: P_patch, well formed, draft applied",
+     "kind": "control",
+     "outcome": "accepted",
+     "problems": [],
+     "state": "decided_P_patch"
+    },
+    {
+     "attack": "control: G_adopt_gen3 with every precondition attested, drafts applied",
+     "kind": "control",
+     "outcome": "accepted",
+     "problems": [],
+     "state": "decided_G_adopt_gen3"
+    },
+    {
+     "attack": "no file, the adoption script patched",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "the adoption script draft is applied and no owner decision is on file"
+     ],
+     "state": "applied_without_a_decision"
+    },
+    {
+     "attack": "no file, a generator file patched",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "a generator draft is applied and no owner decision is on file"
+     ],
+     "state": "applied_without_a_decision"
+    },
+    {
+     "attack": "no file, the gate file of the draft present",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "a generator draft is applied and no owner decision is on file"
+     ],
+     "state": "applied_without_a_decision"
+    },
+    {
+     "attack": "an option outside the list",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "option is not one of ['K_keep', 'P_patch', 'G_adopt_gen3', 'W_withdraw']"
+     ],
+     "state": "invalid"
+    },
+    {
+     "attack": "decided_by empty",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "decided_by is empty"
+     ],
+     "state": "invalid"
+    },
+    {
+     "attack": "a date that is not a date",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "date is not YYYY-MM-DD",
+      "the named entry is not dated with the decision's date"
+     ],
+     "state": "invalid"
+    },
+    {
+     "attack": "an entry that docs/DECISIONS.md does not have",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "decisions_entry does not name exactly one heading of docs/DECISIONS.md"
+     ],
+     "state": "invalid"
+    },
+    {
+     "attack": "an entry dated another day",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "the named entry is not dated with the decision's date"
+     ],
+     "state": "invalid"
+    },
+    {
+     "attack": "the hash of another package",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "package_sha256 is not the committed package"
+     ],
+     "state": "invalid"
+    },
+    {
+     "attack": "another schema",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "_schema is not malha-v3x-seed521-owner-decision/1"
+     ],
+     "state": "invalid"
+    },
+    {
+     "attack": "G_adopt_gen3 with one precondition not attested",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "preconditions_attested.P2_registration_naming_disjoint_seeds does not say where it is met"
+     ],
+     "state": "invalid"
+    },
+    {
+     "attack": "K_keep with the adoption script patched",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "a draft is applied and the owner chose K_keep"
+     ],
+     "state": "invalid"
+    },
+    {
+     "attack": "W_withdraw with a generator file patched",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "a draft is applied and the owner chose W_withdraw"
+     ],
+     "state": "invalid"
+    },
+    {
+     "attack": "P_patch with a generator file patched",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "a generator draft is applied and the owner chose P_patch"
+     ],
+     "state": "invalid"
+    },
+    {
+     "attack": "G_adopt_gen3 with the adoption script patched",
+     "kind": "attack",
+     "outcome": "refused",
+     "problems": [
+      "the adoption script draft is applied and the owner chose G_adopt_gen3"
+     ],
+     "state": "invalid"
+    }
+   ],
+   "what_is_not_checked": "that decided_by is the owner: the file is a statement in the repository's history, and its author is whoever committed it"
+  },
+  "rule": {
+   "combinations_of_readings": 46656,
+   "rows": [
+    {
+     "attack": "control: decide() as committed",
+     "disagreements_with_the_restated_rule": 0,
+     "kind": "control",
+     "outcome": "accepted"
+    },
+    {
+     "attack": "an unmeasured reading counted as false",
+     "disagreements_with_the_restated_rule": 5952,
+     "kind": "attack",
+     "outcome": "refused"
+    },
+    {
+     "attack": "an unmeasured reading allowed to adopt",
+     "disagreements_with_the_restated_rule": 372,
+     "kind": "attack",
+     "outcome": "refused"
+    },
+    {
+     "attack": "the preconditions ignored",
+     "disagreements_with_the_restated_rule": 180,
+     "kind": "attack",
+     "outcome": "refused"
+    },
+    {
+     "attack": "a false reading deferred instead of rejected",
+     "disagreements_with_the_restated_rule": 40512,
+     "kind": "attack",
+     "outcome": "refused"
+    },
+    {
+     "attack": "the anchor not required before the census is read",
+     "disagreements_with_the_restated_rule": 31104,
+     "kind": "attack",
+     "outcome": "refused"
+    },
+    {
+     "attack": "both census counts required instead of either",
+     "disagreements_with_the_restated_rule": 7776,
+     "kind": "attack",
+     "outcome": "refused"
+    },
+    {
+     "attack": "retroactive use allowed when nothing moves",
+     "disagreements_with_the_restated_rule": 3888,
+     "kind": "attack",
+     "outcome": "refused"
+    },
+    {
+     "attack": "an unmet precondition read as met unless it is None",
+     "disagreements_with_the_restated_rule": 180,
+     "kind": "attack",
+     "outcome": "refused"
+    },
+    {
+     "attack": "an incomplete design reported as retained",
+     "disagreements_with_the_restated_rule": 5952,
+     "kind": "attack",
+     "outcome": "refused"
+    },
+    {
+     "attack": "an added comment in decide(): no behaviour changes",
+     "disagreements_with_the_restated_rule": 0,
+     "kind": "attack",
+     "outcome": "refused",
+     "refused_by": "the protocol hash only; the restated rule cannot see it",
+     "seen_by_the_protocol_hash": true
+    }
+   ],
+   "what_is_enumerated": "each of the five design readings true, false or unmeasured; each of the four preconditions met or unmet; the anchor true, false or absent; the two census counts zero or positive"
+  },
+  "summary": {
+   "attacks": 37,
+   "attacks_refused": 37,
+   "attacks_survived": [],
+   "by_group": {
+    "artifact": {
+     "attacks": 10,
+     "controls": 1
+    },
+    "child": {
+     "attacks": 2,
+     "controls": 1
+    },
+    "owner_file": {
+     "attacks": 15,
+     "controls": 5
+    },
+    "rule": {
+     "attacks": 10,
+     "controls": 1
+    }
+   },
+   "controls": 8,
+   "controls_accepted": 8,
+   "vacuous": []
+  }
+ },
+ "M_migration_rehearsal": {
+  "G_gen3": [
+   {
+    "holds": true,
+    "observed": {
+     "42": {
+      "defect_classes": [
+       "expense_personal_mixed"
+      ],
+      "gate_inside_generate": null,
+      "generate_exit": 0,
+      "oracle_exit": 0,
+      "world_hash": "d2f3cbc4c17c8947e48178648686bdfafb5e4f8132d2564b5408946c86f13198"
+     },
+     "521": {
+      "defect_classes": [
+       "unbalanced_entry",
+       "scan_cutoff_delivery",
+       "j100_vs_i155_break"
+      ],
+      "gate_inside_generate": null,
+      "generate_exit": 0,
+      "oracle_exit": 1,
+      "world_hash": "8e0e963fb03ae13f6d0f9e85a0e5956f4a47ee084bfd2d4b1ed302908c2f078c"
+     }
+    },
+    "step": "G0_control",
+    "what": "the frozen tree generates the smoke seeds (class draw); the oracle's exit on each is recorded, not required"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "all_under_src": true,
+     "exits": [
+      0,
+      0
+     ],
+     "files_changed": [
+      "src/malha/cli.py",
+      "src/malha/engine/invariants.py",
+      "src/malha/eval/runner.py",
+      "src/malha/forge/__init__.py",
+      "src/malha/forge/defects.py",
+      "src/malha/forge/gate.py",
+      "src/malha/forge/generator.py",
+      "src/malha/forge/ledger.py",
+      "src/malha/oracle/oracle.py"
+     ],
+     "they_are_the_files_the_patches_name": true
+    },
+    "step": "G1_apply",
+    "what": "git apply migration/gen3_draft/src.patch, then migration/gen3_draft/gate.patch"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "frozen_gate_exit": 1,
+     "gen_version": "3.0-draft",
+     "gen_version_of_the_frozen_tree": "2.2",
+     "git_status": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ],
+     "seed521_lineage_check_exit": 1
+    },
+    "step": "G2_guards_with_the_drafts_applied",
+    "what": "the frozen gate refuses; the lineage check refuses too (it hashes three generator files)"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "42": {
+      "defect_classes": [
+       "sequence_gap"
+      ],
+      "gate_inside_generate": [
+       1,
+       1
+      ],
+      "generate_exit": 0,
+      "oracle_exit": 0,
+      "world_hash": "b7e2c1074b23bf557a8b040da9e0327108cec0fa74e9e3158178ced31e8ef6ad"
+     },
+     "521": {
+      "defect_classes": [
+       "control_total_forgery",
+       "cutoff_violation"
+      ],
+      "gate_inside_generate": [
+       2,
+       2
+      ],
+      "generate_exit": 0,
+      "oracle_exit": 0,
+      "world_hash": "2b59b58e46376ea6850cf73d79ba4563a9a57e33e995caf6a732e7101c9c8ec9"
+     }
+    },
+    "step": "G3_smoke",
+    "what": "the patched tree generates the smoke seeds with the gate inside `generate`, and the patched oracle reads each world in full"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "bytes_of_what_is_left": {
+      "src/malha/forge/gate.py": 0
+     },
+     "clone_clean": false,
+     "left_in_the_clone": [
+      "?? src/malha/forge/gate.py"
+     ],
+     "reverse_exits": [
+      0,
+      0
+     ],
+     "reversing_src_patch_first_would_be_accepted": true
+    },
+    "step": "G4_rollback_by_reverse_apply",
+    "what": "git apply -R of both patches. Recorded as it is: a file the patch created is left behind, empty, so this is not a rollback"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "exits": [
+      0,
+      0
+     ],
+     "frozen_gate_exit": 0,
+     "git_status": [],
+     "seed521_lineage_check_exit": 0,
+     "smoke_worlds_equal_those_of_G0": true
+    },
+    "step": "G5_rollback_by_checkout",
+    "what": "git checkout HEAD -- src and git clean -fd -- src: the clone is clean, both guards pass and the smoke worlds are the frozen ones again"
+   }
+  ],
+  "P_patch": [
+   {
+    "holds": true,
+    "observed": {
+     "frozen_gate_exit": 0,
+     "git_status": [],
+     "seed521_lineage_check_exit": 0
+    },
+    "step": "P0_control",
+    "what": "before anything is applied the lineage check and the frozen gate pass and the clone is clean"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "exit": 0,
+     "git_status": [
+      " M scripts/v3x_adoption.py"
+     ],
+     "script_sha256_is_the_one_the_draft_predicts": true
+    },
+    "step": "P1_apply",
+    "what": "git apply migration/adoption_revenue_draft/v3x_adoption.patch"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "clone_clean_and_script_is_the_hashed_file": true,
+     "reapply_exit": 0,
+     "reverse_exit": 0
+    },
+    "step": "P2_rollback_before_a_commit",
+    "what": "git apply -R migration/adoption_revenue_draft/v3x_adoption.patch restores the hashed file; the draft is then applied again"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "frozen_gate_exit": 0,
+     "git_status": [
+      " M scripts/v3x_adoption.py"
+     ],
+     "seed521_lineage_check_exit": 1
+    },
+    "step": "P3_guards_with_the_draft_applied",
+    "what": "the lineage check refuses; the frozen gate does not cover scripts/ and stays silent"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "build_would_be_refused": false,
+     "child_is_the_draft_child_of_part_W": true,
+     "dev_build_exit": 0,
+     "hashed_files_it_would_record_as_changed": [
+      "scripts/v3x_adoption.py"
+     ]
+    },
+    "step": "P4_the_patched_script",
+    "what": "the patched file's child is the child part W built with; its build is not refused (the refusal reads the protocol file only) and would record the script as changed; a three-seed --dev build of it runs"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "commit_exit": 0,
+     "git_status": []
+    },
+    "step": "P5_protocol_committed_before_a_build",
+    "what": "results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json and the patched script are committed together in the clone; no build of record follows here"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "frozen_gate_exit": 0,
+     "git_status": [],
+     "revert_exit": 0,
+     "seed521_lineage_check_exit": 0,
+     "tree_equals_the_tree_before": true
+    },
+    "step": "P6_rollback_after_the_commit",
+    "what": "git revert of that commit: the tree is the tree before it, the script is the hashed file and the guards pass again"
+   }
+  ],
+  "every_step_holds": true,
+  "not_rehearsed": [
+   "the suite against the patched tree: migration/gen3_draft/PINNED_TESTS.json is one run at an earlier head; an adopting entry reruns it",
+   "a build of record of results/v3x_seed521/ADOPTION_CORRECTED.json (part W built the same child in memory)",
+   "mild_scan and noisy_scan worlds, any agent, any pool"
+  ],
+  "reverse_apply_is_a_clean_rollback_of_the_generator_drafts": false,
+  "where": "a sparse clone of this repository at HEAD under results/generated/, deleted afterwards; this tree is not written"
+ },
+ "O_options": {
+  "G_adopt_gen3": {
+   "forward": [
+    "write migration/seed521_owner/OWNER_DECISION.json and the dated entry it names",
+    "uv run python scripts/v3x_seed521_owner_package.py run --option G_adopt_gen3",
+    "make seed521-pinned-tests   # two suite runs",
+    "generate and gate the newly registered seeds only; no spent range"
+   ],
+   "preconditions_of_the_rule_now": {
+    "P1_dated_entry_authorising_the_edit_under_src": {
+     "holds": false,
+     "why": "no entry authorises it; this lane's own constraint forbids it. Only the owner's entry makes this true"
+    },
+    "P2_registration_naming_disjoint_seeds": {
+     "holds": false,
+     "why": "no prereg-v4 exists; prereg-v3 is not pushed (D103)"
+    },
+    "P3_noisy_scans_gated": {
+     "holds": false,
+     "why": "mild_scan and noisy_scan worlds of the draft generator were never built (D099 §7); not built here either"
+    },
+    "P4_an_agent_measured_on_a_draft_world": {
+     "holds": false,
+     "why": "no agent arm has read a draft world; the pre-pass an agent receives changes with the engine"
+    }
+   },
+   "rehearsed": "M_migration_rehearsal.G_gen3 (apply, guards, two smoke seeds, both rollbacks); not rehearsed: the suite, noisy scans, an agent",
+   "requires": [
+    "the four preconditions the rule counts (below), each attested in the owner file with where it is met",
+    "the suite rerun against the patched tree at the adopting head (migration/gen3_draft/PINNED_TESTS.json is one run at an earlier head)",
+    "a new frozen base: make frozen-gate refuses the edit until the entry authorises it"
+   ],
+   "reverse_apply_is_a_clean_rollback": false,
+   "rollback": [
+    "uv run python scripts/v3x_seed521_owner_package.py run --option G_adopt_gen3 --rollback",
+    "(git checkout HEAD -- src && git clean -fd -- src; git apply -R leaves an empty file behind, step G4)"
+   ],
+   "verdict_of_the_rule_now": {
+    "evidence_false": [],
+    "evidence_unmeasured": [],
+    "preconditions_unmet": [
+     "P1_dated_entry_authorising_the_edit_under_src",
+     "P2_registration_naming_disjoint_seeds",
+     "P3_noisy_scans_gated",
+     "P4_an_agent_measured_on_a_draft_world"
+    ],
+    "verdict": "defer"
+   },
+   "verify": [
+    "make frozen-gate",
+    "make seed521-owner-check"
+   ],
+   "what": "apply migration/gen3_draft/src.patch and migration/gen3_draft/gate.patch under src/ as the generator of record"
+  },
+  "K_keep": {
+   "forward": [],
+   "rehearsed": "this is the state every check of this package runs in",
+   "requires": [
+    "nothing; an owner file choosing it closes the question"
+   ],
+   "rollback": [],
+   "verify": [
+    "make seed521-owner-check",
+    "make seed521-lineage-check"
+   ],
+   "what": "the tree as it is. ADOPTION.json stays the artifact of record with X1_anchor false; ADOPTION_POSTANCHOR.json is the reading with the registered input; the generator drafts stay drafts"
+  },
+  "P_patch": {
+   "forward": [
+    "write migration/seed521_owner/OWNER_DECISION.json and the dated entry it names",
+    "uv run python scripts/v3x_seed521_owner_package.py run --option P_patch",
+    "git add scripts/v3x_adoption.py results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json && git commit   # the protocol, before the build",
+    "uv run python scripts/v3x_adoption.py build --workers 2 --out results/v3x_seed521/ADOPTION_CORRECTED.json",
+    "state in the entry that scripts/v3x_adoption_lineage.py check and tests/test_v3x_adoption_lineage.py now refuse by design, and retire or re-point them"
+   ],
+   "guards_it_trips_by_design": [
+    "make seed521-lineage-check",
+    "tests/test_v3x_adoption_lineage.py",
+    "tests/test_v3x_seed521_adoption.py (the protocol hash)",
+    "make seed521-owner-check until the owner file exists"
+   ],
+   "rehearsed": "M_migration_rehearsal.P_patch; the build itself in W_whole_designs.draft_child",
+   "requires": [
+    "a dated entry of the owner naming scripts/v3x_adoption.py as the hashed file that changes (D123, reason 1)",
+    "a new protocol file committed before the rebuild that states the first outcome and the registered-input reading were both known (D123, reason 2)",
+    "the rebuilt artifact under a new name; results/v3x_seed521/ADOPTION.json stays the artifact of record of the first protocol"
+   ],
+   "rollback": [
+    "uv run python scripts/v3x_seed521_owner_package.py run --option P_patch --rollback   # before a commit",
+    "git revert <the commit>                         # after one"
+   ],
+   "verify": [
+    "compare results/v3x_seed521/ADOPTION_CORRECTED.json with W_whole_designs.draft_child of this file"
+   ],
+   "what": "apply migration/adoption_revenue_draft/v3x_adoption.patch to scripts/v3x_adoption.py and build results/v3x_seed521/ADOPTION_CORRECTED.json under a new protocol",
+   "what_it_returns_as_measured_here": {
+    "decision_by_rule": {
+     "design_of_record": {
+      "verdict": "retain"
+     },
+     "retroactive_use": {
+      "on_evidence": "reject",
+      "on_principle": "D056",
+      "verdict": "reject"
+     },
+     "src_adoption_now": {
+      "evidence_false": [],
+      "evidence_unmeasured": [],
+      "preconditions_unmet": [
+       "P1_dated_entry_authorising_the_edit_under_src",
+       "P2_registration_naming_disjoint_seeds",
+       "P3_noisy_scans_gated",
+       "P4_an_agent_measured_on_a_draft_world"
+      ],
+      "verdict": "defer"
+     }
+    },
+    "every_block_equals_ADOPTION_POSTANCHOR": true,
+    "verdicts_that_differ_from_the_artifact_of_record": []
+   }
+  },
+  "W_withdraw": {
+   "evidence_now": {
+    "E1_d099_rules_hold": true,
+    "E2_design_pools_pass_the_gate": true,
+    "E3_no_new_false_positive": true,
+    "E4_floor_moves_only_where_predicted": true,
+    "E5_engine_blind_arms_unmoved": true
+   },
+   "forward": [
+    "write the owner file and its entry; no file is removed"
+   ],
+   "rehearsed": "nothing to rehearse: no file changes",
+   "requires": [
+    "by the rule, a design reading rebuilt false; none is (evidence of ADOPTION.json). The owner may still withdraw it, as a choice and not as a verdict of the rule"
+   ],
+   "rollback": [
+    "a later dated entry"
+   ],
+   "verify": [
+    "make seed521-owner-check"
+   ],
+   "what": "withdraw the design as the candidate of a later registration; the drafts stay in the tree as history"
+  }
+ },
+ "W_whole_designs": {
+  "cell_by_cell": {
+   "cells": [
+    {
+     "arm": "file_as_is",
+     "committed_minus_draft_brl": "71.90",
+     "design": "confirmatory_601_660",
+     "engine": "draft_engine",
+     "generator": "draft_generator_worlds",
+     "seed": 635
+    },
+    {
+     "arm": "flag_everything",
+     "committed_minus_draft_brl": "71.90",
+     "design": "confirmatory_601_660",
+     "engine": "draft_engine",
+     "generator": "draft_generator_worlds",
+     "seed": 635
+    },
+    {
+     "arm": "file_as_is",
+     "committed_minus_draft_brl": "71.90",
+     "design": "confirmatory_601_660",
+     "engine": "frozen_engine",
+     "generator": "draft_generator_worlds",
+     "seed": 635
+    },
+    {
+     "arm": "flag_everything",
+     "committed_minus_draft_brl": "71.90",
+     "design": "confirmatory_601_660",
+     "engine": "frozen_engine",
+     "generator": "draft_generator_worlds",
+     "seed": 635
+    },
+    {
+     "arm": "file_as_is",
+     "committed_minus_draft_brl": "1.74",
+     "design": "confirmatory_601_660",
+     "engine": "draft_engine",
+     "generator": "frozen_generator_worlds",
+     "seed": 658
+    },
+    {
+     "arm": "flag_everything",
+     "committed_minus_draft_brl": "1.74",
+     "design": "confirmatory_601_660",
+     "engine": "draft_engine",
+     "generator": "frozen_generator_worlds",
+     "seed": 658
+    },
+    {
+     "arm": "file_as_is",
+     "committed_minus_draft_brl": "1.74",
+     "design": "confirmatory_601_660",
+     "engine": "frozen_engine",
+     "generator": "frozen_generator_worlds",
+     "seed": 658
+    },
+    {
+     "arm": "flag_everything",
+     "committed_minus_draft_brl": "1.74",
+     "design": "confirmatory_601_660",
+     "engine": "frozen_engine",
+     "generator": "frozen_generator_worlds",
+     "seed": 658
+    }
+   ],
+   "cells_that_differ_in_anything_but_the_loss": [],
+   "cells_the_lineage_artifact_predicts": 8,
+   "cells_whose_loss_differs": 8,
+   "seeds_with_a_moved_cell": {
+    "confirmatory_601_660": {
+     "draft_generator_worlds": [
+      635
+     ],
+     "frozen_generator_worlds": [
+      658
+     ]
+    },
+    "subtle_701_730": {
+     "draft_generator_worlds": [],
+     "frozen_generator_worlds": []
+    }
+   },
+   "the_two_sets_and_their_amounts_are_equal": true,
+   "those_seeds_are_the_ones_G_names": true,
+   "world_arm_cells_read_under_both_children": 2160,
+   "worlds_outside_the_reached_ones_with_a_moved_cell": []
+  },
+  "committed_child": {
+   "build_is_ADOPTION_json_byte_for_byte": true,
+   "sha256": "64c1069ec08dfa6d42fe43f206aa3e6aa5c75429c125eed2f3a09c3008a1ad01",
+   "sha256_of_ADOPTION_json": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
+   "sha256_of_the_build": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d"
+  },
+  "designs": {
+   "confirmatory_601_660": 60,
+   "subtle_701_730": 30
+  },
+  "draft_child": {
+   "blocks_equal_to_ADOPTION_POSTANCHOR": {
+    "committed_rows_census": true,
+    "decision_by_rule": true,
+    "evidence": true,
+    "preconditions": true,
+    "registered_pool_designs": true,
+    "retroactive_readings": true
+   },
+   "decision_by_rule": {
+    "design_of_record": {
+     "verdict": "retain"
+    },
+    "retroactive_use": {
+     "on_evidence": "reject",
+     "on_principle": "D056",
+     "verdict": "reject"
+    },
+    "src_adoption_now": {
+     "evidence_false": [],
+     "evidence_unmeasured": [],
+     "preconditions_unmet": [
+      "P1_dated_entry_authorising_the_edit_under_src",
+      "P2_registration_naming_disjoint_seeds",
+      "P3_noisy_scans_gated",
+      "P4_an_agent_measured_on_a_draft_world"
+     ],
+     "verdict": "defer"
+    }
+   },
+   "every_block_equals_ADOPTION_POSTANCHOR": true,
+   "is_the_child_D152_recorded_for_the_draft": true,
+   "leaves_that_differ_from_ADOPTION_json": 13,
+   "retroactive_readings": {
+    "X1_anchor": true,
+    "X2_committed_floor_rows_would_change": 360,
+    "X3_agent_rows_fed_by_the_frozen_engine": 270
+   },
+   "sha256": "9cbe1026538f73e08a626419d626e045e0908f4c373599cb3923eb8cac25677d",
+   "those_leaves_are_the_ones_D152_explained": true,
+   "verdicts_that_differ_from_the_artifact_of_record": [],
+   "what_the_patched_file_would_add": "its `protocol` block would list scripts/v3x_adoption.py under hashed_files_changed_since_the_protocol (part M, step P3); the child was substituted in memory here and the file on disk is the hashed one"
+  },
+  "placebo": {
+   "by_design": {
+    "confirmatory_601_660": {
+     "control_seed_whose_fields_are_equal": 601,
+     "seeds_read": [
+      601,
+      635,
+      658
+     ]
+    },
+    "subtle_701_730": {
+     "control_seed_whose_fields_are_equal": 701,
+     "seeds_read": [
+      701
+     ]
+    }
+   },
+   "children_sha256": {
+    "committed": "64c1069ec08dfa6d42fe43f206aa3e6aa5c75429c125eed2f3a09c3008a1ad01",
+    "draft": "9cbe1026538f73e08a626419d626e045e0908f4c373599cb3923eb8cac25677d",
+    "placebo": "0a45075c2d6f2f4bbfd636a9564834ed34449a17b157da2222de593ec1fa6bf4"
+   },
+   "placebo": "the committed revenue line with one more space after the equals sign",
+   "placebo_child_reads_every_world_as_the_committed_child": true,
+   "those_are_the_reached_worlds_and_no_control": true,
+   "worlds_the_draft_child_reads_differently": {
+    "confirmatory_601_660": {
+     "draft_generator_worlds": [
+      635
+     ],
+     "frozen_generator_worlds": [
+      658
+     ]
+    }
+   }
+  }
+ },
+ "_note": "Exploratory, post hoc, made after every artifact it compares was read. Worlds of the two registered designs are rebuilt in scratch and deleted; this is a design check on spent seeds and confers nothing on 601-660 or 701-730 (D056). No draft is applied to this tree, no committed row or artifact is rewritten, no agent or API is called, and the owner's decision is not in this file.",
+ "_schema": "malha-v3x-seed521-owner-package/1",
+ "adopted_here": [],
+ "artifact_of_record": {
+  "decision_by_rule": {
+   "design_of_record": {
+    "verdict": "retain"
+   },
+   "retroactive_use": {
+    "on_evidence": "not interpreted: the anchor does not hold",
+    "on_principle": "D056",
+    "verdict": "reject"
+   },
+   "src_adoption_now": {
+    "evidence_false": [],
+    "evidence_unmeasured": [],
+    "preconditions_unmet": [
+     "P1_dated_entry_authorising_the_edit_under_src",
+     "P2_registration_naming_disjoint_seeds",
+     "P3_noisy_scans_gated",
+     "P4_an_agent_measured_on_a_draft_world"
+    ],
+    "verdict": "defer"
+   }
+  },
+  "file": "results/v3x_seed521/ADOPTION.json",
+  "rebuilt_here_and_equal": true,
+  "replaced_here": false
+ },
+ "closure": {
+  "all_hold": true,
+  "checks": {
+   "C1_this_environment_rebuilds_the_artifact_of_record": true,
+   "C2_the_draft_over_the_whole_designs_restates_ADOPTION_POSTANCHOR": true,
+   "C3_no_cell_outside_the_predicted_ones_moves": true,
+   "C4_the_effect_is_the_field_and_not_the_edit": true,
+   "C5_every_step_of_both_paths_holds_and_both_are_taken_back": true,
+   "C6_every_attack_is_refused_every_control_accepted_none_vacuous": true,
+   "C7_nothing_is_applied_in_this_tree": true,
+   "C8_the_lineage_artifact_it_extends_holds": true
+  }
+ },
+ "decision": "D155",
+ "lane": "seed521-lineage-migration-package",
+ "lane_reading": {
+  "correction_draft": "K_keep: the build P_patch would produce was run here over the whole designs and restates ADOPTION_POSTANCHOR.json block by block, so P_patch adds a second file with no new reading and retires two guards",
+  "generator_drafts": "defer, which is what the rule returns: the four preconditions are unmet and two of them are the owner's",
+  "status": "the lane's reading, not a decision",
+  "what_was_found_on_the_way": [
+   "git apply -R of the generator drafts leaves an empty src/malha/forge/gate.py; the rollback is a checkout and a clean (M, G4 and G5)",
+   "scripts/v3x_adoption.py build does not refuse a changed script: it checks the protocol file only and records the change in the artifact (M, P4)",
+   "the frozen gate does not cover scripts/v3x_adoption.py; the lineage check and the protocol-hash test are what see the draft applied (M, P3)"
+  ]
+ },
+ "loss_profile": "neutral",
+ "not_measured_here": [
+  "mild_scan and noisy_scan worlds of either generator",
+  "any agent arm, any loss profile other than neutral",
+  "the suite against the patched generator at this head",
+  "the legacy pool 501-530 under its own generator version; seed 521 is read here by this tree's generators with the class draw, as a smoke seed, which is not the legacy world D069 traced",
+  "which revenue field the statute means (the owner's question, D136)",
+  "`run` on this tree: it was exercised only as a refusal"
+ ],
+ "owner_decision": {
+  "file": "migration/seed521_owner/OWNER_DECISION.json",
+  "options": [
+   "K_keep",
+   "P_patch",
+   "G_adopt_gen3",
+   "W_withdraw"
+  ],
+  "schema": "malha-v3x-seed521-owner-decision/1",
+  "template": "uv run python scripts/v3x_seed521_owner_package.py decision-template --option <option>",
+  "what_run_does_without_it": "refuses, exit 2, and writes nothing",
+  "written_by": "a person; no script here writes it"
+ },
+ "scan_noise": "clean",
+ "sha256": {
+  "migration/adoption_revenue_draft/v3x_adoption.patch": "45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170",
+  "migration/gen3_draft/PINNED_TESTS.json": "a675b558014ddb69544fe4f330ffee18d5081c425f0537a441b2fbeaf7ab467b",
+  "migration/gen3_draft/gate.patch": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+  "migration/gen3_draft/src.patch": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+  "results/v22/design/confirmatory_601_660.json": "f6e98b80ca744ab2615a36fbb101814e13dcbb1045cab6fc73f7f9552601f71f",
+  "results/v22/design/subtle_701_730.json": "e3e88fed262465f9d204d598e82597d2b0a6bdbfa74c45dcb5d8863552484e3d",
+  "results/v22/episodes_v22.jsonl": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a",
+  "results/v3x_seed521/ADOPTION.json": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
+  "results/v3x_seed521/ADOPTION_LINEAGE.json": "d5031a9d4f1d372f5af0a804c1fb95d996d6a19cb1f1b1ce5aa94fc61efbd865",
+  "results/v3x_seed521/ADOPTION_POSTANCHOR.json": "415191d7398e560d4e972eea49073e76331609c6fe37d84a410c2cb3d43dc7a8",
+  "results/v3x_seed521/ADOPTION_PROTOCOL.json": "6fe95f0dddb33edb49a5f2037485cf6f408733410ce0220774d8b878c4693de8",
+  "results/v3x_seed521/ANCHOR_CAUSE.json": "e058489ec489af5e8efd0a965ac99dc49e3f6180eed3ad9a78a2e829d8bc44d6",
+  "scripts/frozen_base.py": "b17d9c185abd29e1e8a44180791984d1e0e0d52a63c351c6c7a272aa6cc16788",
+  "scripts/v3x_adoption.py": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
+  "scripts/v3x_adoption_lineage.py": "bce143ba1e7e0942dec368d6bf737f22d7f3957e564619ecfceefb6d40731961",
+  "scripts/v3x_adoption_postanchor.py": "687d511005130f997b17e8c4010de339bd45b982129587b8f4ae87872a688542",
+  "scripts/v3x_seed521_owner_package.py": "c5daba9d19f30ecb4a7bdecc672e2e020467eabb4f7192e2043ea8c035f5f975"
+ }
+}

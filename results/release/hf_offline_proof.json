@@ -1283,7 +1283,7 @@
   "scripts/build_hf_artifacts.py": "76d6307ab3b8671a9ad94820947ca28219275cc474075bd654b4a550d752c7a3",
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
   "scripts/hf_offline_proof.py": "9fa4c5aa5bc1ee2574d8ef48f5d64211a8b3364b7af27bbf7c8ce67898cca7a2",
-  "scripts/release_ordering.py": "cf02d8da5e67d3392d8001552f392f9cb30c12819340c42a636e93b4d9318518"
+  "scripts/release_ordering.py": "969fb22f447f029d598d94e078a0055df40795848b4cfb89d214210599fa15dd"
  },
  "decision": "D114, D129",
  "observed_on_this_machine": {
@@ -1311,19 +1311,19 @@
    "checks": [
     {
      "check": "coreutils sha256sum accepts SHA256SUMS",
-     "n_lines": 405,
+     "n_lines": 415,
      "ok": true
     },
     {
      "check": "SHA256SUMS lists every other file of the folder and nothing else",
-     "n_files": 406,
+     "n_files": 416,
      "ok": true
     },
     {
      "check": "SHA256SUMS and FILES.sha256 are in byte order of path and name no path twice",
      "n_lines": {
-      "SHA256SUMS": 405,
-      "v2.2/release/FILES.sha256": 7072
+      "SHA256SUMS": 415,
+      "v2.2/release/FILES.sha256": 7130
      },
      "not_in_order": [],
      "ok": true
@@ -1360,35 +1360,35 @@
     {
      "check": "bundle members are sorted by path, each path is in one bundle, all under one prefix",
      "n_bundles": 6,
-     "n_members": 7074,
+     "n_members": 7132,
      "ok": true
     },
     {
      "check": "bundle members have one mtime and no owner",
      "member_mtime": [
-      1796209636
+      1796225570
      ],
      "ok": true
     },
     {
      "check": "FILES.sha256 is the sha256 of every regular bundle member",
-     "n_lines": 7072,
+     "n_lines": 7130,
      "ok": true
     },
     {
      "check": "every loose copy equals the bundle member of the same path",
      "differing": [],
-     "n_loose": 390,
+     "n_loose": 400,
      "ok": true
     },
     {
      "check": "the bundles hold the tree of the source commit, blob for blob and mode for mode",
-     "commit": "7e1494daa99ead7384f8703b65035da1f51bc0b1",
+     "commit": "dfd0c051ff5c458aa20611f0b5d1bf857d19b514",
      "differing": [],
      "excluded_prefix": "release/",
      "extra": [],
      "missing": [],
-     "n_tracked": 7074,
+     "n_tracked": 7132,
      "ok": true
     },
     {
@@ -1398,7 +1398,7 @@
     {
      "check": "every loose copy is the git blob of its path at the source commit",
      "differing": [],
-     "n_loose": 390,
+     "n_loose": 400,
      "ok": true
     },
     {
@@ -1407,17 +1407,17 @@
      "members_that_are_not_tracked_paths": [
       "malha-v2.2-slim/RELEASE_MANIFEST.json"
      ],
-     "n_members": 2941,
+     "n_members": 2999,
      "ok": true
     }
    ],
-   "commit": "7e1494daa99ead7384f8703b65035da1f51bc0b1",
+   "commit": "dfd0c051ff5c458aa20611f0b5d1bf857d19b514",
    "compared_with_git": true,
    "n_checks": 16,
    "n_failed": 0,
    "ok": true
   },
-  "commit_invariant_sha256": "7b6b3dba67bc5e08a534cfc4ad156796249254e2e03dd4d5d0a7e8a71a5ecd2a",
+  "commit_invariant_sha256": "58ed05dfd90cdf7719f67396d142df9b4622984693d926d830f552c7c17aaa54",
   "dry_run_replay": {
    "cli_calls": [],
    "exits": [
@@ -1461,9 +1461,9 @@
    "tree_pages": 6
   },
   "index": "release/hf-v2.2",
-  "n_files": 406,
+  "n_files": 416,
   "rebuild_audit": {
-   "commit": "7e1494daa99ead7384f8703b65035da1f51bc0b1",
+   "commit": "dfd0c051ff5c458aa20611f0b5d1bf857d19b514",
    "compared_with_git": true,
    "n_checks": 16,
    "n_failed": 0,
@@ -1485,7 +1485,7 @@
    "commit_invariant_equal": true,
    "differing": [],
    "differing_not_declared_gzip_dependent": [],
-   "n_compared": 406,
+   "n_compared": 416,
    "n_differing": 0,
    "only_in_first": [],
    "only_in_second": [],
@@ -1493,10 +1493,10 @@
    "verdict": "identical"
   },
   "source": {
-   "commit": "7e1494daa99ead7384f8703b65035da1f51bc0b1",
-   "commit_time": 1796209636,
+   "commit": "dfd0c051ff5c458aa20611f0b5d1bf857d19b514",
+   "commit_time": 1796225570,
    "repository": "https://github.com/caiotheodoro/malha",
-   "tree": "433a151710fafe388384d6ab4b9a467e8bba34c6"
+   "tree": "3fcb13399f4cf5e9a3cd11a916ae5168d700738f"
   }
  },
  "schema": "malha-hf-offline-proof/1",

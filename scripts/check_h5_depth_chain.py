@@ -22,7 +22,7 @@ nothing:
 `--rebuild` adds the script's own `--check` (about half a minute): the outputs are what
 the committed inputs give now.
 
-Since docs/DECISIONS.md D144 the same five links are held for a second step,
+Since docs/DECISIONS.md D150 the same five links are held for a second step,
 `scripts/posthoc_h5_counterfactual.py` (two outputs, no paper table; it reads the D126
 artifact, so it runs after the D126 step). `--step` picks one; the default is both.
 
@@ -65,7 +65,7 @@ SPECS: dict[str, dict] = {
         "reads": lambda m: (m.EPISODES, m.REGISTERED, m.H5_ART, m.DATE_ROWS, m.DATE_ART)},
     "counterfactual": {
         "step": "scripts/posthoc_h5_counterfactual.py", "module": "posthoc_h5_counterfactual",
-        "decision": "D144", "make": "h5-counterfactual", "paper_tables": 0,
+        "decision": "D150", "make": "h5-counterfactual", "paper_tables": 0,
         "rows": COMMITTED_ROWS,
         "outputs": lambda m: (m.OUT, m.SUMMARY),
         "reads": lambda m: tuple(path for _name, path in m.INPUTS)},

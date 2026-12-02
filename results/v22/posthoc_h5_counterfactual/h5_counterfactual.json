@@ -571,7 +571,7 @@
   }
  },
  "convention": "Delta = EL(a) - EL(b), BRL per world, a the floor and b the agent: positive means the agent is cheaper. Exposure of a defect = the loss of missing it alone under the primary profile",
- "decision_entry": "docs/DECISIONS.md D144",
+ "decision_entry": "docs/DECISIONS.md D150",
  "generated_by": "scripts/posthoc_h5_counterfactual.py",
  "inputs": {
   "date_floor_counterfactual": {

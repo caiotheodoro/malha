@@ -8856,7 +8856,7 @@ Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
 
-## D144 (wave-9 lane `h5-counterfactual-decomposition`) — POST HOC: the registered H5 margin is split, world by world, into a parser term and a residual; normalising the stamp alone, excluding the date class and the tolerant floor of D065 give the same residual in every world; the semantic slice is the agent's own recovery against a rule that recovers nothing, and its recall there is lower under the rewording (2026-12-02)
+## D150 (wave-9 lane `h5-counterfactual-decomposition`) — POST HOC: the registered H5 margin is split, world by world, into a parser term and a residual; normalising the stamp alone, excluding the date class and the tolerant floor of D065 give the same residual in every world; the semantic slice is the agent's own recovery against a rule that recovers nothing, and its recall there is lower under the rewording (2026-12-02)
 
 Post-freeze entry, exploratory, continuing D058, D065, D086 and D126. No frozen
 file is edited: nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`,
@@ -8939,7 +8939,7 @@ help lines and the comment in the rebuild script follow the new number.
   none (guarded), so the slice is the agent's own recovery less its false
   positives of the class, against a rule that finds nothing under the new
   wording. It does not compare the agent with a rule repaired for that
-  wording; none exists in the tree, and D144 does not write one.
+  wording; none exists in the tree, and D150 does not write one.
 - **Generalisation, asked directly** (`semantic_only.recall_under_both_wordings`).
   The agent's recall on the semantic classes under the original wording
   (companion cell) and under the rewording (H5 cell), pooled by count,

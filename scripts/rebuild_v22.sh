@@ -46,7 +46,7 @@ $PY scripts/posthoc_art12_reading.py > /dev/null
 # build_v22_h5.py and posthoc_date_floor.py wrote above, so it runs after all three.
 $PY scripts/posthoc_h5_depth.py > /dev/null
 # post hoc H5 margin split into a parser term and a residual: normalisation only, class
-# excluded, semantic only, on shared resamples (D144). Committed rows only; it reads what the
+# excluded, semantic only, on shared resamples (D150). Committed rows only; it reads what the
 # step above wrote (the D126 ledger), so it runs after it.
 $PY scripts/posthoc_h5_counterfactual.py > /dev/null
 # D062-D065 carried into SUMMARY.md, the README block and the paper macros/tables (D072)

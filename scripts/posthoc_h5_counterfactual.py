@@ -3,7 +3,7 @@
     uv run python scripts/posthoc_h5_counterfactual.py            # artifact and summary
     uv run python scripts/posthoc_h5_counterfactual.py --check    # write nothing; fail if stale
 
-Why this exists (docs/DECISIONS.md D144). D058, D065, D086 and D126 each looked at
+Why this exists (docs/DECISIONS.md D150). D058, D065, D086 and D126 each looked at
 the H5 cell from one side: by class, with a floor that parses the new stamp, with
 a guess, and defect by defect. None of them put the two explanations of the
 registered margin in one account, on the same resamples:
@@ -64,7 +64,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/posthoc_h5_counterfactual.py"
 SCHEMA = "malha-v22-posthoc-h5-counterfactual-1"
-DECISION = "D144"
+DECISION = "D150"
 V22 = REPO / "results" / "v22"
 OUT_DIR = V22 / "posthoc_h5_counterfactual"
 OUT = OUT_DIR / "h5_counterfactual.json"
@@ -755,7 +755,7 @@ def summary_md(h: dict) -> str:
 
 # ---------------------------------------------------------------------------
 def guards(h: dict) -> list[str]:
-    """The directions `docs/DECISIONS.md` D144 states in words. A build that no longer
+    """The directions `docs/DECISIONS.md` D150 states in words. A build that no longer
     gives them stops here, so the entry cannot stay in place over other numbers."""
     bad = []
     n, x, s = h["normalisation_only"], h["class_excluded"], h["semantic_only"]

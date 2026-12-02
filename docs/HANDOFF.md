@@ -31,7 +31,7 @@
 >   a step of `scripts/rebuild_v22.sh` since D131, after the three steps whose output it
 >   reads; `make h5-depth-chain-check` holds that order, its inputs and its one-writer
 >   rows in `results/v22/WRITERS.json`.
->   The two explanations of that margin are in one account since D144 (post hoc,
+>   The two explanations of that margin are in one account since D150 (post hoc,
 >   `results/v22/posthoc_h5_counterfactual/SUMMARY.md`, `make h5-counterfactual-check`):
 >   the margin is split per world into a parser term and a residual on shared resamples,
 >   stamp normalisation alone, class exclusion and the D065 floor give one residual, and

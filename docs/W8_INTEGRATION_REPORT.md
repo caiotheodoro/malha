@@ -52,7 +52,9 @@ target on the merged tree (last column).
   `results/ci/receipt_index.py`, the pin in `results/ci/closing_record.py`.
   `results/ci/closing_record.py --check --wave w7` re-renders the record
   byte for byte.
-- **Open wave is wave 8** with an empty `PUSHED_HEAD`.
+- **Open wave is wave 8.** Its `PUSHED_HEAD` entry is the commit pushed
+  after step 3 and is added by a commit under `results/ci/` only; until
+  then one test of D132 fails by design (D141).
 - **Tests adapted, none loosened**: see D141.
 - **Privacy gate.** One test literal read as a mailbox; built from two
   strings. Gate unchanged.

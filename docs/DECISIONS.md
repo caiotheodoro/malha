@@ -8711,11 +8711,20 @@ wave-8 head is closed.
   for the archived record they are computed against the pinned commit
   (`PUSHED_AT_ARCHIVE`), so the record no longer moves with HEAD. The
   index, the per-wave labels and the skip reconciliation were re-rendered.
-- **The open wave is wave 8, and it has no pushed-head entry.** D133 opened
-  wave 8 beside wave 7. `PUSHED_HEAD` is now empty: the wave-8 record is
-  rendered with the generic header, which makes no statement about which
-  commit added it. If the wave-8 head is pushed without its record, a later
-  entry adds the pushed commit there, as D132 did for wave 7.
+- **The open wave is wave 8; its pushed-head entry is added after the push.**
+  D133 opened wave 8 beside wave 7. D132's test requires every open wave to
+  have an entry in `PUSHED_HEAD`, so that no open record falls back to a
+  typed sentence, and the entry is a commit that has been pushed. The order
+  of D107 pushes the head after step 3 without its record, because the
+  hosted jobs run on pushed contents. The commit pushed there is then entered
+  in `PUSHED_HEAD` by a commit under `results/ci/` only, before the record is
+  rendered. Between the source commit and that commit `PUSHED_HEAD` is empty
+  and
+  `tests/test_closing_record_pushed_head.py::test_the_committed_script_types_no_author_and_imports_one_script`
+  fails on it; the test is not changed for that. A hosted run started by a
+  push made in that interval is therefore not green, and the hosted receipts
+  are those of the run on the commit that carries the entry, which has the
+  same contents outside `results/ci/`.
 - **Tests adapted, none loosened.** Four tests assumed wave 7 open: two of
   `tests/test_closure_runbook.py` and the fixture and one test of
   `tests/test_closing_record_pushed_head.py`. The ones that exercise an open

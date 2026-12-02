@@ -8818,3 +8818,40 @@ as the lane wrote it; it then fails whenever its three runs fall in one
 second. Revert the change to `results/ci/closing_record.py` to restore the
 line; the D133 test named above then raises while wave 8 has a pushed-head
 entry. Either reversal outside `results/ci/` restarts the D107 order.
+
+## D143 — wave-8 closing order: the runbook tests carry a committer identity; the hosted jobs had none (2026-12-02)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no provider was called,
+and no registered point, interval, decision or status changes. Like D142,
+this entry does not say the wave-8 head is closed: read
+`make release-closure-check` and `make closure-verify CLOSURE_WAVE=w8` at the
+head.
+
+- **What happened.** In the second walk of the D107 order (after D142) the
+  fresh-clone run of the full tier on this machine was green, and both
+  hosted jobs on the same contents were not: thirteen tests of
+  `tests/test_closure_runbook.py` (D133) failed in each. No receipt of that
+  walk was committed.
+- **Cause.** `results/ci/closure_runbook.py` commits with the identity git
+  finds, as a real closing run does. The scratch repositories of these
+  tests had none of their own: the helpers they share with other tests pass
+  an identity in the environment of each of their own git calls, which the
+  runbook's commit does not see. A machine with a configured identity
+  passes; the hosted runner has none and git refused the commit. The lane
+  of D133 was never run on a hosted runner, and the integration merged it
+  on its local evidence.
+- **Change.** The fixture of these tests sets a name and an address in the
+  scratch repository's own configuration. No assertion is changed and
+  `results/ci/closure_runbook.py` is not changed. With git told to use a
+  configured identity only, the tests fail without the change and pass
+  with it; that is a reproduction on this machine, and the hosted receipts
+  at the head are the evidence about the runner.
+- **What this does not show.** That the runbook behaves well in a real
+  clone without an identity: there it stops at its first commit with git's
+  message, and that path has no test.
+
+Reversal clause: revert the commit that adds the two configuration lines;
+the thirteen tests then fail wherever git has no identity. The reversal is
+outside `results/ci/` and restarts the D107 order.

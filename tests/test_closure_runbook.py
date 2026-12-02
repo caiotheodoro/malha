@@ -114,6 +114,11 @@ class World:
 @pytest.fixture
 def world(source):  # noqa: F811
     repo, _ = source
+    # the runbook commits with the identity git finds, as it does in a real closing run;
+    # the helpers of the other tests pass one in the environment of each call. A hosted
+    # runner has none, so the scratch repository carries its own (D143).
+    g(repo, "config", "user.name", "t")
+    g(repo, "config", "user.email", "t" + "@example.invalid")
     return World(repo)
 
 

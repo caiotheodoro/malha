@@ -1,7 +1,7 @@
 # Wave-8 integration report
 
 Branch `hillclimb/w8-integrated-malha`, from `hillclimb/w7-integrated-malha`
-at `89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a`. Decision entries: D141, D142.
+at `89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a`. Decision entries: D141, D142, D143.
 
 This file is committed in step 0 of the D107 order
 (`docs/RELEASE_ORDERING.md`), so it cannot state the outcome of the steps
@@ -65,6 +65,14 @@ target on the merged tree (last column).
   first walk (steps 1 to 3 and a pushed-head entry) stay in history; the
   pushed-head entry was replaced by the commit pushed after the second
   step 3.
+- **A second closing run that was not green (D143).** After D142 the
+  fresh-clone run on this machine was green and both hosted jobs were not:
+  thirteen tests of `tests/test_closure_runbook.py` commit in a scratch
+  repository with the identity git finds, and the hosted runner has none.
+  No receipt of that walk was committed. The fixture now sets one in the
+  scratch repository, with no assertion changed, and the order was
+  restarted from step 1 again. The lane of D133 had no hosted run of its
+  own; its merge rested on local evidence.
 - **Privacy gate.** One test literal read as a mailbox; built from two
   strings. Gate unchanged.
 - **Frozen-base record advanced** to the wave-7 head as pushed.

@@ -2,22 +2,31 @@
  "decision": "D107",
  "layer_files_sha256": {
   "ci": {
-   "results/ci/INDEX.json": "63eb4a52300f0d5b38e59beece464e8a4b0d3b0839778ea8cdeb20d7030ec511",
-   "results/ci/README.md": "f3a395d9dbeb61b5a98761f2c7bf5f24baff8e021deb7b69977cd8e5f004f4b8",
-   "results/ci/SKIP_RECONCILIATION.json": "6831c52fa8ce191949f43427362e1205fa3bc7b0c518551a6e0c90af1723d33c",
-   "results/ci/SKIP_RECONCILIATION.md": "b0a400a006988dc6dfaeaa5df94a11968f3cc588af19eb7baa2e2bf664d632b6",
+   "results/ci/INDEX.json": "3b64953c95c002ee3c1ee7b1663ee15c4224eaec34649b5e7c3aeafbe5e10804",
+   "results/ci/README.md": "5ae91ae84486ab5bbc09de012a4bfdfcdb76ce4ed933e85202d337814fdca480",
+   "results/ci/SKIP_RECONCILIATION.json": "7420bd8f66e289b3cf83b1e3645e7aa87a30837b4079ecad0b8908b6cccbfdaf",
+   "results/ci/SKIP_RECONCILIATION.md": "36072859f4a36cca147ebf338a8efe4c5bd43f7c4994e2902ea0864db20c1a06",
    "results/ci/W4_CLOSING.md": "dc7f987380290c2886db600e5e7363bf8f92e96149f0d2d83650fea8c0e9cc27",
    "results/ci/W5_CLOSING.md": "fa44d0ae7dbe03bdb23d51df19561657268e61f6328257039a0ad9656bb482d9",
    "results/ci/W7_CLOSING.md": "d82086e1968a6c2dd2d2038b07ef41c9c3d8714b8fda62fffeb59a976f5be672",
    "results/ci/W8_CLOSING.md": "8f59412697f0367fcc3bd1f1bc39b0229a51706c39826725607f9271d0b5fc50",
-   "results/ci/closing_record.py": "6a5d440a456adab08fb5d6849c357951559e42aeca0ac30a8ce7aa287f6227a4",
-   "results/ci/closure_runbook.py": "2e426dbbba478857f162eab15d814228bdadc77e075b1f09fcacaa891462507d",
-   "results/ci/fresh_clone_run.json": "7b67d3d722160b91e6d36c40339f70f73a8254f699c6ece3df7b6a441199380d",
-   "results/ci/github_actions_full_receipt.json": "46a502df4a9a91244d3535ed81ee00ab7ba9950b656a4070b2557281c1d5cd15",
-   "results/ci/github_actions_receipt.json": "df9ad88e26087ab5af350175a47e7745caf00dde86e8b764940fa45bab30c9c0",
-   "results/ci/github_observation.json": "08e9d3151ca157466201ea26ca675c9609acfc0f72cf3700f5b69cdd4c194a10",
-   "results/ci/receipt_index.py": "3aa10270f5aa228aa730333ca399597a3692d08220870ff50e5be8c03bc85432",
-   "results/ci/validation_receipt.json": "addce8544c0e3285ec9624eee7946287c1b5ffe3864ab371720fe347330ec5bb",
+   "results/ci/W9_CLOSING.md": "a4dbda1fcb33008a8c51d1b4078e0e8a467ea4f4e0a57d738db4d6282bce5041",
+   "results/ci/W9_CLOSING_OUTCOME.md": "9a9d996df7ed8eede2d36e76cd845aec8b7b40a48667d392ea476c755ef9d73e",
+   "results/ci/closing_record.py": "820824eec3ba0c4f1a2ee35aa72e02c3114f1105bca454d5b0e8841074100106",
+   "results/ci/closure_fixedpoint.py": "356a20beb65bb0afee08d8ef75186631bb0a7ca0c69bda81c07f19246642179b",
+   "results/ci/closure_runbook.py": "44e81757e61ce6d3c46831e704796a675045dededecd0ac947f513da9fb8b298",
+   "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.json": "17459d803ddab3be8afa9c5ef5ddf9e6e2e56270dd1a5d8b3350c11aaef3f638",
+   "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md": "54802c7c8c77a10d718fbd2f40c281a75f9327d8834ec887b3b9471e059621de",
+   "results/ci/final_head/w8/final_push/github_actions_full_receipt.json": "f502edb122e1459f419cb20c05cde0fb63a72d370e598902e2f26f8f9e36f3af",
+   "results/ci/final_head/w8/final_push/github_actions_receipt.json": "1847da768054620a89162b6ae9595f4df43b0cfaca76db8fb38cf7eedc050a74",
+   "results/ci/final_head/w8/final_push_observation.json": "8764d2d93ab8acbee779781d1faef6d929fcd0ba05e9aeff4f103d3d78edcdc5",
+   "results/ci/final_head_evidence.py": "0cc121e0fcce6e4e06e7d3fc12c359be279bc6870ff4d292c47563f9365e8fe1",
+   "results/ci/fresh_clone_run.json": "fa081ff8522319eef3d028113defb2ead6d90a8cd417fa33ac98eafac57c0d1a",
+   "results/ci/github_actions_full_receipt.json": "66036e6c33675a0ba3808d79bf0f3b86cf4ba7848f6b3034a7d6c1fc1d5a8376",
+   "results/ci/github_actions_receipt.json": "eeab09f3cc29992dabf1819fe443a52f2a0ca3f40f3fd3fedd2859cf5e0fb341",
+   "results/ci/github_observation.json": "ced4c19a8f926e87fa3aa6a6aaf9c17f9aa5a2b4eec271120cbec12c52b68e75",
+   "results/ci/receipt_index.py": "d193beb0373e83dd0454d0390c0c458597af98adcb0ef4ca57e87946acc31896",
+   "results/ci/validation_receipt.json": "3b0d99927ccd2947a77c95b07fb1e79dd04ff1128d75d97f40f284fc89321998",
    "results/ci/w4/README.md": "4839e8ff84a3bf6696e7fcff44043290667aa533a2137926fbee5d663d70273e",
    "results/ci/w4/github_actions_full_receipt.json": "666610788b4d78a862af59bcf815e1bb37d687403d72439b8ba47d6944b27466",
    "results/ci/w4/github_actions_receipt.json": "aa44052f5afe73de5ec86b2a40c24a3d0592bf6b433c51fa47ddf044d3339cb7",
@@ -40,26 +49,36 @@
    "results/ci/w7/github_actions_full_receipt.json": "3b1e643ec288b6a8018a766acbe64b5c1dbdc06ed0ea6c75b84db2f8a2d5fbdf",
    "results/ci/w7/github_actions_receipt.json": "68008f488d08fc74869a1751466f3b00f75ac8c1e072b447c1970ef6b14e15ae",
    "results/ci/w7/github_observation.json": "1d4aa997b23d26f14979e83659e004fcadc65451679b0ba854dd328f1ac96f18",
-   "results/ci/w7/validation_receipt.json": "dea8703944b37c2e269a52239db80c0920a4946c9b69c6d4f07f59ecd9527d2b"
+   "results/ci/w7/validation_receipt.json": "dea8703944b37c2e269a52239db80c0920a4946c9b69c6d4f07f59ecd9527d2b",
+   "results/ci/w8/README.md": "fb9116bc1e252bf4bf64761bceade3fa3143191a5b661339ce66f85f3cc1322b",
+   "results/ci/w8/final_push/github_actions_full_receipt.json": "f502edb122e1459f419cb20c05cde0fb63a72d370e598902e2f26f8f9e36f3af",
+   "results/ci/w8/final_push/github_actions_receipt.json": "1847da768054620a89162b6ae9595f4df43b0cfaca76db8fb38cf7eedc050a74",
+   "results/ci/w8/final_push_observation.json": "8764d2d93ab8acbee779781d1faef6d929fcd0ba05e9aeff4f103d3d78edcdc5",
+   "results/ci/w8/fresh_clone_run.json": "7b67d3d722160b91e6d36c40339f70f73a8254f699c6ece3df7b6a441199380d",
+   "results/ci/w8/github_actions_full_receipt.json": "46a502df4a9a91244d3535ed81ee00ab7ba9950b656a4070b2557281c1d5cd15",
+   "results/ci/w8/github_actions_receipt.json": "df9ad88e26087ab5af350175a47e7745caf00dde86e8b764940fa45bab30c9c0",
+   "results/ci/w8/github_observation.json": "08e9d3151ca157466201ea26ca675c9609acfc0f72cf3700f5b69cdd4c194a10",
+   "results/ci/w8/validation_receipt.json": "addce8544c0e3285ec9624eee7946287c1b5ffe3864ab371720fe347330ec5bb",
+   "results/ci/walks/w9.jsonl": "532138bb0f985e8ad68e57d9e2b3f121b6a6ec8d77cef4b1223ccaaa137dd246"
   },
   "cross_gzip": {
-   "docs/HF_CROSS_GZIP.md": "e81f7bb4f3a3bbcbe482e804ebefe2aa835fc233b592d3bc744a656f72168def",
-   "results/release/hf_cross_gzip.json": "589ffeebd7e1dcc033d08174a302addc614c0ec6df440826fba73d219dfb7e2b"
+   "docs/HF_CROSS_GZIP.md": "77427a0deb039a165614cc4530c1bf858d1eeb73ec4992b3492eff59d0657fdf",
+   "results/release/hf_cross_gzip.json": "ad1b641d9bdbcf5d0cb635a14547675c661f6e72815a1738544f1d516c81caf5"
   },
   "index": {
-   "release/hf-v2.2/BUILDINFO.json": "8f8b49618279ae7cf06e2151bc2144af40ebc5eb008330e8795acd305281fb7c",
-   "release/hf-v2.2/MANIFEST.json": "c22ce3ed79ddd51e0c6be6ca66805780f0ef0bfe3366703f9b682a46d252a8da",
-   "release/hf-v2.2/README.md": "694807bee37227199569c721fd71e8fa7d0fed59b867d9d47581cfe632abb34c",
-   "release/hf-v2.2/SHA256SUMS": "bb9ccfd27aafcd29197437f02faeeddb473afea4f281c8f6cc342c6fd1507df2",
-   "release/hf-v2.2/VERSIONS.json": "24ff1c918885d27948be19d11f59bc58c2bdc97e75a5db2eab0b50f61106b312",
-   "release/v22-exploratory/BUILDINFO.json": "8f8b49618279ae7cf06e2151bc2144af40ebc5eb008330e8795acd305281fb7c",
-   "release/v22-exploratory/README.md": "b4f694c9491afc3f7b4c722361ccb85731de5fb310988f10721b4caa408a9814",
-   "release/v22-exploratory/RELEASE.json": "962ee8499289858097177a0296ade4deedd7b20d95ea906ebda5129538dd9228",
-   "release/v22-exploratory/SHA256SUMS": "af13a58d4d84417999c3594796a9c26f562334bc6ee4a624c433be639e8d5efe"
+   "release/hf-v2.2/BUILDINFO.json": "4ffe334876c3b56760a1395578186c12fb26bf31f5c27d82ad11fb2dc42726b2",
+   "release/hf-v2.2/MANIFEST.json": "bd971e478c0997522b5bbe1ae5e576dd6043c53dcd61e199542fe30b487d8efb",
+   "release/hf-v2.2/README.md": "f5aab4fb53276dd5ace4699f0cc014a14e7ec2295da39b8fd77365d2d905f1fd",
+   "release/hf-v2.2/SHA256SUMS": "3bf9531170da7e978c75d5cf31799945a5a5ce94a9b322ba15a04efb7de47c66",
+   "release/hf-v2.2/VERSIONS.json": "b07bd6389b9afc5eb9ae51ee420f306de6fdb42286795ba353fdc3af30032d31",
+   "release/v22-exploratory/BUILDINFO.json": "4ffe334876c3b56760a1395578186c12fb26bf31f5c27d82ad11fb2dc42726b2",
+   "release/v22-exploratory/README.md": "d23ca2c13eb08c571343df5bc9f3eb1e8fb9065c9f4f372fedc6c4afe5247599",
+   "release/v22-exploratory/RELEASE.json": "ed966c8702ceb06267653a88a81522f975de9f050d665b9125bc4860ba5c8488",
+   "release/v22-exploratory/SHA256SUMS": "d8fabbce1f47cb95bf17db04af8f2b0c9e13b7964dd31179d4d00359038c2f50"
   },
   "preflight": {
-   "docs/PAPER_PREFLIGHT.md": "3d2033d29ab060499faae93d732c0578e7be15a96ab1cddc7376faac55bf091d",
-   "paper/arxiv/PREFLIGHT.json": "b3704a4eff17b93a991c476f3df58d46280d773d8c0280a5ed550bb0c62cdda5"
+   "docs/PAPER_PREFLIGHT.md": "b45b1a1baf3c987a34cfd645fc39e1d6be2c3b88e87a105cb746a8b370d055f3",
+   "paper/arxiv/PREFLIGHT.json": "e929123ea5e601f2ebb898afe19ab0dce5db2228847625a899a309a5c1f13afe"
   }
  },
  "layers_hold": {
@@ -92,13 +111,15 @@
  ],
  "paths_that_differ_from_the_published_commit": {
   "ci": [
-   "results/ci/W8_CLOSING.md",
+   "results/ci/W9_CLOSING.md",
+   "results/ci/W9_CLOSING_OUTCOME.md",
    "results/ci/closing_record.py",
    "results/ci/fresh_clone_run.json",
    "results/ci/github_actions_full_receipt.json",
    "results/ci/github_actions_receipt.json",
    "results/ci/github_observation.json",
-   "results/ci/validation_receipt.json"
+   "results/ci/validation_receipt.json",
+   "results/ci/walks/w9.jsonl"
   ],
   "cross_gzip": [
    "docs/HF_CROSS_GZIP.md",
@@ -126,7 +147,7 @@
   "command": "build_hf_artifacts.py publish --allow-stale --dry-run, on a scratch copy of the index",
   "credentials_present": false,
   "effect": {
-   "added": 405,
+   "added": 415,
    "already_identical": 0,
    "deleted": 0,
    "overwritten": [
@@ -137,7 +158,7 @@
   "fields_that_differ_from_the_committed_plan": [],
   "github": {
    "source_commit_reachable_from": [
-    "refs/heads/hillclimb/w8-integrated-malha"
+    "refs/heads/hillclimb/w9-integrated-malha"
    ],
    "tags": [
     "prereg-v1",
@@ -147,25 +168,25 @@
    "url": "https://github.com/caiotheodoro/malha.git"
   },
   "local": {
-   "bytes": 60292102,
-   "n_files": 406
+   "bytes": 61000569,
+   "n_files": 416
   },
-  "manifest_sha256": "c22ce3ed79ddd51e0c6be6ca66805780f0ef0bfe3366703f9b682a46d252a8da",
+  "manifest_sha256": "bd971e478c0997522b5bbe1ae5e576dd6043c53dcd61e199542fe30b487d8efb",
   "note": "the remotes were read without a token at observed_at; the CLI check shows the pinned CLI parses each command and nothing about what the hub accepts",
   "observed": true,
   "rebuilt_folder_equals_committed_index": true,
   "remote": {
    "last_modified": "2026-11-30T05:05:14.000Z",
    "n_files": 5114,
-   "observed_at": "2026-12-02T11:50:06Z",
+   "observed_at": "2026-12-02T16:31:58Z",
    "private": false,
    "repo_id": "caiotheodoro/malha-benchmark",
    "sha": "f862c83141bb74d348ee811998b80ab2331444e1",
    "tags": []
   },
   "remote_state": "not_started",
-  "sha256sums_sha256": "bb9ccfd27aafcd29197437f02faeeddb473afea4f281c8f6cc342c6fd1507df2",
-  "source_commit": "7e1494daa99ead7384f8703b65035da1f51bc0b1",
+  "sha256sums_sha256": "3bf9531170da7e978c75d5cf31799945a5a5ce94a9b322ba15a04efb7de47c66",
+  "source_commit": "dfd0c051ff5c458aa20611f0b5d1bf857d19b514",
   "target": {
    "new_tag": "v2.2-exploratory",
    "path_in_repo": ".",
@@ -182,10 +203,10 @@
   "release/hf-v2.2/UPLOAD_RECEIPT.json"
  ],
  "schema": "malha-release-closure/1",
- "source_commit": "7e1494daa99ead7384f8703b65035da1f51bc0b1",
- "source_digest": "9cbe4233262f8f194bf4fa802653e3c9af6f737f3fe6abce3411572fa85bdb70",
+ "source_commit": "dfd0c051ff5c458aa20611f0b5d1bf857d19b514",
+ "source_digest": "0c0a5e8203643e66f57bf0b4ae05d7bac32bc64440007d212ae2552024866750",
  "validated_tree_is": "the tree without results/ci/ and without the files a publish run writes; before a publish the CI receipts name a hash of the same contents plus those files",
- "validated_tree_sha256": "385b236ba63134372a29fa82c80ece8795516c0d9219fef948c63fa01f1c018a",
+ "validated_tree_sha256": "9e1ba769f11d5f4a7c69458ef829d01cd7cecec5f93c0f5f0c76346ab860b8cf",
  "verdict": "closed",
  "what_the_published_bundles_hold": "the tree of source_commit: every path listed above is absent from the bundles or is there as it was at that commit"
 }

@@ -6435,8 +6435,13 @@ files named below.
   `tests/test_v22_missing_cells.py`, `tests/test_v22_missing_cells_e2e.py`,
   `tests/test_v22_missing_cells_measured.py`,
   `tests/test_v22_missing_cells_backtest.py`,
-  `tests/test_v22_frontier_posthoc.py`; `ruff` on the changed files;
-  `plan --check` and `journal --check`. The full test suite, `make validate`
+  `tests/test_v22_frontier_posthoc.py`,
+  `tests/test_provenance_consistency.py`, `tests/test_framing_precision.py`;
+  `ruff` on the changed files; `plan --check` and `journal --check`;
+  `scripts/scrub_provider_ids.py --check` and `scripts/release_gate.py keys`.
+  `scripts/frozen_base.py gate` reports the frozen paths identical to the
+  previous integrated head and exits non-zero for a reason outside this lane:
+  the record of bases has not been advanced to the wave-6 head. The full test suite, `make validate`
   and the CI tiers were not run: the machine is shared and the lane's
   instructions leave broad validation to the integration. The wave-6
   verifier's blocking findings (the stale cross-gzip receipt, the unclosed

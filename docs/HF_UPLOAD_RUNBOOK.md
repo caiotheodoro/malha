@@ -27,15 +27,15 @@ of the closing order, so `make release-order` does not read it either.
 | status | meaning | what to do |
 |---|---|---|
 | `holds` | the two records agree | nothing |
-| `lagging` | the package section of the offline proof is about an ancestor of the index's commit, and the two builder scripts are the same at both | `make release-order` names the step: since D155 a head with this row is not closed, and step 3b of the closing order (`make hf-offline-proof`) measures the section again |
+| `lagging` | the package section of the offline proof is about an ancestor of the index's commit, and the two builder scripts are the same at both | `make release-order` names the step: since D156 a head with this row is not closed, and step 3b of the closing order (`make hf-offline-proof`) measures the section again |
 | `stale` | a record is about another commit or another builder | the command the row names |
 | `fails` | two committed files cannot both be true, or a planned command leaves the plan's target | stop; do not publish from this head |
 | `not_checked` | git does not hold a commit the row needs | fetch the history |
 
-Why `lagging` existed at every closed head, and where it can still be read (D155).
-Until D155 `results/release/hf_offline_proof.json` was a source path under D107: it
+Why `lagging` existed at every closed head, and where it can still be read (D156).
+Until D156 `results/release/hf_offline_proof.json` was a source path under D107: it
 was in the tree of the commit the index names, so it could not have been measured
-from that commit. D155 makes the receipt and its note a layer of the closing order,
+from that commit. D156 makes the receipt and its note a layer of the closing order,
 written at step 3b after the cross-gzip receipt (`docs/RELEASE_ORDERING.md`). A
 commit that carries a measurement of the index's commit no longer changes the
 source, and `make release-order` does not call a head closed while the package
@@ -58,7 +58,7 @@ it audited is not the folder the new index names. A `lagging` row now says which
 two cases it is:
 
 - `lag minimal`: no source path differs between the proof's commit and the index's
-  (the two files `make hf-offline-proof` writes are a layer since D155 and are not
+  (the two files `make hf-offline-proof` writes are a layer since D156 and are not
   counted). Under D146 this was the closest a receipt could be, reached by
   `make release-refresh`, commit, `make hf-offline-proof`, commit,
   `make release-refresh` again; that order is no longer needed, because the commit
@@ -68,7 +68,7 @@ two cases it is:
   commit-invariant digest.
 
 Either case is `lagging` and exits 0 from `make hf-readiness`, whose verdict D140
-fixed and D155 does not change. The gate is the closing order: `make release-order`
+fixed and D156 does not change. The gate is the closing order: `make release-order`
 and `make release-closure-check` refuse the head until step 3b has been walked.
 
 ## The order

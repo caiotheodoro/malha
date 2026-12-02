@@ -272,7 +272,7 @@ def test_git_says_which_source_paths_moved_and_layer_paths_do_not_count(history)
     repo, p, s1, s2 = history
     f1 = rd.git_facts(repo, p, s1)
     assert f1["known"] and f1["proof_commit_is_ancestor_of_source"] and f1["builders_that_differ_between_them"] == []
-    # release/, results/ci/ and, since D155, the proof's own output are layers of D107, not source
+    # release/, results/ci/ and, since D156, the proof's own output are layers of D107, not source
     assert f1["source_paths_that_differ_between_them"] == []
     f2 = rd.git_facts(repo, p, s2)
     assert f2["source_paths_that_differ_between_them"] == ["README.md"]
@@ -283,7 +283,7 @@ def test_git_says_which_source_paths_moved_and_layer_paths_do_not_count(history)
 
 def test_a_lagging_row_says_how_far_it_lags(files, history):
     """`minimal` only when no source path moved (the proof's own output is a layer since
-    D155); anything else is counted and named, and the row says whether the audited folder is the index's."""
+    D156); anything else is counted and named, and the row says whether the audited folder is the index's."""
     repo, p, s1, s2 = history
     f = _with_the_proof(files, "at an earlier commit")
     g1, g2 = rd.git_facts(repo, p, s1), rd.git_facts(repo, p, s2)
@@ -326,7 +326,7 @@ def test_the_reading_of_this_clone_reports_a_lag_only_for_a_lagging_row():
 
 
 def test_the_proofs_own_output_is_a_layer_of_d107_since_d155():
-    """Until D155 the receipt and its note were in no layer, so a commit that carried a new
+    """Until D156 the receipt and its note were in no layer, so a commit that carried a new
     measurement had another source than the one that was measured and every closed head
     read `lagging`. They are a layer now: a commit that carries a measurement of the
     index's commit leaves the source digest where it was."""
@@ -341,7 +341,7 @@ def test_the_proofs_own_output_is_a_layer_of_d107_since_d155():
 
 
 def test_a_lagging_or_stale_proof_is_what_the_closing_order_refuses(files, history):
-    """The verdict of this script accepts a `lagging` row; the layer check of D155 does
+    """The verdict of this script accepts a `lagging` row; the layer check of D156 does
     not, so no closed head can carry one. Each refused state is paired with the accepted
     one it was made from."""
     import release_ordering as ro

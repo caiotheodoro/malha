@@ -3,7 +3,7 @@
 Six kinds of committed file are written about a commit and so cannot be part
 of it: the release indexes, the paper preflight that quotes them, the
 cross-gzip receipt measured from the index's commit, the offline proof
-measured from that commit too (a layer since D155), the CI receipts, and the
+measured from that commit too (a layer since D156), the CI receipts, and the
 closure record written by this script. D098 found that no two of the checks on
 them could hold at one commit, because each compared HEAD with a commit id or
 with a tree that included the files written after it.
@@ -93,7 +93,7 @@ import hf_cross_gzip as cg
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-release-closure/1"
 DECISION = "D107"
-LAYER_DECISION = "D155"  # the offline proof becomes a layer
+LAYER_DECISION = "D156"  # the offline proof becomes a layer
 FRESH_DECISION = "D113"
 FRESH_SCHEMA = "malha-index-freshness/2"
 HF_INDEX = "release/hf-v2.2"
@@ -283,7 +283,7 @@ def cross_gzip_layer(repo: Path, src: str) -> list[str]:
 
 
 def offline_proof_layer(repo: Path, src: str) -> list[str]:
-    """D155. The package section of the D114 receipt must be about the folder of the
+    """D156. The package section of the D114 receipt must be about the folder of the
     index's commit: measured from S, found identical to the committed index, and (in this
     clone) holding by the receipt's own check, which also requires the builders HEAD has.
     Nothing is built and no attack row is run here; `make hf-offline-proof-check` runs them."""

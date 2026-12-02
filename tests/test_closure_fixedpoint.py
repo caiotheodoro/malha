@@ -142,7 +142,7 @@ def test_the_order_closes_once_and_a_second_call_is_a_no_op(world):
     assert layers == [{"ci"}, {"index"}, {"preflight"}, {"cross_gzip"}, {"offline_proof"}, {"ci"}, {"ci"},
                       {"ci"}]
     assert ro.source_digest(start, repo) == ro.source_digest("HEAD", repo)
-    # the entry is the commit origin held after step 3b (the offline proof, D155), not the
+    # the entry is the commit origin held after step 3b (the offline proof, D156), not the
     # commit that carries it
     entry = registry(world)[WAVE]
     assert entry == made[4] and world.remote == made[5]

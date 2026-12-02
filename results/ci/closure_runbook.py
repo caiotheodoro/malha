@@ -79,7 +79,7 @@ YES = "Every receipt green and about that content: **yes**."
 TOKENS = ("GITHUB_TOKEN", "GH_TOKEN")
 OK, OPEN, REFUSED, BLOCKED = 0, 1, 2, 3
 PY = [sys.executable]
-# D155 put the offline proof between steps 3 and 4 of docs/RELEASE_ORDERING.md; the numbers
+# D156 put the offline proof between steps 3 and 4 of docs/RELEASE_ORDERING.md; the numbers
 # of the steps that were there are kept, in the documents and in the closing records.
 STEP_NAME = {"offline_proof": f"D107 step 3b ({ro.LAYER_DECISION})"}
 assert ro.LAYER_NAMES[-1] == "ci"
@@ -243,7 +243,7 @@ def plan(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, checks:
     layer_cmd = {n: step for n, _, _, step, _ in ro.LAYERS}
     layer_paths = {n: [*prefixes, *exact] for n, prefixes, exact, _, _ in ro.LAYERS}
     before = []  # a layer holds for the runbook only when the ones before it do
-    for n in ro.LAYER_NAMES[:-1]:  # every layer before the receipts, the offline proof included (D155)
+    for n in ro.LAYER_NAMES[:-1]:  # every layer before the receipts, the offline proof included (D156)
         bad = list(why.get(n, [f"not checked: the {ro.LAYER_NAMES[0]} layer names no usable commit"]))
         if n == "index" and stale:
             bad = bad + [(f"source paths changed since the indexes' commit: "

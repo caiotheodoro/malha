@@ -23,9 +23,9 @@ A row is `holds`, `lagging`, `stale`, `fails` or `not_checked`.
   - `stale`: a file is about another commit or another builder than the tree has;
     the row names the command that writes it again.
   - `lagging`: only the package section of the offline-proof receipt can have it.
-    Until D155 that receipt was a source path under D107, so it was part of the
+    Until D156 that receipt was a source path under D107, so it was part of the
     commit the index names and could not have been measured from it: every
-    closed head carried this row. Since D155 the receipt and its note are a
+    closed head carried this row. Since D156 the receipt and its note are a
     layer of the closing order (step 3b, `make hf-offline-proof`, after the
     cross-gzip receipt), `make release-order` does not call a head closed while
     the section is about another commit than the index's, and the row is
@@ -88,7 +88,7 @@ GH_INDEX = "release/v22-exploratory"
 CROSS_GZIP = "results/release/hf_cross_gzip.json"
 OFFLINE_PROOF = "results/release/hf_offline_proof.json"
 OFFLINE_PROOF_NOTE = "docs/HF_OFFLINE_PROOF.md"
-# what `make hf-offline-proof` writes: the `offline_proof` layer of D107 since D155, so
+# what `make hf-offline-proof` writes: the `offline_proof` layer of D107 since D156, so
 # these are not source paths and a lag is counted without them
 PROOF_OUTPUT = (OFFLINE_PROOF, OFFLINE_PROOF_NOTE)
 BUILT_DIR = "dist/hf/malha-v2.2"  # HF_OUT of the Makefile
@@ -168,7 +168,7 @@ def source_paths_moved(repo: Path, a: str, b: str) -> list[str] | None:
 def lag(files: dict, facts: dict | None) -> dict:
     """How far the package section is behind the index, for a `lagging` row. `minimal`: no
     source path differs between the two commits (what the measurement writes is a layer
-    since D155 and is taken out either way). `folder_contents_equal`: the folder
+    since D156 and is taken out either way). `folder_contents_equal`: the folder
     that was audited and the folder the index names have one commit-invariant digest."""
     pk = (js(files, OFFLINE_PROOF) or {}).get("package") or {}
     man = js(files, f"{HF_INDEX}/MANIFEST.json") or {}
@@ -410,7 +410,7 @@ def offline_proof_rows(files: dict, src: str | None, facts: dict | None, rows: l
              pair + f"; an ancestor, {facts.get('commits_between')} commits earlier, with the same "
              + " and ".join(BUILD_BUILDERS) + "; " + _lag_text(lag(files, facts))
              + ". The folder of the index's commit is audited by `gate`, not by this receipt; step 3b of "
-             "the closing order (`make hf-offline-proof`, D155) measures it again from the index's commit, "
+             "the closing order (`make hf-offline-proof`, D156) measures it again from the index's commit, "
              "and `make release-order` calls no head closed before that")
 
 

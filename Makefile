@@ -350,7 +350,7 @@ release-refresh:  ## rebuild both committed indexes from HEAD and re-plan agains
 hf-publish:  ## the one command (D095, D107, D113): refuses a head that is not closed (make release-order); then rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them; --allow-stale only rehearses (needs --dry-run)
 	uv run python scripts/release_ordering.py publish --dir $(HF_OUT) --index $(HF_INDEX) $(HF_PUBLISH_FLAGS)
 
-hf-offline-proof:  ## D114, D155 (step 3b of the closing order): build the folder twice, audit it against git without the builder's verify, replay the dry run, run the stale-state rows; uploads nothing
+hf-offline-proof:  ## D114, D156 (step 3b of the closing order): build the folder twice, audit it against git without the builder's verify, replay the dry run, run the stale-state rows; uploads nothing
 	uv run python scripts/hf_offline_proof.py measure --index $(HF_INDEX) $(HF_OFFLINE_PROOF_FLAGS)
 
 hf-remote-compare:  ## D129: read both public remotes again, without a token, and say whether they are still as the committed plan recorded them; writes nothing; exit 0 unchanged, 1 moved, 2 not read

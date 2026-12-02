@@ -60,7 +60,7 @@ What remains outside any check: a person who runs the pinned CLI by hand, or cal
 
 Six kinds of committed file are written *about* a commit and so cannot be part of it
 (the closure record is the sixth and sits in the last layer; the offline proof became
-a layer in D155):
+a layer in D156):
 
 | layer | paths | written by | may name |
 |---|---|---|---|
@@ -111,7 +111,7 @@ between steps; it prints the next command.
 2. **Preflight.** `make paper-preflight` (needs TeX). Commit the two preflight files.
 3. **Cross-gzip receipt.** `make hf-cross-gzip`. Commit the receipt and its note.
 
-   3b. **Offline proof (D155).** `make hf-offline-proof`. Commit the receipt and its
+   3b. **Offline proof (D156).** `make hf-offline-proof`. Commit the receipt and its
    note. It builds the folder twice from S, audits it against git without the
    builder's `verify`, replays the dry run and runs the stale-state rows; it uploads
    nothing and reads no token. The layer holds when the package section was measured

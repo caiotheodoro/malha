@@ -25,6 +25,7 @@
         seed521-postanchor seed521-postanchor-check \
         seed521-anchor-cause seed521-anchor-cause-check \
         seed521-lineage seed521-lineage-check seed521-lineage-patch \
+        seed521-owner-package seed521-owner-check seed521-owner-rehearse seed521-owner-status \
         revenue-field revenue-field-check revenue-field-owner revenue-field-owner-check \
         revenue-field-decision revenue-field-decision-check \
         paper-preflight paper-preflight-check \
@@ -209,6 +210,18 @@ seed521-lineage-check:  ## lane seed521-adoption-rootcause (D152): fail unless t
 
 seed521-lineage-patch:  ## lane seed521-adoption-rootcause (D152): print the correction draft for scripts/v3x_adoption.py (not applied; applying it needs the owner's dated entry and a new protocol)
 	@uv run python scripts/v3x_adoption_lineage.py patch
+
+seed521-owner-package:  ## lane seed521-lineage-migration-package (D155): rebuild results/v3x_seed521/OWNER_PACKAGE.json and docs/V3X_SEED521_OWNER_PACKAGE.md (both whole designs twice through the adoption build, both migration paths in a scratch clone, the attacks; ten minutes or more; no API; nothing is applied)
+	uv run python scripts/v3x_seed521_owner_package.py build --workers $${WORKERS:-2}
+
+seed521-owner-check:  ## lane seed521-lineage-migration-package (D155): read-only; the package, its rendering and the protocol draft are what the script writes, the attacks give the recorded outcomes, and no draft is applied without a valid owner decision on file
+	@uv run python scripts/v3x_seed521_owner_package.py check
+
+seed521-owner-rehearse:  ## lane seed521-lineage-migration-package (D155): walk both migration paths forward and back in a scratch clone and print the steps (about two minutes; this tree is not written)
+	@uv run python scripts/v3x_seed521_owner_package.py rehearse
+
+seed521-owner-status:  ## lane seed521-lineage-migration-package (D155): the state of the owner's decision and what is applied in this tree (writes nothing)
+	@uv run python scripts/v3x_seed521_owner_package.py status
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

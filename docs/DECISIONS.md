@@ -6429,9 +6429,12 @@ headers and the paper's "(post hoc, D121)" follow the new number.
   `make writers-audit` (D106), a full step-by-step rebuild this lane was told
   not to run. Until it is added, `make h5-depth-check` and the fresh-build
   test in `tests/test_posthoc_h5_depth.py` are what keep the outputs current.
-  The release indexes, the paper preflight and the closing layers (D107) are
-  about an earlier source and are stale by construction after any source
-  change; this lane does not redo them.
+  The PDFs, the arXiv manifest (`scripts/verify_arxiv_package.py`) and the
+  paper preflight (`scripts/paper_preflight.py`) were rebuilt for this source;
+  the `vhd` prefix was added to the preflight's `MACRO_PREFIX`, which widens
+  what it checks. The release indexes and the closing layers (D107) are about
+  an earlier source and are stale by construction after any source change;
+  this lane does not redo them.
 
 Reversal clause: delete `scripts/posthoc_h5_depth.py`,
 `results/v22/posthoc_h5_depth/`, the three `paper/tables/v22_h5_depth_*.tex`

@@ -1,4 +1,4 @@
-"""Append-only records are held to history by a program (D131).
+"""Append-only records are held to history by a program (D135).
 
 `docs/DECISIONS.md` opens with "append-only", and every integration report states that
 `git diff --numstat` of it against the previous integrated head has no deleted line.

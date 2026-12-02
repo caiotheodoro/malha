@@ -219,7 +219,7 @@ frozen-gate:  ## D111: frozen files and sealed inputs unchanged against every ba
 	@uv run python scripts/frozen_base.py gate $(if $(BASE),--base $(BASE),)
 	@uv run python scripts/append_only_gate.py gate
 
-append-only-gate:  ## D131: docs/DECISIONS.md, the run journal and the list of frozen bases begin with what every listed base holds, at HEAD and at every commit since the previous integrated head; new decision headings are numbered on, dated, and state a reversal (also run by frozen-gate)
+append-only-gate:  ## D135: docs/DECISIONS.md, the run journal and the list of frozen bases begin with what every listed base holds, at HEAD and at every commit since the previous integrated head; new decision headings are numbered on, dated, and state a reversal (also run by frozen-gate)
 	@uv run python scripts/append_only_gate.py gate
 
 export-check:  ## plan the slim snapshot (same engine as `release`) and gate its bytes; writes nothing

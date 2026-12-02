@@ -1,5 +1,5 @@
 """The decision log, the run journal and the list of frozen bases are only ever added
-to, and a program holds them to that (scripts/append_only_gate.py, D131). Before it,
+to, and a program holds them to that (scripts/append_only_gate.py, D135). Before it,
 "append-only" was read off `git diff --numstat` by a person at each integration."""
 from __future__ import annotations
 

@@ -128,7 +128,7 @@ succeeded. Read `results/ci/W7_CLOSING.md`, `make release-order` and
   `results/v22_revenue_field/SUMMARY.md`.
 - D123 and D125 withdraw the same sentence twice.
 
-## 7. Correction added in wave 8 (D131)
+## 7. Correction added in wave 8 (D135)
 
 Appended by the wave-8 lane `adversarial-integration-audit`. No line above is
 changed. Two sentences above are withdrawn:

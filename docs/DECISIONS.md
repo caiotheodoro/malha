@@ -7615,7 +7615,7 @@ found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
 
-## D131 (wave-8 lane `adversarial-integration-audit`) — POST HOC: the wave-7 integrated head read against its own claims; the lanes stand; "append-only" gets a gate; two sentences of the wave-7 report are corrected; the head is still not closed and this lane does not close it (2026-12-02)
+## D135 (wave-8 lane `adversarial-integration-audit`) — POST HOC: the wave-7 integrated head read against its own claims; the lanes stand; "append-only" gets a gate; two sentences of the wave-7 report are corrected; the head is still not closed and this lane does not close it (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

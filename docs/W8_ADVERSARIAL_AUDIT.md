@@ -3,7 +3,7 @@
 Lane `adversarial-integration-audit`, branch
 `hillclimb/w8/malha-adversarial-integration-audit`, from
 `hillclimb/w7-integrated-malha` at `89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a`.
-Decision entry: D131. Nothing was tagged, uploaded, deposited or opened as a
+Decision entry: D135. Nothing was tagged, uploaded, deposited or opened as a
 pull request.
 
 This is a reading of one head by one worker with a small compute budget. It
@@ -22,9 +22,9 @@ found and closed by a gate. Two sentences of the wave-7 report are corrected.
 |---|---|---|---|
 | 1 | The head is open under D107: the three CI receipts are the wave-5 ones, `results/ci/W7_CLOSING.md` does not exist | blocking (the verifier's item) | not closed here; see "Not done" |
 | 2 | `docs/DECISIONS.md` is called append-only and no command failed on an edited earlier entry. The same for the run journal and the list of frozen bases | gap in enforcement; the property itself holds at this head | `scripts/append_only_gate.py`, run by `make frozen-gate` and `make append-only-gate`; `tests/test_append_only_gate.py` |
-| 3 | The wave-7 report says an absent `results/ci/RELEASE_CLOSURE.md` means "not closed". The file is present and reads `closed`; it is the wave-5 record | misleading sentence | withdrawn by D131; a section is appended to the report, no line changed |
+| 3 | The wave-7 report says an absent `results/ci/RELEASE_CLOSURE.md` means "not closed". The file is present and reads `closed`; it is the wave-5 record | misleading sentence | withdrawn by D135; a section is appended to the report, no line changed |
 | 4 | The wave-7 report §4 row 2 says the D107 order was walked at the head. Steps 4 and 5 were not | overstated sentence | the same |
-| 5 | D125 is dated one day before D124 above it; the commit that first carries it is dated the later day | clerical | not edited; the gate prints it as a note and does not fail on it; D131 gives the date to read |
+| 5 | D125 is dated one day before D124 above it; the commit that first carries it is dated the later day | clerical | not edited; the gate prints it as a note and does not fail on it; D135 gives the date to read |
 | 6 | In the early part of the decision log two numbers head two sections each, and the first entries are not headings | pre-existing, below every listed base | left as it is; the gate fixes those bytes and applies its form rules only after the previous integrated head |
 | 7 | D128 is tooling tested against stubs; no open cell was advanced | weak, and its entry says so | kept; no claim rests on it |
 
@@ -94,7 +94,7 @@ less exposure) was read against `count_vs_price.semantic_to_date_ratio` and
   closed, `make release-close`, a commit under `results/ci/` only, then
   `make release-closure-check`. This branch adds source commits, so every
   layer file is stale on it by construction (`make release-order` says so).
-- The PDFs and the arXiv manifest are not rebuilt after D131; `make
+- The PDFs and the arXiv manifest are not rebuilt after D135; `make
   arxiv-check` and `make paper-preflight-check` are expected to fail on this
   branch until the integration rebuilds them.
 - No provider was called. Nothing was read from Hugging Face.

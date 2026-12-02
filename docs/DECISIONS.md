@@ -6343,9 +6343,7 @@ Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
 sealed result input. No episode was run or rescored and no registered point,
 interval, decision or status changes. No number is repeated here; counts,
-hashes and observations are in `results/release/hf_offline_proof.json`,
-`results/release/hf_cross_gzip.json`, `release/hf-v2.2/UPLOAD_PLAN.json` and
-their renderings. Nothing was tagged, deposited, submitted or opened as a
+hashes and observations are in `results/release/hf_offline_proof.json` and its rendering. Nothing was tagged, deposited, submitted or opened as a
 pull request, and **nothing was uploaded**: this machine holds no Hugging
 Face credential.
 
@@ -6414,18 +6412,25 @@ closed. This entry edits the builder once and for all three.
   constant and tested. `docs/RELEASE_ORDERING.md` has step 6 command by
   command, with the two checks an operator still makes by eye.
 - **Receipts and order.** The builder changed, so the D089 receipt, the D114
-  receipt and both indexes were stale by their own checks. They were redone
-  in the order of D107 as far as this lane goes: this source commit, `make
-  hf-offline-proof`, `make release-refresh`, `make hf-cross-gzip`. The
-  paper preflight, the CI receipts and the closure record were not redone
-  here (next paragraph).
+  receipt and both indexes are stale by their own checks. In this lane only
+  the D114 receipt was measured again with the new builder (`make
+  hf-offline-proof`, committed after this entry). `make release-refresh` was
+  started and stopped before it wrote anything; `make hf-cross-gzip` was not
+  run. So at the head of this lane the committed indexes and plan are the
+  ones of the earlier builder, `make hf-cross-gzip-check` fails on the
+  builder's hash, and `make release-order-check` and the test that runs it
+  fail on the plan without a `listing_check` and on the cross-gzip receipt.
+  The order of D107 from `make release-refresh` on is left to the
+  integration. The paper preflight, the CI receipts and the closure record
+  were not redone either (next paragraph).
 
 What this does not show, and what was not run. The hub in the rows is a
 model and the CLI a stand-in, as in D114; no row says what the real hub
 answers. That the repository info of the real hub lists every file is an
 assumption the plan tests on each read against the paged tree and cannot
-test further; the first plan written by the new builder
-(`release/hf-v2.2/UPLOAD_PLAN.json`) records what the two listings said. No
+test further; no plan written by the new builder is committed yet; the first one
+(`release/hf-v2.2/UPLOAD_PLAN.json` after `make release-refresh`) will
+record what the two listings said, and `make hf-remote-compare` prints it. No
 command of the plan has been accepted by the real hub. The head of this
 lane is not closed under D107: `make release-order` does not say `closed`,
 no CI receipt is about it, and the full test suite was not run in the lane
@@ -6435,8 +6440,7 @@ no CI receipt is about it, and the full test suite was not run in the lane
 were regenerated for this entry (D073); the PDFs, the arXiv manifest and
 the paper preflight were not rebuilt in this lane, so the tests that
 compare them with the source fail here until the integration rebuilds them
-once for all entries of the wave. The cross-gzip measurement is on the gzip
-implementations this machine has; the receipt lists the ones it does not.
+once for all entries of the wave. No cross-gzip build was made with the new builder.
 
 Reversal clause: revert the commit that edits
 `scripts/build_hf_artifacts.py`, `scripts/release_ordering.py`,

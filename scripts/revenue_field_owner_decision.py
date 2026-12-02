@@ -6,7 +6,7 @@ what may be chosen, and a migration draft that is measured and not applied.
     uv run python scripts/revenue_field_owner_decision.py check --no-recompute
     uv run python scripts/revenue_field_owner_decision.py decision-template
 
-Why this exists (docs/DECISIONS.md D131). D124 and D125 measured that the
+Why this exists (docs/DECISIONS.md D136). D124 and D125 measured that the
 frozen contract names one gross revenue as the fine base and the registered
 runner prices on another, and left it declared and not fixed, because
 `CONTRACTS.md`, `src/` and the registered rows are frozen. What to do about
@@ -46,7 +46,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/revenue_field_owner_decision.py"
 SCHEMA = "malha-revenue-field-owner-decision-1"
-DECISION = "D131"            # the lane's number; the integration may renumber
+DECISION = "D136"            # the lane's number; the integration may renumber
 LANE = "revenue-field-owner-decision"
 DRAFT = "migration/revenue_field_draft"
 PACKAGE = f"{DRAFT}/DECISION_PACKAGE.json"

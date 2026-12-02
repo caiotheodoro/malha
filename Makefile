@@ -121,10 +121,10 @@ revenue-base:  ## lane adversarial-paper-provenance-review: rebuild the 90 regis
 revenue-base-check:  ## same build; write nothing; fail unless results/v22/posthoc_revenue_base and its macros are what the script writes now
 	@uv run python scripts/posthoc_revenue_base.py --check
 
-revenue-field-owner:  ## D131: rebuild the owner's package for the revenue-field choice (migration/revenue_field_draft/DECISION_PACKAGE.json, docs/REVENUE_FIELD_OWNER_DECISION.md); patches go to scratch copies only; under a minute; no pool, no API
+revenue-field-owner:  ## D136: rebuild the owner's package for the revenue-field choice (migration/revenue_field_draft/DECISION_PACKAGE.json, docs/REVENUE_FIELD_OWNER_DECISION.md); patches go to scratch copies only; under a minute; no pool, no API
 	@uv run python scripts/revenue_field_owner_decision.py build
 
-revenue-field-owner-check:  ## D131: the package is what the script writes now, the document is its rendering, no draft patch is applied without an owner decision on file
+revenue-field-owner-check:  ## D136: the package is what the script writes now, the document is its rendering, no draft patch is applied without an owner decision on file
 	@uv run python scripts/revenue_field_owner_decision.py check
 
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now

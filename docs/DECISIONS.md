@@ -7615,7 +7615,7 @@ found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
 
-## D131 (wave-8 lane `revenue-field-owner-decision`) — POST HOC: the contract and the registered runner name different revenue fields; the choice between them is put to the owner as one generated package with the affected rows, four options and a migration draft that is measured on scratch copies and not applied; nothing is decided and no frozen file is edited (2026-12-02)
+## D136 (wave-8 lane `revenue-field-owner-decision`) — POST HOC: the contract and the registered runner name different revenue fields; the choice between them is put to the owner as one generated package with the affected rows, four options and a migration draft that is measured on scratch copies and not applied; nothing is decided and no frozen file is edited (2026-12-02)
 
 **Status.** Post hoc, exploratory, not registered. No registered number,
 committed row, frozen file, sealed input or protocol-hashed file changes.

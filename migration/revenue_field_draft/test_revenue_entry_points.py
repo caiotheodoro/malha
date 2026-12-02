@@ -1,4 +1,4 @@
-"""DRAFT (D131, not collected from here): one injected world priced through
+"""DRAFT (D136, not collected from here): one injected world priced through
 every entry point, on each revenue field.
 
 Becomes `tests/test_revenue_entry_points.py` if the owner adopts

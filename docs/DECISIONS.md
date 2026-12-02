@@ -7614,3 +7614,96 @@ its test change (the open entry is then wave 6 again and
 found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
+
+## D131 (wave-8 lane `fp-blind-review-completion`) — POST HOC: the second machine dry run of the false-positive review, rejected in wave 7 as a failing record with no gate, is completed: its two failures are explained and fixed, each check gets a control that shows it can fail, and a test and three targets read the record; no packet with real scan images; still no human verdict (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no shard, no sealed result input and no earlier entry of this
+file. No file of `fp_protocol.INSTRUMENT_FILES` and no issued file is edited,
+so the D116 pin and protocol hash are the ones committed. No episode was run
+or rescored and no reported number changes. Numbers are not repeated here;
+`results/v22/fp_audit/machine_dry_run/MACHINE_DRY_RUN.json` and `.md` hold
+them.
+
+- **What was rejected.** The wave-7 lane `fp-blind-review-dryrun` (`078fc37e`)
+  left `scripts/fp_machine_dry_run.py` and a record that said FAIL, with no
+  test, no target and no entry; its script named D121, which is another
+  entry. D130 rejected it. This entry takes the script and not the record.
+- **Failure 1, trail alteration T06 not caught: a defect of the alteration.**
+  The helper that recomputes the chain put the right starting hash back into
+  the first entry, so the "altered" trail was the original. The helper now
+  takes the starting hash it is to use. Every alteration is recorded with
+  whether it changes the trail at all, and one that does not fails the run.
+  Each is verified three ways: with the file only, with the starting hash
+  (protocol hash, issued pin, label), and with the entry count and head hash
+  kept elsewhere. T06 is caught only by a verifier that is given the starting
+  hash; a cut tail and a whole rewrite are caught only with the anchor. The
+  record says so and `trail-verify` now takes the starting hash from the
+  committed protocol and pin unless told not to.
+- **Failure 2, the coordinator's steps opened the key and the population:
+  confirmed as the pin check, and only in the closure.** The trace now has
+  one phase per group of steps and keeps, for a forbidden file, the calling
+  functions under `scripts/`. The opens are in the closure and nowhere
+  earlier, and all come from `fp_protocol.issued_now`, which D116 says hashes
+  the key and the population as bytes. The rule is written down: before the
+  estimate no step opens the key, the population, the episode rows, the
+  estimate, a blinding report or a truth file, except that function, counted
+  apart, and never in a rater's steps. The wave-7 text assumed the estimator
+  reads `key.csv`; it does not, it derives the key from the episode rows, so
+  the positive control is now those files and they are on the forbidden list.
+- **Controls added, each recorded.** (a) Four opens made on purpose: three
+  must be flagged, the pin check must be let through. (b) Each two-rater
+  pattern's expectations applied to every other pattern's outcome must be
+  rejected. (c) The packet check is put to both role packets written over
+  stand-in image bytes and damaged nine ways; each damage must be named under
+  its own field. (d) Apart from the hand-audit block, the estimator's output
+  in every pattern must equal the committed `fp_audit.json`. (e) Every
+  pattern's sheets must be refused by the intake checker when their directory
+  is taken to be the repository's, and every judged row and attestation must
+  carry the dry-run label.
+- **Reading the record.** `fp_machine_dry_run.py verify` (seconds) recomputes
+  the verdict from what the record lists rather than trusting its `ok`, checks
+  the trail against the committed protocol, pin and recorded head, and fails
+  on a code, an item id or an evidence file name in the directory.
+  `tests/test_v22_fp_machine_dry_run.py` runs the dry run once and compares
+  the committed files byte for byte, edits the record thirteen ways that must
+  each be refused, and pins the source of `issued_now`. Targets:
+  `fp-machine-dry-run`, `fp-machine-dry-run-check`,
+  `fp-machine-dry-run-verify`, `fp-packet-receipt`.
+- **Run time.** The estimator's two steps that take no verdict are computed
+  once per distinct argument list inside the run and reused; the step that
+  reads the sheets runs every time. The estimator's file is not edited and
+  the functions are put back; the record counts calls and computations.
+- **What this is not.** No verdict and no guess was entered by a person, and
+  none is committed from a program. Every code is a function of an item id
+  (for two patterns, of nothing), produced in a temporary directory under
+  ids the intake checker reserves for rehearsals. `verdicts/`,
+  `reconciliation/` and `blinding/` hold no reviewer file, `fp_audit.json`
+  says `not_done` and `fp_protocol.py verify` says `not_started`. The record
+  is evidence of nothing about a claim, an arm, or the instrument in a
+  person's hands. The trail is not a step of the protocol.
+- **Not done.** No world was regenerated: the pinned Tesseract is not
+  installed on the shared machine and the first rater's packet needs the
+  worlds of the whole primary sheet. `PACKET_RECEIPT.json` is therefore
+  absent, `verify` prints that and does not fail on it, and the D116 item "no
+  role packet with real scan images" is still open. The changed-scan-image
+  damage is not run on stand-in images. `scripts/rebuild_v22.sh` does not run
+  this script, so `results/v22/WRITERS.json` is untouched.
+- **Limits.** The trace covers Python `open` in one process for one pattern;
+  a file read when a module is imported, before the first step, is not seen,
+  nor is a child process or a person. It shows which function took the bytes
+  of the key, not what the function did with them; the test pins that
+  function's text instead. The cross-pattern control shows the expectations
+  differ between patterns, not that they are the right expectations. An
+  unresolved disagreement does not stop a closure (the closure records how
+  many were left); that is observed and left to the owner.
+
+Reversal clause: delete `scripts/fp_machine_dry_run.py`,
+`results/v22/fp_audit/machine_dry_run/`,
+`tests/test_v22_fp_machine_dry_run.py`, the four Makefile targets and
+`docs/W8_FP_MACHINE_DRY_RUN_REPORT.md`. D116 is then as it was. If the record is ever
+found to pass with one of its controls failing, the record is withdrawn by a
+dated entry and not edited. If an instrument file changes, the protocol hash
+moves and `verify` fails until the run is repeated; that is the intended
+behaviour and not a reason to loosen the check.

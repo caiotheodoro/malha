@@ -97,6 +97,12 @@ oracle-converse:  ## D119: the oracle gate asked in the other direction; needs t
 oracle-converse-check:  ## D119: summary == render(report), frozen sources and manifests unchanged; with POOL=<dir> the report is recomputed
 	@uv run python scripts/posthoc_oracle_converse.py --check $(if $(POOL),--pool $(POOL),)
 
+revenue-base:  ## lane adversarial-paper-provenance-review: rebuild the 90 registered v2.2 worlds in memory and price every committed row on both revenue figures (about a minute; no API)
+	@uv run python scripts/posthoc_revenue_base.py
+
+revenue-base-check:  ## same build; write nothing; fail unless results/v22/posthoc_revenue_base and its macros are what the script writes now
+	@uv run python scripts/posthoc_revenue_base.py --check
+
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now
 	uv run python scripts/v3_coverage_design.py build --check --workers $${WORKERS:-4}
 

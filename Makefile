@@ -297,6 +297,17 @@ release-close:  ## D107: at a head where every layer holds, dry-run the publish 
 release-closure-check:  ## D107: fail unless HEAD is closed and the committed closure record is about its contents
 	@uv run python scripts/release_ordering.py check
 
+CLOSURE_WAVE ?=
+CLOSURE_FLAGS ?=
+closure-plan:  ## D133: where HEAD stands in the D107 closing order, step by step, with the command and the commit paths of the next one; runs, writes and commits nothing; exit 0 only when every step holds
+	@uv run python results/ci/closure_runbook.py plan $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
+
+closure-run:  ## D133: walk the D107 closing order from where HEAD stands until closed (0), refused (2) or blocked on a push, a token or a hosted run (3); one commit per step, of that step's paths only; resumable; CLOSURE_FLAGS=--push lets it push
+	uv run python results/ci/closure_runbook.py run --apply $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
+
+closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, the wave's closing record); reads only
+	uv run python results/ci/closure_runbook.py verify $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
+
 HF_OTHER_PYTHON ?=
 hf-cross-gzip:  ## D089: build the folder once per gzip implementation on this machine and record what moved; uploads nothing
 	uv run python scripts/hf_cross_gzip.py measure --index $(HF_INDEX) $(foreach p,$(HF_OTHER_PYTHON),--other-python $(p))

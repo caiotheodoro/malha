@@ -10055,3 +10055,81 @@ makes the gate report the record stale again. To withdraw the use of the
 wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
+
+## D155 (wave-10 lane `fp-blind-review-execution-infrastructure`) — POST HOC: what the false-positive hand review needs before a person starts is written and run on placeholder codes: a rater's return and its import, a trail sealed against the closure, an analysis plan fixed before any verdict, an adjudication count, and the owner's packet with a decision file and a go / no-go reading; the reading in force is `no_go`; still no human verdict (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no sealed result input and no earlier entry of this file. No
+file of `fp_protocol.INSTRUMENT_FILES` and no issued file is edited, so the
+D116 pin and protocol hash are the ones committed (a test asserts it). No
+episode was run or rescored and no reported number changes. Numbers are not
+repeated here; `results/v22/fp_audit/execution/` holds them.
+
+- **What was open.** The wave-9 verifier reports no blocking finding and
+  lists "no human FP verdict" as open by design. D116, D137 and D144 left
+  four things to a person's first day: how a rater on another machine hands
+  files back, a trail outside a dry run, what is done with `undecidable`,
+  with a disagreement and with the position association D144 reported, and
+  what exactly the owner is asked. This entry writes those. It does not close
+  the open item and cannot.
+- **New script, `scripts/fp_execution.py`**, and its directory.
+  1. *Return and import.* `return-pack` puts a rater's sheet, attestation,
+     session log and origin guesses in one archive with a manifest of the
+     protocol hash, the pin and the packet digest; `return-import` puts them
+     in place only when the member list, the hashes, the schema of D144, the
+     intake check of D071, the session log, the guesses and the destination
+     all pass. It never overwrites and refuses after a lock or a closure.
+  2. *Trail.* The chain of D137 written for a real review by
+     `trail-record`, sealed by `trail-seal` in an anchor that names the
+     closure's hash, read by `trail-verify`.
+  3. *Analysis plan*, `ANALYSIS_PLAN.json`, hashed, written while
+     `fp_audit.json` says `not_done`: readings A1 (`undecidable` either
+     way), A2 (bounds over disagreements), A3 (resolved codes, beside the
+     estimate), A4 (second rater), A5 (halves of the sheet and a permutation
+     p within cell), and a reporting rule. The estimate of D064 is not
+     replaced. `sensitivity` computes the readings and is refused without a
+     closure or after a file changed. `adjudication` counts disagreements
+     and, under the owner's `adjudicate`, exits 1 while one across the
+     defensible boundary is open.
+  4. *Owner's packet.* `OWNER_PACKET.md`, `OWNER_DECISION.template.json`,
+     and `preflight`, which reads the committed records of D116, D137, D144
+     and this entry with the decision file. `OWNER_DECISION.json` is absent;
+     the reading is `no_go (awaiting_owner_decision)`, exit 2.
+  5. *Dry run.* `EXECUTION_DRY_RUN.json`: every tool on placeholder codes,
+     each rater in a directory of its own, with a control per refusal.
+  Targets: `fp-execution`, `fp-execution-check`, `fp-execution-preflight`.
+  `tests/test_v22_fp_execution.py` compares the committed files byte for
+  byte and tries decisions that must each be refused.
+- **The order of the items.** Not redrawn. The plan states the smallest p
+  of D144's table with its adjustment for the number of columns tested, and
+  A5 is computed whatever those say.
+- **What this is not.** No verdict and no guess was entered by a person and
+  none is committed from a program; placeholder codes are a function of a
+  fixed string and an item id, under ids the intake check refuses in the
+  repository. `verdicts/` and `reconciliation/` hold no reviewer file. The
+  plan is post hoc and exploratory, not a registration. None of the new
+  commands is a step of the protocol: no handout names them. `go` would mean
+  a person may be handed a packet and nothing else.
+- **Limits.** No packet was built in this lane: in the dry run a return's
+  packet digest is supplied as the one the manifest expects, so
+  `return-pack --packet` on a real packet was not exercised. The readings
+  ran on one hash pattern and on forced patterns. A decision file cannot
+  show that a person wrote it; the check refuses a model's name and no more.
+  The anchor is tamper-evident only against the commit that holds it.
+  `scripts/rebuild_v22.sh` does not run this script, so
+  `results/v22/WRITERS.json` is untouched.
+- **Left to the integration.** A new directory under
+  `results/v22/fp_audit/`: release layers that list that tree are refreshed
+  in the closing order, not here. The decision-range macro and tag statement
+  are not rebuilt. If another wave-10 lane took D155, one is renumbered, and
+  `DECISION` in `scripts/fp_execution.py` set, then `make fp-execution`.
+
+Reversal clause: delete `scripts/fp_execution.py`,
+`results/v22/fp_audit/execution/`, `tests/test_v22_fp_execution.py`, the
+three Makefile targets and `docs/W10_FP_EXECUTION_REPORT.md`. D144 is then as
+it was. If the owner prefers other readings, the plan is replaced by a dated
+entry before the first verdict; after a first verdict it is not edited, and a
+changed reading is reported beside the planned one. If an instrument file
+changes, the protocol hash moves and `preflight` reads `a_record_is_wrong`
+until `make fp-execution` is run again; that is not a reason to loosen it.

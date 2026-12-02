@@ -120,6 +120,8 @@
 % post hoc repricing of the substantive principal as a tax (scripts/posthoc_tax_base.py, D097)
 \input{tables/v22_tax_base_macros}
 \input{tables/v22_art12_macros}
+% post hoc: the H5 cell by defect and the date-format reading stress-tested (scripts/posthoc_h5_depth.py, D121)
+\input{tables/v22_h5_depth_macros}
 % tag state and decision range: generated from results/provenance/tag_audit.json
 \input{tables/provenance_macros}
 \input{tables/prereg_v3_proof_macros}
@@ -1530,6 +1532,83 @@ percentile 95\% interval.}
 \label{tab:v22positional}
 \end{table}
 
+\emph{Counts against prices, and how much of the margin the unparsed stamp must
+carry (post hoc, D121).} Three questions were left by the paragraphs above, and the
+committed rows answer them without a new episode. They are taken from a ledger with
+one entry per injected defect of the cell (\vhdDefects{} defects), in which every
+arm's scored loss in every world equals the exposure of the defects it did not match
+plus the price of its false positives (Table~\ref{tab:v22h5ledger}).
+
+First, the agent's gain on the semantic classes is larger in defects than in money.
+Over the floor it finds \vhdSemFound{} semantic defects and \vhdDateFound{}
+date-format defects, so by count the semantic gain is \vhdRatioDefects{} times the
+date-format gain; by exposure it is \vhdRatioExposure{} times
+(\vhdSemGain{} against \vhdDateGain{} BRL per world). Its semantic recall is
+\vhdSemRecallCount{}\% by count and \vhdSemRecallExposure{}\% by exposure: a
+semantic defect it found carries R\$\vhdSemMeanFound{} on average and one it
+missed R\$\vhdSemMeanMissed{}. Two things make that gap, and only one is about the
+agent. The class it reads almost completely is the cheapest one (leisure receipts,
+R\$\vhdRcptMeanExposure{} per defect, \vhdRcptRecallExposure{}\% of the exposure
+recovered), while the two expensive ones are mostly missed
+(R\$\vhdDanfeMeanExposure{} and R\$\vhdMixedMeanExposure{} per defect,
+\vhdDanfeRecallExposure{}\% and \vhdMixedRecallExposure{}\% recovered). And
+within the private-expense narrations the \vhdMixedFound{} of \vhdMixedN{} it
+found are the two smallest: \vhdMixedSubsetsLow{} of the \vhdMixedSubsets{}
+pairs has an exposure that low. That is one of three such looks, on
+\vhdMixedFound{} defects, and no cause is claimed for it. A count of semantic
+defects found therefore overstates what the agent is worth on this slice at the
+registered prices: the same \vhdSemFound{} defects priced at the mean of their
+group would be \vhdSemGainAtMean{} per world, and they are \vhdSemGain{}.
+
+Second, the one slice in the agent's favour, the three semantic classes alone, does
+not rest on a single world, and it does rest on one class and on a scoring choice.
+With each of the \vhdLooN{} worlds left out in turn the point stays between
+\vhdLooPointLo{} and \vhdLooPointHi{} and the lower interval end between
+\vhdLooCiLo{} and \vhdLooCiHi{}; \vhdLooChanged{} deletions change the
+reading. The agent is cheaper in \vhdSemAgentWorlds{} worlds, the floor in
+\vhdSemFloorWorlds{}, \vhdSemTiedWorlds{} tied, and three worlds hold
+\vhdSemTopThreePct{}\% of the agent's leads. The purchase-description class
+alone gives \vhdDanfeOnlyDelta{} \vhdDanfeOnlyCI{}; without it the slice is
+\vhdSemNoDanfeDelta{} \vhdSemNoDanfeCI{}, still \vhdSemNoDanfeVerdict{}, so
+the larger part of the slice's point is that one class. Across the six registered price cells it favours the
+agent in \vhdSemGridSupported{}, is unresolved in \vhdSemGridUnresolved{} and
+favours the floor in \vhdSemGridOpposite{}. The slice charges an arm only for the
+false positives that name a semantic class. An agent cannot be run with its other
+false positives switched off, and with all of them charged the slice reads
+\vhdSemAllFPDelta{} \vhdSemAllFPCI{}, \vhdSemAllFPVerdict{}, at the R\$250
+price and \vhdSemAllFPHighDelta{} \vhdSemAllFPHighCI{},
+\vhdSemAllFPHighVerdict{}, at R\$1{,}500. So the semantic advantage is real as a
+recall difference against a floor with no rule for those wordings, and it is not
+shown to survive the cost of the agent's own false alarms.
+
+Third, the reading ``the floor's pattern stops matching'' was put against the checks
+that could contradict it, and none does. The frozen stamp pattern, read from the
+frozen source, matches \vhdStampOrigMatch{} of the \vhdStampOrigN{} injected
+stamps in the original wording and \vhdStampNewMatch{} of the \vhdStampNewN{}
+reworded ones. Against the tolerant floor of D065 the agent is not ahead in the
+worlds that hold a date-format defect (\vhdTolWithDelta{} \vhdTolWithCI{},
+\vhdTolWithVerdict{}) or in those that do not (\vhdTolWithoutDelta{}
+\vhdTolWithoutCI{}, \vhdTolWithoutVerdict{}). The registered reading also does
+not need all \vhdSwapN{} misses. Scoring the floor with the parser in $k$ of the
+\vhdSwapN{} date-defect worlds and without it in the rest, the registered reading
+is first lost at $k=\vhdSwapLostWorst$ when the largest exposures are parsed first
+and at $k=\vhdSwapLostBest$ when the smallest are, and the point first reaches
+zero at $k=\vhdSwapZeroWorst$ and $k=\vhdSwapZeroBest$
+(Table~\ref{tab:v22h5swap}). A floor that parsed that many of the new stamps would
+leave the cell unresolved; which ones matters, because the exposure behind a stamp
+is unequal. The rewording did not spare the agent either:
+across the two wordings, on different worlds and a different class mix, its recall
+on the semantic classes goes from \vhdOrigSemFound{} of \vhdOrigSemN{}
+(\vhdOrigSemRecallExposure{}\% of the exposure) to \vhdSemFound{} of
+\vhdSemN{} (\vhdSemRecallExposure{}\%). The floor loses all of its recall on
+the reworded classes by construction and the agent loses part of its own; the
+ranking inverts because of the one class where the agent lost nothing and the
+floor's pattern failed. None of this is a registered reading. Every cut here was
+chosen after the registered result and the three post hoc entries above were
+known, the tolerant floor was written by someone who had seen the format, the
+comparison across wordings is unpaired, a count is not a registered endpoint, and
+no false positive was audited by hand.
+
 \begin{table}[!htb]
 \centering\footnotesize
 \vtwotwotable[L{95pt}L{60pt}rrR{28pt}R{28pt}R{28pt}R{28pt}R{45pt}rr]{tables/v22_h5_classes}{H5 by defect class: exposure, true and false positives of
@@ -1911,6 +1990,8 @@ Table~\ref{tab:v22fpcells} & false positives of the agent arms described by prog
 Table~\ref{tab:v22fpbound} & registered contrasts recomputed with a share of the agent's false positives left unpriced (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22fpbound} \\
 Table~\ref{tab:v22robust} & interval method, leave-one-out and trimming of the registered contrasts (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22robust} \\
 Table~\ref{tab:v22texturesens} & texture false-positive count by citation rule and class scope (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22texturesens} \\
+Table~\ref{tab:v22h5ledger} & the H5 cell by defect: counts against exposure, per class (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22h5ledger} \\
+Table~\ref{tab:v22h5swap} & the H5 contrast with the date parser in $k$ of the date-defect worlds (post hoc) & \S\ref{sec:v22} & \pageref{tab:v22h5swap} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -2375,6 +2456,35 @@ subtle slice, as findings / distinct items, under each rule for what counts as
 citing a texture item and each scope for the claimed class. The first reading is
 the one reported in Table~\ref{tab:v22h5texture}.}
 \label{tab:v22texturesens}
+\end{table}
+
+\begin{sidewaystable}[p]
+\centering\footnotesize
+\vtwotwowidetable[L{150pt}rR{48pt}R{34pt}R{34pt}R{48pt}R{52pt}R{52pt}R{52pt}R{40pt}R{52pt}]{tables/v22_h5_depth_ledger}{The H5 cell by defect: counts, exposure and
+recall by count and by exposure for the floor and the agent, per class.}
+\caption{Post hoc (D121): the H5 cell (subtle slice, \texttt{clean}; strong floor
+against the text agent) from a ledger with one entry per injected defect. Exposure
+is the loss of missing that defect alone under the primary profile, BRL. ``Net''
+is agent minus floor: defects found by one arm and not the other, and their
+exposure per world over the \vhdLooN{} worlds. The net exposure of all classes plus the
+difference in false-positive cost is the registered contrast. The date-format
+class is its own row and is not part of the semantic total (registration \S9.1).
+Descriptive (\S9.4).}
+\label{tab:v22h5ledger}
+\end{sidewaystable}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\vtwotwotable[L{50pt}R{112pt}L{62pt}R{112pt}L{62pt}R{48pt}]{tables/v22_h5_depth_swap}{The H5 contrast with the tolerant floor's loss in k of the
+date-defect worlds.}
+\caption{Post hoc (D121): the H5 contrast when the floor is scored with the
+format-tolerant date rule of D065 in $k$ of the \vhdSwapN{} worlds that hold a date-format
+defect and as frozen in the others. The two orders bracket the point of every
+subset of size $k$; the last column is the mean point over all of them. Only the
+first row is a registered reading; the last row is D065. Delta is
+$\mathrm{EL}(\mathrm{floor})-\mathrm{EL}(\mathrm{agent})$, BRL per world,
+percentile 95\% interval; positive means the agent is cheaper.}
+\label{tab:v22h5swap}
 \end{table}
 \fi
 % ===========================================================================

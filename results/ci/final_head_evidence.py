@@ -2,7 +2,9 @@
 
     uv run python results/ci/final_head_evidence.py fetch --wave w8   # needs GITHUB_TOKEN; one observation, all or nothing
     uv run python results/ci/final_head_evidence.py write --wave w8   # re-render the reconciliation from the stored files; no network
-    uv run python results/ci/final_head_evidence.py check             # every pinned wave, no network, never about HEAD
+    uv run python results/ci/final_head_evidence.py check             # every pinned wave, no network; the evidence is never about HEAD
+    uv run python results/ci/final_head_evidence.py check --require-stored   # the same, and a pinned run that is not stored fails
+    uv run python results/ci/final_head_evidence.py fetch --wave w9 --dry-run   # needs GITHUB_TOKEN; every rule of fetch, nothing written
 
 The D107 closing order ends with commits that change results/ci/ only: the receipts are
 run on one commit, and the commits that add them, the closing record and the closure
@@ -47,6 +49,23 @@ It refuses, and writes nothing, when
 pinned commits. It needs no token, reads nothing from HEAD or the working tree outside
 results/ci/final_head/<wave>/, and fails when a stored byte or the rendering moved.
 
+What `check` adds since D157 is about where a pin stands, and that part does read the
+tree it runs in: the table of archived waves in receipt_index.py, the frozen-base record
+and the archive directory of the wave. It is printed by `check` and is in no stored file,
+so FINAL_HEAD_EVIDENCE.json stays a statement about the pinned commits only.
+  - A pinned run that is not stored is `pending` while its wave is not archived: the pin
+    and the slot at the pinned commit are checked, the line says the run is not stored,
+    and the exit code is 0 (2 with --require-stored). It is not evidence and no file is
+    written for it.
+  - Once receipt_index.py holds the wave as archived, a pin without a stored run fails.
+  - An archived wave from REQUIRED_FROM on that has no pin fails: a wave is not archived
+    without the run of its pushed head.
+  - The pinned commit must be the one the archive table and the frozen-base record name
+    for the wave, where they name one, and the copies in the archive directory must be
+    the stored bytes.
+`fetch --dry-run` makes the same requests and applies the same rules as `fetch`, prints
+what would be stored and writes nothing; it stores no evidence and replaces none.
+
 The typed values are FINAL_HEADS below: a branch, a commit id and a run id per wave.
 Everything else that is written is read from the API answer, a stored file or git. The
 token is read from the environment, sent only in the request header and never written.
@@ -88,7 +107,16 @@ FINAL_HEADS = {
     "w8": {"branch": "hillclimb/w8-integrated-malha",
            "final_head": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
            "run_id": 46875658455},
+    # pinned by D157 and not stored by it: the integration that archives wave 9 runs
+    # `fetch` once. Until then `check` reports the wave as pending
+    "w9": {"branch": "hillclimb/w9-integrated-malha",
+           "final_head": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",
+           "run_id": 46926480654},
 }
+# the first wave whose pushed head has a stored run (D145). An archived wave from this
+# one on must have a pin and a stored run; earlier waves keep what the index says of them
+REQUIRED_FROM = 8
+FROZEN_BASES = "results/provenance/frozen_bases.json"
 # tier -> prefix of the artifact the workflow uploads for it (.github/workflows/repro.yml);
 # the commit id follows the prefix
 ARTIFACT_PREFIX = {"extended": "validation-receipt-", "full": "validation-receipt-full-"}
@@ -548,6 +576,152 @@ def outputs(wave: str, ci_dir: Path = HERE) -> tuple[dict, dict[Path, str]]:
                ci_dir / STORE / wave / EVIDENCE_NOTE: render(e)}
 
 
+# ------------------------------------------------------------------ where a pin stands
+
+
+def wave_number(wave: str) -> int:
+    return int(wave[1:])
+
+
+def archived_waves() -> dict:
+    """wave -> the typed archive entry of receipt_index.py (branch, integrated head)."""
+    key = "_malha_final_head_receipt_index"
+    if key not in sys.modules:
+        spec = importlib.util.spec_from_file_location(key, HERE / "receipt_index.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[key] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules[key].ARCHIVE
+
+
+def frozen_base_of_wave(wave: str, root: Path = ROOT) -> str | None:
+    """The commit the frozen-base record names for the wave, None when it names none."""
+    f = root / FROZEN_BASES
+    if not f.is_file():
+        return None
+    for b in json.loads(f.read_text()).get("bases", []):
+        if b.get("wave") == wave_number(wave):
+            return b.get("commit")
+    return None
+
+
+def is_stored(wave: str, ci_dir: Path = HERE) -> bool:
+    """Whether anything is under the wave's directory of the store. A directory that
+    holds a part of an observation is stored and is judged by `evidence`, never pending."""
+    d = ci_dir / STORE / wave
+    return d.is_dir() and any(d.iterdir())
+
+
+def placement(wave: str, ci_dir: Path = HERE, archive: dict | None = None,
+              frozen: str | None = None) -> tuple[dict, list[str]]:
+    """Where the pin of a wave stands in the tree this is run in, and what is wrong with
+    it. Not part of the stored evidence: it reads the archive table, the frozen-base
+    record and the archive directory, which later commits change."""
+    pin = FINAL_HEADS[wave]
+    final = pin["final_head"]
+    archive = archived_waves() if archive is None else archive
+    frozen = frozen_base_of_wave(wave) if frozen is None else frozen
+    a = archive.get(wave)
+    out = {"wave": wave, "archived": a is not None, "stored": is_stored(wave, ci_dir),
+           "frozen_base_commit_of_the_wave": frozen}
+    problems: list[str] = []
+    if frozen is not None and frozen != final:
+        problems.append(f"the pin of {wave} is {final}; {FROZEN_BASES} names {frozen} "
+                        "for the wave")
+    if a is not None:
+        if a.get("integrated_head") != final:
+            problems.append(f"the pin of {wave} is {final}; the archive holds "
+                            f"{a.get('integrated_head')} as its integrated head")
+        if a.get("branch") != pin["branch"]:
+            problems.append(f"the pin of {wave} is on {pin['branch']}; the archive names "
+                            f"{a.get('branch')}")
+        if not out["stored"]:
+            problems.append(f"{wave} is archived and the run of its pushed head is not "
+                            f"stored under {ci.CI_DIR}/{STORE}/{wave}/")
+        problems += archive_copy_problems(wave, ci_dir)
+    return out, problems
+
+
+def archive_copy_problems(wave: str, ci_dir: Path = HERE) -> list[str]:
+    """The archive directory of a wave holds byte copies of the stored observation and
+    receipts (receipt_index.py reads the copy). Nothing is asked of a directory that
+    does not exist: a test's copy of the store has none."""
+    arch, store = ci_dir / wave, ci_dir / STORE / wave
+    if not arch.is_dir() or not (store / FINAL_OBS).is_file():
+        return []
+    bad = []
+    pairs = [(arch / FINAL_OBS, store / FINAL_OBS, True)]
+    pairs += [(arch / FINAL_DIR / Path(p).name, store / FINAL_DIR / Path(p).name, False)
+              for p in ci.ACTIONS_RECEIPTS.values()]
+    for copy, src, required in pairs:
+        name = f"{ci.CI_DIR}/{wave}/{copy.relative_to(arch).as_posix()}"
+        if not copy.is_file():
+            if required:
+                bad.append(f"{name} is absent: the archive holds no copy of the stored "
+                           "observation")
+        elif not src.is_file() or copy.read_bytes() != src.read_bytes():
+            bad.append(f"{name} is not the bytes stored under {ci.CI_DIR}/{STORE}/{wave}/")
+    return bad
+
+
+def coverage_problems(archive: dict | None = None) -> list[str]:
+    """An archived wave from REQUIRED_FROM on without a pin."""
+    archive = archived_waves() if archive is None else archive
+    return [f"{w} is archived and has no pinned final head: the run of its pushed head "
+            f"is neither stored nor checked"
+            for w in sorted(archive, key=wave_number)
+            if wave_number(w) >= REQUIRED_FROM and w not in FINAL_HEADS]
+
+
+def pending(wave: str) -> tuple[str, list[str]]:
+    """The line and the problems of a pin whose run is not stored: the pinned commit and
+    the slot at it are checked from git, nothing else can be."""
+    pin = FINAL_HEADS[wave]
+    final, rid = pin["final_head"], pin["run_id"]
+    if not in_clone(final):
+        return "", [f"commit {final} is not in this clone; nothing about it is claimed"]
+    facts, problems = slot_facts(final)
+    if problems:
+        return "", problems
+    return (f"pending (run {rid} of {final[:12]} is pinned and NOT stored; {wave} is not "
+            f"archived; the slot receipts at that commit were run on "
+            f"{facts['receipts_commit'][:12]}, "
+            f"{len(facts['paths_changed_outside_results_ci'])} path(s) differ outside "
+            f"{ci.CI_DIR}/; `make ci-final-head FINAL_HEAD_WAVE={wave}` stores it)"), []
+
+
+def dry_run(wave: str, api, download, remote_head: str | None, ci_dir: Path = HERE,
+            now: str | None = None, out=print) -> int:
+    """Every request and every rule of `fetch`; what would be stored is printed and
+    nothing is written, whether or not the wave is already stored."""
+    try:
+        obs, files = collect(wave, api, download, remote_head,
+                             now or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    except Refused as exc:
+        for p in exc.problems:
+            out(f"final head dry run: REFUSED ({p})")
+        out("final head dry run: nothing was written")
+        return REFUSED
+    run = next(r for r in obs["runs"] if r["id"] == obs["pinned_run_id"])
+    out(f"final head dry run: run {run['id']} of {obs['commit'][:12]} on {obs['branch']} is "
+        f"{run['status']}/{run['conclusion']} with {len(run['jobs'])} job(s); the branch "
+        f"points at {str(remote_head)[:12]}")
+    for name, data in files.items():
+        r = json.loads(data)
+        t = tests_of(r)
+        stored = ci_dir / STORE / wave / FINAL_DIR / name
+        same = ("not stored" if not stored.is_file()
+                else "equal to the stored bytes" if stored.read_bytes() == data
+                else "NOT the stored bytes")
+        out(f"final head dry run: {name} ({r.get('tier')} tier of {str(r.get('commit'))[:12]}, "
+            f"{sum(s.get('status') == 'passed' for s in r.get('steps', []))} of "
+            f"{len(r.get('steps', []))} steps passed, {t['collected']} tests collected, "
+            f"{t['failed_or_errored']} failed or errored) reconciles with the slot receipt; "
+            f"SHA-256 {sha256(data)}; {same}")
+    out(f"final head dry run: {len(files)} receipt(s) would be stored; nothing was written")
+    return OK
+
+
 # ------------------------------------------------------------------ commands
 
 
@@ -581,10 +755,32 @@ def fetch(wave: str, api, download, remote_head: str | None, ci_dir: Path = HERE
     return OK if not e["problems"] else REFUSED
 
 
-def check(waves: list[str], ci_dir: Path = HERE, out=print) -> int:
+def check(waves: list[str], ci_dir: Path = HERE, out=print, require_stored: bool = False,
+          archive: dict | None = None, coverage: bool = False) -> int:
+    """0 when every wave holds. A pin that is not stored is pending (0, or 2 with
+    require_stored) while the wave is not archived and fails once it is. `coverage` adds
+    the rule that an archived wave from REQUIRED_FROM on has a pin."""
     rc = OK
+    if coverage:
+        for p in coverage_problems(archive):
+            out(f"final head: PROBLEM ({p})")
+            rc = 1
     for wave in waves:
+        where, placed = placement(wave, ci_dir, archive)
+        if not where["stored"] and not where["archived"]:
+            line, bad = pending(wave)
+            for p in placed + bad:
+                out(f"final head {wave}: PROBLEM ({p})")
+            if placed or bad:
+                rc = 1
+                continue
+            out(f"final head {wave}: {line}")
+            if require_stored:
+                out(f"final head {wave}: REFUSED (--require-stored: the run is not stored)")
+                rc = rc or REFUSED
+            continue
         e, texts = outputs(wave, ci_dir)
+        e["problems"] = list(dict.fromkeys(e["problems"] + placed))
         stale = [p.name for p, text in texts.items() if not p.is_file() or p.read_text() != text]
         for p in e["problems"]:
             out(f"final head {wave}: PROBLEM ({p})")
@@ -609,7 +805,7 @@ def main() -> int:
         return REFUSED
     waves = [wave] if wave else list(FINAL_HEADS)
     if cmd == "check":
-        return check(waves)
+        return check(waves, require_stored="--require-stored" in args, coverage=wave is None)
     if cmd == "write":
         rc = OK
         for w in waves:
@@ -636,9 +832,10 @@ def main() -> int:
         ref = subprocess.run(["git", "ls-remote", "origin",
                               f"refs/heads/{FINAL_HEADS[wave]['branch']}"], cwd=ROOT,
                              capture_output=True, text=True, check=False).stdout.split()
-        return fetch(wave, lambda path: ci.api(path, token),
-                     lambda artifact_id: ci.download_artifact(artifact_id, token),
-                     ref[0] if ref else None)
+        return (dry_run if "--dry-run" in args else fetch)(
+            wave, lambda path: ci.api(path, token),
+            lambda artifact_id: ci.download_artifact(artifact_id, token),
+            ref[0] if ref else None)
     print(__doc__.split("\n\n")[0])
     return REFUSED
 

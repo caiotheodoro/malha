@@ -6,6 +6,7 @@ import importlib.util
 import itertools
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -235,7 +236,36 @@ def test_observation_verdicts(monkeypatch):
     assert "Bearer" not in json.dumps(obs)
 
 
-def test_committed_receipts_and_observation_are_well_formed_and_carry_no_token():
+def _tier_steps_at(commit: str, tier: str, tmp: Path) -> list[str]:
+    """The step names of a tier in scripts/ci_validate.py as committed at `commit`: the
+    list the run that wrote a receipt had. A receipt in the slot is of an earlier commit
+    until the closing run replaces it, and a tier may have gained a step since (D157).
+    A commit that is not in this clone has no list to read, and the list of this tree
+    is required, as it was for every receipt before D157."""
+    blob = subprocess.run(["git", "show", f"{commit}:scripts/ci_validate.py"], cwd=ROOT,
+                          capture_output=True, check=False)
+    if blob.returncode != 0:
+        return [s[0] for s in ci.TIERS[tier]]
+    path = tmp / f"ci_validate_{commit[:12]}" / "scripts" / "ci_validate.py"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(blob.stdout)
+    spec = importlib.util.spec_from_file_location(f"_ci_validate_at_{commit[:12]}", path)
+    old = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(old)
+    return [s[0] for s in old.TIERS[tier]]
+
+
+def test_a_receipt_of_an_earlier_step_list_is_held_to_the_list_of_its_own_commit(tmp_path):
+    """The rule above can fail: the list read at a commit is that commit's, not this
+    tree's, and a receipt with a step more or fewer than its own commit had differs."""
+    final = "105bd1d23a34f2f1c70e3432e164fea6f81a737d"      # the wave-8 pushed head
+    then = _tier_steps_at(final, "extended", tmp_path)
+    now = [s[0] for s in ci.TIERS["extended"]]
+    assert "ci_final_head_check" in now and "ci_final_head_check" not in then
+    assert _tier_steps_at("1" * 40, "extended", tmp_path) == now
+
+
+def test_committed_receipts_and_observation_are_well_formed_and_carry_no_token(tmp_path):
     """Whatever the committed files say, they say it in the shape `check` reads.
     A red or stale receipt is allowed to exist: it is reported, not hidden."""
     for rel in ci.RECEIPTS:
@@ -244,7 +274,11 @@ def test_committed_receipts_and_observation_are_well_formed_and_carry_no_token()
             continue
         r = json.loads(rp.read_text())
         assert r["tier"] in ci.TIERS and re.fullmatch(r"[0-9a-f]{40}", r["commit"])
-        assert [s["step"] for s in r["steps"]] == [s[0] for s in ci.TIERS[r["tier"]]]
+        steps = [s["step"] for s in r["steps"]]
+        assert steps == _tier_steps_at(r["commit"], r["tier"], tmp_path), rel
+        if r["content_tree_sha256"] == ci.content_tree_sha256("HEAD"):
+            # a receipt about this tree was written by this step list
+            assert steps == [s[0] for s in ci.TIERS[r["tier"]]], rel
         assert r["all_steps_passed"] == (all(s["status"] == "passed" for s in r["steps"])
                                          and r["tree_clean_before"] and r["tree_clean_after"])
         assert str(Path.home()) not in rp.read_text()

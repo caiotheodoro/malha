@@ -87,6 +87,11 @@ EXTENDED = [
      ["uv", "run", "python", "scripts/v22_missing_cells.py", "plan", "--check"], []),
     ("missing_cells_backtest_check",
      ["uv", "run", "python", "scripts/v22_missing_cells_backtest.py", "--check"], []),
+    # D157: the stored hosted run of the pushed head of each pinned wave, and that no
+    # wave is archived without one. From stored files and git objects, no network, so it
+    # needs the full history the frozen gate needs. It was reached only through
+    # tests/test_final_head_evidence.py before; as a step, a receipt names it
+    ("ci_final_head_check", ["make", "ci-final-head-check"], []),
 ]
 # needs a TeX installation, and the package hash depends on the installed plainnat.bst
 # (D075), so it is its own tier. The workflow runs it in a second job on the Ubuntu

@@ -22,7 +22,7 @@ summary names every failing and skipped test.
 |---|---|
 | `validate` | the four prerequisites of `make validate`, in order (`tests/test_ci_validate.py` holds the equality) |
 | `repro` | plus `make frozen-gate`, `make repro-v22`, `make repro-pool` |
-| `extended` | plus `make export-check`, `make realism-check`, the two missing-cells `--check` commands |
+| `extended` | plus `make export-check`, `make realism-check`, the two missing-cells `--check` commands, `make ci-final-head-check` (D157) |
 | `full` | plus `make arxiv-check` and `make paper-preflight-check` (both compile the paper) |
 
 Why the second job is on another Ubuntu release: the arXiv package hash depends
@@ -238,10 +238,41 @@ with the slot receipt of the same tier on contents, steps, tests collected
 and frozen base. `make ci-final-head-check` repeats those rules from the
 stored files and from git objects of the pinned commits, with no network;
 `results/ci/final_head/<wave>/FINAL_HEAD_EVIDENCE.md` is its rendering. The check is in
-the test suite (`tests/test_final_head_evidence.py`) and is no step of a
-tier. The stored run is reported beside the closing record: it is not a
+the test suite (`tests/test_final_head_evidence.py`) and, since D157, is the
+last step of the `extended` tier, so both hosted jobs run it and a receipt
+names it. The stored run is reported beside the closing record: it is not a
 receipt of the wave, the record is not rendered from it, and it does not
 archive the wave.
+
+What the step holds for a wave after the first stored one (D157). A pin can
+be in the script before its run is stored: `make ci-final-head-check` then
+prints the wave as `pending`, says the run is not stored, checks the pinned
+commit and the slot at it from git, and exits 0 only while
+`results/ci/receipt_index.py` does not hold the wave as archived
+(`STRICT=1` fails while pending too). Once the wave is archived the same
+command fails until the run is stored, and an archived wave from wave 8 on
+that has no pin fails as well: a wave is not archived without the run of its
+pushed head. The pinned commit must be the one the archive table and
+`results/provenance/frozen_bases.json` name for the wave where they name
+one, and the copies under `results/ci/<wave>/` must be the stored bytes.
+This part reads the tree it runs in and is in no stored file; the stored
+evidence stays a statement about the pinned commits. A pending line is not
+evidence. `make ci-final-head-dry-run FINAL_HEAD_WAVE=<wave>` makes the
+requests of `make ci-final-head` and applies its rules, prints what would be
+stored, and writes nothing.
+
+A tier that gains a step leaves the receipts in the slot one step short
+until the next closing run replaces them. `tests/test_ci_validate.py` holds
+each committed receipt to the step list `scripts/ci_validate.py` had at the
+commit the receipt names, and to the list of this tree when the receipt is
+about this tree's contents; whether a receipt is current is still
+`make ci-receipt-check`, which compares contents and is unchanged.
+
+Order for the integration that archives a wave: `make ci-final-head-dry-run
+FINAL_HEAD_WAVE=<wave>`, then `make ci-final-head FINAL_HEAD_WAVE=<wave>`
+(one observation, all or nothing), commit `results/ci/final_head/<wave>/`,
+archive the wave with byte copies of the observation and receipts as wave 8
+was, then `make ci-final-head-check`.
 
 ## Reading a skip count (D127)
 

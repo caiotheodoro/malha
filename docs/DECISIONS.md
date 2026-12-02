@@ -6336,3 +6336,116 @@ the commits that add `results/v3x_seed521/ADOPTION.json` (the note and D110
 then read "pending" again), `results/v22/WRITERS.json` of this wave (D115
 then reads as the lane wrote it and `make writers-check` fails), and the
 wave-6 entry of `results/ci/closing_record.py` with its test change.
+
+## D121 (wave-7 lane `adversarial-paper-provenance-review`) — POST HOC: the registered v2.2 rows are priced on the revenue fixed before injection, not on the `receita_bruta_periodo` the contract and the paper name; the two figures are measured against each other; one sentence of D110 is corrected against its own artifact (2026-12-01)
+
+Post-freeze entry, exploratory. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. No committed row, gate file or registered
+point, interval, decision or status changes, and no agent was run. Every
+figure is a field of `results/v22/posthoc_revenue_base/revenue_base.json`,
+written by `scripts/posthoc_revenue_base.py`; the artifact is cited instead
+of the value. If the integration renumbers this entry, the lane name in the
+heading is what the script, the test and the artifact refer to.
+
+This entry authorises one addition outside the frozen paths: that script,
+its three outputs, its test, two Makefile targets, and the wording below in
+the paper, the README and `docs/RED-TEAM.md`.
+
+- **What was wrong in the paper.** The loss-model paragraph of
+  `paper/malha.tex` said the revenue of the fine table is
+  `receita_bruta_periodo`, the name `CONTRACTS.md` uses. The runner that
+  produced every v2, v2.1 and v2.2 row reads another field (`sources` in the
+  artifact gives file and line for each statement, checked as substrings of
+  the files as they are):
+  - `world.json` `truth_fields.receita_bruta` is the sales the generator
+    simulated, fixed before defect injection. The registered runner prices on
+    it.
+  - `truth/company.json` `receita_bruta_periodo` is re-derived from the ledger
+    after injection. `malha eval` and `malha rollout` in the frozen CLI price
+    on it, and so does `scripts/v3x_adoption.py`.
+- **What was measured.** The registered worlds of the two regenerated pools
+  are rebuilt in memory by the frozen generator and must equal the committed
+  rows on signature, generator version, defect list and revenue
+  (`worlds.*.worlds_equal_to_the_committed_rows`). Every committed row of
+  those pools is reproduced to the cent on the first figure
+  (`committed_neutral_loss_reproduced_on_the_registered_figure`) and repriced
+  on the second with the registered matching.
+  - Worlds where the figures differ:
+    `worlds.*.worlds_where_the_two_figures_differ`, with seed, both values and
+    the injected classes in `differing_worlds`.
+  - Injected defects whose miss price depends on the choice, and their pricing
+    basis: `injected_defects.*`.
+  - Committed rows that move, by arm and noise: `committed_rows.*`.
+  - The five registered primary contrasts on each figure:
+    `hypotheses.*.same_reading_as_registered`. The build fails if one changes
+    (`guards`), so the sentence "no registered reading depends on the choice"
+    is a condition of the artifact existing, not a transcription.
+- **What is not decided.** Which figure the article means. The statute says
+  the revenue of the period the bookkeeping refers to; whether that is what
+  the company earned or what its defective books state is a legal judgment
+  not made here and not reviewed by a tax professional. Neither pricing is
+  called correct, the registered rows stay as they are, and the contract is
+  not edited.
+- **Correction to D110, against its own artifact.** D110 has two bullets
+  that cannot both stand. One says the anchor does not hold. A later one
+  says "The frozen side of the comparison reproduces the committed clean rows
+  (`X1_anchor`); without that the evidence ground would not be read." In
+  `results/v3x_seed521/ADOPTION.json`, `retroactive_readings.X1_anchor` is
+  false and `decision_by_rule.retroactive_use.on_evidence` is "not
+  interpreted". The second sentence is withdrawn. What D110 lists under "on
+  evidence" in that bullet (`committed_rows_census`, the direction counts,
+  the pre-pass rows) is measured and stays in the artifact, but by the rule
+  written before the build it is not a ground for the verdict: the rejection
+  of retroactive use rests on D056 alone, as D110's other bullet says. D110
+  is not edited; this paragraph is the correction.
+- **The cause D110 and D120 left open.** D110 says the cause of the
+  unreproduced anchor rows "is not established here". The wave-6 verifier
+  established it by replaying seed 658: the adoption script priced its
+  rebuilt rows on the post-injection figure, and the committed rows are
+  priced on the other. This entry adds a committed check consistent with
+  that: the clean rows of that script's arms that move between the two
+  figures are, arm by arm and pool by pool, as many as the rows it did not
+  reproduce (`seed521_adoption_anchor.*.counts_equal_arm_by_arm`). That is a
+  count match, not a replay of that build; the replay is the verifier's and
+  is not repeated in the tree.
+- **`scripts/v3x_adoption.py` is not changed here.** It is one of the files
+  the adoption protocol hashes, and the protocol was committed before the
+  build so that the rule could not follow the result. Changing the revenue
+  field and rebuilding would make `X1_anchor` true and turn "not interpreted"
+  into a reading, after the result was seen. Doing that needs its own dated
+  entry that says the hashed file changed and labels the rebuilt readings as
+  obtained after the first build; it is left to a lane whose subject is that
+  build. Until then `ADOPTION.json` stands as built, and its
+  `X1_anchor: false` is read as an input mismatch of that script, not as
+  evidence that the registered pool fails to rebuild.
+- **What a reader of the README gets.** The 60-second commands score with
+  `malha eval`. On a registered world where the figures differ and an arm
+  misses a defect priced on revenue, they return a loss that is not the
+  committed one. The README now says so.
+
+Not done, and not claimed:
+
+- The legacy pool (generator 2.0; the v2 and v2.1 tables and the legacy rows
+  of v2.2). It is priced by the same runner on the same field; its worlds are
+  not rebuilt here.
+- The v1 tables, which came from `malha rollout` and therefore from the
+  other figure. They are not repriced.
+- The per-arm loss levels of the v2.2 tables on the second figure. Only the
+  five registered primary contrasts are recomputed.
+- Any change to the frozen CLI, the frozen loss or the contract.
+
+Tests: `tests/test_posthoc_revenue_base.py` (one test rebuilds the worlds,
+about a minute). `make revenue-base-check` fails on drift.
+
+Reversal clause: if a clone does not rebuild the artifact
+(`scripts/posthoc_revenue_base.py --check`), the figures and the paper's
+sentence are withdrawn for that clone's platform. If a later dated entry
+corrects `scripts/v3x_adoption.py` and rebuilds `ADOPTION.json`, the guard on
+`seed521_adoption_anchor` is to be re-read against the new file in that
+entry. If an owner's dated entry names one figure as the contract's, the
+sentence in the paper is replaced by that statement and the registered rows
+are still not rewritten. Removing the script, its outputs, the test, the two
+Makefile targets, the `\input` line and the sentences in the paper, the
+README and `docs/RED-TEAM.md` restores the previous state; no registered
+artifact depends on them.

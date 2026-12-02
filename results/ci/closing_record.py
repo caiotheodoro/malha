@@ -78,7 +78,7 @@ WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
 ARCHIVED = frozenset(w for w, (_, ref, _) in WAVES.items() if ref != "HEAD")
 # open wave -> the integrated head as it was pushed and as its verifier read it (D132).
 # The record is compared with this commit; nothing about it is typed in the record.
-PUSHED_HEAD: dict[str, str] = {}
+PUSHED_HEAD: dict[str, str] = {"w8": "9b19a556e4577d35ab46cfd1f904c65e715c8cdd"}
 # archived wave -> the same commit for a record that was rendered with those sentences
 # while its wave was open. They are recomputed against the commit the record is pinned
 # to, so they do not move with HEAD (D141). Waves 4 and 5 have no such sentences.
@@ -113,7 +113,10 @@ def archived_head_facts(wave: str) -> dict:
 
 
 def _head_facts(wave: str, pushed: str, ref: str) -> dict:
-    out = WAVES[wave][2].relative_to(ROOT).as_posix()
+    path = WAVES[wave][2]
+    # a record rendered outside the repository (a scratch rendering, as a test makes) is
+    # in no commit: it is named by its own path, and git answers that no commit holds it
+    out = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.as_posix()
     facts: dict = {"pushed_head": pushed, "record": out, "in_clone": False}
     if _git("cat-file", "-e", f"{pushed}^{{commit}}").returncode != 0:
         return facts

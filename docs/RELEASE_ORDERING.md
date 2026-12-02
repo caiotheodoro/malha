@@ -58,13 +58,16 @@ What remains outside any check: a person who runs the pinned CLI by hand, or cal
 
 ## The problem this closes
 
-Five kinds of committed file are written *about* a commit and so cannot be part of it:
+Six kinds of committed file are written *about* a commit and so cannot be part of it
+(the closure record is the sixth and sits in the last layer; the offline proof became
+a layer in D155):
 
 | layer | paths | written by | may name |
 |---|---|---|---|
 | index | `release/` | `make release-refresh` | the source commit |
 | preflight | `paper/arxiv/PREFLIGHT.json`, `docs/PAPER_PREFLIGHT.md` | `make paper-preflight` | the source commit, as each index quotes it |
 | cross_gzip | `results/release/hf_cross_gzip.json`, `docs/HF_CROSS_GZIP.md` | `make hf-cross-gzip` | the source commit and the hashes of the builder scripts |
+| offline_proof | `results/release/hf_offline_proof.json`, `docs/HF_OFFLINE_PROOF.md` | `make hf-offline-proof` | the source commit and the hashes of the builder scripts |
 | ci | `results/ci/` | `make ci-receipt`, `make ci-fetch`, `make release-close` | the hash of the tree without `results/ci/` |
 
 Every other tracked path is *source*. D098 recorded that at the wave-4 head no two of
@@ -107,6 +110,14 @@ between steps; it prints the next command.
 1. **Index.** `make release-refresh` at S. Commit `release/` alone.
 2. **Preflight.** `make paper-preflight` (needs TeX). Commit the two preflight files.
 3. **Cross-gzip receipt.** `make hf-cross-gzip`. Commit the receipt and its note.
+
+   3b. **Offline proof (D155).** `make hf-offline-proof`. Commit the receipt and its
+   note. It builds the folder twice from S, audits it against git without the
+   builder's `verify`, replays the dry run and runs the stale-state rows; it uploads
+   nothing and reads no token. The layer holds when the package section was measured
+   from S, the audited folder was found identical to the committed index, and the
+   receipt's own check passes with the builders HEAD has. The later steps keep their
+   numbers.
 4. **CI receipts.** Push. `make ci-receipt CI_TIER=full` on a machine with TeX; wait for
    both jobs of the workflow at the pushed head; `make ci-fetch`. Commit `results/ci/`
    alone (`docs/CI-COVERAGE.md`, "Closing a branch head"). `make release-order` now
@@ -187,7 +198,7 @@ the verdict is still `make release-order`, and the gate is still
 | `make closure-run CLOSURE_WAVE=w8 CLOSURE_FLAGS=--push` | runs the steps from where HEAD stands, one commit per step of that step's paths only; stops at the first refusal or block |
 | `make closure-verify CLOSURE_WAVE=w8` | runs the gates of a closed head, read-only |
 
-Its steps, in order: `index`, `preflight`, `cross_gzip` (steps 1 to 3); `slot` (the
+Its steps, in order: `index`, `preflight`, `cross_gzip`, `offline_proof` (steps 1 to 3b); `slot` (the
 committed top-level receipts are archived byte for byte or already about HEAD, so
 nothing is lost when they are overwritten); `pushed` (origin holds these contents, so
 the hosted jobs run on them); `local_receipt` (`make fresh-receipt CI_TIER=full`);

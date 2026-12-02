@@ -53,6 +53,19 @@ def step_cross_gzip(repo: Path, src: str) -> None:
     commit(repo, "cross-gzip receipt")
 
 
+def proof_receipt(src: str, **package) -> dict:
+    return {"uploaded": False, "package": {
+        "source": {"commit": src},
+        "against_the_committed_index": {"verdict": "identical", "commit_invariant_equal": True},
+        **package}}
+
+
+def step_offline_proof(repo: Path, src: str) -> None:
+    write(repo, ro.OFFLINE_PROOF, proof_receipt(src))
+    write(repo, ro.OFFLINE_PROOF_NOTE, "rendered\n")
+    commit(repo, "offline proof")
+
+
 def step_ci(repo: Path, src: str) -> None:
     head = ro.git("rev-parse", "HEAD", repo=repo)
     for rel, tier in zip(ro.ci.RECEIPTS, ("full", "extended", "full"), strict=True):
@@ -64,7 +77,7 @@ def step_ci(repo: Path, src: str) -> None:
 
 
 STEPS = {"index": step_index, "preflight": step_preflight, "cross_gzip": step_cross_gzip,
-         "ci": step_ci}
+         "offline_proof": step_offline_proof, "ci": step_ci}
 
 
 @pytest.fixture
@@ -96,7 +109,7 @@ def test_each_derived_path_is_in_exactly_one_layer_and_this_branch_keeps_the_inv
                                      "results/release/other.json", "paper/arxiv/MANIFEST.json")] \
         == [None] * 5
     assert ro.layer_of(ro.CLOSURE) == "ci" and all(ro.layer_of(p) == "index" for p in ro.PUBLICATION)
-    assert ro.LAYER_NAMES == ("index", "preflight", "cross_gzip", "ci")
+    assert ro.LAYER_NAMES == ("index", "preflight", "cross_gzip", "offline_proof", "ci")
 
 
 def test_walking_the_order_closes_the_head_and_names_the_next_command_on_the_way(source):
@@ -129,16 +142,17 @@ def test_a_source_change_makes_the_head_stale_and_sends_it_back_to_the_index(clo
     assert not holds(s)["ci"]                                 # and the receipts are about another tree
 
 
-@pytest.mark.parametrize("redo", ["index", "preflight", "cross_gzip"])
+@pytest.mark.parametrize("redo", ["index", "preflight", "cross_gzip", "offline_proof"])
 def test_redoing_a_layer_reopens_the_receipts_written_after_it(closed, redo):
     repo, src = closed
     rel = {"index": f"{HF}/README.md", "preflight": "docs/PAPER_PREFLIGHT.md",
-           "cross_gzip": ro.cg.NOTE}[redo]
+           "cross_gzip": ro.cg.NOTE, "offline_proof": ro.OFFLINE_PROOF_NOTE}[redo]
     write(repo, rel, "rewritten\n")
     commit(repo, f"{redo} again")
     s = ro.status(repo)
     assert s["verdict"] == "open" and s["source_paths_changed_since"] == []
-    assert holds(s) == {"index": True, "preflight": True, "cross_gzip": True, "ci": False}
+    assert holds(s) == {"index": True, "preflight": True, "cross_gzip": True,
+                        "offline_proof": True, "ci": False}
     step_ci(repo, src)
     assert ro.status(repo)["verdict"] == "closed"
 
@@ -150,7 +164,8 @@ def test_an_index_rebuilt_from_a_later_commit_is_not_covered_by_the_older_receip
     step_index(repo, later)
     s = ro.status(repo)
     assert s["source_commit"] == later and s["verdict"] == "open"
-    assert holds(s) == {"index": True, "preflight": False, "cross_gzip": False, "ci": False}
+    assert holds(s) == {"index": True, "preflight": False, "cross_gzip": False,
+                        "offline_proof": False, "ci": False}
     assert s["next_step"] == "make paper-preflight"
     assert any("not from the index's commit" in p for r in s["layers"] for p in r["problems"])
 
@@ -389,7 +404,7 @@ def test_fresh_is_current_at_a_closed_head_while_the_first_reading_still_says_no
     f = ro.fresh(repo, env=no_credential(tmp_path))
     assert f["answer"] == "current" and f["reasons"] == [] and f["source_commit"] == src
     assert f["authority"] == {"command": "make release-order", "verdict": "closed", "next_step": None}
-    assert set(f["later_layer_paths_changed_since"]) == {"cross_gzip", "ci"}
+    assert set(f["later_layer_paths_changed_since"]) == {"cross_gzip", "offline_proof", "ci"}
     st = f["strict_d095"]                                     # D095's first reading, kept and labelled
     assert st["fresh"] is False and st["is_a_verdict"] is False
     assert st["later_layer_paths_it_counts"] == sorted(

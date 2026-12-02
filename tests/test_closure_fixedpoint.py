@@ -36,7 +36,8 @@ WAVE, BRANCH, ME = "w9", "main", "integrator-a"
 LEDGER, OUTCOME, REPORT = fx.ledger_path(WAVE), fx.outcome_path(WAVE), fx.report_path(WAVE)
 REGISTRY_TEXT = '"""a stand-in for closing_record.py"""\nPUSHED_HEAD: dict[str, str] = {}\nX = 1\n'
 PUSH = "push origin HEAD:refs/heads/main"
-CALLS = ["make release-refresh", "make paper-preflight", "make hf-cross-gzip", PUSH, PUSH,
+CALLS = ["make release-refresh", "make paper-preflight", "make hf-cross-gzip", "make hf-offline-proof",
+         PUSH, PUSH,
          "make fresh-receipt", "make ci-fetch", "results/ci/closing_record.py --wave w9",
          "make release-close"]
 
@@ -138,12 +139,14 @@ def test_the_order_closes_once_and_a_second_call_is_a_no_op(world):
     made = ro.git("rev-list", "--reverse", f"{start}..HEAD", repo=repo).split()
     layers = [{ro.layer_of(p) for p in ro.git("show", "--name-only", "--format=", c, repo=repo).split()}
               for c in made]
-    assert layers == [{"ci"}, {"index"}, {"preflight"}, {"cross_gzip"}, {"ci"}, {"ci"}, {"ci"}]
+    assert layers == [{"ci"}, {"index"}, {"preflight"}, {"cross_gzip"}, {"offline_proof"}, {"ci"}, {"ci"},
+                      {"ci"}]
     assert ro.source_digest(start, repo) == ro.source_digest("HEAD", repo)
-    # the entry is the commit origin held after step 3, not the commit that carries it
+    # the entry is the commit origin held after step 3b (the offline proof, D155), not the
+    # commit that carries it
     entry = registry(world)[WAVE]
-    assert entry == made[3] and world.remote == made[4]
-    assert fx.registry_at(repo, entry) == {} and fx.registry_at(repo, made[4]) == {WAVE: entry}
+    assert entry == made[4] and world.remote == made[5]
+    assert fx.registry_at(repo, entry) == {} and fx.registry_at(repo, made[5]) == {WAVE: entry}
     # the step-5 record names the outcome and the ledger by hash
     named = json.loads((repo / ro.CLOSURE).read_text())["layer_files_sha256"]["ci"]
     assert named[OUTCOME] == fx.sha256((repo / OUTCOME).read_bytes())
@@ -349,6 +352,7 @@ def test_a_hosted_run_that_completed_without_success_fails_the_walk_and_a_pendin
 
 
 @pytest.mark.parametrize("cmd,step", [("make release-refresh", "index"), ("make hf-cross-gzip", "cross_gzip"),
+                                      ("make hf-offline-proof", "offline_proof"),
                                       ("make release-close", "release_close")])
 def test_any_failed_command_of_the_order_is_a_row_and_closes_nothing(world, cmd, step):
     world.red.add(cmd)
@@ -366,9 +370,9 @@ def test_any_failed_command_of_the_order_is_a_row_and_closes_nothing(world, cmd,
 # ---------------------------------------------------------------- one pushed-head entry
 
 def test_the_entry_is_made_once_and_is_pushed_before_any_receipt_is_run(world):
-    for name in ("index", "preflight", "cross_gzip"):
+    for name in ("index", "preflight", "cross_gzip", "offline_proof"):
         assert go(world, execute=True)[0] in (fx.BLOCKED, fx.OPEN)     # no --push: stops at `pushed`
-    assert st(world)["next"] == "pushed" and world.calls[-1] == "make hf-cross-gzip"
+    assert st(world)["next"] == "pushed" and world.calls[-1] == "make hf-offline-proof"
     world.remote = pushed = head(world.repo)                           # someone pushed it
     rc, out = go(world, execute=True)
     assert rc == fx.BLOCKED and "blocked at `entry_pushed`" in out and "red on a head without it" in out

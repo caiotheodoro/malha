@@ -1,0 +1,980 @@
+{
+ "cross_pattern_control": {
+  "n_pairings": 20,
+  "n_rejected": 20,
+  "ok": true,
+  "pairings_not_rejected": [],
+  "what": "the expectations of each two-rater pattern applied to the outcome of each other one; every pairing must be rejected"
+ },
+ "decision": "D131",
+ "estimator_reuse": {
+  "functions_put_back_after_the_run": true,
+  "n_calls": {
+   "cell_stats": 12,
+   "forgiven_contrasts": 12
+  },
+  "n_computed": {
+   "cell_stats": 1,
+   "forgiven_contrasts": 1
+  },
+  "steps_reused": [
+   "cell_stats",
+   "forgiven_contrasts"
+  ],
+  "what": "the estimator's steps that take no verdict are computed once per distinct argument list (keyed by a hash of the arguments) and reused within this run; the step that reads the sheets runs every time; the estimator's file is not edited"
+ },
+ "evidential_status": "a program took the review's steps on placeholder codes in a temporary directory that no longer exists. It holds no verdict, is not a review, and says nothing about any claim, any arm or how a person fares with the instrument",
+ "files_opened": {
+  "by_phase": {
+   "closure": {
+    "forbidden_files_hashed_as_bytes_by_the_pin_check": [
+     {
+      "file": "results/v22/fp_audit/fp_population.jsonl",
+      "mode": "r",
+      "opened_from": "fp_protocol.issued_now < fp_protocol.pin_problems < fp_protocol.close"
+     },
+     {
+      "file": "results/v22/fp_audit/fp_population.jsonl",
+      "mode": "r",
+      "opened_from": "fp_protocol.issued_now < fp_protocol.protocol_sha256 < fp_protocol.close"
+     },
+     {
+      "file": "results/v22/fp_audit/sheets/key.csv",
+      "mode": "r",
+      "opened_from": "fp_protocol.issued_now < fp_protocol.pin_problems < fp_protocol.close"
+     },
+     {
+      "file": "results/v22/fp_audit/sheets/key.csv",
+      "mode": "r",
+      "opened_from": "fp_protocol.issued_now < fp_protocol.protocol_sha256 < fp_protocol.close"
+     }
+    ],
+    "forbidden_files_opened_any_other_way": [],
+    "n_files_opened": 255,
+    "n_files_opened_by_directory": {
+     "docs": 3,
+     "results/v22/fp_audit": 1,
+     "results/v22/fp_audit/blind_view": 4,
+     "results/v22/fp_audit/evidence": 221,
+     "results/v22/fp_audit/instrument": 2,
+     "results/v22/fp_audit/protocol": 1,
+     "results/v22/fp_audit/rehearsal": 11,
+     "results/v22/fp_audit/sheets": 3,
+     "scripts": 9
+    },
+    "n_forbidden_files_hashed_as_bytes_by_the_pin_check": 2,
+    "n_forbidden_files_opened_any_other_way": 0
+   },
+   "estimate": {
+    "forbidden_files_hashed_as_bytes_by_the_pin_check": [],
+    "forbidden_files_opened_any_other_way": [
+     {
+      "file": "results/v22/episodes_frontier.jsonl",
+      "mode": "r",
+      "opened_from": "build_v22_registered.load_pool_rows < build_v22_fp_audit.load_rows < build_v22_fp_audit.build"
+     },
+     {
+      "file": "results/v22/episodes_frontier.jsonl",
+      "mode": "r",
+      "opened_from": "build_v22_tables.sha256_file < build_v22_fp_audit.build"
+     },
+     {
+      "file": "results/v22/episodes_v22.jsonl",
+      "mode": "r",
+      "opened_from": "build_v22_registered.load_pool_rows < build_v22_fp_audit.load_rows < build_v22_fp_audit.build"
+     },
+     {
+      "file": "results/v22/episodes_v22.jsonl",
+      "mode": "r",
+      "opened_from": "build_v22_tables.sha256_file < build_v22_fp_audit.build"
+     }
+    ],
+    "n_files_opened": 4,
+    "n_files_opened_by_directory": {
+     "results/v22": 3,
+     "results/v22/merged": 1
+    },
+    "n_forbidden_files_hashed_as_bytes_by_the_pin_check": 0,
+    "n_forbidden_files_opened_any_other_way": 2
+   },
+   "intake": {
+    "forbidden_files_hashed_as_bytes_by_the_pin_check": [],
+    "forbidden_files_opened_any_other_way": [],
+    "n_files_opened": 3,
+    "n_files_opened_by_directory": {
+     "results/v22/fp_audit/evidence": 1,
+     "results/v22/fp_audit/sheets": 2
+    },
+    "n_forbidden_files_hashed_as_bytes_by_the_pin_check": 0,
+    "n_forbidden_files_opened_any_other_way": 0
+   },
+   "lock_and_reconciliation": {
+    "forbidden_files_hashed_as_bytes_by_the_pin_check": [],
+    "forbidden_files_opened_any_other_way": [],
+    "n_files_opened": 3,
+    "n_files_opened_by_directory": {
+     "results/v22/fp_audit/evidence": 1,
+     "results/v22/fp_audit/sheets": 2
+    },
+    "n_forbidden_files_hashed_as_bytes_by_the_pin_check": 0,
+    "n_forbidden_files_opened_any_other_way": 0
+   },
+   "rater": {
+    "forbidden_files_hashed_as_bytes_by_the_pin_check": [],
+    "forbidden_files_opened_any_other_way": [],
+    "n_files_opened": 3,
+    "n_files_opened_by_directory": {
+     "results/v22/fp_audit/evidence": 1,
+     "results/v22/fp_audit/sheets": 2
+    },
+    "n_forbidden_files_hashed_as_bytes_by_the_pin_check": 0,
+    "n_forbidden_files_opened_any_other_way": 0
+   }
+  },
+  "controls": [
+   {
+    "expected": "flagged",
+    "id": "C01",
+    "observed": "flagged",
+    "ok": true,
+    "open": "the key opened by this script, nothing read"
+   },
+   {
+    "expected": "flagged",
+    "id": "C02",
+    "observed": "flagged",
+    "ok": true,
+    "open": "a `truth/defects.json` path opened"
+   },
+   {
+    "expected": "flagged",
+    "id": "C03",
+    "observed": "flagged",
+    "ok": true,
+    "open": "the key hashed as bytes by a function other than the pin check"
+   },
+   {
+    "expected": "let through as hashed bytes",
+    "id": "C04",
+    "observed": "let through as hashed bytes",
+    "ok": true,
+    "open": "the pin check of D116 (hashes every issued file)"
+   }
+  ],
+  "estimate_was_seen_opening_the_episode_rows": true,
+  "how": "a Python audit hook on `open`, switched on for one pattern (`mixed`), which runs first in the process; paths under the repository; for a forbidden file the mode and the calling functions of scripts/ are kept",
+  "must_not_open": [
+   "results/v22/fp_audit/REPORT.md",
+   "results/v22/fp_audit/blind_view/BLIND_VIEW_AUDIT.json",
+   "results/v22/fp_audit/blind_view/BLIND_VIEW_AUDIT.md",
+   "results/v22/fp_audit/blinding/BLINDING_AUDIT.json",
+   "results/v22/fp_audit/blinding/BLINDING_AUDIT.md",
+   "results/v22/fp_audit/fp_audit.json",
+   "results/v22/fp_audit/fp_population.jsonl",
+   "results/v22/fp_audit/sheets/key.csv",
+   "the episode rows the estimator reads (results/v22/episodes_frontier.jsonl, results/v22/episodes_v22.jsonl)",
+   "any path with a `truth` directory",
+   "any defects.json or world.json"
+  ],
+  "no_step_before_the_estimate_opened_one_other_than_to_hash_it": true,
+  "ok": true,
+  "phases": {
+   "closure": "closure (S13)",
+   "estimate": "scripts/build_v22_fp_audit.py reading the temporary directory (S14)",
+   "intake": "intake check (S09)",
+   "lock_and_reconciliation": "lock, worksheet, reconciliation check (S10 to S12)",
+   "rater": "review loop, attestation, origin guess (S05 to S08)"
+  },
+  "phases_in_which_the_pin_check_hashed_the_key": [
+   "closure"
+  ],
+  "rater_opened_no_forbidden_file_in_any_way": true,
+  "rule": "before the estimate no step may open one of these, with one exception that is counted apart and allowed to the coordinator's steps only: `fp_protocol.issued_now` opening the key or the population for reading, to compare the hash of the bytes with the issued pin (D116)"
+ },
+ "generated_by": "scripts/fp_machine_dry_run.py",
+ "instrument_unchanged": "no file of fp_protocol.INSTRUMENT_FILES is edited by this entry; the protocol hash is the one in protocol/PROTOCOL_MANIFEST.json",
+ "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "kind": "machine_dry_run",
+ "limits": [
+  "The codes are functions of an item id. Nothing here is evidence about a claim.",
+  "The trail is tamper-evident, not immutable: a file cut at the end or rewritten whole with every hash recomputed verifies on its own. Those are caught only against the entry count and head hash kept elsewhere (here: this record, in git). A trail restarted from another protocol and pin is caught only by a verifier that is given the starting hash.",
+  "The trail is not a step of the protocol: no handout names it and `fp_protocol.py close` does not read it. Adding it changes the protocol hash and needs its own entry.",
+  "The opened-files trace covers Python `open` in this process for one pattern. It does not cover a child process, or what a person opens. The pin check reads the key and the population whole to hash them; the trace shows where the bytes went into the program, not what was done with them afterwards, and `tests/test_v22_fp_machine_dry_run.py` pins the source of that one function.",
+  "The packet controls use stand-in image bytes: no world was regenerated, so no packet here verifies and the control on a changed scan image is not run. The receipt of a packet with real scan images (`packets --pool`) is a separate file, and is absent until someone runs it.",
+  "An unresolved disagreement does not stop a closure; the closure records how many were left. Whether that is wanted is the owner's call."
+ ],
+ "n_checks": 92,
+ "n_checks_ok": 92,
+ "n_scenarios": 6,
+ "n_scenarios_ok": 6,
+ "ok": true,
+ "packet_check_controls": {
+  "images": "stand-in bytes; no world was regenerated and no packet here verifies",
+  "not_run": [
+   "K02 (one byte appended to a scan image): a stand-in image already differs from the recorded one"
+  ],
+  "ok": true,
+  "roles": {
+   "first": {
+    "as_before_once_every_damage_is_undone": true,
+    "damage": [
+     {
+      "damage": "one byte appended to a page",
+      "id": "K01",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_differing"
+     },
+     {
+      "damage": "a page removed",
+      "id": "K03",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_missing"
+     },
+     {
+      "damage": "a scan image removed",
+      "id": "K04",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_missing"
+     },
+     {
+      "damage": "a page of the other rater's packet added",
+      "id": "K05",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_not_expected"
+     },
+     {
+      "damage": "a file named like the key added",
+      "id": "K06",
+      "refused": true,
+      "reported": true,
+      "reported_under": "forbidden_files"
+     },
+     {
+      "damage": "a truth directory added",
+      "id": "K07",
+      "refused": true,
+      "reported": true,
+      "reported_under": "forbidden_files"
+     },
+     {
+      "damage": "an arm or model name written into a page",
+      "id": "K08",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_naming_an_arm_or_model"
+     },
+     {
+      "damage": "the handout replaced by the other rater's",
+      "id": "K09",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_differing"
+     },
+     {
+      "damage": "the packet's own manifest names the other role",
+      "id": "K10",
+      "refused": true,
+      "reported": true,
+      "reported_under": "packet_says_role"
+     }
+    ],
+    "n_damage": 9,
+    "n_damage_reported": 9,
+    "ok": true,
+    "only_the_stand_in_images_are_wrong": true,
+    "the_other_raters_packet_is_told_apart": true
+   },
+   "second": {
+    "as_before_once_every_damage_is_undone": true,
+    "damage": [
+     {
+      "damage": "one byte appended to a page",
+      "id": "K01",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_differing"
+     },
+     {
+      "damage": "a page removed",
+      "id": "K03",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_missing"
+     },
+     {
+      "damage": "a scan image removed",
+      "id": "K04",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_missing"
+     },
+     {
+      "damage": "a page of the other rater's packet added",
+      "id": "K05",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_not_expected"
+     },
+     {
+      "damage": "a file named like the key added",
+      "id": "K06",
+      "refused": true,
+      "reported": true,
+      "reported_under": "forbidden_files"
+     },
+     {
+      "damage": "a truth directory added",
+      "id": "K07",
+      "refused": true,
+      "reported": true,
+      "reported_under": "forbidden_files"
+     },
+     {
+      "damage": "an arm or model name written into a page",
+      "id": "K08",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_naming_an_arm_or_model"
+     },
+     {
+      "damage": "the handout replaced by the other rater's",
+      "id": "K09",
+      "refused": true,
+      "reported": true,
+      "reported_under": "files_differing"
+     },
+     {
+      "damage": "the packet's own manifest names the other role",
+      "id": "K10",
+      "refused": true,
+      "reported": true,
+      "reported_under": "packet_says_role"
+     }
+    ],
+    "n_damage": 9,
+    "n_damage_reported": 9,
+    "ok": true,
+    "only_the_stand_in_images_are_wrong": true,
+    "the_other_raters_packet_is_told_apart": true
+   }
+  }
+ },
+ "placeholders": {
+  "adjudicator": "dryrun_third",
+  "codes": "a function of the item id (and for two patterns of nothing at all); the claim, the key and the population are not inputs",
+  "dates": {
+   "attest": "2000-01-02",
+   "close": "2000-01-05",
+   "lock": "2000-01-03",
+   "resolve": "2000-01-04",
+   "review": "2000-01-01"
+  },
+  "label_on_every_row_attestation_and_trail_entry": "DRY RUN placeholder written by scripts/fp_machine_dry_run.py; not a verdict, not a review, no person judged anything",
+  "not_recorded": [
+   "a code",
+   "a count of codes",
+   "a count of disagreements",
+   "an agreement statistic",
+   "an estimate",
+   "a guess",
+   "an item id",
+   "the name of an evidence file"
+  ],
+  "raters": [
+   "dryrun_first",
+   "dryrun_second"
+  ]
+ },
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "repository_left_as_it_was": true,
+ "scenarios": {
+  "agree": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "the second sheet holds the pattern's code for every row of the reliability sheet",
+     "ok": true
+    },
+    {
+     "check": "every rater id has the prefix the intake checker reserves for rehearsals, and every judged row and every attestation carries the dry-run label",
+     "ok": true
+    },
+    {
+     "check": "the intake checker rejects each of these sheets when the directory is taken to be the repository's verdict directory",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the lock names every reliability item as shared and exactly the items on which the two sheets differ as disagreements",
+     "ok": true
+    },
+    {
+     "check": "disagreements are what the pattern forces (none)",
+     "ok": true
+    },
+    {
+     "check": "the worksheet has one row per disagreement, in the lock's order, with each rater's code as filed",
+     "ok": true
+    },
+    {
+     "check": "the reconciliation check finds no error, every disagreement is resolved, and the independent sheets and guesses have the locked bytes",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "apart from the hand-audit block, the estimator's output is the committed fp_audit.json: placeholder codes reach nothing else",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "the agreement entry is over every shared item and is what the pattern forces",
+     "ok": true
+    },
+    {
+     "check": "everything the pattern forces, taken together, holds on its own outcome",
+     "ok": true
+    }
+   ],
+   "observed": [],
+   "ok": true,
+   "raters": [
+    "dryrun_first",
+    "dryrun_second"
+   ],
+   "trail": {
+    "head_sha256": "c129a70393dc78ea4731100ca86d024be2754940e9a5df1465f61d54bda4991b",
+    "n_entries": 12
+   },
+   "trail_problems": [],
+   "what": "the second rater's code is the first rater's on every shared item"
+  },
+  "mixed": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "the second sheet holds the pattern's code for every row of the reliability sheet",
+     "ok": true
+    },
+    {
+     "check": "every rater id has the prefix the intake checker reserves for rehearsals, and every judged row and every attestation carries the dry-run label",
+     "ok": true
+    },
+    {
+     "check": "the intake checker rejects each of these sheets when the directory is taken to be the repository's verdict directory",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the lock names every reliability item as shared and exactly the items on which the two sheets differ as disagreements",
+     "ok": true
+    },
+    {
+     "check": "disagreements are what the pattern forces (some)",
+     "ok": true
+    },
+    {
+     "check": "the worksheet has one row per disagreement, in the lock's order, with each rater's code as filed",
+     "ok": true
+    },
+    {
+     "check": "a resolution that is neither rater's code is accepted and flagged on every row (R01)",
+     "ok": true
+    },
+    {
+     "check": "resolutions that all go to one rater are accepted and flagged (R02)",
+     "ok": true
+    },
+    {
+     "check": "a row left blank is counted as unresolved and flagged (R03), not an error",
+     "ok": true
+    },
+    {
+     "check": "the reconciliation check finds no error, every disagreement is resolved, and the independent sheets and guesses have the locked bytes",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "apart from the hand-audit block, the estimator's output is the committed fp_audit.json: placeholder codes reach nothing else",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "the agreement entry is over every shared item and is what the pattern forces",
+     "ok": true
+    },
+    {
+     "check": "everything the pattern forces, taken together, holds on its own outcome",
+     "ok": true
+    }
+   ],
+   "observed": [
+    {
+     "holds": true,
+     "what": "a review with an unresolved disagreement can be closed; the closure records the number left unresolved"
+    }
+   ],
+   "ok": true,
+   "raters": [
+    "dryrun_first",
+    "dryrun_second"
+   ],
+   "trail": {
+    "head_sha256": "31e76828e6ce85c4f867a66b0d9de66cf33443f9d7f37dd0dce70bf456da433f",
+    "n_entries": 12
+   },
+   "trail_problems": [],
+   "what": "each rater's code is a hash of a fixed string, the rater id and the item id (the pattern of D116)"
+  },
+  "one_code_defensible": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "the second sheet holds the pattern's code for every row of the reliability sheet",
+     "ok": true
+    },
+    {
+     "check": "every rater id has the prefix the intake checker reserves for rehearsals, and every judged row and every attestation carries the dry-run label",
+     "ok": true
+    },
+    {
+     "check": "the intake checker rejects each of these sheets when the directory is taken to be the repository's verdict directory",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the lock names every reliability item as shared and exactly the items on which the two sheets differ as disagreements",
+     "ok": true
+    },
+    {
+     "check": "disagreements are what the pattern forces (none)",
+     "ok": true
+    },
+    {
+     "check": "the worksheet has one row per disagreement, in the lock's order, with each rater's code as filed",
+     "ok": true
+    },
+    {
+     "check": "the reconciliation check finds no error, every disagreement is resolved, and the independent sheets and guesses have the locked bytes",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "apart from the hand-audit block, the estimator's output is the committed fp_audit.json: placeholder codes reach nothing else",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "the agreement entry is over every shared item and is what the pattern forces",
+     "ok": true
+    },
+    {
+     "check": "everything the pattern forces, taken together, holds on its own outcome",
+     "ok": true
+    },
+    {
+     "check": "every cell's share of defensible claims is what one code for every item forces",
+     "ok": true
+    }
+   ],
+   "observed": [],
+   "ok": true,
+   "raters": [
+    "dryrun_first",
+    "dryrun_second"
+   ],
+   "trail": {
+    "head_sha256": "3bb6e8cfe19393a019aaba9db9757d18366f4e4dc5f47cef73dbe4cf97fa5d8e",
+    "n_entries": 12
+   },
+   "trail_problems": [],
+   "what": "both raters give every item the same code, one the codebook marks as defensible"
+  },
+  "one_code_not_defensible": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "the second sheet holds the pattern's code for every row of the reliability sheet",
+     "ok": true
+    },
+    {
+     "check": "every rater id has the prefix the intake checker reserves for rehearsals, and every judged row and every attestation carries the dry-run label",
+     "ok": true
+    },
+    {
+     "check": "the intake checker rejects each of these sheets when the directory is taken to be the repository's verdict directory",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the lock names every reliability item as shared and exactly the items on which the two sheets differ as disagreements",
+     "ok": true
+    },
+    {
+     "check": "disagreements are what the pattern forces (none)",
+     "ok": true
+    },
+    {
+     "check": "the worksheet has one row per disagreement, in the lock's order, with each rater's code as filed",
+     "ok": true
+    },
+    {
+     "check": "the reconciliation check finds no error, every disagreement is resolved, and the independent sheets and guesses have the locked bytes",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "apart from the hand-audit block, the estimator's output is the committed fp_audit.json: placeholder codes reach nothing else",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "the agreement entry is over every shared item and is what the pattern forces",
+     "ok": true
+    },
+    {
+     "check": "everything the pattern forces, taken together, holds on its own outcome",
+     "ok": true
+    },
+    {
+     "check": "every cell's share of defensible claims is what one code for every item forces",
+     "ok": true
+    }
+   ],
+   "observed": [],
+   "ok": true,
+   "raters": [
+    "dryrun_first",
+    "dryrun_second"
+   ],
+   "trail": {
+    "head_sha256": "75a6b10381bbf88aba1dcd90fe1d96ba21bebf70ad0df11419715c1613d9157b",
+    "n_entries": 12
+   },
+   "trail_problems": [],
+   "what": "both raters give every item the same code, one the codebook marks as not defensible"
+  },
+  "oppose": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "the second sheet holds the pattern's code for every row of the reliability sheet",
+     "ok": true
+    },
+    {
+     "check": "every rater id has the prefix the intake checker reserves for rehearsals, and every judged row and every attestation carries the dry-run label",
+     "ok": true
+    },
+    {
+     "check": "the intake checker rejects each of these sheets when the directory is taken to be the repository's verdict directory",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the lock names every reliability item as shared and exactly the items on which the two sheets differ as disagreements",
+     "ok": true
+    },
+    {
+     "check": "disagreements are what the pattern forces (all)",
+     "ok": true
+    },
+    {
+     "check": "the worksheet has one row per disagreement, in the lock's order, with each rater's code as filed",
+     "ok": true
+    },
+    {
+     "check": "a resolution that is neither rater's code is accepted and flagged on every row (R01)",
+     "ok": true
+    },
+    {
+     "check": "resolutions that all go to one rater are accepted and flagged (R02)",
+     "ok": true
+    },
+    {
+     "check": "a row left blank is counted as unresolved and flagged (R03), not an error",
+     "ok": true
+    },
+    {
+     "check": "the reconciliation check finds no error, every disagreement is resolved, and the independent sheets and guesses have the locked bytes",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "apart from the hand-audit block, the estimator's output is the committed fp_audit.json: placeholder codes reach nothing else",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "the agreement entry is over every shared item and is what the pattern forces",
+     "ok": true
+    },
+    {
+     "check": "everything the pattern forces, taken together, holds on its own outcome",
+     "ok": true
+    }
+   ],
+   "observed": [
+    {
+     "holds": true,
+     "what": "a review with an unresolved disagreement can be closed; the closure records the number left unresolved"
+    }
+   ],
+   "ok": true,
+   "raters": [
+    "dryrun_first",
+    "dryrun_second"
+   ],
+   "trail": {
+    "head_sha256": "ecabb1175be88b256cdc41b42cc288a35156ce22ed174efb951a11ff5ed536a9",
+    "n_entries": 12
+   },
+   "trail_problems": [],
+   "what": "the second rater's code is the next code of the codebook after the first rater's, on every shared item"
+  },
+  "single": {
+   "checks": [
+    {
+     "check": "the first sheet holds the pattern's code for every row of the primary sheet",
+     "ok": true
+    },
+    {
+     "check": "every rater id has the prefix the intake checker reserves for rehearsals, and every judged row and every attestation carries the dry-run label",
+     "ok": true
+    },
+    {
+     "check": "the intake checker rejects each of these sheets when the directory is taken to be the repository's verdict directory",
+     "ok": true
+    },
+    {
+     "check": "intake finds no error and reports the placeholder attestation as a disclosure",
+     "ok": true
+    },
+    {
+     "check": "the closure is written, names the design, holds a hash for every file and no code",
+     "ok": true
+    },
+    {
+     "check": "the estimator's output is byte-identical before and after reconciliation: the resolved codes are not an input",
+     "ok": true
+    },
+    {
+     "check": "apart from the hand-audit block, the estimator's output is the committed fp_audit.json: placeholder codes reach nothing else",
+     "ok": true
+    },
+    {
+     "check": "verify reads the directory as closed",
+     "ok": true
+    },
+    {
+     "check": "one rater: the estimator reports no agreement entry",
+     "ok": true
+    }
+   ],
+   "observed": [],
+   "ok": true,
+   "raters": [
+    "dryrun_first"
+   ],
+   "trail": {
+    "head_sha256": "9b5541f39e813526a12b8faf17c04e78665c3a78ce2a345c98ed3c62359500d4",
+    "n_entries": 6
+   },
+   "trail_problems": [],
+   "what": "one rater only, the hash pattern; no second sheet, no lock"
+  }
+ },
+ "schema": "malha-v22-fp-machine-dry-run-1",
+ "status": "post_hoc",
+ "trail": {
+  "alterations": [
+   {
+    "alteration": "change a field of one entry",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "caught_without_the_starting_hash": true,
+    "differs_from_the_original": true,
+    "id": "T01"
+   },
+   {
+    "alteration": "change a recorded file hash",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "caught_without_the_starting_hash": true,
+    "differs_from_the_original": true,
+    "id": "T02"
+   },
+   {
+    "alteration": "remove an entry from the middle",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "caught_without_the_starting_hash": true,
+    "differs_from_the_original": true,
+    "id": "T03"
+   },
+   {
+    "alteration": "swap two neighbouring entries",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "caught_without_the_starting_hash": true,
+    "differs_from_the_original": true,
+    "id": "T04"
+   },
+   {
+    "alteration": "append an entry that does not follow the head",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "caught_without_the_starting_hash": true,
+    "differs_from_the_original": true,
+    "id": "T05"
+   },
+   {
+    "alteration": "start the chain from another protocol and pin, every hash recomputed",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "caught_without_the_starting_hash": false,
+    "differs_from_the_original": true,
+    "id": "T06"
+   },
+   {
+    "alteration": "record other bytes for a frozen file in a later entry, every hash recomputed",
+    "caught_from_the_file_alone": true,
+    "caught_with_the_anchor": true,
+    "caught_without_the_starting_hash": true,
+    "differs_from_the_original": true,
+    "id": "T07"
+   },
+   {
+    "alteration": "cut the last entry off",
+    "caught_from_the_file_alone": false,
+    "caught_with_the_anchor": true,
+    "caught_without_the_starting_hash": false,
+    "differs_from_the_original": true,
+    "id": "T08"
+   },
+   {
+    "alteration": "change an entry and recompute every hash after it",
+    "caught_from_the_file_alone": false,
+    "caught_with_the_anchor": true,
+    "caught_without_the_starting_hash": false,
+    "differs_from_the_original": true,
+    "id": "T09"
+   }
+  ],
+  "anchor": {
+   "head_sha256": "31e76828e6ce85c4f867a66b0d9de66cf33443f9d7f37dd0dce70bf456da433f",
+   "n_entries": 12
+  },
+  "every_entry_is_labelled_a_dry_run": true,
+  "file": "results/v22/fp_audit/machine_dry_run/AUDIT_TRAIL.jsonl",
+  "genesis": "SHA-256 of the trail schema, the protocol hash, the issued pin's hash and the dry-run label",
+  "genesis_sha256": "35508eefbb0b9c0911fad5876e3e03ec85dac136e4866efc8d83dfaf6e95ef48",
+  "holds_no_code": true,
+  "n_alterations": 9,
+  "n_alterations_that_change_the_trail": 9,
+  "n_caught_from_the_file_alone": 7,
+  "n_caught_with_the_anchor": 9,
+  "n_caught_without_the_starting_hash": 6,
+  "ok": true,
+  "problems": [],
+  "scenario": "mixed",
+  "schema": "malha-v22-fp-trail-1",
+  "steps_in_order": [
+   "S05",
+   "S06",
+   "S07",
+   "S08",
+   "S07",
+   "S08",
+   "S09",
+   "S10",
+   "S11",
+   "S12",
+   "S13",
+   "S14"
+  ],
+  "unaltered_trail_verifies_without_the_starting_hash": true
+ }
+}

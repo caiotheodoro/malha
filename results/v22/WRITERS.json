@@ -3,10 +3,10 @@
  "differs_from_committed_after_last_step": [],
  "files_with_more_than_one_writing_script": {},
  "generated_by": "scripts/audit_v22_writers.py",
- "n_files_written": 121,
- "n_steps": 25,
+ "n_files_written": 126,
+ "n_steps": 26,
  "rebuild_script": "scripts/rebuild_v22.sh",
- "rebuild_script_sha256": "e9e9ae4ef6f6c5aa1c52aa92feba7ed958cef10349a8e8af06d7df0e475d55ff",
+ "rebuild_script_sha256": "e71a6d33b6cd4a95fa9db212fbcc7478625cea79d5ca7f5619bbd4fdb47a871a",
  "schema": "malha-v22-writers-1",
  "scope": [
   "results",
@@ -225,13 +225,22 @@
    "step": 23
   },
   {
+   "command": "scripts/posthoc_h5_depth.py",
+   "differs_from_committed_after": [],
+   "files_changed_by_this_step": [],
+   "files_removed": [],
+   "n_files_written": 5,
+   "script": "scripts/posthoc_h5_depth.py",
+   "step": 24
+  },
+  {
    "command": "scripts/build_v22_posthoc_digest.py",
    "differs_from_committed_after": [],
    "files_changed_by_this_step": [],
    "files_removed": [],
    "n_files_written": 10,
    "script": "scripts/build_v22_posthoc_digest.py",
-   "step": 24
+   "step": 25
   },
   {
    "command": "paper/build_v22_prose.py",
@@ -240,7 +249,7 @@
    "files_removed": [],
    "n_files_written": 4,
    "script": "paper/build_v22_prose.py",
-   "step": 25
+   "step": 26
   }
  ],
  "transient_divergence_not_declared": {},
@@ -295,6 +304,15 @@
   ],
   "paper/tables/v22_h5_contrasts.tex": [
    "scripts/build_v22_h5.py"
+  ],
+  "paper/tables/v22_h5_depth_ledger.tex": [
+   "scripts/posthoc_h5_depth.py"
+  ],
+  "paper/tables/v22_h5_depth_macros.tex": [
+   "scripts/posthoc_h5_depth.py"
+  ],
+  "paper/tables/v22_h5_depth_swap.tex": [
+   "scripts/posthoc_h5_depth.py"
   ],
   "paper/tables/v22_h5_texture_fp.tex": [
    "scripts/build_v22_h5.py"
@@ -470,6 +488,12 @@
   "results/v22/posthoc_digest.json": [
    "scripts/build_v22_posthoc_digest.py"
   ],
+  "results/v22/posthoc_h5_depth/SUMMARY.md": [
+   "scripts/posthoc_h5_depth.py"
+  ],
+  "results/v22/posthoc_h5_depth/h5_depth.json": [
+   "scripts/posthoc_h5_depth.py"
+  ],
   "results/v22/posthoc_positional/SUMMARY.md": [
    "scripts/posthoc_positional_guess.py"
   ],
@@ -617,7 +641,7 @@
    {
     "leaves_committed_bytes": true,
     "script": "scripts/build_v22_posthoc_digest.py",
-    "step": 24
+    "step": 25
    }
   ],
   "paper/figures/fig6_v22_ladder.pdf": [
@@ -725,6 +749,27 @@
     "step": 6
    }
   ],
+  "paper/tables/v22_h5_depth_ledger.tex": [
+   {
+    "leaves_committed_bytes": true,
+    "script": "scripts/posthoc_h5_depth.py",
+    "step": 24
+   }
+  ],
+  "paper/tables/v22_h5_depth_macros.tex": [
+   {
+    "leaves_committed_bytes": true,
+    "script": "scripts/posthoc_h5_depth.py",
+    "step": 24
+   }
+  ],
+  "paper/tables/v22_h5_depth_swap.tex": [
+   {
+    "leaves_committed_bytes": true,
+    "script": "scripts/posthoc_h5_depth.py",
+    "step": 24
+   }
+  ],
   "paper/tables/v22_h5_texture_fp.tex": [
    {
     "leaves_committed_bytes": true,
@@ -743,7 +788,7 @@
    {
     "leaves_committed_bytes": true,
     "script": "paper/build_v22_prose.py",
-    "step": 25
+    "step": 26
    }
   ],
   "paper/tables/v22_positional_macros.tex": [
@@ -757,14 +802,14 @@
    {
     "leaves_committed_bytes": true,
     "script": "scripts/build_v22_posthoc_digest.py",
-    "step": 24
+    "step": 25
    }
   ],
   "paper/tables/v22_posthoc_macros.tex": [
    {
     "leaves_committed_bytes": true,
     "script": "scripts/build_v22_posthoc_digest.py",
-    "step": 24
+    "step": 25
    }
   ],
   "paper/tables/v22_posthoc_positional.tex": [
@@ -778,7 +823,7 @@
    {
     "leaves_committed_bytes": true,
     "script": "scripts/build_v22_posthoc_digest.py",
-    "step": 24
+    "step": 25
    }
   ],
   "paper/tables/v22_posthoc_tax_base.tex": [
@@ -799,14 +844,14 @@
    {
     "leaves_committed_bytes": true,
     "script": "paper/build_v22_prose.py",
-    "step": 25
+    "step": 26
    }
   ],
   "paper/tables/v22_prose_numbers.json": [
    {
     "leaves_committed_bytes": true,
     "script": "paper/build_v22_prose.py",
-    "step": 25
+    "step": 26
    }
   ],
   "paper/tables/v22_repl_v21.tex": [
@@ -820,7 +865,7 @@
    {
     "leaves_committed_bytes": true,
     "script": "paper/build_v22_prose.py",
-    "step": 25
+    "step": 26
    }
   ],
   "paper/tables/v22_scan_inventory.tex": [
@@ -876,7 +921,7 @@
    {
     "leaves_committed_bytes": true,
     "script": "scripts/build_v22_posthoc_digest.py",
-    "step": 24
+    "step": 25
    }
   ],
   "paper/tables/v22_verdicts.tex": [
@@ -890,7 +935,7 @@
    {
     "leaves_committed_bytes": true,
     "script": "scripts/build_v22_posthoc_digest.py",
-    "step": 24
+    "step": 25
    }
   ],
   "results/v22/TEXTURE_FP_SENSITIVITY.md": [
@@ -1128,6 +1173,20 @@
    {
     "leaves_committed_bytes": true,
     "script": "scripts/build_v22_posthoc_digest.py",
+    "step": 25
+   }
+  ],
+  "results/v22/posthoc_h5_depth/SUMMARY.md": [
+   {
+    "leaves_committed_bytes": true,
+    "script": "scripts/posthoc_h5_depth.py",
+    "step": 24
+   }
+  ],
+  "results/v22/posthoc_h5_depth/h5_depth.json": [
+   {
+    "leaves_committed_bytes": true,
+    "script": "scripts/posthoc_h5_depth.py",
     "step": 24
    }
   ],
@@ -1366,21 +1425,21 @@
    {
     "leaves_committed_bytes": true,
     "script": "scripts/build_v22_posthoc_digest.py",
-    "step": 24
+    "step": 25
    }
   ],
   "results/v22/tables/v22_posthoc_macros.tex": [
    {
     "leaves_committed_bytes": true,
     "script": "scripts/build_v22_posthoc_digest.py",
-    "step": 24
+    "step": 25
    }
   ],
   "results/v22/tables/v22_posthoc_robustness.tex": [
    {
     "leaves_committed_bytes": true,
     "script": "scripts/build_v22_posthoc_digest.py",
-    "step": 24
+    "step": 25
    }
   ],
   "results/v22/tables/v22_primary_grid.tex": [

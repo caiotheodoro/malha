@@ -41,6 +41,10 @@ $PY scripts/posthoc_positional_guess.py > /dev/null
 $PY scripts/posthoc_tax_base.py > /dev/null
 # post hoc reading of the art. 12 pieces: reductions and period (D101; committed rows only)
 $PY scripts/posthoc_art12_reading.py > /dev/null
+# post hoc H5 cell by defect, counts against prices, the date-format reading stress-tested
+# (D126; a step here since D131). Committed rows only; it reads what build_v22_registered.py,
+# build_v22_h5.py and posthoc_date_floor.py wrote above, so it runs after all three.
+$PY scripts/posthoc_h5_depth.py > /dev/null
 # D062-D065 carried into SUMMARY.md, the README block and the paper macros/tables (D072)
 $PY scripts/build_v22_posthoc_digest.py
 # prose macros and the two paper-side tables (reads the artifacts written above)

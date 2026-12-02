@@ -10055,3 +10055,93 @@ makes the gate report the record stale again. To withdraw the use of the
 wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
+
+## D155 (wave-10 lane `training-count-claim-gate`) — POST HOC: the episode count of the training paragraph in the README and in the abstract gets the committed artifact that produces it and a gate that reads the prose both ways and refuses a stale paper; no sentence and no figure changes (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input (the files under `results/v2/` are read, never written).
+No episode was run or rescored, no world was built, no provider was called,
+nothing was trained, and no registered number, interval or reading changes.
+`README.md`, `paper/malha.tex`, `paper/malha.pdf`, `paper/blog.md` and the
+two documents under `docs/` that restate the count are byte for byte what
+they were. Nothing was tagged, uploaded, deposited, submitted or opened as
+a pull request. No count is repeated in this entry: the figures are in
+`results/v2_training_claim/training_claim.json`.
+
+- **Why.** D149 held the typed v2.1 figures to `results/v2/analysis.json`
+  and said the episode count of the training paragraph was left unread; the
+  wave-9 verifier lists it as its non-blocking item 7. The paragraph
+  ("Training evidence" in the README, the last paragraph of the abstract)
+  says in how many locked episodes the corrected GRPO policy emits no
+  finding of its own, that its priced loss is SFT's, and that it fails the
+  registered shape gate.
+- **What was found.** The count was true and no committed file produced it.
+  `results/v2/qwen8b_postfix_analysis.json` holds the origin decomposition
+  of the base and SFT arms; the GRPO rows were appended to
+  `results/v2/episodes_8b.jsonl` after it was written and it was not
+  rebuilt (no committed script writes it). `results/v2/analysis.json` holds
+  the loss side (`h4`), not the origin of a finding. So the sentence rested
+  on the rows and on a reader counting them.
+- **The artifact.** `scripts/training_claim_gate.py` (`make training-claim`)
+  writes `results/v2_training_claim/training_claim.json` from the committed
+  rows, standard library only. A finding is the model's when it carries a
+  ledger receipt or is an adjudicated warning, the rule the committed
+  decomposition states. The priced loss is the `neutral_loss` field of each
+  row; nothing is rescored. The shape threshold is read out of the sentence
+  of `PRE-REGISTRATION-V2.md` that fixes it. The build stops unless it
+  answers to two committed files it did not write: on the base and SFT arms
+  it must reproduce the committed decomposition field by field, and the
+  mean losses and the SFT-minus-GRPO contrast must be those of
+  `results/v2/analysis.json`. The directory is new and outside the sealed
+  inputs; it is a post hoc addition under this entry.
+- **The gate.** `make training-claim-check`, and
+  `tests/test_training_claim_gate.py` inside the test step. Three parts.
+  (1) The committed artifact is the one the build writes. (2) Prose against
+  artifact, both ways: each registered span must carry the sentence spelled
+  from the artifact; every number typed inside a span must be one the
+  artifact holds; a restatement of the count in any swept file outside a
+  registered span is refused. The words are conditions too: the sentence is
+  spelled only while the artifact has no model-origin finding in the arm,
+  equal loss on every world and a failed shape gate, so rows that moved
+  would fail the prose rather than pass it with a new number. (3) Stale
+  paper: `paper/malha.tex` must be the source `paper/arxiv/MANIFEST.json`
+  was built from and `paper/malha.pdf` the PDF it records, and where
+  `pdftotext` is installed the text of the PDF must print the count as many
+  times as the source and with no other value.
+- **What is registered.** The README paragraph and the abstract, as asked,
+  and the places that restate the same count: the passages of the paper's
+  body and appendix (with the median tool calls and the threshold they
+  type, the seed range, and the number of collapsed episodes), the SFT
+  sentence of the appendix that spells its count in a word,
+  `paper/blog.md`, `docs/TRAINING_DIAGNOSTIC.md` and one line of
+  `docs/V2_STATUS.md`. The list is `SPANS` in the script and is written
+  into the artifact.
+- **Limits, stated.** The gate reads the sentences that carry this count
+  and not the rest of the training section: the BRL amounts and the
+  intervals of the appendix paragraph, and the other lines of
+  `docs/V2_STATUS.md` (one of which gives the SFT count in another form),
+  are outside every span and stay unread by it. `docs/DECISIONS.md` is not
+  swept: it is a log of dated statements. `results/` and `release/` are not
+  swept. Without `pdftotext` the PDF is held by the two hashes only, and
+  the check prints that. The check is in no tier of
+  `scripts/ci_validate.py`; it runs through its test file, as D149's tests
+  do. The origin rule is the committed decomposition's, taken as stated;
+  this entry does not audit it. The spans are found by anchors typed in the
+  script, so rewording an anchored sentence fails the gate until the anchor
+  moves with it; that is intended.
+- **For the integration.** This entry is the last of the log, so the
+  decision-range macro of the paper and `paper/arxiv/PREFLIGHT.json` lag by
+  it until the paper is rebuilt, as with every lane's entry; the lane did
+  not rebuild the paper. Once it is rebuilt, part (3) holds the new PDF to
+  the new source through the regenerated manifest and needs no change. The
+  release and Hugging Face indexes do not list the new files until they are
+  rebuilt in the D107 order.
+
+Reversal clause: delete `scripts/training_claim_gate.py`,
+`tests/test_training_claim_gate.py`, `results/v2_training_claim/` and the
+two Makefile targets; the count is then typed and unread again, as D149
+left it. No other file depends on them. To register a new restatement of
+the count, add a span to `SPANS` and rerun `make training-claim`; to change
+what the paragraph says, change the prose and its span together, and the
+gate passes only if the artifact supports the new words.

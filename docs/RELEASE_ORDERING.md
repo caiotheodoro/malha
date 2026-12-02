@@ -172,7 +172,7 @@ If a command stops, the list "If the run stops" in `docs/HF_OFFLINE_PROOF.md` gi
 the state of the remote and the next command for each message. No step deletes a
 remote path, and a rerun after a half-finished upload continues.
 
-### The same order as one resumable command (D131)
+### The same order as one resumable command (D133)
 
 The wave-6 and wave-7 integrated heads were pushed with steps 1 to 3 walked and
 steps 4 and 5 not. `results/ci/closure_runbook.py` is the runbook above as a program,

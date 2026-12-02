@@ -1,4 +1,4 @@
-"""results/ci/closure_runbook.py: the D107 closing order as a resumable program (D131).
+"""results/ci/closure_runbook.py: the D107 closing order as a resumable program (D133).
 
 Every test runs in a scratch repository with the commands replaced by functions that
 write what the real ones write. They show the order, the refusals and the resumption.

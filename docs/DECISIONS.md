@@ -7615,7 +7615,7 @@ found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
 
-## D131 (wave-8 lane `d107-closure-automation`) — the D107 closing order as one resumable command with refusals; wave 8 opened beside wave 7 in the closing record; one path-reading defect of `release_ordering.py` repaired (2026-12-02)
+## D133 (wave-8 lane `d107-closure-automation`) — the D107 closing order as one resumable command with refusals; wave 8 opened beside wave 7 in the closing record; one path-reading defect of `release_ordering.py` repaired (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

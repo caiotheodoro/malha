@@ -18,6 +18,7 @@
         seed521-migration seed521-migration-check seed521-pinned-tests \
         seed521-postanchor seed521-postanchor-check \
         seed521-anchor-cause seed521-anchor-cause-check \
+        revenue-field revenue-field-check \
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight
@@ -99,6 +100,12 @@ oracle-converse:  ## D119: the oracle gate asked in the other direction; needs t
 
 oracle-converse-check:  ## D119: summary == render(report), frozen sources and manifests unchanged; with POOL=<dir> the report is recomputed
 	@uv run python scripts/posthoc_oracle_converse.py --check $(if $(POOL),--pool $(POOL),)
+
+revenue-field:  ## D124: the two revenue fields of a world and which one priced what; rebuilds results/v22_revenue_field/ (both registered designs in memory; under a minute; no pool, no API)
+	@uv run python scripts/posthoc_revenue_field.py run
+
+revenue-field-check:  ## D124: summary == render(report), hashed inputs unchanged, and the report is what the script writes now
+	@uv run python scripts/posthoc_revenue_field.py --check
 
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now
 	uv run python scripts/v3_coverage_design.py build --check --workers $${WORKERS:-4}

@@ -1,4 +1,4 @@
-"""The training paragraph's episode count is the count of the committed rows (D155).
+"""The training paragraph's episode count is the count of the committed rows (D160).
 
 README.md ("Training evidence") and the last paragraph of the paper's abstract say in how
 many locked episodes the corrected GRPO policy emits no finding of its own. D149 and the
@@ -53,7 +53,7 @@ def test_the_words_of_the_sentence_hold_on_the_rows():
 
 def test_the_build_reproduces_the_committed_decomposition_on_the_arms_it_covers():
     post = json.loads((REPO / G.POSTFIX).read_text())["arms"]
-    assert set(post) == {G.BASE, G.SFT}  # the GRPO arm is in no committed decomposition: the gap D155 fills
+    assert set(post) == {G.BASE, G.SFT}  # the GRPO arm is in no committed decomposition: the gap D160 fills
     for arm, theirs in post.items():
         assert ARTIFACT["arms"][arm]["episodes_with_zero_model_origin_findings"] == theirs["zero_model_origin_rows"]
         assert ARTIFACT["arms"][arm]["model_origin_findings"] == theirs["model_origin_findings"]

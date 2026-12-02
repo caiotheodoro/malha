@@ -127,7 +127,7 @@ h5-counterfactual:  ## D150 (wave-9 lane h5-counterfactual-decomposition): POST 
 h5-counterfactual-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes
 	uv run python scripts/posthoc_h5_counterfactual.py --check
 
-training-claim:  ## D155 (wave-10 lane training-count-claim-gate): POST HOC, the training paragraph's episode count built from the committed rows of results/v2/episodes_8b.jsonl; no episode run or rescored; writes results/v2_training_claim/training_claim.json
+training-claim:  ## D160 (wave-10 lane training-count-claim-gate): POST HOC, the training paragraph's episode count built from the committed rows of results/v2/episodes_8b.jsonl; no episode run or rescored; writes results/v2_training_claim/training_claim.json
 	uv run python scripts/training_claim_gate.py
 
 training-claim-check:  ## same build, write nothing; fail unless the artifact is current, README, abstract and the other registered spans carry its sentence and no other number, nothing else restates the count, and paper/malha.pdf is the PDF of the source that was read

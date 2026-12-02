@@ -105,7 +105,7 @@
       "key": "h4/sft_minus_grpo"
     }
   ],
-  "decision": "D155",
+  "decision": "D160",
   "grpo_vs_sft": {
     "worlds": 30,
     "worlds_with_equal_neutral_loss": 30

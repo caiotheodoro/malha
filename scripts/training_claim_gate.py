@@ -3,7 +3,7 @@
     uv run python scripts/training_claim_gate.py            # write the artifact
     uv run python scripts/training_claim_gate.py --check    # write nothing; exit 1 if anything is stale
 
-Why this exists (docs/DECISIONS.md D155). The README's "Training evidence" paragraph and
+Why this exists (docs/DECISIONS.md D160). The README's "Training evidence" paragraph and
 the last paragraph of the paper's abstract say in how many locked episodes the corrected
 GRPO policy emits no finding of its own, that its priced loss equals SFT's, and that it
 fails the registered shape gate. The count was typed by hand and no test read it
@@ -62,7 +62,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/training_claim_gate.py"
 SCHEMA = "malha-v2-training-claim-1"
-DECISION = "D155"
+DECISION = "D160"
 OUT = "results/v2_training_claim/training_claim.json"
 
 ROWS = "results/v2/episodes_8b.jsonl"

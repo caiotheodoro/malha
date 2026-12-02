@@ -117,6 +117,12 @@ world where the fields differ (D151):
 `docs/REVENUE_FIELD_DECISION_ANALYSIS.md`; `make revenue-field-decision-check`
 rebuilds it (about two minutes; it needs the tags `prereg-v2` and
 `v2.1-corrected-artifacts` in the clone, `git fetch origin 'refs/tags/*:refs/tags/*'`).
+The two fields in the filings of every world, every committed priced row, the
+v1 worlds looked for, and the D136 draft applied and reversed (D161):
+`docs/REVENUE_FIELD_LINEAGE.md`; `make revenue-field-lineage-check` rebuilds it
+(a few minutes, one process; it needs the tag `prereg-v2` in the clone and no
+network). `scripts/revenue_field_lineage.py fetch-statute` is the one command
+that reads the statute page again; the check does not run it.
 
 Determinism, as a property rather than a promise:
 

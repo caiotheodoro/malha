@@ -23,6 +23,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -316,6 +317,11 @@ def test_closed_window_is_met_before_any_pool_is_built_and_costs_one_request(clo
         if f.is_file() and not f.is_symlink() and "site" not in f.relative_to(t).parts[:1]:
             assert ACCOUNT.encode() not in f.read_bytes(), f
     assert ACCOUNT not in r1.stdout + r1.stderr
+    # journal timestamps have a resolution of one second and the state compares them
+    # strictly; on a fast machine both runs fell in one second and the answered probe
+    # read as not later than the refusal (hosted run on a wave-7 lane head). Wait out
+    # the second; no assertion is changed.
+    time.sleep(1.1)
     r2 = run("--max-tokens", "40000000", probe="open")
     assert r2.returncode == 0, r2.stdout + r2.stderr
     steps = [ln.split("  ", 1)[1].split(" ")[0] for ln in r2.stdout.splitlines()

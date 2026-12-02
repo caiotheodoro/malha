@@ -63,6 +63,10 @@ W7_RECEIPT_COMMIT = "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
 # walk; the wave-8 integrated head 105bd1d23 differs from it under results/ci/ only
 # (results/ci/receipt_index.py recomputes that)
 W8_RECEIPT_COMMIT = "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6"
+# the commit the wave-9 receipts were run on: the pushed-head entry commit of walk 1;
+# the wave-9 integrated head 5cb5770d2 differs from it under results/ci/ only
+# (results/ci/receipt_index.py recomputes that)
+W9_RECEIPT_COMMIT = "c928b7f80f1f18e8f579fa797df057c929ec61fd"
 # wave -> (directory of its receipts, ref whose contents they should be about, output)
 WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
          "w5": (HERE / "w5", W5_RECEIPT_COMMIT, HERE / "W5_CLOSING.md"),
@@ -77,20 +81,25 @@ WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
          # and archived in w8/ at the wave-9 integration (D154). The record is about
          # W8_RECEIPT_COMMIT, the commit the three receipts were run on.
          "w8": (HERE / "w8", W8_RECEIPT_COMMIT, HERE / "W8_CLOSING.md"),
-         # wave 9: the open wave. The receipts are the top-level slot and the record is
+         # wave 9: closed by its own integration (results/ci/closure_fixedpoint.py, walk 1)
+         # and archived in w9/ at the wave-10 integration (D165). The record is about
+         # W9_RECEIPT_COMMIT, the commit the three receipts were run on.
+         "w9": (HERE / "w9", W9_RECEIPT_COMMIT, HERE / "W9_CLOSING.md"),
+         # wave 10: the open wave. The receipts are the top-level slot and the record is
          # about HEAD until a later wave archives them (results/ci/README.md, rules for a
          # later wave). One slot serves one wave: results/ci/closure_runbook.py refuses a
          # wave while the record of an earlier one exists and that wave is not archived.
-         "w9": (HERE, "HEAD", HERE / "W9_CLOSING.md")}
+         "w10": (HERE, "HEAD", HERE / "W10_CLOSING.md")}
 # a record whose ref is a commit is history: --check only
 ARCHIVED = frozenset(w for w, (_, ref, _) in WAVES.items() if ref != "HEAD")
 # open wave -> the integrated head as it was pushed and as its verifier read it (D132).
 # The record is compared with this commit; nothing about it is typed in the record.
-PUSHED_HEAD: dict[str, str] = {"w9": "69cf1706f6123795d9c47a64776025e4200bcde6"}
+PUSHED_HEAD: dict[str, str] = {}
 # archived wave -> the same commit for a record that was rendered with those sentences
 # while its wave was open. They are recomputed against the commit the record is pinned
 # to, so they do not move with HEAD (D141). Waves 4 and 5 have no such sentences.
-PUSHED_AT_ARCHIVE = {"w7": W7_RECEIPT_COMMIT, "w8": "9d4f89ef00fab37254ec9d22082d8cf58195f513"}
+PUSHED_AT_ARCHIVE = {"w7": W7_RECEIPT_COMMIT, "w8": "9d4f89ef00fab37254ec9d22082d8cf58195f513",
+                     "w9": "69cf1706f6123795d9c47a64776025e4200bcde6"}
 
 spec = importlib.util.spec_from_file_location("ci_validate", ROOT / "scripts/ci_validate.py")
 ci = importlib.util.module_from_spec(spec)

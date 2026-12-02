@@ -101,8 +101,13 @@ def record_path(wave: str) -> str:
     return f"{CI}{wave.upper()}_CLOSING.md"
 
 
+def wave_number(wave: str) -> int:
+    m = re.fullmatch(r"w(\d+)", wave)
+    return int(m.group(1)) if m else -1
+
+
 def open_waves() -> list[str]:
-    return sorted(w for w in cr.WAVES if w not in cr.ARCHIVED)
+    return sorted((w for w in cr.WAVES if w not in cr.ARCHIVED), key=wave_number)
 
 
 def wave_problems(repo: Path, wave: str, branch: str | None) -> list[str]:
@@ -112,7 +117,8 @@ def wave_problems(repo: Path, wave: str, branch: str | None) -> list[str]:
     elif wave in cr.ARCHIVED:
         bad.append(f"wave {wave} is archived: its record is history and is never rewritten")
     for w in open_waves():
-        if w != wave and w < wave and (repo / record_path(w)).is_file():
+        # by number: as text "w7" is not before "w10", and the guard let wave 10 through (D165)
+        if w != wave and wave_number(w) < wave_number(wave) and (repo / record_path(w)).is_file():
             bad.append(f"{record_path(w)} exists and wave {w} is not archived: archive it "
                        f"(copy the slot to {CI}{w}/, pin it in closing_record.py and "
                        f"receipt_index.py) before wave {wave} overwrites the slot")

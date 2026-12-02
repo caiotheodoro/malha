@@ -56,7 +56,7 @@ STAND_IN = '''"""a stand-in for closing_record.py: the record it renders names t
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WAVES = {"w9": (HERE, "HEAD", HERE / "W9_CLOSING.md")}
+WAVES = {"w10": (HERE, "HEAD", HERE / "W10_CLOSING.md")}
 ARCHIVED = frozenset()
 PUSHED_HEAD: dict[str, str] = {}
 
@@ -66,7 +66,7 @@ def render(wave):
 
 
 if __name__ == "__main__":
-    WAVES["w9"][2].write_text(render("w9"))
+    WAVES["w10"][2].write_text(render("w10"))
 '''.replace("@YES@", rb.YES)
 
 
@@ -160,7 +160,7 @@ def test_reproduction_without_the_reload_the_wave_9_false_refusal_returns_and_a_
         assert rc == mod.REFUSED
         assert "refused: step `closing_record` ran and still does not hold" in out
         assert f"{RECORD} is not what the receipts render" in out
-        assert w.calls[-1] == "results/ci/closing_record.py --wave w9" and "make release-close" not in w.calls
+        assert w.calls[-1] == "results/ci/closing_record.py --wave w10" and "make release-close" not in w.calls
         # the module in the process is older than the file the process wrote
         assert mod.rb.cr.PUSHED_HEAD == {} and mod.read_registry((w.repo / mod.REGISTRY).read_text())[0] != {}
         # a new process, reading the same tree, says the step holds (what the integrator saw)
@@ -176,7 +176,7 @@ def test_reproduction_without_the_reload_the_wave_9_false_refusal_returns_and_a_
     rc, out = hrun(mod, w)
     assert rc == mod.OK, out
     assert w.calls.count("make fresh-receipt") == 1 and w.calls.count("make ci-fetch") == 1
-    assert w.calls.count("results/ci/closing_record.py --wave w9") == 1
+    assert w.calls.count("results/ci/closing_record.py --wave w10") == 1
     assert digest(w.repo / ci.RECEIPT) == receipt_before
     text = (w.repo / OUTCOME).read_text()
     assert "Walks of the order: 1. Walks with a failed step: 0. Calls that stopped inside a walk with no failed command: 1." in text
@@ -301,7 +301,7 @@ def test_a_tail_push_that_origin_rejects_is_a_row_and_no_receipt_is_run_again(wo
     rc, out = checked(world)
     assert rc == fx.OPEN and "`outcome`" in out                        # the outcome is not about this ledger yet
     files = {rel: digest(repo / rel) for rel in (*ci.RECEIPTS, RECORD)}
-    ran = [world.calls.count(c) for c in ("make fresh-receipt", "make ci-fetch", "results/ci/closing_record.py --wave w9")]
+    ran = [world.calls.count(c) for c in ("make fresh-receipt", "make ci-fetch", "results/ci/closing_record.py --wave w10")]
     # again, still rejected: the outcome and steps 4 (commit) and 5 are redone, the stop is one row
     rc, out = run(world)
     assert rc == fx.REFUSED and "already in the ledger" in out and len(stops(world)) == 1
@@ -314,7 +314,7 @@ def test_a_tail_push_that_origin_rejects_is_a_row_and_no_receipt_is_run_again(wo
     assert rc == fx.OK, out
     assert world.remote == head(repo) == at and checked(world)[0] == fx.OK
     assert ran == [world.calls.count(c) for c in ("make fresh-receipt", "make ci-fetch",
-                                                  "results/ci/closing_record.py --wave w9")]
+                                                  "results/ci/closing_record.py --wave w10")]
     assert files == {rel: digest(repo / rel) for rel in files}         # no receipt was rewritten
     closed = [r for r in rows(world) if r["event"] == "receipts_closed"]
     assert len(closed) == 2 and closed[0]["files"] == closed[1]["files"]
@@ -329,7 +329,7 @@ def test_a_refusal_inside_a_walk_is_one_committed_row_and_the_outcome_names_it(w
     repo = world.repo
     for _ in range(3):
         go(world, execute=True)                                        # the walk row and steps 1 to 3
-    literal = '{{"w7": "{}", "w9": "{}"}}'.format("a" * 40, "a" * 40)
+    literal = '{{"w7": "{}", "w10": "{}"}}'.format("a" * 40, "a" * 40)
     write(repo, fx.REGISTRY, REGISTRY_TEXT.replace("{}", literal))
     commit(repo, "results/ci: a registry typed by hand")
     n = len(rows(world))

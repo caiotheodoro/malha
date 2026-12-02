@@ -6337,7 +6337,7 @@ then read "pending" again), `results/v22/WRITERS.json` of this wave (D115
 then reads as the lane wrote it and `make writers-check` fails), and the
 wave-6 entry of `results/ci/closing_record.py` with its test change.
 
-## D121 (wave-7 lane `anchor-revenue-field-rootcause`) — POST HOC: a world carries its gross revenue twice; the registered rows were priced on the `world.json` field, `malha eval` and the adoption script price on the `truth/company.json` field; the two unreproduced anchor rows are that difference; no registered number changes (2026-12-02)
+## D124 (wave-7 lane `anchor-revenue-field-rootcause`) — POST HOC: a world carries its gross revenue twice; the registered rows were priced on the `world.json` field, `malha eval` and the adoption script price on the `truth/company.json` field; the two unreproduced anchor rows are that difference; no registered number changes (2026-12-02)
 
 **Status.** Post hoc, exploratory, not registered. No registered number,
 committed row, frozen file, sealed input or protocol-hashed file changes.

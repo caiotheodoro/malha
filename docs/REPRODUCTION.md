@@ -91,7 +91,7 @@ uv run malha eval results/generated/seed42 --arms file_as_is,flag_everything,mal
 (`uv run malha eval --help`); `AGENTS.md` is frozen and keeps the old spelling
 (D059).
 
-`malha eval` on one world is not a reproduction of a registered row (D121).
+`malha eval` on one world is not a reproduction of a registered row (D124).
 The command takes the revenue the fines are computed on from
 `truth/company.json`; the registered runner (`scripts/run_v2_ablation.py`)
 took it from `world.json`, and every committed row stores that value. The

@@ -4,7 +4,7 @@
     uv run python scripts/posthoc_revenue_field.py --check        # recompute, compare with the committed files
     uv run python scripts/posthoc_revenue_field.py price <world>  # one world, priced on each field
 
-Why this exists (docs/DECISIONS.md D121). A world carries its gross revenue
+Why this exists (docs/DECISIONS.md D124). A world carries its gross revenue
 twice:
 
   S  `world.json` `truth_fields.receita_bruta`
@@ -75,7 +75,7 @@ sys.path.insert(0, str(REPO / "src"))
 
 SCRIPT = "scripts/posthoc_revenue_field.py"
 SCHEMA = "malha-v22-posthoc-revenue-field-1"
-DECISION = "D121"            # the lane's number; the integration may renumber
+DECISION = "D124"            # the lane's number; the integration may renumber
 LANE = "anchor-revenue-field-rootcause"
 OUT_DIR = REPO / "results" / "v22_revenue_field"
 OUT = OUT_DIR / "revenue_field.json"

@@ -1,4 +1,4 @@
-"""D121 (lane anchor-revenue-field-rootcause): the two revenue fields of a world.
+"""D124 (lane anchor-revenue-field-rootcause): the two revenue fields of a world.
 
 The instrument tests use hand-written worlds of a few entries. The artifact
 tests read the committed report and type no figure: every expectation is a

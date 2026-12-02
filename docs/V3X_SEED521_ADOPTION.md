@@ -306,3 +306,26 @@ statement.
   (`rule_on_the_registered_field_reading`). The table of §1 is unchanged.
 - The loss amounts of the three other cells of §2 were priced with the same
   field as the anchor and are not repriced (`not_measured_here`).
+
+## 11. The input traced end to end (wave 9)
+
+Lane `seed521-adoption-rootcause` (`docs/DECISIONS.md`, the entry of that
+lane) adds `results/v3x_seed521/ADOPTION_LINEAGE.json`
+(`scripts/v3x_adoption_lineage.py build`, `make seed521-lineage`), rendered
+as `docs/V3X_SEED521_LINEAGE.md`. Nothing above is edited and nothing is
+adopted.
+
+- The two revenue fields are followed as lines of source from the generator
+  to each scorer call (`L_lineage`).
+- §9 found the fields differing in other seeds under the draft generator.
+  The cause is attributed there as D124 attributed it on the frozen side:
+  under each generator one injected class moves the ledger revenue, and one
+  defect's exposure depends on the field
+  (`G_fields_by_generator`).
+- Every field at which `ADOPTION.json` differs from the reading of §9 is
+  predicted from those defects (`X_leaves_of_ADOPTION_against_the_registered_input`),
+  and the readings behind the rejection of retroactive use are the same
+  under both inputs (`R_committed_artifacts`).
+- A one-line correction of `scripts/v3x_adoption.py` is drafted under
+  `migration/adoption_revenue_draft/` and not applied; §10 says what
+  applying it would take (`C_correction_draft`).

@@ -1,0 +1,11 @@
+--- a/scripts/v3x_adoption.py
++++ b/scripts/v3x_adoption.py
+@@ -279,7 +279,7 @@
+     man = json.loads((d / "world.json").read_text())
+     defects = json.loads((d / "defects.json").read_text())
+     truth = json.loads((d / "truth" / "company.json").read_text())
+-    receita = Decimal(str(truth.get("receita_bruta_periodo", truth.get("receita_bruta", "0"))))
++    receita = Decimal(man["truth_fields"]["receita_bruta"])
+     ecd, efd = (d / "ecd.txt").read_text(), (d / "efd_contrib.txt").read_text()
+     post = (d / "postings.jsonl").read_text()
+     ocr = {p.stem: json.loads(p.read_text()).get("full_text", "")

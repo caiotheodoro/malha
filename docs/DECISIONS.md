@@ -8855,3 +8855,145 @@ head.
 Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
+
+## D144 (wave-9 lane `seed521-adoption-rootcause`) — POST HOC: the revenue input of the seed-521 adoption build is traced line by line and on the draft generator's worlds; every leaf at which `ADOPTION.json` differs from its registered-input reading is predicted from one defect per generator; a one-line correction is drafted and not applied; nothing is adopted (2026-12-02)
+
+**Status.** Post hoc, exploratory, not registered, continuing D110, D122,
+D123 and D124. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. `scripts/v3x_adoption.py`,
+`results/v3x_seed521/ADOPTION_PROTOCOL.json`, `ADOPTION.json`,
+`ADOPTION_POSTANCHOR.json` and `ANCHOR_CAUSE.json` are byte for byte what
+they were. No agent or API was called, no committed row is rewritten and no
+reported number changes. Every reading is a field of
+`results/v3x_seed521/ADOPTION_LINEAGE.json`, written by
+`scripts/v3x_adoption_lineage.py build`; figures are in its rendering,
+`docs/V3X_SEED521_LINEAGE.md`, and are not repeated here. The number is the
+lane's; the integration may renumber it (`DECISION` in the script is the one
+place the generated files take it from).
+
+**What was open.** D122 read the adoption rule with the registered runner's
+revenue and found that the two fields differ in a different set of seeds
+under the draft generator than under the frozen one, without saying why.
+D124 attributed the difference entry by entry, on the frozen generator's
+worlds only. D123 named a corrected adoption script as something "whoever
+wants one" would have to write under a new protocol, and no draft existed.
+The four artifacts (`ADOPTION.json`, `ADOPTION_POSTANCHOR.json`,
+`ANCHOR_CAUSE.json`, the D124 report) were each compared with the first and
+never with each other.
+
+**What was done.** One script, six parts; it defines no generator, loss or
+scorer and imports the frozen ones.
+
+- L. The lineage as lines of this tree: where each revenue field is written
+  (`forge/economy.py`, `forge/ledger.py`, `forge/generator.py`), where the
+  registered runner, the adoption child and `malha eval` each read one, and
+  the calls that take it to the frozen loss (found by parsing the source,
+  the adoption child included).
+- G. Every world of both registered designs is built by the frozen and by
+  the draft generator (`migration/gen3_draft/src.patch` on a scratch copy of
+  `src/`), with its class list and with none, through D124's own
+  `measure_world`. The frozen side is compared with the committed D124
+  report; the draft side with what `ADOPTION_POSTANCHOR.json` recorded.
+- P. The worlds G finds holding a defect whose exposure depends on the field
+  are emitted by each generator and read by each engine through the adoption
+  child as committed and through the child with the draft line. The
+  difference is compared, arm by arm, with the exposure difference of the
+  defects the arm misses, and both losses with the two inputs D122 recorded.
+- X. Every leaf at which `ADOPTION.json` differs from the registered-input
+  blocks of `ADOPTION_POSTANCHOR.json` is classified and put against P.
+- R. The seeds, the unreproduced rows and the reproduced rows are compared
+  across the four artifacts; the retroactive readings are compared under
+  the two inputs; the committed rows of the worlds where the fields differ
+  are rescored on each field by the frozen scorer from what they store.
+- C. A correction for `scripts/v3x_adoption.py` is generated as
+  `migration/adoption_revenue_draft/v3x_adoption.patch`, applied to a
+  scratch copy, and its child compared with the child D122 measured.
+
+**What it found** (`closure.checks`; all hold).
+
+- The mechanism is the same under both generators and is one class. The
+  `world.json` field is the same under both generators in every world; the
+  `truth/company.json` field is not
+  (`G_fields_by_generator.*.worlds_whose_*`). Under each generator every
+  difference between the fields is the sum of ledger entries attributed to
+  one injected class, and the only defect whose exposure depends on the
+  field is an unbalanced entry that scaled a revenue line: it is priced on
+  revenue and is itself what moved the revenue. The draft generator draws
+  each class from its own stream, so the entry the class lands on changes
+  with the generator, and with it the seed that is reached
+  (`seeds_where_the_fields_differ_under_one_generator_only`, with both
+  sides' entries). Under the draft generator the reached world of the
+  confirmatory design is one of the two seeds the frozen gate fails on;
+  this entry does not read anything into that.
+- The reach is predicted cell by cell. In every (world, arm, engine) cell of
+  the reached worlds, the committed child's loss minus the draft child's is
+  the exposure difference when the arm misses the defect and nothing
+  otherwise, and both losses are the ones D122 recorded
+  (`P_reached_worlds_through_the_adoption_child`).
+- Nothing else separates the two artifacts. Every leaf that differs is a
+  summed loss of an engine-blind arm in a design with a reached world, an
+  anchor count of the frozen-on-frozen cell, `X1_anchor`, or the ground the
+  rule derives from it; none is left unexplained
+  (`X_leaves_of_ADOPTION_against_the_registered_input`).
+- The rejection of retroactive use does not depend on the field.
+  `X2`, `X3`, the census and the five design readings are equal under both
+  inputs, and so are the three verdicts
+  (`R_committed_artifacts.the_rejection_does_not_depend_on_the_field`).
+  What the field decides is one thing only: whether the evidence ground is
+  read at all. This is the stronger form of D122's statement, from the
+  committed artifacts alone.
+- The committed rows. The rows that move on the other field are the ones
+  D124 listed, all scripted, all of the one reached world of the frozen
+  generator; no agent or transcript row of a world where the fields differ
+  moves (`R_committed_artifacts.committed_rows`).
+- The draft. One line. Its child is the child `ADOPTION_POSTANCHOR.json` was
+  built with, minus that child's second view, so a build of it is expected
+  to restate that artifact; it was run on the reached worlds only.
+
+**The resolution.**
+
+1. *Nothing is adopted and the draft is not applied.* `ADOPTION.json` stays
+   the artifact of record with `X1_anchor` false; `src_adoption_now` stays
+   deferred on its four preconditions; seed 521 and D056's condition are
+   where D099 left them. `make seed521-lineage-check` fails if
+   `scripts/v3x_adoption.py` stops being the file its protocol hashes.
+2. *The discrepancy between the adoption build and the registered runner is
+   closed as an analysis.* Its cause, its reach under both generators and
+   its whole effect on the artifact are accounted for. What stays open is
+   not analytic: the owner's choice of field (D136) and the four
+   preconditions of D110.
+3. *The lane's recommendation is recorded as a recommendation:* keep
+   (`C_correction_draft.options.K_keep`). Applying the draft needs the
+   owner's dated entry naming the hashed file, a new protocol committed
+   before the rebuild that says both outcomes were known, and a new artifact
+   name (D123, reasons 1 and 2); the rebuild could not be blind and is
+   expected to add no reading.
+
+**What it does not show.** `mild_scan` and `noisy_scan`; any agent; any
+profile other than `neutral`; a build of the draft over the whole designs;
+the legacy pool 501-530, seed 521 included, whose generator version is not
+the tree's (D124); which field the statute means. The prediction in P is
+checked on the worlds G reaches, and G rests on D124's `measure_world`: a
+revenue-moving injection that function does not see would be missed by both.
+The worlds were built with the interpreter of a sibling checkout's
+environment, read-only; the artifact holds no platform reading.
+
+**What is added.** `scripts/v3x_adoption_lineage.py`,
+`results/v3x_seed521/ADOPTION_LINEAGE.json`, `docs/V3X_SEED521_LINEAGE.md`
+(generated), `migration/adoption_revenue_draft/v3x_adoption.patch`
+(generated), `tests/test_v3x_adoption_lineage.py`, three Makefile targets
+(`seed521-lineage`, `seed521-lineage-check`, `seed521-lineage-patch`) and
+§11 of `docs/V3X_SEED521_ADOPTION.md`. The tests type no figure and build no
+world. The decision-range macro of the paper is not regenerated in this
+lane; as in waves 5 to 8 that is left to the integrated head, and until then
+`make provenance-gate` and the decision-range test report the new entry.
+
+**Reversal.** If a clone does not rebuild the artifact (`build --check`), or
+rebuilds a closure check false, the affected finding is withdrawn for that
+clone's platform and D122 to D124 stand as they were. If the owner
+authorises a corrected adoption build by a dated entry with a new protocol,
+that build's artifact supersedes the expectation stated in C. Removing the
+script, the test, the artifact, the generated note, the draft directory, the
+three targets and §11 restores the previous state; no registered artifact
+depends on them.

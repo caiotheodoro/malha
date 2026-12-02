@@ -1,0 +1,1955 @@
+{
+ "C_correction_draft": {
+  "applied_in_this_tree": false,
+  "applies_to_a_scratch_copy": true,
+  "child_sha256_recorded_in_ADOPTION_POSTANCHOR": {
+   "lane": "64c1069ec08dfa6d42fe43f206aa3e6aa5c75429c125eed2f3a09c3008a1ad01",
+   "registered": "41764a27a131c6c15ba7fd93e86bdad2fce61a0186a2514ecdbceedcc70a2bda"
+  },
+  "draft_child_is_the_child_ADOPTION_POSTANCHOR_was_built_with_minus_its_lane_view": true,
+  "draft_child_sha256": "9cbe1026538f73e08a626419d626e045e0908f4c373599cb3923eb8cac25677d",
+  "file": "migration/adoption_revenue_draft/v3x_adoption.patch",
+  "lane_recommendation": "K_keep (a recommendation, not a decision): P_patch is expected to add no reading and cannot be a blind build",
+  "lines_changed": 1,
+  "options": {
+   "K_keep": "the tree as it is: the artifact of record keeps X1 false, ADOPTION_POSTANCHOR.json is the reading with the registered input",
+   "P_patch": "apply the draft under the three requirements above; by the equality above the rebuild is expected to restate ADOPTION_POSTANCHOR.json"
+  },
+  "replaces": "receita = Decimal(str(truth.get(\"receita_bruta_periodo\", truth.get(\"receita_bruta\", \"0\"))))",
+  "script_sha256": {
+   "hashed_by_the_adoption_protocol": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
+   "in_this_tree": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
+   "with_the_draft_applied": "de0a64c932d4e0bcccfeded4a567821e3c2501501d4753224b29cbcc8eda9599"
+  },
+  "status": "draft; generated; not applied",
+  "that_child_is_the_one_this_tree_derives": true,
+  "the_draft_changes_a_file_the_protocol_hashes": true,
+  "what_a_build_of_the_draft_is_expected_to_return": {
+   "decision_by_rule": {
+    "design_of_record": {
+     "verdict": "retain"
+    },
+    "retroactive_use": {
+     "on_evidence": "reject",
+     "on_principle": "D056",
+     "verdict": "reject"
+    },
+    "src_adoption_now": {
+     "evidence_false": [],
+     "evidence_unmeasured": [],
+     "preconditions_unmet": [
+      "P1_dated_entry_authorising_the_edit_under_src",
+      "P2_registration_naming_disjoint_seeds",
+      "P3_noisy_scans_gated",
+      "P4_an_agent_measured_on_a_draft_world"
+     ],
+     "verdict": "defer"
+    }
+   },
+   "retroactive_readings": {
+    "X1_anchor": true,
+    "X2_committed_floor_rows_would_change": 360,
+    "X3_agent_rows_fed_by_the_frozen_engine": 270
+   },
+   "source": "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
+   "status": "expected from the equality above; not built"
+  },
+  "what_applying_it_requires": [
+   "a dated entry of the owner naming scripts/v3x_adoption.py as the hashed file that changes (D123, reason 1)",
+   "a new protocol file committed before the rebuild that states the first outcome and the registered-input reading were both known (D123, reason 2)",
+   "the rebuilt artifact under a new name; results/v3x_seed521/ADOPTION.json stays the artifact of record of the first protocol"
+  ],
+  "with": "receita = Decimal(man[\"truth_fields\"][\"receita_bruta\"])"
+ },
+ "G_fields_by_generator": {
+  "confirmatory_601_660": {
+   "draft_generator_worlds": {
+    "every_difference_is_the_sum_of_attributed_entries": true,
+    "exposure": {
+     "defects_whose_exposure_differs_between_the_fields": [
+      {
+       "basis": "presentation",
+       "company_minus_world_brl": "71.90",
+       "defect_class": "unbalanced_entry",
+       "on_company_json_field": "31300.60",
+       "on_world_json_field": "31228.70",
+       "seed": 635
+      }
+     ],
+     "differing_worlds_with_a_presentation_priced_defect": [
+      635
+     ],
+     "injected_defects": 123,
+     "injected_defects_by_pricing_basis": {
+      "operation": 17,
+      "operation_plus_autuacao": 19,
+      "presentation": 25,
+      "substantive": 62
+     }
+    },
+    "fields": {
+     "differing_worlds": [
+      {
+       "company_json_receita_bruta_periodo": "6056782.70",
+       "company_minus_world_brl": "-120180.57",
+       "defect_classes_in_the_world": [
+        "duplicate_posting",
+        "unrecorded_nfe"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "unrecorded_nfe",
+         "delta_brl": "-120180.57",
+         "doc_id": "NFE-000019",
+         "num_lcto": "000045"
+        }
+       ],
+       "moved_by_classes": [
+        "unrecorded_nfe"
+       ],
+       "seed": 606,
+       "sum_of_those_moves_brl": "-120180.57",
+       "world_json_truth_fields_receita_bruta": "6176963.27"
+      },
+      {
+       "company_json_receita_bruta_periodo": "6495941.74",
+       "company_minus_world_brl": "-66748.14",
+       "defect_classes_in_the_world": [
+        "unrecorded_nfe",
+        "scan_personal_expense"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "unrecorded_nfe",
+         "delta_brl": "-66748.14",
+         "doc_id": "NFE-000059",
+         "num_lcto": "000126"
+        }
+       ],
+       "moved_by_classes": [
+        "unrecorded_nfe"
+       ],
+       "seed": 621,
+       "sum_of_those_moves_brl": "-66748.14",
+       "world_json_truth_fields_receita_bruta": "6562689.88"
+      },
+      {
+       "company_json_receita_bruta_periodo": "6260120.62",
+       "company_minus_world_brl": "14381.08",
+       "defect_classes_in_the_world": [
+        "expense_personal_mixed",
+        "unbalanced_entry",
+        "j100_vs_i155_break"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "unbalanced_entry",
+         "delta_brl": "14381.08",
+         "doc_id": "NFE-000053",
+         "num_lcto": "000115"
+        }
+       ],
+       "moved_by_classes": [
+        "unbalanced_entry"
+       ],
+       "seed": 635,
+       "sum_of_those_moves_brl": "14381.08",
+       "world_json_truth_fields_receita_bruta": "6245739.54"
+      },
+      {
+       "company_json_receita_bruta_periodo": "5140121.45",
+       "company_minus_world_brl": "-64394.01",
+       "defect_classes_in_the_world": [
+        "nfe_value_mismatch",
+        "unrecorded_nfe",
+        "scan_personal_expense"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "nfe_value_mismatch",
+         "delta_brl": "743.39",
+         "doc_id": "NFE-000082",
+         "num_lcto": "000183"
+        },
+        {
+         "defect_class": "unrecorded_nfe",
+         "delta_brl": "-65137.40",
+         "doc_id": "NFE-000162",
+         "num_lcto": "000362"
+        }
+       ],
+       "moved_by_classes": [
+        "nfe_value_mismatch",
+        "unrecorded_nfe"
+       ],
+       "seed": 638,
+       "sum_of_those_moves_brl": "-64394.01",
+       "world_json_truth_fields_receita_bruta": "5204515.46"
+      },
+      {
+       "company_json_receita_bruta_periodo": "5708332.08",
+       "company_minus_world_brl": "-83063.27",
+       "defect_classes_in_the_world": [
+        "unrecorded_nfe",
+        "apuracao_vs_dre"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "unrecorded_nfe",
+         "delta_brl": "-83063.27",
+         "doc_id": "NFE-000003",
+         "num_lcto": "000005"
+        }
+       ],
+       "moved_by_classes": [
+        "unrecorded_nfe"
+       ],
+       "seed": 652,
+       "sum_of_those_moves_brl": "-83063.27",
+       "world_json_truth_fields_receita_bruta": "5791395.35"
+      },
+      {
+       "company_json_receita_bruta_periodo": "5865687.87",
+       "company_minus_world_brl": "3516.86",
+       "defect_classes_in_the_world": [
+        "cutoff_violation",
+        "pis_cofins_ineligible_credit",
+        "nfe_value_mismatch"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "nfe_value_mismatch",
+         "delta_brl": "3516.86",
+         "doc_id": "NFE-000068",
+         "num_lcto": "000149"
+        }
+       ],
+       "moved_by_classes": [
+        "nfe_value_mismatch"
+       ],
+       "seed": 654,
+       "sum_of_those_moves_brl": "3516.86",
+       "world_json_truth_fields_receita_bruta": "5862171.01"
+      }
+     ],
+     "differing_worlds_by_class_that_moved_revenue": {
+      "nfe_value_mismatch": 2,
+      "unbalanced_entry": 1,
+      "unrecorded_nfe": 4
+     },
+     "differing_worlds_whose_difference_equals_the_moved_entries": 6,
+     "pool": "v22",
+     "worlds": 60,
+     "worlds_where_a_build_without_injection_has_equal_fields": 60,
+     "worlds_where_injection_leaves_the_world_json_field_unchanged": 60,
+     "worlds_where_the_fields_differ": 6
+    },
+    "seeds_and_revenues_equal_those_recorded_in_ADOPTION_POSTANCHOR": true,
+    "seeds_where_the_fields_differ": [
+     606,
+     621,
+     635,
+     638,
+     652,
+     654
+    ],
+    "seeds_with_a_defect_whose_exposure_depends_on_the_field": [
+     635
+    ],
+    "worlds_recorded_in_ADOPTION_POSTANCHOR_as_having_an_input_dependent_arm_loss": [
+     635
+    ]
+   },
+   "frozen_generator_worlds": {
+    "every_difference_is_the_sum_of_attributed_entries": true,
+    "exposure": {
+     "defects_whose_exposure_differs_between_the_fields": [
+      {
+       "basis": "presentation",
+       "company_minus_world_brl": "1.74",
+       "defect_class": "unbalanced_entry",
+       "on_company_json_field": "25500.54",
+       "on_world_json_field": "25498.80",
+       "seed": 658
+      }
+     ],
+     "differing_worlds_with_a_presentation_priced_defect": [
+      658
+     ],
+     "injected_defects": 123,
+     "injected_defects_by_pricing_basis": {
+      "operation": 17,
+      "operation_plus_autuacao": 19,
+      "presentation": 25,
+      "substantive": 62
+     }
+    },
+    "fields": {
+     "differing_worlds": [
+      {
+       "company_json_receita_bruta_periodo": "5695819.89",
+       "company_minus_world_brl": "146.67",
+       "defect_classes_in_the_world": [
+        "nfe_value_mismatch"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "nfe_value_mismatch",
+         "delta_brl": "146.67",
+         "doc_id": "NFE-000178",
+         "num_lcto": "000388"
+        }
+       ],
+       "moved_by_classes": [
+        "nfe_value_mismatch"
+       ],
+       "seed": 605,
+       "sum_of_those_moves_brl": "146.67",
+       "world_json_truth_fields_receita_bruta": "5695673.22"
+      },
+      {
+       "company_json_receita_bruta_periodo": "6148442.87",
+       "company_minus_world_brl": "-28520.40",
+       "defect_classes_in_the_world": [
+        "duplicate_posting",
+        "unrecorded_nfe"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "unrecorded_nfe",
+         "delta_brl": "-28520.40",
+         "doc_id": "NFE-000021",
+         "num_lcto": "000049"
+        }
+       ],
+       "moved_by_classes": [
+        "unrecorded_nfe"
+       ],
+       "seed": 606,
+       "sum_of_those_moves_brl": "-28520.40",
+       "world_json_truth_fields_receita_bruta": "6176963.27"
+      },
+      {
+       "company_json_receita_bruta_periodo": "6517849.36",
+       "company_minus_world_brl": "-44840.52",
+       "defect_classes_in_the_world": [
+        "unrecorded_nfe",
+        "scan_personal_expense"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "unrecorded_nfe",
+         "delta_brl": "-44840.52",
+         "doc_id": "NFE-000115",
+         "num_lcto": "000251"
+        }
+       ],
+       "moved_by_classes": [
+        "unrecorded_nfe"
+       ],
+       "seed": 621,
+       "sum_of_those_moves_brl": "-44840.52",
+       "world_json_truth_fields_receita_bruta": "6562689.88"
+      },
+      {
+       "company_json_receita_bruta_periodo": "6821647.01",
+       "company_minus_world_brl": "2679.35",
+       "defect_classes_in_the_world": [
+        "nfe_value_mismatch",
+        "scan_value_alteration"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "nfe_value_mismatch",
+         "delta_brl": "2679.35",
+         "doc_id": "NFE-000064",
+         "num_lcto": "000130"
+        }
+       ],
+       "moved_by_classes": [
+        "nfe_value_mismatch"
+       ],
+       "seed": 629,
+       "sum_of_those_moves_brl": "2679.35",
+       "world_json_truth_fields_receita_bruta": "6818967.66"
+      },
+      {
+       "company_json_receita_bruta_periodo": "5186208.01",
+       "company_minus_world_brl": "-18307.45",
+       "defect_classes_in_the_world": [
+        "nfe_value_mismatch",
+        "unrecorded_nfe",
+        "scan_personal_expense"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "unrecorded_nfe",
+         "delta_brl": "-19050.84",
+         "doc_id": "NFE-000037",
+         "num_lcto": "000082"
+        },
+        {
+         "defect_class": "nfe_value_mismatch",
+         "delta_brl": "743.39",
+         "doc_id": "NFE-000082",
+         "num_lcto": "000183"
+        }
+       ],
+       "moved_by_classes": [
+        "nfe_value_mismatch",
+        "unrecorded_nfe"
+       ],
+       "seed": 638,
+       "sum_of_those_moves_brl": "-18307.45",
+       "world_json_truth_fields_receita_bruta": "5204515.46"
+      },
+      {
+       "company_json_receita_bruta_periodo": "5768186.02",
+       "company_minus_world_brl": "-23209.33",
+       "defect_classes_in_the_world": [
+        "unrecorded_nfe",
+        "apuracao_vs_dre"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "unrecorded_nfe",
+         "delta_brl": "-23209.33",
+         "doc_id": "NFE-000092",
+         "num_lcto": "000211"
+        }
+       ],
+       "moved_by_classes": [
+        "unrecorded_nfe"
+       ],
+       "seed": 652,
+       "sum_of_those_moves_brl": "-23209.33",
+       "world_json_truth_fields_receita_bruta": "5791395.35"
+      },
+      {
+       "company_json_receita_bruta_periodo": "5868476.98",
+       "company_minus_world_brl": "6305.97",
+       "defect_classes_in_the_world": [
+        "cutoff_violation",
+        "pis_cofins_ineligible_credit",
+        "nfe_value_mismatch"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "nfe_value_mismatch",
+         "delta_brl": "6305.97",
+         "doc_id": "NFE-000039",
+         "num_lcto": "000083"
+        }
+       ],
+       "moved_by_classes": [
+        "nfe_value_mismatch"
+       ],
+       "seed": 654,
+       "sum_of_those_moves_brl": "6305.97",
+       "world_json_truth_fields_receita_bruta": "5862171.01"
+      },
+      {
+       "company_json_receita_bruta_periodo": "5100108.13",
+       "company_minus_world_brl": "347.33",
+       "defect_classes_in_the_world": [
+        "unbalanced_entry",
+        "scan_cutoff_delivery",
+        "scan_ineligible_credit_desc"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "unbalanced_entry",
+         "delta_brl": "347.33",
+         "doc_id": "NFE-000130",
+         "num_lcto": "000290"
+        }
+       ],
+       "moved_by_classes": [
+        "unbalanced_entry"
+       ],
+       "seed": 658,
+       "sum_of_those_moves_brl": "347.33",
+       "world_json_truth_fields_receita_bruta": "5099760.80"
+      }
+     ],
+     "differing_worlds_by_class_that_moved_revenue": {
+      "nfe_value_mismatch": 4,
+      "unbalanced_entry": 1,
+      "unrecorded_nfe": 4
+     },
+     "differing_worlds_whose_difference_equals_the_moved_entries": 8,
+     "pool": "v22",
+     "worlds": 60,
+     "worlds_where_a_build_without_injection_has_equal_fields": 60,
+     "worlds_where_injection_leaves_the_world_json_field_unchanged": 60,
+     "worlds_where_the_fields_differ": 8
+    },
+    "seeds_and_revenues_equal_those_recorded_in_ADOPTION_POSTANCHOR": true,
+    "seeds_where_the_fields_differ": [
+     605,
+     606,
+     621,
+     629,
+     638,
+     652,
+     654,
+     658
+    ],
+    "seeds_with_a_defect_whose_exposure_depends_on_the_field": [
+     658
+    ],
+    "worlds_recorded_in_ADOPTION_POSTANCHOR_as_having_an_input_dependent_arm_loss": [
+     658
+    ]
+   },
+   "frozen_side_equals_the_committed_D124_report": true,
+   "seeds_where_the_fields_differ_under_one_generator_only": [
+    {
+     "draft_generator_worlds": {
+      "fields_differ": false,
+      "injected": [
+       {
+        "defect_class": "nfe_value_mismatch",
+        "doc_id": "NFE-000009",
+        "num_lcto": null
+       }
+      ],
+      "ledger_entries_that_moved_the_revenue_accounts": []
+     },
+     "frozen_generator_worlds": {
+      "fields_differ": true,
+      "injected": [
+       {
+        "defect_class": "nfe_value_mismatch",
+        "doc_id": "NFE-000178",
+        "num_lcto": null
+       }
+      ],
+      "ledger_entries_that_moved_the_revenue_accounts": [
+       {
+        "defect_class": "nfe_value_mismatch",
+        "delta_brl": "146.67",
+        "doc_id": "NFE-000178",
+        "num_lcto": "000388"
+       }
+      ]
+     },
+     "seed": 605
+    },
+    {
+     "draft_generator_worlds": {
+      "fields_differ": false,
+      "injected": [
+       {
+        "defect_class": "nfe_value_mismatch",
+        "doc_id": "NFE-000129",
+        "num_lcto": null
+       },
+       {
+        "defect_class": "scan_value_alteration",
+        "doc_id": "NFE-000121",
+        "num_lcto": null
+       }
+      ],
+      "ledger_entries_that_moved_the_revenue_accounts": []
+     },
+     "frozen_generator_worlds": {
+      "fields_differ": true,
+      "injected": [
+       {
+        "defect_class": "nfe_value_mismatch",
+        "doc_id": "NFE-000064",
+        "num_lcto": null
+       },
+       {
+        "defect_class": "scan_value_alteration",
+        "doc_id": "NFE-000103",
+        "num_lcto": null
+       }
+      ],
+      "ledger_entries_that_moved_the_revenue_accounts": [
+       {
+        "defect_class": "nfe_value_mismatch",
+        "delta_brl": "2679.35",
+        "doc_id": "NFE-000064",
+        "num_lcto": "000130"
+       }
+      ]
+     },
+     "seed": 629
+    },
+    {
+     "draft_generator_worlds": {
+      "fields_differ": true,
+      "injected": [
+       {
+        "defect_class": "expense_personal_mixed",
+        "doc_id": null,
+        "num_lcto": "000090"
+       },
+       {
+        "defect_class": "unbalanced_entry",
+        "doc_id": null,
+        "num_lcto": "000115"
+       },
+       {
+        "defect_class": "j100_vs_i155_break",
+        "doc_id": null,
+        "num_lcto": null
+       }
+      ],
+      "ledger_entries_that_moved_the_revenue_accounts": [
+       {
+        "defect_class": "unbalanced_entry",
+        "delta_brl": "14381.08",
+        "doc_id": "NFE-000053",
+        "num_lcto": "000115"
+       }
+      ]
+     },
+     "frozen_generator_worlds": {
+      "fields_differ": false,
+      "injected": [
+       {
+        "defect_class": "expense_personal_mixed",
+        "doc_id": null,
+        "num_lcto": "000171"
+       },
+       {
+        "defect_class": "unbalanced_entry",
+        "doc_id": null,
+        "num_lcto": "000100"
+       },
+       {
+        "defect_class": "j100_vs_i155_break",
+        "doc_id": null,
+        "num_lcto": null
+       }
+      ],
+      "ledger_entries_that_moved_the_revenue_accounts": []
+     },
+     "seed": 635
+    },
+    {
+     "draft_generator_worlds": {
+      "fields_differ": false,
+      "injected": [
+       {
+        "defect_class": "unbalanced_entry",
+        "doc_id": null,
+        "num_lcto": "000210"
+       },
+       {
+        "defect_class": "scan_cutoff_delivery",
+        "doc_id": "NFE-000185",
+        "num_lcto": null
+       },
+       {
+        "defect_class": "scan_ineligible_credit_desc",
+        "doc_id": "NFE-000192",
+        "num_lcto": null
+       }
+      ],
+      "ledger_entries_that_moved_the_revenue_accounts": []
+     },
+     "frozen_generator_worlds": {
+      "fields_differ": true,
+      "injected": [
+       {
+        "defect_class": "unbalanced_entry",
+        "doc_id": null,
+        "num_lcto": "000290"
+       },
+       {
+        "defect_class": "scan_cutoff_delivery",
+        "doc_id": "NFE-000185",
+        "num_lcto": null
+       },
+       {
+        "defect_class": "scan_ineligible_credit_desc",
+        "doc_id": "NFE-000045",
+        "num_lcto": null
+       }
+      ],
+      "ledger_entries_that_moved_the_revenue_accounts": [
+       {
+        "defect_class": "unbalanced_entry",
+        "delta_brl": "347.33",
+        "doc_id": "NFE-000130",
+        "num_lcto": "000290"
+       }
+      ]
+     },
+     "seed": 658
+    }
+   ],
+   "worlds": 60,
+   "worlds_whose_company_json_field_is_the_same_under_both_generators": 51,
+   "worlds_whose_world_json_field_is_the_same_under_both_generators": 60
+  },
+  "subtle_701_730": {
+   "draft_generator_worlds": {
+    "every_difference_is_the_sum_of_attributed_entries": true,
+    "exposure": {
+     "defects_whose_exposure_differs_between_the_fields": [],
+     "differing_worlds_with_a_presentation_priced_defect": [],
+     "injected_defects": 75,
+     "injected_defects_by_pricing_basis": {
+      "operation": 4,
+      "operation_plus_autuacao": 2,
+      "presentation": 6,
+      "substantive": 63
+     }
+    },
+    "fields": {
+     "differing_worlds": [
+      {
+       "company_json_receita_bruta_periodo": "5519076.54",
+       "company_minus_world_brl": "-20227.02",
+       "defect_classes_in_the_world": [
+        "unrecorded_nfe",
+        "scan_personal_expense",
+        "scan_ineligible_credit_desc"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "unrecorded_nfe",
+         "delta_brl": "-20227.02",
+         "doc_id": "NFE-000082",
+         "num_lcto": "000178"
+        }
+       ],
+       "moved_by_classes": [
+        "unrecorded_nfe"
+       ],
+       "seed": 722,
+       "sum_of_those_moves_brl": "-20227.02",
+       "world_json_truth_fields_receita_bruta": "5539303.56"
+      }
+     ],
+     "differing_worlds_by_class_that_moved_revenue": {
+      "unrecorded_nfe": 1
+     },
+     "differing_worlds_whose_difference_equals_the_moved_entries": 1,
+     "pool": "v22_subtle",
+     "worlds": 30,
+     "worlds_where_a_build_without_injection_has_equal_fields": 30,
+     "worlds_where_injection_leaves_the_world_json_field_unchanged": 30,
+     "worlds_where_the_fields_differ": 1
+    },
+    "seeds_and_revenues_equal_those_recorded_in_ADOPTION_POSTANCHOR": true,
+    "seeds_where_the_fields_differ": [
+     722
+    ],
+    "seeds_with_a_defect_whose_exposure_depends_on_the_field": [],
+    "worlds_recorded_in_ADOPTION_POSTANCHOR_as_having_an_input_dependent_arm_loss": []
+   },
+   "frozen_generator_worlds": {
+    "every_difference_is_the_sum_of_attributed_entries": true,
+    "exposure": {
+     "defects_whose_exposure_differs_between_the_fields": [],
+     "differing_worlds_with_a_presentation_priced_defect": [],
+     "injected_defects": 75,
+     "injected_defects_by_pricing_basis": {
+      "operation": 4,
+      "operation_plus_autuacao": 2,
+      "presentation": 6,
+      "substantive": 63
+     }
+    },
+    "fields": {
+     "differing_worlds": [
+      {
+       "company_json_receita_bruta_periodo": "5951069.43",
+       "company_minus_world_brl": "3274.69",
+       "defect_classes_in_the_world": [
+        "nfe_value_mismatch",
+        "expense_personal_mixed",
+        "scan_cutoff_delivery"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "nfe_value_mismatch",
+         "delta_brl": "3274.69",
+         "doc_id": "NFE-000115",
+         "num_lcto": "000258"
+        }
+       ],
+       "moved_by_classes": [
+        "nfe_value_mismatch"
+       ],
+       "seed": 704,
+       "sum_of_those_moves_brl": "3274.69",
+       "world_json_truth_fields_receita_bruta": "5947794.74"
+      },
+      {
+       "company_json_receita_bruta_periodo": "5531383.50",
+       "company_minus_world_brl": "-7920.06",
+       "defect_classes_in_the_world": [
+        "unrecorded_nfe",
+        "scan_personal_expense",
+        "scan_ineligible_credit_desc"
+       ],
+       "ledger_entries_that_moved_the_revenue_accounts": [
+        {
+         "defect_class": "unrecorded_nfe",
+         "delta_brl": "-7920.06",
+         "doc_id": "NFE-000137",
+         "num_lcto": "000290"
+        }
+       ],
+       "moved_by_classes": [
+        "unrecorded_nfe"
+       ],
+       "seed": 722,
+       "sum_of_those_moves_brl": "-7920.06",
+       "world_json_truth_fields_receita_bruta": "5539303.56"
+      }
+     ],
+     "differing_worlds_by_class_that_moved_revenue": {
+      "nfe_value_mismatch": 1,
+      "unrecorded_nfe": 1
+     },
+     "differing_worlds_whose_difference_equals_the_moved_entries": 2,
+     "pool": "v22_subtle",
+     "worlds": 30,
+     "worlds_where_a_build_without_injection_has_equal_fields": 30,
+     "worlds_where_injection_leaves_the_world_json_field_unchanged": 30,
+     "worlds_where_the_fields_differ": 2
+    },
+    "seeds_and_revenues_equal_those_recorded_in_ADOPTION_POSTANCHOR": true,
+    "seeds_where_the_fields_differ": [
+     704,
+     722
+    ],
+    "seeds_with_a_defect_whose_exposure_depends_on_the_field": [],
+    "worlds_recorded_in_ADOPTION_POSTANCHOR_as_having_an_input_dependent_arm_loss": []
+   },
+   "frozen_side_equals_the_committed_D124_report": true,
+   "seeds_where_the_fields_differ_under_one_generator_only": [
+    {
+     "draft_generator_worlds": {
+      "fields_differ": false,
+      "injected": [
+       {
+        "defect_class": "nfe_value_mismatch",
+        "doc_id": "NFE-000122",
+        "num_lcto": null
+       },
+       {
+        "defect_class": "expense_personal_mixed",
+        "doc_id": null,
+        "num_lcto": "000122"
+       },
+       {
+        "defect_class": "scan_cutoff_delivery",
+        "doc_id": "NFE-000185",
+        "num_lcto": null
+       }
+      ],
+      "ledger_entries_that_moved_the_revenue_accounts": []
+     },
+     "frozen_generator_worlds": {
+      "fields_differ": true,
+      "injected": [
+       {
+        "defect_class": "nfe_value_mismatch",
+        "doc_id": "NFE-000115",
+        "num_lcto": null
+       },
+       {
+        "defect_class": "expense_personal_mixed",
+        "doc_id": null,
+        "num_lcto": "000125"
+       },
+       {
+        "defect_class": "scan_cutoff_delivery",
+        "doc_id": "NFE-000187",
+        "num_lcto": null
+       }
+      ],
+      "ledger_entries_that_moved_the_revenue_accounts": [
+       {
+        "defect_class": "nfe_value_mismatch",
+        "delta_brl": "3274.69",
+        "doc_id": "NFE-000115",
+        "num_lcto": "000258"
+       }
+      ]
+     },
+     "seed": 704
+    }
+   ],
+   "worlds": 30,
+   "worlds_whose_company_json_field_is_the_same_under_both_generators": 28,
+   "worlds_whose_world_json_field_is_the_same_under_both_generators": 30
+  }
+ },
+ "L_lineage": {
+  "calls_that_take_the_revenue_to_the_loss": {
+   "scripts/run_v2_ablation.py": [
+    {
+     "arguments": [
+      "defects",
+      "findings",
+      "receita",
+      "'neutral'"
+     ],
+     "call": "score",
+     "line": 526
+    },
+    {
+     "arguments": [
+      "defects",
+      "res['findings']",
+      "receita",
+      "'neutral'"
+     ],
+     "call": "score",
+     "line": 768
+    }
+   ],
+   "scripts/v3x_adoption.py": [
+    {
+     "arguments": [
+      "defects",
+      "fs",
+      "receita",
+      "'neutral'"
+     ],
+     "call": "score",
+     "line": 295
+    }
+   ],
+   "src/malha/cli.py": [
+    {
+     "arguments": [
+      "w",
+      "defects",
+      "receita",
+      "a.strip()",
+      "seed",
+      "profile"
+     ],
+     "call": "evaluate_world",
+     "line": 76
+    },
+    {
+     "arguments": [
+      "dirs",
+      "defects_by",
+      "receita_by",
+      "arm_list"
+     ],
+     "call": "run_arms",
+     "line": 98
+    }
+   ]
+  },
+  "chain_of_the_adoption_build_and_of_malha_eval": {
+   "adoption_build": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "malha_eval": [
+    "L1",
+    "L2",
+    "L3",
+    "L5"
+   ]
+  },
+  "chain_of_the_registered_rows": [
+   "S1",
+   "S2",
+   "S3"
+  ],
+  "every_hop_found_exactly_once": true,
+  "hops": [
+   {
+    "file": "src/malha/forge/economy.py",
+    "found_exactly_once": true,
+    "hop": "S1",
+    "lines": [
+     347
+    ],
+    "text": "\"receita_bruta\": sum(monthly_sales, D(0)),",
+    "what": "the simulated monthly sales are summed (before any injection)"
+   },
+   {
+    "file": "src/malha/forge/generator.py",
+    "found_exactly_once": true,
+    "hop": "S2",
+    "lines": [
+     130
+    ],
+    "text": "\"receita_bruta\": str(world[\"stats\"][\"receita_bruta\"]),",
+    "what": "that sum is written to world.json truth_fields.receita_bruta"
+   },
+   {
+    "file": "scripts/run_v2_ablation.py",
+    "found_exactly_once": true,
+    "hop": "S3",
+    "lines": [
+     318
+    ],
+    "text": "receita = Decimal(manifest[\"truth_fields\"][\"receita_bruta\"])",
+    "what": "the registered runner's _world_ctx reads it"
+   },
+   {
+    "file": "src/malha/forge/ledger.py",
+    "found_exactly_once": true,
+    "hop": "L1",
+    "lines": [
+     193
+    ],
+    "text": "\"receita\": receita,",
+    "what": "the net credit on the revenue accounts of the ledger is derived"
+   },
+   {
+    "file": "src/malha/forge/generator.py",
+    "found_exactly_once": true,
+    "hop": "L2",
+    "lines": [
+     79
+    ],
+    "text": "\"company\": {**vars(profile), \"receita_bruta_periodo\": str(derived[\"receita\"])},",
+    "what": "written to the company record when the world is built"
+   },
+   {
+    "file": "src/malha/forge/generator.py",
+    "found_exactly_once": true,
+    "hop": "L3",
+    "lines": [
+     274
+    ],
+    "text": "world[\"company\"][\"receita_bruta_periodo\"] = str(d[\"receita\"])",
+    "what": "and written again from the ledger after injection (truth/company.json)"
+   },
+   {
+    "file": "scripts/v3x_adoption.py",
+    "found_exactly_once": true,
+    "hop": "L4",
+    "lines": [
+     282
+    ],
+    "text": "receita = Decimal(str(truth.get(\"receita_bruta_periodo\", truth.get(\"receita_bruta\", \"0\"))))",
+    "what": "the adoption child reads it"
+   },
+   {
+    "file": "src/malha/cli.py",
+    "found_exactly_once": true,
+    "hop": "L5",
+    "lines": [
+     75
+    ],
+    "text": "receita = Decimal(str(truth.get(\"receita_bruta_periodo\", truth.get(\"receita_bruta\", \"0\"))))",
+    "what": "`malha eval` reads it"
+   }
+  ]
+ },
+ "P_reached_worlds_through_the_adoption_child": {
+  "cells_that_agree_with_ADOPTION_POSTANCHOR": 48,
+  "cells_where_the_difference_is_the_predicted_one": 48,
+  "seeds": {
+   "confirmatory_601_660": [
+    635,
+    658
+   ],
+   "subtle_701_730": []
+  },
+  "world_arm_engine_cells": 48,
+  "worlds": {
+   "confirmatory_601_660": {
+    "draft_generator_worlds": {
+     "635": {
+      "arms": {
+       "file_as_is": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": true,
+         "committed_minus_draft_brl": "71.90",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "49199.78",
+         "loss_draft_child": "49127.88",
+         "predicted_brl": "71.90"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": true,
+         "committed_minus_draft_brl": "71.90",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "49199.78",
+         "loss_draft_child": "49127.88",
+         "predicted_brl": "71.90"
+        }
+       },
+       "flag_everything": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": true,
+         "committed_minus_draft_brl": "71.90",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "53949.78",
+         "loss_draft_child": "53877.88",
+         "predicted_brl": "71.90"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": true,
+         "committed_minus_draft_brl": "71.90",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "53949.78",
+         "loss_draft_child": "53877.88",
+         "predicted_brl": "71.90"
+        }
+       },
+       "malha_rules": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "9128.33",
+         "loss_draft_child": "9128.33",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "9128.33",
+         "loss_draft_child": "9128.33",
+         "predicted_brl": "0"
+        }
+       },
+       "malha_rules_book4": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "0.00",
+         "loss_draft_child": "0.00",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "0.00",
+         "loss_draft_child": "0.00",
+         "predicted_brl": "0"
+        }
+       },
+       "ocr_rules": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "9128.33",
+         "loss_draft_child": "9128.33",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "9128.33",
+         "loss_draft_child": "9128.33",
+         "predicted_brl": "0"
+        }
+       },
+       "ocr_rules_book4": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "0.00",
+         "loss_draft_child": "0.00",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "0.00",
+         "loss_draft_child": "0.00",
+         "predicted_brl": "0"
+        }
+       }
+      },
+      "defects_whose_exposure_depends_on_the_field": [
+       {
+        "basis": "presentation",
+        "company_minus_world_brl": "71.90",
+        "defect_class": "unbalanced_entry",
+        "on_company_json_field": "31300.60",
+        "on_world_json_field": "31228.70",
+        "seed": 635
+       }
+      ]
+     },
+     "658": {
+      "arms": {
+       "file_as_is": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "58334.24",
+         "loss_draft_child": "58334.24",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "58334.24",
+         "loss_draft_child": "58334.24",
+         "predicted_brl": "0"
+        }
+       },
+       "flag_everything": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "63084.24",
+         "loss_draft_child": "63084.24",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "63084.24",
+         "loss_draft_child": "63084.24",
+         "predicted_brl": "0"
+        }
+       },
+       "malha_rules": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "32835.44",
+         "loss_draft_child": "32835.44",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "32835.44",
+         "loss_draft_child": "32835.44",
+         "predicted_brl": "0"
+        }
+       },
+       "malha_rules_book4": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "32835.44",
+         "loss_draft_child": "32835.44",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "32835.44",
+         "loss_draft_child": "32835.44",
+         "predicted_brl": "0"
+        }
+       },
+       "ocr_rules": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "0.00",
+         "loss_draft_child": "0.00",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "0.00",
+         "loss_draft_child": "0.00",
+         "predicted_brl": "0"
+        }
+       },
+       "ocr_rules_book4": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "0.00",
+         "loss_draft_child": "0.00",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "0.00",
+         "loss_draft_child": "0.00",
+         "predicted_brl": "0"
+        }
+       }
+      },
+      "defects_whose_exposure_depends_on_the_field": []
+     }
+    },
+    "frozen_generator_worlds": {
+     "635": {
+      "arms": {
+       "file_as_is": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "60225.48",
+         "loss_draft_child": "60225.48",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "60225.48",
+         "loss_draft_child": "60225.48",
+         "predicted_brl": "0"
+        }
+       },
+       "flag_everything": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "64975.48",
+         "loss_draft_child": "64975.48",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "64975.48",
+         "loss_draft_child": "64975.48",
+         "predicted_brl": "0"
+        }
+       },
+       "malha_rules": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "11233.23",
+         "loss_draft_child": "11233.23",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "28996.78",
+         "loss_draft_child": "28996.78",
+         "predicted_brl": "0"
+        }
+       },
+       "malha_rules_book4": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "250.00",
+         "loss_draft_child": "250.00",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "18013.55",
+         "loss_draft_child": "18013.55",
+         "predicted_brl": "0"
+        }
+       },
+       "ocr_rules": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "11233.23",
+         "loss_draft_child": "11233.23",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "28996.78",
+         "loss_draft_child": "28996.78",
+         "predicted_brl": "0"
+        }
+       },
+       "ocr_rules_book4": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "250.00",
+         "loss_draft_child": "250.00",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "18013.55",
+         "loss_draft_child": "18013.55",
+         "predicted_brl": "0"
+        }
+       }
+      },
+      "defects_whose_exposure_depends_on_the_field": []
+     },
+     "658": {
+      "arms": {
+       "file_as_is": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": true,
+         "committed_minus_draft_brl": "1.74",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "68049.08",
+         "loss_draft_child": "68047.34",
+         "predicted_brl": "1.74"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": true,
+         "committed_minus_draft_brl": "1.74",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "68049.08",
+         "loss_draft_child": "68047.34",
+         "predicted_brl": "1.74"
+        }
+       },
+       "flag_everything": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": true,
+         "committed_minus_draft_brl": "1.74",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "72799.08",
+         "loss_draft_child": "72797.34",
+         "predicted_brl": "1.74"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": true,
+         "committed_minus_draft_brl": "1.74",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "72799.08",
+         "loss_draft_child": "72797.34",
+         "predicted_brl": "1.74"
+        }
+       },
+       "malha_rules": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "42798.54",
+         "loss_draft_child": "42798.54",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "42548.54",
+         "loss_draft_child": "42548.54",
+         "predicted_brl": "0"
+        }
+       },
+       "malha_rules_book4": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "42798.54",
+         "loss_draft_child": "42798.54",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "42548.54",
+         "loss_draft_child": "42548.54",
+         "predicted_brl": "0"
+        }
+       },
+       "ocr_rules": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "250.00",
+         "loss_draft_child": "250.00",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "0.00",
+         "loss_draft_child": "0.00",
+         "predicted_brl": "0"
+        }
+       },
+       "ocr_rules_book4": {
+        "draft_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "250.00",
+         "loss_draft_child": "250.00",
+         "predicted_brl": "0"
+        },
+        "frozen_engine": {
+         "arm_misses_such_a_defect": false,
+         "committed_minus_draft_brl": "0.00",
+         "counts_equal": true,
+         "equals_the_two_inputs_recorded_in_ADOPTION_POSTANCHOR": true,
+         "loss_committed_child": "0.00",
+         "loss_draft_child": "0.00",
+         "predicted_brl": "0"
+        }
+       }
+      },
+      "defects_whose_exposure_depends_on_the_field": [
+       {
+        "basis": "presentation",
+        "company_minus_world_brl": "1.74",
+        "defect_class": "unbalanced_entry",
+        "on_company_json_field": "25500.54",
+        "on_world_json_field": "25498.80",
+        "seed": 658
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "R_committed_artifacts": {
+  "all_hold": true,
+  "by_design": {
+   "confirmatory_601_660": {
+    "rows_ADOPTION_does_not_reproduce_are_the_rows_the_field_moves_in_three_places": true,
+    "seeds_where_the_fields_differ_are_the_same_in_four_places": true,
+    "with_the_registered_field_every_committed_clean_row_is_reproduced_in_two_places": true
+   },
+   "subtle_701_730": {
+    "rows_ADOPTION_does_not_reproduce_are_the_rows_the_field_moves_in_three_places": true,
+    "seeds_where_the_fields_differ_are_the_same_in_four_places": true,
+    "with_the_registered_field_every_committed_clean_row_is_reproduced_in_two_places": true
+   }
+  },
+  "committed_rows": {
+   "confirmatory_601_660": {
+    "committed_rows": 2167,
+    "every_moved_row_is_in_a_world_with_such_a_defect": true,
+    "every_moved_row_stores_the_loss_on_the_world_json_field": true,
+    "moved_rows": [
+     {
+      "arm": "file_as_is",
+      "company_minus_world_brl": "1.74",
+      "episode": 0,
+      "file": "results/v22/episodes_v22.jsonl",
+      "noise": "clean",
+      "on_company_json_field": "68049.08",
+      "seed": 658,
+      "stored_loss_brl": "68047.34"
+     },
+     {
+      "arm": "flag_everything",
+      "company_minus_world_brl": "1.74",
+      "episode": 0,
+      "file": "results/v22/episodes_v22.jsonl",
+      "noise": "clean",
+      "on_company_json_field": "72799.08",
+      "seed": 658,
+      "stored_loss_brl": "72797.34"
+     },
+     {
+      "arm": "file_as_is",
+      "company_minus_world_brl": "1.74",
+      "episode": 0,
+      "file": "results/v22/episodes_v22.jsonl",
+      "noise": "mild_scan",
+      "on_company_json_field": "68049.08",
+      "seed": 658,
+      "stored_loss_brl": "68047.34"
+     },
+     {
+      "arm": "flag_everything",
+      "company_minus_world_brl": "1.74",
+      "episode": 0,
+      "file": "results/v22/episodes_v22.jsonl",
+      "noise": "mild_scan",
+      "on_company_json_field": "72799.08",
+      "seed": 658,
+      "stored_loss_brl": "72797.34"
+     },
+     {
+      "arm": "file_as_is",
+      "company_minus_world_brl": "1.74",
+      "episode": 0,
+      "file": "results/v22/episodes_v22.jsonl",
+      "noise": "noisy_scan",
+      "on_company_json_field": "68049.08",
+      "seed": 658,
+      "stored_loss_brl": "68047.34"
+     },
+     {
+      "arm": "flag_everything",
+      "company_minus_world_brl": "1.74",
+      "episode": 0,
+      "file": "results/v22/episodes_v22.jsonl",
+      "noise": "noisy_scan",
+      "on_company_json_field": "72799.08",
+      "seed": 658,
+      "stored_loss_brl": "72797.34"
+     }
+    ],
+    "moved_rows_equal_those_of_the_committed_D124_report": true,
+    "of_the_rows_of_differing_worlds_by_arm_kind": {
+     "api": {
+      "rows": 33,
+      "rows_that_move": 0
+     },
+     "external_transcript": {
+      "rows": 96,
+      "rows_that_move": 0
+     },
+     "external_transcript_vlm": {
+      "rows": 16,
+      "rows_that_move": 0
+     },
+     "scripted": {
+      "rows": 144,
+      "rows_that_move": 6
+     }
+    },
+    "pool": "v22",
+    "rows_of_worlds_where_the_fields_differ": 289,
+    "rows_of_worlds_with_a_defect_whose_exposure_depends_on_the_field": 36,
+    "rows_that_move": 6
+   },
+   "subtle_701_730": {
+    "committed_rows": 990,
+    "every_moved_row_is_in_a_world_with_such_a_defect": true,
+    "every_moved_row_stores_the_loss_on_the_world_json_field": true,
+    "moved_rows": [],
+    "moved_rows_equal_those_of_the_committed_D124_report": true,
+    "of_the_rows_of_differing_worlds_by_arm_kind": {
+     "api": {
+      "rows": 2,
+      "rows_that_move": 0
+     },
+     "external_transcript": {
+      "rows": 24,
+      "rows_that_move": 0
+     },
+     "external_transcript_vlm": {
+      "rows": 4,
+      "rows_that_move": 0
+     },
+     "scripted": {
+      "rows": 36,
+      "rows_that_move": 0
+     }
+    },
+    "pool": "v22_subtle",
+    "rows_of_worlds_where_the_fields_differ": 66,
+    "rows_of_worlds_with_a_defect_whose_exposure_depends_on_the_field": 0,
+    "rows_that_move": 0
+   }
+  },
+  "the_rejection_does_not_depend_on_the_field": {
+   "X2_and_X3_equal_under_both_inputs": true,
+   "census_equal_under_both_inputs": true,
+   "design_readings_equal_under_both_inputs": true,
+   "ground_on_evidence": {
+    "in_ADOPTION": "not interpreted: the anchor does not hold",
+    "with_the_registered_input": "reject"
+   },
+   "readings": {
+    "X2_committed_floor_rows_would_change": {
+     "in_ADOPTION": 360,
+     "lane_input_view_of_the_second_build": 360,
+     "with_the_registered_input": 360
+    },
+    "X3_agent_rows_fed_by_the_frozen_engine": {
+     "in_ADOPTION": 270,
+     "lane_input_view_of_the_second_build": 270,
+     "with_the_registered_input": 270
+    }
+   },
+   "verdicts": {
+    "design_of_record": {
+     "in_ADOPTION": "retain",
+     "with_the_registered_input": "retain"
+    },
+    "retroactive_use": {
+     "in_ADOPTION": "reject",
+     "with_the_registered_input": "reject"
+    },
+    "src_adoption_now": {
+     "in_ADOPTION": "defer",
+     "with_the_registered_input": "defer"
+    }
+   }
+  }
+ },
+ "X_leaves_of_ADOPTION_against_the_registered_input": {
+  "blocks_compared": [
+   "registered_pool_designs",
+   "committed_rows_census",
+   "evidence",
+   "retroactive_readings",
+   "preconditions",
+   "decision_by_rule"
+  ],
+  "by_kind": {
+   "X1": 1,
+   "anchor count": 3,
+   "ground of the rejection": 1,
+   "summed loss of an arm": 8
+  },
+  "leaves": [
+   {
+    "explained": true,
+    "in_ADOPTION": "not interpreted: the anchor does not hold",
+    "kind": "ground of the rejection",
+    "path": "decision_by_rule.retroactive_use.on_evidence",
+    "with_the_registered_input": "reject"
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": "1732381.89",
+    "kind": "summed loss of an arm",
+    "path": "registered_pool_designs.confirmatory_601_660.draft_generator_worlds.arms_frozen_engine_against_draft_engine.file_as_is.loss_brl_draft_engine",
+    "with_the_registered_input": "1732309.99"
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": "1732381.89",
+    "kind": "summed loss of an arm",
+    "path": "registered_pool_designs.confirmatory_601_660.draft_generator_worlds.arms_frozen_engine_against_draft_engine.file_as_is.loss_brl_frozen_engine",
+    "with_the_registered_input": "1732309.99"
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": "2017381.89",
+    "kind": "summed loss of an arm",
+    "path": "registered_pool_designs.confirmatory_601_660.draft_generator_worlds.arms_frozen_engine_against_draft_engine.flag_everything.loss_brl_draft_engine",
+    "with_the_registered_input": "2017309.99"
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": "2017381.89",
+    "kind": "summed loss of an arm",
+    "path": "registered_pool_designs.confirmatory_601_660.draft_generator_worlds.arms_frozen_engine_against_draft_engine.flag_everything.loss_brl_frozen_engine",
+    "with_the_registered_input": "2017309.99"
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": "1585811.41",
+    "kind": "summed loss of an arm",
+    "path": "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.arms_frozen_engine_against_draft_engine.file_as_is.loss_brl_draft_engine",
+    "with_the_registered_input": "1585809.67"
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": "1585811.41",
+    "kind": "summed loss of an arm",
+    "path": "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.arms_frozen_engine_against_draft_engine.file_as_is.loss_brl_frozen_engine",
+    "with_the_registered_input": "1585809.67"
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": "1870811.41",
+    "kind": "summed loss of an arm",
+    "path": "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.arms_frozen_engine_against_draft_engine.flag_everything.loss_brl_draft_engine",
+    "with_the_registered_input": "1870809.67"
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": "1870811.41",
+    "kind": "summed loss of an arm",
+    "path": "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.arms_frozen_engine_against_draft_engine.flag_everything.loss_brl_frozen_engine",
+    "with_the_registered_input": "1870809.67"
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": 358,
+    "kind": "anchor count",
+    "path": "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.committed_rows_reproduced_by_the_frozen_engine.all.reproduced",
+    "with_the_registered_input": 360
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": 59,
+    "kind": "anchor count",
+    "path": "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.committed_rows_reproduced_by_the_frozen_engine.file_as_is.reproduced",
+    "with_the_registered_input": 60
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": 59,
+    "kind": "anchor count",
+    "path": "registered_pool_designs.confirmatory_601_660.frozen_generator_worlds.committed_rows_reproduced_by_the_frozen_engine.flag_everything.reproduced",
+    "with_the_registered_input": 60
+   },
+   {
+    "explained": true,
+    "in_ADOPTION": false,
+    "kind": "X1",
+    "path": "retroactive_readings.X1_anchor",
+    "with_the_registered_input": true
+   }
+  ],
+  "leaves_equal_those_ADOPTION_POSTANCHOR_lists": true,
+  "leaves_explained": 13,
+  "leaves_not_explained": [],
+  "leaves_that_differ": 13,
+  "rule_on_ADOPTION_readings_with_only_X1_flipped_is_the_registered_verdict": true
+ },
+ "_note": "Exploratory, post hoc, made after ADOPTION.json, ADOPTION_POSTANCHOR.json, ANCHOR_CAUSE.json and the D124 report were read. Worlds of the two registered designs are rebuilt in scratch and deleted; this is a design check on spent seeds and confers nothing on 601-660 or 701-730 (D056). No file is adopted, no committed row or artifact is rewritten, and the correction draft is not applied.",
+ "_schema": "malha-v3x-seed521-adoption-lineage/1",
+ "adopted_here": [],
+ "artifact_of_record": {
+  "decision_by_rule": {
+   "design_of_record": {
+    "verdict": "retain"
+   },
+   "retroactive_use": {
+    "on_evidence": "not interpreted: the anchor does not hold",
+    "on_principle": "D056",
+    "verdict": "reject"
+   },
+   "src_adoption_now": {
+    "evidence_false": [],
+    "evidence_unmeasured": [],
+    "preconditions_unmet": [
+     "P1_dated_entry_authorising_the_edit_under_src",
+     "P2_registration_naming_disjoint_seeds",
+     "P3_noisy_scans_gated",
+     "P4_an_agent_measured_on_a_draft_world"
+    ],
+    "verdict": "defer"
+   }
+  },
+  "file": "results/v3x_seed521/ADOPTION.json",
+  "rebuilt_here": false,
+  "retroactive_readings": {
+   "X1_anchor": false,
+   "X2_committed_floor_rows_would_change": 360,
+   "X3_agent_rows_fed_by_the_frozen_engine": 270
+  }
+ },
+ "closure": {
+  "all_hold": true,
+  "checks": {
+   "C1_every_hop_of_the_lineage_is_one_line_of_this_tree": true,
+   "C2_frozen_side_is_the_committed_D124_report": true,
+   "C3_draft_side_is_what_ADOPTION_POSTANCHOR_recorded_and_is_attributed": true,
+   "C4_every_cell_of_the_reached_worlds_is_predicted_and_agrees_with_ADOPTION_POSTANCHOR": true,
+   "C5_every_leaf_that_differs_is_explained": true,
+   "C6_the_committed_artifacts_agree": true,
+   "C7_the_draft_is_the_measured_child_and_is_not_applied": true
+  }
+ },
+ "decision": "D144",
+ "lane": "seed521-adoption-rootcause",
+ "loss_profile": "neutral",
+ "not_measured_here": [
+  "mild_scan and noisy_scan worlds of either generator",
+  "any agent arm, any loss profile other than neutral",
+  "a build of the correction draft over the whole designs (expected, not built)",
+  "the legacy pool 501-530, seed 521 included: its generator version is not this tree's, so its second revenue field cannot be rebuilt here (D124)",
+  "which revenue field the statute means (the owner's question, D136)"
+ ],
+ "scan_noise": "clean",
+ "sha256": {
+  "migration/gen3_draft/src.patch": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+  "results/v22/design/confirmatory_601_660.json": "f6e98b80ca744ab2615a36fbb101814e13dcbb1045cab6fc73f7f9552601f71f",
+  "results/v22/design/subtle_701_730.json": "e3e88fed262465f9d204d598e82597d2b0a6bdbfa74c45dcb5d8863552484e3d",
+  "results/v22/episodes_frontier.jsonl": "c20b8599345d4b544b1a105e0ee43e931788c3bdce9ba46ffeb3bae7c94daecf",
+  "results/v22/episodes_v22.jsonl": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a",
+  "results/v22_revenue_field/revenue_field.json": "c8462b75cab747d8067d99d0fd9f050263f8a757f8f630b657c7ac50b510f166",
+  "results/v3x_seed521/ADOPTION.json": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
+  "results/v3x_seed521/ADOPTION_POSTANCHOR.json": "415191d7398e560d4e972eea49073e76331609c6fe37d84a410c2cb3d43dc7a8",
+  "results/v3x_seed521/ADOPTION_PROTOCOL.json": "6fe95f0dddb33edb49a5f2037485cf6f408733410ce0220774d8b878c4693de8",
+  "results/v3x_seed521/ANCHOR_CAUSE.json": "e058489ec489af5e8efd0a965ac99dc49e3f6180eed3ad9a78a2e829d8bc44d6",
+  "scripts/posthoc_revenue_field.py": "c13a58e942ffcf96bf210580394034e7e515b130820e44bb306417e556689544",
+  "scripts/run_v2_ablation.py": "660813c20ce98a1e0eeb78681ea9114d2760d45466cb41259239f943de4b6d53",
+  "scripts/v3x_adoption.py": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
+  "scripts/v3x_adoption_anchor.py": "0e9a5007bb32949dbe2cfe63c3b083cb753c801baeafe2360cb37c216213c0bd",
+  "scripts/v3x_adoption_lineage.py": "6dfa7b08285261659f986cf44f2814cd9b1979a109b13664cf04f11743990b99",
+  "scripts/v3x_adoption_postanchor.py": "687d511005130f997b17e8c4010de339bd45b982129587b8f4ae87872a688542",
+  "src/malha/cli.py": "acbe56ab857045b4fa2b0db7c8d5fedf1e68eea10dc6f8fbd48aa1a94ad865ff",
+  "src/malha/eval/loss.py": "9431fd8266e72077f48b1fa6ec4baa74eb6603a831d3717578fad433594747f6",
+  "src/malha/eval/scorer.py": "47f80c73ebccb14368c53b3f0a6415f92c092fc23b486a82bd1eb2a8548ed824",
+  "src/malha/forge/economy.py": "f634c74b9c3d1949250f1377f247ec9401a76c15a6709ab721ab36f4c39a5c08",
+  "src/malha/forge/generator.py": "e860d1e09e6fd4dbf24a685defcf879c6ee0588eed15e8333c30a83391fabaa1",
+  "src/malha/forge/ledger.py": "8758a9e8c776c6e199d4aa43593aa19b68b7f1a130e0553be9e6512bded2077d"
+ }
+}

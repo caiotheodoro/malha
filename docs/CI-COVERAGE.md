@@ -275,7 +275,10 @@ store holds, and runs only the tests reached by the sites of
 `closure_object_not_fetched`. `results/ci/skip_profile/README.md` is the
 rendering, with the receipts run on the replayed commit beside the profile
 that stands for their clone. It is not a validation run, the hosted jobs
-are not rerun, and the other clone-axis causes are not replayed.
+are not rerun, and the other clone-axis causes are not replayed. The rendering
+names each receipt by its path, so archiving a wave moves its rows: run
+`make skip-profile-render` after the archive step, or the gate reports the
+rendering as stale.
 
 ## Limits
 

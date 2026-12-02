@@ -1,0 +1,21 @@
+{
+ "a_rater_has_seen_the_key_or_the_results_by_cell": null,
+ "acknowledged": {
+  "an_unfavourable_result_is_reported": null,
+  "no_model_or_program_judges_or_resolves": null,
+  "the_result_is_post_hoc_and_exploratory": null
+ },
+ "adjudicator_id": null,
+ "decided_by": null,
+ "decided_on": null,
+ "decision_entry": "D155",
+ "design": null,
+ "every_rater_is_a_person": null,
+ "first_rater_id": null,
+ "how_to_fill": "Copy to OWNER_DECISION.json and replace every null. decided_by: who decides, an id or initials. decided_on: YYYY-MM-DD. design: two_raters or single_rater. Rater ids: letters, digits, dot, dash, underscore; a pseudonym, not a name or an address; they become file names. second_rater_id, adjudicator_id and unresolved_across_the_defensible_boundary stay null with single_rater. unresolved_across_the_defensible_boundary: adjudicate (needs adjudicator_id) or leave. every_rater_is_a_person: true or the review does not start. a_rater_has_seen_the_key_or_the_results_by_cell: true is allowed and is reported with the audit. Each acknowledgement: true. Do not edit protocol_sha256: a decision is about the protocol it was taken under.",
+ "kind": "owner_decision",
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "schema": "malha-v22-fp-execution-1",
+ "second_rater_id": null,
+ "unresolved_across_the_defensible_boundary": null
+}

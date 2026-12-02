@@ -1,0 +1,46 @@
+{
+ "adjudication": {
+  "adjudicate": "a disagreement in which one rater's code is defensible and the other's is not, and which the two leave unresolved, goes to the adjudicator before the closure; `adjudication` exits 1 while one is open",
+  "leave": "such an item may stay unresolved; the closure records how many did",
+  "never": "a resolution by one rater alone, by a model, or entered on a rater's sheet (the reconciliation check of D082 refuses each)",
+  "owner_chooses_before_the_first_verdict": [
+   "adjudicate",
+   "leave"
+  ]
+ },
+ "codebook_not_false_accusation": {
+  "false_claim": false,
+  "real_defect_mislabelled": true,
+  "true_fact_defensible_flag": true,
+  "true_fact_not_a_defect": false,
+  "undecidable": false
+ },
+ "computed_by": "scripts/fp_execution.py sensitivity, only on a closed review whose files are unchanged since the closure",
+ "decision": "D155",
+ "evidential_status": "exploratory",
+ "generated_by": "scripts/fp_execution.py",
+ "kind": "analysis_plan",
+ "permutations": {
+  "drawn_as": "hash ranks of a fixed string (fp_packet_completion._perm)",
+  "n": 2000
+ },
+ "position": {
+  "consequence": "A5 is computed whatever these say",
+  "smallest_p": 0.0295,
+  "smallest_p_holm_adjusted_over_the_columns_tested": 0.2655,
+  "what_is_known": "the issued order is the hash rank of D064 and is not redrawn. 9 columns were tested for association with position (results/v22/fp_audit/packet_completion/OFFLINE_CHECKS.json); 1 has p below 0.05."
+ },
+ "primary": "the stratum-weighted estimate of D064 from the first rater's sheet as filed (scripts/build_v22_fp_audit.py). Nothing here replaces it.",
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "readings": {
+  "A1_undecidable": "`undecidable` counts as not defensible in the estimate, as the codebook has it. Beside it: the same estimate with every `undecidable` counted as defensible. The two are the range `undecidable` leaves open.",
+  "A2_disagreement_bounds": "on an item both raters judged, lower: defensible only if both said so; upper: defensible if either did. Elsewhere the first rater's code. No item is dropped.",
+  "A3_resolved": "the first rater's codes with the worksheet's resolved code on every resolved disagreement. Reported beside the estimate; using it as the estimate needs its own dated entry (D082).",
+  "A4_second_rater": "the first rater's codes with the second rater's on every shared item.",
+  "A5_position": "per rater, the estimate from the first and from the second half of the sheet as issued, and a permutation p for the association of an item's position with whether its code is defensible, positions exchanged within an experimental cell. Reported, not gated; no verdict is dropped, moved or reweighted because of it."
+ },
+ "reporting_rule": "wherever a share of defensible false positives is quoted from the hand audit, the range from the A2 lower bound to the A2 upper bound with A1 applied is quoted with it, and with one rater the A1 range and the sentence that there is no agreement statistic. A result unfavourable to the agent arms is reported the same way.",
+ "schema": "malha-v22-fp-execution-1",
+ "status": "post_hoc",
+ "written_before": "any verdict: results/v22/fp_audit/verdicts/ holds no sheet and fp_audit.json says not_done"
+}

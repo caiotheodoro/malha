@@ -1,0 +1,68 @@
+{
+ "calls": [
+  {
+   "call": 1,
+   "exit_code": 2,
+   "last_next_step": "index",
+   "log": "fp-run-1.log",
+   "log_bytes": 4388,
+   "log_sha256": "ea7b162dff8d7b3d5cd9891cd0c07259ee545c16a9dcadcf9e09ce2181e573cd",
+   "printed_when_it_stopped": [
+    "closure fixed point: refused at `index`",
+    "step `index` wrote an index that does not hold:",
+    "  - the committed upload plan has 1 blocker(s)",
+    "nothing committed, nothing reverted, so the source commit is still HEAD; remove the cause (a source commit that is not on the remote is pushed first) and call again"
+   ],
+   "stopped": {
+    "kind": "refused",
+    "step": "index"
+   },
+   "would_be_a_row_now": true
+  },
+  {
+   "call": 2,
+   "exit_code": 2,
+   "last_next_step": "closing_record",
+   "log": "fp-run-2.log",
+   "log_bytes": 15136,
+   "log_sha256": "4cd5ef7967de84bf30d20527a6c68a39751c8050741d43ad57b3e40ce3eae877",
+   "printed_when_it_stopped": [
+    "closure fixed point: refused: step `closing_record` ran and still does not hold"
+   ],
+   "stopped": {
+    "kind": "not_holding_after_run",
+    "step": "closing_record"
+   },
+   "would_be_a_row_now": true
+  },
+  {
+   "call": 3,
+   "exit_code": 0,
+   "last_next_step": "release_close",
+   "log": "fp-run-3.log",
+   "log_bytes": 3882,
+   "log_sha256": "84bba9f73fd3c5de062edd05b9695b076f4c357ab1d0205c9489a23c4c531fca",
+   "printed_when_it_stopped": [],
+   "stopped": null,
+   "would_be_a_row_now": false
+  }
+ ],
+ "calls_captured": 3,
+ "calls_that_stopped": 2,
+ "decision": "D155",
+ "ledger": {
+  "events": [
+   "walk_open",
+   "pushed_head_entry",
+   "receipts_closed"
+  ],
+  "path": "results/ci/walks/w9.jsonl",
+  "rows": 3,
+  "sha256": "532138bb0f985e8ad68e57d9e2b3f121b6a6ec8d77cef4b1223ccaaa137dd246"
+ },
+ "post_hoc": true,
+ "schema": "malha-closure-stopped-calls-posthoc/1",
+ "stops_in_the_ledger": 0,
+ "wave": "w9",
+ "what": "how each captured call of results/ci/closure_fixedpoint.py in the wave-9 closing run ended, read from the integrator's captures; not a ledger row, not a receipt"
+}

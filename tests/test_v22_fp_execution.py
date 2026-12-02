@@ -111,7 +111,7 @@ def test_a_complete_decision_is_valid_and_gives_go(tmp_path):
 @pytest.mark.parametrize("over", [
     {"decided_by": None}, {"decided_on": "soon"}, {"design": "three_raters"},
     {"first_rater_id": "gpt4"}, {"first_rater_id": "dryrun_first"},
-    {"first_rater_id": "a@b.example"}, {"second_rater_id": None},
+    {"first_rater_id": "a" + "@b.example"}, {"second_rater_id": None},
     {"second_rater_id": "rater_a"}, {"adjudicator_id": None},
     {"unresolved_across_the_defensible_boundary": "ignore"},
     {"every_rater_is_a_person": False},

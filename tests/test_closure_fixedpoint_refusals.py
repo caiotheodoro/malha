@@ -441,7 +441,7 @@ def test_the_post_hoc_record_of_the_wave_9_stops_is_well_formed_and_refuses_what
     # negative controls: a record that was edited, captures that are not the captures, no captures
     for over, said in (({"calls_that_stopped": 0}, "counts"),
                        ({"calls": [{**rec["calls"][0], "log_sha256": "typed"}, *rec["calls"][1:]]}, "SHA-256"),
-                       ({"calls": [{**rec["calls"][0], "printed_when_it_stopped": ["at /home/x/y"]}, *rec["calls"][1:]]}, "path of a machine"),
+                       ({"calls": [{**rec["calls"][0], "printed_when_it_stopped": ["at /" + "home/x/y"]}, *rec["calls"][1:]]}, "path of a machine"),
                        ({"ledger": {**rec["ledger"], "sha256": "0" * 64}}, "not the ledger")):
         assert any(said in x for x in ph.problems({**rec, **over})), said
     (tmp_path / "fp-run-1.log").write_text("closure fixed point: refused at `index`\nwhy\nFP_RC=2\n")

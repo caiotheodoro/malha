@@ -10056,7 +10056,7 @@ wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
 
-## D155 (wave-10 lane `adversarial-w9-release-audit`) — POST HOC: the wave-9 integrated head read against its own claims; the head stands as closed; the paper no longer calls the PDF of the public v2.1 package "this PDF"; the availability paragraph, the counts beside the v2.1 amounts and three more first-read files are held by tests; the README states the D150 split beside "the whole margin" without a figure (2026-12-02)
+## D164 (wave-10 lane `adversarial-w9-release-audit`) — POST HOC: the wave-9 integrated head read against its own claims; the head stands as closed; the paper no longer calls the PDF of the public v2.1 package "this PDF"; the availability paragraph, the counts beside the v2.1 amounts and three more first-read files are held by tests; the README states the D150 split beside "the whole margin" without a figure (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

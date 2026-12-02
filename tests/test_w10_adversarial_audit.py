@@ -1,4 +1,4 @@
-"""Claims the wave-10 adversarial audit found no test reading (D155).
+"""Claims the wave-10 adversarial audit found no test reading (D164).
 
 1. The paper's availability paragraph names a public Hugging Face dataset and what is
    under `corrected/` there. The committed observation of that remote

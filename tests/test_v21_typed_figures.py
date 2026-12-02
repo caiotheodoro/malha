@@ -80,7 +80,7 @@ def curated_leakfree_rows() -> list[dict]:
 
 
 def test_the_counts_typed_beside_the_v21_amounts_are_counts_of_committed_files():
-    """D155: the amounts above were held; the counts in the same sentences were not."""
+    """D164: the amounts above were held; the counts in the same sentences were not."""
     readme = (REPO / "README.md").read_text()
     rows = curated_leakfree_rows()
     assert {(r["arm"], r["noise"]) for r in rows} == {("agent_v1_postd042+glm-flash", "clean")}

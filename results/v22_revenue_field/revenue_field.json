@@ -857,6 +857,13 @@
     ]
    },
    {
+    "file": "scripts/v3x_adoption_lineage.py",
+    "lines": [
+     77,
+     87
+    ]
+   },
+   {
     "file": "scripts/v3x_adoption_postanchor.py",
     "lines": [
      70,
@@ -898,6 +905,15 @@
      52,
      53,
      90
+    ]
+   },
+   {
+    "file": "scripts/v3x_adoption_lineage.py",
+    "lines": [
+     75,
+     92,
+     95,
+     99
     ]
    },
    {

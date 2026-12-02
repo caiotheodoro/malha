@@ -65,7 +65,7 @@
  },
  "inputs_git_blob": {
   "CONTRACTS.md": "102d2849aa55ba4be06881989bff33ceca2e2949",
-  "migration/revenue_field_draft/DECISION_PACKAGE.json": "5e11c2768639e5cca70c59367af6ad0d7d41db5b",
+  "migration/revenue_field_draft/DECISION_PACKAGE.json": "c32c3c00ae6af6681f6a065bdd81c354001981ff",
   "results/v2/analysis.json": "565d84b95af7bbc16c1bf1a638bd081b2065ad02",
   "results/v2/episodes_8b.jsonl": "5e4d5d5638ff904f254ca519d740af4ba767ad20",
   "results/v2/episodes_api.jsonl": "860b55fa349d48451108f8ce465b26d11b0701db",
@@ -79,7 +79,7 @@
   "results/v22/pool/confirmatory/POOL_MANIFEST.json": "0657fd4450a4a9b3e1604f70eb4217ba1c5d51cb",
   "results/v22/pool/subtle/POOL_MANIFEST.json": "0e8ad94b870f2eecc8cc9a9a146f00a1c760efd6",
   "results/v22/posthoc_revenue_base/revenue_base.json": "934e7c4caa3243e681a5065f17c5228511892440",
-  "results/v22_revenue_field/revenue_field.json": "2d2fb51a989aa73f3609924a8fb407743a0df784",
+  "results/v22_revenue_field/revenue_field.json": "95d3f3f6d265c2f85f7b90d83e8b030dd2b21502",
   "scripts/build_v2_tables.py": "13550e27254871510c7b1c1ab8f5ac39cc34f4d4",
   "scripts/revenue_field_owner_decision.py": "2103de74bef5bf7c8cdd9fb00a626cf262e30341",
   "scripts/run_v2_ablation.py": "9bb9e1ea3806cf9674fe6095d84f277a85ca7a24",

@@ -90,17 +90,19 @@ Not checked, from the committed report:
 | world.json | `scripts/run_vlm_ocr_floor.py` | 288 | no |
 | world.json | `scripts/synth_expert_traces.py` | 293 | no |
 | world.json | `scripts/v3x_adoption_anchor.py` | 54, 91 | no |
+| world.json | `scripts/v3x_adoption_lineage.py` | 77, 87 | no |
 | world.json | `scripts/v3x_adoption_postanchor.py` | 70, 84 | no |
 | company.json | `scripts/grpo_kernel_train.py` | 100 | no |
 | company.json | `scripts/posthoc_revenue_base.py` | 85, 88, 94, 152 | no |
 | company.json | `scripts/qwen_eval_kernel.py` | 90 | no |
 | company.json | `scripts/v3x_adoption.py` | 282 | no |
 | company.json | `scripts/v3x_adoption_anchor.py` | 52, 53, 90 | no |
+| company.json | `scripts/v3x_adoption_lineage.py` | 75, 92, 95, 99 | no |
 | company.json | `scripts/v3x_adoption_postanchor.py` | 65, 68, 79 | no |
 | company.json | `scripts/v3x_migration_check.py` | 207, 309 | no |
 | company.json | `src/malha/cli.py` | 75, 96 | yes |
 
-The draft routes the frozen CLI and the registered runner. The other 16 readers are post-processing, kernel and post hoc scripts; each keeps its field and is listed for the owner, not migrated.
+The draft routes the frozen CLI and the registered runner. The other 18 readers are post-processing, kernel and post hoc scripts; each keeps its field and is listed for the owner, not migrated.
 
 ## 4. The options
 
@@ -206,8 +208,8 @@ What each option takes to adopt:
 
 Committed files that hold the current sha256 of a file the draft edits, and would have to be rebuilt or re-pinned:
 
-- `src/malha/cli.py` (2): `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`
-- `scripts/run_v2_ablation.py` (3): `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`
+- `src/malha/cli.py` (3): `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`
+- `scripts/run_v2_ablation.py` (4): `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`, `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`
 - `CONTRACTS.md` (6): `release/hf-v2.2/MANIFEST.json`, `release/hf-v2.2/SHA256SUMS`, `results/v22/posthoc_art12/art12_reading.json`, `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22/posthoc_tax_base/tax_base_sensitivity.json`, `results/v22_revenue_field/revenue_field.json`
 
 The list is found by content hash under `results/`, `release/`, `data/`, `migration/`, `paper/`, `training/`. The frozen gate compares against commits, not hashes, and is not in it; neither is a file that pins by another means.

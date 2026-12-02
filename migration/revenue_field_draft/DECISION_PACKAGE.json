@@ -14,7 +14,7 @@
   }
  },
  "inputs_sha256": {
-  "results/v22_revenue_field/revenue_field.json": "c8462b75cab747d8067d99d0fd9f050263f8a757f8f630b657c7ac50b510f166",
+  "results/v22_revenue_field/revenue_field.json": "28893652bf26d1a8c5e7ed891f365348d0256a2091d05ec4a2d26a134dabdb70",
   "results/v22/posthoc_revenue_base/revenue_base.json": "8a3d567d7b20f0b0de4cd26e175d2422545d92aa15790af006a9765b2337ec7e",
   "results/v22/episodes_v22.jsonl": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a",
   "results/v22/episodes_frontier.jsonl": "c20b8599345d4b544b1a105e0ee43e931788c3bdce9ba46ffeb3bae7c94daecf",
@@ -506,6 +506,14 @@
     "routed_by_the_mechanism_patch": false
    },
    {
+    "file": "scripts/v3x_adoption_lineage.py",
+    "lines": [
+     77,
+     87
+    ],
+    "routed_by_the_mechanism_patch": false
+   },
+   {
     "file": "scripts/v3x_adoption_postanchor.py",
     "lines": [
      70,
@@ -556,6 +564,16 @@
     "routed_by_the_mechanism_patch": false
    },
    {
+    "file": "scripts/v3x_adoption_lineage.py",
+    "lines": [
+     75,
+     92,
+     95,
+     99
+    ],
+    "routed_by_the_mechanism_patch": false
+   },
+   {
     "file": "scripts/v3x_adoption_postanchor.py",
     "lines": [
      65,
@@ -595,6 +613,8 @@
    "scripts/v3x_adoption.py",
    "scripts/v3x_adoption_anchor.py",
    "scripts/v3x_adoption_anchor.py",
+   "scripts/v3x_adoption_lineage.py",
+   "scripts/v3x_adoption_lineage.py",
    "scripts/v3x_adoption_postanchor.py",
    "scripts/v3x_adoption_postanchor.py",
    "scripts/v3x_migration_check.py"
@@ -603,11 +623,13 @@
  "pinned_by": {
   "src/malha/cli.py": [
    "results/v22/posthoc_revenue_base/revenue_base.json",
-   "results/v22_revenue_field/revenue_field.json"
+   "results/v22_revenue_field/revenue_field.json",
+   "results/v3x_seed521/ADOPTION_LINEAGE.json"
   ],
   "scripts/run_v2_ablation.py": [
    "results/v22/posthoc_revenue_base/revenue_base.json",
    "results/v22_revenue_field/revenue_field.json",
+   "results/v3x_seed521/ADOPTION_LINEAGE.json",
    "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json"
   ],
   "CONTRACTS.md": [

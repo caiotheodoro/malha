@@ -125,6 +125,7 @@ world.json `truth_fields.receita_bruta`:
 - `scripts/run_vlm_ocr_floor.py` (line 288)
 - `scripts/synth_expert_traces.py` (line 293)
 - `scripts/v3x_adoption_anchor.py` (lines 54, 91)
+- `scripts/v3x_adoption_lineage.py` (lines 77, 87)
 - `scripts/v3x_adoption_postanchor.py` (lines 70, 84)
 
 truth/company.json `receita_bruta_periodo`:
@@ -134,6 +135,7 @@ truth/company.json `receita_bruta_periodo`:
 - `scripts/qwen_eval_kernel.py` (line 90)
 - `scripts/v3x_adoption.py` (line 282)
 - `scripts/v3x_adoption_anchor.py` (lines 52, 53, 90)
+- `scripts/v3x_adoption_lineage.py` (lines 75, 92, 95, 99)
 - `scripts/v3x_adoption_postanchor.py` (lines 65, 68, 79)
 - `scripts/v3x_migration_check.py` (lines 207, 309)
 - `src/malha/cli.py` (lines 75, 96)

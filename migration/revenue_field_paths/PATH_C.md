@@ -55,6 +55,7 @@ No row is repriced; each stays as committed. The flag `--revenue-field world_jso
 - `scripts/run_vlm_ocr_floor.py` lines 288
 - `scripts/synth_expert_traces.py` lines 293
 - `scripts/v3x_adoption_anchor.py` lines 54, 91
+- `scripts/v3x_adoption_lineage.py` lines 77, 87
 - `scripts/v3x_adoption_postanchor.py` lines 70, 84
 
 ## Steps
@@ -67,8 +68,8 @@ No row is repriced; each stays as committed. The flag `--revenue-field world_jso
 
 ## Committed files that pin a file this path edits
 
-- `src/malha/cli.py`: `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`
-- `scripts/run_v2_ablation.py`: `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`
+- `src/malha/cli.py`: `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`
+- `scripts/run_v2_ablation.py`: `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`, `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`
 - `CONTRACTS.md`: `release/hf-v2.2/MANIFEST.json`, `release/hf-v2.2/SHA256SUMS`, `results/v22/posthoc_art12/art12_reading.json`, `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22/posthoc_tax_base/tax_base_sensitivity.json`, `results/v22_revenue_field/revenue_field.json`
 
 ## Draft of the owner's entry (not in `docs/DECISIONS.md`; not authorised)

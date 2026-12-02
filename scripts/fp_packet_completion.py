@@ -879,7 +879,7 @@ def content_controls(role: str, packet: Path) -> list[dict]:
     case("C01", "a text chunk naming an arm put into a scan image, checksums right", img,
          png_with_text(raw, arm.encode()), "n_images_with", "a text, time or EXIF chunk")
     case("C02", "a text chunk holding a local path", img,
-         png_with_text(raw, b"/home/someone/pool/world"), "n_images_with",
+         png_with_text(raw, b"/mnt/someone/pool/world"), "n_images_with",
          "a local path in the bytes")
     idat = raw.index(b"IDAT") + 8
     case("C03", "one bit of the image data changed", img,
@@ -890,7 +890,7 @@ def content_controls(role: str, packet: Path) -> list[dict]:
     page = pages[0]
     text = page.read_text()
     case("C05", "a local path written on a page", page,
-         text.replace("</body>", "<p>/home/someone/pool</p></body>").encode(),
+         text.replace("</body>", "<p>/mnt/someone/pool</p></body>").encode(),
          "n_text_files_with", "a local path")
     case("C06", "a value of the key written on a page", page,
          text.replace("</body>", f"<p>{html.escape(key_values()[0])}</p></body>").encode(),

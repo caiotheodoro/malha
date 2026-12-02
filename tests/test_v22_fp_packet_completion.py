@@ -152,7 +152,7 @@ def test_a_scan_image_with_metadata_a_name_a_path_or_a_bad_checksum_is_reported(
     assert "an arm or model name in the bytes" in K.png_report(
         K.png_with_text(_png(), b"some_arm+model"), toks)["problems"]
     assert "a local path in the bytes" in K.png_report(
-        K.png_with_text(_png(), b"/home/someone/x"), toks)["problems"]
+        K.png_with_text(_png(), b"/mnt/someone/x"), toks)["problems"]
     bad = bytearray(_png())
     bad[bad.index(b"IDAT") + 8] ^= 1
     assert "a chunk checksum is wrong" in K.png_report(bytes(bad), toks)["problems"]
@@ -166,7 +166,7 @@ def test_a_text_with_a_wrapper_a_key_value_or_a_local_path_is_reported():
     vals = K.key_values()
     assert vals and K.text_report("a claim about an invoice", vals, []) == []
     assert K.text_report(f"x {vals[0]} y", vals, []) == ["a value of the key"]
-    assert K.text_report("see /home/someone/pool", vals, []) == ["a local path"]
+    assert K.text_report("see /mnt/someone/pool", vals, []) == ["a local path"]
     assert K.text_report("MALHA-X1 says", vals, []) == ["a wrapper word"]
 
 

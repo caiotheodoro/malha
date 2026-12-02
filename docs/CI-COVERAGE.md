@@ -212,6 +212,15 @@ and compares every archived file with the blob history has;
 `make ci-archive-status` prints which wave the slot holds at HEAD. The check is
 in the test suite (`tests/test_receipt_archive.py`) and is no step of a tier.
 
+A wave that committed no closing run has no receipts and no record, and gets
+neither afterwards. Wave 6 is that case (D130, D131). The same generated file
+lists it under the state `not_closed_no_closing_run`, labelled retrospective:
+what the tree of its integrated head held, and what the hosted run of its
+pushed head recorded, read later by commit id and stored under
+`results/ci/w6/final_push/` with the time of the reading. It is not a closing
+record and no state is derived from it. `make ci-archive-check` fails if a
+record or a receipt is added to that wave afterwards.
+
 ## Reading a skip count (D127)
 
 Two receipts of one content hash can record different numbers of skipped

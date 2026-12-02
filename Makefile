@@ -21,6 +21,7 @@
         revenue-field revenue-field-check \
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
+        h5-depth h5-depth-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
@@ -94,6 +95,12 @@ seed521-design-check:  ## D084: fail unless results/v3_design/seed521_design.jso
 
 coverage-design:  ## D094: rebuild the gen 3.0 target-coverage sweep, ledger and no-op guard measurements (minutes; no API)
 	uv run python scripts/v3_coverage_design.py build --workers $${WORKERS:-4}
+
+h5-depth:  ## D126 (wave-7 lane h5-dateformat-semantic-decomposition): POST HOC, the H5 cell by defect and the date-format reading stress-tested; committed rows only, no world, no API; writes results/v22/posthoc_h5_depth/ and three paper tables
+	uv run python scripts/posthoc_h5_depth.py
+
+h5-depth-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes
+	uv run python scripts/posthoc_h5_depth.py --check
 
 oracle-converse:  ## D119: the oracle gate asked in the other direction; needs the pool worlds: make oracle-converse POOL=<dir>
 	@uv run python scripts/posthoc_oracle_converse.py run --pool $(POOL)

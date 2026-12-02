@@ -7059,3 +7059,112 @@ are still not rewritten. Removing the script, its outputs, the test, the two
 Makefile targets, the `\input` line and the sentences in the paper, the
 README and `docs/RED-TEAM.md` restores the previous state; no registered
 artifact depends on them.
+
+## D126 (wave-7 lane `h5-dateformat-semantic-decomposition`) — POST HOC: the H5 cell is taken apart by defect; the semantic gain is larger in defects than in BRL; the reading "the floor's pattern stops matching" is put against four checks and none contradicts it (2026-12-02)
+
+Post-freeze entry, exploratory, continuing D058, D065 and D086. No frozen file is edited:
+nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. `results/v22/episodes_v22.jsonl`,
+`registered_analysis.json`, `h5_decomposition.json` and the two files under
+`results/v22/posthoc_date_floor/` are read and hashed, not written. No episode
+was run, rerun, dropped or rescored, no world was read, and no agent or API was
+called. The registered H5 contrast, its interval, its Holm-adjusted p and its
+reading are unchanged, and so is every number D058, D065 and D086 reported.
+Every reading below is a field of `results/v22/posthoc_h5_depth/h5_depth.json`
+(written by `scripts/posthoc_h5_depth.py`); the artifact is cited instead of
+the value. If the integration renumbers this entry, the lane name in the
+heading is what identifies it, and `DECISION` in the script, the generated
+headers and the paper's "(post hoc, D126)" follow the new number.
+
+- **Why.** D058 gave recall per class in counts and the contrast in BRL. D065
+  measured a floor that parses the new stamp. D086 matched the margin with a
+  guess. Three questions were left that the committed rows can answer: whether
+  the agent's semantic gain is the same size in defects and in money; how firm
+  the one slice in the agent's favour (the three semantic classes) is; and
+  whether the explanation of the registered margin, a stamp pattern that stops
+  matching, survives the checks that could contradict it.
+- **The ledger.** One entry per injected defect of the H5 cell, with its
+  exposure (the loss of missing that defect alone, primary profile) and which
+  arm matched it. The script asserts, for the frozen floor, the tolerant floor
+  of D065 and the agent, in every world, that the scored loss equals the
+  exposure of the unmatched defects plus the rework price of the false
+  positives; that the class counts and recovered exposure equal
+  `h5_decomposition.json`; and that the recall term plus the false-positive
+  term is the registered point (`ledger.checks`). Scoring is
+  `build_v2_tables._score_row`, intervals are `build_v22_tables.paired_stats`,
+  readings are `build_v22_registered.decide`: one path, the registered one.
+- **Counts against prices (`count_vs_price`,
+  `within_class_exposure_of_found_defects`).** Over the frozen floor the agent
+  gains more semantic defects than date-format defects and much less semantic
+  exposure than date-format exposure (`semantic_to_date_ratio`). Its semantic
+  recall by exposure is below its recall by count: the class it reads almost
+  completely is the cheapest, the two expensive classes are mostly missed, and
+  in one of them the defects it found are the smallest of the class. The last
+  is one of three looks on a handful of defects; no cause is claimed. This
+  reading is against the agent and is stated in the paper: a count of semantic
+  defects found overstates the agent's priced value on this slice.
+- **The semantic slice, perturbed (`semantic_slice_stress`).** Leaving any one
+  world out does not change its reading. One class carries the larger part of
+  its point, and a few worlds carry most of the agent's leads. In the six
+  registered price cells it never favours the floor and is unresolved in some.
+  The slice of D058 charges an arm only for false positives that name a
+  semantic class; with every false positive of each arm charged, the slice is
+  not resolved at either registered false-positive price. That variant is not
+  D058's slice and is not a registered scoring; it is reported because an
+  agent cannot be run with its other false positives switched off.
+- **The regex reading, stress-tested (`regex_reading_stress`).** Four checks
+  that could have contradicted "the floor's pattern stops matching": (1) the
+  stamps of the injected defects, read from the committed rows, against the
+  pattern quoted from the frozen source (the script stops if that literal is
+  no longer in `src/malha/eval/arms.py`; the file is read, never written);
+  (2) recall of both arms under both wordings, by count and by exposure;
+  (3) the tolerant floor of D065 against the agent, split by whether a world
+  holds a date-format defect; (4) a swap curve: the floor's loss is the
+  tolerant floor's in k of the date-defect worlds and the frozen floor's in
+  the rest, in the two orders that bracket every subset of size k. None
+  contradicts the reading. The curve adds one thing D065 could not say: the
+  registered reading is lost well before every stamp is parsed
+  (`first_k_not_supported`). The agent's semantic recall is also lower under
+  the rewording than under the original wording, across different worlds.
+- **What this does not show.** It is one cell, clean scans, one agent arm, one
+  episode per world. Every cut was chosen after the registered result and
+  D058, D065 and D086 were known, so none is a test. The tolerant floor was
+  written knowing the stamp format. The wording comparison is across
+  different worlds and class mixes and is unpaired. A count of defects is not
+  a registered endpoint. No false positive was audited by hand (D064, D116),
+  so every false-positive term here is a program's count. Nothing here says
+  why the agent missed the expensive semantic defects: no trajectory is
+  committed for this cell.
+- **Files.** New: `scripts/posthoc_h5_depth.py`;
+  `results/v22/posthoc_h5_depth/h5_depth.json` and `SUMMARY.md`;
+  `paper/tables/v22_h5_depth_ledger.tex`, `v22_h5_depth_swap.tex`,
+  `v22_h5_depth_macros.tex` (macros `\vhd…`, a prefix added to
+  `MACRO_PREFIX` of `scripts/paper_preflight.py`, so the preflight checks them); `tests/test_posthoc_h5_depth.py`; Makefile
+  targets `h5-depth` and `h5-depth-check`. Changed: `paper/malha.tex` (one
+  paragraph after the D086 paragraph of the H5 subsection, two appendix
+  tables, two rows of the appendix guide, one `\input`), `README.md`,
+  `docs/RED-TEAM.md`, `docs/HANDOFF.md`. The registered H5 paragraph, the
+  abstract and the conclusion are not edited. The script has prose guards: a
+  rebuild in which a direction the paper states no longer holds stops instead
+  of writing.
+- **Not done here, left to the integration.** The script is not a step of
+  `scripts/rebuild_v22.sh`: adding one changes that file's hash and requires
+  `make writers-audit` (D106), a full step-by-step rebuild this lane was told
+  not to run. Until it is added, `make h5-depth-check` and the fresh-build
+  test in `tests/test_posthoc_h5_depth.py` are what keep the outputs current.
+  The PDFs, the arXiv manifest (`scripts/verify_arxiv_package.py`) and the
+  paper preflight (`scripts/paper_preflight.py`) were rebuilt for this source;
+  the `vhd` prefix was added to the preflight's `MACRO_PREFIX`, which widens
+  what it checks. The release indexes and the closing layers (D107) are about
+  an earlier source and are stale by construction after any source change;
+  this lane does not redo them.
+
+Reversal clause: delete `scripts/posthoc_h5_depth.py`,
+`results/v22/posthoc_h5_depth/`, the three `paper/tables/v22_h5_depth_*.tex`
+files, `tests/test_posthoc_h5_depth.py` and the two Makefile targets; remove
+the paragraph "Counts against prices", the two tables, the two guide rows and
+the `\input` from `paper/malha.tex`, and the pointers in `README.md`,
+`docs/RED-TEAM.md` and `docs/HANDOFF.md`; rebuild the PDFs. Nothing registered
+depends on any of it. If a floor with a second date pattern is registered and
+run on a new slice, or the false positives of this cell are audited by hand,
+the readings here are replaced by those measurements, not rebuilt.

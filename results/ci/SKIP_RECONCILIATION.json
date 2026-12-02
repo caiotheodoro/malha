@@ -1,0 +1,556 @@
+{
+ "axes": {
+  "ci_layer": {
+   "depends_on": "a file under results/ci/, which the content hash leaves out",
+   "may_differ_between_receipts_of_one_content_hash": true
+  },
+  "clone": {
+   "depends_on": "which commits, tags and other objects the clone fetched",
+   "may_differ_between_receipts_of_one_content_hash": true
+  },
+  "content": {
+   "depends_on": "a tracked file the content hash covers",
+   "may_differ_between_receipts_of_one_content_hash": false
+  },
+  "machine": {
+   "depends_on": "a tool installed on the machine",
+   "may_differ_between_receipts_of_one_content_hash": true
+  }
+ },
+ "causes_seen": {
+  "closure_object_not_fetched": {
+   "axis": "clone",
+   "hosted": "does not skip: `actions/checkout` with `fetch-depth: 0` fetches every branch",
+   "local_fresh_clone": "skips: `scripts/fresh_clone_receipt.py` fetches the commit, the frozen base and the tags, and the holding commit is an ancestor of neither",
+   "what": "two files the recorded `prereg-v3` tag reaches are neither in the tree nor embedded (`results/provenance/prereg_v3_closure.json`, `public_locator`); they are in a commit that only another public branch reaches. A clone that fetched that branch resolves them from git."
+  },
+  "fresh_clone_record_absent": {
+   "axis": "ci_layer",
+   "hosted": "skips on the commit the receipts were run on; runs on the commit that carries the record",
+   "local_fresh_clone": "the same: it depends on the tree, not on the clone",
+   "what": "`results/ci/fresh_clone_run.json` is not in the tree. It is written about a commit after the run on that commit, so the commit a closing receipt names never has it unless an earlier wave left one, and the commit after it does."
+  }
+ },
+ "commits_needed": [
+  "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+  "7f03ebcfab18b065f997f6f8ed59137708de341d",
+  "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+ ],
+ "decision": "D127",
+ "declared": {
+  "causes": 7,
+  "sites": 24,
+  "sites_by_cause": {
+   "artifact_not_committed": 2,
+   "closure_object_not_fetched": 2,
+   "fresh_clone_record_absent": 1,
+   "git_absent": 6,
+   "history_absent": 10,
+   "tag_absent": 2,
+   "tesseract_absent": 1
+  }
+ },
+ "groups": [
+  {
+   "commits": [
+    "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+   ],
+   "content_tree_sha256": "b70988bb17421afc3e5b6f3b70b37e58e21e0dbfa1d895b91771535933db983c",
+   "differences": [],
+   "every_difference_explained": true,
+   "receipts": [
+    {
+     "clone_profile": "hosted",
+     "collected": 782,
+     "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110",
+     "file": "results/ci/w4/github_actions_full_receipt.json",
+     "n_skipped": 0,
+     "passed": 782,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 0,
+      "clone": 0,
+      "content": 0,
+      "machine": 0
+     },
+     "tier": "full"
+    },
+    {
+     "clone_profile": "hosted",
+     "collected": 782,
+     "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110",
+     "file": "results/ci/w4/github_actions_receipt.json",
+     "n_skipped": 0,
+     "passed": 782,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 0,
+      "clone": 0,
+      "content": 0,
+      "machine": 0
+     },
+     "tier": "extended"
+    }
+   ],
+   "skip_counts_differ": false,
+   "skips_the_content_decides_are_equal": true
+  },
+  {
+   "commits": [
+    "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+    "7f03ebcfab18b065f997f6f8ed59137708de341d"
+   ],
+   "content_tree_sha256": "9336db99436794b3c2263dfa1fad8ec559c3912366f73974b9d0c5f25838184f",
+   "differences": [
+    {
+     "axis": "ci_layer",
+     "cause": "fresh_clone_record_absent",
+     "receipts": [
+      {
+       "evidence": {
+        "agrees": true,
+        "expected_skip": false,
+        "why": "`results/ci/fresh_clone_run.json` is in the tree of `63b2218015b0`"
+       },
+       "receipt": "results/ci/w5/final_push/github_actions_full_receipt.json",
+       "skipped": false
+      },
+      {
+       "evidence": {
+        "agrees": true,
+        "expected_skip": false,
+        "why": "`results/ci/fresh_clone_run.json` is in the tree of `63b2218015b0`"
+       },
+       "receipt": "results/ci/w5/final_push/github_actions_receipt.json",
+       "skipped": false
+      },
+      {
+       "evidence": {
+        "agrees": true,
+        "expected_skip": true,
+        "why": "`results/ci/fresh_clone_run.json` is not in the tree of `7f03ebcfab18`"
+       },
+       "receipt": "results/ci/w5/github_actions_full_receipt.json",
+       "skipped": true
+      },
+      {
+       "evidence": {
+        "agrees": true,
+        "expected_skip": true,
+        "why": "`results/ci/fresh_clone_run.json` is not in the tree of `7f03ebcfab18`"
+       },
+       "receipt": "results/ci/w5/github_actions_receipt.json",
+       "skipped": true
+      },
+      {
+       "evidence": {
+        "agrees": true,
+        "expected_skip": true,
+        "why": "`results/ci/fresh_clone_run.json` is not in the tree of `7f03ebcfab18`"
+       },
+       "receipt": "results/ci/w5/validation_receipt.json",
+       "skipped": true
+      }
+     ],
+     "test": "tests.test_fresh_clone_receipt::test_committed_record_matches_the_committed_local_receipt",
+     "verdict": "explained_and_every_receipt_agrees_with_git"
+    },
+    {
+     "axis": "clone",
+     "cause": "closure_object_not_fetched",
+     "receipts": [
+      {
+       "evidence": {
+        "agrees": true,
+        "expected_skip": false,
+        "gate_refused_files": 2,
+        "holding_commits": [
+         "7bb2a9ff1096"
+        ],
+        "public_refs_the_closure_names": [
+         "v21-corrected-snapshot-20261129"
+        ],
+        "why": "`63b2218015b0:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit"
+       },
+       "receipt": "results/ci/w5/final_push/github_actions_full_receipt.json",
+       "skipped": false
+      },
+      {
+       "evidence": {
+        "agrees": true,
+        "expected_skip": false,
+        "gate_refused_files": 2,
+        "holding_commits": [
+         "7bb2a9ff1096"
+        ],
+        "public_refs_the_closure_names": [
+         "v21-corrected-snapshot-20261129"
+        ],
+        "why": "`63b2218015b0:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit"
+       },
+       "receipt": "results/ci/w5/final_push/github_actions_receipt.json",
+       "skipped": false
+      },
+      {
+       "evidence": {
+        "agrees": true,
+        "expected_skip": false,
+        "gate_refused_files": 2,
+        "holding_commits": [
+         "7bb2a9ff1096"
+        ],
+        "public_refs_the_closure_names": [
+         "v21-corrected-snapshot-20261129"
+        ],
+        "why": "`7f03ebcfab18:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit"
+       },
+       "receipt": "results/ci/w5/github_actions_full_receipt.json",
+       "skipped": false
+      },
+      {
+       "evidence": {
+        "agrees": true,
+        "expected_skip": false,
+        "gate_refused_files": 2,
+        "holding_commits": [
+         "7bb2a9ff1096"
+        ],
+        "public_refs_the_closure_names": [
+         "v21-corrected-snapshot-20261129"
+        ],
+        "why": "`7f03ebcfab18:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit"
+       },
+       "receipt": "results/ci/w5/github_actions_receipt.json",
+       "skipped": false
+      },
+      {
+       "evidence": {
+        "agrees": true,
+        "expected_skip": true,
+        "gate_refused_files": 2,
+        "holding_commits": [
+         "7bb2a9ff1096"
+        ],
+        "public_refs_the_closure_names": [
+         "v21-corrected-snapshot-20261129"
+        ],
+        "tags_not_evaluated": "the tag set of a clone is not determined by a commit",
+        "why": "the fresh clone fetched `7f03ebcfab18`, the frozen base `ea90a7094d9b` and the tags; the holding commit is an ancestor of neither"
+       },
+       "receipt": "results/ci/w5/validation_receipt.json",
+       "skipped": true
+      }
+     ],
+     "test": "tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable",
+     "verdict": "explained_and_every_receipt_agrees_with_git"
+    }
+   ],
+   "every_difference_explained": true,
+   "receipts": [
+    {
+     "clone_profile": "hosted",
+     "collected": 932,
+     "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+     "file": "results/ci/w5/final_push/github_actions_full_receipt.json",
+     "n_skipped": 0,
+     "passed": 932,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 0,
+      "clone": 0,
+      "content": 0,
+      "machine": 0
+     },
+     "tier": "full"
+    },
+    {
+     "clone_profile": "hosted",
+     "collected": 932,
+     "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+     "file": "results/ci/w5/final_push/github_actions_receipt.json",
+     "n_skipped": 0,
+     "passed": 932,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 0,
+      "clone": 0,
+      "content": 0,
+      "machine": 0
+     },
+     "tier": "extended"
+    },
+    {
+     "clone_profile": "hosted",
+     "collected": 932,
+     "commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+     "file": "results/ci/w5/github_actions_full_receipt.json",
+     "n_skipped": 1,
+     "passed": 931,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 1,
+      "clone": 0,
+      "content": 0,
+      "machine": 0
+     },
+     "tier": "full"
+    },
+    {
+     "clone_profile": "hosted",
+     "collected": 932,
+     "commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+     "file": "results/ci/w5/github_actions_receipt.json",
+     "n_skipped": 1,
+     "passed": 931,
+     "runner": "github-actions",
+     "skipped_by_axis": {
+      "ci_layer": 1,
+      "clone": 0,
+      "content": 0,
+      "machine": 0
+     },
+     "tier": "extended"
+    },
+    {
+     "clone_profile": "local_fresh_clone",
+     "collected": 932,
+     "commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+     "file": "results/ci/w5/validation_receipt.json",
+     "n_skipped": 2,
+     "passed": 930,
+     "runner": "local",
+     "skipped_by_axis": {
+      "ci_layer": 1,
+      "clone": 1,
+      "content": 0,
+      "machine": 0
+     },
+     "tier": "full"
+    }
+   ],
+   "skip_counts_differ": true,
+   "skips_the_content_decides_are_equal": true
+  }
+ ],
+ "problems": [],
+ "receipts": [
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
+    "workflow": "ea90a7094d9b:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 782,
+   "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110",
+   "content_tree_sha256": "b70988bb17421afc3e5b6f3b70b37e58e21e0dbfa1d895b91771535933db983c",
+   "file": "results/ci/w4/github_actions_full_receipt.json",
+   "frozen_base_commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916",
+   "n_skipped": 0,
+   "not_passed": 0,
+   "passed": 782,
+   "runner": "github-actions",
+   "sha256": "666610788b4d78a862af59bcf815e1bb37d687403d72439b8ba47d6944b27466",
+   "skipped": [],
+   "tests_recorded": true,
+   "tier": "full"
+  },
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
+    "workflow": "ea90a7094d9b:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 782,
+   "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110",
+   "content_tree_sha256": "b70988bb17421afc3e5b6f3b70b37e58e21e0dbfa1d895b91771535933db983c",
+   "file": "results/ci/w4/github_actions_receipt.json",
+   "frozen_base_commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916",
+   "n_skipped": 0,
+   "not_passed": 0,
+   "passed": 782,
+   "runner": "github-actions",
+   "sha256": "aa44052f5afe73de5ec86b2a40c24a3d0592bf6b433c51fa47ddf044d3339cb7",
+   "skipped": [],
+   "tests_recorded": true,
+   "tier": "extended"
+  },
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
+    "workflow": "63b2218015b0:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 932,
+   "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+   "content_tree_sha256": "9336db99436794b3c2263dfa1fad8ec559c3912366f73974b9d0c5f25838184f",
+   "file": "results/ci/w5/final_push/github_actions_full_receipt.json",
+   "frozen_base_commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916",
+   "n_skipped": 0,
+   "not_passed": 0,
+   "passed": 932,
+   "runner": "github-actions",
+   "sha256": "ffa5277bddc18dba03ee1715ac8b81ee2f3610c9743215fd7d0475412ad20819",
+   "skipped": [],
+   "tests_recorded": true,
+   "tier": "full"
+  },
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
+    "workflow": "63b2218015b0:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 932,
+   "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+   "content_tree_sha256": "9336db99436794b3c2263dfa1fad8ec559c3912366f73974b9d0c5f25838184f",
+   "file": "results/ci/w5/final_push/github_actions_receipt.json",
+   "frozen_base_commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916",
+   "n_skipped": 0,
+   "not_passed": 0,
+   "passed": 932,
+   "runner": "github-actions",
+   "sha256": "536fc8bdb8ae9924fa278a4537479a29733e9eb7f4c24a649b4fdc0dba443860",
+   "skipped": [],
+   "tests_recorded": true,
+   "tier": "extended"
+  },
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
+    "workflow": "7f03ebcfab18:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 932,
+   "commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+   "content_tree_sha256": "9336db99436794b3c2263dfa1fad8ec559c3912366f73974b9d0c5f25838184f",
+   "file": "results/ci/w5/github_actions_full_receipt.json",
+   "frozen_base_commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916",
+   "n_skipped": 1,
+   "not_passed": 0,
+   "passed": 931,
+   "runner": "github-actions",
+   "sha256": "9a55f6fd57e552f26c9f95b5bdfdfc5c0d7850de32d8cda053829bd3f93066c2",
+   "skipped": [
+    {
+     "axis": "ci_layer",
+     "cause": "fresh_clone_record_absent",
+     "reason": "no fresh-clone record is committed",
+     "sites": [
+      "test_committed_record_matches_the_committed_local_receipt"
+     ],
+     "test": "tests.test_fresh_clone_receipt::test_committed_record_matches_the_committed_local_receipt"
+    }
+   ],
+   "tests_recorded": true,
+   "tier": "full"
+  },
+  {
+   "clone": {
+    "checkout_steps": 2,
+    "every_checkout_fetches_all_refs": true,
+    "fetch_depth": [
+     "0",
+     "0"
+    ],
+    "profile": "hosted",
+    "workflow": "7f03ebcfab18:.github/workflows/repro.yml",
+    "workflow_read": true
+   },
+   "collected": 932,
+   "commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+   "content_tree_sha256": "9336db99436794b3c2263dfa1fad8ec559c3912366f73974b9d0c5f25838184f",
+   "file": "results/ci/w5/github_actions_receipt.json",
+   "frozen_base_commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916",
+   "n_skipped": 1,
+   "not_passed": 0,
+   "passed": 931,
+   "runner": "github-actions",
+   "sha256": "4cd463a34d9e80682b45801f6837c4c6e38eb28938a2f1f3fd6d851267b1b922",
+   "skipped": [
+    {
+     "axis": "ci_layer",
+     "cause": "fresh_clone_record_absent",
+     "reason": "no fresh-clone record is committed",
+     "sites": [
+      "test_committed_record_matches_the_committed_local_receipt"
+     ],
+     "test": "tests.test_fresh_clone_receipt::test_committed_record_matches_the_committed_local_receipt"
+    }
+   ],
+   "tests_recorded": true,
+   "tier": "extended"
+  },
+  {
+   "clone": {
+    "method": "git init in an empty directory, then a fetch of the commit with its full history, of the frozen base and of the tags from the object store of the source repository; no working-tree file, .venv or .tools is inherited",
+    "profile": "local_fresh_clone",
+    "record": "fresh_clone_run.json",
+    "record_is_about_this_receipt": true
+   },
+   "collected": 932,
+   "commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+   "content_tree_sha256": "9336db99436794b3c2263dfa1fad8ec559c3912366f73974b9d0c5f25838184f",
+   "file": "results/ci/w5/validation_receipt.json",
+   "frozen_base_commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110",
+   "n_skipped": 2,
+   "not_passed": 0,
+   "passed": 930,
+   "runner": "local",
+   "sha256": "fcafaa87ff9fee31e4dc1826a24e96599e6c3eec6acb2ea74b4ed60dc3a0dec9",
+   "skipped": [
+    {
+     "axis": "ci_layer",
+     "cause": "fresh_clone_record_absent",
+     "reason": "no fresh-clone record is committed",
+     "sites": [
+      "test_committed_record_matches_the_committed_local_receipt"
+     ],
+     "test": "tests.test_fresh_clone_receipt::test_committed_record_matches_the_committed_local_receipt"
+    },
+    {
+     "axis": "clone",
+     "cause": "closure_object_not_fetched",
+     "reason": "the public ref that holds the gate-refused files is not fetched here",
+     "sites": [
+      "test_dropping_a_finding_is_caught_when_the_file_is_resolvable"
+     ],
+     "test": "tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable"
+    }
+   ],
+   "tests_recorded": true,
+   "tier": "full"
+  }
+ ],
+ "schema": "malha-skip-reconciliation/1",
+ "what": "why the archived receipts skip different numbers of tests; generated by scripts/skip_reconciliation.py from the receipts under results/ci/<wave>/ and from git; not about HEAD and not about the top-level slot"
+}

@@ -7168,3 +7168,86 @@ the `\input` from `paper/malha.tex`, and the pointers in `README.md`,
 depends on any of it. If a floor with a second date pattern is registered and
 run on a new slice, or the false positives of this cell are audited by hand,
 the readings here are replaced by those measurements, not rebuilt.
+
+## D127 (wave-7 lane `hosted-local-skipcount-reconciliation`) — POST HOC: a skip in a receipt is read under a declared cause; the wave-5 local and hosted receipts differ for two causes, neither in the committed contents (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run and none rescored; no registered
+point, interval, decision or status changes. No receipt, closing record or
+existing test is changed. No count is stated here; the counts are in
+`results/ci/SKIP_RECONCILIATION.md`, which `scripts/skip_reconciliation.py`
+writes from the archived receipts and from git.
+
+- **What it answers.** Residual 5 of the wave-5 verifier, repeated as item 5
+  of the wave-6 verifier's not-blocking list: the local and the hosted
+  closing receipts of wave 5 record different numbers of skipped tests, and
+  nothing in the repository said why or whether that matters.
+- **Cause, from the receipts.** Each receipt names every skipped test and
+  the reason pytest gave. Read that way, the wave-5 receipts differ in two
+  tests, for two unrelated causes:
+  - `tests/test_fresh_clone_receipt.py::test_committed_record_matches_the_committed_local_receipt`
+    skips when `results/ci/fresh_clone_run.json` is not in the tree. The
+    record is written about a commit after the run on that commit, so the
+    commit the receipts were run on does not have it and the commit after
+    it does. The local and the hosted receipts of the same commit both
+    record this skip; the hosted receipts of the final push do not. The
+    file is under `results/ci/`, which the content hash leaves out, so the
+    two commits have one content hash and still differ here.
+  - `tests/test_prereg_v3_closure.py::test_dropping_a_finding_is_caught_when_the_file_is_resolvable`
+    skips when two files the recorded `prereg-v3` tag reaches are not in
+    the object store. They are in a commit that only another public branch
+    reaches. The hosted job checks out with `fetch-depth: 0`, which fetches
+    every branch; `scripts/fresh_clone_receipt.py` fetches the commit, the
+    frozen base and the tags, and that commit is an ancestor of neither.
+    Only the local receipt records this skip. This is the whole difference
+    between the local and the hosted receipt of the same commit.
+- **A correction to how the residual was worded.** The wave-5 report names
+  the record test as the extra local skip. The receipts say otherwise: on
+  the commit both were run on, the record test is skipped locally and on the
+  hosted runner alike, and the test only the local receipt skips is the
+  closure test. The record test is what differs between the hosted run on
+  that commit and the hosted run on the final push. The report is not in
+  this repository and is not edited; the generated file is what holds.
+- **What is added.** `scripts/skip_reconciliation.py` (`make skip-reconcile`,
+  `skip-reconcile-check`, `skip-explain`) and `tests/test_skip_reconciliation.py`.
+  - Every place under `tests/` that can skip is declared with a cause, and
+    the scan of `tests/` must equal the declaration both ways. A new skip
+    without a cause fails the test suite.
+  - Each cause has an axis: the committed contents, a file under
+    `results/ci/`, what the clone fetched, or a tool of the machine. Only
+    the first is fixed by the content hash a receipt names.
+  - Receipts with one content hash are compared test by test. A difference
+    under the content axis is a failure. A difference under another axis is
+    checked against git where git can decide it (the tree of the commit,
+    the workflow file of the commit, the ancestry of the commits the fresh
+    clone fetched), and a receipt git contradicts is a failure.
+  - `results/ci/SKIP_RECONCILIATION.json` and `.md` are the rendering for
+    the archived receipts only. Like `results/ci/INDEX.json` they do not
+    depend on HEAD or on the top-level slot. The slot's receipts are
+    checked by the same rules where the gate runs and are not rendered.
+- **What it does not show.** A skip is a check that did not run in that
+  receipt; nothing here says it would have passed. The hosted rows rest on
+  the workflow file and on the public ref the closure names; the remote is
+  not read. Which tags a clone holds is not evaluated. Causes on the machine
+  axis have no evidence rule: the declared cause is the only explanation.
+  The local fresh clone still skips the closure test; this entry makes that
+  readable and does not change what the clone fetches.
+- **For a later wave.** When a wave's receipts are copied to
+  `results/ci/<wave>/`, run `make skip-reconcile` and commit the two files
+  with the archive; the test fails until then. Both are under `results/ci/`
+  and do not move the content hash.
+- **Not rebuilt in this lane.** This entry moves the decision range the
+  paper prints. `paper/tables/provenance_macros.tex` and
+  `results/provenance/tag_statement.json` are regenerated; the PDFs, the
+  arXiv manifest, the paper preflight and the release indexes are not, and
+  are stale on this branch until the integration rebuilds them. The full
+  test suite and `make validate` were not run on this branch.
+
+Reversal clause: remove `scripts/skip_reconciliation.py`,
+`tests/test_skip_reconciliation.py`, the two files under `results/ci/`, the
+three Makefile targets and the section of `docs/CI-COVERAGE.md`. No receipt,
+record or registered artifact depends on them. If a later entry makes the
+fresh clone fetch every public branch, the cause `closure_object_not_fetched`
+stays declared for shallow or partial clones and the rendering changes only
+for receipts written after that.

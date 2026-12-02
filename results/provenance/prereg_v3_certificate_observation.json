@@ -1,0 +1,21 @@
+{
+ "schema": "malha-prereg-v3-certificate-observation/1",
+ "kind": "certificate_observation",
+ "tag": "prereg-v3",
+ "observed_at_utc": "2026-12-02T13:01:49Z",
+ "observed_at_utc_note": "the clock of the machine that ran the reading; an observation, not evidence about the registration",
+ "remote": "github.com/caiotheodoro/malha",
+ "observed_from_head": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
+ "how": "git ls-remote --tags <remote>: a read; nothing was sent",
+ "remote_refs": {
+  "n_tags": 3,
+  "tags": {
+   "refs/tags/prereg-v1": "8a531f4d346ef300845828744dcf0dfd003b493d",
+   "refs/tags/prereg-v2": "9de307d04462dc33d93711a3ddf264432558d656",
+   "refs/tags/v2.1-corrected-artifacts": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c"
+  }
+ },
+ "recorded_tag_object": "301e2b3118b1b9a5cff44b753081c7b0c6efa9b4",
+ "remote_tag_state": "not_pushed",
+ "nothing_was_written_to_the_remote": true
+}

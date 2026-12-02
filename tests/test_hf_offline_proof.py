@@ -87,7 +87,7 @@ def test_audit_accepts_the_build_and_shares_no_verdict_with_verify(fixture, tmp_
     assert "every loose copy is the git blob of its path at the source commit" in bad
     assert "every loose copy equals the bundle member of the same path" in bad
     assert "coreutils sha256sum accepts SHA256SUMS" not in bad
-    # D121: the same lines in another order, and the same manifest with its keys in another
+    # D129: the same lines in another order, and the same manifest with its keys in another
     # order: every checksum still verifies, and the audit says the order is not the build's
     shuffled = copy(fix["folder_a"], tmp_path / "shuffled")
     lines = (shuffled / "SHA256SUMS").read_text().splitlines()
@@ -129,7 +129,7 @@ def test_every_attack_row_is_observed_as_expected_and_the_residual_is_listed(row
     s = op.summarise(rows)
     assert s["all_hold"] and s["rows_with_the_marked_token"] == 0
     assert set(s["by_class"]) == set(op.CLASSES) and all(s["by_class"].values())
-    # D121: the two rows D114 left open are refused before a write, and the residual list
+    # D129: the two rows D114 left open are refused before a write, and the residual list
     # is the two states the new checks cannot tell apart
     by = {r["name"]: r for r in rows}
     for name in ("stale_v21_tag", "truncated_listing", "info_without_file_list",
@@ -227,7 +227,7 @@ def test_makefile_has_the_targets_and_the_proof_cannot_upload():
 
 
 def test_operator_steps_name_the_directory_the_plan_downloads_to():
-    """D121: the note said dist/hf-roundtrip; the plan's last step, run from the built
+    """D129: the note said dist/hf-roundtrip; the plan's last step, run from the built
     folder, downloads to dist/hf/hf-roundtrip. The path is derived, and the Makefile's
     default output folder is the one the steps name."""
     mk = (ROOT / "Makefile").read_text()

@@ -44,10 +44,10 @@ them in `tests/test_release_ordering.py`:
   closed a head held one is the `credentials_present` field of the dry run in
   `results/ci/RELEASE_CLOSURE.json`.
 
-What was left by D113, and what D121 did about it. `scripts/build_hf_artifacts.py
+What was left by D113, and what D129 did about it. `scripts/build_hf_artifacts.py
 publish --allow-stale`, called by hand with a token, bypassed the closure check,
 because the builder is one of the scripts whose hash the cross-gzip receipt names and
-D113 did not edit it. D121 edits it in a source commit: the builder's `publish` and
+D113 did not edit it. D129 edits it in a source commit: the builder's `publish` and
 its `upload --execute` on the command line ask `check` of
 `scripts/release_ordering.py` as the last thing before an upload, with or without
 `--allow-stale` (`test_no_command_uploads_from_a_head_that_is_not_closed`). A dry run
@@ -134,7 +134,7 @@ between steps; it prints the next command.
 
 Steps 2 and 3 do not read each other and may be swapped. Nothing else may.
 
-### Step 6, command by command (D121)
+### Step 6, command by command (D129)
 
 For the person with the token. Every command is run from the repository root at the
 closed head. Nothing in steps a to d writes to a remote.
@@ -199,7 +199,7 @@ remote path, and a rerun after a half-finished upload continues.
   `scripts/build_hf_artifacts.py`) is not edited and gives the first reading.
 - The publish gate of D079 is unchanged: byte equality between the rebuild and the
   committed index. `make hf-publish` does not need `--allow-stale` at a closed head,
-  and since D113 the flag cannot reach an upload through the Makefile; since D121 it
+  and since D113 the flag cannot reach an upload through the Makefile; since D129 it
   cannot through the builder's own command line either.
 - `make ci-receipt-check` (D080) is unchanged.
 - None of these is part of `make validate`, for D095's reason: a branch that changes

@@ -1,7 +1,7 @@
 # Hugging Face release: what is shown without a credential (generated)
 
 Written by `scripts/hf_offline_proof.py measure` from `results/release/hf_offline_proof.json`; do not edit by hand.
-Post hoc engineering measurement (D114, D121). It concerns the release packaging only: no
+Post hoc engineering measurement (D114, D129). It concerns the release packaging only: no
 episode, score or registered quantity is involved. **Nothing was uploaded**: no command
 here can upload, and the hub in the attack rows is a model, not the hub.
 
@@ -86,10 +86,10 @@ command unchanged in its own process.
 | `stale_round_trip_copy` | a good copy from an earlier run is in the round-trip directory and the download fails | the last step removes the directory first; no receipt without a download; the rerun finds the release complete | caught after write | yes |
 | `race_inside_execute` | another writer adds a path under v2.2/ after --execute has observed the remote | not preventable from the client; the receipt is the remote afterwards and says not uploaded | caught after write | yes |
 | `upload_does_nothing` | the upload command exits 0 and writes nothing | the round trip fails and no receipt is written; both tags were created and stay | caught after write | yes |
-| `stale_v21_tag` | a tag v2.1 exists and the remote head has moved since | plan blocker (D121): the tag is not at the head and nothing of the release is on the remote; --execute refuses | caught before write | yes |
-| `truncated_listing` | the hub returns the first page of the listing without a Link header; a foreign v2.2/ path is on a later page | plan blocker (D121): the paged listing and the file list of the repository info do not name the same files; --execute refuses | caught before write | yes |
-| `info_without_file_list` | the repository info carries no file list to compare with | plan blocker (D121): an absent second listing is not read as agreement; --execute refuses | caught before write | yes |
-| `head_moves_during_read` | the remote head changes between the request that lists the files and the one that reads the tags | plan blocker (D121): the two requests name different heads; --execute refuses | caught before write | yes |
+| `stale_v21_tag` | a tag v2.1 exists and the remote head has moved since | plan blocker (D129): the tag is not at the head and nothing of the release is on the remote; --execute refuses | caught before write | yes |
+| `truncated_listing` | the hub returns the first page of the listing without a Link header; a foreign v2.2/ path is on a later page | plan blocker (D129): the paged listing and the file list of the repository info do not name the same files; --execute refuses | caught before write | yes |
+| `info_without_file_list` | the repository info carries no file list to compare with | plan blocker (D129): an absent second listing is not read as agreement; --execute refuses | caught before write | yes |
+| `head_moves_during_read` | the remote head changes between the request that lists the files and the one that reads the tags | plan blocker (D129): the two requests name different heads; --execute refuses | caught before write | yes |
 | `v21_tag_kept_after_own_upload` | control: the release is complete on the remote, so the tag v2.1 is one commit behind the head | the tag check asks only while nothing of the release is on the remote | control | yes |
 | `listing_short_in_both_reads` | the hub leaves a foreign v2.2/ path out of the paged listing and out of the file list of the repository info alike | nothing: the two listings are answers of one hub, and agree | not caught | yes |
 | `v21_tag_made_after_the_head_moved` | the head gained a file after v2.1 and the tag v2.1 was created at that later head | nothing: a tag at the head is taken as the freeze; what v2.1 held is not known to the plan | not caught | yes |

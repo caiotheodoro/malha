@@ -710,7 +710,7 @@ def publishable(built, monkeypatch, tmp_path, gzip_level=None):
     monkeypatch.setattr(hf, "check_cli", lambda steps, cli=None: {
         "checked": True, "cli": "stand-in", "endpoint": "none", "cli_version": "stand-in",
         "all_accepted": True, "commands": [], "note": "stubbed in the test"})
-    # D121: an upload asks scripts/release_ordering.py whether HEAD is closed. This fixture
+    # D129: an upload asks scripts/release_ordering.py whether HEAD is closed. This fixture
     # has no layer but the index, so the answer is stubbed as "closed" here; the tests that
     # are about the question (test_no_command_uploads_from_a_head_that_is_not_closed and the
     # ones after it) remove or replace the stub.
@@ -820,7 +820,7 @@ def test_build_as_of_gives_the_same_folder_whatever_head_is(built, tmp_path):
                                                 capture_output=True, text=True).stdout
 
 
-# ------------------------------------------------------------------ D121
+# ------------------------------------------------------------------ D129
 
 
 def test_no_command_uploads_from_a_head_that_is_not_closed(built, tmp_path, monkeypatch):

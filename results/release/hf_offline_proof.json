@@ -988,7 +988,7 @@
     "stale_state": "the upload command exits 0 and writes nothing"
    },
    {
-    "answered_by": "plan blocker (D121): the tag is not at the head and nothing of the release is on the remote; --execute refuses",
+    "answered_by": "plan blocker (D129): the tag is not at the head and nothing of the release is on the remote; --execute refuses",
     "class": "caught_before_write",
     "expected": {
      "cli_calls": [],
@@ -1022,7 +1022,7 @@
     "stale_state": "a tag v2.1 exists and the remote head has moved since"
    },
    {
-    "answered_by": "plan blocker (D121): the paged listing and the file list of the repository info do not name the same files; --execute refuses",
+    "answered_by": "plan blocker (D129): the paged listing and the file list of the repository info do not name the same files; --execute refuses",
     "class": "caught_before_write",
     "expected": {
      "cli_calls": [],
@@ -1060,7 +1060,7 @@
     "stale_state": "the hub returns the first page of the listing without a Link header; a foreign v2.2/ path is on a later page"
    },
    {
-    "answered_by": "plan blocker (D121): an absent second listing is not read as agreement; --execute refuses",
+    "answered_by": "plan blocker (D129): an absent second listing is not read as agreement; --execute refuses",
     "class": "caught_before_write",
     "expected": {
      "cli_calls": [],
@@ -1092,7 +1092,7 @@
     "stale_state": "the repository info carries no file list to compare with"
    },
    {
-    "answered_by": "plan blocker (D121): the two requests name different heads; --execute refuses",
+    "answered_by": "plan blocker (D129): the two requests name different heads; --execute refuses",
     "class": "caught_before_write",
     "expected": {
      "cli_calls": [],
@@ -1285,7 +1285,7 @@
   "scripts/hf_offline_proof.py": "c467c8652902d5c2ef3cad5d99394481a5ba9a023cf1c62ef7c2152898aac5b6",
   "scripts/release_ordering.py": "9207edada0d31a99e076e1e9187a3bfd813d94807723e578267e9e24e72d2278"
  },
- "decision": "D114, D121",
+ "decision": "D114, D129",
  "observed_on_this_machine": {
   "git": "git version 2.56.0",
   "gzip": "gzip 1.10",

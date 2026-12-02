@@ -1,4 +1,4 @@
-"""Are the public remotes still as the committed observation recorded them? (D121)
+"""Are the public remotes still as the committed observation recorded them? (D129)
 
 `release/hf-v2.2/REMOTE_STATE.json` and `UPLOAD_PLAN.json` are an observation of
 the dataset repository and of the source repository at one moment (`make
@@ -112,7 +112,7 @@ def observe(index: Path, repo: Path = ROOT) -> dict:
     except (urllib.error.URLError, OSError, ValueError) as e:
         hub = {"read": False, "why": type(e).__name__, "moved": []}
     gh = compare_github(plan.get("github"), hf.github_state(plan["source_commit"], repo=repo))
-    return {"schema": SCHEMA, "decision": "D121", "uploaded": False,
+    return {"schema": SCHEMA, "decision": "D129", "uploaded": False,
             "read_at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "committed_observation": {"index": index.as_posix(),
                                       "observed_at": old.get("observed_at"),

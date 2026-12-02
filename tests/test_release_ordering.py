@@ -302,7 +302,7 @@ def test_a_plan_that_read_no_remote_or_another_observation_fails_the_index_layer
                                            "remote": {"sha": "a", "listing_check": ok}})
     write(repo, f"{HF}/REMOTE_STATE.json", {"sha": "a"})
     assert ro.index_layer(repo) == (src, [])
-    # D121: an observation whose listing was not checked for completeness, or whose two
+    # D129: an observation whose listing was not checked for completeness, or whose two
     # listings or two heads disagreed, does not close the index layer either
     write(repo, f"{HF}/UPLOAD_PLAN.json", {**plan, "remote_observed": True, "remote": {"sha": "a"}})
     bad = ro.index_layer(repo)[1]

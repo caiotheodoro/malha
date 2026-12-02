@@ -1,4 +1,4 @@
-"""D121: the comparison of the public remotes with the committed observation. The two
+"""D129: the comparison of the public remotes with the committed observation. The two
 remotes are canned here; nothing in this file opens a socket."""
 from __future__ import annotations
 

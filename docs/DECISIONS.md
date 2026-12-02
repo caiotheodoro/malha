@@ -6337,7 +6337,7 @@ then read "pending" again), `results/v22/WRITERS.json` of this wave (D115
 then reads as the lane wrote it and `make writers-check` fails), and the
 wave-6 entry of `results/ci/closing_record.py` with its test change.
 
-## D121 (wave-7 lane `hf-release-candidate-closure`) — the two stale-state rows D114 left open are refused before a write; no command of the builder uploads from a head that is not closed; a read-only comparison of the public remotes with the committed plan; order checks in the independent audit (2026-12-02)
+## D129 (wave-7 lane `hf-release-candidate-closure`) — the two stale-state rows D114 left open are refused before a write; no command of the builder uploads from a head that is not closed; a read-only comparison of the public remotes with the committed plan; order checks in the independent audit (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

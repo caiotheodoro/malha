@@ -52,7 +52,7 @@ committed index, reads both remotes, and then runs the plan and writes
 exits 3. A rerun after a half-finished upload continues: paths that are
 already on the remote with identical content are not a blocker.
 
-Three checks added by D121, each a refusal that was absent before. The remote
+Three checks added by D129, each a refusal that was absent before. The remote
 is listed twice (the repository info and the paged tree) and the two listings
 must name the same files, with the head unchanged between the reads: a tree
 cut short reads as a blocker, not as an empty remote. A tag `v2.1` that is
@@ -632,7 +632,7 @@ def remote_state(repo_id: str, repo_type: str = REPO_TYPE) -> dict:
     top: dict[str, int] = {}
     for p in paths:
         top[p.split("/")[0]] = top.get(p.split("/")[0], 0) + 1
-    # D121: a second listing and a second reading of the head, from other requests. The
+    # D129: a second listing and a second reading of the head, from other requests. The
     # paged tree is complete only if it names the files the repository info names, and
     # the observation is of one state only if the head did not move between the reads.
     sib = info.get("siblings")
@@ -1097,7 +1097,7 @@ PUBLISH_EXIT = {"published": 0, "dry_run": 0, "no_credentials": 3}
 
 def closure_problems(repo: Path = ROOT) -> list[str]:
     """Why HEAD of `repo` is not a closed release head with a record about it (D107).
-    Asked before every upload this file can start from the command line (D121). The
+    Asked before every upload this file can start from the command line (D129). The
     import is here because scripts/release_ordering.py imports this module."""
     import release_ordering as ro
     return ro.check(repo)
@@ -1109,7 +1109,7 @@ def refuse_unless_closed(repo: Path, what: str) -> None:
         print("\n".join(bad))
         raise SystemExit(
             f"{what}: HEAD is not a closed release head (D107), so nothing was uploaded "
-            "(D121). Follow docs/RELEASE_ORDERING.md from the step named above, then "
+            "(D129). Follow docs/RELEASE_ORDERING.md from the step named above, then "
             "`make hf-publish`. `publish --dry-run` rehearses without this check.")
 
 
@@ -1131,7 +1131,7 @@ def cmd_publish(a, repo: Path = ROOT) -> int:
             f"{'' if fr['source_is_ancestor_of_head'] else '; not an ancestor of HEAD'}). "
             "Follow docs/RELEASE_ORDERING.md from `make release-refresh` and publish with "
             "`make hf-publish`; `--allow-stale --dry-run` rehearses the publish of the commit "
-            "the index names and cannot upload (D121). Nothing uploaded.")
+            "the index names and cannot upload (D129). Nothing uploaded.")
     build_as_of(fr["source_commit"], d, repo=repo)
     bad = verify(d, index)
     if bad:
@@ -1161,7 +1161,7 @@ def cmd_publish(a, repo: Path = ROOT) -> int:
               "else passed. To publish:\n\n    export HF_TOKEN=<a token with write access to "
               f"{p['target']['repo_id']}>   # or: {HF_CLI} auth login\n    make hf-publish\n")
         return PUBLISH_EXIT["no_credentials"]
-    # D121: the last thing before a command can reach the hub. `--allow-stale` skips the
+    # D129: the last thing before a command can reach the hub. `--allow-stale` skips the
     # first reading of freshness above and never this.
     refuse_unless_closed(repo, "publish")
     args.execute = True
@@ -1193,7 +1193,7 @@ def main(argv=None) -> int:
     pb.add_argument("--dry-run", action="store_true", help="stop before the upload")
     pb.add_argument("--allow-stale", action="store_true",
                     help="go on although HEAD moved outside release/; an upload still needs "
-                         "a closed head (D121), so this rehearses")
+                         "a closed head (D129), so this rehearses")
     for s in (v, u):
         s.add_argument("--dir", default="dist/hf/malha-v2.2")
         s.add_argument("--index", default=None, help="committed index that must match the folder")
@@ -1222,7 +1222,7 @@ def main(argv=None) -> int:
         return cmd_fresh(a)
     if a.cmd == "publish":
         return cmd_publish(a)
-    if a.execute:  # D121: from the command line, --execute is an upload like any other
+    if a.execute:  # D129: from the command line, --execute is an upload like any other
         refuse_unless_closed(ROOT, "upload --execute")
     return cmd_upload(a)
 

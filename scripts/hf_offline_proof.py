@@ -1,4 +1,4 @@
-"""What can be shown about the Hugging Face release without a credential (D114, D121).
+"""What can be shown about the Hugging Face release without a credential (D114, D129).
 
 Nothing here uploads, and nothing here reads a token. Four things are measured:
 
@@ -33,7 +33,7 @@ from what describes this machine (never compared). `check` re-derives each verdi
 from the rows, requires the rendered note to match and fails when a builder script
 is no longer the one measured.
 
-D121 closed the two rows D114 left as `not_caught` (`stale_v21_tag`,
+D129 closed the two rows D114 left as `not_caught` (`stale_v21_tag`,
 `truncated_listing`) in the builder, added rows for the checks that close them, and
 put two other rows in the residual list: the states those checks cannot tell apart.
 
@@ -67,7 +67,7 @@ import release_ordering as ro
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-hf-offline-proof/1"
-DECISION = "D114, D121"
+DECISION = "D114, D129"
 RECEIPT = "results/release/hf_offline_proof.json"
 NOTE = "docs/HF_OFFLINE_PROOF.md"
 INDEX = "release/hf-v2.2"
@@ -194,7 +194,7 @@ def audit(d: Path, repo: Path | None = ROOT) -> dict:
     add("SHA256SUMS lists every other file of the folder and nothing else",
         sorted(ln.split("  ", 1)[1] for ln in lines) == sorted(set(files) - {"SHA256SUMS"}),
         n_files=len(files))
-    # D121: order. The two lists of files are in byte order of path whatever the locale or
+    # D129: order. The two lists of files are in byte order of path whatever the locale or
     # the directory order of the file system was; the list of archives follows the order of
     # the bundles in RELEASE.json (a fixed order of the builder, not a sort); each JSON
     # index has its keys sorted. Two builds of one commit cannot differ in order.
@@ -1092,7 +1092,7 @@ ATTACKS = (
                                                             "download"],
                "remote_observed": True, "uploaded": False, "mode": "dry-run"}}),
     ("stale_v21_tag", f"a tag {hf.STALE_TAG} exists and the remote head has moved since",
-     ("plan blocker (D121): the tag is not at the head and nothing of the release is on the "
+     ("plan blocker (D129): the tag is not at the head and nothing of the release is on the "
       "remote; "
       "--execute refuses"), "caught_before_write",
      {"exits": [0, *REFUSED_BLOCKED], "tag_is_at_head": False,
@@ -1100,19 +1100,19 @@ ATTACKS = (
       "receipt": None}),
     ("truncated_listing", ("the hub returns the first page of the listing without a Link "
      "header; a foreign v2.2/ path is on a later page"),
-     ("plan blocker (D121): the paged listing and the file list of the repository info do not "
+     ("plan blocker (D129): the paged listing and the file list of the repository info do not "
       "name the same files; --execute refuses"), "caught_before_write",
      {"exits": [0, *REFUSED_BLOCKED], "listing_complete": False, "foreign_path_seen": False,
       "listing_check_same_files": False, "dry_run_blockers": ["the paged listing names"],
       "cli_calls": [], "hub_changed": False, "receipt": None}),
     ("info_without_file_list", "the repository info carries no file list to compare with",
-     "plan blocker (D121): an absent second listing is not read as agreement; --execute refuses",
+     "plan blocker (D129): an absent second listing is not read as agreement; --execute refuses",
      "caught_before_write",
      {"exits": [0, *REFUSED_BLOCKED], "dry_run_blockers": ["the paged listing names"],
       "cli_calls": [], "hub_changed": False, "receipt": None}),
     ("head_moves_during_read", ("the remote head changes between the request that lists the "
      "files and the one that reads the tags"),
-     "plan blocker (D121): the two requests name different heads; --execute refuses",
+     "plan blocker (D129): the two requests name different heads; --execute refuses",
      "caught_before_write",
      {"exits": [0, *REFUSED_BLOCKED], "dry_run_blockers": ["the remote head was"],
       "cli_calls": [], "hub_changed": False, "receipt": None}),

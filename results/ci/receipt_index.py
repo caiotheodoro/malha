@@ -25,9 +25,17 @@ closing commit could not contain: the run starts after the push. It lists the ru
 that one commit, by commit id, and stores each uploaded receipt byte for byte under
 results/ci/<wave>/final_push/. The token is read from the environment, sent only in the
 request header and never written.
+
+A wave that committed no closing run has no receipts and no record, and gets neither
+afterwards (RETROSPECTIVE below; wave 6, D130). What can still be shown about it is
+recomputed from history and from one observation of the run its push started, read
+later, by commit id, with the same `observe-final`. The entry carries the time of that
+reading beside the time the run ended. It is labelled retrospective everywhere it is
+rendered, it has its own state, and it closes nothing.
 """
 from __future__ import annotations
 
+import calendar
 import hashlib
 import importlib.util
 import io
@@ -69,12 +77,31 @@ ARCHIVE = {
            "gap_closed_by": None},
 }
 
+# wave -> the typed identifiers of a wave that made no closing run. Nothing here is a
+# receipt slot: `previous` is the archived wave whose files the slot still held at the
+# integrated head, `carried_to` the wave the open finding went to. `record` is the file
+# the wave's own documents defer to; it must stay absent.
+RETROSPECTIVE = {
+    "w6": {"branch": "hillclimb/w6-integrated-malha",
+           "integrated_head": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d",
+           "previous": "w5",
+           "carried_to": "w7",
+           "record": "W6_CLOSING.md"},
+}
+# what a retrospective directory may hold; anything else was added afterwards
+RETRO_ALLOWED = ("README.md", FINAL_OBS, FINAL_DIR)
+CLOSURE_NAMES = ["RELEASE_CLOSURE.json", "RELEASE_CLOSURE.md"]
+
 STATE_MEANING = {
     "closed": "every expected receipt is present, green and about the contents of the commit",
     "not_closed_receipt_absent": "every receipt present is green and about the contents of the "
                                  "commit, and at least one expected receipt was never written; "
                                  "no failed step is recorded and no complete validation is either",
     "not_closed_receipt_not_green": "a receipt present is not green or is about other contents",
+    "not_closed_no_closing_run": "no closing run of the commit was ever committed: no receipt "
+                                 "about its contents and no closing record, and none is added "
+                                 "afterwards; what was read later is labelled retrospective "
+                                 "and closes nothing",
 }
 
 
@@ -155,9 +182,21 @@ def final_observation(wave: str, a: dict, content: str, problems: list[str]) -> 
              else "green_with_both_receipts" if all_runs_green and tiers == set(ci.ACTIONS_RECEIPTS)
              else "green_without_every_receipt" if all_runs_green
              else "not_green")
+    if "retrospective" in obs:
+        # only a retrospective observation carries these; an archived wave's entry is unchanged
+        timing = [{"id": r["id"], "created_at": r.get("created_at"),
+                   "updated_at": r.get("updated_at")}
+                  for r in obs.get("runs", []) if r.get("head_sha") == head]
+        for r in receipts:
+            body = json.loads((ROOT / r["path"]).read_text())
+            r["failing_tests"] = sorted(body.get("failing_tests") or [])
+            r["steps_not_passed"] = [s["step"] for s in body["steps"] if s["status"] != "passed"]
+        extra = {"runs_timing": timing, "notes": obs.get("notes", [])}
+    else:
+        extra = {}
     return {"state": state, "file": rel(f), "file_sha256": sha256(f.read_bytes()),
             "observed_at_utc": obs.get("observed_at_utc"), "commit": obs.get("commit"),
-            "runs": runs, "receipts": receipts,
+            "runs": runs, "receipts": receipts, **extra,
             "meaning": "the workflow run that the push of the integrated head started; it is "
                        "a second run on the same contents and is not what the record was "
                        "rendered from"}
@@ -252,9 +291,95 @@ def wave_entry(wave: str, problems: list[str]) -> dict:
     return entry
 
 
+def _seconds(stamp: str | None) -> int | None:
+    try:
+        return calendar.timegm(time.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ")) if stamp else None
+    except ValueError:
+        return None
+
+
+def retrospective_entry(wave: str, problems: list[str]) -> dict:
+    """A wave with no closing run. Every value is recomputed from git objects of the
+    integrated head, from the archive of the previous wave, and from the one stored
+    observation of the run on the pushed head. Nothing is read from HEAD or the slot."""
+    a = RETROSPECTIVE[wave]
+    head, prev = a["integrated_head"], ARCHIVE[a["previous"]]
+    for c in (head, prev["integrated_head"]):
+        if git_ok("cat-file", "-e", f"{c}^{{commit}}") is None:
+            problems.append(f"{wave}: commit {c} is not in this clone; nothing about it is claimed")
+            return {"wave": wave, "kind": "retrospective", "state": "unverifiable_in_this_clone",
+                    "integrated_head": head}
+    content = ci.content_tree_sha256(head)
+    # the slot as the tree of the integrated head had it
+    slot = []
+    for name in [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json", *CLOSURE_NAMES]:
+        blob = git_ok("rev-parse", f"{head}:{ci.CI_DIR}/{name}")
+        before = git_ok("rev-parse", f"{prev['integrated_head']}:{ci.CI_DIR}/{name}")
+        row = {"file": name, "present_at_head": blob is not None,
+               "is_the_blob_of_the_previous_integrated_head": blob is not None and blob == before}
+        if blob is not None and name in RECEIPT_NAMES:
+            r = json.loads(git_ok("cat-file", "blob", blob) or "{}")
+            row.update({"receipt_commit": r.get("commit"),
+                        "receipt_content_tree_sha256": r.get("content_tree_sha256"),
+                        "about_the_contents_of_the_head": r.get("content_tree_sha256") == content})
+        slot.append(row)
+    about = [r["file"] for r in slot if r.get("about_the_contents_of_the_head")]
+    record = HERE / a["record"]
+    record_at_head = git_ok("rev-parse", f"{head}:{rel(record)}") is not None
+    if record.is_file():
+        problems.append(f"{rel(record)} exists; a wave with no closing run gets no closing "
+                        "record afterwards")
+    d = HERE / wave
+    extra = sorted(x.name for x in d.iterdir() if x.name not in RETRO_ALLOWED
+                   and x.name != "__pycache__") if d.is_dir() else []
+    if extra:
+        problems.append(f"{rel(d)}/ holds {', '.join(extra)}; a receipt is not added to a wave "
+                        "that committed no closing run")
+    named = git_ok("grep", "-l", "-F", a["record"], head, "--", "docs", "results/ci") or ""
+    deferring = sorted(x.split(":", 1)[1] for x in named.splitlines() if ":" in x)
+    fo = final_observation(wave, a, content, problems)
+    if fo["state"] != "not_observed":
+        ended = max((_seconds(r["updated_at"]) or 0 for r in fo["runs_timing"]), default=0)
+        read = _seconds(fo["observed_at_utc"])
+        fo["run_last_updated_utc"] = max((r["updated_at"] for r in fo["runs_timing"]), default=None)
+        fo["read_seconds_after_the_run_was_last_updated"] = (read - ended if read and ended
+                                                             else None)
+        fo["meaning"] = ("the workflow run that the push of the integrated head started, read "
+                         "afterwards by commit id; the run is of that time, the reading is not, "
+                         "and no closing record was rendered from it")
+        failing = sorted({t for r in fo["receipts"] for t in r["failing_tests"]})
+        fo["failing_tests"] = failing
+    state = "not_closed_no_closing_run"
+    if about or record_at_head:
+        problems.append(f"{wave}: the integrated head holds a receipt about its own contents or "
+                        "a closing record; it is not a wave without a closing run")
+    return {
+        "wave": wave, "kind": "retrospective", "retrospective": True,
+        "branch": a["branch"], "integrated_head": head,
+        "integrated_head_committed_utc": time.strftime(
+            "%Y-%m-%dT%H:%M:%SZ", time.gmtime(int(git_ok("show", "-s", "--format=%ct", head)))),
+        "content_tree_sha256": content,
+        "state": state, "state_meaning": STATE_MEANING[state],
+        "receipts_present": 0, "receipts_expected": len(RECEIPT_NAMES),
+        "receipts_absent": list(RECEIPT_NAMES),
+        "record": {"path": rel(record), "present_at_the_integrated_head": record_at_head,
+                   "present_now": record.is_file(), "verdict_line": "none"},
+        "files_at_the_head_that_defer_to_the_record": deferring,
+        "slot_at_the_integrated_head": {
+            "previous_wave": a["previous"],
+            "previous_integrated_head": prev["integrated_head"],
+            "files": slot,
+            "receipts_about_the_contents_of_the_head": about},
+        "final_push_observation": fo,
+        "carried_to": a["carried_to"],
+        "carried_to_is_archived": a["carried_to"] in ARCHIVE,
+    }
+
+
 def build() -> dict:
     problems: list[str] = []
     waves = [wave_entry(w, problems) for w in ARCHIVE]
+    waves += [retrospective_entry(w, problems) for w in RETROSPECTIVE]
     by = {w["wave"]: w for w in waves}
     for w in waves:
         nxt = w.get("gap_closed_by")
@@ -299,11 +424,98 @@ def _blob(target: str | None) -> str:
     return f"`{target[:12]}:{target.split(':', 1)[1]}`" if target else "**no**"
 
 
+def _lag(seconds: int | None) -> str:
+    if seconds is None:
+        return "an unknown time"
+    return f"{seconds // 3600} h {seconds % 3600 // 60} min"
+
+
+def retrospective_section(w: dict, level: str = "##") -> list[str]:
+    n, head = w["wave"][1:], w["integrated_head"]
+    s, fo, rec = w["slot_at_the_integrated_head"], w["final_push_observation"], w["record"]
+    L = [f"{level} Wave {n}: `{w['state']}` (retrospective)", "",
+         ("**Retrospective.** No closing run of this wave was ever committed. Nothing below was "
+          "written when the wave ended; it was recomputed later from git and from one reading of "
+          "the hosted run. It is not a closing record, it supplies no receipt of a closing run, "
+          "and it does not change the state."),
+         "",
+         (f"- Branch `{w['branch']}`, integrated head `{head}`, committed "
+         f"{w['integrated_head_committed_utc']} (content hash `{w['content_tree_sha256']}`)."),
+         (f"- Receipts about those contents: {w['receipts_present']} of {w['receipts_expected']}. "
+         f"None was ever committed."),
+         f"- Record: `{rec['path']}` is "
+         + ("absent" if not rec["present_at_the_integrated_head"] else "**present**")
+         + " at the integrated head and "
+         + ("absent" if not rec["present_now"] else "**present**") + " here. It is not written "
+         "afterwards.", ""]
+    if w["files_at_the_head_that_defer_to_the_record"]:
+        L += ["Files of the integrated head that name that record: "
+              + ", ".join(f"`{x}`" for x in w["files_at_the_head_that_defer_to_the_record"])
+              + ". They point to a file that does not exist.", ""]
+    L += [(f"**What the slot held at the integrated head.** Each top-level file, compared with "
+           f"the blob of the wave-{s['previous_wave'][1:]} integrated head "
+           f"`{s['previous_integrated_head'][:12]}`:"), "",
+          "| file | at the head | blob of the previous head | receipt run on | about the head's contents |",
+          "|---|---|---|---|---|"]
+    for f in s["files"]:
+        L.append(f"| `{f['file']}` | {'present' if f['present_at_head'] else 'absent'} | "
+                 f"{'yes' if f['is_the_blob_of_the_previous_integrated_head'] else 'no'} | "
+                 + (f"`{str(f['receipt_commit'])[:12]}` | "
+                    f"{'yes' if f['about_the_contents_of_the_head'] else 'no'} |"
+                    if "receipt_commit" in f else " | |"))
+    L += ["", (f"**How to read `{w['state']}`.** It is not `not_closed_receipt_absent`: there the "
+               "receipts that exist are green and about the commit. Here no receipt about the "
+               "commit exists at all. It is not a pass, and the state alone records no failure "
+               "either; what the hosted run recorded is below, beside the state."), ""]
+    L.append(f"**Run on the pushed head: `{fo['state']}` (read afterwards).**")
+    if fo["state"] == "not_observed":
+        L += [("No observation of the workflow run that the push started is stored."), ""]
+    else:
+        L += [(f"Read through the GitHub REST API at {fo['observed_at_utc']}, by commit id "
+               f"(`{fo['file']}`), {_lag(fo['read_seconds_after_the_run_was_last_updated'])} "
+               f"after the run was last updated ({fo['run_last_updated_utc']}). The run is of "
+               "that time. The reading is not: the wave committed no observation of it."), ""]
+        for r in fo["runs"]:
+            L.append(f"- Run {r['id']} ({r['event']}, branch `{r['head_branch']}`): {r['status']}, "
+                     f"{r['conclusion']}. {r['html_url']}")
+            for j in r["jobs"]:
+                L.append(f"  - Job `{j['name']}` on `{j['runner_os_label']}`: {j['conclusion']}, "
+                         f"{j['steps_succeeded']} of {j['steps']} workflow steps succeeded.")
+        for x in fo["notes"]:
+            L.append(f"- Note of the reading: {x}.")
+        L.append("")
+        if fo["receipts"]:
+            L += _receipt_rows(fo["receipts"], "receipt stored byte for byte") + [""]
+            for r in fo["receipts"]:
+                L.append(f"- `{r['path']}`: SHA-256 `{r['sha256']}`, artifact `{r['artifact']}`; "
+                         + ("about the contents of the integrated head"
+                            if r["about_the_wave_contents"] else "about other contents")
+                         + "; steps not passed: "
+                         + (", ".join(f"`{x}`" for x in r["steps_not_passed"]) or "none") + ".")
+            L.append("")
+            if fo["failing_tests"]:
+                L += ["Failing tests those receipts record:", ""]
+                L += [f"- `{t}`" for t in fo["failing_tests"]] + [""]
+            L += [("These files are what the hosted jobs uploaded. They are stored under "
+                   f"`{FINAL_DIR}/`, never as a receipt of the wave, and no state is derived from "
+                   "them."), ""]
+        else:
+            L += ["No uploaded receipt of that commit was stored.", ""]
+    L += [(f"**Where the gap went.** The finding was carried to wave {w['carried_to'][1:]}. "
+           + ("That wave is archived above." if w["carried_to_is_archived"] else
+              "That wave is not archived here; while its receipts are the top-level slot, only "
+              "`make ci-receipt-check-all` and `make release-closure-check`, run at that head, "
+              "say whether it is closed.")), ""]
+    return L
+
+
 def wave_section(w: dict, level: str = "##") -> list[str]:
     n = w["wave"][1:]
     if w.get("state") == "unverifiable_in_this_clone":
         return [f"{level} Wave {n}", "", ("The commits this wave's files are about are not in this "
                 "clone. Nothing is claimed about it here."), ""]
+    if w.get("kind") == "retrospective":
+        return retrospective_section(w, level)
     L = [f"{level} Wave {n}: `{w['state']}`", ""]
     head, ref = w["integrated_head"], w["receipts_about_commit"]
     verdict = w["record"]["verdict_line"]
@@ -392,7 +604,7 @@ def wave_section(w: dict, level: str = "##") -> list[str]:
 
 
 def render_readme(idx: dict) -> str:
-    full = [w for w in idx["waves"] if "record" in w]
+    full = [w for w in idx["waves"] if w.get("kind") == "archived" and "record" in w]
     L = ["# results/ci: which file is about which tree (generated)", "",
          ("Generated by `results/ci/receipt_index.py` from the files here and from git; `--check` "
          "re-renders it. No figure below is typed. The same data is in `INDEX.json`."), "",
@@ -402,9 +614,12 @@ def render_readme(idx: dict) -> str:
          "| slot | " + ", ".join(f"`{f}`" for f in idx["slot"]["files"])
          + " | whatever tree the last closing run was made on | only through "
            "`make ci-receipt-check-all`, run where you read |",
-         "| archive | " + ", ".join(f"`{w['wave']}/`" for w in idx["waves"]) + ", "
+         "| archive | " + ", ".join(f"`{w['wave']}/`" for w in full) + ", "
          + ", ".join(f"`{Path(w['record']['path']).name}`" for w in full)
-         + " | the contents of one named commit each | never |", "",
+         + " | the contents of one named commit each | never |",
+         *[f"| retrospective | `{w['wave']}/` | a wave that committed no closing run: what history and "
+           "the hosted run of its pushed head show, read afterwards | never |"
+           for w in idx["waves"] if w.get("kind") == "retrospective"], "",
          ("A record's verdict line is a fact about its commit. It keeps the same value at every "
          "later head, whatever that head contains. `uv run python results/ci/receipt_index.py "
          "status` prints which wave the slot holds and what the gate says at HEAD; that output "
@@ -415,6 +630,11 @@ def render_readme(idx: dict) -> str:
     for w in idx["waves"]:
         if "record" not in w:
             L.append(f"| {w['wave']} | `{w['integrated_head'][:12]}` | | `{w['state']}` | | |")
+            continue
+        if w.get("kind") == "retrospective":
+            L.append(f"| {w['wave']} | `{w['integrated_head'][:12]}` | {w['receipts_present']} of "
+                     f"{w['receipts_expected']} | `{w['state']}` | no record | "
+                     f"`{w['final_push_observation']['state']}`, read afterwards |")
             continue
         L.append(f"| {w['wave']} | `{w['integrated_head'][:12]}` | {w['receipts_present']} of "
                  f"{w['receipts_expected']} | `{w['state']}` | {w['record']['verdict_line']} | "
@@ -433,6 +653,10 @@ def render_readme(idx: dict) -> str:
           "to write an archived record; `--check` re-renders it against its own commit."),
           ("- A missing receipt is not added afterwards. The state stays "
           "`not_closed_receipt_absent`."),
+          ("- A wave that committed no closing run gets no receipt and no closing record afterwards. "
+          "It is listed in `RETROSPECTIVE` here, its state stays `not_closed_no_closing_run`, and "
+          "its directory holds only this rendering and the observation of the run on its pushed "
+          "head, with the time that was read."),
           ("- The run a push starts is observed after the push, with `observe-final`, into "
           "`<wave>/final_push_observation.json`. It is reported beside the record and never "
           "merged into it."), "",
@@ -449,6 +673,11 @@ def render_readme(idx: dict) -> str:
 
 
 def render_wave_readme(w: dict) -> str:
+    if w.get("kind") == "retrospective":
+        L = [f"# results/ci/{w['wave']}/: retrospective, not a closing record (generated)", "",
+             ("Generated by `results/ci/receipt_index.py`; `--check` re-renders it. No figure "
+              "below is typed. `results/ci/README.md` says how the directory is organised."), ""]
+        return "\n".join(L + wave_section(w))
     L = [f"# results/ci/{w['wave']}/: archived, not about the tree you are reading (generated)", "",
          ("Generated by `results/ci/receipt_index.py`; `--check` re-renders it. No figure below is "
          "typed. The files here are history and are never rewritten. `results/ci/README.md` "
@@ -497,7 +726,8 @@ def cmd_observe_final(wave: str) -> int:
     if not token:
         print("observe-final: no GITHUB_TOKEN/GH_TOKEN; nothing was queried and nothing is written")
         return 1
-    head = ARCHIVE[wave]["integrated_head"]
+    retro = wave in RETROSPECTIVE
+    head = (RETROSPECTIVE if retro else ARCHIVE)[wave]["integrated_head"]
     out = HERE / wave / FINAL_OBS
     if out.is_file():
         print(f"observe-final: {rel(out)} exists; an observation is made once and not replaced")
@@ -535,6 +765,12 @@ def cmd_observe_final(wave: str) -> int:
            "repository": ci.REPO, "workflow_file": ci.WORKFLOW_FILE,
            "observed_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "wave": wave, "commit": head, "runs": runs, "receipts": stored, "notes": notes}
+    if retro:
+        obs["retrospective"] = ("read after the wave ended, for a wave that made no closing run; "
+                                "the runs are of their own time (created_at, updated_at), the "
+                                "reading is of observed_at_utc; it is not a closing observation "
+                                "and no closing record is rendered from it")
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(obs, indent=1) + "\n")
     print(f"observe-final: {len(runs)} run(s) of {head[:12]}; {len(stored)} receipt(s) stored; "
           f"wrote {rel(out)}")
@@ -547,8 +783,8 @@ def main() -> int:
         return cmd_status()
     if args[:1] == ["observe-final"]:
         wave = args[args.index("--wave") + 1] if "--wave" in args else None
-        if wave not in ARCHIVE:
-            print(f"observe-final: --wave must be one of {', '.join(ARCHIVE)}")
+        if wave not in ARCHIVE and wave not in RETROSPECTIVE:
+            print(f"observe-final: --wave must be one of {', '.join([*ARCHIVE, *RETROSPECTIVE])}")
             return 2
         return cmd_observe_final(wave)
     idx = build()

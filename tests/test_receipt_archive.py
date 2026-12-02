@@ -45,6 +45,7 @@ def _has(commit: str) -> bool:
 
 
 COMMITS = sorted({c for a in ri.ARCHIVE.values() for c in (a["integrated_head"], a["slot_commit"])}
+                 | {a["integrated_head"] for a in ri.RETROSPECTIVE.values()}
                  | {ref for _, ref, _ in cr.WAVES.values()})
 needs_history = pytest.mark.skipif(not all(_has(c) for c in COMMITS),
                                    reason="the archived commits are not in this clone")
@@ -68,7 +69,10 @@ def test_the_committed_index_and_labels_are_the_rendering_and_the_archive_is_int
 
 @needs_history
 def test_every_archived_file_is_the_blob_history_has(idx):
+    assert [w["wave"] for w in idx["waves"] if w["kind"] == "archived"] == list(ri.ARCHIVE)
     for w in idx["waves"]:
+        if w["kind"] != "archived":
+            continue        # a retrospective wave has no archived file (D131; its tests are below)
         a = ri.ARCHIVE[w["wave"]]
         assert [Path(f["path"]).name for f in w["files"]] == a["files"]
         for f in [*w["files"], w["record"]]:
@@ -124,6 +128,86 @@ def test_the_run_on_the_pushed_wave_5_head_is_stored_and_kept_apart_from_the_rec
     assert not re.search(r"gh[pousr]_[A-Za-z0-9]{20,}|Bearer ", (CI / "w5" / ri.FINAL_OBS).read_text())
 
 
+# ------------------------------------------------------------ wave 6: retrospective (D131)
+
+
+@needs_history
+def test_wave_6_has_no_closing_run_no_record_and_its_own_state(idx):
+    w6 = next(w for w in idx["waves"] if w["wave"] == "w6")
+    assert w6["kind"] == "retrospective" and w6["retrospective"] is True
+    assert w6["state"] == "not_closed_no_closing_run"
+    assert w6["receipts_present"] == 0 and w6["receipts_absent"] == ri.RECEIPT_NAMES
+    assert w6["record"] == {"path": f"{ci.CI_DIR}/W6_CLOSING.md", "verdict_line": "none",
+                            "present_at_the_integrated_head": False, "present_now": False}
+    # no record and no receipt is added afterwards, and the closing-record script has no entry
+    assert not (CI / "W6_CLOSING.md").exists()
+    assert "w6" not in cr.WAVES and "w6" not in ri.ARCHIVE
+    assert sorted(p.name for p in (CI / "w6").iterdir() if p.name != "__pycache__") \
+        == sorted(ri.RETRO_ALLOWED)
+    assert sorted(p.name for p in (CI / "w6" / ri.FINAL_DIR).iterdir()) \
+        == sorted(Path(p).name for p in ci.ACTIONS_RECEIPTS.values())
+    text = (CI / "w6/README.md").read_text()
+    assert "retrospective, not a closing record" in text.splitlines()[0]
+    assert "It is not a closing record" in text and "read afterwards" in text
+    assert "(retrospective)" in next(x for x in (CI / "README.md").read_text().splitlines()
+                                     if x.startswith("## Wave 6"))
+
+
+@needs_history
+def test_the_slot_at_the_wave_6_head_was_the_wave_5_files_and_about_other_contents(idx):
+    w6 = next(w for w in idx["waves"] if w["wave"] == "w6")
+    head = ri.RETROSPECTIVE["w6"]["integrated_head"]
+    prev = ri.ARCHIVE["w5"]["integrated_head"]
+    slot = w6["slot_at_the_integrated_head"]
+    assert slot["previous_integrated_head"] == prev
+    assert slot["receipts_about_the_contents_of_the_head"] == []
+    content = ci.content_tree_sha256(head)
+    assert w6["content_tree_sha256"] == content != ci.content_tree_sha256(prev)
+    for f in slot["files"]:
+        blob = _git(ROOT, "rev-parse", f"{head}:{ci.CI_DIR}/{f['file']}")
+        assert f["present_at_head"]
+        assert f["is_the_blob_of_the_previous_integrated_head"] \
+            == (blob == _git(ROOT, "rev-parse", f"{prev}:{ci.CI_DIR}/{f['file']}"))
+        if f["file"] in ri.RECEIPT_NAMES:
+            assert f["is_the_blob_of_the_previous_integrated_head"]
+            # byte for byte the file archived as wave 5, which is about another tree
+            assert blob == ri.blob_of_file(CI / "w5" / f["file"])
+            assert f["receipt_content_tree_sha256"] != content
+            assert f["about_the_contents_of_the_head"] is False
+    assert f"{ci.CI_DIR}/W6_CLOSING.md" not in _git(ROOT, "ls-tree", "-r", "--name-only", head,
+                                                    ci.CI_DIR).splitlines()
+    assert "docs/W6_INTEGRATION_REPORT.md" in w6["files_at_the_head_that_defer_to_the_record"]
+
+
+@needs_history
+def test_the_wave_6_hosted_run_is_of_its_time_and_the_reading_is_dated_later(idx):
+    w6 = next(w for w in idx["waves"] if w["wave"] == "w6")
+    fo = w6["final_push_observation"]
+    head = ri.RETROSPECTIVE["w6"]["integrated_head"]
+    raw = (CI / "w6" / ri.FINAL_OBS).read_text()
+    obs = json.loads(raw)
+    assert obs["commit"] == head and obs["runs"] and "retrospective" in obs
+    assert {r["head_sha"] for r in obs["runs"]} == {head}          # no run of another commit
+    # the reading is later than the run and later than the next integrated head was needed:
+    # both times are in the file, and the rendering prints the distance
+    assert all(r["updated_at"] < obs["observed_at_utc"] for r in obs["runs"])
+    assert w6["integrated_head_committed_utc"] < obs["observed_at_utc"]
+    assert fo["read_seconds_after_the_run_was_last_updated"] > 0
+    assert fo["state"] == "not_green"                # reported as it is, not as absent
+    assert {r["tier"] for r in fo["receipts"]} == set(ci.ACTIONS_RECEIPTS)
+    for r in fo["receipts"]:
+        assert r["commit"] == head and r["about_the_wave_contents"]
+        assert r["problems"] and r["steps_not_passed"] and r["failing_tests"]
+        assert r["path"].startswith(f"{ci.CI_DIR}/w6/{ri.FINAL_DIR}/")
+        assert ri.sha256((ROOT / r["path"]).read_bytes()) == r["sha256"]
+    assert fo["failing_tests"] == sorted({t for r in fo["receipts"] for t in r["failing_tests"]})
+    # the red run does not become the wave's state, and the state does not hide it
+    assert w6["state"] != "not_closed_receipt_not_green"
+    text = (CI / "w6/README.md").read_text()
+    assert "`not_green` (read afterwards)" in text and all(t in text for t in fo["failing_tests"])
+    assert not re.search(r"gh[pousr]_[A-Za-z0-9]{20,}|Bearer ", raw)
+
+
 def test_no_archived_record_is_rendered_against_head_or_from_the_slot(monkeypatch):
     assert cr.ARCHIVED == set(ri.ARCHIVE)
     for wave, (src, ref, out) in cr.WAVES.items():
@@ -132,6 +216,7 @@ def test_no_archived_record_is_rendered_against_head_or_from_the_slot(monkeypatc
             # and in no archive directory until a later wave archives it
             assert ref == "HEAD" and src == CI and out.parent == CI
             assert not (CI / wave).exists()
+            assert wave not in ri.RETROSPECTIVE
             continue
         assert wave in ri.ARCHIVE
         assert re.fullmatch(r"[0-9a-f]{40}", ref), "an archived record names a commit, not HEAD"
@@ -159,8 +244,11 @@ def test_state_never_reads_an_absent_receipt_as_green_or_a_red_one_as_absent():
     assert ri.state_of([_r(present=False), _r(problems=["step test is failed"]), _r()]) \
         == "not_closed_receipt_not_green"
     assert ri.state_of([_r(problems=["stale"]), _r(), _r()]) == "not_closed_receipt_not_green"
+    # the fourth state (D131) is never an outcome of the receipts of a closing run
     assert set(ri.STATE_MEANING) == {"closed", "not_closed_receipt_absent",
-                                     "not_closed_receipt_not_green"}
+                                     "not_closed_receipt_not_green", "not_closed_no_closing_run"}
+    for rows in ([_r()] * 3, [_r(present=False)] * 3, [_r(problems=["x"])] * 3):
+        assert ri.state_of(rows) != "not_closed_no_closing_run"
 
 
 def test_a_wave_whose_commits_are_missing_claims_nothing():
@@ -242,6 +330,8 @@ def test_an_archived_record_is_not_rewritten(later):
     ("W4_CLOSING.md", "edit"),
     ("w5/final_push/github_actions_receipt.json", "edit"),
     ("w4/README.md", "edit"),
+    ("w6/final_push/github_actions_receipt.json", "edit"),
+    ("w6/README.md", "edit"),
 ])
 def test_a_changed_or_missing_archived_file_fails_the_check(later, victim, how):
     f = later / "results/ci" / victim
@@ -269,3 +359,22 @@ def test_a_local_receipt_added_to_wave_4_afterwards_does_not_close_it(later):
         assert p.returncode == 1 and "W4_CLOSING.md is not the rendering" in p.stdout
     finally:
         f.unlink()
+
+
+@pytest.mark.parametrize("added", ["W6_CLOSING.md", "w6/validation_receipt.json",
+                                   "w6/github_actions_receipt.json"])
+def test_a_record_or_receipt_added_to_wave_6_afterwards_fails_the_check(later, added):
+    """Wave 6 committed no closing run (D131): nothing can be put in its place later, not
+    even the receipt the hosted run of its head uploaded."""
+    f = later / "results/ci" / added
+    f.write_bytes((later / "results/ci/w6/final_push/github_actions_receipt.json").read_bytes())
+    try:
+        p = _run(later, "results/ci/receipt_index.py", "--check")
+        assert p.returncode == 1 and "PROBLEM" in p.stdout, p.stdout
+        assert "afterwards" in p.stdout or "no closing run" in p.stdout, p.stdout
+    finally:
+        f.unlink()
+    assert _run(later, "results/ci/receipt_index.py", "--check").returncode == 0
+    # the closing-record script does not know the wave and writes nothing for it
+    assert _run(later, "results/ci/closing_record.py", "--wave", "w6").returncode == 2
+    assert not (later / "results/ci/W6_CLOSING.md").exists()

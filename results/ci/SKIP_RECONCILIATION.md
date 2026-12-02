@@ -63,6 +63,15 @@ Commits: `63b2218015b0`, `7f03ebcfab18`. Skip counts differ: yes. Skips the cont
 | `results/ci/w5/github_actions_receipt.json` | no | no | `7f03ebcfab18:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
 | `results/ci/w5/validation_receipt.json` | yes | yes | the fresh clone fetched `7f03ebcfab18`, the frozen base `ea90a7094d9b` and the tags; the holding commit is an ancestor of neither |
 
+## Content `7e90d4262d00`
+
+Commits: `771203d0e14e`. Skip counts differ: no. Skips the content decides are the same in every receipt: yes. Every difference explained: yes.
+
+| receipt | runner | tier | run on | clone | collected | passed | skipped | `content` | `ci_layer` | `clone` | `machine` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `results/ci/w6/final_push/github_actions_full_receipt.json` | github-actions | full | `771203d0e14e` | `hosted` | 1117 | 1116 | 0 | 0 | 0 | 0 | 0 |
+| `results/ci/w6/final_push/github_actions_receipt.json` | github-actions | extended | `771203d0e14e` | `hosted` | 1117 | 1116 | 0 | 0 | 0 | 0 | 0 |
+
 ## Problems
 
 None.

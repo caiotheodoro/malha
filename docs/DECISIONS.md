@@ -6337,7 +6337,7 @@ then read "pending" again), `results/v22/WRITERS.json` of this wave (D115
 then reads as the lane wrote it and `make writers-check` fails), and the
 wave-6 entry of `results/ci/closing_record.py` with its test change.
 
-## D121 (wave-7 lane `d110-anchor-contradiction-correction`) — POST HOC: D110 contradicts its own artifact in one sentence, which is withdrawn here; the false anchor is an input mismatch in the adoption script, not a pool that fails to reproduce; the hashed script is not corrected and the artifact is not rebuilt (2026-12-02)
+## D123 (wave-7 lane `d110-anchor-contradiction-correction`) — POST HOC: D110 contradicts its own artifact in one sentence, which is withdrawn here; the false anchor is an input mismatch in the adoption script, not a pool that fails to reproduce; the hashed script is not corrected and the artifact is not rebuilt (2026-12-02)
 
 Post-freeze entry, exploratory, correcting D110 (the wave-6 entry whose lane
 is named in `corrects_entry_of_lane` of the artifact below). It answers
@@ -6482,5 +6482,5 @@ and stands either way. If the owner authorises a corrected adoption build by
 a dated entry with a new protocol, the artifact of record is what that build
 writes and this entry's reading on the registered field is superseded by it.
 Removing `scripts/v3x_adoption_anchor.py`, its test, its artifact, the two
-Makefile targets and §8 of the note restores the previous state; no
+Makefile targets and §10 of the note restores the previous state; no
 registered artifact depends on them.

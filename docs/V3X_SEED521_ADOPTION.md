@@ -193,7 +193,7 @@ registered designs are read from the artifact, never built by a test.
   report had been read (`what_was_known_when_this_was_written` in the
   protocol). It is a rule fixed before this build, not before the design.
 
-## 8. Correction: why the anchor reads false
+## 10. Correction: why the anchor reads false
 
 Added by the lane `d110-anchor-contradiction-correction` (`docs/DECISIONS.md`),
 after the wave-6 independent verifier report. Post hoc. Nothing above is

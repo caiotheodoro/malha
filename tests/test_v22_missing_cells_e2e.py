@@ -361,6 +361,11 @@ def test_wait_bound_makes_the_wrapper_send_no_request_inside_a_stated_closed_win
     assert len(_journal(t)) == 1 and not _rows(t)
     assert not (t / "results/v22/pool/confirmatory/noisy_scan").exists()
     monkeypatch.delenv("WINDOW_WAIT_MAX_MIN")
+    # the same one-second resolution as in the test above: since D138 a real run reads
+    # the journalled statement first, and a probe answered in the second of the refusal
+    # does not read as later than it (the fresh-clone run of the wave-8 closing order
+    # failed here once). Wait out the second; no assertion is changed (D142).
+    time.sleep(1.1)
     r3 = run("--max-tokens", "40000000", probe="open")  # without the bound it asks, as before
     assert r3.returncode == 0, r3.stdout + r3.stderr
     assert sorted(x["seed"] for x in _rows(t)) == SEEDS

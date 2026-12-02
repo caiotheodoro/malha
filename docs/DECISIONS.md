@@ -8770,3 +8770,51 @@ withdraw the wave-7 closing run itself, revert the merges `2421195d3` and
 before, a head pushed without a record. Reverting the commit that advances
 `results/provenance/frozen_bases.json` makes the gate report the record
 stale again.
+
+## D142 — wave-8 closing order: one test waits out the journal's one-second resolution; the closing record names a record outside the repository by its path (2026-12-02)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no provider was called,
+and no registered point, interval, decision or status changes. This entry
+adds two things D141 does not list, both found while walking the D107 order
+at the wave-8 head, and it does not say that head is closed: the outcome is
+what `make release-closure-check` and `make closure-verify CLOSURE_WAVE=w8`
+print at the head you read.
+
+- **What happened.** The first fresh-clone run of the full tier at the
+  wave-8 contents (step 4 of D107) was not green: one test failed,
+  `tests/test_v22_missing_cells_e2e.py::test_wait_bound_makes_the_wrapper_send_no_request_inside_a_stated_closed_window`.
+  The same test passed in the integration clone. No receipt of that run was
+  committed, and the order was restarted from step 1 after the change below,
+  as D107 requires after a change outside `results/ci/`.
+- **Cause.** Journal timestamps have a resolution of one second, and an
+  episode of the usage window is live unless a request succeeded strictly
+  after its last statement (D138). Since D138 a real run reads the
+  journalled statement before anything else. In the failing run the refusal
+  and the last, answered probe of the test fell in one second, so the
+  answered probe did not read as later and the run was refused. This is the
+  hazard the wave-7 integration met in the neighbouring test of the same
+  file (D130).
+- **Change to the test.** The test waits out the second before its last
+  run. No assertion is changed, added or removed. The strict comparison in
+  `scripts/v22_missing_cells.py` is not changed: inside one second the
+  order of a refusal and an answer is not known, and reading the window as
+  still closed sends no request.
+- **Change under `results/ci/`.** D141 says the pushed-head entry of wave 8
+  is added after the push of step 3. With an entry present, a test of D133
+  that renders a wave-8 record into a scratch directory reached a line of
+  `results/ci/closing_record.py` that assumed the record is inside the
+  repository, and raised. That line now names such a record by its own
+  path; git then answers that no commit holds it. Records inside the
+  repository, the archived ones included, render byte for byte as before
+  (`results/ci/closing_record.py --check`, with `--wave w4` and `--wave w7`).
+- **What this does not show.** The wait removes one way for the test to
+  fail; it is not evidence about the provider's window. The controller's
+  behaviour inside one second of a refusal has still met no real reset.
+
+Reversal clause: revert the commit that adds the wait to restore the test
+as the lane wrote it; it then fails whenever its three runs fall in one
+second. Revert the change to `results/ci/closing_record.py` to restore the
+line; the D133 test named above then raises while wave 8 has a pushed-head
+entry. Either reversal outside `results/ci/` restarts the D107 order.

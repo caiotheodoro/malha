@@ -1,7 +1,7 @@
 # Wave-8 integration report
 
 Branch `hillclimb/w8-integrated-malha`, from `hillclimb/w7-integrated-malha`
-at `89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a`. Decision entry: D141.
+at `89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a`. Decision entries: D141, D142.
 
 This file is committed in step 0 of the D107 order
 (`docs/RELEASE_ORDERING.md`), so it cannot state the outcome of the steps
@@ -56,6 +56,15 @@ target on the merged tree (last column).
   after step 3 and is added by a commit under `results/ci/` only; until
   then one test of D132 fails by design (D141).
 - **Tests adapted, none loosened**: see D141.
+- **One closing run that was not green, and what followed (D142).** The
+  first fresh-clone run of the full tier at the wave-8 contents failed one
+  test, `tests/test_v22_missing_cells_e2e.py::test_wait_bound_makes_the_wrapper_send_no_request_inside_a_stated_closed_window`:
+  three wrapper runs fell in one second of the journal. No receipt of that
+  run was committed. The test now waits out the second, with no assertion
+  changed, and the D107 order was restarted from step 1. The commits of the
+  first walk (steps 1 to 3 and a pushed-head entry) stay in history; the
+  pushed-head entry was replaced by the commit pushed after the second
+  step 3.
 - **Privacy gate.** One test literal read as a mailbox; built from two
   strings. Gate unchanged.
 - **Frozen-base record advanced** to the wave-7 head as pushed.
@@ -106,3 +115,7 @@ is in the receipts, not here.
   rebuild.
 - `hillclimb/w7-integrated-malha` on the remote still does not contain its
   own closing record.
+- `make hf-readiness-attacks` exits non-zero on the merged tree: one of its
+  controls cannot move its row while the offline proof is an ancestor with
+  the same builders (the target prints it as `vacuous`), and no attack is
+  unseen. The target is in no gate; it was left as the lane wrote it.

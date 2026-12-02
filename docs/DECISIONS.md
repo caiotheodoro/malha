@@ -7614,3 +7614,115 @@ its test change (the open entry is then wave 6 again and
 found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
+
+## D131 (wave-8 lane `revenue-field-owner-decision`) — POST HOC: the contract and the registered runner name different revenue fields; the choice between them is put to the owner as one generated package with the affected rows, four options and a migration draft that is measured on scratch copies and not applied; nothing is decided and no frozen file is edited (2026-12-02)
+
+**Status.** Post hoc, exploratory, not registered. No registered number,
+committed row, frozen file, sealed input or protocol-hashed file changes.
+Nothing was tagged, uploaded, deposited, submitted or opened as a pull
+request. The number is the lane's; the integration may renumber it
+(`DECISION` in `scripts/revenue_field_owner_decision.py` is the one place
+the generated files take it from).
+
+**What was open.** D124 and D125 measured that `CONTRACTS.md` names the fine
+base `receita_bruta_periodo`, that `malha eval` and `malha rollout` read
+that field from `truth/company.json`, and that the registered runner prices
+on `world.json` `truth_fields.receita_bruta`. Both entries declared it and
+did not fix it, because the contract, `src/` and the registered rows are
+frozen. The wave-7 verifier lists it as not blocking item 5: declared, not
+fixed. Nobody had written down what fixing it would consist of, what each
+way of fixing it would move, or who decides.
+
+**What was done.** `scripts/revenue_field_owner_decision.py` writes
+`migration/revenue_field_draft/DECISION_PACKAGE.json` and its rendering,
+`docs/REVENUE_FIELD_OWNER_DECISION.md`. Figures are generated and are not
+repeated here.
+
+- Affected rows. The worlds, defects, rows, cells and registered readings
+  are read from the two committed reports of D124 and D125; nothing about
+  the registered worlds is measured again. Each row whose loss differs
+  between the fields is located in the committed row file by line, with the
+  hash of the line. The rows that store a revenue other than the
+  `truth/company.json` one are counted per world. Rows of the same files
+  that belong to neither registered design are counted by pool and kept out
+  of every other count.
+- Options. K: keep and declare (the tree as it is). B: one module reads the
+  revenue for every entry point, each takes `--revenue-field`, every default
+  stays as it is. W: as B, and every default is the `world.json` field. C:
+  as B, and every default is the `truth/company.json` field. No option
+  reprices a committed row.
+- Migration draft, under `migration/revenue_field_draft/`. One mechanism
+  patch for `src/malha/cli.py` and `scripts/run_v2_ablation.py` that adds
+  `src/malha/eval/revenue.py`; two one-line patches that set the defaults
+  for W and for C; three draft paragraphs for `CONTRACTS.md`, one per
+  option; and a gate test that prices one injected world through every entry
+  point on each field, which is the gate D124 asks a later registration for.
+  A row records the name of its field only when the field is not the
+  historical one of the entry point that wrote it, so a row without the key
+  keeps its meaning and the historical row shape is kept byte for byte.
+- Measurement of the draft. Each option's patches are applied to a scratch
+  copy of `src/`, the runner and the contract. The world the D124 report
+  names is emitted once by the frozen generator, held to its hash in the
+  committed pool manifest, and priced there through `malha eval` and through
+  the runner's own scripted-arm function, by default and on each field. The
+  gate test is run on each copy. The package records, per option, whether
+  the default output of each entry point is byte-identical to the frozen
+  source's, whether the entry points agree by default, and which arms no
+  longer give the committed loss by default.
+- What adoption would have to rebuild. The committed files that hold the
+  current hash of a file the draft edits are listed, found by content hash.
+
+**What it found.** In `docs/REVENUE_FIELD_OWNER_DECISION.md`, sections 2, 4
+and 5. In words: the mechanism alone changes no default output of either
+entry point and leaves the two defaults different, so it names the
+difference and does not remove it. W and C each make the entry points agree
+by default, from opposite sides: under W the default of every entry point
+gives the committed loss and `malha eval` changes; under C `malha eval` is
+unchanged and the runner's default stops giving the committed loss in the
+arms the D124 report lists as moving. Under every source option the
+committed rows are reproduced by default or by the flag.
+
+**The resolution.**
+
+1. *The choice is the owner's and is not made here.* The package is the
+   input to it. `migration/revenue_field_draft/OWNER_DECISION.json` is
+   written by a person; the script prints a template and never writes the
+   file. Until it exists the tree is option K.
+2. *No draft patch is applied.* `make revenue-field-owner-check` fails if
+   `src/malha/eval/revenue.py` exists without an owner decision on file, or
+   if the decision names a package other than the committed one. Applying a
+   source option edits frozen files and needs the owner's own dated entry
+   that authorises it; this entry does not.
+3. *The lane's recommendation is recorded as a recommendation.* K now; W at
+   the next edit of `src/` that the owner authorises for another reason. The
+   reasons and the case against are in section 6 of the document. Which
+   field the statute means is not said.
+
+**What it does not show.** Which field the statute means. Anything about a
+pool other than the two registered designs, or a loss profile other than
+`neutral`. The effect of an option on a world other than the one priced:
+the row counts carried into the options table are the D124 report's, and no
+pool was rerun under a patched source. That the patches are final: they are
+a draft, linted and measured on a copy, and the full suite was not run on a
+patched copy, so the tests an adoption would have to re-pin are not listed.
+The other readers of either field under `scripts/` are listed and not
+routed. The list of pinning files is found by content hash; the frozen gate
+compares against commits and is not in it.
+
+**What is added.** `scripts/revenue_field_owner_decision.py`,
+`migration/revenue_field_draft/` (the patches, the draft gate test, the
+generated package), `docs/REVENUE_FIELD_OWNER_DECISION.md` (generated),
+`tests/test_revenue_field_owner_decision.py`, `make revenue-field-owner` and
+`make revenue-field-owner-check`, one paragraph in `docs/COVERAGE.md` and
+one in `docs/REPRODUCTION.md`. The tests type no figure. The decision-range
+macro of the paper is not regenerated in this lane; as in waves 5 to 7 that
+is left to the integrated head, and until then `make provenance-gate` and
+the decision-range test report the new entry.
+
+**Reversal.** Delete the script, the test, `migration/revenue_field_draft/`,
+the generated document, the two Makefile targets and the two prose
+additions. No other file depends on them and no registered number moves
+either way. If a row that moves is shown to be missing from section 2, or
+an entry point that prices a world to be missing from the draft, the
+affected part is withdrawn and rebuilt. If the owner writes a decision, it
+is a new dated entry and this one is not edited.

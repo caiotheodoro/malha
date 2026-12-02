@@ -86,7 +86,7 @@ WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
 ARCHIVED = frozenset(w for w, (_, ref, _) in WAVES.items() if ref != "HEAD")
 # open wave -> the integrated head as it was pushed and as its verifier read it (D132).
 # The record is compared with this commit; nothing about it is typed in the record.
-PUSHED_HEAD: dict[str, str] = {}
+PUSHED_HEAD: dict[str, str] = {"w9": "69cf1706f6123795d9c47a64776025e4200bcde6"}
 # archived wave -> the same commit for a record that was rendered with those sentences
 # while its wave was open. They are recomputed against the commit the record is pinned
 # to, so they do not move with HEAD (D141). Waves 4 and 5 have no such sentences.

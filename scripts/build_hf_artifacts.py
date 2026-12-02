@@ -51,6 +51,16 @@ committed index, reads both remotes, and then runs the plan and writes
 `UPLOAD_RECEIPT.json`. Without credentials it stops after the dry run and
 exits 3. A rerun after a half-finished upload continues: paths that are
 already on the remote with identical content are not a blocker.
+
+Three checks added by D121, each a refusal that was absent before. The remote
+is listed twice (the repository info and the paged tree) and the two listings
+must name the same files, with the head unchanged between the reads: a tree
+cut short reads as a blocker, not as an empty remote. A tag `v2.1` that is
+not at the remote head blocks the plan while nothing of this release is on the
+remote: the head moved after the freeze. And no command of this file uploads from a
+head that `scripts/release_ordering.py check` does not call closed:
+`publish` and `upload --execute` on the command line both ask
+`closure_problems` first, so `--allow-stale` rehearses and cannot upload.
 """
 from __future__ import annotations
 
@@ -622,7 +632,19 @@ def remote_state(repo_id: str, repo_type: str = REPO_TYPE) -> dict:
     top: dict[str, int] = {}
     for p in paths:
         top[p.split("/")[0]] = top.get(p.split("/")[0], 0) + 1
+    # D121: a second listing and a second reading of the head, from other requests. The
+    # paged tree is complete only if it names the files the repository info names, and
+    # the observation is of one state only if the head did not move between the reads.
+    sib = info.get("siblings")
+    names = {x.get("rfilename") for x in sib} if isinstance(sib, list) else None
+    main = next((b.get("targetCommit") for b in refs.get("branches", [])
+                 if b.get("name") == "main"), None)
+    check = {"tree_files": len(paths), "info_files": None if names is None else len(names),
+             "same_files": names is not None and names == set(paths),
+             "head_at_info": info["sha"], "head_at_refs": main,
+             "head_unchanged": main == info["sha"]}
     return {"observed": True, "exists": True, "repo_id": repo_id, "repo_type": repo_type,
+            "listing_check": check,
             "sha": info["sha"], "last_modified": info.get("lastModified"),
             "private": info.get("private"), "tags": sorted(t["name"] for t in refs.get("tags", [])),
             "tag_targets": {t["name"]: t.get("targetCommit") for t in refs.get("tags", [])},
@@ -716,6 +738,27 @@ def plan(d: Path, remote: dict | None, creds: dict, github: dict | None = None,
     if known and NEW_TAG in remote["tags"] and not (published and tag_at == remote["sha"]):
         blockers.append(f"the remote tag {NEW_TAG} already exists"
                         + (" and is not at the head that holds this folder" if published else ""))
+    lc = remote.get("listing_check") if known else None
+    if lc is not None and not lc.get("same_files"):
+        blockers.append(
+            f"the paged listing names {lc.get('tree_files')} files and the repository info "
+            + ("gave no file list" if lc.get("info_files") is None else
+               f"names {lc.get('info_files')}" if lc.get("info_files") != lc.get("tree_files")
+               else "names other files")
+            + ": the listing is cut short or the remote changed during the read; read it again")
+    if lc is not None and not lc.get("head_unchanged"):
+        blockers.append(f"the remote head was {str(lc.get('head_at_info'))[:12]} when the files "
+                        f"were listed and {str(lc.get('head_at_refs'))[:12]} when the tags were "
+                        "read: not one observation; read it again")
+    stale_at = (remote.get("tag_targets") or {}).get(STALE_TAG) if known else None
+    # asked only while nothing of this release is on the remote: after the plan's own
+    # upload the tag is behind the head by design, and a foreign v2.2/ is the first blocker
+    if known and STALE_TAG in remote["tags"] and stale_at != remote["sha"] and not theirs_v:
+        blockers.append(
+            f"the tag {STALE_TAG} is at {str(stale_at)[:12]} and the remote head is "
+            f"{remote['sha'][:12]}: the head moved after the freeze, so the upload would replace "
+            "a state no tag holds. Compare the two revisions on the hub; delete the tag there if "
+            "the present head is the one to freeze, then plan again")
     if github and github.get("observed") and not github["source_commit_reachable_from"]:
         blockers.append(f"source commit {commit[:12]} is not reachable from any branch or tag of "
                         f"{github['url']} that this clone holds; push it first, the card links to it")
@@ -1052,6 +1095,24 @@ def build_as_of(commit: str, out: Path, repo: Path = ROOT) -> None:
 PUBLISH_EXIT = {"published": 0, "dry_run": 0, "no_credentials": 3}
 
 
+def closure_problems(repo: Path = ROOT) -> list[str]:
+    """Why HEAD of `repo` is not a closed release head with a record about it (D107).
+    Asked before every upload this file can start from the command line (D121). The
+    import is here because scripts/release_ordering.py imports this module."""
+    import release_ordering as ro
+    return ro.check(repo)
+
+
+def refuse_unless_closed(repo: Path, what: str) -> None:
+    bad = closure_problems(repo)
+    if bad:
+        print("\n".join(bad))
+        raise SystemExit(
+            f"{what}: HEAD is not a closed release head (D107), so nothing was uploaded "
+            "(D121). Follow docs/RELEASE_ORDERING.md from the step named above, then "
+            "`make hf-publish`. `publish --dry-run` rehearses without this check.")
+
+
 def cmd_publish(a, repo: Path = ROOT) -> int:
     """Rebuild, compare, read the remotes, plan; upload only with credentials (D095).
 
@@ -1068,8 +1129,9 @@ def cmd_publish(a, repo: Path = ROOT) -> int:
             f"{index} describes {fr['source_commit'][:12]} and HEAD is not that commit plus "
             f"index-derived paths ({len(fr['paths_changed_outside_release'])} other paths changed"
             f"{'' if fr['source_is_ancestor_of_head'] else '; not an ancestor of HEAD'}). "
-            "Run `make release-refresh`, commit the index, and rerun; or pass --allow-stale to "
-            "publish the commit the index names. Nothing uploaded.")
+            "Follow docs/RELEASE_ORDERING.md from `make release-refresh` and publish with "
+            "`make hf-publish`; `--allow-stale --dry-run` rehearses the publish of the commit "
+            "the index names and cannot upload (D121). Nothing uploaded.")
     build_as_of(fr["source_commit"], d, repo=repo)
     bad = verify(d, index)
     if bad:
@@ -1099,6 +1161,9 @@ def cmd_publish(a, repo: Path = ROOT) -> int:
               "else passed. To publish:\n\n    export HF_TOKEN=<a token with write access to "
               f"{p['target']['repo_id']}>   # or: {HF_CLI} auth login\n    make hf-publish\n")
         return PUBLISH_EXIT["no_credentials"]
+    # D121: the last thing before a command can reach the hub. `--allow-stale` skips the
+    # first reading of freshness above and never this.
+    refuse_unless_closed(repo, "publish")
     args.execute = True
     return cmd_upload(args)
 
@@ -1127,7 +1192,8 @@ def main(argv=None) -> int:
     pb.add_argument("--dir", default="dist/hf/malha-v2.2")
     pb.add_argument("--dry-run", action="store_true", help="stop before the upload")
     pb.add_argument("--allow-stale", action="store_true",
-                    help="publish the index's commit although HEAD moved outside release/")
+                    help="go on although HEAD moved outside release/; an upload still needs "
+                         "a closed head (D121), so this rehearses")
     for s in (v, u):
         s.add_argument("--dir", default="dist/hf/malha-v2.2")
         s.add_argument("--index", default=None, help="committed index that must match the folder")
@@ -1156,6 +1222,8 @@ def main(argv=None) -> int:
         return cmd_fresh(a)
     if a.cmd == "publish":
         return cmd_publish(a)
+    if a.execute:  # D121: from the command line, --execute is an upload like any other
+        refuse_unless_closed(ROOT, "upload --execute")
     return cmd_upload(a)
 
 

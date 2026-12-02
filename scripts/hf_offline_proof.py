@@ -1,4 +1,4 @@
-"""What can be shown about the Hugging Face release without a credential (D114).
+"""What can be shown about the Hugging Face release without a credential (D114, D121).
 
 Nothing here uploads, and nothing here reads a token. Four things are measured:
 
@@ -33,6 +33,10 @@ from what describes this machine (never compared). `check` re-derives each verdi
 from the rows, requires the rendered note to match and fails when a builder script
 is no longer the one measured.
 
+D121 closed the two rows D114 left as `not_caught` (`stale_v21_tag`,
+`truncated_listing`) in the builder, added rows for the checks that close them, and
+put two other rows in the residual list: the states those checks cannot tell apart.
+
     uv run python scripts/hf_offline_proof.py measure [--index release/hf-v2.2] [--work dist/hf-offline-proof]
     uv run python scripts/hf_offline_proof.py check
     uv run python scripts/hf_offline_proof.py attacks            # the fixture rows only; writes nothing
@@ -63,10 +67,13 @@ import release_ordering as ro
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-hf-offline-proof/1"
-DECISION = "D114"
+DECISION = "D114, D121"
 RECEIPT = "results/release/hf_offline_proof.json"
 NOTE = "docs/HF_OFFLINE_PROOF.md"
 INDEX = "release/hf-v2.2"
+BUILT_DIR = "dist/hf/malha-v2.2"   # HF_OUT of the Makefile
+# where the plan's last step downloads to: hf.ROUNDTRIP is relative to the built folder
+ROUNDTRIP_DIR = os.path.normpath(os.path.join(BUILT_DIR, hf.ROUNDTRIP))
 WORK = "dist/hf-offline-proof"
 BUILDERS = ("scripts/build_release.py", "scripts/build_hf_artifacts.py",
             "scripts/release_ordering.py", "scripts/hf_offline_proof.py")
@@ -187,6 +194,28 @@ def audit(d: Path, repo: Path | None = ROOT) -> dict:
     add("SHA256SUMS lists every other file of the folder and nothing else",
         sorted(ln.split("  ", 1)[1] for ln in lines) == sorted(set(files) - {"SHA256SUMS"}),
         n_files=len(files))
+    # D121: order. The two lists of files are in byte order of path whatever the locale or
+    # the directory order of the file system was; the list of archives follows the order of
+    # the bundles in RELEASE.json (a fixed order of the builder, not a sort); each JSON
+    # index has its keys sorted. Two builds of one commit cannot differ in order.
+    lists = {"SHA256SUMS": lines,
+             f"{V}/release/FILES.sha256": (rel / "FILES.sha256").read_text().splitlines()}
+    paths = {k: [ln.split("  ", 1)[1] for ln in v] for k, v in lists.items()}
+    add("SHA256SUMS and FILES.sha256 are in byte order of path and name no path twice",
+        all(v == sorted(set(v), key=str.encode) for v in paths.values()),
+        not_in_order=sorted(k for k, v in paths.items() if v != sorted(set(v), key=str.encode)),
+        n_lines={k: len(v) for k, v in paths.items()})
+    arch = [ln.split("  ", 1)[1] for ln in (rel / "SHA256SUMS").read_text().splitlines()]
+    stated = [b["archive"] for b in release["bundles"]] + [release["snapshot"]["archive"]]
+    add("release/SHA256SUMS names no path twice and lists the archives in the order of RELEASE.json",
+        len(arch) == len(set(arch)) and arch[:len(stated)] == stated, n_lines=len(arch),
+        order="as RELEASE.json states it; not sorted by path")
+    docs = ("MANIFEST.json", "VERSIONS.json", f"{V}/release/RELEASE.json")
+    loose_keys = [n for n in docs if (d / n).read_bytes() != (json.dumps(
+        json.loads((d / n).read_text()), indent=1, sort_keys=True, ensure_ascii=False)
+        + "\n").encode()]
+    add("the JSON index files are their own sorted-key serialisation, byte for byte",
+        not loose_keys, files=list(docs), differing=loose_keys)
     add("no symlink, no BUILDINFO.json, nothing outside v2.2/ but the four root files",
         not any(p.is_symlink() for p in d.rglob("*"))
         and not any(f.rsplit("/", 1)[-1] == hf.BUILDINFO for f in files)
@@ -439,13 +468,16 @@ class Ctx:
         rid, rest = "/".join(parts[3:5]), parts[5:]
         files = {p: (self.hub / "files" / p).read_bytes() for p in listing(self.hub / "files")}
         virtual = st.get("virtual") or []
-        names = sorted({*files, *virtual})
+        names = sorted({*files, *virtual} - set(st.get("hide") or []))   # hide: in no listing
         if not rest:
             body = {"id": rid, "sha": st["sha"], "lastModified": "modelled", "private": False,
                     "siblings": [{"rfilename": p} for p in names]}
+            if st.get("no_siblings"):
+                del body["siblings"]
         elif rest == ["refs"]:
             body = {"tags": [{"name": n, "targetCommit": s} for n, s in sorted(st["tags"].items())],
-                    "branches": [{"name": "main", "targetCommit": st["sha"]}]}
+                    "branches": [{"name": "main",
+                                  "targetCommit": st.get("head_at_refs") or st["sha"]}]}
         elif rest[0] == "tree":
             rows = [{"type": "directory", "path": t, "oid": "0" * 40, "size": 0}
                     for t in sorted({p.split("/")[0] for p in names if "/" in p})]
@@ -721,11 +753,21 @@ def s_stale_round_trip_copy(c: Ctx) -> dict:
     return {"stale_copy_left_after_failed_download": left}
 
 
+def _blockers(c: Ctx) -> list[str]:
+    """The first words of each blocker of the plan just written."""
+    return [" ".join(b.split()[:4]) for b in
+            json.loads((c.index / "UPLOAD_PLAN.json").read_text())["blockers"]]
+
+
 def s_stale_v21_tag(c: Ctx) -> dict:
     c.hub_set(tags={hf.STALE_TAG: SHA0})
     c.hub_put("worlds/w9/ecd.txt", b"added after the tag\n")
     c.upload()
-    return {"tag_is_at_head": c.state()["tags"][hf.STALE_TAG] == c.state()["sha"]}
+    named = _blockers(c)
+    c.mark()
+    c.upload(execute=True)
+    return {"tag_is_at_head": c.state()["tags"][hf.STALE_TAG] == c.state()["sha"],
+            "dry_run_blockers": named}
 
 
 def s_truncated_listing(c: Ctx) -> dict:
@@ -733,8 +775,56 @@ def s_truncated_listing(c: Ctx) -> dict:
     c.hub_set(drop_link=True)
     c.upload()
     seen = json.loads((c.index / "REMOTE_STATE.json").read_text())
+    named = _blockers(c)
+    c.mark()
+    c.upload(execute=True)
     return {"listing_complete": seen["paths"] == listing(c.hub / "files"),
-            "foreign_path_seen": f"{V}/zzz_old.jsonl" in seen["paths"]}
+            "foreign_path_seen": f"{V}/zzz_old.jsonl" in seen["paths"],
+            "listing_check_same_files": seen["listing_check"]["same_files"],
+            "dry_run_blockers": named}
+
+
+def s_info_without_file_list(c: Ctx) -> dict:
+    c.hub_set(no_siblings=True)
+    c.upload()
+    named = _blockers(c)
+    c.mark()
+    c.upload(execute=True)
+    return {"dry_run_blockers": named}
+
+
+def s_head_moves_during_read(c: Ctx) -> dict:
+    c.hub_set(head_at_refs="%040x" % (int(SHA0, 16) + 1))
+    c.upload()
+    named = _blockers(c)
+    c.mark()
+    c.upload(execute=True)
+    return {"dry_run_blockers": named}
+
+
+def s_v21_tag_kept_after_own_upload(c: Ctx) -> dict:
+    """Control for the tag check: after the plan's own upload the tag is behind the head."""
+    c.hub_publish(tag=True)
+    c.upload()
+    st = c.state()
+    return {"tag_is_at_head": st["tags"][hf.STALE_TAG] == st["sha"]}
+
+
+def s_listing_short_in_both_reads(c: Ctx) -> dict:
+    c.hub_put(f"{V}/zzz_old.jsonl", b"{}\n")
+    c.hub_set(hide=[f"{V}/zzz_old.jsonl"])
+    c.upload()
+    seen = json.loads((c.index / "REMOTE_STATE.json").read_text())
+    return {"listing_complete": seen["paths"] == listing(c.hub / "files"),
+            "listing_check_same_files": seen["listing_check"]["same_files"]}
+
+
+def s_v21_tag_made_after_the_head_moved(c: Ctx) -> dict:
+    c.hub_put("worlds/w9/ecd.txt", b"added after v2.1\n")
+    c.hub_set(tags={hf.STALE_TAG: c.state()["sha"]})
+    c.upload()
+    st = c.state()
+    return {"tag_is_at_head": st["tags"][hf.STALE_TAG] == st["sha"]}
 
 
 def s_token_refused(c: Ctx) -> dict:
@@ -1002,16 +1092,49 @@ ATTACKS = (
                                                             "download"],
                "remote_observed": True, "uploaded": False, "mode": "dry-run"}}),
     ("stale_v21_tag", f"a tag {hf.STALE_TAG} exists and the remote head has moved since",
-     "nothing: the plan takes the tag as the freeze of the present head", "not_caught",
-     {"exits": [0], "tag_is_at_head": False,
-      "plan": {"state": "not_started", "blockers": 0, "steps": ["whoami", "upload",
-                                                                f"tag {hf.NEW_TAG}", "download"],
-               "remote_observed": True, "uploaded": False, "mode": "dry-run"}}),
+     ("plan blocker (D121): the tag is not at the head and nothing of the release is on the "
+      "remote; "
+      "--execute refuses"), "caught_before_write",
+     {"exits": [0, *REFUSED_BLOCKED], "tag_is_at_head": False,
+      "dry_run_blockers": [f"the tag {hf.STALE_TAG} is"], "cli_calls": [], "hub_changed": False,
+      "receipt": None}),
     ("truncated_listing", ("the hub returns the first page of the listing without a Link "
      "header; a foreign v2.2/ path is on a later page"),
-     "nothing: the listing is not checked against another count", "not_caught",
-     {"exits": [0], "listing_complete": False, "foreign_path_seen": False,
+     ("plan blocker (D121): the paged listing and the file list of the repository info do not "
+      "name the same files; --execute refuses"), "caught_before_write",
+     {"exits": [0, *REFUSED_BLOCKED], "listing_complete": False, "foreign_path_seen": False,
+      "listing_check_same_files": False, "dry_run_blockers": ["the paged listing names"],
+      "cli_calls": [], "hub_changed": False, "receipt": None}),
+    ("info_without_file_list", "the repository info carries no file list to compare with",
+     "plan blocker (D121): an absent second listing is not read as agreement; --execute refuses",
+     "caught_before_write",
+     {"exits": [0, *REFUSED_BLOCKED], "dry_run_blockers": ["the paged listing names"],
+      "cli_calls": [], "hub_changed": False, "receipt": None}),
+    ("head_moves_during_read", ("the remote head changes between the request that lists the "
+     "files and the one that reads the tags"),
+     "plan blocker (D121): the two requests name different heads; --execute refuses",
+     "caught_before_write",
+     {"exits": [0, *REFUSED_BLOCKED], "dry_run_blockers": ["the remote head was"],
+      "cli_calls": [], "hub_changed": False, "receipt": None}),
+    ("v21_tag_kept_after_own_upload", (f"control: the release is complete on the remote, so the "
+     f"tag {hf.STALE_TAG} is one commit behind the head"),
+     "the tag check asks only while nothing of the release is on the remote", "control",
+     {"exits": [0], "tag_is_at_head": False,
+      "plan": {"state": "complete", "blockers": 0, "steps": ["whoami", "download"],
+               "remote_observed": True, "uploaded": False, "mode": "dry-run"}}),
+    ("listing_short_in_both_reads", ("the hub leaves a foreign v2.2/ path out of the paged "
+     "listing and out of the file list of the repository info alike"),
+     "nothing: the two listings are answers of one hub, and agree", "not_caught",
+     {"exits": [0], "listing_complete": False, "listing_check_same_files": True,
       "plan": {"state": "not_started", "blockers": 0, "steps": FULL_PLAN,
+               "remote_observed": True, "uploaded": False, "mode": "dry-run"}}),
+    ("v21_tag_made_after_the_head_moved", (f"the head gained a file after v2.1 and the tag "
+     f"{hf.STALE_TAG} was created at that later head"),
+     "nothing: a tag at the head is taken as the freeze; what v2.1 held is not known to the plan",
+     "not_caught",
+     {"exits": [0], "tag_is_at_head": True,
+      "plan": {"state": "not_started", "blockers": 0, "steps": ["whoami", "upload",
+                                                                f"tag {hf.NEW_TAG}", "download"],
                "remote_observed": True, "uploaded": False, "mode": "dry-run"}}),
 )
 
@@ -1268,21 +1391,35 @@ def render(r: dict) -> str:
         "    make release-order            # must say closed; otherwise it names the next command",
         "    make hf-offline-proof-check   # this receipt still describes the builder scripts",
         "    make hf-publish               # rebuild, compare with the index, read the remotes, plan; exits 3",
-        "    uv run python scripts/hf_offline_proof.py audit dist/hf/malha-v2.2",
-        "    uv run python scripts/hf_offline_proof.py compare dist/hf/malha-v2.2 release/hf-v2.2", "",
+        f"    uv run python scripts/hf_offline_proof.py audit {BUILT_DIR}",
+        f"    uv run python scripts/hf_offline_proof.py compare {BUILT_DIR} {INDEX}", "",
         ("Before publishing, read `release/hf-v2.2/REMOTE_STATE.json` for the two rows that are "
         "not caught:"), "",
-        (f"- if `tags` holds `{hf.STALE_TAG}`, `tag_targets.{hf.STALE_TAG}` must equal `sha`; if it "
-        "does not, the present head"), ("  is not the one the tag froze, and the tag has to be "
-        "moved or the difference accepted by hand;"),
-        ("- `n_files` must equal the file count the dataset page shows; a smaller number is a "
-        "truncated listing."), "",
+        ("- `n_files` must equal the file count the dataset page shows in a browser; the plan "
+        "compares two listings"), ("  of the API (`listing_check`) and cannot see a path that "
+        "both leave out;"),
+        (f"- if `tags` holds `{hf.STALE_TAG}`, open that revision on the hub and confirm it is "
+        "the v2.1 state: the plan"), ("  refuses a tag that is behind the head, and cannot tell "
+        "a tag that was created at a head that had already moved."), "",
+        ("`make hf-remote-compare` reads both public remotes again without a token, writes "
+        "nothing,"), ("and says whether they are still as the committed "
+        "`REMOTE_STATE.json` and `UPLOAD_PLAN.json` recorded them."), "",
         "With a credential (`HF_TOKEN` with write access, or `hf auth login`):", "",
+        "    make hf-remote-compare        # exit 0: the remotes are as the committed plan recorded them",
+        "    make hf-publish HF_PUBLISH_FLAGS=--dry-run   # the rehearsal: everything but the upload",
         "    make hf-publish               # exit 0 only with UPLOAD_RECEIPT.json saying uploaded",
-        "    uv run python scripts/hf_offline_proof.py audit dist/hf-roundtrip --no-git",
-        "    uv run python scripts/hf_offline_proof.py compare dist/hf/malha-v2.2 dist/hf-roundtrip",
+        f"    uv run python scripts/hf_offline_proof.py audit {ROUNDTRIP_DIR} --no-git",
+        f"    uv run python scripts/hf_offline_proof.py compare {BUILT_DIR} {ROUNDTRIP_DIR}",
         "    git add release/hf-v2.2 && git commit   # the publish record; only then may prose say published", "",
         "If the run stops:", "",
+        ("- `HEAD is not a closed release head`: nothing was rebuilt or written; `make "
+        "release-order` names the next command;"),
+        ("- `the paged listing names ...` or `the remote head was ...`: the read was cut short "
+        "or the remote moved"), ("  during it; nothing was written; rerun, and if it repeats, "
+        "compare `listing_check` with the dataset page;"),
+        (f"- `the tag {hf.STALE_TAG} is at ...`: nothing was written; compare the tag's revision "
+        "with the head on the hub,"), ("  delete the tag there if the present head is the one "
+        "to freeze, then rerun;"),
         "- `command failed: auth whoami`: nothing was written; fix the token and rerun;",
         ("- after the upload, before the tag: rerun; the plan reads `uploaded_untagged` and only "
         "tags and downloads;"),

@@ -710,6 +710,11 @@ def publishable(built, monkeypatch, tmp_path, gzip_level=None):
     monkeypatch.setattr(hf, "check_cli", lambda steps, cli=None: {
         "checked": True, "cli": "stand-in", "endpoint": "none", "cli_version": "stand-in",
         "all_accepted": True, "commands": [], "note": "stubbed in the test"})
+    # D121: an upload asks scripts/release_ordering.py whether HEAD is closed. This fixture
+    # has no layer but the index, so the answer is stubbed as "closed" here; the tests that
+    # are about the question (test_no_command_uploads_from_a_head_that_is_not_closed and the
+    # ones after it) remove or replace the stub.
+    monkeypatch.setattr(hf, "closure_problems", lambda repo=None: [])
     return repo, index, SimpleNamespace(index=str(index), dir=str(tmp_path / "pub" / "malha-v2.2"),
                                         dry_run=False, allow_stale=False)
 
@@ -813,3 +818,112 @@ def test_build_as_of_gives_the_same_folder_whatever_head_is(built, tmp_path):
     assert not (tmp_path / "at-later.src").exists()          # the worktree is removed
     assert "at-later.src" not in subprocess.run(["git", "worktree", "list"], cwd=repo, check=True,
                                                 capture_output=True, text=True).stdout
+
+
+# ------------------------------------------------------------------ D121
+
+
+def test_no_command_uploads_from_a_head_that_is_not_closed(built, tmp_path, monkeypatch):
+    """`publish`, with or without --allow-stale, and `upload --execute` on the command line
+    ask the closure check last, with a credential present; a dry run does not need it."""
+    repo, index, args = publishable(built, monkeypatch, tmp_path)
+    hub = fake_hub(tmp_path, monkeypatch)
+    asked = []
+    monkeypatch.setattr(hf, "closure_problems",
+                        lambda repo=None: asked.append(repo) or ["verdict: open"])
+    args.dry_run = True
+    assert hf.cmd_publish(args, repo=repo) == 0 and asked == []     # a rehearsal is not gated
+    args.dry_run = False
+    # without a credential the answer is exit 3 as before, and the question is not reached
+    monkeypatch.setattr(hf, "credentials_present", lambda: {"present": False, "sources": []})
+    assert hf.cmd_publish(args, repo=repo) == 3 and asked == []
+    monkeypatch.setattr(hf, "credentials_present", lambda: {"present": True, "sources": ["HF_TOKEN"]})
+    for stale in (False, True):
+        args.allow_stale = stale
+        with pytest.raises(SystemExit, match="not a closed release head"):
+            hf.cmd_publish(args, repo=repo)
+    assert asked == [repo, repo]
+    assert not (hub / "calls.jsonl").exists() and not (index / hf.RECEIPT).exists()
+    # the low-level command, from the command line
+    monkeypatch.setattr(hf, "cmd_upload", lambda a: pytest.fail("reached the upload"))
+    with pytest.raises(SystemExit, match="not a closed release head"):
+        hf.main(["upload", "--dir", args.dir, "--index", str(index), "--execute"])
+    assert asked[-1] == hf.ROOT and not (hub / "calls.jsonl").exists()
+
+
+def test_closure_problems_is_the_verdict_of_release_ordering(built, monkeypatch, tmp_path):
+    """The real function, on a fixture that has an index and nothing else: not closed."""
+    repo, _, _ = publishable(built, monkeypatch, tmp_path)
+    monkeypatch.undo()
+    bad = hf.closure_problems(repo)
+    assert bad and not any("closed over" in b for b in bad)
+
+
+def listing_remote(**over):
+    base = {"observed": True, "exists": True, "repo_id": hf.REPO_ID, "repo_type": "dataset",
+            "sha": "a" * 40, "last_modified": "t", "private": False, "tags": [],
+            "tag_targets": {}, "release_entries": {}, "n_files": 1, "top_level": {},
+            "paths": ["worlds/w1/ecd.txt"],
+            "listing_check": {"tree_files": 1, "info_files": 1, "same_files": True,
+                              "head_at_info": "a" * 40, "head_at_refs": "a" * 40,
+                              "head_unchanged": True}}
+    return {**base, **over}
+
+
+CREDS = {"present": True, "sources": ["HF_TOKEN"]}
+
+
+def test_plan_blocks_on_a_listing_that_was_not_confirmed(built):
+    _, out, _ = built
+    assert hf.plan(out, listing_remote(), CREDS)["blockers"] == []
+    lc = listing_remote()["listing_check"]
+    for change, word in (({"same_files": False, "info_files": 9}, "names 9"),
+                         ({"same_files": False}, "names other files"),
+                         ({"same_files": False, "info_files": None}, "gave no file list"),
+                         ({"head_unchanged": False, "head_at_refs": "b" * 40}, "not one observation")):
+        p = hf.plan(out, listing_remote(listing_check={**lc, **change}), CREDS)
+        assert p["remote_state"] == "blocked" and len(p["blockers"]) == 1, change
+        assert word in p["blockers"][0], change
+        assert p["remote"]["listing_check"] == {**lc, **change}       # the plan records it
+
+
+def test_plan_blocks_on_a_v21_tag_that_is_behind_the_head_until_the_release_is_there(built):
+    _, out, _ = built
+    at_head = listing_remote(tags=["v2.1"], tag_targets={"v2.1": "a" * 40})
+    p = hf.plan(out, at_head, CREDS)
+    assert p["blockers"] == [] and not any(" v2.1 " in s["command"] for s in p["steps"])
+    behind = listing_remote(tags=["v2.1"], tag_targets={"v2.1": "9" * 40})
+    p = hf.plan(out, behind, CREDS)
+    assert p["remote_state"] == "blocked" and len(p["blockers"]) == 1
+    assert "the head moved after the freeze" in p["blockers"][0]
+    assert hf.plan(out, listing_remote(tags=["v2.1"], tag_targets={}), CREDS)["blockers"]
+
+
+def test_remote_state_lists_twice_and_reads_the_head_twice(monkeypatch):
+    """`remote_state` itself, on canned answers: the paged tree against the info's file
+    list, and the head of the info against the head of the refs."""
+    def hub(siblings, pages, main="a" * 40):
+        def get(url):
+            if url.endswith("/refs"):
+                return {"tags": [], "branches": [{"name": "main", "targetCommit": main}]}, ""
+            if "/tree/" in url:
+                i = int(url.rsplit("cursor=", 1)[1]) if "cursor=" in url else 0
+                nxt = f'<{url.split("&cursor=")[0]}&cursor={i + 1}>; rel="next"'
+                return ([{"type": "file", "path": p, "oid": "0" * 40, "size": 1}
+                         for p in pages[i]], nxt if i + 1 < len(pages) else "")
+            info = {"sha": "a" * 40, "lastModified": "t", "private": False}
+            if siblings is not None:
+                info["siblings"] = [{"rfilename": p} for p in siblings]
+            return info, ""
+        monkeypatch.setattr(hf, "_get", get)
+        return hf.remote_state(hf.REPO_ID)["listing_check"]
+
+    ok = hub(["a", "b", "c"], [["a", "b"], ["c"]])
+    assert ok == {"tree_files": 3, "info_files": 3, "same_files": True, "head_at_info": "a" * 40,
+                  "head_at_refs": "a" * 40, "head_unchanged": True}
+    assert hub(["a", "b", "c"], [["a", "b"]])["same_files"] is False          # a page is missing
+    assert hub(["a", "b", "x"], [["a", "b"], ["c"]])["same_files"] is False   # same count, other files
+    none = hub(None, [["a"]])
+    assert none["same_files"] is False and none["info_files"] is None         # absent is not agreement
+    moved = hub(["a"], [["a"]], main="b" * 40)
+    assert moved["same_files"] is True and moved["head_unchanged"] is False

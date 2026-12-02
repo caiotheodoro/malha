@@ -1,9 +1,17 @@
 {
  "exists": true,
  "last_modified": "2026-11-30T05:05:14.000Z",
+ "listing_check": {
+  "head_at_info": "f862c83141bb74d348ee811998b80ab2331444e1",
+  "head_at_refs": "f862c83141bb74d348ee811998b80ab2331444e1",
+  "head_unchanged": true,
+  "info_files": 5114,
+  "same_files": true,
+  "tree_files": 5114
+ },
  "n_files": 5114,
  "observed": true,
- "observed_at": "2026-12-01T12:42:41Z",
+ "observed_at": "2026-12-02T06:08:48Z",
  "paths": [
   ".gitattributes",
   "README.md",

@@ -26,7 +26,7 @@ rb = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(rb)
 
 ci, HF, GH, CI = ro.ci, ro.HF_INDEX, ro.GH_INDEX, rb.CI
-WAVE, BRANCH = "w8", "main"
+WAVE, BRANCH = "w9", "main"
 RECORD = rb.record_path(WAVE)
 ORDER = ["index", "preflight", "cross_gzip", "slot", "pushed", "local_receipt",
          "hosted_receipts", "closing_record", "commit_receipts", "release_close"]
@@ -142,7 +142,7 @@ def test_the_whole_order_runs_once_and_each_commit_holds_only_its_layer(world):
     assert rc == rb.OK, out
     assert world.calls == ["make release-refresh", "make paper-preflight", "make hf-cross-gzip",
                            "push origin HEAD:refs/heads/main", "make fresh-receipt", "make ci-fetch",
-                           "results/ci/closing_record.py --wave w8", "make release-close"]
+                           "results/ci/closing_record.py --wave w9", "make release-close"]
     assert state(world) == {"next": None, "done": ORDER}
     assert ro.status(world.repo)["verdict"] == "closed" and ro.check(world.repo) == []
     commits = ro.git("rev-list", "--reverse", f"{start}..HEAD", repo=world.repo).split()
@@ -329,7 +329,7 @@ def test_negative_control_an_unarchived_slot_is_not_overwritten(world):
 
 def test_negative_control_wave_and_branch_are_checked_before_anything_is_read(world, monkeypatch):
     for wave, branch, said in (("w99", BRANCH, "holds no wave"), ("w5", BRANCH, "archived"),
-                               (WAVE, None, "not on `hillclimb/w8-integrated-malha`")):
+                               (WAVE, None, "not on `hillclimb/w9-integrated-malha`")):
         lines = []
         rc = rb.advance(world.repo, wave, branch, execute=True, runner=world.run, out=lines.append)
         assert rc == rb.REFUSED and said in "\n".join(lines) and world.calls == []
@@ -352,12 +352,13 @@ def test_the_first_dirty_path_is_read_whole(world):
 
 def test_this_branch_holds_the_runbook_where_it_changes_no_content_hash():
     assert ro.layer_of("results/ci/closure_runbook.py") == "ci"
-    # wave 7 was closed and archived at the wave-8 integration (D141); wave 8 is the open one
-    assert rb.open_waves() == ["w8"] and "w7" in rb.cr.ARCHIVED
+    # wave 7 was closed and archived at the wave-8 integration (D141), wave 8 at the wave-9 one (D154);
+    # wave 9 is the open one
+    assert rb.open_waves() == ["w9"] and {"w7", "w8"} <= rb.cr.ARCHIVED
     text = (ROOT / "docs/RELEASE_ORDERING.md").read_text() + (ROOT / "Makefile").read_text()
     for cmd in ("closure-plan", "closure-run", "closure-verify"):
         assert cmd in text
-    p = rb.plan(ROOT, "w8", ro.git("rev-parse", "--abbrev-ref", "HEAD"), remote_head=lambda *_: None)
+    p = rb.plan(ROOT, "w9", ro.git("rev-parse", "--abbrev-ref", "HEAD"), remote_head=lambda *_: None)
     assert [s["id"] for s in p["steps"]] == ORDER and p["schema"] == "malha-closure-runbook/1"
 
 
@@ -365,13 +366,13 @@ def test_the_record_of_an_open_wave_names_the_earlier_waves_that_have_none(monke
     cr = rb.cr
     obs = {"observed_at_utc": "t", "branches": []}
     (tmp_path / "github_observation.json").write_text(json.dumps(obs))
-    monkeypatch.setitem(cr.WAVES, "w8", (tmp_path, "HEAD", tmp_path / "W8_CLOSING.md"))
+    monkeypatch.setitem(cr.WAVES, "w9", (tmp_path, "HEAD", tmp_path / "W9_CLOSING.md"))
     # wave 7 is archived in the committed script (D141); first as it was while still open
     archived = cr.ARCHIVED
     monkeypatch.setattr(cr, "ARCHIVED", archived - {"w7"})
-    text = cr.render("w8")
-    assert text.startswith("# Wave-8 closing record") and "hillclimb/w8-integrated-malha" in text
+    text = cr.render("w9")
+    assert text.startswith("# Wave-9 closing record") and "hillclimb/w9-integrated-malha" in text
     assert "No record exists for waves 6 and 7" in text and "**no**" in text and rb.YES not in text
     assert "MISSING results/ci/validation_receipt.json" in text
     monkeypatch.setattr(cr, "ARCHIVED", archived)
-    assert "w7" in archived and "No record exists for wave 6:" in cr.render("w8")
+    assert "w7" in archived and "No record exists for wave 6:" in cr.render("w9")

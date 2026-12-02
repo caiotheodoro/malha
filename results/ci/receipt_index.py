@@ -82,6 +82,13 @@ ARCHIVE = {
            "slot_commit": "f0e2c3cb0d5dd4920dd91d0f6e1f61b0d8ff2304",
            "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
            "gap_closed_by": None},
+    # wave 8: closed by its own integration; the receipts were run on cr.W8_RECEIPT_COMMIT
+    # and the pushed head differs from it under results/ci/ only (as in wave 5)
+    "w8": {"branch": "hillclimb/w8-integrated-malha",
+           "integrated_head": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
+           "slot_commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
+           "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
+           "gap_closed_by": None},
 }
 
 # wave -> the typed identifiers of a wave that made no closing run. Nothing here is a

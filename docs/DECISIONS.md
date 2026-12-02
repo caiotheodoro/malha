@@ -7614,3 +7614,106 @@ its test change (the open entry is then wave 6 again and
 found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
+
+## D131 (wave-8 lane `h5-depth-rebuild-integration`) — POST HOC: the D126 script becomes a step of the governed rebuild; the writers report is rerun for the new step list; a read-only check holds the chain from the committed rows to the three paper tables (2026-12-02)
+
+Post-freeze entry, exploratory, closing the item D126 left to the integration
+("Not done here") and the wave-7 verifier listed as not blocking (item 6: the
+script is not a step of `scripts/rebuild_v22.sh`). No frozen file is edited:
+nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. D126 is not edited. No episode
+was run, rerun, dropped or rescored, no world was read, and no agent or API
+was called. No reading changes: the five outputs of
+`scripts/posthoc_h5_depth.py` are the bytes D126 committed, and the script is
+not edited. This entry carries no result figure; what it states about the
+tree is a field of `results/v22/WRITERS.json` or the output of
+`scripts/check_h5_depth_chain.py`. If the integration renumbers this entry,
+the lane name in the heading identifies it, and `DECISION` in the check
+script, the Makefile help line and the comment in the rebuild script follow
+the new number.
+
+- **Why.** Since D126 the decomposition of the H5 cell by defect, three paper
+  tables and a block of macros were kept current only by the script's own
+  `--check` and one test. `make repro-v22` did not run it and
+  `results/v22/WRITERS.json` (D106) did not know its five files, so the one
+  command a reader is told rebuilds every v2.2 table did not rebuild these,
+  and the report that says which step writes which file was silent about
+  them by construction ("it says nothing about a script the rebuild does not
+  run").
+- **The step.** `scripts/rebuild_v22.sh` runs `scripts/posthoc_h5_depth.py`
+  after `scripts/posthoc_art12_reading.py` and before
+  `scripts/build_v22_posthoc_digest.py`. It reads
+  `results/v22/registered_analysis.json`, `results/v22/h5_decomposition.json`
+  and `results/v22/posthoc_date_floor/date_floor_counterfactual.json`, which
+  `scripts/build_v22_registered.py`, `scripts/build_v22_h5.py` and
+  `scripts/posthoc_date_floor.py build` write earlier in the same script, and
+  two files of committed rows. No later step reads what it writes; the
+  digest (D072) does not carry D126 and is not changed here.
+- **The writers report, rerun.** A new step changes the hash of the rebuild
+  script, so the committed report was about another script.
+  `make writers-audit` was run once on this tree (one process; every step
+  alone, in order, in a scratch copy) and `results/v22/WRITERS.json` is its
+  output. The report's own fields say how many steps ran, that the new step
+  is the one writer of its five files and leaves the committed bytes, and
+  that no file differs after any step. `STAGED` in
+  `scripts/audit_v22_writers.py` is still empty and the script is not edited.
+- **One input has no writer in the rebuild, and that is declared.**
+  `results/v22/posthoc_date_floor/episodes_date_floor.jsonl` holds the rows
+  of the date-tolerant floor (D065). `scripts/posthoc_date_floor.py run`
+  wrote them from the scratch pool; the rebuild runs only `build`. They are
+  committed rows, as the episode shards are, and the rebuild cannot
+  regenerate them without the pool. `COMMITTED_ROWS` in the check script
+  names the file with this reason; an input no step writes that is not named
+  there fails the check.
+- **The chain check.** `scripts/check_h5_depth_chain.py`
+  (`make h5-depth-chain-check`) writes nothing and runs no rebuild step. It
+  fails unless: the script is one step of the rebuild and takes no argument
+  (a `--check` step would verify and not write); every input the committed
+  artifact names has the sha256 the artifact recorded, and the names are the
+  paths the script reads; every input a step writes is written before this
+  step and by no later step; the writers report is about the current rebuild
+  script, reads ok, and gives each of the five outputs to this script alone;
+  and `paper/malha.tex` reads the three tables. With `REBUILD=1` it also runs
+  the script's `--check`. `tests/test_h5_depth_rebuild_chain.py` holds the
+  committed tree to the check and breaks each link in a scratch copy to see
+  the check fail.
+- **End to end, as it now stands.** From a clone: `make repro-v22` runs the
+  step and fails on any byte it changes; `make writers-check` runs it alone
+  after its predecessors and fails if a file is left short of the committed
+  one; `make h5-depth-check` rebuilds the five outputs in memory and
+  compares; `make h5-depth-chain-check` holds the order and the input
+  hashes. The first two are not part of `make validate`; the last two are
+  held by the test suite.
+- **What this does not show.** It adds no measurement. One audit run on one
+  machine, as D106 says of every writers report. The check reads the
+  writers report and does not rerun it, so it trusts that report for which
+  step writes what; `make writers-check` is the command that does not.
+  The declared rows remain a file the rebuild takes as given. That the step
+  is governed says nothing about the readings of D126, which stay post hoc
+  with every limit D126 lists.
+- **Files.** New: `scripts/check_h5_depth_chain.py`,
+  `tests/test_h5_depth_rebuild_chain.py`, Makefile target
+  `h5-depth-chain-check`. Changed: `scripts/rebuild_v22.sh` (one step and
+  its comment), `results/v22/WRITERS.json` (rerun), `docs/HANDOFF.md` (the
+  sentence that said the script was not a step), `docs/REPRODUCTION.md` (one
+  row).
+- **Not done here, left to the integration.** `make repro-v22` and
+  `make writers-check` were not run in this lane beyond the one audit run
+  above; the worker phase was told to run no broad validation. This entry
+  moves the last decision number, so the decision-range macro
+  (`paper/tables/provenance_macros.tex`), `results/provenance/tag_statement.json`,
+  both PDFs, the arXiv manifest and the paper preflight are stale until the
+  integration rebuilds them once, as D130 did; no lane rebuilds them. The
+  release indexes and the closing layers (D107) are about an earlier source
+  and are stale by construction after any source change.
+
+Reversal clause: remove the step and its comment from
+`scripts/rebuild_v22.sh`, rerun `make writers-audit` and commit
+`results/v22/WRITERS.json`; delete `scripts/check_h5_depth_chain.py`,
+`tests/test_h5_depth_rebuild_chain.py` and the Makefile target; restore the
+sentence in `docs/HANDOFF.md` and drop the row in `docs/REPRODUCTION.md`. The
+outputs of D126 do not change either way, and `make h5-depth-check` with the
+fresh-build test of `tests/test_posthoc_h5_depth.py` is again what keeps
+them current. If a later step comes to read an output of this one, or the
+date-tolerant rows are regenerated from a pool, the order and
+`COMMITTED_ROWS` are changed by a dated entry, not by editing this one.

@@ -28,7 +28,9 @@
 >   `scripts/posthoc_h5_depth.py`): the agent's semantic gain is larger in defects than
 >   in BRL, the semantic slice is not resolved once every false positive is charged to
 >   it, and the registered reading is lost before every stamp is parsed. The script is
->   not yet a step of `scripts/rebuild_v22.sh` (that needs `make writers-audit`).
+>   a step of `scripts/rebuild_v22.sh` since D131, after the three steps whose output it
+>   reads; `make h5-depth-chain-check` holds that order, its inputs and its one-writer
+>   rows in `results/v22/WRITERS.json`.
 >   The H1 mean and the H5 reading also depend on a price that is not statutory
 >   (post hoc, D097, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
 >   term of the loss takes the document value as the principal where `CONTRACTS.md`

@@ -7615,7 +7615,7 @@ found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
 
-## D131 (wave-8 lane `wave6-closing-record-backfill`) — POST HOC, RETROSPECTIVE: wave 6 gets no closing record and no receipt; what history and the hosted run of its pushed head show is indexed under its own state, with the time it was read (2026-12-02)
+## D134 (wave-8 lane `wave6-closing-record-backfill`) — POST HOC, RETROSPECTIVE: wave 6 gets no closing record and no receipt; what history and the hosted run of its pushed head show is indexed under its own state, with the time it was read (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

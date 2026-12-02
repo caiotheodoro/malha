@@ -72,7 +72,7 @@ def test_every_archived_file_is_the_blob_history_has(idx):
     assert [w["wave"] for w in idx["waves"] if w["kind"] == "archived"] == list(ri.ARCHIVE)
     for w in idx["waves"]:
         if w["kind"] != "archived":
-            continue        # a retrospective wave has no archived file (D131; its tests are below)
+            continue        # a retrospective wave has no archived file (D134; its tests are below)
         a = ri.ARCHIVE[w["wave"]]
         assert [Path(f["path"]).name for f in w["files"]] == a["files"]
         for f in [*w["files"], w["record"]]:
@@ -128,7 +128,7 @@ def test_the_run_on_the_pushed_wave_5_head_is_stored_and_kept_apart_from_the_rec
     assert not re.search(r"gh[pousr]_[A-Za-z0-9]{20,}|Bearer ", (CI / "w5" / ri.FINAL_OBS).read_text())
 
 
-# ------------------------------------------------------------ wave 6: retrospective (D131)
+# ------------------------------------------------------------ wave 6: retrospective (D134)
 
 
 @needs_history
@@ -244,7 +244,7 @@ def test_state_never_reads_an_absent_receipt_as_green_or_a_red_one_as_absent():
     assert ri.state_of([_r(present=False), _r(problems=["step test is failed"]), _r()]) \
         == "not_closed_receipt_not_green"
     assert ri.state_of([_r(problems=["stale"]), _r(), _r()]) == "not_closed_receipt_not_green"
-    # the fourth state (D131) is never an outcome of the receipts of a closing run
+    # the fourth state (D134) is never an outcome of the receipts of a closing run
     assert set(ri.STATE_MEANING) == {"closed", "not_closed_receipt_absent",
                                      "not_closed_receipt_not_green", "not_closed_no_closing_run"}
     for rows in ([_r()] * 3, [_r(present=False)] * 3, [_r(problems=["x"])] * 3):
@@ -364,7 +364,7 @@ def test_a_local_receipt_added_to_wave_4_afterwards_does_not_close_it(later):
 @pytest.mark.parametrize("added", ["W6_CLOSING.md", "w6/validation_receipt.json",
                                    "w6/github_actions_receipt.json"])
 def test_a_record_or_receipt_added_to_wave_6_afterwards_fails_the_check(later, added):
-    """Wave 6 committed no closing run (D131): nothing can be put in its place later, not
+    """Wave 6 committed no closing run (D134): nothing can be put in its place later, not
     even the receipt the hosted run of its head uploaded."""
     f = later / "results/ci" / added
     f.write_bytes((later / "results/ci/w6/final_push/github_actions_receipt.json").read_bytes())

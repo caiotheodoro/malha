@@ -10056,7 +10056,7 @@ wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
 
-## D155 (wave-10 lane `fp-blind-review-execution-infrastructure`) — POST HOC: what the false-positive hand review needs before a person starts is written and run on placeholder codes: a rater's return and its import, a trail sealed against the closure, an analysis plan fixed before any verdict, an adjudication count, and the owner's packet with a decision file and a go / no-go reading; the reading in force is `no_go`; still no human verdict (2026-12-03)
+## D163 (wave-10 lane `fp-blind-review-execution-infrastructure`) — POST HOC: what the false-positive hand review needs before a person starts is written and run on placeholder codes: a rater's return and its import, a trail sealed against the closure, an analysis plan fixed before any verdict, an adjudication count, and the owner's packet with a decision file and a go / no-go reading; the reading in force is `no_go`; still no human verdict (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
@@ -10122,7 +10122,7 @@ repeated here; `results/v22/fp_audit/execution/` holds them.
 - **Left to the integration.** A new directory under
   `results/v22/fp_audit/`: release layers that list that tree are refreshed
   in the closing order, not here. The decision-range macro and tag statement
-  are not rebuilt. If another wave-10 lane took D155, one is renumbered, and
+  are not rebuilt. If another wave-10 lane took D163, one is renumbered, and
   `DECISION` in `scripts/fp_execution.py` set, then `make fp-execution`.
 
 Reversal clause: delete `scripts/fp_execution.py`,

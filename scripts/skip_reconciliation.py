@@ -26,6 +26,12 @@ included) has a skip no declared site explains, when receipts of one content has
 in a skip whose cause is the committed contents, when the evidence computed from git
 contradicts what a receipt recorded, or when the committed files are not this rendering.
 
+Since D147 the gate also fails when a test is skipped in every archived receipt of one
+content hash under a cause that may differ between receipts: a difference is explained by
+its cause, but a skip no receipt differs in was not run by anyone on that content, and the
+reconciliation of differences never sees it. The slot is not held to this (the local
+receipt is committed before the hosted ones exist); `explain` prints it for any receipts.
+
 The committed files are about the archive only. Like results/ci/INDEX.json they do not
 depend on HEAD or on the slot; the slot is checked where it is read and never rendered.
 No receipt, record or test is changed by this script, and it is no step of ci_validate.py:
@@ -496,6 +502,43 @@ def reconcile(receipts: list[dict]) -> dict:
     return {"groups": out_groups, "problems": problems, "commits_needed": commits_needed}
 
 
+def execution_cover(receipts: list[dict]) -> list[dict]:
+    """Per content hash, each test some receipt skipped, with how many receipts of that
+    content ran it (D147). A receipt lists its skipped tests by name and the others by
+    count, so `ran` means collected by a receipt that does not list the test as skipped;
+    it does not mean passed. `unexecuted` is a test every receipt of the content skipped."""
+    groups: dict[str, list[dict]] = {}
+    for r in receipts:
+        if r["tests_recorded"]:
+            groups.setdefault(r["content_tree_sha256"] or "none", []).append(r)
+    out = []
+    for content in sorted(groups, key=lambda c: min(r["file"] for r in groups[c])):
+        rs = sorted(groups[content], key=lambda r: r["file"])
+        by_test: dict[str, list[dict]] = {}
+        for r in rs:
+            for s in r["skipped"]:
+                by_test.setdefault(s["test"], []).append({"receipt": r["file"], **s})
+        for test in sorted(by_test):
+            hits = by_test[test]
+            axes = sorted({h["axis"] or "undeclared" for h in hits})
+            ran_in = [r["file"] for r in rs if r["file"] not in {h["receipt"] for h in hits}]
+            out.append({"content_tree_sha256": content, "test": test,
+                        "causes": sorted({h["cause"] or "undeclared" for h in hits}), "axes": axes,
+                        "receipts": len(rs), "skipped_in": [h["receipt"] for h in hits],
+                        "ran_in": ran_in, "unexecuted": not ran_in,
+                        # a skip the content decides is the same everywhere by definition;
+                        # one on another axis could have been run by another clone or machine
+                        "avoidable": any(a != "content" for a in axes)})
+    return out
+
+
+def cover_problems(receipts: list[dict]) -> list[str]:
+    return [f"content {c['content_tree_sha256'][:12]}: `{c['test']}` is skipped in every one of "
+            f"the {c['receipts']} receipt(s) of that content under {', '.join(c['causes'])} "
+            f"(axis {', '.join(c['axes'])}): no receipt ran it"
+            for c in execution_cover(receipts) if c["unexecuted"] and c["avoidable"]]
+
+
 def archived_receipts(root: Path = ROOT) -> list[Path]:
     """Receipts under results/ci/<wave>/ at any depth; never the top-level slot."""
     ci = root / CI_DIR
@@ -521,7 +564,8 @@ def build(root: Path = ROOT) -> dict:
         "declared": {"sites": len(SITES), "causes": len(CAUSES),
                      "sites_by_cause": {c: sum(1 for s in SITES if s[3] == c) for c in sorted(CAUSES)}},
         "receipts": [{k: v for k, v in r.items() if k != "clone"} | {"clone": r["clone"]} for r in receipts],
-        "groups": rec["groups"], "commits_needed": rec["commits_needed"], "problems": rec["problems"],
+        "groups": rec["groups"], "commits_needed": rec["commits_needed"],
+        "problems": rec["problems"] + cover_problems(receipts),
     }
 
 
@@ -616,6 +660,13 @@ def cmd_explain(paths: list[str]) -> int:
             print(f"difference in content {g['content_tree_sha256'][:12]}: {d['test']}: {d['cause']} -> {d['verdict']}")
             for p in d["receipts"]:
                 print(f"    {p['receipt']}: skipped={p['skipped']}; {p['evidence']['why']}")
+    for c in execution_cover(receipts):
+        where = (f"ran in {len(c['ran_in'])} of {c['receipts']} receipt(s) of content "
+                 f"{c['content_tree_sha256'][:12]}")
+        print(f"cover: {c['test']}: {where}"
+              + ("" if c["ran_in"] else
+                 ": NOT RUN by any of these receipts" if c["avoidable"] else
+                 ": not run; the content decides this skip"))
     for p in rec["problems"]:
         print(f"PROBLEM: {p}")
     return 1 if rec["problems"] else 0

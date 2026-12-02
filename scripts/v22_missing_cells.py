@@ -57,6 +57,14 @@ request, no launch and no journal row (`--ignore-window-statement` asks
 anyway). The resume manifest, the journal/row reconciliation and the negative
 controls are in scripts/v22_missing_cells_controller.py.
 
+Since D147 the verdict on a launch reads every live episode, not only the
+binding one: a launch is refused while any live episode states its window
+closed, so an episode with a wide interval that has begun to expire does not
+let a request through inside a shorter window that is still stated closed.
+The comparison that decides whether a success came after a statement stays
+strict: timestamps are whole seconds, and inside one second the order is not
+known (see `window_episodes`).
+
 This script computes no loss and no contrast. Estimates are estimates: they are
 never written into an episode file, a table or the paper.
 """
@@ -519,6 +527,16 @@ def _agent_shard_rows() -> list[tuple[str, dict]]:
     return out
 
 
+def _statement_order(st: dict) -> tuple:
+    """A total order of statements (D147). Time and stated duration came first
+    before; two statements of one second with one duration and different
+    resolutions (a row and a probe read with its header) were then taken in
+    the order of the files, and the interval of a conflicting episode could
+    depend on it. The order says nothing about which of them is right."""
+    return (st["ts_utc"], st["resets_in_s"], st["resolution_s"], str(st.get("source", "")),
+            st["window"])
+
+
 def window_episodes(stmts: list[dict], last_ok: str | None) -> list[dict]:
     """Statements grouped per usage window into episodes (D138). Each statement
     gives an interval for the reset: its time plus the stated duration, give or
@@ -529,9 +547,22 @@ def window_episodes(stmts: list[dict], last_ok: str | None) -> list[dict]:
     the episode then spans both intervals: the provider is not assumed to be
     right twice. An episode is `live` unless a request succeeded after its
     last statement. Nothing here is a measurement of the window: it is what
-    the committed statements say and whether they agree with each other."""
+    the committed statements say and whether they agree with each other.
+
+    The one-second tie (D142, D147). `ts_utc` is a time cut to the whole
+    second, so two events t1 < t2 never get stamps in the other order, and
+    stamps that differ prove the order of the events. Equal stamps prove
+    nothing: the success may have come before the refusal. `live` therefore
+    ends only on a strictly later stamp, and a success in the second of the
+    last statement leaves the episode live. The cost of that reading is one
+    probe in a later second; the cost of the other reading would be a launch
+    inside a window the provider had just called closed. The order of rows in
+    a file is not used as a tie-break: the stamp is taken before the write,
+    and invocations on other cells append to the same journal. Statements are
+    taken in `_statement_order`, so the result is a function of the set of
+    statements and not of the order they were read in."""
     eps: dict[str, list[dict]] = {}
-    for st in sorted(stmts, key=lambda x: (x["ts_utc"], x["resets_in_s"])):
+    for st in sorted(stmts, key=_statement_order):
         t = _epoch(st["ts_utc"])
         lo, hi = (t + st["resets_in_s"] - st["resolution_s"],
                   t + st["resets_in_s"] + st["resolution_s"])
@@ -606,7 +637,7 @@ def window_state() -> dict:
         e["statements"] += 1
         e["last_ts_utc"] = st["ts_utc"]
     last_ok = max(ok_ts, default=None)
-    last = max(stmts, key=lambda x: (x["ts_utc"], x["resets_in_s"]), default=None)
+    last = max(stmts, key=_statement_order, default=None)
     out = {"statements": len(stmts), "quota_rows_without_a_reset_statement": untimed,
            "by_window": dict(sorted(by.items())), "last_success_ts_utc": last_ok,
            "probe_statements_by_retry_after": dict(sorted(retry_after.items())),
@@ -625,16 +656,51 @@ def window_state() -> dict:
     return out
 
 
+def live_episodes(state: dict) -> list[dict] | None:
+    """The live episodes of a state, or None for a state written before D138,
+    which has no episodes and is read through its last statement."""
+    if "episodes" not in state:
+        return None
+    return [e for e in state["episodes"] or [] if e.get("live")]
+
+
+def closed_statement(state: dict, now_epoch: float) -> dict | None:
+    """The live episode that states its window closed at `now_epoch` and reopens
+    last (D147): the latest `reset_earliest_utc`, then the latest
+    `reset_latest_utc`, then the window name, so equal instants do not leave
+    the choice to the order of the rows. None when no live episode says closed.
+    It can differ from `binding_statement`, which is the episode with the
+    latest end of interval whether or not that interval has begun."""
+    eps = live_episodes(state)
+    if eps is None:
+        b = binding_statement(state)
+        eps = [b] if b else []
+    closed = [e for e in eps if now_epoch < _epoch(e["reset_earliest_utc"])]
+    return max(closed, key=lambda e: (e["reset_earliest_utc"], e["reset_latest_utc"],
+                                      e.get("window", "")), default=None)
+
+
 def window_verdict(state: dict, now_epoch: float) -> str:
     """open_unknown | closed_per_statement | statement_expiring | statement_expired.
     Only `closed_per_statement` advises against a launch; none of them is a
-    measurement (use `window --probe`)."""
-    ls = binding_statement(state)
-    if not ls:
+    measurement (use `window --probe`).
+
+    Since D147 the verdict is taken over every live episode: closed while any
+    of them states its window closed, expiring while none does and some
+    interval has not ended, expired when all have ended. Adding a live episode
+    can therefore only move the verdict towards closed. The instants compared
+    are the stated ones: a statement stamped to the whole second was made up
+    to one second later than its stamp, so a boundary can be read up to one
+    second early; nothing here adds that second."""
+    eps = live_episodes(state)
+    if eps is None:
+        b = binding_statement(state)
+        eps = [b] if b else []
+    if not eps:
         return "open_unknown"
-    if now_epoch < _epoch(ls["reset_earliest_utc"]):
+    if any(now_epoch < _epoch(e["reset_earliest_utc"]) for e in eps):
         return "closed_per_statement"
-    if now_epoch < _epoch(ls["reset_latest_utc"]):
+    if any(now_epoch < _epoch(e["reset_latest_utc"]) for e in eps):
         return "statement_expiring"
     return "statement_expired"
 
@@ -1798,11 +1864,20 @@ def statement_gate(now_epoch: float) -> dict:
     st = window_state()
     verdict = window_verdict(st, now_epoch)
     b = binding_statement(st)
+    c = closed_statement(st, now_epoch)
+    other = c is not None and b is not None and (
+        (c["window"], c["reset_earliest_utc"], c["reset_latest_utc"])
+        != (b["window"], b["reset_earliest_utc"], b["reset_latest_utc"]))
     return {"as_of_utc": _iso(now_epoch), "verdict": verdict,
             "refuses_a_real_run": verdict == "closed_per_statement",
             **({"window": b["window"], "not_before_earliest_utc": b["reset_earliest_utc"],
                 "not_before_latest_utc": b["reset_latest_utc"],
-                "stated_at_utc": b["ts_utc"]} if b else {})}
+                "stated_at_utc": b["ts_utc"]} if b else {}),
+            # D147: named only when the window that refuses is not the binding one
+            **({"closed_window": {"window": c["window"],
+                                  "not_before_earliest_utc": c["reset_earliest_utc"],
+                                  "not_before_latest_utc": c["reset_latest_utc"],
+                                  "stated_at_utc": c["last_ts_utc"]}} if other else {})}
 
 
 def cmd_run(a, launch=_launch, probe_fn=probe_detail, now=time.time) -> int:

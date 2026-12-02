@@ -87,6 +87,24 @@ def test_audit_accepts_the_build_and_shares_no_verdict_with_verify(fixture, tmp_
     assert "every loose copy is the git blob of its path at the source commit" in bad
     assert "every loose copy equals the bundle member of the same path" in bad
     assert "coreutils sha256sum accepts SHA256SUMS" not in bad
+    # D129: the same lines in another order, and the same manifest with its keys in another
+    # order: every checksum still verifies, and the audit says the order is not the build's
+    shuffled = copy(fix["folder_a"], tmp_path / "shuffled")
+    lines = (shuffled / "SHA256SUMS").read_text().splitlines()
+    (shuffled / "SHA256SUMS").write_text("\n".join(reversed(lines)) + "\n")
+    bad = failed(shuffled)
+    assert "SHA256SUMS and FILES.sha256 are in byte order of path and name no path twice" in bad
+    assert "coreutils sha256sum accepts SHA256SUMS" not in bad
+    inner = shuffled / "v2.2/release/SHA256SUMS"
+    assert not any("release/SHA256SUMS names" in c for c in bad)
+    inner.write_text("\n".join(reversed(inner.read_text().splitlines())) + "\n")
+    assert any("release/SHA256SUMS names" in c for c in failed(shuffled))
+    rekeyed = copy(fix["folder_a"], tmp_path / "rekeyed")
+    doc = json.loads((rekeyed / "VERSIONS.json").read_text())
+    (rekeyed / "VERSIONS.json").write_text(
+        json.dumps(dict(reversed(doc.items())), indent=1, ensure_ascii=False) + "\n")
+    assert "the JSON index files are their own sorted-key serialisation, byte for byte" \
+        in failed(rekeyed)
     # a folder that names another commit than the one its bundles hold
     renamed = copy(fix["folder_a"], tmp_path / "renamed")
     m = json.loads((renamed / "MANIFEST.json").read_text())
@@ -111,7 +129,14 @@ def test_every_attack_row_is_observed_as_expected_and_the_residual_is_listed(row
     s = op.summarise(rows)
     assert s["all_hold"] and s["rows_with_the_marked_token"] == 0
     assert set(s["by_class"]) == set(op.CLASSES) and all(s["by_class"].values())
-    assert s["not_caught"] == ["stale_v21_tag", "truncated_listing"]
+    # D129: the two rows D114 left open are refused before a write, and the residual list
+    # is the two states the new checks cannot tell apart
+    by = {r["name"]: r for r in rows}
+    for name in ("stale_v21_tag", "truncated_listing", "info_without_file_list",
+                 "head_moves_during_read"):
+        assert by[name]["class"] == "caught_before_write"
+        assert by[name]["observed"]["cli_calls"] == [] and not by[name]["observed"]["hub_changed"]
+    assert s["not_caught"] == ["listing_short_in_both_reads", "v21_tag_made_after_the_head_moved"]
 
 
 def test_dry_runs_send_only_unauthenticated_reads_and_start_no_cli(rows):
@@ -199,3 +224,16 @@ def test_makefile_has_the_targets_and_the_proof_cannot_upload():
     # the only upload call is the builder's, through the stand-in CLI and the modelled hub
     assert "hf.HF_CLI = str(c.cli)" in src and "install_opener" in src
     assert "huggingface_hub" not in src and "cmd_publish" not in src
+
+
+def test_operator_steps_name_the_directory_the_plan_downloads_to():
+    """D129: the note said dist/hf-roundtrip; the plan's last step, run from the built
+    folder, downloads to dist/hf/hf-roundtrip. The path is derived, and the Makefile's
+    default output folder is the one the steps name."""
+    mk = (ROOT / "Makefile").read_text()
+    assert f"HF_OUT ?= {op.BUILT_DIR}" in mk
+    assert op.ROUNDTRIP_DIR == "dist/hf/hf-roundtrip"
+    assert (Path(op.BUILT_DIR) / hf.ROUNDTRIP).resolve() == Path(op.ROUNDTRIP_DIR).resolve()
+    note = (ROOT / op.NOTE).read_text()
+    assert f"audit {op.ROUNDTRIP_DIR} --no-git" in note and "dist/hf-roundtrip" not in note
+    assert "make hf-remote-compare" in note and "HF_PUBLISH_FLAGS=--dry-run" in note

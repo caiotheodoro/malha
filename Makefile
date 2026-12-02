@@ -3,7 +3,7 @@
         provenance-gate frozen-gate export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
         hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status overlay-replicate-check overlay-replicate-status hf-cross-gzip hf-cross-gzip-check \
-        hf-fresh release-refresh hf-publish hf-offline-proof hf-offline-proof-check \
+        hf-fresh release-refresh hf-publish hf-offline-proof hf-offline-proof-check hf-remote-compare \
         release-order release-order-check release-close release-closure-check \
         ci-receipt ci-receipt-check ci-observe \
         ci-receipt-check-all ci-fetch ci-archive-check ci-archive-status \
@@ -275,6 +275,9 @@ hf-publish:  ## the one command (D095, D107, D113): refuses a head that is not c
 
 hf-offline-proof:  ## D114: build the folder twice, audit it against git without the builder's verify, replay the dry run, run the stale-state rows; uploads nothing
 	uv run python scripts/hf_offline_proof.py measure --index $(HF_INDEX) $(HF_OFFLINE_PROOF_FLAGS)
+
+hf-remote-compare:  ## D129: read both public remotes again, without a token, and say whether they are still as the committed plan recorded them; writes nothing; exit 0 unchanged, 1 moved, 2 not read
+	@uv run python scripts/hf_remote_compare.py --index $(HF_INDEX) $(HF_REMOTE_COMPARE_FLAGS)
 
 hf-offline-proof-check:  ## D114: re-derive the verdicts of the committed receipt and run the stale-state rows again; fails if a builder script changed since
 	@uv run python scripts/hf_offline_proof.py check --rerun

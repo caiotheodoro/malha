@@ -988,31 +988,145 @@
     "stale_state": "the upload command exits 0 and writes nothing"
    },
    {
-    "answered_by": "nothing: the plan takes the tag as the freeze of the present head",
-    "class": "not_caught",
+    "answered_by": "plan blocker (D129): the tag is not at the head and nothing of the release is on the remote; --execute refuses",
+    "class": "caught_before_write",
     "expected": {
-     "exits": [
-      0
+     "cli_calls": [],
+     "dry_run_blockers": [
+      "the tag v2.1 is"
      ],
-     "plan": {
-      "blockers": 0,
-      "mode": "dry-run",
-      "remote_observed": true,
-      "state": "not_started",
-      "steps": [
-       "whoami",
-       "upload",
-       "tag v2.2-exploratory",
-       "download"
-      ],
-      "uploaded": false
-     },
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null,
      "tag_is_at_head": false
     },
     "holds": true,
     "marked_token_in_output_or_files": false,
     "name": "stale_v21_tag",
     "observed": {
+     "cli_calls": [],
+     "dry_run_blockers": [
+      "the tag v2.1 is"
+     ],
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null,
+     "tag_is_at_head": false
+    },
+    "stale_state": "a tag v2.1 exists and the remote head has moved since"
+   },
+   {
+    "answered_by": "plan blocker (D129): the paged listing and the file list of the repository info do not name the same files; --execute refuses",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "dry_run_blockers": [
+      "the paged listing names"
+     ],
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "foreign_path_seen": false,
+     "hub_changed": false,
+     "listing_check_same_files": false,
+     "listing_complete": false,
+     "receipt": null
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "truncated_listing",
+    "observed": {
+     "cli_calls": [],
+     "dry_run_blockers": [
+      "the paged listing names"
+     ],
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "foreign_path_seen": false,
+     "hub_changed": false,
+     "listing_check_same_files": false,
+     "listing_complete": false,
+     "receipt": null
+    },
+    "stale_state": "the hub returns the first page of the listing without a Link header; a foreign v2.2/ path is on a later page"
+   },
+   {
+    "answered_by": "plan blocker (D129): an absent second listing is not read as agreement; --execute refuses",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "dry_run_blockers": [
+      "the paged listing names"
+     ],
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "info_without_file_list",
+    "observed": {
+     "cli_calls": [],
+     "dry_run_blockers": [
+      "the paged listing names"
+     ],
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "stale_state": "the repository info carries no file list to compare with"
+   },
+   {
+    "answered_by": "plan blocker (D129): the two requests name different heads; --execute refuses",
+    "class": "caught_before_write",
+    "expected": {
+     "cli_calls": [],
+     "dry_run_blockers": [
+      "the remote head was"
+     ],
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "head_moves_during_read",
+    "observed": {
+     "cli_calls": [],
+     "dry_run_blockers": [
+      "the remote head was"
+     ],
+     "exits": [
+      0,
+      "refused: --execute needs an observed remote and no blockers:"
+     ],
+     "hub_changed": false,
+     "receipt": null
+    },
+    "stale_state": "the remote head changes between the request that lists the files and the one that reads the tags"
+   },
+   {
+    "answered_by": "the tag check asks only while nothing of the release is on the remote",
+    "class": "control",
+    "expected": {
      "exits": [
       0
      ],
@@ -1020,27 +1134,45 @@
       "blockers": 0,
       "mode": "dry-run",
       "remote_observed": true,
-      "state": "not_started",
+      "state": "complete",
       "steps": [
        "whoami",
-       "upload",
-       "tag v2.2-exploratory",
        "download"
       ],
       "uploaded": false
      },
      "tag_is_at_head": false
     },
-    "stale_state": "a tag v2.1 exists and the remote head has moved since"
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "v21_tag_kept_after_own_upload",
+    "observed": {
+     "exits": [
+      0
+     ],
+     "plan": {
+      "blockers": 0,
+      "mode": "dry-run",
+      "remote_observed": true,
+      "state": "complete",
+      "steps": [
+       "whoami",
+       "download"
+      ],
+      "uploaded": false
+     },
+     "tag_is_at_head": false
+    },
+    "stale_state": "control: the release is complete on the remote, so the tag v2.1 is one commit behind the head"
    },
    {
-    "answered_by": "nothing: the listing is not checked against another count",
+    "answered_by": "nothing: the two listings are answers of one hub, and agree",
     "class": "not_caught",
     "expected": {
      "exits": [
       0
      ],
-     "foreign_path_seen": false,
+     "listing_check_same_files": true,
      "listing_complete": false,
      "plan": {
       "blockers": 0,
@@ -1059,12 +1191,12 @@
     },
     "holds": true,
     "marked_token_in_output_or_files": false,
-    "name": "truncated_listing",
+    "name": "listing_short_in_both_reads",
     "observed": {
      "exits": [
       0
      ],
-     "foreign_path_seen": false,
+     "listing_check_same_files": true,
      "listing_complete": false,
      "plan": {
       "blockers": 0,
@@ -1081,33 +1213,79 @@
       "uploaded": false
      }
     },
-    "stale_state": "the hub returns the first page of the listing without a Link header; a foreign v2.2/ path is on a later page"
+    "stale_state": "the hub leaves a foreign v2.2/ path out of the paged listing and out of the file list of the repository info alike"
+   },
+   {
+    "answered_by": "nothing: a tag at the head is taken as the freeze; what v2.1 held is not known to the plan",
+    "class": "not_caught",
+    "expected": {
+     "exits": [
+      0
+     ],
+     "plan": {
+      "blockers": 0,
+      "mode": "dry-run",
+      "remote_observed": true,
+      "state": "not_started",
+      "steps": [
+       "whoami",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     },
+     "tag_is_at_head": true
+    },
+    "holds": true,
+    "marked_token_in_output_or_files": false,
+    "name": "v21_tag_made_after_the_head_moved",
+    "observed": {
+     "exits": [
+      0
+     ],
+     "plan": {
+      "blockers": 0,
+      "mode": "dry-run",
+      "remote_observed": true,
+      "state": "not_started",
+      "steps": [
+       "whoami",
+       "upload",
+       "tag v2.2-exploratory",
+       "download"
+      ],
+      "uploaded": false
+     },
+     "tag_is_at_head": true
+    },
+    "stale_state": "the head gained a file after v2.1 and the tag v2.1 was created at that later head"
    }
   ],
   "summary": {
    "all_hold": true,
    "by_class": {
     "caught_after_write": 3,
-    "caught_before_write": 17,
-    "control": 5,
+    "caught_before_write": 21,
+    "control": 6,
     "not_caught": 2
    },
-   "n_rows": 27,
-   "n_rows_that_hold": 27,
+   "n_rows": 32,
+   "n_rows_that_hold": 32,
    "not_caught": [
-    "stale_v21_tag",
-    "truncated_listing"
+    "listing_short_in_both_reads",
+    "v21_tag_made_after_the_head_moved"
    ],
    "rows_with_the_marked_token": 0
   }
  },
  "builders_sha256": {
-  "scripts/build_hf_artifacts.py": "9cc065024fb69131d99366897f18f887312f5f685325aa239c48933478e88fd8",
+  "scripts/build_hf_artifacts.py": "be5fba21a18bad953fd8db0955c57b449faefe77a8a9c492c6a9fc54efeb7d68",
   "scripts/build_release.py": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
-  "scripts/hf_offline_proof.py": "bb8ab388e7393e3edf383d8d02cf0b043939b5669487f92c934f6f2d8bf9b35e",
-  "scripts/release_ordering.py": "35fddb4266a327037304f4b269ced86abb802a523d13c7d3c730a1e28006561d"
+  "scripts/hf_offline_proof.py": "c467c8652902d5c2ef3cad5d99394481a5ba9a023cf1c62ef7c2152898aac5b6",
+  "scripts/release_ordering.py": "9207edada0d31a99e076e1e9187a3bfd813d94807723e578267e9e24e72d2278"
  },
- "decision": "D114",
+ "decision": "D114, D129",
  "observed_on_this_machine": {
   "git": "git version 2.56.0",
   "gzip": "gzip 1.10",
@@ -1133,12 +1311,37 @@
    "checks": [
     {
      "check": "coreutils sha256sum accepts SHA256SUMS",
-     "n_lines": 385,
+     "n_lines": 394,
      "ok": true
     },
     {
      "check": "SHA256SUMS lists every other file of the folder and nothing else",
-     "n_files": 386,
+     "n_files": 395,
+     "ok": true
+    },
+    {
+     "check": "SHA256SUMS and FILES.sha256 are in byte order of path and name no path twice",
+     "n_lines": {
+      "SHA256SUMS": 394,
+      "v2.2/release/FILES.sha256": 6980
+     },
+     "not_in_order": [],
+     "ok": true
+    },
+    {
+     "check": "release/SHA256SUMS names no path twice and lists the archives in the order of RELEASE.json",
+     "n_lines": 10,
+     "ok": true,
+     "order": "as RELEASE.json states it; not sorted by path"
+    },
+    {
+     "check": "the JSON index files are their own sorted-key serialisation, byte for byte",
+     "differing": [],
+     "files": [
+      "MANIFEST.json",
+      "VERSIONS.json",
+      "v2.2/release/RELEASE.json"
+     ],
      "ok": true
     },
     {
@@ -1157,35 +1360,35 @@
     {
      "check": "bundle members are sorted by path, each path is in one bundle, all under one prefix",
      "n_bundles": 6,
-     "n_members": 6922,
+     "n_members": 6982,
      "ok": true
     },
     {
      "check": "bundle members have one mtime and no owner",
      "member_mtime": [
-      1796112880
+      1796128778
      ],
      "ok": true
     },
     {
      "check": "FILES.sha256 is the sha256 of every regular bundle member",
-     "n_lines": 6920,
+     "n_lines": 6980,
      "ok": true
     },
     {
      "check": "every loose copy equals the bundle member of the same path",
      "differing": [],
-     "n_loose": 370,
+     "n_loose": 379,
      "ok": true
     },
     {
      "check": "the bundles hold the tree of the source commit, blob for blob and mode for mode",
-     "commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
+     "commit": "b634cb0e937c0e4022f2d20dc1f03431f58061c1",
      "differing": [],
      "excluded_prefix": "release/",
      "extra": [],
      "missing": [],
-     "n_tracked": 6922,
+     "n_tracked": 6982,
      "ok": true
     },
     {
@@ -1195,7 +1398,7 @@
     {
      "check": "every loose copy is the git blob of its path at the source commit",
      "differing": [],
-     "n_loose": 370,
+     "n_loose": 379,
      "ok": true
     },
     {
@@ -1204,17 +1407,17 @@
      "members_that_are_not_tracked_paths": [
       "malha-v2.2-slim/RELEASE_MANIFEST.json"
      ],
-     "n_members": 2789,
+     "n_members": 2849,
      "ok": true
     }
    ],
-   "commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
+   "commit": "b634cb0e937c0e4022f2d20dc1f03431f58061c1",
    "compared_with_git": true,
-   "n_checks": 13,
+   "n_checks": 16,
    "n_failed": 0,
    "ok": true
   },
-  "commit_invariant_sha256": "352d2f8a87f4200e3bd53fbeeac0c2a99756d5e3e561a6f6fef299aa677808d6",
+  "commit_invariant_sha256": "ad8ce778a39475e6aedc14eceab141549b46a1b4b066d9eb79f1be18738495ec",
   "dry_run_replay": {
    "cli_calls": [],
    "exits": [
@@ -1258,11 +1461,11 @@
    "tree_pages": 6
   },
   "index": "release/hf-v2.2",
-  "n_files": 386,
+  "n_files": 395,
   "rebuild_audit": {
-   "commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
+   "commit": "b634cb0e937c0e4022f2d20dc1f03431f58061c1",
    "compared_with_git": true,
-   "n_checks": 13,
+   "n_checks": 16,
    "n_failed": 0,
    "ok": true
   },
@@ -1282,7 +1485,7 @@
    "commit_invariant_equal": true,
    "differing": [],
    "differing_not_declared_gzip_dependent": [],
-   "n_compared": 386,
+   "n_compared": 395,
    "n_differing": 0,
    "only_in_first": [],
    "only_in_second": [],
@@ -1290,10 +1493,10 @@
    "verdict": "identical"
   },
   "source": {
-   "commit": "a6eed6d119be38b5ee9e50c37893ae029e8bf4fa",
-   "commit_time": 1796112880,
+   "commit": "b634cb0e937c0e4022f2d20dc1f03431f58061c1",
+   "commit_time": 1796128778,
    "repository": "https://github.com/caiotheodoro/malha",
-   "tree": "4bb9c2b3b0bd33710efbfb693e3bf0fe2001bce7"
+   "tree": "b9b6e62d9f68e706ea82c509f5f3d73f882a8ea0"
   }
  },
  "schema": "malha-hf-offline-proof/1",

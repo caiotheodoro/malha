@@ -64,9 +64,12 @@ with `--dry-run` and refused without it. Every one of `status`, `fresh` and
 machine holds a Hugging Face credential (the sources, never the token).
 
 Nothing here relaxes the publish gate of D079: `publish` calls it after its own
-check. `scripts/build_hf_artifacts.py fresh` and `publish` are not edited (they
-are builders whose hashes the cross-gzip receipt names); no Makefile target
-runs either, and tests/test_release_ordering.py holds that.
+check. No Makefile target runs `scripts/build_hf_artifacts.py fresh` or
+`publish`, and tests/test_release_ordering.py holds that. Since D129 the
+builder's `publish` and `upload --execute` call `check` of this file before an
+upload, so the closure check cannot be skipped by calling the builder by hand;
+and the index layer refuses a committed plan whose reading of the remote was
+not checked for completeness or did not pass that check.
 """
 from __future__ import annotations
 
@@ -228,6 +231,17 @@ def index_layer(repo: Path) -> tuple[str | None, list[str]]:
         if plan.get("remote_observed") is False:
             bad.append("the committed upload plan was written without reading the remote "
                        "(--offline); run `make hf-plan`")
+        # D129: the plan must come from a builder that lists the remote twice, and the two
+        # listings and the two readings of the head must have agreed.
+        if plan.get("remote_observed"):
+            lc = (plan.get("remote") or {}).get("listing_check")
+            if not isinstance(lc, dict):
+                bad.append("the committed upload plan does not say that the listing of the "
+                           "remote was checked for completeness (written before D129); run "
+                           "`make hf-plan`")
+            elif not (lc.get("same_files") is True and lc.get("head_unchanged") is True):
+                bad.append("the committed upload plan read a remote whose two listings or two "
+                           "heads disagreed; run `make hf-plan`")
         seen = read_json(repo, f"{HF_INDEX}/REMOTE_STATE.json")
         planned = (plan.get("remote") or {}).get("sha")
         if seen is not None and planned is not None and seen.get("sha") != planned:

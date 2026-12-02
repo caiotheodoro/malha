@@ -8855,3 +8855,145 @@ head.
 Reversal clause: revert the commit that adds the two configuration lines;
 the thirteen tests then fail wherever git has no identity. The reversal is
 outside `results/ci/` and restarts the D107 order.
+
+## D144 (wave-9 lane `h5-counterfactual-decomposition`) — POST HOC: the registered H5 margin is split, world by world, into a parser term and a residual; normalising the stamp alone, excluding the date class and the tolerant floor of D065 give the same residual in every world; the semantic slice is the agent's own recovery against a rule that recovers nothing, and its recall there is lower under the rewording (2026-12-02)
+
+Post-freeze entry, exploratory, continuing D058, D065, D086 and D126. No frozen
+file is edited: nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`,
+`AGENTS.md`, `taxonomy.json` and no sealed result input.
+`results/v22/episodes_v22.jsonl`, `registered_analysis.json`,
+`h5_decomposition.json`, the two files under `results/v22/posthoc_date_floor/`
+and `results/v22/posthoc_h5_depth/h5_depth.json` are read and hashed, not
+written. No episode was run, rerun, dropped or rescored, no world was read, and
+no agent or API was called. The registered H5 contrast, its interval, its
+Holm-adjusted p and its reading are unchanged, and so is every number D058,
+D065, D086 and D126 reported; D126 and its script are not edited. Every reading
+below is a field of
+`results/v22/posthoc_h5_counterfactual/h5_counterfactual.json` (written by
+`scripts/posthoc_h5_counterfactual.py`); the artifact is cited instead of the
+value, and this entry carries no result figure. If the integration renumbers
+this entry, the lane name in the heading identifies it, and `DECISION` in the
+script, the `SPECS` entry in `scripts/check_h5_depth_chain.py`, the Makefile
+help lines and the comment in the rebuild script follow the new number.
+
+- **Why.** Two explanations of the registered margin have been in the tree
+  since D058: the frozen floor's stamp pattern stops matching the reworded
+  date format, and the agent reads what a keyword rule cannot. D058 showed
+  the contrast without the date class, D065 measured a floor that parses the
+  new stamp, D126 took the cell apart by defect. Each is one view; none puts
+  the two explanations in one account on the same resamples, so no artifact
+  said how much of the margin is the parser, with an interval, or whether the
+  three views are three measurements or one.
+- **Normalisation only** (`normalisation_only`). The stamps of the injected
+  date defects are rewritten to the slashed form by a table of month
+  abbreviations typed in the script, and the frozen pattern (quoted, and
+  required to be the literal in `src/malha/eval/arms.py`) and the frozen
+  predicate are applied to the result. `stamps.reworded` counts the stamps
+  the rule fires on as printed and after the rewrite, and on how many defects
+  the rule after the rewrite agrees with what the D065 floor found in the
+  worlds; `stamps.original` is the control on the original wording, where the
+  rewrite must change nothing. The build stops unless the rewrite takes the
+  rule from no reworded stamp to every one, agrees with the D065 floor on
+  every defect, and changes no original stamp. So the one thing between the
+  frozen floor and these defects is how the month is written; the rest of
+  its predicate holds on them as it stands.
+- **The margin as a sum** (`normalisation_only.decomposition`). In every
+  world, exactly (asserted in Decimal): registered margin = parser term
+  (frozen floor minus tolerant floor) + residual (tolerant floor minus
+  agent), and residual = recall on the date class + recall on the semantic
+  classes + recall on the classes that were not reworded + false positives.
+  Each term has the interval a registered contrast gets, and all are read
+  off one resampling stream that is first required to reproduce the
+  registered interval. `terms` holds them; `shares` holds the parser term
+  and the semantic recall term as ratios of the margin with percentile
+  intervals; `joint_resamples` holds in what share of the resamples the
+  residual is positive and the semantic term exceeds the parser term. The
+  build stops unless: the parser term excludes zero and its point is larger
+  than the registered margin; the residual is not resolved with a negative
+  point; the semantic recall term is positive and the term for the classes
+  that were not reworded is against the agent; and the upper end of the
+  semantic term's ratio to the parser term is below one.
+- **What the share does not say.** The interval of the parser term's share
+  of the margin is a field (`shares.parser_term_over_registered_margin`),
+  and so is the share of resamples in which it reaches one. Read them
+  before writing "the whole margin is the parser": the point says so, the
+  resamples do not all say so. The only guard on that interval is that its
+  lower end is above one half.
+- **Class excluded** (`class_excluded`). Removing the date class from both
+  arms (D058) and repairing the parser in one (D065) are compared world by
+  world: `against_normalisation_only` counts the worlds in which the two
+  deltas are the same number, and the build stops unless that is every
+  world. They coincide because the agent finds every date defect and
+  neither arm has a false positive of the class; that is a fact of this
+  cell, not of the method. D058 and D065 are therefore one measurement of
+  the residual here, not two that agree. Every class is then excluded in
+  turn (`each_class_excluded_in_turn`); the build stops unless the date
+  class is the only one whose exclusion changes the registered reading.
+- **Semantic only** (`semantic_only`). The slice of D058 with four
+  intervals: percentile, BCa, stratified by scan-class signature (the
+  interval `paired_stats` has always computed and no H5 artifact kept), and
+  stratified by whether the world holds a date defect; and the same
+  contrast in each half. `accounting` splits the slice's delta in every
+  world into the exposure the agent recovered, the exposure the floor
+  recovered and the false positives of these classes. The floor recovers
+  none (guarded), so the slice is the agent's own recovery less its false
+  positives of the class, against a rule that finds nothing under the new
+  wording. It does not compare the agent with a rule repaired for that
+  wording; none exists in the tree, and D144 does not write one.
+- **Generalisation, asked directly** (`semantic_only.recall_under_both_wordings`).
+  The agent's recall on the semantic classes under the original wording
+  (companion cell) and under the rewording (H5 cell), pooled by count,
+  pooled by exposure, per class, and by count with the three classes
+  weighted equally because the class mix differs between the pools; worlds
+  are resampled, the two pools independently. Each change has an interval
+  and a reading; resamples in which a class has no defect are counted and
+  left out. The build stops unless the pooled change by exposure reads
+  lower under the rewording and the pooled change by count has a negative
+  point. The per-class readings are fields and are not all resolved. An
+  agent that generalised over the rewording would hold its recall; in this
+  cell it does not, on the pooled measures.
+- **What a reader can now say, and what not.** Can: in this cell the
+  registered margin is accounted for by one regular expression, with the
+  interval the artifact gives for that share; three routes to "without the
+  parser failure" are one number per world; what is left does not favour
+  the agent; the semantic slice favours the agent under each of the four
+  intervals and is small next to the parser term. Cannot: that the agent
+  has no semantic advantage (the semantic recall term is positive and
+  resolved); that it has one over a rule (no repaired semantic rule was
+  measured); that any of this holds outside one cell, clean scans, one
+  agent arm, one episode per world. The framing of D058, D065 and D126 is
+  kept and narrowed, not reversed.
+- **Governed.** `scripts/rebuild_v22.sh` runs the script right after
+  `scripts/posthoc_h5_depth.py`, whose artifact it reads. The writers
+  report was rerun once on this tree for the new step list (`make
+  writers-audit`, one process); `results/v22/WRITERS.json` is its output.
+  `scripts/check_h5_depth_chain.py` (D131) holds the same five links for
+  this step through a `SPECS` entry: one step of the rebuild, no argument;
+  inputs current by sha256; each input written before the step and by no
+  later one, the date-floor rows declared as committed rows; one writer per
+  output in the writers report. `make h5-counterfactual-check` rebuilds the
+  two outputs in memory and compares. `tests/test_posthoc_h5_counterfactual.py`
+  holds the artifact, the entry and the chain.
+- **Not done here.** The paper does not carry these views: `paper/malha.tex`
+  and its recorded hashes are not touched, and the digest (D072) is not
+  changed. `docs/REPRODUCTION.md` is not edited because the Hugging Face
+  folder records its hash; the command is in the Makefile and
+  `docs/HANDOFF.md`. Carrying a table into the paper is the integration's
+  choice and needs the PDF rebuilt.
+- **Limits.** Those of the artifact's `limits` field: post hoc; one cell;
+  the normalisation reads the defect records to know which stamps to
+  rewrite, so it is not an arm and cannot raise a false positive (the false
+  positives of a parsing floor are D065's measurement); the month table and
+  the D065 floor were written knowing the format; the wording comparison is
+  across different worlds, unpaired; a ratio of resampled means is wide at
+  this many worlds; false positives were not audited by hand (D064, D116).
+
+Reversal clause: delete `scripts/posthoc_h5_counterfactual.py`,
+`results/v22/posthoc_h5_counterfactual/`,
+`tests/test_posthoc_h5_counterfactual.py` and the two Makefile targets; remove
+the step from `scripts/rebuild_v22.sh`, the `counterfactual` entry from `SPECS`
+in `scripts/check_h5_depth_chain.py` and the pointer in `docs/HANDOFF.md`; run
+`make writers-audit` and commit its report. Nothing registered and no earlier
+post hoc artifact depends on any of it. If a floor with a second date pattern
+or a semantic rule repaired for the rewording is registered and run on a new
+slice, the readings here are replaced by those measurements, not rebuilt.

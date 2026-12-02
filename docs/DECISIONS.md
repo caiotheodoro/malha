@@ -10055,3 +10055,91 @@ makes the gate report the record stale again. To withdraw the use of the
 wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
+
+## D155 (wave-10 lane `adversarial-w9-release-audit`) — POST HOC: the wave-9 integrated head read against its own claims; the head stands as closed; the paper no longer calls the PDF of the public v2.1 package "this PDF"; the availability paragraph, the counts beside the v2.1 amounts and three more first-read files are held by tests; the README states the D150 split beside "the whole margin" without a figure (2026-12-02)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no world was built, no
+provider was called, and no registered number, interval or reading changes.
+Nothing was tagged, uploaded, deposited, submitted or opened as a pull
+request. What was read, what was run and what was not is in
+`docs/W10_ADVERSARIAL_AUDIT.md`; no count is repeated here.
+
+- **Why.** The wave-9 verifier's report is `ready` with no blocking
+  finding, and its non-blocking notes 1 to 7 have lanes of their own this
+  wave (the refusals of the closing wrapper, the stored run of the final
+  head and its CI tier, the lagging offline proof, the skip profile, the
+  guards of D150, the training paragraph's count). This lane read the same
+  head as an opponent would and kept to what those lanes do not touch.
+- **Corrected: the paper called an older PDF "this PDF".** The
+  availability paragraph of `paper/malha.tex` lists what is under
+  `corrected/` in the public Hugging Face dataset and counted "this PDF"
+  among it. The committed observation of that dataset
+  (`release/hf-v2.2/REMOTE_STATE.json`) lists one PDF there, a draft, in a
+  repository last changed before the paper's date line, and the same
+  paragraph says the package predates v2.2. The words are now "an earlier
+  draft of this paper". `tests/test_w10_adversarial_audit.py` holds the
+  paragraph to the observation: the dataset it names is the one observed,
+  public, and each thing it lists is a path under `corrected/`; it also
+  holds that no upload receipt exists and that the observation lists no
+  v2.2 path, which is what "not yet part of it" says. The observation is a
+  committed file of one moment, not a reading of the hub now.
+- **Stated, not rewritten: "nothing is on Hugging Face".** D109, D120,
+  D141, D154 and the wave reports say it in those words. The same observation
+  shows a public dataset with the v2.1 package and worlds. What
+  the sentences mean, and what the files show, is that nothing of v2.2 was
+  uploaded and no upload was made by any wave of this program. The earlier
+  entries are append-only and stay; from this entry on the wording is
+  "nothing of v2.2 is uploaded".
+- **Corrected: the counts beside the v2.1 amounts were typed and unread.**
+  D149 held every BRL amount of the README's v2.1 block. The episode count
+  of the leak-free rerun, the number of locked worlds with their seed
+  range, the number of noise regimes and the number of defect classes sat
+  in the same sentences with no test. `tests/test_v21_typed_figures.py`
+  now derives each from the curated rows, the analysis file and
+  `taxonomy.json` (read, not edited). All agree; no figure changed. A
+  second test holds what the count leaves unsaid: the raw file D050 keeps
+  holds attempts that ended in a provider error, and the curated rows are
+  exactly its error-free rows.
+- **Corrected: three first-read files were not claim surfaces.**
+  `scripts/release_ordering.py invariants` searches a list of files for a
+  sentence saying the folder was uploaded. `llms.txt`, `.zenodo.json` and
+  `paper/blog.md` were not on it, while `docs/W9_ADVERSARIAL_AUDIT.md`
+  reads as if the first two were. They are added; none carries such a
+  sentence, and a control shows the sentence is found in each. The pattern
+  is unchanged and remains narrow: it knows a few verbs, and a sentence
+  with "after", "when" or "no" anywhere in it is taken as no claim. That
+  limit is stated, not removed.
+- **Added to the README: the D150 split beside "the whole margin".** The
+  README, `llms.txt`, `CITATION.cff`, `.zenodo.json` and `paper/blog.md`
+  say the whole H5 margin is a date format. On the mean that is exact.
+  D150 put an interval on the ratio and `docs/HANDOFF.md` asks the reader
+  to look at it first, but the README did not mention D150. One paragraph
+  now does, with no figure: what holds on the mean, that the interval of
+  the ratio reaches below one, that the residual is not resolved, and that
+  nothing in it favours the agent. The test holds each clause to
+  `results/v22/posthoc_h5_counterfactual/h5_counterfactual.json` and fails
+  if the artifact reads otherwise. The registered reading, the headline and
+  the paper are not changed; D150 stays out of the paper.
+- **Looked at and left.** The one-second tie and the verdict over every
+  live episode (D147) were read against the code and the committed
+  statements; three things an opponent would press are in the audit note,
+  each with what the files or the entries say of it. The Hugging
+  Face gate with a lagging row, the fixed-point record, the receipts and
+  the old draft under `docs/article/` are there too.
+- **What this does not show.** It is one worker's reading with focused
+  tests. The full suite, the closing order, the rebuilds and the PDFs were
+  not run. The paper source changed by one phrase, so the PDFs, the arXiv
+  manifest and the preflight are stale on this branch until the integration
+  rebuilds them, and every layer of the D107 order is stale by construction.
+
+Reversal clause: put "this PDF" back in the availability paragraph and
+delete `tests/test_w10_adversarial_audit.py` to return the paragraph to what
+no test read; remove the three paths from `CLAIM_SURFACES` in
+`scripts/release_ordering.py` to return the gate to its list of D107; delete
+the two tests added to `tests/test_v21_typed_figures.py` to leave the counts
+unread; delete the README paragraph headed "The whole margin" to leave D150
+out of the README. If a later wave puts D150 in the paper, the one line of
+the test that holds it out is changed by that wave's entry. Every reversal
+outside `results/ci/` restarts the D107 order.

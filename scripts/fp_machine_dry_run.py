@@ -9,7 +9,7 @@ It asks nobody anything and produces no verdict.
     uv run python scripts/fp_machine_dry_run.py packets --pool <scratch>   # build and attack both packets
     uv run python scripts/fp_machine_dry_run.py trail-verify <file> [--entries N --head H]
 
-docs/DECISIONS.md D131. `scripts/fp_protocol.py dry-run` (D116) takes one pattern of
+docs/DECISIONS.md D137. `scripts/fp_protocol.py dry-run` (D116) takes one pattern of
 placeholder codes through the steps and tries what each gate refuses. Four things it leaves:
 
 1. **One pattern of codes.** Its two placeholder raters disagree on some items, so the
@@ -61,7 +61,7 @@ REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/fp_machine_dry_run.py"
 SCHEMA = "malha-v22-fp-machine-dry-run-1"
 TRAIL_SCHEMA = "malha-v22-fp-trail-1"
-DECISION = "D131"
+DECISION = "D137"
 OUT_DIR = "results/v22/fp_audit/machine_dry_run"
 RECORD = f"{OUT_DIR}/MACHINE_DRY_RUN.json"
 RECORD_MD = f"{OUT_DIR}/MACHINE_DRY_RUN.md"

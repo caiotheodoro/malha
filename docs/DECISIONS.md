@@ -7615,7 +7615,7 @@ found to disagree about D110, D123 is the reading of record, because its
 artifact is checked by a test, and the disagreeing part of D125 is withdrawn
 by a dated entry.
 
-## D131 (wave-8 lane `fp-blind-review-completion`) — POST HOC: the second machine dry run of the false-positive review, rejected in wave 7 as a failing record with no gate, is completed: its two failures are explained and fixed, each check gets a control that shows it can fail, and a test and three targets read the record; no packet with real scan images; still no human verdict (2026-12-02)
+## D137 (wave-8 lane `fp-blind-review-completion`) — POST HOC: the second machine dry run of the false-positive review, rejected in wave 7 as a failing record with no gate, is completed: its two failures are explained and fixed, each check gets a control that shows it can fail, and a test and three targets read the record; no packet with real scan images; still no human verdict (2026-12-02)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no

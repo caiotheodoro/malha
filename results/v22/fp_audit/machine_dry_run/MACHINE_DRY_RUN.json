@@ -6,7 +6,7 @@
   "pairings_not_rejected": [],
   "what": "the expectations of each two-rater pattern applied to the outcome of each other one; every pairing must be rejected"
  },
- "decision": "D131",
+ "decision": "D137",
  "estimator_reuse": {
   "functions_put_back_after_the_run": true,
   "n_calls": {

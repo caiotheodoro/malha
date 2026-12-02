@@ -379,16 +379,16 @@ fp-role-packet:  ## D116: ROLE=first|second POOL=<scratch> OUT=<new dir>: write 
 fp-close:  ## D116: A=<id> [B=<id2>]: recheck every gate and write the closure record of a finished review
 	uv run python scripts/fp_protocol.py close --a $(A) $(if $(B),--b $(B),)
 
-fp-machine-dry-run:  ## D131: six patterns of placeholder codes, the trail, the opened files and their controls; writes machine_dry_run/
+fp-machine-dry-run:  ## D137: six patterns of placeholder codes, the trail, the opened files and their controls; writes machine_dry_run/
 	uv run python scripts/fp_machine_dry_run.py
 
-fp-machine-dry-run-check:  ## D131: the same run; fails unless the committed files are what it produces and the record says ok
+fp-machine-dry-run-check:  ## D137: the same run; fails unless the committed files are what it produces and the record says ok
 	uv run python scripts/fp_machine_dry_run.py --check
 
-fp-machine-dry-run-verify:  ## D131: offline, seconds: the record's verdict recomputed, the trail against the protocol, pin and recorded head
+fp-machine-dry-run-verify:  ## D137: offline, seconds: the record's verdict recomputed, the trail against the protocol, pin and recorded head
 	uv run python scripts/fp_machine_dry_run.py verify
 
-fp-packet-receipt:  ## D131: POOL=<scratch>: regenerate the worlds, build and damage both rater packets, write PACKET_RECEIPT.* (needs the pinned Tesseract; not run yet)
+fp-packet-receipt:  ## D137: POOL=<scratch>: regenerate the worlds, build and damage both rater packets, write PACKET_RECEIPT.* (needs the pinned Tesseract; not run yet)
 	uv run python scripts/fp_machine_dry_run.py packets --pool $(POOL)
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)

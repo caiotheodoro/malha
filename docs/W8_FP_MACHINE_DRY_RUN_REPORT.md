@@ -1,6 +1,6 @@
 # Wave 8, lane `fp-blind-review-completion` — report
 
-Decision entry: D131. Branch: `hillclimb/w8/malha-fp-blind-review-completion`, from
+Decision entry: D137. Branch: `hillclimb/w8/malha-fp-blind-review-completion`, from
 `hillclimb/w7-integrated-malha`. No human verdict or guess was created, and none from a
 program is committed. Numbers are in `results/v22/fp_audit/machine_dry_run/`.
 
@@ -11,11 +11,11 @@ lane's; nothing here touches `results/ci/` or a release layer.
 
 | | |
 |---|---|
-| `scripts/fp_machine_dry_run.py` | taken from the rejected wave-7 branch (`078fc37e`) and completed; see D131 |
+| `scripts/fp_machine_dry_run.py` | taken from the rejected wave-7 branch (`078fc37e`) and completed; see D137 |
 | `results/v22/fp_audit/machine_dry_run/` | `MACHINE_DRY_RUN.json`, `.md`, `AUDIT_TRAIL.jsonl`, `README.md`, written by one run that passes |
 | `tests/test_v22_fp_machine_dry_run.py` | new; one full run compared byte for byte, the rest offline |
 | `Makefile` | `fp-machine-dry-run`, `fp-machine-dry-run-check`, `fp-machine-dry-run-verify`, `fp-packet-receipt` |
-| `docs/DECISIONS.md` | D131 |
+| `docs/DECISIONS.md` | D137 |
 
 Not taken from the wave-7 branch: its record, page, trail and report. Not changed: every
 issued file, every file of `fp_protocol.INSTRUMENT_FILES`, the D116 protocol files.
@@ -38,7 +38,7 @@ issued file, every file of `fp_protocol.INSTRUMENT_FILES`, the D116 protocol fil
 
 ## For the integrator
 
-- Another wave-8 lane may also have taken D131. On merge, renumber one, set `DECISION` in
+- Another wave-8 lane may also have taken D137. On merge, renumber one, set `DECISION` in
   `scripts/fp_machine_dry_run.py`, run `make fp-machine-dry-run`, and rebuild the
   decision-range macro and tag statement (`scripts/provenance_consistency.py build`).
 - A lane that edits an instrument file moves the protocol hash: rerun `make fp-protocol`,
@@ -50,5 +50,5 @@ issued file, every file of `fp_protocol.INSTRUMENT_FILES`, the D116 protocol fil
 ## Left open
 
 - No reviewer has used the instrument. No verdict, no guess, no closure.
-- No role packet with real scan images (D116, D131).
+- No role packet with real scan images (D116, D137).
 - Whether a closure should refuse an unresolved disagreement is the owner's call.

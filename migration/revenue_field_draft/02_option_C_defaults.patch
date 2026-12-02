@@ -1,0 +1,12 @@
+--- a/src/malha/eval/revenue.py
++++ b/src/malha/eval/revenue.py
+@@ -27,7 +27,8 @@
+     "malha_rollout": "company_json",
+     "registered_runner": "world_json",
+ }
+-DEFAULT = dict(HISTORICAL)
++DEFAULT = {"malha_eval": "company_json", "malha_rollout": "company_json",
++           "registered_runner": "company_json"}
+ 
+ 
+ def resolve(entry_point: str, field: str | None = None) -> str:

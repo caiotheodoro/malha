@@ -27,6 +27,7 @@
         seed521-lineage seed521-lineage-check seed521-lineage-patch \
         revenue-field revenue-field-check revenue-field-owner revenue-field-owner-check \
         revenue-field-decision revenue-field-decision-check \
+        revenue-field-lineage revenue-field-lineage-check \
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
         h5-depth h5-depth-check h5-depth-chain-check \
@@ -158,6 +159,12 @@ revenue-field-decision:  ## lane revenue-field-decision-analysis: rebuild result
 
 revenue-field-decision-check:  ## same build; write nothing; fail unless the committed report, document and path drafts are what the script writes now and no path is applied or decided
 	@uv run python scripts/revenue_field_decision_analysis.py check
+
+revenue-field-lineage:  ## lane revenue-field-owner-decision-deepening: rebuild results/revenue_field_lineage/lineage.json, docs/REVENUE_FIELD_LINEAGE.md and the staged draft under migration/revenue_field_staged/ (both filings of every registered and legacy world rendered in memory, every committed priced row read, the D136 draft applied and reversed on scratch copies; a few minutes; no pool, no API, no network)
+	@uv run python scripts/revenue_field_lineage.py build
+
+revenue-field-lineage-check:  ## same build; write nothing; fail unless the committed report, document and drafts are what the script writes now and nothing is applied or decided
+	@uv run python scripts/revenue_field_lineage.py check
 
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now
 	uv run python scripts/v3_coverage_design.py build --check --workers $${WORKERS:-4}

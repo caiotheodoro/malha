@@ -1,0 +1,13 @@
+{
+ "_note": "Written by `scripts/revenue_field_lineage.py fetch-statute`; no other command reads the network. An excerpt of a public statute page, not a legal reading.",
+ "article": "Lei 8.218/1991, arts. 11 (caput) and 12",
+ "source": "Camara dos Deputados, texto atualizado",
+ "source_url": "https://www2.camara.leg.br/legin/fed/lei/1991/lei-8218-29-agosto-1991-372129-normaatualizada-pl.html",
+ "retrieved": "2026-12-02",
+ "page_sha256": "ef63741afba81431acaeddaf7f70da151669de3146f3491bbdad99e74c67a7dd",
+ "art_11_caput": "Art. 11. As pessoas jurídicas que utilizarem sistemas de processamento eletrônico de dados para registrar negócios e atividades econômicas ou financeiras, escriturar livros ou elaborar documentos de natureza contábil ou fiscal, ficam obrigadas a manter, à disposição da Secretaria da Receita Federal, os respectivos arquivos digitais e sistemas, pelo prazo decadencial previsto na legislação tributária.",
+ "art_12_caput": "Art. 12. A inobservância do disposto no artigo precedente acarretará a imposição das seguintes penalidades:",
+ "art_12_item_I": "multa equivalente a 0,5% (meio por cento) do valor da receita bruta da pessoa jurídica no período a que se refere a escrituração aos que não atenderem aos requisitos para a apresentação dos registros e respectivos arquivos",
+ "art_12_item_II": "multa equivalente a 5% (cinco por cento) sobre o valor da operação correspondente, limitada a 1% (um por cento) do valor da receita bruta da pessoa jurídica no período a que se refere a escrituração, aos que omitirem ou prestarem incorretamente as informações referentes aos registros e respectivos arquivos",
+ "art_12_item_III": "multa equivalente a 0,02% (dois centésimos por cento) por dia de atraso, calculada sobre a receita bruta da pessoa jurídica no período a que se refere a escrituração, limitada a 1% (um por cento) desta, aos que não cumprirem o prazo estabelecido para apresentação dos registros e respectivos arquivos"
+}

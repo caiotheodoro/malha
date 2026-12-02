@@ -10055,3 +10055,116 @@ makes the gate report the record stale again. To withdraw the use of the
 wrapper of D148 for this wave, remove the stanza from the report in a source
 commit and walk the order again with `results/ci/closure_runbook.py`; the
 ledger rows already committed stay in history.
+
+## D155 (wave-10 lane `revenue-field-owner-decision-deepening`) — POST HOC: the two revenue fields of D124 are traced into the filings each world emits; every committed priced row under `results/` is read, not only the files D151 scored; the v1 worlds are looked for and not found; each option of the D136 draft is applied and reversed on a scratch copy and a staged order is drafted; nothing is decided (2026-12-02)
+
+**Status.** Post hoc, exploratory, not registered. No registered number,
+committed row, frozen file, sealed input or protocol-hashed file changes. No
+provider was called. Nothing was tagged, uploaded, deposited, submitted or
+opened as a pull request. The number is the lane's; the integration may
+renumber it (`DECISION` in `scripts/revenue_field_lineage.py` is the one
+place the generated files take it from).
+
+**What was open.** D151 listed what its evidence did not reach: which field
+the article means, the v1 tables, and the rows outside the files it scored.
+Neither D136 nor D151 said where each field is in the files a world emits,
+so the choice read as one between two internal variables. D136 gave a
+reversal for its draft in words and did not exercise it. D151 scored the
+files the tables are built from; the shard, floor, OCR and merged files
+were not read.
+
+**What was done.** `scripts/revenue_field_lineage.py` writes
+`results/revenue_field_lineage/lineage.json`, its rendering
+`docs/REVENUE_FIELD_LINEAGE.md`, and two generated drafts under
+`migration/revenue_field_staged/`. Figures are generated and are not
+repeated here.
+
+1. *The article.* The page the D101 report names was read again
+   (`fetch-statute`; the page hash is compared with the one D101 committed)
+   and the caput of art. 11 and the three items of art. 12 are excerpted
+   into `results/revenue_field_lineage/statute_excerpt.json`. The script
+   locates the wording of the base in each item and reports whether the
+   article or the contract names a file or record for it. No legal reading
+   is made.
+2. *The filings.* The ECD and the EFD-Contribuições of every world of the
+   two registered designs and of the legacy pool are rendered in memory by
+   the generator of the pool (the legacy pool from the source of the tag
+   `prereg-v2`), with the file-level defects applied, and parsed with the
+   frozen parser. Four revenue figures of the ECD, the documents of the EFD
+   the company issued, and the NF-e it issued are compared with both fields
+   to the cent.
+3. *The census.* Every tracked `.json` and `.jsonl` file under `results/`
+   outside the pool, CI and scratch directories is read. A row that stores
+   its defects, findings and revenue is scored by the frozen scorer on each
+   field. Lines that are copies of a line in a file D151 scored are counted
+   as copies.
+4. *The v1 tables.* For every world they name, the default build and every
+   pair of one substantive and one other class is built from the head and
+   from the tag source, and the miss prices on either field are compared
+   with the stored loss of the arm that misses everything.
+5. *Reversal of the draft.* Each option of D136 is applied to a scratch
+   copy and reversed; the staged order (the mechanism first, the default
+   second) is compared with the direct option, and the second stage is
+   undone alone.
+
+**What it found.** The generated document carries the counts; the
+conditions it computes are these. In every world of the three pools each
+ECD revenue figure equals the `company.json` field and the documents the
+EFD lists as issued by the company sum to the `world.json` field. The two
+fields are therefore the revenue of two filed files, and where they differ
+the filings of that world disagree with each other. The article does not
+name a file or record for the base, and neither does the contract. Every
+row of a rebuilt world stores the `world.json` field, in every file read.
+Rows whose loss moves exist in files D151 did not score and are listed by
+file, line and hash. No world of the v1 tables is identified from any
+source the tree can build from; that is a negative result and it stays in
+the document. Every option of the draft reverses to a byte-identical
+scratch tree, and the staged order gives the direct option's tree.
+
+One correction made during the work is recorded in the document: the first
+run selected the company's documents in the EFD by `IND_OPER`, which the
+two generators code in opposite senses; the selection is by `IND_EMIT`.
+
+**The resolution.**
+
+1. Nothing is decided. The owner decides (D136, resolution 1). No draft
+   patch is applied; `migration/revenue_field_draft/OWNER_DECISION.json`
+   does not exist and the check fails if it does.
+2. The lane's reading of D136 and D151 is not changed. What changes is the
+   statement of the question: it is which filing's revenue prices the fine
+   when the two filings of one period disagree. That is a legal judgment
+   and no measurement here bears on it.
+3. `migration/revenue_field_staged/STAGED_DRAFT.md` is a draft of an order
+   in which each stage is undone alone: a label sidecar that edits no
+   frozen file, then the mechanism with every default as it is, then the
+   default. It adds no patch; the patches are D136's. The sidecar
+   `FIELD_LABELS.draft.json` is a draft and no reader uses it.
+
+**What it does not show.** Which filing's revenue the article means. A
+legal definition of the term: none was read into the tree, and the
+sources tried for it did not return it. Whether a real ECD or EFD carries
+the base in a record the modelled layouts leave out. The v1 tables on the
+other field, or a bound on their move. The rows of the pools the script
+does not rebuild. Any stage of the draft on the tree itself: no suite was
+run on a patched copy, and the byte-identical default of the mechanism is
+D136's measurement on one world. That a reversal of the patches takes back
+the rebuilds and the advanced base an adoption would need; those are
+commits. The full suite and `make validate` were not run in this lane.
+
+**What is added.** `scripts/revenue_field_lineage.py`,
+`results/revenue_field_lineage/lineage.json` and `statute_excerpt.json`,
+`docs/REVENUE_FIELD_LINEAGE.md` (generated),
+`migration/revenue_field_staged/STAGED_DRAFT.md` and
+`FIELD_LABELS.draft.json` (generated), `tests/test_revenue_field_lineage.py`,
+`make revenue-field-lineage` and `make revenue-field-lineage-check`, one
+paragraph in `docs/COVERAGE.md` and one in `docs/REPRODUCTION.md`. The tests
+type no figure. The script reads the two fields by keys built at run time,
+so the D124 reader list does not change; a test holds it to that.
+
+**Reversal.** Delete the script, the test, `results/revenue_field_lineage/`,
+`migration/revenue_field_staged/`, the generated document, the two Makefile
+targets and the two prose additions. No other file depends on them and no
+registered number moves either way. If a filing figure is shown to be read
+from the wrong record, or a priced row to be missing from the census, the
+affected part is withdrawn and rebuilt. If the owner writes a decision, it
+is a new dated entry and this one is not edited.

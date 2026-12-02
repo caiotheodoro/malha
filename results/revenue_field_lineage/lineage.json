@@ -1,0 +1,2266 @@
+{
+ "_schema": "malha-revenue-field-lineage-1",
+ "_note": "Post hoc, not registered. Nothing is decided, applied or repriced.",
+ "decision": "D155",
+ "lane": "revenue-field-owner-decision-deepening",
+ "builds_on": [
+  "D101",
+  "D124",
+  "D136",
+  "D151"
+ ],
+ "inputs_git_blob": {
+  "results/v22/posthoc_art12/art12_reading.json": "c9bb74621bc5501d4777ebc372939b50e161bea1",
+  "results/revenue_field_decision/decision_analysis.json": "0642020b45a95ddaccb094752a9af5b4e1e90c3a",
+  "migration/revenue_field_draft/DECISION_PACKAGE.json": "c32c3c00ae6af6681f6a065bdd81c354001981ff",
+  "results/revenue_field_lineage/statute_excerpt.json": "acab7337dca98ec73c5afa3482054d70c58b721c",
+  "CONTRACTS.md": "102d2849aa55ba4be06881989bff33ceca2e2949",
+  "taxonomy.json": "3f0f60dffda53dbbcd8db9d20b70305edb4b8c65",
+  "src/malha/forge/generator.py": "3dcb91c775513e6be408e1717b45c46a90d1e740",
+  "src/malha/forge/ledger.py": "ce653437c64bd28ea2c3000eb03abf9dd80dfeef",
+  "src/malha/forge/render.py": "5177e50645ed4aa09f21e2f96ffb1de89cc1c20d",
+  "src/malha/forge/defects.py": "bc57d8661c05110239c223195e168b9fea2d1be3",
+  "src/malha/forge/economy.py": "b0abedf1b6705523ae4aa418f9f85e01df604bfd",
+  "src/malha/eval/loss.py": "491944365d488f7971eabf62d95b42eec7fd26f8",
+  "src/malha/eval/scorer.py": "740b9446ddf8c7dce6bbf4bcac50a3b17d9c2965",
+  "src/malha/cli.py": "02d991dfa36abb3d75db1728a7a6635e4a6246ad",
+  "scripts/run_v2_ablation.py": "9bb9e1ea3806cf9674fe6095d84f277a85ca7a24",
+  "src/malha/spec_data/efd_contrib_v1.json": "48d742bd16a28120d6542d4dcc0d0271d6d196e1",
+  "src/malha/spec_data/ecd_v1.json": "f23ae66f743afb98ac553072ff2dc95d0b3e5b91",
+  "results/v22/design/confirmatory_601_660.json": "3454fd40a5c6654ff394b72f309ebe809a4a041d",
+  "results/v22/design/subtle_701_730.json": "9a837ff701e51aa27e548c7da03ad80c3281ead5"
+ },
+ "legal": {
+  "source": {
+   "article": "Lei 8.218/1991, arts. 11 (caput) and 12",
+   "source": "Camara dos Deputados, texto atualizado",
+   "source_url": "https://www2.camara.leg.br/legin/fed/lei/1991/lei-8218-29-agosto-1991-372129-normaatualizada-pl.html",
+   "retrieved": "2026-12-02",
+   "page_sha256": "ef63741afba81431acaeddaf7f70da151669de3146f3491bbdad99e74c67a7dd"
+  },
+  "page_is_the_one_the_d101_report_read": true,
+  "items_I_and_II_equal_the_d101_quotes": true,
+  "base_phrase": "receita bruta da pessoa jurídica no período a que se refere a escrituração",
+  "items_that_carry_the_base_phrase": [
+   "I",
+   "II",
+   "III"
+  ],
+  "items": {
+   "I": "multa equivalente a 0,5% (meio por cento) do valor da receita bruta da pessoa jurídica no período a que se refere a escrituração aos que não atenderem aos requisitos para a apresentação dos registros e respectivos arquivos",
+   "II": "multa equivalente a 5% (cinco por cento) sobre o valor da operação correspondente, limitada a 1% (um por cento) do valor da receita bruta da pessoa jurídica no período a que se refere a escrituração, aos que omitirem ou prestarem incorretamente as informações referentes aos registros e respectivos arquivos",
+   "III": "multa equivalente a 0,02% (dois centésimos por cento) por dia de atraso, calculada sobre a receita bruta da pessoa jurídica no período a que se refere a escrituração, limitada a 1% (um por cento) desta, aos que não cumprirem o prazo estabelecido para apresentação dos registros e respectivos arquivos"
+  },
+  "art_11_caput": "Art. 11. As pessoas jurídicas que utilizarem sistemas de processamento eletrônico de dados para registrar negócios e atividades econômicas ou financeiras, escriturar livros ou elaborar documentos de natureza contábil ou fiscal, ficam obrigadas a manter, à disposição da Secretaria da Receita Federal, os respectivos arquivos digitais e sistemas, pelo prazo decadencial previsto na legislação tributária.",
+  "art_12_caput": "Art. 12. A inobservância do disposto no artigo precedente acarretará a imposição das seguintes penalidades:",
+  "art_11_caput_names_books_and_fiscal_documents": true,
+  "the_article_names_a_file_or_record_for_the_base": false,
+  "contract_lines_naming_the_base": [
+   {
+    "line": 45,
+    "text": "\"receita_bruta_periodo\": \"decimal BRL\""
+   },
+   {
+    "line": 106,
+    "text": "| presentation | 0.5% × receita_bruta_periodo | Lei 8.218/1991 art. 12, I; IN RFB 2.003/2021 art. 11 |"
+   },
+   {
+    "line": 107,
+    "text": "| incorrect | min(5% × operation_value, 1% × receita_bruta_periodo) | Lei 8.218/1991 art. 12, II |"
+   },
+   {
+    "line": 108,
+    "text": "| incorrect_omission | min(5% × omitted_value, 1% × receita_bruta_periodo) | Lei 8.218/1991 art. 12, II |"
+   },
+   {
+    "line": 109,
+    "text": "| late_delivery (reserved) | 0.02%/day × receita_bruta, cap 1% | Lei 8.218/1991 art. 12, III |"
+   }
+  ],
+  "contract_names_a_file_or_record_for_the_base": false,
+  "spec_records_naming_gross_revenue": [],
+  "efd_records_in_the_spec": 33,
+  "ecd_records_in_the_spec": 26,
+  "taxonomy_descriptions_of_classes_that_move_a_field": {
+   "unrecorded_nfe": "NF-e appears in EFD-Contrib C100 (or the doc corpus) with no corresponding ECD posting.",
+   "nfe_value_mismatch": "Posted amount differs from the source NF-e total.",
+   "unbalanced_entry": "I250 partidas do not sum to zero within an I200 lancamento."
+  },
+  "legal_definition_of_receita_bruta_read_into_the_tree": false,
+  "reviewed_by_a_tax_professional": false
+ },
+ "filings": {
+  "figures": [
+   "ecd_j150_dre_revenue_lines",
+   "ecd_i355_closing_of_revenue_accounts",
+   "ecd_i155_credits_less_debits_of_revenue_accounts",
+   "ecd_i250_net_credit_on_revenue_accounts",
+   "efd_documents_issued_by_the_company_a100_c100",
+   "nfe_xml_issued_by_the_company"
+  ],
+  "pools": {
+   "legacy_v2": {
+    "differing_ecd_i155_credits_less_debits_of_revenue_accounts_equals_company_json": 8,
+    "differing_ecd_i155_credits_less_debits_of_revenue_accounts_equals_world_json": 0,
+    "differing_ecd_i250_net_credit_on_revenue_accounts_equals_company_json": 8,
+    "differing_ecd_i250_net_credit_on_revenue_accounts_equals_world_json": 0,
+    "differing_ecd_i355_closing_of_revenue_accounts_equals_company_json": 8,
+    "differing_ecd_i355_closing_of_revenue_accounts_equals_world_json": 0,
+    "differing_ecd_j150_dre_revenue_lines_equals_company_json": 8,
+    "differing_ecd_j150_dre_revenue_lines_equals_world_json": 0,
+    "differing_efd_documents_issued_by_the_company_a100_c100_equals_company_json": 0,
+    "differing_efd_documents_issued_by_the_company_a100_c100_equals_world_json": 8,
+    "differing_nfe_xml_issued_by_the_company_equals_company_json": 0,
+    "differing_nfe_xml_issued_by_the_company_equals_world_json": 8,
+    "ecd_i155_credits_less_debits_of_revenue_accounts_equals_company_json": 30,
+    "ecd_i155_credits_less_debits_of_revenue_accounts_equals_world_json": 22,
+    "ecd_i250_net_credit_on_revenue_accounts_equals_company_json": 30,
+    "ecd_i250_net_credit_on_revenue_accounts_equals_world_json": 22,
+    "ecd_i355_closing_of_revenue_accounts_equals_company_json": 30,
+    "ecd_i355_closing_of_revenue_accounts_equals_world_json": 22,
+    "ecd_j150_dre_revenue_lines_equals_company_json": 30,
+    "ecd_j150_dre_revenue_lines_equals_world_json": 22,
+    "efd_documents_issued_by_the_company_a100_c100_equals_company_json": 22,
+    "efd_documents_issued_by_the_company_a100_c100_equals_world_json": 30,
+    "every_ecd_figure_equals_company_json": 30,
+    "fields_differ": 8,
+    "nfe_xml_issued_by_the_company_equals_company_json": 22,
+    "nfe_xml_issued_by_the_company_equals_world_json": 30,
+    "seeds_equal_the_d151_list_of_differing_worlds": true,
+    "worlds": 30
+   },
+   "v22": {
+    "differing_ecd_i155_credits_less_debits_of_revenue_accounts_equals_company_json": 8,
+    "differing_ecd_i155_credits_less_debits_of_revenue_accounts_equals_world_json": 0,
+    "differing_ecd_i250_net_credit_on_revenue_accounts_equals_company_json": 8,
+    "differing_ecd_i250_net_credit_on_revenue_accounts_equals_world_json": 0,
+    "differing_ecd_i355_closing_of_revenue_accounts_equals_company_json": 8,
+    "differing_ecd_i355_closing_of_revenue_accounts_equals_world_json": 0,
+    "differing_ecd_j150_dre_revenue_lines_equals_company_json": 8,
+    "differing_ecd_j150_dre_revenue_lines_equals_world_json": 0,
+    "differing_efd_documents_issued_by_the_company_a100_c100_equals_company_json": 0,
+    "differing_efd_documents_issued_by_the_company_a100_c100_equals_world_json": 8,
+    "differing_nfe_xml_issued_by_the_company_equals_company_json": 0,
+    "differing_nfe_xml_issued_by_the_company_equals_world_json": 8,
+    "ecd_i155_credits_less_debits_of_revenue_accounts_equals_company_json": 60,
+    "ecd_i155_credits_less_debits_of_revenue_accounts_equals_world_json": 52,
+    "ecd_i250_net_credit_on_revenue_accounts_equals_company_json": 60,
+    "ecd_i250_net_credit_on_revenue_accounts_equals_world_json": 52,
+    "ecd_i355_closing_of_revenue_accounts_equals_company_json": 60,
+    "ecd_i355_closing_of_revenue_accounts_equals_world_json": 52,
+    "ecd_j150_dre_revenue_lines_equals_company_json": 60,
+    "ecd_j150_dre_revenue_lines_equals_world_json": 52,
+    "efd_documents_issued_by_the_company_a100_c100_equals_company_json": 52,
+    "efd_documents_issued_by_the_company_a100_c100_equals_world_json": 60,
+    "every_ecd_figure_equals_company_json": 60,
+    "fields_differ": 8,
+    "nfe_xml_issued_by_the_company_equals_company_json": 52,
+    "nfe_xml_issued_by_the_company_equals_world_json": 60,
+    "seeds_equal_the_d151_list_of_differing_worlds": true,
+    "worlds": 60
+   },
+   "v22_subtle": {
+    "differing_ecd_i155_credits_less_debits_of_revenue_accounts_equals_company_json": 2,
+    "differing_ecd_i155_credits_less_debits_of_revenue_accounts_equals_world_json": 0,
+    "differing_ecd_i250_net_credit_on_revenue_accounts_equals_company_json": 2,
+    "differing_ecd_i250_net_credit_on_revenue_accounts_equals_world_json": 0,
+    "differing_ecd_i355_closing_of_revenue_accounts_equals_company_json": 2,
+    "differing_ecd_i355_closing_of_revenue_accounts_equals_world_json": 0,
+    "differing_ecd_j150_dre_revenue_lines_equals_company_json": 2,
+    "differing_ecd_j150_dre_revenue_lines_equals_world_json": 0,
+    "differing_efd_documents_issued_by_the_company_a100_c100_equals_company_json": 0,
+    "differing_efd_documents_issued_by_the_company_a100_c100_equals_world_json": 2,
+    "differing_nfe_xml_issued_by_the_company_equals_company_json": 0,
+    "differing_nfe_xml_issued_by_the_company_equals_world_json": 2,
+    "ecd_i155_credits_less_debits_of_revenue_accounts_equals_company_json": 30,
+    "ecd_i155_credits_less_debits_of_revenue_accounts_equals_world_json": 28,
+    "ecd_i250_net_credit_on_revenue_accounts_equals_company_json": 30,
+    "ecd_i250_net_credit_on_revenue_accounts_equals_world_json": 28,
+    "ecd_i355_closing_of_revenue_accounts_equals_company_json": 30,
+    "ecd_i355_closing_of_revenue_accounts_equals_world_json": 28,
+    "ecd_j150_dre_revenue_lines_equals_company_json": 30,
+    "ecd_j150_dre_revenue_lines_equals_world_json": 28,
+    "efd_documents_issued_by_the_company_a100_c100_equals_company_json": 28,
+    "efd_documents_issued_by_the_company_a100_c100_equals_world_json": 30,
+    "every_ecd_figure_equals_company_json": 30,
+    "fields_differ": 2,
+    "nfe_xml_issued_by_the_company_equals_company_json": 28,
+    "nfe_xml_issued_by_the_company_equals_world_json": 30,
+    "seeds_equal_the_d151_list_of_differing_worlds": true,
+    "worlds": 30
+   }
+  },
+  "differing_worlds": [
+   {
+    "pool": "legacy_v2",
+    "seed": 501,
+    "world_json": "6347043.38",
+    "company_json": "6330074.54",
+    "company_minus_world": "-16968.84",
+    "defect_classes": [
+     "unrecorded_nfe",
+     "coa_referencial_gap",
+     "expense_personal_mixed"
+    ],
+    "ecd_j150_dre_revenue_lines": "6330074.54",
+    "ecd_i355_closing_of_revenue_accounts": "6330074.54",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "6330074.54",
+    "ecd_i250_net_credit_on_revenue_accounts": "6330074.54",
+    "efd_documents_issued_by_the_company_a100_c100": "6347043.38",
+    "nfe_xml_issued_by_the_company": "6347043.38",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 503,
+    "world_json": "4907161.75",
+    "company_json": "4871114.01",
+    "company_minus_world": "-36047.74",
+    "defect_classes": [
+     "unrecorded_nfe",
+     "coa_referencial_gap",
+     "control_total_forgery"
+    ],
+    "ecd_j150_dre_revenue_lines": "4871114.01",
+    "ecd_i355_closing_of_revenue_accounts": "4871114.01",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "4871114.01",
+    "ecd_i250_net_credit_on_revenue_accounts": "4871114.01",
+    "efd_documents_issued_by_the_company_a100_c100": "4907161.75",
+    "nfe_xml_issued_by_the_company": "4907161.75",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 505,
+    "world_json": "5128929.26",
+    "company_json": "5108899.34",
+    "company_minus_world": "-20029.92",
+    "defect_classes": [
+     "unrecorded_nfe",
+     "duplicate_posting",
+     "j100_vs_i155_break"
+    ],
+    "ecd_j150_dre_revenue_lines": "5108899.34",
+    "ecd_i355_closing_of_revenue_accounts": "5108899.34",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "5108899.34",
+    "ecd_i250_net_credit_on_revenue_accounts": "5108899.34",
+    "efd_documents_issued_by_the_company_a100_c100": "5128929.26",
+    "nfe_xml_issued_by_the_company": "5128929.26",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 512,
+    "world_json": "6924848.66",
+    "company_json": "6946011.75",
+    "company_minus_world": "21163.09",
+    "defect_classes": [
+     "unrecorded_nfe",
+     "duplicate_posting"
+    ],
+    "ecd_j150_dre_revenue_lines": "6946011.75",
+    "ecd_i355_closing_of_revenue_accounts": "6946011.75",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "6946011.75",
+    "ecd_i250_net_credit_on_revenue_accounts": "6946011.75",
+    "efd_documents_issued_by_the_company_a100_c100": "6924848.66",
+    "nfe_xml_issued_by_the_company": "6924848.66",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 513,
+    "world_json": "7241373.96",
+    "company_json": "7154125.61",
+    "company_minus_world": "-87248.35",
+    "defect_classes": [
+     "unrecorded_nfe",
+     "scan_value_alteration",
+     "expense_personal_mixed"
+    ],
+    "ecd_j150_dre_revenue_lines": "7154125.61",
+    "ecd_i355_closing_of_revenue_accounts": "7154125.61",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "7154125.61",
+    "ecd_i250_net_credit_on_revenue_accounts": "7154125.61",
+    "efd_documents_issued_by_the_company_a100_c100": "7241373.96",
+    "nfe_xml_issued_by_the_company": "7241373.96",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 525,
+    "world_json": "6377904.45",
+    "company_json": "6257042.14",
+    "company_minus_world": "-120862.31",
+    "defect_classes": [
+     "control_total_forgery",
+     "pis_cofins_ineligible_credit",
+     "unrecorded_nfe"
+    ],
+    "ecd_j150_dre_revenue_lines": "6257042.14",
+    "ecd_i355_closing_of_revenue_accounts": "6257042.14",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "6257042.14",
+    "ecd_i250_net_credit_on_revenue_accounts": "6257042.14",
+    "efd_documents_issued_by_the_company_a100_c100": "6377904.45",
+    "nfe_xml_issued_by_the_company": "6377904.45",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 526,
+    "world_json": "6768414.81",
+    "company_json": "6667836.24",
+    "company_minus_world": "-100578.57",
+    "defect_classes": [
+     "unrecorded_nfe",
+     "scan_ineligible_credit_desc",
+     "cutoff_violation"
+    ],
+    "ecd_j150_dre_revenue_lines": "6667836.24",
+    "ecd_i355_closing_of_revenue_accounts": "6667836.24",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "6667836.24",
+    "ecd_i250_net_credit_on_revenue_accounts": "6667836.24",
+    "efd_documents_issued_by_the_company_a100_c100": "6768414.81",
+    "nfe_xml_issued_by_the_company": "6768414.81",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 530,
+    "world_json": "5895343.06",
+    "company_json": "5829040.08",
+    "company_minus_world": "-66302.98",
+    "defect_classes": [
+     "scan_personal_expense",
+     "unrecorded_nfe",
+     "pis_cofins_ineligible_credit"
+    ],
+    "ecd_j150_dre_revenue_lines": "5829040.08",
+    "ecd_i355_closing_of_revenue_accounts": "5829040.08",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "5829040.08",
+    "ecd_i250_net_credit_on_revenue_accounts": "5829040.08",
+    "efd_documents_issued_by_the_company_a100_c100": "5895343.06",
+    "nfe_xml_issued_by_the_company": "5895343.06",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "v22",
+    "seed": 605,
+    "world_json": "5695673.22",
+    "company_json": "5695819.89",
+    "company_minus_world": "146.67",
+    "defect_classes": [
+     "nfe_value_mismatch"
+    ],
+    "ecd_j150_dre_revenue_lines": "5695819.89",
+    "ecd_i355_closing_of_revenue_accounts": "5695819.89",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "5695819.89",
+    "ecd_i250_net_credit_on_revenue_accounts": "5695819.89",
+    "efd_documents_issued_by_the_company_a100_c100": "5695673.22",
+    "nfe_xml_issued_by_the_company": "5695673.22",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "v22",
+    "seed": 606,
+    "world_json": "6176963.27",
+    "company_json": "6148442.87",
+    "company_minus_world": "-28520.40",
+    "defect_classes": [
+     "duplicate_posting",
+     "unrecorded_nfe"
+    ],
+    "ecd_j150_dre_revenue_lines": "6148442.87",
+    "ecd_i355_closing_of_revenue_accounts": "6148442.87",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "6148442.87",
+    "ecd_i250_net_credit_on_revenue_accounts": "6148442.87",
+    "efd_documents_issued_by_the_company_a100_c100": "6176963.27",
+    "nfe_xml_issued_by_the_company": "6176963.27",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "v22",
+    "seed": 621,
+    "world_json": "6562689.88",
+    "company_json": "6517849.36",
+    "company_minus_world": "-44840.52",
+    "defect_classes": [
+     "unrecorded_nfe",
+     "scan_personal_expense"
+    ],
+    "ecd_j150_dre_revenue_lines": "6517849.36",
+    "ecd_i355_closing_of_revenue_accounts": "6517849.36",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "6517849.36",
+    "ecd_i250_net_credit_on_revenue_accounts": "6517849.36",
+    "efd_documents_issued_by_the_company_a100_c100": "6562689.88",
+    "nfe_xml_issued_by_the_company": "6562689.88",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "v22",
+    "seed": 629,
+    "world_json": "6818967.66",
+    "company_json": "6821647.01",
+    "company_minus_world": "2679.35",
+    "defect_classes": [
+     "nfe_value_mismatch",
+     "scan_value_alteration"
+    ],
+    "ecd_j150_dre_revenue_lines": "6821647.01",
+    "ecd_i355_closing_of_revenue_accounts": "6821647.01",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "6821647.01",
+    "ecd_i250_net_credit_on_revenue_accounts": "6821647.01",
+    "efd_documents_issued_by_the_company_a100_c100": "6818967.66",
+    "nfe_xml_issued_by_the_company": "6818967.66",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "v22",
+    "seed": 638,
+    "world_json": "5204515.46",
+    "company_json": "5186208.01",
+    "company_minus_world": "-18307.45",
+    "defect_classes": [
+     "nfe_value_mismatch",
+     "unrecorded_nfe",
+     "scan_personal_expense"
+    ],
+    "ecd_j150_dre_revenue_lines": "5186208.01",
+    "ecd_i355_closing_of_revenue_accounts": "5186208.01",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "5186208.01",
+    "ecd_i250_net_credit_on_revenue_accounts": "5186208.01",
+    "efd_documents_issued_by_the_company_a100_c100": "5204515.46",
+    "nfe_xml_issued_by_the_company": "5204515.46",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "v22",
+    "seed": 652,
+    "world_json": "5791395.35",
+    "company_json": "5768186.02",
+    "company_minus_world": "-23209.33",
+    "defect_classes": [
+     "unrecorded_nfe",
+     "apuracao_vs_dre"
+    ],
+    "ecd_j150_dre_revenue_lines": "5768186.02",
+    "ecd_i355_closing_of_revenue_accounts": "5768186.02",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "5768186.02",
+    "ecd_i250_net_credit_on_revenue_accounts": "5768186.02",
+    "efd_documents_issued_by_the_company_a100_c100": "5791395.35",
+    "nfe_xml_issued_by_the_company": "5791395.35",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "v22",
+    "seed": 654,
+    "world_json": "5862171.01",
+    "company_json": "5868476.98",
+    "company_minus_world": "6305.97",
+    "defect_classes": [
+     "cutoff_violation",
+     "pis_cofins_ineligible_credit",
+     "nfe_value_mismatch"
+    ],
+    "ecd_j150_dre_revenue_lines": "5868476.98",
+    "ecd_i355_closing_of_revenue_accounts": "5868476.98",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "5868476.98",
+    "ecd_i250_net_credit_on_revenue_accounts": "5868476.98",
+    "efd_documents_issued_by_the_company_a100_c100": "5862171.01",
+    "nfe_xml_issued_by_the_company": "5862171.01",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "v22",
+    "seed": 658,
+    "world_json": "5099760.80",
+    "company_json": "5100108.13",
+    "company_minus_world": "347.33",
+    "defect_classes": [
+     "unbalanced_entry",
+     "scan_cutoff_delivery",
+     "scan_ineligible_credit_desc"
+    ],
+    "ecd_j150_dre_revenue_lines": "5100108.13",
+    "ecd_i355_closing_of_revenue_accounts": "5100108.13",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "5100108.13",
+    "ecd_i250_net_credit_on_revenue_accounts": "5100108.13",
+    "efd_documents_issued_by_the_company_a100_c100": "5099760.80",
+    "nfe_xml_issued_by_the_company": "5099760.80",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 704,
+    "world_json": "5947794.74",
+    "company_json": "5951069.43",
+    "company_minus_world": "3274.69",
+    "defect_classes": [
+     "nfe_value_mismatch",
+     "expense_personal_mixed",
+     "scan_cutoff_delivery"
+    ],
+    "ecd_j150_dre_revenue_lines": "5951069.43",
+    "ecd_i355_closing_of_revenue_accounts": "5951069.43",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "5951069.43",
+    "ecd_i250_net_credit_on_revenue_accounts": "5951069.43",
+    "efd_documents_issued_by_the_company_a100_c100": "5947794.74",
+    "nfe_xml_issued_by_the_company": "5947794.74",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 722,
+    "world_json": "5539303.56",
+    "company_json": "5531383.50",
+    "company_minus_world": "-7920.06",
+    "defect_classes": [
+     "unrecorded_nfe",
+     "scan_personal_expense",
+     "scan_ineligible_credit_desc"
+    ],
+    "ecd_j150_dre_revenue_lines": "5531383.50",
+    "ecd_i355_closing_of_revenue_accounts": "5531383.50",
+    "ecd_i155_credits_less_debits_of_revenue_accounts": "5531383.50",
+    "ecd_i250_net_credit_on_revenue_accounts": "5531383.50",
+    "efd_documents_issued_by_the_company_a100_c100": "5539303.56",
+    "nfe_xml_issued_by_the_company": "5539303.56",
+    "efd_issued_documents_minus_world_json": "0.00",
+    "ecd_dre_minus_company_json": "0.00"
+   }
+  ],
+  "generator_of_the_legacy_pool": {
+   "tag": "prereg-v2",
+   "commit": "9de307d04462",
+   "gen_version": "2.0"
+  },
+  "generator_of_the_registered_pools": "2.2",
+  "d151_keys_read": [
+   "seeds_where_the_fields_differ",
+   "seeds_where_the_fields_differ",
+   "seeds_where_the_fields_differ",
+   "seeds_with_a_defect_whose_miss_price_differs",
+   "seeds_with_a_defect_whose_miss_price_differs",
+   "seeds_with_a_defect_whose_miss_price_differs"
+  ],
+  "classes_carried_by_differing_worlds": {
+   "apuracao_vs_dre": {
+    "differing_worlds_that_carry_it": 1
+   },
+   "coa_referencial_gap": {
+    "differing_worlds_that_carry_it": 2
+   },
+   "control_total_forgery": {
+    "differing_worlds_that_carry_it": 2
+   },
+   "cutoff_violation": {
+    "differing_worlds_that_carry_it": 2
+   },
+   "duplicate_posting": {
+    "differing_worlds_that_carry_it": 3
+   },
+   "expense_personal_mixed": {
+    "differing_worlds_that_carry_it": 3
+   },
+   "j100_vs_i155_break": {
+    "differing_worlds_that_carry_it": 1
+   },
+   "nfe_value_mismatch": {
+    "differing_worlds_that_carry_it": 5
+   },
+   "pis_cofins_ineligible_credit": {
+    "differing_worlds_that_carry_it": 3
+   },
+   "scan_cutoff_delivery": {
+    "differing_worlds_that_carry_it": 2
+   },
+   "scan_ineligible_credit_desc": {
+    "differing_worlds_that_carry_it": 3
+   },
+   "scan_personal_expense": {
+    "differing_worlds_that_carry_it": 4
+   },
+   "scan_value_alteration": {
+    "differing_worlds_that_carry_it": 2
+   },
+   "unbalanced_entry": {
+    "differing_worlds_that_carry_it": 1
+   },
+   "unrecorded_nfe": {
+    "differing_worlds_that_carry_it": 13
+   }
+  },
+  "conditions": {
+   "every_ecd_revenue_figure_is_the_company_json_field_in_every_world": true,
+   "the_efd_documents_issued_by_the_company_are_the_world_json_field_in_every_world": true,
+   "the_efd_documents_issued_by_the_company_are_the_company_json_field_in_no_differing_world": true,
+   "no_ecd_revenue_figure_is_the_world_json_field_in_a_differing_world": true
+  }
+ },
+ "census": {
+  "row_root": "results",
+  "skipped_prefixes": [
+   "results/v22/pool/",
+   "results/generated/",
+   "results/ci/",
+   "results/revenue_field_lineage/"
+  ],
+  "loss_keys": [
+   "neutral_loss",
+   "expected_loss_brl",
+   "loss_brl"
+  ],
+  "files_read": 6170,
+  "files_with_a_priced_row": 70,
+  "d151_files": [
+   "results/v2/episodes_8b.jsonl",
+   "results/v2/episodes_api.jsonl",
+   "results/v2/episodes_scripted.jsonl",
+   "results/v2/episodes_v21.jsonl",
+   "results/v2/episodes_v21_leakfree_curated.jsonl",
+   "results/v22/episodes_frontier.jsonl",
+   "results/v22/episodes_v22.jsonl"
+  ],
+  "totals": {
+   "files: not in D151": 46,
+   "files: scored by D151": 7,
+   "files: stores no revenue": 13,
+   "files: world not rebuilt here": 4,
+   "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 1740,
+   "loss_moves": 86,
+   "loss_moves_and_is_a_line_no_d151_file_holds": 32,
+   "loss_moves_and_is_in_the_d151_list": 54,
+   "of_a_world_where_the_fields_differ": 2658,
+   "priced rows: not in D151": 9506,
+   "priced rows: scored by D151": 6506,
+   "priced rows: stores no revenue": 482,
+   "priced rows: world not rebuilt here": 348,
+   "priced_rows": 16842,
+   "scored_again": 16012,
+   "store_a_revenue": 16360,
+   "store_neither_field": 0,
+   "store_no_revenue": 482,
+   "store_the_company_json_field_of_a_differing_world": 0,
+   "store_the_world_json_field": 16012,
+   "world_not_rebuilt_here": 348
+  },
+  "files": [
+   {
+    "file": "results/first_numbers.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 4,
+    "store_no_revenue": 4
+   },
+   {
+    "file": "results/qwen_eval_base_rows.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 5,
+    "store_no_revenue": 5
+   },
+   {
+    "file": "results/rollout_c2_ds_k3_30_merged.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 120,
+    "store_no_revenue": 120
+   },
+   {
+    "file": "results/rollout_c2_ds_k3_30a.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 40,
+    "store_no_revenue": 40
+   },
+   {
+    "file": "results/rollout_c2_ds_k3_30b.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 40,
+    "store_no_revenue": 40
+   },
+   {
+    "file": "results/rollout_c2_ds_k3_30c.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 40,
+    "store_no_revenue": 40
+   },
+   {
+    "file": "results/rollout_c2_h2_k3.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 20,
+    "store_no_revenue": 20
+   },
+   {
+    "file": "results/rollout_c2_h2_k3_30.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 120,
+    "store_no_revenue": 120
+   },
+   {
+    "file": "results/rollout_c2_k3.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 20,
+    "store_no_revenue": 20
+   },
+   {
+    "file": "results/rollout_c2_pro_k3.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 24,
+    "store_no_revenue": 24
+   },
+   {
+    "file": "results/rollout_pilot.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 25,
+    "store_no_revenue": 25
+   },
+   {
+    "file": "results/rollout_smoke.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 4,
+    "store_no_revenue": 4
+   },
+   {
+    "file": "results/rollout_substantive.json",
+    "kind": "stores no revenue",
+    "pools": [],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 20,
+    "store_no_revenue": 20
+   },
+   {
+    "file": "results/v2/episodes_8b.jsonl",
+    "kind": "scored by D151",
+    "pools": [
+     "legacy_v2"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 24,
+    "priced_rows": 90,
+    "scored_again": 90,
+    "store_a_revenue": 90,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 90
+   },
+   {
+    "file": "results/v2/episodes_api.jsonl",
+    "kind": "scored by D151",
+    "pools": [
+     "legacy_v2"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 187,
+    "priced_rows": 709,
+    "scored_again": 709,
+    "store_a_revenue": 709,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 709
+   },
+   {
+    "file": "results/v2/episodes_scripted.jsonl",
+    "kind": "scored by D151",
+    "pools": [
+     "legacy_v2"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "loss_moves": 18,
+    "loss_moves_and_is_a_line_no_d151_file_holds": 0,
+    "loss_moves_and_is_in_the_d151_list": 18,
+    "of_a_world_where_the_fields_differ": 144,
+    "priced_rows": 540,
+    "scored_again": 540,
+    "store_a_revenue": 540,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 540
+   },
+   {
+    "file": "results/v2/episodes_v21.jsonl",
+    "kind": "scored by D151",
+    "pools": [
+     "legacy_v2"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "loss_moves": 4,
+    "loss_moves_and_is_a_line_no_d151_file_holds": 0,
+    "loss_moves_and_is_in_the_d151_list": 4,
+    "of_a_world_where_the_fields_differ": 240,
+    "priced_rows": 900,
+    "scored_again": 900,
+    "store_a_revenue": 900,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 900
+   },
+   {
+    "file": "results/v2/episodes_v21_leakfree.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "legacy_v2"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "loss_moves": 8,
+    "loss_moves_and_is_a_line_no_d151_file_holds": 8,
+    "loss_moves_and_is_in_the_d151_list": 0,
+    "of_a_world_where_the_fields_differ": 24,
+    "priced_rows": 90,
+    "scored_again": 90,
+    "store_a_revenue": 90,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 90
+   },
+   {
+    "file": "results/v2/episodes_v21_leakfree_curated.jsonl",
+    "kind": "scored by D151",
+    "pools": [
+     "legacy_v2"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "loss_moves": 8,
+    "loss_moves_and_is_a_line_no_d151_file_holds": 0,
+    "loss_moves_and_is_in_the_d151_list": 8,
+    "of_a_world_where_the_fields_differ": 24,
+    "priced_rows": 90,
+    "scored_again": 90,
+    "store_a_revenue": 90,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 90
+   },
+   {
+    "file": "results/v22/episodes_frontier.jsonl",
+    "kind": "scored by D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 1,
+    "priced_rows": 7,
+    "scored_again": 7,
+    "store_a_revenue": 7,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 7
+   },
+   {
+    "file": "results/v22/episodes_v22.jsonl",
+    "kind": "scored by D151",
+    "pools": [
+     "legacy_v2",
+     "v22",
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "loss_moves": 24,
+    "loss_moves_and_is_a_line_no_d151_file_holds": 0,
+    "loss_moves_and_is_in_the_d151_list": 24,
+    "of_a_world_where_the_fields_differ": 626,
+    "priced_rows": 4170,
+    "scored_again": 4170,
+    "store_a_revenue": 4170,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 4170
+   },
+   {
+    "file": "results/v22/floor_shards/external/episodes_legacy_v2.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "legacy_v2"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 168,
+    "priced_rows": 630,
+    "scored_again": 630,
+    "store_a_revenue": 630,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 630
+   },
+   {
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 168,
+    "priced_rows": 1260,
+    "scored_again": 1260,
+    "store_a_revenue": 1260,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 1260
+   },
+   {
+    "file": "results/v22/floor_shards/external/episodes_v22_subtle.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 42,
+    "priced_rows": 630,
+    "scored_again": 630,
+    "store_a_revenue": 630,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 630
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/clean/shard-00-of-01.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "legacy_v2"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "loss_moves": 6,
+    "loss_moves_and_is_a_line_no_d151_file_holds": 6,
+    "loss_moves_and_is_in_the_d151_list": 0,
+    "of_a_world_where_the_fields_differ": 48,
+    "priced_rows": 180,
+    "scored_again": 180,
+    "store_a_revenue": 180,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 180
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/mild_scan/shard-00-of-01.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "legacy_v2"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "loss_moves": 6,
+    "loss_moves_and_is_a_line_no_d151_file_holds": 6,
+    "loss_moves_and_is_in_the_d151_list": 0,
+    "of_a_world_where_the_fields_differ": 48,
+    "priced_rows": 180,
+    "scored_again": 180,
+    "store_a_revenue": 180,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 180
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/noisy_scan/shard-00-of-01.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "legacy_v2"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "loss_moves": 6,
+    "loss_moves_and_is_a_line_no_d151_file_holds": 6,
+    "loss_moves_and_is_in_the_d151_list": 0,
+    "of_a_world_where_the_fields_differ": 48,
+    "priced_rows": 180,
+    "scored_again": 180,
+    "store_a_revenue": 180,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 180
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "loss_moves": 2,
+    "loss_moves_and_is_a_line_no_d151_file_holds": 2,
+    "loss_moves_and_is_in_the_d151_list": 0,
+    "of_a_world_where_the_fields_differ": 48,
+    "priced_rows": 360,
+    "scored_again": 360,
+    "store_a_revenue": 360,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 360
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "loss_moves": 2,
+    "loss_moves_and_is_a_line_no_d151_file_holds": 2,
+    "loss_moves_and_is_in_the_d151_list": 0,
+    "of_a_world_where_the_fields_differ": 48,
+    "priced_rows": 360,
+    "scored_again": 360,
+    "store_a_revenue": 360,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 360
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "loss_moves": 2,
+    "loss_moves_and_is_a_line_no_d151_file_holds": 2,
+    "loss_moves_and_is_in_the_d151_list": 0,
+    "of_a_world_where_the_fields_differ": 48,
+    "priced_rows": 360,
+    "scored_again": 360,
+    "store_a_revenue": 360,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 360
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22_subtle/clean/shard-00-of-01.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 12,
+    "priced_rows": 180,
+    "scored_again": 180,
+    "store_a_revenue": 180,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 180
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22_subtle/mild_scan/shard-00-of-01.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 12,
+    "priced_rows": 180,
+    "scored_again": 180,
+    "store_a_revenue": 180,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 180
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22_subtle/noisy_scan/shard-00-of-01.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 12,
+    "priced_rows": 180,
+    "scored_again": 180,
+    "store_a_revenue": 180,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 180
+   },
+   {
+    "file": "results/v22/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 1,
+    "priced_rows": 7,
+    "scored_again": 7,
+    "store_a_revenue": 7,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 7
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-00-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 3,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-01-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 4,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 0,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-03-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 1,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-00-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 3,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 4,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 0,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-03-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 1,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-00-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 3,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 4,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-02-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 0,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-03-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 1,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 3,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-01-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 4,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-02-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 0,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-03-of-04.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 1,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22_subtle/clean/agent_v2_fixed+glm-flash/shard-00-of-02.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 0,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/glm_agent_shards/v22_subtle/clean/agent_v2_fixed+glm-flash/shard-01-of-02.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 2,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "legacy_v2",
+     "v22",
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 1740,
+    "of_a_world_where_the_fields_differ": 268,
+    "priced_rows": 1740,
+    "scored_again": 1740,
+    "store_a_revenue": 1740,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 1740
+   },
+   {
+    "file": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 3,
+    "priced_rows": 19,
+    "scored_again": 19,
+    "store_a_revenue": 19,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 19
+   },
+   {
+    "file": "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/shard-00-of-02.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 0,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-02.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 2,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash/shard-00-of-02.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 0,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-02.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 2,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-00-of-02.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 0,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-01-of-02.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 2,
+    "priced_rows": 15,
+    "scored_again": 15,
+    "store_a_revenue": 15,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 15
+   },
+   {
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 40,
+    "priced_rows": 300,
+    "scored_again": 300,
+    "store_a_revenue": 300,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 300
+   },
+   {
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_subtle.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 10,
+    "priced_rows": 150,
+    "scored_again": 150,
+    "store_a_revenue": 150,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 150
+   },
+   {
+    "file": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22",
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 20,
+    "priced_rows": 180,
+    "scored_again": 180,
+    "store_a_revenue": 180,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 180
+   },
+   {
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 128,
+    "priced_rows": 960,
+    "scored_again": 960,
+    "store_a_revenue": 960,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 960
+   },
+   {
+    "file": "results/v22/vlm_ocr_shards/episodes_subtle.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "v22_subtle"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 32,
+    "priced_rows": 480,
+    "scored_again": 480,
+    "store_a_revenue": 480,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 480
+   },
+   {
+    "file": "results/v22/vlm_ocr_shards/legacy_v21/episodes_legacy_v21.jsonl",
+    "kind": "not in D151",
+    "pools": [
+     "legacy_v2"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "of_a_world_where_the_fields_differ": 144,
+    "priced_rows": 540,
+    "scored_again": 540,
+    "store_a_revenue": 540,
+    "store_neither_field": 0,
+    "store_the_company_json_field_of_a_differing_world": 0,
+    "store_the_world_json_field": 540
+   },
+   {
+    "file": "results/v3_overlay/replicate/shards/v3ov_control/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl",
+    "kind": "world not rebuilt here",
+    "pools": [
+     "v3ov_control"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 116,
+    "store_a_revenue": 116,
+    "world_not_rebuilt_here": 116
+   },
+   {
+    "file": "results/v3_overlay/replicate/shards/v3ov_overlay/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl",
+    "kind": "world not rebuilt here",
+    "pools": [
+     "v3ov_overlay"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 116,
+    "store_a_revenue": 116,
+    "world_not_rebuilt_here": 116
+   },
+   {
+    "file": "results/v3_overlay/shards/v3ov_control/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl",
+    "kind": "world not rebuilt here",
+    "pools": [
+     "v3ov_control"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 58,
+    "store_a_revenue": 58,
+    "world_not_rebuilt_here": 58
+   },
+   {
+    "file": "results/v3_overlay/shards/v3ov_overlay/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl",
+    "kind": "world not rebuilt here",
+    "pools": [
+     "v3ov_overlay"
+    ],
+    "lines_that_are_a_copy_of_a_line_in_a_file_d151_scored": 0,
+    "priced_rows": 58,
+    "store_a_revenue": 58,
+    "world_not_rebuilt_here": 58
+   }
+  ],
+  "moved_rows_outside_the_d151_files": [
+   {
+    "file": "results/v2/episodes_v21_leakfree.jsonl",
+    "line": 1265,
+    "pool": "legacy_v2",
+    "seed": 501,
+    "noise": "clean",
+    "arm": "agent_v1+glm-flash",
+    "difference_brl": "-84.85",
+    "line_sha256": "94cecf20ec4b",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v2/episodes_v21_leakfree.jsonl",
+    "line": 1266,
+    "pool": "legacy_v2",
+    "seed": 501,
+    "noise": "clean",
+    "arm": "agent_v1+glm-flash",
+    "difference_brl": "-84.85",
+    "line_sha256": "0f74946637d1",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v2/episodes_v21_leakfree.jsonl",
+    "line": 1267,
+    "pool": "legacy_v2",
+    "seed": 501,
+    "noise": "clean",
+    "arm": "agent_v1+glm-flash",
+    "difference_brl": "-84.85",
+    "line_sha256": "6da3c46be763",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v2/episodes_v21_leakfree.jsonl",
+    "line": 1270,
+    "pool": "legacy_v2",
+    "seed": 503,
+    "noise": "clean",
+    "arm": "agent_v1+glm-flash",
+    "difference_brl": "-360.48",
+    "line_sha256": "77eb426a5ad6",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v2/episodes_v21_leakfree.jsonl",
+    "line": 1272,
+    "pool": "legacy_v2",
+    "seed": 503,
+    "noise": "clean",
+    "arm": "agent_v1+glm-flash",
+    "difference_brl": "-360.48",
+    "line_sha256": "d35ee6671a2d",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v2/episodes_v21_leakfree.jsonl",
+    "line": 1273,
+    "pool": "legacy_v2",
+    "seed": 503,
+    "noise": "clean",
+    "arm": "agent_v1+glm-flash",
+    "difference_brl": "-360.48",
+    "line_sha256": "107e60f19abc",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v2/episodes_v21_leakfree.jsonl",
+    "line": 1338,
+    "pool": "legacy_v2",
+    "seed": 525,
+    "noise": "clean",
+    "arm": "agent_v1+glm-flash",
+    "difference_brl": "-604.31",
+    "line_sha256": "48fee2395fe3",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v2/episodes_v21_leakfree.jsonl",
+    "line": 1340,
+    "pool": "legacy_v2",
+    "seed": 525,
+    "noise": "clean",
+    "arm": "agent_v1+glm-flash",
+    "difference_brl": "-604.31",
+    "line_sha256": "b6c40836128c",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/clean/shard-00-of-01.jsonl",
+    "line": 1,
+    "pool": "legacy_v2",
+    "seed": 501,
+    "noise": "clean",
+    "arm": "file_as_is",
+    "difference_brl": "-84.85",
+    "line_sha256": "aabc0e7c3a69",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/clean/shard-00-of-01.jsonl",
+    "line": 2,
+    "pool": "legacy_v2",
+    "seed": 501,
+    "noise": "clean",
+    "arm": "flag_everything",
+    "difference_brl": "-84.85",
+    "line_sha256": "c1342d0e1984",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/clean/shard-00-of-01.jsonl",
+    "line": 13,
+    "pool": "legacy_v2",
+    "seed": 503,
+    "noise": "clean",
+    "arm": "file_as_is",
+    "difference_brl": "-360.48",
+    "line_sha256": "c55bcdc33b7f",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/clean/shard-00-of-01.jsonl",
+    "line": 14,
+    "pool": "legacy_v2",
+    "seed": 503,
+    "noise": "clean",
+    "arm": "flag_everything",
+    "difference_brl": "-360.48",
+    "line_sha256": "533f15639747",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/clean/shard-00-of-01.jsonl",
+    "line": 145,
+    "pool": "legacy_v2",
+    "seed": 525,
+    "noise": "clean",
+    "arm": "file_as_is",
+    "difference_brl": "-604.31",
+    "line_sha256": "b542034ef3b2",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/clean/shard-00-of-01.jsonl",
+    "line": 146,
+    "pool": "legacy_v2",
+    "seed": 525,
+    "noise": "clean",
+    "arm": "flag_everything",
+    "difference_brl": "-604.31",
+    "line_sha256": "9273342b666a",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/mild_scan/shard-00-of-01.jsonl",
+    "line": 1,
+    "pool": "legacy_v2",
+    "seed": 501,
+    "noise": "mild_scan",
+    "arm": "file_as_is",
+    "difference_brl": "-84.85",
+    "line_sha256": "e438c2369771",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/mild_scan/shard-00-of-01.jsonl",
+    "line": 2,
+    "pool": "legacy_v2",
+    "seed": 501,
+    "noise": "mild_scan",
+    "arm": "flag_everything",
+    "difference_brl": "-84.85",
+    "line_sha256": "23c5782612d9",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/mild_scan/shard-00-of-01.jsonl",
+    "line": 13,
+    "pool": "legacy_v2",
+    "seed": 503,
+    "noise": "mild_scan",
+    "arm": "file_as_is",
+    "difference_brl": "-360.48",
+    "line_sha256": "f6bcfc11659d",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/mild_scan/shard-00-of-01.jsonl",
+    "line": 14,
+    "pool": "legacy_v2",
+    "seed": 503,
+    "noise": "mild_scan",
+    "arm": "flag_everything",
+    "difference_brl": "-360.48",
+    "line_sha256": "d08f981ea3fe",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/mild_scan/shard-00-of-01.jsonl",
+    "line": 145,
+    "pool": "legacy_v2",
+    "seed": 525,
+    "noise": "mild_scan",
+    "arm": "file_as_is",
+    "difference_brl": "-604.31",
+    "line_sha256": "c9e35f572f78",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/mild_scan/shard-00-of-01.jsonl",
+    "line": 146,
+    "pool": "legacy_v2",
+    "seed": 525,
+    "noise": "mild_scan",
+    "arm": "flag_everything",
+    "difference_brl": "-604.31",
+    "line_sha256": "9d0f70c6f4f2",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/noisy_scan/shard-00-of-01.jsonl",
+    "line": 1,
+    "pool": "legacy_v2",
+    "seed": 501,
+    "noise": "noisy_scan",
+    "arm": "file_as_is",
+    "difference_brl": "-84.85",
+    "line_sha256": "13c4d46ea54f",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/noisy_scan/shard-00-of-01.jsonl",
+    "line": 2,
+    "pool": "legacy_v2",
+    "seed": 501,
+    "noise": "noisy_scan",
+    "arm": "flag_everything",
+    "difference_brl": "-84.85",
+    "line_sha256": "810aa41217cf",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/noisy_scan/shard-00-of-01.jsonl",
+    "line": 13,
+    "pool": "legacy_v2",
+    "seed": 503,
+    "noise": "noisy_scan",
+    "arm": "file_as_is",
+    "difference_brl": "-360.48",
+    "line_sha256": "f6d45b845bba",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/noisy_scan/shard-00-of-01.jsonl",
+    "line": 14,
+    "pool": "legacy_v2",
+    "seed": 503,
+    "noise": "noisy_scan",
+    "arm": "flag_everything",
+    "difference_brl": "-360.48",
+    "line_sha256": "67ca5df981dd",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/noisy_scan/shard-00-of-01.jsonl",
+    "line": 145,
+    "pool": "legacy_v2",
+    "seed": 525,
+    "noise": "noisy_scan",
+    "arm": "file_as_is",
+    "difference_brl": "-604.31",
+    "line_sha256": "a4acc42b9c84",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/legacy_v2/noisy_scan/shard-00-of-01.jsonl",
+    "line": 146,
+    "pool": "legacy_v2",
+    "seed": 525,
+    "noise": "noisy_scan",
+    "arm": "flag_everything",
+    "difference_brl": "-604.31",
+    "line_sha256": "c746148156bf",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "line": 343,
+    "pool": "v22",
+    "seed": 658,
+    "noise": "clean",
+    "arm": "file_as_is",
+    "difference_brl": "1.74",
+    "line_sha256": "42eb37b2318b",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "line": 344,
+    "pool": "v22",
+    "seed": 658,
+    "noise": "clean",
+    "arm": "flag_everything",
+    "difference_brl": "1.74",
+    "line_sha256": "bb07693823fc",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "line": 343,
+    "pool": "v22",
+    "seed": 658,
+    "noise": "mild_scan",
+    "arm": "file_as_is",
+    "difference_brl": "1.74",
+    "line_sha256": "3934bc5fa6db",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "line": 344,
+    "pool": "v22",
+    "seed": 658,
+    "noise": "mild_scan",
+    "arm": "flag_everything",
+    "difference_brl": "1.74",
+    "line_sha256": "7b6a8bc9fd5e",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "line": 343,
+    "pool": "v22",
+    "seed": 658,
+    "noise": "noisy_scan",
+    "arm": "file_as_is",
+    "difference_brl": "1.74",
+    "line_sha256": "6124781a190c",
+    "a_line_no_d151_file_holds": true
+   },
+   {
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "line": 344,
+    "pool": "v22",
+    "seed": 658,
+    "noise": "noisy_scan",
+    "arm": "flag_everything",
+    "difference_brl": "1.74",
+    "line_sha256": "c0f43508d322",
+    "a_line_no_d151_file_holds": true
+   }
+  ],
+  "moved_lines_no_d151_file_holds": 32,
+  "moved_lines_no_d151_file_holds_by_file": {
+   "results/v2/episodes_v21_leakfree.jsonl": 8,
+   "results/v22/floor_shards/inworld/legacy_v2/clean/shard-00-of-01.jsonl": 6,
+   "results/v22/floor_shards/inworld/legacy_v2/mild_scan/shard-00-of-01.jsonl": 6,
+   "results/v22/floor_shards/inworld/legacy_v2/noisy_scan/shard-00-of-01.jsonl": 6,
+   "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl": 2,
+   "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl": 2,
+   "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl": 2
+  },
+  "conditions": {
+   "no_row_stores_the_company_json_field_of_a_differing_world": true,
+   "every_row_of_a_rebuilt_world_stores_the_world_json_field": true,
+   "every_d151_moved_row_is_found_again": true,
+   "every_row_that_moves_in_a_d151_file_is_in_the_d151_list": true
+  }
+ },
+ "v1": {
+  "files": [
+   "results/first_numbers.json",
+   "results/qwen_eval_base_rows.json",
+   "results/rollout_c2_ds_k3_30_merged.json",
+   "results/rollout_c2_ds_k3_30a.json",
+   "results/rollout_c2_ds_k3_30b.json",
+   "results/rollout_c2_ds_k3_30c.json",
+   "results/rollout_c2_h2_k3.json",
+   "results/rollout_c2_h2_k3_30.json",
+   "results/rollout_c2_k3.json",
+   "results/rollout_c2_pro_k3.json",
+   "results/rollout_pilot.json",
+   "results/rollout_smoke.json",
+   "results/rollout_substantive.json"
+  ],
+  "priced_rows": 482,
+  "rows_that_name_a_world": 477,
+  "rows_that_store_their_defects": 0,
+  "rows_that_store_their_matched_defects": 477,
+  "worlds_named": 40,
+  "stored_losses_looked_for": 41,
+  "sources_tried": {
+   "head": {
+    "builds_tried": 1800,
+    "worlds_identified": []
+   },
+   "prereg-v2": {
+    "builds_tried": 1800,
+    "worlds_identified": []
+   }
+  },
+  "tags_that_carry_a_generator": [
+   "prereg-v2",
+   "v2.1-corrected-artifacts"
+  ],
+  "tags": [
+   "prereg-v1",
+   "prereg-v2",
+   "v2.1-corrected-artifacts"
+  ],
+  "any_world_identified": false,
+  "search": "the default build of the seed, then every pair of one substantive and one other non-scan class; a hit is a build whose summed miss prices on either field equal a stored loss of the arm that misses everything"
+ },
+ "reversibility": {
+  "scratch_copy": "src/, scripts/run_v2_ablation.py, CONTRACTS.md (the D136 variant builder)",
+  "files_in_the_copy": 55,
+  "patches": {
+   "01_mechanism.patch": {
+    "files": [
+     "scripts/run_v2_ablation.py",
+     "src/malha/cli.py",
+     "src/malha/eval/revenue.py"
+    ],
+    "lines_added": 82,
+    "lines_removed": 17,
+    "sha256": "0be6748d7a29"
+   },
+   "02_option_C_defaults.patch": {
+    "files": [
+     "src/malha/eval/revenue.py"
+    ],
+    "lines_added": 2,
+    "lines_removed": 1,
+    "sha256": "7ea5c3a086ca"
+   },
+   "02_option_W_defaults.patch": {
+    "files": [
+     "src/malha/eval/revenue.py"
+    ],
+    "lines_added": 2,
+    "lines_removed": 1,
+    "sha256": "a359abb00a55"
+   },
+   "contracts_option_B.patch": {
+    "files": [
+     "CONTRACTS.md"
+    ],
+    "lines_added": 13,
+    "lines_removed": 0,
+    "sha256": "df17c4c8ec19"
+   },
+   "contracts_option_C.patch": {
+    "files": [
+     "CONTRACTS.md"
+    ],
+    "lines_added": 12,
+    "lines_removed": 0,
+    "sha256": "4c4f2cb25b93"
+   },
+   "contracts_option_W.patch": {
+    "files": [
+     "CONTRACTS.md"
+    ],
+    "lines_added": 12,
+    "lines_removed": 0,
+    "sha256": "e911c6b2cb44"
+   }
+  },
+  "options": {
+   "B": {
+    "patches_in_order": [
+     "01_mechanism.patch",
+     "contracts_option_B.patch"
+    ],
+    "files_changed": [
+     "CONTRACTS.md",
+     "scripts/run_v2_ablation.py",
+     "src/malha/cli.py",
+     "src/malha/eval/revenue.py"
+    ],
+    "files_created": [
+     "src/malha/eval/revenue.py"
+    ],
+    "lines_added": 95,
+    "lines_removed": 17,
+    "every_patch_reverses": true,
+    "tree_after_reversal_is_byte_identical_to_the_start": true,
+    "the_created_file_is_gone_after_reversal": true,
+    "default_rows_byte_identical_to_the_frozen_source_per_d136": {
+     "malha_eval_default_output_identical_to_frozen": true,
+     "runner_default_rows_identical_to_frozen": true
+    }
+   },
+   "W": {
+    "patches_in_order": [
+     "01_mechanism.patch",
+     "02_option_W_defaults.patch",
+     "contracts_option_W.patch"
+    ],
+    "files_changed": [
+     "CONTRACTS.md",
+     "scripts/run_v2_ablation.py",
+     "src/malha/cli.py",
+     "src/malha/eval/revenue.py"
+    ],
+    "files_created": [
+     "src/malha/eval/revenue.py"
+    ],
+    "lines_added": 96,
+    "lines_removed": 18,
+    "every_patch_reverses": true,
+    "tree_after_reversal_is_byte_identical_to_the_start": true,
+    "the_created_file_is_gone_after_reversal": true,
+    "default_rows_byte_identical_to_the_frozen_source_per_d136": {
+     "malha_eval_default_output_identical_to_frozen": false,
+     "runner_default_rows_identical_to_frozen": true
+    }
+   },
+   "C": {
+    "patches_in_order": [
+     "01_mechanism.patch",
+     "02_option_C_defaults.patch",
+     "contracts_option_C.patch"
+    ],
+    "files_changed": [
+     "CONTRACTS.md",
+     "scripts/run_v2_ablation.py",
+     "src/malha/cli.py",
+     "src/malha/eval/revenue.py"
+    ],
+    "files_created": [
+     "src/malha/eval/revenue.py"
+    ],
+    "lines_added": 96,
+    "lines_removed": 18,
+    "every_patch_reverses": true,
+    "tree_after_reversal_is_byte_identical_to_the_start": true,
+    "the_created_file_is_gone_after_reversal": true,
+    "default_rows_byte_identical_to_the_frozen_source_per_d136": {
+     "malha_eval_default_output_identical_to_frozen": true,
+     "runner_default_rows_identical_to_frozen": false
+    }
+   }
+  },
+  "staged": {
+   "W": {
+    "stage_2_patches": [
+     "02_option_W_defaults.patch",
+     "contracts_option_W.patch"
+    ],
+    "stage_1_tree_is_option_B": true,
+    "stage_2_applies_on_stage_1": true,
+    "stage_2_tree_is_the_direct_option": true,
+    "source_files_stage_2_changes": [
+     "src/malha/eval/revenue.py"
+    ],
+    "source_lines_stage_2_changes": 2,
+    "undoing_stage_2_gives_stage_1_byte_identical": true
+   },
+   "C": {
+    "stage_2_patches": [
+     "02_option_C_defaults.patch",
+     "contracts_option_C.patch"
+    ],
+    "stage_1_tree_is_option_B": true,
+    "stage_2_applies_on_stage_1": true,
+    "stage_2_tree_is_the_direct_option": true,
+    "source_files_stage_2_changes": [
+     "src/malha/eval/revenue.py"
+    ],
+    "source_lines_stage_2_changes": 2,
+    "undoing_stage_2_gives_stage_1_byte_identical": true
+   }
+  },
+  "W_to_C_without_removing_the_mechanism_gives_direct_C": true,
+  "committed_files_that_pin_an_edited_file": {
+   "src/malha/cli.py": 3,
+   "scripts/run_v2_ablation.py": 4,
+   "CONTRACTS.md": 6
+  },
+  "conditions": {
+   "every_option_reverses_to_a_byte_identical_tree": true,
+   "the_staged_order_gives_the_direct_tree": true,
+   "stage_2_is_undone_alone": true,
+   "stage_1_default_rows_are_byte_identical_per_d136": true
+  }
+ },
+ "reading": {
+  "conditions": {
+   "census: every_d151_moved_row_is_found_again": true,
+   "census: every_row_of_a_rebuilt_world_stores_the_world_json_field": true,
+   "census: every_row_that_moves_in_a_d151_file_is_in_the_d151_list": true,
+   "census: no_row_stores_the_company_json_field_of_a_differing_world": true,
+   "draft: every_option_reverses_to_a_byte_identical_tree": true,
+   "draft: stage_1_default_rows_are_byte_identical_per_d136": true,
+   "draft: stage_2_is_undone_alone": true,
+   "draft: the_staged_order_gives_the_direct_tree": true,
+   "filings: every_ecd_revenue_figure_is_the_company_json_field_in_every_world": true,
+   "filings: no_ecd_revenue_figure_is_the_world_json_field_in_a_differing_world": true,
+   "filings: the_efd_documents_issued_by_the_company_are_the_company_json_field_in_no_differing_world": true,
+   "filings: the_efd_documents_issued_by_the_company_are_the_world_json_field_in_every_world": true,
+   "legal: the article names a file or record for the base": false,
+   "legal: the page is the one the D101 report read": true,
+   "v1: a world of the v1 tables is identified": false
+  },
+  "the_two_fields_are_the_two_filings": true,
+  "what_the_lineage_changes": "The choice between the fields is the choice between the revenue the EFD-Contribuicoes documents sum to and the revenue the ECD ledger shows. Both are in a filed file.",
+  "decided": false,
+  "evidence_that_is_insufficient": [
+   "Which filing's revenue the article means when the two filings of one period disagree. A legal judgment; no tax professional reviewed this, and no measurement here bears on it.",
+   "The legal definition of the term the article uses. None was read into the tree.",
+   "Whether the base of a fine on one filing is read from that filing or from the taxpayer's revenue however established. The article's wording is quoted in section 1 and is not interpreted.",
+   "The v1 tables. Their rows store no revenue and no defect list, and no source the tree can build from gives a world whose miss prices equal a stored loss; they cannot be scored on the other field, and no bound on their move is given.",
+   "Rows of a pool this script does not rebuild (the overlay pools). They store a revenue; which field it is was not compared.",
+   "The staged draft on anything but a scratch copy: no suite was run on a patched tree, and stage 1's byte-identical default is D136's measurement on one world.",
+   "Readers the draft does not route (D136, section 3). A label is a record; it does not make a reader use the field it names."
+  ]
+ }
+}

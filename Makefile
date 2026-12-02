@@ -22,7 +22,7 @@
         revenue-field revenue-field-check \
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
-        h5-depth h5-depth-check \
+        h5-depth h5-depth-check h5-depth-chain-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
@@ -102,6 +102,9 @@ h5-depth:  ## D126 (wave-7 lane h5-dateformat-semantic-decomposition): POST HOC,
 
 h5-depth-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes
 	uv run python scripts/posthoc_h5_depth.py --check
+
+h5-depth-chain-check:  ## D131 (wave-8 lane h5-depth-rebuild-integration): the D126 script is one step of scripts/rebuild_v22.sh, after every step whose output it reads; its inputs are the files the artifact was built from; WRITERS.json names it the one writer of its five outputs; writes nothing; REBUILD=1 also rebuilds the outputs in memory and compares
+	uv run python scripts/check_h5_depth_chain.py $(if $(REBUILD),--rebuild)
 
 oracle-converse:  ## D119: the oracle gate asked in the other direction; needs the pool worlds: make oracle-converse POOL=<dir>
 	@uv run python scripts/posthoc_oracle_converse.py run --pool $(POOL)

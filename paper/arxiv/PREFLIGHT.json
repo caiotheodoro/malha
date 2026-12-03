@@ -601,22 +601,12 @@
       "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
       "detail": {
         "release/hf-v2.2": {
-          "paper_changed_since": [
-            "paper/arxiv/MANIFEST.json",
-            "paper/malha.pdf",
-            "paper/malha_v22_draft.pdf",
-            "paper/tables/provenance_macros.tex"
-          ],
-          "source_commit": "21ff160c3f2bed6cafe2c4ee8df1402003776086"
+          "paper_changed_since": [],
+          "source_commit": "3f3f50ae5540cab4813849d7343f7fcff7b7d65c"
         },
         "release/v22-exploratory": {
-          "paper_changed_since": [
-            "paper/arxiv/MANIFEST.json",
-            "paper/malha.pdf",
-            "paper/malha_v22_draft.pdf",
-            "paper/tables/provenance_macros.tex"
-          ],
-          "source_commit": "21ff160c3f2bed6cafe2c4ee8df1402003776086"
+          "paper_changed_since": [],
+          "source_commit": "3f3f50ae5540cab4813849d7343f7fcff7b7d65c"
         }
       },
       "group": "package",

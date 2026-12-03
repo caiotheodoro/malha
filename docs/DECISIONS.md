@@ -14009,3 +14009,92 @@ their zips with `writestr` under a name as before and
 falls between a listing and a download. Nothing outside `tests/` and this
 entry was changed, so a reversal moves no record; it does change files
 outside `results/ci/` and so restarts the D107 order.
+
+## D192 (wave-13 lane `third-party-final-head-evidence`) — POST HOC: the local final-head rows get a way out of the git directory: an export a third party can read against the commit in any clone, and a tracked store that only a descendant commit may add to and no commit may edit; the two local runs of the wave-12 head are stored that way; the gate reads neither; a consistent bundle does not show that a run took place (2026-12-03)
+
+Post hoc, tooling and evidence about a commit that is already closed. No
+frozen file is edited, no episode is run or rescored, and no registered
+point, interval, decision or status changes. Every path added is under
+`results/ci/`, `tests/`, `docs/` or is the Makefile. Numbers are not
+repeated here; they are in the stored bundles and in
+`results/ci/final_head_local/REHEARSAL.json`.
+
+- **What it answers.** The wave-12 verifier report, not blocking, 5: the
+  rows `make final-head-tests-run` and `-observe` write (D168) are in the
+  git directory of the clone that made them, no third party can read them,
+  and a tracked copy of the run of `62cec51bc` can only come with a later
+  commit. This is that later commit, and a rule for the next ones.
+- **Export.** `results/ci/final_head_export.py export` writes one file
+  outside the tree: the rows file of a commit byte for byte and, in place
+  of the JUnit report, the id and outcome of every case, sorted. The report
+  itself is not copied (it carries a host name and timings), and the text
+  between the brackets of a parametrised id is replaced by a hash of it,
+  because tests of the privacy and key gates are parametrised with strings
+  those gates refuse; the first export without that mask was refused by
+  both gates and was not committed. Rows cut short, or of another commit,
+  are not exported.
+- **Import.** `verify` runs in any clone that holds the commit and writes
+  nothing. It recomputes: the rows are the bytes hashed; each row names
+  the commit and the tree git gives for it; the contents hash; each
+  verdict from the row's own fields; that a row called full has the
+  command of the test tier and no pytest variable; that the case list has
+  the counts and failing names of the row it belongs to; that every
+  receipt in the clone's tree about the same contents collected the same
+  number. Given the output of `pytest --collect-only` in a checkout of the
+  commit, the case ids must be the ids collected.
+- **What it does not show.** That the run took place. A local row is a
+  statement by whoever ran the suite; a bundle that fits the commit can
+  still have been typed. `verify` says so on every call, the bundle says
+  so in its first field, and the `said_by` text is typed at export and
+  checked by nothing. The run a reader can check without trusting anyone
+  here is still the hosted one.
+- **Tracked store, and the two rules kept.** `store` copies a consistent
+  bundle to `results/ci/final_head_local/<commit>/<16 hex of the SHA-256
+  of the file>.json`. No self-receipt: only rows of HEAD or of an ancestor
+  are stored, and `check` fails a file whose adding commit is not a strict
+  descendant of the commit the rows are about; the commit that carries a
+  bundle is another head with rows of its own to earn. Append-only: a file
+  is named by its bytes, is not replaced, and `check` fails when any
+  commit in the history of the directory modified or removed one, also
+  after the bytes were put back. The gate of D168 is unchanged and reads
+  neither the store nor a bundle, and nothing here writes a row: an
+  imported row opens no gate, which a test holds on the text of both
+  scripts and in a scratch clone.
+- **What is stored.** Two bundles of `62cec51bc`, the wave-12 head: the
+  rows of the integrator's clone (a local run and the hosted observation)
+  and the row of the verifier's clone (a local run). This lane copied both
+  from the git directories of those clones on the shared machine, read
+  only, and did not run the suite. Both verify as consistent and green,
+  and their case lists are equal. The ids were collected once by this lane
+  in a checkout of that commit and are the case ids of both; the record
+  carries the hash of that list, and the list itself is not in the tree,
+  so a reader who wants more than the hash collects again.
+- **Rehearsal.** `rehearse` reads each stored bundle in a scratch clone at
+  its commit (shared objects, only the store checked out), with one
+  changed copy per rule of `verify`, then stores, commits and checks it
+  there with one step per rule of the store. Every changed copy and every
+  forbidden step was refused, and the scratch clone's gate stayed shut
+  after the import. `rehearse --check` gives the committed record again.
+  It did not at first: a `--check` run in a shell whose environment named
+  a git author said the record was stale, because the scratch commits took
+  that name and the record quotes one of their hashes. The script now sets
+  the names in the environment of every scratch git call, a stale record
+  prints its first differing line, and the record did not change.
+- **Limits.** A shallow clone cannot read the whole history of the store
+  and says so. The receipts of the hosted run a hosted row names are
+  compared by hash with the receipts in the clone's tree and are not there
+  for `62cec51bc` (the slot holds the run commit's); `verify` notes it.
+  The failing names inside a red row are copied as written, so a red row
+  with a parameter a gate refuses would be stopped by that gate at commit
+  time, not by this script. The six Makefile targets are in no aggregate
+  gate (`validate`, `closure-verify`, the hosted tiers): adding one is the
+  integration's choice. The full suite was not run by this lane; the test
+  file of this entry and the three gates of `make privacy-gate` were.
+
+Reversal clause: delete `results/ci/final_head_export.py`, its test, the
+six Makefile targets and the section of `docs/CI-COVERAGE.md` to withdraw
+the tool. The stored bundles and the rehearsal record are then read by
+nothing; removing them is a deletion under `results/ci/` that this entry's
+own rule forbids while the tool exists, so withdraw the tool first. No
+other gate reads any of these files. A change under `tests/`, `docs/` or
+to the Makefile restarts the D107 order.

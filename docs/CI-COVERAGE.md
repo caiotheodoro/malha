@@ -302,6 +302,29 @@ under `results/ci/final_head_tests/`. A red pin that is not stored is
 pending line is not evidence. A row of a selection of tests, or of another
 command than the `test` step's, is recorded and never opens the gate.
 
+### Reading local rows from outside the clone (D192)
+
+The wave-12 verifier noted that the local rows can be read by nobody but
+the owner of the clone that made them. `results/ci/final_head_export.py`
+gives them a way out and leaves the gate as it is.
+
+| who | command | what it does |
+|---|---|---|
+| the clone that ran the suite | `make final-head-export` (`COMMIT=`, `OUT=`, `SAID_BY=`) | the rows file byte for byte and the id and outcome of every case of the JUnit report, as one file outside the tree; parameter text of an id is replaced by a hash of it |
+| anyone with a clone that holds the commit | `make final-head-export-verify BUNDLE=<file>` (`COLLECTED=<file>`) | recomputes from the file and git what can be recomputed without running a test; writes nothing; exit 0 consistent and green, 1 consistent and red, 2 not consistent, 3 the commit is not in the clone |
+| a later commit | `make final-head-export-store BUNDLE=<file>` | copies a consistent bundle to `results/ci/final_head_local/<commit>/<16 hex>.json`, once; only rows of HEAD or of an ancestor |
+| any clone | `make final-head-local-check` | each stored file is the bytes its name hashes, is consistent, was added by a strict descendant of its commit and was never modified or removed |
+| any clone | `make final-head-export-rehearsal-check` | the import and the tracked path of every stored bundle, run again in scratch clones with one changed copy or step per rule, give `results/ci/final_head_local/REHEARSAL.json` |
+
+A consistent bundle fits its commit in every part that can be recomputed.
+It does not show that the run took place: a local row is a statement by
+whoever ran the suite, and `verify` prints that each time. A stored bundle
+is about an ancestor of the commit that carries it and says nothing about
+that commit. `make final-head-tests-gate` reads the git directory of its
+own clone and neither the store nor a bundle; no command above writes a
+row. The six Makefile targets are in no aggregate gate; `tests/test_final_head_export.py`
+holds the committed store.
+
 ## Reading a skip count (D127)
 
 Two receipts of one content hash can record different numbers of skipped

@@ -13832,3 +13832,123 @@ the hosted run on GitHub.
 Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
+
+## D190 (wave-13 lane `adversarial-w12-release-scientific-audit`) — POST HOC: the wave-12 integrated head read against its verifier's report; the decision log holds conflict marker lines from two integrations, which stay and are listed, and one more is refused; the first screen of the README said the agent is not cheaper on the semantic classes where the committed split reads them for the agent, and is corrected; the cross of D183 is carried into the README and `llms.txt` beside "not wording"; the semantic reference level of D183 is read again at the lower end of its counts and no status moves; no closed head is claimed here (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no world was built, no
+provider was called, and no registered number, interval or reading changes.
+Nothing was tagged, uploaded, deposited, submitted or opened as a pull
+request. No receipt, closing record, ledger row, archived file or step of
+the D107 order is changed or run. No earlier entry of this log is edited.
+Every count and reading is a field of
+`results/audit/w12_adversarial/AUDIT.json` (written by
+`scripts/w12_adversarial_audit.py`, rendered beside it as `AUDIT.md`); no
+figure is repeated here. What was read, what was run and what was not is in
+`docs/W12_ADVERSARIAL_AUDIT.md`.
+
+- **Why.** The wave-12 verifier's verdict is ready, with no blocking
+  finding. This lane read the head as an opponent would, for what that
+  verdict does not rest on: the closing evidence, the framing of D177 to
+  D189, the H5 cross of D183, the first-read prose, and the numbers typed
+  into it.
+- **Found: conflict marker lines in this log.** Each lane entry of wave 12
+  but the last, and one entry of wave 11, is followed by a line that is the
+  base marker of a merge conflict: seven bars and the commit the lanes
+  forked from. The integrations resolved the conflicts and left that line
+  (`conflict_markers.lines`, read from the blob of the audited head, with
+  the entry each one closes). In every case only blank lines stand between
+  the marker and the next heading, so no text of an entry is inside a
+  conflict section and none was lost
+  (`every_marker_is_followed_by_blank_lines_and_a_heading`). The lines
+  stay: the log is append-only (D135), the wave-11 one is in a listed base,
+  and the wave-12 head will be one. They are noise in a file that is read
+  as the record, and no gate looked for them. `check` now refuses a marker
+  line in the log that the audited head did not hold, a copy of a known one
+  included, and any marker line in the README, `llms.txt`, the Makefile,
+  the frozen prose, `docs/*.md`, the paper sources, and the programs under
+  `scripts/`, `tests/` and `results/ci/`. An integration that resolves a
+  conflict in the log deletes all three kinds of line; the merge style that
+  writes the base section is the one that leaves this one behind.
+- **Found: one sentence of the README's first screen was wrong against the
+  committed split, to the agent's disadvantage.** It said that on the
+  semantically reworded classes the agent finds a minority of the defects
+  "and is not cheaper". `results/v22/h5_decomposition.json` reads the
+  semantic classes alone for the agent (`contrasts.semantic_classes_only`),
+  which the v2.2 section of the same README, its D150 paragraph and the
+  paper's table all say. What is not for the agent is the slice without the
+  date-format class (`contrasts.without_surface_form_class`), which is what
+  the paper's abstract and the blog say in full. The sentence has stood
+  without that condition since before wave 12, and the readability audit
+  of D185 looked for overclaim, not for the opposite. It now carries
+  the condition and the words "post hoc"; the count in it and both readings
+  are held to the file. A project that keeps the unflattering number does
+  not get to misstate the flattering one either.
+- **Found: D183 was in no first-read file.** D183 computes that "the margin
+  rests on the parser alone" is contradicted under its reference level, and
+  left the README, `llms.txt`, the blog and the paper as they were, on the
+  ground that they say nothing it contradicts. The README's v2.2 heading and
+  `llms.txt` say the margin is a date format, "not wording"; `llms.txt`
+  said it with no word that it is a reading of the mean. Read by class that is the split of
+  the mean. Read as "the wording did nothing to the floor" it is the
+  sentence D183 says the fields do not give: the rewording took the frozen
+  floor's recall on the semantic classes from all to none. One paragraph is
+  added to the README below the D150 paragraph, with no figure, each clause
+  held to a named field of `results/v22_h5_interaction/h5_interaction.json`
+  (`h5_cross_in_first_read_files.readme_clauses`), and one clause to
+  `llms.txt`. The D150 paragraph is byte for byte what it was. The heading,
+  the blog and the paper are left as written and the record says so: the
+  paper needs the PDFs and the arXiv manifest rebuilt, which is the
+  integration's; the blog's "It is not a result about wording" should take
+  the same qualification when that is done.
+- **Attacked and held: the reference level of D183 is a count on few
+  defects.** The credit is the frozen floor's recall under the original
+  wording, which is every defect found, on a number of defects per class
+  that for one class is small (`reference_level_at_the_lower_ends.classes`).
+  D183 uses the point. With each class at the lower end of an exact
+  interval for its count the credited share falls well below the whole;
+  the mean is linear in the credit, so the share is exact, and the two
+  statuses that rest on the level are read on the sweep of D183 at the grid
+  values on both sides of it. Neither moves (`statuses_that_move`). That is
+  an approximation of the interval and is said to be one: the sweep's
+  credit is uniform over the defects and nothing is resampled here. The
+  distance between that share and the grid value at which the margin's
+  reading changes is in the record and is not large; a reader who cites
+  the status should cite the level with it. `check` fails if a status
+  moves.
+- **Attacked and held, with nothing written.** The atomicity gate of D178
+  at the audited head: read rule by rule for a commit it would let through
+  (a receipt of another line, a path changed and changed back, a mode
+  change, a merge, a file under the failed-evidence prefix that a step
+  reads); none found, and `evidence_atomicity.py gate` prints ok there.
+  D177 to D189 and the wave-12 report were searched for typed result
+  figures: none found; they name fields and commits. D186's wording that wave 11 is closed on
+  the wave-12 branch: stated in the entry, the generated record and the
+  verifier's report alike. The verifier's non-blocking findings are other
+  lanes' and are not touched here.
+- **Declared after the fact.** The sentences, the fields they are held to
+  and the level of the exact interval were typed after the artifacts were
+  read. They hold this entry to the files; they predict nothing.
+- **Checked in the lane, and not.** `tests/test_w12_adversarial_audit.py`,
+  `tests/test_w10_adversarial_audit.py`,
+  `tests/test_h5_date_floor_disclosure.py` and
+  `tests/test_claim_readability_audit.py`, each whole;
+  `scripts/claim_readability_audit.py` rewrote its record, whose only
+  change is the hashes of the two prose files; the append-only gate; `ruff`
+  on the two new files. Not run, by the rule of the worker phase: the whole
+  suite, `make validate`, any tier, the D107 order, the PDFs. The two
+  targets are in no tier and not in `make validate`; adding them is the
+  integration's choice. Generated files that name the last decision entry
+  are left to the integration, as in earlier waves.
+
+Reversal clause: to withdraw the gate, delete
+`scripts/w12_adversarial_audit.py`, `results/audit/w12_adversarial/`,
+`tests/test_w12_adversarial_audit.py` and the two `w12-adversarial-audit`
+targets of the `Makefile`; nothing else reads them. To withdraw the prose,
+restore the sentence of the first screen and remove the D183 paragraph of
+`README.md` and the clause of `llms.txt`, then run
+`make claim-readability`; the first restores a sentence the committed split
+contradicts and needs an entry that says why. The marker lines are not
+removed under any reversal. Every reversal outside `results/ci/` restarts
+the D107 order.

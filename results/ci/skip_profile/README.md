@@ -26,9 +26,6 @@ Receipts run on this commit, against the profile that stands for their clone:
 
 | receipt | runner | clone | skipped in all | of the replayed tests | profile | profile skipped | same tests and reasons |
 |---|---|---|---|---|---|---|---|
-| `results/ci/github_actions_full_receipt.json` | github-actions | `hosted` | 0 | 0 | `hosted_checkout` | 0 | yes |
-| `results/ci/github_actions_receipt.json` | github-actions | `hosted` | 0 | 0 | `hosted_checkout` | 0 | yes |
-| `results/ci/validation_receipt.json` | local | `local_fresh_clone` | 6 | 6 | `commit_base_tags` | 6 | yes |
 | `results/ci/w9/github_actions_full_receipt.json` | github-actions | `hosted` | 0 | 0 | `hosted_checkout` | 0 | yes |
 | `results/ci/w9/github_actions_receipt.json` | github-actions | `hosted` | 0 | 0 | `hosted_checkout` | 0 | yes |
 | `results/ci/w9/validation_receipt.json` | local | `local_fresh_clone` | 6 | 6 | `commit_base_tags` | 6 | yes |

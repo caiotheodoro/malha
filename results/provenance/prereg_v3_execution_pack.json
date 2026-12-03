@@ -142,6 +142,24 @@
     "where": "reconstruct",
     "kind": "ref_write",
     "declared": "points refs/tags/prereg-v3 at the recorded object in a bare repository it has just initialised in an empty directory; it refuses a directory that is not empty"
+   },
+   {
+    "file": "scripts/revenue_field_migration_rehearsal.py",
+    "where": "__init__",
+    "kind": "ref_write",
+    "declared": "points the one branch of the scratch repository it has just initialised under a temporary directory at this clone's HEAD; that repository has no remote"
+   },
+   {
+    "file": "scripts/revenue_field_migration_rehearsal.py",
+    "where": "list_head",
+    "kind": "ref_write",
+    "declared": "names the scratch repository's HEAD as a made-up next integrated head, in that scratch repository only, so that the frozen-base tool can list it there"
+   },
+   {
+    "file": "scripts/revenue_field_migration_rehearsal.py",
+    "where": "drop_added_refs",
+    "kind": "ref_write",
+    "declared": "deletes the made-up integrated-head branches of the scratch repository again"
    }
   ],
   "undeclared": 0

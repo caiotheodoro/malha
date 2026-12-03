@@ -12524,6 +12524,20 @@ file is about this head, and nowhere if it is not.
   undeclared. It is declared in `SITES` of `scripts/skip_reconciliation.py`
   under the existing cause `history_absent`; no cause was added and the
   check is unchanged.
+- **One lane failed the provenance gate on its own file.** The scan of
+  D139 for a program that writes a ref named three places in
+  `scripts/revenue_field_migration_rehearsal.py` (D173): it points the one
+  branch of the scratch repository it has just initialised under a
+  temporary directory at this clone's HEAD, names that repository's HEAD as
+  a made-up next integrated head so that the frozen-base tool can list it
+  there, and deletes those names again. The rehearsal is about exactly
+  those names, so the writes were not removed. The three places are
+  declared in `DECLARED_SITES` of `scripts/prereg_v3_execution_pack.py`,
+  the table the scan was built with for a scratch repository, each with
+  what it writes and where; the scan is unchanged, and a ref write
+  anywhere else in that file is still refused. The execution pack and the
+  certificate hash that script and were rebuilt; the certificate's verdict
+  is unchanged.
 - **The rehearsal of D174 depends on the name of the branch it is built
   on, and that is stated,** as D165 stated it for D162. The rehearsal
   hashes its script, whose bytes moved with the renumbering, so it had to
@@ -12589,5 +12603,6 @@ archived). To withdraw the stored red run, revert the commit that adds
 archived wave whose red pin is not stored. To restore the mailbox literal,
 join the string pieces; the privacy gate then fails. To withdraw the
 declared skip site, delete its row; `make skip-reconcile-check` then
-refuses the site. Every reversal outside `results/ci/` restarts the D107
-order.
+refuses the site. To withdraw the three declared places, delete their
+rows; `make provenance-gate` then fails on the script of D173. Every
+reversal outside `results/ci/` restarts the D107 order.

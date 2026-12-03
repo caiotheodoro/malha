@@ -133,9 +133,12 @@ Its limits:
 - it cannot tell who wrote the decision file.
 - what stops a tag that reached the remote some other way is the postflight and the tag audit, after the fact.
 
-Programs of the tree that could send a ref or write one (read: `Makefile`, `scripts`, `.github`, `src`; not read: `tests/`, which push to scratch repositories on disk). Sites found: 1; not declared: 0.
+Programs of the tree that could send a ref or write one (read: `Makefile`, `scripts`, `.github`, `src`; not read: `tests/`, which push to scratch repositories on disk). Sites found: 4; not declared: 0.
 
 - `scripts/prereg_v3_closure.py`, `reconstruct`, `ref_write`: points refs/tags/prereg-v3 at the recorded object in a bare repository it has just initialised in an empty directory; it refuses a directory that is not empty.
+- `scripts/revenue_field_migration_rehearsal.py`, `__init__`, `ref_write`: points the one branch of the scratch repository it has just initialised under a temporary directory at this clone's HEAD; that repository has no remote.
+- `scripts/revenue_field_migration_rehearsal.py`, `list_head`, `ref_write`: names the scratch repository's HEAD as a made-up next integrated head, in that scratch repository only, so that the frozen-base tool can list it there.
+- `scripts/revenue_field_migration_rehearsal.py`, `drop_added_refs`, `ref_write`: deletes the made-up integrated-head branches of the scratch repository again.
 
 Never, forward or back:
 

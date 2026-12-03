@@ -68,6 +68,17 @@ DECLARED_SITES = {
     ("scripts/prereg_v3_closure.py", "reconstruct", "ref_write"):
         "points refs/tags/prereg-v3 at the recorded object in a bare repository it has just "
         "initialised in an empty directory; it refuses a directory that is not empty",
+    # wave-11 lane revenue-field-migration-rehearsal (D173), declared at the integration (D176):
+    # all three run in the repository the rehearsal has just initialised under a temporary
+    # directory, which has no remote and borrows this clone's objects read-only
+    ("scripts/revenue_field_migration_rehearsal.py", "__init__", "ref_write"):
+        "points the one branch of the scratch repository it has just initialised under a temporary "
+        "directory at this clone's HEAD; that repository has no remote",
+    ("scripts/revenue_field_migration_rehearsal.py", "list_head", "ref_write"):
+        "names the scratch repository's HEAD as a made-up next integrated head, in that scratch "
+        "repository only, so that the frozen-base tool can list it there",
+    ("scripts/revenue_field_migration_rehearsal.py", "drop_added_refs", "ref_write"):
+        "deletes the made-up integrated-head branches of the scratch repository again",
 }
 STATES = ("not_started", "decision_invalid", "declined", "decided_preflight_pending", "ready_to_push",
           "pushed_records_pending", "pushed_records_migrated", "inconsistent")

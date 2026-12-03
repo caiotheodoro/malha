@@ -67,8 +67,11 @@ What the lanes' evidence is and is not, as each states it:
   lanes' tests.
 
 Found by the integration in lane files, and repaired without touching a
-gate (D176): one made-up mailbox that `make privacy-gate` refuses, and one
-skip site that `make skip-reconcile-check` refused as undeclared.
+gate (D176): one made-up mailbox that `make privacy-gate` refuses, one
+skip site that `make skip-reconcile-check` refused as undeclared, and three
+ref writes of a scratch repository that `make provenance-gate` refused as
+undeclared. The last two are declared in the tables those checks read; that
+is a longer list of declared places, and D176 says what each is.
 
 ## 2. Integration changes that are no lane's
 
@@ -152,6 +155,10 @@ wave-10 verifier asked for this list):
   renumbering; rebuilt (section 2).
 - `make provenance-gate`: the decision-range macro and the tag statement,
   rebuilt after D176 was appended.
+- `make provenance-gate`: three ref writes in the scratch repository of
+  `scripts/revenue_field_migration_rehearsal.py` (D173), declared; the
+  `prereg-v3` execution pack and certificate, which hash the script that
+  holds the declarations, rebuilt (verdict unchanged, `no_push`).
 
 ## 5. Not done
 

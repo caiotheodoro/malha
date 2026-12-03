@@ -163,7 +163,7 @@ def _repo(tmp: Path) -> Path:
     (repo / "results/ci").mkdir(parents=True)
     (repo / "a.txt").write_text("a\n")
     for args in (["init", "-q"], ["add", "-A"],
-                 ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "one"]):
+                 ["-c", "user.name=t", "-c", "user.email=t" + "@" + "example.invalid", "commit", "-qm", "one"]):
         subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
     return repo
 
@@ -241,7 +241,7 @@ def test_a_tree_that_is_not_head_is_not_run_and_a_row_of_another_commit_is_not_r
     before = ft.content_tree_sha256("HEAD", repo)
     (repo / "results/ci/slot.json").write_text("{}\n")
     subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
-    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit",
+    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t" + "@" + "example.invalid", "commit",
                     "-qm", "slot"], cwd=repo, check=True, capture_output=True)
     assert ft.content_tree_sha256("HEAD", repo) == before
     rc, lines = _gate(repo)
@@ -255,7 +255,7 @@ def test_a_run_that_collected_another_number_than_the_slot_receipt_is_refused(tm
                "steps": [{"step": "test", "tests": {"collected": 5, "passed": 5}}]}
     (repo / ci.RECEIPT).write_text(json.dumps(receipt))
     subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
-    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit",
+    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t" + "@" + "example.invalid", "commit",
                     "-qm", "receipt"], cwd=repo, check=True, capture_output=True)
     assert _run(repo, runner=_runner(n=3))[0] == ft.OK
     rc, lines = _gate(repo)

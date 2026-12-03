@@ -47,6 +47,7 @@
         revenue-field-decision revenue-field-decision-check \
         revenue-field-lineage revenue-field-lineage-check \
         revenue-field-rehearsal revenue-field-rehearsal-check \
+        revenue-field-deepening revenue-field-deepening-check revenue-field-no-adoption revenue-field-adoption-gate \
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
         h5-depth h5-depth-check h5-depth-chain-check \
@@ -234,6 +235,18 @@ revenue-field-rehearsal:  ## lane revenue-field-migration-rehearsal (D173): rebu
 
 revenue-field-rehearsal-check:  ## same build; write nothing; fail unless the committed report and document are what the script writes now and nothing is applied or decided
 	@uv run python scripts/revenue_field_migration_rehearsal.py check
+
+revenue-field-deepening:  ## lane revenue-field-migration-decision-deepening (D197): rebuild results/revenue_field_deepening/deepening.json, migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json and docs/REVENUE_FIELD_DECISION_DEEPENING.md (readers, prose and training consequences; attacks on worlds built in memory; rollback and the executed decision on scratch copies; a few minutes, one process; no pool, no API, no network)
+	@uv run python scripts/revenue_field_decision_deepening.py build
+
+revenue-field-deepening-check:  ## same build; write nothing; fail unless the committed report, package and document are what the script writes now and the decision in force on this tree is no adoption
+	@uv run python scripts/revenue_field_decision_deepening.py check
+
+revenue-field-no-adoption:  ## D197: execute the decision in force on this tree (reads only); exit 0 while nothing of the D136 draft is adopted, 1 if a draft file is found applied or changed, 2 if an owner decision names an adoption (which this package does not execute)
+	@uv run python scripts/revenue_field_decision_deepening.py execute
+
+revenue-field-adoption-gate:  ## D197: exits 2 by design until an adoption is decided by the owner in a later entry; not part of validate
+	@uv run python scripts/revenue_field_decision_deepening.py adoption-gate
 
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now
 	uv run python scripts/v3_coverage_design.py build --check --workers $${WORKERS:-4}

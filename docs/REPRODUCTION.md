@@ -128,6 +128,15 @@ every registered clean world priced on each migrated tree (D173):
 `docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md`; `make revenue-field-rehearsal-check`
 rebuilds it (several minutes, two processes, no network; nothing is applied to
 the tree and the scratch repository is deleted).
+Readers, prose and training consequences of the choice, the equivalence
+assumptions run against worlds built in memory, the rollback of each option
+byte for byte on a scratch copy, and the executed decision that nothing is
+adopted (D197): `docs/REVENUE_FIELD_DECISION_DEEPENING.md`;
+`make revenue-field-deepening-check` rebuilds it (a few minutes, one process,
+no network; nothing is applied to the tree and the scratch copies are
+deleted). `make revenue-field-no-adoption` reads the tree and exits 0 while
+nothing of the draft is adopted; `make revenue-field-adoption-gate` exits 2
+by design and is in no other target.
 
 Determinism, as a property rather than a promise:
 

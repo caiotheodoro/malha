@@ -13833,7 +13833,7 @@ Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
 
-## D190 (wave-13 lane `seed521-remediation-negative-result-deepening`) — POST HOC: the engine-level correction of D182 is priced on every committed row it would move and read through the registered analysis on scratch copies; the row transform is exact for scripted rows and cannot give an agent row, whose instruction changes; no honest retroactive fix; the negative result stands; nothing is adopted (2026-12-03)
+## D198 (wave-13 lane `seed521-remediation-negative-result-deepening`) — POST HOC: the engine-level correction of D182 is priced on every committed row it would move and read through the registered analysis on scratch copies; the row transform is exact for scripted rows and cannot give an agent row, whose instruction changes; no honest retroactive fix; the negative result stands; nothing is adopted (2026-12-03)
 
 Post-freeze entry, exploratory. No frozen file is edited: nothing under
 `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`

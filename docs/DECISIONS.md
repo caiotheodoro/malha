@@ -12606,3 +12606,123 @@ declared skip site, delete its row; `make skip-reconcile-check` then
 refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
+
+## D177 (wave-12 lane `adversarial-w11-closure-release-audit`) — POST HOC: the pushed wave-11 head read against its verifier's report; the green run of the whole suite is a run of a commit that is not a closed head; neither store of a pushed head takes that run, so its receipts are stored beside the audit; the note of the closing call that was killed is kept as a byte copy; a decision file typed by a worker is read by the tools as the owner's, which is recorded; a final-head run made with an option variable of pytest set opens no gate; no closed head is claimed here (2026-12-03)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no provider was called,
+and no registered point, interval, decision or status changes. No receipt of
+the slot, closing record, ledger, outcome or archive entry is written or
+rewritten, no step of the closing order was run, and nothing was tagged,
+uploaded or decided for the owner. Counts are not typed here: they are in
+`results/audit/w11_adversarial/AUDIT.json`, rendered in `AUDIT.md` beside it,
+both written by `scripts/w11_adversarial_audit.py`.
+
+- **What was read.** `hillclimb/w11-integrated-malha` as origin holds it
+  (the commit is `AUDITED_HEAD` in the script), the wave-11 verifier's
+  report (verdict `needs-fix`, B1: the closing order stops at
+  `local_receipt`), D166 to D176, and the tools those entries add. The
+  verifier's figures that can be read from git (commits and merges since the
+  wave-10 head, files added and changed, insertions and deletions in this
+  log, the remote tags, the rows of the ledger) were read again and agree.
+- **Finding 1: the green run is not a run of a closed head.** The hosted
+  run of the pushed commit was read once through the API (`observe`) and is
+  green in both tiers by the rules of D168. The commit it names holds no
+  closing record and no outcome of wave 11, and its slot receipts are the
+  wave before's, run on another commit and about other contents. The run
+  says what the suite does at that commit. It is not evidence about any
+  commit the closing order adds afterwards, which is the rule of D168; some
+  tests assert more at a closed head than at an open one
+  (`tests/test_release_ordering.py` branches on the verdict), so the equal
+  number collected would not carry the result over either. Nothing in the
+  tree said the contrary; the record now says it from the files.
+- **Finding 2: the pushed head fits neither store.** D168 says a wave's
+  pushed head is green or red in the files, never neither. With a pin of
+  this commit held in memory only, `ci-final-head` (D145) refuses the run
+  because the slot at the commit does not reconcile with it, and
+  `final-head-tests` (D168) refuses it because it is green. An archive of
+  wave 11 with this commit as its pushed head would therefore fail
+  `make final-head-tests-check`, and a byte copy of its slot would be the
+  receipts of wave 10. No third state is added here: the repair the
+  verifier names (resume the walk to the fixed point) gives the wave a
+  closed head, which the stores take. Until then the observation and both
+  receipts are under `results/audit/w11_adversarial/head_run/`, byte for
+  byte, checked against the digests the API gave and against the commit.
+- **Finding 3: the kill of the closing call exists in one git directory.**
+  D169 turns a killed call into a row written by the next call, from a note
+  in the git directory, and states that a clone made after the kill never
+  had it. That is the present case: the ledger at the pushed commit has no
+  such row, and the note was in the git directory of the integration's
+  clone only. `results/audit/w11_adversarial/killed_call_note.json` is a
+  byte copy, read by this lane from that directory on the shared machine.
+  No commit held it, so a reader of the tree cannot check its origin, and
+  the record says so. Whoever resumes the walk in another clone copies it to
+  `<git dir>/closure-fixedpoint.call.json` before the first writing call;
+  the script of D169, unchanged, then writes the `interrupted` row. Resumed
+  without it, the outcome of wave 11 would name no kill.
+- **Finding 4: an owner's decision cannot be told from a typed file.** The
+  template of the `prereg-v3` decision says a program cannot tell who wrote
+  the file and that the commit which adds it is the owner's. In this
+  history every commit, a worker's included, carries one author and
+  committer name and none is signed, so the commit shows nothing either.
+  The control runs the tool's own check: the template as printed is
+  refused, and the same file with a name and a date typed by a worker is
+  accepted. Tried on the tree and reverted, not committed: with such a
+  file the certificate's row `owner_decision_to_push_on_file` holds and
+  what remains before `push_permitted` are steps a program runs. The same
+  kind of file is read by four more tools (the list is in the record); they
+  were not exercised. What is added is narrow, and stated as narrow:
+  `make w11-adversarial-audit-check` fails when one of the five files is in
+  the working tree and in no commit, or was added by a merge commit or
+  beside paths other than this log, and prints for a file on file that no
+  program shows the owner wrote it. It does not and cannot show authorship.
+  A decision on file is the owner's by the owner's word given outside the
+  repository; a signed commit or tag would be evidence, and asking for one
+  is the owner's choice, not made here.
+- **Finding 5: a final-head run could be made with pytest's option
+  variables set.** `final-head-tests-run` (D168) records a run as full when
+  the command is the `test` step's. `PYTEST_ADDOPTS` or `PYTEST_PLUGINS` in
+  the environment changes what that command does without changing it or the
+  tree (a plugin from outside the tree can turn a failure into a pass and
+  leave the number collected). `results/ci/final_head_tests.py` now records
+  the names of those variables when set, never the values, marks the row as
+  not full, and the gate does not read it. The gate also prints that a row
+  is a file in the git directory taken as written: a row typed by hand
+  passes, as before, and the run a later reader can check is the hosted
+  one. No gate is relaxed; `tests/test_final_head_tests.py` passes
+  unchanged.
+- **What changes in D168, stated.** A local run with one of the two
+  variables set was a full row and is not one now. Rows already written
+  have no such field and are read as before.
+- **Evidence, and its limit.** `tests/test_w11_adversarial_audit.py`: the
+  record is rebuilt and compared, each finding is asserted from the record,
+  the owner-file rule is run in scratch repositories both ways, and the run
+  with a variable set is shown to open no gate while the same run without
+  it does. Run in the lane: that file, `tests/test_final_head_tests.py`,
+  and the static checks the entry's commit message lists. Not run, by the
+  rule of the worker phase: the whole suite, `make validate`, any tier of
+  `scripts/ci_validate.py`, `make writers-check`, any step of the closing
+  order. The decision-range macro, the tag statement and the PDFs that
+  carry it are not rebuilt in a lane; the integration rebuilds them, and
+  `make provenance-gate` says so on this lane's head until then.
+- **What stays open.** The wave-11 head is not closed and this lane does
+  not close it. The `test` step of `scripts/ci_validate.py` reads the same
+  two variables and is not changed (it is source outside this lane's
+  reach of a small correction; hosted jobs set neither). The four other
+  owner-decision tools have no control here. The record is about one
+  commit: when the branch moves, it stays a statement about that commit.
+
+The number of this entry appears in `scripts/w11_adversarial_audit.py`
+(`DECISION` and the docstring), `results/ci/final_head_tests.py` (comments),
+the `Makefile`, `tests/test_w11_adversarial_audit.py` and the generated
+record; an integration that renumbers it changes those and rebuilds the
+record.
+
+Reversal clause: revert this lane's commits. A final-head run with an
+option variable set is then a full row again, the gate prints no sentence
+about rows, and the two make targets, the script, its test and
+`results/audit/w11_adversarial/` are gone; the stored observation, receipts
+and note are observations and may be kept without the script. The reversal
+touches `results/ci/`, `scripts/`, `tests/`, `docs/` and the `Makefile`;
+the part outside `results/ci/` restarts the D107 order.

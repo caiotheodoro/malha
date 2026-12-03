@@ -14,6 +14,7 @@
         final-head-tests-run final-head-tests-observe final-head-tests-gate final-head-tests \
         final-head-tests-dry-run final-head-tests-check \
         release-records release-records-check release-records-status release-records-observe \
+        w11-adversarial-audit w11-adversarial-audit-check \
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         slot-tier slot-guard-check slot-guard-reach \
@@ -512,6 +513,12 @@ release-records:  ## D171: rebuild the ledger of closing records (results/audit/
 
 release-records-check:  ## D171: the ledger is its rendering; a wave without a closing record has none in the tree; an owner decision on file is one the ledger offers; no wave branch in the stored reading moved without one; prose that names a record the tree does not hold says so or is a pinned old sentence (exit 2 a rule fails, 3 the clone lacks a commit)
 	@uv run python scripts/release_record_ledger.py check
+
+w11-adversarial-audit:  ## D177: rebuild the audit of the pushed wave-11 head from git and the stored files (the hosted run of that commit, the note of the killed closing call, the owner-decision control); writes results/audit/w11_adversarial/AUDIT.json and AUDIT.md, no network
+	uv run python scripts/w11_adversarial_audit.py build --write
+
+w11-adversarial-audit-check:  ## D177: the record is its rendering and the stored receipts are the bytes the observation names; fails when an owner decision file is in the working tree and in no commit, or was added by a merge commit or beside other paths; prints that no program shows who wrote one (also in the test suite)
+	@uv run python scripts/w11_adversarial_audit.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
 	@uv run python scripts/release_record_ledger.py status

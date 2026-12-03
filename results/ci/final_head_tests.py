@@ -102,6 +102,10 @@ LOCAL_DIR = "final-head-tests"                         # inside the git director
 RUN_SCHEMA = "malha-final-head-test-run/1"
 # the command of the `test` step of scripts/ci_validate.py, before its --junitxml
 PYTEST = ("uv", "run", "pytest")
+# D177: variables pytest reads its options and plugins from. A run made with one of them set
+# is not the command above (a plugin from outside the tree can turn a failure into a pass and
+# leave the tree and the number collected as they were); it is recorded and is not full.
+PYTEST_ENV = ("PYTEST_ADDOPTS", "PYTEST_PLUGINS")
 
 # wave -> the typed identifiers of a pushed head whose hosted run is not green: the
 # integrated branch, its last pushed commit, the workflow run that push started, and the
@@ -210,6 +214,7 @@ def run(repo: Path = ROOT, runner=default_runner, pytest_cmd: tuple[str, ...] = 
     junit = d / f"{commit}.junit.xml"
     junit.unlink(missing_ok=True)
     cmd = [*pytest_cmd, f"--junitxml={junit}", *extra]
+    env_set = [k for k in PYTEST_ENV if os.environ.get(k)]
     started, t0 = utc(), time.monotonic()
     rc = runner(cmd, repo)
     after = status_lines(repo)
@@ -220,7 +225,8 @@ def run(repo: Path = ROOT, runner=default_runner, pytest_cmd: tuple[str, ...] = 
     row = {"schema": RUN_SCHEMA, "source": "local", "commit": commit, "tree": tree,
            "command": [*pytest_cmd, "--junitxml=<git dir>/" + LOCAL_DIR + f"/{commit}.junit.xml",
                        *extra],
-           "full": tuple(pytest_cmd) == PYTEST and not extra,
+           "full": tuple(pytest_cmd) == PYTEST and not extra and not env_set,
+           "pytest_environment_set": env_set,                 # names only, never the values
            "exit_code": rc, "started_utc": started, "finished_utc": utc(),
            "seconds": round(time.monotonic() - t0), "tree_clean_before": True,
            "tree_clean_after": not after, "changed_by_the_run": [x[3:] for x in after][:40],
@@ -235,6 +241,7 @@ def run(repo: Path = ROOT, runner=default_runner, pytest_cmd: tuple[str, ...] = 
            f"{tests['skipped']} skipped")
         + f", exit {rc}, tree clean afterwards: {'yes' if not after else 'no'}"
         + ("" if row["full"] else "; NOT the full suite, no gate reads this row")
+        + (f"; {', '.join(env_set)} set" if env_set else "")
         + f"); row {n} of {f.name} in the git directory")
     for name in ([] if tests is None else tests["failed"] + tests["errors"]):
         out(f"final head tests: FAILED {name}")
@@ -329,6 +336,10 @@ def gate_problems(repo: Path = ROOT) -> tuple[list[str], list[str]]:
                      "kept")
     notes.append(f"last full row: {last.get('source')}, finished {last.get('finished_utc')}, "
                  f"collected {', '.join(str(x) for x in row_collected(last))}")
+    # D177: said, not judged. The rows are files in the git directory of this clone; this
+    # script does not show who wrote one. The run a later reader can check is the hosted one.
+    notes.append("a row is a file in the git directory of this clone and is taken as written; "
+                 "a hosted row can be read again from the run it names, a local one cannot")
     return problems, notes
 
 

@@ -324,7 +324,9 @@ def test_the_tier_of_this_tree_holds_the_file_that_failed_at_the_wave_10_head_an
     assert "tests/test_release_gate.py" not in sg.static_tier()
     assert "tests/test_skip_profile.py" in tier  # B1 of the wave-10 verifier report
     assert "tests/test_slot_guard.py" in tier
-    assert tier["tests/test_skip_profile.py"][-1] == "scripts/skip_profile.py"
+    # the chain ends where results/ci/ is named: the script, or since D166 the test file itself,
+    # whose controls copy the directory (merged tree of wave 11)
+    assert tier["tests/test_skip_profile.py"][-1] in ("scripts/skip_profile.py", "tests/test_skip_profile.py")
 
 
 def test_the_gate_holds_here():

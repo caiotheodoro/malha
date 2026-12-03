@@ -142,7 +142,8 @@ def test_the_check_runs_where_the_tiers_run_and_closure_verify_asks_the_gate():
     gate = re.search(r"^final-head-tests-gate:.*\n\t(.*)$", mk, re.MULTILINE).group(1)
     assert gate.endswith("final_head_tests.py gate")
     rb = (CI / "closure_runbook.py").read_text()
-    verify = re.search(r"^VERIFY = \((.*?)^\s*\[\"make\", \"final-head-tests-gate\"\]\)", rb,
+    # an entry of VERIFY; on the merged tree of wave 11 `slot-tier` (D167) follows it
+    verify = re.search(r"^VERIFY = \((.*?)^\s*\[\"make\", \"final-head-tests-gate\"\][,)]", rb,
                        re.MULTILINE | re.DOTALL)
     assert verify, "closure-verify does not ask for a run of the suite at HEAD"
     assert tuple(ft.PYTEST) == ("uv", "run", "pytest")

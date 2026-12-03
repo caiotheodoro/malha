@@ -10067,7 +10067,6 @@
    },
    "payload_is_one_finding_and_the_same_for_every_arm": true,
    "pool": "v22",
-   "receita_bruta": "6245739.54",
    "seed": 635,
    "signature": "b101524cfd293894fff96b78cf63eed174c1b7fd16a60af7e109c59610419224"
   },
@@ -10189,7 +10188,6 @@
    },
    "payload_is_one_finding_and_the_same_for_every_arm": true,
    "pool": "v22",
-   "receita_bruta": "6856735.34",
    "seed": 647,
    "signature": "4dbdb50f3ad33efa53c21d7aca23c602fb548198b775f72a7b4120bca9014181"
   }

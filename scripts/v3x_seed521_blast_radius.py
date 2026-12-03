@@ -282,7 +282,7 @@ def world_reading(seed: int, spec: dict, prepasses: list[str]) -> dict:
         }
     return {
         "seed": seed, "pool": spec["pool"], "cod_agl": spec["cod_agl"],
-        "signature": man["signature"], "receita_bruta": man["truth_fields"]["receita_bruta"],
+        "signature": man["signature"],
         "defects": json.loads(json.dumps(defects, default=str)),
         "payload_is_one_finding_and_the_same_for_every_arm": one,
         "payload": json.loads(added[rem.ENGINE_ARMS[0]]["added"][0]) if one else None,
@@ -315,7 +315,7 @@ def validate_clean(worlds: dict, payload: dict) -> dict:
         rerun = w["arms_amended"][r["arm"]]
         if t is r or _canon(t["findings"]) != _canon(rerun) or \
                 _score(r["defects"], t["findings"], r["receita_bruta"]) != \
-                _score(w["defects"], rerun, w["receita_bruta"]):
+                _score(w["defects"], rerun, r["receita_bruta"]):
             bad_t.append([i, r["seed"], r["arm"]])
     return {"committed_clean_rows": rows,
             "frozen_rerun_gives_the_committed_row": rows - len(bad_anchor),

@@ -13556,3 +13556,126 @@ withdraw a prose edit, revert it in `README.md`, `paper/blog.md` or
 withdraw the notices, delete the first lines of the three drafts and restore
 the README sentence; the rest of each draft is byte for byte what it was.
 Every reversal in `paper/` restarts the D107 order.
+
+## D186 — wave-12 integration: nine lanes merged and one held back, entries renumbered, the closing order of wave 11 walked again on the merged tree and on the wave-12 branch, and the wave-11 verifier's blocking finding answered by that walk and not by this entry (2026-12-03)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input (`make frozen-gate`, with the append-only gate of
+D135 and the decision-metadata gate of D170). The integration ran no agent
+episode and rescored none; no provider was called; no registered point,
+interval, decision or status changes. Numbers are not repeated here. Nothing
+was tagged, uploaded, deposited, submitted or opened as a pull request. What
+was validated on the integrated tree, and what was not, is in
+`docs/W12_INTEGRATION_REPORT.md` and in the files under `results/ci/`. This
+entry does not say the head is closed: that is what
+`make closure-fixedpoint-check CLOSURE_WAVE=w11` and
+`make closure-verify CLOSURE_WAVE=w11` print at the head you read, and the
+outcome of the closing run is in `results/ci/W11_CLOSING_OUTCOME.md` if that
+file is about this head, and nowhere if it is not.
+
+- **What was merged.** As merge commits on `hillclimb/w12-integrated-malha`,
+  each from the pushed wave-11 head (`bdb6ac6ef`), in this order:
+  `closure-resume-negative-controls`, `final-head-evidence-atomicity`,
+  `adversarial-w11-closure-release-audit`,
+  `prereg-v3-owner-execution-packet`,
+  `fp-blind-adjudication-execution-rehearsal`,
+  `seed521-rootcause-remediation-prototype`,
+  `h5-semantic-decomposition-deepening`,
+  `hf-package-publication-readiness`, `paper-claim-readability-audit`.
+- **What was not merged.** `revenue-field-migration-decision-close` is held
+  back whole. Its lane reports it as partial: a script whose build never ran
+  to its end and a draft patch to `scripts/frozen_base.py`, with no report,
+  no test, no target and no decision entry; the script names an entry that
+  does not exist. A draft change to a gate with nothing run behind it is not
+  taken. The branch stays on the remote as its lane left it. The
+  decision-range macro and the tag statement were taken from no lane and are
+  rebuilt once here.
+- **Renumbering.** Every lane that wrote an entry numbered it D177. By the
+  D067 rule they are numbered in merge order: D177
+  (`closure-resume-negative-controls`, merged first and unchanged), D178
+  (`final-head-evidence-atomicity`), D179
+  (`adversarial-w11-closure-release-audit`), D180
+  (`prereg-v3-owner-execution-packet`), D181
+  (`fp-blind-adjudication-execution-rehearsal`), D182
+  (`seed521-rootcause-remediation-prototype`), D183
+  (`h5-semantic-decomposition-deepening`), D184
+  (`hf-package-publication-readiness`), D185
+  (`paper-claim-readability-audit`). Each of the eight was renumbered on a
+  preparation commit before its merge, in the entry and in every file of the
+  lane that states the number; generated files that state it were then
+  checked against, or rebuilt by, the lane's own script on the merged tree
+  (the report lists which). No entry merged before wave 12 was renumbered.
+  All nine carry one date.
+- **Wave-11 verifier report.** Verdict `needs-fix`, one blocking finding,
+  B1: the pushed wave-11 head `bdb6ac6ef` is not closed; the D107 order
+  stopped inside `local_receipt`. The verifier's remedy was to resume the
+  walk with no source change. That is not what is done here, and the
+  difference is stated: the wave-12 lanes are source, so merging them moved
+  the contents the receipts are about and the first walk cannot be resumed
+  over them. The order is walked again from its first step, as walk 2 of the
+  same ledger (`results/ci/walks/w11.jsonl`), on the merged tree. Walk 1
+  keeps its rows; the call that was killed inside `local_receipt` is entered
+  as a carried row from the file the dead call left in the wave-11
+  integrator's clone (`--found-journal`, D177), whose byte copy D179 tracks
+  under `results/audit/w11_adversarial/`. The pushed wave-11 head itself is
+  never closed: no receipt of the first walk exists, none is added
+  afterwards, and its hosted run (green, stored by D179) is the run of an
+  unclosed head. B1 is answered only if the checks named above pass at the
+  head you read and the hosted run of that head is green; the report and the
+  ledger say what happened, this entry does not.
+- **One closing run, two branch names.** The slot of `results/ci/` still
+  held wave 10's receipts and no wave-11 record existed, so wave 11 was
+  never archived and stays the open wave. Its order is walked on
+  `hillclimb/w12-integrated-malha`: `results/ci/closing_record.py` gains
+  `CLOSING_BRANCH`, a table from an open wave to the branch its order is
+  walked on, read by the runbook, the fixed-point wrapper and the atomicity
+  gate of D178, and the closing record says in a sentence that the order was
+  not finished on the wave-11 branch. `hillclimb/w11-integrated-malha` is not
+  pushed to and stays at `bdb6ac6ef`. There is no wave-12 slot, ledger or
+  record: when a later wave archives this slot it archives it as wave 11's,
+  with the branch named here, and opens its own. One test that typed the
+  branch name of the open wave reads it from the runbook
+  (`tests/test_closure_runbook.py`); nothing it refuses changed.
+- **Found by the integration in lane files, and what was done.** The
+  notices D185 puts on three November drafts moved three files that the
+  commits of the unpushed `prereg-v3` tag hold and that its closure resolved
+  from this tree; read without git, the closure then left more files
+  unresolved than it states (`tests/test_prereg_v3_closure.py`). The tag
+  was reconstructed from the closure in a scratch repository and the
+  closure exported again from it, which embeds the three earlier files
+  under `results/provenance/prereg_v3_closure_blobs/`; the owner's package,
+  the execution pack, the certificate and the packet were rebuilt after it,
+  in that order. The tag object and every verdict are unchanged; no tag
+  exists in the integration's clone outside that scratch directory. No
+  gate, test or notice was edited for this. Section 4 of the report has
+  the detail.
+- **Frozen-base record.** Two lanes appended the pushed wave-11 head
+  (`scripts/frozen_base.py advance`); the record holds it once, as pushed and
+  not as closed, and the gate passes on the merged tree.
+- **Rebuilt once here, taken from no lane.** Decision-range macro and tag
+  statement, both PDFs (the paper source changed with D185 and the macro),
+  the arXiv manifest, then in the D107
+  order the release indexes, the paper preflight, the cross-gzip receipt and
+  the offline proof.
+- **The gates of D177, D178 and D179 are used on a real head for the first
+  time.** Each was shown in scratch repositories only. If one of them
+  refuses the real head, the head is reported as refused and the row stays;
+  no check is edited to pass.
+- **`prereg-v3` is not pushed.** `make prereg-v3-certificate-gate` and
+  `make prereg-v3-packet-gate` are read at the merged tree; a verdict other
+  than a permitted push means no tag is pushed. The integration writes no
+  owner decision, makes no tag and moves none.
+- **Open by the owner's choice, unchanged.** The card caveat of D184 (the
+  default viewer config does not load under older `datasets` versions) is
+  recorded as open and its gate stays outside `make validate`; the card is
+  not edited. Seed 521 is not adopted and no correction of D182 is applied.
+  The revenue-field choice is not made. No human false-positive verdict
+  exists. Nothing is on Hugging Face; nothing was submitted to arXiv.
+
+Reversal clause: revert the merge commit of a lane to withdraw it; the later
+numbers are not reused. Withdrawing D178 takes `evidence-atomicity-gate` out
+of `closure-verify`; withdrawing D185 restores the earlier wording and needs the PDFs and the arXiv manifest rebuilt. To walk
+the order of wave 11 on its own branch again, delete the row of
+`CLOSING_BRANCH`; the runbook then refuses this branch for that wave. Every
+reversal outside `results/ci/` restarts the D107 order.

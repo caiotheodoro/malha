@@ -167,6 +167,11 @@ SITES = (
     ("tests/test_receipt_archive.py", "later", "the archived commits are not in this clone", "history_absent"),
     # wave-13 lane w12-closure-slot-archive-design (D190)
     ("tests/test_slot_transition.py", "pytestmark", "the archived commits are not in this clone", "history_absent"),
+    # wave-13 lane fp-blind-adjudication-owner-packet (D196), declared at the integration (D200):
+    # the test compares with the remote-tracking ref of the wave-12 branch, which a clone of
+    # one branch does not fetch
+    ("tests/test_v22_fp_adjudication_absence.py", "test_nothing_of_d116_d163_d172_or_d181_is_edited",
+     "the wave-12 integrated head is not in this clone", "history_absent"),
     # wave-11 lane w6-w7-release-record-reconciliation (D171), declared at the integration (D176)
     ("tests/test_release_record_ledger.py", "pytestmark",
      "a shallow clone does not hold the pushed heads of the earlier waves", "history_absent"),

@@ -1,6 +1,6 @@
 # Wave 11, lane `fp-blind-adjudication-power-design` — report
 
-Decision entry: D166. Branch: `hillclimb/w11/malha-fp-blind-adjudication-power-design`,
+Decision entry: D172. Branch: `hillclimb/w11/malha-fp-blind-adjudication-power-design`,
 from `hillclimb/w10-integrated-malha`. No human verdict or guess was created, and none from
 a program is committed. Numbers are in `results/v22/fp_audit/adjudication_design/`.
 
@@ -16,7 +16,7 @@ a program.
 | `results/v22/fp_audit/adjudication_design/` | `POWER_DESIGN.*`, `ADJUDICATION_DRY_RUN.*`, `OWNER_RUNBOOK.md`, `OWNER_PACKET.sh`, `README.md` |
 | `tests/test_v22_fp_adjudication_design.py` | new, offline |
 | `Makefile` | `fp-adjudication-design`, `-check`, `-verify`, `fp-owner-next` |
-| `docs/DECISIONS.md` | D166, appended |
+| `docs/DECISIONS.md` | D172, appended |
 
 Not changed: every issued file, every file of `fp_protocol.INSTRUMENT_FILES`, every file of
 D163, the protocol hash, anything frozen or sealed.
@@ -51,7 +51,7 @@ or closing step. The interpreter was a sibling checkout's environment with this 
 
 - A person's verdicts. Nothing here replaces them.
 - A contrast with the upheld items unpriced, item by item, once verdicts exist (limit b of
-  D166).
+  D172).
 - An interval with honest coverage for the share, if the audit's share is to be quoted with
   one (limit c).
 - The single-rater path of `owner-next` is written and not rehearsed.

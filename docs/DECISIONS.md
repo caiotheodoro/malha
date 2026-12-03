@@ -11309,7 +11309,7 @@ for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
 
-## D166 (wave-11 lane `fp-blind-adjudication-power-design`) — POST HOC: what the false-positive audit sample can show is computed before any verdict; the adjudicator gets a sheet whose order and sides are functions of the lock, with an import that can run without writing and a sealed trail; a rater's return can be read without placing it; the owner's next step is read from the files; still no human verdict (2026-12-03)
+## D172 (wave-11 lane `fp-blind-adjudication-power-design`) — POST HOC: what the false-positive audit sample can show is computed before any verdict; the adjudicator gets a sheet whose order and sides are functions of the lock, with an import that can run without writing and a sealed trail; a rater's return can be read without placing it; the owner's next step is read from the files; still no human verdict (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no

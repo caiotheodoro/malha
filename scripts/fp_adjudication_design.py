@@ -2,7 +2,7 @@
 """What the false-positive hand review can and cannot show, and a blind adjudication, before
 any person judges.
 
-POST HOC (docs/DECISIONS.md D166). Nobody has judged anything and this script judges nothing.
+POST HOC (docs/DECISIONS.md D172). Nobody has judged anything and this script judges nothing.
 It adds four things beside the protocol of D116 and the tools of D163, and edits no file of
 either:
 
@@ -52,7 +52,7 @@ from statistics import NormalDist
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/fp_adjudication_design.py"
 SCHEMA = "malha-v22-fp-adjudication-design-1"
-DECISION = "D166"
+DECISION = "D172"
 FP = REPO / "results" / "v22" / "fp_audit"
 OUT_DIR = "results/v22/fp_audit/adjudication_design"
 POWER = f"{OUT_DIR}/POWER_DESIGN.json"

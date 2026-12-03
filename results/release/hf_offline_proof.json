@@ -1323,7 +1323,7 @@
      "check": "SHA256SUMS and FILES.sha256 are in byte order of path and name no path twice",
      "n_lines": {
       "SHA256SUMS": 434,
-      "v2.2/release/FILES.sha256": 7288
+      "v2.2/release/FILES.sha256": 7290
      },
      "not_in_order": [],
      "ok": true
@@ -1360,19 +1360,19 @@
     {
      "check": "bundle members are sorted by path, each path is in one bundle, all under one prefix",
      "n_bundles": 6,
-     "n_members": 7290,
+     "n_members": 7292,
      "ok": true
     },
     {
      "check": "bundle members have one mtime and no owner",
      "member_mtime": [
-      1796294888
+      1796300728
      ],
      "ok": true
     },
     {
      "check": "FILES.sha256 is the sha256 of every regular bundle member",
-     "n_lines": 7288,
+     "n_lines": 7290,
      "ok": true
     },
     {
@@ -1383,12 +1383,12 @@
     },
     {
      "check": "the bundles hold the tree of the source commit, blob for blob and mode for mode",
-     "commit": "8ed60c743d34e8279496050c6821fdef75c2ed3b",
+     "commit": "21ff160c3f2bed6cafe2c4ee8df1402003776086",
      "differing": [],
      "excluded_prefix": "release/",
      "extra": [],
      "missing": [],
-     "n_tracked": 7290,
+     "n_tracked": 7292,
      "ok": true
     },
     {
@@ -1407,17 +1407,17 @@
      "members_that_are_not_tracked_paths": [
       "malha-v2.2-slim/RELEASE_MANIFEST.json"
      ],
-     "n_members": 3157,
+     "n_members": 3159,
      "ok": true
     }
    ],
-   "commit": "8ed60c743d34e8279496050c6821fdef75c2ed3b",
+   "commit": "21ff160c3f2bed6cafe2c4ee8df1402003776086",
    "compared_with_git": true,
    "n_checks": 16,
    "n_failed": 0,
    "ok": true
   },
-  "commit_invariant_sha256": "b87b76c64f07c6093c6c2eec2e916afe6445aa3ff98fa2354312c0f39fcfca25",
+  "commit_invariant_sha256": "49c6a7eab5db9432e96a0e8b0afa8ddf0e329814b95bc0c1ca035d31a5b7ac58",
   "dry_run_replay": {
    "cli_calls": [],
    "exits": [
@@ -1463,7 +1463,7 @@
   "index": "release/hf-v2.2",
   "n_files": 435,
   "rebuild_audit": {
-   "commit": "8ed60c743d34e8279496050c6821fdef75c2ed3b",
+   "commit": "21ff160c3f2bed6cafe2c4ee8df1402003776086",
    "compared_with_git": true,
    "n_checks": 16,
    "n_failed": 0,
@@ -1493,10 +1493,10 @@
    "verdict": "identical"
   },
   "source": {
-   "commit": "8ed60c743d34e8279496050c6821fdef75c2ed3b",
-   "commit_time": 1796294888,
+   "commit": "21ff160c3f2bed6cafe2c4ee8df1402003776086",
+   "commit_time": 1796300728,
    "repository": "https://github.com/caiotheodoro/malha",
-   "tree": "e9b9f0c70755f4a3ebeca43734fedeee58be097b"
+   "tree": "9747de7046746503779f804b0b7c1b5c83bc802f"
   }
  },
  "schema": "malha-hf-offline-proof/1",

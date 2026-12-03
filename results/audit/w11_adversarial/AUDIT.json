@@ -1,0 +1,126 @@
+{
+ "schema": "malha-w11-adversarial-audit/1",
+ "decision": "D179",
+ "post_hoc": true,
+ "wave": "w11",
+ "branch": "hillclimb/w11-integrated-malha",
+ "what": "What the commit pushed as the wave-11 integrated head holds, the hosted run of that commit, the note of the closing call that was killed, and whether a program can tell an owner's decision from a typed file. About one commit; does not depend on HEAD. Nothing is decided here.",
+ "audited_head": {
+  "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c",
+  "closing_record_present": false,
+  "closing_outcome_present": false,
+  "closure_record_names_this_wave": false,
+  "slot_receipts_commit": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
+  "slot_receipts_about_these_contents": false,
+  "paths_outside_results_ci_between_them": 79,
+  "ledger_rows": [
+   {
+    "seq": 1,
+    "event": "walk_open",
+    "kind": null,
+    "step": null
+   },
+   {
+    "seq": 2,
+    "event": "call_stopped",
+    "kind": "refused",
+    "step": "index"
+   },
+   {
+    "seq": 3,
+    "event": "pushed_head_entry",
+    "kind": null,
+    "step": null
+   }
+  ],
+  "ledger_has_interrupted_row": false,
+  "d145_store_problems": [
+   "results/ci/validation_receipt.json at bdb6ac6ef2b2: stale: the receipt was written for a tree with different contents",
+   "results/ci/github_actions_receipt.json at bdb6ac6ef2b2: stale: the receipt was written for a tree with different contents",
+   "results/ci/github_actions_full_receipt.json at bdb6ac6ef2b2: stale: the receipt was written for a tree with different contents",
+   "79 path(s) outside results/ci/ differ between c51f9cbf88af and bdb6ac6ef2b2 (first: Makefile)",
+   "the content hash of c51f9cbf88af is not that of bdb6ac6ef2b2"
+  ]
+ },
+ "audited_head_is_a_closed_head": false,
+ "hosted_run": {
+  "run_id": 47044479783,
+  "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c",
+  "observed_at_utc": "2026-12-03T07:26:26Z",
+  "remote_head_of_branch_at_observation": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c",
+  "verdict": "green",
+  "run_conclusion": "success",
+  "tiers": [
+   {
+    "tier": "extended",
+    "file": "github_actions_receipt.json",
+    "sha256": "7c4e8a523db0d75f73b2180c004d1ac5cfeabdded3019cf957300901c4d7d68f",
+    "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c",
+    "tests": {
+     "collected": 2027,
+     "passed": 2027,
+     "failed": [],
+     "errors": [],
+     "skipped": 0
+    },
+    "steps_not_passed": []
+   },
+   {
+    "tier": "full",
+    "file": "github_actions_full_receipt.json",
+    "sha256": "95c38a79f8f8ad63f5751289067b90bf4bd5b1a1d1780ac092e55c68a641e5c6",
+    "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c",
+    "tests": {
+     "collected": 2027,
+     "passed": 2027,
+     "failed": [],
+     "errors": [],
+     "skipped": 0
+    },
+    "steps_not_passed": []
+   }
+  ],
+  "problems": [],
+  "d168_store_takes_it": false
+ },
+ "green_run_is_of_a_closed_head": false,
+ "stores": {
+  "d145_green_store_takes_it": false,
+  "d168_red_store_takes_it": false,
+  "stored_here_instead": true
+ },
+ "killed_call_note": {
+  "path": "results/audit/w11_adversarial/killed_call_note.json",
+  "sha256": "57bc61c37d4697da14cceaebaef5692c8af77bf50eb1981a399e3dd1d37a0810",
+  "wave": "w11",
+  "walk": 1,
+  "step": "local_receipt",
+  "head": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c",
+  "session": "w11-integrator",
+  "head_is_the_audited_head": true,
+  "name_in_a_git_directory": "closure-fixedpoint.call.json"
+ },
+ "owner_decision": {
+  "control": {
+   "tool": "scripts/prereg_v3_owner_package.py",
+   "file": "results/provenance/prereg_v3_owner_decision.json",
+   "decision": "push_with_waiver",
+   "template_as_printed_is_refused": true,
+   "typed_by_a_worker_is_accepted": true,
+   "what_the_template_says": "The repository owner's decision about pushing the recorded prereg-v3 tag object. Printed by scripts/prereg_v3_owner_package.py decision-template; decided_by and decided_on are filled in by the owner and by nobody else. A program cannot tell who wrote this file; the commit that adds it is the owner's."
+  },
+  "history": {
+   "commits": 670,
+   "author_names": 1,
+   "committer_names": 1,
+   "commits_with_a_signature_git_can_read": 0
+  },
+  "files_the_tools_read": {
+   "results/provenance/prereg_v3_owner_decision.json": "scripts/prereg_v3_owner_package.py",
+   "results/v22/fp_audit/execution/OWNER_DECISION.json": "scripts/fp_execution.py",
+   "results/audit/release_records/OWNER_DECISION.json": "scripts/release_record_ledger.py",
+   "migration/revenue_field_draft/OWNER_DECISION.json": "scripts/revenue_field_owner_decision.py",
+   "migration/seed521_owner/OWNER_DECISION.json": "scripts/v3x_seed521_owner_package.py"
+  }
+ }
+}

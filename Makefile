@@ -587,5 +587,17 @@ fp-execution-check:  ## D163: the same run; fails unless the committed files are
 fp-execution-preflight:  ## D163: go / no-go for handing a person a packet: exit 0 go, 2 no_go (the owner has not decided), 1 a committed record is wrong; writes nothing
 	uv run python scripts/fp_execution.py preflight
 
+fp-adjudication-design:  ## D166: write the design reading of the audit sample, the dry run of the blind adjudication and of the return reading, the owner's runbook and packet script
+	uv run python scripts/fp_adjudication_design.py
+
+fp-adjudication-design-check:  ## D166: the same run; fails unless the committed files are what it produces and every control holds
+	uv run python scripts/fp_adjudication_design.py --check
+
+fp-adjudication-design-verify:  ## D166: offline, seconds: the record's verdict, the design reading recomputed from the committed sample, the pages
+	uv run python scripts/fp_adjudication_design.py verify
+
+fp-owner-next:  ## D166: the stage of the hand review from the files, who it waits on, the commands: exit 0 the coordinator can act, 2 it waits on a person, 1 a record is wrong; writes nothing
+	uv run python scripts/fp_adjudication_design.py owner-next
+
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

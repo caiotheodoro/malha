@@ -1,0 +1,546 @@
+{
+ "apply_attacks": [
+  {
+   "detected": true,
+   "expected_check": "K04",
+   "id": "J01",
+   "what": "a code that is not in the codebook"
+  },
+  {
+   "detected": true,
+   "expected_check": "K05",
+   "id": "J02",
+   "what": "a code without notes"
+  },
+  {
+   "detected": true,
+   "expected_check": "K05",
+   "id": "J03",
+   "what": "notes without a code"
+  },
+  {
+   "detected": true,
+   "expected_check": "K03",
+   "id": "J04",
+   "what": "the two shown codes of an item exchanged in the returned file"
+  },
+  {
+   "detected": true,
+   "expected_check": "K03",
+   "id": "J05",
+   "what": "two rows exchanged"
+  },
+  {
+   "detected": true,
+   "expected_check": "K03",
+   "id": "J06",
+   "what": "a row left out"
+  },
+  {
+   "detected": true,
+   "expected_check": "K03",
+   "id": "J07",
+   "what": "one character added to a rater's note"
+  },
+  {
+   "detected": true,
+   "expected_check": "K03",
+   "id": "J08",
+   "what": "a file that is not UTF-8 text"
+  },
+  {
+   "detected": true,
+   "expected_check": "A05",
+   "id": "J09",
+   "what": "the issued sheet edited after the issue"
+  },
+  {
+   "detected": true,
+   "expected_check": "A04",
+   "id": "J10",
+   "what": "the key edited: one item's side exchanged"
+  },
+  {
+   "detected": true,
+   "expected_check": "A02",
+   "id": "J11",
+   "what": "a rater's sheet changed after the lock"
+  },
+  {
+   "detected": true,
+   "expected_check": "K06",
+   "id": "J12",
+   "what": "a rater's verdict file changed after the lock"
+  },
+  {
+   "detected": true,
+   "expected_check": "K10",
+   "id": "J13",
+   "what": "the adjudication trail removed"
+  },
+  {
+   "detected": true,
+   "expected_check": "K08",
+   "id": "J14",
+   "what": "the file applied by someone who is not the adjudicator the owner named"
+  },
+  {
+   "detected": true,
+   "expected_check": "K09",
+   "id": "J15",
+   "what": "a date before the lock"
+  },
+  {
+   "detected": true,
+   "expected_check": "K07",
+   "id": "J16",
+   "what": "the worksheet already holds a resolution of an answered item"
+  },
+  {
+   "detected": true,
+   "expected_check": "A05",
+   "id": "J17",
+   "what": "an issued cell of the worksheet altered on an item of the sheet"
+  },
+  {
+   "detected": true,
+   "expected_check": "A01",
+   "id": "J18",
+   "what": "an adjudicator whose id names a model"
+  },
+  {
+   "detected": true,
+   "expected_check": "none",
+   "id": "J19",
+   "what": "the sheet returned as issued, no cell filled: accepted, no row of the worksheet resolved"
+  }
+ ],
+ "byte_controls": [
+  {
+   "as_held": true,
+   "held_to": "refuse",
+   "id": "B01",
+   "nothing_placed": true,
+   "refused": true,
+   "refused_under": [
+    "I06"
+   ],
+   "what": "a byte-order mark before the header"
+  },
+  {
+   "as_held": true,
+   "held_to": "report",
+   "id": "B02",
+   "nothing_placed": true,
+   "refused": false,
+   "refused_under": [],
+   "what": "every line ending a carriage return and a line feed"
+  },
+  {
+   "as_held": true,
+   "held_to": "refuse",
+   "id": "B03",
+   "nothing_placed": true,
+   "refused": true,
+   "refused_under": [
+    "I06"
+   ],
+   "what": "a byte that is not UTF-8 in a cell"
+  },
+  {
+   "as_held": true,
+   "held_to": "refuse",
+   "id": "B04",
+   "nothing_placed": true,
+   "refused": true,
+   "refused_under": [
+    "I06"
+   ],
+   "what": "a row twice"
+  },
+  {
+   "as_held": true,
+   "held_to": "refuse",
+   "id": "B05",
+   "nothing_placed": true,
+   "refused": true,
+   "refused_under": [
+    "I06"
+   ],
+   "what": "the last row cut off"
+  },
+  {
+   "as_held": true,
+   "held_to": "refuse",
+   "id": "B06",
+   "nothing_placed": true,
+   "refused": true,
+   "refused_under": [
+    "I06"
+   ],
+   "what": "one more column"
+  },
+  {
+   "as_held": true,
+   "held_to": "refuse",
+   "id": "B07",
+   "nothing_placed": true,
+   "refused": true,
+   "refused_under": [
+    "I06"
+   ],
+   "what": "the first code of the codebook in capitals wherever it stands"
+  },
+  {
+   "as_held": true,
+   "held_to": "report",
+   "id": "B08",
+   "nothing_placed": true,
+   "refused": false,
+   "refused_under": [],
+   "what": "a space after the first code of the codebook wherever it stands"
+  },
+  {
+   "as_held": true,
+   "held_to": "refuse",
+   "id": "B09",
+   "nothing_placed": true,
+   "refused": true,
+   "refused_under": [
+    "I06"
+   ],
+   "what": "the file empty"
+  },
+  {
+   "as_held": true,
+   "held_to": "refuse",
+   "id": "B10",
+   "nothing_placed": true,
+   "refused": true,
+   "refused_under": [
+    "I06"
+   ],
+   "what": "the header alone"
+  }
+ ],
+ "chain_controls": [
+  {
+   "as_expected": true,
+   "expected_seen": true,
+   "id": "C01",
+   "seen": true,
+   "what": "a code the adjudicator gave, changed in the worksheet after the closure"
+  },
+  {
+   "as_expected": true,
+   "expected_seen": true,
+   "id": "C02",
+   "seen": true,
+   "what": "a row the two raters settled, relabelled as the adjudicator's"
+  },
+  {
+   "as_expected": true,
+   "expected_seen": true,
+   "id": "C03",
+   "seen": true,
+   "what": "the adjudicator's file changed after the import"
+  },
+  {
+   "as_expected": true,
+   "expected_seen": true,
+   "id": "C04",
+   "seen": true,
+   "what": "the last entry cut off the trail"
+  },
+  {
+   "as_expected": true,
+   "expected_seen": true,
+   "id": "C05",
+   "seen": true,
+   "what": "the trail rewritten whole with every hash recomputed, the anchor kept"
+  },
+  {
+   "as_expected": true,
+   "expected_seen": false,
+   "id": "C06",
+   "seen": false,
+   "what": "the same rewriting with the anchor and the closure removed: not seen, which is why the anchor is committed with the closure"
+  },
+  {
+   "as_expected": true,
+   "expected_seen": true,
+   "id": "C07",
+   "seen": true,
+   "what": "the anchor removed from a closed review"
+  },
+  {
+   "as_expected": true,
+   "expected_seen": true,
+   "id": "C08",
+   "seen": true,
+   "what": "two entries of the trail exchanged"
+  },
+  {
+   "as_expected": true,
+   "expected_seen": true,
+   "id": "C09",
+   "seen": true,
+   "what": "the trail read as a real review's (another starting hash)"
+  },
+  {
+   "as_expected": true,
+   "expected_seen": true,
+   "id": "C10",
+   "seen": true,
+   "what": "the key replaced by one whose sides are all the first rater's"
+  },
+  {
+   "as_expected": true,
+   "expected_seen": false,
+   "id": "C11",
+   "seen": false,
+   "what": "nothing altered"
+  }
+ ],
+ "counts_of_the_placeholder_pattern": {
+  "n_across_the_defensible_boundary": 33,
+  "n_disagreements": 66,
+  "n_first_rater_shown_as_x": 14,
+  "n_items_on_the_sheet": 33,
+  "p_permutation_for_order_against_the_issued_order": 0.1109,
+  "p_two_sided_binomial_for_the_sides": 0.4869,
+  "trail_steps": [
+   "ADJ_ISSUE",
+   "ADJ_RETURN",
+   "ADJ_APPLY",
+   "ADJ_CLOSE"
+  ]
+ },
+ "decision": "D166",
+ "evidential_status": "exploratory",
+ "generated_by": "scripts/fp_adjudication_design.py",
+ "holds_a_code_or_an_item": false,
+ "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "kind": "adjudication_dry_run",
+ "label_on_every_filled_row": "DRY RUN placeholder written by scripts/fp_adjudication_design.py; not a verdict, not a review, no person judged anything",
+ "ok": true,
+ "owner_walk": [
+  {
+   "exit_code": 2,
+   "expected": "O01",
+   "ok": true,
+   "stage": "O01",
+   "waits_on": "owner"
+  },
+  {
+   "exit_code": 2,
+   "expected": "O02",
+   "ok": true,
+   "stage": "O02",
+   "waits_on": "owner"
+  },
+  {
+   "exit_code": 0,
+   "expected": "O03",
+   "ok": true,
+   "stage": "O03",
+   "waits_on": "coordinator"
+  },
+  {
+   "exit_code": 2,
+   "expected": "O04",
+   "ok": true,
+   "stage": "O04",
+   "waits_on": "raters"
+  },
+  {
+   "exit_code": 0,
+   "expected": "O05",
+   "ok": true,
+   "stage": "O05",
+   "waits_on": "coordinator"
+  },
+  {
+   "exit_code": 0,
+   "expected": "O06",
+   "ok": true,
+   "stage": "O06",
+   "waits_on": "coordinator"
+  },
+  {
+   "exit_code": 0,
+   "expected": "O07",
+   "ok": true,
+   "stage": "O07",
+   "waits_on": "coordinator"
+  },
+  {
+   "exit_code": 0,
+   "expected": "O09",
+   "ok": true,
+   "stage": "O09",
+   "waits_on": "coordinator"
+  },
+  {
+   "exit_code": 2,
+   "expected": "O08",
+   "ok": true,
+   "stage": "O08",
+   "waits_on": "adjudicator"
+  },
+  {
+   "exit_code": 2,
+   "expected": "O08",
+   "ok": true,
+   "stage": "O08",
+   "waits_on": "adjudicator"
+  },
+  {
+   "exit_code": 0,
+   "expected": "O09",
+   "ok": true,
+   "stage": "O09",
+   "waits_on": "coordinator"
+  },
+  {
+   "exit_code": 0,
+   "expected": "O10",
+   "ok": true,
+   "stage": "O10",
+   "waits_on": "coordinator"
+  },
+  {
+   "exit_code": 0,
+   "expected": "O12",
+   "ok": true,
+   "stage": "O12",
+   "waits_on": "coordinator"
+  }
+ ],
+ "pattern": "mixed (D137): each rater's code is a hash of a fixed string, the rater id and the item id (the pattern of D116)",
+ "placeholder_ids": [
+  "dryrun_first",
+  "dryrun_second",
+  "dryrun_third"
+ ],
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "randomization_controls": [
+  {
+   "detected": true,
+   "id": "N01",
+   "refused_under": [
+    "A04",
+    "A05"
+   ],
+   "what": "the first rater's code always shown as x"
+  },
+  {
+   "detected": true,
+   "id": "N02",
+   "refused_under": [
+    "A04",
+    "A05"
+   ],
+   "what": "the defensible code always shown as x"
+  },
+  {
+   "detected": true,
+   "id": "N03",
+   "refused_under": [
+    "A05"
+   ],
+   "what": "the items in the order of the issued audit sheet"
+  },
+  {
+   "detected": true,
+   "id": "N04",
+   "refused_under": [
+    "A05"
+   ],
+   "what": "the seed's order reversed"
+  },
+  {
+   "detected": true,
+   "id": "N05",
+   "refused_under": [
+    "A04",
+    "A05"
+   ],
+   "what": "one item's side exchanged"
+  },
+  {
+   "detected": true,
+   "id": "N06",
+   "refused_under": [
+    "A02"
+   ],
+   "what": "an order and sides drawn from a seed the coordinator chose"
+  }
+ ],
+ "schema": "malha-v22-fp-adjudication-design-1",
+ "stages": [
+  {
+   "id": "D01",
+   "ok": true,
+   "what": "the reading of a return says it would be imported and puts nothing in place"
+  },
+  {
+   "id": "D02",
+   "ok": true,
+   "what": "the reading refuses what the import refuses (another archive hash) and puts nothing in place"
+  },
+  {
+   "id": "D03",
+   "ok": true,
+   "what": "once a rater's files are in place the reading says a second import would be refused"
+  },
+  {
+   "id": "D04",
+   "ok": true,
+   "what": "the placeholder sheets disagree across the defensible boundary on several items and within it on others"
+  },
+  {
+   "id": "D05",
+   "ok": true,
+   "what": "the sheet holds exactly the open disagreements across the boundary, and the audit recomputes order and sides from the lock"
+  },
+  {
+   "id": "D06",
+   "ok": true,
+   "what": "the sheet names neither rater, and the key holds no code"
+  },
+  {
+   "id": "D07",
+   "ok": true,
+   "what": "issued twice from the same lock, the sheet and the key are the same bytes; a second issue beside the first is refused"
+  },
+  {
+   "id": "D08",
+   "ok": true,
+   "what": "the dry run of the import accepts the file, counts one item left open, and writes nothing"
+  },
+  {
+   "id": "D09",
+   "ok": true,
+   "what": "the import writes the adjudicator's code on each answered item and nothing on the item left open or on any other row"
+  },
+  {
+   "id": "D10",
+   "ok": true,
+   "what": "with one item across the boundary left open by the adjudicator, the count of D163 still stops under `adjudicate`"
+  },
+  {
+   "id": "D11",
+   "ok": true,
+   "what": "the reconciliation check of D082 finds no error, the review closes, and the sealed adjudication trail verifies"
+  },
+  {
+   "id": "D12",
+   "ok": true,
+   "what": "the repository's verdict, reconciliation and guess directories are as they were, and `verify` says not_started"
+  }
+ ],
+ "status": "post_hoc",
+ "what": "the reading of a return, the adjudication sheet, its import and its trail, and the owner's next step, run by a program on placeholder codes; says nothing about any claim or arm",
+ "written_in": "a temporary directory, deleted"
+}

@@ -334,9 +334,24 @@ store holds, and runs only the tests reached by the sites of
 rendering, with the receipts run on the replayed commit beside the profile
 that stands for their clone. It is not a validation run, the hosted jobs
 are not rerun, and the other clone-axis causes are not replayed. The rendering
-names each receipt by its path, so archiving a wave moves its rows: run
-`make skip-profile-render` after the archive step, or the gate reports the
-rendering as stale.
+names each archived receipt by its path, so archiving a wave whose commit
+was replayed adds its rows: run `make skip-profile-render` after the archive
+step, or the gate reports the rendering as stale. It does not list the three
+receipts of the top-level slot (D175). The closing order replaces them in
+step `commit_receipts`, after the run they record; while the rendering
+listed them it was stale at the head the order closed, and the suite failed
+there with green receipts of the commit before (wave-10 verifier, B1).
+
+A receipt is about the tree without `results/ci/`, so the commits that close
+a wave leave it valid. A test that reads `results/ci/` is not covered by
+that: its result can differ between the receipt commit and the closed head.
+`make final-head-tier-plan` lists the test files that can read the
+directory, selected by text, with the paths changed since the receipt
+commit; `make final-head-tier` runs only those files. It is a command for
+the moment between `release_close` and the push. It writes nothing, is no
+receipt, can miss a path assembled at run time, and says nothing about the
+tests it did not select; the hosted run of the pushed head is the evidence
+(`make ci-final-head-check`, D157).
 
 The rendering lists the archived receipts and not the top-level slot (D166).
 As first written it listed the slot too. The closing order rewrites the slot

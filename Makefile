@@ -17,6 +17,7 @@
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         slot-tier slot-guard-check slot-guard-reach \
+        final-head-tier final-head-tier-plan \
         fresh-receipt fresh-receipt-check \
         fp-readiness fp-status \
         fp-live-receipt fp-blinding fp-blind-view fp-blind-view-audit fp-blind-packet \
@@ -582,6 +583,12 @@ slot-guard-check:  ## D167: fail when the tier is not a gate of closure-verify, 
 
 slot-guard-reach:  ## D167: print every test file that can read results/ci/ with the chain of names that puts it in the tier; writes nothing
 	@uv run python scripts/slot_guard.py reach
+
+final-head-tier-plan:  ## D175: the commit the slot receipts ran at, the paths under results/ci/ changed since, and the test files that can read results/ci/ (selected by text); runs nothing; exit 2 if a path outside results/ci/ differs (then the whole suite is owed)
+	@uv run python scripts/final_head_tier.py plan
+
+final-head-tier:  ## D175: run only those test files, in one process, at the head the closing order produced; writes nothing, is no receipt, and says nothing about the tests it did not select
+	uv run python scripts/final_head_tier.py run
 
 FROZEN_BASE ?=
 FRESH_WORKDIR ?=

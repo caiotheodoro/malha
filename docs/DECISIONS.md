@@ -12320,3 +12320,88 @@ repair `run` itself, that is a rebuild of the D162 package (it hashes its
 own script) under a new entry; part E of this artifact then needs a rebuild
 and its check C4 is expected to stop holding, which is the intended signal
 to retire `execute`.
+
+## D175 (wave-11 lane `adversarial-w10-verifier-residual-audit`) — POST HOC: the wave-10 integrated head read against its verifier's report; the head the closing order produced fails its own suite (B1) and stays recorded as failing; the rendering that failed no longer lists the receipts of the top-level slot; a part of the suite that can be run after the last closing commit is named by a script; no closed head is claimed here (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no world was built, no
+provider was called, and no registered number, interval or reading changes.
+Nothing was tagged, uploaded, deposited, submitted or opened as a pull
+request. No receipt, closing record, ledger row, archived file or replay
+record is changed. What was read, what was run and what was not is in
+`docs/W11_ADVERSARIAL_AUDIT.md`; no count is repeated here.
+
+- **Why.** The wave-10 verifier's verdict is needs-fix on one finding, B1:
+  the pushed head `4a2db80b6` fails two tests of `tests/test_skip_profile.py`
+  and its hosted run failed in both jobs, while the receipts, which are of
+  the commit two before it, are green. This lane read the head as an
+  opponent would, starting from that finding.
+- **The diagnosis holds, and what it rests on is wider than one file.**
+  Reproduced at the head: `scripts/skip_profile.py --check` reports the
+  rendering `results/ci/skip_profile/README.md` as stale and nothing else.
+  The rendering of D158 listed every receipt run on the replayed commit,
+  those of the top-level slot included. Step `commit_receipts` of the D107
+  order replaces the slot after the run the receipts record, so the file
+  was stale at the head the order closed. A receipt is about the tree
+  without `results/ci/` (D080); that makes the closing commits leave every
+  receipt valid, and it does not make them leave every test result valid.
+  `docs/W10_INTEGRATION_REPORT.md`, section 4, says the suite at the closed
+  head is step 4 of D107. It is the suite at the receipt commit. The report
+  is left as written; this entry is the correction.
+- **The repair the verifier names is one commit short.** A commit that
+  re-renders the file (the first commit of this lane, script unchanged,
+  `results/ci/` only) makes `skip-profile-check` pass and leaves
+  `make release-order` at CLOSED, and `make release-closure-check` then
+  fails: `results/ci/RELEASE_CLOSURE.json` records the digests of the layer
+  files and the paths that differ from the source commit, and the rendering
+  is one of them. A repair of the wave-10 head under `results/ci/` only is
+  therefore the re-rendering followed by step `release_close` again. This
+  lane did not run that step (it rebuilds the release from the index commit
+  and reads the public remotes; it is the integrator's) and does not claim
+  a closed head.
+- **Corrected: the committed rendering does not depend on the slot.**
+  `scripts/skip_profile.py` renders from the archived receipts only
+  (`rendered_receipts`), as `scripts/skip_reconciliation.py` has done since
+  D147. The gate still reads the slot when it holds a record against the
+  receipts of its commit; only the committed file stops naming it. The file
+  at this head is the one `make skip-profile-render` wrote at the wave-10
+  head with one sentence added to its header; the rows of the archived
+  wave-9 receipts are unchanged and no figure moves. Tests: the rendering
+  names no slot receipt, and the gate gives the same answer with the slot
+  empty, holding the receipts of the replayed commit (the state the
+  rendering was first made in), and holding those of another commit (the
+  state after `commit_receipts`), with the old rendering as the control
+  that is refused. `docs/CI-COVERAGE.md` said to re-render after the archive
+  step; it now says what moves the file and what does not.
+- **Added: the part of the suite the closing commits can change.**
+  `scripts/final_head_tier.py` (`make final-head-tier-plan`,
+  `make final-head-tier`) names, by text, the test files that can read
+  `results/ci/` and runs only those. It refuses when a path outside
+  `results/ci/` differs from the commit the slot receipts ran at, because
+  the whole suite is then owed. It is no receipt and no step of the order:
+  wiring it into `results/ci/closure_runbook.py` changes the step list the
+  receipts and ledgers are held to, and that belongs to an integration that
+  walks the order. Until then it is a command to run after `release_close`
+  and before the push. The selection is by text and can miss a path built
+  at run time; the hosted run of the pushed head remains the evidence
+  (D157), and this lane's reading of that run for its own first commit is
+  in the audit note.
+- **What stays as it is.** The wave-10 head is not rewritten and its failed
+  hosted run is not replaced: a later head can be green, that one was not.
+  Under D157 a wave is archived with the stored run of its pushed head and
+  `final_head_evidence.py fetch` refuses a run that is not a success, so
+  wave 10 cannot be archived on `4a2db80b6`. Which head of wave 10 is
+  archived, and whether the order is walked again there or the failure is
+  recorded as the wave's outcome, is the integration's decision and is not
+  made here. Nothing in the Hugging Face proof, the D150 paragraph, the
+  training-count gate, the owner-open list or the tags was found to need a
+  change; what was tried against each is in the audit note.
+
+Reversal clause: to withdraw the correction, render from `all_receipts`
+again in `check` and `write_rendering` and re-render; the gate then fails
+at every closed head whose slot held a replayed commit's receipts before
+the walk, as it did at the wave-10 head. To withdraw the tier, delete
+`scripts/final_head_tier.py`, its test and its two Makefile targets; no
+other file reads it. Every reversal outside `results/ci/` restarts the
+D107 order.

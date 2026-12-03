@@ -883,7 +883,7 @@ def placement(wave: str, ci_dir: Path = HERE, archive: dict | None = None,
     pin = RED_FINAL_HEADS[wave]
     final = pin["final_head"]
     archive = fe.archived_waves() if archive is None else archive
-    frozen = fe.frozen_base_of_wave(wave) if frozen is None else frozen
+    frozen = fe.frozen_base_of_wave(wave, branch=pin["branch"]) if frozen is None else frozen
     green_pins = fe.FINAL_HEADS if green_pins is None else green_pins
     a = archive.get(wave)
     where = {"wave": wave, "archived": a is not None, "stored": is_stored(wave, ci_dir)}

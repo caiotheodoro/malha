@@ -640,7 +640,8 @@ def test_a_pin_that_is_not_the_commit_the_tree_names_for_the_wave_fails(copy_of_
 
 
 def test_the_frozen_base_record_names_the_pinned_commit_where_it_names_the_wave():
-    named = {w: fh.frozen_base_of_wave(w) for w in fh.FINAL_HEADS}
+    # D190: the entry read is the one of the branch the pin is on (wave 11 was ended on the wave-12 branch)
+    named = {w: fh.frozen_base_of_wave(w, branch=fh.FINAL_HEADS[w]["branch"]) for w in fh.FINAL_HEADS}
     assert named[WAVE] == FINAL
     assert all(c in (None, fh.FINAL_HEADS[w]["final_head"]) for w, c in named.items()), named
 

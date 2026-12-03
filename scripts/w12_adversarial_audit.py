@@ -1,4 +1,4 @@
-"""The wave-12 integrated head read against its verifier's report (D190, post hoc).
+"""The wave-12 integrated head read against its verifier's report (D199, post hoc).
 
     uv run python scripts/w12_adversarial_audit.py build --write   # the record and its rendering
     uv run python scripts/w12_adversarial_audit.py check           # write nothing; exit 1 on any failure
@@ -44,7 +44,7 @@ from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D190"            # the lane's number; the integration may renumber
+DECISION = "D199"            # the lane's number; the integration may renumber
 LANE = "adversarial-w12-release-scientific-audit"
 AUDITED_HEAD = "62cec51bc672fddd502334ccdcef64a147e90898"
 OUT_DIR = "results/audit/w12_adversarial"

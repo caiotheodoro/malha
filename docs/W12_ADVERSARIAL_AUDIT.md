@@ -1,6 +1,6 @@
 # Wave-12 integrated head: adversarial audit (wave-13 lane `adversarial-w12-release-scientific-audit`)
 
-POST HOC. Decision entry: `docs/DECISIONS.md` D190 (the lane's number; an integration
+POST HOC. Decision entry: `docs/DECISIONS.md` D199 (the lane's number; an integration
 may renumber). Audited head: the commit `AUDITED_HEAD` of
 `scripts/w12_adversarial_audit.py`, the head the wave-12 verifier reported on with the
 verdict ready. Every count and reading is in `results/audit/w12_adversarial/AUDIT.md`

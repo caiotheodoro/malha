@@ -1,4 +1,4 @@
-"""The audit of the wave-12 integrated head (D190, post hoc): scripts/w12_adversarial_audit.py.
+"""The audit of the wave-12 integrated head (D199, post hoc): scripts/w12_adversarial_audit.py.
 
 Nothing is rebuilt but the record, from git and committed artifacts; no network.
 """

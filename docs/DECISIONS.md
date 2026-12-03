@@ -13833,7 +13833,7 @@ Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
 
-## D190 (wave-13 lane `adversarial-w12-release-scientific-audit`) — POST HOC: the wave-12 integrated head read against its verifier's report; the decision log holds conflict marker lines from two integrations, which stay and are listed, and one more is refused; the first screen of the README said the agent is not cheaper on the semantic classes where the committed split reads them for the agent, and is corrected; the cross of D183 is carried into the README and `llms.txt` beside "not wording"; the semantic reference level of D183 is read again at the lower end of its counts and no status moves; no closed head is claimed here (2026-12-03)
+## D199 (wave-13 lane `adversarial-w12-release-scientific-audit`) — POST HOC: the wave-12 integrated head read against its verifier's report; the decision log holds conflict marker lines from two integrations, which stay and are listed, and one more is refused; the first screen of the README said the agent is not cheaper on the semantic classes where the committed split reads them for the agent, and is corrected; the cross of D183 is carried into the README and `llms.txt` beside "not wording"; the semantic reference level of D183 is read again at the lower end of its counts and no status moves; no closed head is claimed here (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

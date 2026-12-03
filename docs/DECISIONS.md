@@ -11308,3 +11308,99 @@ number, restore the one line of `results/ci/closure_runbook.py`; the control
 for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
+
+## D166 (wave-11 lane `w6-w7-release-record-reconciliation`) — POST HOC: one ledger says, wave by wave and from git, whether a closing record exists, whether the commit pushed as the wave's head holds it, and which commit first held it; wave 6 keeps no record; the wave-7 and wave-4 records exist and are not on their wave branches; what could be done about a branch is a list of choices for the owner, none taken; a sentence that sends the reader to a record the tree does not hold fails a check (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no world was built, no
+provider was called, and no registered number, interval or reading changes.
+Nothing was tagged, uploaded, deposited, submitted or opened as a pull
+request. No branch other than this lane's was pushed, no branch was moved,
+and no closing record, receipt or hosted-run observation was written for
+any wave. Nothing under `results/ci/` changes. No count is repeated here;
+the counts are in `results/audit/release_records/LEDGER.md`.
+
+- **Why.** The wave-10 verifier's report keeps these items under "open by
+  design": the wave-7 record is not on the wave-7 branch, and wave 6 has no
+  closing record. Both are true and both are stated, each in its own place
+  (D130, D134, D141, `results/ci/README.md`, the wave-7 record itself). No
+  file put the question to git for every wave at once: was a record in the
+  tree of the commit that was pushed; if not, which commit first held it,
+  and is that commit on the wave's branch; which remote branch holds it.
+  The blocking finding of that report (B1, the stale rendering under
+  `results/ci/skip_profile/`) is not this lane's and is not touched here.
+- **What is added.** `scripts/release_record_ledger.py` and its
+  outputs, `results/audit/release_records/LEDGER.json` and `LEDGER.md`.
+  The typed values are the branch name and pushed head of each integrated
+  wave before the one this lane branched from; each head is held to
+  `results/ci/INDEX.json` where the index lists the wave and to a stored
+  reading of the remote. Every other value is recomputed from git by
+  `make release-records-check`, which is offline.
+- **The remote was read once.** `make release-records-observe` ran
+  `git ls-remote` and wrote
+  `results/audit/release_records/remote_branch_survey.json`: each hillclimb
+  branch of the waves up to the tenth, its head, and the closing records
+  the tree of that head holds, by blob id; and the tags. Nothing was
+  written to the remote. The check recomputes the records of every listed
+  head the clone holds and says how many it could not; in a clone of one
+  branch the lane heads that were never merged are among those.
+- **Wave 6.** The ledger gives the status `no_record_exists`:
+  `results/ci/W6_CLOSING.md` is absent at the pushed head, absent in this
+  tree, in no commit of this history and on no branch of the reading. The
+  ledger adds nothing to that wave. The only choice it lists for the owner
+  is to keep it so, and a decision file that chooses a record or a receipt
+  written afterwards, or a rewritten branch, is refused whoever signs it.
+- **Wave 7.** The status is `record_exists_not_on_wave_branch`. The record
+  is real: the ledger names the commit that first held it, which descends
+  from the pushed head and is not on the wave branch, and a run of commits
+  that change `results/ci/` only from the pushed head to a commit holding
+  the record as this tree holds it. The wave-7 branch was never moved to
+  that commit, so a reader of that branch alone is sent by its integration
+  report to a file the branch does not have. The ledger lists the files of
+  the pushed head that do so.
+- **Wave 4, found by the same computation.** The wave-4 record is in the
+  same position: written after the push, on a commit that descends from
+  the pushed head, not on the wave-4 branch. No earlier entry says so. Its
+  state in the index (`not_closed_receipt_absent`) is unchanged.
+- **Waves 1 to 3.** Status `before_closing_records`: the pushed heads have
+  no closing-record script and no record was ever written. They are listed
+  so that their absence from `results/ci/README.md` is not read as a close.
+- **Choices for the owner, none taken.** For waves 4 and 7 the ledger
+  lists these: leave the branch where it was pushed, or move it forward,
+  without force, to the existing commit named there. For the latter it
+  prints the command, which no script runs, and what would follow: a
+  hosted run of a commit no file records, and files that keep pinning the
+  pushed head by commit id. A decision is one hand-written file,
+  `results/audit/release_records/OWNER_DECISION.json`, which does not
+  exist. The check holds such a file to the listed choices and to a heading
+  of this log, and fails when the stored reading shows a wave branch away
+  from its pushed head without a decision naming that commit.
+- **No close is implied in prose.** The check reads every prose line of
+  the tree that names a closing record the tree does not hold. The line or
+  the one after it must say the record is absent. Some old sentences do
+  not (in D120 and in `docs/W6_INTEGRATION_REPORT.md`); those files
+  are not edited, so the lines are pinned by hash, and each needs a later
+  line of the same file that names the record and says it is absent. A new
+  sentence of that kind fails. The rule reads words, not meaning: a
+  sentence can use one of the words and still mislead.
+- **What this does not show.** It does not close wave 6 and cannot. It
+  does not show that any hosted run of an old head was green; it reads
+  none. The reading of the remote is of one moment and is not repeated by
+  the check. The ledger stops before the open wave. This is one worker's
+  build with its own focused test file (`tests/test_release_record_ledger.py`)
+  and the lint of the new files; the full suite, the closing order and
+  the rebuilds were not run. The check is a Makefile target and a test, not
+  a step of a receipt tier. Every layer of the D107 order is stale on this
+  branch by construction until the integration walks it.
+
+Reversal clause: delete `scripts/release_record_ledger.py`,
+`tests/test_release_record_ledger.py`, the directory
+`results/audit/release_records/` and the `release-records` targets of
+the Makefile; nothing else reads them. If the owner decides for a wave, the
+decision is a new entry and the file named above, and the ledger is rebuilt
+(`make release-records`); if a wave branch is moved, `make
+release-records-observe` is run again after the push. A renumbering of this
+entry changes the constant `DECISION` in the script and its outputs, which
+are then rebuilt. Every reversal outside `results/ci/` restarts the D107
+order.

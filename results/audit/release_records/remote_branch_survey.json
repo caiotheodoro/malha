@@ -1,0 +1,920 @@
+{
+ "schema": "malha-release-record-remote-survey/1",
+ "what": "one reading of the remote: every hillclimb branch of waves up to w10 and every tag, by `git ls-remote`, and for each branch head the closing records (results/ci/W<n>_CLOSING.md) its tree holds, by blob id. Nothing was written to the remote.",
+ "repository": "caiotheodoro/malha",
+ "observed_at_utc": "2026-12-03T03:42:25Z",
+ "branches": [
+  {
+   "ref": "refs/heads/hillclimb/w1-integrated-malha",
+   "sha": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w1/malha-artifact-release",
+   "sha": "7341872182d613aa9484bb61971ff08df9f5751f",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w1/malha-date-floor",
+   "sha": "225e38ff6690bc17defa5e6c579cc13e9c0a2d65",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w1/malha-fp-audit",
+   "sha": "1d5ea86342530b059a2df555d60f0268c20912ea",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w1/malha-generator-realism",
+   "sha": "f66a6347b797a88e4de850d551020fa2189dab03",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w1/malha-missing-cells",
+   "sha": "8d6715e1822eae661276e02652b4c7aa93ec58cb",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w1/malha-paper-layout",
+   "sha": "26b630e35693b69a3ff0faa56d396c829ac1b4b7",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w1/malha-provenance",
+   "sha": "f958e0233274761c39bafc2b626b55c50ea3efb4",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w1/malha-repro",
+   "sha": "8f6e1a4b29e0fde59ec70ef2aee4d7cad93c547a",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w1/malha-stats",
+   "sha": "d92e84416caf6a86592676a2e8762de4184bf58f",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w1/malha-texture-fp",
+   "sha": "8057bc6afdd885e64a94387462f4986542e32cba",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w10-integrated-malha",
+   "sha": "4a2db80b694dd805957937721182a8b0f09c7719",
+   "read": true,
+   "records": {
+    "W10_CLOSING.md": "4ee36b5ea50fc51858f5a7f7de3995529d9584d0",
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w10/malha-adversarial-w9-release-audit",
+   "sha": "da84fcda093e0e5791b5dd44f3984412e6ef353e",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w10/malha-closure-fixedpoint-refusal-ledger",
+   "sha": "b2f281d5052c9331f30a1567ec99732c2713f73c",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w10/malha-final-head-evidence-ci-tier",
+   "sha": "784f8e75381b076bee6b3befd8b6dee381ed0b60",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w10/malha-fp-blind-review-execution-infrastructure",
+   "sha": "d3f5fc358ba1270daf66cc901ec73f14faf5bfe8",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w10/malha-h5-guard-sensitivity-hardening",
+   "sha": "d391140629e2ae12c644033e20b9354a4399886e",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w10/malha-hf-offline-proof-lag-repair",
+   "sha": "d16b13b2a171f2666dc33dc2da81720433309f19",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w10/malha-revenue-field-owner-decision-deepening",
+   "sha": "a54091848e3ec858262fbb476b201c09f01b0291",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w10/malha-seed521-lineage-migration-package",
+   "sha": "e5f68f9f9ef9dac82dc43748500dfd84b8bcd77b",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w10/malha-skip-profile-reconciliation",
+   "sha": "545f6e97ec6bbf21c6898fc391bfcfc525906cc0",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w10/malha-training-count-claim-gate",
+   "sha": "eeb3335d3841addef156f26a59febc9fc93cbe57",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w2-integrated-malha",
+   "sha": "228bb9ba1f6188eb448eed162196e152d4835141",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w2/malha-adversarial-readiness",
+   "sha": "f92c59937525b4175a113d9fdc2090b36147bc84",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w2/malha-arxiv-package",
+   "sha": "7c5efd6a5f35dc28f567cc8b44ae3aafb89d8588",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w2/malha-fp-adjudication",
+   "sha": "036c9220fefd7da36cb517e2f2f4bfd16c266256",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w2/malha-generator-integration",
+   "sha": "797f20862e0640992ffd54635c3506868ae6505a",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w2/malha-h5-prose-integration",
+   "sha": "67943efda1eabbfe5c1e123affde2033a741a702",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w2/malha-hf-v22-artifacts",
+   "sha": "40a618c2850a571b3dbf8e596fbd49219d5e1b46",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w2/malha-missing-cells-measure",
+   "sha": "43bf4a1831d5929439b5bcdab4f697f91ff999d8",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w2/malha-provenance-consistency",
+   "sha": "73eab232794f5789be2727479ed4329f9458f8bc",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w2/malha-release-index",
+   "sha": "64759456286fd6604a3757e09987df10675b65fd",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w2/malha-seed521",
+   "sha": "cac85350d9b5dae156803dc053f25e99c00e8c50",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w3-integrated-malha",
+   "sha": "556a5f2300a080e75dabcd0ddef6829dfb1ccc2b",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w3/malha-adversarial-v22",
+   "sha": "cc555d6b745dadaa5ebfa974c69f75b26bca032a",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w3/malha-fp-audit-instrument",
+   "sha": "8de7981a555b7a0162d1e7f4972605c86c855bfc",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w3/malha-full-green-ci",
+   "sha": "9844ae501a166bf44923e10079f4ea8ce7ee88a9",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w3/malha-hf-determinism-fix",
+   "sha": "c5eac3d1fbc2865a08e33d251ef410ae6db46ef7",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w3/malha-hf-release-execute",
+   "sha": "cd3ccb56ee65a23763416b8bf518970eec9a54cb",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w3/malha-missing-cells-depth",
+   "sha": "d9ab26ccc9f43c88a8dd2fe6d05d1533767786f3",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w3/malha-overlay-agent-harness",
+   "sha": "7c195a01254f685c4469b2575501bdc44a1d47be",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w3/malha-paper-final-read",
+   "sha": "6297211008c08be18362896f339d22fa808d6873",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w3/malha-preregv3-provenance",
+   "sha": "143b37810815e71d52adf217317abaa9401a0ea9",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w3/malha-seed521-v3-design",
+   "sha": "edc48a865dcb4b37dc8850c6795833fe2f6eb193",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w4-integrated-malha",
+   "sha": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w4/malha-adversarial-v22",
+   "sha": "740848469c08658d70ae26cb0aa898d63c717b6b",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w4/malha-fp-audit-instrument",
+   "sha": "3fd85523728476eaff9168ba42c9349ee06d1f69",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w4/malha-full-green-ci",
+   "sha": "2cab9afabacaad6a78a2fac5d77cee583c16831e",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w4/malha-hf-determinism-fix",
+   "sha": "5013044adc9bba9c59c416b82fd530d82e61ac92",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w4/malha-hf-release-execute",
+   "sha": "ebbd6978ba3297f329b81f0a0f212a9a04ae9b97",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w4/malha-missing-cells-depth",
+   "sha": "826d941215ebb7f3244492d33d95a95c01e3187e",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w4/malha-overlay-agent-harness",
+   "sha": "16a409a0205c0927a8db17a81e787306d5cb110d",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w4/malha-paper-final-read",
+   "sha": "112850ce5341da8beb7ec1e2c2685131eabdcea8",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w4/malha-preregv3-provenance",
+   "sha": "f97055a8527abd8bb1002d0ddebd5ece6117248f",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w4/malha-seed521-v3-design",
+   "sha": "77617fab5912b64816470ad91b9e86e0fd31f868",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w5-integrated-malha",
+   "sha": "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w5/malha-adversarial-statutory-frame",
+   "sha": "5c6b73e46101bb488d3181c3f5a9cf17ccc2e412",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w5/malha-ci-receipt-close",
+   "sha": "f169649981a366febfb163a71ca1dfddb726358c",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w5/malha-d097-framing-precision",
+   "sha": "cb1b2898299ce3d316fb2bd8f5e4de9735cb57a5",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w5/malha-fp-blinding-correction",
+   "sha": "2500b32654b0f24c6f18cab97bd8a828b098036d",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w5/malha-fresh-repro-single-receipt",
+   "sha": "215480e3de708f81b4b321c2301d084c16a197a0",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w5/malha-generated-builder-unification",
+   "sha": "1963d1c1d9136e2bd7cbd59ecb5b7ab945dbb644",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w5/malha-hf-ordering-release",
+   "sha": "e1f98af6ffd3c4500d65903de3edd7d9a575a13a",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w5/malha-missing-cells-measurement",
+   "sha": "edf60ea12ee4b3170c010afb16f0301a2aff1f3a",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w5/malha-preregv3-provenance-close",
+   "sha": "69f157a94a186a31f6a52184393108e6df78dd0a",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w5/malha-seed521-overlay-implementation",
+   "sha": "4adf752527e672e03a094b45ff0431e9de00251d",
+   "read": true,
+   "records": {}
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6-integrated-malha",
+   "sha": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6/malha-adversarial-registered-boundary-review",
+   "sha": "0d5a2c2fe1bcd0365a8b21687dc0b5c369967455",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6/malha-fp-blind-review-protocol-close",
+   "sha": "59067e527a8ced835867b5f61701f88fafabb46b",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6/malha-frontier-missing-cells-resumable",
+   "sha": "0ff334c332c81c8b0587410a474c2c064ff91811",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6/malha-hf-fresh-release-order-consolidation",
+   "sha": "59bfc81d929ae4d6c3f886ef3142090bad49c879",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6/malha-hf-offline-release-proof",
+   "sha": "c2d93df2aebed09163e238b3dc0e1afed3d718ad",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6/malha-hosted-frozen-base-correction",
+   "sha": "69e38d1e62f2a11a517ac98e548325a810771958",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6/malha-preregv3-owner-action-package",
+   "sha": "d0b148afef801cabae39bc00bdd77984169ccd3c",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6/malha-seed521-adoption-decision",
+   "sha": "7d2700b6c8ce80fc388c4886eece91617892d115",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6/malha-seed521-overlay-implementation",
+   "sha": "45af5aff5816f86be30dda0d524f241bd02a82fc",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6/malha-w4-w5-receipt-archival-semantics",
+   "sha": "6409995b5a595ae377f2648ab860247b1423ce32",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w6/malha-writer-atomicity-staged-close",
+   "sha": "7ea6aca9fc05a5ac62b67d6540b80fdc2467cf50",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w7-integrated-malha",
+   "sha": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w7/malha-adversarial-paper-provenance-review",
+   "sha": "067ec1dfc856529175a696c5ac1b80a3c391598f",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w7/malha-anchor-revenue-field-rootcause",
+   "sha": "e89d38bf882eac13ae638e622b601524374e6afd",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w7/malha-d110-anchor-contradiction-correction",
+   "sha": "58f272505170e21c1bac4fbca1f2cd548742674c",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w7/malha-fp-blind-review-dryrun",
+   "sha": "078fc37ea16e22fee4f6ff152a8049076c2d9209",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w7/malha-frontier-quota-measurement-hardening",
+   "sha": "12d7c9696d906db677161c3f2a3a574098307e8c",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w7/malha-h5-dateformat-semantic-decomposition",
+   "sha": "b60fc055fd0725927d2193bd5e5d0e9b49fe4159",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w7/malha-hf-release-candidate-closure",
+   "sha": "4e7e20caa73eeddd529d5ee43a7879da5c1dc0c6",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w7/malha-hosted-local-skipcount-reconciliation",
+   "sha": "e577b91c0c02d29c4738261e936ef2488df78210",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w7/malha-release-order-w6-closure",
+   "sha": "e5a633fc21d65b6d00f3d603a8f46f70ce1d353d",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w7/malha-seed521-adoption-postanchor",
+   "sha": "b644a40f8064bd307cd9549e5f8c892ac61949a4",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w8-integrated-malha",
+   "sha": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w8/malha-adversarial-integration-audit",
+   "sha": "b37f3dd40f9a6ea618b7978894903fbdb592096f",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w8/malha-d107-closure-automation",
+   "sha": "292ada7b45bd9516fdb739529d70c7703aad8e69",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w8/malha-fp-blind-review-completion",
+   "sha": "2ed811d2ac7dc74505b9a00d8fb9f9aacc68184d",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w8/malha-frontier-quota-controller-hardening",
+   "sha": "1c31523204fa07648a34c329c430a20f2d790643",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w8/malha-h5-depth-rebuild-integration",
+   "sha": "1ef8687f52df2491f424e81af10864006ebc076d",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w8/malha-hf-upload-operator-runbook",
+   "sha": "f8497b653eabacb67161ba27d6c48a0ad3e4d57e",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w8/malha-preregv3-owner-execution-pack",
+   "sha": "9eb3050a79b585d8a19c4e12b48ecad6914d83b7",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w8/malha-release-order-rejected-audit",
+   "sha": "c3532de602b655982c7ce5f6e6b1101c851b8ca7",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w8/malha-revenue-field-owner-decision",
+   "sha": "06a32d3f292fcd16c14987907cac30348399a766",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w8/malha-wave6-closing-record-backfill",
+   "sha": "8b471d30212f14a1356944cbb2f843d15cd5890a",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w9-integrated-malha",
+   "sha": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4",
+    "W9_CLOSING.md": "5f68e4d19aeb9b6291d7c9733af97eeb88fdbcfa"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w9/malha-adversarial-release-paper-audit",
+   "sha": "e0acd825651e64b65214f5a37b3e9e38e6cd0be5",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w9/malha-closure-fixedpoint-hardening",
+   "sha": "745fbe178afbb1a55b9e0b2917fa87b3dd781aab",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w9/malha-fp-blind-packet-completion",
+   "sha": "740442f11371f7672e77986096146ceb26cdb831",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w9/malha-h5-counterfactual-decomposition",
+   "sha": "e44c4b5c1716bdede8e20d470f1d926eba1ccd83",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w9/malha-hf-proof-attack-vacuity",
+   "sha": "ce8a3081beaa302c0b33ddcd6400f0709874912c",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w9/malha-observe-final-receipt-closure",
+   "sha": "e45841adc4f88299ddea80146bacf870320bad85",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w9/malha-preregv3-execution-certificate",
+   "sha": "6a71a330f3b0808cbadb6539932f200b622d0e36",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w9/malha-revenue-field-decision-analysis",
+   "sha": "4263af539d3db019848b5e157ae9a6b1bae5edca",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w9/malha-seed521-adoption-rootcause",
+   "sha": "1bf2a3a68ef0fb91b0669af2b84cb7a75006de1f",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4"
+   }
+  },
+  {
+   "ref": "refs/heads/hillclimb/w9/malha-window-tie-skip-reconciliation",
+   "sha": "96fe5242aa3b8055a449c209c384298a13d306e8",
+   "read": true,
+   "records": {
+    "W4_CLOSING.md": "f76da9b3ede1eb07f06a51e1780550743a543d26",
+    "W5_CLOSING.md": "88ae3fb6c30b619195c7b4c7f0970f03289b3315",
+    "W7_CLOSING.md": "badf2aee2ee86bd655fe0182fd34730772c9eeaf",
+    "W8_CLOSING.md": "2c25e2d2709c07300c033fa7d34b997acf8da2b4"
+   }
+  }
+ ],
+ "tags": [
+  {
+   "ref": "refs/tags/prereg-v1",
+   "sha": "8a531f4d346ef300845828744dcf0dfd003b493d"
+  },
+  {
+   "ref": "refs/tags/prereg-v2",
+   "sha": "9de307d04462dc33d93711a3ddf264432558d656"
+  },
+  {
+   "ref": "refs/tags/v2.1-corrected-artifacts",
+   "sha": "19ee3335f5351bbea76dfa5d6100cc4d298bde2c"
+  }
+ ]
+}

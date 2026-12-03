@@ -159,7 +159,7 @@ builder writes for a resumed release (fewer steps) passes the same grammar.
 - A person who runs the pinned CLI by hand is not stopped by anything in this
   repository (`docs/RELEASE_ORDERING.md`).
 
-## Before step 7: what a reader of the card will meet (D184, D190)
+## Before step 7: what a reader of the card will meet (D184, D194)
 
 The steps above are about bytes. `docs/HF_VIEWER_LOADABILITY.md` is about rows: it
 loads the two configs the card offers, the way the card's own line does, under
@@ -178,7 +178,7 @@ also loads derived copies of the file a version stops on, as controls.
 - `make hf-upload-gate` runs that gate first, and so does `make hf-publish` unless
   `HF_PUBLISH_FLAGS` holds `--dry-run`. A rehearsal is not stopped by it; an
   upload is.
-- The builder changed with D190 (`scripts/build_hf_artifacts.py` writes the block),
+- The builder changed with D194 (`scripts/build_hf_artifacts.py` writes the block),
   so the cross-gzip receipt and the offline proof name an older builder until
   steps 3 and 3b of the order are run again; `make hf-readiness` says so.
 - After step 7, open the dataset page and look at the viewer of the default config.

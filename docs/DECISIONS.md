@@ -13833,7 +13833,7 @@ Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
 
-## D190 (wave-13 lane `hf-viewer-loadability-caveat-close`) — POST HOC: the open caveat of D184 is answered in the builder and held by versioned controls; the card names the lowest `datasets` version that loads, copied from the receipt; one of the four failing versions stops on differing keys and not on the mixed column; the committed index is not rebuilt here, and the gate says `INDEX PENDING` until it is; nothing is uploaded (2026-12-03)
+## D194 (wave-13 lane `hf-viewer-loadability-caveat-close`) — POST HOC: the open caveat of D184 is answered in the builder and held by versioned controls; the card names the lowest `datasets` version that loads, copied from the receipt; one of the four failing versions stops on differing keys and not on the mixed column; the committed index is not rebuilt here, and the gate says `INDEX PENDING` until it is; nothing is uploaded (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

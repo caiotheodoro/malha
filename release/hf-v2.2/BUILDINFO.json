@@ -7,7 +7,7 @@
  "note": "This file describes the machine and clone that built the release. It is the only index file that is not a function of the source commit. The tag rows are release_gate.py's audit of the clone's checked-out revision, which may differ from the source commit.",
  "platform": "linux-x86_64",
  "python": "3.12.16",
- "tags_observed_at_head": "d5e4d8284717163dc3d077d53be11e716272e399",
+ "tags_observed_at_head": "8ed60c743d34e8279496050c6821fdef75c2ed3b",
  "tags_observed_in_build_clone": [
   {
    "commit_sha": "8a531f4d346ef300845828744dcf0dfd003b493d",

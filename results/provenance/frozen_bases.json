@@ -58,6 +58,11 @@
    "ref": "hillclimb/w10-integrated-malha",
    "wave": 10,
    "commit": "4a2db80b694dd805957937721182a8b0f09c7719"
+  },
+  {
+   "ref": "hillclimb/w11-integrated-malha",
+   "wave": 11,
+   "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"
   }
  ]
 }

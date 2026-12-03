@@ -533,9 +533,16 @@
    "paths": [
     "docs/article/malha.tex"
    ],
-   "in_tree_at_export": true,
-   "embedded": false,
-   "public_locator": null
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "3ff169fec7ccedee4bf74ac331bc3b3645ca2160",
+    "path": "docs/article/malha.tex",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
   },
   "195958c0004fc4ea76e31e1a9efb0052e337cb2d": {
    "size": 11527,
@@ -1246,9 +1253,16 @@
    "paths": [
     "docs/ARTICLE.md"
    ],
-   "in_tree_at_export": true,
-   "embedded": false,
-   "public_locator": null
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "2fbfcb06a7165f0ddfecd89d140db02d4b1ecd85",
+    "path": "docs/ARTICLE.md",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
   },
   "5e4d5d5638ff904f254ca519d740af4ba767ad20": {
    "size": 113507,
@@ -1943,9 +1957,16 @@
    "paths": [
     "docs/article/malha-paper.md"
    ],
-   "in_tree_at_export": true,
-   "embedded": false,
-   "public_locator": null
+   "in_tree_at_export": false,
+   "embedded": true,
+   "public_locator": {
+    "commit": "2a071db8d7c5166d48054eb786248ef768929871",
+    "path": "docs/article/malha-paper.md",
+    "ancestor_of_head": false,
+    "refs": [
+     "main"
+    ]
+   }
   },
   "ac3de2cee64034488069d5e7635ed8902491b0d3": {
    "size": 8411,
@@ -2975,12 +2996,12 @@
    "bytes": 19710841
   },
   "in_tree_at_export": {
-   "files": 220,
-   "bytes": 14977963
+   "files": 217,
+   "bytes": 14925510
   },
   "embedded": {
-   "files": 42,
-   "bytes": 1599916
+   "files": 45,
+   "bytes": 1652369
   },
   "on_no_public_ref": {
    "files": 10,

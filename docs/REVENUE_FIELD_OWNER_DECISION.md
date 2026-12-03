@@ -209,9 +209,9 @@ What each option takes to adopt:
 
 Committed files that hold the current sha256 of a file the draft edits, and would have to be rebuilt or re-pinned:
 
-- `src/malha/cli.py` (3): `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`
-- `scripts/run_v2_ablation.py` (4): `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`, `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`
-- `CONTRACTS.md` (6): `release/hf-v2.2/MANIFEST.json`, `release/hf-v2.2/SHA256SUMS`, `results/v22/posthoc_art12/art12_reading.json`, `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22/posthoc_tax_base/tax_base_sensitivity.json`, `results/v22_revenue_field/revenue_field.json`
+- `src/malha/cli.py` (5): `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json`, `results/revenue_field_deepening/deepening.json`, `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`
+- `scripts/run_v2_ablation.py` (6): `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json`, `results/revenue_field_deepening/deepening.json`, `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`, `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`
+- `CONTRACTS.md` (8): `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json`, `release/hf-v2.2/MANIFEST.json`, `release/hf-v2.2/SHA256SUMS`, `results/revenue_field_deepening/deepening.json`, `results/v22/posthoc_art12/art12_reading.json`, `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22/posthoc_tax_base/tax_base_sensitivity.json`, `results/v22_revenue_field/revenue_field.json`
 
 The list is found by content hash under `results/`, `release/`, `data/`, `migration/`, `paper/`, `training/`. The frozen gate compares against commits, not hashes, and is not in it; neither is a file that pins by another means.
 

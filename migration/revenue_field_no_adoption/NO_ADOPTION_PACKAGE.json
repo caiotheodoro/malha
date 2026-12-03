@@ -19,7 +19,7 @@
    "migration/revenue_field_draft/01_mechanism.patch": "0be6748d7a29fc747961a2f27ac9f65eee34c3d3a8ea760d5bfa0647d5ae2b10",
    "migration/revenue_field_draft/02_option_C_defaults.patch": "7ea5c3a086ca052bc47f16475529891d9a279fb6c2e98ff07182a86dd31bce8e",
    "migration/revenue_field_draft/02_option_W_defaults.patch": "a359abb00a55726dc259b1a92af363aff8cd6271db695e9c8b60ae29804fa3d6",
-   "migration/revenue_field_draft/DECISION_PACKAGE.json": "1557330544a97378173b2ac71cb95d8bc7e7c4900cc186deafad64491ad0cdfb",
+   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
    "migration/revenue_field_draft/contracts_option_B.patch": "df17c4c8ec19db5549a5b0d0d4e85d37b883eabb4cdd7e1690825a895735bd4c",
    "migration/revenue_field_draft/contracts_option_C.patch": "4c4f2cb25b93b9e02ec01ffb5bd6fdd02b22da16d8248ded2f8ab78cb6e2070d",
    "migration/revenue_field_draft/contracts_option_W.patch": "e911c6b2cb44e304476887f784d27cb54fb1afb1ce789fc1dcd7351d08824c7f",

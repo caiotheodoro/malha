@@ -11,8 +11,8 @@
  ],
  "inputs_git_blob": {
   "results/v22/posthoc_art12/art12_reading.json": "c9bb74621bc5501d4777ebc372939b50e161bea1",
-  "results/revenue_field_decision/decision_analysis.json": "a76b0f4a0dbaa95fd315fc87db2e7399231442f4",
-  "migration/revenue_field_draft/DECISION_PACKAGE.json": "b4b8b55a21995e75bc2f82ef4522c03126114804",
+  "results/revenue_field_decision/decision_analysis.json": "7be1ec47fe271ce1e572b58019c5309b85d60233",
+  "migration/revenue_field_draft/DECISION_PACKAGE.json": "4fa019ee390c13653bcfd6f8e1dacabf10be2f6d",
   "results/revenue_field_lineage/statute_excerpt.json": "acab7337dca98ec73c5afa3482054d70c58b721c",
   "CONTRACTS.md": "102d2849aa55ba4be06881989bff33ceca2e2949",
   "taxonomy.json": "3f0f60dffda53dbbcd8db9d20b70305edb4b8c65",
@@ -626,7 +626,7 @@
    "expected_loss_brl",
    "loss_brl"
   ],
-  "files_read": 6197,
+  "files_read": 6204,
   "files_with_a_priced_row": 70,
   "d151_files": [
    "results/v2/episodes_8b.jsonl",
@@ -2221,9 +2221,9 @@
   },
   "W_to_C_without_removing_the_mechanism_gives_direct_C": true,
   "committed_files_that_pin_an_edited_file": {
-   "src/malha/cli.py": 3,
-   "scripts/run_v2_ablation.py": 4,
-   "CONTRACTS.md": 6
+   "src/malha/cli.py": 5,
+   "scripts/run_v2_ablation.py": 6,
+   "CONTRACTS.md": 8
   },
   "conditions": {
    "every_option_reverses_to_a_byte_identical_tree": true,

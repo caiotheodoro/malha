@@ -13776,3 +13776,59 @@ where the order stores it.
 Reversal clause: revert the commit of this entry; the two tests then fail
 on any head whose wave-11 ledger holds the carried row and whose tree holds
 the script of D182. Any reversal restarts the D107 order.
+
+## D189 — wave-12 integration, found by walk 4 of the closing order: the pushed head is red on one test, locally and on the hosted workflow; the seed-521 lineage hashed the record D188 rebuilt and was not rebuilt after it; the lineage and the two records that hash it are rebuilt; walk 4 closes nothing (2026-12-03)
+
+Post-freeze entry, post hoc. No frozen file is edited and no registered
+point, interval, decision or status changes. Numbers are not repeated here;
+the counts of the red runs are in the receipt copied under
+`results/ci/walks/w11/walk-4/failed-local_receipt/` and in the receipts of
+the hosted run on GitHub.
+
+- **What is red.** Walk 4 pushed its head (`a2f4b6387`, the pushed-head
+  entry of that walk) and ran `local_receipt` to its end. The fresh-clone
+  run at the full tier failed on its test step with one test failing,
+  `tests/test_v3x_adoption_lineage.py::test_read_only_check_passes`; every
+  other step of the tier passed. The hosted workflow of the same commit,
+  run 47091381012, concluded `failure` in both jobs on the same single
+  test. The walk is a `step_failed` row of `results/ci/walks/w11.jsonl`,
+  and the receipt and fresh-clone record the command left in the slot are
+  committed as failed evidence, not as receipts; the slot was put back by
+  hand as the runbook says (`git checkout`), and holds wave 10's receipts
+  as before. `a2f4b6387` is a red head and is not closed. The hosted runs
+  of the commits pushed between `f685f28c0` and it were cancelled by the
+  workflow's concurrency rule; none is a verdict.
+- **Cause.** `results/v3x_seed521/ADOPTION_LINEAGE.json` (D152) records
+  the hash of `results/v22_revenue_field/revenue_field.json`. D188 rebuilt
+  that record (one reader row added) and rebuilt the records it named
+  after it; the seed-521 lineage was not among them, and its read-only
+  check says a hashed file changed. D188's list was made from the
+  revenue-field side and did not follow the hash into the seed-521
+  records.
+- **Repair, outside the gates and the tests.** The lineage was rebuilt by
+  its target (`make seed521-lineage`); its one difference is that hash.
+  Two records hash the lineage and were rebuilt after it, in order: the
+  owner's package of D162 (`scripts/v3x_seed521_owner_package.py build`)
+  and the owner's rehearsal of D174
+  (`scripts/v3x_seed521_owner_rehearsal.py build`). Their differences are
+  the hashes of the lineage and of the package, and the refusal messages
+  of the rehearsal that quote the package hash and the hashes of the
+  scratch owner files written from it; no step, outcome or count of
+  either moves. As D165 and D176 state for the same two scripts, they
+  were built in a clone of the integration head whose local branch
+  carried another name for the length of the build; the scripts and the
+  gate are unchanged, and the same limit holds (the steps say what holds
+  in a clone that knows no integrated head beyond the record). The four
+  read-only checks (`make seed521-lineage-check`, `seed521-owner-check`,
+  `seed521-rehearsal-check`, `seed521-remediation-check`) pass on the
+  integration tree after it. No file in the tree names the earlier hash
+  of any of the four files that moved. No option is applied, nothing is
+  adopted, and the owner's decision is still absent.
+- **What it costs.** The repair is outside `results/ci/`: walk 4 is over
+  other contents and the order is walked again from its first step, as
+  walk 5. The decision-range macro, the tag statement, both PDFs, the
+  arXiv manifest and the claim-readability record follow this entry.
+
+Reversal clause: revert the commit of this entry and of the three
+records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
+holds the reader list of D188. Any reversal restarts the D107 order.

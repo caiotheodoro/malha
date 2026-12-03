@@ -178,6 +178,17 @@ the migration rehearsal of D173 reads the package and the lineage, and was
 rebuilt after them by its own target, in its own commit; its difference is
 the count of readers the draft does not route.
 
+A fifth, found by walk 4 (D189). The head that walk pushed, `a2f4b6387`,
+is red on one test in the fresh clone at the full tier and in both jobs of
+its hosted run (47091381012); every other step of the local tier passed.
+The seed-521 lineage of D152 records the hash of the reader list D188
+rebuilt and was not rebuilt after it. The lineage was rebuilt by its
+target, and after it the two records that hash it, the owner's package of
+D162 and the rehearsal of D174; only hashes and the messages that quote
+them move. The failed receipt is committed as failed evidence under
+`results/ci/walks/w11/walk-4/`, not as a receipt. `a2f4b6387` is a red head
+and is not closed; the order is walked again as walk 5.
+
 Otherwise nothing: the gates named in section 6 passed on the merged tree
 with no declared-site list grown, no allowlist entry added and no test
 edited beyond the one named in section 2. Anything found after the commit

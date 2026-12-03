@@ -218,7 +218,7 @@
      "outcome": "refused",
      "reasons": [
       "the owner file names P_patch, not G_adopt_gen3",
-      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 77b69de8c29f1f695d719420211801f838ba8ecc5d0439e6fe09067fde57a9cc",
+      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package 1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278; owner file 968969a960d5187fe1dc2c0107a7d4a437fbcd6324308307a8b238622f664a27",
       "the named entry does not carry the line: Authorises the edit under src/: migration/gen3_draft/src.patch 8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8; migration/gen3_draft/gate.patch f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7"
      ],
      "the_command_changed_the_tree": false
@@ -249,7 +249,7 @@
      "reasons": [
       "D162 rule: package_sha256 is not the committed package",
       "results/v3x_seed521/OWNER_PACKAGE.json differs from HEAD",
-      "the named entry does not carry the line: Seed-521 owner decision: P_patch; package f9f24d967e1f87d36939d551e7927f15a8a51a56cae447efd5a76ae3492f16cc; owner file 77b69de8c29f1f695d719420211801f838ba8ecc5d0439e6fe09067fde57a9cc"
+      "the named entry does not carry the line: Seed-521 owner decision: P_patch; package 80dc0db8ecd930e3e8480c1f4bc99bd886683c83d1622ba22c54242672464788; owner file 968969a960d5187fe1dc2c0107a7d4a437fbcd6324308307a8b238622f664a27"
      ],
      "the_command_changed_the_tree": false
     },
@@ -277,7 +277,7 @@
      "exit": 2,
      "outcome": "refused",
      "reasons": [
-      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file b19c9e4d0d79ae5d00d0b790f77f20168d17dfbdea9658d19e5286cba7b37c93",
+      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package 1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278; owner file cfda071e485dc301a01154999b21dc90a8df036122ddc33cd5019f69fe9eb3a8",
       "the named entry does not carry the line: Authorises the edit under src/: migration/gen3_draft/src.patch 8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8; migration/gen3_draft/gate.patch f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7"
      ],
      "the_command_changed_the_tree": false
@@ -345,7 +345,7 @@
      "exit": 2,
      "outcome": "refused",
      "reasons": [
-      "the named entry does not carry the line: Seed-521 owner decision: P_patch; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 77b69de8c29f1f695d719420211801f838ba8ecc5d0439e6fe09067fde57a9cc",
+      "the named entry does not carry the line: Seed-521 owner decision: P_patch; package 1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278; owner file 968969a960d5187fe1dc2c0107a7d4a437fbcd6324308307a8b238622f664a27",
       "the named entry does not carry the line: Hashed file that changes: scripts/v3x_adoption.py; patch 45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170"
      ],
      "the_command_changed_the_tree": false
@@ -372,7 +372,7 @@
      "exit": 2,
      "outcome": "refused",
      "reasons": [
-      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 7e1368a09ca5cc26c9e312f3307891a9254637703f4b20387621022078e34d62",
+      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package 1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278; owner file 5941888fba32cd3898c247cc6b650d8edab7873705b82d5bc95e932c5cb3683a",
       "the named entry does not carry the line: Authorises the edit under src/: migration/gen3_draft/src.patch 8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8; migration/gen3_draft/gate.patch f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7"
      ],
      "the_command_changed_the_tree": false
@@ -861,11 +861,11 @@
    },
    {
     "file": "results/v3x_seed521/ADOPTION_LINEAGE.json",
-    "sha256": "d5031a9d4f1d372f5af0a804c1fb95d996d6a19cb1f1b1ce5aa94fc61efbd865"
+    "sha256": "9d73856f192bab26f39bfb4c3bca76668bae2e18232926197b2060c20ffd269a"
    },
    {
     "file": "results/v3x_seed521/OWNER_PACKAGE.json",
-    "sha256": "c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299"
+    "sha256": "1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278"
    }
   ],
   "every_control_stops_its_link": true,
@@ -1155,11 +1155,11 @@
   "results/repro/legacy_v2_seed521_diagnosis.json": "a55f1cc839126cf7b258b364af04f241137f04ebc498b1e9ed2a774065189db6",
   "results/v3_design/seed521_design.json": "f4b80eff510db9ac57a459609c65b1052212a99dc3072250b3e0d37fa844634e",
   "results/v3x_seed521/ADOPTION.json": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
-  "results/v3x_seed521/ADOPTION_LINEAGE.json": "d5031a9d4f1d372f5af0a804c1fb95d996d6a19cb1f1b1ce5aa94fc61efbd865",
+  "results/v3x_seed521/ADOPTION_LINEAGE.json": "9d73856f192bab26f39bfb4c3bca76668bae2e18232926197b2060c20ffd269a",
   "results/v3x_seed521/ADOPTION_POSTANCHOR.json": "415191d7398e560d4e972eea49073e76331609c6fe37d84a410c2cb3d43dc7a8",
   "results/v3x_seed521/ADOPTION_PROTOCOL.json": "6fe95f0dddb33edb49a5f2037485cf6f408733410ce0220774d8b878c4693de8",
   "results/v3x_seed521/ANCHOR_CAUSE.json": "e058489ec489af5e8efd0a965ac99dc49e3f6180eed3ad9a78a2e829d8bc44d6",
-  "results/v3x_seed521/OWNER_PACKAGE.json": "c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299",
+  "results/v3x_seed521/OWNER_PACKAGE.json": "1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278",
   "results/v3x_seed521/REPORT.json": "7ce0155dc91761951d38b3b5a6b84d3da41e71d164ab02814af2c33669497a57",
   "results/v3x_seed521/migration/REPORT.json": "def9650cbda401db8aa1eb5a78ed727ee132dc9cff083df4ffab062a62e375e6",
   "scripts/frozen_base.py": "b17d9c185abd29e1e8a44180791984d1e0e0d52a63c351c6c7a272aa6cc16788",

@@ -26,6 +26,10 @@ was true of that commit's contents; it says nothing about the tree it is read in
 archived record is checked and never rewritten: without `--check` the script refuses.
 A later wave adds its own entry to WAVES with ref "HEAD" and its own header text.
 
+A receipt in the slot of the open wave is also asked where it comes from (D190,
+moved_receipt_problems): the bytes of a stored receipt, or a run of a commit that did not
+yet hold the last archive, is marked MOVED in the verdict block and the verdict is no.
+
 The header of the open wave's record says nothing typed about who wrote it or when
 (D132). An earlier header said "written by the wave-N integration, in the commit that
 adds the receipts"; the wave-6 and wave-7 integrated heads were both pushed without a
@@ -47,6 +51,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -73,6 +78,12 @@ W9_RECEIPT_COMMIT = "c928b7f80f1f18e8f579fa797df057c929ec61fd"
 # red on the integrated head: a rendering under results/ci/ went stale in between (D166),
 # and the red run of the head is stored as red (D168, results/ci/final_head_tests/w10/)
 W10_RECEIPT_COMMIT = "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc"
+# the commit the wave-11 receipts were run on: the pushed-head entry commit of walk 5 of
+# the order, on `hillclimb/w12-integrated-malha` (CLOSING_BRANCH); the head of that branch,
+# 62cec51bc, differs from it under results/ci/ only (results/ci/receipt_index.py recomputes
+# that). The head pushed as `hillclimb/w11-integrated-malha`, bdb6ac6ef, has no receipt and
+# stays unclosed (D179)
+W11_RECEIPT_COMMIT = "12d631593b2feff3a1918ca2d09d915ad5261846"
 # wave -> (directory of its receipts, ref whose contents they should be about, output)
 WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
          "w5": (HERE / "w5", W5_RECEIPT_COMMIT, HERE / "W5_CLOSING.md"),
@@ -95,11 +106,26 @@ WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
          # and archived in w10/ at the wave-11 integration (D176). The record is about
          # W10_RECEIPT_COMMIT, the commit the three receipts were run on.
          "w10": (HERE / "w10", W10_RECEIPT_COMMIT, HERE / "W10_CLOSING.md"),
-         # wave 11: the open wave. The receipts are the top-level slot and the record is
+         # wave 11: closed by the wave-12 integration on the wave-12 branch (CLOSING_BRANCH,
+         # D186; results/ci/closure_fixedpoint.py, walk 5) and archived in w11/ by the
+         # wave-13 lane `w12-closure-slot-archive-design` (D190). The record is about
+         # W11_RECEIPT_COMMIT, the commit the three receipts were run on.
+         "w11": (HERE / "w11", W11_RECEIPT_COMMIT, HERE / "W11_CLOSING.md"),
+         # wave 12 has no entry and gets none (CLOSED_BY_EARLIER_ORDER below).
+         # wave 13: the open wave. The receipts are the top-level slot and the record is
          # about HEAD until a later wave archives them (results/ci/README.md, rules for a
          # later wave). One slot serves one wave: results/ci/closure_runbook.py refuses a
-         # wave while the record of an earlier one exists and that wave is not archived.
-         "w11": (HERE, "HEAD", HERE / "W11_CLOSING.md")}
+         # wave while the record of an earlier one exists and that wave is not archived,
+         # and a receipt left in the slot by the archived wave is never this wave's
+         # (moved_receipt_problems below, results/ci/slot_transition.py).
+         "w13": (HERE, "HEAD", HERE / "W13_CLOSING.md")}
+# wave with no slot, ledger or record of its own -> the wave whose closing order ended on
+# its integrated head (D186, D190). Wave 12: `hillclimb/w12-integrated-malha` was pushed as
+# the last commit of wave 11's order, so the wave-11 receipts are about its contents and
+# the wave-11 record is the only record of that head. A W12_CLOSING.md would be rendered
+# from the same receipts a second time; results/ci/slot_transition.py fails while one
+# exists. Nothing here is typed about that head: slot_transition.py recomputes it.
+CLOSED_BY_EARLIER_ORDER: dict[str, str] = {"w12": "w11"}
 # open wave -> the branch its closing order is walked on, when that is not the wave's own.
 # Wave 11: its integrated head was pushed with the order stopped inside `local_receipt`
 # (walk 1, the wave-11 verifier's finding B1). The wave-12 lanes were merged on top of it and
@@ -117,13 +143,14 @@ def branch_of(wave: str) -> str:
 ARCHIVED = frozenset(w for w, (_, ref, _) in WAVES.items() if ref != "HEAD")
 # open wave -> the integrated head as it was pushed and as its verifier read it (D132).
 # The record is compared with this commit; nothing about it is typed in the record.
-PUSHED_HEAD: dict[str, str] = {"w11": "075271eb1df637e8bcb7204e699ab3cc27bd9b32"}
+PUSHED_HEAD: dict[str, str] = {}
 # archived wave -> the same commit for a record that was rendered with those sentences
 # while its wave was open. They are recomputed against the commit the record is pinned
 # to, so they do not move with HEAD (D141). Waves 4 and 5 have no such sentences.
 PUSHED_AT_ARCHIVE = {"w7": W7_RECEIPT_COMMIT, "w8": "9d4f89ef00fab37254ec9d22082d8cf58195f513",
                      "w9": "69cf1706f6123795d9c47a64776025e4200bcde6",
-                     "w10": "71dc70bfc43e9290b0621c2eb9737e20b8dd9938"}
+                     "w10": "71dc70bfc43e9290b0621c2eb9737e20b8dd9938",
+                     "w11": "075271eb1df637e8bcb7204e699ab3cc27bd9b32"}
 
 spec = importlib.util.spec_from_file_location("ci_validate", ROOT / "scripts/ci_validate.py")
 ci = importlib.util.module_from_spec(spec)
@@ -242,6 +269,90 @@ def stale_slot_lines(src: Path, head_content: str) -> list[str]:
     return lines
 
 
+def _archive_blobs(repo: Path) -> dict[str, str]:
+    """Tracked path under results/ci/<directory>/ -> blob id, from the index of `repo`.
+    The top-level files of results/ci/ (the slot, the records, the programs) are not in it."""
+    p = subprocess.run(["git", "ls-files", "-s", "-z", "--", ci.CI_DIR + "/"], cwd=repo,
+                       capture_output=True, check=False)
+    out = {}
+    for row in p.stdout.split(b"\0"):
+        if b"\t" not in row:
+            continue
+        meta, path = row.split(b"\t", 1)
+        path = path.decode("utf-8", "surrogateescape")
+        if path.count("/") >= 3:
+            out[path] = meta.split()[1].decode()
+    return out
+
+
+def last_archived_files(repo: Path = ROOT) -> tuple[str | None, dict[str, str]]:
+    """The archive directory results/ci/w<N>/ with the largest N that holds a receipt, and
+    its own files (path -> blob id), read from the tree and from no table."""
+    names = {Path(p).name for p in ci.RECEIPTS}
+    blobs = _archive_blobs(repo)
+    waves = {}
+    for path in blobs:
+        parts = path.split("/")
+        if len(parts) == 4 and parts[3] in names and parts[2][:1] == "w" and parts[2][1:].isdigit():
+            waves[int(parts[2][1:])] = parts[2]
+    if not waves:
+        return None, {}
+    wave = waves[max(waves)]
+    prefix = f"{ci.CI_DIR}/{wave}/"
+    return wave, {p: b for p, b in blobs.items()
+                  if p.startswith(prefix) and "/" not in p[len(prefix):] and p != prefix + "README.md"}
+
+
+def moved_receipt_problems(data: bytes, repo: Path = ROOT) -> list[str]:
+    """Why a receipt found in the top-level slot is not a receipt of the open wave (D190).
+
+    A receipt is about the tracked tree without results/ci/ (D080), so archiving a wave
+    changes no content hash: on a head that differs from the archived run's commit under
+    results/ci/ only, the receipts the archived wave left in the slot, or a copy of any
+    stored receipt put back there, are green and about the head for every hash gate. Two
+    rules, both read from the tree and from git objects, with no table:
+
+      - the bytes are not those of a file tracked under a directory of results/ci/ (an
+        archive, a stored run of a pushed head, evidence of a walk of an archived wave);
+      - the commit the receipt names holds the last archive directory, file for file, as
+        the tree does: the run was made after the archive, on a tree that had it.
+
+    Nothing is asked when the tree holds no archive directory."""
+    blobs = _archive_blobs(repo)
+    if not blobs:
+        return []
+    bad = []
+    mine = subprocess.run(["git", "hash-object", "--no-filters", "--stdin"], cwd=repo, input=data,
+                          capture_output=True, check=False).stdout.decode().strip()
+    wave, files = last_archived_files(repo)
+    # a copy the open wave's own walk keeps of a receipt a killed call left (D185,
+    # results/ci/closure_fixedpoint.py) is a copy of this wave's run, not a stored one: the
+    # walks of waves after the last archived one are not asked. Failed evidence there is
+    # not green and is refused for that.
+    last = int(wave[1:]) if wave else -1
+    own = re.compile(re.escape(ci.CI_DIR) + r"/walks/w(\d+)/")
+    same = sorted(p for p, b in blobs.items() if b == mine
+                  and not ((m := own.match(p)) and int(m.group(1)) > last))
+    if same:
+        bad.append("its bytes are those of " + ", ".join(f"`{p}`" for p in same[:3])
+                   + (" and others" if len(same) > 3 else "")
+                   + ": a stored receipt moved or left in the slot, not a run of the open wave")
+    try:
+        commit = json.loads(data).get("commit")
+    except ValueError:
+        commit = None
+    if wave is not None and isinstance(commit, str):
+        missing = [p for p, b in sorted(files.items())
+                   if subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{commit}:{p}"],
+                                     cwd=repo, capture_output=True, check=False
+                                     ).stdout.decode().strip() != b]
+        if missing:
+            bad.append(f"the commit it names, `{commit[:12]}`, does not hold the archive of {wave} "
+                       f"as this tree does ({len(missing)} of {len(files)} file(s), first "
+                       f"`{missing[0]}`): the run was not made after that wave was archived")
+    return bad
+
+
 def tests_of(r: dict) -> dict | None:
     return next((s.get("tests") for s in r["steps"] if s["step"] == "test"), None)
 
@@ -258,9 +369,12 @@ def check_output(src: Path, ref: str) -> tuple[int, str]:
             lines.append(f"MISSING {p}")
             continue
         problems = ci.receipt_problems(json.loads(f.read_text()), head)
-        rc = rc or bool(problems)
-        lines.append(f"{'NOT CURRENT/GREEN' if problems else 'ok'} {p}"
-                     + "".join(f"\n  - {x}" for x in problems))
+        # D190: only the slot of an open wave is asked; an archived record is rendered from
+        # its own directory against its own commit and keeps its bytes
+        moved = moved_receipt_problems(f.read_bytes()) if ref == "HEAD" else []
+        rc = rc or bool(problems or moved)
+        lines.append(f"{'NOT CURRENT/GREEN' if problems else 'MOVED' if moved else 'ok'} {p}"
+                     + "".join(f"\n  - {x}" for x in problems + moved))
     return int(rc), "\n".join(lines)
 
 
@@ -302,7 +416,12 @@ def render(wave: str = "w5") -> str:
     elif wave != "w5":
         n = int(wave[1:])
         # an earlier wave has no record when it was never listed here or is still open
-        gone = [k for k in range(6, n) if f"w{k}" not in ARCHIVED]
+        gone = [k for k in range(6, n) if f"w{k}" not in ARCHIVED
+                and f"w{k}" not in CLOSED_BY_EARLIER_ORDER]
+        # D190: a wave whose integrated head is the last commit of an earlier wave's order
+        covered = [(int(k[1:]), int(v[1:])) for k, v in sorted(CLOSED_BY_EARLIER_ORDER.items(),
+                                                              key=lambda kv: int(kv[0][1:]))
+                   if int(k[1:]) < n]
         # an archived record keeps its sentences against the commit it is pinned to (D141)
         facts = pushed_head_facts(wave, ref) or (archived_head_facts(wave)
                                                  if wave in PUSHED_AT_ARCHIVE else None)
@@ -323,7 +442,10 @@ def render(wave: str = "w5") -> str:
           + ("" if not gone else " No record exists for wave" + ("s " if len(gone) > 1 else " ")
              + " and ".join(str(k) for k in gone) + ": "
              + ("each of those integrated heads" if len(gone) > 1 else "that integrated head")
-             + " was pushed without receipts and none is added afterwards."))
+             + " was pushed without receipts and none is added afterwards.")
+          + "".join(f" Wave {k} has no record of its own: its integrated head is the last "
+                    f"commit of the closing order of wave {v}, and the wave-{v} record is the "
+                    "record of that head." for k, v in covered))
         w("")
     else:
         w("# Wave-5 closing record")

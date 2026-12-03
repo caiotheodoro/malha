@@ -104,6 +104,16 @@ ARCHIVE = {
             "slot_commit": "4a2db80b694dd805957937721182a8b0f09c7719",
             "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
             "gap_closed_by": None},
+    # wave 11: its order was ended on the wave-12 branch (closing_record.CLOSING_BRANCH, D186);
+    # the receipts were run on cr.W11_RECEIPT_COMMIT and the head of that branch differs from
+    # it under results/ci/ only. That head is also the integrated head of wave 12, which has
+    # no slot of its own (closing_record.CLOSED_BY_EARLIER_ORDER, D190). The archive was
+    # written by `slot_transition.py archive` from the objects of the slot commit
+    "w11": {"branch": "hillclimb/w12-integrated-malha",
+            "integrated_head": "62cec51bc672fddd502334ccdcef64a147e90898",
+            "slot_commit": "62cec51bc672fddd502334ccdcef64a147e90898",
+            "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
+            "gap_closed_by": None},
 }
 
 # wave -> the typed identifiers of a wave that made no closing run. Nothing here is a
@@ -678,6 +688,17 @@ def render_readme(idx: dict) -> str:
           ("- Before a closing run overwrites the slot, copy the slot's files, unchanged, to "
           "`results/ci/<wave>/`, add the wave to `ARCHIVE` here and pin its entry in `WAVES` of "
           "`closing_record.py` to the commit its receipts were run on."),
+          ("- The copy is made by `results/ci/slot_transition.py archive --wave <wave>` from the "
+           "objects of the slot commit, before a closing record of a later wave exists, and "
+           "`results/ci/slot_transition/README.md` says for each wave which commit added its "
+           "archive and what that commit's tree held (D190). A receipt the archived wave left "
+           "in the slot, or a stored receipt put back there, is not a receipt of the open wave: "
+           "its record marks it `MOVED` and `make slot-transition-gate` refuses the tree."),
+          ("- A wave whose integrated head is the last commit of an earlier wave's closing "
+           "order has no slot, ledger or record of its own "
+           "(`closing_record.CLOSED_BY_EARLIER_ORDER`: "
+           + ", ".join(f"wave {k[1:]} by the order of wave {v[1:]}"
+                       for k, v in sorted(cr.CLOSED_BY_EARLIER_ORDER.items())) + ")."),
           ("- An archived file is never edited, moved or regenerated. `closing_record.py` refuses "
           "to write an archived record; `--check` re-renders it against its own commit."),
           ("- A missing receipt is not added afterwards. The state stays "

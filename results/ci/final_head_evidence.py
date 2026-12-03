@@ -112,6 +112,14 @@ FINAL_HEADS = {
     "w9": {"branch": "hillclimb/w9-integrated-malha",
            "final_head": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",
            "run_id": 46926480654},
+    # wave 11: its closing order was ended on the wave-12 branch (D186,
+    # closing_record.CLOSING_BRANCH), so the last pushed commit of that order is the head of
+    # that branch. The pin names the branch the commit was pushed to; `placement` compares it
+    # with the frozen-base entry of that branch, not with the entry numbered 11, which is the
+    # head pushed earlier with the order unfinished and never closed (D179, D190)
+    "w11": {"branch": "hillclimb/w12-integrated-malha",
+            "final_head": "62cec51bc672fddd502334ccdcef64a147e90898",
+            "run_id": 47115268207},
 }
 # the first wave whose pushed head has a stored run (D145). An archived wave from this
 # one on must have a pin and a stored run; earlier waves keep what the index says of them
@@ -594,13 +602,19 @@ def archived_waves() -> dict:
     return sys.modules[key].ARCHIVE
 
 
-def frozen_base_of_wave(wave: str, root: Path = ROOT) -> str | None:
-    """The commit the frozen-base record names for the wave, None when it names none."""
+def frozen_base_of_wave(wave: str, root: Path = ROOT, branch: str | None = None) -> str | None:
+    """The commit the frozen-base record names for the wave, None when it names none.
+
+    D190: when the pin of the wave is on a branch that is not the wave's own (wave 11, whose
+    order was ended on the wave-12 branch), the entry read is the one of that branch, by
+    its `ref`. The entry numbered as the wave is then the head pushed with the order
+    unfinished; it is not the commit the pin is about and is not compared with it."""
     f = root / FROZEN_BASES
     if not f.is_file():
         return None
+    own = branch is None or branch == f"hillclimb/{wave}-integrated-malha"
     for b in json.loads(f.read_text()).get("bases", []):
-        if b.get("wave") == wave_number(wave):
+        if (b.get("wave") == wave_number(wave)) if own else (b.get("ref") == branch):
             return b.get("commit")
     return None
 
@@ -620,7 +634,7 @@ def placement(wave: str, ci_dir: Path = HERE, archive: dict | None = None,
     pin = FINAL_HEADS[wave]
     final = pin["final_head"]
     archive = archived_waves() if archive is None else archive
-    frozen = frozen_base_of_wave(wave) if frozen is None else frozen
+    frozen = frozen_base_of_wave(wave, branch=pin["branch"]) if frozen is None else frozen
     a = archive.get(wave)
     out = {"wave": wave, "archived": a is not None, "stored": is_stored(wave, ci_dir),
            "frozen_base_commit_of_the_wave": frozen}

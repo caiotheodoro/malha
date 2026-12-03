@@ -31,6 +31,9 @@ What it refuses (exit 2), each held by a test in tests/test_closure_runbook.py:
   - a top-level receipt at HEAD that is in no archive directory and is not about HEAD:
     the closing run would overwrite the only copy (results/ci/README.md, rules for a
     later wave);
+  - a receipt in the slot that is a stored receipt moved there, or that was run on a commit
+    that did not hold the last archive (D190): the receipt steps do not hold on it and are
+    run again (tests/test_slot_transition.py);
   - a command that exits non-zero, or that leaves a change outside its step's paths:
     nothing is committed and nothing is reverted;
   - a closing record whose verdict line is not yes: it is left in the working tree to
@@ -199,7 +202,11 @@ def slot_problems(repo: Path) -> list[str]:
 
 def receipt_ok(repo: Path, rel: str, head_content: str) -> list[str]:
     r = ro.read_json(repo, rel)
-    return [f"{rel} is absent"] if r is None else ci.receipt_problems(r, head_content)
+    if r is None:
+        return [f"{rel} is absent"]
+    # D190: a receipt that is green and about HEAD by its hash is still not this wave's when
+    # it is a stored receipt put or left in the slot, or was run before the last archive
+    return ci.receipt_problems(r, head_content) + cr.moved_receipt_problems((repo / rel).read_bytes(), repo)
 
 
 def local_problems(repo: Path, head_content: str) -> list[str]:
@@ -451,6 +458,9 @@ def advance(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, *, e
 # `slot-tier` runs those tests here. It is last, so the read-only gates are judged first.
 VERIFY = (["make", "release-closure-check"], ["make", "ci-receipt-check-all"],
           ["make", "fresh-receipt-check"], ["make", "ci-archive-check"],
+          # D190: no receipt in the slot is a stored or archived one, each was run on a commit
+          # that held the last archive, and every record of a later wave was added after it
+          ["make", "slot-transition-gate"],
           ["make", "skip-profile-check"],
           # D178: every receipt names the head or an ancestor of it, states that commit's own
           # hash, and every commit after it changes only the files the order writes; read from

@@ -1,0 +1,54 @@
+{
+ "_note": "Written and committed before the build. Post hoc and exploratory: the failure, its causes and the candidates were known (D054, D056, D059, D069, D084, D110, D182).",
+ "_schema": "malha-seed521-blast-radius-1-protocol",
+ "conditions": {
+  "T1_the_transform_gives_the_rerun_on_clean_scripted_rows": "for every committed clean row of malha_rules, malha_rules_book4, ocr_rules and ocr_rules_book4 on a moved world, the frozen rerun gives the committed findings and T(row) gives the findings of the rerun under the amended engine, as multisets, with the same tp, fp, fn and neutral loss",
+  "T2_every_row_the_transform_touches_holds_the_frozen_engine_findings": "each engine-reading scripted row and each agent row of a moved world, in every file and under every scan noise, already carries every finding the frozen malha_rules arm gives on that world (class, record, key), and its defect list is the built world's",
+  "T3_the_locked_pre_pass_gains_the_payload_and_nothing_else": "for each pre-pass rule set of a committed agent row, the baseline of AuditoriaEnvV2.reset() under the amended engine is the frozen baseline plus the payload",
+  "T4_the_agent_reads_the_same_instruction": "the instruction text reset() returns is byte-equal under both engines, for each such rule set and moved world. Expected false from reading env.py: the instruction lists the baseline",
+  "T5_not_a_reading_amended_after_the_failure": "NOT MEASURED, a prior decision (D056, D110; H5 of D182): false for any engine that is not the frozen one"
+ },
+ "known_when_written": "D182: which committed rows carry a J100 break on an aggregate row (seeds 635 and 647 of the confirmatory design), their count by file and family, and that the four in-world scripted arms move on those clean worlds under the amended engine. Read before this file: src/malha/env/env.py (the locked baseline is part of the episode result and is listed in the instruction, so T3 was expected to hold and T4 to fail), the tp, fp and fn of the eight committed agent rows of those seeds in the merged file, and one run of scripts/build_v22_registered.py on the committed file into a scratch path, to time it; its output was byte-equal to the committed record. Not known: the payload, any loss delta, any reading of the registered analysis on a transformed file, the counts of agent episodes on the worlds the other candidates change.",
+ "lane": "seed521-remediation-negative-result-deepening",
+ "not_decided_here": "adoption of anything; no option of the owner's package (D162, D174) is chosen or added; no committed row is rewritten",
+ "readings": {
+  "R1_registered_verdicts_unchanged": "verdict and evidential_status of H1..H5 under the scenario equal the committed ones",
+  "R2_registered_decisions_unchanged": "decision_primary, decision_strict_cap3, decision_bca, the Holm rejection, the companion condition and every decision of the profile x rework grid equal the committed ones",
+  "R3_registered_numbers_unchanged": "point, ci95 and perm_p of the primary contrast and of the companion equal the committed ones"
+ },
+ "rule": {
+  "anchor": "the build refuses to write a report unless S0 gives the hypotheses and guards of the committed registered record",
+  "overall": "negative_result_stands unless the row transform verdict is honest",
+  "registered_readings": "per scenario: no_registered_reading_moves if R1, R2 and R3 hold; decisions_hold_numbers_move if R1 and R2 hold; else a_registered_decision_moves. Whatever the reading, the committed record stays the registered one: guard 6.1 failed on the confirmatory pool (D054) and a scenario does not pass it",
+  "row_transform": "honest_retroactive_row_transform if T1..T5 all hold, else not_a_retroactive_fix. T5 is a prior decision and is false, and T4 was expected to fail, so this verdict was foreseeable; what could have gone either way is T1, T2, T3, every price, and R1..R3 under S1 and S2"
+ },
+ "scenarios": {
+  "S0_committed": "the merged file as committed; the anchor",
+  "S1_scripted_rows_only": "every engine-reading scripted row of a moved world gains the payload; agent rows as committed. No engine produces this state: it is one end of a bracket",
+  "S2_first_order": "S1, and every agent row of a moved world gains the payload as the locked pre-pass finding it would be; the agent's own findings are held as committed, which no run has shown"
+ },
+ "sha256": {
+  "results/v22/design/confirmatory_601_660.json": "f6e98b80ca744ab2615a36fbb101814e13dcbb1045cab6fc73f7f9552601f71f",
+  "results/v22/design/subtle_701_730.json": "e3e88fed262465f9d204d598e82597d2b0a6bdbfa74c45dcb5d8863552484e3d",
+  "results/v22/episodes_frontier.jsonl": "c20b8599345d4b544b1a105e0ee43e931788c3bdce9ba46ffeb3bae7c94daecf",
+  "results/v22/episodes_v22.jsonl": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a",
+  "results/v22/merged/INTEGRATION_CHECKS.json": "82392bad9cedec897a4184a081abccaf7a960f7ebf150ca97c8e1d813681b747",
+  "results/v22/prereg_v3_contrasts.json": "4990ea70bd2e223aa3ba07dd5403120a3a2f0797b8b2d26383aef994091a0c55",
+  "results/v22/registered_analysis.json": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b",
+  "results/v3x_seed521/remediation/REPORT.json": "90f803bd722b4ebf94ccae3c7e8e2d73871b79ecd5a5682afa884d04c9baec1d",
+  "scripts/build_v22_registered.py": "623cc159e1f2ad8f7434383e35d7e6a21acfcedc646b17b686c3041d875d4e55",
+  "scripts/build_v22_tables.py": "85fdaef28acb1aa4ef20883ab450ed0ecef5c7d2076e790803cc3ef988d30c18",
+  "scripts/build_v2_tables.py": "b3ce1d9cf1da2e2544dcdb48df08f9ab8d974956360a58b5e034250c718c4f07",
+  "scripts/v3_seed521_design.py": "020ea718630151370e3db2d80e5d31f58d513174f9ac2b79b7bf6ecfa0cee242",
+  "scripts/v3x_seed521_blast_radius.py": "1dad5f8ce03a23bb31e1e3aebdc47ed0eb51b6bf252c432cdc25f6462c143a5e",
+  "scripts/v3x_seed521_remediation.py": "0a0d45db8066073a2053040fd54debe0d402b546f61c8b9b6d2ca13754982979",
+  "src/malha/engine/invariants.py": "dd9e840b57b7d44538f143f3bd3b2f05224eab83780311f3199f2829d9b11da2",
+  "src/malha/env/env.py": "cf6027955230563a3b1cdbc0649b65e781b2233532201909bfd238fd8fc1134e",
+  "src/malha/eval/arms.py": "b0e68680399a028dd8c93f02cdb916a1e273657ede5b2c44116cd4d4444b6203",
+  "src/malha/eval/loss.py": "9431fd8266e72077f48b1fa6ec4baa74eb6603a831d3717578fad433594747f6",
+  "src/malha/eval/scorer.py": "47f80c73ebccb14368c53b3f0a6415f92c092fc23b486a82bd1eb2a8548ed824",
+  "src/malha/forge/defects.py": "2ea9d4c289ead1bb078d8f8a9428d7b48f0d6677897fc8329dbfed7979ebad4e",
+  "src/malha/forge/generator.py": "e860d1e09e6fd4dbf24a685defcf879c6ee0588eed15e8333c30a83391fabaa1",
+  "src/malha/oracle/oracle.py": "2e3f5a1009a82e58f2ed619ef8511857eab85cf5377dc752dd6051c6d78161d5"
+ }
+}

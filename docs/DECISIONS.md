@@ -12606,3 +12606,91 @@ declared skip site, delete its row; `make skip-reconcile-check` then
 refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
+
+## D177 (wave-12 lane `fp-blind-adjudication-execution-rehearsal`) — POST HOC: the blind adjudication of the false-positive review is walked forward and taken back on placeholder codes with a copy after every step; an import can be taken back with a record, which voids the sheet; the key is read against the answers only after the seal; the sample's limits are read for shares that differ by stratum and for an interval that holds its level; still no human verdict (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no sealed result input and no earlier entry of this file. No
+file of `fp_protocol.INSTRUMENT_FILES`, no issued file and no file of D163
+or D172 is edited, so the D116 pin and protocol hash are the ones committed
+and the records of D172 verify as they stand (a test asserts both). No
+episode was run or rescored and no reported number changes. Numbers are not
+repeated here; `results/v22/fp_audit/adjudication_rehearsal/` holds them.
+
+- **What was open.** The wave-11 verifier's blocking finding is the closing
+  order of the integrated head and is not this lane's. "No human FP verdict"
+  stays open by design. D172 named what it left: one share in every stratum
+  (a), an interval that covers less often than its level (c), a trail
+  rewritten whole (g), and a single-rater reading written and not run (i).
+  It had no way to take an import back and nothing that reads the key
+  against the answers.
+- **What is added.** `scripts/fp_adjudication_rehearsal.py`, which imports
+  the functions of D116, D163 and D172 and edits none of them:
+  `revert` takes the adjudicator's codes back out of the worksheet before
+  the closure, for a reason from a closed list, with a record that holds no
+  code and an entry `ADJ_REVERT` in the sheet's own trail. The adjudicator's
+  file stays in place. The sheet is void afterwards: the import of D172
+  refuses it a second time, and what is open goes to the two raters together
+  as D116 has it. `verify` reads a trail with or without a reversal.
+  `reveal` runs only on a closed, sealed and verifying review and prints
+  counts: the adjudicator's code by position on the sheet and by rater, and
+  two descriptive p values that gate nothing. `receipt` is one hash of the
+  review's three directories. `next` is the reading of D172 with the case
+  below. With `--root` the steps run on a scratch review outside the
+  repository under `dryrun_` ids and the dry-run label; `fill` and `settle`,
+  which stand in for people, exist only there.
+- **What the rehearsal observed** (`REHEARSAL.md`; placeholder codes in a
+  temporary directory, deleted). What each step adds and changes; that no
+  step removes a file. Each step undone inside the closed review is seen by
+  at least one committed check, and the page says by which. A review
+  returned whole to an earlier state with the closure and anchors removed is
+  that earlier state byte for byte: no check of the files can tell, and the
+  page says so; a receipt or the commit of each step, kept outside the
+  files, is what tells. The reversal leaves the worksheet as it was at
+  issue. Reversals out of place are refused, each under a named check; a
+  closed review with a reversal, altered four ways, is seen each time. The
+  single-rater reading was run. The same walk is in `OWNER_REHEARSAL.sh` as
+  commands, and each line was run through the script's entry point with its
+  exit code recorded.
+- **A finding about D172's reading.** When the adjudicator leaves an item
+  open and the file is applied, `owner-next` of D172 stays at the stage that
+  waits on the adjudicator and names the import, and that import is refused
+  because a sheet is applied once. D172 is not edited. `next` here names the
+  two raters and the worksheet instead. `adj-verify` of D172 does not pass a
+  trail with a reversal; `verify` here is the one to run after one.
+- **Limits read before any verdict** (`SEPARATION_LIMITS.md`). For each
+  share of D172's grid, the same count placed where the estimate's exact
+  variance is smallest and where it is largest; the coverage of D172's
+  normal interval under each, which falls further below its level than
+  under one share in every stratum; an interval from exact bounds per
+  stratum whose coverage is at least the level on every scenario computed
+  and which places fewer shares on either side of the one contrast the
+  audit can move; and how many answered items the reveal needs before any
+  outcome can differ from a coin, and before a given preference is found
+  with the stated power. All enumerated, none simulated.
+- **Limits of this entry.** Three placements per share were read, not every
+  placement: the lowest coverage of the normal interval over all of them is
+  not known. The exact-bounds interval is this entry's, post hoc, and is not
+  the estimator of D064; which interval a share is quoted with is the
+  owner's choice and is not made. The reversal is one kind: the whole sheet,
+  before the closure. Nothing is taken back after the closure, and no single
+  item is taken back. The reveal's counts on placeholders say that the
+  arithmetic counts what was planted, nothing else. `OWNER_REHEARSAL.sh` was
+  run under one shell on one machine. The placeholder raters disagree in a
+  pattern a program chose; the number of items on a real sheet is unknown
+  until two people have judged.
+- **Left to the integration.** The number of this entry. `make validate`
+  and the whole suite were not run in the lane. The new directory is in no
+  release layer, writer listing or provenance listing, and
+  `fp-adjudication-rehearsal-check` is wired into no gate.
+
+Reversal clause: delete `scripts/fp_adjudication_rehearsal.py`,
+`tests/test_v22_fp_adjudication_rehearsal.py`,
+`results/v22/fp_audit/adjudication_rehearsal/`,
+`docs/W12_FP_ADJUDICATION_REHEARSAL_REPORT.md` and the four Makefile targets
+named `fp-adjudication-rehearsal*`. Nothing else reads them and every record
+of D116, D163 and D172 stands as it was. If a real review was reverted with
+this script before the withdrawal, its trail holds an `ADJ_REVERT` entry
+that `adj-verify` of D172 refuses; that review is then verified with the
+script at the commit that reverted it.

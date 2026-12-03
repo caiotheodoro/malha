@@ -14,7 +14,7 @@
   }
  },
  "inputs_sha256": {
-  "results/v22_revenue_field/revenue_field.json": "28893652bf26d1a8c5e7ed891f365348d0256a2091d05ec4a2d26a134dabdb70",
+  "results/v22_revenue_field/revenue_field.json": "9d2c08f7e6e3ffa1b0e1925b142211257c74bfaff456b50bc1df6cbc3cba8480",
   "results/v22/posthoc_revenue_base/revenue_base.json": "8a3d567d7b20f0b0de4cd26e175d2422545d92aa15790af006a9765b2337ec7e",
   "results/v22/episodes_v22.jsonl": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a",
   "results/v22/episodes_frontier.jsonl": "c20b8599345d4b544b1a105e0ee43e931788c3bdce9ba46ffeb3bae7c94daecf",
@@ -520,6 +520,13 @@
      84
     ],
     "routed_by_the_mechanism_patch": false
+   },
+   {
+    "file": "scripts/v3x_seed521_remediation.py",
+    "lines": [
+     318
+    ],
+    "routed_by_the_mechanism_patch": false
    }
   ],
   "read_company_json_field": [
@@ -617,7 +624,8 @@
    "scripts/v3x_adoption_lineage.py",
    "scripts/v3x_adoption_postanchor.py",
    "scripts/v3x_adoption_postanchor.py",
-   "scripts/v3x_migration_check.py"
+   "scripts/v3x_migration_check.py",
+   "scripts/v3x_seed521_remediation.py"
   ]
  },
  "pinned_by": {

@@ -13712,3 +13712,67 @@ point, interval, decision or status changes. Numbers are not repeated here.
 Reversal clause: restore `[!htb]` on the three tables; `make
 paper-preflight-check` then fails on the warning. Any reversal restarts the
 D107 order.
+
+## D188 — wave-12 integration, found by walk 3 of the closing order: the hosted run of the pushed head is red on two tests, the local receipt call was stopped by the integrator before it reached the tests, and the two causes are repaired outside the gates; walk 3 closes nothing (2026-12-03)
+
+Post-freeze entry, post hoc. No frozen file is edited and no registered
+point, interval, decision or status changes. Numbers are not repeated here;
+the counts of the red run are in its receipt on GitHub and in the ledger
+where the order stores it.
+
+- **What is red.** Walk 3 pushed its head (`f685f28c0`, the pushed-head
+  entry of that walk) and entered `local_receipt`. The hosted workflow of
+  that commit, run 47075855393, concluded `failure` in both jobs, on the
+  test step, with two tests failing:
+  `tests/test_closure_fixedpoint_resume.py::test_the_committed_ledgers_read_as_before_and_the_runbook_says_what_a_resumed_call_inherits`
+  and
+  `tests/test_posthoc_revenue_field.py::test_the_reader_list_is_the_tree_and_the_two_entry_points_are_on_opposite_sides`.
+  Both fail the same way in the integration's clone at that commit. The
+  head `f685f28c0` is a red head and is not closed. The hosted runs of the
+  four commits pushed before it on this branch were cancelled by the
+  workflow's own concurrency rule when the next push arrived; none of them
+  is a verdict.
+- **What exit status 143 of the local receipt is.** It is a signal sent by
+  the integrator, not a time limit of the harness, not a resource kill and
+  not a validation verdict. The fresh-clone run of `f685f28c0` had passed
+  its steps up to and including `repro_v22` and was inside
+  `repro_pool_sample`; it had not reached the tests. Once the hosted run of
+  the same commit was red on tests that fail locally too, the receipt
+  could not close the head, and the integrator ended the call (the wrapper
+  and the fresh-clone run) rather than wait for it to fail. No receipt was
+  installed under `results/ci/` (`fresh_clone_run` says so: not all steps
+  passed, no tests read). The call is a `call_stopped` row of
+  `results/ci/walks/w11.jsonl`, written by the next call from the file the
+  dead call left. It is not counted as a pass or as a test failure
+  anywhere.
+- **Cause 1, a lane test whose premise the walk itself ended.** The test
+  of D177 asserts that no row of the committed ledgers of waves 9, 10 and
+  11 says `carried` or `left_in_slot`: true when the lane wrote it, since
+  those are fields D177 introduces. The first real use of D177 is the row
+  that carries the call killed in the wave-11 clone, in the wave-11 ledger.
+  The test now holds the three rows wave 11 wrote before wave 12 to the
+  old statement, as before, and holds every later row that says `carried`
+  to being that one call: a stopped call of walk 1, carried, with nothing
+  known of its slot, at most once. Waves 9 and 10 are held as before. No
+  assertion on the tools was removed.
+- **Cause 2, a record of D124 that lists who reads a revenue field.**
+  `scripts/v3x_seed521_remediation.py` (D182) reads the `world.json` field,
+  so the reader list of `results/v22_revenue_field/` lacked one row. The
+  record was rebuilt (`make revenue-field`), and after it the three
+  records that hash it or count from the tree: the owner's package of D136,
+  the decision analysis and the lineage (their `build` targets). The
+  differences are that one reader row, the count of readers in the owner's
+  document, and the count of result files the lineage reads. No option is
+  applied and nothing is decided. The test is unchanged.
+- **Why neither was seen before the walk.** The integration ran the lanes'
+  own test files and the closing tools' before the walk, and
+  `tests/test_closure_fixedpoint_resume.py` passed then, because the row
+  that fails it did not exist yet. `tests/test_posthoc_revenue_field.py`
+  was not among the files run. The whole suite was left to step 4 of the
+  order, which is where both were caught.
+- **What it costs.** Both repairs are outside `results/ci/`: walk 3 is over
+  other contents and the order is walked again from its first step.
+
+Reversal clause: revert the commit of this entry; the two tests then fail
+on any head whose wave-11 ledger holds the carried row and whose tree holds
+the script of D182. Any reversal restarts the D107 order.

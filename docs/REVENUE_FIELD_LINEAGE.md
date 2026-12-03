@@ -74,7 +74,7 @@ Worlds where the fields differ:
 
 ## 3. Every committed priced row
 
-Every tracked `.json` and `.jsonl` file under `results/` except `results/v22/pool/`, `results/generated/`, `results/ci/`, `results/revenue_field_lineage/` is read (6177 files); a priced row is a record with one of `neutral_loss`, `expected_loss_brl`, `loss_brl`. Files with a priced row: 70. D151 scored 7 of them. A row that stores its defects, findings and revenue is scored by the frozen scorer on each field (profile `neutral`).
+Every tracked `.json` and `.jsonl` file under `results/` except `results/v22/pool/`, `results/generated/`, `results/ci/`, `results/revenue_field_lineage/` is read (6197 files); a priced row is a record with one of `neutral_loss`, `expected_loss_brl`, `loss_brl`. Files with a priced row: 70. D151 scored 7 of them. A row that stores its defects, findings and revenue is scored by the frozen scorer on each field (profile `neutral`).
 
 | kind of file | files | priced rows |
 |---|---|---|

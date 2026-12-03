@@ -57,6 +57,7 @@ No row is repriced; each stays as committed. The flag `--revenue-field world_jso
 - `scripts/v3x_adoption_anchor.py` lines 54, 91
 - `scripts/v3x_adoption_lineage.py` lines 77, 87
 - `scripts/v3x_adoption_postanchor.py` lines 70, 84
+- `scripts/v3x_seed521_remediation.py` lines 318
 
 ## Steps
 

@@ -158,6 +158,21 @@ caption or order of the paper changes. Both PDFs and the arXiv manifest
 were rebuilt, and the order restarted as a new walk. D187 records it. The
 preflight check is unchanged.
 
+A third and a fourth, found by walk 3 (D188). The hosted run of the head
+that walk pushed, `f685f28c0` (run 47075855393), is red on two tests, which
+fail in this clone at that commit too. One is a test of D177 that asserted
+no row of the wave-11 ledger says `carried`; the first real carried row is
+in that ledger now. The test holds the rows of before wave 12 as it did and
+holds a later carried row to being that one call. The other is the reader
+list of D124, which lacked the script of D182; the record and the three
+records that follow it were rebuilt by their targets, the test unchanged.
+The local receipt call of walk 3 ended with status 143 because the
+integrator stopped it once the hosted run of the same commit was red; it
+had not reached the tests, it is not a harness limit and not a verdict, and
+it is a stopped-call row of the ledger. The hosted runs of the commits
+pushed earlier on this branch were cancelled by the next push; none is a
+verdict. `f685f28c0` is a red head and is not closed.
+
 Otherwise nothing: the gates named in section 6 passed on the merged tree
 with no declared-site list grown, no allowlist entry added and no test
 edited beyond the one named in section 2. Anything found after the commit

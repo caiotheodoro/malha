@@ -92,6 +92,7 @@ Not checked, from the committed report:
 | world.json | `scripts/v3x_adoption_anchor.py` | 54, 91 | no |
 | world.json | `scripts/v3x_adoption_lineage.py` | 77, 87 | no |
 | world.json | `scripts/v3x_adoption_postanchor.py` | 70, 84 | no |
+| world.json | `scripts/v3x_seed521_remediation.py` | 318 | no |
 | company.json | `scripts/grpo_kernel_train.py` | 100 | no |
 | company.json | `scripts/posthoc_revenue_base.py` | 85, 88, 94, 152 | no |
 | company.json | `scripts/qwen_eval_kernel.py` | 90 | no |
@@ -102,7 +103,7 @@ Not checked, from the committed report:
 | company.json | `scripts/v3x_migration_check.py` | 207, 309 | no |
 | company.json | `src/malha/cli.py` | 75, 96 | yes |
 
-The draft routes the frozen CLI and the registered runner. The other 18 readers are post-processing, kernel and post hoc scripts; each keeps its field and is listed for the owner, not migrated.
+The draft routes the frozen CLI and the registered runner. The other 19 readers are post-processing, kernel and post hoc scripts; each keeps its field and is listed for the owner, not migrated.
 
 ## 4. The options
 

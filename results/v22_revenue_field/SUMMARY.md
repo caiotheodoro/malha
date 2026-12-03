@@ -127,6 +127,7 @@ world.json `truth_fields.receita_bruta`:
 - `scripts/v3x_adoption_anchor.py` (lines 54, 91)
 - `scripts/v3x_adoption_lineage.py` (lines 77, 87)
 - `scripts/v3x_adoption_postanchor.py` (lines 70, 84)
+- `scripts/v3x_seed521_remediation.py` (line 318)
 
 truth/company.json `receita_bruta_periodo`:
 

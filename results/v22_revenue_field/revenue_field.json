@@ -869,6 +869,12 @@
      70,
      84
     ]
+   },
+   {
+    "file": "scripts/v3x_seed521_remediation.py",
+    "lines": [
+     318
+    ]
    }
   ],
   "read_company_json_receita_bruta_periodo": [

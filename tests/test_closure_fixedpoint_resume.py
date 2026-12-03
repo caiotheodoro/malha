@@ -409,8 +409,16 @@ def test_the_committed_ledgers_read_as_before_and_the_runbook_says_what_a_resume
     for wave in ("w9", "w10", "w11"):
         got, bad = fx.read_ledger(ROOT, wave)
         assert bad == [] and got, (wave, bad)
-        assert all("left_in_slot" not in r and "carried" not in r for r in got)   # rows of before wave 12
-        assert all(fx.render_left(r, got, None) == [] for r in got if r["event"] == "call_stopped")
+        # rows of before wave 12. The wave-11 ledger went on in wave 12 (D186): its first three
+        # rows are the ones written before, and they are held as they were; of the later rows,
+        # the only one that says `carried` is the call killed in the wave-11 clone (walk 1)
+        before = got[:3] if wave == "w11" else got
+        assert len(before) == 3 or wave != "w11"
+        assert all("left_in_slot" not in r and "carried" not in r for r in before)
+        assert all(fx.render_left(r, got, None) == [] for r in before if r["event"] == "call_stopped")
+        later = [r for r in got[len(before):] if "carried" in r]
+        assert all(r["event"] == "call_stopped" and r["walk"] == 1 and r["carried"] is True
+                   and r["left_in_slot"] is None for r in later) and len(later) <= 1
         assert fx.evidence_problems(ROOT, wave, got) == []
     for wave in ("w9", "w10"):
         in_head = [json.loads(x) for x in rb.committed(ROOT, fx.ledger_path(wave)).decode().splitlines()]

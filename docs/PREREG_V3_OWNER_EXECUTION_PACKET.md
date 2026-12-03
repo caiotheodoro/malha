@@ -408,4 +408,4 @@ By stand-in, with no repository that holds a tag. The gate controls start from t
 | `docs/PREREG_V3_TAG_RUNBOOK.md` | `ef17e2684008b3e97560f103c83f59ecdd2a2ed28f49281b9b286e545f53e40b` |
 | `PRE-REGISTRATION-V3.md` | `c64e08742ec148a199ad84fcb13d9c34dc55de172a0e5bc3b310eb5efcb084df` |
 
-SHA-256 of the packet's body (canonical JSON without this field): `1ad4cf271007159ad389fc63c07f897f22e2334606491a83c95976d1a38d4009`
+SHA-256 of the packet's body (canonical JSON without this field): `152f4318f03315ffd3d59eccda94bf32f910724304f2f04286ebc307e27401ca`

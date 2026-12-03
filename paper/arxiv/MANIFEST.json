@@ -53,7 +53,7 @@
       },
       "tables/provenance_macros.tex": {
         "bytes": 1385,
-        "sha256": "53d6563b59b5f04e279cdffd004d0127b888812a5a402e4aa4961b394644f6b7"
+        "sha256": "a2c2c8914c60af55677c3cdc0f555a65df2a79a460c6324b7048537a9cf8e11f"
       },
       "tables/provenance_tags.tex": {
         "bytes": 670,
@@ -245,13 +245,13 @@
       }
     },
     "main": "malha.tex",
-    "tarball_bytes": 282548,
-    "tarball_sha256": "e5f584671811d07c0c2a88612abbfed7cb3f781da10290d5d709066b0e5730fe"
+    "tarball_bytes": 282547,
+    "tarball_sha256": "a695a1610e4d2c95afb89441f3628d81e59cc62784baa6813cff00388555183a"
   },
   "schema": 1,
   "verification": {
     "bbl_reproduced_by_bibtex": true,
-    "committed_pdf_sha256": "3b6e3d1bfea7e58a333adbdd512c6c44e39aa4e84780eb90f94d3fd93a354fde",
+    "committed_pdf_sha256": "fdf00be1befb07073bf738bbf40f5e7b9cd4fe116cac7c82571aefcd63c51726",
     "committed_pdf_text_equal": true,
     "deterministic_rebuild": true,
     "engines": {

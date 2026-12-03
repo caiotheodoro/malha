@@ -13,16 +13,15 @@ from __future__ import annotations
 
 import copy
 import importlib.util
-import io
 import json
 import re
 import shutil
 import subprocess
 import sys
-import zipfile
 from pathlib import Path
 
 import pytest
+from fixed_zip import fixed_zip
 
 ROOT = Path(__file__).resolve().parents[1]
 CI = ROOT / "results/ci"
@@ -52,11 +51,9 @@ D = f"{fh.STORE}/{WAVE}"
 
 
 def _zip(data: bytes) -> bytes:
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("results/ci/validation_receipt.json", data)
-        z.writestr("junit.xml", "<testsuites/>")
-    return buf.getvalue()
+    """The artifact of a receipt. The digest the API answers and the bytes a download
+    returns are two calls of this: they must not depend on when each is made (D191)."""
+    return fixed_zip({"results/ci/validation_receipt.json": data, "junit.xml": "<testsuites/>"})
 
 
 class Hosted:

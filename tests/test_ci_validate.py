@@ -105,16 +105,12 @@ def test_an_uploaded_receipt_is_stored_only_for_the_head_and_a_tier_a_job_runs()
 
 
 def test_fetch_stores_one_receipt_per_job_and_names_the_one_it_did_not_get(monkeypatch, tmp_path):
-    import io
-    import zipfile
+    from fixed_zip import fixed_zip
     head = "a" * 40
 
     def zipped(tier, commit=head):
-        buf = io.BytesIO()
-        with zipfile.ZipFile(buf, "w") as z:
-            z.writestr("validation_receipt.json", json.dumps({"commit": commit, "tier": tier}))
-            z.writestr("logs/lint.log", "x")
-        return buf.getvalue()
+        return fixed_zip({"validation_receipt.json": json.dumps({"commit": commit, "tier": tier}),
+                          "logs/lint.log": "x"})
 
     blobs = {1: zipped("extended"), 2: zipped("full", "b" * 40), 3: zipped("extended")}
     monkeypatch.setattr(ci, "download_artifact", lambda art_id, token: blobs[art_id])

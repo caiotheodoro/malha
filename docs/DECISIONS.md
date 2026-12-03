@@ -13124,3 +13124,86 @@ of D116, D163 and D172 stands as it was. If a real review was reverted with
 this script before the withdrawal, its trail holds an `ADJ_REVERT` entry
 that `adj-verify` of D172 refuses; that review is then verified with the
 script at the commit that reverted it.
+||||||| bdb6ac6ef
+
+
+## D182 (wave-12 lane `seed521-rootcause-remediation-prototype`) — POST HOC: each cause of the seed-521 failure gets its own candidate correction, built in memory outside `src/` and measured for the worlds and committed rows it would move; no candidate is an honest retroactive fix; the negative result stands; nothing is adopted (2026-12-03)
+
+Post-freeze entry, exploratory. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. No gate file is rewritten, no episode was run or
+rescored and no reported number changes. Every reading is a field of
+`results/v3x_seed521/remediation/REPORT.json`, written by
+`scripts/v3x_seed521_remediation.py build`; the rendering is
+`docs/V3X_SEED521_REMEDIATION.md` (generated). The artifact is cited instead
+of the value.
+
+D084 to D174 composed and rehearsed one draft that changes both causes of
+D069, the ledger and a J150 rule at once. This entry measures what none of
+them did: each cause's correction alone.
+
+- **The rule came first.** `results/v3x_seed521/remediation/PROTOCOL.json`
+  names eight candidates, four pools, five retroactive conditions and four
+  prospective ones, and was committed with the script before any pool was
+  built (`build` refuses otherwise). It states what was known. H5 is a prior
+  decision (D056, D110), not a measurement, and is false for every candidate
+  but the frozen tree, so the retroactive verdict was foreseeable; the
+  protocol says so. The readings that could have gone either way are H1 to H4
+  and P1 to P4.
+- **The frozen tree reproduces the failure** (`overall`,
+  `candidates.K0_frozen.seed_521`), and the frozen worlds of both registered
+  designs, read by the frozen engine here, give the committed clean rows of
+  the engine-reading arms
+  (`anchor_frozen_worlds_reproduce_the_committed_clean_rows`).
+- **No honest retroactive fix** (`overall.honest_retroactive_fixes`,
+  `overall.negative_result_stands`). The failing rerun (D059), the diagnosis
+  (D069) and the failing guard on 601-660 (D054) stay as committed.
+- **The first cause's corrections move the seed, not the class.** Undoing the
+  extra draw (C3) or replacing the shared stream (C4) recovers seed 521 and
+  fails P2 or P4: the injector still reaches aggregate rows the frozen rule
+  does not read (`exposure`, `every_row_broken_in_turn`,
+  `candidates.*.pools.*.failing_seeds`).
+- **The second cause can be corrected in three places, with different blast
+  radii** (`candidates.*.committed_rows_whose_reading_would_move`,
+  `.worlds_changed_in_the_registered_designs`,
+  `.pools.*.clean_arm_readings_that_move`): at the gate only (C1a), in the
+  engine (C1b), at the injector (C2). The order by the rule is
+  `overall.prospective_candidates_by_blast_radius`. C1a is the only candidate
+  that passes the four measured retroactive conditions
+  (`overall.candidates_that_pass_the_four_measured_retroactive_conditions`):
+  no arm calls the oracle's `recompute`, so the rule at the gate moves no
+  world and no row. It is still a gate amended after its failure was seen.
+- **The world transform (C6)** recovers the registered gates and fails P4: it
+  repairs worlds one by one and leaves the injector as it is.
+- **Committed rows with a J100 break on an aggregate** are counted file by
+  file (`committed_rows_census`), with the seeds, the families and whether an
+  agent row cites the broken row itself. No committed episode was measured on
+  the failing world of seed 521 (`committed_rows_census.rows_of_seed_521`).
+
+Disclosed: after the build, the script's rendering call was changed to read
+the report as written (key order); no measurement code changed. The report
+lists the script under `protocol.hashed_files_changed_since_the_protocol`,
+and `make seed521-remediation-build-check` was not rerun after that edit.
+
+Not done, and not claimed:
+
+- The fix. `src/` is as it was; nothing is adopted and no option of the
+  owner's package (D162, D174) is chosen or added.
+- `mild_scan`, `noisy_scan`, any agent, any loss profile but neutral. Counts
+  of committed rows under the noisy regimes are read from the rows; the arms
+  were not rerun there.
+- The ledger change and the J150 rule of the composed draft, and the suite
+  against any candidate applied under `src/`.
+- Every range built here was already spent (D084, D110); the readings confer
+  nothing on those pools.
+
+Tests: `tests/test_v3x_seed521_remediation.py` (seconds).
+`make seed521-remediation-check` is read-only; `make
+seed521-remediation-build-check` rebuilds the pools and fails on drift
+(minutes).
+
+Reversal clause: if a rebuild drifts, or a candidate's swap is found to leave
+a frozen module changed, the affected readings are withdrawn by a dated
+entry. Removing the script, the test, the three Makefile targets, the note
+and `results/v3x_seed521/remediation/` withdraws the lane; no other file
+depends on them.

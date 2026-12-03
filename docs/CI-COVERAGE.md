@@ -311,6 +311,18 @@ names each receipt by its path, so archiving a wave moves its rows: run
 `make skip-profile-render` after the archive step, or the gate reports the
 rendering as stale.
 
+The rendering lists the archived receipts and not the top-level slot (D166).
+As first written it listed the slot too. The closing order rewrites the slot
+after the receipts of a head are written, the rows of the slot dropped out,
+and the wave-10 head was pushed with the file stale: its suite failed on the
+two tests that compare the file, in the hosted run of that head and in the
+independent verifier's clone, while the receipts, which are of the commit
+before, were green. The gate still reads the slot: a slot receipt run on a
+replayed commit is held to the record. `make closure-verify` now runs
+`make skip-profile-check` at the closed head. That is one file, not a suite:
+no step of the closing order runs the tests at the head it pushes, and the
+hosted run of that head is still what says whether they pass (D157).
+
 ## Limits
 
 - A receipt is about a tree, not a commit: `check` accepts a receipt written at

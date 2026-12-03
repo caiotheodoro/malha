@@ -12606,3 +12606,77 @@ declared skip site, delete its row; `make skip-reconcile-check` then
 refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
+
+## D177 (wave-12 lane `closure-resume-negative-controls`) — POST HOC: a closing walk resumed after a call that was killed inside `local_receipt` names the bytes the dead call left in the slot and keeps them, carries the file of a call killed in another clone, refuses a slot file cut short by name, and the gate of the last commit refuses a test-run row cut short; each is reproduced in a scratch repository; the wave-11 head is not closed here (2026-12-03)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no provider was called,
+and no registered point, interval, decision or status changes. No receipt was
+run, fetched or committed, no closing run was made, no row was added to
+`results/ci/walks/w11.jsonl`, and this entry does not say that any head is
+closed.
+
+- **Why.** The wave-11 verifier report (B1) found the wave-11 head open: the
+  D107 order stopped at `local_receipt`, where the integrator's call was
+  killed, and the kill is in no ledger row. The fix it names is to resume the
+  walk. This lane attacked the call that resumes, in scratch repositories
+  with the script as D169 left it, with the call ended by SIGKILL at four
+  points of the step.
+  - Killed after the receipt and its record were written. The next call
+    wrote the `interrupted` row with the paths in a sentence, judged the
+    step as holding and closed the head on that receipt. No file said that
+    the closing receipt was the one a dead call left.
+  - Killed between the receipt and its record. The step did not hold and
+    was run again, as it should; the bytes the dead call left were
+    overwritten and were named nowhere.
+  - Killed with the receipt cut short. Every later call, `plan` and `check`
+    included, ended in a traceback of the JSON reader.
+  - Killed, and the walk resumed in another clone. The file a dead call
+    leaves is in the git directory of its clone; the second clone found
+    nothing, closed the walk and rendered an outcome with no stopped call.
+  The file of the killed wave-11 call was read where the integrator's clone
+  holds it: step `local_receipt`, walk 1, at the pushed head, and that clone
+  has no uncommitted path. So the first case in the tests, a call killed
+  before any receipt was written, is the wave-11 case, and the fourth is
+  what happens if the walk is resumed anywhere else.
+- **What changed, under `results/ci/` only.**
+  `results/ci/closure_fixedpoint.py`: the `interrupted` row carries
+  `left_in_slot`, each receipt, the fresh-clone record and the hosted
+  observation that differs from HEAD with its SHA-256 and size, and a byte
+  copy is committed under
+  `results/ci/walks/<wave>/walk-<n>/interrupted-<step>/` and held by the
+  `ledger` step like failed evidence; the outcome says for each file whether
+  the receipt set recorded as holding names those bytes or other bytes;
+  `--found-journal PATH` carries the file of a dead call from another clone
+  into one row marked `carried`, refused unless git holds what the file
+  names; a slot file that is not a JSON object is a refusal that names it.
+  `results/ci/final_head_tests.py`: `gate` refuses a row file with a line
+  that is not a row instead of ending in a traceback, and does not read the
+  rows before that line. A row of before this entry has neither new field
+  and renders as it did: the wave-9 and wave-10 outcomes are the renderings
+  of their ledgers, byte for byte, and the three committed ledgers read
+  without a problem.
+- **What is not changed.** No check of a receipt is added or relaxed: a
+  receipt left by a dead call is judged by the runbook's step, on its bytes,
+  as any receipt is. Nothing is restored, reverted or forced by the script.
+  `closure_runbook.py`, the Makefile and the gates of `closure-verify` are
+  as they were; the flag goes through `CLOSURE_FLAGS`.
+- **For the integration.** The first commit of this lane changes
+  `results/ci/` only, so it moves no content hash and no source digest and
+  can be put under an open walk without opening the next one. The tests, the
+  runbook section and this entry are source and belong to the next head.
+- **Limits.** Scratch repositories and stand-in commands; no real closing
+  run was made with the changed script, and no copy under
+  `results/ci/walks/` was ever made by one. A file that nobody carries is
+  still no row. A carried file is held to git, not to the process that
+  wrote it. A command of the order that outlives the killed call can write
+  the slot after the next call has read it.
+
+Reversal clause: revert the commits of this lane. The `interrupted` row then
+names paths only, a resume in another clone leaves no row, and a slot file
+or a test-run row cut short ends in a traceback. A ledger that already
+holds a row with `left_in_slot` or `carried` is still read by the older
+script, which ignores both; an outcome rendered with them is then no longer
+the rendering and is rendered again. The reversal of the tests, the runbook
+section and this entry touches source and restarts the D107 order.

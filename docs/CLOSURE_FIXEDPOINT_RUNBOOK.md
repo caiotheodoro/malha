@@ -212,6 +212,55 @@ and stops at the next step that needs a clean tree, and a person commits or rest
 the file; the history is read as far as the clone holds it, so a shallow clone shows
 less.
 
+## What a call that resumes after a killed call inherits (D177, wave-12 lane `closure-resume-negative-controls`)
+
+Post hoc, and shown in scratch repositories only (`tests/test_closure_fixedpoint_resume.py`);
+no closing run was made with it. The wave-11 closing run was killed inside `local_receipt`
+(the wave-11 verifier report, B1), and the call that resumes it was attacked at that step,
+with the call ended by SIGKILL before the receipt was written, after the receipt and its
+record were written, between the two, and with the receipt cut short.
+
+- **The bytes a dead call left.** The `interrupted` row named the paths found
+  uncommitted, in a sentence. A receipt the dead call left went on to be the closing
+  receipt, or was overwritten when the step ran again, and the outcome said neither.
+  The row now carries `left_in_slot`: each of the three receipts, the fresh-clone record
+  and the hosted observation that differs from HEAD, with its SHA-256 and size, and a
+  byte copy committed under `results/ci/walks/<wave>/walk-<n>/interrupted-<step>/`. The
+  `ledger` step holds each copy to the bytes its row names, as it does failed evidence.
+  The outcome says for each file whether the receipt set recorded as holding names those
+  bytes (the file was kept) or other bytes (it was replaced, and the copy is a receipt of
+  no head). The row judges nothing: a receipt left by a dead call holds or not by what
+  the runbook's step says about its bytes, as before.
+- **A resume in another clone.** The file of a dead call is in the git directory of the
+  clone it ran in. A resume in a second clone found nothing and closed the walk with no
+  row. `run --apply --session NAME --found-journal PATH`
+  (`make closure-fixedpoint-run CLOSURE_SESSION=NAME CLOSURE_FLAGS="--found-journal PATH"`)
+  reads that file and writes one `call_stopped` row marked `carried`. It is refused, and
+  nothing is run, unless the file has exactly the keys a call leaves, names this wave, a
+  step inside a walk, a commit in the history of HEAD, the contents of that commit and
+  the walk that is open; when this clone holds the file of a call of its own; when the
+  tree has an uncommitted change; and in a dry run. The row says the file was carried by
+  hand and that what the call left in that clone's slot is not known. The file is read
+  and never written. One row per dead call: carrying it twice adds nothing.
+- **A slot file cut short.** The runbook reads each slot file with `json.loads`; one that
+  is not a JSON object ended every call in a traceback. It is now a refusal of `plan`,
+  `run` and `check` that names the file (`... is not a JSON object`), names the copy
+  when a row keeps one, and says how to restore it. The script restores nothing.
+- **The test run of the last commit.** The row of a dead call is a commit under
+  `results/ci/`, so the head moves and the contents do not: a run recorded for the head
+  before it is not read for the head after it (held already, now a test). A row of
+  `<git dir>/final-head-tests/<commit>.jsonl` that was cut short ended
+  `make final-head-tests-gate` in a traceback; the gate now refuses the file as a whole,
+  because leaving the line out would let the green row before it speak for a run that
+  came after it.
+
+Not held: the file of a dead call that nobody carries is still no row, and nothing in
+the tree shows that a clone was changed; a carried file is a file a person passes, held
+to git and not to the process that wrote it; a command of the order that outlives the
+call that started it (the kill ends the script, not the `make` below it) can still write
+the slot later, so look for one before resuming; copies under `results/ci/walks/` were
+never yet made by a real closing run.
+
 ## One pushed-head entry
 
 Refused: a `PUSHED_HEAD` literal that is not exactly one one-line literal of full

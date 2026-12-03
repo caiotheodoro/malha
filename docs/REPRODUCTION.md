@@ -131,7 +131,7 @@ the tree and the scratch repository is deleted).
 Readers, prose and training consequences of the choice, the equivalence
 assumptions run against worlds built in memory, the rollback of each option
 byte for byte on a scratch copy, and the executed decision that nothing is
-adopted (D190): `docs/REVENUE_FIELD_DECISION_DEEPENING.md`;
+adopted (D197): `docs/REVENUE_FIELD_DECISION_DEEPENING.md`;
 `make revenue-field-deepening-check` rebuilds it (a few minutes, one process,
 no network; nothing is applied to the tree and the scratch copies are
 deleted). `make revenue-field-no-adoption` reads the tree and exits 0 while

@@ -62,7 +62,7 @@ sys.path.insert(0, str(REPO / "src"))
 SCRIPT = "scripts/revenue_field_decision_deepening.py"
 SCHEMA = "malha-revenue-field-decision-deepening-1"
 PKG_SCHEMA = "malha-revenue-field-no-adoption-package-1"
-DECISION = "D190"            # the lane's number; the integration may renumber
+DECISION = "D197"            # the lane's number; the integration may renumber
 LANE = "revenue-field-migration-decision-deepening"
 BUILDS_ON = ("D124", "D136", "D151", "D161", "D173")
 OUT = "results/revenue_field_deepening/deepening.json"

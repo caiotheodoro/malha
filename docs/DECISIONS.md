@@ -13833,7 +13833,7 @@ Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
 
-## D190 (wave-13 lane `revenue-field-migration-decision-deepening`) — POST HOC: the revenue-field choice is followed into every tracked reader, line of prose and training program; each equivalence assumption of D124–D173 is run against worlds no registered design holds, and those that do not survive outside the registered designs are reported; each option is taken back byte for byte on a scratch copy; the decision in force, that nothing is adopted, is made executable; nothing is adopted (2026-12-03)
+## D197 (wave-13 lane `revenue-field-migration-decision-deepening`) — POST HOC: the revenue-field choice is followed into every tracked reader, line of prose and training program; each equivalence assumption of D124–D173 is run against worlds no registered design holds, and those that do not survive outside the registered designs are reported; each option is taken back byte for byte on a scratch copy; the decision in force, that nothing is adopted, is made executable; nothing is adopted (2026-12-03)
 
 **Status.** Post hoc, exploratory, not registered. No registered number,
 committed row, frozen file, sealed input or protocol-hashed file changes. No

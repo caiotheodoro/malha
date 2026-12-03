@@ -353,3 +353,25 @@ nothing is adopted.
   owner's file is `migration/seed521_owner/OWNER_DECISION.json`;
   `make seed521-owner-check` reports `awaiting_owner_decision` until a person
   writes it.
+
+## 13. The owner's command rehearsed and attacked (wave 11)
+
+Lane `seed521-rootcause-owner-rehearsal` (`docs/DECISIONS.md`, the entry of
+that lane) adds `results/v3x_seed521/OWNER_REHEARSAL.json`
+(`scripts/v3x_seed521_owner_rehearsal.py build`, `make seed521-rehearsal`),
+rendered as `docs/V3X_SEED521_OWNER_REHEARSAL.md`. Nothing above is edited,
+no file of §12 is edited, and nothing is adopted.
+
+- The artifacts of §§1–12, with the legacy diagnosis and the design before
+  them, are read as one chain with a control per link (`L_lineage_ledger`).
+- `run` of §12 is executed with an owner file for the first time, in a
+  scratch clone, beside `execute` of this lane, on the same controls and
+  attacks (`E_run_and_execute`). `run` does not complete the correction
+  path and goes through on several attacks; the rendering lists each.
+  `execute` refuses each and completes every control.
+- The correction path is walked to a build on disk in the clone and back by
+  `git revert` (`J_p_patch_journey`). The build equals the reading of §9.
+- The owner's command is `make seed521-owner-execute OPTION=<option>`,
+  after `make seed521-owner-preflight OPTION=<option>` says go.
+  `make seed521-rehearsal-check` reports `awaiting_owner_decision` until a
+  person writes the owner file.

@@ -290,7 +290,20 @@ def gate_problems(repo: Path = ROOT) -> tuple[list[str], list[str]]:
     if changed:
         problems.append(f"{len(changed)} path(s) differ from HEAD (first `{changed[0]}`): the "
                         "tree is not the commit a row could be about")
-    rows = rows_of(commit, repo)
+    try:
+        rows = rows_of(commit, repo)
+        if not all(isinstance(r, dict) for r in rows):
+            raise ValueError
+    except ValueError:
+        # wave 12: a row cut short (a run that was killed while it wrote) ended the gate in a
+        # traceback. Leaving the line out would let the full row before it speak for a run
+        # that came after it, so the file is refused as a whole and nothing is removed.
+        problems.append(
+            f"<git dir>/{LOCAL_DIR}/{commit}.jsonl holds a line that is not a row: a run of "
+            f"{commit[:12]} was being recorded and did not end, so the last run of this commit "
+            "is not known and no earlier row speaks for it; run the suite again after moving "
+            "the file aside (it is kept, not edited)")
+        return problems, notes
     full = [r for r in rows if r.get("full")]
     if not full:
         problems.append(

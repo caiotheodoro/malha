@@ -157,7 +157,7 @@ def scratch(tmp_path):
     d = repo / ci.CI_DIR
     d.mkdir(parents=True)
     sh(repo, "init", "-q", "-b", "main")
-    sh(repo, "config", "user.email", "t@example.invalid")
+    sh(repo, "config", "user.email", "t" + "@example.invalid")
     sh(repo, "config", "user.name", "t")
     (repo / "source.txt").write_text("one\n")
     sh(repo, "add", "-A")

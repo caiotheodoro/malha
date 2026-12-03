@@ -28,6 +28,7 @@ Evidence run on a commit is evidence of a head when that commit is the head or a
 | w8 | `105bd1d23a34` | `029239cb5d84` | 2 | 8 | `atomic` | none |
 | w9 | `5cb5770d2aeb` | `c928b7f80f1f` | 2 | 10 | `atomic` | none |
 | w10 | `4a2db80b694d` | `c51f9cbf88af` | 2 | 10 | `atomic` | none |
+| w11 | `62cec51bc672` | `12d631593b2f` | 2 | 10 | `atomic` | none |
 
 ### Wave 5: `not_atomic`
 
@@ -80,6 +81,18 @@ Evidence run on a commit is evidence of a head when that commit is the head or a
 - After `c51f9cbf88af`: 2 commit(s).
   - `f9ad4af3364b` (1 parent(s)): `results/ci/W10_CLOSING.md`, `results/ci/W10_CLOSING_OUTCOME.md`, `results/ci/fresh_clone_run.json`, `results/ci/github_actions_full_receipt.json`, `results/ci/github_actions_receipt.json`, `results/ci/github_observation.json`, `results/ci/validation_receipt.json`, `results/ci/walks/w10.jsonl`
   - `4a2db80b694d` (1 parent(s)): `results/ci/RELEASE_CLOSURE.json`, `results/ci/RELEASE_CLOSURE.md`
+- Every rule that applies holds.
+
+### Wave 11: `atomic`
+
+- Integrated head `62cec51bc672fddd502334ccdcef64a147e90898`, contents `e2d0699878592bb6da2c9cb4d3f5982cd982c39283a93798066fb05230d88fae`.
+- `results/ci/validation_receipt.json` was run on `12d631593b2feff3a1918ca2d09d915ad5261846`.
+- `results/ci/github_actions_receipt.json` was run on `12d631593b2feff3a1918ca2d09d915ad5261846`.
+- `results/ci/github_actions_full_receipt.json` was run on `12d631593b2feff3a1918ca2d09d915ad5261846`.
+- Pushed-head entry of the last walk: `075271eb1df637e8bcb7204e699ab3cc27bd9b32`.
+- After `12d631593b2f`: 2 commit(s).
+  - `1eeeef11e609` (1 parent(s)): `results/ci/W11_CLOSING.md`, `results/ci/W11_CLOSING_OUTCOME.md`, `results/ci/fresh_clone_run.json`, `results/ci/github_actions_full_receipt.json`, `results/ci/github_actions_receipt.json`, `results/ci/github_observation.json`, `results/ci/validation_receipt.json`, `results/ci/walks/w11.jsonl`
+  - `62cec51bc672` (1 parent(s)): `results/ci/RELEASE_CLOSURE.json`, `results/ci/RELEASE_CLOSURE.md`
 - Every rule that applies holds.
 
 ## The dependency graph

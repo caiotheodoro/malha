@@ -259,6 +259,62 @@
    },
    "verdict": "atomic",
    "wave": "w10"
+  },
+  {
+   "commits_after_each_run_commit": {
+    "12d631593b2feff3a1918ca2d09d915ad5261846": [
+     {
+      "commit": "1eeeef11e60904a9170a18a7398c614a9ce74ba5",
+      "parents": 1,
+      "paths": [
+       "results/ci/W11_CLOSING.md",
+       "results/ci/W11_CLOSING_OUTCOME.md",
+       "results/ci/fresh_clone_run.json",
+       "results/ci/github_actions_full_receipt.json",
+       "results/ci/github_actions_receipt.json",
+       "results/ci/github_observation.json",
+       "results/ci/validation_receipt.json",
+       "results/ci/walks/w11.jsonl"
+      ]
+     },
+     {
+      "commit": "62cec51bc672fddd502334ccdcef64a147e90898",
+      "parents": 1,
+      "paths": [
+       "results/ci/RELEASE_CLOSURE.json",
+       "results/ci/RELEASE_CLOSURE.md"
+      ]
+     }
+    ]
+   },
+   "content_tree_sha256": "e2d0699878592bb6da2c9cb4d3f5982cd982c39283a93798066fb05230d88fae",
+   "distinct_run_commits": 1,
+   "head": "62cec51bc672fddd502334ccdcef64a147e90898",
+   "index_names_the_run_commit": "12d631593b2feff3a1918ca2d09d915ad5261846",
+   "ledger_at_the_head": true,
+   "paths_changed_after_the_earliest_run": [
+    "results/ci/RELEASE_CLOSURE.json",
+    "results/ci/RELEASE_CLOSURE.md",
+    "results/ci/W11_CLOSING.md",
+    "results/ci/W11_CLOSING_OUTCOME.md",
+    "results/ci/fresh_clone_run.json",
+    "results/ci/github_actions_full_receipt.json",
+    "results/ci/github_actions_receipt.json",
+    "results/ci/github_observation.json",
+    "results/ci/validation_receipt.json",
+    "results/ci/walks/w11.jsonl"
+   ],
+   "problems": [],
+   "pushed_head_entry": "075271eb1df637e8bcb7204e699ab3cc27bd9b32",
+   "rules_not_applicable": [],
+   "rules_not_held": [],
+   "run_commits": {
+    "results/ci/github_actions_full_receipt.json": "12d631593b2feff3a1918ca2d09d915ad5261846",
+    "results/ci/github_actions_receipt.json": "12d631593b2feff3a1918ca2d09d915ad5261846",
+    "results/ci/validation_receipt.json": "12d631593b2feff3a1918ca2d09d915ad5261846"
+   },
+   "verdict": "atomic",
+   "wave": "w11"
   }
  ],
  "what": "for each wave results/ci/INDEX.json holds as archived and closed: which commit each receipt at the integrated head was run on, every commit between that commit and the head with the paths it changes, and the rules of results/ci/evidence_atomicity.py that do not hold; read from git objects of the integrated head, not from HEAD"

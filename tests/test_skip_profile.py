@@ -345,8 +345,50 @@ def test_an_altered_record_is_refused(attack):
 
 def test_the_rendering_is_generated_and_types_no_figure():
     text = (ROOT / P.RENDERING).read_text()
-    assert text == P.render(RECORDS, P.all_receipts())
+    assert text == P.render(RECORDS, P.rendered_receipts())
     assert "NO |" not in text
+
+
+def _slot_names() -> set[str]:
+    return {f"{S.CI_DIR}/{name}" for name in S.RECEIPT_NAMES}
+
+
+def test_the_rendering_names_no_receipt_of_the_slot():
+    """D166: the closing order rewrites the slot after the run its receipts record, so a
+    committed file that lists the slot is stale at the head the order closes."""
+    assert all(r["file"] not in _slot_names() for r in P.rendered_receipts())
+    text = (ROOT / P.RENDERING).read_text()
+    for name in _slot_names():
+        assert f"`{name}`" not in text
+    # the gate still holds a record against the slot: the slot is in what it reads
+    assert {r["file"] for r in P.all_receipts()} >= {r["file"] for r in P.rendered_receipts()}
+
+
+@pytest.mark.parametrize("slot", ["empty", "of_the_replayed_commit", "of_another_commit"])
+def test_the_gate_does_not_move_with_what_the_slot_holds(slot, monkeypatch):
+    """The three states a closing walk puts the slot in. `of_the_replayed_commit` is the
+    state the rendering was first made in (wave-10 lane), `of_another_commit` the state
+    after `commit_receipts` (the wave-10 final head, where the gate failed)."""
+    rec = RECORDS[0]
+    archived = [r for r in P.rendered_receipts() if r["commit"] == rec["commit"] and r["tests_recorded"]]
+    assert archived
+    names = sorted(_slot_names())
+    fake = []
+    if slot != "empty":
+        for i, r in enumerate(archived[:len(names)]):
+            c = copy.deepcopy(r)
+            c["file"] = names[i]
+            if slot == "of_another_commit":
+                c["commit"] = "0" * 40
+            fake.append(c)
+        assert fake
+    rendered = P.rendered_receipts()
+    monkeypatch.setattr(P, "all_receipts", lambda root=ROOT: rendered + fake)
+    bad, _ = P.check()
+    assert bad == []
+    # control: the rendering the wave-10 head carried (slot rows included) is refused as stale
+    if slot == "of_the_replayed_commit":
+        assert P.render(RECORDS, rendered + fake) != (ROOT / P.RENDERING).read_text()
 
 
 def test_the_makefile_has_the_targets_and_the_script_changes_no_receipt():

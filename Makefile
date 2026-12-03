@@ -605,22 +605,22 @@ final-head-tests-dry-run:  ## D168: every request and every rule of final-head-t
 final-head-tests-check:  ## D168: every archived wave from wave 8 on has its pushed head either green and stored by D145 with receipts of that commit itself, or red, stored and named in a decision entry, never both and never neither; a red pin that is not stored is pending while its wave is open (STRICT=1: fails); from the stored files and git, no network. Also the second command of ci-final-head-check, so a step of the extended and full tiers
 	@uv run python results/ci/final_head_tests.py check $(if $(STRICT),--require-stored,)
 
-final-head-export:  ## D190: the rows of <git dir>/final-head-tests/ about COMMIT (default HEAD) and the cases of the JUnit report beside them as one file outside the tree, <git dir>/final-head-export/ or OUT=<file>; the same files give the same bytes; refuses rows cut short or of another commit; writes no row and nothing in the tree
+final-head-export:  ## D192: the rows of <git dir>/final-head-tests/ about COMMIT (default HEAD) and the cases of the JUnit report beside them as one file outside the tree, <git dir>/final-head-export/ or OUT=<file>; the same files give the same bytes; refuses rows cut short or of another commit; writes no row and nothing in the tree
 	@uv run python results/ci/final_head_export.py export $(if $(COMMIT),--commit $(COMMIT),) $(if $(OUT),--out $(OUT),) $(if $(SAID_BY),--said-by "$(SAID_BY)",)
 
-final-head-export-verify:  ## D190: BUNDLE=<file>; what a third party runs in a clone that holds the commit: rows, commit, tree, contents hash, verdicts, case counts and the receipts about the same contents are recomputed from the file and git (COLLECTED=<output of pytest --collect-only -q -o addopts=>: the case ids are the ids collected); writes nothing and opens no gate; does not show that the run took place; exit 0 consistent and green, 1 consistent and red, 2 not consistent, 3 the commit is not in the clone
+final-head-export-verify:  ## D192: BUNDLE=<file>; what a third party runs in a clone that holds the commit: rows, commit, tree, contents hash, verdicts, case counts and the receipts about the same contents are recomputed from the file and git (COLLECTED=<output of pytest --collect-only -q -o addopts=>: the case ids are the ids collected); writes nothing and opens no gate; does not show that the run took place; exit 0 consistent and green, 1 consistent and red, 2 not consistent, 3 the commit is not in the clone
 	@uv run python results/ci/final_head_export.py verify $(BUNDLE) $(if $(COLLECTED),--collected $(COLLECTED),)
 
-final-head-export-store:  ## D190: BUNDLE=<file>; copy a consistent bundle to results/ci/final_head_local/<commit>/<16 hex of its SHA-256>.json; only rows of HEAD or of an ancestor, once, never replaced; the commit that adds the file is a new head and the file says nothing about it
+final-head-export-store:  ## D192: BUNDLE=<file>; copy a consistent bundle to results/ci/final_head_local/<commit>/<16 hex of its SHA-256>.json; only rows of HEAD or of an ancestor, once, never replaced; the commit that adds the file is a new head and the file says nothing about it
 	@uv run python results/ci/final_head_export.py store $(BUNDLE)
 
-final-head-local-check:  ## D190: every stored bundle is the bytes its name hashes, is consistent with its commit, was added by a strict descendant of that commit and was never modified or removed by a later commit; says whether the bundles of one commit hold the same case list; from the tree and git, no network
+final-head-local-check:  ## D192: every stored bundle is the bytes its name hashes, is consistent with its commit, was added by a strict descendant of that commit and was never modified or removed by a later commit; says whether the bundles of one commit hold the same case list; from the tree and git, no network
 	@uv run python results/ci/final_head_export.py check
 
-final-head-export-rehearsal:  ## D190: read every stored bundle in a scratch clone at its commit with one changed copy per rule, then store, commit and check there with one step per rule of the store; write results/ci/final_head_local/REHEARSAL.json (COLLECTED=<file>: also the hash of the ids collected; without it the committed block is carried); runs no test
+final-head-export-rehearsal:  ## D192: read every stored bundle in a scratch clone at its commit with one changed copy per rule, then store, commit and check there with one step per rule of the store; write results/ci/final_head_local/REHEARSAL.json (COLLECTED=<file>: also the hash of the ids collected; without it the committed block is carried); runs no test
 	@uv run python results/ci/final_head_export.py rehearse --write $(if $(COLLECTED),--collected $(COLLECTED),)
 
-final-head-export-rehearsal-check:  ## D190: the same rehearsal, writing nothing in the tree; fails unless the committed record is what it gives
+final-head-export-rehearsal-check:  ## D192: the same rehearsal, writing nothing in the tree; fails unless the committed record is what it gives
 	@uv run python results/ci/final_head_export.py rehearse --check
 
 ci-final-head-dry-run:  ## D157: every request and every rule of ci-final-head for FINAL_HEAD_WAVE, printing what would be stored; writes nothing and replaces nothing (needs GITHUB_TOKEN; exit 3 without one, 2 when refused)

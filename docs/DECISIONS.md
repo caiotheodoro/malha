@@ -13833,7 +13833,7 @@ Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
 
-## D190 (wave-13 lane `third-party-final-head-evidence`) — POST HOC: the local final-head rows get a way out of the git directory: an export a third party can read against the commit in any clone, and a tracked store that only a descendant commit may add to and no commit may edit; the two local runs of the wave-12 head are stored that way; the gate reads neither; a consistent bundle does not show that a run took place (2026-12-03)
+## D192 (wave-13 lane `third-party-final-head-evidence`) — POST HOC: the local final-head rows get a way out of the git directory: an export a third party can read against the commit in any clone, and a tracked store that only a descendant commit may add to and no commit may edit; the two local runs of the wave-12 head are stored that way; the gate reads neither; a consistent bundle does not show that a run took place (2026-12-03)
 
 Post hoc, tooling and evidence about a commit that is already closed. No
 frozen file is edited, no episode is run or rescored, and no registered

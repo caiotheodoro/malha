@@ -302,7 +302,7 @@ under `results/ci/final_head_tests/`. A red pin that is not stored is
 pending line is not evidence. A row of a selection of tests, or of another
 command than the `test` step's, is recorded and never opens the gate.
 
-### Reading local rows from outside the clone (D190)
+### Reading local rows from outside the clone (D192)
 
 The wave-12 verifier noted that the local rows can be read by nobody but
 the owner of the clone that made them. `results/ci/final_head_export.py`

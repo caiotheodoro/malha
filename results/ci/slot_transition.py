@@ -250,10 +250,10 @@ def render(t: dict) -> str:
           "re-renders it. No figure below is typed. It names commits and does not depend on "
           "HEAD. What depends on the tree you read is printed by `make slot-transition-gate` "
           "and is committed nowhere."), "",
-         f"A wave from wave {t['required_from_wave']} on must hold every column; earlier waves "
-         "were archived before the rule existed and are recorded as they are.", "",
-         "| wave | slot commit | archive commit | files | each is the slot commit's blob | "
-         "slot unchanged in the parent | later records in that tree | required | holds |",
+         (f"A wave from wave {t['required_from_wave']} on must hold every column; earlier waves "
+         "were archived before the rule existed and are recorded as they are."), "",
+         ("| wave | slot commit | archive commit | files | each is the slot commit's blob | "
+         "slot unchanged in the parent | later records in that tree | required | holds |"),
          "|---|---|---|---|---|---|---|---|---|"]
     for w in t["waves"]:
         if "archive_commit" not in w:
@@ -273,7 +273,7 @@ def render(t: dict) -> str:
             L.append(f"- {'PROBLEM' if w['required'] else 'recorded, not required'}: {p}.")
     L += ["", "## Waves with no slot of their own", ""]
     for c in t["closed_by_an_earlier_order"]:
-        L += [f"- Wave {num(c['wave'])} (`{c['branch']}`, head `{c['integrated_head']}`): closed by "
+        L += [(f"- Wave {num(c['wave'])} (`{c['branch']}`, head `{c['integrated_head']}`): closed by "
               f"the order of wave {num(c['closed_by_the_order_of'])}, which was ended on this "
               f"branch: {_yn(c['order_of_that_wave_was_ended_on_this_branch'])}. The head has "
               f"the contents the wave-{num(c['closed_by_the_order_of'])} receipts (run on "
@@ -281,7 +281,7 @@ def render(t: dict) -> str:
               f"{_yn(c['head_has_the_contents_the_receipts_are_about'])}. The record of that "
               f"head is `{c['record_of_that_head']}`; `{ci.CI_DIR}/{record_name(c['wave'])}`, "
               f"`{ci.CI_DIR}/{c['wave']}/` and a ledger of that wave do not exist and are not "
-              "added."]
+              "added.")]
     L.append("")
     return "\n".join(L)
 

@@ -13880,7 +13880,9 @@ head is the integration's.
   things of a receipt in the slot of the open wave, from the tree and git
   objects and no table: its bytes are not those of a file tracked under a
   directory of `results/ci/` (an archive, a stored run of a pushed head,
-  failed evidence of a walk), and the commit it names holds the last
+  evidence of a walk of an archived wave; a copy the open wave's own walk
+  keeps of a receipt a killed call left is that wave's run and is not
+  asked), and the commit it names holds the last
   archive directory file for file. A receipt that fails either is marked
   `MOVED` in the verdict block of the open wave's record and the verdict is
   no; the runbook's receipt steps do not hold on it, so the walk runs them

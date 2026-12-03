@@ -51,6 +51,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -312,7 +313,7 @@ def moved_receipt_problems(data: bytes, repo: Path = ROOT) -> list[str]:
     rules, both read from the tree and from git objects, with no table:
 
       - the bytes are not those of a file tracked under a directory of results/ci/ (an
-        archive, a stored run of a pushed head, failed evidence of a walk);
+        archive, a stored run of a pushed head, evidence of a walk of an archived wave);
       - the commit the receipt names holds the last archive directory, file for file, as
         the tree does: the run was made after the archive, on a tree that had it.
 
@@ -323,12 +324,19 @@ def moved_receipt_problems(data: bytes, repo: Path = ROOT) -> list[str]:
     bad = []
     mine = subprocess.run(["git", "hash-object", "--no-filters", "--stdin"], cwd=repo, input=data,
                           capture_output=True, check=False).stdout.decode().strip()
-    same = sorted(p for p, b in blobs.items() if b == mine)
+    wave, files = last_archived_files(repo)
+    # a copy the open wave's own walk keeps of a receipt a killed call left (D185,
+    # results/ci/closure_fixedpoint.py) is a copy of this wave's run, not a stored one: the
+    # walks of waves after the last archived one are not asked. Failed evidence there is
+    # not green and is refused for that.
+    last = int(wave[1:]) if wave else -1
+    own = re.compile(re.escape(ci.CI_DIR) + r"/walks/w(\d+)/")
+    same = sorted(p for p, b in blobs.items() if b == mine
+                  and not ((m := own.match(p)) and int(m.group(1)) > last))
     if same:
         bad.append("its bytes are those of " + ", ".join(f"`{p}`" for p in same[:3])
                    + (" and others" if len(same) > 3 else "")
                    + ": a stored receipt moved or left in the slot, not a run of the open wave")
-    wave, files = last_archived_files(repo)
     try:
         commit = json.loads(data).get("commit")
     except ValueError:

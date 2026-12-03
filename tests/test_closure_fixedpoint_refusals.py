@@ -61,6 +61,10 @@ ARCHIVED = frozenset()
 PUSHED_HEAD: dict[str, str] = {}
 
 
+def moved_receipt_problems(data, repo=None):          # D190: the scratch tree holds no archive
+    return []
+
+
 def render(wave):
     return f"# record\\n\\npushed head: {PUSHED_HEAD.get(wave)}\\n\\n- @YES@\\n"
 

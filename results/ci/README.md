@@ -361,6 +361,8 @@ These files are what the hosted jobs uploaded. They are stored under `final_push
 ## Rules for a later wave
 
 - Before a closing run overwrites the slot, copy the slot's files, unchanged, to `results/ci/<wave>/`, add the wave to `ARCHIVE` here and pin its entry in `WAVES` of `closing_record.py` to the commit its receipts were run on.
+- The copy is made by `results/ci/slot_transition.py archive --wave <wave>` from the objects of the slot commit, before a closing record of a later wave exists, and `results/ci/slot_transition/README.md` says for each wave which commit added its archive and what that commit's tree held (D190). A receipt the archived wave left in the slot, or a stored receipt put back there, is not a receipt of the open wave: its record marks it `MOVED` and `make slot-transition-gate` refuses the tree.
+- A wave whose integrated head is the last commit of an earlier wave's closing order has no slot, ledger or record of its own (`closing_record.CLOSED_BY_EARLIER_ORDER`: wave 12 by the order of wave 11).
 - An archived file is never edited, moved or regenerated. `closing_record.py` refuses to write an archived record; `--check` re-renders it against its own commit.
 - A missing receipt is not added afterwards. The state stays `not_closed_receipt_absent`.
 - A wave that committed no closing run gets no receipt and no closing record afterwards. It is listed in `RETROSPECTIVE` here, its state stays `not_closed_no_closing_run`, and its directory holds only this rendering and the observation of the run on its pushed head, with the time that was read.

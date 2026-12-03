@@ -11308,3 +11308,121 @@ number, restore the one line of `results/ci/closure_runbook.py`; the control
 for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
+
+## D166 (wave-11 lane `skip-profile-final-head-repair`) — POST HOC: the wave-10 head was pushed closed with the skip-profile rendering stale and its suite red on two tests; the rendering no longer lists the top-level receipt slot, which the closing order rewrites after the receipts, and `make closure-verify` runs the check at the closed head; the red run stays what it is (2026-12-03)
+
+Post-freeze entry, post hoc, repairing D158. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No receipt, closing record,
+archived file, walk ledger or replay record is changed, and no earlier entry
+of this file. No episode was run or rescored and no provider was called. No
+registered point, interval, decision or status changes. The two generated
+files that carry the number of the last decision
+(`paper/tables/provenance_macros.tex`, `results/provenance/tag_statement.json`)
+are not rebuilt in this lane; the integration renumbers the wave's entries
+(D067) and rebuilds them, and `SLOT_DECISION` in `scripts/skip_profile.py`
+carries this entry's number into the rendering and moves with it. This entry
+answers the one blocking finding (B1) of the independent verifier of the
+wave-10 head.
+
+- **What was wrong.** The wave-10 integrated head `4a2db80b6` fails
+  `tests/test_skip_profile.py::test_the_gate_holds_here` and
+  `::test_the_rendering_is_generated_and_types_no_figure`, and
+  `make skip-profile-check` fails there with
+  `results/ci/skip_profile/README.md: not the rendering of the records and
+  receipts`. The lane reproduced both failures in a clone of that head before
+  changing a file, with every other test of the file passing. The verifier
+  reports the same two failures in a full run of the suite in a fresh clone
+  and in both jobs of the hosted run of that head, and reports the check
+  passing at the receipt commit `c51f9cbf8` and failing from the step
+  `commit_receipts` (`f9ad4af33`) on. This lane did not read GitHub and ran
+  no full suite; the hosted run is the verifier's observation, not this
+  lane's.
+- **Why.** D158 rendered, beside each replay record, every receipt run on
+  the replayed commit, wherever it was filed. When the record was made the
+  top-level slot `results/ci/` still held the wave-9 receipts, byte copies of
+  the archived ones, so the file listed them twice: once in the slot and once
+  under `results/ci/w9/`. The closing order of wave 10 then wrote the
+  wave-10 receipts into the slot and committed them. The slot's rows were now
+  of no receipt, and nothing rendered the file again: it is under
+  `results/ci/`, the steps after the receipts change `results/ci/` only, and
+  the receipts had run the suite at the commit before. D158 says the file
+  must be rendered again when a wave is archived; it did not see that the
+  closing order moves the slot too. The integration's focused tests at the
+  final head did not include this file.
+- **What this means for what was claimed.** The three receipts of wave 10
+  are green and are about the contents of `c51f9cbf8`. The pushed head
+  differs from that commit under `results/ci/` only, which is what the
+  closing record says and is true. It does not follow that the suite passes
+  at the pushed head, because one file under `results/ci/` was compared by a
+  test with other files under `results/ci/`. `make closure-fixedpoint-check`,
+  `make closure-verify` and `make release-order` all passed at a head whose
+  suite was red. Under D157 the hosted run of the final head is to be stored
+  once the wave is archived. That run is a failure. It is stored as a
+  failure or not at all; this entry does not relabel it, edits no receipt,
+  and makes no check pass on it. Whether `ci-final-head-check` is to accept
+  a stored red run of wave 10 with this entry as its explanation, or the
+  wave-10 order is walked again on a repaired head first, is the
+  integration's to decide and to write down.
+- **The repair.** `scripts/skip_profile.py` renders the archived receipts
+  (`results/ci/<wave>/`) and never the slot: `rendered_receipts` is what the
+  file is made from, in `--check`, in `render` and in `replay`. This is the
+  rule `scripts/skip_reconciliation.py` already follows for its two files
+  (D127). The file says in its first paragraph and under "What this does not
+  say" that the slot is not listed and why. The gate is not narrowed:
+  `--check` still loads the slot's receipts, still requires every recorded
+  skip in them to be a test its site reaches, and still holds a slot receipt
+  run on a replayed commit to the record. Only the rows are gone, and at this
+  head they were duplicates of rows that stay. The file was rendered again;
+  against the committed one it loses the slot's rows and gains the two
+  sentences, and no other line moves. No replay was run again: the record
+  `replay_c928b7f80f1f.json` is the same bytes.
+- **The other half.** An archive directory is written once, in a source
+  commit, before any receipt of the head that holds it, so a file made from
+  the archive cannot move between the receipts and the push. To hold that
+  and not only say it, `results/ci/closure_runbook.py` adds
+  `make skip-profile-check` to the gates `make closure-verify` runs at a
+  closed head. The check builds no clone and runs no test. It is not added
+  as a step of the D107 order: a step that wrote the file after
+  `commit_receipts` would repair the symptom at each closing, and the file
+  would still depend on a slot the same order rewrites.
+- **Controls** (`tests/test_skip_profile.py`, each in a copy of
+  `results/ci/`). The committed file passes the gate with the slot as it is
+  now, with the slot set back to byte copies of the replayed commit's
+  receipts, which is the state before the closing order, and with no slot;
+  the bytes are the same in all three. A file rendered with the slot's rows,
+  which is the file D158 committed, is refused with the slot it was rendered
+  from and refused again once the slot is replaced, and passes after
+  `write_rendering`, when it is byte for byte the committed file. A dropped
+  row, an added slot row, the missing slot sentence, an empty file and an
+  absent file are each refused and each pass once rendered again. A hosted
+  receipt in the slot, run on the replayed commit and given a skip its
+  profile did not record, is refused while the file is current.
+  `closure_runbook.verify` returns its refusal when the skip-profile check
+  is the one command that fails.
+- **Limits.** The lane ran `tests/test_skip_profile.py`,
+  `tests/test_closure_runbook.py`, `tests/test_skip_reconciliation.py`,
+  `scripts/skip_profile.py --check`, `scripts/skip_reconciliation.py
+  --check`, `results/ci/receipt_index.py --check` and `ruff` on the files it
+  touched. It ran no full suite, no `make validate`, no closing order and no
+  hosted job, so it does not show a green run of any head: that is the next
+  walk of the D107 order and the hosted run of the head it pushes. The
+  verifier's note that no step of the closing order runs the suite at the
+  final head stands. This entry guards one file. A second committed file
+  under `results/ci/` that a test compares with the slot would fail the same
+  way, and nothing here finds it in advance. A receipt of a replayed commit
+  that is only in the slot has no row until its wave is archived; archiving
+  is a source-side commit, and the file is rendered again there, as D158
+  already requires. Editing `results/ci/closure_runbook.py` moves its digest
+  in `results/ci/RELEASE_CLOSURE.json`; this head is not a closed head, and
+  the order is walked again at the integrated one.
+
+Reversal clause: in `scripts/skip_profile.py` make `rendered_receipts` return
+`all_receipts`, render the file again with `make skip-profile-render`, drop
+the last entry of `VERIFY` in `results/ci/closure_runbook.py`, restore the
+two help lines of the `Makefile`, remove the paragraph this entry adds to
+`docs/CI-COVERAGE.md` and the clause in the table of
+`docs/RELEASE_ORDERING.md`, and delete the tests under the heading "the
+slot (D166)". The rendering then goes stale again at the next closing order
+unless a step renders it after `commit_receipts`. D158 stays in force either
+way. Every reversal outside `results/ci/` restarts the D107 order.

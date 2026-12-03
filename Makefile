@@ -427,7 +427,7 @@ closure-plan:  ## D133: where HEAD stands in the D107 closing order, step by ste
 closure-run:  ## D133: walk the D107 closing order from where HEAD stands until closed (0), refused (2) or blocked on a push, a token or a hosted run (3); one commit per step, of that step's paths only; resumable; CLOSURE_FLAGS=--push lets it push
 	uv run python results/ci/closure_runbook.py run --apply $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
-closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, the wave's closing record); reads only
+closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, skip-profile-check (D166), the wave's closing record); reads only
 	uv run python results/ci/closure_runbook.py verify $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
 
 CLOSURE_SESSION ?=
@@ -500,7 +500,7 @@ skip-profile-check:  ## D158: fail on a declared skip site that reaches no test,
 skip-profile-reach:  ## D158: print every declared skip site with the tests it can stop; writes nothing
 	@uv run python scripts/skip_profile.py reach
 
-skip-profile-render:  ## D158: re-render results/ci/skip_profile/README.md from the records and the receipts
+skip-profile-render:  ## D158: re-render results/ci/skip_profile/README.md from the records and the archived receipts; the top-level slot is not listed (D166)
 	@uv run python scripts/skip_profile.py render
 
 FROZEN_BASE ?=

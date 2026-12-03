@@ -400,9 +400,9 @@
    },
    {
     "path": "results/provenance/prereg_v3_closure.json",
-    "bytes": 97346,
-    "sha256": "df861938e1febb4a784d01df7890c63f44312713d0a60a35340e5e06c2025987",
-    "git_blob": "d0070f97e0e68b6c8a663945306938cb1376922a"
+    "bytes": 97827,
+    "sha256": "54ad3e1fd30dfe4aa2a1dc0d6ac550e324ea70f72db7b8683cda28017ce419a4",
+    "git_blob": "e4b55d1a5346e5de217c02c08a6d14961a085f3f"
    },
    {
     "path": "results/provenance/prereg_v3_remote_anchor.json",
@@ -463,6 +463,12 @@
     "bytes": 3606,
     "sha256": "3fbb61f2171ab4ff8f6eba583b22fef394f92903cb9444d77da133ce7b6a3a21",
     "git_blob": "180155d8949baed9483cd6c9e536e79337a2bdeb"
+   },
+   {
+    "path": "results/provenance/prereg_v3_closure_blobs/18d2b5fb5985336d64e5834af52413a3627f3257",
+    "bytes": 25136,
+    "sha256": "f57352da59c4539ffb68fe8bc111dd1b80a99ae10fb4d6e1afedc8b5f7762d61",
+    "git_blob": "18d2b5fb5985336d64e5834af52413a3627f3257"
    },
    {
     "path": "results/provenance/prereg_v3_closure_blobs/195958c0004fc4ea76e31e1a9efb0052e337cb2d",
@@ -531,6 +537,12 @@
     "git_blob": "5bc53ec9d71d43d77e95cb99e3b41d8edcaa9adc"
    },
    {
+    "path": "results/provenance/prereg_v3_closure_blobs/5d6ee1433945a7896503d13fe4fc3f4c559b2d7a",
+    "bytes": 8323,
+    "sha256": "6b1b22cb7e1d359f5579aa4f6057b5ba7b831a9ff96d5c4800fb55af337bb80c",
+    "git_blob": "5d6ee1433945a7896503d13fe4fc3f4c559b2d7a"
+   },
+   {
     "path": "results/provenance/prereg_v3_closure_blobs/6e32250c028d834a44e908c9d2447606f8121e07",
     "bytes": 25693,
     "sha256": "5596be30c12a3483afbe8bcaae5eea10dcb8087eddb02ad8cf5d353c5f0124b8",
@@ -583,6 +595,12 @@
     "bytes": 1076,
     "sha256": "e14904505e9097f40a17cc2149441745fc7060db573e0038ebd98e57e35c609f",
     "git_blob": "a5f3b28ed30d578fce94c22520d82644400fdbca"
+   },
+   {
+    "path": "results/provenance/prereg_v3_closure_blobs/abc816814db656a3424888a19d47388f262e06e0",
+    "bytes": 18994,
+    "sha256": "02109d943769421fcc1305d182e85efd7febf9fc0f65831c285099ae1dfc1cb4",
+    "git_blob": "abc816814db656a3424888a19d47388f262e06e0"
    },
    {
     "path": "results/provenance/prereg_v3_closure_blobs/acba4b965932a87cb876f6f5750a9ec4bff1e844",
@@ -688,9 +706,9 @@
    }
   ],
   "missing": [],
-  "n_files": 60,
-  "bytes": 1881352,
-  "listing_sha256": "b1d3351f18326571a2906a1f3598fc1b2d905dff4a4e8a084f19b821e6dee354",
+  "n_files": 63,
+  "bytes": 1934286,
+  "listing_sha256": "f861ff65b537a02d07cf65af115e319a529a2a5f5e6c45cafa53fdaf6114de04",
   "not_in_the_list": [
    {
     "path": "docs/PREREG_V3_TAG_RUNBOOK.md",

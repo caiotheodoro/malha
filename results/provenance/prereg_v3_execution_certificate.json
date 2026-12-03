@@ -5,11 +5,11 @@
  "ref": "refs/tags/prereg-v3",
  "inputs": {
   "results/v22/prereg_v3_provenance.json": "230fa32bb292353db398863fa6ef7796ea87e6839197a07a2e314581308fd0b0",
-  "results/provenance/prereg_v3_closure.json": "df861938e1febb4a784d01df7890c63f44312713d0a60a35340e5e06c2025987",
+  "results/provenance/prereg_v3_closure.json": "54ad3e1fd30dfe4aa2a1dc0d6ac550e324ea70f72db7b8683cda28017ce419a4",
   "results/provenance/prereg_v3_objects.json": "376a2bcff9ecd62919cab389947eb40e821913dea4fb470d76f18b047333db78",
   "results/provenance/prereg_v3_proof.json": "dd8be7e8c9a046a6e167a2eb182d332a2b988446def922b6535ff6b90d13f471",
-  "results/provenance/prereg_v3_owner_package.json": "11436d37f8630527b22224266180ef82fbdadd7c8628a37d0c6031c1c0793dae",
-  "results/provenance/prereg_v3_execution_pack.json": "d97a5c9e7eada8fa1493959522b4a8d26e3eed9f29639d9118f4659295e93011",
+  "results/provenance/prereg_v3_owner_package.json": "1fad519d55f05ee289cfe63b522433810c338a7f92b68ecc31f8cc6094e17458",
+  "results/provenance/prereg_v3_execution_pack.json": "ebb19d88720933dfd8252394c095b6e8b80f14a153938a1caa829658d5178bd5",
   "results/provenance/tag_audit.json": "f76fb4a20074c6134f3faa54000a5822e3314de6be7517eafb65d8bcd1eaa06a",
   "results/provenance/prereg_v3_owner_preflight.json": "066a9cb419c496247b952828a5691e77d6ffb87ce4d548d78a329feb3465ca24",
   "results/provenance/prereg_v3_owner_postflight.json": "5ad102a919d50ac140e8c16cc5987c2f7c9ff83df650a67122e03b3ba0d3f8ed",
@@ -77,7 +77,7 @@
     {
      "id": "every_closure_object_hashes_to_its_identifier",
      "ok": true,
-     "detail": "55 tag, commit and tree objects; 42 blob files"
+     "detail": "55 tag, commit and tree objects; 45 blob files"
     }
    ],
    "tag_object": "301e2b3118b1b9a5cff44b753081c7b0c6efa9b4",
@@ -460,5 +460,5 @@
   "that the release gates pass on the tagged history: the push verdict of the closure is quoted, not recomputed",
   "that a push happened, or that it should: the verdict is a permission by the records, nothing more"
  ],
- "certificate_sha256": "9345e558f442e12613778f394a53b3c06387895dca6bc5e2ea87f33d77b42985"
+ "certificate_sha256": "be29d3771b2e0f5fb8867a746463f90fc40b22968a7561687d2719ff8c3be03f"
 }

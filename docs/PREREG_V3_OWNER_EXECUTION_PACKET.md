@@ -344,21 +344,21 @@ By stand-in, with no repository that holds a tag:
 | File | SHA-256 |
 |---|---|
 | `results/v22/prereg_v3_provenance.json` | `230fa32bb292353db398863fa6ef7796ea87e6839197a07a2e314581308fd0b0` |
-| `results/provenance/prereg_v3_closure.json` | `df861938e1febb4a784d01df7890c63f44312713d0a60a35340e5e06c2025987` |
+| `results/provenance/prereg_v3_closure.json` | `54ad3e1fd30dfe4aa2a1dc0d6ac550e324ea70f72db7b8683cda28017ce419a4` |
 | `results/provenance/prereg_v3_objects.json` | `376a2bcff9ecd62919cab389947eb40e821913dea4fb470d76f18b047333db78` |
 | `results/provenance/prereg_v3_proof.json` | `dd8be7e8c9a046a6e167a2eb182d332a2b988446def922b6535ff6b90d13f471` |
 | `results/provenance/tag_audit.json` | `f76fb4a20074c6134f3faa54000a5822e3314de6be7517eafb65d8bcd1eaa06a` |
-| `results/provenance/prereg_v3_owner_package.json` | `11436d37f8630527b22224266180ef82fbdadd7c8628a37d0c6031c1c0793dae` |
-| `docs/PREREG_V3_OWNER_PACKAGE.md` | `de76c9a834547462d14d743e4172b9097a2b602ba5faea4ce352ad3790d6a2f7` |
-| `results/provenance/prereg_v3_execution_pack.json` | `d97a5c9e7eada8fa1493959522b4a8d26e3eed9f29639d9118f4659295e93011` |
-| `docs/PREREG_V3_EXECUTION_PACK.md` | `34fd2363e15a1733baaf3ae80bef1bcefdf902906a0a35566010a111a64450b0` |
-| `results/provenance/prereg_v3_execution_certificate.json` | `90d2129a5464a72882e9d4eceeb019135be54a18f2833838a6b8642ba12d6587` |
-| `docs/PREREG_V3_EXECUTION_CERTIFICATE.md` | `2d0452a23a7bcfe98897fdf8aaec3272daf8fd226b8c6a231fbc6d349c36c0b7` |
+| `results/provenance/prereg_v3_owner_package.json` | `1fad519d55f05ee289cfe63b522433810c338a7f92b68ecc31f8cc6094e17458` |
+| `docs/PREREG_V3_OWNER_PACKAGE.md` | `bd0736d5af3474a357ce88978f4b2692b42983d921e7a5d14510e0d220090989` |
+| `results/provenance/prereg_v3_execution_pack.json` | `ebb19d88720933dfd8252394c095b6e8b80f14a153938a1caa829658d5178bd5` |
+| `docs/PREREG_V3_EXECUTION_PACK.md` | `f216851b23406c279af6644011cf6dacb3525b25576be4439a4da9e5aced111f` |
+| `results/provenance/prereg_v3_execution_certificate.json` | `7a7f56e2997c95b1f9afcf5e05e551a17d084ee5d97484770fabca09a6754533` |
+| `docs/PREREG_V3_EXECUTION_CERTIFICATE.md` | `0e67d3cd9d55b7f8e79d76caf02eb59a9248c2227b33379b550f6b20827c9044` |
 | `results/provenance/prereg_v3_owner_preflight.json` | `066a9cb419c496247b952828a5691e77d6ffb87ce4d548d78a329feb3465ca24` |
 | `results/provenance/prereg_v3_owner_postflight.json` | `5ad102a919d50ac140e8c16cc5987c2f7c9ff83df650a67122e03b3ba0d3f8ed` |
 | `results/provenance/prereg_v3_certificate_observation.json` | `0c67ea361191d700a21ac5b4047aea6c6956d17f176299ff0966627e7991be43` |
 | `results/provenance/prereg_v3_owner_decision.json` | not in the tree |
-| `docs/PREREG_V3_TAG_RUNBOOK.md` | `4b99366e486eb760a3a7b167e08d42ee4e09af48b74155ae49f28d7e338fe0b3` |
+| `docs/PREREG_V3_TAG_RUNBOOK.md` | `ef17e2684008b3e97560f103c83f59ecdd2a2ed28f49281b9b286e545f53e40b` |
 | `PRE-REGISTRATION-V3.md` | `c64e08742ec148a199ad84fcb13d9c34dc55de172a0e5bc3b310eb5efcb084df` |
 
-SHA-256 of the packet's body (canonical JSON without this field): `26503697c50617ced1aa9ccfc95e812965fdbf1c2b20c2c6b19c82695227a055`
+SHA-256 of the packet's body (canonical JSON without this field): `ecee826b898b193cba2629f6f60c5160f911c76e229622a819d215fe8bc65078`

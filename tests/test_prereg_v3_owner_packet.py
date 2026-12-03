@@ -1,4 +1,4 @@
-"""The owner's execution packet for the unpushed prereg-v3 tag (D177): the three records
+"""The owner's execution packet for the unpushed prereg-v3 tag (D180): the three records
 read together, the decision matrix and the negative controls. No test makes, moves or
 sends a tag, in the tree or in a scratch repository; the scratch copies are directories
 with no git in them, and the owner decisions in them are fixtures that say so."""

@@ -12607,7 +12607,7 @@ refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
 
-## D177 (wave-12 lane `prereg-v3-owner-execution-packet`) — POST HOC: the owner's package, the execution pack and the certificate of the unpushed `prereg-v3` tag are read together in one packet; the decision matrix is run in scratch copies and compared with a rule written beforehand; negative controls for a moved tag and for a record that no longer agrees are run and all stopped; a moved earlier registration tag passes the three records and is stopped by the packet only; the verdict in force is `no_push`; nothing is pushed and nothing is decided (2026-12-03)
+## D180 (wave-12 lane `prereg-v3-owner-execution-packet`) — POST HOC: the owner's package, the execution pack and the certificate of the unpushed `prereg-v3` tag are read together in one packet; the decision matrix is run in scratch copies and compared with a rule written beforehand; negative controls for a moved tag and for a record that no longer agrees are run and all stopped; a moved earlier registration tag passes the three records and is stopped by the packet only; the verdict in force is `no_push`; nothing is pushed and nothing is decided (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no

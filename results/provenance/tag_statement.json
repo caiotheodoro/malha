@@ -4,7 +4,7 @@
  "source_sha256": "f76fb4a20074c6134f3faa54000a5822e3314de6be7517eafb65d8bcd1eaa06a",
  "audit_observed_at_head": "e005475684312280f088bbdf8b80433e49407bda",
  "audit_remote": "github.com/caiotheodoro/malha",
- "decision_log_last_entry": "D189",
+ "decision_log_last_entry": "D200",
  "decision_entry_for_this_statement": "D073",
  "statement": "Registration tags as observed by the committed tag audit (results/provenance/tag_audit.json, scripts/release_gate.py): prereg-v1 and prereg-v2 are present in the audited clone and on the remote as lightweight tags whose commits share no history with the audited revision; the registration text at each tag is byte-identical to the text in the tree, which shows the text was not edited and does not date the other files of this revision; prereg-v3 is absent from the audited clone and from the remote: the tree holds a record of a local tag (results/v22/prereg_v3_provenance.json, not pushed when made) and the content hashes in that record match the registration text, the registered contrasts and the designs in the tree, so its content can be checked and its date cannot; no tag is an immutable public timestamp.",
  "tags": [

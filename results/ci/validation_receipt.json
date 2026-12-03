@@ -2,8 +2,8 @@
  "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
  "decision": "D080",
  "tier": "full",
- "commit": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
- "content_tree_sha256": "c34746705a1ab16cb657c4bcf81c48ab9ee4ecb50763b2010abbd8057b5a2c24",
+ "commit": "12d631593b2feff3a1918ca2d09d915ad5261846",
+ "content_tree_sha256": "e2d0699878592bb6da2c9cb4d3f5982cd982c39283a93798066fb05230d88fae",
  "content_tree_excludes": "results/ci/",
  "tree_clean_before": true,
  "tree_clean_after": true,
@@ -21,11 +21,11 @@
   "tectonic": "tectonic 0.15.0Tectonic 0.15.0"
  },
  "frozen_base": {
-  "ref": "hillclimb/w9-integrated-malha",
-  "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",
+  "ref": "hillclimb/w11-integrated-malha",
+  "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c",
   "role": "previous_integrated_head",
   "source": "results/provenance/frozen_bases.json",
-  "source_sha256": "676dd1a121fa570e5efd9fd66dfe5005ed6b38e5edf5e9adcf20c97c80bbde89",
+  "source_sha256": "5f258163a8b520d92a943de71fa067689e65f47e1c46d2dbe2e14d734d328294",
   "chain": [
    {
     "ref": "v22-exploratory-snapshot",
@@ -76,6 +76,16 @@
     "ref": "hillclimb/w9-integrated-malha",
     "wave": 9,
     "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d"
+   },
+   {
+    "ref": "hillclimb/w10-integrated-malha",
+    "wave": 10,
+    "commit": "4a2db80b694dd805957937721182a8b0f09c7719"
+   },
+   {
+    "ref": "hillclimb/w11-integrated-malha",
+    "wave": 11,
+    "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"
    }
   ]
  },
@@ -92,10 +102,10 @@
    "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 1366,
+   "seconds": 1561,
    "tests": {
-    "collected": 1846,
-    "passed": 1840,
+    "collected": 2161,
+    "passed": 2155,
     "failed": [],
     "errors": [],
     "skipped": [
@@ -139,42 +149,42 @@
    "command": "make provenance-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 11
+   "seconds": 24
   },
   {
    "step": "frozen_gate",
    "command": "make frozen-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 1
+   "seconds": 3
   },
   {
    "step": "repro_v22",
    "command": "make repro-v22",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 663
+   "seconds": 612
   },
   {
    "step": "repro_pool_sample",
    "command": "make repro-pool",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 28
+   "seconds": 32
   },
   {
    "step": "export_check",
    "command": "make export-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 31
+   "seconds": 32
   },
   {
    "step": "realism_check",
    "command": "make realism-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 179
+   "seconds": 168
   },
   {
    "step": "missing_cells_plan_check",
@@ -202,7 +212,7 @@
    "command": "make arxiv-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 40
+   "seconds": 33
   },
   {
    "step": "paper_preflight_check",

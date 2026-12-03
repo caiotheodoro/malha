@@ -11309,7 +11309,7 @@ for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
 
-## D166 (wave-11 lane `revenue-field-migration-rehearsal`) — POST HOC: each option of the D136 draft is committed in a scratch repository, run through the frozen gate at every state, listed as a base the way the tool allows and taken back; every registered clean world is priced on each migrated tree; listing a migrated head does not make the gate pass; nothing is adopted (2026-12-03)
+## D173 (wave-11 lane `revenue-field-migration-rehearsal`) — POST HOC: each option of the D136 draft is committed in a scratch repository, run through the frozen gate at every state, listed as a base the way the tool allows and taken back; every registered clean world is priced on each migrated tree; listing a migrated head does not make the gate pass; nothing is adopted (2026-12-03)
 
 **Status.** Post hoc, exploratory, not registered. No registered number,
 committed row, frozen file, sealed input or protocol-hashed file changes. No

@@ -1,7 +1,7 @@
 {
  "_schema": "malha-revenue-field-migration-rehearsal-1",
  "_note": "Post hoc, not registered. Nothing is decided, applied, repriced or pushed.",
- "decision": "D166",
+ "decision": "D173",
  "lane": "revenue-field-migration-rehearsal",
  "builds_on": [
   "D111",

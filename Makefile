@@ -183,7 +183,7 @@ revenue-field-lineage:  ## lane revenue-field-owner-decision-deepening: rebuild 
 revenue-field-lineage-check:  ## same build; write nothing; fail unless the committed report, document and drafts are what the script writes now and nothing is applied or decided
 	@uv run python scripts/revenue_field_lineage.py check
 
-revenue-field-rehearsal:  ## lane revenue-field-migration-rehearsal (D166): rebuild results/revenue_field_rehearsal/rehearsal.json and docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md (each option of the D136 draft committed, gated, listed and taken back in a scratch repository; every registered clean world emitted and priced on each tree, two processes; four test files on each tree; several minutes; no pool, no API, no network, nothing pushed)
+revenue-field-rehearsal:  ## lane revenue-field-migration-rehearsal (D173): rebuild results/revenue_field_rehearsal/rehearsal.json and docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md (each option of the D136 draft committed, gated, listed and taken back in a scratch repository; every registered clean world emitted and priced on each tree, two processes; four test files on each tree; several minutes; no pool, no API, no network, nothing pushed)
 	@uv run python scripts/revenue_field_migration_rehearsal.py build
 
 revenue-field-rehearsal-check:  ## same build; write nothing; fail unless the committed report and document are what the script writes now and nothing is applied or decided

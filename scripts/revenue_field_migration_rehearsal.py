@@ -6,7 +6,7 @@ clean world, and focused tests on each migrated tree. Nothing is adopted.
     uv run python scripts/revenue_field_migration_rehearsal.py check
     uv run python scripts/revenue_field_migration_rehearsal.py check --no-recompute
 
-Why this exists (docs/DECISIONS.md D166). D136 drafted the options and
+Why this exists (docs/DECISIONS.md D173). D136 drafted the options and
 measured them on one world; D161 applied and reversed the patches on a copy
 of 55 files and listed what it had not exercised: a migrated tree as commits,
 the frozen base an adoption would have to advance, any suite on a patched
@@ -50,7 +50,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/revenue_field_migration_rehearsal.py"
 SCHEMA = "malha-revenue-field-migration-rehearsal-1"
-DECISION = "D166"            # the lane's number; the integration may renumber
+DECISION = "D173"            # the lane's number; the integration may renumber
 LANE = "revenue-field-migration-rehearsal"
 BUILDS_ON = ("D111", "D124", "D136", "D151", "D161")
 OUT = "results/revenue_field_rehearsal/rehearsal.json"

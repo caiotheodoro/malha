@@ -173,6 +173,11 @@ it is a stopped-call row of the ledger. The hosted runs of the commits
 pushed earlier on this branch were cancelled by the next push; none is a
 verdict. `f685f28c0` is a red head and is not closed.
 
+D188 names three records rebuilt after the reader list. There is a fourth:
+the migration rehearsal of D173 reads the package and the lineage, and was
+rebuilt after them by its own target, in its own commit; its difference is
+the count of readers the draft does not route.
+
 Otherwise nothing: the gates named in section 6 passed on the merged tree
 with no declared-site list grown, no allowlist entry added and no test
 edited beyond the one named in section 2. Anything found after the commit

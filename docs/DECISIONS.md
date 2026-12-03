@@ -13832,3 +13832,87 @@ the hosted run on GitHub.
 Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
+
+## D190 (wave-13 lane `final-head-flaky-zip-clock-fix`) — POST HOC: the test that was red once in the wave-12 closing run was red because its double of the hosted API wrote the same artifact twice with `writestr` under a member name, which stamps the wall clock at a two-second grain; the cause is reproduced with the clock as the only variable; the three doubles that zip a receipt now write through one helper that reads no clock, zone, platform or member order; the rule that refuses bytes that are not the digest is unchanged and is shown to refuse still (2026-12-03)
+
+Post-freeze entry, post hoc engineering, tests only. No frozen file is
+edited: nothing under `src/`, not `taxonomy.json`, `CONTRACTS.md`,
+`AGENTS.md` or a `PRE-REGISTRATION` file, and no sealed result input.
+Nothing under `results/` or `scripts/` is changed, so no gate, tier, receipt,
+record, stored run or rule of `results/ci/final_head_evidence.py` moves. No
+number in the paper or the README changes. This entry closes the wave-12
+verifier's non-blocking finding 1 and nothing else of that report.
+
+- **What was reported.**
+  `tests/test_final_head_evidence.py::test_the_dry_run_applies_the_rules_of_fetch_and_writes_nothing`
+  failed once for the wave-12 integrator, on the assertion that the third
+  dry run of the test returns `OK`, and passed in every run of the verifier.
+  The verifier's diagnosis was by reading and was not reproduced.
+- **The cause, by reading.** The class `Hosted` of that file stands for the
+  REST API. Its answer to the artifact listing states a digest per artifact,
+  computed as the SHA-256 of `_zip(receipt)`; its `download` returns
+  `_zip(receipt)` again, a second archive written later.
+  `_zip` called `ZipFile.writestr` with a member *name*, and `zipfile` then
+  stamps the member with `time.localtime(time.time())`, which the DOS field
+  keeps at two seconds. `collect` in `results/ci/final_head_evidence.py`
+  refuses an artifact whose bytes are not the digest the API gives. When a
+  tick of the stamp fell between the listing and a download, the two
+  archives differed in those bytes only, the download was refused and the
+  dry run returned `REFUSED`. The production rule was right; the double
+  broke the property of the API it stands for (one artifact, one digest).
+- **The cause, reproduced.** `tests/test_fixed_zip.py` replaces `time.time`
+  by a clock the test moves. With the helper as it was, kept in that file
+  as a named wrong helper: two archives of the same bytes are equal inside
+  one stamp and differ across the tick; the dry run of the committed
+  evidence returns `OK` with the clock held still and `REFUSED`, with the
+  message about the digest and nothing written, when the clock moves two
+  seconds per reading. With the helper as committed now, the same dry run
+  returns `OK` at every step tried and the clock is not read at all. What
+  is reproduced is the mechanism and the outcome the red run reported; the
+  instant of the integrator's run is in no file, so that run itself cannot
+  be replayed, and this entry does not say it was. A side finding of the
+  same test: before 1980 the old helper cannot write an archive at all.
+- **The fix.** `tests/fixed_zip.py`, one function. Every member is written
+  from a `ZipInfo` with the first DOS instant as its stamp, fixed
+  permission bits, a fixed creator system and no compression, in name
+  order. `tests/test_final_head_evidence.py`,
+  `tests/test_final_head_tests.py` and `tests/test_ci_validate.py` build
+  their artifacts with it; the last two never compared a digest and were
+  not flaky, and are moved so that one way of writing a test zip is left.
+  The member names and contents of each double are what they were.
+- **What holds it.** In `tests/test_fixed_zip.py`: seeded random members,
+  written twice in two orders at instants drawn on both sides of the
+  second, minute, hour, day, year, leap-day, daylight-saving and
+  first-and-last-DOS-date boundaries, under several time zones and with
+  `SOURCE_DATE_EPOCH` set or not, give equal bytes, read back as the
+  members, and one byte moved in a member gives another archive; the stamp
+  is read from the bytes of the local header and the central directory;
+  the property is run against helpers wrong in one way each (the clock as
+  before, local time, UTC, the day only, the year only, the caller's
+  order, other permission bits) and finds each; a scan of every tracked
+  Python file fails, by file and line, on a `writestr`, a `ZipFile` opened
+  for writing or a `make_archive` outside the helper and that test file,
+  and the scan has its own controls; the hash of one known archive is
+  pinned.
+- **Evidence semantics.** Not weakened. The digest comparison is the code
+  it was. `Hosted.break_digest` and a download with one byte moved are
+  still refused, at a still clock and at a moving one, and the refusal
+  cases of the test file are untouched. The double is closer to the API
+  than before: a digest and a download of one artifact are the same bytes
+  at any time.
+- **Limits.** The pinned hash was the same under the two interpreters it
+  was computed with on the lane's machine; an interpreter that writes
+  another header for a stored member would fail that one test and no
+  other, and the test says so. The scan reads Python sources by name: a
+  zip written by a shell command or through an alias of `writestr` is not
+  seen. A demonstration of the old helper under the real clock was run on
+  the lane's machine and is not committed; it is not a result. The lane ran
+  the four test files named here and no broader validation; the
+  decision-range macro and the tag statement are not rebuilt here.
+
+Reversal clause: revert the commit of the tests; the three files then write
+their zips with `writestr` under a name as before and
+`tests/test_final_head_evidence.py` can again fail when a two-second tick
+falls between a listing and a download. Nothing outside `tests/` and this
+entry was changed, so a reversal moves no record; it does change files
+outside `results/ci/` and so restarts the D107 order.

@@ -202,7 +202,7 @@ def test_run_commit_on_history_refuses_a_commit_of_another_line_with_equal_conte
 
 def test_receipt_hash_is_of_its_commit_refuses_a_hash_written_for_another_commit(tmp_path):
     """A receipt that names an old commit and states the head's hash."""
-    repo, entry, run = source(tmp_path)
+    repo, entry, _ = source(tmp_path)
     old = g(repo, "rev-parse", "HEAD~1")
     put(repo, "src.txt", "source, changed after the entry\n")
     run2 = commit(repo, "a source change")
@@ -364,7 +364,7 @@ def test_ledger_binds_slot_refuses_a_row_after_receipts_closed(tmp_path):
 
 
 def test_entry_precedes_runs_refuses_receipts_run_before_the_entry_was_carried(tmp_path):
-    repo, entry, run = source(tmp_path)
+    repo, entry, _ = source(tmp_path)
     close(repo, entry, entry)   # run on the commit origin held after step 3, not on its child
     f = ea.read(repo, "HEAD", WAVE)
     assert "entry_precedes_runs" in f["rules_not_held"]
@@ -373,7 +373,7 @@ def test_entry_precedes_runs_refuses_receipts_run_before_the_entry_was_carried(t
 
 
 def test_entry_precedes_runs_refuses_an_entry_with_other_contents(tmp_path):
-    repo, entry, run = source(tmp_path)
+    repo, entry, _ = source(tmp_path)
     put(repo, "src.txt", "source, changed after the entry\n")
     run2 = commit(repo, "a source change after the entry")
     close(repo, entry, run2)
@@ -433,8 +433,8 @@ def test_the_gate_is_a_gate_of_closure_verify_before_the_run_of_the_suite():
     assert ["make", "evidence-atomicity-gate"] in cmds
     assert cmds.index(["make", "evidence-atomicity-gate"]) < cmds.index(["make", "final-head-tests-gate"])
     mk = (ROOT / "Makefile").read_text()
-    assert re.search(r"^evidence-atomicity-gate:.*\n\t@?uv run python results/ci/evidence_atomicity\.py gate", mk, re.M)
-    assert re.search(r"^evidence-atomicity-check:.*\n\t@?uv run python results/ci/evidence_atomicity\.py --check", mk, re.M)
+    assert re.search(r"^evidence-atomicity-gate:.*\n\t@?uv run python results/ci/evidence_atomicity\.py gate", mk, re.MULTILINE)
+    assert re.search(r"^evidence-atomicity-check:.*\n\t@?uv run python results/ci/evidence_atomicity\.py --check", mk, re.MULTILINE)
 
 
 # ------------------------------------------------------------ the graph

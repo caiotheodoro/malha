@@ -5,9 +5,9 @@ Written by `scripts/release_ordering.py close` (D107); checked by `make release-
 | | |
 |---|---|
 | verdict | `closed` |
-| source commit (what the indexes name and a publish uploads) | `dfd0c051ff5c458aa20611f0b5d1bf857d19b514` |
-| validated tree (without `results/ci/` and the publish-run files) | `9e1ba769f11d5f4a7c69458ef829d01cd7cecec5f93c0f5f0c76346ab860b8cf` |
-| source digest (tree without every layer) | `0c0a5e8203643e66f57bf0b4ae05d7bac32bc64440007d212ae2552024866750` |
+| source commit (what the indexes name and a publish uploads) | `004ea1d8122fbb3373da01e1be6fd27af9147e33` |
+| validated tree (without `results/ci/` and the publish-run files) | `d55743a06de4f6e639430684287f29334f0f261925f4a1a3f33b788a28d38d1b` |
+| source digest (tree without every layer) | `a11f161c7d7dd7c3661a333b11018f0562486a451cffea60a94860b5aa67fd5e` |
 
 ## Order
 
@@ -16,7 +16,8 @@ Written by `scripts/release_ordering.py close` (D107); checked by `make release-
 | index | `make release-refresh` | the source commit | yes | 9 | 9 |
 | preflight | `make paper-preflight` | the source commit, as each index quotes it | yes | 2 | 2 |
 | cross_gzip | `make hf-cross-gzip` | the source commit and the hashes of the builder scripts | yes | 2 | 2 |
-| ci | `make ci-receipt CI_TIER=full && make ci-fetch` | the hash of the tree without results/ci/ | yes | 58 | 9 |
+| offline_proof | `make hf-offline-proof` | the source commit and the hashes of the builder scripts | yes | 2 | 2 |
+| ci | `make ci-receipt CI_TIER=full && make ci-fetch` | the hash of the tree without results/ci/ | yes | 77 | 9 |
 
 The published bundles are the tree of the source commit. The paths counted in the last column are not in them, or are in them as they were at that commit.
 
@@ -24,13 +25,13 @@ The published bundles are the tree of the source commit. The paths counted in th
 
 | | |
 |---|---|
-| remotes read at | 2026-12-02T16:31:58Z |
+| remotes read at | 2026-12-03T00:24:13Z |
 | dataset repository | `caiotheodoro/malha-benchmark` at `f862c83141bb74d348ee811998b80ab2331444e1` |
 | remote state | `not_started` |
 | blockers | 0 |
-| files in the folder | 416 (61000569 bytes) |
-| would add / overwrite / delete | 415 / 1 / 0 |
-| source commit reachable on the public source repository from | refs/heads/hillclimb/w9-integrated-malha |
+| files in the folder | 422 (61639399 bytes) |
+| would add / overwrite / delete | 421 / 1 / 0 |
+| source commit reachable on the public source repository from | refs/heads/hillclimb/w10-integrated-malha |
 | credentials on this machine | absent |
 | pinned CLI parsed every planned command | True |
 | uploaded | False |

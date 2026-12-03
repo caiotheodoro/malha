@@ -124,6 +124,10 @@ CONFIGS = (  # dataset-viewer configs: name, repository path
     ("episodes_frontier", "results/v22/episodes_frontier.jsonl"),
 )
 SUMMARY = "results/v22/SUMMARY.md"
+# What the card says about loading the configs is copied from this file of the commit
+# (scripts/hf_viewer_loadability.py). A commit without it, or with a receipt that has no
+# `card` section, gets the card as it was before: no block, no manifest entry.
+VIEWER_RECEIPT = "results/release/hf_viewer_loadability.json"
 SUMMARY_SECTIONS = ("Guards",)  # copied into the card after the summary's opening table
 
 
@@ -220,6 +224,81 @@ def render_versions(m: dict) -> dict:
     }
 
 
+def viewer_loadability(receipt: bytes | None, configs: list) -> dict | None:
+    """The manifest entry `viewer_loadability`: the `card` section of the loadability
+    receipt of the commit, with the receipt's digest. No value is typed here.
+
+    None when the commit has no receipt or the receipt has no `card` section. Refuses a
+    receipt that measured other bytes than the config files being built: the card would
+    then state a measurement of files it does not offer."""
+    if receipt is None:
+        return None
+    r = json.loads(receipt)
+    card = (r.get("verdict") or {}).get("card")
+    if not isinstance(card, dict):
+        return None
+    measured = {c["name"]: c["sha256"] for c in (r.get("inputs") or {}).get("configs", [])}
+    built = {c["name"]: c["sha256"] for c in configs}
+    if measured != built:
+        raise SystemExit(f"{VIEWER_RECEIPT} measured other config files than the ones of this "
+                         "commit; run `make hf-viewer-loadability` and commit the receipt first")
+    return {"receipt": VIEWER_RECEIPT, "receipt_sha256": sha256(receipt), **card}
+
+
+def render_loadability(m: dict) -> str:
+    """The block under the card's `load_dataset` line. Empty unless the manifest holds a
+    `viewer_loadability` entry that needs a statement. Every version, config and path in
+    it is read from that entry."""
+    e = m.get("viewer_loadability")
+    if not e or not e.get("statement_needed"):
+        return ""
+    tgt, cfg = m["target"], m["configs"][0]
+
+    def ticks(xs):
+        return ", ".join(f"`{x}`" for x in xs)
+
+    L = ["### Which `datasets` version the line needs", ""]
+    if e.get("datasets_min"):
+        L.append(f"The line above needs `datasets>={e['datasets_min']}`.")
+    else:
+        L.append("No single lowest `datasets` version could be named from the loads that were "
+                 "measured; read the rows line by line as shown below.")
+    for c in e["configs_failing"]:
+        L.append(f"`{c['name']}` did not load with {', '.join(c['versions_failing'])}; it loaded "
+                 f"with {', '.join(c['versions_loading']) or 'none of the versions tried'}.")
+    if e["configs_loading_under_every_version"]:
+        L.append(f"{ticks(e['configs_loading_under_every_version'])} loaded with every version "
+                 f"tried ({', '.join(e['datasets_measured'])}).")
+    for t in e["type_conflicts"]:
+        L.append(f"In `{t['config']}` the path `{t['path']}` holds more than one JSON type "
+                 f"({', '.join(t['types'])}), and one column type cannot hold both.")
+    if e["configs_whose_rows_differ_in_keys"]:
+        L.append(f"The rows of {ticks(e['configs_whose_rows_differ_in_keys'])} do not all carry "
+                 "the same keys.")
+    if e["loaded_differently"]:
+        L.append("Where a config loads, some values come back in another type or form than the "
+                 "file holds: "
+                 + "; ".join(f"`{d['path']}` of `{d['config']}` ({d['kind']})"
+                             for d in e["loaded_differently"]) + ".")
+    L += ["",
+          ("These are loads of a local copy of the config files with this page's front matter, "
+           f"made before upload with the hub switched off: `{e['receipt']}` of the source commit "
+           f"(sha256 `{e['receipt_sha256']}`), which is inside the bundles. The dataset viewer of "
+           "the hub was not observed, and a later `datasets` release was not tried."),
+          "",
+          ("With any version, the rows as the file stores them (the download was not run before "
+           "upload; the second line is how every row was read for that file):"),
+          "",
+          "```python",
+          "import json",
+          "from huggingface_hub import hf_hub_download",
+          (f'path = hf_hub_download("{tgt["repo_id"]}", "{cfg["path"]}", '
+           f'repo_type="{tgt["repo_type"]}", revision="{tgt["new_tag"]}")'),
+          'rows = [json.loads(line) for line in open(path, encoding="utf-8")]',
+          "```", ""]
+    return "\n".join(L) + "\n"
+
+
 def render_readme(m: dict) -> str:
     src, tgt, rel = m["source"], m["target"], m["release"]
     cfg_yaml = "".join(
@@ -233,6 +312,7 @@ def render_readme(m: dict) -> str:
     skipped = "\n".join(f"| `{s['prefix']}` | {s['n_files']} | {s['bytes']:,} | `{s['bundle']}` |"
                         for s in m["loose"]["not_copied"])
     loose, g = m["loose"], m["gates"]
+    load_note = render_loadability(m)
     return f"""---
 license: apache-2.0
 language:
@@ -301,7 +381,7 @@ from datasets import load_dataset
 ds = load_dataset("{tgt['repo_id']}", "{m['configs'][0]['name']}", revision="{NEW_TAG}")
 ```
 
-## Layout
+{load_note}## Layout
 
 `{VERSION}/<path>` is a verbatim copy of `<path>` of the source commit: all of
 `{LOOSE_PREFIX}` except the shard directories listed below, plus the frozen
@@ -463,6 +543,10 @@ def build(ref: str, out: Path, repo: Path = ROOT, repo_id: str = REPO_ID) -> dic
                 "totals.bytes"],
         },
     }
+    receipt = by_path.get(VIEWER_RECEIPT)
+    entry = viewer_loadability(receipt["data"] if receipt else None, configs)
+    if entry is not None:  # absent in a commit without the receipt: the card is then as before
+        manifest["viewer_loadability"] = entry
     manifest["totals"] = {
         "n_files": len(files) + len(release_files) + len(ROOT_FILES),
         "bytes": manifest["loose"]["bytes"] + sum(f["bytes"] for f in manifest["release"]["files"]),

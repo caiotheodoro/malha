@@ -1,4 +1,50 @@
 {
+ "conversion": [
+  {
+   "columns_as_json_text": [
+    "ocr_backend"
+   ],
+   "name": "episodes_v22",
+   "rows_lacking_a_key": 4170,
+   "rows_with_a_null_top_level_value": 2160,
+   "top_level_keys": 44,
+   "variants": [
+    {
+     "bytes": 8629820,
+     "conflict_columns_as_json_text": true,
+     "distinct_top_level_key_sets": 3,
+     "every_row_every_key": false,
+     "inverse_equals_the_file": true,
+     "rows": 4170,
+     "sha256": "ec51788e54cc6d72871a7711a35a6aeb34c0cf0902f1ad9f7fb1549e48fa7302",
+     "type_conflicts": 0,
+     "variant": "one_type"
+    },
+    {
+     "bytes": 9887630,
+     "conflict_columns_as_json_text": false,
+     "distinct_top_level_key_sets": 1,
+     "every_row_every_key": true,
+     "inverse_equals_the_file": true,
+     "rows": 4170,
+     "sha256": "4148c82db126caa89bc1e31ba5eadd65fda0f9d3723143b47ec39a87683225d4",
+     "type_conflicts": 1,
+     "variant": "all_keys"
+    },
+    {
+     "bytes": 9916730,
+     "conflict_columns_as_json_text": true,
+     "distinct_top_level_key_sets": 1,
+     "every_row_every_key": true,
+     "inverse_equals_the_file": true,
+     "rows": 4170,
+     "sha256": "cb98bff90591ee873ffb7b5e5b2dcc74cadb3b6dab42dd3093b74408e5edefde",
+     "type_conflicts": 0,
+     "variant": "one_type_all_keys"
+    }
+   ]
+  }
+ ],
  "datasets_releases_listed": [
   "0.0.9",
   "1.0.0",
@@ -138,8 +184,6 @@
   ],
   "card_default_config": "episodes_v22",
   "card_front_matter_sha256": "1655d5145e01895e645ec74b1a85b63dbfb8f093358296f09324dd6561e2f835",
-  "card_prints_a_load_dataset_line": true,
-  "card_states_a_datasets_version": false,
   "configs": [
    {
     "bytes": 8629251,
@@ -161,9 +205,10 @@
   "index": "release/hf-v2.2"
  },
  "probe": {
+  "cache": "one per `datasets` version",
   "hub": "offline",
   "python": "3.12",
-  "source": "a scratch directory: the card's front matter and the config files under their repository paths",
+  "source": "a scratch directory: the card's front matter and the config files under their repository paths; for a control, the same with the derived copy in place of the file",
   "token_variables_passed": []
  },
  "runs": [
@@ -214,6 +259,95 @@
      "name": "episodes_frontier",
      "rows": 7,
      "rows_equal_to_file": 0
+    }
+   ],
+   "controls": [
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value(dtype='string', id=None)"
+     },
+     "differences": [
+      {
+       "in_file": "'2025-12-27'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 12, 27, 0, 0)",
+       "path": "/defects[]/params/dt_doc",
+       "rows": 1483
+      },
+      {
+       "in_file": "'2025-07-22'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 7, 22, 0, 0)",
+       "path": "/defects[]/params/dt_lcto",
+       "rows": 381
+      },
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 2504,
+     "variant": "one_type"
+    },
+    {
+     "error": [
+      {
+       "message": "An error occurred while generating the dataset",
+       "type": "DatasetGenerationError"
+      },
+      {
+       "message": "JSON parse error: Column(/ocr_backend) changed from string to object in row <n>",
+       "type": "ArrowInvalid"
+      },
+      {
+       "message": "Trailing data at position 1703",
+       "type": "ValueError"
+      }
+     ],
+     "loaded": false,
+     "name": "episodes_v22",
+     "variant": "all_keys"
+    },
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value(dtype='string', id=None)"
+     },
+     "differences": [
+      {
+       "in_file": "'2025-12-27'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 12, 27, 0, 0)",
+       "path": "/defects[]/params/dt_doc",
+       "rows": 1483
+      },
+      {
+       "in_file": "'2025-07-22'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 7, 22, 0, 0)",
+       "path": "/defects[]/params/dt_lcto",
+       "rows": 381
+      },
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 2504,
+     "variant": "one_type_all_keys"
     }
    ],
    "datasets": "3.6.0",
@@ -271,6 +405,95 @@
      "rows_equal_to_file": 0
     }
    ],
+   "controls": [
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value('string')"
+     },
+     "differences": [
+      {
+       "in_file": "'2025-12-27'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 12, 27, 0, 0)",
+       "path": "/defects[]/params/dt_doc",
+       "rows": 1483
+      },
+      {
+       "in_file": "'2025-07-22'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 7, 22, 0, 0)",
+       "path": "/defects[]/params/dt_lcto",
+       "rows": 381
+      },
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 2504,
+     "variant": "one_type"
+    },
+    {
+     "error": [
+      {
+       "message": "An error occurred while generating the dataset",
+       "type": "DatasetGenerationError"
+      },
+      {
+       "message": "JSON parse error: Column(/ocr_backend) changed from object to string in row <n>",
+       "type": "ArrowInvalid"
+      },
+      {
+       "message": "Trailing data at position 1703",
+       "type": "ValueError"
+      }
+     ],
+     "loaded": false,
+     "name": "episodes_v22",
+     "variant": "all_keys"
+    },
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value('string')"
+     },
+     "differences": [
+      {
+       "in_file": "'2025-12-27'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 12, 27, 0, 0)",
+       "path": "/defects[]/params/dt_doc",
+       "rows": 1483
+      },
+      {
+       "in_file": "'2025-07-22'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 7, 22, 0, 0)",
+       "path": "/defects[]/params/dt_lcto",
+       "rows": 381
+      },
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 2504,
+     "variant": "one_type_all_keys"
+    }
+   ],
    "datasets": "4.0.0",
    "datasets_requested": "4.0.0",
    "pyarrow": "26.0.1",
@@ -326,6 +549,95 @@
      "rows_equal_to_file": 0
     }
    ],
+   "controls": [
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value('string')"
+     },
+     "differences": [
+      {
+       "in_file": "'2025-12-27'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 12, 27, 0, 0)",
+       "path": "/defects[]/params/dt_doc",
+       "rows": 1483
+      },
+      {
+       "in_file": "'2025-07-22'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 7, 22, 0, 0)",
+       "path": "/defects[]/params/dt_lcto",
+       "rows": 381
+      },
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 2504,
+     "variant": "one_type"
+    },
+    {
+     "error": [
+      {
+       "message": "An error occurred while generating the dataset",
+       "type": "DatasetGenerationError"
+      },
+      {
+       "message": "JSON parse error: Column(/ocr_backend) changed from object to string in row <n>",
+       "type": "ArrowInvalid"
+      },
+      {
+       "message": "Trailing data at position 1703",
+       "type": "ValueError"
+      }
+     ],
+     "loaded": false,
+     "name": "episodes_v22",
+     "variant": "all_keys"
+    },
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value('string')"
+     },
+     "differences": [
+      {
+       "in_file": "'2025-12-27'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 12, 27, 0, 0)",
+       "path": "/defects[]/params/dt_doc",
+       "rows": 1483
+      },
+      {
+       "in_file": "'2025-07-22'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2025, 7, 22, 0, 0)",
+       "path": "/defects[]/params/dt_lcto",
+       "rows": 381
+      },
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 2504,
+     "variant": "one_type_all_keys"
+    }
+   ],
    "datasets": "4.6.1",
    "datasets_requested": "4.6.1",
    "pyarrow": "26.0.1",
@@ -364,6 +676,67 @@
      "name": "episodes_frontier",
      "rows": 7,
      "rows_equal_to_file": 0
+    }
+   ],
+   "controls": [
+    {
+     "error": [
+      {
+       "message": "'cost_usd'",
+       "type": "KeyError"
+      }
+     ],
+     "loaded": false,
+     "name": "episodes_v22",
+     "variant": "one_type"
+    },
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Json(decode=True)"
+     },
+     "differences": [
+      {
+       "in_file": "0.95",
+       "kind": "float_changed",
+       "loaded": "0.9500000000000001",
+       "max_relative_change": 1.8503717077085943e-16,
+       "path": "/ocr_backend/preprocess/skew_correction_deg",
+       "rows": 64
+      },
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 3836,
+     "variant": "all_keys"
+    },
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value('string')"
+     },
+     "differences": [
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 3900,
+     "variant": "one_type_all_keys"
     }
    ],
    "datasets": "4.7.0",
@@ -423,6 +796,76 @@
      "rows_equal_to_file": 0
     }
    ],
+   "controls": [
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value('string')"
+     },
+     "differences": [
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 3900,
+     "variant": "one_type"
+    },
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Json(decode=True)"
+     },
+     "differences": [
+      {
+       "in_file": "0.95",
+       "kind": "float_changed",
+       "loaded": "0.9500000000000001",
+       "max_relative_change": 1.8503717077085943e-16,
+       "path": "/ocr_backend/preprocess/skew_correction_deg",
+       "rows": 64
+      },
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 3836,
+     "variant": "all_keys"
+    },
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value('string')"
+     },
+     "differences": [
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 3900,
+     "variant": "one_type_all_keys"
+    }
+   ],
    "datasets": "4.8.0",
    "datasets_requested": "4.8.0",
    "pyarrow": "26.0.1",
@@ -478,6 +921,76 @@
      "name": "episodes_frontier",
      "rows": 7,
      "rows_equal_to_file": 0
+    }
+   ],
+   "controls": [
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value('string')"
+     },
+     "differences": [
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 3900,
+     "variant": "one_type"
+    },
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Json(decode=True)"
+     },
+     "differences": [
+      {
+       "in_file": "0.95",
+       "kind": "float_changed",
+       "loaded": "0.9500000000000001",
+       "max_relative_change": 1.8503717077085943e-16,
+       "path": "/ocr_backend/preprocess/skew_correction_deg",
+       "rows": 64
+      },
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 3836,
+     "variant": "all_keys"
+    },
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value('string')"
+     },
+     "differences": [
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 3900,
+     "variant": "one_type_all_keys"
     }
    ],
    "datasets": "4.8.5",
@@ -537,6 +1050,76 @@
      "rows_equal_to_file": 0
     }
    ],
+   "controls": [
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value('string')"
+     },
+     "differences": [
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 3900,
+     "variant": "one_type"
+    },
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Json(decode=True)"
+     },
+     "differences": [
+      {
+       "in_file": "0.95",
+       "kind": "float_changed",
+       "loaded": "0.9500000000000001",
+       "max_relative_change": 1.8503717077085943e-16,
+       "path": "/ocr_backend/preprocess/skew_correction_deg",
+       "rows": 64
+      },
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 3836,
+     "variant": "all_keys"
+    },
+    {
+     "columns": 44,
+     "conflict_column_features": {
+      "ocr_backend": "Value('string')"
+     },
+     "differences": [
+      {
+       "in_file": "'2026-11-30T11:17:13Z'",
+       "kind": "string_became_datetime",
+       "loaded": "datetime.datetime(2026, 11, 30, 11, 17, 13)",
+       "path": "/ts_utc",
+       "rows": 270
+      }
+     ],
+     "loaded": true,
+     "name": "episodes_v22",
+     "rows": 4170,
+     "rows_equal_to_file": 3900,
+     "variant": "one_type_all_keys"
+    }
+   ],
    "datasets": "5.2.0",
    "datasets_requested": "5.2.0",
    "pyarrow": "26.0.1",
@@ -544,8 +1127,8 @@
    "ran": true
   }
  ],
- "schema": "malha-hf-viewer-loadability/1",
- "script_sha256": "682d8531bf20e739c9f8c42b1221d9ee5f5d800a373ba6e69e679d161b55d0b6",
+ "schema": "malha-hf-viewer-loadability/2",
+ "script_sha256": "f3ccca881283626ecd62c1d01640c0338b44c4b1eb37d877d2b64d94637f2406",
  "static": [
   {
    "always_null": [
@@ -584,8 +1167,164 @@
   }
  ],
  "verdict": {
-  "card_caveat": "open",
-  "card_states_a_datasets_version": false,
+  "card": {
+   "configs_failing": [
+    {
+     "name": "episodes_v22",
+     "stops_on": {
+      "3.6.0": "type_conflict",
+      "4.0.0": "type_conflict",
+      "4.6.1": "type_conflict",
+      "4.7.0": "differing_keys"
+     },
+     "versions_failing": [
+      "3.6.0",
+      "4.0.0",
+      "4.6.1",
+      "4.7.0"
+     ],
+     "versions_loading": [
+      "4.8.0",
+      "4.8.5",
+      "5.2.0"
+     ]
+    }
+   ],
+   "configs_loading_under_every_version": [
+    "episodes_frontier"
+   ],
+   "configs_whose_rows_differ_in_keys": [
+    "episodes_v22"
+   ],
+   "controls_hold": true,
+   "conversion_loads_under": [
+    "3.6.0",
+    "4.0.0",
+    "4.6.1",
+    "4.7.0",
+    "4.8.0",
+    "4.8.5",
+    "5.2.0"
+   ],
+   "datasets_measured": [
+    "3.6.0",
+    "4.0.0",
+    "4.6.1",
+    "4.7.0",
+    "4.8.0",
+    "4.8.5",
+    "5.2.0"
+   ],
+   "datasets_min": "4.8.0",
+   "default_config": "episodes_v22",
+   "loaded_differently": [
+    {
+     "config": "episodes_frontier",
+     "kind": "string_became_datetime",
+     "path": "/defects[]/params/dt_doc"
+    },
+    {
+     "config": "episodes_frontier",
+     "kind": "string_became_datetime",
+     "path": "/ts_utc"
+    },
+    {
+     "config": "episodes_v22",
+     "kind": "float_changed",
+     "path": "/ocr_backend/preprocess/skew_correction_deg"
+    },
+    {
+     "config": "episodes_v22",
+     "kind": "string_became_datetime",
+     "path": "/ts_utc"
+    }
+   ],
+   "statement_needed": true,
+   "type_conflicts": [
+    {
+     "config": "episodes_v22",
+     "path": "/ocr_backend",
+     "types": [
+      "str",
+      "struct"
+     ]
+    }
+   ]
+  },
+  "card_statement": "required",
+  "controls": [
+   {
+    "detail": {
+     "of_which_fail": [
+      "3.6.0",
+      "4.0.0",
+      "4.6.1",
+      "4.7.0"
+     ],
+     "versions_below": [
+      "3.6.0",
+      "4.0.0",
+      "4.6.1",
+      "4.7.0"
+     ]
+    },
+    "holds": true,
+    "name": "below_the_minimum_fails",
+    "what": "at least one measured version is below the stated minimum, and each of them fails a config as published (the statement is not empty)"
+   },
+   {
+    "detail": {
+     "versions_at_or_above": [
+      "4.8.0",
+      "4.8.5",
+      "5.2.0"
+     ]
+    },
+    "holds": true,
+    "name": "at_and_above_the_minimum_loads",
+    "what": "the stated minimum was itself measured, at least one later version was, and each of them loads every config with the row count of the file"
+   },
+   {
+    "detail": {
+     "releases_between_unmeasured": [],
+     "releases_listed": true
+    },
+    "holds": true,
+    "name": "boundary_is_adjacent",
+    "what": "the package index listed no release between the highest failing version and the stated minimum, so no unmeasured release could move the minimum"
+   },
+   {
+    "detail": {
+     "configs": [
+      "episodes_frontier"
+     ]
+    },
+    "holds": true,
+    "name": "an_unaffected_config_never_fails",
+    "what": "a config whose file has no type conflict and one key set loads under every measured version (the failures are about the file, not about the environment)"
+   },
+   {
+    "detail": {
+     "configs": [
+      "episodes_v22"
+     ]
+    },
+    "holds": true,
+    "name": "conversion_is_invertible",
+    "what": "each derived copy, read back, is the rows of the file (see `inverse_equals_the_file`)"
+   },
+   {
+    "detail": {
+     "loads_expected": 7,
+     "loads_recorded": 7,
+     "versions_failing": []
+    },
+    "holds": true,
+    "name": "conversion_loads_under_every_version",
+    "what": "the derived copy `one_type_all_keys` of each affected config loads under every measured version, with the row count of the file (the conversion plan works where the file fails)"
+   }
+  ],
+  "controls_hold": true,
   "every_measured_version_loads_every_config": false,
   "per_config": {
    "episodes_frontier": {
@@ -645,6 +1384,14 @@
   },
   "runs": 7,
   "runs_completed": 7,
-  "static_holds": true
+  "static_holds": true,
+  "what_a_failing_version_stops_on": {
+   "episodes_v22": {
+    "3.6.0": "type_conflict",
+    "4.0.0": "type_conflict",
+    "4.6.1": "type_conflict",
+    "4.7.0": "differing_keys"
+   }
+  }
  }
 }

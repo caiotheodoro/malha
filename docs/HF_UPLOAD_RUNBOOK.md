@@ -159,19 +159,28 @@ builder writes for a resumed release (fewer steps) passes the same grammar.
 - A person who runs the pinned CLI by hand is not stopped by anything in this
   repository (`docs/RELEASE_ORDERING.md`).
 
-## Before step 7: what a reader of the card will meet (D184)
+## Before step 7: what a reader of the card will meet (D184, D190)
 
 The steps above are about bytes. `docs/HF_VIEWER_LOADABILITY.md` is about rows: it
 loads the two configs the card offers, the way the card's own line does, under
-several `datasets` versions, on this machine, with the hub off and no token.
+several `datasets` versions, on this machine, with the hub off and no token. It
+also loads derived copies of the file a version stops on, as controls.
 
 - `make hf-viewer-loadability-check`: the committed reading is the tree's. It
   installs and contacts nothing.
-- `make hf-viewer-loadability-gate`: exit 1 while a measured version cannot load a
-  config and the card does not say which version it needs. It is not a step of the
-  order and not part of `make hf-upload-gate`: the upload is not unsafe because of
-  it, the card is incomplete. The person who holds the token decides whether to
-  publish with the card as it is, and the note says what changing the card costs.
+- `make hf-viewer-loadability-gate`: reads the card of the committed index. Exit 0
+  when the card carries, word for word, the block the builder writes from the
+  receipt (the lowest `datasets` version that loads, the versions that failed, a
+  way to read the rows with any version) and the receipt's controls hold. Exit 1
+  with `INDEX PENDING` at a head whose index was built before the receipt or the
+  builder last changed: `make release-refresh` (step `index` of the order) puts
+  the block on the card. It is not a step of the order and not in `make validate`.
+- `make hf-upload-gate` runs that gate first, and so does `make hf-publish` unless
+  `HF_PUBLISH_FLAGS` holds `--dry-run`. A rehearsal is not stopped by it; an
+  upload is.
+- The builder changed with D190 (`scripts/build_hf_artifacts.py` writes the block),
+  so the cross-gzip receipt and the offline proof name an older builder until
+  steps 3 and 3b of the order are run again; `make hf-readiness` says so.
 - After step 7, open the dataset page and look at the viewer of the default config.
   No command here can stand in for that: the viewer's `datasets` version is the
   hub's. The note's "Not shown" lists this and the other limits.

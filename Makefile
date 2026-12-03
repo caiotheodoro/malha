@@ -6,6 +6,7 @@
         hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status overlay-replicate-check overlay-replicate-status hf-cross-gzip hf-cross-gzip-check \
         hf-fresh release-refresh hf-publish hf-offline-proof hf-offline-proof-check hf-remote-compare \
         hf-readiness hf-readiness-attacks hf-commands hf-upload-gate \
+        hf-viewer-loadability hf-viewer-loadability-check hf-viewer-loadability-gate \
         release-order release-order-check release-close release-closure-check \
         closure-fixedpoint-plan closure-fixedpoint-run closure-fixedpoint-check closure-fixedpoint-stanza closure-stopped-calls-posthoc-check \
         ci-receipt ci-receipt-check ci-observe \
@@ -524,6 +525,16 @@ hf-cross-gzip:  ## D089: build the folder once per gzip implementation on this m
 
 hf-cross-gzip-check:  ## D089: re-derive the verdicts from the committed receipt; fails if the builder scripts changed since
 	@uv run python scripts/hf_cross_gzip.py check
+
+HF_DATASETS_VERSIONS ?= 3.6.0 4.0.0 4.6.1 4.7.0 4.8.0 4.8.5 5.2.0
+hf-viewer-loadability:  ## post hoc: load the card's viewer configs with each listed `datasets` version in an isolated environment, hub off, no token; writes results/release/hf_viewer_loadability.json and docs/HF_VIEWER_LOADABILITY.md; downloads wheels on first use; uploads nothing
+	uv run python scripts/hf_viewer_loadability.py measure --index $(HF_INDEX) $(foreach v,$(HF_DATASETS_VERSIONS),--datasets $(v))
+
+hf-viewer-loadability-check:  ## the static reading of the two config files made again, the verdicts derived again, the note rendered again; installs and contacts nothing
+	@uv run python scripts/hf_viewer_loadability.py check
+
+hf-viewer-loadability-gate:  ## exit 1 while a measured `datasets` version cannot load a config and the card does not say which version it needs; not part of validate (the card is the owner's to change, and changing it restarts the D107 order)
+	@uv run python scripts/hf_viewer_loadability.py gate
 
 CI_TIER ?= full
 ci-receipt:  ## D080: run every step of CI_TIER (validate|repro|extended|full) separately, never stop at a failure, write results/ci/validation_receipt.json

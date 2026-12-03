@@ -1,4 +1,4 @@
-"""Which commit the evidence of a closed head is about (results/ci/evidence_atomicity.py, D177).
+"""Which commit the evidence of a closed head is about (results/ci/evidence_atomicity.py, D178).
 
 A closed head is built in a scratch repository, commit by commit, the way the D107 order
 leaves one: a source commit, the commit that carries the pushed-head entry, the commit of

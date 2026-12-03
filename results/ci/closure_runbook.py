@@ -442,7 +442,7 @@ def advance(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, *, e
 VERIFY = (["make", "release-closure-check"], ["make", "ci-receipt-check-all"],
           ["make", "fresh-receipt-check"], ["make", "ci-archive-check"],
           ["make", "skip-profile-check"],
-          # D177: every receipt names the head or an ancestor of it, states that commit's own
+          # D178: every receipt names the head or an ancestor of it, states that commit's own
           # hash, and every commit after it changes only the files the order writes; read from
           # the objects of HEAD, before the run of the suite is asked for
           ["make", "evidence-atomicity-gate"],

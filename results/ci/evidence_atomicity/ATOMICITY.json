@@ -1,6 +1,6 @@
 {
  "closing_writes": "the three receipts, the observation, the fresh-clone record, the closing record, the outcome, the ledger and failed evidence of the wave's walks, and the step-5 record with its rendering",
- "decision": "D177",
+ "decision": "D178",
  "is_not": "a receipt, a validation of any tree, or a statement about the open wave",
  "rules": {
   "closing_writes_only": "every commit after a run commit, up to the head, has one parent and changes only the closing writes of the wave",

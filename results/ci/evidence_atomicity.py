@@ -1,4 +1,4 @@
-"""Which commit each piece of closing evidence is about, and what was committed after it (D177).
+"""Which commit each piece of closing evidence is about, and what was committed after it (D178).
 
     uv run python results/ci/evidence_atomicity.py read --rev SHA --wave w10   # one head, printed; reads git objects only
     uv run python results/ci/evidence_atomicity.py gate [--wave w12]           # HEAD of the open wave; exit 0 or 2; reads only
@@ -77,7 +77,7 @@ import fresh_clone_receipt as fc  # noqa: E402
 import release_ordering as ro  # noqa: E402
 
 ci = ro.ci
-DECISION = "D177"
+DECISION = "D178"
 SCHEMA = "malha-evidence-atomicity/1"
 CI = ci.CI_DIR + "/"
 RECORD = f"{CI}evidence_atomicity/ATOMICITY.json"

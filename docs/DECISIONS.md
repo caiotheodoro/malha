@@ -12607,7 +12607,7 @@ refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
 
-## D177 (wave-12 lane `final-head-evidence-atomicity`) — POST HOC: the evidence of a closed head is read as one graph from the objects of the commit; a receipt is evidence of the head only when the commit it names is the head or an ancestor, has the hash the receipt states, and every commit after it changes nothing but the files the closing order writes; the closed heads of waves 8, 9 and 10 hold, wave 5 does not and stays recorded as not holding; `closure-verify` asks for it at HEAD (2026-12-03)
+## D178 (wave-12 lane `final-head-evidence-atomicity`) — POST HOC: the evidence of a closed head is read as one graph from the objects of the commit; a receipt is evidence of the head only when the commit it names is the head or an ancestor, has the hash the receipt states, and every commit after it changes nothing but the files the closing order writes; the closed heads of waves 8, 9 and 10 hold, wave 5 does not and stays recorded as not holding; `closure-verify` asks for it at HEAD (2026-12-03)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, not `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md` or a

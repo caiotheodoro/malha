@@ -13833,7 +13833,7 @@ Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
 
-## D190 (wave-13 lane `repro-pool-tesseract5-harness`) — POST HOC: the Tesseract that `make repro-pool` depends on is probed and named before any world is written; a refused environment gets its own exit code and a receipt that cannot be read as a reproduction; receipts say hosted or local; a runbook and an unbuilt container file say how a machine is made able to run the check; the machine that wrote this did not run it (2026-12-03)
+## D193 (wave-13 lane `repro-pool-tesseract5-harness`) — POST HOC: the Tesseract that `make repro-pool` depends on is probed and named before any world is written; a refused environment gets its own exit code and a receipt that cannot be read as a reproduction; receipts say hosted or local; a runbook and an unbuilt container file say how a machine is made able to run the check; the machine that wrote this did not run it (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

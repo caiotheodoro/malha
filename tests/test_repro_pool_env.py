@@ -1,4 +1,4 @@
-"""The Tesseract probe of the pool check, its refusal and its receipts (D190).
+"""The Tesseract probe of the pool check, its refusal and its receipts (D193).
 
 Everything here is offline and needs no real Tesseract: the binaries are shell
 scripts written into tmp_path. One test regenerates one noisy world through a

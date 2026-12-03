@@ -12,7 +12,7 @@ the scratch worlds are not evidence and are deleted after hashing unless --keep.
 Noisy worlds need a Tesseract 5.x binary with `por` (PRE-REGISTRATION-V3 §6.5).
 A binary that is absent, not 5.x or without `por` is refused before any world
 is written, with exit 3 and the reason by name (scripts/repro_pool_env.py,
-D190); a 5.x build other than the one the manifests name is compared, and the
+D193); a 5.x build other than the one the manifests name is compared, and the
 report says it is another build.
 
   uv run python scripts/verify_pool_repro.py --sample          # 2 seeds per slice, ~2 min

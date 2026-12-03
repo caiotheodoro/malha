@@ -1,5 +1,5 @@
 """Which Tesseract would `make repro-pool` use on this machine, is it one the
-pool check can run with, and what did a given machine actually do (D190).
+pool check can run with, and what did a given machine actually do (D193).
 
 `scripts/verify_pool_repro.py` regenerates v2.2 pool worlds and compares their
 hashes with the committed manifests. The noisy worlds go through Tesseract, and
@@ -248,7 +248,7 @@ def build_receipt(p: dict, args_run: list[str], exit_code: int | None,
         "schema": SCHEMA,
         "what": "one call of scripts/repro_pool_env.py run: the Tesseract probe, and the pool "
                 "check only if the probe did not refuse",
-        "decision": "D190",
+        "decision": "D193",
         "recorded_utc": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "git_commit": _git("rev-parse", "HEAD"),
         "git_dirty_generator": bool(_git("status", "--porcelain", "--", "src", "taxonomy.json",

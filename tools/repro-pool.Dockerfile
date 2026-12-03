@@ -1,5 +1,5 @@
 # Optional container for tier 3 of docs/REPRODUCTION.md: the v2.2 pool sample
-# on a machine whose own Tesseract is refused (docs/REPRO_POOL_RUNBOOK.md, D190).
+# on a machine whose own Tesseract is refused (docs/REPRO_POOL_RUNBOOK.md, D193).
 #
 # Written, not built: no image was built from this file on the machine that
 # wrote it, and no receipt in the tree comes from it. The hosted workflow

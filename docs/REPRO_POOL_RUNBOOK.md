@@ -1,6 +1,6 @@
 # The pool check and its Tesseract: what a machine can say, and how to make it say more
 
-Post hoc (`docs/DECISIONS.md` D190). This note changes no registered file,
+Post hoc (`docs/DECISIONS.md` D193). This note changes no registered file,
 result or reading. It is about one command, `make repro-pool` (tier 3 of
 `docs/REPRODUCTION.md`), and the one thing outside the repository that it
 depends on.
@@ -40,7 +40,7 @@ one verdict. It regenerates nothing and installs nothing.
 `scripts/verify_pool_repro.py` now makes the same reading before it creates
 its scratch directory. Its exit codes are 0 (every selected world matches),
 1 (at least one hash differs) and 3 (refused; nothing was compared). Before
-D190 a refusal and a mismatch were both exit 1, a 5.x binary without `por`
+D193 a refusal and a mismatch were both exit 1, a 5.x binary without `por`
 was not refused and failed in the middle of a world, and the message did not
 say where the binary came from.
 

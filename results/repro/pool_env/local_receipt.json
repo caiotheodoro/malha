@@ -1,7 +1,7 @@
 {
  "schema": "malha.repro_pool_env/1",
  "what": "one call of scripts/repro_pool_env.py run: the Tesseract probe, and the pool check only if the probe did not refuse",
- "decision": "D190",
+ "decision": "D193",
  "recorded_utc": "2026-12-03T17:29:54Z",
  "git_commit": "ae85da595310e7177dc2d37adedd2375beab1944",
  "git_dirty_generator": false,

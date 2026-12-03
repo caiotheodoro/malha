@@ -9,7 +9,7 @@ From `results/revenue_field_lineage/lineage.json` (D161) and `migration/revenue_
 - Files under `results/` with a priced row: 70; priced rows: 16842.
 - Rows that store the `world.json` field: 16012; that store the `company.json` field of a differing world: 0; that store no revenue: 482; of a world not rebuilt: 348.
 - Rows of a world where the fields differ: 2658; rows whose loss moves on the other field: 86 (54 in the D151 list, 32 lines no D151 file holds).
-- Readers the draft routes: `scripts/run_v2_ablation.py`, `src/malha/cli.py`; readers it does not: 18.
+- Readers the draft routes: `scripts/run_v2_ablation.py`, `src/malha/cli.py`; readers it does not: 19.
 - No option reprices a committed row (D136).
 
 ## 2. Each option as a commit, and the frozen gate

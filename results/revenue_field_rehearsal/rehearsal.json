@@ -15,12 +15,12 @@
   "migration/revenue_field_draft/01_mechanism.patch": "7d2d479ff4a82936874747c1290f8e03940d7d06",
   "migration/revenue_field_draft/02_option_C_defaults.patch": "f034d5091d0148b88d466468d7f55a1f90930001",
   "migration/revenue_field_draft/02_option_W_defaults.patch": "c22eb7037aa7e4fbc62bab6d270ad616d37f82a6",
-  "migration/revenue_field_draft/DECISION_PACKAGE.json": "c32c3c00ae6af6681f6a065bdd81c354001981ff",
+  "migration/revenue_field_draft/DECISION_PACKAGE.json": "b4b8b55a21995e75bc2f82ef4522c03126114804",
   "migration/revenue_field_draft/contracts_option_B.patch": "7d802bff6d9f116d31664d807da9eff6e0f3d6d3",
   "migration/revenue_field_draft/contracts_option_C.patch": "edd59f07f409245321549094ea80e00a7cc393b2",
   "migration/revenue_field_draft/contracts_option_W.patch": "06f3ee66f7a34f48d791e074d1617ca7adfd77c8",
   "migration/revenue_field_draft/test_revenue_entry_points.py": "457a8894fa8562b80818bb13b970b609b99aa96a",
-  "results/revenue_field_lineage/lineage.json": "08af13157d5cb7b1f80dedf07b1085c4de0796fb",
+  "results/revenue_field_lineage/lineage.json": "718383c4ad3b701505737d8a1806ec5288ea0bea",
   "results/v22/design/confirmatory_601_660.json": "3454fd40a5c6654ff394b72f309ebe809a4a041d",
   "results/v22/design/subtle_701_730.json": "9a837ff701e51aa27e548c7da03ad80c3281ead5",
   "results/v22/episodes_frontier.jsonl": "74a62127bf33e528053ceeb82fc420e9b99136f5",
@@ -55,7 +55,7 @@
    "scripts/run_v2_ablation.py",
    "src/malha/cli.py"
   ],
-  "readers_the_draft_does_not_route": 18
+  "readers_the_draft_does_not_route": 19
  },
  "commits": {
   "scratch_repository": "git init, the objects of this repository as alternates, HEAD as the only ref, a sparse checkout; no remote and no integrated-head ref, so the gate's staleness rule has nothing to read there",

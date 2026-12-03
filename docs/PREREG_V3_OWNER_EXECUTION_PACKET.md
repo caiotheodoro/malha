@@ -48,6 +48,7 @@ Permitted command: none. The packet prints the owner's command as permitted only
 | `every_step_of_the_pack_has_a_stop_condition_here` | ok | 8 steps |
 | `every_target_named_is_in_the_makefile` | ok | 12 targets |
 | `scratch_copy_rebuilds_the_committed_records` | ok | the package, the pack and the certificate rebuilt in the scratch copy are byte for byte the committed ones |
+| `every_control_named_in_a_finding_was_run` | ok | 16 controls |
 
 ## The steps
 
@@ -211,63 +212,63 @@ MALHA_PREREG_V3_ROLLBACK=301e2b3118b1b9a5cff44b753081c7b0c6efa9b4 git -C /tmp/pr
 | `none` | `no_go` | `no_such_tag` | `awaiting_owner_decision` | `not_started` | `no_push` (`awaiting_owner_decision`) | no | 2 | `awaiting_owner_decision` | yes |
 | `none` | `no_go` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `none` | `no_go` | `another_object` | `awaiting_owner_decision` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `none` | `no_go` | `earlier_tag_moved` | `awaiting_owner_decision` | `not_started` | `no_push` (`awaiting_owner_decision`) | no | 1 | `registration_tag_moved` | yes |
+| `none` | `no_go` | `earlier_tag_moved` | `awaiting_owner_decision` | `not_started` | `no_push` (`integrity_failed`) | no | 1 | `registration_tag_moved` | yes |
 | `none` | `go` | `no_such_tag` | `awaiting_owner_decision` | `not_started` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
 | `none` | `go` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `none` | `go` | `another_object` | `awaiting_owner_decision` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `none` | `go` | `earlier_tag_moved` | `awaiting_owner_decision` | `not_started` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
+| `none` | `go` | `earlier_tag_moved` | `awaiting_owner_decision` | `not_started` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `none` | `go_older_than_the_decision` | `no_such_tag` | `awaiting_owner_decision` | `not_started` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
 | `none` | `go_older_than_the_decision` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `none` | `go_older_than_the_decision` | `another_object` | `awaiting_owner_decision` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `none` | `go_older_than_the_decision` | `earlier_tag_moved` | `awaiting_owner_decision` | `not_started` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
+| `none` | `go_older_than_the_decision` | `earlier_tag_moved` | `awaiting_owner_decision` | `not_started` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `push` | `no_go` | `no_such_tag` | `decided_not_pushed` | `decided_preflight_pending` | `no_push` (`awaiting_preflight`) | yes | 2 | `awaiting_preflight` | yes |
 | `push` | `no_go` | `recorded_object` | `pushed` | `pushed_records_pending` | `no_push` (`already_on_remote`) | no | 2 | `already_on_remote` | yes |
 | `push` | `no_go` | `another_object` | `decided_not_pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `push` | `no_go` | `earlier_tag_moved` | `decided_not_pushed` | `decided_preflight_pending` | `no_push` (`awaiting_preflight`) | yes | 1 | `registration_tag_moved` | yes |
+| `push` | `no_go` | `earlier_tag_moved` | `decided_not_pushed` | `decided_preflight_pending` | `no_push` (`integrity_failed`) | yes | 1 | `registration_tag_moved` | yes |
 | `push` | `go` | `no_such_tag` | `decided_not_pushed` | `ready_to_push` | `push` (`push_permitted`) | yes | 0 | `push_permitted` | yes |
 | `push` | `go` | `recorded_object` | `pushed` | `pushed_records_pending` | `no_push` (`already_on_remote`) | no | 2 | `already_on_remote` | yes |
 | `push` | `go` | `another_object` | `decided_not_pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `push` | `go` | `earlier_tag_moved` | `decided_not_pushed` | `ready_to_push` | `push` (`push_permitted`) | yes | 1 | `registration_tag_moved` | yes |
+| `push` | `go` | `earlier_tag_moved` | `decided_not_pushed` | `ready_to_push` | `no_push` (`integrity_failed`) | yes | 1 | `registration_tag_moved` | yes |
 | `push` | `go_older_than_the_decision` | `no_such_tag` | `decided_not_pushed` | `ready_to_push` | `no_push` (`awaiting_preflight`) | yes | 2 | `awaiting_preflight` | yes |
 | `push` | `go_older_than_the_decision` | `recorded_object` | `pushed` | `pushed_records_pending` | `no_push` (`already_on_remote`) | no | 2 | `already_on_remote` | yes |
 | `push` | `go_older_than_the_decision` | `another_object` | `decided_not_pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `push` | `go_older_than_the_decision` | `earlier_tag_moved` | `decided_not_pushed` | `ready_to_push` | `no_push` (`awaiting_preflight`) | yes | 1 | `registration_tag_moved` | yes |
+| `push` | `go_older_than_the_decision` | `earlier_tag_moved` | `decided_not_pushed` | `ready_to_push` | `no_push` (`integrity_failed`) | yes | 1 | `registration_tag_moved` | yes |
 | `decline` | `no_go` | `no_such_tag` | `declined` | `declined` | `no_push` (`declined_by_owner`) | no | 2 | `declined_by_owner` | yes |
 | `decline` | `no_go` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `decline` | `no_go` | `another_object` | `declined` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `decline` | `no_go` | `earlier_tag_moved` | `declined` | `declined` | `no_push` (`declined_by_owner`) | no | 1 | `registration_tag_moved` | yes |
+| `decline` | `no_go` | `earlier_tag_moved` | `declined` | `declined` | `no_push` (`integrity_failed`) | no | 1 | `registration_tag_moved` | yes |
 | `decline` | `go` | `no_such_tag` | `declined` | `declined` | `no_push` (`declined_by_owner`) | no | 1 | `records_not_valid` | yes |
 | `decline` | `go` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `decline` | `go` | `another_object` | `declined` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `decline` | `go` | `earlier_tag_moved` | `declined` | `declined` | `no_push` (`declined_by_owner`) | no | 1 | `records_not_valid` | yes |
+| `decline` | `go` | `earlier_tag_moved` | `declined` | `declined` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `decline` | `go_older_than_the_decision` | `no_such_tag` | `declined` | `declined` | `no_push` (`declined_by_owner`) | no | 1 | `records_not_valid` | yes |
 | `decline` | `go_older_than_the_decision` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `decline` | `go_older_than_the_decision` | `another_object` | `declined` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `decline` | `go_older_than_the_decision` | `earlier_tag_moved` | `declined` | `declined` | `no_push` (`declined_by_owner`) | no | 1 | `records_not_valid` | yes |
+| `decline` | `go_older_than_the_decision` | `earlier_tag_moved` | `declined` | `declined` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `template_not_completed` | `no_go` | `no_such_tag` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
 | `template_not_completed` | `no_go` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `template_not_completed` | `no_go` | `another_object` | `owner_decision_invalid` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `template_not_completed` | `no_go` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
+| `template_not_completed` | `no_go` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `template_not_completed` | `go` | `no_such_tag` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
 | `template_not_completed` | `go` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `template_not_completed` | `go` | `another_object` | `owner_decision_invalid` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `template_not_completed` | `go` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
+| `template_not_completed` | `go` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `template_not_completed` | `go_older_than_the_decision` | `no_such_tag` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
 | `template_not_completed` | `go_older_than_the_decision` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `template_not_completed` | `go_older_than_the_decision` | `another_object` | `owner_decision_invalid` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `template_not_completed` | `go_older_than_the_decision` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
+| `template_not_completed` | `go_older_than_the_decision` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `names_another_object` | `no_go` | `no_such_tag` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
 | `names_another_object` | `no_go` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `names_another_object` | `no_go` | `another_object` | `owner_decision_invalid` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `names_another_object` | `no_go` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
+| `names_another_object` | `no_go` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `names_another_object` | `go` | `no_such_tag` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
 | `names_another_object` | `go` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `names_another_object` | `go` | `another_object` | `owner_decision_invalid` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `names_another_object` | `go` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
+| `names_another_object` | `go` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `names_another_object` | `go_older_than_the_decision` | `no_such_tag` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
 | `names_another_object` | `go_older_than_the_decision` | `recorded_object` | `pushed` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 | `names_another_object` | `go_older_than_the_decision` | `another_object` | `owner_decision_invalid` | `inconsistent` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
-| `names_another_object` | `go_older_than_the_decision` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`awaiting_owner_decision`) | no | 1 | `records_not_valid` | yes |
+| `names_another_object` | `go_older_than_the_decision` | `earlier_tag_moved` | `owner_decision_invalid` | `decision_invalid` | `no_push` (`integrity_failed`) | no | 1 | `records_not_valid` | yes |
 
 Cells by exit code of the gate: 1 with 0, 52 with 1, 7 with 2.
 
@@ -276,12 +277,13 @@ Cells by exit code of the gate: 1 with 0, 52 with 1, 7 with 2.
 | `every_cell_is_what_the_rule_expects` | ok | 60 of 60 cells |
 | `one_cell_permits_a_push_and_it_is_the_one` | ok | push, go, no_such_tag |
 | `a_permitted_push_has_all_three_records_behind_it` | ok | 1 cell(s) |
-| `the_command_is_printed_only_with_a_push_verdict` | ok | 2 cell(s) print it |
-| `the_certificate_never_says_push_where_the_packet_does_not` | ok | a push verdict of the certificate with another exit code is a moved registration tag, which the certificate does not read |
+| `the_command_is_printed_only_with_a_push_verdict` | ok | 1 cell(s) print it |
+| `the_certificate_never_says_push_where_the_packet_does_not` | ok | no cell has a push verdict of the certificate and another exit code than 0 (D190: the certificate reads the earlier tags) |
+| `the_ordered_table_gives_every_cell` | ok | 11 rules, first match, 60 cells; every rule is the first match of at least one cell |
 
 ## Negative controls
 
-Each control starts from a scratch copy with a completed fixture decision to push, a go and no tag of the name in any reading (gate exit 0, `push_permitted`), unless it says `committed`, and changes one thing. 30 of 30 are stopped.
+Each control starts from a scratch copy with a completed fixture decision to push, a go and no tag of the name in any reading (gate exit 0, `push_permitted`), unless it says `committed`, and changes one thing. 50 of 50 are stopped.
 
 | Control | Group | From | Records rebuilt after | Gate | Stopped by | First reason |
 |---|---|---|---|---|---|---|
@@ -291,10 +293,21 @@ Each control starts from a scratch copy with a completed fixture decision to pus
 | `lightweight_tag_at_the_recorded_commit`: the remote has the registered name pointing straight at the recorded commit: a tag made later, not the recorded tag object | moved_tag | ready | yes | 1 | package, pack, certificate, packet | results/provenance/prereg_v3_owner_postflight.json: a tag named prereg-v3 that is not the recorded object was seen on the remote |
 | `recorded_object_peeled_to_another_commit`: the remote lists the recorded tag object and peels it to another commit | moved_tag | ready | yes | 1 | package, pack, certificate, packet | results/provenance/prereg_v3_owner_postflight.json: a tag named prereg-v3 that is not the recorded object was seen on the remote |
 | `recorded_object_already_there`: the last reading of the remote already has the recorded object under the name | moved_tag | ready | yes | 2 | certificate verdict | authorisation.last_reading_of_the_remote_has_no_such_tag |
-| `prereg_v1_moved`: a reading lists `prereg-v1` at another identifier | moved_tag | ready | yes | 1 | packet | a registration tag is not where the audit saw it: results/provenance/prereg_v3_owner_postflight.json: refs/tags/prereg-v1 is 70880e81860f9713b65542966 |
-| `prereg_v2_moved_in_the_last_reading_only`: only the last reading lists `prereg-v2` at another identifier | moved_tag | ready | yes | 1 | packet | a registration tag is not where the audit saw it: results/provenance/prereg_v3_certificate_observation.json: refs/tags/prereg-v2 is 7e7f9c9a700927765f |
-| `prereg_v2_deleted`: a reading no longer lists `prereg-v2` | moved_tag | ready | yes | 1 | packet | a registration tag is not where the audit saw it: results/provenance/prereg_v3_owner_postflight.json: refs/tags/prereg-v2 is absent; the audit saw 9de |
-| `prereg_v2_moved_in_the_preflight`: the preflight that says go lists `prereg-v2` at another identifier | moved_tag | ready | yes | 1 | packet | a registration tag is not where the audit saw it: results/provenance/prereg_v3_owner_preflight.json: refs/tags/prereg-v2 is 7e7f9c9a700927765fad74831e |
+| `prereg_v1_moved`: a reading lists `prereg-v1` at another identifier | moved_tag | ready | yes | 1 | certificate, packet | results/provenance/prereg_v3_execution_certificate.json: migration_state.earlier_tags_are_where_the_audit_saw_them does not hold |
+| `prereg_v2_moved_in_the_last_reading_only`: only the last reading lists `prereg-v2` at another identifier | moved_tag | ready | yes | 1 | certificate, packet | results/provenance/prereg_v3_execution_certificate.json: migration_state.earlier_tags_are_where_the_audit_saw_them does not hold |
+| `prereg_v2_deleted`: a reading no longer lists `prereg-v2` | moved_tag | ready | yes | 1 | certificate, packet | results/provenance/prereg_v3_execution_certificate.json: migration_state.earlier_tags_are_where_the_audit_saw_them does not hold |
+| `prereg_v2_moved_in_the_preflight`: the preflight that says go lists `prereg-v2` at another identifier | moved_tag | ready | yes | 1 | certificate, packet | results/provenance/prereg_v3_execution_certificate.json: migration_state.earlier_tags_are_where_the_audit_saw_them does not hold |
+| `prereg_v2_reissued_as_a_tag_object_of_the_same_commit`: the remote has a tag object under `prereg-v2` that peels to the commit the audit saw: the name was deleted and made again | moved_tag | ready | yes | 1 | certificate, packet | results/provenance/prereg_v3_execution_certificate.json: migration_state.earlier_tags_are_where_the_audit_saw_them does not hold |
+| `corrected_artifacts_tag_moved`: a reading lists `v2.1-corrected-artifacts`, which the audit saw, at another identifier | moved_tag | ready | yes | 1 | certificate, packet | results/provenance/prereg_v3_execution_certificate.json: migration_state.earlier_tags_are_where_the_audit_saw_them does not hold |
+| `registration_name_the_audit_has_not_seen`: a reading lists `prereg-v4`, a name the audit has no row for | moved_tag | ready | yes | 1 | certificate, packet | results/provenance/prereg_v3_execution_certificate.json: migration_state.no_registration_name_the_audit_has_not_seen does not hold |
+| `near_name_of_the_registered_tag`: a reading lists `prereg-v3-final` at the recorded tag object | moved_tag | ready | yes | 1 | certificate, packet | results/provenance/prereg_v3_execution_certificate.json: migration_state.no_registration_name_the_audit_has_not_seen does not hold |
+| `audit_and_readings_moved_together`: the audit and every reading are edited to name the same other commit for `prereg-v2` | moved_tag | ready | yes | 1 | certificate | results/provenance/prereg_v3_execution_certificate.json: migration_state.audit_and_statement_agree does not hold |
+| `postflight_without_a_tag_listing`: the postflight has no list of tags, so a moved tag cannot be read in it | reading | ready | yes | 2 | certificate verdict | authorisation.every_reading_is_there_and_lists_the_tags_it_read |
+| `preflight_without_a_tag_listing`: the preflight that says go has no list of tags | reading | ready | yes | 2 | certificate verdict | authorisation.every_reading_is_there_and_lists_the_tags_it_read |
+| `postflight_removed`: the postflight file is removed | reading | ready | yes | 2 | certificate verdict | authorisation.every_reading_is_there_and_lists_the_tags_it_read |
+| `last_observation_removed`: the last observation file is removed | reading | ready | yes | 2 | certificate verdict | authorisation.every_reading_is_there_and_lists_the_tags_it_read |
+| `decision_key_twice`: the decision file has `decision` twice: `decline_push` first, the push after it, which is the one a JSON reader keeps | decision_file | ready | yes | 1 | certificate | results/provenance/prereg_v3_execution_certificate.json: migration_state.pack_state_agrees_with_this_reading does not hold |
+| `decision_key_not_in_the_template`: the decision file has a key the template does not have (`force`) | decision_file | ready | yes | 1 | certificate | results/provenance/prereg_v3_execution_certificate.json: migration_state.pack_state_agrees_with_this_reading does not hold |
 | `record_names_another_tag_object`: the provenance record is edited to name another tag object | moved_tag | ready | no | 1 | package, pack, certificate | results/provenance/prereg_v3_owner_package.json: stale (run build --write) |
 | `package_edited_not_rebuilt`: one value of the owner's package is changed by hand | package_mismatch | ready | no | 1 | package, pack, certificate | results/provenance/prereg_v3_owner_package.json: stale (run build --write) |
 | `package_of_another_state`: the owner's package committed before the decision is put back | package_mismatch | ready | no | 1 | package, pack, certificate | results/provenance/prereg_v3_owner_package.json: stale (run build --write) |
@@ -310,7 +323,7 @@ Each control starts from a scratch copy with a completed fixture decision to pus
 | `decision_changed_after_the_records`: the decision file is replaced by a decline after the records were built | package_mismatch | ready | no | 1 | package, pack, certificate | results/provenance/prereg_v3_owner_package.json: stale (run build --write) |
 | `preflight_go_with_a_failed_row`: the preflight says go and one of its rows does not hold | package_mismatch | ready | yes | 1 | package | results/provenance/prereg_v3_owner_preflight.json: `go` is not what its checks give |
 
-By stand-in, with no repository that holds a tag:
+By stand-in, with no repository that holds a tag. The gate controls start from the gate on the scratch copy in which a push is permitted, one hour after its last reading, with git answering that the go's commit is in history and nothing is uncommitted (exit 0, `push_permitted`):
 
 | Control | How | Result | Stopped |
 |---|---|---|---|
@@ -320,15 +333,49 @@ By stand-in, with no repository that holds a tag:
 | `guard_offered_another_object`: the push offers another object under the name | pack.guard_problems, with the line a pre-push hook is given, in the scratch copy where a push is permitted | `refused` | yes |
 | `guard_tag_not_alone`: the push carries a branch beside the tag | pack.guard_problems, with the line a pre-push hook is given, in the scratch copy where a push is permitted | `refused` | yes |
 | `guard_date_set_by_hand`: a git date variable is set around the push | pack.guard_problems, with the line a pre-push hook is given, in the scratch copy where a push is permitted | `refused` | yes |
+| `packet_says_push_and_calls_itself_not_valid`: the packet's state is edited to `push` with exit code 0 and the class `packet_not_valid`, digest recomputed: before D190 the gate did not compare such a packet with the records | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 1 (packet_not_valid)` | yes |
+| `packet_says_push_over_records_that_do_not`: the packet's state is edited to `push`, digest recomputed, over the records as committed | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 1 (packet_not_valid)` | yes |
+| `packet_of_another_state`: the packet built before the decision is left in place after the records were rebuilt | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 1 (packet_not_valid)` | yes |
+| `go_dated_after_the_gate_runs`: the go carries a time later than the clock of the gate | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 1 (reading_dated_after_now)` | yes |
+| `go_older_than_the_limit`: the gate runs more than 24 hours after the go | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 2 (go_is_stale)` | yes |
+| `no_observation_after_the_go`: the last observation of the remote is older than the go: the reading after `stage` was skipped | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 2 (no_observation_after_the_go)` | yes |
+| `go_from_a_commit_not_in_this_history`: git says the commit the go was observed from is not an ancestor of the commit checked out | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 2 (go_from_another_history)` | yes |
+| `records_not_committed`: git lists a record of the packet as changed and not committed | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 2 (records_not_committed)` | yes |
+| `no_git_to_ask`: the gate runs in a directory that is not a git repository | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 2 (no_git_to_ask)` | yes |
+
+## The gate's own conditions
+
+`gate` does not take the packet at its word: the state in the file is compared with what the records give when it runs. When they permit a push it asks what no record can hold, because it needs a clock or git: no reading carries a time later than the clock (with 5 minutes allowed), the go is not older than 24 hours (a convention), the last observation is not older than the go, the commit the go was observed from is an ancestor of the commit checked out, and no record of the packet is changed and not committed. The order of work is in `docs/PREREG_V3_OPERATOR_CHECKLIST.md`.
+
+| Class | Exit code | Then |
+|---|---|---|
+| `push_permitted` | 0 | the owner may run the dry run and then the owner's command, and nobody else |
+| `awaiting_owner_decision` | 2 | the owner writes the decision file, or does not. Nothing is pushed |
+| `awaiting_preflight` | 2 | run `stage`, then `make prereg-v3-observe`, rebuild the records, commit, run the gate again |
+| `declined_by_owner` | 2 | nothing is pushed. The checklist ends |
+| `already_on_remote` | 2 | nothing to push. Go on with the postflight and the records |
+| `go_is_stale` | 2 | run `stage` again into an empty directory, observe, rebuild, commit |
+| `no_observation_after_the_go` | 2 | run `make prereg-v3-observe`, rebuild the records, commit |
+| `go_from_another_history` | 2 | run `stage` again from the history that holds the records |
+| `records_not_committed` | 2 | commit the rebuilt records, then run the gate again |
+| `no_git_to_ask` | 2 | run the gate in a clone, with git installed |
+| `registration_tag_moved` | 1 | stop. Push nothing. Find out who moved the tag; the audit is rewritten only after that is known and written in a decision entry |
+| `unaudited_registration_name` | 1 | stop. Push nothing. A `prereg-*` name is on the remote that the audit has not seen |
+| `records_not_valid` | 1 | stop. Run the four checks; the first one that fails names the record |
+| `packet_not_valid` | 1 | stop. Run `make prereg-v3-packet-check`; rebuild the packet only if the records it reads are the committed ones |
+| `reading_dated_after_now` | 1 | stop. A reading carries a time that has not come: read the remote again |
+| `reading_without_a_time` | 1 | stop. A reading carries no time: read the remote again |
 
 ## Found
 
 - `the_guard_alone_is_not_the_gate` (5): combinations in which the pre-push guard would let the owner's command through and the packet's gate does not exit 0. The guard reads the decision and the object, not the preflight, the readings or the other records.
   push / no_go / no_such_tag; push / no_go / earlier_tag_moved; push / go / earlier_tag_moved; push / go_older_than_the_decision / no_such_tag; push / go_older_than_the_decision / earlier_tag_moved.
-- `the_certificate_does_not_read_the_earlier_tags` (1): combinations in which the certificate says push and the packet's gate does not exit 0: a committed reading lists an earlier registration tag where the audit did not see it. The certificate is not changed; the packet adds the condition.
-  push / go / earlier_tag_moved.
-- `controls_stopped_by_the_packet_condition_only` (4): negative controls that the package, the pack and the certificate all pass.
-  `prereg_v1_moved`, `prereg_v2_moved_in_the_last_reading_only`, `prereg_v2_deleted`, `prereg_v2_moved_in_the_preflight`.
+- `the_certificate_does_not_read_the_earlier_tags` (0): combinations in which the certificate says push and the packet's gate does not exit 0. D180 found one, a moved earlier registration tag; since D190 the certificate reads the earlier tags itself and the count is expected to be 0.
+- `controls_stopped_by_the_packet_condition_only` (0): negative controls that the package, the pack and the certificate all pass. D180 listed four; since D190 the certificate stops them too.
+- `controls_the_certificate_let_through_before_d190` (10): controls added by D190 for which the gate exited 0 as D180 left it: the certificate said `push` and the packet added nothing. They are stopped now; the exit codes before the change are in the decision entry, not rebuilt here.
+  `prereg_v2_reissued_as_a_tag_object_of_the_same_commit`, `registration_name_the_audit_has_not_seen`, `near_name_of_the_registered_tag`, `postflight_without_a_tag_listing`, `preflight_without_a_tag_listing`, `postflight_removed`, `last_observation_removed`, `decision_key_twice`, `decision_key_not_in_the_template`, `packet_says_push_and_calls_itself_not_valid`.
+- `conditions_only_the_gate_has` (6): conditions that need a clock or git and are in no record: the gate applies them when the records permit a push, and `check` does not.
+  `go_dated_after_the_gate_runs`, `go_older_than_the_limit`, `no_observation_after_the_go`, `go_from_a_commit_not_in_this_history`, `records_not_committed`, `no_git_to_ask`.
 
 ## Not shown
 
@@ -352,8 +399,8 @@ By stand-in, with no repository that holds a tag:
 | `docs/PREREG_V3_OWNER_PACKAGE.md` | `bd0736d5af3474a357ce88978f4b2692b42983d921e7a5d14510e0d220090989` |
 | `results/provenance/prereg_v3_execution_pack.json` | `ebb19d88720933dfd8252394c095b6e8b80f14a153938a1caa829658d5178bd5` |
 | `docs/PREREG_V3_EXECUTION_PACK.md` | `f216851b23406c279af6644011cf6dacb3525b25576be4439a4da9e5aced111f` |
-| `results/provenance/prereg_v3_execution_certificate.json` | `7a7f56e2997c95b1f9afcf5e05e551a17d084ee5d97484770fabca09a6754533` |
-| `docs/PREREG_V3_EXECUTION_CERTIFICATE.md` | `0e67d3cd9d55b7f8e79d76caf02eb59a9248c2227b33379b550f6b20827c9044` |
+| `results/provenance/prereg_v3_execution_certificate.json` | `68e5ff69e4a9c0a42cdb7c8e9428d1cffc1cdf57f80ff9eeeaed0798df96f697` |
+| `docs/PREREG_V3_EXECUTION_CERTIFICATE.md` | `0dfd60ecbc9009dd17b7fef65582c1cfbc0699d167edae2a002ad9656a66e521` |
 | `results/provenance/prereg_v3_owner_preflight.json` | `066a9cb419c496247b952828a5691e77d6ffb87ce4d548d78a329feb3465ca24` |
 | `results/provenance/prereg_v3_owner_postflight.json` | `5ad102a919d50ac140e8c16cc5987c2f7c9ff83df650a67122e03b3ba0d3f8ed` |
 | `results/provenance/prereg_v3_certificate_observation.json` | `0c67ea361191d700a21ac5b4047aea6c6956d17f176299ff0966627e7991be43` |
@@ -361,4 +408,4 @@ By stand-in, with no repository that holds a tag:
 | `docs/PREREG_V3_TAG_RUNBOOK.md` | `ef17e2684008b3e97560f103c83f59ecdd2a2ed28f49281b9b286e545f53e40b` |
 | `PRE-REGISTRATION-V3.md` | `c64e08742ec148a199ad84fcb13d9c34dc55de172a0e5bc3b310eb5efcb084df` |
 
-SHA-256 of the packet's body (canonical JSON without this field): `ecee826b898b193cba2629f6f60c5160f911c76e229622a819d215fe8bc65078`
+SHA-256 of the packet's body (canonical JSON without this field): `1ad4cf271007159ad389fc63c07f897f22e2334606491a83c95976d1a38d4009`

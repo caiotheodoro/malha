@@ -1,0 +1,2656 @@
+{
+ "cell": {
+  "agent": "agent_v2_fixed+glm-flash",
+  "bootstrap": {
+   "n_resamples": 10000,
+   "seed": 11
+  },
+  "floor": "ocr_rules_book4",
+  "fp_rework_brl": "250",
+  "n_worlds": 30,
+  "noise": "clean",
+  "pool": "v22_subtle",
+  "profile": "neutral",
+  "scorer_mode": "permissive",
+  "tolerant_floor": "ocr_rules_book4_datetol"
+ },
+ "convention": "Delta = EL(a) - EL(b), BRL per world, a the floor and b the agent: positive means the agent is cheaper. Exposure of a defect = the loss of missing it alone under the primary profile",
+ "d150_fields_read": {
+  "parser_term_over_registered_margin": {
+   "ci95": [
+    0.8658939486491898,
+    1.7879340148142733
+   ],
+   "point": 1.1233533575933694,
+   "share_of_resamples_at_least_one": 0.7736773677367736
+  }
+ },
+ "d150_terms_reproduced": [
+  "parser_term",
+  "registered_margin",
+  "residual",
+  "residual_false_positives",
+  "residual_recall_other",
+  "residual_recall_semantic",
+  "residual_recall_surface_form"
+ ],
+ "factorial": {
+  "cells": {
+   "frozen|as_run": {
+    "ci95": [
+     3481.106333333333,
+     11841.461666666666
+    ],
+    "ci95_bca": [
+     3779.575,
+     12222.155333333332
+    ],
+    "ci95_stratified": [
+     4617.287333333333,
+     10087.921
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 12,
+    "n_b_cheaper": 18,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 0.000999900009999,
+    "point": 7513.774666666666,
+    "sign_test_p": 0.361594608053565
+   },
+   "frozen|credited": {
+    "ci95": [
+     -4344.619333333333,
+     5643.102666666667
+    ],
+    "ci95_bca": [
+     -4053.749666666667,
+     5976.704
+    ],
+    "ci95_stratified": [
+     -3067.758666666667,
+     3948.6440000000002
+    ],
+    "decision": "not_resolved",
+    "n_a_cheaper": 18,
+    "n_b_cheaper": 11,
+    "n_strata": 7,
+    "n_tied": 1,
+    "n_worlds": 30,
+    "perm_p": 0.8363163683631637,
+    "point": 545.4196666666667,
+    "sign_test_p": 0.26493089646101
+   },
+   "tolerant|as_run": {
+    "ci95": [
+     -3454.811,
+     1189.8906666666667
+    ],
+    "ci95_bca": [
+     -4204.919666666667,
+     873.7773333333333
+    ],
+    "ci95_stratified": [
+     -3150.7093333333332,
+     865.3763333333334
+    ],
+    "decision": "not_resolved",
+    "n_a_cheaper": 18,
+    "n_b_cheaper": 11,
+    "n_strata": 7,
+    "n_tied": 1,
+    "n_worlds": 30,
+    "perm_p": 0.5064493550644935,
+    "point": -926.8493333333333,
+    "sign_test_p": 0.26493089646101
+   },
+   "tolerant|credited": {
+    "ci95": [
+     -11100.963666666667,
+     -4953.261333333333
+    ],
+    "ci95_bca": [
+     -11519.357666666667,
+     -5230.991
+    ],
+    "ci95_stratified": [
+     -10792.343333333332,
+     -5191.276666666667
+    ],
+    "decision": "opposite_direction",
+    "n_a_cheaper": 26,
+    "n_b_cheaper": 0,
+    "n_strata": 7,
+    "n_tied": 4,
+    "n_worlds": 30,
+    "perm_p": 9.999000099990002e-05,
+    "point": -7895.204333333333,
+    "sign_test_p": 2.9802322387695312e-08
+   }
+  },
+  "components": {
+   "interaction_by_world": {
+    "largest_absolute": "0.00",
+    "n_worlds": 30,
+    "n_worlds_zero": 30
+   },
+   "order_of_attribution": {
+    "n_worlds": 30,
+    "n_worlds_date_component_same_in_both_orders": 30,
+    "n_worlds_semantic_component_same_in_both_orders": 30,
+    "what": "each component taken first and taken second; equal in a world exactly when the interaction is zero there"
+   },
+   "remainder_parts": {
+    "false_positives": {
+     "ci95": [
+      -483.3333333333333,
+      -275.0
+     ],
+     "ci95_bca": [
+      -500.0,
+      -283.3333333333333
+     ],
+     "ci95_stratified": [
+      -466.6666666666667,
+      -283.3333333333333
+     ],
+     "decision": "opposite_direction",
+     "n_a_cheaper": 24,
+     "n_b_cheaper": 0,
+     "n_strata": 7,
+     "n_tied": 6,
+     "n_worlds": 30,
+     "perm_p": 9.999000099990002e-05,
+     "point": -375.0,
+     "sign_test_p": 1.1920928955078125e-07
+    },
+    "recall_classes_not_reworded": {
+     "ci95": [
+      -4052.467,
+      -72.94766666666666
+     ],
+     "ci95_bca": [
+      -5233.380999999999,
+      -516.7126666666667
+     ],
+     "ci95_stratified": [
+      -3501.9776666666667,
+      -589.6603333333333
+     ],
+     "decision": "opposite_direction",
+     "n_a_cheaper": 4,
+     "n_b_cheaper": 0,
+     "n_strata": 7,
+     "n_tied": 26,
+     "n_worlds": 30,
+     "perm_p": 0.12708729127087293,
+     "point": -1804.351,
+     "sign_test_p": 0.125
+    },
+    "recall_date_class": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci95_bca": null,
+     "ci95_stratified": [
+      0.0,
+      0.0
+     ],
+     "decision": "not_resolved",
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 0,
+     "n_strata": 7,
+     "n_tied": 30,
+     "n_worlds": 30,
+     "perm_p": 1.0,
+     "point": 0.0,
+     "sign_test_p": null
+    },
+    "recall_semantic_classes_less_credit": {
+     "ci95": [
+      -8426.102333333334,
+      -3302.787333333333
+     ],
+     "ci95_bca": [
+      -8703.624333333333,
+      -3494.118
+     ],
+     "ci95_stratified": [
+      -8133.676333333334,
+      -3512.7033333333334
+     ],
+     "decision": "opposite_direction",
+     "n_a_cheaper": 20,
+     "n_b_cheaper": 0,
+     "n_strata": 7,
+     "n_tied": 10,
+     "n_worlds": 30,
+     "perm_p": 9.999000099990002e-05,
+     "point": -5715.8533333333335,
+     "sign_test_p": 1.9073486328125e-06
+    }
+   },
+   "terms": {
+    "date_format": {
+     "ci95": [
+      4939.515,
+      12138.596
+     ],
+     "ci95_bca": [
+      5168.694666666666,
+      12442.320666666667
+     ],
+     "ci95_stratified": [
+      6912.247666666666,
+      10072.529333333334
+     ],
+     "decision": "supported_direction",
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 15,
+     "n_strata": 7,
+     "n_tied": 15,
+     "n_worlds": 30,
+     "perm_p": 0.00019998000199980003,
+     "point": 8440.624,
+     "sign_test_p": 6.103515625e-05
+    },
+    "interaction": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci95_bca": null,
+     "ci95_stratified": [
+      0.0,
+      0.0
+     ],
+     "decision": "not_resolved",
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 0,
+     "n_strata": 7,
+     "n_tied": 30,
+     "n_worlds": 30,
+     "perm_p": 1.0,
+     "point": 0.0,
+     "sign_test_p": null
+    },
+    "remainder": {
+     "ci95": [
+      -11100.963666666667,
+      -4953.261333333333
+     ],
+     "ci95_bca": [
+      -11519.357666666667,
+      -5230.991
+     ],
+     "ci95_stratified": [
+      -10792.343333333332,
+      -5191.276666666667
+     ],
+     "decision": "opposite_direction",
+     "n_a_cheaper": 26,
+     "n_b_cheaper": 0,
+     "n_strata": 7,
+     "n_tied": 4,
+     "n_worlds": 30,
+     "perm_p": 9.999000099990002e-05,
+     "point": -7895.204333333333,
+     "sign_test_p": 2.9802322387695312e-08
+    },
+    "semantic_lexicon": {
+     "ci95": [
+      4639.008,
+      9500.367
+     ],
+     "ci95_bca": [
+      4854.351333333334,
+      9734.608666666667
+     ],
+     "ci95_stratified": [
+      4877.586666666667,
+      9227.875666666667
+     ],
+     "decision": "supported_direction",
+     "n_a_cheaper": 0,
+     "n_b_cheaper": 30,
+     "n_strata": 7,
+     "n_tied": 0,
+     "n_worlds": 30,
+     "perm_p": 9.999000099990002e-05,
+     "point": 6968.355,
+     "sign_test_p": 1.862645149230957e-09
+    }
+   },
+   "what": "per world and exactly: registered margin = date_format + semantic_lexicon + interaction + remainder. date_format = margin(frozen, as run) - margin(tolerant, as run), the D150 parser term; semantic_lexicon = margin(frozen, as run) - margin(frozen, credited); interaction = the difference of the two differences; remainder = margin(tolerant, credited), the agent against a floor with both repairs"
+  },
+  "controls": {
+   "semantic_credit": {
+    "credited_per_world": 6968.355,
+    "exposure_per_world": 6968.355,
+    "found_by_the_frozen_floor": 0,
+    "missed_exposure_per_world": 6968.355,
+    "reworded_semantic_defects": 45
+   },
+   "tolerant_floor_differs_on_date_defects_only": {
+    "defects_not_of_the_date_class": 60,
+    "of_which_found_differently_by_the_two_floors": 0,
+    "worlds": 30,
+    "worlds_with_the_same_false_positive_count": 30
+   }
+  },
+  "floor_loss_to_the_rewording": {
+   "date_share": {
+    "ci95": [
+     0.3868443442093281,
+     0.6884577701242965
+    ],
+    "n_resamples": 10000,
+    "n_resamples_denominator_not_positive": 0,
+    "point": 0.5477730873667879,
+    "share_of_resamples_above_one_half": 0.7251,
+    "share_of_resamples_at_least_one": 0.0
+   },
+   "total": {
+    "ci95": [
+     11567.336666666666,
+     19402.756
+    ],
+    "ci95_bca": [
+     11791.099333333334,
+     19688.435333333335
+    ],
+    "ci95_stratified": [
+     12950.548333333334,
+     18002.363666666668
+    ],
+    "decision": "supported_direction",
+    "n_a_cheaper": 0,
+    "n_b_cheaper": 30,
+    "n_strata": 7,
+    "n_tied": 0,
+    "n_worlds": 30,
+    "perm_p": 9.999000099990002e-05,
+    "point": 15408.979,
+    "sign_test_p": 1.862645149230957e-09
+   },
+   "what": "date_format + semantic_lexicon: what the two repairs together give back to the floor; and the date component's share of it"
+  },
+  "levels": {
+   "date": {
+    "as_run": "ocr_rules_book4",
+    "repaired": "ocr_rules_book4_datetol",
+    "status": "measured (D065 rows)"
+   },
+   "semantic": {
+    "arms_with_rows_in_the_h5_cell": [
+     "agent_v2_fixed+glm-flash",
+     "file_as_is",
+     "flag_everything",
+     "malha_rules",
+     "malha_rules_book4",
+     "ocr_rules",
+     "ocr_rules_book4",
+     "ocr_rules_book4_datetol",
+     "ocr_rules_book4_datetol_anyday",
+     "ocr_rules_book4_deskew",
+     "ocr_rules_book4_reocr",
+     "ocr_rules_deskew",
+     "ocr_rules_reocr"
+    ],
+    "as_run": "the frozen floor's findings on the reworded semantic classes",
+    "credited": "exposure of each missed reworded semantic defect times the frozen floor's recall on its class under the original wording",
+    "frozen_floor_recall_original_wording_by_class": {
+     "expense_personal_mixed": "1",
+     "scan_ineligible_credit_desc": "1",
+     "scan_personal_expense": "1"
+    },
+    "original_pool": {
+     "n_worlds": 60,
+     "noise": "clean",
+     "pool": "v22"
+    },
+    "status": "assumed reference level; no rule repaired for the rewording exists"
+   }
+  },
+  "what": "two repairs of the floor, crossed. Date: the D065 tolerant floor as it ran (measured). Semantic: the floor credited with each reworded semantic defect it missed, at the recall the frozen floor had on that class under the original wording (companion cell), with no false positive added. The semantic level is a reference level under that assumption, not an arm"
+ },
+ "framing": {
+  "declared_after_the_first_build": true,
+  "level_for_licensed_share_of_resamples": 0.975,
+  "sentences": [
+   {
+    "declared": "point_only",
+    "id": "parser_term_is_the_whole_margin",
+    "reads": [
+     "d150_fields_read.parser_term_over_registered_margin"
+    ],
+    "sentence": "The parser term is at least as large as the registered margin.",
+    "status": "point_only"
+   },
+   {
+    "declared": "contradicted_under_reference_level",
+    "id": "margin_rests_on_the_parser_alone",
+    "reads": [
+     "factorial.cells.frozen|credited",
+     "factorial.cells.tolerant|as_run"
+    ],
+    "sentence": "The registered margin rests on the date parser alone: repair anything else of the floor and the margin is still resolved.",
+    "status": "contradicted_under_reference_level"
+   },
+   {
+    "declared": "licensed",
+    "id": "agent_recovers_semantic_exposure_the_frozen_floor_does_not",
+    "reads": [
+     "factorial.controls.semantic_credit",
+     "semantic_repair_sweep.series.semantic_slice.grid[0]"
+    ],
+    "sentence": "In this cell the agent recovers reworded semantic exposure that the frozen floor does not.",
+    "status": "licensed"
+   },
+   {
+    "declared": "not_measured",
+    "id": "agent_has_a_semantic_advantage_over_a_repaired_rule",
+    "reads": [
+     "factorial.levels.semantic.status",
+     "semantic_repair_sweep.series.semantic_slice.break_even_rho"
+    ],
+    "sentence": "The agent has a semantic advantage over a keyword rule repaired for the rewording.",
+    "status": "not_measured"
+   },
+   {
+    "declared": "contradicted_under_reference_level",
+    "id": "agent_beats_the_floor_with_both_repairs",
+    "reads": [
+     "factorial.cells.tolerant|credited"
+    ],
+    "sentence": "The agent is cheaper than a floor that parses the new stamp and keeps the semantic recall it had under the original wording.",
+    "status": "contradicted_under_reference_level"
+   },
+   {
+    "declared": "licensed",
+    "id": "components_add_up_without_interaction",
+    "reads": [
+     "factorial.components.interaction_by_world",
+     "factorial.components.order_of_attribution"
+    ],
+    "sentence": "The date-format component and the semantic component add up; there is no interaction term in BRL, and the order of attribution does not matter.",
+    "status": "licensed"
+   },
+   {
+    "declared": "not_shown",
+    "id": "date_defect_changes_what_the_agent_recovers_on_semantics",
+    "reads": [
+     "world_level_interaction.terms.semantic_slice",
+     "world_level_interaction.terms.residual_recall_semantic",
+     "world_level_interaction.agent_recall"
+    ],
+    "sentence": "A date defect in the world changes what the agent recovers on the semantic classes.",
+    "status": "not_shown"
+   },
+   {
+    "declared": "depends_on_weighting",
+    "id": "semantic_recall_drop_exceeds_the_pool_difference",
+    "reads": [
+     "wording_by_kind.agent.change_less_the_change_of_the_classes_not_reworded.semantic"
+    ],
+    "sentence": "The agent's semantic recall is lower under the rewording by more than its recall on the classes that were not reworded differs between the two pools.",
+    "status": "depends_on_weighting"
+   },
+   {
+    "declared": "point_only",
+    "id": "rewording_cost_the_floor_more_through_the_date_stamp",
+    "reads": [
+     "factorial.floor_loss_to_the_rewording.date_share"
+    ],
+    "sentence": "The rewording cost the frozen floor more through the date stamp than through the wording of the semantic classes.",
+    "status": "point_only"
+   }
+  ],
+  "statuses": {
+   "contradicted_under_reference_level": "under the assumed semantic reference level the fields say the opposite; the level is an assumption, so this is a bound and not a measurement",
+   "depends_on_weighting": "one weighting of the defects says so and the other does not",
+   "licensed": "the fields say so, with the interval or the count the sentence needs",
+   "not_licensed": "the fields say otherwise",
+   "not_measured": "no committed row measures it; the nearest bound is named",
+   "not_shown": "the fields do not resolve it either way at this size",
+   "point_only": "the point says so; the interval or the resamples do not all say so"
+  }
+ },
+ "generated_by": "scripts/posthoc_h5_interaction.py",
+ "guard_sensitivity": {
+  "by_group": {
+   "absent or malformed": {
+    "accepted": 0,
+    "mutations": 8,
+    "requires_rewording": 8
+   },
+   "reading flips": {
+    "accepted": 0,
+    "mutations": 26,
+    "requires_rewording": 26
+   },
+   "tolerated": {
+    "accepted": 8,
+    "mutations": 8,
+    "requires_rewording": 0
+   }
+  },
+  "every_mutation_as_declared": true,
+  "expectations_declared_after_the_first_build": true,
+  "guards_without_a_single_field_mutation_that_stops_them": [],
+  "mutations": [
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared",
+     "no_interaction_in_any_world"
+    ],
+    "id": "interaction_not_zero_in_one_world",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "components_add_up_without_interaction": "not_licensed"
+    },
+    "what": "the interaction is not zero in one world"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "no_interaction_in_any_world"
+    ],
+    "id": "date_component_depends_on_order_in_one_world",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the date component differs between the two orders of attribution in one world"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "tolerant_floor_differs_on_date_defects_only"
+    ],
+    "id": "tolerant_floor_finds_one_other_defect_differently",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the two floors differ on one defect outside the date class"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "tolerant_floor_differs_on_date_defects_only"
+    ],
+    "id": "tolerant_floor_adds_a_false_positive_in_one_world",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the two floors have different false-positive counts in one world"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "parser_term_zero_without_date_defect"
+    ],
+    "id": "parser_term_not_zero_in_a_world_without_date_defect",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the parser term is not zero in one world without a date defect"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared",
+     "semantic_credit_is_the_whole_missed_exposure"
+    ],
+    "id": "frozen_floor_finds_one_reworded_semantic_defect",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "agent_recovers_semantic_exposure_the_frozen_floor_does_not": "not_shown"
+    },
+    "what": "the frozen floor finds one reworded semantic defect"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "either_repair_alone_leaves_the_margin_unresolved",
+     "framing_statuses_as_declared"
+    ],
+    "id": "margin_survives_the_semantic_credit",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "margin_rests_on_the_parser_alone": "licensed"
+    },
+    "what": "the margin with the semantic credit alone still reads for the agent"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "either_repair_alone_leaves_the_margin_unresolved",
+     "framing_statuses_as_declared"
+    ],
+    "id": "residual_reads_for_the_agent",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "margin_rests_on_the_parser_alone": "not_licensed"
+    },
+    "what": "the margin with the date repair alone still reads for the agent"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "both_repairs_read_against_the_agent",
+     "framing_statuses_as_declared"
+    ],
+    "id": "both_repairs_unresolved",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "agent_beats_the_floor_with_both_repairs": "not_shown"
+    },
+    "what": "the remainder after both repairs is not resolved"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "both_repairs_read_against_the_agent",
+     "framing_statuses_as_declared"
+    ],
+    "id": "both_repairs_for_the_agent",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "agent_beats_the_floor_with_both_repairs": "licensed"
+    },
+    "what": "the remainder after both repairs reads for the agent"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "semantic_lexicon_component_positive"
+    ],
+    "id": "semantic_lexicon_component_unresolved",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the semantic-lexicon component's interval includes zero"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "date_share_interval_includes_one_half"
+    ],
+    "id": "date_share_lower_end_at_one_half",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the lower end of the date component's share is one half"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "date_share_interval_includes_one_half",
+     "framing_statuses_as_declared"
+    ],
+    "id": "date_share_resolved_above_one_half",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "rewording_cost_the_floor_more_through_the_date_stamp": "licensed"
+    },
+    "what": "the whole interval of the date component's share is above one half"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared"
+    ],
+    "id": "date_share_point_at_one_half",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "rewording_cost_the_floor_more_through_the_date_stamp": "not_licensed"
+    },
+    "what": "the date component is exactly half of the floor's loss"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "margin_break_even_interval_includes_one"
+    ],
+    "id": "margin_break_even_upper_end_at_one",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the upper end of the margin's break-even share is one"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "slice_break_even_upper_end_below_one_half"
+    ],
+    "id": "slice_break_even_upper_end_at_one_half",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the upper end of the semantic slice's break-even share is one half"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared"
+    ],
+    "id": "semantic_slice_not_resolved_as_run",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "agent_recovers_semantic_exposure_the_frozen_floor_does_not": "not_shown"
+    },
+    "what": "the semantic slice at no credit is not resolved"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared",
+     "world_level_semantic_differences_unresolved"
+    ],
+    "id": "world_level_semantic_slice_resolved",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "date_defect_changes_what_the_agent_recovers_on_semantics": "licensed"
+    },
+    "what": "the semantic slice differs between worlds with and without a date defect"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared",
+     "world_level_semantic_differences_unresolved"
+    ],
+    "id": "world_level_semantic_recall_by_count_resolved",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "date_defect_changes_what_the_agent_recovers_on_semantics": "licensed"
+    },
+    "what": "the agent's semantic recall by count differs between the halves"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "world_level_semantic_differences_unresolved"
+    ],
+    "id": "world_level_residual_resolved",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the residual differs between the halves"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "control_classes_recall_unchanged"
+    ],
+    "id": "control_classes_recall_differs_by_count",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the agent's recall on the classes not reworded differs between the pools, by count"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared",
+     "semantic_drop_less_control_by_count_below_zero"
+    ],
+    "id": "semantic_drop_less_control_by_count_unresolved",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "semantic_recall_drop_exceeds_the_pool_difference": "not_shown"
+    },
+    "what": "the semantic recall change less the control's, by count, is not resolved"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared",
+     "semantic_drop_less_control_by_exposure_unresolved"
+    ],
+    "id": "semantic_drop_less_control_by_exposure_resolved",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "semantic_recall_drop_exceeds_the_pool_difference": "licensed"
+    },
+    "what": "the semantic recall change less the control's, by exposure, excludes zero"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "semantic_drop_less_control_by_exposure_unresolved"
+    ],
+    "id": "semantic_drop_less_control_by_exposure_point_at_zero",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the semantic recall change less the control's, by exposure, has a zero point"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared"
+    ],
+    "id": "parser_share_reaches_one_in_every_resample",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "parser_term_is_the_whole_margin": "licensed"
+    },
+    "what": "D150's parser share is at least one in every resample"
+   },
+   {
+    "as_declared": true,
+    "group": "reading flips",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared"
+    ],
+    "id": "parser_share_point_below_one",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "parser_term_is_the_whole_margin": "not_licensed"
+    },
+    "what": "D150's parser share has a point half way from one half to one"
+   },
+   {
+    "as_declared": true,
+    "group": "tolerated",
+    "guards_that_do_not_hold": [],
+    "id": "every_cell_point_halved",
+    "outcome": "accepted",
+    "sentences_whose_status_changes": {},
+    "what": "the point of every cell of the factorial at half its size; readings unchanged"
+   },
+   {
+    "as_declared": true,
+    "group": "tolerated",
+    "guards_that_do_not_hold": [],
+    "id": "one_more_world_read_like_the_others",
+    "outcome": "accepted",
+    "sentences_whose_status_changes": {},
+    "what": "one more world, with a zero interaction and the same order of attribution"
+   },
+   {
+    "as_declared": true,
+    "group": "tolerated",
+    "guards_that_do_not_hold": [],
+    "id": "date_share_point_half_way_to_one_half",
+    "outcome": "accepted",
+    "sentences_whose_status_changes": {},
+    "what": "the date share's point half as far above one half"
+   },
+   {
+    "as_declared": true,
+    "group": "tolerated",
+    "guards_that_do_not_hold": [],
+    "id": "world_level_false_positive_difference_unresolved",
+    "outcome": "accepted",
+    "sentences_whose_status_changes": {},
+    "what": "the false-positive difference between the halves is not resolved (a field with no guard)"
+   },
+   {
+    "as_declared": true,
+    "group": "tolerated",
+    "guards_that_do_not_hold": [],
+    "id": "world_level_other_recall_resolved",
+    "outcome": "accepted",
+    "sentences_whose_status_changes": {},
+    "what": "the agent's recall on the classes not reworded differs between the halves (a field with no guard)"
+   },
+   {
+    "as_declared": true,
+    "group": "tolerated",
+    "guards_that_do_not_hold": [],
+    "id": "date_class_recall_change_resolved",
+    "outcome": "accepted",
+    "sentences_whose_status_changes": {},
+    "what": "the agent's recall on the date class is resolved higher under the rewording (a field with no guard)"
+   },
+   {
+    "as_declared": true,
+    "group": "tolerated",
+    "guards_that_do_not_hold": [],
+    "id": "sweep_thresholds_moved_one_step",
+    "outcome": "accepted",
+    "sentences_whose_status_changes": {},
+    "what": "the grid values at which the margin and the residual change reading moved (fields with no guard)"
+   },
+   {
+    "as_declared": true,
+    "group": "tolerated",
+    "guards_that_do_not_hold": [],
+    "id": "limits_edited",
+    "outcome": "accepted",
+    "sentences_whose_status_changes": {},
+    "what": "a limit appended"
+   },
+   {
+    "as_declared": true,
+    "group": "absent or malformed",
+    "guards_that_do_not_hold": [
+     "both_repairs_read_against_the_agent",
+     "control_classes_recall_unchanged",
+     "date_share_interval_includes_one_half",
+     "either_repair_alone_leaves_the_margin_unresolved",
+     "framing_statuses_as_declared",
+     "margin_break_even_interval_includes_one",
+     "no_interaction_in_any_world",
+     "parser_term_zero_without_date_defect",
+     "semantic_credit_is_the_whole_missed_exposure",
+     "semantic_drop_less_control_by_count_below_zero",
+     "semantic_drop_less_control_by_exposure_unresolved",
+     "semantic_lexicon_component_positive",
+     "slice_break_even_upper_end_below_one_half",
+     "tolerant_floor_differs_on_date_defects_only",
+     "world_level_semantic_differences_unresolved"
+    ],
+    "id": "empty_artifact",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "agent_beats_the_floor_with_both_repairs": "unreadable",
+     "agent_recovers_semantic_exposure_the_frozen_floor_does_not": "unreadable",
+     "components_add_up_without_interaction": "unreadable",
+     "date_defect_changes_what_the_agent_recovers_on_semantics": "unreadable",
+     "margin_rests_on_the_parser_alone": "unreadable",
+     "parser_term_is_the_whole_margin": "unreadable",
+     "rewording_cost_the_floor_more_through_the_date_stamp": "unreadable",
+     "semantic_recall_drop_exceeds_the_pool_difference": "unreadable"
+    },
+    "what": "an artifact with no field at all"
+   },
+   {
+    "as_declared": true,
+    "group": "absent or malformed",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared",
+     "no_interaction_in_any_world"
+    ],
+    "id": "no_world",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "components_add_up_without_interaction": "not_licensed"
+    },
+    "what": "the interaction counts no world: 'zero in every world' would hold over nothing"
+   },
+   {
+    "as_declared": true,
+    "group": "absent or malformed",
+    "guards_that_do_not_hold": [
+     "parser_term_zero_without_date_defect"
+    ],
+    "id": "no_world_without_date_defect",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the control counts no world without a date defect"
+   },
+   {
+    "as_declared": true,
+    "group": "absent or malformed",
+    "guards_that_do_not_hold": [
+     "semantic_credit_is_the_whole_missed_exposure"
+    ],
+    "id": "no_original_recall",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {},
+    "what": "the frozen floor's recall under the original wording has no class"
+   },
+   {
+    "as_declared": true,
+    "group": "absent or malformed",
+    "guards_that_do_not_hold": [
+     "date_share_interval_includes_one_half",
+     "framing_statuses_as_declared"
+    ],
+    "id": "date_share_interval_undefined",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "rewording_cost_the_floor_more_through_the_date_stamp": "unreadable"
+    },
+    "what": "the date share has no interval"
+   },
+   {
+    "as_declared": true,
+    "group": "absent or malformed",
+    "guards_that_do_not_hold": [
+     "both_repairs_read_against_the_agent",
+     "framing_statuses_as_declared"
+    ],
+    "id": "a_decision_in_another_case",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "agent_beats_the_floor_with_both_repairs": "not_shown"
+    },
+    "what": "the reading after both repairs is spelt with a capital"
+   },
+   {
+    "as_declared": true,
+    "group": "absent or malformed",
+    "guards_that_do_not_hold": [
+     "control_classes_recall_unchanged",
+     "framing_statuses_as_declared",
+     "semantic_drop_less_control_by_count_below_zero",
+     "semantic_drop_less_control_by_exposure_unresolved"
+    ],
+    "id": "wording_section_absent",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "semantic_recall_drop_exceeds_the_pool_difference": "unreadable"
+    },
+    "what": "the `wording_by_kind` section is absent"
+   },
+   {
+    "as_declared": true,
+    "group": "absent or malformed",
+    "guards_that_do_not_hold": [
+     "framing_statuses_as_declared",
+     "no_interaction_in_any_world"
+    ],
+    "id": "a_count_written_as_text",
+    "outcome": "requires_rewording",
+    "sentences_whose_status_changes": {
+     "components_add_up_without_interaction": "not_licensed"
+    },
+    "what": "the number of worlds with a zero interaction is a string of the same digits"
+   }
+  ],
+  "sentences_whose_status_no_field_can_move": [
+   "agent_has_a_semantic_advantage_over_a_repaired_rule"
+  ],
+  "sentences_without_a_mutation_that_moves_their_status": [
+   "agent_has_a_semantic_advantage_over_a_repaired_rule"
+  ],
+  "what": "the artifact edited in one place, in memory; the guards and the framing read on the result. A mutation that stops a guard is a build that writes nothing until a new dated entry states the new reading; one that stops none is accepted and promotes nothing"
+ },
+ "guards": {
+  "kinds": {
+   "cell_fact": "an exact count over the defects or worlds of this cell; one defect or one world reading otherwise is enough to move it",
+   "interval_reading": "the reading of a resampled interval against zero; it moves when an end of the interval crosses zero",
+   "point_or_bound": "the sign of a point or an end of a ratio's interval against a stated threshold"
+  },
+  "report": [
+   {
+    "holds": true,
+    "id": "no_interaction_in_any_world",
+    "kind": "cell_fact",
+    "message": "the interaction is no longer zero in every world, or an order of attribution now matters"
+   },
+   {
+    "holds": true,
+    "id": "tolerant_floor_differs_on_date_defects_only",
+    "kind": "cell_fact",
+    "message": "the tolerant floor differs from the frozen floor outside the date class"
+   },
+   {
+    "holds": true,
+    "id": "parser_term_zero_without_date_defect",
+    "kind": "cell_fact",
+    "message": "the parser term is not zero in a world without a date defect"
+   },
+   {
+    "holds": true,
+    "id": "semantic_credit_is_the_whole_missed_exposure",
+    "kind": "cell_fact",
+    "message": "the frozen floor no longer finds every semantic defect under the original wording and none under the rewording"
+   },
+   {
+    "holds": true,
+    "id": "either_repair_alone_leaves_the_margin_unresolved",
+    "kind": "interval_reading",
+    "message": "the margin is no longer unresolved after either repair taken alone"
+   },
+   {
+    "holds": true,
+    "id": "both_repairs_read_against_the_agent",
+    "kind": "interval_reading",
+    "message": "the remainder after both repairs no longer reads against the agent"
+   },
+   {
+    "holds": true,
+    "id": "semantic_lexicon_component_positive",
+    "kind": "interval_reading",
+    "message": "the semantic-lexicon component no longer excludes zero"
+   },
+   {
+    "holds": true,
+    "id": "date_share_interval_includes_one_half",
+    "kind": "point_or_bound",
+    "message": "the date component's share of the floor's loss no longer has one half inside its interval"
+   },
+   {
+    "holds": true,
+    "id": "margin_break_even_interval_includes_one",
+    "kind": "point_or_bound",
+    "message": "the credited share at which the registered margin is zero no longer has one inside its interval"
+   },
+   {
+    "holds": true,
+    "id": "slice_break_even_upper_end_below_one_half",
+    "kind": "point_or_bound",
+    "message": "the credited share at which the semantic slice is zero no longer has its upper end below one half"
+   },
+   {
+    "holds": true,
+    "id": "world_level_semantic_differences_unresolved",
+    "kind": "interval_reading",
+    "message": "a world-level difference on the semantic terms or on the residual is now resolved"
+   },
+   {
+    "holds": true,
+    "id": "control_classes_recall_unchanged",
+    "kind": "interval_reading",
+    "message": "the agent's recall on the classes not reworded now differs between the pools"
+   },
+   {
+    "holds": true,
+    "id": "semantic_drop_less_control_by_count_below_zero",
+    "kind": "interval_reading",
+    "message": "the semantic recall change by count, less the control's, no longer excludes zero"
+   },
+   {
+    "holds": true,
+    "id": "semantic_drop_less_control_by_exposure_unresolved",
+    "kind": "interval_reading",
+    "message": "the semantic recall change by exposure, less the control's, is no longer unresolved with a negative point"
+   },
+   {
+    "holds": true,
+    "id": "framing_statuses_as_declared",
+    "kind": "cell_fact",
+    "message": "a framing sentence no longer has the status the entry states"
+   }
+  ],
+  "route": "A guard that does not hold means the decision entry of lane `h5-semantic-decomposition-deepening` states something this build no longer gives. Nothing is written. The readings stay post hoc either way and the registered H5 is not touched. The route is a new dated entry that states the new reading and changes the guard with it; `--no-guards` prints the summary and the guards that fail and writes nothing."
+ },
+ "inputs": {
+  "date_floor_counterfactual": {
+   "path": "results/v22/posthoc_date_floor/date_floor_counterfactual.json",
+   "sha256": "2b3471ea889df4252b0e80f508f3f651c039b04d477d3569ff99cbfc8802c196"
+  },
+  "date_floor_rows": {
+   "path": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+   "sha256": "2f37c42bb6792db3caaa3ad66f676ffa46ebe9289a3e406f7af507f2ab730c4b"
+  },
+  "episodes": {
+   "path": "results/v22/episodes_v22.jsonl",
+   "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a"
+  },
+  "h5_counterfactual": {
+   "path": "results/v22/posthoc_h5_counterfactual/h5_counterfactual.json",
+   "sha256": "12ec7ff4ede1734384590970c63cb8afbb921a0397f5359f3eafd5f909198903"
+  },
+  "h5_decomposition": {
+   "path": "results/v22/h5_decomposition.json",
+   "sha256": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0"
+  },
+  "h5_depth": {
+   "path": "results/v22/posthoc_h5_depth/h5_depth.json",
+   "sha256": "14993d01a8e9bd02f1ce7ff04ad25fa10f4dda39672e0b5a3cb8a3b7e4f2219c"
+  },
+  "registered_analysis": {
+   "path": "results/v22/registered_analysis.json",
+   "sha256": "7c0936e895fe01ba369e7564c7e6b1e33f5287f14fd87e557f9ae9bafdda004b"
+  }
+ },
+ "lane": "h5-semantic-decomposition-deepening",
+ "limits": [
+  "post hoc: every view was chosen after the registered result and D058/D065/D086/D126/D150/D159",
+  "one cell, clean scans, one agent arm, one episode per world, 30 worlds",
+  "the semantic level of the factorial and the whole sweep are arithmetic on the ledger: a floor credited with exposure it did not recover, with no false positive added. No rule repaired for the reworded semantics exists in the tree; a real one would find some defects and not others and would raise false positives, and neither is modelled",
+  "the credit is the frozen floor's recall under the original wording, measured on other worlds; it says what the floor did before the rewording, not what a repaired floor would do after it",
+  "the interaction is zero because the loss is a sum over defects and the two repairs touch different defects; that is a property of the scoring in this cell, checked world by world, and not a finding about agents",
+  "the world-level split is not randomised and each half is small; an interval that includes zero there is an absence of evidence at this size",
+  "the wording comparison is across different worlds; the classes that were not reworded control for the pool only as far as their defects resemble the reworded ones, and their number is a field",
+  "false positives were not audited by hand (D064, D116)"
+ ],
+ "not_a_registered_reading": "H5 as registered is unchanged (registered_analysis.json). Every view here was chosen after the registered result, D058, D065, D086, D126, D150 and D159 were known; per-class contrasts on this slice are descriptive (PRE-REGISTRATION-V3.md s.9.4).",
+ "registered_h5": {
+  "ci95": [
+   3481.106333333333,
+   11841.461666666666
+  ],
+  "ci95_bca": [
+   3779.575,
+   12222.155333333332
+  ],
+  "ci95_stratified": [
+   4617.287333333333,
+   10087.921
+  ],
+  "decision": "supported_direction",
+  "n_a_cheaper": 12,
+  "n_b_cheaper": 18,
+  "n_strata": 7,
+  "n_tied": 0,
+  "n_worlds": 30,
+  "perm_p": 0.000999900009999,
+  "point": 7513.774666666666,
+  "sign_test_p": 0.361594608053565,
+  "status": "registered (H5)"
+ },
+ "schema": "malha-v22-posthoc-h5-interaction-1",
+ "semantic_repair_sweep": {
+  "reference_levels": {
+   "agent_recall_reworded_by_exposure": 0.1797413688979202,
+   "frozen_floor_recall_original_wording_by_exposure": 1.0
+  },
+  "rho_grid_steps": 20,
+  "series": {
+   "registered_margin": {
+    "break_even_rho": {
+     "ci95": [
+      0.4685166454837086,
+      2.038831265230538
+     ],
+     "n_resamples": 10000,
+     "n_resamples_denominator_not_positive": 0,
+     "point": 1.0782709357756122,
+     "share_of_resamples_above_one_half": 0.9668,
+     "share_of_resamples_at_least_one": 0.58
+    },
+    "grid": [
+     {
+      "ci95": [
+       3481.106333333333,
+       11841.461666666666
+      ],
+      "decision": "supported_direction",
+      "point": 7513.774666666666,
+      "rho": "0"
+     },
+     {
+      "ci95": [
+       3119.5857333333333,
+       11485.270833333332
+      ],
+      "decision": "supported_direction",
+      "point": 7165.356916666667,
+      "rho": "0.05"
+     },
+     {
+      "ci95": [
+       2757.9762333333333,
+       11156.795633333333
+      ],
+      "decision": "supported_direction",
+      "point": 6816.939166666666,
+      "rho": "0.1"
+     },
+     {
+      "ci95": [
+       2384.4106833333335,
+       10825.79335
+      ],
+      "decision": "supported_direction",
+      "point": 6468.5214166666665,
+      "rho": "0.15"
+     },
+     {
+      "ci95": [
+       2025.4298000000001,
+       10512.443266666667
+      ],
+      "decision": "supported_direction",
+      "point": 6120.103666666666,
+      "rho": "0.2"
+     },
+     {
+      "ci95": [
+       1665.4515833333335,
+       10184.634583333333
+      ],
+      "decision": "supported_direction",
+      "point": 5771.685916666666,
+      "rho": "0.25"
+     },
+     {
+      "ci95": [
+       1297.0344,
+       9856.8259
+      ],
+      "decision": "supported_direction",
+      "point": 5423.268166666667,
+      "rho": "0.3"
+     },
+     {
+      "ci95": [
+       904.1857333333337,
+       9490.38395
+      ],
+      "decision": "supported_direction",
+      "point": 5074.850416666666,
+      "rho": "0.35"
+     },
+     {
+      "ci95": [
+       508.11853333333283,
+       9172.3586
+      ],
+      "decision": "supported_direction",
+      "point": 4726.432666666666,
+      "rho": "0.4"
+     },
+     {
+      "ci95": [
+       140.8775833333334,
+       8873.39985
+      ],
+      "decision": "supported_direction",
+      "point": 4378.014916666667,
+      "rho": "0.45"
+     },
+     {
+      "ci95": [
+       -242.3675000000003,
+       8581.683333333332
+      ],
+      "decision": "not_resolved",
+      "point": 4029.5971666666665,
+      "rho": "0.5"
+     },
+     {
+      "ci95": [
+       -633.3878000000004,
+       8306.594716666666
+      ],
+      "decision": "not_resolved",
+      "point": 3681.1794166666664,
+      "rho": "0.55"
+     },
+     {
+      "ci95": [
+       -1027.9023333333325,
+       7988.299466666667
+      ],
+      "decision": "not_resolved",
+      "point": 3332.7616666666663,
+      "rho": "0.6"
+     },
+     {
+      "ci95": [
+       -1434.9608333333335,
+       7689.270716666665
+      ],
+      "decision": "not_resolved",
+      "point": 2984.3439166666667,
+      "rho": "0.65"
+     },
+     {
+      "ci95": [
+       -1845.7890666666667,
+       7384.644266666667
+      ],
+      "decision": "not_resolved",
+      "point": 2635.926166666667,
+      "rho": "0.7"
+     },
+     {
+      "ci95": [
+       -2282.56925,
+       7082.908916666666
+      ],
+      "decision": "not_resolved",
+      "point": 2287.5084166666666,
+      "rho": "0.75"
+     },
+     {
+      "ci95": [
+       -2680.465266666667,
+       6805.456533333332
+      ],
+      "decision": "not_resolved",
+      "point": 1939.090666666666,
+      "rho": "0.8"
+     },
+     {
+      "ci95": [
+       -3085.2164499999994,
+       6519.361750000001
+      ],
+      "decision": "not_resolved",
+      "point": 1590.6729166666664,
+      "rho": "0.85"
+     },
+     {
+      "ci95": [
+       -3481.7332333333343,
+       6219.284
+      ],
+      "decision": "not_resolved",
+      "point": 1242.2551666666668,
+      "rho": "0.9"
+     },
+     {
+      "ci95": [
+       -3906.685283333334,
+       5920.2471
+      ],
+      "decision": "not_resolved",
+      "point": 893.8374166666672,
+      "rho": "0.95"
+     },
+     {
+      "ci95": [
+       -4344.619333333334,
+       5643.102666666667
+      ],
+      "decision": "not_resolved",
+      "point": 545.4196666666667,
+      "rho": "1"
+     }
+    ],
+    "largest_rho_still_supported_direction": "0.45",
+    "smallest_rho_opposite_direction": null
+   },
+   "residual": {
+    "break_even_rho": {
+     "ci95": [
+      -0.5812110254242866,
+      0.16906056030188618
+     ],
+     "n_resamples": 10000,
+     "n_resamples_denominator_not_positive": 0,
+     "point": -0.13300834032326617,
+     "share_of_resamples_above_one_half": 0.0,
+     "share_of_resamples_at_least_one": 0.0
+    },
+    "grid": [
+     {
+      "ci95": [
+       -3454.811,
+       1189.8906666666667
+      ],
+      "decision": "not_resolved",
+      "point": -926.8493333333333,
+      "rho": "0"
+     },
+     {
+      "ci95": [
+       -3776.8273833333333,
+       834.7067833333333
+      ],
+      "decision": "not_resolved",
+      "point": -1275.2670833333334,
+      "rho": "0.05"
+     },
+     {
+      "ci95": [
+       -4104.0153666666665,
+       486.9673666666665
+      ],
+      "decision": "not_resolved",
+      "point": -1623.6848333333332,
+      "rho": "0.1"
+     },
+     {
+      "ci95": [
+       -4459.013266666667,
+       139.34425
+      ],
+      "decision": "not_resolved",
+      "point": -1972.1025833333333,
+      "rho": "0.15"
+     },
+     {
+      "ci95": [
+       -4787.066133333334,
+       -220.07533333333322
+      ],
+      "decision": "opposite_direction",
+      "point": -2320.5203333333334,
+      "rho": "0.2"
+     },
+     {
+      "ci95": [
+       -5157.94675,
+       -539.1934166666666
+      ],
+      "decision": "opposite_direction",
+      "point": -2668.9380833333335,
+      "rho": "0.25"
+     },
+     {
+      "ci95": [
+       -5496.3471,
+       -865.2226666666666
+      ],
+      "decision": "opposite_direction",
+      "point": -3017.355833333333,
+      "rho": "0.3"
+     },
+     {
+      "ci95": [
+       -5882.912249999999,
+       -1191.2197666666666
+      ],
+      "decision": "opposite_direction",
+      "point": -3365.7735833333327,
+      "rho": "0.35"
+     },
+     {
+      "ci95": [
+       -6262.178066666667,
+       -1518.1539333333337
+      ],
+      "decision": "opposite_direction",
+      "point": -3714.191333333333,
+      "rho": "0.4"
+     },
+     {
+      "ci95": [
+       -6634.357566666667,
+       -1833.8257333333336
+      ],
+      "decision": "opposite_direction",
+      "point": -4062.609083333333,
+      "rho": "0.45"
+     },
+     {
+      "ci95": [
+       -7031.674999999999,
+       -2147.782
+      ],
+      "decision": "opposite_direction",
+      "point": -4411.026833333333,
+      "rho": "0.5"
+     },
+     {
+      "ci95": [
+       -7410.5412,
+       -2439.2788333333338
+      ],
+      "decision": "opposite_direction",
+      "point": -4759.444583333333,
+      "rho": "0.55"
+     },
+     {
+      "ci95": [
+       -7812.681066666667,
+       -2729.4527999999996
+      ],
+      "decision": "opposite_direction",
+      "point": -5107.8623333333335,
+      "rho": "0.6"
+     },
+     {
+      "ci95": [
+       -8216.871633333332,
+       -3017.7461666666672
+      ],
+      "decision": "opposite_direction",
+      "point": -5456.280083333333,
+      "rho": "0.65"
+     },
+     {
+      "ci95": [
+       -8623.742166666667,
+       -3293.5996333333333
+      ],
+      "decision": "opposite_direction",
+      "point": -5804.697833333333,
+      "rho": "0.7"
+     },
+     {
+      "ci95": [
+       -8997.814333333334,
+       -3586.0560833333334
+      ],
+      "decision": "opposite_direction",
+      "point": -6153.115583333333,
+      "rho": "0.75"
+     },
+     {
+      "ci95": [
+       -9412.6216,
+       -3871.7626000000005
+      ],
+      "decision": "opposite_direction",
+      "point": -6501.533333333334,
+      "rho": "0.8"
+     },
+     {
+      "ci95": [
+       -9833.3157,
+       -4137.719416666667
+      ],
+      "decision": "opposite_direction",
+      "point": -6849.951083333333,
+      "rho": "0.85"
+     },
+     {
+      "ci95": [
+       -10248.454833333333,
+       -4416.2517
+      ],
+      "decision": "opposite_direction",
+      "point": -7198.368833333333,
+      "rho": "0.9"
+     },
+     {
+      "ci95": [
+       -10682.725666666665,
+       -4690.071133333333
+      ],
+      "decision": "opposite_direction",
+      "point": -7546.786583333333,
+      "rho": "0.95"
+     },
+     {
+      "ci95": [
+       -11100.963666666667,
+       -4953.261333333333
+      ],
+      "decision": "opposite_direction",
+      "point": -7895.204333333333,
+      "rho": "1"
+     }
+    ],
+    "largest_rho_still_supported_direction": null,
+    "smallest_rho_opposite_direction": "0.2"
+   },
+   "semantic_slice": {
+    "break_even_rho": {
+     "ci95": [
+      0.04169508784547774,
+      0.3602232979288961
+     ],
+     "n_resamples": 10000,
+     "n_resamples_denominator_not_positive": 0,
+     "point": 0.17137019186498584,
+     "share_of_resamples_above_one_half": 0.0012,
+     "share_of_resamples_at_least_one": 0.0
+    },
+    "grid": [
+     {
+      "ci95": [
+       298.27066666666667,
+       2325.9476666666665
+      ],
+      "decision": "supported_direction",
+      "point": 1194.1683333333333,
+      "rho": "0"
+     },
+     {
+      "ci95": [
+       -60.59190000000001,
+       1990.9122166666666
+      ],
+      "decision": "not_resolved",
+      "point": 845.7505833333332,
+      "rho": "0.05"
+     },
+     {
+      "ci95": [
+       -430.47216666666674,
+       1641.3466333333336
+      ],
+      "decision": "not_resolved",
+      "point": 497.33283333333327,
+      "rho": "0.1"
+     },
+     {
+      "ci95": [
+       -828.7344333333333,
+       1299.0262
+      ],
+      "decision": "not_resolved",
+      "point": 148.9150833333333,
+      "rho": "0.15"
+     },
+     {
+      "ci95": [
+       -1234.7896,
+       976.3332666666668
+      ],
+      "decision": "not_resolved",
+      "point": -199.50266666666676,
+      "rho": "0.2"
+     },
+     {
+      "ci95": [
+       -1648.0365000000002,
+       671.8389166666668
+      ],
+      "decision": "not_resolved",
+      "point": -547.9204166666666,
+      "rho": "0.25"
+     },
+     {
+      "ci95": [
+       -2075.0078333333336,
+       365.4381333333333
+      ],
+      "decision": "not_resolved",
+      "point": -896.3381666666667,
+      "rho": "0.3"
+     },
+     {
+      "ci95": [
+       -2514.5741833333336,
+       59.322716666666565
+      ],
+      "decision": "not_resolved",
+      "point": -1244.7559166666663,
+      "rho": "0.35"
+     },
+     {
+      "ci95": [
+       -2949.9572,
+       -227.02266666666674
+      ],
+      "decision": "opposite_direction",
+      "point": -1593.1736666666668,
+      "rho": "0.4"
+     },
+     {
+      "ci95": [
+       -3398.6799166666665,
+       -513.3202666666668
+      ],
+      "decision": "opposite_direction",
+      "point": -1941.5914166666664,
+      "rho": "0.45"
+     },
+     {
+      "ci95": [
+       -3859.736833333333,
+       -784.1011666666666
+      ],
+      "decision": "opposite_direction",
+      "point": -2290.0091666666667,
+      "rho": "0.5"
+     },
+     {
+      "ci95": [
+       -4312.9168500000005,
+       -1048.0844166666666
+      ],
+      "decision": "opposite_direction",
+      "point": -2638.4269166666663,
+      "rho": "0.55"
+     },
+     {
+      "ci95": [
+       -4777.570133333333,
+       -1316.5428666666667
+      ],
+      "decision": "opposite_direction",
+      "point": -2986.844666666667,
+      "rho": "0.6"
+     },
+     {
+      "ci95": [
+       -5231.139983333334,
+       -1585.3821333333335
+      ],
+      "decision": "opposite_direction",
+      "point": -3335.2624166666665,
+      "rho": "0.65"
+     },
+     {
+      "ci95": [
+       -5692.044033333333,
+       -1837.1404666666663
+      ],
+      "decision": "opposite_direction",
+      "point": -3683.680166666666,
+      "rho": "0.7"
+     },
+     {
+      "ci95": [
+       -6156.85225,
+       -2081.1243333333337
+      ],
+      "decision": "opposite_direction",
+      "point": -4032.0979166666666,
+      "rho": "0.75"
+     },
+     {
+      "ci95": [
+       -6618.934933333334,
+       -2348.7216000000008
+      ],
+      "decision": "opposite_direction",
+      "point": -4380.515666666667,
+      "rho": "0.8"
+     },
+     {
+      "ci95": [
+       -7090.625116666666,
+       -2601.017483333333
+      ],
+      "decision": "opposite_direction",
+      "point": -4728.933416666667,
+      "rho": "0.85"
+     },
+     {
+      "ci95": [
+       -7553.189866666666,
+       -2850.094266666667
+      ],
+      "decision": "opposite_direction",
+      "point": -5077.351166666666,
+      "rho": "0.9"
+     },
+     {
+      "ci95": [
+       -8020.136533333332,
+       -3102.5554333333325
+      ],
+      "decision": "opposite_direction",
+      "point": -5425.768916666666,
+      "rho": "0.95"
+     },
+     {
+      "ci95": [
+       -8487.948666666667,
+       -3353.4310000000005
+      ],
+      "decision": "opposite_direction",
+      "point": -5774.1866666666665,
+      "rho": "1"
+     }
+    ],
+    "largest_rho_still_supported_direction": "0",
+    "smallest_rho_opposite_direction": "0.4"
+   }
+  },
+  "what": "the floor credited with a share rho of the reworded semantic exposure it missed, uniformly over the defects, no false positive added; rho = 0 is the floor as it ran. For each series the reading at each rho on the registered resampling stream, and the rho at which the series' mean is zero (a ratio of resampled means)"
+ },
+ "status": "post_hoc",
+ "wording_by_kind": {
+  "agent": {
+   "change_less_the_change_of_the_classes_not_reworded": {
+    "semantic": {
+     "count": {
+      "ci95": [
+       -0.6466360442569659,
+       -0.011518661518661655
+      ],
+      "n_resamples_undefined": 0,
+      "point": -0.33737855502561376,
+      "reading": "below_zero"
+     },
+     "exposure": {
+      "ci95": [
+       -0.7961849088834433,
+       0.01784474983894685
+      ],
+      "n_resamples_undefined": 0,
+      "point": -0.4208445570163121,
+      "reading": "not_resolved"
+     }
+    },
+    "surface_form": {
+     "count": {
+      "ci95": [
+       -0.17083333333333328,
+       0.43492063492063493
+      ],
+      "n_resamples_undefined": 0,
+      "point": 0.11621621621621625,
+      "reading": "not_resolved"
+     },
+     "exposure": {
+      "ci95": [
+       -0.19273567632985167,
+       0.48448346273612963
+      ],
+      "n_resamples_undefined": 0,
+      "point": 0.09564744797411351,
+      "reading": "not_resolved"
+     }
+    }
+   },
+   "recall": {
+    "other": {
+     "count": {
+      "change_reworded_minus_original": {
+       "ci95": [
+        -0.24219409282700421,
+        0.2525150905432596
+       ],
+       "point": 0.017117117117117053,
+       "reading": "not_resolved"
+      },
+      "n_resamples_undefined": 0,
+      "original": {
+       "ci95": [
+        0.6231884057971014,
+        0.8076923076923077
+       ],
+       "point": 0.7162162162162162
+      },
+      "reworded": {
+       "ci95": [
+        0.5,
+        0.9375
+       ],
+       "point": 0.7333333333333333
+      }
+     },
+     "exposure": {
+      "change_reworded_minus_original": {
+       "ci95": [
+        -0.28266606605265876,
+        0.2733447846051852
+       ],
+       "point": 0.03537628651923974,
+       "reading": "not_resolved"
+      },
+      "n_resamples_undefined": 0,
+      "original": {
+       "ci95": [
+        0.6244612650043307,
+        0.8588816892847523
+       ],
+       "point": 0.7447841618856984
+      },
+      "reworded": {
+       "ci95": [
+        0.47549960591207574,
+        0.9885300180627202
+       ],
+       "point": 0.7801604484049381
+      }
+     }
+    },
+    "semantic": {
+     "count": {
+      "change_reworded_minus_original": {
+       "ci95": [
+        -0.515,
+        -0.11836734693877549
+       ],
+       "point": -0.3202614379084967,
+       "reading": "below_zero"
+      },
+      "n_resamples_undefined": 0,
+      "original": {
+       "ci95": [
+        0.625,
+        0.9
+       ],
+       "point": 0.7647058823529411
+      },
+      "reworded": {
+       "ci95": [
+        0.30434782608695654,
+        0.5897435897435898
+       ],
+       "point": 0.4444444444444444
+      }
+     },
+     "exposure": {
+      "change_reworded_minus_original": {
+       "ci95": [
+        -0.6711049511197776,
+        -0.06803352755880326
+       ],
+       "point": -0.3854682704970724,
+       "reading": "below_zero"
+      },
+      "n_resamples_undefined": 0,
+      "original": {
+       "ci95": [
+        0.30835039182052576,
+        0.8183370169420018
+       ],
+       "point": 0.5652096393949926
+      },
+      "reworded": {
+       "ci95": [
+        0.050996932482783794,
+        0.36130316881487473
+       ],
+       "point": 0.1797413688979202
+      }
+     }
+    },
+    "surface_form": {
+     "count": {
+      "change_reworded_minus_original": {
+       "ci95": [
+        0.0,
+        0.33333333333333337
+       ],
+       "point": 0.1333333333333333,
+       "reading": "not_resolved"
+      },
+      "n_resamples_undefined": 0,
+      "original": {
+       "ci95": [
+        0.6666666666666666,
+        1.0
+       ],
+       "point": 0.8666666666666667
+      },
+      "reworded": {
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "point": 1.0
+      }
+     },
+     "exposure": {
+      "change_reworded_minus_original": {
+       "ci95": [
+        0.0,
+        0.35231997109387114
+       ],
+       "point": 0.13102373449335325,
+       "reading": "not_resolved"
+      },
+      "n_resamples_undefined": 0,
+      "original": {
+       "ci95": [
+        0.6478512584454529,
+        1.0
+       ],
+       "point": 0.8689762655066468
+      },
+      "reworded": {
+       "ci95": [
+        1.0,
+        1.0
+       ],
+       "point": 1.0
+      }
+     }
+    }
+   }
+  },
+  "frozen_floor_points": {
+   "other": {
+    "count": {
+     "original": 0.972972972972973,
+     "reworded": 1.0
+    },
+    "exposure": {
+     "original": 0.9666615695628086,
+     "reworded": 1.0
+    }
+   },
+   "semantic": {
+    "count": {
+     "original": 1.0,
+     "reworded": 0.0
+    },
+    "exposure": {
+     "original": 1.0,
+     "reworded": 0.0
+    }
+   },
+   "surface_form": {
+    "count": {
+     "original": 1.0,
+     "reworded": 0.0
+    },
+    "exposure": {
+     "original": 1.0,
+     "reworded": 0.0
+    }
+   }
+  },
+  "pools": {
+   "original": {
+    "defects_by_kind": {
+     "other": 74,
+     "semantic": 34,
+     "surface_form": 15
+    },
+    "n_worlds": 60,
+    "noise": "clean",
+    "pool": "v22"
+   },
+   "reworded": {
+    "defects_by_kind": {
+     "other": 15,
+     "semantic": 45,
+     "surface_form": 15
+    },
+    "n_worlds": 30,
+    "noise": "clean",
+    "pool": "v22_subtle"
+   }
+  },
+  "what": "recall under the original wording (companion cell) and under the rewording (H5 cell) for the date class, the semantic classes and the classes that were not reworded; then the change of each reworded kind less the change of the classes that were not reworded, which no rewording touched. Different worlds: unpaired; the pools are resampled independently"
+ },
+ "world_level_interaction": {
+  "agent_recall": {
+   "other|count": {
+    "difference": {
+     "ci95": [
+      -0.8571428571428572,
+      0.09999999999999998
+     ],
+     "point": -0.38888888888888884,
+     "reading": "not_resolved"
+    },
+    "first": {
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n_worlds": 15,
+     "point": 0.5
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.14338566143385661,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 4,
+    "second": {
+     "ci95": [
+      0.6363636363636364,
+      1.0
+     ],
+     "n_worlds": 15,
+     "point": 0.8888888888888888
+    }
+   },
+   "other|exposure": {
+    "difference": {
+     "ci95": [
+      -0.9459859576929605,
+      0.13625616518793615
+     ],
+     "point": -0.341914810046108,
+     "reading": "not_resolved"
+    },
+    "first": {
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n_worlds": 15,
+     "point": 0.5814004131849013
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.2054794520547945,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 4,
+    "second": {
+     "ci95": [
+      0.6468312101244774,
+      1.0
+     ],
+     "n_worlds": 15,
+     "point": 0.9233152232310093
+    }
+   },
+   "semantic|count": {
+    "difference": {
+     "ci95": [
+      -0.16666666666666669,
+      0.4333333333333333
+     ],
+     "point": 0.1333333333333333,
+     "reading": "not_resolved"
+    },
+    "first": {
+     "ci95": [
+      0.26666666666666666,
+      0.8
+     ],
+     "n_worlds": 15,
+     "point": 0.5333333333333333
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.37476252374762525,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      0.23333333333333334,
+      0.5666666666666667
+     ],
+     "n_worlds": 15,
+     "point": 0.4
+    }
+   },
+   "semantic|exposure": {
+    "difference": {
+     "ci95": [
+      -0.25483500852192015,
+      0.4756506862969647
+     ],
+     "point": 0.06419207050325307,
+     "reading": "not_resolved"
+    },
+    "first": {
+     "ci95": [
+      0.017497481639870274,
+      0.5948560262898394
+     ],
+     "n_worlds": 15,
+     "point": 0.21752368466152927
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.7134286571342866,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      0.01835873488666202,
+      0.3920096053434768
+     ],
+     "n_worlds": 15,
+     "point": 0.1533316141582762
+    }
+   }
+  },
+  "balance_of_the_halves": {
+   "agent_false_positive_count": {
+    "difference": {
+     "ci95": [
+      -1.7999999999999998,
+      -0.19999999999999996
+     ],
+     "point": -1.0000000000000002,
+     "reading": "below_zero"
+    },
+    "first": {
+     "ci95": [
+      0.6,
+      1.5333333333333334
+     ],
+     "n_worlds": 15,
+     "point": 1.0666666666666667
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.034996500349965,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      1.4666666666666666,
+      2.6666666666666665
+     ],
+     "n_worlds": 15,
+     "point": 2.066666666666667
+    }
+   },
+   "exposure_not_of_the_date_class": {
+    "difference": {
+     "ci95": [
+      -15952.766666666668,
+      5684.9000000000015
+     ],
+     "point": -5138.672666666667,
+     "reading": "not_resolved"
+    },
+    "first": {
+     "ci95": [
+      5507.9766666666665,
+      21011.966666666667
+     ],
+     "n_worlds": 15,
+     "point": 12606.6
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.37396260373962603,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      10828.835333333333,
+      25402.412
+     ],
+     "n_worlds": 15,
+     "point": 17745.272666666668
+    }
+   },
+   "semantic_exposure": {
+    "difference": {
+     "ci95": [
+      -7243.407333333334,
+      2353.706666666667
+     ],
+     "point": -2469.091333333333,
+     "reading": "not_resolved"
+    },
+    "first": {
+     "ci95": [
+      2554.5826666666667,
+      9513.058
+     ],
+     "n_worlds": 15,
+     "point": 5733.809333333334
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.3421657834216578,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      5065.500666666667,
+      11780.016666666666
+     ],
+     "n_worlds": 15,
+     "point": 8202.900666666666
+    }
+   }
+  },
+  "controls": {
+   "parser_term_zero_without_date_defect": {
+    "of_which_parser_term_zero": 15,
+    "worlds_without_date_defect": 15
+   }
+  },
+  "family": {
+   "comparison_with_smallest_p": "balance_of_the_halves|agent_false_positive_count",
+   "comparisons_with_interval_excluding_zero": [
+    "balance_of_the_halves|agent_false_positive_count",
+    "terms|residual_false_positives"
+   ],
+   "excluded_as_mechanical": [
+    "terms|parser_term",
+    "terms|registered_margin"
+   ],
+   "n_comparisons": 12,
+   "p": {
+    "agent_recall|other|count": 0.14338566143385661,
+    "agent_recall|other|exposure": 0.2054794520547945,
+    "agent_recall|semantic|count": 0.37476252374762525,
+    "agent_recall|semantic|exposure": 0.7134286571342866,
+    "balance_of_the_halves|agent_false_positive_count": 0.034996500349965,
+    "balance_of_the_halves|exposure_not_of_the_date_class": 0.37396260373962603,
+    "balance_of_the_halves|semantic_exposure": 0.3421657834216578,
+    "terms|residual": 0.49135086491350866,
+    "terms|residual_false_positives": 0.064993500649935,
+    "terms|residual_recall_other": 0.34936506349365065,
+    "terms|residual_recall_semantic": 0.981001899810019,
+    "terms|semantic_slice": 0.9888011198880112
+   },
+   "p_holm": {
+    "agent_recall|other|count": 1.0,
+    "agent_recall|other|exposure": 1.0,
+    "agent_recall|semantic|count": 1.0,
+    "agent_recall|semantic|exposure": 1.0,
+    "balance_of_the_halves|agent_false_positive_count": 0.41995800419958,
+    "balance_of_the_halves|exposure_not_of_the_date_class": 1.0,
+    "balance_of_the_halves|semantic_exposure": 1.0,
+    "terms|residual": 1.0,
+    "terms|residual_false_positives": 0.714928507149285,
+    "terms|residual_recall_other": 1.0,
+    "terms|residual_recall_semantic": 1.0,
+    "terms|semantic_slice": 1.0
+   },
+   "smallest_p_holm": 0.41995800419958,
+   "what": "every comparison above except the two that a date defect moves by construction (the parser term and the registered margin, which contains it): label-permutation p and its Holm adjustment over the family"
+  },
+  "n_worlds_with_date_defect": 15,
+  "n_worlds_without_date_defect": 15,
+  "terms": {
+   "parser_term": {
+    "difference": {
+     "ci95": [
+      13103.737333333333,
+      20839.443333333333
+     ],
+     "point": 16881.248,
+     "reading": "above_zero"
+    },
+    "first": {
+     "ci95": [
+      13103.737333333333,
+      20839.443333333333
+     ],
+     "n_worlds": 15,
+     "point": 16881.248
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 9.999000099990002e-05,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_worlds": 15,
+     "point": 0.0
+    }
+   },
+   "registered_margin": {
+    "difference": {
+     "ci95": [
+      8572.575333333334,
+      21203.288
+     ],
+     "point": 14942.197333333334,
+     "reading": "above_zero"
+    },
+    "first": {
+     "ci95": [
+      9025.953333333333,
+      20787.738
+     ],
+     "n_worlds": 15,
+     "point": 14984.873333333333
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.00039996000399960006,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      -2014.7426666666668,
+      2196.287333333333
+     ],
+     "n_worlds": 15,
+     "point": 42.676
+    }
+   },
+   "residual": {
+    "difference": {
+     "ci95": [
+      -6831.5813333333335,
+      2187.662666666667
+     ],
+     "point": -1939.0506666666665,
+     "reading": "not_resolved"
+    },
+    "first": {
+     "ci95": [
+      -6329.957333333334,
+      1566.262
+     ],
+     "n_worlds": 15,
+     "point": -1896.3746666666666
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.49135086491350866,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      -2014.7426666666668,
+      2196.287333333333
+     ],
+     "n_worlds": 15,
+     "point": 42.676
+    }
+   },
+   "residual_false_positives": {
+    "difference": {
+     "ci95": [
+      16.666666666666686,
+      416.66666666666663
+     ],
+     "point": 216.66666666666663,
+     "reading": "above_zero"
+    },
+    "first": {
+     "ci95": [
+      -383.3333333333333,
+      -150.0
+     ],
+     "n_worlds": 15,
+     "point": -266.6666666666667
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.064993500649935,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      -650.0,
+      -333.3333333333333
+     ],
+     "n_worlds": 15,
+     "point": -483.3333333333333
+    }
+   },
+   "residual_recall_other": {
+    "difference": {
+     "ci95": [
+      -6427.976,
+      1171.7186666666666
+     ],
+     "point": -2145.192666666667,
+     "reading": "not_resolved"
+    },
+    "first": {
+     "ci95": [
+      -7082.297333333333,
+      0.0
+     ],
+     "n_worlds": 15,
+     "point": -2876.9473333333335
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.34936506349365065,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      -2195.264,
+      0.0
+     ],
+     "n_worlds": 15,
+     "point": -731.7546666666667
+    }
+   },
+   "residual_recall_semantic": {
+    "difference": {
+     "ci95": [
+      -2109.287333333333,
+      2082.6393333333335
+     ],
+     "point": -10.524666666666462,
+     "reading": "not_resolved"
+    },
+    "first": {
+     "ci95": [
+      113.19866666666667,
+      2930.1033333333335
+     ],
+     "n_worlds": 15,
+     "point": 1247.2393333333334
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.981001899810019,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      155.66533333333334,
+      2956.096666666667
+     ],
+     "n_worlds": 15,
+     "point": 1257.764
+    }
+   },
+   "semantic_slice": {
+    "difference": {
+     "ci95": [
+      -2107.7853333333333,
+      2130.2433333333333
+     ],
+     "point": 6.142000000000053,
+     "reading": "not_resolved"
+    },
+    "first": {
+     "ci95": [
+      41.738,
+      2886.924666666667
+     ],
+     "n_worlds": 15,
+     "point": 1197.2393333333334
+    },
+    "label_permutation": {
+     "n_permutations": 10000,
+     "p": 0.9888011198880112,
+     "what": "two-sided, on the absolute difference"
+    },
+    "n_resamples": 10000,
+    "n_resamples_undefined": 0,
+    "second": {
+     "ci95": [
+      74.78466666666667,
+      2906.934
+     ],
+     "n_worlds": 15,
+     "point": 1191.0973333333334
+    }
+   }
+  },
+  "what": "worlds that hold a date defect (first) against worlds that do not (second): difference of means per world, halves resampled independently, and a label permutation. Not a randomised split: which worlds hold a date defect is a property of the generator's draw"
+ }
+}

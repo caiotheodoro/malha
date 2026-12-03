@@ -13207,3 +13207,165 @@ a frozen module changed, the affected readings are withdrawn by a dated
 entry. Removing the script, the test, the three Makefile targets, the note
 and `results/v3x_seed521/remediation/` withdraws the lane; no other file
 depends on them.
+||||||| bdb6ac6ef
+
+
+## D183 (wave-12 lane `h5-semantic-decomposition-deepening`) — POST HOC: the date repair of D150 is crossed with a semantic reference level; the two components add up with no interaction in any world; either repair alone leaves the registered margin unresolved, so "the margin rests on the parser alone" is not a sentence the fields give; the agent's lower semantic recall under the rewording is put against the classes that were not reworded; each sentence about H5 gets a computed status (2026-12-03)
+
+Post-freeze entry, exploratory, continuing D058, D065, D126, D150 and D159. No frozen
+file is edited: nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`,
+`AGENTS.md`, `taxonomy.json` and no sealed result input. The six inputs of D150 and
+the D150 artifact are read and hashed, not written; `make h5-counterfactual-check`
+was run on this tree and its outputs are byte for byte what they were. No episode
+was run, rerun, dropped or rescored, no world was read, and no agent or API was
+called. The registered H5 contrast, its interval, its Holm-adjusted p and its
+reading are unchanged, and so is every number of D058, D065, D086, D126, D150 and
+D159; none of their texts or scripts is edited. Every reading below is a field of
+`results/v22_h5_interaction/h5_interaction.json` (written by
+`scripts/posthoc_h5_interaction.py`); the artifact is cited instead of the value,
+and this entry carries no result figure. If the integration renumbers this entry,
+the lane name in the heading identifies it; the script and its artifact name the
+lane and not the number.
+
+- **Why.** The rewording changed two things for the frozen floor at once: the
+  date stamp and the wording of the semantic classes. D150 repaired the first
+  (the tolerant floor of D065) and left the second as it ran, so its account has
+  a parser term and a residual, and its sentence "the registered margin is
+  accounted for by one regular expression" was never put beside the other change.
+  Nothing said whether the two add up or interact. D150's wording comparison of
+  the agent's semantic recall is across two pools of different worlds and had no
+  control for the pools. And the sentences a reader may write about H5 were
+  guarded one at a time; no artifact listed them with a status.
+- **The factorial** (`factorial`). Two repairs of the floor, crossed. The date
+  level is measured: the D065 rows. The semantic level is not an arm: the floor
+  is credited with each reworded semantic defect it missed, at the recall the
+  frozen floor had on that class under the original wording in the companion
+  cell, and no false positive is added. No rule repaired for the reworded
+  semantics exists in the tree, and this entry does not write one; the level is
+  a reference level under that assumption and every place that shows it says so.
+  Per world and exactly (asserted in Decimal): registered margin = date-format
+  component + semantic-lexicon component + interaction + remainder, where the
+  date-format component is D150's parser term (required to be the committed
+  field) and the remainder is the agent against a floor with both repairs.
+- **The interaction is computed, and is zero.** `components.interaction_by_world`
+  counts the worlds in which it is zero and `components.order_of_attribution`
+  the worlds in which each component is the same taken first or second; the
+  build stops unless that is every world (`no_interaction_in_any_world`). It is
+  zero because the loss is a sum over defects and the two repairs touch
+  different defects, which the control states as counts: the tolerant floor
+  differs from the frozen floor on date defects only and has the same
+  false-positive count in every world
+  (`tolerant_floor_differs_on_date_defects_only`). That is a property of the
+  scoring in this cell, not a finding about agents; what it buys is that a share
+  of the margin does not depend on the order in which the repairs are taken.
+- **What the cross shows.** The frozen floor finds every semantic defect of the
+  companion cell and none of the reworded ones
+  (`semantic_credit_is_the_whole_missed_exposure`), so the credit is the whole
+  missed exposure. The semantic-lexicon component excludes zero
+  (`semantic_lexicon_component_positive`). The margin is unresolved after either
+  repair taken alone (`either_repair_alone_leaves_the_margin_unresolved`) and
+  reads against the agent after both (`both_repairs_read_against_the_agent`).
+  The date component's share of what the two repairs give back to the floor has
+  one half inside its interval (`date_share_interval_includes_one_half`): neither
+  component is resolved as the larger. D150's point stands (the parser term is
+  larger than the margin); what does not follow from it is that the parser is
+  the only thing the margin rests on. Under the reference level the semantic
+  wording alone does the same to the reading. The components sum to more than
+  the margin because the remainder is negative, so "share of the margin" has no
+  single answer here, and the artifact gives the share of the floor's loss
+  instead.
+- **The sweep** (`semantic_repair_sweep`). The credited share is moved from
+  nothing to all on a grid typed in the script; the reading of the margin, of
+  the residual and of the semantic slice is taken at each step on the registered
+  resampling stream, and the share at which each mean is zero is a ratio with an
+  interval. The interval of the margin's break-even share has one inside it
+  (`margin_break_even_interval_includes_one`); the upper end of the semantic
+  slice's is below one half (`slice_break_even_upper_end_below_one_half`). So
+  the semantic slice of D058 and D150 favours the agent against a rule that
+  recovers nothing, and stops doing so against a rule that recovers a minority
+  of the reworded semantic exposure without a false positive. Whether a real
+  rule would is not measured.
+- **Worlds with a date defect against worlds without**
+  (`world_level_interaction`). Difference of means per term, the halves
+  resampled independently, and a label permutation with a Holm adjustment over
+  the comparisons that a date defect does not move by construction. Control:
+  the parser term is zero in every world without a date defect
+  (`parser_term_zero_without_date_defect`). The differences on the semantic
+  slice, the semantic recall term, the agent's semantic recall and the residual
+  are not resolved (`world_level_semantic_differences_unresolved`). The split is
+  not randomised and each half is small: this is an absence of evidence at this
+  size, not evidence of absence. The comparisons whose interval excludes zero
+  are listed in `family` with the smallest adjusted p; they are fields, not
+  findings, and no guard reads them.
+- **Wording by kind** (`wording_by_kind`). The agent's recall under both
+  wordings for the date class, the semantic classes and, as the negative
+  control, the classes no rewording touched. The control's change is not
+  resolved by count or by exposure (`control_classes_recall_unchanged`). The
+  semantic change less the control's excludes zero by count
+  (`semantic_drop_less_control_by_count_below_zero`) and is unresolved with a
+  negative point by exposure
+  (`semantic_drop_less_control_by_exposure_unresolved`). D150's sentence that
+  the pooled change by exposure reads lower is unchanged as a field of D150;
+  against the control it holds by count and not by exposure, and a reader who
+  cites it should say which.
+- **What a reader may write** (`framing`). Nine sentences, each with a status
+  computed from named fields: `parser_term_is_the_whole_margin` is point only;
+  `margin_rests_on_the_parser_alone` and
+  `agent_beats_the_floor_with_both_repairs` are contradicted under the
+  reference level, which is a bound and not a measurement;
+  `agent_recovers_semantic_exposure_the_frozen_floor_does_not` and
+  `components_add_up_without_interaction` are licensed;
+  `agent_has_a_semantic_advantage_over_a_repaired_rule` is not measured;
+  `date_defect_changes_what_the_agent_recovers_on_semantics` is not shown;
+  `semantic_recall_drop_exceeds_the_pool_difference` depends on the weighting;
+  `rewording_cost_the_floor_more_through_the_date_stamp` is point only. The
+  build stops when a status differs from the one typed here
+  (`framing_statuses_as_declared`). No sentence about a repaired rule or the
+  assumed level can come out licensed for the agent from a field that is not
+  there: an absent or malformed field gives no status.
+- **Guards under mutation** (`guard_sensitivity`). The guards are a table with
+  the kinds of D159. Every mutation edits a copy of the artifact in one place
+  and records which guards stop and which sentences change status: one edit per
+  clause that flips a reading, edits the entry does not speak about (sizes,
+  one more world, unguarded fields, a limit), and absent or malformed fields. A
+  mutation that stops a guard requires rewording: nothing is written until a
+  new dated entry states the new reading. Every guard is stopped by a
+  single-field mutation, no tolerated edit stops one, an empty slice does not
+  let a count guard hold, and an unreadable field is a guard that does not hold
+  and not a traceback. A guard that holds promotes nothing: the readings stay
+  post hoc.
+- **Declared after the fact.** The sentences, their statuses, the guards and
+  the expected outcome of every mutation were typed after a first build was
+  seen. They hold this entry to the build; they predict nothing. One rule was
+  changed after that build: the status of the agent's recovery read the
+  semantic-lexicon component, which is the floor's loss and not the agent's
+  recovery, and now reads the slice at no credit.
+- **Commands.** `make h5-interaction` writes the artifact and `SUMMARY.md`
+  (under a minute, one core); `make h5-interaction-check` rebuilds both in
+  memory and compares. `tests/test_posthoc_h5_interaction.py` reads the
+  committed artifact, recomputes the framing, the guards and every mutation,
+  and holds this entry.
+- **Not done here.** The outputs are outside `results/v22/` and the script is
+  not a step of `scripts/rebuild_v22.sh`, so the writers report and the D131
+  chain are unchanged and neither target is in a CI tier; adding them is the
+  integration's choice. The paper, the README and `docs/REPRODUCTION.md` are
+  not edited: the README's sentence beside "the whole margin" (D164) and the
+  paper's H5 paragraph say nothing this entry contradicts, and carrying the
+  cross into either needs the PDF rebuilt. The generated files that name the
+  last decision entry are left to the integration, as in earlier waves.
+- **Limits.** Those of the artifact's `limits` field: post hoc; one cell, one
+  agent arm, one episode per world; the semantic level and the sweep are
+  arithmetic on the ledger with no false positive added, and a real rule would
+  find some defects, miss others and raise false positives; the credit is what
+  the floor did before the rewording, on other worlds; the zero interaction is
+  a property of the scoring; the world-level split is not randomised; the
+  control classes control for the pool only as far as their defects resemble
+  the reworded ones; false positives were not audited by hand (D064, D116).
+
+Reversal clause: delete `scripts/posthoc_h5_interaction.py`,
+`results/v22_h5_interaction/`, `tests/test_posthoc_h5_interaction.py`, the two
+Makefile targets and the pointer in `docs/HANDOFF.md`. Nothing registered and no
+other artifact depends on any of it; D150 and D159 are as they were. If a floor
+repaired for the reworded semantics is registered and run on a new slice, the
+semantic level, the sweep and the two statuses that rest on them are replaced by
+that measurement, not rebuilt.

@@ -1,0 +1,8806 @@
+{
+ "cells": {
+  "v22_subtle|clean|agent_v2_fixed+glm-flash": {
+   "grid": [
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "scenario_share": 0.0
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0426
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       2,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1216
+      },
+      "normal": {
+       "coverage": 0.5952,
+       "mean_half_width": 0.0594
+      },
+      "sd_of_the_estimate": 0.0396,
+      "share": 0.0426
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       0,
+       1,
+       1,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.114
+      },
+      "normal": {
+       "coverage": 0.8929,
+       "mean_half_width": 0.045
+      },
+      "sd_of_the_estimate": 0.0301,
+      "share": 0.0426
+     },
+     "scenario_share": 0.05
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0851
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       4,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9897,
+       "mean_half_width": 0.1366
+      },
+      "normal": {
+       "coverage": 0.8403,
+       "mean_half_width": 0.0959
+      },
+      "sd_of_the_estimate": 0.0538,
+      "share": 0.0851
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       0,
+       3,
+       1,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1292
+      },
+      "normal": {
+       "coverage": 0.7509,
+       "mean_half_width": 0.0853
+      },
+      "sd_of_the_estimate": 0.0485,
+      "share": 0.0851
+     },
+     "scenario_share": 0.1
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       0,
+       0,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1489
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       7,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9967,
+       "mean_half_width": 0.1556
+      },
+      "normal": {
+       "coverage": 0.9698,
+       "mean_half_width": 0.1274
+      },
+      "sd_of_the_estimate": 0.0666,
+      "share": 0.1489
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       0,
+       4,
+       2,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.993,
+       "mean_half_width": 0.1366
+      },
+      "normal": {
+       "coverage": 0.8436,
+       "mean_half_width": 0.1021
+      },
+      "sd_of_the_estimate": 0.0553,
+      "share": 0.1489
+     },
+     "scenario_share": 0.15
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       0,
+       2,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 0.9848,
+       "mean_half_width": 0.0248
+      },
+      "sd_of_the_estimate": 0.0128,
+      "share": 0.1915
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       9,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9972,
+       "mean_half_width": 0.165
+      },
+      "normal": {
+       "coverage": 0.902,
+       "mean_half_width": 0.1394
+      },
+      "sd_of_the_estimate": 0.0718,
+      "share": 0.1915
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       0,
+       6,
+       2,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9994,
+       "mean_half_width": 0.1499
+      },
+      "normal": {
+       "coverage": 0.9385,
+       "mean_half_width": 0.1227
+      },
+      "sd_of_the_estimate": 0.0644,
+      "share": 0.1915
+     },
+     "scenario_share": 0.2
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       12,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.2553
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       12,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9946,
+       "mean_half_width": 0.1739
+      },
+      "normal": {
+       "coverage": 0.8856,
+       "mean_half_width": 0.1488
+      },
+      "sd_of_the_estimate": 0.0761,
+      "share": 0.2553
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       1,
+       7,
+       3,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9969,
+       "mean_half_width": 0.1556
+      },
+      "normal": {
+       "coverage": 0.8808,
+       "mean_half_width": 0.1314
+      },
+      "sd_of_the_estimate": 0.0683,
+      "share": 0.2553
+     },
+     "scenario_share": 0.25
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       12,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.2979
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       13,
+       1,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9895,
+       "mean_half_width": 0.1752
+      },
+      "normal": {
+       "coverage": 0.8958,
+       "mean_half_width": 0.1513
+      },
+      "sd_of_the_estimate": 0.0773,
+      "share": 0.2979
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       1,
+       8,
+       4,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9949,
+       "mean_half_width": 0.1606
+      },
+      "normal": {
+       "coverage": 0.9169,
+       "mean_half_width": 0.1382
+      },
+      "sd_of_the_estimate": 0.0714,
+      "share": 0.2979
+     },
+     "scenario_share": 0.3
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.3404
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       13,
+       3,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9911,
+       "mean_half_width": 0.1752
+      },
+      "normal": {
+       "coverage": 0.913,
+       "mean_half_width": 0.1529
+      },
+      "sd_of_the_estimate": 0.0781,
+      "share": 0.3404
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       1,
+       10,
+       4,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9944,
+       "mean_half_width": 0.1687
+      },
+      "normal": {
+       "coverage": 0.9308,
+       "mean_half_width": 0.1471
+      },
+      "sd_of_the_estimate": 0.0755,
+      "share": 0.3404
+     },
+     "scenario_share": 0.35
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       0,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.4043
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       14,
+       5,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9956,
+       "mean_half_width": 0.1756
+      },
+      "normal": {
+       "coverage": 0.9395,
+       "mean_half_width": 0.1542
+      },
+      "sd_of_the_estimate": 0.0788,
+      "share": 0.4043
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       1,
+       11,
+       5,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9967,
+       "mean_half_width": 0.1717
+      },
+      "normal": {
+       "coverage": 0.9438,
+       "mean_half_width": 0.1504
+      },
+      "sd_of_the_estimate": 0.077,
+      "share": 0.4043
+     },
+     "scenario_share": 0.4
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       2,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1216
+      },
+      "normal": {
+       "coverage": 0.5952,
+       "mean_half_width": 0.0594
+      },
+      "sd_of_the_estimate": 0.0396,
+      "share": 0.4468
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       14,
+       6,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9956,
+       "mean_half_width": 0.1756
+      },
+      "normal": {
+       "coverage": 0.9539,
+       "mean_half_width": 0.1543
+      },
+      "sd_of_the_estimate": 0.0788,
+      "share": 0.4468
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       1,
+       13,
+       5,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9923,
+       "mean_half_width": 0.1752
+      },
+      "normal": {
+       "coverage": 0.9265,
+       "mean_half_width": 0.1538
+      },
+      "sd_of_the_estimate": 0.0786,
+      "share": 0.4468
+     },
+     "scenario_share": 0.45
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       24,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1366
+      },
+      "normal": {
+       "coverage": 0.8403,
+       "mean_half_width": 0.0959
+      },
+      "sd_of_the_estimate": 0.0538,
+      "share": 0.5106
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       14,
+       6,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9956,
+       "mean_half_width": 0.1756
+      },
+      "normal": {
+       "coverage": 0.9539,
+       "mean_half_width": 0.1543
+      },
+      "sd_of_the_estimate": 0.0788,
+      "share": 0.5106
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       1,
+       14,
+       6,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9956,
+       "mean_half_width": 0.1756
+      },
+      "normal": {
+       "coverage": 0.9539,
+       "mean_half_width": 0.1543
+      },
+      "sd_of_the_estimate": 0.0788,
+      "share": 0.5106
+     },
+     "scenario_share": 0.5
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       26,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1216
+      },
+      "normal": {
+       "coverage": 0.5952,
+       "mean_half_width": 0.0594
+      },
+      "sd_of_the_estimate": 0.0396,
+      "share": 0.5532
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       2,
+       14,
+       6,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9956,
+       "mean_half_width": 0.1756
+      },
+      "normal": {
+       "coverage": 0.9539,
+       "mean_half_width": 0.1543
+      },
+      "sd_of_the_estimate": 0.0788,
+      "share": 0.5532
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       1,
+       15,
+       7,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9923,
+       "mean_half_width": 0.1752
+      },
+      "normal": {
+       "coverage": 0.9265,
+       "mean_half_width": 0.1538
+      },
+      "sd_of_the_estimate": 0.0786,
+      "share": 0.5532
+     },
+     "scenario_share": 0.55
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       28,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.5957
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       14,
+       7,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9956,
+       "mean_half_width": 0.1756
+      },
+      "normal": {
+       "coverage": 0.9395,
+       "mean_half_width": 0.1542
+      },
+      "sd_of_the_estimate": 0.0788,
+      "share": 0.5957
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       1,
+       17,
+       7,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9967,
+       "mean_half_width": 0.1717
+      },
+      "normal": {
+       "coverage": 0.9438,
+       "mean_half_width": 0.1504
+      },
+      "sd_of_the_estimate": 0.077,
+      "share": 0.5957
+     },
+     "scenario_share": 0.6
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       28,
+       0,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.6596
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       15,
+       9,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9911,
+       "mean_half_width": 0.1752
+      },
+      "normal": {
+       "coverage": 0.913,
+       "mean_half_width": 0.1529
+      },
+      "sd_of_the_estimate": 0.0781,
+      "share": 0.6596
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       1,
+       18,
+       8,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 0.9944,
+       "mean_half_width": 0.1687
+      },
+      "normal": {
+       "coverage": 0.9308,
+       "mean_half_width": 0.1471
+      },
+      "sd_of_the_estimate": 0.0755,
+      "share": 0.6596
+     },
+     "scenario_share": 0.65
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       1,
+       28,
+       0,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.7021
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       15,
+       11,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9895,
+       "mean_half_width": 0.1752
+      },
+      "normal": {
+       "coverage": 0.8958,
+       "mean_half_width": 0.1513
+      },
+      "sd_of_the_estimate": 0.0773,
+      "share": 0.7021
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       1,
+       20,
+       8,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 0.9949,
+       "mean_half_width": 0.1606
+      },
+      "normal": {
+       "coverage": 0.9169,
+       "mean_half_width": 0.1382
+      },
+      "sd_of_the_estimate": 0.0714,
+      "share": 0.7021
+     },
+     "scenario_share": 0.7
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       28,
+       1,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 0.8333,
+       "mean_half_width": 0.017
+      },
+      "sd_of_the_estimate": 0.0095,
+      "share": 0.766
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       17,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9967,
+       "mean_half_width": 0.1717
+      },
+      "normal": {
+       "coverage": 0.9593,
+       "mean_half_width": 0.1466
+      },
+      "sd_of_the_estimate": 0.0751,
+      "share": 0.766
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       2,
+       21,
+       9,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 0.9969,
+       "mean_half_width": 0.1556
+      },
+      "normal": {
+       "coverage": 0.8808,
+       "mean_half_width": 0.1314
+      },
+      "sd_of_the_estimate": 0.0683,
+      "share": 0.766
+     },
+     "scenario_share": 0.75
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       28,
+       10,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 0.9848,
+       "mean_half_width": 0.0248
+      },
+      "sd_of_the_estimate": 0.0128,
+      "share": 0.8085
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       19,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9972,
+       "mean_half_width": 0.165
+      },
+      "normal": {
+       "coverage": 0.902,
+       "mean_half_width": 0.1394
+      },
+      "sd_of_the_estimate": 0.0718,
+      "share": 0.8085
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       2,
+       22,
+       10,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 0.9994,
+       "mean_half_width": 0.1499
+      },
+      "normal": {
+       "coverage": 0.9385,
+       "mean_half_width": 0.1227
+      },
+      "sd_of_the_estimate": 0.0644,
+      "share": 0.8085
+     },
+     "scenario_share": 0.8
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       28,
+       12,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8511
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       21,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9967,
+       "mean_half_width": 0.1556
+      },
+      "normal": {
+       "coverage": 0.9698,
+       "mean_half_width": 0.1274
+      },
+      "sd_of_the_estimate": 0.0666,
+      "share": 0.8511
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       2,
+       24,
+       10,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 0.993,
+       "mean_half_width": 0.1366
+      },
+      "normal": {
+       "coverage": 0.8436,
+       "mean_half_width": 0.1021
+      },
+      "sd_of_the_estimate": 0.0553,
+      "share": 0.8511
+     },
+     "scenario_share": 0.85
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       28,
+       12,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.9149
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       24,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9897,
+       "mean_half_width": 0.1366
+      },
+      "normal": {
+       "coverage": 0.8403,
+       "mean_half_width": 0.0959
+      },
+      "sd_of_the_estimate": 0.0538,
+      "share": 0.9149
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       2,
+       25,
+       11,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1292
+      },
+      "normal": {
+       "coverage": 0.7509,
+       "mean_half_width": 0.0853
+      },
+      "sd_of_the_estimate": 0.0485,
+      "share": 0.9149
+     },
+     "scenario_share": 0.9
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       1,
+       28,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.9574
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       26,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1216
+      },
+      "normal": {
+       "coverage": 0.5952,
+       "mean_half_width": 0.0594
+      },
+      "sd_of_the_estimate": 0.0396,
+      "share": 0.9574
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       2,
+       27,
+       11,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.114
+      },
+      "normal": {
+       "coverage": 0.8929,
+       "mean_half_width": 0.045
+      },
+      "sd_of_the_estimate": 0.0301,
+      "share": 0.9574
+     },
+     "scenario_share": 0.95
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       28,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1,
+       2,
+       28,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       2,
+       28,
+       12,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1064
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "scenario_share": 1.0
+    }
+   ],
+   "lowest_coverage": {
+    "exact_bounds": {
+     "at_scenario_share": 0.3,
+     "coverage": 0.9895,
+     "spread": "most_variable"
+    },
+    "normal": {
+     "at_scenario_share": 0.05,
+     "coverage": 0.5952,
+     "spread": "most_variable"
+    }
+   },
+   "mean_half_width_largest": {
+    "exact_bounds": 0.1756,
+    "normal": 0.1543
+   },
+   "n_false_positives": 47,
+   "n_sampled": 27,
+   "sd_of_the_estimate_largest": {
+    "least_variable": 0.0538,
+    "most_variable": 0.0788,
+    "same_share_in_every_stratum": 0.0788
+   }
+  },
+  "v22|clean|agent_v2_fixed+glm-flash": {
+   "grid": [
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "scenario_share": 0.0
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       5,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0495
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       5,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9978,
+       "mean_half_width": 0.0841
+      },
+      "normal": {
+       "coverage": 0.8526,
+       "mean_half_width": 0.0568
+      },
+      "sd_of_the_estimate": 0.032,
+      "share": 0.0495
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       0,
+       4,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9929,
+       "mean_half_width": 0.0786
+      },
+      "normal": {
+       "coverage": 0.7836,
+       "mean_half_width": 0.0506
+      },
+      "sd_of_the_estimate": 0.029,
+      "share": 0.0495
+     },
+     "scenario_share": 0.05
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1089
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       11,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9971,
+       "mean_half_width": 0.1097
+      },
+      "normal": {
+       "coverage": 0.9157,
+       "mean_half_width": 0.0872
+      },
+      "sd_of_the_estimate": 0.0455,
+      "share": 0.1089
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       1,
+       8,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9911,
+       "mean_half_width": 0.0985
+      },
+      "normal": {
+       "coverage": 0.933,
+       "mean_half_width": 0.075
+      },
+      "sd_of_the_estimate": 0.0398,
+      "share": 0.1089
+     },
+     "scenario_share": 0.1
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       5,
+       0,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1584
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       16,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.995,
+       "mean_half_width": 0.1237
+      },
+      "normal": {
+       "coverage": 0.9208,
+       "mean_half_width": 0.1024
+      },
+      "sd_of_the_estimate": 0.0527,
+      "share": 0.1584
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       1,
+       12,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.987,
+       "mean_half_width": 0.1129
+      },
+      "normal": {
+       "coverage": 0.9362,
+       "mean_half_width": 0.0912
+      },
+      "sd_of_the_estimate": 0.0473,
+      "share": 0.1584
+     },
+     "scenario_share": 0.15
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1,
+       7,
+       0,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1881
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       19,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9914,
+       "mean_half_width": 0.1302
+      },
+      "normal": {
+       "coverage": 0.8976,
+       "mean_half_width": 0.1091
+      },
+      "sd_of_the_estimate": 0.056,
+      "share": 0.1881
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       1,
+       15,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9894,
+       "mean_half_width": 0.1213
+      },
+      "normal": {
+       "coverage": 0.9057,
+       "mean_half_width": 0.1001
+      },
+      "sd_of_the_estimate": 0.0516,
+      "share": 0.1881
+     },
+     "scenario_share": 0.2
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       2,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0668
+      },
+      "normal": {
+       "coverage": 0.529,
+       "mean_half_width": 0.0292
+      },
+      "sd_of_the_estimate": 0.0207,
+      "share": 0.2574
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       26,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9817,
+       "mean_half_width": 0.1408
+      },
+      "normal": {
+       "coverage": 0.9606,
+       "mean_half_width": 0.1202
+      },
+      "sd_of_the_estimate": 0.0615,
+      "share": 0.2574
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2,
+       2,
+       19,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 0.9914,
+       "mean_half_width": 0.1302
+      },
+      "normal": {
+       "coverage": 0.9022,
+       "mean_half_width": 0.1096
+      },
+      "sd_of_the_estimate": 0.0562,
+      "share": 0.2574
+     },
+     "scenario_share": 0.25
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       6,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 0.9994,
+       "mean_half_width": 0.0893
+      },
+      "normal": {
+       "coverage": 0.9026,
+       "mean_half_width": 0.0635
+      },
+      "sd_of_the_estimate": 0.0348,
+      "share": 0.297
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       30,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9892,
+       "mean_half_width": 0.1443
+      },
+      "normal": {
+       "coverage": 0.9573,
+       "mean_half_width": 0.1241
+      },
+      "sd_of_the_estimate": 0.0634,
+      "share": 0.297
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2,
+       2,
+       23,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 0.9873,
+       "mean_half_width": 0.137
+      },
+      "normal": {
+       "coverage": 0.9162,
+       "mean_half_width": 0.1166
+      },
+      "sd_of_the_estimate": 0.0597,
+      "share": 0.297
+     },
+     "scenario_share": 0.3
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       11,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 0.9857,
+       "mean_half_width": 0.1097
+      },
+      "normal": {
+       "coverage": 0.9157,
+       "mean_half_width": 0.0872
+      },
+      "sd_of_the_estimate": 0.0455,
+      "share": 0.3465
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       35,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9853,
+       "mean_half_width": 0.1468
+      },
+      "normal": {
+       "coverage": 0.9171,
+       "mean_half_width": 0.1268
+      },
+      "sd_of_the_estimate": 0.0647,
+      "share": 0.3465
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2,
+       2,
+       27,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9911,
+       "mean_half_width": 0.1418
+      },
+      "normal": {
+       "coverage": 0.946,
+       "mean_half_width": 0.1217
+      },
+      "sd_of_the_estimate": 0.0622,
+      "share": 0.3465
+     },
+     "scenario_share": 0.35
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       16,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 0.9841,
+       "mean_half_width": 0.1237
+      },
+      "normal": {
+       "coverage": 0.9208,
+       "mean_half_width": 0.1024
+      },
+      "sd_of_the_estimate": 0.0527,
+      "share": 0.396
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       37,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 0.9871,
+       "mean_half_width": 0.1472
+      },
+      "normal": {
+       "coverage": 0.9523,
+       "mean_half_width": 0.1276
+      },
+      "sd_of_the_estimate": 0.0651,
+      "share": 0.396
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2,
+       3,
+       31,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9884,
+       "mean_half_width": 0.145
+      },
+      "normal": {
+       "coverage": 0.9419,
+       "mean_half_width": 0.1252
+      },
+      "sd_of_the_estimate": 0.0639,
+      "share": 0.396
+     },
+     "scenario_share": 0.4
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       22,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 0.9873,
+       "mean_half_width": 0.1355
+      },
+      "normal": {
+       "coverage": 0.9449,
+       "mean_half_width": 0.1146
+      },
+      "sd_of_the_estimate": 0.0587,
+      "share": 0.4554
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       1,
+       39,
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 0.9893,
+       "mean_half_width": 0.1473
+      },
+      "normal": {
+       "coverage": 0.9335,
+       "mean_half_width": 0.1278
+      },
+      "sd_of_the_estimate": 0.0652,
+      "share": 0.4554
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       3,
+       3,
+       35,
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 0.9893,
+       "mean_half_width": 0.1468
+      },
+      "normal": {
+       "coverage": 0.9291,
+       "mean_half_width": 0.1272
+      },
+      "sd_of_the_estimate": 0.0649,
+      "share": 0.4554
+     },
+     "scenario_share": 0.45
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       52,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.983,
+       "mean_half_width": 0.1396
+      },
+      "normal": {
+       "coverage": 0.9343,
+       "mean_half_width": 0.119
+      },
+      "sd_of_the_estimate": 0.0609,
+      "share": 0.5149
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       7,
+       39,
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 0.9893,
+       "mean_half_width": 0.1473
+      },
+      "normal": {
+       "coverage": 0.9335,
+       "mean_half_width": 0.1278
+      },
+      "sd_of_the_estimate": 0.0652,
+      "share": 0.5149
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       3,
+       4,
+       39,
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 0.9893,
+       "mean_half_width": 0.1473
+      },
+      "normal": {
+       "coverage": 0.9335,
+       "mean_half_width": 0.1278
+      },
+      "sd_of_the_estimate": 0.0652,
+      "share": 0.5149
+     },
+     "scenario_share": 0.5
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       55,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9873,
+       "mean_half_width": 0.1355
+      },
+      "normal": {
+       "coverage": 0.9449,
+       "mean_half_width": 0.1146
+      },
+      "sd_of_the_estimate": 0.0587,
+      "share": 0.5446
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       3,
+       7,
+       39,
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 0.9893,
+       "mean_half_width": 0.1473
+      },
+      "normal": {
+       "coverage": 0.9335,
+       "mean_half_width": 0.1278
+      },
+      "sd_of_the_estimate": 0.0652,
+      "share": 0.5446
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       3,
+       4,
+       42,
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 0.9893,
+       "mean_half_width": 0.1468
+      },
+      "normal": {
+       "coverage": 0.9291,
+       "mean_half_width": 0.1272
+      },
+      "sd_of_the_estimate": 0.0649,
+      "share": 0.5446
+     },
+     "scenario_share": 0.55
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       61,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9841,
+       "mean_half_width": 0.1237
+      },
+      "normal": {
+       "coverage": 0.9208,
+       "mean_half_width": 0.1024
+      },
+      "sd_of_the_estimate": 0.0527,
+      "share": 0.604
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       40,
+       8
+      ],
+      "exact_bounds": {
+       "coverage": 0.9871,
+       "mean_half_width": 0.1472
+      },
+      "normal": {
+       "coverage": 0.9523,
+       "mean_half_width": 0.1276
+      },
+      "sd_of_the_estimate": 0.0651,
+      "share": 0.604
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4,
+       4,
+       46,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9884,
+       "mean_half_width": 0.145
+      },
+      "normal": {
+       "coverage": 0.9419,
+       "mean_half_width": 0.1252
+      },
+      "sd_of_the_estimate": 0.0639,
+      "share": 0.604
+     },
+     "scenario_share": 0.6
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       66,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9857,
+       "mean_half_width": 0.1097
+      },
+      "normal": {
+       "coverage": 0.9157,
+       "mean_half_width": 0.0872
+      },
+      "sd_of_the_estimate": 0.0455,
+      "share": 0.6535
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       42,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 0.9853,
+       "mean_half_width": 0.1468
+      },
+      "normal": {
+       "coverage": 0.9171,
+       "mean_half_width": 0.1268
+      },
+      "sd_of_the_estimate": 0.0647,
+      "share": 0.6535
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4,
+       5,
+       50,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9911,
+       "mean_half_width": 0.1418
+      },
+      "normal": {
+       "coverage": 0.946,
+       "mean_half_width": 0.1217
+      },
+      "sd_of_the_estimate": 0.0622,
+      "share": 0.6535
+     },
+     "scenario_share": 0.65
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       71,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9994,
+       "mean_half_width": 0.0893
+      },
+      "normal": {
+       "coverage": 0.9026,
+       "mean_half_width": 0.0635
+      },
+      "sd_of_the_estimate": 0.0348,
+      "share": 0.703
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       47,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 0.9892,
+       "mean_half_width": 0.1443
+      },
+      "normal": {
+       "coverage": 0.9573,
+       "mean_half_width": 0.1241
+      },
+      "sd_of_the_estimate": 0.0634,
+      "share": 0.703
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4,
+       5,
+       54,
+       8
+      ],
+      "exact_bounds": {
+       "coverage": 0.9873,
+       "mean_half_width": 0.137
+      },
+      "normal": {
+       "coverage": 0.9162,
+       "mean_half_width": 0.1166
+      },
+      "sd_of_the_estimate": 0.0597,
+      "share": 0.703
+     },
+     "scenario_share": 0.7
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       76,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0606
+      },
+      "normal": {
+       "coverage": 0.3117,
+       "mean_half_width": 0.0161
+      },
+      "sd_of_the_estimate": 0.0147,
+      "share": 0.7525
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       52,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 0.9911,
+       "mean_half_width": 0.1396
+      },
+      "normal": {
+       "coverage": 0.9343,
+       "mean_half_width": 0.119
+      },
+      "sd_of_the_estimate": 0.0609,
+      "share": 0.7525
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5,
+       5,
+       58,
+       8
+      ],
+      "exact_bounds": {
+       "coverage": 0.9914,
+       "mean_half_width": 0.1302
+      },
+      "normal": {
+       "coverage": 0.9022,
+       "mean_half_width": 0.1096
+      },
+      "sd_of_the_estimate": 0.0562,
+      "share": 0.7525
+     },
+     "scenario_share": 0.75
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       5,
+       77,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8119
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       58,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 0.9914,
+       "mean_half_width": 0.1302
+      },
+      "normal": {
+       "coverage": 0.8976,
+       "mean_half_width": 0.1091
+      },
+      "sd_of_the_estimate": 0.056,
+      "share": 0.8119
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5,
+       6,
+       62,
+       9
+      ],
+      "exact_bounds": {
+       "coverage": 0.9894,
+       "mean_half_width": 0.1213
+      },
+      "normal": {
+       "coverage": 0.9057,
+       "mean_half_width": 0.1001
+      },
+      "sd_of_the_estimate": 0.0516,
+      "share": 0.8119
+     },
+     "scenario_share": 0.8
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1,
+       7,
+       77,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8416
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       61,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 0.995,
+       "mean_half_width": 0.1237
+      },
+      "normal": {
+       "coverage": 0.9208,
+       "mean_half_width": 0.1024
+      },
+      "sd_of_the_estimate": 0.0527,
+      "share": 0.8416
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5,
+       6,
+       65,
+       9
+      ],
+      "exact_bounds": {
+       "coverage": 0.987,
+       "mean_half_width": 0.1129
+      },
+      "normal": {
+       "coverage": 0.9362,
+       "mean_half_width": 0.0912
+      },
+      "sd_of_the_estimate": 0.0473,
+      "share": 0.8416
+     },
+     "scenario_share": 0.85
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       2,
+       77,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8911
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       66,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 0.9971,
+       "mean_half_width": 0.1097
+      },
+      "normal": {
+       "coverage": 0.9157,
+       "mean_half_width": 0.0872
+      },
+      "sd_of_the_estimate": 0.0455,
+      "share": 0.8911
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5,
+       6,
+       69,
+       10
+      ],
+      "exact_bounds": {
+       "coverage": 0.9911,
+       "mean_half_width": 0.0985
+      },
+      "normal": {
+       "coverage": 0.933,
+       "mean_half_width": 0.075
+      },
+      "sd_of_the_estimate": 0.0398,
+      "share": 0.8911
+     },
+     "scenario_share": 0.9
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1,
+       7,
+       77,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.9505
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       72,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 0.9978,
+       "mean_half_width": 0.0841
+      },
+      "normal": {
+       "coverage": 0.8526,
+       "mean_half_width": 0.0568
+      },
+      "sd_of_the_estimate": 0.032,
+      "share": 0.9505
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       6,
+       7,
+       73,
+       10
+      ],
+      "exact_bounds": {
+       "coverage": 0.9929,
+       "mean_half_width": 0.0786
+      },
+      "normal": {
+       "coverage": 0.7836,
+       "mean_half_width": 0.0506
+      },
+      "sd_of_the_estimate": 0.029,
+      "share": 0.9505
+     },
+     "scenario_share": 0.95
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       77,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6,
+       7,
+       77,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       6,
+       7,
+       77,
+       11
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0545
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "scenario_share": 1.0
+    }
+   ],
+   "lowest_coverage": {
+    "exact_bounds": {
+     "at_scenario_share": 0.25,
+     "coverage": 0.9817,
+     "spread": "most_variable"
+    },
+    "normal": {
+     "at_scenario_share": 0.75,
+     "coverage": 0.3117,
+     "spread": "least_variable"
+    }
+   },
+   "mean_half_width_largest": {
+    "exact_bounds": 0.1473,
+    "normal": 0.1278
+   },
+   "n_false_positives": 101,
+   "n_sampled": 47,
+   "sd_of_the_estimate_largest": {
+    "least_variable": 0.0609,
+    "most_variable": 0.0652,
+    "same_share_in_every_stratum": 0.0652
+   }
+  },
+  "v22|noisy_scan|agent_v2_fixed+glm-flash": {
+   "grid": [
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "scenario_share": 0.0
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       2,
+       0,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0488
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       4,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9935,
+       "mean_half_width": 0.0812
+      },
+      "normal": {
+       "coverage": 0.7721,
+       "mean_half_width": 0.0612
+      },
+      "sd_of_the_estimate": 0.0362,
+      "share": 0.0488
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       0,
+       3,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9756,
+       "mean_half_width": 0.0753
+      },
+      "normal": {
+       "coverage": 0.6665,
+       "mean_half_width": 0.0499
+      },
+      "sd_of_the_estimate": 0.0316,
+      "share": 0.0488
+     },
+     "scenario_share": 0.05
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       6,
+       0,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0976
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       8,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9928,
+       "mean_half_width": 0.1011
+      },
+      "normal": {
+       "coverage": 0.947,
+       "mean_half_width": 0.0928
+      },
+      "sd_of_the_estimate": 0.0494,
+      "share": 0.0976
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       1,
+       6,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9921,
+       "mean_half_width": 0.0918
+      },
+      "normal": {
+       "coverage": 0.8957,
+       "mean_half_width": 0.0792
+      },
+      "sd_of_the_estimate": 0.0436,
+      "share": 0.0976
+     },
+     "scenario_share": 0.1
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       3,
+       7,
+       0,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1463
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       12,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9673,
+       "mean_half_width": 0.1165
+      },
+      "normal": {
+       "coverage": 0.9332,
+       "mean_half_width": 0.1123
+      },
+      "sd_of_the_estimate": 0.0583,
+      "share": 0.1463
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2,
+       1,
+       9,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9827,
+       "mean_half_width": 0.1054
+      },
+      "normal": {
+       "coverage": 0.8256,
+       "mean_half_width": 0.0985
+      },
+      "sd_of_the_estimate": 0.052,
+      "share": 0.1463
+     },
+     "scenario_share": 0.15
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       7,
+       7,
+       0,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1951
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       16,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9753,
+       "mean_half_width": 0.1275
+      },
+      "normal": {
+       "coverage": 0.9216,
+       "mean_half_width": 0.1257
+      },
+      "sd_of_the_estimate": 0.0646,
+      "share": 0.1951
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2,
+       1,
+       13,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9859,
+       "mean_half_width": 0.1196
+      },
+      "normal": {
+       "coverage": 0.9476,
+       "mean_half_width": 0.1161
+      },
+      "sd_of_the_estimate": 0.0601,
+      "share": 0.1951
+     },
+     "scenario_share": 0.2
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       3,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9756,
+       "mean_half_width": 0.0753
+      },
+      "normal": {
+       "coverage": 0.6665,
+       "mean_half_width": 0.0499
+      },
+      "sd_of_the_estimate": 0.0316,
+      "share": 0.2683
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       22,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9798,
+       "mean_half_width": 0.1382
+      },
+      "normal": {
+       "coverage": 0.9539,
+       "mean_half_width": 0.1384
+      },
+      "sd_of_the_estimate": 0.0708,
+      "share": 0.2683
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       3,
+       2,
+       16,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9753,
+       "mean_half_width": 0.1275
+      },
+      "normal": {
+       "coverage": 0.9216,
+       "mean_half_width": 0.1257
+      },
+      "sd_of_the_estimate": 0.0646,
+      "share": 0.2683
+     },
+     "scenario_share": 0.25
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       6,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9921,
+       "mean_half_width": 0.0918
+      },
+      "normal": {
+       "coverage": 0.8957,
+       "mean_half_width": 0.0792
+      },
+      "sd_of_the_estimate": 0.0436,
+      "share": 0.3049
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       25,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9767,
+       "mean_half_width": 0.1415
+      },
+      "normal": {
+       "coverage": 0.9447,
+       "mean_half_width": 0.1422
+      },
+      "sd_of_the_estimate": 0.0726,
+      "share": 0.3049
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       3,
+       2,
+       19,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9642,
+       "mean_half_width": 0.1337
+      },
+      "normal": {
+       "coverage": 0.8984,
+       "mean_half_width": 0.1329
+      },
+      "sd_of_the_estimate": 0.0681,
+      "share": 0.3049
+     },
+     "scenario_share": 0.3
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       10,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9748,
+       "mean_half_width": 0.1094
+      },
+      "normal": {
+       "coverage": 0.8694,
+       "mean_half_width": 0.1036
+      },
+      "sd_of_the_estimate": 0.0543,
+      "share": 0.3537
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       29,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9723,
+       "mean_half_width": 0.1439
+      },
+      "normal": {
+       "coverage": 0.9453,
+       "mean_half_width": 0.145
+      },
+      "sd_of_the_estimate": 0.074,
+      "share": 0.3537
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4,
+       2,
+       22,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9798,
+       "mean_half_width": 0.1382
+      },
+      "normal": {
+       "coverage": 0.9539,
+       "mean_half_width": 0.1384
+      },
+      "sd_of_the_estimate": 0.0708,
+      "share": 0.3537
+     },
+     "scenario_share": 0.35
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       14,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9796,
+       "mean_half_width": 0.1225
+      },
+      "normal": {
+       "coverage": 0.9532,
+       "mean_half_width": 0.1196
+      },
+      "sd_of_the_estimate": 0.0617,
+      "share": 0.4024
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       31,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9728,
+       "mean_half_width": 0.1443
+      },
+      "normal": {
+       "coverage": 0.9423,
+       "mean_half_width": 0.1454
+      },
+      "sd_of_the_estimate": 0.0742,
+      "share": 0.4024
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4,
+       3,
+       25,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9767,
+       "mean_half_width": 0.1415
+      },
+      "normal": {
+       "coverage": 0.9447,
+       "mean_half_width": 0.1422
+      },
+      "sd_of_the_estimate": 0.0726,
+      "share": 0.4024
+     },
+     "scenario_share": 0.4
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       18,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.987,
+       "mean_half_width": 0.1318
+      },
+      "normal": {
+       "coverage": 0.9594,
+       "mean_half_width": 0.1307
+      },
+      "sd_of_the_estimate": 0.0671,
+      "share": 0.4512
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       3,
+       32,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9728,
+       "mean_half_width": 0.1443
+      },
+      "normal": {
+       "coverage": 0.9423,
+       "mean_half_width": 0.1454
+      },
+      "sd_of_the_estimate": 0.0742,
+      "share": 0.4512
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5,
+       3,
+       28,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9743,
+       "mean_half_width": 0.1435
+      },
+      "normal": {
+       "coverage": 0.9037,
+       "mean_half_width": 0.1445
+      },
+      "sd_of_the_estimate": 0.0738,
+      "share": 0.4512
+     },
+     "scenario_share": 0.45
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       42,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9817,
+       "mean_half_width": 0.1369
+      },
+      "normal": {
+       "coverage": 0.9199,
+       "mean_half_width": 0.1367
+      },
+      "sd_of_the_estimate": 0.07,
+      "share": 0.5122
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1,
+       7,
+       32,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9728,
+       "mean_half_width": 0.1443
+      },
+      "normal": {
+       "coverage": 0.9423,
+       "mean_half_width": 0.1454
+      },
+      "sd_of_the_estimate": 0.0742,
+      "share": 0.5122
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5,
+       4,
+       32,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9728,
+       "mean_half_width": 0.1443
+      },
+      "normal": {
+       "coverage": 0.9423,
+       "mean_half_width": 0.1454
+      },
+      "sd_of_the_estimate": 0.0742,
+      "share": 0.5122
+     },
+     "scenario_share": 0.5
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       46,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9713,
+       "mean_half_width": 0.1298
+      },
+      "normal": {
+       "coverage": 0.9325,
+       "mean_half_width": 0.1283
+      },
+      "sd_of_the_estimate": 0.0659,
+      "share": 0.561
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       5,
+       7,
+       32,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9728,
+       "mean_half_width": 0.1443
+      },
+      "normal": {
+       "coverage": 0.9423,
+       "mean_half_width": 0.1454
+      },
+      "sd_of_the_estimate": 0.0742,
+      "share": 0.561
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       6,
+       4,
+       35,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9743,
+       "mean_half_width": 0.1435
+      },
+      "normal": {
+       "coverage": 0.9037,
+       "mean_half_width": 0.1445
+      },
+      "sd_of_the_estimate": 0.0738,
+      "share": 0.561
+     },
+     "scenario_share": 0.55
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       49,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9796,
+       "mean_half_width": 0.1225
+      },
+      "normal": {
+       "coverage": 0.9532,
+       "mean_half_width": 0.1196
+      },
+      "sd_of_the_estimate": 0.0617,
+      "share": 0.5976
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       8,
+       7,
+       32,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9728,
+       "mean_half_width": 0.1443
+      },
+      "normal": {
+       "coverage": 0.9423,
+       "mean_half_width": 0.1454
+      },
+      "sd_of_the_estimate": 0.0742,
+      "share": 0.5976
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       6,
+       4,
+       38,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9767,
+       "mean_half_width": 0.1415
+      },
+      "normal": {
+       "coverage": 0.9447,
+       "mean_half_width": 0.1422
+      },
+      "sd_of_the_estimate": 0.0726,
+      "share": 0.5976
+     },
+     "scenario_share": 0.6
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       54,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9827,
+       "mean_half_width": 0.1054
+      },
+      "normal": {
+       "coverage": 0.8256,
+       "mean_half_width": 0.0985
+      },
+      "sd_of_the_estimate": 0.052,
+      "share": 0.6585
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       35,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9743,
+       "mean_half_width": 0.1435
+      },
+      "normal": {
+       "coverage": 0.9037,
+       "mean_half_width": 0.1445
+      },
+      "sd_of_the_estimate": 0.0738,
+      "share": 0.6585
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       7,
+       5,
+       41,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9798,
+       "mean_half_width": 0.1382
+      },
+      "normal": {
+       "coverage": 0.9539,
+       "mean_half_width": 0.1384
+      },
+      "sd_of_the_estimate": 0.0708,
+      "share": 0.6585
+     },
+     "scenario_share": 0.65
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       57,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9921,
+       "mean_half_width": 0.0918
+      },
+      "normal": {
+       "coverage": 0.8957,
+       "mean_half_width": 0.0792
+      },
+      "sd_of_the_estimate": 0.0436,
+      "share": 0.6951
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       38,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9767,
+       "mean_half_width": 0.1415
+      },
+      "normal": {
+       "coverage": 0.9447,
+       "mean_half_width": 0.1422
+      },
+      "sd_of_the_estimate": 0.0726,
+      "share": 0.6951
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       7,
+       5,
+       44,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9642,
+       "mean_half_width": 0.1337
+      },
+      "normal": {
+       "coverage": 0.8984,
+       "mean_half_width": 0.1329
+      },
+      "sd_of_the_estimate": 0.0681,
+      "share": 0.6951
+     },
+     "scenario_share": 0.7
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       62,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0622
+      },
+      "normal": {
+       "coverage": 0.3016,
+       "mean_half_width": 0.02
+      },
+      "sd_of_the_estimate": 0.0186,
+      "share": 0.7561
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       43,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9631,
+       "mean_half_width": 0.1353
+      },
+      "normal": {
+       "coverage": 0.9138,
+       "mean_half_width": 0.1349
+      },
+      "sd_of_the_estimate": 0.0691,
+      "share": 0.7561
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       8,
+       5,
+       47,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9753,
+       "mean_half_width": 0.1275
+      },
+      "normal": {
+       "coverage": 0.9216,
+       "mean_half_width": 0.1257
+      },
+      "sd_of_the_estimate": 0.0646,
+      "share": 0.7561
+     },
+     "scenario_share": 0.75
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       1,
+       63,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8049
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       47,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9753,
+       "mean_half_width": 0.1275
+      },
+      "normal": {
+       "coverage": 0.9216,
+       "mean_half_width": 0.1257
+      },
+      "sd_of_the_estimate": 0.0646,
+      "share": 0.8049
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       8,
+       6,
+       50,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9859,
+       "mean_half_width": 0.1196
+      },
+      "normal": {
+       "coverage": 0.9476,
+       "mean_half_width": 0.1161
+      },
+      "sd_of_the_estimate": 0.0601,
+      "share": 0.8049
+     },
+     "scenario_share": 0.8
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       6,
+       63,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8659
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       52,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9747,
+       "mean_half_width": 0.1131
+      },
+      "normal": {
+       "coverage": 0.8981,
+       "mean_half_width": 0.1082
+      },
+      "sd_of_the_estimate": 0.0564,
+      "share": 0.8659
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       9,
+       6,
+       54,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9827,
+       "mean_half_width": 0.1054
+      },
+      "normal": {
+       "coverage": 0.8256,
+       "mean_half_width": 0.0985
+      },
+      "sd_of_the_estimate": 0.052,
+      "share": 0.8659
+     },
+     "scenario_share": 0.85
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       2,
+       7,
+       63,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.9024
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       55,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9928,
+       "mean_half_width": 0.1011
+      },
+      "normal": {
+       "coverage": 0.947,
+       "mean_half_width": 0.0928
+      },
+      "sd_of_the_estimate": 0.0494,
+      "share": 0.9024
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       9,
+       6,
+       57,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9921,
+       "mean_half_width": 0.0918
+      },
+      "normal": {
+       "coverage": 0.8957,
+       "mean_half_width": 0.0792
+      },
+      "sd_of_the_estimate": 0.0436,
+      "share": 0.9024
+     },
+     "scenario_share": 0.9
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       7,
+       7,
+       63,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.9634
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       60,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9756,
+       "mean_half_width": 0.0753
+      },
+      "normal": {
+       "coverage": 0.6665,
+       "mean_half_width": 0.0499
+      },
+      "sd_of_the_estimate": 0.0316,
+      "share": 0.9634
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       10,
+       7,
+       60,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9756,
+       "mean_half_width": 0.0753
+      },
+      "normal": {
+       "coverage": 0.6665,
+       "mean_half_width": 0.0499
+      },
+      "sd_of_the_estimate": 0.0316,
+      "share": 0.9634
+     },
+     "scenario_share": 0.95
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       63,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       10,
+       7,
+       63,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       10,
+       7,
+       63,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0549
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "scenario_share": 1.0
+    }
+   ],
+   "lowest_coverage": {
+    "exact_bounds": {
+     "at_scenario_share": 0.75,
+     "coverage": 0.9631,
+     "spread": "most_variable"
+    },
+    "normal": {
+     "at_scenario_share": 0.75,
+     "coverage": 0.3016,
+     "spread": "least_variable"
+    }
+   },
+   "mean_half_width_largest": {
+    "exact_bounds": 0.1443,
+    "normal": 0.1454
+   },
+   "n_false_positives": 82,
+   "n_sampled": 38,
+   "sd_of_the_estimate_largest": {
+    "least_variable": 0.07,
+    "most_variable": 0.0742,
+    "same_share_in_every_stratum": 0.0742
+   }
+  },
+  "v22|noisy_scan|agent_v2_ledger+deepseek": {
+   "grid": [
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "scenario_share": 0.0
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "scenario_share": 0.05
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1429
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1429
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1429
+     },
+     "scenario_share": 0.1
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1429
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1429
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1429
+     },
+     "scenario_share": 0.15
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1429
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1429
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1429
+     },
+     "scenario_share": 0.2
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.2857
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.2857
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.2857
+     },
+     "scenario_share": 0.25
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.2857
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.2857
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.2857
+     },
+     "scenario_share": 0.3
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.2857
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.2857
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.2857
+     },
+     "scenario_share": 0.35
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.4286
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.4286
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.4286
+     },
+     "scenario_share": 0.4
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.4286
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.4286
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.4286
+     },
+     "scenario_share": 0.45
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.5714
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.5714
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.5714
+     },
+     "scenario_share": 0.5
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.5714
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.5714
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.5714
+     },
+     "scenario_share": 0.55
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.5714
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.5714
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.5714
+     },
+     "scenario_share": 0.6
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.7143
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.7143
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.7143
+     },
+     "scenario_share": 0.65
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.7143
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.7143
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.7143
+     },
+     "scenario_share": 0.7
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.7143
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.7143
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.7143
+     },
+     "scenario_share": 0.75
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8571
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8571
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8571
+     },
+     "scenario_share": 0.8
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8571
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8571
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8571
+     },
+     "scenario_share": 0.85
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8571
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8571
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8571
+     },
+     "scenario_share": 0.9
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "scenario_share": 0.95
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "scenario_share": 1.0
+    }
+   ],
+   "lowest_coverage": {
+    "exact_bounds": {
+     "at_scenario_share": 0.1,
+     "coverage": 1.0,
+     "spread": "same_share_in_every_stratum"
+    },
+    "normal": {
+     "at_scenario_share": 0.1,
+     "coverage": 1.0,
+     "spread": "same_share_in_every_stratum"
+    }
+   },
+   "mean_half_width_largest": {
+    "exact_bounds": 0.0,
+    "normal": 0.0
+   },
+   "n_false_positives": 7,
+   "n_sampled": 7,
+   "sd_of_the_estimate_largest": {
+    "least_variable": 0.0,
+    "most_variable": 0.0,
+    "same_share_in_every_stratum": 0.0
+   }
+  },
+  "v22|noisy_scan|agent_v2_vlm+glm-flash": {
+   "grid": [
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "scenario_share": 0.0
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0495
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       5,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9982,
+       "mean_half_width": 0.0866
+      },
+      "normal": {
+       "coverage": 0.8428,
+       "mean_half_width": 0.0577
+      },
+      "sd_of_the_estimate": 0.0327,
+      "share": 0.0495
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       0,
+       4,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9937,
+       "mean_half_width": 0.0815
+      },
+      "normal": {
+       "coverage": 0.7718,
+       "mean_half_width": 0.0513
+      },
+      "sd_of_the_estimate": 0.0296,
+      "share": 0.0495
+     },
+     "scenario_share": 0.05
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       4,
+       0,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1089
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       11,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9978,
+       "mean_half_width": 0.1114
+      },
+      "normal": {
+       "coverage": 0.9062,
+       "mean_half_width": 0.0889
+      },
+      "sd_of_the_estimate": 0.0464,
+      "share": 0.1089
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       1,
+       8,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9926,
+       "mean_half_width": 0.1002
+      },
+      "normal": {
+       "coverage": 0.9285,
+       "mean_half_width": 0.0764
+      },
+      "sd_of_the_estimate": 0.0406,
+      "share": 0.1089
+     },
+     "scenario_share": 0.1
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       11,
+       0,
+       0,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1485
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       15,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9899,
+       "mean_half_width": 0.1234
+      },
+      "normal": {
+       "coverage": 0.8955,
+       "mean_half_width": 0.1017
+      },
+      "sd_of_the_estimate": 0.0525,
+      "share": 0.1485
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2,
+       1,
+       11,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9978,
+       "mean_half_width": 0.1114
+      },
+      "normal": {
+       "coverage": 0.8959,
+       "mean_half_width": 0.0894
+      },
+      "sd_of_the_estimate": 0.0466,
+      "share": 0.1485
+     },
+     "scenario_share": 0.15
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       11,
+       1,
+       0,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.1881
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       19,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.992,
+       "mean_half_width": 0.1327
+      },
+      "normal": {
+       "coverage": 0.8887,
+       "mean_half_width": 0.1112
+      },
+      "sd_of_the_estimate": 0.0571,
+      "share": 0.1881
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2,
+       1,
+       15,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9911,
+       "mean_half_width": 0.1234
+      },
+      "normal": {
+       "coverage": 0.8955,
+       "mean_half_width": 0.1021
+      },
+      "sd_of_the_estimate": 0.0527,
+      "share": 0.1881
+     },
+     "scenario_share": 0.2
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       1,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0654
+      },
+      "normal": {
+       "coverage": 0.3026,
+       "mean_half_width": 0.0162
+      },
+      "sd_of_the_estimate": 0.015,
+      "share": 0.2574
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       26,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9906,
+       "mean_half_width": 0.1433
+      },
+      "normal": {
+       "coverage": 0.9356,
+       "mean_half_width": 0.1224
+      },
+      "sd_of_the_estimate": 0.0626,
+      "share": 0.2574
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       3,
+       2,
+       19,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.992,
+       "mean_half_width": 0.1327
+      },
+      "normal": {
+       "coverage": 0.9387,
+       "mean_half_width": 0.1116
+      },
+      "sd_of_the_estimate": 0.0573,
+      "share": 0.2574
+     },
+     "scenario_share": 0.25
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       5,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9982,
+       "mean_half_width": 0.0866
+      },
+      "normal": {
+       "coverage": 0.8428,
+       "mean_half_width": 0.0577
+      },
+      "sd_of_the_estimate": 0.0327,
+      "share": 0.297
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       30,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9795,
+       "mean_half_width": 0.1467
+      },
+      "normal": {
+       "coverage": 0.956,
+       "mean_half_width": 0.1262
+      },
+      "sd_of_the_estimate": 0.0645,
+      "share": 0.297
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       3,
+       2,
+       23,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.987,
+       "mean_half_width": 0.1396
+      },
+      "normal": {
+       "coverage": 0.9338,
+       "mean_half_width": 0.1187
+      },
+      "sd_of_the_estimate": 0.0608,
+      "share": 0.297
+     },
+     "scenario_share": 0.3
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       10,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9992,
+       "mean_half_width": 0.1079
+      },
+      "normal": {
+       "coverage": 0.866,
+       "mean_half_width": 0.0849
+      },
+      "sd_of_the_estimate": 0.0446,
+      "share": 0.3465
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       35,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9885,
+       "mean_half_width": 0.1489
+      },
+      "normal": {
+       "coverage": 0.9559,
+       "mean_half_width": 0.1288
+      },
+      "sd_of_the_estimate": 0.0657,
+      "share": 0.3465
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4,
+       2,
+       27,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9913,
+       "mean_half_width": 0.1443
+      },
+      "normal": {
+       "coverage": 0.9424,
+       "mean_half_width": 0.1239
+      },
+      "sd_of_the_estimate": 0.0633,
+      "share": 0.3465
+     },
+     "scenario_share": 0.35
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       15,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9965,
+       "mean_half_width": 0.1234
+      },
+      "normal": {
+       "coverage": 0.8955,
+       "mean_half_width": 0.1017
+      },
+      "sd_of_the_estimate": 0.0525,
+      "share": 0.396
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       3,
+       0,
+       37,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9925,
+       "mean_half_width": 0.1492
+      },
+      "normal": {
+       "coverage": 0.9285,
+       "mean_half_width": 0.1295
+      },
+      "sd_of_the_estimate": 0.0661,
+      "share": 0.396
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4,
+       3,
+       30,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 0.9829,
+       "mean_half_width": 0.1467
+      },
+      "normal": {
+       "coverage": 0.9378,
+       "mean_half_width": 0.1266
+      },
+      "sd_of_the_estimate": 0.0647,
+      "share": 0.396
+     },
+     "scenario_share": 0.4
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       20,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9905,
+       "mean_half_width": 0.1347
+      },
+      "normal": {
+       "coverage": 0.923,
+       "mean_half_width": 0.1132
+      },
+      "sd_of_the_estimate": 0.0581,
+      "share": 0.4455
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       5,
+       0,
+       38,
+       2
+      ],
+      "exact_bounds": {
+       "coverage": 0.9884,
+       "mean_half_width": 0.1493
+      },
+      "normal": {
+       "coverage": 0.9555,
+       "mean_half_width": 0.1297
+      },
+      "sd_of_the_estimate": 0.0662,
+      "share": 0.4455
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5,
+       3,
+       34,
+       3
+      ],
+      "exact_bounds": {
+       "coverage": 0.9885,
+       "mean_half_width": 0.1487
+      },
+      "normal": {
+       "coverage": 0.9556,
+       "mean_half_width": 0.1289
+      },
+      "sd_of_the_estimate": 0.0658,
+      "share": 0.4455
+     },
+     "scenario_share": 0.45
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       52,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9937,
+       "mean_half_width": 0.1409
+      },
+      "normal": {
+       "coverage": 0.9216,
+       "mean_half_width": 0.1198
+      },
+      "sd_of_the_estimate": 0.0613,
+      "share": 0.5149
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       5,
+       2,
+       38,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9884,
+       "mean_half_width": 0.1493
+      },
+      "normal": {
+       "coverage": 0.9555,
+       "mean_half_width": 0.1297
+      },
+      "sd_of_the_estimate": 0.0662,
+      "share": 0.5149
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       6,
+       4,
+       38,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9884,
+       "mean_half_width": 0.1493
+      },
+      "normal": {
+       "coverage": 0.9555,
+       "mean_half_width": 0.1297
+      },
+      "sd_of_the_estimate": 0.0662,
+      "share": 0.5149
+     },
+     "scenario_share": 0.5
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       56,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9905,
+       "mean_half_width": 0.1347
+      },
+      "normal": {
+       "coverage": 0.923,
+       "mean_half_width": 0.1132
+      },
+      "sd_of_the_estimate": 0.0581,
+      "share": 0.5545
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       5,
+       6,
+       38,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9884,
+       "mean_half_width": 0.1493
+      },
+      "normal": {
+       "coverage": 0.9555,
+       "mean_half_width": 0.1297
+      },
+      "sd_of_the_estimate": 0.0662,
+      "share": 0.5545
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       6,
+       4,
+       42,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9885,
+       "mean_half_width": 0.1487
+      },
+      "normal": {
+       "coverage": 0.9556,
+       "mean_half_width": 0.1289
+      },
+      "sd_of_the_estimate": 0.0658,
+      "share": 0.5545
+     },
+     "scenario_share": 0.55
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       61,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9965,
+       "mean_half_width": 0.1234
+      },
+      "normal": {
+       "coverage": 0.8955,
+       "mean_half_width": 0.1017
+      },
+      "sd_of_the_estimate": 0.0525,
+      "share": 0.604
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       8,
+       7,
+       39,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9925,
+       "mean_half_width": 0.1492
+      },
+      "normal": {
+       "coverage": 0.9285,
+       "mean_half_width": 0.1295
+      },
+      "sd_of_the_estimate": 0.0661,
+      "share": 0.604
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       7,
+       4,
+       46,
+       4
+      ],
+      "exact_bounds": {
+       "coverage": 0.9829,
+       "mean_half_width": 0.1467
+      },
+      "normal": {
+       "coverage": 0.9378,
+       "mean_half_width": 0.1266
+      },
+      "sd_of_the_estimate": 0.0647,
+      "share": 0.604
+     },
+     "scenario_share": 0.6
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       66,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9992,
+       "mean_half_width": 0.1079
+      },
+      "normal": {
+       "coverage": 0.866,
+       "mean_half_width": 0.0849
+      },
+      "sd_of_the_estimate": 0.0446,
+      "share": 0.6535
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       41,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9885,
+       "mean_half_width": 0.1489
+      },
+      "normal": {
+       "coverage": 0.9559,
+       "mean_half_width": 0.1288
+      },
+      "sd_of_the_estimate": 0.0657,
+      "share": 0.6535
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       7,
+       5,
+       49,
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 0.9913,
+       "mean_half_width": 0.1443
+      },
+      "normal": {
+       "coverage": 0.9424,
+       "mean_half_width": 0.1239
+      },
+      "sd_of_the_estimate": 0.0633,
+      "share": 0.6535
+     },
+     "scenario_share": 0.65
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       71,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9982,
+       "mean_half_width": 0.0866
+      },
+      "normal": {
+       "coverage": 0.8428,
+       "mean_half_width": 0.0577
+      },
+      "sd_of_the_estimate": 0.0327,
+      "share": 0.703
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       46,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9795,
+       "mean_half_width": 0.1467
+      },
+      "normal": {
+       "coverage": 0.956,
+       "mean_half_width": 0.1262
+      },
+      "sd_of_the_estimate": 0.0645,
+      "share": 0.703
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       8,
+       5,
+       53,
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 0.987,
+       "mean_half_width": 0.1396
+      },
+      "normal": {
+       "coverage": 0.9338,
+       "mean_half_width": 0.1187
+      },
+      "sd_of_the_estimate": 0.0608,
+      "share": 0.703
+     },
+     "scenario_share": 0.7
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       75,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0654
+      },
+      "normal": {
+       "coverage": 0.3026,
+       "mean_half_width": 0.0162
+      },
+      "sd_of_the_estimate": 0.015,
+      "share": 0.7426
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       50,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9906,
+       "mean_half_width": 0.1433
+      },
+      "normal": {
+       "coverage": 0.9356,
+       "mean_half_width": 0.1224
+      },
+      "sd_of_the_estimate": 0.0626,
+      "share": 0.7426
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       8,
+       5,
+       57,
+       5
+      ],
+      "exact_bounds": {
+       "coverage": 0.992,
+       "mean_half_width": 0.1327
+      },
+      "normal": {
+       "coverage": 0.9387,
+       "mean_half_width": 0.1116
+      },
+      "sd_of_the_estimate": 0.0573,
+      "share": 0.7426
+     },
+     "scenario_share": 0.75
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       76,
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8119
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       57,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.992,
+       "mean_half_width": 0.1327
+      },
+      "normal": {
+       "coverage": 0.8887,
+       "mean_half_width": 0.1112
+      },
+      "sd_of_the_estimate": 0.0571,
+      "share": 0.8119
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       9,
+       6,
+       61,
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 0.9911,
+       "mean_half_width": 0.1234
+      },
+      "normal": {
+       "coverage": 0.8955,
+       "mean_half_width": 0.1021
+      },
+      "sd_of_the_estimate": 0.0527,
+      "share": 0.8119
+     },
+     "scenario_share": 0.8
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       3,
+       76,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8515
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       61,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9899,
+       "mean_half_width": 0.1234
+      },
+      "normal": {
+       "coverage": 0.8955,
+       "mean_half_width": 0.1017
+      },
+      "sd_of_the_estimate": 0.0525,
+      "share": 0.8515
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       9,
+       6,
+       65,
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 0.9978,
+       "mean_half_width": 0.1114
+      },
+      "normal": {
+       "coverage": 0.8959,
+       "mean_half_width": 0.0894
+      },
+      "sd_of_the_estimate": 0.0466,
+      "share": 0.8515
+     },
+     "scenario_share": 0.85
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       7,
+       76,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.8911
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       65,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9978,
+       "mean_half_width": 0.1114
+      },
+      "normal": {
+       "coverage": 0.9062,
+       "mean_half_width": 0.0889
+      },
+      "sd_of_the_estimate": 0.0464,
+      "share": 0.8911
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       10,
+       6,
+       68,
+       6
+      ],
+      "exact_bounds": {
+       "coverage": 0.9926,
+       "mean_half_width": 0.1002
+      },
+      "normal": {
+       "coverage": 0.9285,
+       "mean_half_width": 0.0764
+      },
+      "sd_of_the_estimate": 0.0406,
+      "share": 0.8911
+     },
+     "scenario_share": 0.9
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       11,
+       2,
+       76,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.9505
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       71,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9982,
+       "mean_half_width": 0.0866
+      },
+      "normal": {
+       "coverage": 0.8428,
+       "mean_half_width": 0.0577
+      },
+      "sd_of_the_estimate": 0.0327,
+      "share": 0.9505
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       10,
+       7,
+       72,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 0.9937,
+       "mean_half_width": 0.0815
+      },
+      "normal": {
+       "coverage": 0.7718,
+       "mean_half_width": 0.0513
+      },
+      "sd_of_the_estimate": 0.0296,
+      "share": 0.9505
+     },
+     "scenario_share": 0.95
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       76,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       11,
+       7,
+       76,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       11,
+       7,
+       76,
+       7
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0594
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "scenario_share": 1.0
+    }
+   ],
+   "lowest_coverage": {
+    "exact_bounds": {
+     "at_scenario_share": 0.3,
+     "coverage": 0.9795,
+     "spread": "most_variable"
+    },
+    "normal": {
+     "at_scenario_share": 0.25,
+     "coverage": 0.3026,
+     "spread": "least_variable"
+    }
+   },
+   "mean_half_width_largest": {
+    "exact_bounds": 0.1493,
+    "normal": 0.1297
+   },
+   "n_false_positives": 101,
+   "n_sampled": 47,
+   "sd_of_the_estimate_largest": {
+    "least_variable": 0.0613,
+    "most_variable": 0.0662,
+    "same_share_in_every_stratum": 0.0662
+   }
+  },
+  "v22|noisy_scan|agent_v2_vlm_book4+glm-flash": {
+   "grid": [
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0793
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0793
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0793
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "scenario_share": 0.0
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       6,
+       0,
+       0,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9923,
+       "mean_half_width": 0.0889
+      },
+      "normal": {
+       "coverage": 0.9427,
+       "mean_half_width": 0.0265
+      },
+      "sd_of_the_estimate": 0.0136,
+      "share": 0.0483
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       7,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9972,
+       "mean_half_width": 0.1083
+      },
+      "normal": {
+       "coverage": 0.9228,
+       "mean_half_width": 0.0497
+      },
+      "sd_of_the_estimate": 0.027,
+      "share": 0.0483
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       1,
+       5,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9995,
+       "mean_half_width": 0.1061
+      },
+      "normal": {
+       "coverage": 0.8775,
+       "mean_half_width": 0.0464
+      },
+      "sd_of_the_estimate": 0.0251,
+      "share": 0.0483
+     },
+     "scenario_share": 0.05
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       14,
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0877
+      },
+      "normal": {
+       "coverage": 0.8591,
+       "mean_half_width": 0.0249
+      },
+      "sd_of_the_estimate": 0.0129,
+      "share": 0.0966
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       14,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9952,
+       "mean_half_width": 0.1288
+      },
+      "normal": {
+       "coverage": 0.9589,
+       "mean_half_width": 0.0708
+      },
+      "sd_of_the_estimate": 0.0367,
+      "share": 0.0966
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2,
+       2,
+       10,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.999,
+       "mean_half_width": 0.1272
+      },
+      "normal": {
+       "coverage": 0.9284,
+       "mean_half_width": 0.0665
+      },
+      "sd_of_the_estimate": 0.0346,
+      "share": 0.0966
+     },
+     "scenario_share": 0.1
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       1,
+       0,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0824
+      },
+      "normal": {
+       "coverage": 0.4545,
+       "mean_half_width": 0.01
+      },
+      "sd_of_the_estimate": 0.0076,
+      "share": 0.1448
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       21,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9963,
+       "mean_half_width": 0.1425
+      },
+      "normal": {
+       "coverage": 0.9235,
+       "mean_half_width": 0.084
+      },
+      "sd_of_the_estimate": 0.0432,
+      "share": 0.1448
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       3,
+       3,
+       15,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9993,
+       "mean_half_width": 0.1442
+      },
+      "normal": {
+       "coverage": 0.9347,
+       "mean_half_width": 0.08
+      },
+      "sd_of_the_estimate": 0.0412,
+      "share": 0.1448
+     },
+     "scenario_share": 0.15
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       6,
+       22,
+       0,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0889
+      },
+      "normal": {
+       "coverage": 0.9427,
+       "mean_half_width": 0.0265
+      },
+      "sd_of_the_estimate": 0.0136,
+      "share": 0.2
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       1,
+       28,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9952,
+       "mean_half_width": 0.1551
+      },
+      "normal": {
+       "coverage": 0.9306,
+       "mean_half_width": 0.0943
+      },
+      "sd_of_the_estimate": 0.0483,
+      "share": 0.2
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4,
+       4,
+       21,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9994,
+       "mean_half_width": 0.1591
+      },
+      "normal": {
+       "coverage": 0.9284,
+       "mean_half_width": 0.0915
+      },
+      "sd_of_the_estimate": 0.0469,
+      "share": 0.2
+     },
+     "scenario_share": 0.2
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       15,
+       22,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0864
+      },
+      "normal": {
+       "coverage": 0.9675,
+       "mean_half_width": 0.0228
+      },
+      "sd_of_the_estimate": 0.0119,
+      "share": 0.2552
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       1,
+       3,
+       33,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9984,
+       "mean_half_width": 0.1665
+      },
+      "normal": {
+       "coverage": 0.9396,
+       "mean_half_width": 0.1016
+      },
+      "sd_of_the_estimate": 0.052,
+      "share": 0.2552
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5,
+       6,
+       26,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1708
+      },
+      "normal": {
+       "coverage": 0.9405,
+       "mean_half_width": 0.0995
+      },
+      "sd_of_the_estimate": 0.0509,
+      "share": 0.2552
+     },
+     "scenario_share": 0.25
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       22,
+       2,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0891
+      },
+      "normal": {
+       "coverage": 0.5134,
+       "mean_half_width": 0.0206
+      },
+      "sd_of_the_estimate": 0.0148,
+      "share": 0.3034
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       3,
+       5,
+       36,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9993,
+       "mean_half_width": 0.1761
+      },
+      "normal": {
+       "coverage": 0.9412,
+       "mean_half_width": 0.1065
+      },
+      "sd_of_the_estimate": 0.0544,
+      "share": 0.3034
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       6,
+       7,
+       31,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9998,
+       "mean_half_width": 0.179
+      },
+      "normal": {
+       "coverage": 0.9376,
+       "mean_half_width": 0.1051
+      },
+      "sd_of_the_estimate": 0.0537,
+      "share": 0.3034
+     },
+     "scenario_share": 0.3
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       22,
+       9,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1149
+      },
+      "normal": {
+       "coverage": 0.8153,
+       "mean_half_width": 0.0571
+      },
+      "sd_of_the_estimate": 0.0303,
+      "share": 0.3517
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       4,
+       7,
+       40,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9994,
+       "mean_half_width": 0.1836
+      },
+      "normal": {
+       "coverage": 0.9472,
+       "mean_half_width": 0.1101
+      },
+      "sd_of_the_estimate": 0.0562,
+      "share": 0.3517
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       7,
+       8,
+       36,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1856
+      },
+      "normal": {
+       "coverage": 0.944,
+       "mean_half_width": 0.1093
+      },
+      "sd_of_the_estimate": 0.0558,
+      "share": 0.3517
+     },
+     "scenario_share": 0.35
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       22,
+       16,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9982,
+       "mean_half_width": 0.1334
+      },
+      "normal": {
+       "coverage": 0.9167,
+       "mean_half_width": 0.0751
+      },
+      "sd_of_the_estimate": 0.0388,
+      "share": 0.4
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6,
+       8,
+       44,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9996,
+       "mean_half_width": 0.1894
+      },
+      "normal": {
+       "coverage": 0.943,
+       "mean_half_width": 0.1126
+      },
+      "sd_of_the_estimate": 0.0575,
+      "share": 0.4
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       8,
+       9,
+       41,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1906
+      },
+      "normal": {
+       "coverage": 0.9431,
+       "mean_half_width": 0.1122
+      },
+      "sd_of_the_estimate": 0.0573,
+      "share": 0.4
+     },
+     "scenario_share": 0.4
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       22,
+       23,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9922,
+       "mean_half_width": 0.1455
+      },
+      "normal": {
+       "coverage": 0.9554,
+       "mean_half_width": 0.087
+      },
+      "sd_of_the_estimate": 0.0446,
+      "share": 0.4483
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       8,
+       9,
+       48,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1932
+      },
+      "normal": {
+       "coverage": 0.9456,
+       "mean_half_width": 0.114
+      },
+      "sd_of_the_estimate": 0.0582,
+      "share": 0.4483
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       9,
+       10,
+       46,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1938
+      },
+      "normal": {
+       "coverage": 0.946,
+       "mean_half_width": 0.1139
+      },
+      "sd_of_the_estimate": 0.0581,
+      "share": 0.4483
+     },
+     "scenario_share": 0.45
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       74,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9956,
+       "mean_half_width": 0.153
+      },
+      "normal": {
+       "coverage": 0.9291,
+       "mean_half_width": 0.0942
+      },
+      "sd_of_the_estimate": 0.0482,
+      "share": 0.5103
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       10,
+       11,
+       52,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1949
+      },
+      "normal": {
+       "coverage": 0.9449,
+       "mean_half_width": 0.1145
+      },
+      "sd_of_the_estimate": 0.0584,
+      "share": 0.5103
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       10,
+       11,
+       52,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1949
+      },
+      "normal": {
+       "coverage": 0.9449,
+       "mean_half_width": 0.1145
+      },
+      "sd_of_the_estimate": 0.0584,
+      "share": 0.5103
+     },
+     "scenario_share": 0.5
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       80,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9922,
+       "mean_half_width": 0.1455
+      },
+      "normal": {
+       "coverage": 0.9554,
+       "mean_half_width": 0.087
+      },
+      "sd_of_the_estimate": 0.0446,
+      "share": 0.5517
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       11,
+       13,
+       55,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1932
+      },
+      "normal": {
+       "coverage": 0.9456,
+       "mean_half_width": 0.114
+      },
+      "sd_of_the_estimate": 0.0582,
+      "share": 0.5517
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       10,
+       12,
+       57,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1938
+      },
+      "normal": {
+       "coverage": 0.946,
+       "mean_half_width": 0.1139
+      },
+      "sd_of_the_estimate": 0.0581,
+      "share": 0.5517
+     },
+     "scenario_share": 0.55
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       87,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9982,
+       "mean_half_width": 0.1334
+      },
+      "normal": {
+       "coverage": 0.9167,
+       "mean_half_width": 0.0751
+      },
+      "sd_of_the_estimate": 0.0388,
+      "share": 0.6
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       13,
+       14,
+       59,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9996,
+       "mean_half_width": 0.1894
+      },
+      "normal": {
+       "coverage": 0.943,
+       "mean_half_width": 0.1126
+      },
+      "sd_of_the_estimate": 0.0575,
+      "share": 0.6
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       11,
+       13,
+       62,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1906
+      },
+      "normal": {
+       "coverage": 0.9431,
+       "mean_half_width": 0.1122
+      },
+      "sd_of_the_estimate": 0.0573,
+      "share": 0.6
+     },
+     "scenario_share": 0.6
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       94,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.1149
+      },
+      "normal": {
+       "coverage": 0.8153,
+       "mean_half_width": 0.0571
+      },
+      "sd_of_the_estimate": 0.0303,
+      "share": 0.6483
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       15,
+       15,
+       63,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9994,
+       "mean_half_width": 0.1836
+      },
+      "normal": {
+       "coverage": 0.9472,
+       "mean_half_width": 0.1101
+      },
+      "sd_of_the_estimate": 0.0562,
+      "share": 0.6483
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       12,
+       14,
+       67,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1856
+      },
+      "normal": {
+       "coverage": 0.944,
+       "mean_half_width": 0.1093
+      },
+      "sd_of_the_estimate": 0.0558,
+      "share": 0.6483
+     },
+     "scenario_share": 0.65
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       101,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0891
+      },
+      "normal": {
+       "coverage": 0.5134,
+       "mean_half_width": 0.0206
+      },
+      "sd_of_the_estimate": 0.0148,
+      "share": 0.6966
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       16,
+       17,
+       67,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9993,
+       "mean_half_width": 0.1761
+      },
+      "normal": {
+       "coverage": 0.9412,
+       "mean_half_width": 0.1065
+      },
+      "sd_of_the_estimate": 0.0544,
+      "share": 0.6966
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       13,
+       15,
+       72,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9998,
+       "mean_half_width": 0.179
+      },
+      "normal": {
+       "coverage": 0.9376,
+       "mean_half_width": 0.1051
+      },
+      "sd_of_the_estimate": 0.0537,
+      "share": 0.6966
+     },
+     "scenario_share": 0.7
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       5,
+       0,
+       103,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0877
+      },
+      "normal": {
+       "coverage": 0.8591,
+       "mean_half_width": 0.0249
+      },
+      "sd_of_the_estimate": 0.0129,
+      "share": 0.7517
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       18,
+       19,
+       71,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9984,
+       "mean_half_width": 0.1656
+      },
+      "normal": {
+       "coverage": 0.9413,
+       "mean_half_width": 0.1008
+      },
+      "sd_of_the_estimate": 0.0516,
+      "share": 0.7517
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       14,
+       17,
+       77,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9996,
+       "mean_half_width": 0.1692
+      },
+      "normal": {
+       "coverage": 0.9385,
+       "mean_half_width": 0.099
+      },
+      "sd_of_the_estimate": 0.0507,
+      "share": 0.7517
+     },
+     "scenario_share": 0.75
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       13,
+       0,
+       103,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0889
+      },
+      "normal": {
+       "coverage": 0.9427,
+       "mean_half_width": 0.0265
+      },
+      "sd_of_the_estimate": 0.0136,
+      "share": 0.8
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       19,
+       21,
+       75,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9952,
+       "mean_half_width": 0.1551
+      },
+      "normal": {
+       "coverage": 0.9306,
+       "mean_half_width": 0.0943
+      },
+      "sd_of_the_estimate": 0.0483,
+      "share": 0.8
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       15,
+       18,
+       82,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9994,
+       "mean_half_width": 0.1591
+      },
+      "normal": {
+       "coverage": 0.9284,
+       "mean_half_width": 0.0915
+      },
+      "sd_of_the_estimate": 0.0469,
+      "share": 0.8
+     },
+     "scenario_share": 0.8
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       1,
+       103,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0824
+      },
+      "normal": {
+       "coverage": 0.4545,
+       "mean_half_width": 0.01
+      },
+      "sd_of_the_estimate": 0.0076,
+      "share": 0.8552
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       19,
+       22,
+       82,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9963,
+       "mean_half_width": 0.1425
+      },
+      "normal": {
+       "coverage": 0.9235,
+       "mean_half_width": 0.084
+      },
+      "sd_of_the_estimate": 0.0432,
+      "share": 0.8552
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       16,
+       19,
+       88,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9993,
+       "mean_half_width": 0.1442
+      },
+      "normal": {
+       "coverage": 0.9347,
+       "mean_half_width": 0.08
+      },
+      "sd_of_the_estimate": 0.0412,
+      "share": 0.8552
+     },
+     "scenario_share": 0.85
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       5,
+       22,
+       103,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0877
+      },
+      "normal": {
+       "coverage": 0.8591,
+       "mean_half_width": 0.0249
+      },
+      "sd_of_the_estimate": 0.0129,
+      "share": 0.9034
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       19,
+       22,
+       89,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9952,
+       "mean_half_width": 0.1288
+      },
+      "normal": {
+       "coverage": 0.9589,
+       "mean_half_width": 0.0708
+      },
+      "sd_of_the_estimate": 0.0367,
+      "share": 0.9034
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       17,
+       20,
+       93,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.999,
+       "mean_half_width": 0.1272
+      },
+      "normal": {
+       "coverage": 0.9284,
+       "mean_half_width": 0.0665
+      },
+      "sd_of_the_estimate": 0.0346,
+      "share": 0.9034
+     },
+     "scenario_share": 0.9
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       13,
+       22,
+       103,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9923,
+       "mean_half_width": 0.0889
+      },
+      "normal": {
+       "coverage": 0.9427,
+       "mean_half_width": 0.0265
+      },
+      "sd_of_the_estimate": 0.0136,
+      "share": 0.9517
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       19,
+       22,
+       96,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9972,
+       "mean_half_width": 0.1083
+      },
+      "normal": {
+       "coverage": 0.9228,
+       "mean_half_width": 0.0497
+      },
+      "sd_of_the_estimate": 0.027,
+      "share": 0.9517
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       18,
+       21,
+       98,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9995,
+       "mean_half_width": 0.1061
+      },
+      "normal": {
+       "coverage": 0.8775,
+       "mean_half_width": 0.0464
+      },
+      "sd_of_the_estimate": 0.0251,
+      "share": 0.9517
+     },
+     "scenario_share": 0.95
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       22,
+       103,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0793
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       19,
+       22,
+       103,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0793
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       19,
+       22,
+       103,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0793
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "scenario_share": 1.0
+    }
+   ],
+   "lowest_coverage": {
+    "exact_bounds": {
+     "at_scenario_share": 0.45,
+     "coverage": 0.9922,
+     "spread": "least_variable"
+    },
+    "normal": {
+     "at_scenario_share": 0.15,
+     "coverage": 0.4545,
+     "spread": "least_variable"
+    }
+   },
+   "mean_half_width_largest": {
+    "exact_bounds": 0.1949,
+    "normal": 0.1145
+   },
+   "n_false_positives": 145,
+   "n_sampled": 52,
+   "sd_of_the_estimate_largest": {
+    "least_variable": 0.0482,
+    "most_variable": 0.0584,
+    "same_share_in_every_stratum": 0.0584
+   }
+  }
+ },
+ "computed": "every sample the design can draw is enumerated with its probability; the placements are found in exact arithmetic; nothing is simulated",
+ "contrasts": {
+  "H1": {
+   "bracket": [
+    0.175,
+    0.2
+   ],
+   "cell": "v22|noisy_scan|agent_v2_vlm_book4+glm-flash",
+   "grid": [
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.061,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 1.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 1.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.061,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 1.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 1.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       0,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.061,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 1.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 1.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 0.0
+     },
+     "scenario_share": 0.0
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       5,
+       0,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0749,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.4443
+      },
+      "normal": {
+       "coverage": 0.8591,
+       "mean_half_width": 0.0294,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 1.0
+      },
+      "sd_of_the_estimate": 0.0152,
+      "share": 0.0488
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       6,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9909,
+       "mean_half_width": 0.0897,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.4126
+      },
+      "normal": {
+       "coverage": 0.8902,
+       "mean_half_width": 0.0535,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.9347
+      },
+      "sd_of_the_estimate": 0.0296,
+      "share": 0.0488
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       1,
+       5,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9981,
+       "mean_half_width": 0.0895,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.3324
+      },
+      "normal": {
+       "coverage": 0.8392,
+       "mean_half_width": 0.0512,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.9722
+      },
+      "sd_of_the_estimate": 0.0282,
+      "share": 0.0488
+     },
+     "scenario_share": 0.05
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       12,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9993,
+       "mean_half_width": 0.0774,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9427,
+       "mean_half_width": 0.0325,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 1.0
+      },
+      "sd_of_the_estimate": 0.0167,
+      "share": 0.0976
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       12,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9938,
+       "mean_half_width": 0.1117,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.0713
+      },
+      "normal": {
+       "coverage": 0.9225,
+       "mean_half_width": 0.0777,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.4846
+      },
+      "sd_of_the_estimate": 0.0405,
+      "share": 0.0976
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       2,
+       10,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9973,
+       "mean_half_width": 0.1129,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.0463
+      },
+      "normal": {
+       "coverage": 0.8887,
+       "mean_half_width": 0.0744,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.5773
+      },
+      "sd_of_the_estimate": 0.0389,
+      "share": 0.0976
+     },
+     "scenario_share": 0.1
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       18,
+       0,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0653,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.5263,
+       "mean_half_width": 0.011,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 1.0
+      },
+      "sd_of_the_estimate": 0.0077,
+      "share": 0.1463
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       18,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9868,
+       "mean_half_width": 0.1266,
+       "p_on_the_changed_side": 0.0001,
+       "p_on_the_unchanged_side": 0.0084
+      },
+      "normal": {
+       "coverage": 0.9443,
+       "mean_half_width": 0.0931,
+       "p_on_the_changed_side": 0.0005,
+       "p_on_the_unchanged_side": 0.1379
+      },
+      "sd_of_the_estimate": 0.048,
+      "share": 0.1463
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       3,
+       15,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.997,
+       "mean_half_width": 0.1299,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.0044
+      },
+      "normal": {
+       "coverage": 0.928,
+       "mean_half_width": 0.0897,
+       "p_on_the_changed_side": 0.0001,
+       "p_on_the_unchanged_side": 0.1838
+      },
+      "sd_of_the_estimate": 0.0463,
+      "share": 0.1463
+     },
+     "scenario_share": 0.15
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       5,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0852,
+       "p_on_the_changed_side": 0.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.8382,
+       "mean_half_width": 0.0477,
+       "p_on_the_changed_side": 0.0019,
+       "p_on_the_unchanged_side": 0.1598
+      },
+      "sd_of_the_estimate": 0.0272,
+      "share": 0.2033
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       25,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9922,
+       "mean_half_width": 0.1394,
+       "p_on_the_changed_side": 0.0074,
+       "p_on_the_unchanged_side": 0.0005
+      },
+      "normal": {
+       "coverage": 0.9315,
+       "mean_half_width": 0.1057,
+       "p_on_the_changed_side": 0.0251,
+       "p_on_the_unchanged_side": 0.018
+      },
+      "sd_of_the_estimate": 0.0542,
+      "share": 0.2033
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       4,
+       21,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9963,
+       "mean_half_width": 0.1449,
+       "p_on_the_changed_side": 0.0042,
+       "p_on_the_unchanged_side": 0.0002
+      },
+      "normal": {
+       "coverage": 0.9364,
+       "mean_half_width": 0.1029,
+       "p_on_the_changed_side": 0.0138,
+       "p_on_the_unchanged_side": 0.0266
+      },
+      "sd_of_the_estimate": 0.0528,
+      "share": 0.2033
+     },
+     "scenario_share": 0.2
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       11,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1087,
+       "p_on_the_changed_side": 0.0678,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.8989,
+       "mean_half_width": 0.0745,
+       "p_on_the_changed_side": 0.2009,
+       "p_on_the_unchanged_side": 0.0152
+      },
+      "sd_of_the_estimate": 0.039,
+      "share": 0.252
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       0,
+       31,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9894,
+       "mean_half_width": 0.147,
+       "p_on_the_changed_side": 0.0703,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9398,
+       "mean_half_width": 0.1133,
+       "p_on_the_changed_side": 0.1548,
+       "p_on_the_unchanged_side": 0.002
+      },
+      "sd_of_the_estimate": 0.058,
+      "share": 0.252
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       5,
+       26,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9957,
+       "mean_half_width": 0.1548,
+       "p_on_the_changed_side": 0.047,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9355,
+       "mean_half_width": 0.1112,
+       "p_on_the_changed_side": 0.111,
+       "p_on_the_unchanged_side": 0.0033
+      },
+      "sd_of_the_estimate": 0.057,
+      "share": 0.252
+     },
+     "scenario_share": 0.25
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       17,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9875,
+       "mean_half_width": 0.1245,
+       "p_on_the_changed_side": 0.4028,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9339,
+       "mean_half_width": 0.0909,
+       "p_on_the_changed_side": 0.6299,
+       "p_on_the_unchanged_side": 0.0012
+      },
+      "sd_of_the_estimate": 0.0469,
+      "share": 0.3008
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       2,
+       35,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9955,
+       "mean_half_width": 0.1581,
+       "p_on_the_changed_side": 0.2981,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9386,
+       "mean_half_width": 0.1189,
+       "p_on_the_changed_side": 0.3739,
+       "p_on_the_unchanged_side": 0.0003
+      },
+      "sd_of_the_estimate": 0.0608,
+      "share": 0.3008
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       6,
+       31,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9974,
+       "mean_half_width": 0.1623,
+       "p_on_the_changed_side": 0.2056,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9384,
+       "mean_half_width": 0.1176,
+       "p_on_the_changed_side": 0.3637,
+       "p_on_the_unchanged_side": 0.0003
+      },
+      "sd_of_the_estimate": 0.0601,
+      "share": 0.3008
+     },
+     "scenario_share": 0.3
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       23,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9917,
+       "mean_half_width": 0.1362,
+       "p_on_the_changed_side": 0.7652,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9554,
+       "mean_half_width": 0.1025,
+       "p_on_the_changed_side": 0.8967,
+       "p_on_the_unchanged_side": 0.0001
+      },
+      "sd_of_the_estimate": 0.0526,
+      "share": 0.3496
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       4,
+       39,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9943,
+       "mean_half_width": 0.1658,
+       "p_on_the_changed_side": 0.5424,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9446,
+       "mean_half_width": 0.1232,
+       "p_on_the_changed_side": 0.6717,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0629,
+      "share": 0.3496
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       7,
+       36,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9971,
+       "mean_half_width": 0.1678,
+       "p_on_the_changed_side": 0.4868,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9381,
+       "mean_half_width": 0.1224,
+       "p_on_the_changed_side": 0.6776,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0625,
+      "share": 0.3496
+     },
+     "scenario_share": 0.35
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       29,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9948,
+       "mean_half_width": 0.1447,
+       "p_on_the_changed_side": 0.9415,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9291,
+       "mean_half_width": 0.111,
+       "p_on_the_changed_side": 0.9814,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0568,
+      "share": 0.3984
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       6,
+       43,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9957,
+       "mean_half_width": 0.1712,
+       "p_on_the_changed_side": 0.7793,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9426,
+       "mean_half_width": 0.1261,
+       "p_on_the_changed_side": 0.8828,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0643,
+      "share": 0.3984
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       8,
+       41,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9962,
+       "mean_half_width": 0.1719,
+       "p_on_the_changed_side": 0.7639,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9426,
+       "mean_half_width": 0.1257,
+       "p_on_the_changed_side": 0.8916,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0642,
+      "share": 0.3984
+     },
+     "scenario_share": 0.4
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       35,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9897,
+       "mean_half_width": 0.1506,
+       "p_on_the_changed_side": 0.9906,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9558,
+       "mean_half_width": 0.1171,
+       "p_on_the_changed_side": 0.9978,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0599,
+      "share": 0.4472
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       8,
+       47,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9968,
+       "mean_half_width": 0.1746,
+       "p_on_the_changed_side": 0.9292,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9405,
+       "mean_half_width": 0.1278,
+       "p_on_the_changed_side": 0.9749,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0652,
+      "share": 0.4472
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       9,
+       46,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9968,
+       "mean_half_width": 0.1747,
+       "p_on_the_changed_side": 0.9269,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9408,
+       "mean_half_width": 0.1276,
+       "p_on_the_changed_side": 0.9769,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0651,
+      "share": 0.4472
+     },
+     "scenario_share": 0.45
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       63,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9915,
+       "mean_half_width": 0.1542,
+       "p_on_the_changed_side": 0.9977,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9537,
+       "mean_half_width": 0.1206,
+       "p_on_the_changed_side": 0.9995,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0616,
+      "share": 0.5122
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       10,
+       52,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9966,
+       "mean_half_width": 0.1757,
+       "p_on_the_changed_side": 0.9942,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9393,
+       "mean_half_width": 0.1283,
+       "p_on_the_changed_side": 0.9986,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0655,
+      "share": 0.5122
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       10,
+       52,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9966,
+       "mean_half_width": 0.1757,
+       "p_on_the_changed_side": 0.9942,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9393,
+       "mean_half_width": 0.1283,
+       "p_on_the_changed_side": 0.9986,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0655,
+      "share": 0.5122
+     },
+     "scenario_share": 0.5
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       68,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9897,
+       "mean_half_width": 0.1506,
+       "p_on_the_changed_side": 0.9998,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9558,
+       "mean_half_width": 0.1171,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0599,
+      "share": 0.5528
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       11,
+       56,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9968,
+       "mean_half_width": 0.1746,
+       "p_on_the_changed_side": 0.9992,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9405,
+       "mean_half_width": 0.1278,
+       "p_on_the_changed_side": 0.9999,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0652,
+      "share": 0.5528
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       10,
+       57,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9968,
+       "mean_half_width": 0.1747,
+       "p_on_the_changed_side": 0.9992,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9408,
+       "mean_half_width": 0.1276,
+       "p_on_the_changed_side": 0.9999,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0651,
+      "share": 0.5528
+     },
+     "scenario_share": 0.55
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       74,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9948,
+       "mean_half_width": 0.1447,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9291,
+       "mean_half_width": 0.111,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0568,
+      "share": 0.6016
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       13,
+       60,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9957,
+       "mean_half_width": 0.1712,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9426,
+       "mean_half_width": 0.1261,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0643,
+      "share": 0.6016
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       11,
+       62,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9962,
+       "mean_half_width": 0.1719,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9426,
+       "mean_half_width": 0.1257,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0642,
+      "share": 0.6016
+     },
+     "scenario_share": 0.6
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       80,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9917,
+       "mean_half_width": 0.1362,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9554,
+       "mean_half_width": 0.1025,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0526,
+      "share": 0.6504
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       15,
+       64,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9943,
+       "mean_half_width": 0.1658,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9446,
+       "mean_half_width": 0.1232,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0629,
+      "share": 0.6504
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       12,
+       67,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9971,
+       "mean_half_width": 0.1678,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9381,
+       "mean_half_width": 0.1224,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0625,
+      "share": 0.6504
+     },
+     "scenario_share": 0.65
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       86,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9875,
+       "mean_half_width": 0.1245,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9339,
+       "mean_half_width": 0.0909,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0469,
+      "share": 0.6992
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       17,
+       68,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9955,
+       "mean_half_width": 0.1581,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9386,
+       "mean_half_width": 0.1189,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0608,
+      "share": 0.6992
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       13,
+       72,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9974,
+       "mean_half_width": 0.1623,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9384,
+       "mean_half_width": 0.1176,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0601,
+      "share": 0.6992
+     },
+     "scenario_share": 0.7
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       92,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 0.9997,
+       "mean_half_width": 0.1087,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.8989,
+       "mean_half_width": 0.0745,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.039,
+      "share": 0.748
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       19,
+       72,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9894,
+       "mean_half_width": 0.147,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9398,
+       "mean_half_width": 0.1133,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.058,
+      "share": 0.748
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       14,
+       77,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9957,
+       "mean_half_width": 0.1548,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9355,
+       "mean_half_width": 0.1112,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.057,
+      "share": 0.748
+     },
+     "scenario_share": 0.75
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       0,
+       98,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0852,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.8382,
+       "mean_half_width": 0.0477,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0272,
+      "share": 0.7967
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       19,
+       78,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9922,
+       "mean_half_width": 0.1394,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9315,
+       "mean_half_width": 0.1057,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0542,
+      "share": 0.7967
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       15,
+       82,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9963,
+       "mean_half_width": 0.1449,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9364,
+       "mean_half_width": 0.1029,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0528,
+      "share": 0.7967
+     },
+     "scenario_share": 0.8
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       1,
+       103,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0653,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.5263,
+       "mean_half_width": 0.011,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0077,
+      "share": 0.8537
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       19,
+       85,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9868,
+       "mean_half_width": 0.1266,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9443,
+       "mean_half_width": 0.0931,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.048,
+      "share": 0.8537
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       16,
+       88,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.997,
+       "mean_half_width": 0.1299,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.928,
+       "mean_half_width": 0.0897,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0463,
+      "share": 0.8537
+     },
+     "scenario_share": 0.85
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       7,
+       103,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9993,
+       "mean_half_width": 0.0774,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9427,
+       "mean_half_width": 0.0325,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0167,
+      "share": 0.9024
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       19,
+       91,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9938,
+       "mean_half_width": 0.1117,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.9225,
+       "mean_half_width": 0.0777,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0405,
+      "share": 0.9024
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       17,
+       93,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9973,
+       "mean_half_width": 0.1129,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.8887,
+       "mean_half_width": 0.0744,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0389,
+      "share": 0.9024
+     },
+     "scenario_share": 0.9
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       14,
+       103,
+       0
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0749,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.8591,
+       "mean_half_width": 0.0294,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0152,
+      "share": 0.9512
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       19,
+       97,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9909,
+       "mean_half_width": 0.0897,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.8902,
+       "mean_half_width": 0.0535,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0296,
+      "share": 0.9512
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       18,
+       98,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 0.9981,
+       "mean_half_width": 0.0895,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 0.8392,
+       "mean_half_width": 0.0512,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0282,
+      "share": 0.9512
+     },
+     "scenario_share": 0.95
+    },
+    {
+     "least_variable": {
+      "counts_per_stratum": [
+       19,
+       103,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.061,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "most_variable": {
+      "counts_per_stratum": [
+       19,
+       103,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.061,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "same_share_in_every_stratum": {
+      "counts_per_stratum": [
+       19,
+       103,
+       1
+      ],
+      "exact_bounds": {
+       "coverage": 1.0,
+       "mean_half_width": 0.061,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "normal": {
+       "coverage": 1.0,
+       "mean_half_width": 0.0,
+       "p_on_the_changed_side": 1.0,
+       "p_on_the_unchanged_side": 0.0
+      },
+      "sd_of_the_estimate": 0.0,
+      "share": 1.0
+     },
+     "scenario_share": 1.0
+    }
+   ],
+   "placed": {
+    "exact_bounds|least_variable": {
+     "interval": "exact_bounds",
+     "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+     "scenario_shares_not_placed_on_either_side": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35
+     ],
+     "smallest_scenario_share_placed_on_the_changed_side": 0.4,
+     "spread": "least_variable"
+    },
+    "exact_bounds|most_variable": {
+     "interval": "exact_bounds",
+     "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+     "scenario_shares_not_placed_on_either_side": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4
+     ],
+     "smallest_scenario_share_placed_on_the_changed_side": 0.45,
+     "spread": "most_variable"
+    },
+    "exact_bounds|same_share_in_every_stratum": {
+     "interval": "exact_bounds",
+     "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+     "scenario_shares_not_placed_on_either_side": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4
+     ],
+     "smallest_scenario_share_placed_on_the_changed_side": 0.45,
+     "spread": "same_share_in_every_stratum"
+    },
+    "normal|least_variable": {
+     "interval": "normal",
+     "largest_scenario_share_placed_on_the_unchanged_side": 0.15,
+     "scenario_shares_not_placed_on_either_side": [
+      0.2,
+      0.25,
+      0.3
+     ],
+     "smallest_scenario_share_placed_on_the_changed_side": 0.35,
+     "spread": "least_variable"
+    },
+    "normal|most_variable": {
+     "interval": "normal",
+     "largest_scenario_share_placed_on_the_unchanged_side": 0.05,
+     "scenario_shares_not_placed_on_either_side": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35
+     ],
+     "smallest_scenario_share_placed_on_the_changed_side": 0.4,
+     "spread": "most_variable"
+    },
+    "normal|same_share_in_every_stratum": {
+     "interval": "normal",
+     "largest_scenario_share_placed_on_the_unchanged_side": 0.05,
+     "scenario_shares_not_placed_on_either_side": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35
+     ],
+     "smallest_scenario_share_placed_on_the_changed_side": 0.4,
+     "spread": "same_share_in_every_stratum"
+    }
+   },
+   "reading": "decision_moves_inside_a_bracket"
+  },
+  "H2": {
+   "reading": "decision_does_not_move"
+  },
+  "H3": {
+   "reading": "decision_does_not_move"
+  },
+  "H5": {
+   "reading": "decision_does_not_move"
+  }
+ },
+ "decision": "D177",
+ "evidential_status": "exploratory",
+ "generated_by": "scripts/fp_adjudication_rehearsal.py",
+ "hand_audit_status_when_written": "not_done",
+ "inputs": {
+  "results/v22/fp_audit/adjudication_design/POWER_DESIGN.json": "326f2599c7d0a644ef819fe5f0470592dd29a5499a6868e87fad4b5871779871",
+  "results/v22/fp_audit/fp_audit.json": "45bad5cf46b9dbed3b18b8bed3a911fce0fef78dca84da1bb3468d8b2c07f3f5"
+ },
+ "intervals": {
+  "exact_bounds": "per stratum not judged in full, the counts that neither tail of the hypergeometric distribution rejects, at the level split evenly over those strata; the bounds are added. Its coverage is at least the level by construction and is computed here as well. It is wider on most scenarios, not on all",
+  "normal": "the interval of D172 (variance formula of D064)"
+ },
+ "kind": "separation_limits",
+ "level": 0.95,
+ "power": 0.8,
+ "reveal": {
+  "alpha": 0.05,
+  "n_at_most": 85,
+  "power": 0.8,
+  "preferences": [
+   {
+    "power_at": {
+     "10": 0.048,
+     "20": 0.1272,
+     "40": 0.2116,
+     "5": 0.0,
+     "85": 0.3725
+    },
+    "preference": 0.6,
+    "smallest_n_from_which_the_power_stays_at_or_above_it": null
+   },
+   {
+    "power_at": {
+     "10": 0.1495,
+     "20": 0.4164,
+     "40": 0.7033,
+     "5": 0.0,
+     "85": 0.9489
+    },
+    "preference": 0.7,
+    "smallest_n_from_which_the_power_stays_at_or_above_it": 54
+   },
+   {
+    "power_at": {
+     "10": 0.3758,
+     "20": 0.8042,
+     "40": 0.9806,
+     "5": 0.0,
+     "85": 0.9999
+    },
+    "preference": 0.8,
+    "smallest_n_from_which_the_power_stays_at_or_above_it": 23
+   },
+   {
+    "power_at": {
+     "10": 0.7361,
+     "20": 0.9887,
+     "40": 1.0,
+     "5": 0.0,
+     "85": 1.0
+    },
+    "preference": 0.9,
+    "smallest_n_from_which_the_power_stays_at_or_above_it": 12
+   },
+   {
+    "power_at": {
+     "10": 1.0,
+     "20": 1.0,
+     "40": 1.0,
+     "5": 0.0,
+     "85": 1.0
+    },
+    "preference": 1.0,
+    "smallest_n_from_which_the_power_stays_at_or_above_it": 6
+   }
+  ],
+  "smallest_n_at_which_any_outcome_is_below_alpha": 6,
+  "what": "n is the number of answered items on the adjudication sheet: the disagreements across the defensible boundary, which nobody knows before two people have judged. It is at most the number of items both raters judge. `preference` is the probability, per item, of the favoured side: the code shown first, or one rater's code"
+ },
+ "schema": "malha-v22-fp-adjudication-rehearsal-1",
+ "spreads": {
+  "least_variable": "the same number of defensible false positives in the cell, placed in the strata where the estimate's exact variance is smallest",
+  "limit": "three placements per share, not every placement: the lowest coverage over all of them is not computed",
+  "most_variable": "the same number, placed where that variance is largest",
+  "same_share_in_every_stratum": "the scenario of D172"
+ },
+ "status": "post_hoc",
+ "what": "properties of the committed audit sample and of an adjudication sheet under stated scenarios. No verdict exists and none is assumed; no figure here is about any claim, arm or model"
+}

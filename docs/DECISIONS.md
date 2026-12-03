@@ -11308,3 +11308,109 @@ number, restore the one line of `results/ci/closure_runbook.py`; the control
 for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
+
+## D166 (wave-11 lane `fp-blind-adjudication-power-design`) — POST HOC: what the false-positive audit sample can show is computed before any verdict; the adjudicator gets a sheet whose order and sides are functions of the lock, with an import that can run without writing and a sealed trail; a rater's return can be read without placing it; the owner's next step is read from the files; still no human verdict (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no sealed result input and no earlier entry of this file. No
+file of `fp_protocol.INSTRUMENT_FILES`, no issued file and no file of D163
+is edited, so the D116 pin and protocol hash are the ones committed (a test
+asserts it). No episode was run or rescored and no reported number changes.
+Numbers are not repeated here;
+`results/v22/fp_audit/adjudication_design/` holds them.
+
+- **What was open.** The wave-10 verifier's blocking finding is about the
+  skip-profile page and is not this lane's. It lists "no human FP verdict"
+  as open by design. D163 left four things unasked: what the sample of D064
+  can show whatever a person finds; that the worksheet of D082 shows the
+  third person which rater gave which code, in the order of the issued
+  sheet; that a return can only be tried by importing it; and that the
+  owner's packet is a page to read, not something that says where the
+  review stands. This entry writes those. It does not close the open item
+  and cannot.
+- **New script, `scripts/fp_adjudication_design.py`**, and its directory.
+  1. *Design reading* (`POWER_DESIGN.json`, `.md`). From the strata of
+     `fp_audit.json` alone, under the scenario of one share of defensible
+     false positives in every stratum of a cell: every sample the design can
+     draw is enumerated with its probability, giving the standard deviation
+     of the stratum-weighted share, the half-width and the coverage of a
+     normal interval built from the variance formula of D064, the largest
+     distance between the A2 bounds of D163's plan, a normal-approximation
+     table for two cells compared, and the exact distribution of a two-code
+     kappa on the shared items. For each registered contrast, the committed
+     grid of D064 says whether a uniform forgiven share moves the decision.
+     Where it does, `build_v22_fp_audit.forgiven_contrasts` is called
+     unedited on a finer grid inside the committed bracket, and the reading
+     gives, per scenario share, the probability that the audit's interval
+     lies wholly on one side.
+  2. *Blind adjudication* (`adj-issue`, `adj-audit`, `adj-apply`,
+     `adj-seal`, `adj-verify`). The open disagreements across the
+     defensible boundary go on a sheet without the raters' ids. Its order
+     and, per item, which rater's code is shown first are hash functions of
+     the lock, the protocol hash, the pin, the three ids and the scope. The
+     coordinator keeps a key that holds sides and no code. The audit
+     recomputes sheet, order and sides; two descriptive p values of the one
+     draw are printed and gate nothing. The import refuses a changed issued
+     cell, a code outside the codebook, a code without notes, a second
+     import, an adjudicator other than the one the owner named, a moved
+     lock and a broken trail; `--dry-run` says the same and writes nothing.
+     It copies only cells the adjudicator filled, never overwrites a
+     resolution, runs the reconciliation check of D082 and restores the
+     worksheet if that check fails. Its trail is the hash chain of D137
+     with its own starting hash, sealed against the closure.
+  3. *Return reading* (`import-check`). The import of D163 itself is run
+     against a scratch destination that mirrors which files are in place;
+     nothing is put under the real one, and the report says so from hashes.
+  4. *Owner's next step* (`owner-next`, `OWNER_RUNBOOK.md`,
+     `OWNER_PACKET.sh`). The stage is read from the decision file and the
+     review's files, with who it waits on and the commands. The script file
+     runs every offline check and then the stage; it writes nothing.
+  5. *Dry run* (`ADJUDICATION_DRY_RUN.json`, `.md`). All of the above on
+     the placeholder pattern of D137 in a temporary directory, with
+     controls: a return damaged at the level of bytes, wrong adjudicator
+     files and states, sheets arranged by hand with a truthful key, and
+     alterations of the sealed trail.
+- **What the design reading says, in words.** For three of the four
+  registered contrasts no share on the committed grid moves the decision,
+  so under the uniform reading the hand audit cannot move them. For the
+  fourth there is a band of scenario shares in which the audit as sampled
+  is not expected to place the share on either side. The normal interval
+  covers less often than its level where a sampled stratum can be
+  unanimous. These are unflattering for the audit and are printed.
+- **What this is not.** Not a verdict, not a review, not an estimate of any
+  share, and not a prediction of what a person finds. Not a step of the
+  D116 protocol: `fp_protocol.verify` neither knows nor needs the
+  adjudication sheet, and a review resolved on the worksheet of D082 alone
+  remains valid. Not a registered analysis: scenarios, level, power and
+  grid steps were chosen in this entry, after the registered results were
+  known.
+- **Limits.** (a) The scenario is one share in every stratum; a share that
+  differs by stratum is not read. (b) A decision is read on D064's uniform
+  scale; the audit's verdicts are per item, and a contrast with the upheld
+  items unpriced is not computed. (c) The interval is this entry's; D064
+  prints a standard error per code and no interval for the share. (d) The
+  kappa reading is on two codes and exchangeable items; the report's kappa
+  is on five codes and a stratified subsample. (e) The sheet hides the
+  raters' ids and the issued order; it shows their notes as written, which
+  may say who wrote them, and an adjudicator who has seen the raters' files
+  is not blinded by it. (f) The draw depends on the adjudicator's id; a
+  coordinator who chooses among adjudicators after the lock chooses among
+  draws, so the owner names the adjudicator before the lock, and nothing
+  enforces the date. (g) A trail rewritten whole with its anchor and the
+  closure removed verifies; the dry run records that control as not seen.
+  (h) Two byte-level damages of a return are recorded as observed, not as
+  refused; the record says which. (i) The stage reading names commands; it
+  was run along the dry run's path only, with two raters.
+- **Left to the integration.** The decision number; `make validate` and the
+  full suite (not run in the lane); the release layers and any writer or
+  provenance listing that must name the new directory; wiring of
+  `fp-adjudication-design-check` into a gate, if wanted.
+
+Reversal clause: delete `scripts/fp_adjudication_design.py`,
+`results/v22/fp_audit/adjudication_design/`,
+`tests/test_v22_fp_adjudication_design.py`, the four `Makefile` targets and
+the lane report. Nothing else reads them, and the protocol, the pin and
+D163's files are as they were. If a review has by then issued an
+adjudication sheet, its files under `reconciliation/` stay as a record and
+the worksheet of D082 alone carries the resolutions.

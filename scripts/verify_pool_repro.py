@@ -9,14 +9,18 @@ were measured on, byte for byte?
 
 It never writes inside results/v22/pool and never touches a committed manifest;
 the scratch worlds are not evidence and are deleted after hashing unless --keep.
-Noisy worlds need a Tesseract 5.x binary with `por` (PRE-REGISTRATION-V3 §6.5);
-a different build is refused rather than compared.
+Noisy worlds need a Tesseract 5.x binary with `por` (PRE-REGISTRATION-V3 §6.5).
+A binary that is absent, not 5.x or without `por` is refused before any world
+is written, with exit 3 and the reason by name (scripts/repro_pool_env.py,
+D190); a 5.x build other than the one the manifests name is compared, and the
+report says it is another build.
 
   uv run python scripts/verify_pool_repro.py --sample          # 2 seeds per slice, ~2 min
   uv run python scripts/verify_pool_repro.py --workers 8       # all 270 worlds
   uv run python scripts/verify_pool_repro.py --slice subtle --seeds 701-705
 
-Exit 0 only if every regenerated world matches. The report records what was
+Exit 0 only if every regenerated world matches, 1 on a mismatch, 3 when the
+environment is refused (nothing was compared). The report records what was
 compared, so a partial run cannot be read as a full one.
 """
 from __future__ import annotations
@@ -46,6 +50,16 @@ def _pool_module():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def _env_module():
+    name = "repro_pool_env"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[name] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules[name]
 
 
 def _one(job: tuple) -> tuple[str, str, str]:
@@ -89,13 +103,14 @@ def main() -> int:
     os.environ.setdefault("OMP_THREAD_LIMIT", "1")
     gp = _pool_module()
     from malha.forge import GEN_VERSION
-    from malha.ocr.tesseract import binary_version, tesseract_cmd
+    from malha.ocr.tesseract import binary_version
     tess = binary_version()
-    if any(n != "clean" for n in args.noise) and (tess is None or not tess.startswith("5.")):
-        raise SystemExit(
-            f"noisy worlds need Tesseract 5.x with por; found {tess!r} at {tesseract_cmd()!r}. "
-            "Run `bash scripts/install_tesseract5.sh` or set MALHA_TESSERACT_CMD "
-            "(or pass --noise clean).")
+    env_probe = _env_module().probe(noises=tuple(args.noise), slices=tuple(args.slice))
+    if not env_probe["can_run"]:
+        # an environment refusal is not a mismatch: its own exit code, and no
+        # scratch directory is created
+        print(_env_module().refusal_message(env_probe), file=sys.stderr)
+        return _env_module().EXIT_REFUSED
 
     jobs, expected, manifests = [], {}, {}
     for name in args.slice:
@@ -154,6 +169,8 @@ def main() -> int:
         "python": platform.python_version(),
         "platform": platform.platform(),
         "tesseract_version": tess,
+        "tesseract_probe_verdict": env_probe["verdict"],
+        "tesseract_source": env_probe["observation"]["source"],
         "omp_thread_limit": os.environ.get("OMP_THREAD_LIMIT"),
         "noises": list(args.noise),
         "slices": per_slice,

@@ -1,5 +1,6 @@
 .PHONY: spec sync sync-all validate test lint generate verify privacy-gate \
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
+        repro-pool-probe repro-pool-receipt repro-pool-env-check repro-pool-controls repro-pool-status \
         provenance-gate frozen-gate append-only-gate decision-metadata decision-metadata-check \
         decision-metadata-gate decision-merge-order export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
@@ -91,6 +92,21 @@ repro-pool:  ## regenerate 2 seeds per slice x 3 noises, compare with committed 
 
 repro-pool-full:  ## regenerate all 270 v2.2 worlds and compare (minutes on 8 cores)
 	uv run python scripts/verify_pool_repro.py --workers $${WORKERS:-8} --out $${OUT:-results/generated/pool_repro_report.json}
+
+repro-pool-probe:  ## D190: which Tesseract the pool check would use here and whether it is refused (exit 3) -- regenerates nothing
+	uv run python scripts/repro_pool_env.py probe
+
+repro-pool-receipt:  ## D190: probe, then the pool sample only if not refused; write a receipt that says refused, reproduced or mismatch, and hosted or local (OUT=<file>; default is gitignored)
+	uv run python scripts/repro_pool_env.py run --sample --workers $${WORKERS:-2} $(if $(OUT),--out $(OUT),)
+
+repro-pool-env-check:  ## D190: the tracked local receipt reads as what it recorded (a refusal is not a reproduction, a local run is not a hosted one); runs no Tesseract
+	uv run python scripts/repro_pool_env.py check
+
+repro-pool-controls:  ## D190: offline negative controls -- fake binaries, each must get its verdict; the pool check must exit 3 and write nothing
+	uv run python scripts/repro_pool_env.py controls
+
+repro-pool-status:  ## D190: the tracked records about the pool check, each labelled hosted or local, sample or full, with its commit
+	uv run python scripts/repro_pool_env.py status
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
 	uv run python scripts/audit_generator_realism.py

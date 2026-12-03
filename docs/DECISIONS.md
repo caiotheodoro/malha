@@ -11309,7 +11309,7 @@ for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
 
-## D166 (wave-11 lane `seed521-rootcause-owner-rehearsal`) — POST HOC: the lineage of seed 521 is read as one ledger with a control per link; `run` of the D162 owner package is executed for the first time, in a scratch clone, beside a guarded `execute`, on the same controls and attacks; the `P_patch` path is walked to an on-disk build and back; `run` does not complete `P_patch` and lets attacks through, which is recorded; nothing is adopted (2026-12-03)
+## D174 (wave-11 lane `seed521-rootcause-owner-rehearsal`) — POST HOC: the lineage of seed 521 is read as one ledger with a control per link; `run` of the D162 owner package is executed for the first time, in a scratch clone, beside a guarded `execute`, on the same controls and attacks; the `P_patch` path is walked to an on-disk build and back; `run` does not complete `P_patch` and lets attacks through, which is recorded; nothing is adopted (2026-12-03)
 
 **Status.** Exploratory, post hoc. No verdict of `PRE-REGISTRATION*.md`
 changes. Nothing under `src/`, no `taxonomy.json`, `CONTRACTS.md`,

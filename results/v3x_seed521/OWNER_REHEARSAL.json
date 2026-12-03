@@ -1113,7 +1113,7 @@
    "C6_nothing_is_applied_or_decided_in_this_tree": true
   }
  },
- "decision": "D166",
+ "decision": "D174",
  "in_this_tree": {
   "a_generator_file_hashed_by_the_adoption_protocol_differs": false,
   "adoption_script_differs_from_the_hashed_file": false,

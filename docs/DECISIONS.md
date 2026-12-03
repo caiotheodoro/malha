@@ -13469,3 +13469,90 @@ later states the version, `make hf-viewer-loadability-check` fails until
 `make hf-viewer-loadability` is run again, and the caveat then reads
 `stated_on_card`. Every reversal outside `results/ci/` restarts the D107
 order.
+||||||| bdb6ac6ef
+
+
+## D185 (wave-12 lane `paper-claim-readability-audit`) — POST HOC: README, blog and paper source read for overclaim, status wording and provenance; where the legacy strong-floor means are quoted the passage now says which paired contrasts are resolved; the withdrawn pixel reading is qualified where the blog states it; result captions name their status; the November drafts carry a superseded notice; one script holds these to the committed files; no registered reading or number changes (2026-12-03)
+
+Post hoc, and a reading of prose: no episode was run or rescored, no
+artifact under `results/` other than the new record was written, and `src/`,
+`taxonomy.json`, `CONTRACTS.md`, `AGENTS.md` and the registrations are
+untouched. The wave-11 verifier's blocking finding (the unfinished closing
+order) is not this lane's and is not addressed here.
+
+- **What was found.**
+  1. `README.md`, the first screen of `paper/blog.md`, the abstract, the
+     second item of the introduction and the first paragraph of the
+     conclusion quoted the three means of `ocr_rules_book4` beside the best
+     pixel agent's, and said "reverses the reading", "remains ahead of every
+     agent" and "priced lower than the best agent on every noise regime".
+     The paired contrast in `results/v2/analysis.json` excludes zero on
+     clean and mild scans and includes it on noisy scans. The body of the
+     paper said so (the paragraph "The stronger deterministic floor changes
+     the headline"); the five passages a reader meets first did not. This
+     overstated the floor, not an agent.
+  2. `paper/blog.md` was titled a "corrected v2.1 summary" while half of it
+     is v2.2, and its headline paragraph said the pixel agent beats the naive
+     `ocr_rules` floor decisively on noisy scans three paragraphs before
+     saying that reading was withdrawn. Its BRL amounts were read by no test
+     (D149 reads the README block and the abstract).
+  3. Fifteen floats of the paper that print a reading had a caption with no
+     word about its status: the v1 tables and figures (leak-exposed, D042),
+     three legacy v2.1 tables, one of whose captions states the pixel effect
+     that did not replicate, five v2.2 tables, and the two 8B floats. The
+     caption of the regime table said "decisively" with no interval.
+  4. `docs/ARTICLE.md`, `docs/article/malha-paper.md` and
+     `docs/article/malha.tex` are a November draft of the first study. They
+     say every claim is pre-registered and measured and link a public Hugging
+     Face collection; the README said the stale duplicate under
+     `docs/article/` "is removed", which was true of the PDF only. D164's
+     audit note left a notice on them to the owner.
+  5. Read and left: the v2.2 README section and the paper's v2.2 prose are
+     generated or held by earlier gates; every use of "confirmatory" in
+     README and blog is a denial or the registered name of a pool; the length
+     of the abstract is already a note of the preflight (D085); the paper's
+     figure 1 still draws the v1 surface, which its caption and
+     `paper/V22_HOOKS.md` say.
+- **What was changed.** One clause, derived by the script from the three
+  `excludes_zero` flags, was added to each of the five passages of item 1,
+  and the three intervals to README and blog. The blog's title, description
+  and headline paragraph were reworded (item 2); its 8B section and the
+  sentences other gates read are as they were. Fifteen captions gained a
+  status sentence; "decisively" in the regime caption became "intervals
+  excluding zero". The three drafts gained a notice above their unchanged
+  text, and the README sentence now says the sources remain. No figure typed
+  in the paper was changed and none was added to it.
+- **The gate.** `scripts/claim_readability_audit.py` (`make
+  claim-readability`, `make claim-readability-check`) writes
+  `results/audit/claim_readability/claim_readability.json` and
+  `docs/CLAIM_READABILITY_AUDIT.md` and fails on eight rules: the clause
+  where the means are quoted; the blog's amounts against the analysis file,
+  both directions; the withdrawn pixel reading qualified in its own
+  paragraph; "decisive" tied to a contrast that excludes zero; a status word
+  in every result caption, with the floats that carry no reading exempt by
+  name; the notice on the drafts; every figure with a thousands separator
+  typed in the v2.1 results section a rounded value of
+  `results/v2/analysis.json` or `results/v2/citation_stuffing.json`; every
+  figure file included or declared, the v1 copies byte copies of what the old
+  generators wrote. `tests/test_claim_readability_audit.py` shows each rule
+  failing on the edit it is there to catch.
+- **What the gate does not show.** The typed-figure rule is membership in a
+  set of rounded values: it catches a mistyped digit, not a figure attached
+  to the wrong arm. In the paper source "decisive" may rest on an interval
+  anywhere in its paragraph. The v1 sections' typed figures are read against
+  no artifact. The status rule looks for a word, not for a true sentence. The
+  rules were written after reading the prose they pass on.
+- **Not done on this branch.** The paper source changed, so
+  `paper/malha.pdf`, `paper/malha_v22_draft.pdf`, the arXiv manifest and the
+  preflight are stale until the integration rebuilds them (one `pdflatex`
+  draft pass of the edited source ended without error; no PDF was written).
+  The target is in no aggregate gate (`validate`, `closure-verify`): adding
+  it is the integration's choice. The full suite was not run.
+
+Reversal clause: delete the script, its test, its two outputs and the two
+Makefile targets to withdraw the gate; the prose edits stand without it. To
+withdraw a prose edit, revert it in `README.md`, `paper/blog.md` or
+`paper/malha.tex`; with the gate in place the matching rule then fails. To
+withdraw the notices, delete the first lines of the three drafts and restore
+the README sentence; the rest of each draft is byte for byte what it was.
+Every reversal in `paper/` restarts the D107 order.

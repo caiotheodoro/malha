@@ -14,7 +14,7 @@ The v2.1 evidence does **not** show agents beating strong deterministic automati
 
 - moving `malha_rules` into a mandatory pre-pass, adding a read-only SQL index, a fail-closed Trust Ledger, and real scan pixels substantially improves hybrid agents;
 - `agent_v2_vlm+glm-flash` beats the original `malha_rules` floor across clean/mild/noisy scan regimes and, on the legacy pool, beats the naive Tesseract-regex `ocr_rules` floor on noisy scans — **this reading changed sign on the regenerated v2.2 pool and is withdrawn as a general claim** (see the v2.2 section);
-- the corrected `ocr_rules_book4` floor — four auditor checks implemented only over agent-visible artifacts — prices at **R$108 / R$1,858 / R$4,937** across clean/mild/noisy versus **R$5,699 / R$6,447 / R$5,986** for the best pixel-vision agent;
+- the corrected `ocr_rules_book4` floor — four auditor checks implemented only over agent-visible artifacts — prices at **R$108 / R$1,858 / R$4,937** across clean/mild/noisy versus **R$5,699 / R$6,447 / R$5,986** for the best pixel-vision agent. Those are means; the paired floor-minus-agent contrast is -5,591 [-8,453, -3,025] on clean, -4,589 [-7,360, -2,165] on mild and -1,048 [-5,437, +3,582] on noisy scans, so the floor's lead is resolved on clean and mild scans and not resolved on noisy scans (`results/v2/analysis.json`; `docs/CLAIM_READABILITY_AUDIT.md` holds this sentence to that file);
 - therefore the honest headline is **gap closure, not deterministic-floor reversal**.
 
 The pre-D042 v1 filesystem exposed `world.json`, including defect-class metadata. Those legacy v1 rows remain exploratory measurement history. A completed post-D042 leak-free `agent_v1_postd042+glm-flash` rerun (90/90 clean episodes) prices the legacy surface at **R$35,155/world** versus **R$5,699** for `agent_v2_vlm+glm-flash` (v1-minus-v2 **+R$29,456 [+22,907, +36,019]**). Audited v2 `agent_v2_*` trajectories did not read `world.json`; the patched environment now hides and blocks it, with regression tests.
@@ -40,7 +40,7 @@ These floors are part of the scientific result: an agent claim is meaningless un
 
 ## Release hygiene
 
-The canonical PDF is `paper/malha.pdf`. The stale duplicate previously kept under `docs/article/` is removed; historical duplicates and large training weights may remain in git history, but new release artifacts should be published through immutable artifact releases rather than committed binaries.
+The canonical PDF is `paper/malha.pdf`. The stale duplicate PDF previously kept under `docs/article/` is removed; the sources of that draft are still under `docs/article/`, each marked superseded, and say nothing about the current results; historical duplicates and large training weights may remain in git history, but new release artifacts should be published through immutable artifact releases rather than committed binaries.
 
 ## Reproduce
 

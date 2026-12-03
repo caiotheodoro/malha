@@ -166,7 +166,9 @@ a fail-closed hash-chained Trust Ledger, and wiring real scan pixels into
 \texttt{malha\_rules} floor across all three noise regimes. A stronger deterministic
 floor reverses the reading: \texttt{ocr\_rules\_book4}, four visible-artifact auditor
 rules added to the OCR floor, prices at R\$108/R\$1{,}858/R\$4{,}937 across
-clean/mild/noisy versus R\$5{,}699/R\$6{,}447/R\$5{,}986 for the best agent.
+clean/mild/noisy versus R\$5{,}699/R\$6{,}447/R\$5{,}986 for the best agent. Those are
+means: the paired floor-minus-agent contrast is resolved on clean and mild scans and
+not resolved on noisy scans.
 
 Third (v2.2, \texttt{prereg-v3}), the worlds were regenerated with a defect-independent
 scan inventory (\vttHoneExpected{} worlds) and stateless transcription floors and a
@@ -263,7 +265,8 @@ result as it stands: the status of each is stated where it is reported.
   most enforcement regimes. On that pool pixel-level vision also overtook the naive
   \texttt{ocr\_rules} floor under scan noise; that reading did not replicate
   (item 3). The corrected stronger \texttt{ocr\_rules\_book4} floor remains ahead of
-  every agent, so the result is gap-narrowing against the original floor, not
+  every agent on the mean (against the best agent the paired contrast is resolved on
+  clean and mild scans and not resolved on noisy scans), so the result is gap-narrowing against the original floor, not
   deterministic-floor reversal.
 \item \textbf{What a regenerated pool takes back (v2.2,
   \S\ref{sec:v22}; exploratory).} With the scan inventory made defect-independent, the two v2.1
@@ -499,7 +502,9 @@ separated worse; hydrogen's interval crosses zero with a positive mean. $^{\dagg
 analytical union of committed \texttt{malha\_rules} and \texttt{gemini-hydrogen}
 episodes (since every hydrogen episode has zero FPs and either catches both defects or
 exhausts budget with zero findings, the union loss is exact from
-\texttt{rollout\_c2\_h2\_k3\_30.json}).}
+\texttt{rollout\_c2\_h2\_k3\_30.json}).
+Exploratory: the v1 filesystem exposed defect-class metadata to the agents (D042), so
+these are leak-exposed measurements.}
 \label{tab:headline}
 \end{table}
 
@@ -524,8 +529,10 @@ for the reader.
 \input{tables/regime}
 \caption{Paired margin against \texttt{malha\_rules} as a function of enforcement
 intensity, BRL per episode (re-scored from trajectories; D024). Under weak enforcement
-both agents are decisively worse; under aggressive enforcement hydrogen's sign flips,
-interval crossing zero.}
+both agents are worse, intervals excluding zero; under aggressive enforcement hydrogen's
+sign flips, interval crossing zero.
+Exploratory: the v1 filesystem exposed defect-class metadata to the agents (D042), so
+these are leak-exposed measurements.}
 \label{tab:regime}
 \end{table}
 
@@ -534,7 +541,9 @@ interval crossing zero.}
 \includegraphics[width=0.62\textwidth]{figures/fig2_regime_map.pdf}
 \caption{The regime map. Paired margin against \texttt{malha\_rules} (thousand BRL) as
 a function of P(autua\c{c}\~ao), log scale; negative is agent ahead. Bars are 95\%
-paired bootstrap over worlds.}
+paired bootstrap over worlds.
+Exploratory: the v1 filesystem exposed defect-class metadata to the agents (D042), so
+these are leak-exposed measurements.}
 \label{fig:regime}
 \end{figure}
 
@@ -553,7 +562,9 @@ breakdown from \texttt{rollout\_c2\_h2\_k3\_30.json}).
 episode (agent rows from trajectory re-scoring \texttt{class\_slice.json};
 $^{\dagger}$\texttt{malha\_rules} exact from \texttt{rollout\_c2\_h2\_k3\_30.json}:
 28/30 engine-detectable worlds caught, 11 FPs across 30 worlds). $^{*}$Zero by
-construction: the engine implements no rule for substantive classes.}
+construction: the engine implements no rule for substantive classes.
+Exploratory: the v1 filesystem exposed defect-class metadata to the agents (D042), so
+these are leak-exposed measurements.}
 \label{tab:slice}
 \end{table}
 
@@ -610,7 +621,9 @@ without money on the axes.
 \caption{Failure geometry: per-episode expected loss, log scale, 30 worlds $\times$ 3
 episodes, rows sorted by hydrogen mean loss. Hydrogen's misses form solid horizontal
 bands --- deterministic, identical across episodes. Deepseek's form ragged rows ---
-stochastic engagement. Same task, same budget, different geometry.}
+stochastic engagement. Same task, same budget, different geometry.
+Exploratory: the v1 filesystem exposed defect-class metadata to the agents (D042), so
+these are leak-exposed measurements.}
 \label{fig:geometry}
 \end{figure}
 
@@ -922,7 +935,9 @@ Rows appear in generator order, not sorted by loss. Auto-generated from
 \resizebox{\textwidth}{!}{\input{tables/v2_contrasts}}
 \caption{v2.0 and v2.1 paired bootstrap contrasts over shared worlds (10{,}000
 resamples, seed 11, neutral profile, R\$250 FP rework). Positive $\Delta$EL
-favours the second arm; bold entries exclude zero.}
+favours the second arm; bold entries exclude zero.
+Legacy pool: the two pixel-vision readings did not replicate on the regenerated pool
+(Table~\ref{tab:v22replication}).}
 \label{tab:v2contrasts}
 \end{table}
 
@@ -934,7 +949,8 @@ expected-loss deltas (BRL/world) for the two complete v2.1 arms across enforceme
 probability ($0.05/0.15/0.40$) and false-positive rework cost (R\$250/R\$1{,}500).
 Positive values favour the agent; bold entries are paired-bootstrap separated
 (10{,}000 resamples over worlds). The conservative/R\$1{,}500 row remains positive
-on mean but is the only row whose intervals cross zero.}
+on mean but is the only row whose intervals cross zero. Legacy pool; the v2.1 arms
+are exploratory amendments, measured against the original floor and not the strong one.}
 \label{tab:v2sensitivity}
 \end{table}
 
@@ -959,7 +975,9 @@ dominates \texttt{clean} scans (100\%) but collapses on noisy
 \texttt{scan\_ineligible\_credit\_desc} (0\%) and
 \texttt{scan\_value\_alteration} (33\%). On \texttt{noisy\_scan}, the
 same-model GLM comparison isolates the pixel effect: 22\% $\to$ 44\% and
-28\% $\to$ 56\% on those two classes.}
+28\% $\to$ 56\% on those two classes.
+Legacy pool: the two pixel-vision readings did not replicate on the regenerated pool
+(Table~\ref{tab:v22replication}).}
 \label{tab:v2scan}
 \end{table}
 
@@ -1077,7 +1095,7 @@ after it say what those verdicts do and do not mean.
 \centering\footnotesize
 \vtwotwotable[L{100pt}R{91pt}rR{91pt}rR{91pt}r]{tables/v22_primary_grid}{Mean neutral-profile expected loss per world, arm
 by scan-noise regime, with episodes completed per cell.}
-\caption{v2.2 primary grid on the regenerated pool (BRL per world, lower is better).}
+\caption{v2.2 primary grid on the regenerated pool (BRL per world, lower is better). Exploratory: the oracle guard of this pool failed.}
 \label{tab:v22grid}
 \end{table}
 
@@ -1111,7 +1129,8 @@ added true and false positives.}
 \caption{The same contrasts counted per world (regenerated pool, \texttt{noisy\_scan},
 neutral profile, R\$250 per false positive). Positive $\Delta$ means $B$ is cheaper on
 the mean; the count columns say in how many worlds. Generated by
-\texttt{paper/build\_v22\_prose.py} with the registered scorer and bootstrap.}
+\texttt{paper/build\_v22\_prose.py} with the registered scorer and bootstrap.
+Exploratory, as every row of Table~\ref{tab:v22contrasts}.}
 \label{tab:v22perworld}
 \end{table}
 
@@ -1633,7 +1652,7 @@ text agent). BRL per world over the 30 worlds. ``Recovered by agent'' is the
 exposure the agent recovers over the floor, ``FP cost'' the difference in
 false-positive cost, and the last column their sum; the rows add up to the
 registered contrast. The date-format class is its own row and is not part of the
-semantic total (registration \S9.1). Descriptive (\S9.4).}
+semantic total (registration \S9.1). Descriptive (\S9.4) and exploratory.}
 \label{tab:v22h5classes}
 \end{table}
 
@@ -1890,7 +1909,9 @@ a read-only SQL index and fail-closed Trust Ledger, and fixing the D033 harness
 defects made the post-hoc hybrid agents lower-loss than the original
 \texttt{malha\_rules} floor in exploratory contrasts, and that sign held on the
 regenerated pool. Then four visible-artifact auditor rules added to the OCR floor
-priced lower than the best agent on every noise regime of the legacy pool.
+priced lower than the best agent on the mean in every noise regime of the legacy pool
+(the paired contrast is resolved on clean and mild scans and not resolved on noisy
+scans).
 
 The scan layer is where this revision takes most back. On the legacy pool, 20 lines
 of Tesseract regex degraded +77.4\% from clean to noisy scans while the pixel-vision
@@ -2245,7 +2266,8 @@ seed 202, so behavioural and outcome variance exist before SFT.
 \caption{Qwen3-8B base vs.\ SFT-v2 behavioural evaluation on locked seeds 201--205
 ($k{=}1$, 60-call budget, temperature $0.0$). SFT-v2 emits zero findings on every seed
 (loss equals unaudited exposure), worsening mean loss by +5{,}775 BRL relative to the
-erratic base model while eliminating all behavioural variance.}
+erratic base model while eliminating all behavioural variance.
+Diagnostic only: not a confirmatory result about 8B trainability.}
 \label{tab:qwen_eval}
 \end{table}
 
@@ -2276,7 +2298,8 @@ the traces and the failed adapter are public so both hypotheses can be tested.
 \caption{The 8B collapse. (a) The probe episode: parseable syntax throughout, 58 of 60
 calls the identical modal action, no engagement with documents. (b) The GRPO probe
 configuration: across 4 seeds spanning the taxonomy's hardness range, both
-initialisations, temperatures to 1.2, within-group outcome variance is exactly zero.}
+initialisations, temperatures to 1.2, within-group outcome variance is exactly zero.
+Diagnostic only: not a confirmatory result about 8B trainability.}
 \label{fig:collapse}
 \end{figure}
 
@@ -2331,7 +2354,7 @@ Table~\ref{tab:v22costs} is the measured API-token cost.
 \centering\footnotesize
 \vtwotwotable{tables/v22_scan_noise}{Per-class recall on the four scan-substantive
 classes by scan-noise regime and arm, with instance counts.}
-\caption{v2.2 scan-class recall on the regenerated pool.}
+\caption{v2.2 scan-class recall on the regenerated pool (exploratory).}
 \label{tab:v22scan}
 \end{table}
 
@@ -2344,7 +2367,7 @@ across enforcement probability and false-positive rework cost, separated cells m
 \vtwotwotable{tables/v22_strict_citation}{Mean expected loss under the primary scorer,
 exact-citation strict rescoring and one- and three-citation caps, per arm and noise
 regime.}
-\caption{v2.2 strict-citation and citation-cap sensitivity.}
+\caption{v2.2 strict-citation and citation-cap sensitivity (exploratory).}
 \label{tab:v22strict}
 \end{table}
 

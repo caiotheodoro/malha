@@ -50,6 +50,7 @@
         h5-guard-sensitivity h5-guard-sensitivity-check \
         h5-interaction h5-interaction-check \
         training-claim training-claim-check \
+        claim-readability claim-readability-check \
         missing-cells-controller missing-cells-controller-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight \
         prereg-v3-execution-pack prereg-v3-execution-check prereg-v3-verify-object prereg-v3-stage \
@@ -160,6 +161,12 @@ h5-interaction-check:  ## same build, write nothing, fail unless the committed o
 
 training-claim:  ## D160 (wave-10 lane training-count-claim-gate): POST HOC, the training paragraph's episode count built from the committed rows of results/v2/episodes_8b.jsonl; no episode run or rescored; writes results/v2_training_claim/training_claim.json
 	uv run python scripts/training_claim_gate.py
+
+claim-readability:  ## D185 (wave-12 lane paper-claim-readability-audit): POST HOC, README, blog, llms.txt and the paper source read against results/v2/analysis.json and against themselves (strong-floor reading, blog amounts, the withdrawn pixel reading, "decisive", caption status, old drafts, typed v2.1 figures, figure files); no episode, no TeX run; writes results/audit/claim_readability/claim_readability.json and docs/CLAIM_READABILITY_AUDIT.md
+	uv run python scripts/claim_readability_audit.py
+
+claim-readability-check:  ## same reading, write nothing; exit 2 a rule fails, 1 the two committed files are not what the script writes
+	uv run python scripts/claim_readability_audit.py --check
 
 training-claim-check:  ## same build, write nothing; fail unless the artifact is current, README, abstract and the other registered spans carry its sentence and no other number, nothing else restates the count, and paper/malha.pdf is the PDF of the source that was read
 	uv run python scripts/training_claim_gate.py --check

@@ -1,18 +1,18 @@
 ---
 title: "Priced, not passed: what accounting agents actually lose"
 date: 2026-11-29
-description: Corrected v2.1 summary of malha, a SPED-native accounting audit environment priced in statutory expected loss.
+description: Corrected summary of malha, a SPED-native accounting audit environment priced in statutory expected loss. The v2.1 readings are on the legacy pool; the v2.2 rerun is exploratory.
 ---
 
-# Priced, not passed: corrected v2.1 summary
+# Priced, not passed: corrected summary (v2.1 legacy pool, v2.2 exploratory rerun)
 
 `malha` generates a synthetic Brazilian company's fiscal year, injects audit defects, exposes statutory ECD/EFD-Contribuições artifacts plus scan evidence, and prices an audit in expected statutory loss. The central question is not whether an agent passes a task; it is how much money the agent loses relative to deterministic verification.
 
 ## Corrected headline
 
-The v2.1 architecture result is real but narrower than the earlier draft: deterministic-first hybrid agents improve substantially when `malha_rules` becomes a mandatory pre-pass, SQL replaces pagination, findings fail closed against a hash-chained Trust Ledger, and scan pixels are available. The best pixel-vision arm, `agent_v2_vlm+glm-flash`, beats the original `malha_rules` floor across clean/mild/noisy regimes and beats the naive Tesseract-regex `ocr_rules` floor decisively on noisy scans.
+No part of this summary is a confirmatory result. The v2.1 architecture result is real but narrower than the earlier draft, and it is a reading of the legacy pool: deterministic-first hybrid agents improve substantially when `malha_rules` becomes a mandatory pre-pass, SQL replaces pagination, findings fail closed against a hash-chained Trust Ledger, and scan pixels are available. The best pixel-vision arm, `agent_v2_vlm+glm-flash`, beats the original `malha_rules` floor across clean/mild/noisy regimes. On that legacy pool it also beat that naive floor decisively on noisy scans, the naive floor being the Tesseract-regex `ocr_rules`; that reading did not replicate on the regenerated v2.2 pool and is withdrawn as a general claim (see "Scan modality").
 
-The stronger deterministic floor changes the bottom line. `ocr_rules_book4` adds four auditor checks over visible artifacts: personal-expense narration, December transitory-account parking, document-versus-recognition-month cutoff, and PIS/COFINS credit on non-creditable input CFOPs. It prices at R$108/R$1,858/R$4,937 across clean/mild/noisy versus R$5,699/R$6,447/R$5,986 for the best agent. It is decisively lower-loss on clean and mild scans and numerically lower on noisy scans.
+The stronger deterministic floor changes the bottom line. `ocr_rules_book4` adds four auditor checks over visible artifacts: personal-expense narration, December transitory-account parking, document-versus-recognition-month cutoff, and PIS/COFINS credit on non-creditable input CFOPs. It prices at R$108/R$1,858/R$4,937 across clean/mild/noisy versus R$5,699/R$6,447/R$5,986 for the best agent. Those are means. The paired floor-minus-agent contrast is -5,591 [-8,453, -3,025] on clean, -4,589 [-7,360, -2,165] on mild and -1,048 [-5,437, +3,582] on noisy scans: the floor is decisively lower-loss on clean and mild scans and only numerically lower on noisy ones, so its lead is resolved on clean and mild scans and not resolved on noisy scans.
 
 Therefore the corrected claim is **gap closure, not deterministic-floor reversal**. malha does not yet show agents beating strong deterministic automation; it measures how much architecture, modality, and evidence discipline close that gap.
 

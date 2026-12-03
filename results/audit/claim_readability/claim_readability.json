@@ -1,0 +1,894 @@
+{
+  "checks": [
+    {
+      "findings": [],
+      "id": "strong_floor_reading",
+      "ok": true
+    },
+    {
+      "findings": [],
+      "id": "blog_amounts",
+      "ok": true
+    },
+    {
+      "findings": [],
+      "id": "retracted_in_place",
+      "ok": true
+    },
+    {
+      "findings": [],
+      "id": "strength_words",
+      "ok": true
+    },
+    {
+      "findings": [],
+      "id": "caption_status",
+      "ok": true
+    },
+    {
+      "findings": [],
+      "id": "stale_drafts",
+      "ok": true
+    },
+    {
+      "findings": [],
+      "id": "typed_figures_v21",
+      "ok": true
+    },
+    {
+      "findings": [],
+      "id": "figures",
+      "ok": true
+    }
+  ],
+  "figures": [
+    {
+      "byte_copy_of": "docs/article/fig1_pipeline.pdf",
+      "file": "fig1_pipeline.pdf",
+      "generators": [
+        "docs/article/fig14.py"
+      ],
+      "included": true,
+      "sha256": "2f0363c6b37d71a4945e37c72cd45800460d3ddc77a331533457ed5364008212"
+    },
+    {
+      "byte_copy_of": "docs/article/fig2_regime_map.pdf",
+      "file": "fig2_regime_map.pdf",
+      "generators": [
+        "docs/article/fig2.py"
+      ],
+      "included": true,
+      "sha256": "af34da4af84414a21ba6ecb484067d7de39d846724fd964b514bb0cd8e60f5b4"
+    },
+    {
+      "byte_copy_of": "docs/article/fig3_failure_geometry.pdf",
+      "file": "fig3_failure_geometry.pdf",
+      "generators": [
+        "docs/article/fig3.py"
+      ],
+      "included": true,
+      "sha256": "124463c2e56c3c38ddec03679a5e9390a9f9e714d1c65a867576d770f070b1d5"
+    },
+    {
+      "byte_copy_of": "docs/article/fig4_collapse.pdf",
+      "file": "fig4_collapse.pdf",
+      "generators": [
+        "docs/article/fig14.py",
+        "docs/article/fig4fix.py"
+      ],
+      "included": true,
+      "sha256": "99a9a4006ba40db3bfb26888cb86206861d4e814e0b2d56e8e34cd0408bc5573"
+    },
+    {
+      "file": "fig5_v21_noise_crossover.pdf",
+      "generators": [
+        "scripts/plot_v21_crossover.py"
+      ],
+      "included": true,
+      "sha256": "a315ca2740b7e942e6b3c8495aa499ea4bf2c51f06880cc042493af86e2f7b8d"
+    },
+    {
+      "declared": "PNG twin of the included PDF",
+      "file": "fig5_v21_noise_crossover.png",
+      "generators": [
+        "scripts/plot_v21_crossover.py"
+      ],
+      "included": false,
+      "sha256": "374272976e978902879ba2740e9e5776135d7a44f1a06aea8e5b34cdce53d191"
+    },
+    {
+      "file": "fig6_v22_ladder.pdf",
+      "generators": [
+        "scripts/build_v22_paper.py"
+      ],
+      "included": true,
+      "sha256": "7a7cf1a7899dabf51bd9c5242c1925bbc6693da2e5b47a57d1d5c341fed8b907"
+    },
+    {
+      "declared": "paper/V22_HOOKS.md",
+      "file": "fig7_v22_regime_boundary.pdf",
+      "generators": [
+        "scripts/build_v22_paper.py"
+      ],
+      "included": false,
+      "sha256": "3d3524fba8ce2ceb0b9d7cac94c9e0f4ca9632fd2bc413a7ea907e2f1471aea2"
+    }
+  ],
+  "floats": [
+    {
+      "caption_words": 102,
+      "kind": "figure",
+      "label": "fig:pipeline",
+      "line": 432,
+      "scaled_to_width": false,
+      "source": "figures/fig1_pipeline",
+      "status_word": null
+    },
+    {
+      "caption_words": 81,
+      "columns": 3,
+      "exists": true,
+      "generated_header": false,
+      "kind": "table",
+      "label": "tab:headline",
+      "line": 496,
+      "rows": 7,
+      "scaled_to_width": false,
+      "source": "tables/headline",
+      "status_word": "Post-hoc"
+    },
+    {
+      "caption_words": 52,
+      "columns": 3,
+      "exists": true,
+      "generated_header": false,
+      "kind": "table",
+      "label": "tab:regime",
+      "line": 527,
+      "rows": 4,
+      "scaled_to_width": false,
+      "source": "tables/regime",
+      "status_word": "Exploratory"
+    },
+    {
+      "caption_words": 43,
+      "kind": "figure",
+      "label": "fig:regime",
+      "line": 539,
+      "scaled_to_width": false,
+      "source": "figures/fig2_regime_map",
+      "status_word": "Exploratory"
+    },
+    {
+      "caption_words": 58,
+      "columns": 6,
+      "exists": true,
+      "generated_header": false,
+      "kind": "table",
+      "label": "tab:slice",
+      "line": 558,
+      "rows": 4,
+      "scaled_to_width": false,
+      "source": "tables/slice",
+      "status_word": "Exploratory"
+    },
+    {
+      "caption_words": 58,
+      "kind": "figure",
+      "label": "fig:geometry",
+      "line": 618,
+      "scaled_to_width": false,
+      "source": "figures/fig3_failure_geometry",
+      "status_word": "Exploratory"
+    },
+    {
+      "caption_words": 137,
+      "kind": "figure",
+      "label": "fig:v21crossover",
+      "line": 891,
+      "scaled_to_width": false,
+      "source": "figures/fig5_v21_noise_crossover",
+      "status_word": "post-hoc"
+    },
+    {
+      "caption_words": 138,
+      "columns": 4,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v2grid",
+      "line": 912,
+      "rows": 19,
+      "scaled_to_width": false,
+      "source": "tables/v2_primary_grid",
+      "status_word": "leak"
+    },
+    {
+      "caption_words": 42,
+      "columns": 3,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v2contrasts",
+      "line": 933,
+      "rows": 21,
+      "scaled_to_width": true,
+      "source": "tables/v2_contrasts",
+      "status_word": "Legacy"
+    },
+    {
+      "caption_words": 72,
+      "columns": 7,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v2sensitivity",
+      "line": 944,
+      "rows": 7,
+      "scaled_to_width": true,
+      "source": "tables/v2_sensitivity_h1",
+      "status_word": "Legacy"
+    },
+    {
+      "caption_words": 78,
+      "columns": 7,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v2scan",
+      "line": 968,
+      "rows": 13,
+      "scaled_to_width": false,
+      "source": "tables/v2_scan_noise",
+      "status_word": "Legacy"
+    },
+    {
+      "caption_words": 64,
+      "columns": 7,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v2costs",
+      "line": 984,
+      "rows": 17,
+      "scaled_to_width": true,
+      "source": "tables/v2_api_costs",
+      "status_word": null
+    },
+    {
+      "caption_words": 30,
+      "columns": 9,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22design",
+      "line": 1050,
+      "rows": 5,
+      "scaled_to_width": false,
+      "source": "tables/v22_design",
+      "status_word": null
+    },
+    {
+      "caption_words": 11,
+      "columns": 5,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22inventory",
+      "line": 1074,
+      "rows": 9,
+      "scaled_to_width": false,
+      "source": "tables/v22_scan_inventory",
+      "status_word": null
+    },
+    {
+      "caption_words": 21,
+      "columns": 7,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22grid",
+      "line": 1094,
+      "rows": 16,
+      "scaled_to_width": false,
+      "source": "tables/v22_primary_grid",
+      "status_word": "Exploratory"
+    },
+    {
+      "caption_words": 10,
+      "columns": 8,
+      "exists": true,
+      "generated_header": true,
+      "kind": "sidewaystable",
+      "label": "tab:v22contrasts",
+      "line": 1102,
+      "rows": 27,
+      "scaled_to_width": true,
+      "source": "tables/v22_contrasts",
+      "status_word": "exploratory"
+    },
+    {
+      "caption_words": 17,
+      "kind": "figure",
+      "label": "fig:v22ladder",
+      "line": 1111,
+      "scaled_to_width": false,
+      "source": "figures/fig6_v22_ladder",
+      "status_word": "exploratory"
+    },
+    {
+      "caption_words": 47,
+      "columns": 7,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22perworld",
+      "line": 1124,
+      "rows": 15,
+      "scaled_to_width": false,
+      "source": "tables/v22_perworld",
+      "status_word": "Exploratory"
+    },
+    {
+      "caption_words": 100,
+      "columns": 7,
+      "exists": true,
+      "generated_header": true,
+      "kind": "sidewaystable",
+      "label": "tab:v22taxbase",
+      "line": 1259,
+      "rows": 8,
+      "scaled_to_width": true,
+      "source": "tables/v22_posthoc_tax_base",
+      "status_word": "Post hoc"
+    },
+    {
+      "caption_words": 53,
+      "columns": 5,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22replication",
+      "line": 1336,
+      "rows": 6,
+      "scaled_to_width": false,
+      "source": "tables/v22_replication",
+      "status_word": "Legacy"
+    },
+    {
+      "caption_words": 11,
+      "columns": 7,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22legacy",
+      "line": 1355,
+      "rows": 10,
+      "scaled_to_width": false,
+      "source": "tables/v22_legacy_new_arms",
+      "status_word": "legacy"
+    },
+    {
+      "caption_words": 50,
+      "columns": 6,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22datefloor",
+      "line": 1501,
+      "rows": 12,
+      "scaled_to_width": false,
+      "source": "tables/v22_posthoc_date_floor",
+      "status_word": "Post hoc"
+    },
+    {
+      "caption_words": 69,
+      "columns": 8,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22positional",
+      "line": 1553,
+      "rows": 12,
+      "scaled_to_width": false,
+      "source": "tables/v22_posthoc_positional",
+      "status_word": "Post hoc"
+    },
+    {
+      "caption_words": 74,
+      "columns": 11,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22h5classes",
+      "line": 1646,
+      "rows": 13,
+      "scaled_to_width": false,
+      "source": "tables/v22_h5_classes",
+      "status_word": "exploratory"
+    },
+    {
+      "caption_words": 36,
+      "columns": 5,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22h5contrasts",
+      "line": 1659,
+      "rows": 13,
+      "scaled_to_width": false,
+      "source": "tables/v22_h5_contrasts",
+      "status_word": "post hoc"
+    },
+    {
+      "caption_words": 43,
+      "columns": 9,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22subtle",
+      "line": 1668,
+      "rows": 46,
+      "scaled_to_width": false,
+      "source": "tables/v22_subtle",
+      "status_word": "exploratory"
+    },
+    {
+      "caption_words": 9,
+      "columns": 6,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22frontier",
+      "line": 1684,
+      "rows": 4,
+      "scaled_to_width": false,
+      "source": "tables/v22_frontier",
+      "status_word": "exploratory"
+    },
+    {
+      "caption_words": 28,
+      "columns": 7,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:provtags",
+      "line": 2050,
+      "rows": 5,
+      "scaled_to_width": false,
+      "source": "tables/provenance_tags",
+      "status_word": null
+    },
+    {
+      "caption_words": 52,
+      "columns": 5,
+      "exists": true,
+      "generated_header": false,
+      "kind": "table",
+      "label": "tab:qwen_eval",
+      "line": 2263,
+      "rows": 7,
+      "scaled_to_width": false,
+      "source": "tables/qwen_eval",
+      "status_word": "Diagnostic"
+    },
+    {
+      "caption_words": 55,
+      "kind": "figure",
+      "label": "fig:collapse",
+      "line": 2295,
+      "scaled_to_width": false,
+      "source": "figures/fig4_collapse",
+      "status_word": "Diagnostic"
+    },
+    {
+      "caption_words": 60,
+      "columns": 4,
+      "exists": true,
+      "generated_header": false,
+      "kind": "table",
+      "label": "tab:taxonomy",
+      "line": 2319,
+      "rows": 20,
+      "scaled_to_width": false,
+      "source": "tables/taxonomy",
+      "status_word": null
+    },
+    {
+      "caption_words": 8,
+      "columns": 6,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22scan",
+      "line": 2353,
+      "rows": 46,
+      "scaled_to_width": false,
+      "source": "tables/v22_scan_noise",
+      "status_word": "exploratory"
+    },
+    {
+      "caption_words": 6,
+      "columns": 6,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22strict",
+      "line": 2365,
+      "rows": 46,
+      "scaled_to_width": false,
+      "source": "tables/v22_strict_citation",
+      "status_word": "exploratory"
+    },
+    {
+      "caption_words": 4,
+      "columns": 8,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22costs",
+      "line": 2374,
+      "rows": 14,
+      "scaled_to_width": false,
+      "source": "tables/v22_api_costs",
+      "status_word": null
+    },
+    {
+      "caption_words": 37,
+      "columns": 5,
+      "exists": true,
+      "generated_header": true,
+      "kind": "sidewaystable",
+      "label": "tab:v22floormatrix",
+      "line": 2391,
+      "rows": 13,
+      "scaled_to_width": true,
+      "source": "tables/v22_floor_matrix",
+      "status_word": "Post hoc"
+    },
+    {
+      "caption_words": 17,
+      "columns": 7,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22completeness",
+      "line": 2402,
+      "rows": 18,
+      "scaled_to_width": false,
+      "source": "tables/v22_completeness",
+      "status_word": null
+    },
+    {
+      "caption_words": 24,
+      "columns": 3,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22floormatrixsubtle",
+      "line": 2411,
+      "rows": 11,
+      "scaled_to_width": false,
+      "source": "tables/v22_floor_matrix_subtle",
+      "status_word": "post hoc"
+    },
+    {
+      "caption_words": 54,
+      "columns": 10,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22h5texture",
+      "line": 2421,
+      "rows": 34,
+      "scaled_to_width": false,
+      "source": "tables/v22_h5_texture_fp",
+      "status_word": "post hoc"
+    },
+    {
+      "caption_words": 35,
+      "columns": 11,
+      "exists": true,
+      "generated_header": true,
+      "kind": "sidewaystable",
+      "label": "tab:v22costdetail",
+      "line": 2433,
+      "rows": 22,
+      "scaled_to_width": true,
+      "source": "tables/v22_cost_detail",
+      "status_word": "Post hoc"
+    },
+    {
+      "caption_words": 105,
+      "columns": 14,
+      "exists": true,
+      "generated_header": true,
+      "kind": "sidewaystable",
+      "label": "tab:v22fpcells",
+      "line": 2443,
+      "rows": 7,
+      "scaled_to_width": true,
+      "source": "tables/v22_fp_audit_cells",
+      "status_word": "Post hoc"
+    },
+    {
+      "caption_words": 92,
+      "columns": 8,
+      "exists": true,
+      "generated_header": true,
+      "kind": "sidewaystable",
+      "label": "tab:v22fpbound",
+      "line": 2459,
+      "rows": 5,
+      "scaled_to_width": true,
+      "source": "tables/v22_fp_audit_bound",
+      "status_word": "Post hoc"
+    },
+    {
+      "caption_words": 88,
+      "columns": 9,
+      "exists": true,
+      "generated_header": true,
+      "kind": "sidewaystable",
+      "label": "tab:v22robust",
+      "line": 2474,
+      "rows": 7,
+      "scaled_to_width": true,
+      "source": "tables/v22_posthoc_robustness",
+      "status_word": "Post hoc"
+    },
+    {
+      "caption_words": 47,
+      "columns": 6,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22texturesens",
+      "line": 2488,
+      "rows": 21,
+      "scaled_to_width": false,
+      "source": "tables/v22_texture_fp_sensitivity",
+      "status_word": "Post hoc"
+    },
+    {
+      "caption_words": 96,
+      "columns": 11,
+      "exists": true,
+      "generated_header": true,
+      "kind": "sidewaystable",
+      "label": "tab:v22h5ledger",
+      "line": 2499,
+      "rows": 8,
+      "scaled_to_width": true,
+      "source": "tables/v22_h5_depth_ledger",
+      "status_word": "Post hoc"
+    },
+    {
+      "caption_words": 86,
+      "columns": 6,
+      "exists": true,
+      "generated_header": true,
+      "kind": "table",
+      "label": "tab:v22h5swap",
+      "line": 2514,
+      "rows": 17,
+      "scaled_to_width": false,
+      "source": "tables/v22_h5_depth_swap",
+      "status_word": "Post hoc"
+    }
+  ],
+  "floats_without_a_reading": {
+    "fig:pipeline": "a drawing of the pipeline",
+    "tab:provtags": "the tag audit",
+    "tab:taxonomy": "the taxonomy",
+    "tab:v22completeness": "which cells were run",
+    "tab:v22costs": "measured token cost",
+    "tab:v22design": "the design, from the registration and the pool manifests",
+    "tab:v22inventory": "the scan inventory and the oracle gate of the pool",
+    "tab:v2costs": "measured token cost"
+  },
+  "inputs": {
+    "README.md": "9a4cb0ec6af3e1e390ee513346462d22f42d63ce05e1a8fc9c03f114d13a9549",
+    "docs/ARTICLE.md": "a84a85385b893fdb685b2960ffa71d74b9c59eb5902adb61ca01fc8ff76a4d94",
+    "docs/article/malha-paper.md": "5a910725fcfa7f49fc2eae668bf05906a6cb4d5b3148f3d145e136ae4fc82c00",
+    "docs/article/malha.tex": "6114d26ae7244016403e783378386946a162aa85988f7d0a3a768a9e58305e95",
+    "llms.txt": "ca4f011ad49ef9d5f2361747aecc7116a53e1c07abcde443cab5063681acd6ef",
+    "paper/V22_HOOKS.md": "012b003d6bebb84bb57653d74fa0c5bd373233ffbbd478a0daf7c0831c8bbffa",
+    "paper/blog.md": "c70071cd40e8e03aac6ff61d07d02b437a0d66b2fb5482b21212cea5d529af88",
+    "paper/malha.tex": "6662948b5f061a2747846f7fec6094bec125f71ed01939649574289e549650af",
+    "results/v2/analysis.json": "08dcddacabf9b95f3187864a73bfa7ed98703414ff1d454711890981c3d85e94",
+    "results/v2/citation_stuffing.json": "6335d37a9b4943b1607b9adb78fd8786933917442dfbc57e10161470394c27c9"
+  },
+  "legacy_strong_floor": {
+    "agent": "agent_v2_vlm+glm-flash",
+    "clause": "resolved on clean and mild scans and not resolved on noisy scans",
+    "excludes_zero": {
+      "book4_minus_agent_v2_vlm+glm-flash|clean": true,
+      "book4_minus_agent_v2_vlm+glm-flash|mild_scan": true,
+      "ocr_minus_agent_v2_vlm+glm-flash|noisy_scan": true,
+      "rules_minus_agent_v1_postd042+glm-flash|clean": true,
+      "rules_minus_qwen3-8b-v2-grpo|clean": true
+    },
+    "floor": "ocr_rules_book4",
+    "profile": "neutral_r250",
+    "rows": [
+      {
+        "agent": "5,699",
+        "floor": "108",
+        "floor_minus_agent": "-5,591 [-8,453, -3,025]",
+        "n_worlds": 30,
+        "noise": "clean",
+        "resolved": true
+      },
+      {
+        "agent": "6,447",
+        "floor": "1,858",
+        "floor_minus_agent": "-4,589 [-7,360, -2,165]",
+        "n_worlds": 30,
+        "noise": "mild",
+        "resolved": true
+      },
+      {
+        "agent": "5,986",
+        "floor": "4,937",
+        "floor_minus_agent": "-1,048 [-5,437, +3,582]",
+        "n_worlds": 30,
+        "noise": "noisy",
+        "resolved": false
+      }
+    ],
+    "source": "results/v2/analysis.json",
+    "v1_leakfree_mean": "35,155",
+    "v1_minus_v2": "+29,456 [+22,907, +36,019]",
+    "v1_minus_v2_point": "29,456"
+  },
+  "not_checked": [
+    "the v1 sections of the paper (capability, slice, taxonomy): their typed figures are read against no artifact by this script",
+    "whether a typed figure is attached to the right arm: typed_figures_v21 is membership in the set of rounded values only",
+    "the PDFs: this script reads paper/malha.tex, not paper/malha.pdf",
+    "the appendix and the v2.2 section's wording around its generated macros"
+  ],
+  "retracted_reading_paragraphs": [
+    {
+      "file": "README.md",
+      "line": 15,
+      "qualified": true
+    },
+    {
+      "file": "paper/blog.md",
+      "line": 13,
+      "qualified": true
+    },
+    {
+      "file": "paper/blog.md",
+      "line": 25,
+      "qualified": true
+    },
+    {
+      "file": "paper/malha.tex",
+      "line": 173,
+      "qualified": true
+    },
+    {
+      "file": "paper/malha.tex",
+      "line": 245,
+      "qualified": true
+    },
+    {
+      "file": "paper/malha.tex",
+      "line": 701,
+      "qualified": true
+    },
+    {
+      "file": "paper/malha.tex",
+      "line": 891,
+      "qualified": true
+    },
+    {
+      "file": "paper/malha.tex",
+      "line": 1312,
+      "qualified": true
+    }
+  ],
+  "schema": "malha.claim_readability/1",
+  "status": "post hoc; reads committed files; no registered reading is changed",
+  "strength_word_uses": [
+    {
+      "evidence": "contrast",
+      "file": "paper/blog.md",
+      "keys": [
+        "ocr_minus_agent_v2_vlm+glm-flash|noisy_scan"
+      ],
+      "line": 13,
+      "ok": true
+    },
+    {
+      "evidence": "contrast",
+      "file": "paper/blog.md",
+      "keys": [
+        "book4_minus_agent_v2_vlm+glm-flash|clean",
+        "book4_minus_agent_v2_vlm+glm-flash|mild_scan"
+      ],
+      "line": 15,
+      "ok": true
+    },
+    {
+      "evidence": "interval in the paragraph",
+      "file": "paper/malha.tex",
+      "line": 481,
+      "ok": true
+    },
+    {
+      "evidence": "interval in the paragraph",
+      "file": "paper/malha.tex",
+      "line": 481,
+      "ok": true
+    },
+    {
+      "evidence": "interval in the paragraph",
+      "file": "paper/malha.tex",
+      "line": 511,
+      "ok": true
+    },
+    {
+      "evidence": "contrast",
+      "file": "paper/malha.tex",
+      "keys": [
+        "ocr_minus_agent_v2_vlm+glm-flash|noisy_scan"
+      ],
+      "line": 801,
+      "ok": true
+    },
+    {
+      "evidence": "interval in the paragraph",
+      "file": "paper/malha.tex",
+      "line": 801,
+      "ok": true
+    },
+    {
+      "evidence": "contrast",
+      "file": "paper/malha.tex",
+      "keys": [
+        "book4_minus_agent_v2_vlm+glm-flash|clean",
+        "book4_minus_agent_v2_vlm+glm-flash|mild_scan"
+      ],
+      "line": 847,
+      "ok": true
+    },
+    {
+      "evidence": "contrast",
+      "file": "paper/malha.tex",
+      "keys": [
+        "rules_minus_agent_v1_postd042+glm-flash|clean"
+      ],
+      "line": 877,
+      "ok": true
+    },
+    {
+      "evidence": "contrast",
+      "file": "paper/malha.tex",
+      "keys": [
+        "ocr_minus_agent_v2_vlm+glm-flash|noisy_scan"
+      ],
+      "line": 891,
+      "ok": true
+    },
+    {
+      "evidence": "contrast",
+      "file": "paper/malha.tex",
+      "keys": [
+        "rules_minus_qwen3-8b-v2-grpo|clean"
+      ],
+      "line": 2221,
+      "ok": true
+    }
+  ],
+  "typed_figures_v21": {
+    "declared_parameters_used": [
+      "1,500"
+    ],
+    "distinct": 76,
+    "not_found": [],
+    "typed": 97
+  }
+}

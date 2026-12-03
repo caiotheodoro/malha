@@ -12959,3 +12959,78 @@ about rows, and the two make targets, the script, its test and
 and note are observations and may be kept without the script. The reversal
 touches `results/ci/`, `scripts/`, `tests/`, `docs/` and the `Makefile`;
 the part outside `results/ci/` restarts the D107 order.
+||||||| bdb6ac6ef
+
+
+## D180 (wave-12 lane `prereg-v3-owner-execution-packet`) — POST HOC: the owner's package, the execution pack and the certificate of the unpushed `prereg-v3` tag are read together in one packet; the decision matrix is run in scratch copies and compared with a rule written beforehand; negative controls for a moved tag and for a record that no longer agrees are run and all stopped; a moved earlier registration tag passes the three records and is stopped by the packet only; the verdict in force is `no_push`; nothing is pushed and nothing is decided (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
+sealed result input and no earlier entry of this file. No episode was run or
+rescored and no result number changes. **No tag was created, signed, moved,
+deleted or pushed, in any repository or scratch directory; no history was
+rewritten, no date was set by hand, no owner decision was written into the
+tree.** Counts and hashes are in the generated files named below, not here.
+The wave-11 verifier's blocking finding (B1, the unfinished closing order)
+is not in this lane's reach and is not closed by it.
+
+- **What D153 left.** Three records describe one object: the owner's
+  package (D117), the execution pack (D139), the certificate (D153). Each
+  has its own check. Nothing read the three together, nothing ran the
+  combinations of decision, preflight and reading of the remote through all
+  three, and the tests of the certificate set the pack's state by hand
+  instead of rebuilding the pack.
+- **The packet.** `scripts/prereg_v3_owner_packet.py` writes
+  `results/provenance/prereg_v3_owner_execution_packet.json` and
+  `docs/PREREG_V3_OWNER_EXECUTION_PACKET.md`. It runs the three checks,
+  compares the tag object, the commit, the push verdict, the findings
+  digest, the owner's command and the three states across the records,
+  lists the pack's steps with the targets to run around each and when to
+  stop, quotes the owner's commands from the pack and the certificate, and
+  prints the decision templates with the name and the date empty.
+- **The matrix.** Every combination of five owner decisions, three
+  preflights and four readings of the remote is written into a scratch copy
+  of the records, a plain directory with no git. The package, the pack and
+  the certificate are rebuilt there by their own scripts, and the guard is
+  called with the line a pre-push hook would be given. The result is
+  compared with `expected`, a rule that reads no record. One combination
+  permits a push: a completed decision to push, a go, no tag of the name in
+  any reading.
+- **The rule was corrected once.** As first written it expected exit 2 for
+  a decision file that is not valid. The package's check fails on such a
+  file, so the gate exits 1. The rule now says 1; the records were not
+  changed to fit it.
+- **Negative controls.** Each starts from the scratch copy in which a push
+  is permitted and changes one thing: another identifier under the
+  registered name in a reading, a lightweight tag of the recorded commit,
+  the recorded object peeled to another commit, an earlier registration tag
+  moved or gone, a record edited or left over from another state, a
+  certificate edited to say push with its digest recomputed, a flipped bit
+  of the tag object, a byte added to the registration text, a decision for
+  other findings. A clone that holds a tag is played by a stand-in for
+  git's answers. Every control is stopped; the packet's check fails if one
+  is not.
+- **Found.** A reading that lists `prereg-v1` or `prereg-v2` where the
+  audit did not see it passes the package, the pack and the certificate,
+  and the certificate says `push`. The postflight has a row for it and no
+  record reads that row before a push. The packet's gate adds the condition
+  and exits 1; the three scripts are not changed. The guard lets the
+  owner's command through in combinations where the gate does not exit 0,
+  because it reads the decision and the object and not the preflight; the
+  packet lists those combinations.
+- **The gate.** `make prereg-v3-packet-gate` exits 0 when a push by the
+  owner is permitted by the records, 2 when it is not, 1 when a record is
+  not valid or a registration tag moved. It exits 2 now, class
+  `awaiting_owner_decision`. `make prereg-v3-packet-check` is run by
+  `make provenance-gate`.
+- **Limits.** Every decision, go and reading in the matrix and the controls
+  is a fixture and says so. No scenario runs git against a repository that
+  holds a tag. The remote was not read by this lane; the packet reads the
+  committed observations. The packet imports the three scripts, so it is
+  not an independent reading the way the certificate is.
+- **For the integration.** The packet hashes the three records. When the
+  pack or the certificate is rebuilt on the merged tree, run
+  `make prereg-v3-packet` after them. The decision-range macro and the tag
+  statement are left to the integrated head.
+- **Reversal.** Delete the script, its two outputs, its test, the three
+  targets and the line in `provenance-gate`. Nothing else reads them.

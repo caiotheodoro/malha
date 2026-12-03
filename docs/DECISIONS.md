@@ -13832,3 +13832,94 @@ the hosted run on GitHub.
 Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
+
+## D190 (wave-13 lane `w12-closure-slot-archive-design`) — POST HOC: the slot of `results/ci/` changes hands under a rule a program holds; wave 11 is archived byte for byte from the objects of its slot commit before any record of a later wave exists; wave 12 has no slot, ledger or record of its own and that is recomputed; a receipt the archived wave left in the slot, or a stored receipt put back there, is refused as a receipt of the open wave; the open wave is wave 13 and its head is not closed here (2026-12-03)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and
+no sealed result input. No agent episode was run or rescored, no provider
+was called, and no registered point, interval, decision or status changes.
+Numbers are not repeated here; they are in the generated files named
+below. Nothing was tagged, uploaded, submitted or opened as a pull request.
+This entry answers the wave-12 verifier's non-blocking finding 3 (wave 12
+has no closing record of its own; `results/ci/` wave 11 must be archived
+first). It closes no head: the closing order of the wave-13 integrated
+head is the integration's.
+
+- **What was not held by any program.** Each integration archived the
+  previous wave by hand (D154, D165, D176). `make ci-archive-check` compares
+  the bytes of an archive with the blob of its slot commit. Nothing said
+  when the archive was committed, so an archive reconstructed from history
+  after the next record was written read the same as one made first. And a
+  receipt is about the tracked tree without `results/ci/` (D080): the commit
+  that archives a wave changes that directory only, so at that commit the
+  receipts the archived wave left in the slot are green and about HEAD for
+  `make ci-receipt-check-all`, and a closing record of the next wave
+  rendered from them says yes. `tests/test_slot_transition.py` reproduces
+  that on the tree's own wave-11 bytes: with the rule taken out, the record
+  of wave 13 renders yes from the wave-11 receipts.
+- **The archive.** `results/ci/slot_transition.py archive --wave w11` wrote
+  `results/ci/w11/` from the objects of the slot commit (the head of
+  `hillclimb/w12-integrated-malha`, where D186 ended the order), not from
+  the working tree, with the stored run of that pushed head beside it. It
+  refuses when a record of a later wave exists, when a destination holds
+  other bytes, and when the slot commit does not hold the wave's record.
+  The wave-11 record is pinned to the commit its receipts were run on and
+  `closing_record.py --wave w11 --check` renders it byte for byte as before.
+- **The proof of the order.** `results/ci/slot_transition/TRANSITION.json`
+  (`make slot-transition-check`) gives, for every archived wave, the commit
+  that added the archive, whether each file there is the blob of the slot
+  commit, whether the slot still held those blobs in the parent of that
+  commit, and which records of later waves that commit's tree held. Wave 11
+  must hold all of it and does. Waves archived before this entry are
+  recorded as they are and not required: the record shows that the wave-4
+  archive was committed in a tree that already held the wave-5 record. That
+  is history and is not repaired. The file names commits and does not
+  depend on HEAD.
+- **Moved contents.** `closing_record.moved_receipt_problems` asks two
+  things of a receipt in the slot of the open wave, from the tree and git
+  objects and no table: its bytes are not those of a file tracked under a
+  directory of `results/ci/` (an archive, a stored run of a pushed head,
+  failed evidence of a walk), and the commit it names holds the last
+  archive directory file for file. A receipt that fails either is marked
+  `MOVED` in the verdict block of the open wave's record and the verdict is
+  no; the runbook's receipt steps do not hold on it, so the walk runs them
+  again; `make slot-transition-gate` refuses the tree and is a gate of
+  `make closure-verify`. An archived record is not asked: it is rendered
+  from its own directory against its own commit. The atomicity gate of D178
+  already refuses such a head at `closure-verify`, by the commits between;
+  this rule refuses it earlier, where the record is written, and by bytes.
+- **Wave 12.** D186 said a later wave archives the slot as wave 11's and
+  opens its own. `closing_record.CLOSED_BY_EARLIER_ORDER` states that wave
+  12 was closed by wave 11's order and `slot_transition.py` recomputes it:
+  the order of wave 11 was ended on the wave-12 branch, and the head of
+  that branch has the contents the wave-11 receipts are about. The record
+  of that head is `results/ci/W11_CLOSING.md`. A `W12_CLOSING.md`, a
+  `results/ci/w12/` or a wave-12 ledger fails the gate: it would be the
+  wave-11 receipts under a second name. The header of a later record says
+  this in a sentence and no longer lists wave 12 among the waves pushed
+  without receipts. The open wave is wave 13.
+- **The run of the pushed head.** `results/ci/final_head/w11/` stores the
+  hosted run of the head of `hillclimb/w12-integrated-malha` and its two
+  receipts, read once through the API (`make ci-final-head`); the rule of
+  D157 asks for it before a wave is archived. The pin names the branch the
+  commit was pushed to. `final_head_evidence.placement` compared a pin with
+  the frozen-base entry numbered as the wave; for wave 11 that entry is the
+  head pushed with the order unfinished, which D179 records as never
+  closed, so the entry compared is now the one of the pin's branch. For
+  waves 8 to 10 it is the same entry as before.
+- **What this does not show.** Nothing here is a validation run. The slot
+  still holds the wave-11 receipts, so `make slot-transition-gate` and
+  `make ci-receipt-check-all` refuse this lane's head, by design, until the
+  integration's closing run replaces them. The order proof reads the
+  history of the clone it runs in; a history rewritten before the push
+  would give another archive commit and a stale record. `PUSHED_HEAD` of
+  wave 13 is empty until the integration enters it. Only the focused test
+  files of this lane were run; the whole suite was not.
+
+Reversal clause: revert the commits of this lane. Wave 11 is then the open
+wave again, with its receipts in the slot, and `results/ci/final_head/w11/`
+is gone; a later archive must be made before any record of a later wave.
+To give wave 12 a slot of its own instead, delete its row of
+`CLOSED_BY_EARLIER_ORDER` and add it to `WAVES`; the moved-receipt rule
+then still refuses the wave-11 receipts as its evidence.

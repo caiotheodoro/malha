@@ -218,7 +218,7 @@
      "outcome": "refused",
      "reasons": [
       "the owner file names P_patch, not G_adopt_gen3",
-      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 1eddb4184878236f65a5df114bd4fc5774a8b43c61adacd406842296f52d7921",
+      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 77b69de8c29f1f695d719420211801f838ba8ecc5d0439e6fe09067fde57a9cc",
       "the named entry does not carry the line: Authorises the edit under src/: migration/gen3_draft/src.patch 8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8; migration/gen3_draft/gate.patch f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7"
      ],
      "the_command_changed_the_tree": false
@@ -249,7 +249,7 @@
      "reasons": [
       "D162 rule: package_sha256 is not the committed package",
       "results/v3x_seed521/OWNER_PACKAGE.json differs from HEAD",
-      "the named entry does not carry the line: Seed-521 owner decision: P_patch; package f9f24d967e1f87d36939d551e7927f15a8a51a56cae447efd5a76ae3492f16cc; owner file 1eddb4184878236f65a5df114bd4fc5774a8b43c61adacd406842296f52d7921"
+      "the named entry does not carry the line: Seed-521 owner decision: P_patch; package f9f24d967e1f87d36939d551e7927f15a8a51a56cae447efd5a76ae3492f16cc; owner file 77b69de8c29f1f695d719420211801f838ba8ecc5d0439e6fe09067fde57a9cc"
      ],
      "the_command_changed_the_tree": false
     },
@@ -277,7 +277,7 @@
      "exit": 2,
      "outcome": "refused",
      "reasons": [
-      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 21039e8b866111c539d6788c1681dcce04bacbce249c27926efcc6fa52e00cd4",
+      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file b19c9e4d0d79ae5d00d0b790f77f20168d17dfbdea9658d19e5286cba7b37c93",
       "the named entry does not carry the line: Authorises the edit under src/: migration/gen3_draft/src.patch 8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8; migration/gen3_draft/gate.patch f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7"
      ],
      "the_command_changed_the_tree": false
@@ -345,7 +345,7 @@
      "exit": 2,
      "outcome": "refused",
      "reasons": [
-      "the named entry does not carry the line: Seed-521 owner decision: P_patch; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 1eddb4184878236f65a5df114bd4fc5774a8b43c61adacd406842296f52d7921",
+      "the named entry does not carry the line: Seed-521 owner decision: P_patch; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 77b69de8c29f1f695d719420211801f838ba8ecc5d0439e6fe09067fde57a9cc",
       "the named entry does not carry the line: Hashed file that changes: scripts/v3x_adoption.py; patch 45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170"
      ],
      "the_command_changed_the_tree": false
@@ -372,7 +372,7 @@
      "exit": 2,
      "outcome": "refused",
      "reasons": [
-      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file b0cce4658ee86cfc2cb362b934cf1fec531becfe80642e9293d3cb82c924be9e",
+      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 7e1368a09ca5cc26c9e312f3307891a9254637703f4b20387621022078e34d62",
       "the named entry does not carry the line: Authorises the edit under src/: migration/gen3_draft/src.patch 8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8; migration/gen3_draft/gate.patch f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7"
      ],
      "the_command_changed_the_tree": false
@@ -1166,6 +1166,6 @@
   "scripts/v3x_adoption.py": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
   "scripts/v3x_adoption_lineage.py": "bce143ba1e7e0942dec368d6bf737f22d7f3957e564619ecfceefb6d40731961",
   "scripts/v3x_seed521_owner_package.py": "6ab384dcb353ad5d6168bca8a6aa70b72eb7a4819f93bc642392aa2fc9da99a6",
-  "scripts/v3x_seed521_owner_rehearsal.py": "7249e56c5419b943dbfcd81bceb67361c4cad9698a05508ce6644818f9352c29"
+  "scripts/v3x_seed521_owner_rehearsal.py": "4d4b5a6ba6704992f115a3833e396abc6a9a69f0c8a4983651acb0b8f0f7c473"
  }
 }

@@ -9,15 +9,14 @@ from __future__ import annotations
 
 import copy
 import importlib.util
-import io
 import json
 import re
 import subprocess
 import sys
-import zipfile
 from pathlib import Path
 
 import pytest
+from fixed_zip import fixed_zip
 
 ROOT = Path(__file__).resolve().parents[1]
 CI = ROOT / "results/ci"
@@ -59,10 +58,7 @@ def _red(data: bytes) -> bytes:
 
 
 def _zip(data: bytes) -> bytes:
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("results/ci/validation_receipt.json", data)
-    return buf.getvalue()
+    return fixed_zip({"results/ci/validation_receipt.json": data})
 
 
 class Hosted:

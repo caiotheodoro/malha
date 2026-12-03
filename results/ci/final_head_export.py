@@ -871,6 +871,11 @@ def rehearse_cmd(mode: str, repo: Path = ROOT, collected: Path | None = None, ou
         out(f"wrote {ci.CI_DIR}/{STORE}/{REHEARSAL}")
     elif not f.is_file() or f.read_text() != text:
         out(f"{tag}: STALE ({ci.CI_DIR}/{STORE}/{REHEARSAL} is not what a rerun gives)")
+        have = f.read_text().splitlines() if f.is_file() else []
+        for n, (x, y) in enumerate(zip(have, text.splitlines()), 1):
+            if x != y:                         # the first lines that differ, to say which step
+                out(f"{tag}: line {n}: committed `{x.strip()[:160]}`, rerun `{y.strip()[:160]}`")
+                break
         return RED
     return OK if rec["all_as_expected"] else RED
 

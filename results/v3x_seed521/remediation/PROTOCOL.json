@@ -1,0 +1,107 @@
+{
+ "_note": "Written and committed before any build over a pool. Post hoc and exploratory: the failure, both causes and the composed draft were known (D059, D069, D084, D094, D099, D110, D121, D122, D152, D162, D174).",
+ "_schema": "malha-seed521-remediation-1-protocol",
+ "candidates": {
+  "C1a_agg_rule_in_the_oracle_only": {
+   "aggregate_rule": "oracle",
+   "cause_addressed": "second (the row is not read), at the gate",
+   "generator": "G0_frozen"
+  },
+  "C1b_agg_rule_in_the_engine": {
+   "aggregate_rule": "engine",
+   "cause_addressed": "second (the row is not read), in the engine",
+   "generator": "G0_frozen"
+  },
+  "C2_injector_analytic_rows_only": {
+   "aggregate_rule": "nowhere",
+   "cause_addressed": "second (the row is not read), at the injector",
+   "generator": "G1_injector_analytic_rows_only"
+  },
+  "C3_cutoff_pick_on_a_side_stream": {
+   "aggregate_rule": "nowhere",
+   "cause_addressed": "first (the stream is one draw longer), undone",
+   "generator": "G2_cutoff_pick_on_a_side_stream"
+  },
+  "C4_per_class_streams": {
+   "aggregate_rule": "nowhere",
+   "cause_addressed": "first (one shared stream), replaced",
+   "generator": "G3_per_class_streams"
+  },
+  "C5_per_class_streams_and_agg_rule": {
+   "aggregate_rule": "engine",
+   "cause_addressed": "both",
+   "generator": "G3_per_class_streams"
+  },
+  "C6_relocate_break_transform": {
+   "aggregate_rule": "nowhere",
+   "cause_addressed": "second, on the built world instead of the generator",
+   "generator": "G4_relocate_break_transform"
+  },
+  "K0_frozen": {
+   "aggregate_rule": "nowhere",
+   "cause_addressed": "none",
+   "generator": "G0_frozen"
+  }
+ },
+ "known_when_written": "D084: the frozen gate plus INV-J100-AGG recovers every injected defect on five pools, with no J100 finding on a row nobody broke. D110/D122: the composed draft engine moves every engine-reading clean row of both registered designs (its J150 rule cites every 2.2 world). D069: with the extra draw answered from a side stream seed 521 picks the legacy row. Run before this file: seeds 521 and 635 through the frozen generator, to time the build. Not known: the gate of any pool under C2, C3, C4 or C6; which worlds each candidate changes; the arms under the aggregate rule alone; the census of committed rows; the split between the rule at the gate and the rule in the engine.",
+ "lane": "seed521-rootcause-remediation-prototype",
+ "not_decided_here": "adoption of anything; D056, D110 and the owner's package (D162, D174) are untouched",
+ "pool_notes": "seeds_501_530_gen22_class_draw are worlds of THIS tree (gen 2.2); the committed legacy_v2 rows were measured on gen 2.0 worlds (D069) and are read by the census only. Every range built here was already spent (D084, D110).",
+ "pools": {
+  "confirmatory_601_660": {
+   "committed_rows_label": "v22",
+   "design": "results/v22/design/confirmatory_601_660.json"
+  },
+  "overlay_control_801_860": {
+   "committed_rows_label": "v3ov_control",
+   "design": "results/v3_overlay/design_801_860.json"
+  },
+  "seeds_501_530_gen22_class_draw": {
+   "committed_rows_label": null,
+   "design": "class draw, seeds 501-530, overt"
+  },
+  "subtle_701_730": {
+   "committed_rows_label": "v22_subtle",
+   "design": "results/v22/design/subtle_701_730.json"
+  }
+ },
+ "prospective_conditions": {
+  "P1_seed_521_passes_the_gate": "the gen 2.2 class-draw world of seed 521 built under the candidate has every injected defect recovered",
+  "P2_every_pool_built_here_at_100": "every world of the four pools built under the candidate passes the gate",
+  "P3_no_finding_on_a_row_nobody_broke": "the J100 rules in force under the candidate cite no row outside the injected ones, in any world",
+  "P4_the_class_of_failure_is_removed": "for seeds 521, 635 and 647, every row the candidate's J100 injector can reach, broken in turn, is recovered by the candidate's gate. A candidate that only moves this seed's break fails here"
+ },
+ "retroactive_conditions": {
+  "H1_seed_521_passes_the_gate": "the gen 2.2 class-draw world of seed 521 built under the candidate has every injected defect recovered",
+  "H2_registered_gates_at_100": "every world of both registered designs (601-660, 701-730) built under the candidate passes the gate",
+  "H3_no_registered_world_changes": "books (ecd, efd, postings) and defect list of every world of both registered designs are byte-equal to the frozen generator's",
+  "H4_no_committed_row_moves": "no committed row is on a world the candidate changes, and no engine-reading arm has another tp, fp, fn or loss on a clean world of the pools built here",
+  "H5_not_a_gate_amended_after_the_failure": "NOT MEASURED, a prior decision: D056 rejected re-gating a pool with an oracle amended after its failure was seen, and D110 returns reject for retroactive use. False for every candidate that changes what the gate reads or what it is run on, which is all of them but K0"
+ },
+ "rule": {
+  "order": "prospective candidates are listed by worlds changed in the registered designs, then by committed rows whose reading would move",
+  "overall": "negative_result_stands if no candidate is an honest_retroactive_fix: the failing rerun (D059), the diagnosis (D069) and the failing guard on 601-660 (D054) stay as committed",
+  "prospective": "candidate_for_a_later_registration if P1..P4 all hold, else not_a_candidate",
+  "retroactive": "honest_retroactive_fix if H1..H5 all hold, else not_a_retroactive_fix. H5 is a prior decision and is false for every candidate but K0, so this verdict was foreseeable; the readings that could have gone either way are H1..H4, and the report says which candidates pass all four"
+ },
+ "sha256": {
+  "results/repro/legacy_v2_seed521_diagnosis.json": "a55f1cc839126cf7b258b364af04f241137f04ebc498b1e9ed2a774065189db6",
+  "results/v22/design/confirmatory_601_660.json": "f6e98b80ca744ab2615a36fbb101814e13dcbb1045cab6fc73f7f9552601f71f",
+  "results/v22/design/subtle_701_730.json": "e3e88fed262465f9d204d598e82597d2b0a6bdbfa74c45dcb5d8863552484e3d",
+  "results/v22/episodes_v22.jsonl": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a",
+  "results/v3_design/seed521_design.json": "f4b80eff510db9ac57a459609c65b1052212a99dc3072250b3e0d37fa844634e",
+  "results/v3_overlay/design_801_860.json": "717a22db3a7f1a02d1256904a7cb15c6cd730838549a543fbb11c12577b81817",
+  "results/v3x_seed521/ADOPTION_POSTANCHOR.json": "415191d7398e560d4e972eea49073e76331609c6fe37d84a410c2cb3d43dc7a8",
+  "scripts/v3_seed521_design.py": "020ea718630151370e3db2d80e5d31f58d513174f9ac2b79b7bf6ecfa0cee242",
+  "scripts/v3x_seed521_remediation.py": "9bc5ed8e986209662685efefe4c9539035adb12f8d8e9777772a56f85abf497b",
+  "src/malha/engine/invariants.py": "dd9e840b57b7d44538f143f3bd3b2f05224eab83780311f3199f2829d9b11da2",
+  "src/malha/env/env.py": "cf6027955230563a3b1cdbc0649b65e781b2233532201909bfd238fd8fc1134e",
+  "src/malha/eval/arms.py": "b0e68680399a028dd8c93f02cdb916a1e273657ede5b2c44116cd4d4444b6203",
+  "src/malha/eval/loss.py": "9431fd8266e72077f48b1fa6ec4baa74eb6603a831d3717578fad433594747f6",
+  "src/malha/eval/scorer.py": "47f80c73ebccb14368c53b3f0a6415f92c092fc23b486a82bd1eb2a8548ed824",
+  "src/malha/forge/defects.py": "2ea9d4c289ead1bb078d8f8a9428d7b48f0d6677897fc8329dbfed7979ebad4e",
+  "src/malha/forge/generator.py": "e860d1e09e6fd4dbf24a685defcf879c6ee0588eed15e8333c30a83391fabaa1",
+  "src/malha/forge/ledger.py": "8758a9e8c776c6e199d4aa43593aa19b68b7f1a130e0553be9e6512bded2077d",
+  "src/malha/oracle/oracle.py": "2e3f5a1009a82e58f2ed619ef8511857eab85cf5377dc752dd6051c6d78161d5"
+ }
+}

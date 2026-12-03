@@ -47,7 +47,8 @@
         missing-cells-controller missing-cells-controller-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight \
         prereg-v3-execution-pack prereg-v3-execution-check prereg-v3-verify-object prereg-v3-stage \
-        prereg-v3-certificate prereg-v3-certificate-check prereg-v3-certificate-gate prereg-v3-observe
+        prereg-v3-certificate prereg-v3-certificate-check prereg-v3-certificate-gate prereg-v3-observe \
+        prereg-v3-packet prereg-v3-packet-check prereg-v3-packet-gate
 
 # A Tesseract 5 installed by scripts/install_tesseract5.sh is used unless the
 # caller already chose a binary. Without either, the binary on PATH is used.
@@ -302,7 +303,7 @@ privacy-gate:  ## fail if private material leaked outside docs/private
 	@uv run python scripts/release_gate.py keys
 	@uv run python scripts/release_gate.py privacy
 
-provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093); complete closure of the tag and its push verdict (D103); the owner's package, decision file and observations (D117); the execution pack: object by hand, the owner's command, no program that pushes or tags, where the records stand (D139); the push / no-push certificate, a second reading that imports none of those scripts (D153)
+provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093); complete closure of the tag and its push verdict (D103); the owner's package, decision file and observations (D117); the execution pack: object by hand, the owner's command, no program that pushes or tags, where the records stand (D139); the push / no-push certificate, a second reading that imports none of those scripts (D153); the owner's execution packet: the three records read together, the decision matrix and the negative controls (D177)
 	@uv run python scripts/release_gate.py tags --check
 	@uv run python scripts/provenance_consistency.py check
 	@uv run python scripts/prereg_v3_proof.py verify --check
@@ -311,6 +312,7 @@ provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, t
 	@uv run python scripts/prereg_v3_owner_package.py check
 	@uv run python scripts/prereg_v3_execution_pack.py check
 	@uv run python scripts/prereg_v3_execution_certificate.py check
+	@uv run python scripts/prereg_v3_owner_packet.py check
 
 prereg-v3-owner-package:  ## D117: rebuild the owner's package for the unpushed prereg-v3 tag (hash list, choices, checks); writes two files, touches no remote
 	uv run python scripts/prereg_v3_owner_package.py build --write
@@ -347,6 +349,15 @@ prereg-v3-certificate-gate:  ## D153: the verdict as an exit code: 0 push permit
 
 prereg-v3-observe:  ## D153: read the tags of the remote and record the reading (a read; nothing is sent); rebuild the certificate after it
 	uv run python scripts/prereg_v3_execution_certificate.py observe --remote origin --write
+
+prereg-v3-packet:  ## D177: rebuild the owner's execution packet (the three records read together, the decision matrix and the negative controls run in scratch copies, the owner's steps); writes two files, touches no remote
+	uv run python scripts/prereg_v3_owner_packet.py build --write
+
+prereg-v3-packet-check:  ## D177: offline; the packet is what the tree gives, the three records agree, every matrix cell is what the rule expects and every negative control is stopped
+	uv run python scripts/prereg_v3_owner_packet.py check
+
+prereg-v3-packet-gate:  ## D177: the packet's verdict as an exit code: 0 push permitted by the records, 2 no push, 1 stop (a record is not valid or a registration tag moved); pushes nothing
+	uv run python scripts/prereg_v3_owner_packet.py gate
 
 BASE ?=
 frozen-gate:  ## D111: frozen files and sealed inputs unchanged against every base of results/provenance/frozen_bases.json (the last is the previous integrated head); BASE=<ref> adds one

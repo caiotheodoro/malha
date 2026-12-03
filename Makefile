@@ -17,6 +17,7 @@
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         slot-tier slot-guard-check slot-guard-reach \
+        evidence-atomicity-gate evidence-atomicity-check evidence-atomicity-write evidence-atomicity-graph \
         final-head-tier final-head-tier-plan \
         fresh-receipt fresh-receipt-check \
         fp-readiness fp-status \
@@ -468,7 +469,7 @@ closure-plan:  ## D133: where HEAD stands in the D107 closing order, step by ste
 closure-run:  ## D133: walk the D107 closing order from where HEAD stands until closed (0), refused (2) or blocked on a push, a token or a hosted run (3); one commit per step, of that step's paths only; resumable; CLOSURE_FLAGS=--push lets it push
 	uv run python results/ci/closure_runbook.py run --apply $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
-closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, skip-profile-check (D166), final-head-tests-gate since D168, the tests that can read results/ci/ (D167, slot-tier), the wave's closing record); writes nothing in the tree
+closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, skip-profile-check (D166), evidence-atomicity-gate (D177), final-head-tests-gate since D168, the tests that can read results/ci/ (D167, slot-tier), the wave's closing record); writes nothing in the tree
 	uv run python results/ci/closure_runbook.py verify $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
 
 CLOSURE_SESSION ?=
@@ -583,6 +584,18 @@ slot-guard-check:  ## D167: fail when the tier is not a gate of closure-verify, 
 
 slot-guard-reach:  ## D167: print every test file that can read results/ci/ with the chain of names that puts it in the tier; writes nothing
 	@uv run python scripts/slot_guard.py reach
+
+evidence-atomicity-gate:  ## D177: HEAD of the open wave, read from its git objects: each receipt names the head or an ancestor, states the hash of the commit it names, and every commit after that commit has one parent and changes only the closing writes of the wave (slot, closing record, outcome, ledger, step-5 record); the pieces name each other by bytes; a gate of `make closure-verify`; reads only; exit 0 or 2
+	@uv run python results/ci/evidence_atomicity.py gate $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
+
+evidence-atomicity-check:  ## D177: results/ci/evidence_atomicity/ is what git gives for the archived closed waves at their integrated heads, and the dependency graph of the evidence has no cycle, follows the order and names holders that exist; no network, does not depend on the slot
+	@uv run python results/ci/evidence_atomicity.py --check
+
+evidence-atomicity-write:  ## D177: write results/ci/evidence_atomicity/ATOMICITY.json and README.md again from git objects (after a wave is archived)
+	@uv run python results/ci/evidence_atomicity.py write
+
+evidence-atomicity-graph:  ## D177: print which piece of closing evidence depends on which, and the rule or function that holds each dependency; writes nothing
+	@uv run python results/ci/evidence_atomicity.py graph
 
 final-head-tier-plan:  ## D175: the commit the slot receipts ran at, the paths under results/ci/ changed since, and the test files that can read results/ci/ (selected by text); runs nothing; exit 2 if a path outside results/ci/ differs (then the whole suite is owed)
 	@uv run python scripts/final_head_tier.py plan

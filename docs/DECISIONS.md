@@ -13832,3 +13832,111 @@ the hosted run on GitHub.
 Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
+
+## D190 (wave-13 lane `revenue-field-migration-decision-deepening`) — POST HOC: the revenue-field choice is followed into every tracked reader, line of prose and training program; each equivalence assumption of D124–D173 is run against worlds no registered design holds, and those that do not survive outside the registered designs are reported; each option is taken back byte for byte on a scratch copy; the decision in force, that nothing is adopted, is made executable; nothing is adopted (2026-12-03)
+
+**Status.** Post hoc, exploratory, not registered. No registered number,
+committed row, frozen file, sealed input or protocol-hashed file changes. No
+patch is applied to the tree. No owner decision file is written. No provider
+was called. Nothing was tagged, uploaded, deposited, submitted or opened as a
+pull request. The number is the lane's; the integration may renumber it
+(`DECISION` in `scripts/revenue_field_decision_deepening.py` is the one place
+the generated files take it from). Figures are not repeated here; they are
+in `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, which the script writes.
+
+**What was open.** D136 listed the readers of the two fields under `src/`
+and `scripts/` only. D151 and D161 scored committed rows and did not ask
+where prose prints an amount that the other field changes, nor what a
+training program does with the revenue. D124, D136 and D151 each rest on
+sentences of the form "the fields are equal unless" and "a loss moves only
+through", checked on the registered and legacy worlds and nowhere else.
+D161 reversed each option to a tree with the same file hashes; modes, stray
+names and steps out of order were not compared. And "no adoption" was a
+sentence in five entries, with no command that fails when it stops being
+true.
+
+**What was done.** `scripts/revenue_field_decision_deepening.py build`
+writes `results/revenue_field_deepening/deepening.json`,
+`migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json` and
+`docs/REVENUE_FIELD_DECISION_DEEPENING.md`. It reads every tracked Python
+file with the two expressions of D124, every tracked prose file for lines
+that name the revenue, and the prose outside the revenue-field documents for
+renderings of the committed amounts that move. It builds, in memory and with
+the frozen generator, worlds from seeds that are in no registered design,
+legacy pool or training pool, and prices every injected defect on each field
+with the frozen loss. It scores every committed row of the two registered
+designs on each field and on two revenues no world has. It applies and takes
+back each option on scratch copies under `results/generated/`, which are
+deleted. `execute` holds the tree to the bytes of the three files an option
+edits, the absence of the two files an adoption creates, the bytes of the
+draft and the absence or validity of an owner decision file; it reads only.
+The same function is run in scratch states against a table of outcomes that
+is written in the script.
+
+**What it found.** In the generated document, by section:
+
+- Section 2.1: programs outside `src/` and `scripts/` read a field, two of
+  them under `training/`; the draft routes none of them.
+- Section 2.3: prose prints amounts that would read differently on the
+  other field: legacy contrasts in the README, the paper source and
+  elsewhere, and losses of the one registered world D124 found moving in
+  three generated documents. No option reprices a committed row, so no
+  option changes them.
+- Section 2.4: the trace admission rule reads only a count of the match and
+  does not depend on the field. `training/mlx_grpo.py` divides the loss by
+  the revenue it reads, so its reward differs between the fields on a world
+  where no miss price differs.
+- Section 3: the assumptions about the mechanism survive (equal fields
+  before injection, the cap, the profiles, the match, the order of arms).
+  Four do not survive outside the registered designs: a class the
+  registered worlds never showed moving the company.json field moves it
+  when injected alone; under the generator's own draw a world with a
+  differing miss price is more common than in the registered designs; in
+  most registered worlds where the fields differ, one missed
+  presentation-priced defect would have moved more than any committed row
+  moves; and the loss over revenue differs where the loss does not. These
+  are negative results for the wording of the earlier entries and they move
+  no registered number.
+- Section 4: every option is taken back to the same names, bytes and modes;
+  every step out of order is refused and leaves every byte; every planted
+  change is seen.
+- Section 1: on this tree the outcome is no adoption, awaiting the owner's
+  decision. Every scratch state gave the outcome written beforehand.
+
+**The resolution.**
+
+1. Nothing is adopted and nothing is decided. The owner decides (D136).
+   The reading of D136 is unchanged: K now. Nothing here chooses between W
+   and C.
+2. The smallness of the committed effect is a property of the registered
+   class mix, not of the two fields. An entry that cites it says so.
+3. A training run that uses the reward of `training/mlx_grpo.py` names the
+   field it read. The draft does not route that program.
+4. `make revenue-field-no-adoption` is the statement that nothing is
+   adopted. It is not in `validate`; the focused test runs the same
+   function. `make revenue-field-adoption-gate` exits 2 by design.
+5. `execute` cannot adopt. A decision file that names B, W or C stops it;
+   the adoption is a new dated entry and a new package. No tool reads who
+   wrote a decision file (D179), and this lane wrote none.
+
+**What it does not show.** Which field the statute means. Anything about the
+worlds a model was trained on: the training pool is not in the tree, and the
+pools reported are what the tree's generator builds now for the seeds the
+programs name. The reward of any committed training iteration on the other
+field. Whether a line of prose is wrong under an option. Scan noise or any
+arm on the fresh worlds: their moves are for every defect missed. The
+rollback of commits, of the frozen gate's record or of rebuilt artifacts
+(D173). The full suite and `make validate` were not run in the lane.
+
+**What is added.** `scripts/revenue_field_decision_deepening.py`,
+`results/revenue_field_deepening/deepening.json`,
+`migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json`,
+`docs/REVENUE_FIELD_DECISION_DEEPENING.md`,
+`tests/test_revenue_field_decision_deepening.py`, four Makefile targets, one
+paragraph in `docs/COVERAGE.md` and one in `docs/REPRODUCTION.md`.
+
+Reversal clause: revert the commit of this entry and delete the files
+listed under "What is added". No other file depends on them. An owner
+decision supersedes the package: `revenue-field-deepening-check` fails once
+`migration/revenue_field_draft/OWNER_DECISION.json` exists, and the entry
+that records the decision removes or replaces the package.

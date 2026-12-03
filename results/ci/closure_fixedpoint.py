@@ -122,6 +122,27 @@ state is read after a step of this call ran is a row at `state_read`. The file i
 outside the tree: it holds for a second call of this script, not for a person who
 removes it.
 
+**What a resumed call inherits (wave 12).** The wave-11 closing run was killed inside
+`local_receipt`, and four things about the call that resumes it were shown in a scratch
+repository. The `interrupted` row named the paths the dead call left and not their
+bytes, so a receipt it left in the slot went on to be the closing receipt, or was
+overwritten by the next run of the step, and the outcome could tell neither. The file the
+dead call left is in the git directory of its clone, so a resume in another clone closed
+the walk with no row at all. A slot file cut short by the kill ended every later call in
+a traceback. And nothing said whether the receipt of the dead call was a receipt. Now
+the row carries `left_in_slot`: every receipt, record and observation of the slot that
+differs from HEAD, by SHA-256 and size, with a byte copy committed under
+`results/ci/walks/<wave>/walk-<n>/interrupted-<step>/`, held like failed evidence; the
+outcome says for each whether the receipt set recorded below names those bytes (the file
+the dead call left was kept) or not (it was replaced). `--found-journal PATH` carries the
+file of a dead call from the clone it ran in: it is refused unless it names this wave, a
+commit in the history of HEAD and the contents of that commit, and the walk that is
+open; the row says it was carried by hand and that what was left in that clone's slot is
+not known; the file is read and never written. A slot file that is not a JSON object is
+a refusal that names the file and the copy, and nothing is restored by this script. None
+of this judges a receipt: whether a receipt left by a dead call holds is still what the
+runbook's step says about its bytes.
+
 The file is under results/ci/ for the reason closure_runbook.py is: a receipt is about
 the tracked tree without results/ci/ (D080), so it moves no content hash.
 """
@@ -175,6 +196,8 @@ EVENTS = ("walk_open", "step_failed", "call_stopped", "pushed_head_entry", "rece
 JOURNAL = "closure-fixedpoint.call.json"
 STATE_READ = "state_read"  # a stop while the state is read after a step of this call ran
 READ_ATTEMPTS = 3
+SLOT_FILES = (*ci.RECEIPTS, *rb.SLOT_OTHER)  # what a command of the order writes in the slot
+LEFT_MAX = 16
 HEX = re.compile(r"[0-9a-f]{7,64}|[0-9]+")
 
 
@@ -243,6 +266,10 @@ def report_path(wave: str) -> str:
 
 def evidence_dir(wave: str, walk: int, step: str) -> str:
     return f"{CI}walks/{wave}/walk-{walk}/failed-{step}/"
+
+
+def left_dir(wave: str, walk: int, step: str) -> str:
+    return f"{CI}walks/{wave}/walk-{walk}/interrupted-{step}/"
 
 
 # ---------------------------------------------------------------- the lease
@@ -394,6 +421,9 @@ def read_ledger(repo: Path, wave: str) -> tuple[list[dict], list[str]]:
                 and isinstance(row.get("reason"), list) and all(isinstance(x, str) for x in row["reason"])
                 and isinstance(row.get("head"), str) and isinstance(row.get("content_tree_sha256"), str)):
             bad.append(f"{ledger_path(wave)}: row {n} (`call_stopped`) does not say what stopped, how and why")
+        if ev == "call_stopped" and not _left_ok(row):
+            bad.append(f"{ledger_path(wave)}: row {n} (`call_stopped`) does not say what the call left "
+                       "in the slot in the form a row has")
         if ev == "pushed_head_entry":
             if row.get("entry") in entries:
                 bad.append(f"{ledger_path(wave)}: row {n} enters {str(row.get('entry'))[:12]} a second time")
@@ -411,6 +441,20 @@ def _failed_row_ok(row: dict) -> bool:
             and all(isinstance(e, dict) and isinstance(e.get("path"), str)
                     and isinstance(e.get("sha256"), str) and isinstance(e.get("bytes"), int)
                     and (e.get("copy") is None or isinstance(e["copy"], str)) for e in ev))
+
+
+def _left_ok(row: dict) -> bool:
+    """`left_in_slot` and `carried` are of rows written from wave 12 on; an older row has neither."""
+    left = row.get("left_in_slot")
+    if "carried" in row and not (row["carried"] is True and row.get("kind") == "interrupted"
+                                 and left is None):
+        return False
+    if left is None:
+        return True
+    return (row.get("kind") == "interrupted" and isinstance(left, list)
+            and all(isinstance(e, dict) and isinstance(e.get("path"), str)
+                    and isinstance(e.get("sha256"), str) and isinstance(e.get("bytes"), int)
+                    and (e.get("copy") is None or isinstance(e["copy"], str)) for e in left))
 
 
 def history_problems(repo: Path, wave: str) -> list[str]:
@@ -446,6 +490,22 @@ def evidence_problems(repo: Path, wave: str, rows: list[dict]) -> list[str]:
     bytes the row names. Failed evidence is not withdrawn by a later commit."""
     bad = []
     for r in rows:
+        if r.get("event") == "call_stopped" and r.get("left_in_slot"):
+            # what a call that did not end left in the slot (wave 12): held the same way
+            for e in r["left_in_slot"]:
+                copy = e.get("copy")
+                if copy is None:
+                    continue
+                if not copy.startswith(left_dir(wave, r["walk"], r["step"])) or ".." in copy:
+                    bad.append(f"row {r['seq']} names what an interrupted call left at {copy}, which "
+                               "is not where the script puts it for that walk and step")
+                    continue
+                blob = rb.committed(repo, copy)
+                if blob is None or sha256(blob) != e["sha256"]:
+                    bad.append(f"row {r['seq']} names what an interrupted call left, {copy} (SHA-256 "
+                               f"{e['sha256'][:16]}), " + ("which is not committed" if blob is None else
+                                                          "and the committed file has other bytes")
+                               + ": what a dead call left stays as it was found")
         if r.get("event") != "step_failed":
             continue
         for e in r.get("evidence", []):
@@ -668,6 +728,7 @@ def render_outcome(wave: str, rows: list[dict]) -> str:
             lines.append(f"- walk {r['walk']}, step `{r['step']}`: {what} at `{r['head'][:12]}` "
                          f"(contents `{r['content_tree_sha256'][:16]}`).")
             lines += [f"  - {x}" for x in r["reason"]]
+            lines += render_left(r, rows, closed)
     lines += ["", "## Pushed-head entry", ""]
     if not entries:
         lines.append("None recorded.")
@@ -688,6 +749,37 @@ def render_outcome(wave: str, rows: list[dict]) -> str:
         lines += [""] + [f"- `{k}`: SHA-256 `{v}`" for k, v in sorted(closed["files"].items())]
     lines += render_receipt_sets(rows)
     return "\n".join(lines) + "\n"
+
+
+def render_left(r: dict, rows: list[dict], closed: dict | None) -> list[str]:
+    """What an interrupted call left in the slot, and whether the receipt set recorded as
+    holding names those bytes. A row without the field (every row before wave 12) adds
+    nothing, so its ledger renders to the bytes it rendered to before."""
+    if r.get("carried"):
+        return [("  - the file of this call was carried from another clone by hand "
+                 "(`--found-journal`): what the call left in the slot of the clone it ran in "
+                 "is not known to the ledger, and no file of it is kept here.")]
+    left = r.get("left_in_slot")
+    if left is None:
+        return []
+    if not left:
+        return ["  - it left no receipt, record or observation of the slot changed."]
+    lines = []
+    for e in left:
+        where = f"copied to `{e['copy']}`" if e.get("copy") else "not copied (too large)"
+        if closed is None or closed is not rows[-1] or closed["seq"] < r["seq"]:
+            then = "No receipt set is recorded as holding after it."
+        elif e["path"] not in closed["files"]:
+            then = "Not a file the receipt set below names by hash."
+        elif closed["files"][e["path"]] == e["sha256"]:
+            then = ("The receipt set below names these bytes: the file the dead call left was "
+                    "kept, and holds by what the step says about it, not by this row.")
+        else:
+            then = ("The receipt set below names other bytes: the file was replaced after the "
+                    "call, and these bytes are a receipt of no head.")
+        lines.append(f"  - left in the slot: `{e['path']}`, SHA-256 `{e['sha256']}`, {e['bytes']} "
+                     f"bytes, {where}. {then}")
+    return lines
 
 
 def render_receipt_sets(rows: list[dict]) -> list[str]:
@@ -770,6 +862,39 @@ def tail_problems(repo: Path, branch: str, remote_head) -> list[str]:
              + ": these commits are on this machine only")]
 
 
+def slot_unreadable(repo: Path, wave: str) -> list[str]:
+    """A slot file in the working tree that is not a JSON object. The runbook reads each
+    with json.loads, so one that a killed command cut short ended every call in a
+    traceback: nothing was judged and nothing was said. Nothing is restored here."""
+    bad = []
+    rows = None
+    for rel in SLOT_FILES:
+        p = repo / rel
+        if not p.is_file():
+            continue
+        raw = p.read_bytes()
+        try:
+            ok = isinstance(json.loads(raw), dict)
+        except ValueError:
+            ok = False
+        if ok:
+            continue
+        if rows is None:
+            rows = read_ledger(repo, wave)[0]
+        h = sha256(raw)
+        kept = next((e["copy"] for r in rows if r.get("event") == "call_stopped"
+                     for e in (r.get("left_in_slot") or [])
+                     if e["path"] == rel and e["sha256"] == h and e.get("copy")), None)
+        bad.append(f"{rel} in the working tree is not a JSON object ({len(raw)} bytes, SHA-256 "
+                   f"{h[:16]}): a command that wrote it did not end. Nothing is judged on it "
+                   "and this script restores nothing; "
+                   + (f"its bytes are kept as `{kept}`; " if kept else
+                      "a call with --apply records what an interrupted call left; ")
+                   + f"restore the file (`git checkout -- {rel}`, or remove it when it is not "
+                   "committed) and call again: the step is then run again")
+    return bad
+
+
 def _mark(repo: Path, wave: str) -> tuple:
     """What a read of the state must not see move under it."""
     status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=repo,
@@ -786,6 +911,9 @@ def state(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, checks
     and every step is judged against that answer, and the read is made again when HEAD,
     the status, the registry or the ledger moved while it was made. Raises Refused when
     they moved under every attempt."""
+    unreadable = slot_unreadable(repo, wave)
+    if unreadable:
+        raise Refused("\n".join(unreadable))
     for _ in range(READ_ATTEMPTS):
         fresh_registry_module()
         before = _mark(repo, wave)
@@ -994,9 +1122,85 @@ def clear_journal(repo: Path) -> None:
     (common_dir(repo) / JOURNAL).unlink(missing_ok=True)
 
 
-def record_interrupted(repo: Path, wave: str, session: str) -> str | None:
+def left_in_slot(repo: Path, wave: str, walk: int, step: str) -> tuple[list[dict], list[tuple[str, bytes]]]:
+    """The slot files that differ from HEAD, as a dead call left them, and the copies to
+    make. Content-addressed, like failed evidence: a later copy never overwrites this one."""
+    left, copies = [], []
+    for rel in SLOT_FILES:
+        p = repo / rel
+        if not p.is_file():
+            continue
+        b = p.read_bytes()
+        if b == rb.committed(repo, rel):
+            continue
+        copy = (left_dir(wave, walk, step) + f"{sha256(b)[:12]}-{Path(rel).name}"
+                if len(b) <= EVIDENCE_MAX_BYTES else None)
+        left.append({"path": rel, "copy": copy, "sha256": sha256(b), "bytes": len(b)})
+        if copy:
+            copies.append((copy, b))
+    return left[:LEFT_MAX], copies[:LEFT_MAX]
+
+
+def read_carried(repo: Path, wave: str, src: Path) -> dict:
+    """The file a dead call left in the git directory of another clone, held to git before
+    it becomes a row. Raises Refused; reads the file and never writes it."""
+    own = common_dir(repo) / JOURNAL
+    try:
+        same = own.exists() and src.resolve() == own.resolve()
+    except OSError:
+        same = False
+    if same:
+        raise Refused(f"--found-journal names the file of this clone ({JOURNAL} in its git "
+                      "directory): a call finds that one itself; nothing was run")
+    if own.exists():
+        raise Refused("this clone holds the file of a call of its own that did not end, and "
+                      "--found-journal names another: call once without --found-journal (that "
+                      "call records this clone's), then again with it; nothing was run")
+    try:
+        j = json.loads(src.read_text())
+    except (OSError, ValueError) as e:
+        raise Refused(f"--found-journal: the file cannot be read as JSON ({e.__class__.__name__}); "
+                      "nothing was run") from None
+    keys = ("session", "wave", "step", "head", "content_tree_sha256")
+    if not (isinstance(j, dict) and all(isinstance(j.get(k), str) for k in keys)
+            and isinstance(j.get("walk"), int) and set(j) <= {*keys, "walk"}):
+        raise Refused("--found-journal: the file is not what a call of this script leaves "
+                      "(session, wave, walk, step, head, content_tree_sha256 and nothing else); "
+                      "nothing was run")
+    if j["wave"] != wave:
+        raise Refused(f"--found-journal: the file is of wave {j['wave']}, not of wave {wave}; "
+                      "nothing was run")
+    if not SESSION.fullmatch(j["session"]) or j["step"] not in ORDER or j["step"] in BEFORE_WALK:
+        raise Refused(f"--found-journal: `{j['step'][:40]}` of session `{j['session'][:40]}` is not a "
+                      "step inside a walk under a session name; nothing was run")
+    if not SHA.fullmatch(j["head"]) or not ro.has_commit(j["head"], repo) \
+            or not ro.is_ancestor(j["head"], "HEAD", repo):
+        raise Refused(f"--found-journal: the file names {j['head'][:12]} as the head the call "
+                      "acted on, which is not a commit in the history of HEAD here: it is of "
+                      "another branch, or of commits this clone was not given; nothing was run")
+    if ro.content_digest(j["head"], repo) != j["content_tree_sha256"]:
+        raise Refused(f"--found-journal: the contents the file names are not those of "
+                      f"{j['head'][:12]}: the file was not left by a call at that commit; "
+                      "nothing was run")
+    rows, bad = read_ledger(repo, wave)
+    cur = current_walk(rows)
+    if bad:
+        raise Refused("\n".join(bad))
+    if cur is None or cur["walk"] != j["walk"] or cur["source_digest"] != ro.source_digest(j["head"], repo):
+        raise Refused(f"--found-journal: the file is of walk {j['walk']} and the ledger here is at "
+                      f"walk {cur['walk'] if cur else 'none'}"
+                      + ("" if cur is None or cur["walk"] != j["walk"] else
+                         ", which is over another source than that commit")
+                      + ": the call it is of is not a call of the walk that is open; nothing was run")
+    return j
+
+
+def record_interrupted(repo: Path, wave: str, session: str, carried: Path | None = None) -> str | None:
     """The row of a call that did not end, written by the call that finds what it left.
-    None when nothing was left. Never raises."""
+    None when nothing was left. Never raises, except Refused for a carried file that is
+    not held by git (`read_carried`), which is raised before anything is written."""
+    if carried is not None:
+        return _record_carried(repo, wave, session, read_carried(repo, wave, carried))
     path = common_dir(repo) / JOURNAL
     if not path.exists():
         return None
@@ -1032,15 +1236,19 @@ def record_interrupted(repo: Path, wave: str, session: str) -> str | None:
         if j.get("walk") != cur["walk"]:
             reason.append(f"it had read walk {j.get('walk') or 'none'}; the ledger it left is at "
                           f"walk {cur['walk']}")
+        slot, copies = left_in_slot(repo, wave, cur["walk"], j["step"])
         fields = {"step": j["step"], "kind": "interrupted", "reason": reason,
                   "reason_key_sha256": stop_key("\n".join(reason)),
-                  "content_tree_sha256": j["content_tree_sha256"]}
+                  "content_tree_sha256": j["content_tree_sha256"], "left_in_slot": slot}
         if any(r["event"] == "call_stopped" and all(r.get(k) == v for k, v in fields.items() if k != "reason")
                for r in walk_rows(rows, cur["walk"])):
             path.unlink(missing_ok=True)
             return f"{said}; already in the ledger: the same stop on the same contents is one row"
+        for copy, b in copies:
+            (repo / copy).parent.mkdir(parents=True, exist_ok=True)
+            (repo / copy).write_bytes(b)
         row = append(repo, wave, session, "call_stopped", cur["walk"], head=j["head"], **fields)
-        commit_paths(repo, [ledger_path(wave)],
+        commit_paths(repo, [ledger_path(wave), *[c for c, _ in copies]],
                      f"walk {cur['walk']}: a call entered step `{j['step']}` and did not end "
                      "(interrupted); recorded as a row by the next call, not as a receipt", wave)
         path.unlink(missing_ok=True)
@@ -1048,6 +1256,38 @@ def record_interrupted(repo: Path, wave: str, session: str) -> str | None:
                 f"interrupted), committed as {ro.git('rev-parse', 'HEAD', repo=repo)[:12]}")
     except Exception as e:  # noqa: BLE001  (said, not hidden; the file stays for the next call)
         return f"{said}; not recorded: writing the row failed ({e.__class__.__name__}: {str(e)[:200]})"
+
+
+def _record_carried(repo: Path, wave: str, session: str, j: dict) -> str:
+    """One row for a call that did not end in another clone. One row per such call: the
+    session that carries it is not part of what makes it the same stop."""
+    said = (f"a call of session `{j['session']}` entered step `{j['step']}` of wave {wave} at "
+            f"{j['head'][:12]} in another clone and did not end")
+    rows, _ = read_ledger(repo, wave)
+    same = ("step", "kind", "content_tree_sha256", "head", "carried")
+    fields = {"step": j["step"], "kind": "interrupted", "content_tree_sha256": j["content_tree_sha256"],
+              "head": j["head"], "carried": True, "left_in_slot": None}
+    if any(r["event"] == "call_stopped" and r.get("kind") == "interrupted" and r.get("step") == j["step"]
+           and r.get("content_tree_sha256") == j["content_tree_sha256"] and r.get("head") == j["head"]
+           for r in walk_rows(rows, j["walk"])):
+        return (f"{said}; already in the ledger: walk {j['walk']} holds an interrupted call at "
+                f"`{j['step']}` at that commit; no row, no commit")
+    assert all(k in fields for k in same)
+    _only_dirty(repo, (), "found-journal")
+    reason = [(f"a call of session `{j['session']}` entered step `{j['step']}` and did not end: "
+               "it was killed, or died of something that is neither a refusal nor a block"),
+              (f"it ran in another clone; the file it left there was carried to this one by hand "
+               f"(--found-journal) by a call of session `{session}`"),
+              ("the file names a commit in the history of HEAD and the contents of that commit; "
+               "what the call left uncommitted in its clone is not known here")]
+    row = append(repo, wave, session, "call_stopped", j["walk"], reason=reason,
+                 reason_key_sha256=stop_key("\n".join(reason)), **fields)
+    commit_paths(repo, [ledger_path(wave)],
+                 f"walk {j['walk']}: a call entered step `{j['step']}` in another clone and did not "
+                 "end (interrupted); its file was carried here and recorded as a row, not as a "
+                 "receipt", wave)
+    return (f"{said}; recorded: row {row['seq']} of {ledger_path(wave)} (`call_stopped`, "
+            f"interrupted, carried), committed as {ro.git('rev-parse', 'HEAD', repo=repo)[:12]}")
 
 
 def state_read_stop(repo: Path, wave: str, prev: dict | None) -> dict | None:
@@ -1172,10 +1412,14 @@ def act(repo: Path, s: dict, session: str, *, runner, push: bool, env, remote_he
 def advance(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, *, session: str | None = None,
             execute: bool = False, push: bool = False, take_over: str | None = None, checks=None,
             remote_head=rb.default_remote_head, runner=rb.default_runner, env=os.environ,
-            out=print) -> int:
+            out=print, found_journal: str | Path | None = None) -> int:
     bad = rb.wave_problems(repo, wave, branch)
     if bad:
         out("closure fixed point: refused\n  - " + "\n  - ".join(bad))
+        return REFUSED
+    if found_journal is not None and not execute:
+        out("closure fixed point: refused\n--found-journal makes a row and a commit: it needs "
+            "`run --apply --session NAME`; nothing was read or written")
         return REFUSED
     if not execute:
         try:
@@ -1200,7 +1444,8 @@ def advance(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, *, s
                            from_session=got["from"])
                     commit_paths(repo, [ledger_path(wave)], f"session `{session}` took the lease "
                                  f"over from `{got['from']}`", wave)
-                found = record_interrupted(repo, wave, session)
+                found = record_interrupted(repo, wave, session,
+                                           Path(found_journal) if found_journal is not None else None)
                 if found:
                     out(f"closure fixed point: {found}")
                 rc = _walk(repo, wave, branch, session, push, checks, remote_head, runner, env, out)
@@ -1296,6 +1541,9 @@ def main(argv=None) -> int:
                     help="displace the named holder of the lease; recorded in the ledger")
     ap.add_argument("--apply", action="store_true", help="run, write and commit; default is a dry run")
     ap.add_argument("--push", action="store_true", help="let the push steps run git push")
+    ap.add_argument("--found-journal", default=None, metavar="PATH",
+                    help=f"run --apply: the {JOURNAL} a call that did not end left in the git "
+                         "directory of another clone; recorded as a row, read and never written")
     a = ap.parse_args(argv)
     if a.cmd == "lease":
         cur = read_lease(ROOT)
@@ -1322,7 +1570,7 @@ def main(argv=None) -> int:
     if a.cmd == "check":
         return check(ROOT, wave, a.branch)
     return advance(ROOT, wave, a.branch, session=a.session, execute=a.apply and a.cmd == "run",
-                   push=a.push, take_over=a.take_over)
+                   push=a.push, take_over=a.take_over, found_journal=a.found_journal)
 
 
 if __name__ == "__main__":

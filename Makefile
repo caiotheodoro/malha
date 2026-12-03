@@ -27,6 +27,7 @@
         seed521-anchor-cause seed521-anchor-cause-check \
         seed521-lineage seed521-lineage-check seed521-lineage-patch \
         seed521-owner-package seed521-owner-check seed521-owner-rehearse seed521-owner-status \
+        seed521-rehearsal seed521-rehearsal-check seed521-owner-preflight seed521-owner-execute \
         revenue-field revenue-field-check revenue-field-owner revenue-field-owner-check \
         revenue-field-decision revenue-field-decision-check \
         revenue-field-lineage revenue-field-lineage-check \
@@ -244,6 +245,18 @@ seed521-owner-rehearse:  ## lane seed521-lineage-migration-package (D162): walk 
 
 seed521-owner-status:  ## lane seed521-lineage-migration-package (D162): the state of the owner's decision and what is applied in this tree (writes nothing)
 	@uv run python scripts/v3x_seed521_owner_package.py status
+
+seed521-rehearsal:  ## lane seed521-rootcause-owner-rehearsal (D166): rebuild results/v3x_seed521/OWNER_REHEARSAL.json and docs/V3X_SEED521_OWNER_REHEARSAL.md (the lineage ledger, `run` and `execute` on the same cases in a scratch clone, the P_patch build of record there; about ten minutes; no API; nothing is applied here)
+	uv run python scripts/v3x_seed521_owner_rehearsal.py build --workers $${WORKERS:-2}
+
+seed521-rehearsal-check:  ## lane seed521-rootcause-owner-rehearsal (D166): read-only; the artifact, its rendering and the hashed files are what they were, the ledger read again gives the same links, and nothing is applied or decided in this tree
+	@uv run python scripts/v3x_seed521_owner_rehearsal.py check
+
+seed521-owner-preflight:  ## lane seed521-rootcause-owner-rehearsal (D166): OPTION=<K_keep|P_patch|G_adopt_gen3|W_withdraw> [ROLLBACK=1]: go / no_go for the owner's choice, with every reason; writes nothing; exit 2 on no_go
+	@uv run python scripts/v3x_seed521_owner_rehearsal.py preflight --option $(OPTION) $(if $(ROLLBACK),--rollback,)
+
+seed521-owner-execute:  ## lane seed521-rootcause-owner-rehearsal (D166): OPTION=<...> [ROLLBACK=1]: the preflight, then the step, then a reading of the tree; refuses without a committed owner file and an entry that carries its lines
+	@uv run python scripts/v3x_seed521_owner_rehearsal.py execute --option $(OPTION) $(if $(ROLLBACK),--rollback,)
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

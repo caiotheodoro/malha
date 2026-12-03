@@ -11308,3 +11308,99 @@ number, restore the one line of `results/ci/closure_runbook.py`; the control
 for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
+
+## D166 (wave-11 lane `closure-stopped-calls-ledger-hardening`) — POST HOC: the closing ledger is held to its own history, failed evidence to the bytes its row names, and a call that is killed becomes a row written by the next call; each way a stop could be taken back or never written is reproduced in a scratch repository; the wave-9 and wave-10 ledgers and outcomes are not touched (2026-12-03)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no provider was called,
+and no registered point, interval, decision or status changes. No receipt was
+run, fetched or committed, no closing run was made, and this entry does not
+say that any head is closed.
+
+- **Why.** D155 made a refusal inside a walk a ledger row and listed what
+  stayed open. This lane attacked the row itself: whether a stop, a failed
+  command or a superseded receipt, once written, can be taken back so that
+  `make closure-fixedpoint-check` passes on a head whose outcome file says
+  nothing of it, and whether a call can stop without writing anything. These
+  ways were found in scratch repositories with the script as D155 left it.
+  - A commit made by hand that removes the `call_stopped` row and chains the
+    remaining rows again. The reader compares the file with the commit under
+    it only, so after that commit the ledger read as whole; the walk closed,
+    the check passed, and the outcome named no stop.
+  - A commit that deletes, or replaces, the failed-evidence copy a
+    `step_failed` row names. Nothing read the copy.
+  - A call that is killed inside a step, or dies of something that is
+    neither a refusal nor a block. It printed and wrote nothing, and the
+    next call closed the walk.
+  - A receipt replaced in the slot after `receipts_closed`. The ledger got a
+    second such row and the outcome rendered the last one only.
+- **What changes.** `results/ci/closure_fixedpoint.py` only;
+  `closure_runbook.py` and `closing_record.py` are not changed, and no check
+  is relaxed.
+  - *The ledger and its history.* The `ledger` step also requires that every
+    version of the ledger in the history of HEAD is a prefix of the committed
+    one, and counts a commit that removed the file. It is a refuse-only step:
+    nothing runs and nothing is written on such a head.
+  - *Failed evidence.* Every copy a `step_failed` row names is committed,
+    under the directory of its walk and step, with the SHA-256 the row names.
+  - *Rows.* A row whose event the script does not write, and a `step_failed`
+    or `receipts_closed` row without its fields, breaks the ledger.
+  - *A call that does not end.* A writing call notes the step it is about to
+    act on in a file in the git common directory and removes it at each exit
+    it makes itself. The next writing call that finds the file writes one
+    `call_stopped` row of a new kind, `interrupted`, before anything else,
+    and commits the ledger, a row the dead call appended and did not commit
+    included.
+  - *A state that cannot be read.* A refusal raised while the state is read
+    after a step of the same call ran is a `call_stopped` row at
+    `state_read`.
+  - *Receipt sets.* An outcome rendered from more than one `receipts_closed`
+    row lists each superseded row and the SHA-256 each replaced file had.
+- **A change of meaning, stated.** A head whose history holds a ledger
+  version that is not a prefix of the present one was a fixed point under
+  D155 and is not one now. The committed wave-9 and wave-10 ledgers pass the
+  new checks in this clone, and both committed outcome files are byte for
+  byte the rendering of their ledgers under the changed script (each holds
+  one `receipts_closed` row and no `interrupted` row); a test holds this.
+  The ledger schema string is not changed: a ledger written before this
+  entry is read as it was, and a ledger with an `interrupted` row is refused
+  by the script as D155 left it.
+- **What is still not a row, by choice.** As in D155: a stop before a walk
+  is entered, and a blocked call. A call that dies before any walk is open
+  in the ledger is said by the next call and is not a row. The same
+  interruption on the same contents is one row, as for any stop.
+- **Evidence, and its limit.** `tests/test_closure_fixedpoint_stopped_calls.py`.
+  The dropped row, the killed call and the replaced receipt are each run
+  first with the repair switched off and asserted to end in a passing check
+  with nothing said, then shown refused or recorded; the removed evidence is
+  shown unread with its check off and refused with it on. The kill is a
+  `SIGKILL` of a second process inside a stand-in command; a call that dies
+  between a row and its commit is a raised interrupt. Controls: an edited
+  reason, a deleted and restarted ledger, malformed rows, a dead call
+  before any walk, a note of another wave, an unreadable note, a push that
+  exits zero and leaves origin short of HEAD. Every command of the order is
+  a stand-in. The two existing test files of the script were run unchanged
+  and pass. The full suite was not run in this lane; the integration runs
+  it. No closing run was made with the changed script.
+- **What stays open.** The note of a dead call is outside the tree: removed
+  by hand, the trace is gone, and a clone made after the kill never had it.
+  A history rewritten before it was pushed is seen by the lease only, which
+  `release` drops. The history is read as far as the clone holds it. A call
+  that dies inside `pushed_head_entry` after the registry was written leaves
+  that file uncommitted; the row says so and a person commits or restores
+  it. A second session that is refused the lease still leaves no trace.
+  This lane does not touch the blocking finding of the wave-10 verifier
+  report (the stale skip-profile rendering after `commit_receipts`); it is
+  another lane's. Editing `results/ci/closure_fixedpoint.py` makes the
+  wave-10 step-5 record be about another tree at this lane's head, as any
+  change under `results/ci/` does; the integration walks the order again.
+
+Reversal clause: revert the commits of this lane. The `ledger` step then
+reads the commit under the file only, failed evidence is read by nothing, a
+killed call leaves no row, and an outcome shows the last receipt set alone.
+A ledger that already holds an `interrupted` row is then refused as
+malformed by the older script, and an outcome with an `Earlier receipt sets`
+section is no longer the rendering; both are rendered or walked again. The
+reversal touches `tests/`, `docs/` and the Makefile, which are source, and
+restarts the D107 order.

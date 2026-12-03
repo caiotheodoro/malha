@@ -163,6 +163,55 @@ program file changed by something else is refused, not reloaded. The consistency
 does not cover origin moving between two reads. A stop row needs the lease, so a
 refused second session leaves no trace.
 
+## What a later commit or a dead call cannot take back (D166, wave-11 lane `closure-stopped-calls-ledger-hardening`)
+
+Post hoc, and shown in scratch repositories only (`tests/test_closure_fixedpoint_stopped_calls.py`);
+no closing run was made with it. Each line is an attack the script as D155 left it let
+through, and what it does now.
+
+- **A stop row dropped by a commit.** `read_ledger` holds the file to the commit under
+  it. A commit made by hand that takes the `call_stopped` row out and chains the rest
+  again was a whole ledger, and the head closed with an outcome that named no stop. Now
+  the `ledger` step reads every version of the ledger in the history of HEAD: one that
+  is not a prefix of the committed ledger, or a commit that removed the file, is refused
+  before anything runs (`... is not a prefix of the committed ledger`, `... removed the
+  ledger`). An edited reason is refused the same way.
+- **Failed evidence removed or replaced by a commit.** Every copy a `step_failed` row
+  names must be committed, under the directory of its walk and step, with the bytes the
+  row names.
+- **A row nothing reads.** A row whose event is not one of `walk_open`, `step_failed`,
+  `call_stopped`, `pushed_head_entry`, `receipts_closed`, `lease_taken_over`, or a
+  `step_failed` or `receipts_closed` row without its fields, breaks the ledger.
+- **A call that does not end.** Before it acts on a step, a call writes the step, the
+  head and the contents to `closure-fixedpoint.call.json` in the git common directory,
+  and removes it at every exit it makes itself (closed, refused, blocked). A call that
+  is killed, or dies of something that is neither, leaves the file. The next writing
+  call finds it and, before anything else, writes one `call_stopped` row of kind
+  `interrupted` with the step the dead call was about to act on and the paths found
+  uncommitted, and commits the ledger, a row the dead call appended and did not commit
+  included. The outcome file names it.
+- **A state that cannot be read.** A refusal raised while the state is read after a
+  step of the same call ran is a `call_stopped` row at `state_read`. When no step of
+  the call had run, nothing is written, as for any stop before a walk.
+- **A receipt replaced after `receipts_closed`.** The ledger then holds a second such
+  row, and the outcome showed the last only. An outcome rendered from more than one
+  `receipts_closed` row has a section `Earlier receipt sets`: each superseded row and
+  the SHA-256 each replaced file had. A ledger with one such row renders to the bytes it
+  rendered to before.
+
+Controls that held already and are now tests: a `git push` that exits 0 and leaves
+origin one commit short of HEAD (a partial push, or a stale answer about origin) is a
+`not_holding_after_run` row and no fixed point, and no receipt is run again.
+
+Not held, by choice or by reach: the file of a dead call is outside the tree, so
+removing it by hand removes the trace; a history rewritten before it was pushed (an
+amend, a rebase) is seen only by the lease, which `release` drops; a stop before a walk
+is entered is still no row; a call that dies inside `pushed_head_entry` after the
+registry was written leaves the registry uncommitted, the next call says so in the row
+and stops at the next step that needs a clean tree, and a person commits or restores
+the file; the history is read as far as the clone holds it, so a shallow clone shows
+less.
+
 ## One pushed-head entry
 
 Refused: a `PUSHED_HEAD` literal that is not exactly one one-line literal of full

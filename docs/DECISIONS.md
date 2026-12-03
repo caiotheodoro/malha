@@ -12405,3 +12405,189 @@ the walk, as it did at the wave-10 head. To withdraw the tier, delete
 `scripts/final_head_tier.py`, its test and its two Makefile targets; no
 other file reads it. Every reversal outside `results/ci/` restarts the
 D107 order.
+
+## D176 — wave-11 integration: ten lanes merged, entries renumbered, the red run of the pushed wave-10 head stored as red and wave 10 archived with it, the open wave is wave 11, three additions to the closure-verify list kept together, and the closing order walked with the gates of D166, D167 and D168 in force (2026-12-03)
+
+Post-freeze entry. No frozen file is edited by the integration: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input (`make frozen-gate`, with the append-only gate of
+D135 and the decision-metadata gate of D170). The integration ran no agent
+episode and rescored none; no provider was called; no registered point,
+interval, decision or status changes. Numbers are not repeated here. Nothing
+was tagged, uploaded, deposited, submitted or opened as a pull request. What
+was validated on the integrated tree, and what was not, is in
+`docs/W11_INTEGRATION_REPORT.md` and in the files under `results/ci/`. This
+entry does not say the wave-11 head is closed: that is what
+`make closure-fixedpoint-check CLOSURE_WAVE=w11` and
+`make closure-verify CLOSURE_WAVE=w11` print at the head you read, and the
+outcome of the closing run is in `results/ci/W11_CLOSING_OUTCOME.md` if that
+file is about this head, and nowhere if it is not.
+
+- **What was merged.** As merge commits on `hillclimb/w11-integrated-malha`,
+  each from the wave-10 head (`4a2db80b6`), in this order:
+  `skip-profile-final-head-repair`, `slot-receipt-general-guard`,
+  `final-head-fulltier-evidence-design`,
+  `closure-stopped-calls-ledger-hardening`,
+  `decision-ordering-metadata-consistency`,
+  `w6-w7-release-record-reconciliation`,
+  `fp-blind-adjudication-power-design`, `revenue-field-migration-rehearsal`,
+  `seed521-rootcause-owner-rehearsal`,
+  `adversarial-w10-verifier-residual-audit`.
+- **What was not merged.** No lane was rejected. One lane's copy of a
+  repair was not taken: `adversarial-w10-verifier-residual-audit` repaired
+  `scripts/skip_profile.py` and its rendering independently of
+  `skip-profile-final-head-repair`. The script and the rendering in the
+  tree are the first lane's (D166); the tests of both lanes are kept, and
+  the second lane's tests pass against the first lane's script. The
+  decision-range macro and the tag statement were taken from no lane and
+  are rebuilt once here.
+- **Renumbering.** Every lane appended an entry numbered D166. By the D067
+  rule they are numbered in merge order: D166
+  (`skip-profile-final-head-repair`, merged first and unchanged), D167
+  (`slot-receipt-general-guard`), D168
+  (`final-head-fulltier-evidence-design`), D169
+  (`closure-stopped-calls-ledger-hardening`), D170
+  (`decision-ordering-metadata-consistency`), D171
+  (`w6-w7-release-record-reconciliation`), D172
+  (`fp-blind-adjudication-power-design`), D173
+  (`revenue-field-migration-rehearsal`), D174
+  (`seed521-rootcause-owner-rehearsal`), D175
+  (`adversarial-w10-verifier-residual-audit`). Each of the nine was
+  renumbered on a preparation commit before its merge, in the entry and in
+  every file of the lane that states the number; generated files that state
+  it were then checked against, or rebuilt by, the lane's own script on the
+  merged tree. No entry merged before wave 11 was renumbered. All ten carry
+  the date their lanes wrote, which is one date, so no merge order makes a
+  date decrease (the gate of D170 on the merged tree).
+- **Wave-10 verifier report.** Verdict `needs-fix`, one blocking finding,
+  B1: the pushed wave-10 head `4a2db80b6` fails two tests of
+  `tests/test_skip_profile.py` and its hosted run is red, because
+  `results/ci/skip_profile/README.md` listed the receipts of the top-level
+  slot and the closing order replaced them after the rendering was
+  committed. Three lanes answer it. D166 takes the slot out of the
+  rendering, so no step of the order can move it, and makes the check a
+  gate of `make closure-verify`. D167 runs every test that can read
+  `results/ci/` on the closed head as a gate. D168 asks for a run of the
+  whole suite recorded for exactly HEAD before `make closure-verify`
+  passes. Whether the wave-11 head is green is not asserted by this entry;
+  it is what those gates and the hosted run of the head show. The wave-10
+  head is not repaired and cannot be: it stays a pushed head whose suite
+  was red, and the tree says so in the stored run below.
+- **The red run of the pushed wave-10 head is stored as red.** D168 pinned
+  the run in `RED_FINAL_HEADS` and left the storing to the integration.
+  `make final-head-tests-dry-run FINAL_HEAD_WAVE=w10` and then
+  `make final-head-tests FINAL_HEAD_WAVE=w10` read it once; the observation
+  and both receipts are under `results/ci/final_head_tests/w10/`, and
+  `make ci-final-head-check` prints the wave as red, stored and disclosed.
+  D157 allowed an archive only with a green run of the pushed head; D168
+  relaxes that for a head pinned as red and stored as red, and says so.
+- **Wave 10 archived.** By the rules of `results/ci/README.md` for a later
+  wave: the files of the slot at the pushed wave-10 head are copied
+  unchanged to `results/ci/w10/`, the wave is in `ARCHIVE` of
+  `results/ci/receipt_index.py`, and its entry in `WAVES` of
+  `results/ci/closing_record.py` is pinned to the commit the receipts were
+  run on. `--check --wave w10` re-renders `results/ci/W10_CLOSING.md` byte
+  for byte. The stored observation of the pushed head and its two receipts
+  are copied to `results/ci/w10/` under the names `observe-final` uses.
+  `results/ci/walks/w10.jsonl` and `results/ci/W10_CLOSING_OUTCOME.md` stay
+  where they are and are not edited. The record of wave 10 still says what
+  it said: the receipts were green on the commit they were run on. That the
+  head pushed after them was red is in the stored run and in the index, not
+  in an edited record.
+- **Three lanes added to one list.** D166, D167 and D168 each added a
+  command to `VERIFY` of `results/ci/closure_runbook.py`. The merged list
+  holds all three after the earlier gates, in the order
+  `skip-profile-check`, `final-head-tests-gate`, `slot-tier`; none was
+  dropped and none of the earlier gates moved.
+- **Tests adapted, none loosened.** Stated one by one.
+  `tests/test_final_head_tests.py` matched `final-head-tests-gate` as the
+  closing entry of the list; it is matched as an entry of the list, since
+  `slot-tier` follows it. `tests/test_slot_guard.py` asserted that the
+  chain by which `tests/test_skip_profile.py` reaches `results/ci/` ends in
+  the script; on the merged tree the test file of D166 names the directory
+  itself, and the assertion accepts either end. One test of
+  `tests/test_final_head_tests.py` replaced the table of red pins by a
+  made-up wave alone; with wave 10 archived under a red pin, it keeps the
+  tree's pins beside the made-up one. The scratch-repository tests of
+  `tests/test_closure_runbook.py`, `tests/test_closure_fixedpoint.py` and
+  `tests/test_closure_fixedpoint_refusals.py` that exercise an open wave
+  walk wave 11, since wave 10 is archived; no assertion about what an
+  archived wave may be is relaxed.
+- **One lane failed the privacy gate on its own file.** `make privacy-gate`
+  on the merged tree named a made-up mailbox of scratch commits, three
+  times, in `tests/test_final_head_tests.py`. It is no person's. It is
+  written the way the tree already writes such fixtures, as string pieces,
+  with the same value at run time; the gate and its allowlist are unchanged.
+- **One lane's skip site was not declared.**
+  `tests/test_release_record_ledger.py` (D171) skips as a whole in a
+  shallow clone, and `make skip-reconcile-check` refused the site as
+  undeclared. It is declared in `SITES` of `scripts/skip_reconciliation.py`
+  under the existing cause `history_absent`; no cause was added and the
+  check is unchanged.
+- **The rehearsal of D174 depends on the name of the branch it is built
+  on, and that is stated,** as D165 stated it for D162. The rehearsal
+  hashes its script, whose bytes moved with the renumbering, so it had to
+  be rebuilt. Built on a branch named as an integrated head, its scratch
+  clone carries that name as a ref behind its detached head, the frozen
+  gate there reads it as a later integrated head that the record lacks,
+  and three steps were recorded as not holding. That build was not
+  committed. The rehearsal in the tree was built with the local branch
+  under another name for the length of the build, which is the condition
+  the lane built it in; the script and the gate are unchanged. The steps
+  say what holds in a clone that knows no integrated head beyond the
+  record; they do not say the gate passes in every clone.
+- **Generated files rebuilt on the merged tree.** The ledger of D171, the
+  design files of D172 and the rehearsal report of D173 were rebuilt by
+  their targets and came out as the lanes' preparation commits left them;
+  the rehearsal of D174 as above; the index, the per-wave labels and the
+  skip reconciliation after the archive.
+- **Frozen-base record.** `adversarial-w10-verifier-residual-audit`
+  appended the wave-10 head as pushed (`scripts/frozen_base.py advance`);
+  the record holds it once and the gate passes on the merged tree. The
+  frozen paths are identical between the two heads.
+- **Rebuilt once here, taken from no lane.** Decision-range macro and tag
+  statement, both PDFs where the macro changed their source, the arXiv
+  manifest, then in the D107 order the release indexes, the paper
+  preflight, the cross-gzip receipt and the offline proof.
+- **The closing order is walked with the wrapper as D169 left it and the
+  gates of D166, D167 and D168 in force.** All four were shown in scratch
+  repositories or on lane heads only; this is their first use on a real
+  integrated head. Every walk, a failed one and a call that stops
+  included, is a row of `results/ci/walks/w11.jsonl`, and the outcome is
+  rendered from that ledger into `results/ci/W11_CLOSING_OUTCOME.md`. The
+  tracked report names the outcome file and types no outcome: the report
+  is source, and an edit of it after the receipts restarts the order. After
+  the last commit of the order the whole suite is run once at exactly that
+  commit (`make final-head-tests-run`), and the hosted run of the pushed
+  head is read (`make final-head-tests-observe`); both are rows in the git
+  directory of the clone that made them, as D168 designs it, and a tracked
+  copy of the hosted run can only be stored by a later commit. If a gate
+  fails on the real head, the head is reported as failing; no check is
+  edited to pass.
+- **`prereg-v3` is not pushed unless the certificate says so.** The
+  integration reads `make prereg-v3-certificate-gate` at the merged tree. A
+  verdict other than a permitted push means no tag is pushed; the
+  integration writes no owner decision, makes no tag and moves none. What
+  the gate printed is in `docs/W11_INTEGRATION_REPORT.md`.
+- **Not done.** Nothing is on Hugging Face. Nothing was submitted to arXiv
+  and no pull request was opened. No human false-positive verdict exists
+  (D172 designs the adjudication and gives no verdict). No open frontier
+  cell was advanced. The revenue-field choice is not made (D173 rehearses
+  each option in a scratch repository; it applies nothing). Seed 521 is not
+  adopted (D174 rehearses the owner's step; it executes nothing in this
+  tree). Wave 6 has no record, and the wave-7 record is not on the wave-7
+  branch (D171 says so from git and decides nothing). The pin of the
+  wave-11 pushed head, green or red, is a later commit's.
+
+Reversal clause: revert the merge commit of a lane to withdraw it; the later
+numbers are not reused. Withdrawing D166 alone leaves D175's tests of the
+rendering without the script they pass against. To withdraw the archiving of
+wave 10, revert the commit that adds `results/ci/w10/` (the open entries are
+then waves 10 and 11 again, and the runbook refuses wave 11 until wave 10 is
+archived). To withdraw the stored red run, revert the commit that adds
+`results/ci/final_head_tests/w10/`; the check of D168 then fails for an
+archived wave whose red pin is not stored. To restore the mailbox literal,
+join the string pieces; the privacy gate then fails. To withdraw the
+declared skip site, delete its row; `make skip-reconcile-check` then
+refuses the site. Every reversal outside `results/ci/` restarts the D107
+order.

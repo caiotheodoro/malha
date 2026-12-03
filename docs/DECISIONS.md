@@ -14098,3 +14098,90 @@ nothing; removing them is a deletion under `results/ci/` that this entry's
 own rule forbids while the tool exists, so withdraw the tool first. No
 other gate reads any of these files. A change under `tests/`, `docs/` or
 to the Makefile restarts the D107 order.
+
+## D193 (wave-13 lane `repro-pool-tesseract5-harness`) — POST HOC: the Tesseract that `make repro-pool` depends on is probed and named before any world is written; a refused environment gets its own exit code and a receipt that cannot be read as a reproduction; receipts say hosted or local; a runbook and an unbuilt container file say how a machine is made able to run the check; the machine that wrote this did not run it (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No world of the pool was regenerated, no episode was
+run or rescored, no provider was called, and no registered number, interval
+or reading changes. No manifest under `results/v22/pool/`, no file under
+`results/ci/` and no earlier record under `results/repro/` is changed.
+Nothing was installed on the machine that wrote this entry, by the system's
+package manager or in user space, and no container image was built. Nothing
+was tagged, uploaded, deposited, submitted or opened as a pull request.
+
+- **Why.** The wave-12 verifier's sixth non-blocking finding: `repro-pool`
+  could not be checked on its VM, because the Tesseract on `PATH` there is
+  the one Ubuntu 22.04 ships and the check stops on it. The stop was
+  right. What it left to the reader was not: the exit code was the one a
+  hash mismatch gives, the message did not say which binary was read or
+  where it was found, a 5.x binary without `por` was not stopped and failed
+  inside a world, and no record distinguished a machine that refused from a
+  machine that reproduced, or a hosted run from a local one.
+- **What was added.** `scripts/repro_pool_env.py`, five commands. `probe`
+  resolves the binary as `src/malha/ocr/tesseract.py` does, reads its
+  banner and its languages, reads the build the committed manifests name,
+  and gives one of eight verdicts, five of them refusals (no binary; the
+  variable set to something that is not a file; no version printed; a
+  version outside 5.x; no `por`). `run` probes, calls
+  `scripts/verify_pool_repro.py` only if the probe did not refuse, and
+  writes a receipt whose outcome is a refusal, a sample reproduced, the
+  whole reproduced, a mismatch, or an error, with the runner kind (the
+  variables GitHub sets, or local). `check` reads a receipt and fails unless
+  its outcome follows from what it recorded; the verdict is derived again
+  from the recorded observation. `status` lists the tracked records that
+  speak about the pool check, each labelled hosted or local, sample or
+  full, with the commit it ran at. `controls` runs the offline negative
+  controls. Makefile: `repro-pool-probe`, `repro-pool-receipt`,
+  `repro-pool-env-check`, `repro-pool-controls`, `repro-pool-status`; none
+  is added to `make validate`, to a tier of `scripts/ci_validate.py` or to
+  the D107 order. `docs/REPRO_POOL_RUNBOOK.md` states the verdicts, the
+  outcomes, the tracked records by kind, and three routes (the pinned
+  user-space install that was already in the tree, a container, the hosted
+  workflow). `tools/repro-pool.Dockerfile` is the container route; it was
+  written and not built. Tests: `tests/test_repro_pool_env.py`, which needs
+  no real Tesseract and no network.
+- **What changed in an existing script.** `scripts/verify_pool_repro.py`
+  asks the probe before it creates its scratch directory. A refusal now
+  exits 3 (a mismatch stays 1, a match stays 0) and names the verdict, the
+  binary, its source and the build the manifests name. A 5.x binary without
+  `por` is now refused. A 5.x build other than the manifests' is compared,
+  as before and as `docs/REPRODUCTION.md` says, and the report gains two
+  fields (`tesseract_probe_verdict`, `tesseract_source`). On the build the
+  manifests name, with `por`, no path through the script differs from
+  before except those two fields: the same worlds are regenerated and the
+  same hashes compared. `make repro-pool` is the same command.
+  `tests/test_repro_tooling.py` is unchanged and passes.
+- **What the machine that wrote this entry recorded.**
+  `results/repro/pool_env/local_receipt.json`: a local receipt, verdict
+  `not_5x`, outcome `refused_environment`, no world regenerated, no pool
+  check called. It is the tracked evidence of a refusal and of nothing
+  else. The pool check was not run there in the sample or in full, so the
+  verifier's finding stays true of that VM; the hosted and local records
+  that did run the sample, and the one that ran every world, are the ones
+  already in the tree, at the commits they name.
+- **Limits, stated.** The probe reads what a binary says about itself; a
+  program that prints the manifests' version and lists `por` passes it. The
+  hash comparison is what tests the bytes, and one test regenerates one
+  noisy world through such a program and requires exit 1 and a mismatch.
+  The runner kind is what the process was told by its environment; a hosted
+  run is confirmed on GitHub. The hosted workflow is not changed and does
+  not call `repro-pool-receipt`: hosted evidence of the pool sample remains
+  the `repro_pool_sample` step of the `scripts/ci_validate.py` receipt. The
+  container file names its base image by tag and installs uv by its
+  installer; only Tesseract is pinned in it. `docs/REPRODUCTION.md` is not
+  edited (it is a file of the release and Hugging Face indexes, which this
+  lane was told not to rebuild); it still says the check "refuses a
+  Tesseract that is not 5.x", which remains true and is now incomplete, and
+  the runbook is where the rest is said.
+- **What it costs.** A new decision heading: the decision-range macro and
+  the records that follow it are the integration's to rebuild. A new test
+  file enters the suite. A caller that treated every non-zero exit of
+  `verify_pool_repro.py` as a failure sees no difference; a caller that
+  tested for exit 1 on a refusal would. None in the tree does.
+
+Reversal clause: revert the commits of this entry; `verify_pool_repro.py`
+then refuses with exit 1 as before and the five targets, the runbook, the
+container file, the receipt and the test file are gone. No registered
+result, manifest or record of an earlier wave depends on any of them.

@@ -42,6 +42,13 @@
 >   `h5-guard-sensitivity-hardening`, `make h5-guard-sensitivity-check`), with the
 >   distance of each guard from its threshold; a guard that stops the build means a new
 >   dated entry, not a switch.
+>   The date repair of D150 is crossed with a semantic reference level, the split is
+>   checked for an interaction, and the wording change is put against the classes that
+>   were not reworded in `results/v22_h5_interaction/SUMMARY.md` (post hoc, lane
+>   `h5-semantic-decomposition-deepening`, `make h5-interaction-check`). Section 5 there
+>   lists the sentences about H5 with the status the fields give each; read it before
+>   writing that the margin rests on the parser alone or that the agent has a semantic
+>   advantage over a rule. The semantic level is an assumption, not an arm.
 >   The H1 mean and the H5 reading also depend on a price that is not statutory
 >   (post hoc, D097, `results/v22/posthoc_tax_base/SUMMARY.md`): the substantive
 >   term of the loss takes the document value as the principal where `CONTRACTS.md`

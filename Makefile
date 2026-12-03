@@ -43,6 +43,7 @@
         h5-depth h5-depth-check h5-depth-chain-check \
         h5-counterfactual h5-counterfactual-check \
         h5-guard-sensitivity h5-guard-sensitivity-check \
+        h5-interaction h5-interaction-check \
         training-claim training-claim-check \
         missing-cells-controller missing-cells-controller-check \
         prereg-v3-owner-package prereg-v3-owner-check prereg-v3-preflight prereg-v3-postflight \
@@ -144,6 +145,12 @@ h5-guard-sensitivity:  ## lane h5-guard-sensitivity-hardening: POST HOC, the gua
 
 h5-guard-sensitivity-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes
 	uv run python scripts/posthoc_h5_guard_sensitivity.py --check
+
+h5-interaction:  ## lane h5-semantic-decomposition-deepening: POST HOC, the H5 margin as a date-format component, a semantic component under an assumed reference level and an interaction, each with a control; a repair sweep, a world-level split, the wording change against the classes not reworded, a framing table and the build's guards under mutation; committed rows only, no world, no API (under a minute, one core); writes results/v22_h5_interaction/
+	uv run python scripts/posthoc_h5_interaction.py
+
+h5-interaction-check:  ## same build, write nothing, fail unless the committed outputs are the ones it writes
+	uv run python scripts/posthoc_h5_interaction.py --check
 
 training-claim:  ## D160 (wave-10 lane training-count-claim-gate): POST HOC, the training paragraph's episode count built from the committed rows of results/v2/episodes_8b.jsonl; no episode run or rescored; writes results/v2_training_claim/training_claim.json
 	uv run python scripts/training_claim_gate.py

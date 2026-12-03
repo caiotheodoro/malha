@@ -689,9 +689,9 @@
   },
   "inputs": {
     "README.md": "9a4cb0ec6af3e1e390ee513346462d22f42d63ce05e1a8fc9c03f114d13a9549",
-    "docs/ARTICLE.md": "a84a85385b893fdb685b2960ffa71d74b9c59eb5902adb61ca01fc8ff76a4d94",
-    "docs/article/malha-paper.md": "5a910725fcfa7f49fc2eae668bf05906a6cb4d5b3148f3d145e136ae4fc82c00",
-    "docs/article/malha.tex": "6114d26ae7244016403e783378386946a162aa85988f7d0a3a768a9e58305e95",
+    "docs/ARTICLE.md": "efe7f6332b46335b831ef7b37a7fab481fd7376bb923b3aa1d7892a9d537cb6b",
+    "docs/article/malha-paper.md": "9276be641104b9fe6af4ffa3ffcd9f6f49b456d7359d308f51c98f1cdef79951",
+    "docs/article/malha.tex": "c55ba2364855f81c4339c0e1a770ea89468977b6169eacf6329bcd5b7a49d86b",
     "llms.txt": "ca4f011ad49ef9d5f2361747aecc7116a53e1c07abcde443cab5063681acd6ef",
     "paper/V22_HOOKS.md": "012b003d6bebb84bb57653d74fa0c5bd373233ffbbd478a0daf7c0831c8bbffa",
     "paper/blog.md": "c70071cd40e8e03aac6ff61d07d02b437a0d66b2fb5482b21212cea5d529af88",

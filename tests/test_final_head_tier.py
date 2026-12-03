@@ -1,4 +1,4 @@
-"""D166: the tests whose result can move after the receipts are run (scripts/final_head_tier.py).
+"""D175: the tests whose result can move after the receipts are run (scripts/final_head_tier.py).
 
 The selection is held on a generated tree with a chain of modules, then on this tree by
 structure (never by a count). The comparison with the receipt commit is held in a small

@@ -11309,7 +11309,7 @@ for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
 
-## D166 (wave-11 lane `adversarial-w10-verifier-residual-audit`) — POST HOC: the wave-10 integrated head read against its verifier's report; the head the closing order produced fails its own suite (B1) and stays recorded as failing; the rendering that failed no longer lists the receipts of the top-level slot; a part of the suite that can be run after the last closing commit is named by a script; no closed head is claimed here (2026-12-03)
+## D175 (wave-11 lane `adversarial-w10-verifier-residual-audit`) — POST HOC: the wave-10 integrated head read against its verifier's report; the head the closing order produced fails its own suite (B1) and stays recorded as failing; the rendering that failed no longer lists the receipts of the top-level slot; a part of the suite that can be run after the last closing commit is named by a script; no closed head is claimed here (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

@@ -1,4 +1,4 @@
-"""The tests whose result can move after the receipts are run, and a run of only those (D166).
+"""The tests whose result can move after the receipts are run, and a run of only those (D175).
 
     uv run python scripts/final_head_tier.py plan    # the receipt commit, what changed since, the tests selected; runs nothing
     uv run python scripts/final_head_tier.py run     # pytest on the selected files, one process; exit code is pytest's
@@ -45,7 +45,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D166"
+DECISION = "D175"
 CI_DIR = "results/ci"
 SLOT = ("validation_receipt.json", "github_actions_receipt.json", "github_actions_full_receipt.json")
 MODULE_DIRS = ("scripts", CI_DIR)

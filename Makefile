@@ -501,13 +501,13 @@ skip-profile-check:  ## D158: fail on a declared skip site that reaches no test,
 skip-profile-reach:  ## D158: print every declared skip site with the tests it can stop; writes nothing
 	@uv run python scripts/skip_profile.py reach
 
-skip-profile-render:  ## D158, D166: re-render results/ci/skip_profile/README.md from the records and the archived receipts (the top-level slot is not listed)
+skip-profile-render:  ## D158, D175: re-render results/ci/skip_profile/README.md from the records and the archived receipts (the top-level slot is not listed)
 	@uv run python scripts/skip_profile.py render
 
-final-head-tier-plan:  ## D166: the commit the slot receipts ran at, the paths under results/ci/ changed since, and the test files that can read results/ci/ (selected by text); runs nothing; exit 2 if a path outside results/ci/ differs (then the whole suite is owed)
+final-head-tier-plan:  ## D175: the commit the slot receipts ran at, the paths under results/ci/ changed since, and the test files that can read results/ci/ (selected by text); runs nothing; exit 2 if a path outside results/ci/ differs (then the whole suite is owed)
 	@uv run python scripts/final_head_tier.py plan
 
-final-head-tier:  ## D166: run only those test files, in one process, at the head the closing order produced; writes nothing, is no receipt, and says nothing about the tests it did not select
+final-head-tier:  ## D175: run only those test files, in one process, at the head the closing order produced; writes nothing, is no receipt, and says nothing about the tests it did not select
 	uv run python scripts/final_head_tier.py run
 
 FROZEN_BASE ?=

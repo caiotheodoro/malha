@@ -354,7 +354,7 @@ def _slot_names() -> set[str]:
 
 
 def test_the_rendering_names_no_receipt_of_the_slot():
-    """D166: the closing order rewrites the slot after the run its receipts record, so a
+    """D175: the closing order rewrites the slot after the run its receipts record, so a
     committed file that lists the slot is stale at the head the order closes."""
     assert all(r["file"] not in _slot_names() for r in P.rendered_receipts())
     text = (ROOT / P.RENDERING).read_text()

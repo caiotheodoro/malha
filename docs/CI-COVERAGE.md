@@ -310,7 +310,7 @@ are not rerun, and the other clone-axis causes are not replayed. The rendering
 names each archived receipt by its path, so archiving a wave whose commit
 was replayed adds its rows: run `make skip-profile-render` after the archive
 step, or the gate reports the rendering as stale. It does not list the three
-receipts of the top-level slot (D166). The closing order replaces them in
+receipts of the top-level slot (D175). The closing order replaces them in
 step `commit_receipts`, after the run they record; while the rendering
 listed them it was stale at the head the order closed, and the suite failed
 there with green receipts of the commit before (wave-10 verifier, B1).

@@ -347,7 +347,8 @@ def part_commits(repo: Repo) -> tuple[dict, dict[str, str]]:
     start, start_tree = repo.start, repo.tree()
     gated = gated_paths()
     out = {"scratch_repository": "git init, the objects of this repository as alternates, HEAD as "
-                                 "the only ref, a sparse checkout; no remote",
+                                 "the only ref, a sparse checkout; no remote and no integrated-head ref, so the "
+                                 "gate's staleness rule has nothing to read there",
            "checked_out": list(SPARSE),
            "gate_command": "scripts/frozen_base.py gate (the first of the two commands of "
                            "`make frozen-gate`; the append-only gate was not run)",
@@ -650,7 +651,6 @@ def part_tests(repo: Repo, migrated: dict[str, str]) -> dict:
                 ok=(0, 1)).split()
     out["test_files_that_name_an_edited_file"] = sorted(refs)
     out["of_those_not_run_here"] = sorted(set(refs) - set(FOCUSED_TESTS))
-    out["test_files_tracked"] = len(_git("ls-files", "tests/test_*.py").split())
     return out
 
 
@@ -758,7 +758,7 @@ def part_reading(commits: dict, pool: dict, tests: dict, pins: dict) -> dict:
         ("The legacy pool, the overlay pools and the v1 tables. None was emitted or priced "
         "through a migrated tree (D161 says what is known of each)."),
         (f"The suite on a migrated tree. {len(tests['files'])} existing test files and the draft "
-        f"gate test were run of {tests['test_files_tracked']} tracked; "
+        "gate test were run; "
         f"{len(tests['of_those_not_run_here'])} files that name an edited file were not run and "
         "are listed. `make validate` was not run on any tree, and no hosted run saw a migrated "
         "head."),
@@ -973,7 +973,7 @@ def render(rep: dict) -> str:
     L += _table(["tree", "existing tests", "passed", "failed or errored",
                  "same outcome, test by test, as the frozen source", "draft gate test passed",
                  "draft gate tests failing"], rows)
-    L += [(f"Tracked test files: {ts['test_files_tracked']}. Test files that name an edited file: "
+    L += [("Test files that name an edited file: "
           f"{len(ts['test_files_that_name_an_edited_file'])}; of them not run here: "
           f"{_n(ts['of_those_not_run_here'])}."), "",
           "## 5. Files that hold an identifier of an edited file", "",

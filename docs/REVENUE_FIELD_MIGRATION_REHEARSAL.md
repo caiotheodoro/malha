@@ -14,7 +14,7 @@ From `results/revenue_field_lineage/lineage.json` (D161) and `migration/revenue_
 
 ## 2. Each option as a commit, and the frozen gate
 
-Scratch repository: git init, the objects of this repository as alternates, HEAD as the only ref, a sparse checkout; no remote. Gate: scripts/frozen_base.py gate (the first of the two commands of `make frozen-gate`; the append-only gate was not run). At the start the gate passes.
+Scratch repository: git init, the objects of this repository as alternates, HEAD as the only ref, a sparse checkout; no remote and no integrated-head ref, so the gate's staleness rule has nothing to read there. Gate: scripts/frozen_base.py gate (the first of the two commands of `make frozen-gate`; the append-only gate was not run). At the start the gate passes.
 
 | option | patches, in order | files in the commit | of them under a gated path | lines added | lines removed |
 |---|---|---|---|---|---|
@@ -94,7 +94,7 @@ Existing files run: `tests/test_v22_runner.py`, `tests/test_scorer.py`, `tests/t
 | W | 24 | 24 | none | yes | 13 of 13 | none |
 | C | 24 | 24 | none | yes | 13 of 13 | none |
 
-Tracked test files: 108. Test files that name an edited file: 18; of them not run here: `tests/test_frozen_base.py`, `tests/test_posthoc_art12.py`, `tests/test_posthoc_h5_counterfactual.py`, `tests/test_posthoc_revenue_field.py`, `tests/test_posthoc_tax_base.py`, `tests/test_prereg_v3_execution_certificate.py`, `tests/test_prereg_v3_proof.py`, `tests/test_prereg_v3_remote_anchor.py`, `tests/test_release_gate.py`, `tests/test_revenue_field_owner_decision.py`, `tests/test_v22_missing_cells.py`, `tests/test_v22_missing_cells_e2e.py`, `tests/test_v3_overlay_harness.py`, `tests/test_v3x_adoption_lineage.py`, `tests/test_v3x_migration_check.py`, `tests/test_v3x_seed521_adoption.py`, `tests/test_v3x_seed521_postanchor.py`.
+Test files that name an edited file: 18; of them not run here: `tests/test_frozen_base.py`, `tests/test_posthoc_art12.py`, `tests/test_posthoc_h5_counterfactual.py`, `tests/test_posthoc_revenue_field.py`, `tests/test_posthoc_tax_base.py`, `tests/test_prereg_v3_execution_certificate.py`, `tests/test_prereg_v3_proof.py`, `tests/test_prereg_v3_remote_anchor.py`, `tests/test_release_gate.py`, `tests/test_revenue_field_owner_decision.py`, `tests/test_v22_missing_cells.py`, `tests/test_v22_missing_cells_e2e.py`, `tests/test_v3_overlay_harness.py`, `tests/test_v3x_adoption_lineage.py`, `tests/test_v3x_migration_check.py`, `tests/test_v3x_seed521_adoption.py`, `tests/test_v3x_seed521_postanchor.py`.
 
 ## 5. Files that hold an identifier of an edited file
 
@@ -151,7 +151,7 @@ Evidence that is insufficient:
 - Scan noise other than `clean`. The `mild_scan` and `noisy_scan` worlds were not emitted (their OCR layer takes minutes a world); the default of each option is measured on the clean worlds only.
 - Arms that call a provider. Only the three scripted arms were priced; the agent path of the runner is edited by the same patch and was not run on any tree.
 - The legacy pool, the overlay pools and the v1 tables. None was emitted or priced through a migrated tree (D161 says what is known of each).
-- The suite on a migrated tree. 3 existing test files and the draft gate test were run of 108 tracked; 17 files that name an edited file were not run and are listed. `make validate` was not run on any tree, and no hosted run saw a migrated head.
+- The suite on a migrated tree. 3 existing test files and the draft gate test were run; 17 files that name an edited file were not run and are listed. `make validate` was not run on any tree, and no hosted run saw a migrated head.
 - The rebuilds. No file that holds an identifier of an edited file was rebuilt on a migrated tree, so what else each rebuild changes, and whether every check that reads such a file passes afterwards, is not known. A file that pins by a digest over several files is not in the list.
 - `malha rollout`. The patch edits it; here it is exercised only by the draft gate test, on one world.
 - The readers the draft does not route (D136, section 3). They keep their field under every option and were not run.

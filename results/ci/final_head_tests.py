@@ -111,7 +111,7 @@ RED_FINAL_HEADS = {
     "w10": {"branch": "hillclimb/w10-integrated-malha",
             "final_head": "4a2db80b694dd805957937721182a8b0f09c7719",
             "run_id": 47002995860,
-            "disclosed_in": "D166"},
+            "disclosed_in": "D168"},
 }
 
 

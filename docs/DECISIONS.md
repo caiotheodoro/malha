@@ -11309,7 +11309,7 @@ for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
 
-## D166 (wave-11 lane `final-head-fulltier-evidence-design`) — POST HOC: the test tier of a commit is known only from a run that names that commit; `closure-verify` asks for one at HEAD; the wave-10 pushed head `4a2db80b6` ran red and is pinned as red, to be stored as red when wave 10 is archived; a wave's pushed head is green or red in the files, never neither and never both (2026-12-03)
+## D168 (wave-11 lane `final-head-fulltier-evidence-design`) — POST HOC: the test tier of a commit is known only from a run that names that commit; `closure-verify` asks for one at HEAD; the wave-10 pushed head `4a2db80b6` ran red and is pinned as red, to be stored as red when wave 10 is archived; a wave's pushed head is green or red in the files, never neither and never both (2026-12-03)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, not `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md` or

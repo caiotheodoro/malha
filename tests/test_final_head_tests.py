@@ -1,4 +1,4 @@
-"""The test tier at the last commit of a wave (results/ci/final_head_tests.py, D166).
+"""The test tier at the last commit of a wave (results/ci/final_head_tests.py, D168).
 
 The gate is run in scratch repositories with a runner that writes a JUnit report. The
 store is replayed with the committed wave-8 observation and receipts, once as they are

@@ -274,7 +274,7 @@ FINAL_HEAD_WAVE=<wave>`, then `make ci-final-head FINAL_HEAD_WAVE=<wave>`
 archive the wave with byte copies of the observation and receipts as wave 8
 was, then `make ci-final-head-check`.
 
-## The test tier on the last commit itself (D166)
+## The test tier on the last commit itself (D168)
 
 A green receipt in the slot is a run of the commit it names. The closing
 order then adds commits that change `results/ci/` only, and every closing

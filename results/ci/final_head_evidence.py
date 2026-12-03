@@ -666,7 +666,7 @@ def archive_copy_problems(wave: str, ci_dir: Path = HERE) -> list[str]:
 
 def red_pins() -> dict:
     """wave -> the pin of a pushed head whose run did not end green. This script stores
-    green runs only; final_head_tests.py (D166) holds the others, stores them as red and
+    green runs only; final_head_tests.py (D168) holds the others, stores them as red and
     checks them (second command of `make ci-final-head-check`). Read from the file, not
     imported at load: that script imports this one."""
     f = HERE / "final_head_tests.py"
@@ -682,7 +682,7 @@ def red_pins() -> dict:
 
 
 def coverage_problems(archive: dict | None = None, red: dict | None = None) -> list[str]:
-    """An archived wave from REQUIRED_FROM on without a pin. Since D166 a pin of a red
+    """An archived wave from REQUIRED_FROM on without a pin. Since D168 a pin of a red
     pushed head counts as a pin here; that it is stored as red is the other check's."""
     archive = archived_waves() if archive is None else archive
     red = red_pins() if red is None else red

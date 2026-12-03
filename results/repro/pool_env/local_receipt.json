@@ -1,0 +1,65 @@
+{
+ "schema": "malha.repro_pool_env/1",
+ "what": "one call of scripts/repro_pool_env.py run: the Tesseract probe, and the pool check only if the probe did not refuse",
+ "decision": "D190",
+ "recorded_utc": "2026-12-03T17:29:54Z",
+ "git_commit": "ae85da595310e7177dc2d37adedd2375beab1944",
+ "git_dirty_generator": false,
+ "runner": {
+  "kind": "local",
+  "github": null
+ },
+ "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+ "python": "3.12.16",
+ "probe": {
+  "noises": [
+   "clean",
+   "mild_scan",
+   "noisy_scan"
+  ],
+  "observation": {
+   "resolution": "$MALHA_TESSERACT_CMD if set, else `tesseract` on PATH (src/malha/ocr/tesseract.py)",
+   "source": "path",
+   "env_var_set": false,
+   "binary": "/usr/bin/tesseract",
+   "version": "4.1.1",
+   "leptonica": "1.82.0",
+   "languages": [
+    "eng",
+    "osd",
+    "por"
+   ],
+   "manifest_builds": {
+    "confirmatory": [
+     "5.5.5"
+    ],
+    "subtle": [
+     "5.5.5"
+    ]
+   },
+   "lock_pin": "5.5.5",
+   "pinned_install_present": false
+  },
+  "verdict": "not_5x",
+  "can_run": false,
+  "note": "the binary is not 5.x (PRE-REGISTRATION-V3 section 6.5); run `bash scripts/install_tesseract5.sh` (linux-64, no sudo) or set MALHA_TESSERACT_CMD"
+ },
+ "pool_check": {
+  "called": false,
+  "arguments": [
+   "--noise",
+   "clean",
+   "mild_scan",
+   "noisy_scan",
+   "--workers",
+   "2",
+   "--sample"
+  ],
+  "exit_code": null,
+  "worlds_regenerated": 0,
+  "worlds_matching": 0,
+  "report": null
+ },
+ "outcome": "refused_environment",
+ "reading": "No world was regenerated on this machine: the pool check stopped on the Tesseract it found. This receipt is not a reproduction and is not a failure of the committed hashes."
+}

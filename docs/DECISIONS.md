@@ -11309,7 +11309,7 @@ for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
 
-## D166 (wave-11 lane `decision-ordering-metadata-consistency`) — POST HOC: D163 is dated a day after D164 and D165 below it; the commits show one date typed a day ahead of the commit that carries it, followed by two dates that agree with theirs; no entry is edited; the numbers and dates of every heading at the wave-10 head are read against the log and the commits and recorded; a new entry dated before the latest date above it, or after the day of the commit that writes its heading, now fails a gate instead of printing a note (2026-12-03)
+## D170 (wave-11 lane `decision-ordering-metadata-consistency`) — POST HOC: D163 is dated a day after D164 and D165 below it; the commits show one date typed a day ahead of the commit that carries it, followed by two dates that agree with theirs; no entry is edited; the numbers and dates of every heading at the wave-10 head are read against the log and the commits and recorded; a new entry dated before the latest date above it, or after the day of the commit that writes its heading, now fails a gate instead of printing a note (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

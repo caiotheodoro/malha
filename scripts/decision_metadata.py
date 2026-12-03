@@ -1,4 +1,4 @@
-"""The number and the date in a decision heading are held to the log and to git (D166).
+"""The number and the date in a decision heading are held to the log and to git (D170).
 
 `docs/DECISIONS.md` is append-only and the append-only gate (`scripts/append_only_gate.py`,
 D135) holds its bytes, its numbering and the presence of a date in each new heading. It

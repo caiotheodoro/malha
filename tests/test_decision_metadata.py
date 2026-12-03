@@ -1,5 +1,5 @@
 """The number and the date of a decision heading are held to the log and to the commits
-that wrote it (scripts/decision_metadata.py, D166). Before it, a new entry dated before
+that wrote it (scripts/decision_metadata.py, D170). Before it, a new entry dated before
 the latest date above it was a printed note (D135), and a date later than the commit
 that carries it was compared with nothing: D163 at the wave-10 head is both."""
 from __future__ import annotations

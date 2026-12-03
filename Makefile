@@ -437,10 +437,10 @@ CLOSURE_SESSION ?=
 closure-fixedpoint-plan:  ## D148: the D133 order as a fixed point, read only: guards, ledger, report stanza, walk, the runbook's steps, the pushed-head entry and its push, the outcome, the tail on origin (D155); exit 0 only when a further run would do nothing
 	@uv run python results/ci/closure_fixedpoint.py plan $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
-closure-fixedpoint-run:  ## D148: CLOSURE_SESSION=<name>: walk the order under a lease one integrator holds; a failed command is a ledger row with what it left in the slot, kept as failed evidence; the pushed-head entry is derived and entered once; a call that stops inside a walk is a row (D155); closed (0), refused (2), blocked (3); CLOSURE_FLAGS=--push lets it push, the last commits included
+closure-fixedpoint-run:  ## D148: CLOSURE_SESSION=<name>: walk the order under a lease one integrator holds; a failed command is a ledger row with what it left in the slot, kept as failed evidence; the pushed-head entry is derived and entered once; a call that stops inside a walk is a row (D155), and a call that was killed is a row written by the next one (D169); closed (0), refused (2), blocked (3); CLOSURE_FLAGS=--push lets it push, the last commits included
 	uv run python results/ci/closure_fixedpoint.py run --apply $(if $(CLOSURE_SESSION),--session $(CLOSURE_SESSION),) $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
-closure-fixedpoint-check:  ## D148: fail unless HEAD is the fixed point: every step holds, the ledger is a chain, the outcome file is its rendering and about these contents, the report carries the stanza, origin holds HEAD itself (D155); reads only (and origin)
+closure-fixedpoint-check:  ## D148: fail unless HEAD is the fixed point: every step holds, the ledger is a chain, every committed version of it is a prefix of it and its failed evidence is committed as named (D169), the outcome file is its rendering and about these contents, the report carries the stanza, origin holds HEAD itself (D155); reads only (and origin)
 	@uv run python results/ci/closure_fixedpoint.py check $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
 closure-stopped-calls-posthoc-check:  ## D155, POST HOC: the record of the wave-9 closing calls that stopped and are in no ledger row is well formed and beside the ledger it names; STOPPED_LOGS=<dir> derives it again from the integrator's captures, which are outside the repository

@@ -262,6 +262,11 @@ unpushed with `--push` given, and refused calls in no ledger row. The repairs, t
 reproductions and their limits are in the same runbook, section "After the first real
 use".
 
+D169 attacks the rows themselves in scratch repositories: a stop row dropped by a
+commit, failed evidence removed, a call that is killed, a receipt replaced after it was
+recorded. What is now refused or recorded, and what is not, is in the runbook's section
+"What a later commit or a dead call cannot take back".
+
 ## What the closure record says, and what it cannot
 
 `results/ci/RELEASE_CLOSURE.json` has a part that is a function of HEAD's contents

@@ -431,7 +431,7 @@ def advance(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, *, e
             return OK if after["next"] is None else OPEN
 
 
-# D166: the receipts are of a commit before the slot was replaced, and a test that reads
+# D167: the receipts are of a commit before the slot was replaced, and a test that reads
 # results/ci/ can differ between that commit and this head (wave 10, verifier finding B1);
 # `slot-tier` runs those tests here. It is last, so the read-only gates are judged first.
 VERIFY = (["make", "release-closure-check"], ["make", "ci-receipt-check-all"],

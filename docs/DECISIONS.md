@@ -11309,7 +11309,7 @@ for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
 
-## D166 (wave-11 lane `slot-receipt-general-guard`) — POST HOC: the tests that can read `results/ci/` are a tier, the tier is a gate of a closed head, and the inference from the receipt commit to the final head is tested by replacing the slot in a scratch clone (2026-12-03)
+## D167 (wave-11 lane `slot-receipt-general-guard`) — POST HOC: the tests that can read `results/ci/` are a tier, the tier is a gate of a closed head, and the inference from the receipt commit to the final head is tested by replacing the slot in a scratch clone (2026-12-03)
 
 Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
 no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

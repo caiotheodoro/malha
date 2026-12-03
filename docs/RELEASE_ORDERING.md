@@ -196,7 +196,7 @@ the verdict is still `make release-order`, and the gate is still
 |---|---|
 | `make closure-plan CLOSURE_WAVE=w8` | prints every step, which hold, the next command and the paths its commit may contain; runs, writes and commits nothing |
 | `make closure-run CLOSURE_WAVE=w8 CLOSURE_FLAGS=--push` | runs the steps from where HEAD stands, one commit per step of that step's paths only; stops at the first refusal or block |
-| `make closure-verify CLOSURE_WAVE=w8` | runs the gates of a closed head and, last, the tests that can read `results/ci/` on that head (`make slot-tier`, D166); writes nothing in the tree |
+| `make closure-verify CLOSURE_WAVE=w8` | runs the gates of a closed head and, last, the tests that can read `results/ci/` on that head (`make slot-tier`, D167); writes nothing in the tree |
 
 Its steps, in order: `index`, `preflight`, `cross_gzip`, `offline_proof` (steps 1 to 3b); `slot` (the
 committed top-level receipts are archived byte for byte or already about HEAD, so

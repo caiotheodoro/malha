@@ -1,4 +1,4 @@
-"""D166: the tests that can read results/ci/ are a tier, and the tier is a gate of a closed head.
+"""D167: the tests that can read results/ci/ are a tier, and the tier is a gate of a closed head.
 
 The toy repository below is wave 10's fault in small: a rendering under results/ci/ that
 lists what the slot holds, a test that holds the rendering fresh, and a closing commit

@@ -1,4 +1,4 @@
-"""Which tests can change their result when only results/ci/ changes, and a run of them (D166).
+"""Which tests can change their result when only results/ci/ changes, and a run of them (D167).
 
 A CI receipt names the tree without results/ci/ (D080). The D107 closing order ends with
 two commits that change only results/ci/ (the receipts, then the step-5 record), and the
@@ -63,7 +63,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D166"
+DECISION = "D167"
 SCHEMA_EXPERIMENT = "malha-slot-guard-experiment/1"
 SCHEMA_PROBE = "malha-slot-guard-probe/1"
 CI_DIR = "results/ci"

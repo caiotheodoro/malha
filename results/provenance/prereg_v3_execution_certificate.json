@@ -224,6 +224,16 @@
      "detail": "github.com/caiotheodoro/malha"
     },
     {
+     "id": "earlier_tags_are_where_the_audit_saw_them",
+     "ok": true,
+     "detail": "every reading lists each tag the audit saw on the remote at the same identifier and as the same kind of ref"
+    },
+    {
+     "id": "no_registration_name_the_audit_has_not_seen",
+     "ok": true,
+     "detail": "no `prereg-*` name in a reading without a row in the audit"
+    },
+    {
      "id": "one_step_writes_to_the_remote_and_it_is_the_owners",
      "ok": true,
      "detail": "tag_on_remote"
@@ -248,21 +258,24 @@
      "observed_at_utc": "2026-12-02T07:17:48Z",
      "remote": "github.com/caiotheodoro/malha",
      "state": "not_pushed",
-     "state_from_listed_tags": "not_pushed"
+     "state_from_listed_tags": "not_pushed",
+     "lists_tags": true
     },
     {
      "file": "results/provenance/prereg_v3_owner_preflight.json",
      "observed_at_utc": "2026-12-02T07:17:48Z",
      "remote": "github.com/caiotheodoro/malha",
      "state": "not_pushed",
-     "state_from_listed_tags": "not_pushed"
+     "state_from_listed_tags": "not_pushed",
+     "lists_tags": true
     },
     {
      "file": "results/provenance/prereg_v3_certificate_observation.json",
      "observed_at_utc": "2026-12-02T13:01:49Z",
      "remote": "github.com/caiotheodoro/malha",
      "state": "not_pushed",
-     "state_from_listed_tags": "not_pushed"
+     "state_from_listed_tags": "not_pushed",
+     "lists_tags": true
     }
    ],
    "tag_audit_status": "tag_absent_content_hash_only"
@@ -422,6 +435,11 @@
    "id": "last_reading_of_the_remote_has_no_such_tag",
    "ok": true,
    "detail": "not_pushed observed 2026-12-02T13:01:49Z (results/provenance/prereg_v3_certificate_observation.json)"
+  },
+  {
+   "id": "every_reading_is_there_and_lists_the_tags_it_read",
+   "ok": true,
+   "detail": "the preflight, the postflight and the last observation each list the tags they read"
   }
  ],
  "verdict": "no_push",
@@ -460,5 +478,5 @@
   "that the release gates pass on the tagged history: the push verdict of the closure is quoted, not recomputed",
   "that a push happened, or that it should: the verdict is a permission by the records, nothing more"
  ],
- "certificate_sha256": "be29d3771b2e0f5fb8867a746463f90fc40b22968a7561687d2719ff8c3be03f"
+ "certificate_sha256": "007feefb2856188a918c57c736155ab94c148f6d6b953f94a02965b74143ea4c"
 }

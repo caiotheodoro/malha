@@ -291,6 +291,7 @@ def _decide(root: Path, decision: str = "push_with_waiver", **over) -> None:
     d = {"schema": C.DECISION_SCHEMA, "what": "TEST FIXTURE. Not an owner decision; written by a test into "
          "a temporary directory.", "decision": decision, "tag_object": WANT,
          "push_verdict": "owner_waiver_required", "findings_digest": pre["findings_digest"],
+         "accepted_findings": [], "statement": "TEST FIXTURE.",     # D190: the template's keys, all of them
          "no_new_tag_object": True, "no_date_set_by_hand": True,
          "decided_by": "TEST FIXTURE (not a person)", "decided_on": "2026-12-02", **over}
     (root / C.DECISION).write_text(json.dumps(d, indent=1) + "\n")
@@ -438,3 +439,75 @@ def test_the_committed_observation_is_well_formed_and_an_edited_one_is_not(root)
     assert any("not what the listed tags give" in b for b in C.observation_problems(root)[1])
     _edit(root, C.OBSERVATION, lambda d: d.update(nothing_was_written_to_the_remote=False))
     assert len(C.observation_problems(root)[1]) == 2
+
+
+# ------------------------------------------------------------------ D190: earlier tags
+V2 = "refs/tags/prereg-v2"
+
+
+def _mig(c: dict) -> dict:
+    return next(x for x in c["sections"] if x["id"] == "migration_state")
+
+
+def _tags(root: Path, rel: str, fn) -> None:
+    _edit(root, rel, lambda d: fn(d["remote_refs"]["tags"]))
+
+
+@pytest.mark.parametrize("rel", [C.PREFLIGHT, C.POSTFLIGHT, C.OBSERVATION])
+@pytest.mark.parametrize("how,row", [
+    ("moved", "earlier_tags_are_where_the_audit_saw_them"),
+    ("gone", "earlier_tags_are_where_the_audit_saw_them"),
+    ("made_again", "earlier_tags_are_where_the_audit_saw_them"),
+    ("new_name", "no_registration_name_the_audit_has_not_seen")])
+def test_a_reading_with_an_earlier_tag_elsewhere_is_never_a_push(root, rel, how, row):
+    _ready(root)
+    assert C.build(root)["verdict"] == "push"
+
+    def change(tags):
+        if how == "moved":
+            tags[V2] = "0" * 39 + "1"
+        elif how == "gone":
+            del tags[V2]
+        elif how == "made_again":       # a tag object under the name, peeled to the audited commit
+            tags[V2 + "^{}"], tags[V2] = tags[V2], "0" * 39 + "2"
+        else:
+            tags["refs/tags/prereg-v4"] = "0" * 39 + "3"
+    _tags(root, rel, change)
+    c = C.build(root)
+    assert (c["verdict"], c["verdict_class"], c["permitted_command"]) == ("no_push", "integrity_failed", None)
+    assert f"migration_state.{row}" in c["blocking"]
+
+
+@pytest.mark.parametrize("rel", [C.PREFLIGHT, C.POSTFLIGHT, C.OBSERVATION])
+@pytest.mark.parametrize("how", ["no_listing", "no_file"])
+def test_a_reading_that_lists_no_tags_is_not_a_push(root, rel, how):
+    _ready(root)
+    if how == "no_file":
+        (root / rel).unlink()
+    else:
+        _edit(root, rel, lambda d: d["remote_refs"].pop("tags"))
+    c = C.build(root)
+    assert c["verdict"] == "no_push" and c["permitted_command"] is None
+    assert "authorisation.every_reading_is_there_and_lists_the_tags_it_read" in c["blocking"]
+
+
+def test_a_decision_file_with_a_key_twice_or_a_key_of_its_own_is_not_a_decision(root):
+    _ready(root)
+    text = (root / C.DECISION).read_text()
+    (root / C.DECISION).write_text(text.replace("{\n", '{\n "decision": "decline_push",\n', 1))
+    assert json.loads((root / C.DECISION).read_text())["decision"] == "push_with_waiver"   # what json keeps
+    c = C.build(root)
+    assert c["verdict"] == "no_push"
+    assert any("twice" in b for b in _mig(c)["owner_decision"]["problems"])
+    (root / C.DECISION).write_text(text)
+    assert C.build(root)["verdict"] == "push"
+    _edit(root, C.DECISION, lambda d: d.update(force=True))
+    c = C.build(root)
+    assert c["verdict"] == "no_push" and any("force" in b for b in _mig(c)["owner_decision"]["problems"])
+
+
+def test_the_committed_readings_have_every_audited_tag_where_the_audit_saw_it():
+    assert C.earlier_tags(C.Tree(REPO)) == ([], [])
+    rows = {r["id"]: r for r in _mig(COMMITTED)["checks"]}
+    assert rows["earlier_tags_are_where_the_audit_saw_them"]["ok"]
+    assert rows["no_registration_name_the_audit_has_not_seen"]["ok"]

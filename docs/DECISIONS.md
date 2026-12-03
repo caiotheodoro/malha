@@ -13833,7 +13833,7 @@ Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
 
-## D190 (wave-13 lane `final-head-flaky-zip-clock-fix`) — POST HOC: the test that was red once in the wave-12 closing run was red because its double of the hosted API wrote the same artifact twice with `writestr` under a member name, which stamps the wall clock at a two-second grain; the cause is reproduced with the clock as the only variable; the three doubles that zip a receipt now write through one helper that reads no clock, zone, platform or member order; the rule that refuses bytes that are not the digest is unchanged and is shown to refuse still (2026-12-03)
+## D191 (wave-13 lane `final-head-flaky-zip-clock-fix`) — POST HOC: the test that was red once in the wave-12 closing run was red because its double of the hosted API wrote the same artifact twice with `writestr` under a member name, which stamps the wall clock at a two-second grain; the cause is reproduced with the clock as the only variable; the three doubles that zip a receipt now write through one helper that reads no clock, zone, platform or member order; the rule that refuses bytes that are not the digest is unchanged and is shown to refuse still (2026-12-03)
 
 Post-freeze entry, post hoc engineering, tests only. No frozen file is
 edited: nothing under `src/`, not `taxonomy.json`, `CONTRACTS.md`,

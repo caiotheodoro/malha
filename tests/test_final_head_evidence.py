@@ -52,7 +52,7 @@ D = f"{fh.STORE}/{WAVE}"
 
 def _zip(data: bytes) -> bytes:
     """The artifact of a receipt. The digest the API answers and the bytes a download
-    returns are two calls of this: they must not depend on when each is made (D190)."""
+    returns are two calls of this: they must not depend on when each is made (D191)."""
     return fixed_zip({"results/ci/validation_receipt.json": data, "junit.xml": "<testsuites/>"})
 
 

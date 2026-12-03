@@ -1,4 +1,4 @@
-"""Two zips of the same bytes are the same bytes, whenever each is written (D190).
+"""Two zips of the same bytes are the same bytes, whenever each is written (D191).
 
 The wave-12 verifier's non-blocking finding 1: the double of the hosted API in
 tests/test_final_head_evidence.py stated the digest of an artifact in one call and
@@ -104,7 +104,7 @@ def zone():
 
 
 def _stamped_by_the_clock(members: dict) -> bytes:
-    """The helper as it was before D190: `writestr` under a name."""
+    """The helper as it was before D191: `writestr` under a name."""
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
         for name, data in members.items():
@@ -129,7 +129,7 @@ def _clamped(t: float) -> float:
 
 
 MUTANTS = {
-    "the clock, as before D190": _stamped_by_the_clock,
+    "the clock, as before D191": _stamped_by_the_clock,
     "local time, in a ZipInfo": _with_stamp(lambda: time.localtime(_clamped(time.time()))[:6]),
     "UTC, in a ZipInfo": _with_stamp(lambda: time.gmtime(_clamped(time.time()))[:6]),
     "the day only": _with_stamp(lambda: (*time.gmtime(_clamped(time.time()))[:3], 0, 0, 0)),
@@ -376,7 +376,7 @@ def test_the_three_doubles_of_a_hosted_artifact_use_the_helper():
 
 
 def test_the_bytes_of_a_known_archive():
-    """Pinned as a hash of what `fixed_zip` wrote when D190 was entered, so that a change
+    """Pinned as a hash of what `fixed_zip` wrote when D191 was entered, so that a change
     of the helper or of what the interpreter writes for a stored member is seen."""
     blob = fixed_zip({"results/ci/validation_receipt.json": b"{}\n", "junit.xml": "<testsuites/>"})
     assert hashlib.sha256(blob).hexdigest() == KNOWN

@@ -1,4 +1,4 @@
-"""A zip whose bytes are a function of its members and of nothing else (D190).
+"""A zip whose bytes are a function of its members and of nothing else (D191).
 
 `zipfile.ZipFile.writestr` given a member *name* stamps the member with the wall clock,
 in local time and at the two-second grain of the DOS field. Two archives of the same

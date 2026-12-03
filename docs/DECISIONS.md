@@ -14554,3 +14554,115 @@ listed under "What is added". No other file depends on them. An owner
 decision supersedes the package: `revenue-field-deepening-check` fails once
 `migration/revenue_field_draft/OWNER_DECISION.json` exists, and the entry
 that records the decision removes or replaces the package.
+
+## D198 (wave-13 lane `seed521-remediation-negative-result-deepening`) — POST HOC: the engine-level correction of D182 is priced on every committed row it would move and read through the registered analysis on scratch copies; the row transform is exact for scripted rows and cannot give an agent row, whose instruction changes; no honest retroactive fix; the negative result stands; nothing is adopted (2026-12-03)
+
+Post-freeze entry, exploratory. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. No committed row is rewritten or rescored in
+place, no agent was run, and the committed registered record
+(`results/v22/registered_analysis.json`) is not rebuilt. Every reading is a
+field of `results/v3x_seed521/blast_radius/REPORT.json`, written by
+`scripts/v3x_seed521_blast_radius.py build`; the rendering is
+`docs/V3X_SEED521_BLAST_RADIUS.md` (generated). The artifact is cited instead
+of the value.
+
+D182 counted the committed rows that would move if the aggregate rule lived in
+the engine (its candidate C1b) and left three things unmeasured: by how much,
+under which loss profile and scan noise, and whether a registered reading
+moves. This entry measures them.
+
+- **The rule came first.** `results/v3x_seed521/blast_radius/PROTOCOL.json`
+  names three scenarios, five conditions for a row transform and three
+  readings of the registered analysis, and was committed with the script
+  before the build (`build` refuses otherwise). It states what was known. T5
+  is the prior decision of D056 and D110 and is false; T4 was expected to
+  fail from reading `src/malha/env/env.py`; so the verdict on the transform
+  was foreseeable and the protocol says so. What could have gone either way
+  is T1 to T3, every price, and R1 to R3.
+- **The transform.** On each world whose J100 break is on an aggregate row
+  (`moved_worlds`), the amended engine adds one finding, the same for every
+  in-world scripted arm (`payload`). A committed row of such a world gains
+  it; nothing else in the row changes. On the committed clean rows of the
+  four in-world scripted arms the transform gives the rerun under the amended
+  engine, finding for finding (`clean_validation`, T1). Every row it touches,
+  in every file and under every scan noise, already holds the frozen engine's
+  findings and the built world's defect list (`committed_rows`, T2). The
+  count of rows agrees with D182's census
+  (`agrees_with_the_census_of_d182`).
+- **It cannot give an agent row.** The locked pre-pass of the agent
+  environment gains the finding and nothing else (T3), and the instruction
+  the agent reads lists the pre-pass, so it is another text
+  (`moved_worlds.*.envs`, T4 fails for every rule set and world measured).
+  The agent rows are bracketed: `S1_scripted_rows_only` leaves them as
+  committed, `S2_first_order` adds the locked finding and holds the agent's
+  own findings fixed, which no run has shown.
+- **No honest retroactive fix** (`verdict.row_transform`,
+  `verdict.negative_result_stands`). The failing rerun (D059), the diagnosis
+  (D069), the failing guard on 601-660 (D054) and D182 stay as committed.
+- **Prices.** Every touched row is priced under the profiles and rework
+  costs of the registered grid (`committed_rows.rows`,
+  `.total_by_family`, `.merged_file_cells`, `.by_file_family_noise`). Each
+  touched row recovers one defect and adds no accusation; the delta of a row
+  does not depend on the profile or the rework cost, which the report shows
+  rather than assumes.
+- **The registered analysis on scratch copies**
+  (`registered_analysis`). `S0_committed` gives the hypotheses and guards of
+  the committed record; the build refuses to write otherwise. Under
+  `S2_first_order` no verdict, decision or number of H1 to H5 moves
+  (`verdict.registered_readings`): both arms of every affected contrast gain
+  the same amount on the same worlds. Under `S1_scripted_rows_only`, which
+  no engine produces, the verdicts hold, the numbers of the contrasts that
+  pair a scripted arm with an agent move
+  (`registered_analysis.S1_scripted_rows_only.hypotheses_whose_numbers_move`)
+  and one secondary decision moves
+  (`.hypotheses_whose_decisions_move`; the note lists which). So the
+  registered contrasts are insensitive to the correction only if the agent's
+  own findings would not change under the other instruction, and that is
+  the part nobody measured. Whatever a scenario reads, guard 6.1 failed on
+  the confirmatory pool and no scenario passes it.
+- **The candidates that change worlds** (C2 to C6 of D182) put committed
+  agent episodes on changed worlds of the registered designs
+  (`world_changing_candidates`). A scripted row there can be rebuilt by a
+  program; an agent row would be a new provider run on a spent seed, in the
+  cells of the hypotheses listed. That is a second reason, measured here,
+  why none of them is retroactive.
+
+Disclosed: the script was edited twice after the protocol was committed, and
+the report's field `protocol.hashed_files_changed_since_the_protocol` lists
+it. First, after the first build, the rendering gained the list of decisions
+that differ from `S0_committed`. Second, the script stopped reading the
+revenue field of the built world's manifest: the first build read it only to
+score the clean reruns of T1, which made the script a reader of the field
+D124 lists and would have staled that record; it now scores them with the
+revenue the committed row carries, and the report no longer stores the
+manifest's value. The report was rebuilt after the second edit; apart from
+that one dropped field per world it is byte-equal to the first build.
+`scripts/v3x_seed521_blast_radius.py build --check` was run between the two
+edits and reported no drift; it was not run again after the second, whose
+rebuild is the comparison just stated. The worker's environment was a sibling lane's virtualenv
+called directly, not `uv run`.
+
+Not done, and not claimed:
+
+- The fix. `src/` is as it was; nothing is adopted and no option of the
+  owner's package (D162, D174) is chosen or added.
+- An agent under the amended engine. S1 and S2 bracket the locked finding
+  only; neither is a result.
+- A rerun of the arms that read an external OCR cache, or of any arm under
+  `mild_scan` or `noisy_scan`: those rows are transformed, on the ground that
+  the engine reads books the scan noise does not reach
+  (`tests/test_v3x_seed521_blast_radius.py` holds that to the source).
+- `results/v22/analysis.json`, the tables, the paper: not rebuilt on a
+  scenario. The legacy gen 2.0 world of seed 521, the ledger change and the
+  J150 rule of the composed draft: as in D182.
+
+Tests: `tests/test_v3x_seed521_blast_radius.py` (seconds). `make
+seed521-blast-radius-check` is read-only; `make
+seed521-blast-radius-build-check` rebuilds and fails on drift (minutes).
+
+Reversal clause: if a rebuild drifts, or the transform is found to differ
+from a rerun on a row it was not validated on, the affected readings are
+withdrawn by a dated entry. Removing the script, the test, the three Makefile
+targets, the note and `results/v3x_seed521/blast_radius/` withdraws the lane;
+no other file depends on them.

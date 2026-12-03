@@ -43,6 +43,7 @@
         seed521-owner-package seed521-owner-check seed521-owner-rehearse seed521-owner-status \
         seed521-rehearsal seed521-rehearsal-check seed521-owner-preflight seed521-owner-execute \
         seed521-remediation seed521-remediation-check seed521-remediation-build-check \
+        seed521-blast-radius seed521-blast-radius-check seed521-blast-radius-build-check \
         revenue-field revenue-field-check revenue-field-owner revenue-field-owner-check \
         revenue-field-decision revenue-field-decision-check \
         revenue-field-lineage revenue-field-lineage-check \
@@ -331,6 +332,15 @@ seed521-remediation-check:  ## lane seed521-rootcause-remediation-prototype (D18
 
 seed521-remediation-build-check:  ## lane seed521-rootcause-remediation-prototype (D182): rebuild every pool and fail on drift (minutes)
 	uv run python scripts/v3x_seed521_remediation.py build --check --workers $${WORKERS:-2}
+
+seed521-blast-radius:  ## lane seed521-remediation-negative-result-deepening (D198): rebuild results/v3x_seed521/blast_radius/REPORT.json and docs/V3X_SEED521_BLAST_RADIUS.md (two worlds in memory, every committed row on them priced, the registered analysis on three scratch copies of the merged file; minutes, one process; no API; nothing is applied)
+	uv run python scripts/v3x_seed521_blast_radius.py build
+
+seed521-blast-radius-check:  ## lane seed521-remediation-negative-result-deepening (D198): read-only, no world built; the report, its protocol and its rendering agree, the verdict is what the rule returns, and every committed row named is priced again from the report's payload
+	@uv run python scripts/v3x_seed521_blast_radius.py check
+
+seed521-blast-radius-build-check:  ## lane seed521-remediation-negative-result-deepening (D198): rebuild and fail on drift (minutes)
+	uv run python scripts/v3x_seed521_blast_radius.py build --check
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

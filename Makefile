@@ -12,6 +12,7 @@
         ci-final-head ci-final-head-check ci-final-head-dry-run \
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
+        slot-tier slot-guard-check slot-guard-reach \
         fresh-receipt fresh-receipt-check \
         fp-readiness fp-status \
         fp-live-receipt fp-blinding fp-blind-view fp-blind-view-audit fp-blind-packet \
@@ -427,7 +428,7 @@ closure-plan:  ## D133: where HEAD stands in the D107 closing order, step by ste
 closure-run:  ## D133: walk the D107 closing order from where HEAD stands until closed (0), refused (2) or blocked on a push, a token or a hosted run (3); one commit per step, of that step's paths only; resumable; CLOSURE_FLAGS=--push lets it push
 	uv run python results/ci/closure_runbook.py run --apply $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
-closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, skip-profile-check (D166), the wave's closing record); reads only
+closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, skip-profile-check (D166), the tests that can read results/ci/ (D167, slot-tier), the wave's closing record); writes nothing in the tree
 	uv run python results/ci/closure_runbook.py verify $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
 
 CLOSURE_SESSION ?=
@@ -502,6 +503,15 @@ skip-profile-reach:  ## D158: print every declared skip site with the tests it c
 
 skip-profile-render:  ## D158: re-render results/ci/skip_profile/README.md from the records and the archived receipts; the top-level slot is not listed (D166)
 	@uv run python scripts/skip_profile.py render
+
+slot-tier:  ## D167: run the tests that can read results/ci/ on this head (the ones whose result the receipts of an earlier commit do not cover once the slot is replaced); exits with pytest's code, writes nothing in the tree; a gate of closure-verify. Not a validation run
+	uv run python scripts/slot_guard.py tier $(SLOT_TIER_FILES)
+
+slot-guard-check:  ## D167: fail when the tier is not a gate of closure-verify, a gate an experiment found slot-dependent is reached by no test of the tier, a probed test file opened results/ci/ outside the tier, or the rendering is stale; runs no test, builds no clone, reads neither HEAD nor the slot (also in the test suite)
+	@uv run python scripts/slot_guard.py --check
+
+slot-guard-reach:  ## D167: print every test file that can read results/ci/ with the chain of names that puts it in the tier; writes nothing
+	@uv run python scripts/slot_guard.py reach
 
 FROZEN_BASE ?=
 FRESH_WORKDIR ?=

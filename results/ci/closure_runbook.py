@@ -431,14 +431,18 @@ def advance(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, *, e
             return OK if after["next"] is None else OPEN
 
 
-# The last entry is not a gate of the closure itself (D166): it is the one committed file under
+# `skip-profile-check` is not a gate of the closure itself (D166): it is the one committed file under
 # results/ci/ that a test of the suite compares with other files of results/ci/. The steps after
 # the receipts change results/ci/ only, so no receipt ran the suite on what they left; the wave-10
 # head was pushed closed with that file stale and its hosted run failed on it. The check runs no
 # test and builds no clone.
+# D167: the receipts are of a commit before the slot was replaced, and a test that reads
+# results/ci/ can differ between that commit and this head (wave 10, verifier finding B1);
+# `slot-tier` runs those tests here. It is last, so the read-only gates are judged first.
 VERIFY = (["make", "release-closure-check"], ["make", "ci-receipt-check-all"],
           ["make", "fresh-receipt-check"], ["make", "ci-archive-check"],
-          ["make", "skip-profile-check"])
+          ["make", "skip-profile-check"],
+          ["make", "slot-tier"])
 
 
 def verify(repo: Path = ROOT, wave: str = "w8", runner=default_runner, out=print) -> int:

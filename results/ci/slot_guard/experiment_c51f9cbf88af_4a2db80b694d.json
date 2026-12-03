@@ -1,0 +1,848 @@
+{
+  "branch_in_the_clones": "hillclimb/w10-integrated-malha",
+  "commit": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
+  "content_tree_sha256": {
+    "commit": "c34746705a1ab16cb657c4bcf81c48ab9ee4ecb50763b2010abbd8057b5a2c24",
+    "slot_from": "c34746705a1ab16cb657c4bcf81c48ab9ee4ecb50763b2010abbd8057b5a2c24"
+  },
+  "decision": "D167",
+  "files_under_results_ci": {
+    "by_kind": {
+      "archive": 51,
+      "closing_record": 6,
+      "generated_directory": 2,
+      "generated_top_level": 6,
+      "ledger": 2,
+      "program": 5,
+      "slot": 5
+    },
+    "n": 77,
+    "not_slot_not_archive": [
+      {
+        "file": "results/ci/INDEX.json",
+        "kind": "generated_top_level"
+      },
+      {
+        "file": "results/ci/README.md",
+        "kind": "generated_top_level"
+      },
+      {
+        "file": "results/ci/RELEASE_CLOSURE.json",
+        "kind": "generated_top_level"
+      },
+      {
+        "file": "results/ci/RELEASE_CLOSURE.md",
+        "kind": "generated_top_level"
+      },
+      {
+        "file": "results/ci/SKIP_RECONCILIATION.json",
+        "kind": "generated_top_level"
+      },
+      {
+        "file": "results/ci/SKIP_RECONCILIATION.md",
+        "kind": "generated_top_level"
+      },
+      {
+        "file": "results/ci/W4_CLOSING.md",
+        "kind": "closing_record"
+      },
+      {
+        "file": "results/ci/W5_CLOSING.md",
+        "kind": "closing_record"
+      },
+      {
+        "file": "results/ci/W7_CLOSING.md",
+        "kind": "closing_record"
+      },
+      {
+        "file": "results/ci/W8_CLOSING.md",
+        "kind": "closing_record"
+      },
+      {
+        "file": "results/ci/W9_CLOSING.md",
+        "kind": "closing_record"
+      },
+      {
+        "file": "results/ci/W9_CLOSING_OUTCOME.md",
+        "kind": "closing_record"
+      },
+      {
+        "file": "results/ci/closing_record.py",
+        "kind": "program"
+      },
+      {
+        "file": "results/ci/closure_fixedpoint.py",
+        "kind": "program"
+      },
+      {
+        "file": "results/ci/closure_runbook.py",
+        "kind": "program"
+      },
+      {
+        "file": "results/ci/final_head_evidence.py",
+        "kind": "program"
+      },
+      {
+        "file": "results/ci/receipt_index.py",
+        "kind": "program"
+      },
+      {
+        "file": "results/ci/skip_profile/README.md",
+        "kind": "generated_directory"
+      },
+      {
+        "file": "results/ci/skip_profile/replay_c928b7f80f1f.json",
+        "kind": "generated_directory"
+      },
+      {
+        "file": "results/ci/walks/w10.jsonl",
+        "kind": "ledger"
+      },
+      {
+        "file": "results/ci/walks/w9.jsonl",
+        "kind": "ledger"
+      }
+    ]
+  },
+  "gates": [
+    {
+      "commands": [
+        "results/ci/receipt_index.py --check"
+      ],
+      "committed": {
+        "exit_code": 0,
+        "says": [
+          "receipt index: ok (8 files equal the rendering; w4 not_closed_receipt_absent; w5 closed; w7 closed; w8 closed; w9 closed; w6 not_closed_no_closing_run)"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "receipt index: ok (8 files equal the rendering; w4 not_closed_receipt_absent; w5 closed; w7 closed; w8 closed; w9 closed; w6 not_closed_no_closing_run)"
+        ],
+        "timed_out": false
+      },
+      "target": "ci-archive-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_append_only_gate.py",
+        "tests/test_ci_validate.py",
+        "tests/test_closing_record_pushed_head.py",
+        "tests/test_closure_fixedpoint.py",
+        "tests/test_closure_fixedpoint_refusals.py",
+        "tests/test_closure_runbook.py",
+        "tests/test_final_head_evidence.py",
+        "tests/test_fresh_clone_receipt.py",
+        "tests/test_frozen_base.py",
+        "tests/test_hf_artifacts.py",
+        "tests/test_hf_cross_gzip.py",
+        "tests/test_hf_offline_proof.py",
+        "tests/test_hf_readiness.py",
+        "tests/test_hf_remote_compare.py",
+        "tests/test_receipt_archive.py",
+        "tests/test_rejected_lane_audit.py",
+        "tests/test_release_ordering.py",
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py",
+        "tests/test_v3x_seed521_owner_package.py",
+        "tests/test_w10_adversarial_audit.py"
+      ],
+      "verdict": "passes_in_both"
+    },
+    {
+      "commands": [
+        "results/ci/final_head_evidence.py check"
+      ],
+      "committed": {
+        "exit_code": 0,
+        "says": [
+          "final head w8: ok (run 46875658455 of 105bd1d23a34 is green and stored; 2 receipt(s) of that commit reconciled with the slot receipts run on 029239cb5d84; 0 path(s) differ outside results/ci/)",
+          "final head w9: ok (run 46926480654 of 5cb5770d2aeb is green and stored; 2 receipt(s) of that commit reconciled with the slot receipts run on c928b7f80f1f; 0 path(s) differ outside results/ci/)"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "final head w8: ok (run 46875658455 of 105bd1d23a34 is green and stored; 2 receipt(s) of that commit reconciled with the slot receipts run on 029239cb5d84; 0 path(s) differ outside results/ci/)",
+          "final head w9: ok (run 46926480654 of 5cb5770d2aeb is green and stored; 2 receipt(s) of that commit reconciled with the slot receipts run on c928b7f80f1f; 0 path(s) differ outside results/ci/)"
+        ],
+        "timed_out": false
+      },
+      "target": "ci-final-head-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_append_only_gate.py",
+        "tests/test_ci_validate.py",
+        "tests/test_closing_record_pushed_head.py",
+        "tests/test_closure_fixedpoint.py",
+        "tests/test_closure_fixedpoint_refusals.py",
+        "tests/test_closure_runbook.py",
+        "tests/test_final_head_evidence.py",
+        "tests/test_fresh_clone_receipt.py",
+        "tests/test_frozen_base.py",
+        "tests/test_hf_artifacts.py",
+        "tests/test_hf_cross_gzip.py",
+        "tests/test_hf_offline_proof.py",
+        "tests/test_hf_readiness.py",
+        "tests/test_hf_remote_compare.py",
+        "tests/test_receipt_archive.py",
+        "tests/test_rejected_lane_audit.py",
+        "tests/test_release_ordering.py",
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py",
+        "tests/test_v3x_seed521_owner_package.py",
+        "tests/test_w10_adversarial_audit.py"
+      ],
+      "verdict": "passes_in_both"
+    },
+    {
+      "commands": [
+        "scripts/ci_validate.py check"
+      ],
+      "committed": {
+        "exit_code": 1,
+        "says": [
+          "ci receipt: NOT CURRENT/GREEN (results/ci/validation_receipt.json: full tier on local, run at c928b7f80f1f)",
+          "  - stale: the receipt was written for a tree with different contents",
+          "ci receipt: NOT CURRENT/GREEN (results/ci/github_actions_receipt.json: extended tier on github-actions, run at c928b7f80f1f)"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "ci receipt: ok (results/ci/validation_receipt.json: full tier on local, run at c51f9cbf88af; 14 steps passed; contents equal HEAD outside results/ci/)",
+          "ci receipt: ok (results/ci/github_actions_receipt.json: extended tier on github-actions, run at c51f9cbf88af; 12 steps passed; contents equal HEAD outside results/ci/)",
+          "ci receipt: ok (results/ci/github_actions_full_receipt.json: full tier on github-actions, run at c51f9cbf88af; 14 steps passed; contents equal HEAD outside results/ci/)"
+        ],
+        "timed_out": false
+      },
+      "target": "ci-receipt-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_append_only_gate.py",
+        "tests/test_ci_validate.py",
+        "tests/test_closing_record_pushed_head.py",
+        "tests/test_closure_fixedpoint.py",
+        "tests/test_closure_fixedpoint_refusals.py",
+        "tests/test_closure_runbook.py",
+        "tests/test_final_head_evidence.py",
+        "tests/test_fresh_clone_receipt.py",
+        "tests/test_frozen_base.py",
+        "tests/test_hf_artifacts.py",
+        "tests/test_hf_cross_gzip.py",
+        "tests/test_hf_offline_proof.py",
+        "tests/test_hf_readiness.py",
+        "tests/test_hf_remote_compare.py",
+        "tests/test_receipt_archive.py",
+        "tests/test_rejected_lane_audit.py",
+        "tests/test_release_ordering.py",
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py",
+        "tests/test_v3x_seed521_owner_package.py",
+        "tests/test_w10_adversarial_audit.py"
+      ],
+      "verdict": "flips_to_pass"
+    },
+    {
+      "commands": [
+        "scripts/ci_validate.py check --require-all"
+      ],
+      "committed": {
+        "exit_code": 1,
+        "says": [
+          "ci receipt: NOT CURRENT/GREEN (results/ci/validation_receipt.json: full tier on local, run at c928b7f80f1f)",
+          "  - stale: the receipt was written for a tree with different contents",
+          "ci receipt: NOT CURRENT/GREEN (results/ci/github_actions_receipt.json: extended tier on github-actions, run at c928b7f80f1f)"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "ci receipt: ok (results/ci/validation_receipt.json: full tier on local, run at c51f9cbf88af; 14 steps passed; contents equal HEAD outside results/ci/)",
+          "ci receipt: ok (results/ci/github_actions_receipt.json: extended tier on github-actions, run at c51f9cbf88af; 12 steps passed; contents equal HEAD outside results/ci/)",
+          "ci receipt: ok (results/ci/github_actions_full_receipt.json: full tier on github-actions, run at c51f9cbf88af; 14 steps passed; contents equal HEAD outside results/ci/)"
+        ],
+        "timed_out": false
+      },
+      "target": "ci-receipt-check-all",
+      "tier_tests_that_reach_it": [
+        "tests/test_append_only_gate.py",
+        "tests/test_ci_validate.py",
+        "tests/test_closing_record_pushed_head.py",
+        "tests/test_closure_fixedpoint.py",
+        "tests/test_closure_fixedpoint_refusals.py",
+        "tests/test_closure_runbook.py",
+        "tests/test_final_head_evidence.py",
+        "tests/test_fresh_clone_receipt.py",
+        "tests/test_frozen_base.py",
+        "tests/test_hf_artifacts.py",
+        "tests/test_hf_cross_gzip.py",
+        "tests/test_hf_offline_proof.py",
+        "tests/test_hf_readiness.py",
+        "tests/test_hf_remote_compare.py",
+        "tests/test_receipt_archive.py",
+        "tests/test_rejected_lane_audit.py",
+        "tests/test_release_ordering.py",
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py",
+        "tests/test_v3x_seed521_owner_package.py",
+        "tests/test_w10_adversarial_audit.py"
+      ],
+      "verdict": "flips_to_pass"
+    },
+    {
+      "commands": [],
+      "target": "closure-fixedpoint-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_append_only_gate.py",
+        "tests/test_ci_validate.py",
+        "tests/test_closing_record_pushed_head.py",
+        "tests/test_closure_fixedpoint.py",
+        "tests/test_closure_fixedpoint_refusals.py",
+        "tests/test_closure_runbook.py",
+        "tests/test_final_head_evidence.py",
+        "tests/test_fresh_clone_receipt.py",
+        "tests/test_frozen_base.py",
+        "tests/test_hf_artifacts.py",
+        "tests/test_hf_cross_gzip.py",
+        "tests/test_hf_offline_proof.py",
+        "tests/test_hf_readiness.py",
+        "tests/test_hf_remote_compare.py",
+        "tests/test_receipt_archive.py",
+        "tests/test_rejected_lane_audit.py",
+        "tests/test_release_ordering.py",
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py",
+        "tests/test_v3x_seed521_owner_package.py",
+        "tests/test_w10_adversarial_audit.py"
+      ],
+      "verdict": "not_run",
+      "why": "a recipe line needs a make or shell variable"
+    },
+    {
+      "commands": [
+        "scripts/closure_stopped_calls_posthoc.py check"
+      ],
+      "committed": {
+        "exit_code": 0,
+        "says": [
+          "stopped calls (post hoc): ok; 3 calls, 2 stopped, well formed; the captures are outside the repository and were not read"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "stopped calls (post hoc): ok; 3 calls, 2 stopped, well formed; the captures are outside the repository and were not read"
+        ],
+        "timed_out": false
+      },
+      "target": "closure-stopped-calls-posthoc-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_closure_fixedpoint_refusals.py"
+      ],
+      "verdict": "passes_in_both"
+    },
+    {
+      "commands": [
+        "scripts/fresh_clone_receipt.py check"
+      ],
+      "committed": {
+        "exit_code": 0,
+        "says": [
+          "fresh-clone receipt: ok (results/ci/validation_receipt.json is the file one full-tier run wrote in a fresh clone of c928b7f80f1f; whether it is green and current: make ci-receipt-check)"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "fresh-clone receipt: ok (results/ci/validation_receipt.json is the file one full-tier run wrote in a fresh clone of c51f9cbf88af; whether it is green and current: make ci-receipt-check)"
+        ],
+        "timed_out": false
+      },
+      "target": "fresh-receipt-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_append_only_gate.py",
+        "tests/test_ci_validate.py",
+        "tests/test_closing_record_pushed_head.py",
+        "tests/test_closure_fixedpoint.py",
+        "tests/test_closure_fixedpoint_refusals.py",
+        "tests/test_closure_runbook.py",
+        "tests/test_final_head_evidence.py",
+        "tests/test_fresh_clone_receipt.py",
+        "tests/test_frozen_base.py",
+        "tests/test_hf_artifacts.py",
+        "tests/test_hf_cross_gzip.py",
+        "tests/test_hf_offline_proof.py",
+        "tests/test_hf_readiness.py",
+        "tests/test_hf_remote_compare.py",
+        "tests/test_receipt_archive.py",
+        "tests/test_rejected_lane_audit.py",
+        "tests/test_release_ordering.py",
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py",
+        "tests/test_v3x_seed521_owner_package.py",
+        "tests/test_w10_adversarial_audit.py"
+      ],
+      "verdict": "passes_in_both"
+    },
+    {
+      "commands": [],
+      "target": "hf-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_append_only_gate.py",
+        "tests/test_ci_validate.py",
+        "tests/test_closing_record_pushed_head.py",
+        "tests/test_closure_fixedpoint.py",
+        "tests/test_closure_fixedpoint_refusals.py",
+        "tests/test_closure_runbook.py",
+        "tests/test_final_head_evidence.py",
+        "tests/test_fresh_clone_receipt.py",
+        "tests/test_frozen_base.py",
+        "tests/test_hf_artifacts.py",
+        "tests/test_hf_cross_gzip.py",
+        "tests/test_hf_offline_proof.py",
+        "tests/test_hf_readiness.py",
+        "tests/test_hf_remote_compare.py",
+        "tests/test_receipt_archive.py",
+        "tests/test_rejected_lane_audit.py",
+        "tests/test_release_ordering.py",
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py",
+        "tests/test_v3x_seed521_owner_package.py",
+        "tests/test_w10_adversarial_audit.py"
+      ],
+      "verdict": "not_run",
+      "why": "a recipe line needs a make or shell variable"
+    },
+    {
+      "commands": [
+        "scripts/hf_cross_gzip.py check"
+      ],
+      "committed": {
+        "exit_code": 0,
+        "says": [
+          "hf-cross-gzip: results/release/hf_cross_gzip.json holds"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "hf-cross-gzip: results/release/hf_cross_gzip.json holds"
+        ],
+        "timed_out": false
+      },
+      "target": "hf-cross-gzip-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_append_only_gate.py",
+        "tests/test_ci_validate.py",
+        "tests/test_closing_record_pushed_head.py",
+        "tests/test_closure_fixedpoint.py",
+        "tests/test_closure_fixedpoint_refusals.py",
+        "tests/test_closure_runbook.py",
+        "tests/test_final_head_evidence.py",
+        "tests/test_fresh_clone_receipt.py",
+        "tests/test_frozen_base.py",
+        "tests/test_hf_artifacts.py",
+        "tests/test_hf_cross_gzip.py",
+        "tests/test_hf_offline_proof.py",
+        "tests/test_hf_readiness.py",
+        "tests/test_hf_remote_compare.py",
+        "tests/test_receipt_archive.py",
+        "tests/test_rejected_lane_audit.py",
+        "tests/test_release_ordering.py",
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py",
+        "tests/test_v3x_seed521_owner_package.py",
+        "tests/test_w10_adversarial_audit.py"
+      ],
+      "verdict": "passes_in_both"
+    },
+    {
+      "commands": [
+        "scripts/hf_offline_proof.py check --rerun"
+      ],
+      "committed": {
+        "exit_code": 0,
+        "says": [
+          "results/release/hf_offline_proof.json: holds and a fresh run of the attack rows gives the same rows"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "results/release/hf_offline_proof.json: holds and a fresh run of the attack rows gives the same rows"
+        ],
+        "timed_out": false
+      },
+      "target": "hf-offline-proof-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_append_only_gate.py",
+        "tests/test_ci_validate.py",
+        "tests/test_closing_record_pushed_head.py",
+        "tests/test_closure_fixedpoint.py",
+        "tests/test_closure_fixedpoint_refusals.py",
+        "tests/test_closure_runbook.py",
+        "tests/test_final_head_evidence.py",
+        "tests/test_fresh_clone_receipt.py",
+        "tests/test_frozen_base.py",
+        "tests/test_hf_artifacts.py",
+        "tests/test_hf_cross_gzip.py",
+        "tests/test_hf_offline_proof.py",
+        "tests/test_hf_readiness.py",
+        "tests/test_hf_remote_compare.py",
+        "tests/test_receipt_archive.py",
+        "tests/test_rejected_lane_audit.py",
+        "tests/test_release_ordering.py",
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py",
+        "tests/test_v3x_seed521_owner_package.py",
+        "tests/test_w10_adversarial_audit.py"
+      ],
+      "verdict": "passes_in_both"
+    },
+    {
+      "commands": [
+        "scripts/release_ordering.py check"
+      ],
+      "committed": {
+        "exit_code": 1,
+        "says": [
+          "release ordering (D107): OPEN; HEAD c51f9cbf88af, source commit 004ea1d8122f",
+          "  index         holds (12 path(s) differ from the source commit)",
+          "  preflight     holds (2 path(s) differ from the source commit)"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 1,
+        "says": [
+          "results/ci/RELEASE_CLOSURE.json: `layer_files_sha256` is not what HEAD gives (the record is about another tree)",
+          "results/ci/RELEASE_CLOSURE.json: `layers_hold` is not what HEAD gives (the record is about another tree)",
+          "results/ci/RELEASE_CLOSURE.json: `order` is not what HEAD gives (the record is about another tree)"
+        ],
+        "timed_out": false
+      },
+      "target": "release-closure-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_append_only_gate.py",
+        "tests/test_ci_validate.py",
+        "tests/test_closing_record_pushed_head.py",
+        "tests/test_closure_fixedpoint.py",
+        "tests/test_closure_fixedpoint_refusals.py",
+        "tests/test_closure_runbook.py",
+        "tests/test_final_head_evidence.py",
+        "tests/test_fresh_clone_receipt.py",
+        "tests/test_frozen_base.py",
+        "tests/test_hf_artifacts.py",
+        "tests/test_hf_cross_gzip.py",
+        "tests/test_hf_offline_proof.py",
+        "tests/test_hf_readiness.py",
+        "tests/test_hf_remote_compare.py",
+        "tests/test_receipt_archive.py",
+        "tests/test_rejected_lane_audit.py",
+        "tests/test_release_ordering.py",
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py",
+        "tests/test_v3x_seed521_owner_package.py",
+        "tests/test_w10_adversarial_audit.py"
+      ],
+      "verdict": "fails_in_both"
+    },
+    {
+      "commands": [
+        "scripts/release_ordering.py invariants"
+      ],
+      "committed": {
+        "exit_code": 0,
+        "says": [
+          "release ordering invariants: ok"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "release ordering invariants: ok"
+        ],
+        "timed_out": false
+      },
+      "target": "release-order-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_append_only_gate.py",
+        "tests/test_ci_validate.py",
+        "tests/test_closing_record_pushed_head.py",
+        "tests/test_closure_fixedpoint.py",
+        "tests/test_closure_fixedpoint_refusals.py",
+        "tests/test_closure_runbook.py",
+        "tests/test_final_head_evidence.py",
+        "tests/test_fresh_clone_receipt.py",
+        "tests/test_frozen_base.py",
+        "tests/test_hf_artifacts.py",
+        "tests/test_hf_cross_gzip.py",
+        "tests/test_hf_offline_proof.py",
+        "tests/test_hf_readiness.py",
+        "tests/test_hf_remote_compare.py",
+        "tests/test_receipt_archive.py",
+        "tests/test_rejected_lane_audit.py",
+        "tests/test_release_ordering.py",
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py",
+        "tests/test_v3x_seed521_owner_package.py",
+        "tests/test_w10_adversarial_audit.py"
+      ],
+      "verdict": "passes_in_both"
+    },
+    {
+      "commands": [
+        "scripts/revenue_field_lineage.py check"
+      ],
+      "committed": {
+        "exit_code": 0,
+        "says": [
+          "revenue-field-lineage-check: ok"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "revenue-field-lineage-check: ok"
+        ],
+        "timed_out": false
+      },
+      "target": "revenue-field-lineage-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_revenue_field_lineage.py"
+      ],
+      "verdict": "passes_in_both"
+    },
+    {
+      "commands": [
+        "scripts/v3x_seed521_owner_package.py check"
+      ],
+      "committed": {
+        "exit_code": 0,
+        "says": [
+          "seed521 owner package: ok (awaiting_owner_decision)"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "seed521 owner package: ok (awaiting_owner_decision)"
+        ],
+        "timed_out": false
+      },
+      "target": "seed521-owner-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_v3x_seed521_owner_package.py"
+      ],
+      "verdict": "passes_in_both"
+    },
+    {
+      "commands": [
+        "scripts/skip_profile.py --check"
+      ],
+      "committed": {
+        "exit_code": 0,
+        "says": [
+          "skip profile: ok (32 sites each reach a test; 27 of 27 recorded skips of 29 receipts are tests their site reaches, 0 not decidable in this clone; 1 replay record(s) consistent with their receipts)"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 1,
+        "says": [
+          "results/ci/skip_profile/README.md: not the rendering of the records and receipts (make skip-profile-render)"
+        ],
+        "timed_out": false
+      },
+      "target": "skip-profile-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_skip_profile.py"
+      ],
+      "verdict": "flips_to_fail"
+    },
+    {
+      "commands": [
+        "scripts/skip_reconciliation.py --check"
+      ],
+      "committed": {
+        "exit_code": 0,
+        "says": [
+          "skip reconciliation: ok (32 sites declared; archive rendering current; slot explained)"
+        ],
+        "timed_out": false
+      },
+      "replaced": {
+        "exit_code": 0,
+        "says": [
+          "skip reconciliation: ok (32 sites declared; archive rendering current; slot explained)"
+        ],
+        "timed_out": false
+      },
+      "target": "skip-reconcile-check",
+      "tier_tests_that_reach_it": [
+        "tests/test_skip_execution_cover.py",
+        "tests/test_skip_profile.py",
+        "tests/test_skip_reconciliation.py"
+      ],
+      "verdict": "passes_in_both"
+    }
+  ],
+  "gates_selected": null,
+  "limits": [
+    "The clones are made from this repository's objects and have it as their only remote; a gate that asks origin is answered by that stand-in, the same in both clones.",
+    "Only the slot files are replaced. The other files a closing commit writes (the closing record, the outcome, a ledger row) stay as the commit has them.",
+    "A gate is read by its exit code. `says` is the first lines it printed, kept to show which file it names.",
+    "The gates are make targets with `check` in their name. A test that reads the slot and has no such target is not among them; the tier runs it."
+  ],
+  "same_contents_outside_results_ci": true,
+  "schema": "malha-slot-guard-experiment/1",
+  "slot": [
+    {
+      "blob_at_commit": "bc86728dbe53aa5944bf6f266b10fe8e823688d2",
+      "blob_at_slot_from": "4c025406d3c97637a1cad5e5f70b280820734b2e",
+      "file": "results/ci/validation_receipt.json",
+      "replaced": true
+    },
+    {
+      "blob_at_commit": "02956781695bfe8817b85a5efd9d605e6d583ddc",
+      "blob_at_slot_from": "ba78d95d7237346c5fa7ff1e4888c0f1f6503edc",
+      "file": "results/ci/github_actions_receipt.json",
+      "replaced": true
+    },
+    {
+      "blob_at_commit": "3f0458562320e56c121f7a598a39b0c8c3bfb454",
+      "blob_at_slot_from": "bdbe9b7ba70621af57e648a646efe07c2885f475",
+      "file": "results/ci/github_actions_full_receipt.json",
+      "replaced": true
+    },
+    {
+      "blob_at_commit": "45d7c465cd71f62184c2c3a7e6bf761ecd02b757",
+      "blob_at_slot_from": "67ac36d887b4406bd787b81dac4501645afa41b7",
+      "file": "results/ci/github_observation.json",
+      "replaced": true
+    },
+    {
+      "blob_at_commit": "c5eff5238a2bcf43b4b7bffac5b004510a1429a1",
+      "blob_at_slot_from": "812fcb6f469fd9ac96bd0b825497878604a3b044",
+      "file": "results/ci/fresh_clone_run.json",
+      "replaced": true
+    }
+  ],
+  "slot_from": "4a2db80b694dd805957937721182a8b0f09c7719",
+  "tier_at_commit": [
+    "tests/test_append_only_gate.py",
+    "tests/test_ci_validate.py",
+    "tests/test_closing_record_pushed_head.py",
+    "tests/test_closure_fixedpoint.py",
+    "tests/test_closure_fixedpoint_refusals.py",
+    "tests/test_closure_runbook.py",
+    "tests/test_final_head_evidence.py",
+    "tests/test_fresh_clone_receipt.py",
+    "tests/test_frozen_base.py",
+    "tests/test_hf_artifacts.py",
+    "tests/test_hf_cross_gzip.py",
+    "tests/test_hf_offline_proof.py",
+    "tests/test_hf_readiness.py",
+    "tests/test_hf_remote_compare.py",
+    "tests/test_receipt_archive.py",
+    "tests/test_rejected_lane_audit.py",
+    "tests/test_release_ordering.py",
+    "tests/test_revenue_field_lineage.py",
+    "tests/test_skip_execution_cover.py",
+    "tests/test_skip_profile.py",
+    "tests/test_skip_reconciliation.py",
+    "tests/test_v3x_seed521_owner_package.py",
+    "tests/test_w10_adversarial_audit.py"
+  ],
+  "tools": {
+    "git": "git version 2.56.0",
+    "python": "CPython 3.15.2"
+  },
+  "tree_walkers_outside_the_tier_at_commit": [
+    "tests/test_arxiv_package.py",
+    "tests/test_determinism.py",
+    "tests/test_env_v2.py",
+    "tests/test_floors.py",
+    "tests/test_floors_ocr.py",
+    "tests/test_floors_vlm.py",
+    "tests/test_generator_realism.py",
+    "tests/test_generator_v22.py",
+    "tests/test_generator_v22_design.py",
+    "tests/test_generator_v22_subtle.py",
+    "tests/test_h5_date_floor_disclosure.py",
+    "tests/test_h5_depth_rebuild_chain.py",
+    "tests/test_h5_guard_sensitivity.py",
+    "tests/test_isolation.py",
+    "tests/test_ledger.py",
+    "tests/test_legacy_seed521_diagnosis.py",
+    "tests/test_ocr_rules.py",
+    "tests/test_oracle_gate.py",
+    "tests/test_paper_date_line.py",
+    "tests/test_paper_preflight.py",
+    "tests/test_posthoc_date_floor.py",
+    "tests/test_posthoc_h5_counterfactual.py",
+    "tests/test_posthoc_oracle_converse.py",
+    "tests/test_posthoc_positional.py",
+    "tests/test_posthoc_revenue_base.py",
+    "tests/test_posthoc_revenue_field.py",
+    "tests/test_prereg_v3_closure.py",
+    "tests/test_prereg_v3_execution_certificate.py",
+    "tests/test_prereg_v3_execution_pack.py",
+    "tests/test_prereg_v3_integration.py",
+    "tests/test_prereg_v3_owner_package.py",
+    "tests/test_prereg_v3_proof.py",
+    "tests/test_release_gate.py",
+    "tests/test_release_packaging.py",
+    "tests/test_repro_tooling.py",
+    "tests/test_revenue_field_decision_analysis.py",
+    "tests/test_scans.py",
+    "tests/test_sped_render.py",
+    "tests/test_sql_index.py",
+    "tests/test_v21_typed_figures.py",
+    "tests/test_v22_analysis_scripts.py",
+    "tests/test_v22_fp_blind_view.py",
+    "tests/test_v22_fp_blinding.py",
+    "tests/test_v22_fp_instrument.py",
+    "tests/test_v22_fp_protocol.py",
+    "tests/test_v22_frontier_posthoc.py",
+    "tests/test_v22_missing_cells.py",
+    "tests/test_v22_missing_cells_e2e.py",
+    "tests/test_v22_missing_cells_measured.py",
+    "tests/test_v22_missing_cells_quota.py",
+    "tests/test_v22_posthoc_digest.py",
+    "tests/test_v22_robustness.py",
+    "tests/test_v22_runner.py",
+    "tests/test_v22_table_writers.py",
+    "tests/test_v3_coverage_design.py",
+    "tests/test_v3_overlay_harness.py",
+    "tests/test_v3_seed521_design.py",
+    "tests/test_v3x_adoption_anchor.py",
+    "tests/test_v3x_adoption_lineage.py",
+    "tests/test_v3x_migration_check.py",
+    "tests/test_v3x_seed521_overlay.py",
+    "tests/test_v3x_seed521_postanchor.py",
+    "tests/test_window_tie_semantics.py",
+    "tests/test_writer_atomicity.py"
+  ],
+  "what": "the slot files of one commit replaced by those of another in a scratch clone, as one commit, and every `*check*` make target whose program reaches results/ci/ run in both clones; about the commits named, not about HEAD; not a validation run"
+}

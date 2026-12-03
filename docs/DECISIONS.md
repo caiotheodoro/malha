@@ -13679,3 +13679,36 @@ of `closure-verify`; withdrawing D185 restores the earlier wording and needs the
 the order of wave 11 on its own branch again, delete the row of
 `CLOSING_BRANCH`; the runbook then refuses this branch for that wave. Every
 reversal outside `results/ci/` restarts the D107 order.
+
+## D187 — wave-12 integration, found by the closing order: three tables of the paper allow a float page, because the paper preflight refused the log of the merged source; no word or number of the paper changes (2026-12-03)
+
+Post-freeze entry, post hoc. No frozen file is edited and no registered
+point, interval, decision or status changes. Numbers are not repeated here.
+
+- **What failed.** Walk 2 of the closing order of wave 11 (D186) reached
+  step `preflight` and `make paper-preflight` exited non-zero on one check:
+  the log of the paper build holds a LaTeX warning. The warning is that a
+  text page contains only floats. The captions D185 lengthened put three
+  consecutive tables of the v2 results section (the primary grid, the
+  paired contrasts and the H1 sensitivity grid) alone on a page. The lane
+  did not build the paper, and the integration's rebuild of the PDFs before
+  the walk did not read the log for warnings; `scripts/check_paper_layout.py`
+  does not look for this one. The failed step is row 7 of
+  `results/ci/walks/w11.jsonl` and stays.
+- **What was changed.** In `paper/malha.tex` those three tables have the
+  placement `[!htbp]` where they had `[!htb]`, which lets LaTeX set them
+  as a float page. No sentence, caption, number, label or order changes.
+  `paper/malha.pdf` and `paper/malha_v22_draft.pdf` were rebuilt and are
+  the same number of pages as before; `paper/arxiv/MANIFEST.json` was
+  rebuilt. The preflight script and its checks are unchanged.
+- **What it costs.** `paper/malha.tex` is source: the walk that failed is
+  over other contents, and the order is walked again from its first step
+  as the next walk of the same ledger.
+- **One earlier call of walk 2 was refused at `index`** (row 6): the
+  upload plan names the source commit, which was not on the remote. The
+  branch was pushed at that commit and the call repeated. That is the order
+  working as written; it is noted because the row is in the ledger.
+
+Reversal clause: restore `[!htb]` on the three tables; `make
+paper-preflight-check` then fails on the warning. Any reversal restarts the
+D107 order.

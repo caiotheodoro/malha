@@ -148,11 +148,22 @@ identifier; the generated sentence of `docs/PREREG_V3_TAG_RUNBOOK.md`
 follows. No tag was created in this clone, none pushed. The push verdict
 of the closure is what it was.
 
+A second thing, found by the closing order itself (walk 2, step
+`preflight`; the failure is a row of the ledger). The longer captions of
+D185 left three consecutive tables of the v2 results section alone on a
+page, and pdfLaTeX warned that a text page holds only floats;
+`make paper-preflight` refuses a log with a warning. The three tables now
+allow a float page (`[!htbp]` where they had `[!htb]`); no word, number,
+caption or order of the paper changes. Both PDFs and the arXiv manifest
+were rebuilt, and the order restarted as a new walk. D187 records it. The
+preflight check is unchanged.
+
 Otherwise nothing: the gates named in section 6 passed on the merged tree
 with no declared-site list grown, no allowlist entry added and no test
-edited beyond the one named in section 2. Anything found later, in the
-fresh clone or on the hosted workflow, is a row of the closing ledger and a
-commit after this one, and restarts the order if it touches source.
+edited beyond the one named in section 2. Anything found after the commit
+that last changes this report, in the fresh clone or on the hosted workflow,
+is a row of the closing ledger and a later commit, and restarts the order if
+it touches source.
 
 ## 5. `prereg-v3` and the owner's items
 

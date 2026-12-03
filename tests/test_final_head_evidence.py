@@ -606,7 +606,9 @@ def test_a_pending_pin_whose_slot_does_not_reconcile_fails(tmp_path, monkeypatch
 
 
 def test_an_archived_wave_without_a_pin_fails(tmp_path, monkeypatch):
-    later = f"w{max(fh.wave_number(w) for w in fh.FINAL_HEADS) + 1}"
+    # past every pin: a wave pinned as a red pushed head has a pin too (D166), and
+    # final_head_tests.py holds it to being stored as red
+    later = f"w{max(fh.wave_number(w) for w in {**fh.FINAL_HEADS, **fh.red_pins()}) + 1}"
     archive = {**fh.archived_waves(), later: {"branch": "b", "integrated_head": "2" * 40}}
     found = fh.coverage_problems(archive)
     assert len(found) == 1 and found[0].startswith(f"{later} is archived and has no pinned")

@@ -10,6 +10,8 @@
         ci-receipt ci-receipt-check ci-observe \
         ci-receipt-check-all ci-fetch ci-archive-check ci-archive-status \
         ci-final-head ci-final-head-check ci-final-head-dry-run \
+        final-head-tests-run final-head-tests-observe final-head-tests-gate final-head-tests \
+        final-head-tests-dry-run final-head-tests-check \
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         fresh-receipt fresh-receipt-check \
@@ -427,7 +429,7 @@ closure-plan:  ## D133: where HEAD stands in the D107 closing order, step by ste
 closure-run:  ## D133: walk the D107 closing order from where HEAD stands until closed (0), refused (2) or blocked on a push, a token or a hosted run (3); one commit per step, of that step's paths only; resumable; CLOSURE_FLAGS=--push lets it push
 	uv run python results/ci/closure_runbook.py run --apply $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
-closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, the wave's closing record); reads only
+closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, final-head-tests-gate since D166, the wave's closing record); reads only
 	uv run python results/ci/closure_runbook.py verify $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
 
 CLOSURE_SESSION ?=
@@ -475,6 +477,25 @@ ci-final-head:  ## D145: read the pinned hosted run of the last pushed commit of
 
 ci-final-head-check:  ## D145: the stored hosted run of each pinned final head is green, is of that commit, its receipts are the stored bytes and reconcile with the slot receipts of that commit, whose own commit differs from it under results/ci/ only; from the stored files and git, no network. D157: a step of the extended and full tiers; a pinned run that is not stored is reported as pending while its wave is not archived and fails once it is (STRICT=1: fails while pending too); an archived wave from wave 8 on without a pin fails
 	@uv run python results/ci/final_head_evidence.py check $(if $(STRICT),--require-stored,)
+	@uv run python results/ci/final_head_tests.py check $(if $(STRICT),--require-stored,)
+
+final-head-tests-run:  ## D166: the whole suite at HEAD (the command of the `test` step), refused unless the tree is HEAD in every path, results/ci/ included; appends a row to <git dir>/final-head-tests/<commit>.jsonl; exit 0 green, 1 red, 2 refused. Long: run it once, after the last commit of the closing order and before `make closure-verify`
+	@uv run python results/ci/final_head_tests.py run
+
+final-head-tests-observe:  ## D166: the hosted run of HEAD and the receipts its jobs uploaded, as a row in the git directory (needs GITHUB_TOKEN; exit 0 green, 1 red, 2 refused, 3 without a token or while the run has not ended)
+	@uv run python results/ci/final_head_tests.py observe
+
+final-head-tests-gate:  ## D166: the last full run of the test tier recorded for exactly HEAD is green, the tree is that commit, and it collected what the slot receipts about these contents collected; reads only; a gate of `make closure-verify`; exit 0 or 2
+	@uv run python results/ci/final_head_tests.py gate
+
+final-head-tests:  ## D166: read the pinned hosted run of the last pushed commit of FINAL_HEAD_WAVE once and, when it did not end green, store it as red with its receipts under results/ci/final_head_tests/<wave>/; all or nothing: refuses a run of another commit, a moved branch, a run that has not ended, receipts of another commit, and a green run (needs GITHUB_TOKEN; exit 3 without one, 2 when refused)
+	@uv run python results/ci/final_head_tests.py fetch --wave $(FINAL_HEAD_WAVE)
+
+final-head-tests-dry-run:  ## D166: every request and every rule of final-head-tests for FINAL_HEAD_WAVE, printing what would be stored; writes nothing (needs GITHUB_TOKEN)
+	@uv run python results/ci/final_head_tests.py fetch --wave $(FINAL_HEAD_WAVE) --dry-run
+
+final-head-tests-check:  ## D166: every archived wave from wave 8 on has its pushed head either green and stored by D145 with receipts of that commit itself, or red, stored and named in a decision entry, never both and never neither; a red pin that is not stored is pending while its wave is open (STRICT=1: fails); from the stored files and git, no network. Also the second command of ci-final-head-check, so a step of the extended and full tiers
+	@uv run python results/ci/final_head_tests.py check $(if $(STRICT),--require-stored,)
 
 ci-final-head-dry-run:  ## D157: every request and every rule of ci-final-head for FINAL_HEAD_WAVE, printing what would be stored; writes nothing and replaces nothing (needs GITHUB_TOKEN; exit 3 without one, 2 when refused)
 	@uv run python results/ci/final_head_evidence.py fetch --wave $(FINAL_HEAD_WAVE) --dry-run

@@ -432,7 +432,10 @@ def advance(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, *, e
 
 
 VERIFY = (["make", "release-closure-check"], ["make", "ci-receipt-check-all"],
-          ["make", "fresh-receipt-check"], ["make", "ci-archive-check"])
+          ["make", "fresh-receipt-check"], ["make", "ci-archive-check"],
+          # D166: the gates above compare content hashes without results/ci/, and the suite
+          # reads that directory; a run of the test tier recorded for HEAD itself is green
+          ["make", "final-head-tests-gate"])
 
 
 def verify(repo: Path = ROOT, wave: str = "w8", runner=default_runner, out=print) -> int:

@@ -840,6 +840,12 @@ def render(doc: dict) -> str:
                 f"{_ci(n['ci95'])} | {p} | {_f(n['companion_point'])} | "
                 f"{_yn(e['decisions'] == base[h]['decisions'] and e['verdict'] == base[h]['verdict'])} | "
                 f"{_yn(e['numbers'] == base[h]['numbers'])} |")
+    L += ["", "Decisions that differ from `S0_committed` (the verdict is in the table):", ""]
+    moved = [f"- {h}, `{sc}`: `{k}` {json.dumps(base[h]['decisions'][k])} -> "
+             f"{json.dumps(reg[sc]['hypotheses'][h]['decisions'][k])}"
+             for h in base for sc in SCENARIOS for k in base[h]["decisions"]
+             if reg[sc]["hypotheses"][h]["decisions"][k] != base[h]["decisions"][k]]
+    L += moved or ["- none"]
     L += ["", ("The committed record's own reading without the worlds where the guard "
           "failed (`excluding_oracle_failed_worlds`, post hoc, D054), for comparison:"), "",
           "| Hypothesis | Seeds excluded | Point | CI 95% | Decision |", "|---|---|---|---|---|"]

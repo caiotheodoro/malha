@@ -345,8 +345,148 @@ def test_an_altered_record_is_refused(attack):
 
 def test_the_rendering_is_generated_and_types_no_figure():
     text = (ROOT / P.RENDERING).read_text()
-    assert text == P.render(RECORDS, P.all_receipts())
+    assert text == P.render(RECORDS, P.rendered_receipts())
     assert "NO |" not in text
+
+
+# ------------------------------------------------------------------ the slot (D166)
+# The wave-10 head was pushed with the rendering stale: it listed the receipts of the top-level
+# slot, and the closing order replaced them after the receipts of that head were written. These
+# tests move the slot the way the order does, in a copy of results/ci/, and hold the file still.
+CI_DIR = S.CI_DIR
+SLOT_STALE = "not the rendering of the records and the archived receipts"
+
+
+def _ci_copy(tmp_path: Path) -> Path:
+    """A root holding a copy of results/ci/ and nothing else. It is not a git repository, so
+    the gate there decides what the files decide and counts the rest as not decidable."""
+    import shutil
+    shutil.copytree(ROOT / CI_DIR, tmp_path / CI_DIR)
+    return tmp_path
+
+
+def _archive_of(rec: dict) -> Path:
+    """The archive directory that holds the receipts run on the record's commit."""
+    dirs = {(ROOT / r["file"]).parent for r in P.rendered_receipts() if r["commit"] == rec["commit"]}
+    assert len(dirs) == 1
+    return dirs.pop()
+
+
+def _slot_as_before_the_walk(root: Path, rec: dict) -> None:
+    """The slot holds byte copies of the archived receipts of the replayed commit: what the
+    tree held when the record was made, before a closing order ran."""
+    for name in (*S.RECEIPT_NAMES, S.FRESH_RECORD):
+        (root / CI_DIR / name).write_bytes((_archive_of(rec) / name).read_bytes())
+
+
+def _slot_stale_lines(root: Path) -> list[str]:
+    return [b for b in P.check(root)[0] if SLOT_STALE in b]
+
+
+def test_the_rendering_lists_no_receipt_of_the_slot():
+    slot = {r["file"] for r in (S.load_receipt(p) for p in S.slot_receipts())}
+    listed = {r["file"] for r in P.rendered_receipts()}
+    assert slot and listed and not slot & listed
+    assert all(f.count("/") >= 3 for f in listed)                   # results/ci/<wave>/...
+    assert {r["file"] for r in P.all_receipts()} == slot | listed    # the gate reads both
+    text = (ROOT / P.RENDERING).read_text()
+    for f in slot:
+        assert f"`{f}`" not in text
+    assert P.SLOT_DECISION in text
+
+
+def test_the_committed_rendering_holds_before_and_after_the_closing_order_moves_the_slot(tmp_path):
+    root, rec = _ci_copy(tmp_path), RECORDS[0]
+    committed = (ROOT / P.RENDERING).read_bytes()
+    # after the order: the slot of this tree, whatever it is about
+    assert P.check(root)[0] == []
+    # before the order: the slot is the replayed commit's receipts
+    _slot_as_before_the_walk(root, rec)
+    slot_then = [r for r in P.all_receipts(root) if r["file"].count("/") == 2]
+    assert slot_then and all(r["commit"] == rec["commit"] for r in slot_then)
+    assert P.check(root)[0] == []
+    # no slot at all
+    for name in S.RECEIPT_NAMES:
+        (root / CI_DIR / name).unlink()
+    assert _slot_stale_lines(root) == []
+    assert (root / P.RENDERING).read_bytes() == committed          # the same bytes in all three
+
+
+def test_a_rendering_that_lists_the_slot_is_refused_whatever_the_slot_holds(tmp_path):
+    """The negative control: the file as it was first written, which is what went stale."""
+    root, rec = _ci_copy(tmp_path), RECORDS[0]
+    _slot_as_before_the_walk(root, rec)
+    with_slot = P.render(RECORDS, P.all_receipts(root))
+    assert with_slot != P.render(RECORDS, P.rendered_receipts(root))
+    slot_rows = [ln for ln in with_slot.splitlines()
+                 if any(ln.startswith(f"| `{CI_DIR}/{n}`") for n in S.RECEIPT_NAMES)]
+    assert len(slot_rows) == len(S.RECEIPT_NAMES)
+    (root / P.RENDERING).write_text(with_slot)
+    assert len(_slot_stale_lines(root)) == 1                        # with the slot it was rendered from
+    # the closing order replaces the slot: the rows are now of no receipt, and it is refused still
+    for name in (*S.RECEIPT_NAMES, S.FRESH_RECORD):
+        (root / CI_DIR / name).write_bytes((ROOT / CI_DIR / name).read_bytes())
+    assert len(_slot_stale_lines(root)) == 1
+    # rendered again, the head passes, and the file is the committed one
+    P.write_rendering(root)
+    assert P.check(root)[0] == []
+    assert (root / P.RENDERING).read_bytes() == (ROOT / P.RENDERING).read_bytes()
+
+
+@pytest.mark.parametrize("attack", ["drop_a_row", "add_a_slot_row", "drop_the_slot_sentence", "empty", "absent"])
+def test_a_stale_rendering_is_refused_and_rendering_it_again_passes(tmp_path, attack):
+    root = _ci_copy(tmp_path)
+    f = root / P.RENDERING
+    lines = f.read_text().splitlines(keepends=True)
+    rows = [i for i, ln in enumerate(lines) if ln.startswith(f"| `{CI_DIR}/")]
+    assert rows and P.check(root)[0] == []
+    if attack == "drop_a_row":
+        del lines[rows[0]]
+    elif attack == "add_a_slot_row":
+        archived = lines[rows[0]].split("`")[1]
+        lines.insert(rows[0], lines[rows[0]].replace(archived, f"{CI_DIR}/{Path(archived).name}"))
+    elif attack == "drop_the_slot_sentence":
+        lines = [ln for ln in lines if not ln.startswith("- The top-level slot")]
+    elif attack == "empty":
+        lines = []
+    if attack == "absent":
+        f.unlink()
+    else:
+        f.write_text("".join(lines))
+    assert len(_slot_stale_lines(root)) == 1
+    P.write_rendering(root)
+    assert P.check(root)[0] == []
+
+
+def test_a_slot_receipt_of_a_replayed_commit_is_still_held_to_the_record(tmp_path):
+    """Not listing the slot is not leaving it unread: a hosted receipt in the slot, run on the
+    replayed commit, that records a skip its profile did not is refused, and the file is current."""
+    root, rec = _ci_copy(tmp_path), RECORDS[0]
+    _slot_as_before_the_walk(root, rec)
+    assert P.check(root)[0] == []
+    local = json.loads((root / CI_DIR / "validation_receipt.json").read_text())
+    extra = next(s for s in local["steps"] if s.get("step") == "test")["tests"]["skipped"][0]
+    f = root / CI_DIR / "github_actions_receipt.json"
+    hosted = json.loads(f.read_text())
+    next(s for s in hosted["steps"] if s.get("step") == "test")["tests"]["skipped"].append(extra)
+    f.write_text(json.dumps(hosted))
+    bad = P.check(root)[0]
+    assert len(bad) == 1 and f"`{CI_DIR}/github_actions_receipt.json`" in bad[0] and SLOT_STALE not in bad[0]
+
+
+def test_the_gates_of_a_closed_head_include_this_one_and_a_stale_rendering_refuses_the_head():
+    spec = importlib.util.spec_from_file_location("closure_runbook_for_skip_profile",
+                                                  ROOT / "results/ci/closure_runbook.py")
+    rb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rb)
+    gate = ["make", "skip-profile-check"]
+    assert gate in [list(c) for c in rb.VERIFY]
+    ran, said = [], []
+    assert rb.verify(ROOT, "w0", runner=lambda cmd, repo: ran.append(cmd) or 0, out=said.append) == rb.OK
+    assert gate in ran and "FAILED" not in " ".join(said)
+    said.clear()
+    assert rb.verify(ROOT, "w0", runner=lambda cmd, repo: int(cmd == gate), out=said.append) == rb.REFUSED
+    assert said == ["closure runbook: verify: FAILED `make skip-profile-check`"]
 
 
 def test_the_makefile_has_the_targets_and_the_script_changes_no_receipt():

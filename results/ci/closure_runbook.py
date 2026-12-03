@@ -431,8 +431,14 @@ def advance(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, *, e
             return OK if after["next"] is None else OPEN
 
 
+# The last entry is not a gate of the closure itself (D166): it is the one committed file under
+# results/ci/ that a test of the suite compares with other files of results/ci/. The steps after
+# the receipts change results/ci/ only, so no receipt ran the suite on what they left; the wave-10
+# head was pushed closed with that file stale and its hosted run failed on it. The check runs no
+# test and builds no clone.
 VERIFY = (["make", "release-closure-check"], ["make", "ci-receipt-check-all"],
-          ["make", "fresh-receipt-check"], ["make", "ci-archive-check"])
+          ["make", "fresh-receipt-check"], ["make", "ci-archive-check"],
+          ["make", "skip-profile-check"])
 
 
 def verify(repo: Path = ROOT, wave: str = "w8", runner=default_runner, out=print) -> int:

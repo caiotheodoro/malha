@@ -12680,3 +12680,154 @@ holds a row with `left_in_slot` or `carried` is still read by the older
 script, which ignores both; an outcome rendered with them is then no longer
 the rendering and is rendered again. The reversal of the tests, the runbook
 section and this entry touches source and restarts the D107 order.
+||||||| bdb6ac6ef
+
+
+## D178 (wave-12 lane `final-head-evidence-atomicity`) — POST HOC: the evidence of a closed head is read as one graph from the objects of the commit; a receipt is evidence of the head only when the commit it names is the head or an ancestor, has the hash the receipt states, and every commit after it changes nothing but the files the closing order writes; the closed heads of waves 8, 9 and 10 hold, wave 5 does not and stays recorded as not holding; `closure-verify` asks for it at HEAD (2026-12-03)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, not `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md` or a
+`PRE-REGISTRATION` file, and no sealed result input. No step is added to or
+removed from a tier of `scripts/ci_validate.py`. No receipt, closing record,
+ledger, outcome, archive entry or stored final-head run is rewritten. No
+number in the paper or the README changes. The wave-11 head is not closed
+by this lane (wave-11 verifier report, B1): that is a resumed walk of the
+integrator, not a source change.
+
+**What was attacked.** The D107 order runs the receipts on one commit and
+then adds commits, so a closed head always cites evidence of an ancestor.
+Every closing gate accepts that through one comparison, the hash of the
+tracked tree without `results/ci/` (D080). Reading the gates
+(`scripts/ci_validate.py` `receipt_problems`, `scripts/release_ordering.py`,
+`results/ci/closure_runbook.py`, `results/ci/closure_fixedpoint.py`) for
+what that comparison leaves open:
+
+1. *Which commit.* No gate asked whether the commit a receipt names exists,
+   is in the history of the head, or has the contents the receipt's own hash
+   field states. A receipt run on another line of history with equal
+   contents outside `results/ci/`, and a receipt that names one commit and
+   carries the hash of another, are both green and "about the head".
+2. *What was committed in between.* `results/ci/` holds programs,
+   renderings, archives and records that validation steps and the suite read
+   (D166, D167). The hash leaves all of it out. A commit after the receipts
+   that changes any of it is invisible to every hash gate. D167 runs the
+   tests that can read the directory and D168 asks for a run of the suite at
+   the head; neither names the bytes that moved, and the other steps of a
+   tier are not run again at the head.
+3. *Whether the pieces are about each other.* The fresh-clone record, the
+   observation, the ledger row and the step-5 record each name other files
+   by hash. Each is held by a different program, at HEAD, from the working
+   tree; none reads them together from the objects of a commit.
+
+Each is reproduced in a scratch repository in
+`tests/test_evidence_atomicity.py`, with the assertion that the receipts
+are green by `receipt_problems` where that is the point.
+
+**The rule.** Evidence run on a commit R is evidence of a head H when R is H
+or an ancestor of H, the hash R's receipt states is the hash of R and of H,
+and every commit after R up to H has one parent and changes only the
+closing writes of the wave: the three receipts, the observation, the
+fresh-clone record, the closing record, the outcome, the ledger, failed
+evidence of the wave's walks, and the step-5 record with its rendering.
+Judged per commit, so a change that is changed back is still a change. Then
+the bytes that differ between the tree a step ran on and the head are
+exactly the files the order writes, and what reads those is what D167 and
+D168 hold. A commit in between that touches any other path means the
+receipts are run again.
+
+`results/ci/evidence_atomicity.py` holds it, with ten rules named in the
+file (`RULES`), reading git objects of the commit only:
+
+- `run_commit_known`, `run_commit_on_history`,
+  `receipt_hash_is_of_its_commit`, `closing_writes_only`: the rule above.
+- `fresh_run_binds_local`, `observation_binds_hosted`, `ledger_binds_slot`,
+  `closure_names_evidence`, `evidence_present`: the pieces name each other
+  by bytes, commit and run. Parts of these repeat, from the objects, what
+  `scripts/fresh_clone_receipt.py`, `results/ci/closure_fixedpoint.py` and
+  `make release-closure-check` hold at HEAD from the working tree; that the
+  observation read the branch at the commit the hosted receipts name, with
+  a successful run, was held nowhere.
+- `entry_precedes_runs`: the pushed-head entry of the ledger's last walk is
+  a strict ancestor of every run commit and has the head's contents, so the
+  receipts were run on a commit that carries the entry (D141).
+
+Receipts may name different commits: a row written to the ledger between
+the push and the local run moves HEAD and not origin. That is reported
+(`distinct_run_commits`) and is not a failure, because each run commit is
+held to the rule on its own.
+
+**The graph.** `GRAPH` in the script states which piece depends on which,
+how, and who holds the dependency: a rule above or a named function of
+another program. `--check` fails on an edge whose holder does not exist, on
+a rule that holds no edge, on a cycle, and on a piece that depends on one a
+later step of `closure_fixedpoint.ORDER` writes. `make
+evidence-atomicity-graph` prints it.
+
+**What the closed heads show.** `results/ci/evidence_atomicity/` (generated;
+`make evidence-atomicity-check` renders it again from git) reads every wave
+`results/ci/INDEX.json` holds as archived and closed, at its integrated
+head. The verdicts and the commits are in that file, not typed here. In
+words: the heads of waves 8, 9 and 10 are atomic; wave 5 is `not_atomic` on
+`closing_writes_only`, because the commit that added its receipts also
+changed `results/ci/closing_record.py` and archived wave 4, which was the
+practice before the runbook (D133); wave 7 is `not_read`, because it was
+closed after the fact and the slot at its integrated head is not its own.
+The wave-5 state is recorded and nothing is repaired: its receipts and its
+record are history. The wave-10 head being atomic and red at once is the
+point of D166 to D168 and is consistent with this entry: every byte that
+moved after its receipts was a closing write, and a rendering that read
+the slot went stale. This rule would not have caught that; the commit that
+repaired the rendering on top of that head is one it does refuse as a
+commit of the order (a test reads that commit where the clone holds it).
+
+**Wiring.** `make evidence-atomicity-gate` reads HEAD for the open wave and
+is an entry of `VERIFY` in `results/ci/closure_runbook.py`, before
+`final-head-tests-gate`: `make closure-verify` no longer passes at a head
+whose receipts name a commit off its history, carry another commit's hash,
+or are followed by a commit that is not a closing write. It refuses a
+working tree that differs from HEAD under `results/ci/`. It is not a step
+of a tier and is not run by the hosted jobs; `make
+evidence-atomicity-check` does not depend on the slot or on HEAD's wave.
+
+**For the integration.** After a wave is archived, `make
+evidence-atomicity-write` and commit `results/ci/evidence_atomicity/`
+before the walk (it is under `results/ci/` and is not a closing write, so
+a walk that rendered it after the receipts would fail its own gate).
+Anything else under `results/ci/` that must change is committed before the
+commit the receipts are run on. The wave-11 walk as it stands is
+compatible: nothing is committed after the pushed-head entry commit yet,
+and the next call writes a ledger row, which is a closing write.
+
+**What was checked in the lane, and what was not.**
+`tests/test_evidence_atomicity.py`, the whole file, and the tests of
+`tests/test_closure_runbook.py`, `tests/test_slot_guard.py` and
+`tests/test_final_head_tests.py` selected by name for the `VERIFY` list and
+the gates; `scripts/slot_guard.py --check` and `scripts/skip_profile.py
+--check` (the new test file names `results/ci/` and is in the D167 tier by
+the static rule); `ruff` on the test file; `evidence_atomicity.py --check`.
+Not run, by the rule of the worker phase: the whole suite, `make validate`,
+any tier of `scripts/ci_validate.py`, `make writers-check`, the frozen,
+provenance and privacy gates as make targets, `make slot-tier`, the D107
+order. The gate has not been run on a real closed open-wave head, since
+none exists: at this lane's HEAD it refuses, as every closing gate does.
+Not done: the script is not registered with `make writers-check`; the
+decision-range macro, the tag statement and the PDFs are not rebuilt (the
+integration rebuilds what carries the number); `results/ci/README.md` does
+not mention the new directory.
+
+The number of this entry appears in `results/ci/evidence_atomicity.py`
+(`DECISION`, the docstring), `results/ci/evidence_atomicity/` (generated),
+`results/ci/closure_runbook.py`, the `Makefile`, `docs/CI-COVERAGE.md`,
+`docs/RELEASE_ORDERING.md` and `tests/test_evidence_atomicity.py`; an
+integration that renumbers it changes those and runs `make
+evidence-atomicity-write`.
+
+Reversal clause: to withdraw the gate, remove `["make",
+"evidence-atomicity-gate"]` and its comment from `VERIFY` in
+`results/ci/closure_runbook.py`; the gates are then those of D168. To
+withdraw the whole, also remove `results/ci/evidence_atomicity.py`,
+`results/ci/evidence_atomicity/`, the four `evidence-atomicity-*` targets
+of the `Makefile` and `tests/test_evidence_atomicity.py`. The record is a
+reading of git and is not evidence of any run; deleting it loses nothing
+that git does not give again. A reversal outside `results/ci/` restarts
+the D107 order.

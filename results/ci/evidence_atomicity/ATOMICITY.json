@@ -1,0 +1,265 @@
+{
+ "closing_writes": "the three receipts, the observation, the fresh-clone record, the closing record, the outcome, the ledger and failed evidence of the wave's walks, and the step-5 record with its rendering",
+ "decision": "D178",
+ "is_not": "a receipt, a validation of any tree, or a statement about the open wave",
+ "rules": {
+  "closing_writes_only": "every commit after a run commit, up to the head, has one parent and changes only the closing writes of the wave",
+  "closure_names_evidence": "the step-5 record says closed and names every other file of the evidence by its bytes",
+  "entry_precedes_runs": "the pushed-head entry of the ledger is a strict ancestor of every run commit and has the head's contents",
+  "evidence_present": "every file of the closing evidence is in the commit",
+  "fresh_run_binds_local": "the fresh-clone record names the local receipt by its bytes and its commit",
+  "ledger_binds_slot": "the last row of the ledger is `receipts_closed`, about the head's contents, and names the receipts and the closing record by their bytes",
+  "observation_binds_hosted": "the observation names each hosted receipt by its bytes, its commit and a successful run at the branch head it read",
+  "receipt_hash_is_of_its_commit": "the content hash a receipt states is the hash of the commit it names, and of the head",
+  "run_commit_known": "a receipt names a commit this repository holds",
+  "run_commit_on_history": "the commit a receipt was run on is the head or an ancestor of it"
+ },
+ "schema": "malha-evidence-atomicity/1",
+ "waves": [
+  {
+   "commits_after_each_run_commit": {
+    "7f03ebcfab18b065f997f6f8ed59137708de341d": [
+     {
+      "commit": "c0b51af490617554b5906441863dbe2ca464901c",
+      "parents": 1,
+      "paths": [
+       "results/ci/W5_CLOSING.md",
+       "results/ci/closing_record.py",
+       "results/ci/fresh_clone_run.json",
+       "results/ci/github_actions_full_receipt.json",
+       "results/ci/github_actions_receipt.json",
+       "results/ci/github_observation.json",
+       "results/ci/validation_receipt.json",
+       "results/ci/w4/github_actions_full_receipt.json",
+       "results/ci/w4/github_actions_receipt.json",
+       "results/ci/w4/github_observation.json"
+      ]
+     },
+     {
+      "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+      "parents": 1,
+      "paths": [
+       "results/ci/RELEASE_CLOSURE.json",
+       "results/ci/RELEASE_CLOSURE.md"
+      ]
+     }
+    ]
+   },
+   "content_tree_sha256": "9336db99436794b3c2263dfa1fad8ec559c3912366f73974b9d0c5f25838184f",
+   "distinct_run_commits": 1,
+   "head": "63b2218015b03542151aa6bbfb99f6e7f34398f3",
+   "index_names_the_run_commit": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+   "ledger_at_the_head": false,
+   "paths_changed_after_the_earliest_run": [
+    "results/ci/RELEASE_CLOSURE.json",
+    "results/ci/RELEASE_CLOSURE.md",
+    "results/ci/W5_CLOSING.md",
+    "results/ci/closing_record.py",
+    "results/ci/fresh_clone_run.json",
+    "results/ci/github_actions_full_receipt.json",
+    "results/ci/github_actions_receipt.json",
+    "results/ci/github_observation.json",
+    "results/ci/validation_receipt.json",
+    "results/ci/w4/github_actions_full_receipt.json",
+    "results/ci/w4/github_actions_receipt.json",
+    "results/ci/w4/github_observation.json"
+   ],
+   "problems": [
+    {
+     "problem": "c0b51af49061, after the run commit 7f03ebcfab18, changes results/ci/closing_record.py, results/ci/w4/github_actions_full_receipt.json, results/ci/w4/github_actions_receipt.json, results/ci/w4/github_observation.json: not a closing write of wave w5",
+     "rule": "closing_writes_only"
+    }
+   ],
+   "pushed_head_entry": null,
+   "rules_not_applicable": [
+    "ledger_binds_slot",
+    "entry_precedes_runs"
+   ],
+   "rules_not_held": [
+    "closing_writes_only"
+   ],
+   "run_commits": {
+    "results/ci/github_actions_full_receipt.json": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+    "results/ci/github_actions_receipt.json": "7f03ebcfab18b065f997f6f8ed59137708de341d",
+    "results/ci/validation_receipt.json": "7f03ebcfab18b065f997f6f8ed59137708de341d"
+   },
+   "verdict": "not_atomic",
+   "wave": "w5"
+  },
+  {
+   "head": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a",
+   "index_names_the_run_commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a",
+   "verdict": "not_read",
+   "wave": "w7",
+   "why": "the slot at the integrated head does not hold three receipts of the commit the index names for the wave: the closing run of this wave is not in its integrated head"
+  },
+  {
+   "commits_after_each_run_commit": {
+    "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6": [
+     {
+      "commit": "e0b8ab3076ae4105cc526f771d371d7a86bfa234",
+      "parents": 1,
+      "paths": [
+       "results/ci/W8_CLOSING.md",
+       "results/ci/fresh_clone_run.json",
+       "results/ci/github_actions_full_receipt.json",
+       "results/ci/github_actions_receipt.json",
+       "results/ci/github_observation.json",
+       "results/ci/validation_receipt.json"
+      ]
+     },
+     {
+      "commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
+      "parents": 1,
+      "paths": [
+       "results/ci/RELEASE_CLOSURE.json",
+       "results/ci/RELEASE_CLOSURE.md"
+      ]
+     }
+    ]
+   },
+   "content_tree_sha256": "d89f0173ee60f6d6b452a596231fd3434aac81dced03567a69d01783041982c3",
+   "distinct_run_commits": 1,
+   "head": "105bd1d23a34f2f1c70e3432e164fea6f81a737d",
+   "index_names_the_run_commit": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6",
+   "ledger_at_the_head": false,
+   "paths_changed_after_the_earliest_run": [
+    "results/ci/RELEASE_CLOSURE.json",
+    "results/ci/RELEASE_CLOSURE.md",
+    "results/ci/W8_CLOSING.md",
+    "results/ci/fresh_clone_run.json",
+    "results/ci/github_actions_full_receipt.json",
+    "results/ci/github_actions_receipt.json",
+    "results/ci/github_observation.json",
+    "results/ci/validation_receipt.json"
+   ],
+   "problems": [],
+   "pushed_head_entry": null,
+   "rules_not_applicable": [
+    "ledger_binds_slot",
+    "entry_precedes_runs"
+   ],
+   "rules_not_held": [],
+   "run_commits": {
+    "results/ci/github_actions_full_receipt.json": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6",
+    "results/ci/github_actions_receipt.json": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6",
+    "results/ci/validation_receipt.json": "029239cb5d842ed4b3ce1172f6a96c2b0b9735e6"
+   },
+   "verdict": "atomic",
+   "wave": "w8"
+  },
+  {
+   "commits_after_each_run_commit": {
+    "c928b7f80f1f18e8f579fa797df057c929ec61fd": [
+     {
+      "commit": "b4914e38b4fe0371d93f0005db04403227e1c7a2",
+      "parents": 1,
+      "paths": [
+       "results/ci/W9_CLOSING.md",
+       "results/ci/W9_CLOSING_OUTCOME.md",
+       "results/ci/fresh_clone_run.json",
+       "results/ci/github_actions_full_receipt.json",
+       "results/ci/github_actions_receipt.json",
+       "results/ci/github_observation.json",
+       "results/ci/validation_receipt.json",
+       "results/ci/walks/w9.jsonl"
+      ]
+     },
+     {
+      "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",
+      "parents": 1,
+      "paths": [
+       "results/ci/RELEASE_CLOSURE.json",
+       "results/ci/RELEASE_CLOSURE.md"
+      ]
+     }
+    ]
+   },
+   "content_tree_sha256": "bd03ff14e63832bc975012ccfb5b01b85c7d1b44060f1a68cc25ea262d710084",
+   "distinct_run_commits": 1,
+   "head": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",
+   "index_names_the_run_commit": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
+   "ledger_at_the_head": true,
+   "paths_changed_after_the_earliest_run": [
+    "results/ci/RELEASE_CLOSURE.json",
+    "results/ci/RELEASE_CLOSURE.md",
+    "results/ci/W9_CLOSING.md",
+    "results/ci/W9_CLOSING_OUTCOME.md",
+    "results/ci/fresh_clone_run.json",
+    "results/ci/github_actions_full_receipt.json",
+    "results/ci/github_actions_receipt.json",
+    "results/ci/github_observation.json",
+    "results/ci/validation_receipt.json",
+    "results/ci/walks/w9.jsonl"
+   ],
+   "problems": [],
+   "pushed_head_entry": "69cf1706f6123795d9c47a64776025e4200bcde6",
+   "rules_not_applicable": [],
+   "rules_not_held": [],
+   "run_commits": {
+    "results/ci/github_actions_full_receipt.json": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
+    "results/ci/github_actions_receipt.json": "c928b7f80f1f18e8f579fa797df057c929ec61fd",
+    "results/ci/validation_receipt.json": "c928b7f80f1f18e8f579fa797df057c929ec61fd"
+   },
+   "verdict": "atomic",
+   "wave": "w9"
+  },
+  {
+   "commits_after_each_run_commit": {
+    "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc": [
+     {
+      "commit": "f9ad4af3364bc93d4dfb05bcab7b036ff43d5058",
+      "parents": 1,
+      "paths": [
+       "results/ci/W10_CLOSING.md",
+       "results/ci/W10_CLOSING_OUTCOME.md",
+       "results/ci/fresh_clone_run.json",
+       "results/ci/github_actions_full_receipt.json",
+       "results/ci/github_actions_receipt.json",
+       "results/ci/github_observation.json",
+       "results/ci/validation_receipt.json",
+       "results/ci/walks/w10.jsonl"
+      ]
+     },
+     {
+      "commit": "4a2db80b694dd805957937721182a8b0f09c7719",
+      "parents": 1,
+      "paths": [
+       "results/ci/RELEASE_CLOSURE.json",
+       "results/ci/RELEASE_CLOSURE.md"
+      ]
+     }
+    ]
+   },
+   "content_tree_sha256": "c34746705a1ab16cb657c4bcf81c48ab9ee4ecb50763b2010abbd8057b5a2c24",
+   "distinct_run_commits": 1,
+   "head": "4a2db80b694dd805957937721182a8b0f09c7719",
+   "index_names_the_run_commit": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
+   "ledger_at_the_head": true,
+   "paths_changed_after_the_earliest_run": [
+    "results/ci/RELEASE_CLOSURE.json",
+    "results/ci/RELEASE_CLOSURE.md",
+    "results/ci/W10_CLOSING.md",
+    "results/ci/W10_CLOSING_OUTCOME.md",
+    "results/ci/fresh_clone_run.json",
+    "results/ci/github_actions_full_receipt.json",
+    "results/ci/github_actions_receipt.json",
+    "results/ci/github_observation.json",
+    "results/ci/validation_receipt.json",
+    "results/ci/walks/w10.jsonl"
+   ],
+   "problems": [],
+   "pushed_head_entry": "71dc70bfc43e9290b0621c2eb9737e20b8dd9938",
+   "rules_not_applicable": [],
+   "rules_not_held": [],
+   "run_commits": {
+    "results/ci/github_actions_full_receipt.json": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
+    "results/ci/github_actions_receipt.json": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc",
+    "results/ci/validation_receipt.json": "c51f9cbf88afc0f1fb92c7c50c647500baaf8afc"
+   },
+   "verdict": "atomic",
+   "wave": "w10"
+  }
+ ],
+ "what": "for each wave results/ci/INDEX.json holds as archived and closed: which commit each receipt at the integrated head was run on, every commit between that commit and the head with the paths it changes, and the rules of results/ci/evidence_atomicity.py that do not hold; read from git objects of the integrated head, not from HEAD"
+}

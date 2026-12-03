@@ -13842,8 +13842,8 @@ sealed result input and no earlier entry of this file. No episode was run or
 rescored and no result number changes. **No tag was created, signed, moved,
 deleted or pushed, in any repository or scratch directory; no history was
 rewritten, no date was set by hand, no owner decision was written into the
-tree, and the remote's tags were read once, by `git ls-remote`, to set up the
-lane.** Counts and hashes are in the generated files named below, not here.
+tree, and the remote's tags were only read, by `git ls-remote`, when the
+lane was set up and after its branch was pushed.** Counts and hashes are in the generated files named below, not here.
 The wave-12 verifier's report has no blocking finding; its non-blocking
 item 7 lists `prereg-v3` as not pushed by design, which this entry leaves
 so. Its other numbered items are not in this lane's reach.

@@ -96,6 +96,32 @@ outcome is rendered again and steps 4 (commit) and 5 are redone; no receipt is r
 again or rewritten. An outcome rendered from a ledger without such rows is byte for byte
 what it was before this change.
 
+**What a later commit cannot take back (wave 11).** The checks above compare the ledger
+with the commit under it, and a commit can be made by hand. Four things followed, each
+shown in a scratch repository: a commit that drops a `call_stopped` row and chains the
+rest again left a ledger that read as whole, and the head closed with an outcome that
+named no stop; a commit that deletes a failed-evidence copy left the row pointing at
+nothing; a row of an event this script does not write was carried along unread; and a
+receipt replaced in the slot after `receipts_closed` was a second such row of which the
+outcome showed only the last. Now the `ledger` step also holds that every version of the
+ledger in the history of HEAD is a prefix of the committed one (a commit that removed
+the file counts), that every copy a `step_failed` row names is committed with the bytes
+the row names, and that every row is one of the events below with its fields; and an
+outcome rendered from a ledger with more than one `receipts_closed` row lists each
+earlier set and the files whose bytes changed. A ledger with one such row renders as it
+did.
+
+**A call that does not end (wave 11).** A call that is killed, or that dies of something
+that is neither a refusal nor a block, printed nothing and wrote nothing, so the next
+call closed the walk as if it had not been. Before a step is acted on the call writes
+what it is about to do to a file in the git common directory, and removes it when it
+ends by any of its exits. A call that finds the file of a call that did not end writes
+one row `call_stopped` of kind `interrupted`, with the step, the head, the contents and
+the paths found uncommitted, before it does anything else. A refusal raised while the
+state is read after a step of this call ran is a row at `state_read`. The file is
+outside the tree: it holds for a second call of this script, not for a person who
+removes it.
+
 The file is under results/ci/ for the reason closure_runbook.py is: a receipt is about
 the tracked tree without results/ci/ (D080), so it moves no content hash.
 """
@@ -107,6 +133,7 @@ import contextlib
 import fcntl
 import hashlib
 import importlib.util
+import itertools
 import json
 import os
 import re
@@ -142,7 +169,11 @@ OWN = ("guards", "ledger", "report", "walk", "pushed_head_entry", "entry_pushed"
        "tail_pushed")
 REFUSE_ONLY = ("guards", "ledger", "report")
 BEFORE_WALK = (*REFUSE_ONLY, "walk")  # a call that stops here has not entered a walk
-STOP_KINDS = ("refused", "not_holding_after_run")
+STOP_KINDS = ("refused", "not_holding_after_run", "interrupted")
+EVENTS = ("walk_open", "step_failed", "call_stopped", "pushed_head_entry", "receipts_closed",
+          "lease_taken_over")
+JOURNAL = "closure-fixedpoint.call.json"
+STATE_READ = "state_read"  # a stop while the state is read after a step of this call ran
 READ_ATTEMPTS = 3
 HEX = re.compile(r"[0-9a-f]{7,64}|[0-9]+")
 
@@ -338,6 +369,16 @@ def read_ledger(repo: Path, wave: str) -> tuple[list[dict], list[str]]:
             break
         prev = sha256(line.encode())
         ev = row.get("event")
+        if ev not in EVENTS:
+            bad.append(f"{ledger_path(wave)}: row {n} is `{ev}`, which is no event of a ledger: a row "
+                       "that nothing reads is not a record")
+        if ev == "step_failed" and not _failed_row_ok(row):
+            bad.append(f"{ledger_path(wave)}: row {n} (`step_failed`) does not say what failed, on "
+                       "what, and what it left")
+        if ev == "receipts_closed" and not (
+                isinstance(row.get("files"), dict) and isinstance(row.get("content_tree_sha256"), str)):
+            bad.append(f"{ledger_path(wave)}: row {n} (`receipts_closed`) does not name the files and "
+                       "the contents")
         if ev == "walk_open":
             if row.get("walk") != walk + 1:
                 bad.append(f"{ledger_path(wave)}: row {n} opens walk {row.get('walk')} after walk {walk}")
@@ -359,6 +400,68 @@ def read_ledger(repo: Path, wave: str) -> tuple[list[dict], list[str]]:
             entries.add(row.get("entry"))
         rows.append(row)
     return rows, bad
+
+
+def _failed_row_ok(row: dict) -> bool:
+    ev = row.get("evidence")
+    return (isinstance(row.get("step"), str) and isinstance(row.get("command"), list)
+            and all(isinstance(x, str) for x in row["command"]) and isinstance(row.get("exit_code"), int)
+            and isinstance(row.get("head"), str) and isinstance(row.get("content_tree_sha256"), str)
+            and isinstance(row.get("hosted_runs"), list) and isinstance(ev, list)
+            and all(isinstance(e, dict) and isinstance(e.get("path"), str)
+                    and isinstance(e.get("sha256"), str) and isinstance(e.get("bytes"), int)
+                    and (e.get("copy") is None or isinstance(e["copy"], str)) for e in ev))
+
+
+def history_problems(repo: Path, wave: str) -> list[str]:
+    """Every version of the ledger in the history of HEAD is a prefix of the committed one.
+    `read_ledger` holds the file to the commit under it; a commit made by hand that drops a
+    row and chains the rest again is a whole ledger there. It is not a prefix here."""
+    rel = ledger_path(wave)
+    log = subprocess.run(["git", "log", "--full-history", "--format=%H", "--", rel], cwd=repo,
+                         capture_output=True, text=True, check=False)
+    if log.returncode != 0:
+        return [f"{rel}: its history could not be read, so it is not shown to be appended to only"]
+    now, bad = rb.committed(repo, rel), []
+    for c in log.stdout.split():
+        tree = subprocess.run(["git", "ls-tree", c, "--", rel], cwd=repo, capture_output=True,
+                              text=True, check=False)
+        if tree.returncode == 0 and not tree.stdout.strip():
+            bad.append(f"{rel}: commit {c[:12]} removed the ledger: rows are not withdrawn by "
+                       "deleting the file")
+            continue
+        blob = subprocess.run(["git", "show", f"{c}:{rel}"], cwd=repo, capture_output=True, check=False)
+        if tree.returncode != 0 or blob.returncode != 0:
+            bad.append(f"{rel}: its version at commit {c[:12]} could not be read (a partial "
+                       "clone?), so the ledger is not shown to be appended to only")
+        elif now is None or not now.startswith(blob.stdout):
+            bad.append(f"{rel}: its version at commit {c[:12]} is not a prefix of the committed "
+                       "ledger: a row was dropped or rewritten by a commit, and the chain was made "
+                       "again over what was left")
+    return bad[:4]
+
+
+def evidence_problems(repo: Path, wave: str, rows: list[dict]) -> list[str]:
+    """Every copy a `step_failed` row names is committed, where the script puts it, with the
+    bytes the row names. Failed evidence is not withdrawn by a later commit."""
+    bad = []
+    for r in rows:
+        if r.get("event") != "step_failed":
+            continue
+        for e in r.get("evidence", []):
+            copy = e.get("copy")
+            if copy is None:
+                continue
+            if not copy.startswith(evidence_dir(wave, r["walk"], r["step"])) or ".." in copy:
+                bad.append(f"row {r['seq']} names failed evidence at {copy}, which is not where "
+                           "the script puts the evidence of that walk and step")
+                continue
+            blob = rb.committed(repo, copy)
+            if blob is None or sha256(blob) != e["sha256"]:
+                bad.append(f"row {r['seq']} names failed evidence {copy} (SHA-256 {e['sha256'][:16]}), "
+                           + ("which is not committed" if blob is None else "and the committed file "
+                              "has other bytes") + ": failed evidence stays as the failed command left it")
+    return bad[:4]
 
 
 def append(repo: Path, wave: str, session: str, event: str, walk: int, **fields) -> dict:
@@ -554,8 +657,14 @@ def render_outcome(wave: str, rows: list[dict]) -> str:
                    "The same stop on the same contents is one row. A blocked call (a push not "
                    "allowed, a hosted run not finished) and a stop before a walk is entered are "
                    "not rows."), ""]
+        if any(r["kind"] == "interrupted" for r in stops):
+            lines += [("A call that did not end (it was killed, or died of something that is "
+                       "neither a refusal nor a block) wrote no row itself: the row is written by "
+                       "the next call, from what the first left in the git common directory before "
+                       "it acted on the step. The step named is the one it was about to act on."), ""]
         for r in stops:
-            what = {"refused": "refused", "not_holding_after_run": "ran and still did not hold"}[r["kind"]]
+            what = {"refused": "refused", "not_holding_after_run": "ran and still did not hold",
+                    "interrupted": "the call did not end; found by a later call"}[r["kind"]]
             lines.append(f"- walk {r['walk']}, step `{r['step']}`: {what} at `{r['head'][:12]}` "
                          f"(contents `{r['content_tree_sha256'][:16]}`).")
             lines += [f"  - {x}" for x in r["reason"]]
@@ -577,7 +686,31 @@ def render_outcome(wave: str, rows: list[dict]) -> str:
         lines.append(f"Recorded as holding in walk {closed['walk']}, for the contents "
                      f"`{closed['content_tree_sha256']}` (the tree without `{CI}`), with these files:")
         lines += [""] + [f"- `{k}`: SHA-256 `{v}`" for k, v in sorted(closed["files"].items())]
+    lines += render_receipt_sets(rows)
     return "\n".join(lines) + "\n"
+
+
+def render_receipt_sets(rows: list[dict]) -> list[str]:
+    """The `receipts_closed` rows before the last. A ledger with one such row adds nothing,
+    so it renders to the bytes it rendered to before this existed."""
+    sets = [r for r in rows if r["event"] == "receipts_closed"]
+    if len(sets) < 2:
+        return []
+    lines = ["", "## Earlier receipt sets", "",
+             (f"The ledger holds {len(sets)} `receipts_closed` rows. Only the last can be the "
+              "one above; each earlier one was recorded as holding and then superseded, because "
+              "a row was written after it, the contents moved or a file of the slot was "
+              "replaced. A file whose bytes are not those of the next set is named with the "
+              "bytes it had."), ""]
+    for a, b in itertools.pairwise(sets):
+        moved = sorted(k for k in set(a["files"]) | set(b["files"]) if a["files"].get(k) != b["files"].get(k))
+        same = "the same contents" if a["content_tree_sha256"] == b["content_tree_sha256"] \
+            else f"other contents (`{a['content_tree_sha256'][:16]}`)"
+        lines.append(f"- row {a['seq']}, walk {a['walk']}: superseded by row {b['seq']}; {same}; "
+                     + ("the same files." if not moved else f"{len(moved)} file"
+                        f"{'' if len(moved) == 1 else 's'} replaced:"))
+        lines += [f"  - `{k}`: was SHA-256 `{a['files'].get(k)}`" for k in moved]
+    return lines
 
 
 def outcome_problems(repo: Path, wave: str, rows: list[dict]) -> list[str]:
@@ -681,6 +814,8 @@ def _state(repo: Path, wave: str, branch: str | None, checks: dict | None, remot
         "no walk is open over this source" if cur is None else
         f"walk {cur['walk']} is over another source: the source changed, and the next walk opens"]
     entry_bad, fatal = entry_problems(repo, wave, rows)
+    if not ledger_bad:
+        ledger_bad = history_problems(repo, wave) + evidence_problems(repo, wave, rows)
     own = {"guards": guard_problems(repo, branch, remote_head), "ledger": ledger_bad,
            "report": report_problems(repo, wave), "walk": walk_bad, "pushed_head_entry": entry_bad,
            "entry_pushed": ([] if entry_bad else entry_pushed_problems(repo, wave, branch, remote_head)),
@@ -847,6 +982,91 @@ def record_stop(repo: Path, s: dict, session: str, kind: str, reason: str) -> st
         return f"not recorded: writing the row failed ({e.__class__.__name__}: {str(e)[:200]})"
 
 
+def write_journal(repo: Path, s: dict, session: str) -> None:
+    """What this call is about to act on, where the next call finds it if this one does
+    not end. Not in the tree: a file there would be source or a layer path."""
+    (common_dir(repo) / JOURNAL).write_text(json.dumps(
+        {"session": session, "wave": s["wave"], "walk": s["walk"], "step": s["next"], "head": s["head"],
+         "content_tree_sha256": s["content_tree_sha256"]}, sort_keys=True) + "\n")
+
+
+def clear_journal(repo: Path) -> None:
+    (common_dir(repo) / JOURNAL).unlink(missing_ok=True)
+
+
+def record_interrupted(repo: Path, wave: str, session: str) -> str | None:
+    """The row of a call that did not end, written by the call that finds what it left.
+    None when nothing was left. Never raises."""
+    path = common_dir(repo) / JOURNAL
+    if not path.exists():
+        return None
+    try:
+        j = json.loads(path.read_text())
+        ok = isinstance(j, dict) and all(isinstance(j.get(k), str) for k in
+                                         ("session", "wave", "step", "head", "content_tree_sha256"))
+    except (OSError, ValueError):
+        j, ok = {}, False
+    if not ok:
+        path.unlink(missing_ok=True)
+        return ("a call before this one did not end and what it left does not say where: "
+                "not a ledger row")
+    said = (f"a call of session `{j['session']}` entered step `{j['step']}` of wave {j['wave']} at "
+            f"{j['head'][:12]} and did not end")
+    if j["wave"] != wave:
+        path.unlink(missing_ok=True)
+        return f"{said}: not a row of the ledger of wave {wave}"
+    try:
+        rows, bad = read_ledger(repo, wave)
+        cur = current_walk(rows)
+        if bad:
+            return f"{said}; not recorded yet: the ledger is not a chain ({bad[0]})"
+        if cur is None:
+            path.unlink(missing_ok=True)
+            return f"{said}: no walk is open in the ledger, so it stopped before one and is not a row"
+        left = rb.dirty(repo)
+        reason = [(f"a call of session `{j['session']}` entered step `{j['step']}` and did not end: "
+                   "it was killed, or died of something that is neither a refusal nor a block"),
+                  f"found by the next call, of session `{session}`",
+                  ("it left nothing uncommitted" if not left else
+                   "it left uncommitted: " + ", ".join(left[:4]) + (", ..." if len(left) > 4 else ""))]
+        if j.get("walk") != cur["walk"]:
+            reason.append(f"it had read walk {j.get('walk') or 'none'}; the ledger it left is at "
+                          f"walk {cur['walk']}")
+        fields = {"step": j["step"], "kind": "interrupted", "reason": reason,
+                  "reason_key_sha256": stop_key("\n".join(reason)),
+                  "content_tree_sha256": j["content_tree_sha256"]}
+        if any(r["event"] == "call_stopped" and all(r.get(k) == v for k, v in fields.items() if k != "reason")
+               for r in walk_rows(rows, cur["walk"])):
+            path.unlink(missing_ok=True)
+            return f"{said}; already in the ledger: the same stop on the same contents is one row"
+        row = append(repo, wave, session, "call_stopped", cur["walk"], head=j["head"], **fields)
+        commit_paths(repo, [ledger_path(wave)],
+                     f"walk {cur['walk']}: a call entered step `{j['step']}` and did not end "
+                     "(interrupted); recorded as a row by the next call, not as a receipt", wave)
+        path.unlink(missing_ok=True)
+        return (f"{said}; recorded: row {row['seq']} of {ledger_path(wave)} (`call_stopped`, "
+                f"interrupted), committed as {ro.git('rev-parse', 'HEAD', repo=repo)[:12]}")
+    except Exception as e:  # noqa: BLE001  (said, not hidden; the file stays for the next call)
+        return f"{said}; not recorded: writing the row failed ({e.__class__.__name__}: {str(e)[:200]})"
+
+
+def state_read_stop(repo: Path, wave: str, prev: dict | None) -> dict | None:
+    """What `record_stop` needs when the state itself could not be read after a step of
+    this call ran. None when no step ran: the call did not enter the walk."""
+    if prev is None:
+        return None
+    try:
+        rows, bad = read_ledger(repo, wave)
+        cur = current_walk(rows)
+        if bad or cur is None:
+            return None
+        return {"wave": wave, "next": STATE_READ, "walk": cur["walk"],
+                "head": ro.git("rev-parse", "HEAD", repo=repo),
+                "content_tree_sha256": ro.content_digest("HEAD", repo)}
+    except (Exception, SystemExit):  # noqa: BLE001
+        return None
+
+
 def write_outcome(repo: Path, s: dict, session: str) -> None:
     wave = s["wave"]
     _only_dirty(repo, (CI,), "outcome")
@@ -980,7 +1200,11 @@ def advance(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, *, s
                            from_session=got["from"])
                     commit_paths(repo, [ledger_path(wave)], f"session `{session}` took the lease "
                                  f"over from `{got['from']}`", wave)
+                found = record_interrupted(repo, wave, session)
+                if found:
+                    out(f"closure fixed point: {found}")
                 rc = _walk(repo, wave, branch, session, push, checks, remote_head, runner, env, out)
+                clear_journal(repo)  # every handled exit; a call that dies leaves it
             finally:
                 touch_lease(repo, session)
             if rc == OK:
@@ -992,11 +1216,17 @@ def advance(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, *, s
 
 
 def _walk(repo, wave, branch, session, push, checks, remote_head, runner, env, out) -> int:
+    prev = None  # the state a step of this call was acted on
     while True:
-        s = state(repo, wave, branch, checks, remote_head)
+        try:
+            s = state(repo, wave, branch, checks, remote_head)
+        except Refused as e:
+            return _state_refused(repo, wave, session, prev, e, out)
         out(render(s))
         if s["next"] is None:
             return OK if not s["uncommitted_paths"] else REFUSED
+        if s["next"] not in REFUSE_ONLY:
+            write_journal(repo, s, session)
         try:
             ran = act(repo, s, session, runner=runner, push=push, env=env, remote_head=remote_head)
         except Recorded as e:
@@ -1011,7 +1241,11 @@ def _walk(repo, wave, branch, session, push, checks, remote_head, runner, env, o
             out("closure fixed point: blocked is not refused: nothing failed and no row is "
                 "written; call again when what is missing is there")
             return BLOCKED
-        after = state(repo, wave, branch, checks, remote_head)
+        prev = s
+        try:
+            after = state(repo, wave, branch, checks, remote_head)
+        except Refused as e:
+            return _state_refused(repo, wave, session, prev, e, out)
         if after["next"] == ran:
             out(render(after))
             out(f"closure fixed point: refused: step `{ran}` ran and still does not hold")
@@ -1020,6 +1254,16 @@ def _walk(repo, wave, branch, session, push, checks, remote_head, runner, env, o
                 repo, after, session, "not_holding_after_run",
                 "\n".join([f"step `{ran}` ran and still does not hold", *why[:5]])))
             return REFUSED
+
+
+def _state_refused(repo, wave, session, prev, e, out) -> int:
+    out(f"closure fixed point: refused\n{e}")
+    s = state_read_stop(repo, wave, prev)
+    out("closure fixed point: " + (
+        "not a ledger row: the state could not be read and no step of this call had run"
+        if s is None else record_stop(repo, s, session, "refused", (
+            f"the state could not be read after step `{prev['next']}` of this call ran\n{e}"))))
+    return REFUSED
 
 
 def check(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, checks=None,

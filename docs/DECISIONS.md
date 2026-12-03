@@ -13832,3 +13832,102 @@ the hosted run on GitHub.
 Reversal clause: revert the commit of this entry and of the three
 records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
+
+
+## D190 (wave-13 lane `prereg-v3-owner-execution-completion`) — POST HOC: the certificate of the unpushed `prereg-v3` tag reads the earlier tags, the tag listings and the keys of the decision file itself; ten negative controls that the gate of D180 let through are stopped; the gate no longer takes the packet at its word and asks five things a record cannot hold; the matrix is also printed as an ordered table; an operator checklist is generated; the verdict in force is still `no_push`; nothing is pushed and nothing is decided (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
+sealed result input and no earlier entry of this file. No episode was run or
+rescored and no result number changes. **No tag was created, signed, moved,
+deleted or pushed, in any repository or scratch directory; no history was
+rewritten, no date was set by hand, no owner decision was written into the
+tree, and the remote's tags were read once, by `git ls-remote`, to set up the
+lane.** Counts and hashes are in the generated files named below, not here.
+The wave-12 verifier's report has no blocking finding; its non-blocking
+item 7 lists `prereg-v3` as not pushed by design, which this entry leaves
+so. Its other numbered items are not in this lane's reach.
+
+- **What D180 left.** The packet's gate added one condition to the three
+  records, a moved earlier registration tag, and the certificate did not
+  have it, so `make prereg-v3-certificate-gate` could exit 0 where
+  `make prereg-v3-packet-gate` exited 1. The lane then wrote further
+  controls against the scratch copy in which a push is permitted and ran
+  them on the scripts as D180 left them. Ten came back with exit code 0.
+  They are listed in the packet under
+  `controls_the_certificate_let_through_before_d190`: `prereg-v2` deleted
+  and made again as a tag object of the same commit; a `prereg-*` name the
+  audit has no row for, and a near name of the registered tag; a preflight
+  or a postflight with no list of tags; the postflight or the last
+  observation removed; a decision file with `decision` twice (a JSON reader
+  keeps the last and says nothing); a decision file with a key the template
+  does not have; and a packet whose state says `push` with exit code 0 and
+  the class `packet_not_valid`, digest recomputed, which the gate's own
+  code exempted from the comparison with the records. The exit codes
+  before the change were observed by the lane's probe and are not a
+  committed artifact; the tests of the certificate assert that the
+  unchanged fixture gives `push` and each changed one does not.
+- **The certificate** (`scripts/prereg_v3_execution_certificate.py`, still
+  importing none of the other scripts). `migration_state` gains two rows:
+  every reading lists each tag the audit saw on the remote at the same
+  identifier and as the same kind of ref (a lightweight tag has no peeled
+  line), and no reading lists a `prereg-*` name without a row in the
+  audit. A row that fails is `integrity_failed`. The authorisation gains
+  one row: the preflight, the postflight and the last observation are each
+  there and list the tags they read; without it the class is
+  `awaiting_preflight`. The decision file is read with its pairs: a key
+  that is there twice, or a set of keys that is not the template's, is a
+  decision that is not valid. The certificate as committed has the same
+  verdict and class as before.
+- **The packet** (`scripts/prereg_v3_owner_packet.py`, schema `/2`). Its
+  reading of the earlier tags is now the certificate's function, one
+  implementation. The rule `expected` was changed for one value of one
+  axis: with `earlier_tag_moved` it now expects the certificate class
+  `integrity_failed`; before, it expected the class of the decision and
+  the preflight, and exit code 1. No exit code of the matrix changes. The
+  two findings of D180 about the certificate are kept with their counts,
+  which are now zero. The controls are in four groups and all are stopped.
+- **The gate.** `gate` compares the verdict, the class and the exit code
+  of the packet with what the records give when it runs, for every class.
+  When the records permit a push it asks what no record can hold: no
+  reading dated after the clock, a go not older than 24 hours, an
+  observation not older than the go, the commit the go was observed from
+  an ancestor of the commit checked out, and no record of the packet
+  changed and not committed. The 24 hours are a convention of the script,
+  chosen by the lane, with no source. These conditions are run in the
+  controls with a stand-in for the clock and for git's answers. They
+  cannot change the exit code of the tree as committed, which is 2.
+- **The ordered table and the checklist.** The matrix is also written as
+  eleven rules in order, the first that fits decides; the build holds the
+  table to every cell and requires every rule to be the first match of
+  some cell. `docs/PREREG_V3_OPERATOR_CHECKLIST.md` is generated from the
+  packet: what is never done, the list in six phases with what each
+  command must give and what to do otherwise, the table, and every class
+  the gate prints with its exit code. Steps B and D are the owner's. The
+  commands are quoted from the pack and the certificate.
+- **Tests.** `tests/test_prereg_v3_execution_certificate.py`: the fixture
+  decision gains the two keys of the template it did not have, because a
+  decision without them is no longer valid. Three assertions of
+  `tests/test_prereg_v3_owner_packet.py` that stated the behaviour of D180
+  (a moved tag stopped by the packet only, the certificate saying `push`
+  beside it) state the new one. Tests are added for each new row, for the
+  gate and for the checklist.
+- **Limits.** Every decision, go and reading in the controls is a fixture.
+  No control runs git against a repository that holds a tag. The control
+  that edits the audit and the readings together is stopped because the
+  tag statement is built from the audit; an edit that rebuilds the
+  statement as well was not tried, and what would tell is
+  `scripts/release_gate.py tags --check` in a clone that holds the tags,
+  which the scratch copies cannot run. The guard is unchanged and still
+  lets the owner's command through where the gate does not exit 0. The
+  packet imports the three scripts.
+- **For the integration.** This entry moves the last entry of the log: the
+  decision-range macro, the tag statement and what follows them are left
+  to the integrated head, as D180 left them. If the entry is renumbered,
+  the string `D190` is in the two scripts, the two tests, the Makefile and
+  the generated packet. After any rebuild of the pack or the certificate,
+  run `make prereg-v3-certificate` and then `make prereg-v3-packet`.
+
+Reversal clause: revert the commits of this entry. The certificate and the
+packet are then those of D153 and D180, the checklist is gone, and the ten
+controls named above exit 0 again.

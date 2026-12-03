@@ -50,7 +50,7 @@ PACKET = "results/provenance/prereg_v3_owner_execution_packet.json"
 DOC = "docs/PREREG_V3_OWNER_EXECUTION_PACKET.md"
 CHECKLIST = "docs/PREREG_V3_OPERATOR_CHECKLIST.md"
 SCHEMA = "malha-prereg-v3-owner-execution-packet/2"
-# D190. A go is a reading of the remote at one moment. The gate, which has a clock, does not
+# D195. A go is a reading of the remote at one moment. The gate, which has a clock, does not
 # permit a push on a go older than this. The number is a convention of this script.
 MAX_GO_AGE_HOURS = 24
 CLOCK_SKEW_MINUTES = 5
@@ -119,9 +119,9 @@ NOT_SHOWN = [
      "object may go to the remote, and a push does not date the registration"),
     "that a push happened, or that it should",
 ]
-# Controls of D190 that the gate let through (exit code 0) as D180 left it, and the
+# Controls of D195 that the gate let through (exit code 0) as D180 left it, and the
 # conditions that only the gate applies.
-D190_CONTROLS = ("prereg_v2_reissued_as_a_tag_object_of_the_same_commit", "registration_name_the_audit_has_not_seen",
+D195_CONTROLS = ("prereg_v2_reissued_as_a_tag_object_of_the_same_commit", "registration_name_the_audit_has_not_seen",
                  "near_name_of_the_registered_tag", "postflight_without_a_tag_listing",
                  "preflight_without_a_tag_listing", "postflight_removed", "last_observation_removed",
                  "decision_key_twice", "decision_key_not_in_the_template",
@@ -362,13 +362,13 @@ def moved_tags(root: Path) -> list[str]:
 
 def unseen_names(root: Path) -> list[str]:
     """Names of the registration family in a committed reading that the audit has no row
-    for (D190)."""
+    for (D195)."""
     t = C.Tree(root)
     return C.earlier_tags(t)[1] if isinstance(t.audit, dict) else []
 
 
 def unread(root: Path) -> list[str]:
-    """Committed readings that are not there or carry no tag listing (D190). The check for
+    """Committed readings that are not there or carry no tag listing (D195). The check for
     a moved tag has nothing to read in them."""
     return [rel for rel in (O.PREFLIGHT, O.POSTFLIGHT, C.OBSERVATION) if C._listing(_json(root, rel)) is None]
 
@@ -408,7 +408,7 @@ def evaluate(root: Path, live: bool = False, offered: str | None = None) -> dict
     stopped = [n for n, bad in (("package", pkg_bad), ("pack", pack_bad), ("certificate", cert_bad),
                                 ("packet", extra)) if bad]
     if stopped:
-        # The certificate reads the earlier tags too since D190, so a moved tag stops both.
+        # The certificate reads the earlier tags too since D195, so a moved tag stops both.
         tags_only = not pkg_bad and not pack_bad
         cls = ("registration_tag_moved" if tags_only and any("registration tag" in x for x in extra)
                else "unaudited_registration_name" if tags_only and any("registration name" in x for x in extra)
@@ -438,7 +438,7 @@ def _when(x) -> dt.datetime | None:
 
 
 def live_conditions(root: Path, now: dt.datetime, run) -> list[tuple[int, str, str]]:
-    """(exit code, class, why): what a permitted push needs beyond the records (D190). The
+    """(exit code, class, why): what a permitted push needs beyond the records (D195). The
     records cannot hold these: they need the clock of the machine or an answer of git.
     `run` is the certificate's way of calling git, or None where there is no repository."""
     out = []
@@ -506,7 +506,7 @@ def expected(decision: str, preflight: str, remote: str) -> dict:
     pushing = decision == "push"
     go = preflight != "no_go"
     if remote in ("another_object", "earlier_tag_moved"):
-        # D190: the certificate reads the earlier tags; before it, this rule expected the
+        # D195: the certificate reads the earlier tags; before it, this rule expected the
         # certificate's class of the decision and the preflight here, with exit code 1
         cls, code = "integrity_failed", 1
     elif remote == "recorded_object":
@@ -600,7 +600,7 @@ def run_matrix(s: Scratch) -> dict:
             f"{sum(c['certificate_prints_the_command'] for c in cells)} cell(s) print it"),
         C._row("the_certificate_never_says_push_where_the_packet_does_not", all(
             c["exit"] == 0 or c["certificate_verdict"] != "push" for c in cells),
-            "no cell has a push verdict of the certificate and another exit code than 0 (D190: the "
+            "no cell has a push verdict of the certificate and another exit code than 0 (D195: the "
             "certificate reads the earlier tags)"),
         C._row("the_ordered_table_gives_every_cell", not table_bad,
                "; ".join(table_bad[:3]) or f"{len(ORDERED_RULES)} rules, first match, {len(cells)} cells; "
@@ -878,7 +878,7 @@ def gate_controls(s: Scratch, ready: dict[str, bytes]) -> tuple[list[dict], dict
     cases = [
         ("packet_says_push_and_calls_itself_not_valid", "package_mismatch", "committed",
          ("the packet's state is edited to `push` with exit code 0 and the class `packet_not_valid`, "
-          "digest recomputed: before D190 the gate did not compare such a packet with the records"),
+          "digest recomputed: before D195 the gate did not compare such a packet with the records"),
          None, lambda: _stand_in_packet(s.root, {**forged, "class": "packet_not_valid"}), soon, git()),
         ("packet_says_push_over_records_that_do_not", "package_mismatch", "committed",
          "the packet's state is edited to `push`, digest recomputed, over the records as committed",
@@ -1010,14 +1010,14 @@ def build(root: Path = ROOT, live: bool = False) -> dict:
                   "not the preflight, the readings or the other records")},
         {"id": "the_certificate_does_not_read_the_earlier_tags", "n": len(cert_gap), "cells": cert_gap,
          "what": ("combinations in which the certificate says push and the packet's gate does not exit "
-                  "0. D180 found one, a moved earlier registration tag; since D190 the certificate "
+                  "0. D180 found one, a moved earlier registration tag; since D195 the certificate "
                   "reads the earlier tags itself and the count is expected to be 0")},
         {"id": "controls_stopped_by_the_packet_condition_only", "n": len(only_packet), "controls": only_packet,
          "what": ("negative controls that the package, the pack and the certificate all pass. D180 "
-                  "listed four; since D190 the certificate stops them too")},
-        {"id": "controls_the_certificate_let_through_before_d190", "n": len(D190_CONTROLS),
-         "controls": list(D190_CONTROLS),
-         "what": ("controls added by D190 for which the gate exited 0 as D180 left it: the certificate "
+                  "listed four; since D195 the certificate stops them too")},
+        {"id": "controls_the_certificate_let_through_before_d195", "n": len(D195_CONTROLS),
+         "controls": list(D195_CONTROLS),
+         "what": ("controls added by D195 for which the gate exited 0 as D180 left it: the certificate "
                   "said `push` and the packet added nothing. They are stopped now; the exit codes "
                   "before the change are in the decision entry, not rebuilt here")},
         {"id": "conditions_only_the_gate_has", "n": len(GATE_ONLY), "controls": list(GATE_ONLY),
@@ -1026,8 +1026,8 @@ def build(root: Path = ROOT, live: bool = False) -> dict:
     ]
     known_ids = {r["id"] for r in ctl["on_the_records"] + ctl["by_stand_in"]}
     rows.append(C._row("every_control_named_in_a_finding_was_run",
-                       set(D190_CONTROLS) | set(GATE_ONLY) <= known_ids,
-                       f"{len(set(D190_CONTROLS) | set(GATE_ONLY))} controls"))
+                       set(D195_CONTROLS) | set(GATE_ONLY) <= known_ids,
+                       f"{len(set(D195_CONTROLS) | set(GATE_ONLY))} controls"))
     ok = all(r["ok"] for r in rows) and matrix["ok"] and ctl["ok"]
     state = {"verdict": ev["verdict"] if ok else "stop", "class": ev["class"] if ok else "packet_not_valid",
              "exit": ev["exit"] if ok else 1, "stopped_by": ev["stopped_by"],

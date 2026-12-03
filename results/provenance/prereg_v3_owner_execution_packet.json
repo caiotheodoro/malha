@@ -2647,7 +2647,7 @@
    {
     "id": "the_certificate_never_says_push_where_the_packet_does_not",
     "ok": true,
-    "detail": "no cell has a push verdict of the certificate and another exit code than 0 (D190: the certificate reads the earlier tags)"
+    "detail": "no cell has a push verdict of the certificate and another exit code than 0 (D195: the certificate reads the earlier tags)"
    },
    {
     "id": "the_ordered_table_gives_every_cell",
@@ -3453,7 +3453,7 @@
     "id": "packet_says_push_and_calls_itself_not_valid",
     "group": "package_mismatch",
     "from": "committed",
-    "what": "the packet's state is edited to `push` with exit code 0 and the class `packet_not_valid`, digest recomputed: before D190 the gate did not compare such a packet with the records",
+    "what": "the packet's state is edited to `push` with exit code 0 and the class `packet_not_valid`, digest recomputed: before D195 the gate did not compare such a packet with the records",
     "how": "packet.gate_decision, with a stand-in for the clock and for git's answers",
     "state": "exit 1 (packet_not_valid)",
     "exit": 1,
@@ -3596,16 +3596,16 @@
    "id": "the_certificate_does_not_read_the_earlier_tags",
    "n": 0,
    "cells": [],
-   "what": "combinations in which the certificate says push and the packet's gate does not exit 0. D180 found one, a moved earlier registration tag; since D190 the certificate reads the earlier tags itself and the count is expected to be 0"
+   "what": "combinations in which the certificate says push and the packet's gate does not exit 0. D180 found one, a moved earlier registration tag; since D195 the certificate reads the earlier tags itself and the count is expected to be 0"
   },
   {
    "id": "controls_stopped_by_the_packet_condition_only",
    "n": 0,
    "controls": [],
-   "what": "negative controls that the package, the pack and the certificate all pass. D180 listed four; since D190 the certificate stops them too"
+   "what": "negative controls that the package, the pack and the certificate all pass. D180 listed four; since D195 the certificate stops them too"
   },
   {
-   "id": "controls_the_certificate_let_through_before_d190",
+   "id": "controls_the_certificate_let_through_before_d195",
    "n": 10,
    "controls": [
     "prereg_v2_reissued_as_a_tag_object_of_the_same_commit",
@@ -3619,7 +3619,7 @@
     "decision_key_not_in_the_template",
     "packet_says_push_and_calls_itself_not_valid"
    ],
-   "what": "controls added by D190 for which the gate exited 0 as D180 left it: the certificate said `push` and the packet added nothing. They are stopped now; the exit codes before the change are in the decision entry, not rebuilt here"
+   "what": "controls added by D195 for which the gate exited 0 as D180 left it: the certificate said `push` and the packet added nothing. They are stopped now; the exit codes before the change are in the decision entry, not rebuilt here"
   },
   {
    "id": "conditions_only_the_gate_has",

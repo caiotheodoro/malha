@@ -13834,7 +13834,7 @@ records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
 
 
-## D190 (wave-13 lane `prereg-v3-owner-execution-completion`) — POST HOC: the certificate of the unpushed `prereg-v3` tag reads the earlier tags, the tag listings and the keys of the decision file itself; ten negative controls that the gate of D180 let through are stopped; the gate no longer takes the packet at its word and asks five things a record cannot hold; the matrix is also printed as an ordered table; an operator checklist is generated; the verdict in force is still `no_push`; nothing is pushed and nothing is decided (2026-12-03)
+## D195 (wave-13 lane `prereg-v3-owner-execution-completion`) — POST HOC: the certificate of the unpushed `prereg-v3` tag reads the earlier tags, the tag listings and the keys of the decision file itself; ten negative controls that the gate of D180 let through are stopped; the gate no longer takes the packet at its word and asks five things a record cannot hold; the matrix is also printed as an ordered table; an operator checklist is generated; the verdict in force is still `no_push`; nothing is pushed and nothing is decided (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json` or `AGENTS.md`, no
@@ -13855,7 +13855,7 @@ so. Its other numbered items are not in this lane's reach.
   controls against the scratch copy in which a push is permitted and ran
   them on the scripts as D180 left them. Ten came back with exit code 0.
   They are listed in the packet under
-  `controls_the_certificate_let_through_before_d190`: `prereg-v2` deleted
+  `controls_the_certificate_let_through_before_d195`: `prereg-v2` deleted
   and made again as a tag object of the same commit; a `prereg-*` name the
   audit has no row for, and a near name of the registered tag; a preflight
   or a postflight with no list of tags; the postflight or the last
@@ -13924,7 +13924,7 @@ so. Its other numbered items are not in this lane's reach.
 - **For the integration.** This entry moves the last entry of the log: the
   decision-range macro, the tag statement and what follows them are left
   to the integrated head, as D180 left them. If the entry is renumbered,
-  the string `D190` is in the two scripts, the two tests, the Makefile and
+  the string `D195` is in the two scripts, the two tests, the Makefile and
   the generated packet. After any rebuild of the pack or the certificate,
   run `make prereg-v3-certificate` and then `make prereg-v3-packet`.
 

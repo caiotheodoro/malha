@@ -76,7 +76,7 @@ INPUTS = (RECORD, CLOSURE, BUNDLE, PROOF, PACKAGE, PACK, AUDIT, PREFLIGHT, POSTF
           DECISION)
 DECISION_SCHEMA = "malha-prereg-v3-owner-decision/1"
 PUSH_DECISIONS = {"owner_waiver_required": "push_with_waiver", "gate_clean": "push_gate_clean"}
-# The keys of a decision file, as the package's template prints them (D190). Typed here because
+# The keys of a decision file, as the package's template prints them (D195). Typed here because
 # this script imports none of the others; a test compares the two.
 DECISION_KEYS = ("schema", "what", "decision", "tag_object", "push_verdict", "findings_digest",
                  "accepted_findings", "statement", "no_new_tag_object", "no_date_set_by_hand",
@@ -378,7 +378,7 @@ def readings(t: Tree) -> list[dict]:
 
 
 def earlier_tags(t: Tree) -> tuple[list[str], list[str]]:
-    """(moved, unseen), D190. `moved`: a tag the audit saw on the remote that a committed
+    """(moved, unseen), D195. `moved`: a tag the audit saw on the remote that a committed
     reading lists at another identifier, as another kind of ref, or not at all. A lightweight
     tag is its commit and has no peeled line; a tag object put under the name later peels to
     the same commit and is still another ref. `unseen`: a name of the registration family
@@ -435,7 +435,7 @@ def decision_reading(t: Tree) -> dict:
         return {"present": True, "kind": "invalid", "problems": ["not a JSON object"]}
     verdict = (t.closure.get("push") or {}).get("verdict")
     dec, bad = d.get("decision"), []
-    # D190: `json` keeps the last of two equal keys and says nothing, so a file can show a
+    # D195: `json` keeps the last of two equal keys and says nothing, so a file can show a
     # reader one decision and a program another; and a key the template does not have is
     # something no record reads.
     keys, twice = _pairs((t.root / DECISION).read_text())

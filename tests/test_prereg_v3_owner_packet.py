@@ -82,7 +82,7 @@ def test_every_negative_control_is_stopped_and_both_groups_are_there():
     assert {r["group"] for r in rows} == {"moved_tag", "package_mismatch", "reading", "decision_file"}
     assert ctl["by_group"] == {g: sum(r["group"] == g for r in rows) for g in ctl["by_group"]}
     by = {r["id"]: r for r in ctl["on_the_records"]}
-    # D190: the certificate reads the earlier tags, so a moved tag stops it and the packet
+    # D195: the certificate reads the earlier tags, so a moved tag stops it and the packet
     assert by["prereg_v2_deleted"]["caught_by"] == ["certificate", "packet"]
     assert by["prereg_v2_deleted"]["class"] == "registration_tag_moved"
     assert "certificate" in by["certificate_says_push_in_the_committed_tree"]["caught_by"]
@@ -143,7 +143,7 @@ def test_scratch_copy_has_no_git_and_leaves_the_tree_alone(tmp_path):
     assert not (REPO / K.O.DECISION).exists() or K.O.DECISION in before
 
 
-# ------------------------------------------------------------------ D190: completion
+# ------------------------------------------------------------------ D195: completion
 def test_the_ordered_table_is_the_matrix():
     rules = COMMITTED["matrix"]["ordered_rules"]
     assert [r["id"] for r in rules] == [r["id"] for r in K.ORDERED_RULES]
@@ -155,11 +155,11 @@ def test_the_ordered_table_is_the_matrix():
     assert [r["id"] for r in rules if r["exit"] == 0] == ["R11"]
 
 
-def test_the_controls_d190_names_were_run_and_are_stopped():
+def test_the_controls_d195_names_were_run_and_are_stopped():
     ctl = COMMITTED["controls"]
     by = {r["id"]: r for r in ctl["on_the_records"] + ctl["by_stand_in"]}
-    assert set(K.D190_CONTROLS) | set(K.GATE_ONLY) <= set(by)
-    assert all(by[c]["caught"] for c in (*K.D190_CONTROLS, *K.GATE_ONLY))
+    assert set(K.D195_CONTROLS) | set(K.GATE_ONLY) <= set(by)
+    assert all(by[c]["caught"] for c in (*K.D195_CONTROLS, *K.GATE_ONLY))
     assert ctl["gate_baseline"]["exit"] == 0
     assert by["prereg_v2_reissued_as_a_tag_object_of_the_same_commit"]["class"] == "registration_tag_moved"
     assert by["registration_name_the_audit_has_not_seen"]["class"] == "unaudited_registration_name"
@@ -168,7 +168,7 @@ def test_the_controls_d190_names_were_run_and_are_stopped():
     assert by["packet_says_push_and_calls_itself_not_valid"]["class"] == "packet_not_valid"
     assert {by[c]["exit"] for c in K.GATE_ONLY} == {1, 2}
     f = {x["id"]: x for x in COMMITTED["findings"]}
-    assert f["controls_the_certificate_let_through_before_d190"]["controls"] == list(K.D190_CONTROLS)
+    assert f["controls_the_certificate_let_through_before_d195"]["controls"] == list(K.D195_CONTROLS)
 
 
 def test_every_class_has_a_line_and_the_checklist_is_generated():

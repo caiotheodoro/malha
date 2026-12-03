@@ -291,7 +291,7 @@ def _decide(root: Path, decision: str = "push_with_waiver", **over) -> None:
     d = {"schema": C.DECISION_SCHEMA, "what": "TEST FIXTURE. Not an owner decision; written by a test into "
          "a temporary directory.", "decision": decision, "tag_object": WANT,
          "push_verdict": "owner_waiver_required", "findings_digest": pre["findings_digest"],
-         "accepted_findings": [], "statement": "TEST FIXTURE.",     # D190: the template's keys, all of them
+         "accepted_findings": [], "statement": "TEST FIXTURE.",     # D195: the template's keys, all of them
          "no_new_tag_object": True, "no_date_set_by_hand": True,
          "decided_by": "TEST FIXTURE (not a person)", "decided_on": "2026-12-02", **over}
     (root / C.DECISION).write_text(json.dumps(d, indent=1) + "\n")
@@ -441,7 +441,7 @@ def test_the_committed_observation_is_well_formed_and_an_edited_one_is_not(root)
     assert len(C.observation_problems(root)[1]) == 2
 
 
-# ------------------------------------------------------------------ D190: earlier tags
+# ------------------------------------------------------------------ D195: earlier tags
 V2 = "refs/tags/prereg-v2"
 
 

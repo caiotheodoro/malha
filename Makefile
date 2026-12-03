@@ -331,7 +331,7 @@ privacy-gate:  ## fail if private material leaked outside docs/private
 	@uv run python scripts/release_gate.py keys
 	@uv run python scripts/release_gate.py privacy
 
-provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093); complete closure of the tag and its push verdict (D103); the owner's package, decision file and observations (D117); the execution pack: object by hand, the owner's command, no program that pushes or tags, where the records stand (D139); the push / no-push certificate, a second reading that imports none of those scripts (D153); the owner's execution packet: the three records read together, the decision matrix and the negative controls (D180); the certificate reads the earlier tags and the decision file's keys, the gate compares the packet with the records, the operator checklist (D190)
+provenance-gate:  ## tag audit: recorded hashes match the tree; PROVENANCE.md, the paper and .zenodo.json say what it observed; prereg-v3 proof and wording (D083); object bundle and remote anchor (D093); complete closure of the tag and its push verdict (D103); the owner's package, decision file and observations (D117); the execution pack: object by hand, the owner's command, no program that pushes or tags, where the records stand (D139); the push / no-push certificate, a second reading that imports none of those scripts (D153); the owner's execution packet: the three records read together, the decision matrix and the negative controls (D180); the certificate reads the earlier tags and the decision file's keys, the gate compares the packet with the records, the operator checklist (D195)
 	@uv run python scripts/release_gate.py tags --check
 	@uv run python scripts/provenance_consistency.py check
 	@uv run python scripts/prereg_v3_proof.py verify --check
@@ -378,13 +378,13 @@ prereg-v3-certificate-gate:  ## D153: the verdict as an exit code: 0 push permit
 prereg-v3-observe:  ## D153: read the tags of the remote and record the reading (a read; nothing is sent); rebuild the certificate after it
 	uv run python scripts/prereg_v3_execution_certificate.py observe --remote origin --write
 
-prereg-v3-packet:  ## D180: rebuild the owner's execution packet (the three records read together, the decision matrix and the negative controls run in scratch copies, the owner's steps); D190: and the operator checklist; writes three files, touches no remote
+prereg-v3-packet:  ## D180: rebuild the owner's execution packet (the three records read together, the decision matrix and the negative controls run in scratch copies, the owner's steps); D195: and the operator checklist; writes three files, touches no remote
 	uv run python scripts/prereg_v3_owner_packet.py build --write
 
 prereg-v3-packet-check:  ## D180: offline; the packet is what the tree gives, the three records agree, every matrix cell is what the rule expects and every negative control is stopped
 	uv run python scripts/prereg_v3_owner_packet.py check
 
-prereg-v3-packet-gate:  ## D180: the packet's verdict as an exit code: 0 push permitted by the records, 2 no push, 1 stop (a record is not valid or a registration tag moved); D190: the packet's state is compared with the records, and a permitted push also needs a go of the last 24 hours, observed from this history, with the records committed; pushes nothing
+prereg-v3-packet-gate:  ## D180: the packet's verdict as an exit code: 0 push permitted by the records, 2 no push, 1 stop (a record is not valid or a registration tag moved); D195: the packet's state is compared with the records, and a permitted push also needs a go of the last 24 hours, observed from this history, with the records committed; pushes nothing
 	uv run python scripts/prereg_v3_owner_packet.py gate
 
 BASE ?=

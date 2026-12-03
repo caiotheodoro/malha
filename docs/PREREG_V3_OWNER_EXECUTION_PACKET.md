@@ -278,7 +278,7 @@ Cells by exit code of the gate: 1 with 0, 52 with 1, 7 with 2.
 | `one_cell_permits_a_push_and_it_is_the_one` | ok | push, go, no_such_tag |
 | `a_permitted_push_has_all_three_records_behind_it` | ok | 1 cell(s) |
 | `the_command_is_printed_only_with_a_push_verdict` | ok | 1 cell(s) print it |
-| `the_certificate_never_says_push_where_the_packet_does_not` | ok | no cell has a push verdict of the certificate and another exit code than 0 (D190: the certificate reads the earlier tags) |
+| `the_certificate_never_says_push_where_the_packet_does_not` | ok | no cell has a push verdict of the certificate and another exit code than 0 (D195: the certificate reads the earlier tags) |
 | `the_ordered_table_gives_every_cell` | ok | 11 rules, first match, 60 cells; every rule is the first match of at least one cell |
 
 ## Negative controls
@@ -333,7 +333,7 @@ By stand-in, with no repository that holds a tag. The gate controls start from t
 | `guard_offered_another_object`: the push offers another object under the name | pack.guard_problems, with the line a pre-push hook is given, in the scratch copy where a push is permitted | `refused` | yes |
 | `guard_tag_not_alone`: the push carries a branch beside the tag | pack.guard_problems, with the line a pre-push hook is given, in the scratch copy where a push is permitted | `refused` | yes |
 | `guard_date_set_by_hand`: a git date variable is set around the push | pack.guard_problems, with the line a pre-push hook is given, in the scratch copy where a push is permitted | `refused` | yes |
-| `packet_says_push_and_calls_itself_not_valid`: the packet's state is edited to `push` with exit code 0 and the class `packet_not_valid`, digest recomputed: before D190 the gate did not compare such a packet with the records | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 1 (packet_not_valid)` | yes |
+| `packet_says_push_and_calls_itself_not_valid`: the packet's state is edited to `push` with exit code 0 and the class `packet_not_valid`, digest recomputed: before D195 the gate did not compare such a packet with the records | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 1 (packet_not_valid)` | yes |
 | `packet_says_push_over_records_that_do_not`: the packet's state is edited to `push`, digest recomputed, over the records as committed | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 1 (packet_not_valid)` | yes |
 | `packet_of_another_state`: the packet built before the decision is left in place after the records were rebuilt | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 1 (packet_not_valid)` | yes |
 | `go_dated_after_the_gate_runs`: the go carries a time later than the clock of the gate | packet.gate_decision, with a stand-in for the clock and for git's answers | `exit 1 (reading_dated_after_now)` | yes |
@@ -370,9 +370,9 @@ By stand-in, with no repository that holds a tag. The gate controls start from t
 
 - `the_guard_alone_is_not_the_gate` (5): combinations in which the pre-push guard would let the owner's command through and the packet's gate does not exit 0. The guard reads the decision and the object, not the preflight, the readings or the other records.
   push / no_go / no_such_tag; push / no_go / earlier_tag_moved; push / go / earlier_tag_moved; push / go_older_than_the_decision / no_such_tag; push / go_older_than_the_decision / earlier_tag_moved.
-- `the_certificate_does_not_read_the_earlier_tags` (0): combinations in which the certificate says push and the packet's gate does not exit 0. D180 found one, a moved earlier registration tag; since D190 the certificate reads the earlier tags itself and the count is expected to be 0.
-- `controls_stopped_by_the_packet_condition_only` (0): negative controls that the package, the pack and the certificate all pass. D180 listed four; since D190 the certificate stops them too.
-- `controls_the_certificate_let_through_before_d190` (10): controls added by D190 for which the gate exited 0 as D180 left it: the certificate said `push` and the packet added nothing. They are stopped now; the exit codes before the change are in the decision entry, not rebuilt here.
+- `the_certificate_does_not_read_the_earlier_tags` (0): combinations in which the certificate says push and the packet's gate does not exit 0. D180 found one, a moved earlier registration tag; since D195 the certificate reads the earlier tags itself and the count is expected to be 0.
+- `controls_stopped_by_the_packet_condition_only` (0): negative controls that the package, the pack and the certificate all pass. D180 listed four; since D195 the certificate stops them too.
+- `controls_the_certificate_let_through_before_d195` (10): controls added by D195 for which the gate exited 0 as D180 left it: the certificate said `push` and the packet added nothing. They are stopped now; the exit codes before the change are in the decision entry, not rebuilt here.
   `prereg_v2_reissued_as_a_tag_object_of_the_same_commit`, `registration_name_the_audit_has_not_seen`, `near_name_of_the_registered_tag`, `postflight_without_a_tag_listing`, `preflight_without_a_tag_listing`, `postflight_removed`, `last_observation_removed`, `decision_key_twice`, `decision_key_not_in_the_template`, `packet_says_push_and_calls_itself_not_valid`.
 - `conditions_only_the_gate_has` (6): conditions that need a clock or git and are in no record: the gate applies them when the records permit a push, and `check` does not.
   `go_dated_after_the_gate_runs`, `go_older_than_the_limit`, `no_observation_after_the_go`, `go_from_a_commit_not_in_this_history`, `records_not_committed`, `no_git_to_ask`.

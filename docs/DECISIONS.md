@@ -14185,3 +14185,101 @@ Reversal clause: revert the commits of this entry; `verify_pool_repro.py`
 then refuses with exit 1 as before and the five targets, the runbook, the
 container file, the receipt and the test file are gone. No registered
 result, manifest or record of an earlier wave depends on any of them.
+
+## D194 (wave-13 lane `hf-viewer-loadability-caveat-close`) — POST HOC: the open caveat of D184 is answered in the builder and held by versioned controls; the card names the lowest `datasets` version that loads, copied from the receipt; one of the four failing versions stops on differing keys and not on the mixed column; the committed index is not rebuilt here, and the gate says `INDEX PENDING` until it is; nothing is uploaded (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input; the two config files are byte for byte what they were.
+No episode was run or rescored, no provider was called, and no registered
+number, interval or reading changes. Nothing was tagged, uploaded, deposited
+or opened as a pull request. No token was read, created or asked for, and no
+hub was contacted. Every figure is in
+`results/release/hf_viewer_loadability.json` and its rendering
+`docs/HF_VIEWER_LOADABILITY.md`; none is repeated here.
+
+- **Why.** The wave-12 verifier's non-blocking finding 2: the default config
+  does not load under the older `datasets` versions, the card does not say
+  so, and this must be closed before any upload. D184 measured it and left
+  three ways to close it with the owner.
+- **Reproduced.** `make hf-viewer-loadability` was run again with D184's
+  version list. The loads of the files as published are, section for section,
+  the ones D184 recorded (compared by script before this entry was written).
+- **What D184's reading missed.** Each version now also loads three derived
+  copies of the file it stops on: the mixed column written as JSON text,
+  every row given every top-level key, and both. The copies are made in
+  memory by `convert` of the script and are in no tree and no folder. They
+  show that the failing versions do not all stop on the same thing: the
+  oldest ones load once the column has one type, and the last failing one
+  loads once every row has every key and does not load with the column
+  change alone. So "a string in some rows and a struct in others" describes
+  the file correctly and explains most of the failures, not all. The copy
+  with both changes loads under every measured version. The note's table
+  has each load.
+- **Option (a) of D184, taken.** `scripts/build_hf_artifacts.py` reads the
+  receipt from the commit it builds, copies its `card` section into
+  `MANIFEST.json` as `viewer_loadability` with the receipt's sha256, and
+  writes a block under the card's `load_dataset` line: the lowest version
+  that loads, the versions that failed and loaded, the path with two types,
+  the paths whose values come back changed, what was not observed, and a
+  way to read the rows with any version. No version is typed in the builder
+  (a test reads its source). It refuses a receipt that measured other config
+  bytes than the ones it is building. A commit without the receipt, or with
+  the older receipt, gets the card it got before, byte for byte: the
+  committed manifest still renders to the committed card.
+- **Option (b), as a checked plan and not as a file.** The derived copy
+  with both changes is the conversion a second, loadable file would be. The
+  receipt holds its digest, that it reads back as the rows of the file
+  (for the added keys: after null-valued top-level keys are dropped on both
+  sides, because a copy cannot tell a key a row lacked from a null it held),
+  and that it loads under every measured version. Putting such a file in
+  the folder is still the owner's decision and is not taken.
+- **Versioned controls.** The receipt (schema /2) carries six rows, derived
+  again by `check` from the recorded runs: a measured version below the
+  stated minimum exists and each fails; the minimum and a later version were
+  measured and load every config with the file's row count; the package
+  index listed no release between the highest failure and the minimum; the
+  config whose file has neither property loads everywhere; each copy reads
+  back as the file; the copy with both changes loads everywhere. The gate
+  refuses a statement whose controls do not hold. Each load now has its own
+  cache directory per version, so a later version cannot read the Arrow
+  file an earlier one wrote; D184's loads shared one, and the repeat with
+  separate caches gave the same rows.
+- **The gate, and what is still open.** The receipt no longer records
+  whether the committed card states a version: the index is rebuilt after
+  the receipt at every closing walk, and a receipt that held the answer
+  went stale at that step (D184's reversal clause said so). `gate` reads the
+  committed card live. It exits 0 only when the card holds the builder's
+  block word for word and the index's manifest holds the entry it was
+  rendered from. At this lane's head it exits 1 and prints `INDEX PENDING`:
+  the committed index under `release/hf-v2.2/` was built before the block
+  existed, and this lane was told not to run the folder builds. Step
+  `index` of the D107 order (`make release-refresh`) writes the block; a
+  test builds the card that step will write from the committed manifest and
+  the committed receipt and shows the gate reads it as `stated_on_card`,
+  and that it differs from the committed card by the block alone.
+  `make hf-upload-gate` now starts with this gate, and so does
+  `make hf-publish` unless it is a dry run. It stays out of `make validate`,
+  where it would be red at every head between a source change and the next
+  index.
+- **Cost, stated.** The builder changed. The cross-gzip receipt and the
+  offline proof name the builder they measured, so
+  `make hf-cross-gzip-check`, `make hf-offline-proof-check` and
+  `make hf-readiness` report them stale until steps 3 and 3b of the order
+  are run again on the merged tree; `commit_invariant_sha256` moves with the
+  new manifest entry at the next index. This lane ran none of those builds.
+- **Limits.** Those of D184 stand: the dataset viewer was not observed; the
+  loads read a local directory; one `pyarrow` and one python per version;
+  only the listed versions ran, and a later release may behave otherwise
+  (the card names a lowest version, not a highest). `check` does not run a
+  load again. The `hf_hub_download` line of the block was not run; the card
+  says so. The release list is the package index's answer at measurement.
+- **Seen and not changed.** A line `||||||| bdb6ac6ef` (a merge marker)
+  stands after the reversal clause of D184 in this file. The log is
+  append-only; the line is left and named here.
+
+Reversal clause: revert the commits of this entry. The builder then writes
+the card without the block, the receipt and note are D184's, the gate is
+D184's, and the two Makefile lines that put the gate before an upload are
+gone; if an index was built in between, `make release-refresh` again. Every
+reversal outside `results/ci/` restarts the D107 order.

@@ -480,7 +480,8 @@ release-refresh:  ## rebuild both committed indexes from HEAD and re-plan agains
 	$(MAKE) hf-artifacts HF_REF=HEAD
 	$(MAKE) hf-check hf-plan
 
-hf-publish:  ## the one command (D095, D107, D113): refuses a head that is not closed (make release-order); then rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them; --allow-stale only rehearses (needs --dry-run)
+hf-publish:  ## the one command (D095, D107, D113): refuses a head that is not closed (make release-order); then rebuild from the index's commit, check, plan, upload if credentials are present; exits 3 without them; --allow-stale only rehearses (needs --dry-run); a publish that is not a dry run starts with `make hf-viewer-loadability-gate`
+	@case "$(HF_PUBLISH_FLAGS)" in *--dry-run*) ;; *) uv run python scripts/hf_viewer_loadability.py gate ;; esac
 	uv run python scripts/release_ordering.py publish --dir $(HF_OUT) --index $(HF_INDEX) $(HF_PUBLISH_FLAGS)
 
 hf-offline-proof:  ## D114, D156 (step 3b of the closing order): build the folder twice, audit it against git without the builder's verify, replay the dry run, run the stale-state rows; uploads nothing
@@ -502,7 +503,7 @@ hf-commands:  ## D140: print each planned command with what it writes and the cr
 	@uv run python scripts/hf_readiness.py commands
 
 HF_GATE_FLAGS ?=
-hf-upload-gate:  ## D140: go / no-go on this machine: files consistent, head closed, built folder audited, credential already present; asks for none; exit 0 ready, 3 ready without a credential, 2 not ready
+hf-upload-gate: hf-viewer-loadability-gate  ## after the viewer gate (the card says which `datasets` version its line needs); D140: go / no-go on this machine: files consistent, head closed, built folder audited, credential already present; asks for none; exit 0 ready, 3 ready without a credential, 2 not ready
 	@uv run python scripts/hf_readiness.py gate --dir $(HF_OUT) $(HF_GATE_FLAGS)
 
 release-order:  ## D107, D113: the verdict for a release head, and the only one: where HEAD stands in the closing order (index, preflight, cross-gzip receipt, offline proof, CI receipts) and the next command; exit 0 only when closed
@@ -552,13 +553,13 @@ hf-cross-gzip-check:  ## D089: re-derive the verdicts from the committed receipt
 	@uv run python scripts/hf_cross_gzip.py check
 
 HF_DATASETS_VERSIONS ?= 3.6.0 4.0.0 4.6.1 4.7.0 4.8.0 4.8.5 5.2.0
-hf-viewer-loadability:  ## post hoc: load the card's viewer configs with each listed `datasets` version in an isolated environment, hub off, no token; writes results/release/hf_viewer_loadability.json and docs/HF_VIEWER_LOADABILITY.md; downloads wheels on first use; uploads nothing
+hf-viewer-loadability:  ## post hoc: load the card's viewer configs, and three derived copies of each file a version stops on as controls, with each listed `datasets` version in an isolated environment, hub off, no token; writes results/release/hf_viewer_loadability.json and docs/HF_VIEWER_LOADABILITY.md; downloads wheels on first use; uploads nothing
 	uv run python scripts/hf_viewer_loadability.py measure --index $(HF_INDEX) $(foreach v,$(HF_DATASETS_VERSIONS),--datasets $(v))
 
-hf-viewer-loadability-check:  ## the static reading of the two config files made again, the verdicts derived again, the note rendered again; installs and contacts nothing
+hf-viewer-loadability-check:  ## the static reading of the two config files and the derived copies made again, the verdicts and the versioned controls derived again, the note rendered again; installs and contacts nothing
 	@uv run python scripts/hf_viewer_loadability.py check
 
-hf-viewer-loadability-gate:  ## exit 1 while a measured `datasets` version cannot load a config and the card does not say which version it needs; not part of validate (the card is the owner's to change, and changing it restarts the D107 order)
+hf-viewer-loadability-gate:  ## reads the committed card: exit 0 when no measured version failed, or the controls hold and the card carries the builder's block naming the lowest `datasets` version that loads; exit 1 otherwise (INDEX PENDING until `make release-refresh` when the index predates the block); 2 when the check fails; not part of validate (the index is rebuilt after every source change); a prerequisite of hf-upload-gate and of an hf-publish that is not a dry run
 	@uv run python scripts/hf_viewer_loadability.py gate
 
 CI_TIER ?= full

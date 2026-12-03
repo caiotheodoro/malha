@@ -26,6 +26,20 @@ Front matter of the card: sha256 `1655d5145e01895e645ec74b1a85b63dbfb8f093358296
 
 Every row of both files parses with `json.loads`; a reader that goes line by line is not affected by anything below.
 
+## Derived copies (controls; not written to the tree, not in the folder)
+
+Made in memory by `convert` of the script for each file with a type conflict or rows that differ in keys, and loaded below beside the file. `one_type`: each conflict column holds the JSON text of its value. `all_keys`: every row carries every top-level key, null where it had none. `one_type_all_keys`: both.
+
+| config | copy | rows | sha256 | type conflicts | distinct key sets | read back, it is the file |
+|---|---|---|---|---|---|---|
+| `episodes_v22` | `one_type` | 4170 | `ec51788e54cc6d72871a7711a35a6aeb34c0cf0902f1ad9f7fb1549e48fa7302` | 0 | 3 | yes |
+| `episodes_v22` | `all_keys` | 4170 | `4148c82db126caa89bc1e31ba5eadd65fda0f9d3723143b47ec39a87683225d4` | 1 | 1 | yes |
+| `episodes_v22` | `one_type_all_keys` | 4170 | `cb98bff90591ee873ffb7b5e5b2dcc74cadb3b6dab42dd3093b74408e5edefde` | 0 | 1 | yes |
+
+- `episodes_v22`: columns written as JSON text: `ocr_backend`; 44 top-level keys, 4170 rows lack at least one, 2160 rows hold a null at the top level.
+
+"Read back, it is the file": the JSON text parsed again gives the rows of the file; for a copy with every key, after top-level keys whose value is null are dropped on both sides, since such a copy cannot tell a key the row lacked from a null it held.
+
 ## Measured loads
 
 Each row is one isolated environment (`uv run --no-project --with datasets==VERSION`), loading from a scratch directory with the card's front matter and the two files under their repository paths, the way the card's line does.
@@ -60,31 +74,77 @@ Where a row is not equal:
 
 `string_became_datetime`: the reader parsed a date or timestamp string; the moment is the same, the type and the trailing `Z` are not. `float_changed`: a number came back as another float. The examples are the first seen.
 
+### The derived copies, same environments
+
+| `datasets` | config | copy | loaded | rows equal to the copy | what it said |
+|---|---|---|---|---|---|
+| 3.6.0 | `episodes_v22` | `one_type` | yes | 2504 of 4170 | `ocr_backend`: `Value(dtype='string', id=None)` |
+| 3.6.0 | `episodes_v22` | `all_keys` | **no** | | `ArrowInvalid`: JSON parse error: Column(/ocr_backend) changed from string to object in row <n> |
+| 3.6.0 | `episodes_v22` | `one_type_all_keys` | yes | 2504 of 4170 | `ocr_backend`: `Value(dtype='string', id=None)` |
+| 4.0.0 | `episodes_v22` | `one_type` | yes | 2504 of 4170 | `ocr_backend`: `Value('string')` |
+| 4.0.0 | `episodes_v22` | `all_keys` | **no** | | `ArrowInvalid`: JSON parse error: Column(/ocr_backend) changed from object to string in row <n> |
+| 4.0.0 | `episodes_v22` | `one_type_all_keys` | yes | 2504 of 4170 | `ocr_backend`: `Value('string')` |
+| 4.6.1 | `episodes_v22` | `one_type` | yes | 2504 of 4170 | `ocr_backend`: `Value('string')` |
+| 4.6.1 | `episodes_v22` | `all_keys` | **no** | | `ArrowInvalid`: JSON parse error: Column(/ocr_backend) changed from object to string in row <n> |
+| 4.6.1 | `episodes_v22` | `one_type_all_keys` | yes | 2504 of 4170 | `ocr_backend`: `Value('string')` |
+| 4.7.0 | `episodes_v22` | `one_type` | **no** | | `KeyError`: 'cost_usd' |
+| 4.7.0 | `episodes_v22` | `all_keys` | yes | 3836 of 4170 | `ocr_backend`: `Json(decode=True)` |
+| 4.7.0 | `episodes_v22` | `one_type_all_keys` | yes | 3900 of 4170 | `ocr_backend`: `Value('string')` |
+| 4.8.0 | `episodes_v22` | `one_type` | yes | 3900 of 4170 | `ocr_backend`: `Value('string')` |
+| 4.8.0 | `episodes_v22` | `all_keys` | yes | 3836 of 4170 | `ocr_backend`: `Json(decode=True)` |
+| 4.8.0 | `episodes_v22` | `one_type_all_keys` | yes | 3900 of 4170 | `ocr_backend`: `Value('string')` |
+| 4.8.5 | `episodes_v22` | `one_type` | yes | 3900 of 4170 | `ocr_backend`: `Value('string')` |
+| 4.8.5 | `episodes_v22` | `all_keys` | yes | 3836 of 4170 | `ocr_backend`: `Json(decode=True)` |
+| 4.8.5 | `episodes_v22` | `one_type_all_keys` | yes | 3900 of 4170 | `ocr_backend`: `Value('string')` |
+| 5.2.0 | `episodes_v22` | `one_type` | yes | 3900 of 4170 | `ocr_backend`: `Value('string')` |
+| 5.2.0 | `episodes_v22` | `all_keys` | yes | 3836 of 4170 | `ocr_backend`: `Json(decode=True)` |
+| 5.2.0 | `episodes_v22` | `one_type_all_keys` | yes | 3900 of 4170 | `ocr_backend`: `Value('string')` |
+
 ## Reading
 
 - `episodes_v22`: **did not load** under 3.6.0, 4.0.0, 4.6.1, 4.7.0; loaded under 4.8.0, 4.8.5, 5.2.0. Highest measured version that fails: 4.7.0; lowest that loads: 4.8.0. The package index listed no release between them when this was measured, so this is the boundary. Of 4 failures, 3 name a path the static reading lists as a conflict; the table has what the others said.
 - `episodes_frontier`: loaded under every measured version (3.6.0, 4.0.0, 4.6.1, 4.7.0, 4.8.0, 4.8.5, 5.2.0).
 - `episodes_v22`, where it loaded: the row count is the file's: yes; kinds of difference: float_changed, string_became_datetime; paths whose value changed: `/ocr_backend/preprocess/skew_correction_deg`.
 - `episodes_frontier`, where it loaded: the row count is the file's: yes; kinds of difference: string_became_datetime; paths whose value changed: none.
+- `episodes_v22`, 4.7.0: stops on the rows that differ in keys (it loads once every row has every key).
+- `episodes_v22`, 3.6.0, 4.0.0, 4.6.1: stops on the type conflict (it loads once the column is one type).
 
-The card prints a `load_dataset` line: yes. The card says which `datasets` version that line needs: **no**.
+## Controls
 
-Card caveat: `open`.
+| control | holds | what it says | recorded |
+|---|---|---|---|
+| `below_the_minimum_fails` | yes | at least one measured version is below the stated minimum, and each of them fails a config as published (the statement is not empty) | `{"of_which_fail": ["3.6.0", "4.0.0", "4.6.1", "4.7.0"], "versions_below": ["3.6.0", "4.0.0", "4.6.1", "4.7.0"]}` |
+| `at_and_above_the_minimum_loads` | yes | the stated minimum was itself measured, at least one later version was, and each of them loads every config with the row count of the file | `{"versions_at_or_above": ["4.8.0", "4.8.5", "5.2.0"]}` |
+| `boundary_is_adjacent` | yes | the package index listed no release between the highest failing version and the stated minimum, so no unmeasured release could move the minimum | `{"releases_between_unmeasured": [], "releases_listed": true}` |
+| `an_unaffected_config_never_fails` | yes | a config whose file has no type conflict and one key set loads under every measured version (the failures are about the file, not about the environment) | `{"configs": ["episodes_frontier"]}` |
+| `conversion_is_invertible` | yes | each derived copy, read back, is the rows of the file (see `inverse_equals_the_file`) | `{"configs": ["episodes_v22"]}` |
+| `conversion_loads_under_every_version` | yes | the derived copy `one_type_all_keys` of each affected config loads under every measured version, with the row count of the file (the conversion plan works where the file fails) | `{"loads_expected": 7, "loads_recorded": 7, "versions_failing": []}` |
 
-`open` means: a reader who follows the card with one of the failing versions gets an error on the default config, and the card does not warn of it. `make hf-viewer-loadability-gate` exits 1 while this stands. The card is written by `scripts/build_hf_artifacts.py`; a sentence added there changes a builder script, so the index, the cross-gzip receipt and the offline proof are measured again (the D107 order from step `index`). The two files are sealed results and are not what would change.
+Every control holds: yes.
+
+## What the card has to say
+
+Card statement: `required`.
+
+The lowest measured version that loads every config is 4.8.0. `scripts/build_hf_artifacts.py` reads the `card` section of the receipt from the commit it builds, copies it into `MANIFEST.json` as `viewer_loadability` with the receipt's sha256, and writes a block under the card's `load_dataset` line that names `datasets>=4.8.0`, the versions that failed, and a way to read the rows with any version. It refuses a receipt whose config digests are not the ones it built.
+
+Whether the card of the committed index carries that block is not written here, and cannot be: the index is rebuilt after this file at every closing walk. `make hf-viewer-loadability-gate` reads the committed card and answers: exit 0 when the card holds the block word for word and the controls hold; exit 1 with `INDEX PENDING` while the committed index was built before the block existed, until `make release-refresh` (step `index` of the D107 order). `make hf-upload-gate` and an `hf-publish` that is not a dry run start with that gate.
+
+The derived copy is a control, not a published file. Putting a copy with one column type and every key in the folder would let every measured version load the default config; it would also be a second file beside the sealed one, and that is the owner's decision. The script that makes the copy and the digests above are what such a file would be checked against.
 
 ## Not shown
 
 - **The dataset viewer.** Its `datasets` version is the hub's and is not readable from here, and it reads an uploaded copy. Nothing has been uploaded. Whether the viewer renders the default config is known only after `make hf-publish`, by eye on the dataset page; no credential-free command of this repository can say.
 - **The remote path.** The loads read a local directory, not `load_dataset("<repository>", revision=...)`. Resolution of the tag, the download and the hub's own validation of the card need the uploaded revision.
-- **Other versions.** Only the versions in the table ran; `pyarrow` and python are the ones the table names, one each per `datasets` version.
+- **Other versions.** Only the versions in the table ran; `pyarrow` and python are the ones the table names, one each per `datasets` version. A later release can change what loads; the card names a lowest version, not a highest.
+- **The second snippet of the card.** The block also prints a way to read the rows with any version: `hf_hub_download`, then `json.loads` per line. The download needs the uploaded revision and was not run; the line-by-line read is how the static reading above was made.
 - **Other readers.** pandas, polars, DuckDB and the hub's Parquet conversion were not run.
 - **The files outside the two configs.** The card offers no other file to `load_dataset`; none was read here.
 
 ## Run it again
 
 ```bash
-make hf-viewer-loadability-check    # no install, no network: static reading, verdicts, this page
-make hf-viewer-loadability-gate     # exit 1 while the caveat is open
+make hf-viewer-loadability-check    # no install, no network: static reading, derived copies, verdicts, controls, this page
+make hf-viewer-loadability-gate     # reads the committed card too; exit 1 until it carries the builder's block
 make hf-viewer-loadability HF_DATASETS_VERSIONS="3.6.0 4.0.0 4.6.1 4.7.0 4.8.0 4.8.5 5.2.0"   # the loads; installs wheels
 ```

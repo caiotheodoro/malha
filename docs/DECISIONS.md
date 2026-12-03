@@ -12713,6 +12713,12 @@ both written by `scripts/w11_adversarial_audit.py`.
   owner-decision tools have no control here. The record is about one
   commit: when the branch moves, it stays a statement about that commit.
 
+- **Frozen-base record.** `make frozen-gate` on a commit after the pushed
+  wave-11 head reads that head as an integrated head the record lacks. It
+  was appended as pushed (`scripts/frozen_base.py advance`), as D175 did
+  for wave 10; the frozen paths are identical between the two heads. The
+  record names a pushed head, not a closed one: this head is not closed.
+
 The number of this entry appears in `scripts/w11_adversarial_audit.py`
 (`DECISION` and the docstring), `results/ci/final_head_tests.py` (comments),
 the `Makefile`, `tests/test_w11_adversarial_audit.py` and the generated

@@ -19,6 +19,7 @@
         final-head-export-rehearsal final-head-export-rehearsal-check \
         release-records release-records-check release-records-status release-records-observe \
         w11-adversarial-audit w11-adversarial-audit-check \
+        w12-adversarial-audit w12-adversarial-audit-check \
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         slot-tier slot-guard-check slot-guard-reach \
@@ -610,6 +611,12 @@ w11-adversarial-audit:  ## D179: rebuild the audit of the pushed wave-11 head fr
 
 w11-adversarial-audit-check:  ## D179: the record is its rendering and the stored receipts are the bytes the observation names; fails when an owner decision file is in the working tree and in no commit, or was added by a merge commit or beside other paths; prints that no program shows who wrote one (also in the test suite)
 	@uv run python scripts/w11_adversarial_audit.py check
+
+w12-adversarial-audit:  ## D199: rebuild the audit of the wave-12 integrated head from git and committed artifacts (conflict marker lines of the decision log, the H5 sentences of README.md and llms.txt, the semantic reference level at the lower end of its counts); writes results/audit/w12_adversarial/AUDIT.json and AUDIT.md, no network
+	uv run python scripts/w12_adversarial_audit.py build --write
+
+w12-adversarial-audit-check:  ## D199: write nothing; fails on a conflict marker line the audited head did not hold, on an H5 sentence the artifacts no longer say, and on a record that is not its rendering (also in the test suite)
+	@uv run python scripts/w12_adversarial_audit.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
 	@uv run python scripts/release_record_ledger.py status

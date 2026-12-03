@@ -1,0 +1,202 @@
+{
+ "audited_head": "62cec51bc672fddd502334ccdcef64a147e90898",
+ "conflict_markers": {
+  "count": 9,
+  "entries_closed_by_a_marker": [
+   "D166",
+   "D177",
+   "D178",
+   "D179",
+   "D180",
+   "D181",
+   "D182",
+   "D183",
+   "D184"
+  ],
+  "every_marker_is_followed_by_blank_lines_and_a_heading": true,
+  "file": "docs/DECISIONS.md",
+  "files_held_to_none": [
+   "README.md",
+   "llms.txt",
+   "Makefile",
+   "CONTRACTS.md",
+   "AGENTS.md",
+   "PRE-REGISTRATION*.md",
+   "docs/*.md",
+   "paper/*.tex",
+   "paper/*.md",
+   "scripts/*.py",
+   "scripts/*.sh",
+   "tests/*.py",
+   "results/ci/*.py",
+   "results/ci/*.md"
+  ],
+  "left_in_place": "the log is append-only (D135): a line of a listed base is not removed",
+  "lines": [
+   {
+    "closes_entry": "D166",
+    "line": 11429,
+    "line_above_is_blank": false,
+    "next_heading": "D167",
+    "only_blank_lines_before_the_next_heading": true,
+    "text": "||||||| 4a2db80b6"
+   },
+   {
+    "closes_entry": "D177",
+    "line": 12683,
+    "line_above_is_blank": false,
+    "next_heading": "D178",
+    "only_blank_lines_before_the_next_heading": true,
+    "text": "||||||| bdb6ac6ef"
+   },
+   {
+    "closes_entry": "D178",
+    "line": 12834,
+    "line_above_is_blank": false,
+    "next_heading": "D179",
+    "only_blank_lines_before_the_next_heading": true,
+    "text": "||||||| bdb6ac6ef"
+   },
+   {
+    "closes_entry": "D179",
+    "line": 12962,
+    "line_above_is_blank": false,
+    "next_heading": "D180",
+    "only_blank_lines_before_the_next_heading": true,
+    "text": "||||||| bdb6ac6ef"
+   },
+   {
+    "closes_entry": "D180",
+    "line": 13037,
+    "line_above_is_blank": false,
+    "next_heading": "D181",
+    "only_blank_lines_before_the_next_heading": true,
+    "text": "||||||| bdb6ac6ef"
+   },
+   {
+    "closes_entry": "D181",
+    "line": 13127,
+    "line_above_is_blank": false,
+    "next_heading": "D182",
+    "only_blank_lines_before_the_next_heading": true,
+    "text": "||||||| bdb6ac6ef"
+   },
+   {
+    "closes_entry": "D182",
+    "line": 13210,
+    "line_above_is_blank": false,
+    "next_heading": "D183",
+    "only_blank_lines_before_the_next_heading": true,
+    "text": "||||||| bdb6ac6ef"
+   },
+   {
+    "closes_entry": "D183",
+    "line": 13372,
+    "line_above_is_blank": false,
+    "next_heading": "D184",
+    "only_blank_lines_before_the_next_heading": true,
+    "text": "||||||| bdb6ac6ef"
+   },
+   {
+    "closes_entry": "D184",
+    "line": 13472,
+    "line_above_is_blank": false,
+    "next_heading": "D185",
+    "only_blank_lines_before_the_next_heading": true,
+    "text": "||||||| bdb6ac6ef"
+   }
+  ],
+  "sha256_at_the_audited_head": "c4e56c397e47c24bb1d777f45931beb271b99d6a6ac5d31b1b034e5f99e8bc85"
+ },
+ "decision": "D199",
+ "h5_cross_in_first_read_files": {
+  "left_as_written": "the heading `the margin is a date format, not wording` of the v2.2 README section, the blog and the paper; the paragraph added here stands beside them",
+  "llms_sentence": "that split is of the mean and is post hoc: credited with the recall it had on the reworded semantic classes under the original wording, an assumed reference level and not an arm, the frozen floor leaves the same margin unresolved with the date stamp as it ran (`results/v22_h5_interaction/SUMMARY.md`)",
+  "named_at_the_audited_head": {
+   "README.md": false,
+   "llms.txt": false
+  },
+  "readme_clauses": {
+   "Not a registered reading": true,
+   "With the date parser alone the registered margin is not resolved": true,
+   "an assumed reference level, not an arm that ran": true,
+   "it is not resolved either": true,
+   "one cell, one agent arm": true,
+   "the two add up with no interaction": true,
+   "whether the agent has an advantage over one is not measured": true,
+   "with both it reads against the agent": true
+  },
+  "readme_paragraph": "**The parser is not the only thing that margin rests on (post hoc, D183).**",
+  "source": "results/v22_h5_interaction/h5_interaction.json",
+  "status_of_margin_rests_on_the_parser_alone": "contradicted_under_reference_level"
+ },
+ "lane": "adversarial-w12-release-scientific-audit",
+ "not_done": [
+  "no entry of the decision log is edited and no marker line is removed",
+  "the paper and the blog are not edited; the PDFs are not rebuilt",
+  "no closing step, receipt, tier or gate of the release order is run or changed"
+ ],
+ "readme_first_screen": {
+  "at_the_audited_head": true,
+  "fields": {
+   "contrasts.semantic_classes_only.decision": "supported_direction",
+   "contrasts.without_surface_form_class.decision": "not_resolved",
+   "groups.semantic.defects": 45,
+   "groups.semantic.tp_b": 20
+  },
+  "sentence_at_the_audited_head": "on the semantically reworded classes it finds 20 of 45 defects and is not cheaper",
+  "sentence_held": "on the semantically reworded classes it finds 20 of 45 defects, without the date-format class it is not cheaper (post hoc)",
+  "source": "results/v22/h5_decomposition.json"
+ },
+ "reference_level_at_the_lower_ends": {
+  "classes": [
+   {
+    "class": "expense_personal_mixed",
+    "exposure_per_world": "3322.721",
+    "found_by_the_frozen_floor": 4,
+    "original_wording_defects": 4,
+    "recall_lower_end": "0.397635"
+   },
+   {
+    "class": "scan_ineligible_credit_desc",
+    "exposure_per_world": "3483.889",
+    "found_by_the_frozen_floor": 15,
+    "original_wording_defects": 15,
+    "recall_lower_end": "0.781981"
+   },
+   {
+    "class": "scan_personal_expense",
+    "exposure_per_world": "161.745",
+    "found_by_the_frozen_floor": 15,
+    "original_wording_defects": 15,
+    "recall_lower_end": "0.781981"
+   }
+  ],
+  "credited_share_at_the_lower_ends": "0.5987",
+  "exact_interval_level_two_sided": "0.95",
+  "series": {
+   "registered_margin": {
+    "grid_value_above": "0.6",
+    "grid_value_below": "0.55",
+    "reading_above": "not_resolved",
+    "reading_at_full_credit": "not_resolved",
+    "reading_below": "not_resolved",
+    "reading_unchanged": true,
+    "status_that_rests_on_it": "margin_rests_on_the_parser_alone"
+   },
+   "residual": {
+    "grid_value_above": "0.6",
+    "grid_value_below": "0.55",
+    "reading_above": "opposite_direction",
+    "reading_at_full_credit": "opposite_direction",
+    "reading_below": "opposite_direction",
+    "reading_unchanged": true,
+    "status_that_rests_on_it": "agent_beats_the_floor_with_both_repairs"
+   }
+  },
+  "statuses_that_move": [],
+  "what": "the share is exact for the mean, which is linear in the credit; the readings are the sweep's, whose credit is uniform over the defects, on the two grid values that bracket the share: an approximation of the interval, not a new resampling"
+ },
+ "schema": "malha-w12-adversarial-audit/1",
+ "status": "post_hoc"
+}

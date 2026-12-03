@@ -688,11 +688,11 @@
     "tab:v2costs": "measured token cost"
   },
   "inputs": {
-    "README.md": "9a4cb0ec6af3e1e390ee513346462d22f42d63ce05e1a8fc9c03f114d13a9549",
+    "README.md": "d26b6256ad94734f62594b4ea679b0bcb5bc57cc2422155450d3ea6a496ab516",
     "docs/ARTICLE.md": "efe7f6332b46335b831ef7b37a7fab481fd7376bb923b3aa1d7892a9d537cb6b",
     "docs/article/malha-paper.md": "9276be641104b9fe6af4ffa3ffcd9f6f49b456d7359d308f51c98f1cdef79951",
     "docs/article/malha.tex": "c55ba2364855f81c4339c0e1a770ea89468977b6169eacf6329bcd5b7a49d86b",
-    "llms.txt": "ca4f011ad49ef9d5f2361747aecc7116a53e1c07abcde443cab5063681acd6ef",
+    "llms.txt": "7db6d7a3438941ec7634e2ea1084123001d33710b1cf303bdd755fe284b36e5a",
     "paper/V22_HOOKS.md": "012b003d6bebb84bb57653d74fa0c5bd373233ffbbd478a0daf7c0831c8bbffa",
     "paper/blog.md": "c70071cd40e8e03aac6ff61d07d02b437a0d66b2fb5482b21212cea5d529af88",
     "paper/malha.tex": "70c122430910647ab80902c7d9db0710cb12453a09db01db9ecea5708f7c06b2",

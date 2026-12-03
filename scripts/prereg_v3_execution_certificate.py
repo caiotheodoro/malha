@@ -76,6 +76,12 @@ INPUTS = (RECORD, CLOSURE, BUNDLE, PROOF, PACKAGE, PACK, AUDIT, PREFLIGHT, POSTF
           DECISION)
 DECISION_SCHEMA = "malha-prereg-v3-owner-decision/1"
 PUSH_DECISIONS = {"owner_waiver_required": "push_with_waiver", "gate_clean": "push_gate_clean"}
+# The keys of a decision file, as the package's template prints them (D195). Typed here because
+# this script imports none of the others; a test compares the two.
+DECISION_KEYS = ("schema", "what", "decision", "tag_object", "push_verdict", "findings_digest",
+                 "accepted_findings", "statement", "no_new_tag_object", "no_date_set_by_hand",
+                 "decided_by", "decided_on")
+REGISTRATION_NAME = re.compile(r"refs/tags/(prereg-[^^]*)")
 ROLLBACK_ENV = "MALHA_PREREG_V3_ROLLBACK"
 # Files of the tagged tree that the project treats as frozen (AGENTS.md, rule 2).
 FROZEN = re.compile(r"PRE-REGISTRATION[^/]*\.md|CONTRACTS\.md|AGENTS\.md|taxonomy\.json|src/.+")
@@ -353,15 +359,70 @@ def remote_state(tags: dict | None, rec: dict) -> str | None:
     return "another_object_under_the_name"
 
 
+def _listing(o) -> dict | None:
+    tags = (o.get("remote_refs") or {}).get("tags") if isinstance(o, dict) and isinstance(
+        o.get("remote_refs"), dict) else None
+    return tags if isinstance(tags, dict) else None
+
+
 def readings(t: Tree) -> list[dict]:
     """Every committed reading of the remote, oldest first."""
     out = []
     for rel, o in ((PREFLIGHT, t.pre), (POSTFLIGHT, t.post), (OBSERVATION, t.obs)):
         if isinstance(o, dict):
-            tags = (o.get("remote_refs") or {}).get("tags")
+            tags = _listing(o)
             out.append({"file": rel, "observed_at_utc": o.get("observed_at_utc"), "remote": o.get("remote"),
-                        "state": o.get("remote_tag_state"), "state_from_listed_tags": remote_state(tags, t.rec)})
+                        "state": o.get("remote_tag_state"), "state_from_listed_tags": remote_state(tags, t.rec),
+                        "lists_tags": tags is not None})
     return sorted(out, key=lambda r: (str(r["observed_at_utc"]), r["file"]))
+
+
+def earlier_tags(t: Tree) -> tuple[list[str], list[str]]:
+    """(moved, unseen), D195. `moved`: a tag the audit saw on the remote that a committed
+    reading lists at another identifier, as another kind of ref, or not at all. A lightweight
+    tag is its commit and has no peeled line; a tag object put under the name later peels to
+    the same commit and is still another ref. `unseen`: a name of the registration family
+    (`prereg-*`) in a reading that the audit has no row for. The registered name itself is
+    judged by the readings' own state and is left out of `moved`."""
+    moved, unseen = [], []
+    rows = {a.get("tag"): a for a in t.audit.get("tags", []) if isinstance(a, dict)}
+    for rel, o in ((PREFLIGHT, t.pre), (POSTFLIGHT, t.post), (OBSERVATION, t.obs)):
+        tags = _listing(o)
+        if tags is None:
+            continue
+        for name, a in rows.items():
+            if name == TAG or a.get("present_on_remote") is not True:
+                continue
+            ref = f"refs/tags/{name}"
+            got, peeled = tags.get(ref), tags.get(ref + "^{}")
+            if a.get("tag_kind") == "lightweight":
+                same = got == a.get("commit_sha") and peeled is None
+            else:
+                same = got is not None and (peeled or got) == a.get("commit_sha")
+            if not same:
+                now = "absent" if got is None else got + (f" peeled to {peeled}" if peeled else "")
+                moved.append(f"{rel}: {ref} is {now}; the audit saw {a.get('tag_kind')} {a.get('commit_sha')}")
+        for ref in sorted(tags):
+            m = REGISTRATION_NAME.fullmatch(ref)
+            if m and m.group(1) not in rows:
+                unseen.append(f"{rel}: {ref}")
+    return moved, unseen
+
+
+def _pairs(text: str) -> tuple[list[str], list[str]]:
+    """(keys of the top object in file order, keys that appear twice in one object)."""
+    twice, top = [], []
+
+    def hook(pairs):
+        keys = [k for k, _ in pairs]
+        twice.extend(sorted({k for k in keys if keys.count(k) > 1}))
+        top[:] = keys
+        return dict(pairs)
+    try:
+        json.loads(text, object_pairs_hook=hook)
+    except ValueError:
+        return [], []
+    return top, twice
 
 
 def decision_reading(t: Tree) -> dict:
@@ -374,6 +435,15 @@ def decision_reading(t: Tree) -> dict:
         return {"present": True, "kind": "invalid", "problems": ["not a JSON object"]}
     verdict = (t.closure.get("push") or {}).get("verdict")
     dec, bad = d.get("decision"), []
+    # D195: `json` keeps the last of two equal keys and says nothing, so a file can show a
+    # reader one decision and a program another; and a key the template does not have is
+    # something no record reads.
+    keys, twice = _pairs((t.root / DECISION).read_text())
+    if twice:
+        bad.append("a key is there twice: " + ", ".join(twice))
+    if sorted(keys) != sorted(DECISION_KEYS):
+        odd = sorted(set(keys) ^ set(DECISION_KEYS))
+        bad.append("keys are not the template's" + (": " + ", ".join(odd) if odd else ""))
     if d.get("schema") != DECISION_SCHEMA:
         bad.append("schema")
     if dec not in (*PUSH_DECISIONS.values(), "decline_push"):
@@ -416,6 +486,7 @@ def migration_state(t: Tree) -> dict:
     by = {s.get("id"): s.get("by") for s in steps}
     slugs = {r["remote"] for r in rd} | {t.audit.get("remote"), t.stmt.get("audit_remote")}
     mism = [r["file"] for r in rd if r["state_from_listed_tags"] not in (None, r["state"])]
+    moved, unseen = earlier_tags(t)
     rows = [
         _row("pack_state_is_a_known_state", m.get("state") in PHASE_OF and m.get("states") == list(PHASE_OF),
              str(m.get("state"))),
@@ -430,6 +501,11 @@ def migration_state(t: Tree) -> dict:
              f"{len(rd)} readings" if not mism else "differ: " + ", ".join(mism)),
         _row("all_readings_are_of_one_remote", len(slugs) == 1 and None not in slugs,
              ", ".join(sorted(str(s) for s in slugs))),
+        _row("earlier_tags_are_where_the_audit_saw_them", not moved,
+             "; ".join(moved[:2]) or "every reading lists each tag the audit saw on the remote at the "
+             "same identifier and as the same kind of ref"),
+        _row("no_registration_name_the_audit_has_not_seen", not unseen,
+             "; ".join(unseen[:3]) or "no `prereg-*` name in a reading without a row in the audit"),
         _row("one_step_writes_to_the_remote_and_it_is_the_owners", writers == ["tag_on_remote"]
              and by.get("tag_on_remote") == "owner" and by.get("owner_decision_on_file") == "owner",
              ", ".join(str(w) for w in writers) or "none"),
@@ -574,6 +650,8 @@ def authorisation(t: Tree, mig: dict) -> list[dict]:
               and pre.get("push_verdict") == verdict)
     last = rd[-1] if rd else {}
     decided = (t.decision or {}).get("decided_on") if isinstance(t.decision, dict) else None
+    unread = [rel for rel, o in ((PREFLIGHT, t.pre), (POSTFLIGHT, t.post), (OBSERVATION, t.obs))
+              if _listing(o) is None]
     return [
         _row("push_verdict_allows_a_push", verdict in PUSH_DECISIONS, str(verdict)),
         _row("owner_decision_to_push_on_file", dr["kind"] == "push",
@@ -589,6 +667,9 @@ def authorisation(t: Tree, mig: dict) -> list[dict]:
              and all(r["state"] == "not_pushed" for r in rd),
              f"{last.get('state')} observed {last.get('observed_at_utc')} ({last.get('file')})"
              if last else "no reading in the tree"),
+        _row("every_reading_is_there_and_lists_the_tags_it_read", not unread,
+             "no tag listing in: " + ", ".join(unread) if unread else
+             "the preflight, the postflight and the last observation each list the tags they read"),
     ]
 
 

@@ -81,6 +81,8 @@ Read by a program: `scripts/prereg_v3_execution_certificate.py gate` exits 0 on 
 | `audit_and_statement_agree` | ok | present_on_remote: audit False, statement False; the statement is built from the committed audit |
 | `each_reading_states_what_its_tags_give` | ok | 3 readings |
 | `all_readings_are_of_one_remote` | ok | github.com/caiotheodoro/malha |
+| `earlier_tags_are_where_the_audit_saw_them` | ok | every reading lists each tag the audit saw on the remote at the same identifier and as the same kind of ref |
+| `no_registration_name_the_audit_has_not_seen` | ok | no `prereg-*` name in a reading without a row in the audit |
 | `one_step_writes_to_the_remote_and_it_is_the_owners` | ok | tag_on_remote |
 | `pack_next_step_fits_the_phase` | ok | next: owner_decision_on_file |
 
@@ -146,6 +148,7 @@ git -C /tmp/prereg-v3-staged push --porcelain --no-follow-tags https://github.co
 | `preflight_says_go` | no | go=false observed 2026-12-02T07:17:48Z |
 | `preflight_is_not_older_than_the_decision` | no | preflight 2026-12-02, decision None |
 | `last_reading_of_the_remote_has_no_such_tag` | yes | not_pushed observed 2026-12-02T13:01:49Z (results/provenance/prereg_v3_certificate_observation.json) |
+| `every_reading_is_there_and_lists_the_tags_it_read` | yes | the preflight, the postflight and the last observation each list the tags they read |
 
 ## Not shown
 
@@ -171,4 +174,4 @@ git -C /tmp/prereg-v3-staged push --porcelain --no-follow-tags https://github.co
 | `results/provenance/prereg_v3_certificate_observation.json` | `0c67ea361191d700a21ac5b4047aea6c6956d17f176299ff0966627e7991be43` |
 | `results/provenance/prereg_v3_owner_decision.json` | not in the tree |
 
-SHA-256 of the certificate's body (canonical JSON without this field): `be29d3771b2e0f5fb8867a746463f90fc40b22968a7561687d2719ff8c3be03f`
+SHA-256 of the certificate's body (canonical JSON without this field): `007feefb2856188a918c57c736155ab94c148f6d6b953f94a02965b74143ea4c`

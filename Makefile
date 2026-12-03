@@ -34,6 +34,7 @@
         seed521-lineage seed521-lineage-check seed521-lineage-patch \
         seed521-owner-package seed521-owner-check seed521-owner-rehearse seed521-owner-status \
         seed521-rehearsal seed521-rehearsal-check seed521-owner-preflight seed521-owner-execute \
+        seed521-remediation seed521-remediation-check seed521-remediation-build-check \
         revenue-field revenue-field-check revenue-field-owner revenue-field-owner-check \
         revenue-field-decision revenue-field-decision-check \
         revenue-field-lineage revenue-field-lineage-check \
@@ -270,6 +271,15 @@ seed521-owner-preflight:  ## lane seed521-rootcause-owner-rehearsal (D174): OPTI
 
 seed521-owner-execute:  ## lane seed521-rootcause-owner-rehearsal (D174): OPTION=<...> [ROLLBACK=1]: the preflight, then the step, then a reading of the tree; refuses without a committed owner file and an entry that carries its lines
 	@uv run python scripts/v3x_seed521_owner_rehearsal.py execute --option $(OPTION) $(if $(ROLLBACK),--rollback,)
+
+seed521-remediation:  ## lane seed521-rootcause-remediation-prototype (D177): rebuild results/v3x_seed521/remediation/REPORT.json and docs/V3X_SEED521_REMEDIATION.md (eight candidate corrections, one cause at a time, on four pools in memory; about twelve minutes with two workers; no API; nothing is applied)
+	uv run python scripts/v3x_seed521_remediation.py build --workers $${WORKERS:-2}
+
+seed521-remediation-check:  ## lane seed521-rootcause-remediation-prototype (D177): read-only, seconds; the report, its protocol and its rendering agree, the verdicts are what the rule returns, and seed 521 built now reads as the report says
+	@uv run python scripts/v3x_seed521_remediation.py check
+
+seed521-remediation-build-check:  ## lane seed521-rootcause-remediation-prototype (D177): rebuild every pool and fail on drift (minutes)
+	uv run python scripts/v3x_seed521_remediation.py build --check --workers $${WORKERS:-2}
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

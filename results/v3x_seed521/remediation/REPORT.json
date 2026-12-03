@@ -1,0 +1,5273 @@
+{
+ "_note": "Post hoc, exploratory. Every world was built in memory with frozen module attributes swapped and restored; clean scans only; neutral loss; no agent. Nothing is adopted and no committed row is rescored.",
+ "_schema": "malha-seed521-remediation-1",
+ "anchor_frozen_worlds_reproduce_the_committed_clean_rows": {
+  "confirmatory_601_660": {
+   "committed_clean_rows": 240,
+   "not_reproduced": [],
+   "reproduced": 240
+  },
+  "subtle_701_730": {
+   "committed_clean_rows": 120,
+   "not_reproduced": [],
+   "reproduced": 120
+  }
+ },
+ "candidates": {
+  "C1a_agg_rule_in_the_oracle_only": {
+   "aggregate_rule": "oracle",
+   "cause_addressed": "second (the row is not read), at the gate",
+   "committed_rows_whose_reading_would_move": {
+    "agent_rows_whose_pre_pass_changes": 0,
+    "engine_reading_scripted_rows": 0,
+    "rows_on_worlds_the_candidate_changes": 0,
+    "total": 0
+   },
+   "every_reachable_row_broken_in_turn_recovered_over_reachable": {
+    "521": [
+     11,
+     11
+    ],
+    "635": [
+     12,
+     12
+    ],
+    "647": [
+     11,
+     11
+    ]
+   },
+   "generator": "G0_frozen",
+   "pools": {
+    "confirmatory_601_660": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 123,
+     "defects_that_differ_by_class": {},
+     "defects_total": 123,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       635,
+       "1"
+      ],
+      [
+       647,
+       "1.01"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 0
+    },
+    "overlay_control_801_860": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 123,
+     "defects_that_differ_by_class": {},
+     "defects_total": 123,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       816,
+       "2.01"
+      ],
+      [
+       835,
+       "1"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 0
+    },
+    "seeds_501_530_gen22_class_draw": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 71,
+     "defects_that_differ_by_class": {},
+     "defects_total": 71,
+     "failing_seeds": {},
+     "j100_breaks": 5,
+     "j100_breaks_on_aggregates": [
+      [
+       521,
+       "1"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 0
+    },
+    "subtle_701_730": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 75,
+     "defects_that_differ_by_class": {},
+     "defects_total": 75,
+     "failing_seeds": {},
+     "j100_breaks": 1,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 0
+    }
+   },
+   "prospective": {
+    "P1_seed_521_passes_the_gate": true,
+    "P2_every_pool_built_here_at_100": true,
+    "P3_no_finding_on_a_row_nobody_broke": true,
+    "P4_the_class_of_failure_is_removed": true
+   },
+   "retroactive": {
+    "H1_seed_521_passes_the_gate": true,
+    "H2_registered_gates_at_100": true,
+    "H3_no_registered_world_changes": true,
+    "H4_no_committed_row_moves": true,
+    "H5_not_a_gate_amended_after_the_failure": false
+   },
+   "seed_521": {
+    "gate": [
+     3,
+     3,
+     []
+    ],
+    "j100_row": [
+     "1"
+    ],
+    "row_kind": [
+     "S"
+    ],
+    "world_differs_from_frozen": false
+   },
+   "verdict": {
+    "prospective": "candidate_for_a_later_registration",
+    "retroactive": "not_a_retroactive_fix",
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 4
+   },
+   "worlds_changed_in_the_registered_designs": 0
+  },
+  "C1b_agg_rule_in_the_engine": {
+   "aggregate_rule": "engine",
+   "cause_addressed": "second (the row is not read), in the engine",
+   "committed_rows_whose_reading_would_move": {
+    "agent_rows_whose_pre_pass_changes": 17,
+    "engine_reading_scripted_rows": 192,
+    "rows_on_worlds_the_candidate_changes": 0,
+    "total": 209
+   },
+   "every_reachable_row_broken_in_turn_recovered_over_reachable": {
+    "521": [
+     11,
+     11
+    ],
+    "635": [
+     12,
+     12
+    ],
+    "647": [
+     11,
+     11
+    ]
+   },
+   "generator": "G0_frozen",
+   "pools": {
+    "confirmatory_601_660": {
+     "clean_arm_readings_that_move": [
+      [
+       635,
+       "malha_rules"
+      ],
+      [
+       635,
+       "malha_rules_book4"
+      ],
+      [
+       635,
+       "ocr_rules"
+      ],
+      [
+       635,
+       "ocr_rules_book4"
+      ],
+      [
+       647,
+       "malha_rules"
+      ],
+      [
+       647,
+       "malha_rules_book4"
+      ],
+      [
+       647,
+       "ocr_rules"
+      ],
+      [
+       647,
+       "ocr_rules_book4"
+      ]
+     ],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 123,
+     "defects_that_differ_by_class": {},
+     "defects_total": 123,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       635,
+       "1"
+      ],
+      [
+       647,
+       "1.01"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 0
+    },
+    "overlay_control_801_860": {
+     "clean_arm_readings_that_move": [
+      [
+       816,
+       "malha_rules"
+      ],
+      [
+       816,
+       "malha_rules_book4"
+      ],
+      [
+       816,
+       "ocr_rules"
+      ],
+      [
+       816,
+       "ocr_rules_book4"
+      ],
+      [
+       835,
+       "malha_rules"
+      ],
+      [
+       835,
+       "malha_rules_book4"
+      ],
+      [
+       835,
+       "ocr_rules"
+      ],
+      [
+       835,
+       "ocr_rules_book4"
+      ]
+     ],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 123,
+     "defects_that_differ_by_class": {},
+     "defects_total": 123,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       816,
+       "2.01"
+      ],
+      [
+       835,
+       "1"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 0
+    },
+    "seeds_501_530_gen22_class_draw": {
+     "clean_arm_readings_that_move": [
+      [
+       521,
+       "malha_rules"
+      ],
+      [
+       521,
+       "malha_rules_book4"
+      ],
+      [
+       521,
+       "ocr_rules"
+      ],
+      [
+       521,
+       "ocr_rules_book4"
+      ]
+     ],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 71,
+     "defects_that_differ_by_class": {},
+     "defects_total": 71,
+     "failing_seeds": {},
+     "j100_breaks": 5,
+     "j100_breaks_on_aggregates": [
+      [
+       521,
+       "1"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 0
+    },
+    "subtle_701_730": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 75,
+     "defects_that_differ_by_class": {},
+     "defects_total": 75,
+     "failing_seeds": {},
+     "j100_breaks": 1,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 0
+    }
+   },
+   "prospective": {
+    "P1_seed_521_passes_the_gate": true,
+    "P2_every_pool_built_here_at_100": true,
+    "P3_no_finding_on_a_row_nobody_broke": true,
+    "P4_the_class_of_failure_is_removed": true
+   },
+   "retroactive": {
+    "H1_seed_521_passes_the_gate": true,
+    "H2_registered_gates_at_100": true,
+    "H3_no_registered_world_changes": true,
+    "H4_no_committed_row_moves": false,
+    "H5_not_a_gate_amended_after_the_failure": false
+   },
+   "seed_521": {
+    "gate": [
+     3,
+     3,
+     []
+    ],
+    "j100_row": [
+     "1"
+    ],
+    "row_kind": [
+     "S"
+    ],
+    "world_differs_from_frozen": false
+   },
+   "verdict": {
+    "prospective": "candidate_for_a_later_registration",
+    "retroactive": "not_a_retroactive_fix",
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 3
+   },
+   "worlds_changed_in_the_registered_designs": 0
+  },
+  "C2_injector_analytic_rows_only": {
+   "aggregate_rule": "nowhere",
+   "cause_addressed": "second (the row is not read), at the injector",
+   "committed_rows_whose_reading_would_move": {
+    "agent_rows_whose_pre_pass_changes": 0,
+    "engine_reading_scripted_rows": 0,
+    "rows_on_worlds_the_candidate_changes": 152,
+    "total": 152
+   },
+   "every_reachable_row_broken_in_turn_recovered_over_reachable": {
+    "521": [
+     7,
+     7
+    ],
+    "635": [
+     8,
+     8
+    ],
+    "647": [
+     7,
+     7
+    ]
+   },
+   "generator": "G1_injector_analytic_rows_only",
+   "pools": {
+    "confirmatory_601_660": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 144,
+     "defects_recovered": 123,
+     "defects_that_differ_by_class": {
+      "j100_vs_i155_break": 4
+     },
+     "defects_total": 123,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      604,
+      616,
+      635,
+      647
+     ],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 4
+    },
+    "overlay_control_801_860": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 8,
+     "defects_recovered": 123,
+     "defects_that_differ_by_class": {
+      "j100_vs_i155_break": 4
+     },
+     "defects_total": 123,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      804,
+      816,
+      835,
+      847
+     ],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 4
+    },
+    "seeds_501_530_gen22_class_draw": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 71,
+     "defects_that_differ_by_class": {
+      "j100_vs_i155_break": 5
+     },
+     "defects_total": 71,
+     "failing_seeds": {},
+     "j100_breaks": 5,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      505,
+      511,
+      516,
+      520,
+      521
+     ],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 5
+    },
+    "subtle_701_730": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 75,
+     "defects_that_differ_by_class": {},
+     "defects_total": 75,
+     "failing_seeds": {},
+     "j100_breaks": 1,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 0
+    }
+   },
+   "prospective": {
+    "P1_seed_521_passes_the_gate": true,
+    "P2_every_pool_built_here_at_100": true,
+    "P3_no_finding_on_a_row_nobody_broke": true,
+    "P4_the_class_of_failure_is_removed": true
+   },
+   "retroactive": {
+    "H1_seed_521_passes_the_gate": true,
+    "H2_registered_gates_at_100": true,
+    "H3_no_registered_world_changes": false,
+    "H4_no_committed_row_moves": false,
+    "H5_not_a_gate_amended_after_the_failure": false
+   },
+   "seed_521": {
+    "gate": [
+     3,
+     3,
+     []
+    ],
+    "j100_row": [
+     "2.01.03"
+    ],
+    "row_kind": [
+     "A"
+    ],
+    "world_differs_from_frozen": true
+   },
+   "verdict": {
+    "prospective": "candidate_for_a_later_registration",
+    "retroactive": "not_a_retroactive_fix",
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 2
+   },
+   "worlds_changed_in_the_registered_designs": 4
+  },
+  "C3_cutoff_pick_on_a_side_stream": {
+   "aggregate_rule": "nowhere",
+   "cause_addressed": "first (the stream is one draw longer), undone",
+   "committed_rows_whose_reading_would_move": {
+    "agent_rows_whose_pre_pass_changes": 0,
+    "engine_reading_scripted_rows": 0,
+    "rows_on_worlds_the_candidate_changes": 1007,
+    "total": 1007
+   },
+   "every_reachable_row_broken_in_turn_recovered_over_reachable": {
+    "521": [
+     7,
+     11
+    ],
+    "635": [
+     8,
+     12
+    ],
+    "647": [
+     7,
+     11
+    ]
+   },
+   "generator": "G2_cutoff_pick_on_a_side_stream",
+   "pools": {
+    "confirmatory_601_660": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 504,
+     "defects_recovered": 121,
+     "defects_that_differ_by_class": {
+      "scan_cutoff_delivery": 14,
+      "scan_ineligible_credit_desc": 1,
+      "scan_value_alteration": 1
+     },
+     "defects_total": 123,
+     "failing_seeds": {
+      "635": [
+       "j100_vs_i155_break"
+      ],
+      "647": [
+       "j100_vs_i155_break"
+      ]
+     },
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       635,
+       "1"
+      ],
+      [
+       647,
+       "1.01"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      601,
+      612,
+      613,
+      614,
+      619,
+      623,
+      625,
+      634,
+      642,
+      643,
+      646,
+      656,
+      658,
+      660
+     ],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 14
+    },
+    "overlay_control_801_860": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 41,
+     "defects_recovered": 121,
+     "defects_that_differ_by_class": {
+      "scan_cutoff_delivery": 13,
+      "scan_ineligible_credit_desc": 1,
+      "scan_value_alteration": 1
+     },
+     "defects_total": 123,
+     "failing_seeds": {
+      "816": [
+       "j100_vs_i155_break"
+      ],
+      "835": [
+       "j100_vs_i155_break"
+      ]
+     },
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       816,
+       "2.01"
+      ],
+      [
+       835,
+       "1"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      801,
+      813,
+      814,
+      819,
+      823,
+      825,
+      834,
+      842,
+      843,
+      846,
+      848,
+      858,
+      860
+     ],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 13
+    },
+    "seeds_501_530_gen22_class_draw": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 71,
+     "defects_that_differ_by_class": {
+      "j100_vs_i155_break": 1,
+      "scan_cutoff_delivery": 3
+     },
+     "defects_total": 71,
+     "failing_seeds": {},
+     "j100_breaks": 5,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      502,
+      517,
+      521
+     ],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 3
+    },
+    "subtle_701_730": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 462,
+     "defects_recovered": 75,
+     "defects_that_differ_by_class": {
+      "scan_cutoff_delivery": 14
+     },
+     "defects_total": 75,
+     "failing_seeds": {},
+     "j100_breaks": 1,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      701,
+      704,
+      705,
+      712,
+      713,
+      714,
+      715,
+      717,
+      718,
+      721,
+      723,
+      724,
+      727,
+      729
+     ],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 14
+    }
+   },
+   "prospective": {
+    "P1_seed_521_passes_the_gate": true,
+    "P2_every_pool_built_here_at_100": false,
+    "P3_no_finding_on_a_row_nobody_broke": true,
+    "P4_the_class_of_failure_is_removed": false
+   },
+   "retroactive": {
+    "H1_seed_521_passes_the_gate": true,
+    "H2_registered_gates_at_100": false,
+    "H3_no_registered_world_changes": false,
+    "H4_no_committed_row_moves": false,
+    "H5_not_a_gate_amended_after_the_failure": false
+   },
+   "seed_521": {
+    "gate": [
+     3,
+     3,
+     []
+    ],
+    "j100_row": [
+     "1.01.02"
+    ],
+    "row_kind": [
+     "A"
+    ],
+    "world_differs_from_frozen": true
+   },
+   "verdict": {
+    "prospective": "not_a_candidate",
+    "retroactive": "not_a_retroactive_fix",
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 1
+   },
+   "worlds_changed_in_the_registered_designs": 28
+  },
+  "C4_per_class_streams": {
+   "aggregate_rule": "nowhere",
+   "cause_addressed": "first (one shared stream), replaced",
+   "committed_rows_whose_reading_would_move": {
+    "agent_rows_whose_pre_pass_changes": 0,
+    "engine_reading_scripted_rows": 0,
+    "rows_on_worlds_the_candidate_changes": 3218,
+    "total": 3218
+   },
+   "every_reachable_row_broken_in_turn_recovered_over_reachable": {
+    "521": [
+     7,
+     11
+    ],
+    "635": [
+     8,
+     12
+    ],
+    "647": [
+     7,
+     11
+    ]
+   },
+   "generator": "G3_per_class_streams",
+   "pools": {
+    "confirmatory_601_660": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 2088,
+     "defects_recovered": 123,
+     "defects_that_differ_by_class": {
+      "coa_referencial_gap": 4,
+      "cutoff_violation": 4,
+      "duplicate_posting": 5,
+      "expense_personal_mixed": 4,
+      "j100_vs_i155_break": 4,
+      "layout_violation": 4,
+      "nfe_value_mismatch": 3,
+      "participant_master_break": 4,
+      "pis_cofins_ineligible_credit": 4,
+      "scan_cutoff_delivery": 13,
+      "scan_ineligible_credit_desc": 14,
+      "scan_personal_expense": 11,
+      "scan_value_alteration": 15,
+      "transitoria_parking": 4,
+      "unbalanced_entry": 5,
+      "unrecorded_nfe": 4
+     },
+     "defects_total": 123,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620,
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633,
+      634,
+      635,
+      636,
+      638,
+      639,
+      640,
+      641,
+      642,
+      643,
+      644,
+      645,
+      646,
+      647,
+      648,
+      649,
+      650,
+      651,
+      652,
+      653,
+      654,
+      655,
+      657,
+      658,
+      659,
+      660
+     ],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 58
+    },
+    "overlay_control_801_860": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 173,
+     "defects_recovered": 122,
+     "defects_that_differ_by_class": {
+      "coa_referencial_gap": 4,
+      "cutoff_violation": 4,
+      "duplicate_posting": 5,
+      "expense_personal_mixed": 4,
+      "j100_vs_i155_break": 4,
+      "layout_violation": 4,
+      "nfe_value_mismatch": 4,
+      "participant_master_break": 4,
+      "pis_cofins_ineligible_credit": 4,
+      "scan_cutoff_delivery": 13,
+      "scan_ineligible_credit_desc": 13,
+      "scan_personal_expense": 7,
+      "scan_value_alteration": 15,
+      "transitoria_parking": 4,
+      "unbalanced_entry": 5,
+      "unrecorded_nfe": 4
+     },
+     "defects_total": 123,
+     "failing_seeds": {
+      "804": [
+       "j100_vs_i155_break"
+      ]
+     },
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       804,
+       "2"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      830,
+      832,
+      833,
+      834,
+      835,
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859
+     ],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 57
+    },
+    "seeds_501_530_gen22_class_draw": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 60,
+     "defects_that_differ_by_class": {
+      "apuracao_vs_dre": 1,
+      "coa_referencial_gap": 4,
+      "control_total_forgery": 2,
+      "cutoff_violation": 5,
+      "duplicate_posting": 2,
+      "expense_personal_mixed": 1,
+      "j100_vs_i155_break": 2,
+      "layout_violation": 3,
+      "nfe_value_mismatch": 1,
+      "pis_cofins_ineligible_credit": 3,
+      "scan_cutoff_delivery": 5,
+      "scan_ineligible_credit_desc": 1,
+      "scan_personal_expense": 3,
+      "scan_value_alteration": 5,
+      "sequence_gap": 3,
+      "transitoria_parking": 3,
+      "unbalanced_entry": 3,
+      "unrecorded_nfe": 7
+     },
+     "defects_total": 62,
+     "failing_seeds": {
+      "506": [
+       "j100_vs_i155_break"
+      ],
+      "514": [
+       "j100_vs_i155_break"
+      ]
+     },
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       506,
+       "2.01"
+      ],
+      [
+       514,
+       "2.01"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      517,
+      518,
+      519,
+      520,
+      521,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527,
+      528,
+      529,
+      530
+     ],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 30
+    },
+    "subtle_701_730": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 957,
+     "defects_recovered": 75,
+     "defects_that_differ_by_class": {
+      "coa_referencial_gap": 1,
+      "cutoff_violation": 1,
+      "duplicate_posting": 1,
+      "expense_personal_mixed": 15,
+      "j100_vs_i155_break": 1,
+      "layout_violation": 1,
+      "nfe_value_mismatch": 1,
+      "participant_master_break": 1,
+      "pis_cofins_ineligible_credit": 1,
+      "scan_cutoff_delivery": 14,
+      "scan_ineligible_credit_desc": 13,
+      "scan_personal_expense": 10,
+      "scan_value_alteration": 1,
+      "unbalanced_entry": 1,
+      "unrecorded_nfe": 1
+     },
+     "defects_total": 75,
+     "failing_seeds": {},
+     "j100_breaks": 1,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      701,
+      702,
+      703,
+      704,
+      705,
+      706,
+      708,
+      709,
+      710,
+      711,
+      712,
+      713,
+      714,
+      715,
+      716,
+      717,
+      718,
+      719,
+      720,
+      721,
+      722,
+      723,
+      724,
+      725,
+      726,
+      727,
+      728,
+      729,
+      730
+     ],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 29
+    }
+   },
+   "prospective": {
+    "P1_seed_521_passes_the_gate": true,
+    "P2_every_pool_built_here_at_100": false,
+    "P3_no_finding_on_a_row_nobody_broke": true,
+    "P4_the_class_of_failure_is_removed": false
+   },
+   "retroactive": {
+    "H1_seed_521_passes_the_gate": true,
+    "H2_registered_gates_at_100": true,
+    "H3_no_registered_world_changes": false,
+    "H4_no_committed_row_moves": false,
+    "H5_not_a_gate_amended_after_the_failure": false
+   },
+   "seed_521": {
+    "gate": [
+     2,
+     2,
+     []
+    ],
+    "j100_row": [],
+    "row_kind": [],
+    "world_differs_from_frozen": true
+   },
+   "verdict": {
+    "prospective": "not_a_candidate",
+    "retroactive": "not_a_retroactive_fix",
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 2
+   },
+   "worlds_changed_in_the_registered_designs": 87
+  },
+  "C5_per_class_streams_and_agg_rule": {
+   "aggregate_rule": "engine",
+   "cause_addressed": "both",
+   "committed_rows_whose_reading_would_move": {
+    "agent_rows_whose_pre_pass_changes": 0,
+    "engine_reading_scripted_rows": 0,
+    "rows_on_worlds_the_candidate_changes": 3218,
+    "total": 3218
+   },
+   "every_reachable_row_broken_in_turn_recovered_over_reachable": {
+    "521": [
+     11,
+     11
+    ],
+    "635": [
+     12,
+     12
+    ],
+    "647": [
+     11,
+     11
+    ]
+   },
+   "generator": "G3_per_class_streams",
+   "pools": {
+    "confirmatory_601_660": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 2088,
+     "defects_recovered": 123,
+     "defects_that_differ_by_class": {
+      "coa_referencial_gap": 4,
+      "cutoff_violation": 4,
+      "duplicate_posting": 5,
+      "expense_personal_mixed": 4,
+      "j100_vs_i155_break": 4,
+      "layout_violation": 4,
+      "nfe_value_mismatch": 3,
+      "participant_master_break": 4,
+      "pis_cofins_ineligible_credit": 4,
+      "scan_cutoff_delivery": 13,
+      "scan_ineligible_credit_desc": 14,
+      "scan_personal_expense": 11,
+      "scan_value_alteration": 15,
+      "transitoria_parking": 4,
+      "unbalanced_entry": 5,
+      "unrecorded_nfe": 4
+     },
+     "defects_total": 123,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620,
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633,
+      634,
+      635,
+      636,
+      638,
+      639,
+      640,
+      641,
+      642,
+      643,
+      644,
+      645,
+      646,
+      647,
+      648,
+      649,
+      650,
+      651,
+      652,
+      653,
+      654,
+      655,
+      657,
+      658,
+      659,
+      660
+     ],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 58
+    },
+    "overlay_control_801_860": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 173,
+     "defects_recovered": 123,
+     "defects_that_differ_by_class": {
+      "coa_referencial_gap": 4,
+      "cutoff_violation": 4,
+      "duplicate_posting": 5,
+      "expense_personal_mixed": 4,
+      "j100_vs_i155_break": 4,
+      "layout_violation": 4,
+      "nfe_value_mismatch": 4,
+      "participant_master_break": 4,
+      "pis_cofins_ineligible_credit": 4,
+      "scan_cutoff_delivery": 13,
+      "scan_ineligible_credit_desc": 13,
+      "scan_personal_expense": 7,
+      "scan_value_alteration": 15,
+      "transitoria_parking": 4,
+      "unbalanced_entry": 5,
+      "unrecorded_nfe": 4
+     },
+     "defects_total": 123,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       804,
+       "2"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      830,
+      832,
+      833,
+      834,
+      835,
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859
+     ],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 57
+    },
+    "seeds_501_530_gen22_class_draw": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 62,
+     "defects_that_differ_by_class": {
+      "apuracao_vs_dre": 1,
+      "coa_referencial_gap": 4,
+      "control_total_forgery": 2,
+      "cutoff_violation": 5,
+      "duplicate_posting": 2,
+      "expense_personal_mixed": 1,
+      "j100_vs_i155_break": 2,
+      "layout_violation": 3,
+      "nfe_value_mismatch": 1,
+      "pis_cofins_ineligible_credit": 3,
+      "scan_cutoff_delivery": 5,
+      "scan_ineligible_credit_desc": 1,
+      "scan_personal_expense": 3,
+      "scan_value_alteration": 5,
+      "sequence_gap": 3,
+      "transitoria_parking": 3,
+      "unbalanced_entry": 3,
+      "unrecorded_nfe": 7
+     },
+     "defects_total": 62,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       506,
+       "2.01"
+      ],
+      [
+       514,
+       "2.01"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      517,
+      518,
+      519,
+      520,
+      521,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527,
+      528,
+      529,
+      530
+     ],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 30
+    },
+    "subtle_701_730": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 957,
+     "defects_recovered": 75,
+     "defects_that_differ_by_class": {
+      "coa_referencial_gap": 1,
+      "cutoff_violation": 1,
+      "duplicate_posting": 1,
+      "expense_personal_mixed": 15,
+      "j100_vs_i155_break": 1,
+      "layout_violation": 1,
+      "nfe_value_mismatch": 1,
+      "participant_master_break": 1,
+      "pis_cofins_ineligible_credit": 1,
+      "scan_cutoff_delivery": 14,
+      "scan_ineligible_credit_desc": 13,
+      "scan_personal_expense": 10,
+      "scan_value_alteration": 1,
+      "unbalanced_entry": 1,
+      "unrecorded_nfe": 1
+     },
+     "defects_total": 75,
+     "failing_seeds": {},
+     "j100_breaks": 1,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      701,
+      702,
+      703,
+      704,
+      705,
+      706,
+      708,
+      709,
+      710,
+      711,
+      712,
+      713,
+      714,
+      715,
+      716,
+      717,
+      718,
+      719,
+      720,
+      721,
+      722,
+      723,
+      724,
+      725,
+      726,
+      727,
+      728,
+      729,
+      730
+     ],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 29
+    }
+   },
+   "prospective": {
+    "P1_seed_521_passes_the_gate": true,
+    "P2_every_pool_built_here_at_100": true,
+    "P3_no_finding_on_a_row_nobody_broke": true,
+    "P4_the_class_of_failure_is_removed": true
+   },
+   "retroactive": {
+    "H1_seed_521_passes_the_gate": true,
+    "H2_registered_gates_at_100": true,
+    "H3_no_registered_world_changes": false,
+    "H4_no_committed_row_moves": false,
+    "H5_not_a_gate_amended_after_the_failure": false
+   },
+   "seed_521": {
+    "gate": [
+     2,
+     2,
+     []
+    ],
+    "j100_row": [],
+    "row_kind": [],
+    "world_differs_from_frozen": true
+   },
+   "verdict": {
+    "prospective": "candidate_for_a_later_registration",
+    "retroactive": "not_a_retroactive_fix",
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 2
+   },
+   "worlds_changed_in_the_registered_designs": 87
+  },
+  "C6_relocate_break_transform": {
+   "aggregate_rule": "nowhere",
+   "cause_addressed": "second, on the built world instead of the generator",
+   "committed_rows_whose_reading_would_move": {
+    "agent_rows_whose_pre_pass_changes": 0,
+    "engine_reading_scripted_rows": 0,
+    "rows_on_worlds_the_candidate_changes": 72,
+    "total": 72
+   },
+   "every_reachable_row_broken_in_turn_recovered_over_reachable": {
+    "521": [
+     7,
+     11
+    ],
+    "635": [
+     8,
+     12
+    ],
+    "647": [
+     7,
+     11
+    ]
+   },
+   "generator": "G4_relocate_break_transform",
+   "pools": {
+    "confirmatory_601_660": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 72,
+     "defects_recovered": 123,
+     "defects_that_differ_by_class": {
+      "j100_vs_i155_break": 2
+     },
+     "defects_total": 123,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      635,
+      647
+     ],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 2
+    },
+    "overlay_control_801_860": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 123,
+     "defects_that_differ_by_class": {
+      "j100_vs_i155_break": 2
+     },
+     "defects_total": 123,
+     "failing_seeds": {},
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      816,
+      835
+     ],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 2
+    },
+    "seeds_501_530_gen22_class_draw": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 71,
+     "defects_that_differ_by_class": {
+      "j100_vs_i155_break": 1
+     },
+     "defects_total": 71,
+     "failing_seeds": {},
+     "j100_breaks": 5,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [
+      521
+     ],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 1
+    },
+    "subtle_701_730": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 75,
+     "defects_that_differ_by_class": {},
+     "defects_total": 75,
+     "failing_seeds": {},
+     "j100_breaks": 1,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 0
+    }
+   },
+   "prospective": {
+    "P1_seed_521_passes_the_gate": true,
+    "P2_every_pool_built_here_at_100": true,
+    "P3_no_finding_on_a_row_nobody_broke": true,
+    "P4_the_class_of_failure_is_removed": false
+   },
+   "retroactive": {
+    "H1_seed_521_passes_the_gate": true,
+    "H2_registered_gates_at_100": true,
+    "H3_no_registered_world_changes": false,
+    "H4_no_committed_row_moves": false,
+    "H5_not_a_gate_amended_after_the_failure": false
+   },
+   "seed_521": {
+    "gate": [
+     3,
+     3,
+     []
+    ],
+    "j100_row": [
+     "1.01.01"
+    ],
+    "row_kind": [
+     "A"
+    ],
+    "world_differs_from_frozen": true
+   },
+   "verdict": {
+    "prospective": "not_a_candidate",
+    "retroactive": "not_a_retroactive_fix",
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 2
+   },
+   "worlds_changed_in_the_registered_designs": 2
+  },
+  "K0_frozen": {
+   "aggregate_rule": "nowhere",
+   "cause_addressed": "none",
+   "committed_rows_whose_reading_would_move": {
+    "agent_rows_whose_pre_pass_changes": 0,
+    "engine_reading_scripted_rows": 0,
+    "rows_on_worlds_the_candidate_changes": 0,
+    "total": 0
+   },
+   "every_reachable_row_broken_in_turn_recovered_over_reachable": {
+    "521": [
+     7,
+     11
+    ],
+    "635": [
+     8,
+     12
+    ],
+    "647": [
+     7,
+     11
+    ]
+   },
+   "generator": "G0_frozen",
+   "pools": {
+    "confirmatory_601_660": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 121,
+     "defects_that_differ_by_class": {},
+     "defects_total": 123,
+     "failing_seeds": {
+      "635": [
+       "j100_vs_i155_break"
+      ],
+      "647": [
+       "j100_vs_i155_break"
+      ]
+     },
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       635,
+       "1"
+      ],
+      [
+       647,
+       "1.01"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 0
+    },
+    "overlay_control_801_860": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 121,
+     "defects_that_differ_by_class": {},
+     "defects_total": 123,
+     "failing_seeds": {
+      "816": [
+       "j100_vs_i155_break"
+      ],
+      "835": [
+       "j100_vs_i155_break"
+      ]
+     },
+     "j100_breaks": 4,
+     "j100_breaks_on_aggregates": [
+      [
+       816,
+       "2.01"
+      ],
+      [
+       835,
+       "1"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 60,
+     "worlds_that_differ_from_frozen": 0
+    },
+    "seeds_501_530_gen22_class_draw": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 70,
+     "defects_that_differ_by_class": {},
+     "defects_total": 71,
+     "failing_seeds": {
+      "521": [
+       "j100_vs_i155_break"
+      ]
+     },
+     "j100_breaks": 5,
+     "j100_breaks_on_aggregates": [
+      [
+       521,
+       "1"
+      ]
+     ],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 0
+    },
+    "subtle_701_730": {
+     "clean_arm_readings_that_move": [],
+     "committed_rows_on_changed_worlds": 0,
+     "defects_recovered": 75,
+     "defects_that_differ_by_class": {},
+     "defects_total": 75,
+     "failing_seeds": {},
+     "j100_breaks": 1,
+     "j100_breaks_on_aggregates": [],
+     "j100_findings_not_on_an_injected_row": [],
+     "refused": [],
+     "seeds_that_differ": [],
+     "worlds": 30,
+     "worlds_that_differ_from_frozen": 0
+    }
+   },
+   "prospective": {
+    "P1_seed_521_passes_the_gate": false,
+    "P2_every_pool_built_here_at_100": false,
+    "P3_no_finding_on_a_row_nobody_broke": true,
+    "P4_the_class_of_failure_is_removed": false
+   },
+   "retroactive": {
+    "H1_seed_521_passes_the_gate": false,
+    "H2_registered_gates_at_100": false,
+    "H3_no_registered_world_changes": true,
+    "H4_no_committed_row_moves": true,
+    "H5_not_a_gate_amended_after_the_failure": true
+   },
+   "seed_521": {
+    "gate": [
+     3,
+     2,
+     [
+      "j100_vs_i155_break"
+     ]
+    ],
+    "j100_row": [
+     "1"
+    ],
+    "row_kind": [
+     "S"
+    ],
+    "world_differs_from_frozen": false
+   },
+   "verdict": {
+    "prospective": "not_a_candidate",
+    "retroactive": "not_a_retroactive_fix",
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 2
+   },
+   "worlds_changed_in_the_registered_designs": 0
+  }
+ },
+ "committed_rows_census": {
+  "agent_rows": 17,
+  "agent_rows_that_cite_the_broken_row": 0,
+  "by_family": {
+   "agent": 17,
+   "engine_blind": 24,
+   "engine_reading": 192
+  },
+  "by_file": {
+   "results/v2/episodes_8b.jsonl": {
+    "rows_with_a_defect_list": 90,
+    "rows_with_a_j100_break": 15,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v2/episodes_api.jsonl": {
+    "rows_with_a_defect_list": 709,
+    "rows_with_a_j100_break": 118,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v2/episodes_scripted.jsonl": {
+    "rows_with_a_defect_list": 540,
+    "rows_with_a_j100_break": 90,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v2/episodes_v21.jsonl": {
+    "rows_with_a_defect_list": 900,
+    "rows_with_a_j100_break": 150,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v2/episodes_v21_leakfree.jsonl": {
+    "rows_with_a_defect_list": 90,
+    "rows_with_a_j100_break": 15,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v2/episodes_v21_leakfree_curated.jsonl": {
+    "rows_with_a_defect_list": 90,
+    "rows_with_a_j100_break": 15,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/episodes_v22.jsonl": {
+    "rows_with_a_defect_list": 4170,
+    "rows_with_a_j100_break": 347,
+    "rows_with_a_j100_break_on_an_aggregate": 72
+   },
+   "results/v22/floor_shards/external/episodes_legacy_v2.jsonl": {
+    "rows_with_a_defect_list": 630,
+    "rows_with_a_j100_break": 105,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/floor_shards/external/episodes_v22.jsonl": {
+    "rows_with_a_defect_list": 1260,
+    "rows_with_a_j100_break": 84,
+    "rows_with_a_j100_break_on_an_aggregate": 42
+   },
+   "results/v22/floor_shards/external/episodes_v22_subtle.jsonl": {
+    "rows_with_a_defect_list": 630,
+    "rows_with_a_j100_break": 21,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/floor_shards/inworld/legacy_v2/clean/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 180,
+    "rows_with_a_j100_break": 30,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/floor_shards/inworld/legacy_v2/mild_scan/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 180,
+    "rows_with_a_j100_break": 30,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/floor_shards/inworld/legacy_v2/noisy_scan/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 180,
+    "rows_with_a_j100_break": 30,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 360,
+    "rows_with_a_j100_break": 24,
+    "rows_with_a_j100_break_on_an_aggregate": 12
+   },
+   "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 360,
+    "rows_with_a_j100_break": 24,
+    "rows_with_a_j100_break_on_an_aggregate": 12
+   },
+   "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 360,
+    "rows_with_a_j100_break": 24,
+    "rows_with_a_j100_break_on_an_aggregate": 12
+   },
+   "results/v22/floor_shards/inworld/v22_subtle/clean/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 180,
+    "rows_with_a_j100_break": 6,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/floor_shards/inworld/v22_subtle/mild_scan/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 180,
+    "rows_with_a_j100_break": 6,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/floor_shards/inworld/v22_subtle/noisy_scan/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 180,
+    "rows_with_a_j100_break": 6,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 2,
+    "rows_with_a_j100_break_on_an_aggregate": 2
+   },
+   "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-03-of-04.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 2,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 2,
+    "rows_with_a_j100_break_on_an_aggregate": 2
+   },
+   "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-03-of-04.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 2,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-02-of-04.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 2,
+    "rows_with_a_j100_break_on_an_aggregate": 2
+   },
+   "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-03-of-04.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 2,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-02-of-04.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 2,
+    "rows_with_a_j100_break_on_an_aggregate": 2
+   },
+   "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-03-of-04.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 2,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/glm_agent_shards/v22_subtle/clean/agent_v2_fixed+glm-flash/shard-01-of-02.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 1,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/merged/external_normalized.jsonl": {
+    "rows_with_a_defect_list": 1740,
+    "rows_with_a_j100_break": 150,
+    "rows_with_a_j100_break_on_an_aggregate": 28
+   },
+   "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl": {
+    "rows_with_a_defect_list": 19,
+    "rows_with_a_j100_break": 1,
+    "rows_with_a_j100_break_on_an_aggregate": 1
+   },
+   "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_fixed+glm-flash/shard-01-of-02.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 1,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm+glm-flash/shard-01-of-02.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 1,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/missing_cells/measured/glm_agent_shards/v22_subtle/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-01-of-02.jsonl": {
+    "rows_with_a_defect_list": 15,
+    "rows_with_a_j100_break": 1,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl": {
+    "rows_with_a_defect_list": 300,
+    "rows_with_a_j100_break": 20,
+    "rows_with_a_j100_break_on_an_aggregate": 10
+   },
+   "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_subtle.jsonl": {
+    "rows_with_a_defect_list": 150,
+    "rows_with_a_j100_break": 5,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/posthoc_date_floor/episodes_date_floor.jsonl": {
+    "rows_with_a_defect_list": 180,
+    "rows_with_a_j100_break": 10,
+    "rows_with_a_j100_break_on_an_aggregate": 4
+   },
+   "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl": {
+    "rows_with_a_defect_list": 960,
+    "rows_with_a_j100_break": 64,
+    "rows_with_a_j100_break_on_an_aggregate": 32
+   },
+   "results/v22/vlm_ocr_shards/episodes_subtle.jsonl": {
+    "rows_with_a_defect_list": 480,
+    "rows_with_a_j100_break": 16,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v22/vlm_ocr_shards/legacy_v21/episodes_legacy_v21.jsonl": {
+    "rows_with_a_defect_list": 540,
+    "rows_with_a_j100_break": 90,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v3_overlay/replicate/shards/v3ov_control/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 116,
+    "rows_with_a_j100_break": 4,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v3_overlay/replicate/shards/v3ov_overlay/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 116,
+    "rows_with_a_j100_break": 4,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v3_overlay/shards/v3ov_control/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 58,
+    "rows_with_a_j100_break": 2,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   },
+   "results/v3_overlay/shards/v3ov_overlay/clean/agent_v2_fixed+glm-flash/shard-00-of-01.jsonl": {
+    "rows_with_a_defect_list": 58,
+    "rows_with_a_j100_break": 2,
+    "rows_with_a_j100_break_on_an_aggregate": 0
+   }
+  },
+  "by_file_and_family": [
+   {
+    "family": "agent",
+    "file": "results/v22/episodes_v22.jsonl",
+    "rows": 8
+   },
+   {
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "rows": 12
+   },
+   {
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "rows": 52
+   },
+   {
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "rows": 42
+   },
+   {
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "rows": 4
+   },
+   {
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "rows": 8
+   },
+   {
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "rows": 4
+   },
+   {
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "rows": 8
+   },
+   {
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "rows": 4
+   },
+   {
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "rows": 8
+   },
+   {
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+    "rows": 2
+   },
+   {
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+    "rows": 2
+   },
+   {
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-02-of-04.jsonl",
+    "rows": 2
+   },
+   {
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-02-of-04.jsonl",
+    "rows": 2
+   },
+   {
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "rows": 28
+   },
+   {
+    "family": "agent",
+    "file": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
+    "rows": 1
+   },
+   {
+    "family": "engine_reading",
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "rows": 10
+   },
+   {
+    "family": "engine_reading",
+    "file": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+    "rows": 4
+   },
+   {
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "rows": 32
+   }
+  ],
+  "files_read": 57,
+  "rows": [
+   {
+    "arm": "agent_v2_fixed+glm-flash",
+    "cod_agl": "1",
+    "family": "agent",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1055,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_fixed+glm-flash",
+    "cod_agl": "1.01",
+    "family": "agent",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1067,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1115,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1127,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1175,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1187,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1235,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1247,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1295,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1307,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1355,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1367,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1415,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1427,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1475,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1487,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1535,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1547,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1595,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1607,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1655,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1667,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1715,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1727,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1775,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1787,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1835,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1847,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1895,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1907,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1955,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 1967,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2015,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2027,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2075,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2087,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2135,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2147,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2195,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2207,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2255,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2267,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_fixed+glm-flash",
+    "cod_agl": "1",
+    "family": "agent",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2315,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_fixed+glm-flash",
+    "cod_agl": "1.01",
+    "family": "agent",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2327,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_vlm+glm-flash",
+    "cod_agl": "1",
+    "family": "agent",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2375,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_vlm+glm-flash",
+    "cod_agl": "1.01",
+    "family": "agent",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2387,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_vlm_book4+glm-flash",
+    "cod_agl": "1",
+    "family": "agent",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2435,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_vlm_book4+glm-flash",
+    "cod_agl": "1.01",
+    "family": "agent",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2447,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2495,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2507,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2555,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2567,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2615,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2627,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2675,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2687,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2735,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2747,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2795,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2807,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2855,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2867,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2915,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2927,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2975,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 2987,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 3035,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 3047,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 3095,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 3107,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 3155,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/episodes_v22.jsonl",
+    "gen_version": "2.2",
+    "line": 3167,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 35,
+    "noise": "clean",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 47,
+    "noise": "clean",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 95,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 107,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 155,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 167,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 215,
+    "noise": "clean",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 227,
+    "noise": "clean",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 275,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 287,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 335,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 347,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 395,
+    "noise": "clean",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 407,
+    "noise": "clean",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 455,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 467,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 515,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 527,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 575,
+    "noise": "clean",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 587,
+    "noise": "clean",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 635,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 647,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 695,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 707,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 755,
+    "noise": "clean",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 767,
+    "noise": "clean",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 815,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 827,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 875,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 887,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 935,
+    "noise": "clean",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 947,
+    "noise": "clean",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 995,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 1007,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 1055,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 1067,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 1115,
+    "noise": "clean",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 1127,
+    "noise": "clean",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 1175,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 1187,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 1235,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/external/episodes_v22.jsonl",
+    "gen_version": null,
+    "line": 1247,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 205,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 206,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 207,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 208,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 209,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 210,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 277,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 278,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 279,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 280,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 281,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/clean/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 282,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 205,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 206,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 207,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 208,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 209,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 210,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 277,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 278,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 279,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 280,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 281,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/mild_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 282,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 205,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 206,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 207,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 208,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 209,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 210,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "file_as_is",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 277,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "flag_everything",
+    "cod_agl": "1.01",
+    "family": "engine_blind",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 278,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 279,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 280,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 281,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl",
+    "gen_version": "2.2",
+    "line": 282,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_fixed+glm-flash",
+    "cod_agl": "1",
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+    "gen_version": "2.2",
+    "line": 9,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_fixed+glm-flash",
+    "cod_agl": "1.01",
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/clean/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+    "gen_version": "2.2",
+    "line": 12,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_fixed+glm-flash",
+    "cod_agl": "1",
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+    "gen_version": "2.2",
+    "line": 9,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_fixed+glm-flash",
+    "cod_agl": "1.01",
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_fixed+glm-flash/shard-02-of-04.jsonl",
+    "gen_version": "2.2",
+    "line": 13,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_vlm+glm-flash",
+    "cod_agl": "1",
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-02-of-04.jsonl",
+    "gen_version": "2.2",
+    "line": 9,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_vlm+glm-flash",
+    "cod_agl": "1.01",
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm+glm-flash/shard-02-of-04.jsonl",
+    "gen_version": "2.2",
+    "line": 12,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_vlm_book4+glm-flash",
+    "cod_agl": "1",
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-02-of-04.jsonl",
+    "gen_version": "2.2",
+    "line": 9,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_vlm_book4+glm-flash",
+    "cod_agl": "1.01",
+    "family": "agent",
+    "file": "results/v22/glm_agent_shards/v22/noisy_scan/agent_v2_vlm_book4+glm-flash/shard-02-of-04.jsonl",
+    "gen_version": "2.2",
+    "line": 11,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 515,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 527,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 575,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 587,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 635,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 647,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 695,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 707,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 755,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 767,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 815,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 827,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 875,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 887,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 935,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 947,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 995,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 1007,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 1055,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 1067,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 1115,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 1127,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 1175,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 1187,
+    "noise": "mild_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 1235,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 1247,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 1295,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/merged/external_normalized.jsonl",
+    "gen_version": "2.2",
+    "line": 1307,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "agent_v2_ledger+deepseek",
+    "cod_agl": "1",
+    "family": "agent",
+    "file": "results/v22/missing_cells/measured/frontier_shards/v22/noisy_scan/agent_v2_ledger+deepseek/shard-00-of-02.jsonl",
+    "gen_version": "2.2",
+    "line": 24,
+    "noise": "noisy_scan",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 35,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 47,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 95,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 107,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 155,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 167,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 215,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 227,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 275,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/missing_cells/measured/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 287,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_datetol",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+    "gen_version": "2.2",
+    "line": 129,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_datetol_anyday",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+    "gen_version": "2.2",
+    "line": 130,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_datetol",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+    "gen_version": "2.2",
+    "line": 153,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_datetol_anyday",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/posthoc_date_floor/episodes_date_floor.jsonl",
+    "gen_version": "2.2",
+    "line": 154,
+    "noise": "clean",
+    "pool": "v22",
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 35,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 47,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 95,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "malha_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 107,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 155,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 167,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 215,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 227,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 275,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 287,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 335,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 347,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 395,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 407,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 455,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 467,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 515,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 527,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 575,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 587,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 635,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_book4_vlm",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 647,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 695,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 707,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 755,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_deskew",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 767,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 815,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 827,
+    "noise": "mild_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 875,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_reocr",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 887,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "cod_agl": "1",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 935,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 635,
+    "the_row_cites_the_broken_row": false
+   },
+   {
+    "arm": "ocr_rules_vlm",
+    "cod_agl": "1.01",
+    "family": "engine_reading",
+    "file": "results/v22/vlm_ocr_shards/episodes_confirmatory.jsonl",
+    "gen_version": null,
+    "line": 947,
+    "noise": "noisy_scan",
+    "pool": null,
+    "seed": 647,
+    "the_row_cites_the_broken_row": false
+   }
+  ],
+  "rows_of_seed_521": 0,
+  "rows_with_a_defect_list": 16360,
+  "rows_with_a_j100_break_on_an_aggregate": 233,
+  "seeds": [
+   635,
+   647
+  ],
+  "worlds": [
+   [
+    "",
+    635,
+    "1"
+   ],
+   [
+    "",
+    647,
+    "1.01"
+   ],
+   [
+    "v22",
+    635,
+    "1"
+   ],
+   [
+    "v22",
+    647,
+    "1.01"
+   ]
+  ]
+ },
+ "every_row_broken_in_turn": [
+  {
+   "analytic_rows_recovered_by_the_frozen_gate": 7,
+   "breaks_that_changed_nothing": 0,
+   "recovered_by_the_agg_gate": 11,
+   "recovered_by_the_frozen_gate": 7,
+   "rows": [
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01.01",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01.02",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01.03",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.01",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.02",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.03",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.04",
+     "frozen_gate": true,
+     "kind": "A"
+    }
+   ],
+   "rows_reachable": 11,
+   "rows_reachable_analytic": 7,
+   "seed": 521
+  },
+  {
+   "analytic_rows_recovered_by_the_frozen_gate": 8,
+   "breaks_that_changed_nothing": 0,
+   "recovered_by_the_agg_gate": 12,
+   "recovered_by_the_frozen_gate": 8,
+   "rows": [
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01.01",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01.02",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01.03",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01.04",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.01",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.02",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.03",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.04",
+     "frozen_gate": true,
+     "kind": "A"
+    }
+   ],
+   "rows_reachable": 12,
+   "rows_reachable_analytic": 8,
+   "seed": 635
+  },
+  {
+   "analytic_rows_recovered_by_the_frozen_gate": 7,
+   "breaks_that_changed_nothing": 0,
+   "recovered_by_the_agg_gate": 11,
+   "recovered_by_the_frozen_gate": 7,
+   "rows": [
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01.01",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01.02",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "1.01.03",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01",
+     "frozen_gate": false,
+     "kind": "S"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.01",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.02",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.03",
+     "frozen_gate": true,
+     "kind": "A"
+    },
+    {
+     "agg_gate": true,
+     "changed_the_row": true,
+     "cod_agl": "2.01.04",
+     "frozen_gate": true,
+     "kind": "A"
+    }
+   ],
+   "rows_reachable": 11,
+   "rows_reachable_analytic": 7,
+   "seed": 647
+  }
+ ],
+ "exposure": {
+  "chart_is_the_same_in_every_world_built": true,
+  "nonzero_j100_rows": 2042,
+  "nonzero_j100_rows_on_aggregates": 720,
+  "note": "rows the frozen injector draws among, after the world's own defects; the frozen rule reads the analytic ones only",
+  "worlds": 180
+ },
+ "lane": "seed521-rootcause-remediation-prototype",
+ "not_measured": [
+  "mild_scan and noisy_scan worlds: the counts of committed rows under those noises are read from the committed rows, the arms were not rerun there",
+  "any agent: an agent row whose pre-pass would change cannot be re-read without a new run",
+  "any loss profile but neutral",
+  "the legacy gen 2.0 world of seed 521 (D069 rebuilt it from the tags)",
+  "the ledger change and the J150 rule of the composed draft (D099, D121)",
+  "a suite run with any candidate applied under src/: none was applied"
+ ],
+ "overall": {
+  "candidates_that_pass_the_four_measured_retroactive_conditions": [
+   "C1a_agg_rule_in_the_oracle_only"
+  ],
+  "honest_retroactive_fixes": [],
+  "negative_result_stands": true,
+  "prospective_candidates_by_blast_radius": [
+   "C1a_agg_rule_in_the_oracle_only",
+   "C1b_agg_rule_in_the_engine",
+   "C2_injector_analytic_rows_only",
+   "C5_per_class_streams_and_agg_rule"
+  ],
+  "the_frozen_tree_reproduces_the_failure": true
+ },
+ "protocol": {
+  "file": "results/v3x_seed521/remediation/PROTOCOL.json",
+  "hashed_files_changed_since_the_protocol": [
+   "scripts/v3x_seed521_remediation.py"
+  ],
+  "sha256": "0187217820b6877db9a9d1f9f8dbecb94cf60c9c6228dcd2c7ab7c8d8860d719"
+ }
+}

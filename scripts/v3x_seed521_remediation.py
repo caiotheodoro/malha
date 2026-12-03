@@ -977,7 +977,8 @@ def main(argv: list[str] | None = None) -> int:
               "unchanged, before a build", file=sys.stderr)
         return 2
     doc = build_report(a.workers)
-    text, note = _dump(doc), render(doc)
+    text = _dump(doc)
+    note = render(json.loads(text))
     if a.check:
         ok = REPORT.exists() and REPORT.read_text() == text \
             and NOTE.exists() and NOTE.read_text() == note

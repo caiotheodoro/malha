@@ -96,6 +96,14 @@ ARCHIVE = {
            "slot_commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",
            "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
            "gap_closed_by": None},
+    # wave 10: closed by its own integration; the receipts were run on cr.W10_RECEIPT_COMMIT
+    # and the pushed head differs from it under results/ci/ only (as in waves 5, 8 and 9).
+    # The hosted run of the pushed head itself ended red and is stored as red (D166, D168)
+    "w10": {"branch": "hillclimb/w10-integrated-malha",
+            "integrated_head": "4a2db80b694dd805957937721182a8b0f09c7719",
+            "slot_commit": "4a2db80b694dd805957937721182a8b0f09c7719",
+            "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
+            "gap_closed_by": None},
 }
 
 # wave -> the typed identifiers of a wave that made no closing run. Nothing here is a

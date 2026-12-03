@@ -165,6 +165,9 @@ SITES = (
     ("tests/test_receipt_archive.py", "needs_history", "the archived commits are not in this clone",
      "history_absent"),
     ("tests/test_receipt_archive.py", "later", "the archived commits are not in this clone", "history_absent"),
+    # wave-11 lane w6-w7-release-record-reconciliation (D171), declared at the integration (D176)
+    ("tests/test_release_record_ledger.py", "pytestmark",
+     "a shallow clone does not hold the pushed heads of the earlier waves", "history_absent"),
     ("tests/test_release_packaging.py", "test_committed_index_rebuilds_from_its_commit", "commit * is not in this clone (shallow?)", "history_absent"),
     ("tests/test_skip_reconciliation.py", "committed",
      "a commit the reconciliation names is not in this clone", "history_absent"),

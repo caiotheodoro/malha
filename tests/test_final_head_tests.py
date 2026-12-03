@@ -385,8 +385,9 @@ def test_an_archived_wave_in_neither_table_fails_both_checks(monkeypatch):
     assert any("w99" in p and "neither" in p for p in ft.coverage_problems(archive))
     assert any("w99" in p for p in fe.coverage_problems(archive))
     # a red pin is a pin for D157's rule; that it is stored is this script's check
-    assert fe.coverage_problems(archive, red={"w99": {}}) == []
-    monkeypatch.setattr(ft, "RED_FINAL_HEADS", {"w99": {}})
+    # the tree's own red pins stay in the table: wave 10 is archived with one since D176
+    assert fe.coverage_problems(archive, red={**fe.red_pins(), "w99": {}}) == []
+    monkeypatch.setattr(ft, "RED_FINAL_HEADS", {**ft.RED_FINAL_HEADS, "w99": {}})
     assert ft.coverage_problems(archive) == []
     early = {"w7": {"branch": "b", "integrated_head": "7" * 40}}
     assert ft.coverage_problems(early) == []                 # before the first stored run

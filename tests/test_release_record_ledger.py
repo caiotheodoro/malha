@@ -1,4 +1,4 @@
-"""The ledger of closing records (D166): what it says of waves 6 and 7 is what git says,
+"""The ledger of closing records (D171): what it says of waves 6 and 7 is what git says,
 no wave without a record is given one, and the refusals refuse.
 
 Reads git history and the committed files; calls no network and writes nothing in the tree.

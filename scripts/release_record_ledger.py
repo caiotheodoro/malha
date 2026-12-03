@@ -1,4 +1,4 @@
-"""Which integrated wave has a closing record, where the record is, and where it is not (D166).
+"""Which integrated wave has a closing record, where the record is, and where it is not (D171).
 
     uv run python scripts/release_record_ledger.py build      # write LEDGER.json and LEDGER.md
     uv run python scripts/release_record_ledger.py check      # recompute, compare, run the rules
@@ -53,7 +53,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "malha-release-record-ledger/1"
 SURVEY_SCHEMA = "malha-release-record-remote-survey/1"
 DECISION_SCHEMA = "malha-release-record-owner-decision/1"
-DECISION = "D166"
+DECISION = "D171"
 REPOSITORY = "caiotheodoro/malha"
 CI_DIR = "results/ci"
 OUT_DIR = "results/audit/release_records"

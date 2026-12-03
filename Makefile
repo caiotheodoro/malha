@@ -467,16 +467,16 @@ ci-receipt-check-all:  ## same, and fail when the local receipt or the receipt o
 ci-archive-check:  ## D112: the archived receipts of earlier waves are the blobs history has, each closing record is the rendering of its own commit's receipts, and results/ci/README.md, INDEX.json and the per-wave READMEs are the rendering; a wave with no closing run (D134) has neither a record nor a receipt added afterwards; never about HEAD
 	@uv run python results/ci/receipt_index.py --check
 
-release-records:  ## D166: rebuild the ledger of closing records (results/audit/release_records/LEDGER.json and .md) from git, results/ci/INDEX.json and the stored reading of the remote; offline, moves no branch, writes no record or receipt
+release-records:  ## D171: rebuild the ledger of closing records (results/audit/release_records/LEDGER.json and .md) from git, results/ci/INDEX.json and the stored reading of the remote; offline, moves no branch, writes no record or receipt
 	uv run python scripts/release_record_ledger.py build
 
-release-records-check:  ## D166: the ledger is its rendering; a wave without a closing record has none in the tree; an owner decision on file is one the ledger offers; no wave branch in the stored reading moved without one; prose that names a record the tree does not hold says so or is a pinned old sentence (exit 2 a rule fails, 3 the clone lacks a commit)
+release-records-check:  ## D171: the ledger is its rendering; a wave without a closing record has none in the tree; an owner decision on file is one the ledger offers; no wave branch in the stored reading moved without one; prose that names a record the tree does not hold says so or is a pinned old sentence (exit 2 a rule fails, 3 the clone lacks a commit)
 	@uv run python scripts/release_record_ledger.py check
 
-release-records-status:  ## D166: print the ledger rows and the owner's choices; writes nothing
+release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
 	@uv run python scripts/release_record_ledger.py status
 
-release-records-observe:  ## D166: one `git ls-remote` of the hillclimb branches and tags into results/audit/release_records/remote_branch_survey.json; reads the remote, writes nothing to it
+release-records-observe:  ## D171: one `git ls-remote` of the hillclimb branches and tags into results/audit/release_records/remote_branch_survey.json; reads the remote, writes nothing to it
 	uv run python scripts/release_record_ledger.py observe
 
 ci-archive-status:  ## D112: print which wave the top-level slot of results/ci/ holds and what the gate says of it at HEAD; writes nothing

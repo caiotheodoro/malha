@@ -11309,7 +11309,7 @@ for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
 
-## D166 (wave-11 lane `w6-w7-release-record-reconciliation`) — POST HOC: one ledger says, wave by wave and from git, whether a closing record exists, whether the commit pushed as the wave's head holds it, and which commit first held it; wave 6 keeps no record; the wave-7 and wave-4 records exist and are not on their wave branches; what could be done about a branch is a list of choices for the owner, none taken; a sentence that sends the reader to a record the tree does not hold fails a check (2026-12-03)
+## D171 (wave-11 lane `w6-w7-release-record-reconciliation`) — POST HOC: one ledger says, wave by wave and from git, whether a closing record exists, whether the commit pushed as the wave's head holds it, and which commit first held it; wave 6 keeps no record; the wave-7 and wave-4 records exist and are not on their wave branches; what could be done about a branch is a list of choices for the owner, none taken; a sentence that sends the reader to a record the tree does not hold fails a check (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

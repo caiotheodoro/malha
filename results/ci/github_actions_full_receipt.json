@@ -2,8 +2,8 @@
  "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
  "decision": "D080",
  "tier": "full",
- "commit": "12d631593b2feff3a1918ca2d09d915ad5261846",
- "content_tree_sha256": "e2d0699878592bb6da2c9cb4d3f5982cd982c39283a93798066fb05230d88fae",
+ "commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+ "content_tree_sha256": "3bebaa9a49d1618fe5e59acb5c4a0b027f7211b0cf8ce2cc463cc10d5ae54948",
  "content_tree_excludes": "results/ci/",
  "tree_clean_before": true,
  "tree_clean_after": true,
@@ -21,11 +21,11 @@
   "tectonic": null
  },
  "frozen_base": {
-  "ref": "hillclimb/w11-integrated-malha",
-  "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c",
+  "ref": "hillclimb/w12-integrated-malha",
+  "commit": "62cec51bc672fddd502334ccdcef64a147e90898",
   "role": "previous_integrated_head",
   "source": "results/provenance/frozen_bases.json",
-  "source_sha256": "5f258163a8b520d92a943de71fa067689e65f47e1c46d2dbe2e14d734d328294",
+  "source_sha256": "5b289d51b7eeb55dd0521bbc8be8d559fd661f58d56e05dc8a74c0cd62b1f4f8",
   "chain": [
    {
     "ref": "v22-exploratory-snapshot",
@@ -86,6 +86,11 @@
     "ref": "hillclimb/w11-integrated-malha",
     "wave": 11,
     "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"
+   },
+   {
+    "ref": "hillclimb/w12-integrated-malha",
+    "wave": 12,
+    "commit": "62cec51bc672fddd502334ccdcef64a147e90898"
    }
   ]
  },
@@ -102,10 +107,10 @@
    "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 1121,
+   "seconds": 1207,
    "tests": {
-    "collected": 2161,
-    "passed": 2161,
+    "collected": 2324,
+    "passed": 2324,
     "failed": [],
     "errors": [],
     "skipped": [],
@@ -117,14 +122,14 @@
    "command": "make privacy-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 22
+   "seconds": 23
   },
   {
    "step": "provenance_gate",
    "command": "make provenance-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 18
+   "seconds": 22
   },
   {
    "step": "frozen_gate",
@@ -138,7 +143,7 @@
    "command": "make repro-v22",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 456
+   "seconds": 451
   },
   {
    "step": "repro_pool_sample",
@@ -159,7 +164,7 @@
    "command": "make realism-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 237
+   "seconds": 241
   },
   {
    "step": "missing_cells_plan_check",

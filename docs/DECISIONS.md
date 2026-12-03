@@ -12093,3 +12093,111 @@ the lane report. Nothing else reads them, and the protocol, the pin and
 D163's files are as they were. If a review has by then issued an
 adjudication sheet, its files under `reconciliation/` stay as a record and
 the worksheet of D082 alone carries the resolutions.
+
+## D173 (wave-11 lane `revenue-field-migration-rehearsal`) — POST HOC: each option of the D136 draft is committed in a scratch repository, run through the frozen gate at every state, listed as a base the way the tool allows and taken back; every registered clean world is priced on each migrated tree; listing a migrated head does not make the gate pass; nothing is adopted (2026-12-03)
+
+**Status.** Post hoc, exploratory, not registered. No registered number,
+committed row, frozen file, sealed input or protocol-hashed file changes. No
+patch is applied to the tree. No provider was called. Nothing was tagged,
+uploaded, deposited, submitted or opened as a pull request. The number is
+the lane's; the integration may renumber it (`DECISION` in
+`scripts/revenue_field_migration_rehearsal.py` is the one place the
+generated files take it from).
+
+**What was open.** D161 listed what it had not exercised: any stage of the
+draft as commits, the frozen base an adoption would have to advance, any
+suite on a patched tree, and the default of the mechanism on more than the
+one world D136 priced. D136's adoption steps say "advance the frozen base"
+and nobody had run the gate on a migrated tree.
+
+**What was done.** `scripts/revenue_field_migration_rehearsal.py` writes
+`results/revenue_field_rehearsal/rehearsal.json` and its rendering
+`docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md`. Figures are generated and are
+not repeated here. The work is done in a scratch repository under
+`results/generated/` that borrows this repository's objects, has no remote
+and is deleted afterwards.
+
+1. *Commits and the gate.* Each of the options B, W and C is committed
+   there as D136 words the adoption (the patches and the draft gate test).
+   `scripts/frozen_base.py gate` is run with the patch applied and not
+   committed, on the migrated head, after that head is listed with
+   `scripts/frozen_base.py advance`, after a revert, after the reverted head
+   is listed, after a revert of a listed migrated head, and after the commit
+   is dropped. Trees are compared by git tree id. The staged order of D161
+   is walked as commits and undone stage by stage.
+2. *Every registered clean world.* The clean worlds of the two registered
+   designs are emitted with the frozen generator, compared with the
+   committed pool manifests by world hash, and priced through `malha eval`
+   and the registered runner on the frozen source and on each migrated
+   tree, by default on every world and with each flag on the worlds where
+   the fields differ. The runner's default rows are compared with the
+   committed clean rows.
+3. *Focused tests.* Three existing test files and the draft gate test are
+   run on each tree and compared test by test.
+4. *Identifiers.* Every tracked file is searched for the sha256, the git
+   blob id and the git tree ids above each file the draft edits.
+
+**What it found.** The generated document carries the counts; the
+conditions it computes are these. The gate fails on every migrated head,
+and it still fails after that head is listed as a base, because it
+compares the gated paths with every listed base and not only the last. So
+step 4 of D136's adoption does not do what it says: an adoption needs the
+gate, or its record, to learn of an authorised edit. A revert restores the
+starting tree, and the gate passes again only once the reverted head is
+itself listed. If the migrated head was listed first, the gate does not
+pass after a revert, with or without a further listing; the record is
+append-only. Dropping the commit before anything is pushed restores the
+start. The staged order gives the direct trees and each stage is undone
+alone. Over every registered clean world, option B changes no default
+output of either entry point, W changes no default row of the runner, C
+changes no default output of `malha eval`, the entry points agree by
+default under W and under C, and a flag reproduces the frozen loss of each
+entry point under every option. The frozen runner reproduces every
+committed clean row compared. The existing focused tests have the same
+outcome on every tree. The identifier search finds holders D136 does not
+list, among them the closure record of the third registration.
+
+**The resolution.**
+
+1. Nothing is decided and nothing is adopted. The owner decides (D136,
+   resolution 1). `migration/revenue_field_draft/OWNER_DECISION.json` does
+   not exist and the check fails if it does.
+2. D136's adoption step "advance the frozen base" is not sufficient as
+   worded. This entry does not edit D136 or its generated package; it
+   states the finding beside them. A change to `scripts/frozen_base.py` or
+   to the meaning of its record is a change to a gate, is not drafted here,
+   and would need its own dated entry by the owner.
+3. The lane's reading of D136 (K now, W at the next authorised edit of
+   `src/`) is not changed. What changes is its cost: every source option
+   needs a gate change as well as the entry, the patches and the rebuilds,
+   and the order in which a migrated head is listed decides whether a
+   revert can pass the gate again.
+
+**What it does not show.** Which filing's revenue the article means. How
+an adopted tree should pass the gate. Scan noise other than clean, arms
+that call a provider, the legacy and overlay pools, the v1 tables. The
+suite on a migrated tree beyond the files named in the document; `make
+validate` was not run on any tree and no hosted run saw a migrated head.
+Any rebuild of a file that holds an identifier of an edited file. The
+append-only gate, the release and closure order and the Hugging Face
+package on a migrated tree. The full suite and `make validate` were not
+run in this lane.
+
+**What is added.** `scripts/revenue_field_migration_rehearsal.py`,
+`results/revenue_field_rehearsal/rehearsal.json`,
+`docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md` (generated),
+`tests/test_revenue_field_migration_rehearsal.py`, `make
+revenue-field-rehearsal` and `make revenue-field-rehearsal-check`, one
+paragraph in `docs/COVERAGE.md` and one in `docs/REPRODUCTION.md`. The
+tests type no figure. The script reads the two fields by keys built at run
+time, so the D124 reader list does not change; a test holds it to that.
+The report records no commit id of the scratch repository, so it does not
+depend on the commit it is built at.
+
+**Reversal.** Delete the script, the test,
+`results/revenue_field_rehearsal/`, the generated document, the two
+Makefile targets and the two prose additions. No other file depends on
+them and no registered number moves either way. If a gate state is shown
+to be read wrongly, or a world to have been priced on another tree than
+the one named, the affected part is withdrawn and rebuilt. If the owner
+writes a decision, it is a new dated entry and this one is not edited.

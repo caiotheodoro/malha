@@ -3,7 +3,7 @@
 return, or returns a file with cells left empty: rehearsed on placeholder codes, with what
 either case leaves open in the estimate and in the reveal, before any person judges.
 
-POST HOC (docs/DECISIONS.md D190). Nobody has judged anything and this script judges nothing.
+POST HOC (docs/DECISIONS.md D196). Nobody has judged anything and this script judges nothing.
 It edits no file of D116, D163, D172 or D181 and adds, beside them:
 
 1. a *recorded withdrawal* (`withdraw`): a sheet that was issued and never came back is
@@ -51,7 +51,7 @@ from statistics import NormalDist
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/fp_adjudication_absence.py"
 SCHEMA = "malha-v22-fp-adjudication-absence-1"
-DECISION = "D190"
+DECISION = "D196"
 OUT_DIR = "results/v22/fp_audit/adjudication_absence"
 RECORD = f"{OUT_DIR}/ABSENCE_REHEARSAL.json"
 RECORD_MD = f"{OUT_DIR}/ABSENCE_REHEARSAL.md"

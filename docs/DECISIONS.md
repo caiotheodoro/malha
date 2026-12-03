@@ -13834,7 +13834,7 @@ records; `tests/test_v3x_adoption_lineage.py` then fails on any head that
 holds the reader list of D188. Any reversal restarts the D107 order.
 
 
-## D190 (wave-13 lane `fp-blind-adjudication-owner-packet`) — POST HOC: the blind adjudication is rehearsed on placeholder codes for an adjudicator who does not return, returns late or leaves cells empty; an unreturned sheet can be withdrawn with a record; a ledger of receipts kept outside the review tells a review returned to an earlier state; what unresolved items leave open is computed from the committed sample; still no human verdict (2026-12-03)
+## D196 (wave-13 lane `fp-blind-adjudication-owner-packet`) — POST HOC: the blind adjudication is rehearsed on placeholder codes for an adjudicator who does not return, returns late or leaves cells empty; an unreturned sheet can be withdrawn with a record; a ledger of receipts kept outside the review tells a review returned to an earlier state; what unresolved items leave open is computed from the committed sample; still no human verdict (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no

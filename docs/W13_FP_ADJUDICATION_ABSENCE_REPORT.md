@@ -1,6 +1,6 @@
 # Wave 13, lane `fp-blind-adjudication-owner-packet` — report
 
-Decision entry: D190 (the number is the integration's to settle). Branch:
+Decision entry: D196 (the number is the integration's to settle). Branch:
 `hillclimb/w13/malha-fp-blind-adjudication-owner-packet`, from
 `hillclimb/w12-integrated-malha`. No human verdict or guess was created, and none from a
 program is committed. Numbers are in `results/v22/fp_audit/adjudication_absence/`.
@@ -18,7 +18,7 @@ closed by a program.
 | `results/v22/fp_audit/adjudication_absence/` | `OWNER_PACKET.md`, `ABSENCE_REHEARSAL.*`, `ABSENCE_CONSEQUENCES.*`, `OWNER_ABSENCE.sh`, `README.md` |
 | `tests/test_v22_fp_adjudication_absence.py` | new, offline |
 | `Makefile` | `fp-adjudication-absence`, `-check`, `-verify`, `-commands` |
-| `docs/DECISIONS.md` | D190, appended |
+| `docs/DECISIONS.md` | D196, appended |
 
 Not changed: every issued file, every file of D116, D163, D172 and D181, the protocol hash,
 anything frozen or sealed.
@@ -40,7 +40,7 @@ cost the one contrast the audit can move, and the reveal.
 
 No person judged anything. `make validate` and the whole suite were not run in the lane;
 the lane ran its own test file, `ruff` on its two files, and the offline verifications of
-D172, D181 and D190, the append-only, decision-metadata, hygiene and key-shape gates, and
+D172, D181 and D196, the append-only, decision-metadata, hygiene and key-shape gates, and
 `OWNER_ABSENCE.sh` once under a shell. `scripts/frozen_base.py gate` finds every frozen
 path identical to the wave-12 integrated head and fails as STALE because
 `results/provenance/frozen_bases.json` ends at wave 11; advancing it is the integration's.

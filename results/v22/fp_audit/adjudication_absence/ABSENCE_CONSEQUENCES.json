@@ -782,7 +782,7 @@
    "reading": "decision_does_not_move"
   }
  },
- "decision": "D190",
+ "decision": "D196",
  "definitions": {
   "adverse_reading": "the unresolved items are counted against the side being placed: as not defensible for the changed side, as defensible for the unchanged side. The resolved count is the one a complete adjudication would give under the scenario of D172 (the same share in every stratum), from which up to that many are taken or to which they are added, within the sample's range",
   "limit": "two placements of the unresolved items per count, not every placement; one spread of the share over the strata, not the three of D181. With no unresolved item the row is the reading of D181 for that spread",

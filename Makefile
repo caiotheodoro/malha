@@ -766,16 +766,16 @@ fp-adjudication-rehearsal-verify:  ## D181: offline, seconds: the record's rows,
 fp-adjudication-rehearsal-commands:  ## D181: the walk as commands on a scratch directory with placeholder codes; writes nothing in the repository
 	bash results/v22/fp_audit/adjudication_rehearsal/OWNER_REHEARSAL.sh
 
-fp-adjudication-absence:  ## D190: write the rehearsal of the absent and the abstaining adjudicator, the ledger of receipts, what unresolved items leave open, the owner's packet and the commands file
+fp-adjudication-absence:  ## D196: write the rehearsal of the absent and the abstaining adjudicator, the ledger of receipts, what unresolved items leave open, the owner's packet and the commands file
 	uv run python scripts/fp_adjudication_absence.py
 
-fp-adjudication-absence-check:  ## D190: the same run; fails unless the committed files are what it produces and every row holds
+fp-adjudication-absence-check:  ## D196: the same run; fails unless the committed files are what it produces and every row holds
 	uv run python scripts/fp_adjudication_absence.py --check
 
-fp-adjudication-absence-verify:  ## D190: offline, seconds: the record's rows, the consequences recomputed from the committed sample and held to D181 where nothing is unresolved, the pages
+fp-adjudication-absence-verify:  ## D196: offline, seconds: the record's rows, the consequences recomputed from the committed sample and held to D181 where nothing is unresolved, the pages
 	uv run python scripts/fp_adjudication_absence.py verify
 
-fp-adjudication-absence-commands:  ## D190: the walk as commands on a scratch directory with placeholder codes; writes nothing in the repository
+fp-adjudication-absence-commands:  ## D196: the walk as commands on a scratch directory with placeholder codes; writes nothing in the repository
 	bash results/v22/fp_audit/adjudication_absence/OWNER_ABSENCE.sh
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)

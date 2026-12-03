@@ -1,4 +1,4 @@
-"""D190: the adjudicator who does not return or leaves cells empty, the ledger of receipts,
+"""D196: the adjudicator who does not return or leaves cells empty, the ledger of receipts,
 and what unresolved items leave open. Offline; placeholder codes in temporary directories
 only."""
 from __future__ import annotations

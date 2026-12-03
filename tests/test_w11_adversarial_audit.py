@@ -1,4 +1,4 @@
-"""D177: the pushed wave-11 head read against what is said about it.
+"""D179: the pushed wave-11 head read against what is said about it.
 
 The record is about one pinned commit and is rebuilt here from git and the stored files.
 The controls run the tree's own tools: the owner-decision check of the prereg-v3 package

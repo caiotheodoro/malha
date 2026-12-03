@@ -1,6 +1,6 @@
 {
  "schema": "malha-w11-adversarial-audit/1",
- "decision": "D177",
+ "decision": "D179",
  "post_hoc": true,
  "wave": "w11",
  "branch": "hillclimb/w11-integrated-malha",

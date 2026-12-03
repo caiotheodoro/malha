@@ -1,4 +1,4 @@
-"""The pushed wave-11 head read against what is said about it (D177, post hoc).
+"""The pushed wave-11 head read against what is said about it (D179, post hoc).
 
     uv run python scripts/w11_adversarial_audit.py observe            # needs GITHUB_TOKEN; the hosted run of the audited head, stored once
     uv run python scripts/w11_adversarial_audit.py capture-note FILE  # a byte copy of a closing call's note, stored once
@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D177"            # the lane's number; the integration may renumber
+DECISION = "D179"            # the lane's number; the integration may renumber
 WAVE = "w11"
 BRANCH = "hillclimb/w11-integrated-malha"
 AUDITED_HEAD = "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"

@@ -12607,7 +12607,7 @@ refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
 
-## D177 (wave-12 lane `adversarial-w11-closure-release-audit`) — POST HOC: the pushed wave-11 head read against its verifier's report; the green run of the whole suite is a run of a commit that is not a closed head; neither store of a pushed head takes that run, so its receipts are stored beside the audit; the note of the closing call that was killed is kept as a byte copy; a decision file typed by a worker is read by the tools as the owner's, which is recorded; a final-head run made with an option variable of pytest set opens no gate; no closed head is claimed here (2026-12-03)
+## D179 (wave-12 lane `adversarial-w11-closure-release-audit`) — POST HOC: the pushed wave-11 head read against its verifier's report; the green run of the whole suite is a run of a commit that is not a closed head; neither store of a pushed head takes that run, so its receipts are stored beside the audit; the note of the closing call that was killed is kept as a byte copy; a decision file typed by a worker is read by the tools as the owner's, which is recorded; a final-head run made with an option variable of pytest set opens no gate; no closed head is claimed here (2026-12-03)
 
 Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
 no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

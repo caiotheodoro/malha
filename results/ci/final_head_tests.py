@@ -102,7 +102,7 @@ LOCAL_DIR = "final-head-tests"                         # inside the git director
 RUN_SCHEMA = "malha-final-head-test-run/1"
 # the command of the `test` step of scripts/ci_validate.py, before its --junitxml
 PYTEST = ("uv", "run", "pytest")
-# D177: variables pytest reads its options and plugins from. A run made with one of them set
+# D179: variables pytest reads its options and plugins from. A run made with one of them set
 # is not the command above (a plugin from outside the tree can turn a failure into a pass and
 # leave the tree and the number collected as they were); it is recorded and is not full.
 PYTEST_ENV = ("PYTEST_ADDOPTS", "PYTEST_PLUGINS")
@@ -336,7 +336,7 @@ def gate_problems(repo: Path = ROOT) -> tuple[list[str], list[str]]:
                      "kept")
     notes.append(f"last full row: {last.get('source')}, finished {last.get('finished_utc')}, "
                  f"collected {', '.join(str(x) for x in row_collected(last))}")
-    # D177: said, not judged. The rows are files in the git directory of this clone; this
+    # D179: said, not judged. The rows are files in the git directory of this clone; this
     # script does not show who wrote one. The run a later reader can check is the hosted one.
     notes.append("a row is a file in the git directory of this clone and is taken as written; "
                  "a hosted row can be read again from the run it names, a local one cannot")

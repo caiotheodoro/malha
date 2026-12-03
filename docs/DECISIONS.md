@@ -12607,7 +12607,7 @@ refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
 
-## D177 (wave-12 lane `hf-package-publication-readiness`) — POST HOC: the two viewer configs of the Hugging Face card are loaded the way the card says, under several `datasets` versions, offline and without a token; the default config does not load under the older ones and the card does not say so; where it loads, a few values come back changed; the caveat is recorded and gated, the card and the files are not changed; nothing is uploaded (2026-12-03)
+## D184 (wave-12 lane `hf-package-publication-readiness`) — POST HOC: the two viewer configs of the Hugging Face card are loaded the way the card says, under several `datasets` versions, offline and without a token; the default config does not load under the older ones and the card does not say so; where it loads, a few values come back changed; the caveat is recorded and gated, the card and the files are not changed; nothing is uploaded (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

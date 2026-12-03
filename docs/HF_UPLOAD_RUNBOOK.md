@@ -159,7 +159,7 @@ builder writes for a resumed release (fewer steps) passes the same grammar.
 - A person who runs the pinned CLI by hand is not stopped by anything in this
   repository (`docs/RELEASE_ORDERING.md`).
 
-## Before step 7: what a reader of the card will meet (D177)
+## Before step 7: what a reader of the card will meet (D184)
 
 The steps above are about bytes. `docs/HF_VIEWER_LOADABILITY.md` is about rows: it
 loads the two configs the card offers, the way the card's own line does, under

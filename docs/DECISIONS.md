@@ -14786,3 +14786,65 @@ restore the sentence of the first screen and remove the D183 paragraph of
 contradicts and needs an entry that says why. The marker lines are not
 removed under any reversal. Every reversal outside `results/ci/` restarts
 the D107 order.
+
+## D200 — wave-13 integration: ten lanes merged, entries renumbered in merge order, the slot of `results/ci/` handed from wave 11 to wave 13 under the rule of D190, and the closing order of wave 13 walked on the merged tree; the head is closed by that walk and not by this entry (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes.
+Nothing was tagged, uploaded, submitted or opened as a pull request. No
+count is typed here; counts are in the receipts under `results/ci/` and in
+the generated files each lane entry names.
+
+- **Lanes.** Ten were offered and ten are merged, each by a merge commit
+  that keeps the lane's commits in history: D190 (slot handover and the
+  wave-11 archive), D191 (the test zips read no clock), D192 (local
+  final-head rows as a file a third party can verify), D193 (the Tesseract
+  probe of the pool check and a refusal with its own exit code), D194 (the
+  card names the `datasets` version its line needs), D195 (controls the
+  prereg-v3 certificate and packet let through), D196 (the absent
+  adjudicator), D197 (revenue-field consequences and the executed
+  no-adoption), D198 (the priced blast radius of the seed-521 engine
+  correction), D199 (adversarial audit of the wave-12 head). Every lane
+  numbered its entry D190. They were renumbered in merge order on
+  preparation commits (D067 rule); the first is unchanged, because its
+  generated record names its number beside commit ids. The entries
+  themselves are the lanes' text, byte for byte, with the number replaced.
+- **What the integration rebuilt, once, on the merged tree.** The record of
+  frozen bases gains the wave-12 integrated head
+  (`scripts/frozen_base.py advance`). The decision-range macro and tag
+  statement, the paper PDFs and the arXiv manifest, the prereg-v3 owner
+  package, execution pack, certificate and packet, the claim-readability
+  record, and the generated records of D196 to D199 that state their
+  entry's number or hash a file another lane changed are written again by
+  their own programs. The index step of the order (`make release-refresh`)
+  puts the block of D194 on the committed card; the cross-gzip receipt and
+  the offline proof are run again by the order because the builder changed.
+- **The slot.** Wave 11's receipts are archived by D190's commits and are
+  not receipts of wave 13. The receipts of this closing run are made on the
+  merged tree, by a fresh clone locally and by the hosted workflow of the
+  pushed commit. `closing_record.PUSHED_HEAD` of wave 13 is entered by the
+  wrapper during the walk. Wave 12 keeps no slot of its own (D190): that
+  choice is confirmed here and not revisited.
+- **What stays as the lanes left it.** `prereg-v3` is not pushed and no
+  owner decision exists; the certificate and the packet say `no_push`.
+  Nothing is on Hugging Face and nothing was submitted to arXiv. No human
+  false-positive verdict exists. The revenue-field and seed-521 choices are
+  the owner's and nothing is adopted. The pool sample was not regenerated on
+  the integrator's machine unless `results/repro/pool_env/` holds a receipt
+  that says so; the tracked receipt of D193 records a refusal. The nine
+  conflict base-marker lines D199 lists in this file stay: the file is
+  append-only. The new check targets of D192, D193, D196, D197 and D199 are
+  in no aggregate gate; their tests run in the suite.
+- **What this entry does not show.** It is written before the order is
+  walked. Whether the head that holds it is closed is what
+  `make closure-fixedpoint-check CLOSURE_WAVE=w13` and
+  `make closure-verify CLOSURE_WAVE=w13` print at that head; a failed walk
+  or a stopped call of the run is a row of `results/ci/walks/w13.jsonl` and
+  a later entry of this file.
+
+Reversal clause: revert the merge commits of the lanes in reverse order and
+the commits of this entry; each lane entry carries its own clause. Wave 11
+is then the open wave again (D190's clause). Any reversal changes files
+outside `results/ci/` and so restarts the D107 order.

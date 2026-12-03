@@ -12607,7 +12607,7 @@ refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
 
-## D177 (wave-12 lane `paper-claim-readability-audit`) — POST HOC: README, blog and paper source read for overclaim, status wording and provenance; where the legacy strong-floor means are quoted the passage now says which paired contrasts are resolved; the withdrawn pixel reading is qualified where the blog states it; result captions name their status; the November drafts carry a superseded notice; one script holds these to the committed files; no registered reading or number changes (2026-12-03)
+## D185 (wave-12 lane `paper-claim-readability-audit`) — POST HOC: README, blog and paper source read for overclaim, status wording and provenance; where the legacy strong-floor means are quoted the passage now says which paired contrasts are resolved; the withdrawn pixel reading is qualified where the blog states it; result captions name their status; the November drafts carry a superseded notice; one script holds these to the committed files; no registered reading or number changes (2026-12-03)
 
 Post hoc, and a reading of prose: no episode was run or rescored, no
 artifact under `results/` other than the new record was written, and `src/`,

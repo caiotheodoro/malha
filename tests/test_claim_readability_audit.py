@@ -1,4 +1,4 @@
-"""The claim and readability audit (D177, post hoc): the tree passes its own rules, the
+"""The claim and readability audit (D185, post hoc): the tree passes its own rules, the
 committed record is current, and each rule fails on the edit it is there to catch.
 
 Reads committed files and copies of them in a scratch directory; no episode, no TeX.

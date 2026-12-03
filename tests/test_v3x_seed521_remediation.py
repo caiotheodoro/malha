@@ -1,4 +1,4 @@
-"""Lane seed521-rootcause-remediation-prototype (D177): the committed report,
+"""Lane seed521-rootcause-remediation-prototype (D182): the committed report,
 its rule and its rendering agree, the swaps leave the frozen modules as they
 were, and seed 521 built now reads as the report says. Seconds; no pool is
 rebuilt here (`make seed521-remediation-build-check` does that)."""

@@ -12607,7 +12607,7 @@ refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
 
-## D177 (wave-12 lane `seed521-rootcause-remediation-prototype`) — POST HOC: each cause of the seed-521 failure gets its own candidate correction, built in memory outside `src/` and measured for the worlds and committed rows it would move; no candidate is an honest retroactive fix; the negative result stands; nothing is adopted (2026-12-03)
+## D182 (wave-12 lane `seed521-rootcause-remediation-prototype`) — POST HOC: each cause of the seed-521 failure gets its own candidate correction, built in memory outside `src/` and measured for the worlds and committed rows it would move; no candidate is an honest retroactive fix; the negative result stands; nothing is adopted (2026-12-03)
 
 Post-freeze entry, exploratory. No frozen file is edited: nothing under
 `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`

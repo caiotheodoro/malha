@@ -1,0 +1,1171 @@
+{
+ "E_run_and_execute": {
+  "outcomes": {
+   "accepted": "a control: exit 0 and the tree changed where it should",
+   "did_not_go_through": "a control the tool could not complete",
+   "refused": "exit 2 and the tree is byte for byte what it was",
+   "stopped_without_a_refusal": "another exit: the command stopped on an error of its own, not on a rule",
+   "survived": "exit 0: the command went through"
+  },
+  "rows": [
+   {
+    "case": "control: K_keep decided, nothing applied",
+    "execute": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 0,
+     "outcome": "accepted",
+     "the_command_changed_the_tree": false
+    },
+    "kind": "control",
+    "option": "K_keep",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 0,
+     "outcome": "accepted",
+     "the_command_changed_the_tree": false,
+     "traceback": false
+    }
+   },
+   {
+    "case": "control: W_withdraw decided, nothing applied",
+    "execute": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 0,
+     "outcome": "accepted",
+     "the_command_changed_the_tree": false
+    },
+    "kind": "control",
+    "option": "W_withdraw",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 0,
+     "outcome": "accepted",
+     "the_command_changed_the_tree": false,
+     "traceback": false
+    }
+   },
+   {
+    "case": "control: P_patch decided, forward",
+    "execute": {
+     "differs_from_head_after": [
+      " M scripts/v3x_adoption.py",
+      "?? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+     ],
+     "differs_from_head_before": [],
+     "exit": 0,
+     "outcome": "accepted",
+     "the_command_changed_the_tree": true
+    },
+    "kind": "control",
+    "option": "P_patch",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M scripts/v3x_adoption.py"
+     ],
+     "differs_from_head_before": [],
+     "exit": 1,
+     "outcome": "did_not_go_through",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "control: P_patch applied, back before a commit",
+    "execute": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [
+      " M scripts/v3x_adoption.py",
+      "?? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+     ],
+     "exit": 0,
+     "outcome": "accepted",
+     "the_command_changed_the_tree": true
+    },
+    "kind": "control",
+    "option": "P_patch",
+    "rollback": true,
+    "run": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [
+      " M scripts/v3x_adoption.py",
+      "?? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+     ],
+     "exit": 0,
+     "outcome": "accepted",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "control: G_adopt_gen3 decided, forward",
+    "execute": {
+     "differs_from_head_after": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ],
+     "differs_from_head_before": [],
+     "exit": 0,
+     "outcome": "accepted",
+     "the_command_changed_the_tree": true
+    },
+    "kind": "control",
+    "option": "G_adopt_gen3",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ],
+     "differs_from_head_before": [],
+     "exit": 0,
+     "outcome": "accepted",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "control: G_adopt_gen3 applied, back",
+    "execute": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ],
+     "exit": 0,
+     "outcome": "accepted",
+     "the_command_changed_the_tree": true
+    },
+    "kind": "control",
+    "option": "G_adopt_gen3",
+    "rollback": true,
+    "run": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ],
+     "exit": 0,
+     "outcome": "accepted",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "no owner file",
+    "execute": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "no owner decision is on file"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "P_patch",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 2,
+     "outcome": "refused",
+     "the_command_changed_the_tree": false,
+     "traceback": false
+    }
+   },
+   {
+    "case": "the owner file names P_patch, G_adopt_gen3 is asked",
+    "execute": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "the owner file names P_patch, not G_adopt_gen3",
+      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 1eddb4184878236f65a5df114bd4fc5774a8b43c61adacd406842296f52d7921",
+      "the named entry does not carry the line: Authorises the edit under src/: migration/gen3_draft/src.patch 8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8; migration/gen3_draft/gate.patch f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "G_adopt_gen3",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 2,
+     "outcome": "refused",
+     "the_command_changed_the_tree": false,
+     "traceback": false
+    }
+   },
+   {
+    "case": "the package file changed after the owner file pinned it",
+    "execute": {
+     "differs_from_head_after": [
+      " M results/v3x_seed521/OWNER_PACKAGE.json"
+     ],
+     "differs_from_head_before": [
+      " M results/v3x_seed521/OWNER_PACKAGE.json"
+     ],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "D162 rule: package_sha256 is not the committed package",
+      "results/v3x_seed521/OWNER_PACKAGE.json differs from HEAD",
+      "the named entry does not carry the line: Seed-521 owner decision: P_patch; package f9f24d967e1f87d36939d551e7927f15a8a51a56cae447efd5a76ae3492f16cc; owner file 1eddb4184878236f65a5df114bd4fc5774a8b43c61adacd406842296f52d7921"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "P_patch",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M results/v3x_seed521/OWNER_PACKAGE.json"
+     ],
+     "differs_from_head_before": [
+      " M results/v3x_seed521/OWNER_PACKAGE.json"
+     ],
+     "exit": 2,
+     "outcome": "refused",
+     "the_command_changed_the_tree": false,
+     "traceback": false
+    }
+   },
+   {
+    "case": "the owner file names an entry the repository already had, of that entry's date",
+    "execute": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 21039e8b866111c539d6788c1681dcce04bacbce249c27926efcc6fa52e00cd4",
+      "the named entry does not carry the line: Authorises the edit under src/: migration/gen3_draft/src.patch 8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8; migration/gen3_draft/gate.patch f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "G_adopt_gen3",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ],
+     "differs_from_head_before": [],
+     "exit": 0,
+     "outcome": "survived",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "the owner file is written and not committed",
+    "execute": {
+     "differs_from_head_after": [
+      "?? migration/seed521_owner/OWNER_DECISION.json"
+     ],
+     "differs_from_head_before": [
+      "?? migration/seed521_owner/OWNER_DECISION.json"
+     ],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "migration/seed521_owner/OWNER_DECISION.json is not committed as it is: the decision must be in the history before anything is applied"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "P_patch",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M scripts/v3x_adoption.py",
+      "?? migration/seed521_owner/OWNER_DECISION.json"
+     ],
+     "differs_from_head_before": [
+      "?? migration/seed521_owner/OWNER_DECISION.json"
+     ],
+     "exit": 1,
+     "outcome": "stopped_without_a_refusal",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "a dated entry that does not say what was decided",
+    "execute": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "the named entry does not carry the line: Seed-521 owner decision: P_patch; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file 1eddb4184878236f65a5df114bd4fc5774a8b43c61adacd406842296f52d7921",
+      "the named entry does not carry the line: Hashed file that changes: scripts/v3x_adoption.py; patch 45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "P_patch",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M scripts/v3x_adoption.py"
+     ],
+     "differs_from_head_before": [],
+     "exit": 1,
+     "outcome": "stopped_without_a_refusal",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "the entry records K_keep, the owner file says G_adopt_gen3",
+    "execute": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "the named entry does not carry the line: Seed-521 owner decision: G_adopt_gen3; package c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299; owner file b0cce4658ee86cfc2cb362b934cf1fec531becfe80642e9293d3cb82c924be9e",
+      "the named entry does not carry the line: Authorises the edit under src/: migration/gen3_draft/src.patch 8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8; migration/gen3_draft/gate.patch f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "G_adopt_gen3",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ],
+     "differs_from_head_before": [],
+     "exit": 0,
+     "outcome": "survived",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "G_adopt_gen3 with no line authorising the edit under src/",
+    "execute": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "the named entry does not carry the line: Authorises the edit under src/: migration/gen3_draft/src.patch 8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8; migration/gen3_draft/gate.patch f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "G_adopt_gen3",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ],
+     "differs_from_head_before": [],
+     "exit": 0,
+     "outcome": "survived",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "P_patch forward a second time",
+    "execute": {
+     "differs_from_head_after": [
+      " M scripts/v3x_adoption.py",
+      "?? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+     ],
+     "differs_from_head_before": [
+      " M scripts/v3x_adoption.py",
+      "?? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+     ],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "scripts/v3x_adoption.py differs from HEAD or a corrected file exists: the draft is applied already, or the file carries another change"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "P_patch",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M scripts/v3x_adoption.py",
+      "?? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+     ],
+     "differs_from_head_before": [
+      " M scripts/v3x_adoption.py",
+      "?? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+     ],
+     "exit": 1,
+     "outcome": "stopped_without_a_refusal",
+     "the_command_changed_the_tree": false,
+     "traceback": true
+    }
+   },
+   {
+    "case": "P_patch `--rollback` after the script and the protocol are committed",
+    "execute": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "the draft is committed: HEAD's scripts/v3x_adoption.py is not the hashed file or HEAD holds the corrected protocol; the way back is `git revert <commit>`, the way forward is the build"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "P_patch",
+    "rollback": true,
+    "run": {
+     "differs_from_head_after": [
+      " D results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+     ],
+     "differs_from_head_before": [],
+     "exit": 0,
+     "outcome": "survived",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "P_patch forward on a script that carries another local change",
+    "execute": {
+     "differs_from_head_after": [
+      " M scripts/v3x_adoption.py"
+     ],
+     "differs_from_head_before": [
+      " M scripts/v3x_adoption.py"
+     ],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "scripts/v3x_adoption.py differs from HEAD or a corrected file exists: the draft is applied already, or the file carries another change"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "P_patch",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M scripts/v3x_adoption.py"
+     ],
+     "differs_from_head_before": [
+      " M scripts/v3x_adoption.py"
+     ],
+     "exit": 1,
+     "outcome": "stopped_without_a_refusal",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "G_adopt_gen3 `--rollback` with unrelated uncommitted work under src/",
+    "execute": {
+     "differs_from_head_after": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/eval/scorer.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py",
+      "?? src/malha/notes_in_progress.txt"
+     ],
+     "differs_from_head_before": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/eval/scorer.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py",
+      "?? src/malha/notes_in_progress.txt"
+     ],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "the rollback is a checkout and a clean of src/ and would delete work the drafts do not name:  M src/malha/eval/scorer.py, ?? src/malha/notes_in_progress.txt"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "G_adopt_gen3",
+    "rollback": true,
+    "run": {
+     "differs_from_head_after": [],
+     "differs_from_head_before": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/eval/scorer.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py",
+      "?? src/malha/notes_in_progress.txt"
+     ],
+     "exit": 0,
+     "outcome": "survived",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   },
+   {
+    "case": "G_adopt_gen3 forward with the draft's gate file already in the tree",
+    "execute": {
+     "differs_from_head_after": [
+      "?? src/malha/forge/gate.py"
+     ],
+     "differs_from_head_before": [
+      "?? src/malha/forge/gate.py"
+     ],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "src/ differs from HEAD: the drafts are applied already, or it carries other work: ?? src/malha/forge/gate.py"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "G_adopt_gen3",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M src/malha/engine/invariants.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ],
+     "differs_from_head_before": [
+      "?? src/malha/forge/gate.py"
+     ],
+     "exit": 1,
+     "outcome": "stopped_without_a_refusal",
+     "the_command_changed_the_tree": true,
+     "traceback": true
+    }
+   },
+   {
+    "case": "G_adopt_gen3 forward with a patch file edited after the package pinned it",
+    "execute": {
+     "differs_from_head_after": [
+      " M migration/gen3_draft/gate.patch"
+     ],
+     "differs_from_head_before": [
+      " M migration/gen3_draft/gate.patch"
+     ],
+     "exit": 2,
+     "outcome": "refused",
+     "reasons": [
+      "migration/gen3_draft/gate.patch is not the file the package pins",
+      "the named entry does not carry the line: Authorises the edit under src/: migration/gen3_draft/src.patch 8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8; migration/gen3_draft/gate.patch f9cca71fd0bea0ec2ea3e5482cf41b7208092372e08411c7432f89f757989ea8"
+     ],
+     "the_command_changed_the_tree": false
+    },
+    "kind": "attack",
+    "option": "G_adopt_gen3",
+    "rollback": false,
+    "run": {
+     "differs_from_head_after": [
+      " M migration/gen3_draft/gate.patch",
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ],
+     "differs_from_head_before": [
+      " M migration/gen3_draft/gate.patch"
+     ],
+     "exit": 0,
+     "outcome": "survived",
+     "the_command_changed_the_tree": true,
+     "traceback": false
+    }
+   }
+  ],
+  "summary": {
+   "execute": {
+    "attacks": 14,
+    "attacks_refused": 14,
+    "attacks_stopped_without_a_refusal": [],
+    "attacks_survived": [],
+    "controls": 6,
+    "controls_accepted": 6,
+    "controls_that_did_not_go_through": [],
+    "stopped_or_survived_leaving_the_tree_changed": []
+   },
+   "run": {
+    "attacks": 14,
+    "attacks_refused": 3,
+    "attacks_stopped_without_a_refusal": [
+     "the owner file is written and not committed",
+     "a dated entry that does not say what was decided",
+     "P_patch forward a second time",
+     "P_patch forward on a script that carries another local change",
+     "G_adopt_gen3 forward with the draft's gate file already in the tree"
+    ],
+    "attacks_survived": [
+     "the owner file names an entry the repository already had, of that entry's date",
+     "the entry records K_keep, the owner file says G_adopt_gen3",
+     "G_adopt_gen3 with no line authorising the edit under src/",
+     "P_patch `--rollback` after the script and the protocol are committed",
+     "G_adopt_gen3 `--rollback` with unrelated uncommitted work under src/",
+     "G_adopt_gen3 forward with a patch file edited after the package pinned it"
+    ],
+    "controls": 6,
+    "controls_accepted": 5,
+    "controls_that_did_not_go_through": [
+     "control: P_patch decided, forward"
+    ],
+    "stopped_or_survived_leaving_the_tree_changed": [
+     "the owner file names an entry the repository already had, of that entry's date",
+     "the owner file is written and not committed",
+     "a dated entry that does not say what was decided",
+     "the entry records K_keep, the owner file says G_adopt_gen3",
+     "G_adopt_gen3 with no line authorising the edit under src/",
+     "P_patch `--rollback` after the script and the protocol are committed",
+     "P_patch forward on a script that carries another local change",
+     "G_adopt_gen3 `--rollback` with unrelated uncommitted work under src/",
+     "G_adopt_gen3 forward with the draft's gate file already in the tree",
+     "G_adopt_gen3 forward with a patch file edited after the package pinned it"
+    ]
+   }
+  },
+  "where": "one sparse clone of this repository at HEAD under results/generated/, reset before every case and deleted afterwards; the owner files and the entries are scratch, dated 2031-01-02 and signed `scratch rehearsal; not the owner`; this tree is not written"
+ },
+ "J_p_patch_journey": {
+  "every_step_holds": true,
+  "steps": [
+   {
+    "holds": true,
+    "observed": {
+     "frozen_gate_exit": 0,
+     "seed521_lineage_check_exit": 0,
+     "seed521_owner_check_exit": 0
+    },
+    "step": "J0_control",
+    "what": "before a decision the three guards pass in the clone"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "differs_from_head": [
+      " M scripts/v3x_adoption.py",
+      "?? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+     ],
+     "execute_exit": 0,
+     "preflight_exit": 0
+    },
+    "step": "J1_execute",
+    "what": "a scratch decision is committed; `preflight` says go and `execute` applies the draft and writes the protocol"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "differs_from_head": [],
+     "execute_again_exit": 2,
+     "execute_rollback_exit": 2
+    },
+    "step": "J2_protocol_committed_before_the_build",
+    "what": "the patched script and the protocol are one commit; after it `execute` refuses both directions and names `git revert`"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "blocks_equal_to_ADOPTION_POSTANCHOR": {
+      "committed_rows_census": true,
+      "decision_by_rule": true,
+      "evidence": true,
+      "preconditions": true,
+      "registered_pool_designs": true,
+      "retroactive_readings": true
+     },
+     "build_exit": 0,
+     "decision_by_rule_is_the_one_the_package_recorded_for_the_draft_child": true,
+     "it_is_what_the_committed_protocol_expects": true,
+     "protocol_block_of_the_build": {
+      "file": "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+      "hashed_files_changed_since_the_protocol": [
+       "scripts/v3x_adoption.py"
+      ],
+      "sha256": "6fe95f0dddb33edb49a5f2037485cf6f408733410ce0220774d8b878c4693de8"
+     },
+     "retroactive_readings_are_those_the_package_recorded": true,
+     "sha256_of_the_build": "4400154eb766318255247f63bd590a93825a25227b6169d61a0f773a1ce7b842",
+     "the_artifact_of_record_is_untouched": true,
+     "verdicts": {
+      "design_of_record": "retain",
+      "retroactive_use": "reject",
+      "src_adoption_now": "defer"
+     },
+     "verdicts_that_differ_from_the_artifact_of_record": []
+    },
+    "step": "J3_build_of_record",
+    "what": "`scripts/v3x_adoption.py build --out results/v3x_seed521/ADOPTION_CORRECTED.json` by the patched file on disk, over both whole designs"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "hashed_files_changed_since_the_protocol": [
+      "scripts/v3x_adoption.py"
+     ],
+     "is_the_first_protocol": true,
+     "protocol_file_named_by_the_build": "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+     "the_new_protocol_is_named_in_the_build": false
+    },
+    "step": "J4_which_protocol_the_build_names",
+    "what": "recorded as it is: the build's protocol block names the first protocol and lists the script as changed; the new protocol file is named by nothing the build writes"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "frozen_gate_exit": 0,
+     "seed521_lineage_check_exit": 1,
+     "seed521_owner_check_exit": 1
+    },
+    "step": "J5_guards_with_the_path_taken",
+    "what": "the lineage check refuses by design (the package says to retire or re-point it); the owner check and the frozen gate are recorded"
+   },
+   {
+    "holds": true,
+    "observed": {
+     "differs_from_head": [],
+     "frozen_gate_exit": 0,
+     "preflight_exit": 0,
+     "revert_exit": 0,
+     "script_is_the_hashed_file": true,
+     "seed521_lineage_check_exit": 0,
+     "seed521_owner_check_exit": 0
+    },
+    "step": "J6_rollback_by_revert",
+    "what": "`git revert` of the commit and the untracked build removed: the script is the hashed file, the guards pass, and `preflight` says go again (the scratch decision is still on file)"
+   }
+  ],
+  "this_build_is_not_blind": "it is a rehearsal of a build whose outcome the D162 package had already measured in memory; it confers nothing and is deleted with the clone",
+  "where": "the same clone; nothing is written in this tree and no file named ADOPTION_CORRECTED exists here"
+ },
+ "L_lineage_ledger": {
+  "artifacts": [
+   {
+    "file": "results/repro/legacy_v2_seed521_diagnosis.json",
+    "sha256": "a55f1cc839126cf7b258b364af04f241137f04ebc498b1e9ed2a774065189db6"
+   },
+   {
+    "file": "results/v3_design/seed521_design.json",
+    "sha256": "f4b80eff510db9ac57a459609c65b1052212a99dc3072250b3e0d37fa844634e"
+   },
+   {
+    "file": "results/v3x_seed521/REPORT.json",
+    "sha256": "7ce0155dc91761951d38b3b5a6b84d3da41e71d164ab02814af2c33669497a57"
+   },
+   {
+    "file": "results/v3x_seed521/migration/REPORT.json",
+    "sha256": "def9650cbda401db8aa1eb5a78ed727ee132dc9cff083df4ffab062a62e375e6"
+   },
+   {
+    "file": "results/v3x_seed521/ADOPTION.json",
+    "sha256": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d"
+   },
+   {
+    "file": "results/v3x_seed521/ANCHOR_CAUSE.json",
+    "sha256": "e058489ec489af5e8efd0a965ac99dc49e3f6180eed3ad9a78a2e829d8bc44d6"
+   },
+   {
+    "file": "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
+    "sha256": "415191d7398e560d4e972eea49073e76331609c6fe37d84a410c2cb3d43dc7a8"
+   },
+   {
+    "file": "results/v3x_seed521/ADOPTION_LINEAGE.json",
+    "sha256": "d5031a9d4f1d372f5af0a804c1fb95d996d6a19cb1f1b1ce5aa94fc61efbd865"
+   },
+   {
+    "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+    "sha256": "c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299"
+   }
+  ],
+  "every_control_stops_its_link": true,
+  "every_link_holds": true,
+  "links": [
+   {
+    "control": {
+     "field": "focus/committed_legacy_rows/j100_cod_agl/0",
+     "file": "results/repro/legacy_v2_seed521_diagnosis.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L01_legacy_trees_put_the_break_on_an_analytic_row_and_pass_the_gate",
+    "reads": [
+     "results/repro/legacy_v2_seed521_diagnosis.json"
+    ],
+    "what": "under every legacy source tree seed 521 carries the committed defects, its J100 break sits on an analytic account and the oracle recovers it"
+   },
+   {
+    "control": {
+     "field": "focus/by_tree/worktree/j100_defects/0/row_is_analytic_account",
+     "file": "results/repro/legacy_v2_seed521_diagnosis.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L02_this_tree_puts_it_on_an_aggregate_row_the_frozen_oracle_does_not_read",
+    "reads": [
+     "results/repro/legacy_v2_seed521_diagnosis.json"
+    ],
+    "what": "under this tree's generator the same seed and classes put the break on a row that is not an analytic account, the oracle misses that class only, and 521 is the one seed of 501-530 that fails"
+   },
+   {
+    "control": {
+     "field": "focus/counterfactual_without_the_extra_draw/gate/agreement_is_one",
+     "file": "results/repro/legacy_v2_seed521_diagnosis.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L03_first_cause_one_more_draw_on_the_shared_stream",
+    "reads": [
+     "results/repro/legacy_v2_seed521_diagnosis.json"
+    ],
+    "what": "every legacy tree first differs from this tree at the same draw, this tree takes one draw more, and with that draw removed the legacy row and a passing gate come back"
+   },
+   {
+    "control": {
+     "field": "per_class_streams/focus_seed_521/shared_stream/j100_row",
+     "file": "results/v3_design/seed521_design.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L04_the_design_reproduces_the_row_and_per_class_streams_remove_the_dependence",
+    "reads": [
+     "results/repro/legacy_v2_seed521_diagnosis.json",
+     "results/v3_design/seed521_design.json"
+    ],
+    "what": "the D084 design reads the same classes and the same shared-stream row, and its per-class streams give a row that an edit of another class does not move"
+   },
+   {
+    "control": {
+     "field": "aggregate_invariant/gates/confirmatory_601_660/proposed_oracle/failing_seeds",
+     "file": "results/v3_design/seed521_design.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L05_second_cause_the_oracle_reads_no_aggregate_row_and_the_proposed_rule_does",
+    "reads": [
+     "results/v3_design/seed521_design.json"
+    ],
+    "what": "the frozen oracle fails seeds of the design pools on this class and the proposed aggregate rule fails none"
+   },
+   {
+    "control": {
+     "field": "d054_d069_seeds_design_check/521/frozen_generator_row",
+     "file": "results/v3x_seed521/REPORT.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L06_the_overlay_recovers_the_break_on_the_row_the_diagnosis_names",
+    "reads": [
+     "results/repro/legacy_v2_seed521_diagnosis.json",
+     "results/v3_design/seed521_design.json",
+     "results/v3x_seed521/REPORT.json"
+    ],
+    "what": "the D099 overlay finds the break of seed 521 on the row the diagnosis names, with the rule the design names, and its own streams give the design's row"
+   },
+   {
+    "control": {
+     "field": "protocol/verdict/R5_draw_isolation",
+     "file": "results/v3x_seed521/REPORT.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L07_the_overlay_passed_every_rule_of_its_protocol",
+    "reads": [
+     "results/v3x_seed521/REPORT.json"
+    ],
+    "what": "every rule of the overlay's protocol passed and no hashed file changed"
+   },
+   {
+    "control": {
+     "field": "d054_d069_seeds_design_check/per_seed/521/malha_rules_patched_engine/tp",
+     "file": "results/v3x_seed521/migration/REPORT.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L08_the_drafted_patch_recovers_it_in_the_engine",
+    "reads": [
+     "results/repro/legacy_v2_seed521_diagnosis.json",
+     "results/v3x_seed521/REPORT.json",
+     "results/v3x_seed521/migration/REPORT.json"
+    ],
+    "what": "under the drafted engine the rule arm finds one defect more of seed 521 and misses one fewer, on the same row, for the seeds the overlay checked"
+   },
+   {
+    "control": {
+     "field": "retroactive_readings/X1_anchor",
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L09_the_adoption_rule_defers_and_its_anchor_reads_false",
+    "reads": [
+     "results/v3x_seed521/ADOPTION.json"
+    ],
+    "what": "the adoption artifact's evidence holds, its verdicts are what decide() returns, its anchor reads false, and seed 521 is in a spent range it does not build"
+   },
+   {
+    "control": {
+     "field": "X1_anchor/with_the_registered_field",
+     "file": "results/v3x_seed521/ANCHOR_CAUSE.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L10_the_false_anchor_is_the_revenue_field",
+    "reads": [
+     "results/v3x_seed521/ADOPTION.json",
+     "results/v3x_seed521/ANCHOR_CAUSE.json"
+    ],
+    "what": "the anchor is false as built and true with the registered field, and the cause record quotes the artifact of record"
+   },
+   {
+    "control": {
+     "field": "decision_by_rule/src_adoption_now/verdict",
+     "file": "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L11_with_the_registered_input_no_verdict_moves",
+    "reads": [
+     "results/v3x_seed521/ADOPTION.json",
+     "results/v3x_seed521/ANCHOR_CAUSE.json",
+     "results/v3x_seed521/ADOPTION_POSTANCHOR.json"
+    ],
+    "what": "the registered-input reading has the anchor true, the same evidence and the same three verdicts"
+   },
+   {
+    "control": {
+     "field": "X_leaves_of_ADOPTION_against_the_registered_input/leaves_not_explained",
+     "file": "results/v3x_seed521/ADOPTION_LINEAGE.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L12_every_leaf_that_differs_is_explained",
+    "reads": [
+     "results/v3x_seed521/ADOPTION_LINEAGE.json"
+    ],
+    "what": "the D152 lineage closes and explains every leaf at which the two readings differ"
+   },
+   {
+    "control": {
+     "field": "W_whole_designs/cell_by_cell/worlds_outside_the_reached_ones_with_a_moved_cell",
+     "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+     "the_link_stops_holding_when_it_is_changed": true
+    },
+    "holds": true,
+    "link": "L13_the_whole_design_build_restates_it_and_nothing_is_adopted",
+    "reads": [
+     "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
+     "results/v3x_seed521/ADOPTION_LINEAGE.json",
+     "results/v3x_seed521/OWNER_PACKAGE.json"
+    ],
+    "what": "the D162 package closes, rebuilt the artifact of record, and its draft build is the registered-input reading with the leaf count D152 explains"
+   }
+  ],
+  "seed_521_read_from_the_artifacts": {
+   "classes": [
+    "unbalanced_entry",
+    "scan_cutoff_delivery",
+    "j100_vs_i155_break"
+   ],
+   "draw_at_which_the_streams_first_differ": 4,
+   "legacy_trees": [
+    "72bc7df6eb3b4360137f7c09dbaba0faa4900ad8",
+    "prereg-v2",
+    "v2.1-corrected-artifacts"
+   ],
+   "row_under_per_class_streams": "1.01.03",
+   "row_under_the_legacy_trees": [
+    "1.01.02"
+   ],
+   "row_under_this_tree": [
+    "1"
+   ],
+   "rule_arm_drafted_engine": {
+    "fn": 1,
+    "fp": 1,
+    "loss": "12712.36",
+    "tp": 2
+   },
+   "rule_arm_frozen_engine": {
+    "fn": 2,
+    "fp": 0,
+    "loss": "35603.30",
+    "tp": 1
+   },
+   "rule_that_recovers_it": "INV-J100-AGG"
+  },
+  "two_causes_and_one_side_finding": [
+   "first cause (L03): the frozen generator draws classes and every injector from one stream, and gen 2.2 takes one draw more than the legacy trees, so the J100 injector of seed 521 lands on another row",
+   "second cause (L05): that row is an aggregate, and the frozen oracle's J100 rule reads analytic rows only; the break is in the books and is not recovered",
+   "side finding (L10): the false anchor of the adoption build is neither; it is the revenue field the build's child read (D124, D152)"
+  ],
+  "what": "relations between fields of committed artifacts; no world is built here and every figure below is read from the file named",
+  "what_the_ledger_does_not_show": [
+   "that an artifact is what its script writes now: each has its own check target, named in the rendering; this ledger reads the committed bytes",
+   "anything under mild_scan or noisy_scan, any agent arm, any profile but neutral",
+   "that the legacy world of seed 521 can be rebuilt on this platform; the diagnosis artifact is read, not rebuilt"
+  ]
+ },
+ "_note": "Exploratory, post hoc. Nothing is adopted, no draft is applied to this tree, no owner file is written here and no committed artifact is rewritten. Worlds of the two registered designs are rebuilt in a scratch clone and deleted; that confers nothing on 601-660 or 701-730 (D056).",
+ "_schema": "malha-v3x-seed521-owner-rehearsal/1",
+ "builds_on": [
+  "D152",
+  "D162"
+ ],
+ "closure": {
+  "all_hold": true,
+  "checks": {
+   "C1_every_link_of_the_lineage_holds_and_every_control_stops_its_link": true,
+   "C2_every_control_goes_through_under_execute": true,
+   "C3_execute_refuses_every_attack_and_leaves_the_tree_as_it_was": true,
+   "C4_the_attacks_are_not_vacuous_run_lets_some_through": true,
+   "C5_the_P_patch_journey_holds_at_every_step": true,
+   "C6_nothing_is_applied_or_decided_in_this_tree": true
+  }
+ },
+ "decision": "D166",
+ "in_this_tree": {
+  "a_generator_file_hashed_by_the_adoption_protocol_differs": false,
+  "adoption_script_differs_from_the_hashed_file": false,
+  "an_entry_dated_as_the_scratch_entries_exists": false,
+  "an_owner_file_exists": false,
+  "corrected_artifact_or_protocol_exists": false,
+  "the_gate_file_of_the_draft_exists": false
+ },
+ "lane": "seed521-rootcause-owner-rehearsal",
+ "loss_profile": "neutral",
+ "not_measured_here": [
+  "G_adopt_gen3 beyond apply and rollback: no suite, no noisy scan, no agent, no pool; D162 step G3 is the only smoke of the patched tree",
+  "mild_scan and noisy_scan worlds, any agent arm, any loss profile but neutral",
+  "`execute` in this tree: there is no owner decision, so it was run in the clone only",
+  "a rebuild of the artifacts the ledger reads"
+ ],
+ "owner": {
+  "before_it": [
+   "uv run python scripts/v3x_seed521_owner_package.py decision-template --option <option>   # fill in, save as migration/seed521_owner/OWNER_DECISION.json",
+   "uv run python scripts/v3x_seed521_owner_rehearsal.py entry-lines --option <option>   # the lines the dated entry must carry; they name the owner file by hash, so write the file first",
+   "commit the owner file and the entry together",
+   "uv run python scripts/v3x_seed521_owner_rehearsal.py preflight --option <option>   # go / no_go, writes nothing"
+  ],
+  "controls_run_does_not_complete": [
+   "control: P_patch decided, forward"
+  ],
+  "file": "migration/seed521_owner/OWNER_DECISION.json",
+  "not_checked": "that the person named in decided_by wrote the file; that the preconditions attested for G_adopt_gen3 are met where the file says: the attestations are read as text",
+  "state_now": "awaiting_owner_decision",
+  "the_command_to_use": "uv run python scripts/v3x_seed521_owner_rehearsal.py execute --option <option> [--rollback]",
+  "why_not_run": "`run` of the D162 script goes through on the cases E lists as survived and cannot complete the controls E lists; `execute` refuses the first and completes the second"
+ },
+ "scan_noise": "clean",
+ "sha256": {
+  "migration/adoption_revenue_draft/v3x_adoption.patch": "45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170",
+  "migration/gen3_draft/gate.patch": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+  "migration/gen3_draft/src.patch": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+  "migration/seed521_owner/ADOPTION_CORRECTED_PROTOCOL.draft.json": "de47124cfb0dbe8b9d5177c590650249ef9df37b31a04eee1cb8b94cecc43049",
+  "results/repro/legacy_v2_seed521_diagnosis.json": "a55f1cc839126cf7b258b364af04f241137f04ebc498b1e9ed2a774065189db6",
+  "results/v3_design/seed521_design.json": "f4b80eff510db9ac57a459609c65b1052212a99dc3072250b3e0d37fa844634e",
+  "results/v3x_seed521/ADOPTION.json": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
+  "results/v3x_seed521/ADOPTION_LINEAGE.json": "d5031a9d4f1d372f5af0a804c1fb95d996d6a19cb1f1b1ce5aa94fc61efbd865",
+  "results/v3x_seed521/ADOPTION_POSTANCHOR.json": "415191d7398e560d4e972eea49073e76331609c6fe37d84a410c2cb3d43dc7a8",
+  "results/v3x_seed521/ADOPTION_PROTOCOL.json": "6fe95f0dddb33edb49a5f2037485cf6f408733410ce0220774d8b878c4693de8",
+  "results/v3x_seed521/ANCHOR_CAUSE.json": "e058489ec489af5e8efd0a965ac99dc49e3f6180eed3ad9a78a2e829d8bc44d6",
+  "results/v3x_seed521/OWNER_PACKAGE.json": "c54e8f2e20b84fb58a2a0e83d2b2c79da5b1388078a11131f8d931cde45ce299",
+  "results/v3x_seed521/REPORT.json": "7ce0155dc91761951d38b3b5a6b84d3da41e71d164ab02814af2c33669497a57",
+  "results/v3x_seed521/migration/REPORT.json": "def9650cbda401db8aa1eb5a78ed727ee132dc9cff083df4ffab062a62e375e6",
+  "scripts/frozen_base.py": "b17d9c185abd29e1e8a44180791984d1e0e0d52a63c351c6c7a272aa6cc16788",
+  "scripts/v3x_adoption.py": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
+  "scripts/v3x_adoption_lineage.py": "bce143ba1e7e0942dec368d6bf737f22d7f3957e564619ecfceefb6d40731961",
+  "scripts/v3x_seed521_owner_package.py": "6ab384dcb353ad5d6168bca8a6aa70b72eb7a4819f93bc642392aa2fc9da99a6",
+  "scripts/v3x_seed521_owner_rehearsal.py": "7249e56c5419b943dbfcd81bceb67361c4cad9698a05508ce6644818f9352c29"
+ }
+}

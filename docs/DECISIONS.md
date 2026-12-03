@@ -11308,3 +11308,122 @@ number, restore the one line of `results/ci/closure_runbook.py`; the control
 for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
+
+## D166 (wave-11 lane `seed521-rootcause-owner-rehearsal`) — POST HOC: the lineage of seed 521 is read as one ledger with a control per link; `run` of the D162 owner package is executed for the first time, in a scratch clone, beside a guarded `execute`, on the same controls and attacks; the `P_patch` path is walked to an on-disk build and back; `run` does not complete `P_patch` and lets attacks through, which is recorded; nothing is adopted (2026-12-03)
+
+**Status.** Exploratory, post hoc. No verdict of `PRE-REGISTRATION*.md`
+changes. Nothing under `src/`, no `taxonomy.json`, `CONTRACTS.md`,
+`AGENTS.md`, `PRE-REGISTRATION*.md`, committed result or sealed input is
+edited, and no file of D162 is edited: the package and every file it hashes
+are byte for byte what they were. No draft is applied to the tree, no owner
+file is written, and the owner's choice among the options of D162 stays
+open. The number is the lane's; the integration may renumber, and
+`scripts/v3x_seed521_owner_rehearsal.py` takes it from one constant.
+
+**What was open.** D162 listed as not rehearsed: `run` on a tree with an
+owner file (it had been exercised only as a refusal), and a build of record
+of the corrected artifact on disk (part W built the same child in memory).
+The causes of the seed-521 failure were spread over several entries (D059/D069, D084,
+D099, D110/D121, D122–D124, D152) and no one file read them as a chain.
+
+**What was done.** One script, `scripts/v3x_seed521_owner_rehearsal.py`
+(`make seed521-rehearsal`), writes
+`results/v3x_seed521/OWNER_REHEARSAL.json`, rendered as
+`docs/V3X_SEED521_OWNER_REHEARSAL.md`.
+
+- *L, the ledger.* The committed artifacts from the legacy diagnosis to the
+  owner package are read oldest first. Each link is a relation between
+  fields of committed files; each has a control, a copy of the files with
+  one field changed, on which the link must stop holding. No world is built
+  for it and `check` reads it again.
+- *E, `run` and `execute`.* In a sparse clone under `results/generated/`,
+  a scratch owner file and a scratch dated entry are committed (in the
+  clone only; dated in a year no entry of this file carries and signed as
+  not the owner). `run` of the D162 script and `execute` of the new one are
+  called on the same controls and the same attacks, the clone reset before
+  each. An attack is `refused` only on exit 2 with the clone byte for byte
+  unchanged.
+- *J, the `P_patch` journey.* In the same clone: `execute`, the patched
+  script and the protocol committed, `scripts/v3x_adoption.py build` by the
+  patched file on disk over both whole designs, the comparison with
+  `ADOPTION_POSTANCHOR.json` and with what the D162 package recorded, the
+  guards, then `git revert` and the guards again.
+- `execute` is `preflight` (pure judgement of facts read from git), the
+  step, and a reading of the tree afterwards. Beyond the D162 rule it
+  requires: the owner file and the entry committed; the named entry to
+  carry, on lines of their own, the option, the package hash and the owner
+  file's hash, and for `P_patch` the patch hash, for `G_adopt_gen3` the
+  hashes of both generator drafts after the words that authorise the edit
+  under `src/`; the patch files to be the ones the package pins;
+  `git apply --check` to pass before anything is applied; and a rollback
+  that would delete work the drafts do not name, or that comes after a
+  commit, to be refused with the way back named.
+
+**What it found.** All figures are in the artifact; this entry types none.
+
+- Every link of the ledger holds and every control stops its link
+  (`L_lineage_ledger`). The chain gives two causes and one side finding:
+  the frozen generator takes one more draw on the stream shared by all
+  injectors than the legacy trees did, which moves the J100 break of seed
+  521 to another row (L03); that row is an aggregate and the frozen oracle
+  reads analytic rows only (L05); and the false anchor of the adoption
+  build is neither, it is the revenue field (L10).
+- **`run` cannot complete `P_patch` forward.** It applies the patch and
+  then asks the lineage script for the protocol text, which that script
+  refuses to give once the file is patched; `run` exits non-zero with the
+  script patched and no protocol written
+  (`E_run_and_execute.summary.run.controls_that_did_not_go_through`). D162
+  did not see this because its rehearsal took the text before applying.
+  The `P_patch` forward attacks that `run` "stopped without a refusal" stop
+  for this reason, not because a rule caught them.
+- **`run` lets attacks through** (`summary.run.attacks_survived`): an owner
+  file that names an unrelated existing entry of that entry's date; an
+  entry that records another option; a generator adoption with no line
+  authorising the edit under `src/`; a generator draft edited after the
+  package pinned it; `--rollback` after the commit, which deletes the
+  committed protocol and leaves the patched script; and `--rollback` of the
+  generator drafts with unrelated uncommitted work under `src/`, which it
+  deletes. `execute` refuses every one and leaves the clone as it was
+  (`summary.execute`), and completes every control.
+- The on-disk build by the patched script equals `ADOPTION_POSTANCHOR.json`
+  in every block, carries the verdicts the D162 package recorded for the
+  draft child, and moves no verdict of the artifact of record (J3).
+- Recorded as it is (J4, J5): that build names the first protocol as its
+  protocol and lists the script as changed, and nothing it writes names the
+  new protocol; with the path taken the D152 lineage check and the D162
+  owner check both refuse, as D162 said the first would. After
+  `git revert` every guard passes and `preflight` says go again (J6).
+
+**The resolution.** None of the adoption question. The owner's command is
+`execute` (`make seed521-owner-execute OPTION=...`), not `run`; the steps
+before it are in `owner.before_it` of the artifact. `run` is left as it is,
+since editing it would unpin the D162 package.
+
+**What it does not show.** That the person named in `decided_by` wrote the
+file, or that the preconditions attested for `G_adopt_gen3` are met: both
+are read as text. `G_adopt_gen3` beyond apply and rollback (no suite, no
+noisy scan, no agent, no pool). Anything on mild or noisy scans or any
+profile but neutral. `execute` in this tree: there is no owner decision, so
+it ran in the clone only. The build in J is not blind; D162 had measured
+its outcome in memory, and it confers nothing on seeds 601–660 or 701–730
+(D056). The ledger reads committed bytes and rebuilds none of them. The
+build ran under the interpreter of a sibling checkout's environment,
+read-only, with two workers.
+
+**What is added.** `scripts/v3x_seed521_owner_rehearsal.py`,
+`results/v3x_seed521/OWNER_REHEARSAL.json`,
+`docs/V3X_SEED521_OWNER_REHEARSAL.md`,
+`tests/test_v3x_seed521_owner_rehearsal.py` (types no figure, builds no
+world, makes no clone), a section of `docs/V3X_SEED521_ADOPTION.md`, and the
+targets `seed521-rehearsal`, `seed521-rehearsal-check`,
+`seed521-owner-preflight`, `seed521-owner-execute`. The decision-range macro
+of the paper is not regenerated in a lane; until the integration does it,
+`make provenance-gate` and the decision-range test report this entry.
+
+**Reversal.** Delete the four files, the section and the four targets; no
+other file reads them. The D162 package and its `run` are then again the
+only executable, with the defects above. If the integration prefers to
+repair `run` itself, that is a rebuild of the D162 package (it hashes its
+own script) under a new entry; part E of this artifact then needs a rebuild
+and its check C4 is expected to stop holding, which is the intended signal
+to retire `execute`.

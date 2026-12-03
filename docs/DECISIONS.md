@@ -14382,3 +14382,67 @@ so. Its other numbered items are not in this lane's reach.
 Reversal clause: revert the commits of this entry. The certificate and the
 packet are then those of D153 and D180, the checklist is gone, and the ten
 controls named above exit 0 again.
+
+
+## D196 (wave-13 lane `fp-blind-adjudication-owner-packet`) — POST HOC: the blind adjudication is rehearsed on placeholder codes for an adjudicator who does not return, returns late or leaves cells empty; an unreturned sheet can be withdrawn with a record; a ledger of receipts kept outside the review tells a review returned to an earlier state; what unresolved items leave open is computed from the committed sample; still no human verdict (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no sealed result input and no earlier entry of this file. No
+file of `fp_protocol.INSTRUMENT_FILES`, no issued file and no file of D163,
+D172 or D181 is edited (a test asserts it). No episode was run or rescored
+and no reported number changes. Numbers are not repeated here;
+`results/v22/fp_audit/adjudication_absence/` holds them. No person and no
+model judged anything; every filled cell of the rehearsal is a labelled
+placeholder in a temporary directory.
+
+- **What was open.** D181 rehearsed an adjudicator who answers. It left
+  the adjudicator who never returns unwalked, and named a receipt "kept
+  outside the files" without saying how it is kept.
+- **What is added.** `scripts/fp_adjudication_absence.py`, which imports
+  the functions of D116, D163, D172 and D181 and edits none: `withdraw`
+  (an issued, unreturned sheet is taken out before the closure, for a
+  reason from a closed list, with a record that holds no code and an entry
+  `ADJ_NO_RETURN` in the sheet's trail); `apply`, which refuses a file
+  after a withdrawal; `verify` and `reveal`, which read a trail with or
+  without one; `chain-add` and `chain-check`, a hash chain of the receipts
+  of D181, one per step, in a file outside the review's three directories.
+- **What the rehearsal observed** (`ABSENCE_REHEARSAL.md`). Rows headed
+  FINDING are gaps of the existing tools that are recorded, not repaired
+  there: a review closed over an unreturned sheet without a withdrawal has
+  an adjudication trail no verification passes; `adj-apply` of D172 called
+  directly applies a file after a withdrawal (the `verify` here then
+  refuses the trail); the closure of D116 does not read the owner's policy
+  and is written with items open under `adjudicate` (the count of D163 is
+  what fails); a file with every cell empty is accepted and uses the sheet
+  up. Rows headed NOT SEEN: a review and its ledger returned together to
+  an earlier state verify, unless the ledger's head hash was written down
+  somewhere else.
+- **Consequences read before any verdict** (`ABSENCE_CONSEQUENCES.md`).
+  Per cell, the share one unresolved item stands for; for the one contrast
+  the audit can move, the placement of each scenario share of D172 with
+  the unresolved items counted against the side being placed, by number of
+  unresolved items; for the reveal, how many empty cells a sheet can carry.
+  Enumerated, not simulated; with no unresolved item it is the reading of
+  D181, which the offline check holds it to.
+- **Limits of this entry.** Two placements of the unresolved items per
+  count and one spread of the share, not all. The adverse reading is this
+  entry's and is not an estimator of D064; it shifts the count a complete
+  adjudication would give, which is a bound chosen for simplicity and not
+  a model of who abstains. The withdrawal is before the closure only. The
+  ledger proves nothing unless its head leaves the holder's hands. The
+  placeholder sheet's size is the pattern's. `OWNER_ABSENCE.sh` was run
+  under a shell once in the lane; the test runs its lines in process.
+- **Left to the integration.** The number of this entry. `make validate`
+  and the whole suite were not run in the lane. The new directory is in no
+  release layer, writer listing or provenance listing, and
+  `fp-adjudication-absence-check` is wired into no gate.
+
+Reversal clause: delete `scripts/fp_adjudication_absence.py`,
+`tests/test_v22_fp_adjudication_absence.py`,
+`results/v22/fp_audit/adjudication_absence/`,
+`docs/W13_FP_ADJUDICATION_ABSENCE_REPORT.md` and the four Makefile targets
+named `fp-adjudication-absence*`. Nothing else reads them. If a real sheet
+was withdrawn with this script before the reversal, its trail holds an
+`ADJ_NO_RETURN` entry that D172 and D181 refuse; that review is then
+verified with the script at the commit that withdrew it.

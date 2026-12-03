@@ -1,0 +1,173 @@
+diff --git a/scripts/frozen_base.py b/scripts/frozen_base.py
+index b3422c1f3..46e03a6ba 100644
+--- a/scripts/frozen_base.py
++++ b/scripts/frozen_base.py
+@@ -49,6 +49,10 @@ from pathlib import Path
+ ROOT = Path(__file__).resolve().parents[1]
+ RECORD = "results/provenance/frozen_bases.json"
+ ROLE_PREVIOUS = "previous_integrated_head"
++# DRAFT (migration/revenue_field_close/, not adopted): edits of gated paths that a
++# dated decision of the owner authorises. The file is absent until the first one.
++AUTHORISED = "results/provenance/frozen_authorised_edits.json"
++DECISIONS = "docs/DECISIONS.md"
+ 
+ 
+ def _gate_module():
+@@ -121,6 +125,75 @@ def previous(rec: dict) -> dict:
+     return rec["bases"][-1]
+ 
+ 
++def load_authorised(root: Path = ROOT) -> list[dict]:
++    path = root / AUTHORISED
++    return json.loads(path.read_text())["edits"] if path.exists() else []
++
++
++def edit_facts(commit: str, paths: list[str], root: Path = ROOT) -> tuple[list[str], dict]:
++    """The gated paths a commit changes against its one parent, and the blob each has
++    after it (None: deleted)."""
++    rc, out = git("diff", "--name-only", f"{commit}^", commit, "--", *paths, root=root)
++    changed = out.splitlines() if rc == 0 else []
++    blobs = {}
++    for p in changed:
++        rc, blob = git("rev-parse", "--verify", "-q", f"{commit}:{p}", root=root)
++        blobs[p] = blob if rc == 0 and blob else None
++    return changed, blobs
++
++
++def authorised_problems(edits: list[dict], paths: list[str], root: Path = ROOT) -> list[str]:
++    """Each authorised edit is one commit with one parent, in HEAD's history, after the
++    one listed before it; it changes exactly the gated paths the entry lists, to exactly
++    the blobs the entry lists; and the decision it names is a heading of the decision
++    log as that commit holds it."""
++    problems, prev = [], None
++    for i, e in enumerate(edits):
++        tag = f"authorised edit {i} ({e.get('decision')})"
++        sha = str(e.get("commit", ""))
++        if not re.fullmatch(r"D\d+", str(e.get("decision", ""))):
++            problems.append(f"{tag}: decision is not a decision number")
++        if not re.fullmatch(r"[0-9a-f]{40}", sha) or resolve(sha, root) is None:
++            problems.append(f"{tag}: commit is not a commit of this clone")
++            continue
++        if not is_ancestor(sha, "HEAD", root):
++            problems.append(f"{tag}: commit is not in HEAD's history")
++        if prev and (sha == prev or not is_ancestor(prev, sha, root)):
++            problems.append(f"{tag}: commit does not follow the edit listed before it")
++        prev = sha
++        rc, parents = git("rev-list", "--parents", "-n", "1", sha, root=root)
++        if len(parents.split()) != 2:
++            problems.append(f"{tag}: commit does not have exactly one parent")
++            continue
++        changed, blobs = edit_facts(sha, paths, root)
++        if sorted(changed) != sorted(e.get("paths") or []):
++            problems.append(f"{tag}: the commit changes {sorted(changed)}, the entry lists "
++                            f"{sorted(e.get('paths') or [])}")
++        if blobs != (e.get("blobs") or {}):
++            problems.append(f"{tag}: a blob after the commit is not the one the entry lists")
++        rc, log = git("show", f"{sha}:{DECISIONS}", root=root)
++        if rc != 0 or not re.search(rf"(?m)^## {re.escape(str(e.get('decision')))}\b", log):
++            problems.append(f"{tag}: {DECISIONS} at that commit has no heading for the decision")
++    return problems
++
++
++def authorise(decision: str, commit: str, root: Path = ROOT) -> dict:
++    sha = resolve(commit, root)
++    if sha is None:
++        raise SystemExit(f"{commit} is not in this clone")
++    edits = load_authorised(root)
++    changed, blobs = edit_facts(sha, gated_paths(), root)
++    if not changed:
++        raise SystemExit(f"{sha[:12]} changes no gated path")
++    new = edits + [{"decision": decision, "commit": sha, "paths": sorted(changed), "blobs": blobs}]
++    bad = authorised_problems(new, gated_paths(), root)
++    if bad:
++        raise SystemExit("; ".join(bad))
++    return {"what": "edits of gated paths authorised by a dated decision of the owner, oldest "
++                    "first; appended, never rewritten (scripts/frozen_base.py authorise)",
++            "edits": new}
++
++
+ def describe(rec: dict, root: Path = ROOT) -> dict:
+     """What a receipt records about the base. `ref` and `commit` are the previous
+     integrated head, so a reader of the older single-base receipts finds the same keys."""
+@@ -185,8 +258,8 @@ def staleness(rec: dict, root: Path = ROOT) -> tuple[list[str], int]:
+     return problems, len(refs)
+ 
+ 
+-def compare(base: str, paths: list[str], root: Path = ROOT) -> list[str]:
+-    rc, out = git("diff", "--name-only", base, "HEAD", "--", *paths, root=root)
++def compare(base: str, paths: list[str], root: Path = ROOT, end: str = "HEAD") -> list[str]:
++    rc, out = git("diff", "--name-only", base, end, "--", *paths, root=root)
+     if rc != 0:
+         return [f"git diff against {base} failed"]
+     return out.splitlines()
+@@ -202,6 +275,20 @@ def gate(rec: dict, root: Path = ROOT, extra_base: str | None = None,
+         out(f"frozen gate: FAIL ({RECORD} is malformed)")
+         return 1
+     bad = False
++    edits = load_authorised(root)
++    for p in authorised_problems(edits, paths, root):
++        out(f"AUTHORISED EDIT: {p}")
++        bad = True
++    edit_shas = [e["commit"] for e in edits if resolve(str(e.get("commit", "")), root)]
++
++    def end_of(sha: str) -> str:
++        """What a base is compared with: the parent of the first authorised edit made
++        after it, or HEAD when there is none."""
++        for e in edit_shas:
++            if e != sha and is_ancestor(sha, f"{e}^", root):
++                return f"{e}^"
++        return "HEAD"
++
+     bases = [(b["ref"], b["commit"]) for b in rec["bases"]]
+     if extra_base:
+         sha = resolve(extra_base, root)
+@@ -225,12 +312,19 @@ def gate(rec: dict, root: Path = ROOT, extra_base: str | None = None,
+             bad = True
+         if listed:
+             prev_sha = sha
+-        changed = compare(sha, paths, root)
++        changed = compare(sha, paths, root, end_of(sha))
+         for p in changed:
+             out(f"CHANGED since {label} ({sha[:12]}): {p}")
+         bad = bad or bool(changed)
+         if not changed:
+             out(f"identical to {label} ({sha[:12]})")
++    for e, sha in zip(edits, edit_shas):
++        changed = compare(sha, paths, root, end_of(sha))
++        for p in changed:
++            out(f"CHANGED since authorised edit {e['decision']} ({sha[:12]}): {p}")
++        bad = bad or bool(changed)
++        if not changed:
++            out(f"identical to authorised edit {e['decision']} ({sha[:12]})")
+     rc, dirty = git("status", "--porcelain", "--", *paths, root=root)
+     for line in dirty.splitlines():
+         out(f"UNCOMMITTED: {line}")
+@@ -239,6 +333,7 @@ def gate(rec: dict, root: Path = ROOT, extra_base: str | None = None,
+     if resolve(prev["commit"], root) is not None:
+         rc, touching = git("log", "--full-history", "--format=%H", f"{prev['commit']}..HEAD",
+                            "--", *paths, root=root)
++        touching = "\n".join(s for s in touching.splitlines() if s not in edit_shas)
+         for sha in touching.splitlines():
+             out(f"TOUCHED after {prev['ref']}: commit {sha[:12]} changes a gated path")
+         bad = bad or rc != 0 or bool(touching)
+@@ -287,6 +382,9 @@ def main(argv: list[str] | None = None) -> int:
+     sub.add_parser("show")
+     a = sub.add_parser("advance")
+     a.add_argument("--ref", required=True)
++    z = sub.add_parser("authorise")
++    z.add_argument("--decision", required=True)
++    z.add_argument("--commit", required=True)
+     args = ap.parse_args(argv)
+     rec = load()
+     if args.cmd == "gate":
+@@ -294,6 +392,10 @@ def main(argv: list[str] | None = None) -> int:
+     if args.cmd == "show":
+         print(json.dumps(describe(rec), indent=1))
+         return 0
++    if args.cmd == "authorise":
++        (ROOT / AUTHORISED).write_text(dump(authorise(args.decision, args.commit)))
++        print(f"wrote {AUTHORISED}: {len(load_authorised())} authorised edit(s)")
++        return 0
+     (ROOT / RECORD).write_text(dump(advance(rec, args.ref)))
+     print(f"wrote {RECORD}: previous integrated head is now {previous(load())['ref']}")
+     return 0

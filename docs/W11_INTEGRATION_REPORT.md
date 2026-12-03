@@ -122,13 +122,19 @@ is a longer list of declared places, and D176 says what each is.
 
 Before step 0, on the merged tree: `make lint`, `make privacy-gate`,
 `make provenance-gate`, `make frozen-gate` (with the append-only gate and
-the decision-metadata gate), the check targets of section 1,
-`make writers-check`, and the test suite once as a whole. The suite at the
-receipt commit is step 4 of D107 (one fresh-clone run of the full tier on
-the integration machine, two hosted jobs), and its result is in the
-receipts and the ledger, not here. The suite at the final head is the run
-of D168, a row in the git directory of the clone that made it, and the
-hosted run of the pushed head.
+the decision-metadata gate), `make arxiv-check` and the check targets of
+section 1, each exiting 0. The test files of the closing tools, the skip
+profile, the slot guard and the final-head tools were run as files. The
+suite as a whole was started once before step 0 and stopped by the
+integrator a little over a third of the way through, on a machine shared
+with other runs; up to there three tests had failed, the three that fail on
+any tree before its walk (listed last below). `make writers-check` was not
+run separately before step 0. So the suite as a whole, and the writers
+check where a tier holds it, are shown for this source only by step 4 of
+D107 (one fresh-clone run of the full tier on the integration machine, two
+hosted jobs), whose result is in the receipts and the ledger, not here.
+The suite at the final head is the run of D168, a row in the git directory
+of the clone that made it, and the hosted run of the pushed head.
 
 Failures met on the merged tree before the walk, and what cured each (the
 wave-10 verifier asked for this list):
@@ -159,6 +165,11 @@ wave-10 verifier asked for this list):
   `scripts/revenue_field_migration_rehearsal.py` (D173), declared; the
   `prereg-v3` execution pack and certificate, which hash the script that
   holds the declarations, rebuilt (verdict unchanged, `no_push`).
+- Not cured, because the walk cures them: one test of
+  `tests/test_closing_record_pushed_head.py` (an open wave has no
+  pushed-head entry until the step that writes it) and two of
+  `tests/test_paper_preflight.py` (the preflight report is a layer of the
+  order, rebuilt at its step).
 
 ## 5. Not done
 

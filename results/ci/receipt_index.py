@@ -104,6 +104,16 @@ ARCHIVE = {
             "slot_commit": "4a2db80b694dd805957937721182a8b0f09c7719",
             "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
             "gap_closed_by": None},
+    # wave 11: its order was ended on the wave-12 branch (closing_record.CLOSING_BRANCH, D186);
+    # the receipts were run on cr.W11_RECEIPT_COMMIT and the head of that branch differs from
+    # it under results/ci/ only. That head is also the integrated head of wave 12, which has
+    # no slot of its own (closing_record.CLOSED_BY_EARLIER_ORDER, D190). The archive was
+    # written by `slot_transition.py archive` from the objects of the slot commit
+    "w11": {"branch": "hillclimb/w12-integrated-malha",
+            "integrated_head": "62cec51bc672fddd502334ccdcef64a147e90898",
+            "slot_commit": "62cec51bc672fddd502334ccdcef64a147e90898",
+            "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
+            "gap_closed_by": None},
 }
 
 # wave -> the typed identifiers of a wave that made no closing run. Nothing here is a

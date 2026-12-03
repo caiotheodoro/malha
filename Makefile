@@ -1,6 +1,7 @@
 .PHONY: spec sync sync-all validate test lint generate verify privacy-gate \
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
-        provenance-gate frozen-gate append-only-gate export-check release release-check release-index \
+        provenance-gate frozen-gate append-only-gate decision-metadata decision-metadata-check \
+        decision-metadata-gate decision-merge-order export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
         hf-artifacts hf-check hf-plan overlay-pool overlay-check overlay-status overlay-replicate-check overlay-replicate-status hf-cross-gzip hf-cross-gzip-check \
         hf-fresh release-refresh hf-publish hf-offline-proof hf-offline-proof-check hf-remote-compare \
@@ -326,9 +327,24 @@ BASE ?=
 frozen-gate:  ## D111: frozen files and sealed inputs unchanged against every base of results/provenance/frozen_bases.json (the last is the previous integrated head); BASE=<ref> adds one
 	@uv run python scripts/frozen_base.py gate $(if $(BASE),--base $(BASE),)
 	@uv run python scripts/append_only_gate.py gate
+	@uv run python scripts/decision_metadata.py gate
+	@uv run python scripts/decision_metadata.py check
 
 append-only-gate:  ## D135: docs/DECISIONS.md, the run journal and the list of frozen bases begin with what every listed base holds, at HEAD and at every commit since the previous integrated head; new decision headings are numbered on, dated, and state a reversal (also run by frozen-gate)
 	@uv run python scripts/append_only_gate.py gate
+
+decision-metadata:  ## D166: write results/provenance/decision_metadata.json and docs/DECISION_METADATA.md, the numbers and dates of the decision headings at the pinned wave-10 head read against the log and the commits that wrote them (post hoc; no entry is edited)
+	@uv run python scripts/decision_metadata.py build
+
+decision-metadata-check:  ## D166: same reading of the pinned commit; write nothing; fail unless the committed record and its rendering are what the script writes
+	@uv run python scripts/decision_metadata.py check
+
+decision-metadata-gate:  ## D166: the working tree; a new decision entry dated before the latest date above it, or after the UTC day of the commit that writes its heading, fails; the findings above the audited length are exactly the record's (also run by frozen-gate, with the check)
+	@uv run python scripts/decision_metadata.py gate
+	@uv run python scripts/decision_metadata.py check
+
+decision-merge-order:  ## D166: REFS="<lane ref> ..."; the order of merges that keeps the decision dates from decreasing, and any lane no order can place
+	@uv run python scripts/decision_metadata.py order $(REFS)
 
 export-check:  ## plan the slim snapshot (same engine as `release`) and gate its bytes; writes nothing
 	@uv run python scripts/export_release_snapshot.py --check

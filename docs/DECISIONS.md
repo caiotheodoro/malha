@@ -11308,3 +11308,118 @@ number, restore the one line of `results/ci/closure_runbook.py`; the control
 for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
+
+## D166 (wave-11 lane `decision-ordering-metadata-consistency`) — POST HOC: D163 is dated a day after D164 and D165 below it; the commits show one date typed a day ahead of the commit that carries it, followed by two dates that agree with theirs; no entry is edited; the numbers and dates of every heading at the wave-10 head are read against the log and the commits and recorded; a new entry dated before the latest date above it, or after the day of the commit that writes its heading, now fails a gate instead of printing a note (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No entry of this log above this one is changed by a
+byte, D163, D164 and D165 included (`make append-only-gate`, D135, and the
+length and hash this entry's gate holds). No episode was run or rescored,
+no provider was called, and no registered number, interval, decision or
+status changes. Nothing was tagged, uploaded, deposited, submitted or
+opened as a pull request. No count is repeated here: the findings, their
+commits and their times are in `results/provenance/decision_metadata.json`,
+rendered in `docs/DECISION_METADATA.md`.
+
+- **What the wave-10 verifier saw.** Its report on `4a2db80b6` notes, under
+  "Decisions", that D163 is dated one day after D164 and D165, that the
+  append-only gate prints a note, and that D165 says so. It is not a
+  blocking finding. D165 states the fact and not the cause.
+- **What the commits say.** `scripts/decision_metadata.py` reads the log at
+  the wave-10 integrated head and asks `git blame` for the commit that last
+  wrote each heading line, and `git log -S` for the oldest commit that
+  holds a heading's text without its number. For D163 the heading was first
+  carried by the lane's commit `d3f5fc358ba1` and written again, renumbered
+  by the D067 rule, by the preparation commit `7256ab8f0760`. Both commits
+  were made on 2026-12-02 in UTC; the heading says 2026-12-03. D163 is the
+  only entry of the log, in any wave, dated after the day of the commit
+  that last wrote its heading. D164 and D165 are dated the UTC day of the
+  commits that first carried them and of the commits that last wrote them.
+- **So the inversion is one date, not two, and not a numbering fault.** The
+  numbers are the ones D067 gives: merge order, the lane of D163 ninth, the
+  lane of D164 tenth, the integration's own entry last. The dates of D164
+  and D165 are right by their commits. D163's date is a day ahead of every
+  commit that carries it, so the two entries after it read as going back in
+  time. Why the lane typed that day is not in the tree: no other file of
+  the lane states it, the lane's commits are of the day before, and this
+  entry does not guess. What is in the tree is why nothing stopped it: a
+  heading's date is typed by hand, D135 requires that it be there and
+  compares it only with the dates above it, as a note; nothing compared it
+  with a commit, in the lane or at the merge.
+- **A second, older inversion, found by reading the whole log.** D125
+  (wave 7) is dated a day before the three entries above it. The cause is
+  the other one: its date is not after its commits (it is the day before
+  the commit that first carried it, which the rule below permits), and its
+  lane was merged after lanes dated a day later. D067 orders by merge and
+  no rule ordered the merges by date. The record lists it beside D164 and
+  D165.
+- **The record also lists what is old and known.** Some early `##`
+  headings carry no date and some early numbers head two sections each;
+  `tests/test_append_only_gate.py` has said so since D135. They are
+  findings of the record, not faults this entry discovers.
+- **Nothing is rewritten.** D163 keeps its heading. Its date is to be read
+  as typed a day ahead; the days of its commits are in the record. Because
+  the latest date is carried down the log, D163's date is the one a new
+  entry is held to, and this entry is dated on it or after it.
+- **The rule from here on.** The date of an entry is the UTC day of the
+  commit that writes its heading, or an earlier day that is not before the
+  latest date above it. `make decision-metadata-gate` fails a new entry
+  that is (a) dated before the latest date of any entry above it, (b) dated
+  after the UTC day of the commit that last wrote its heading, or after
+  today's UTC day while the heading is uncommitted, (c) dated with
+  something that is not a day of the calendar, or without a date, or (d)
+  not numbered on. (c) for an absent date and (d) repeat D135 so that the
+  gate stands alone. It also fails when the log no longer begins with the
+  bytes the record was made of, when a finding of the record is not in the
+  log, when the log shows a finding above the recorded length that the
+  record lacks, and when history cannot be read; none of these is a skip.
+  `make frozen-gate` runs it after the append-only gate, with `make
+  decision-metadata-check`, which rebuilds the record from the pinned
+  commit and compares bytes; so every tier that runs the frozen gate runs
+  both, and the hosted step table is unchanged. D135's gate is not edited
+  and still prints its note.
+- **For the integration, and it binds this wave's.** D067 stands: entries
+  are numbered in merge order. What is added is that the merge order is
+  chosen so the dates do not decrease: `make decision-merge-order
+  REFS="<lane ref> ..."` prints the lanes by the date of what each adds and
+  names a lane that no order can place. The integration's own entry is
+  dated the UTC day of its commit. A lane's entry that the gate refuses
+  (dated before D163's date, or after its own commit) gets its date set on
+  the preparation commit that renumbers it, which D135 allows for a wave's
+  own entries before its head is a listed base, and the integration entry
+  says which and from what. The other lanes of this wave were written
+  without this gate, so that case may arise at this integration.
+- **What is renumbered with this entry.** The script's docstring, the
+  help text of the four Makefile targets, the docstring of the test file
+  and this heading state the number. The record and its rendering state no
+  entry number of this lane and name the lane instead, so renumbering does
+  not move their bytes; they are about the pinned commit and no later
+  entry makes them stale.
+- **Limits.** (1) The gate compares with the commit that last wrote the
+  heading. After a renumbering that is the preparation commit, so a lane's
+  date that was ahead of the lane's own commit and is not ahead of the
+  preparation commit passes at the merge; the lane's own run of the gate is
+  where that case fails. (2) A commit's time is the clock of the machine
+  that made it; the gate cannot tell a true date from a plausible one.
+  (3) The record is of the wave-10 head. Entries below it are held by the
+  gate and are in no record until a later decision pins a later commit.
+  (4) The decision-range macro of the paper and the tag statement name the
+  last entry; they were rebuilt by `scripts/provenance_consistency.py
+  build` and the PDFs were not, as with every lane's entry. The release
+  and Hugging Face indexes do not list the new files until they are rebuilt
+  in the D107 order.
+- **Checks run in the lane.** `tests/test_decision_metadata.py`,
+  `tests/test_append_only_gate.py`, the three commands of the script, the
+  append-only gate, and `ruff` on the two new files. No full suite, no
+  `make validate`, no fresh-clone receipt: those are the integration's.
+
+Reversal clause: remove the two `decision_metadata.py` lines from the
+`frozen-gate` recipe to return to D135's note; the record and the audit
+stay readable. To withdraw the lane, delete `scripts/decision_metadata.py`,
+`tests/test_decision_metadata.py`, `results/provenance/decision_metadata.json`,
+`docs/DECISION_METADATA.md` and the four Makefile targets; no other file
+reads them. To pin the record to a later head, change `AS_OF_COMMIT` and
+`AS_OF_REF` in the script in a dated entry and run `make decision-metadata`;
+the findings of the earlier record must all reappear. This entry is not
+deleted and its number is not reused.

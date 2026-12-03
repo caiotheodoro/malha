@@ -12607,7 +12607,7 @@ refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
 
-## D177 (wave-12 lane `h5-semantic-decomposition-deepening`) — POST HOC: the date repair of D150 is crossed with a semantic reference level; the two components add up with no interaction in any world; either repair alone leaves the registered margin unresolved, so "the margin rests on the parser alone" is not a sentence the fields give; the agent's lower semantic recall under the rewording is put against the classes that were not reworded; each sentence about H5 gets a computed status (2026-12-03)
+## D183 (wave-12 lane `h5-semantic-decomposition-deepening`) — POST HOC: the date repair of D150 is crossed with a semantic reference level; the two components add up with no interaction in any world; either repair alone leaves the registered margin unresolved, so "the margin rests on the parser alone" is not a sentence the fields give; the agent's lower semantic recall under the rewording is put against the classes that were not reworded; each sentence about H5 gets a computed status (2026-12-03)
 
 Post-freeze entry, exploratory, continuing D058, D065, D126, D150 and D159. No frozen
 file is edited: nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`,

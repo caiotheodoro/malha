@@ -10,7 +10,7 @@
         release-order release-order-check release-close release-closure-check \
         closure-fixedpoint-plan closure-fixedpoint-run closure-fixedpoint-check closure-fixedpoint-stanza closure-stopped-calls-posthoc-check \
         ci-receipt ci-receipt-check ci-observe \
-        ci-receipt-check-all ci-fetch ci-archive-check ci-archive-status \
+        ci-receipt-check-all ci-fetch ci-archive-check ci-archive-status slot-transition-check slot-transition-gate \
         ci-final-head ci-final-head-check ci-final-head-dry-run \
         final-head-tests-run final-head-tests-observe final-head-tests-gate final-head-tests \
         final-head-tests-dry-run final-head-tests-check \
@@ -507,7 +507,7 @@ closure-plan:  ## D133: where HEAD stands in the D107 closing order, step by ste
 closure-run:  ## D133: walk the D107 closing order from where HEAD stands until closed (0), refused (2) or blocked on a push, a token or a hosted run (3); one commit per step, of that step's paths only; resumable; CLOSURE_FLAGS=--push lets it push
 	uv run python results/ci/closure_runbook.py run --apply $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
-closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, skip-profile-check (D166), evidence-atomicity-gate (D178), final-head-tests-gate since D168, the tests that can read results/ci/ (D167, slot-tier), the wave's closing record); writes nothing in the tree
+closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, slot-transition-gate (D190), skip-profile-check (D166), evidence-atomicity-gate (D178), final-head-tests-gate since D168, the tests that can read results/ci/ (D167, slot-tier), the wave's closing record); writes nothing in the tree
 	uv run python results/ci/closure_runbook.py verify $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
 
 CLOSURE_SESSION ?=
@@ -573,6 +573,12 @@ release-records-status:  ## D171: print the ledger rows and the owner's choices;
 
 release-records-observe:  ## D171: one `git ls-remote` of the hillclimb branches and tags into results/audit/release_records/remote_branch_survey.json; reads the remote, writes nothing to it
 	uv run python scripts/release_record_ledger.py observe
+
+slot-transition-check:  ## D190: results/ci/slot_transition/ is what git gives: for each archived wave the commit that added its archive, that each file is the blob of the slot commit there, that the slot was unchanged in its parent and that no record of a later wave was in that tree; waves from wave 11 on must hold, earlier ones are recorded as they are; wave 12 is recomputed as closed by wave 11's order; never about HEAD (also in the test suite)
+	@uv run python results/ci/slot_transition.py --check
+
+slot-transition-gate:  ## D190: the tree read: no receipt in the slot is the bytes of a stored or archived one, each names a commit that held the last archive, every record of a later wave was added by a descendant of the archive commit, wave 12 has no file of its own; a gate of `make closure-verify`; exits 2 on a head whose slot still holds the archived wave's receipts; reads only
+	@uv run python results/ci/slot_transition.py gate
 
 ci-archive-status:  ## D112: print which wave the top-level slot of results/ci/ holds and what the gate says of it at HEAD; writes nothing
 	@uv run python results/ci/receipt_index.py status

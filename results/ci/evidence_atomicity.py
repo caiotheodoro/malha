@@ -147,7 +147,8 @@ TO_THE_HEAD = ("run_commit_known", "run_commit_on_history", "receipt_hash_is_of_
 
 
 def branch_of(wave: str) -> str:
-    return f"hillclimb/{wave}-integrated-malha"
+    # the branch the wave's order is walked on (closing_record.CLOSING_BRANCH, D186)
+    return _load("closing_record").branch_of(wave)
 
 
 def record_path(wave: str) -> str:

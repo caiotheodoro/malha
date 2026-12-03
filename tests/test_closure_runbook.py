@@ -333,7 +333,7 @@ def test_negative_control_an_unarchived_slot_is_not_overwritten(world):
 
 def test_negative_control_wave_and_branch_are_checked_before_anything_is_read(world, monkeypatch):
     for wave, branch, said in (("w99", BRANCH, "holds no wave"), ("w5", BRANCH, "archived"),
-                               (WAVE, None, "not on `hillclimb/w11-integrated-malha`")):
+                               (WAVE, None, f"not on `{rb.branch_of(WAVE)}`")):
         lines = []
         rc = rb.advance(world.repo, wave, branch, execute=True, runner=world.run, out=lines.append)
         assert rc == rb.REFUSED and said in "\n".join(lines) and world.calls == []

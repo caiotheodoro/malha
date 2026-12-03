@@ -94,7 +94,17 @@ class Blocked(Exception):
 
 
 def branch_of(wave: str) -> str:
-    return f"hillclimb/{wave}-integrated-malha"
+    # closing_record.CLOSING_BRANCH names a wave whose order is walked on another branch (D186)
+    return cr.branch_of(wave)
+
+
+def wave_of_branch(here: str) -> str | None:
+    """The open wave a branch closes: the one that names it, else the one in its own name."""
+    for w, b in cr.CLOSING_BRANCH.items():
+        if b == here and w not in cr.ARCHIVED:
+            return w
+    m = re.fullmatch(r"hillclimb/(w\d+)-integrated-malha", here)
+    return m.group(1) if m else None
 
 
 def record_path(wave: str) -> str:
@@ -474,11 +484,10 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     wave = a.wave
     if wave is None:
-        m = re.fullmatch(r"hillclimb/(w\d+)-integrated-malha", ro.git("rev-parse", "--abbrev-ref", "HEAD"))
-        if not m:
+        wave = wave_of_branch(ro.git("rev-parse", "--abbrev-ref", "HEAD"))
+        if wave is None:
             print("closure runbook: refused: the branch does not name a wave; pass --wave")
             return REFUSED
-        wave = m.group(1)
     if a.cmd == "verify":
         return verify(ROOT, wave)
     if a.cmd == "plan" and a.json and not wave_problems(ROOT, wave, a.branch):

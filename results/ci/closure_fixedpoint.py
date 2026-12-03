@@ -1559,11 +1559,10 @@ def main(argv=None) -> int:
         return OK if done else REFUSED
     wave = a.wave
     if wave is None:
-        m = re.fullmatch(r"hillclimb/(w\d+)-integrated-malha", ro.git("rev-parse", "--abbrev-ref", "HEAD"))
-        if not m:
+        wave = rb.wave_of_branch(ro.git("rev-parse", "--abbrev-ref", "HEAD"))
+        if wave is None:
             print("closure fixed point: refused: the branch does not name a wave; pass --wave")
             return REFUSED
-        wave = m.group(1)
     if a.cmd == "stanza":
         print(stanza(wave))
         return OK

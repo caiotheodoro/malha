@@ -2,7 +2,7 @@
 """The blind adjudication of the false-positive hand review, walked forward and taken back
 on placeholder codes, with what the reveal can separate, before any person judges.
 
-POST HOC (docs/DECISIONS.md D177). Nobody has judged anything and this script judges nothing.
+POST HOC (docs/DECISIONS.md D181). Nobody has judged anything and this script judges nothing.
 It edits no file of D116, D163 or D172 and adds, beside them:
 
 1. a *recorded reversal* (`revert`): the adjudicator's codes are taken back out of the
@@ -52,7 +52,7 @@ from statistics import NormalDist
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/fp_adjudication_rehearsal.py"
 SCHEMA = "malha-v22-fp-adjudication-rehearsal-1"
-DECISION = "D177"
+DECISION = "D181"
 OUT_DIR = "results/v22/fp_audit/adjudication_rehearsal"
 RECORD = f"{OUT_DIR}/REHEARSAL.json"
 RECORD_MD = f"{OUT_DIR}/REHEARSAL.md"

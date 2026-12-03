@@ -12607,7 +12607,7 @@ refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
 
-## D177 (wave-12 lane `fp-blind-adjudication-execution-rehearsal`) — POST HOC: the blind adjudication of the false-positive review is walked forward and taken back on placeholder codes with a copy after every step; an import can be taken back with a record, which voids the sheet; the key is read against the answers only after the seal; the sample's limits are read for shares that differ by stratum and for an interval that holds its level; still no human verdict (2026-12-03)
+## D181 (wave-12 lane `fp-blind-adjudication-execution-rehearsal`) — POST HOC: the blind adjudication of the false-positive review is walked forward and taken back on placeholder codes with a copy after every step; an import can be taken back with a record, which voids the sheet; the key is read against the answers only after the seal; the sample's limits are read for shares that differ by stratum and for an interval that holds its level; still no human verdict (2026-12-03)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no

@@ -1,4 +1,4 @@
-"""D177: the blind adjudication walked forward and taken back on placeholder codes, the
+"""D181: the blind adjudication walked forward and taken back on placeholder codes, the
 reveal, and what the sample and the sheet can separate. Offline; placeholder codes in
 temporary directories only."""
 from __future__ import annotations

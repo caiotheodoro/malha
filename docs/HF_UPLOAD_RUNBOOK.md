@@ -158,3 +158,20 @@ builder writes for a resumed release (fewer steps) passes the same grammar.
   about the first of the two.
 - A person who runs the pinned CLI by hand is not stopped by anything in this
   repository (`docs/RELEASE_ORDERING.md`).
+
+## Before step 7: what a reader of the card will meet (D177)
+
+The steps above are about bytes. `docs/HF_VIEWER_LOADABILITY.md` is about rows: it
+loads the two configs the card offers, the way the card's own line does, under
+several `datasets` versions, on this machine, with the hub off and no token.
+
+- `make hf-viewer-loadability-check`: the committed reading is the tree's. It
+  installs and contacts nothing.
+- `make hf-viewer-loadability-gate`: exit 1 while a measured version cannot load a
+  config and the card does not say which version it needs. It is not a step of the
+  order and not part of `make hf-upload-gate`: the upload is not unsafe because of
+  it, the card is incomplete. The person who holds the token decides whether to
+  publish with the card as it is, and the note says what changing the card costs.
+- After step 7, open the dataset page and look at the viewer of the default config.
+  No command here can stand in for that: the viewer's `datasets` version is the
+  hub's. The note's "Not shown" lists this and the other limits.

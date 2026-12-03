@@ -12606,3 +12606,101 @@ declared skip site, delete its row; `make skip-reconcile-check` then
 refuses the site. To withdraw the three declared places, delete their
 rows; `make provenance-gate` then fails on the script of D173. Every
 reversal outside `results/ci/` restarts the D107 order.
+
+## D177 (wave-12 lane `hf-package-publication-readiness`) — POST HOC: the two viewer configs of the Hugging Face card are loaded the way the card says, under several `datasets` versions, offline and without a token; the default config does not load under the older ones and the card does not say so; where it loads, a few values come back changed; the caveat is recorded and gated, the card and the files are not changed; nothing is uploaded (2026-12-03)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no world was built, no
+provider was called, and no registered number, interval or reading changes.
+Nothing was tagged, uploaded, deposited, submitted or opened as a pull
+request. No token was read, created or asked for. The builder scripts, the
+index under `release/hf-v2.2/`, the cross-gzip receipt, the offline proof and
+every file under `results/ci/` are byte for byte what they were. Every
+figure is in `results/release/hf_viewer_loadability.json` and its rendering
+`docs/HF_VIEWER_LOADABILITY.md`; none is repeated here.
+
+- **Why.** The wave-11 verifier's one blocking finding is the unfinished
+  closing walk, which is the integration's and needs no source change; this
+  lane does not touch it. Its subject is what a reader of the published
+  folder would meet. Every record about the folder so far holds bytes: the
+  index, the two builds, the independent audit, the cross-gzip receipt, the
+  dry run. The card offers two JSONL files to `datasets.load_dataset` and to
+  the dataset viewer and prints the line to do it. No script, test or note
+  had read a row of either file with that library.
+- **What was added.** `scripts/hf_viewer_loadability.py` with four commands.
+  `static` parses every row with the standard library and counts the JSON
+  type at each path; a path that is a string in some rows and an object in
+  others is a conflict. `measure` builds, per requested `datasets` version,
+  an isolated environment and loads each config from a scratch directory
+  that holds the card's front matter and the two files under their
+  repository paths, with the hub switched off and every hub variable of the
+  caller's environment removed; it records whether the config loaded, what
+  the library said if not, and each path at which a loaded row differs from
+  the row of the file. `check` installs and contacts nothing: it makes the
+  static reading again from the tree, derives the verdicts again from the
+  recorded runs, renders the note again and compares the script's hash.
+  `gate` exits 1 while a measured version cannot load a config and the card
+  does not name the version it needs. Makefile: `hf-viewer-loadability`,
+  `hf-viewer-loadability-check`, `hf-viewer-loadability-gate`. Tests:
+  `tests/test_hf_viewer_loadability.py`, which installs nothing.
+- **What it found.** In the default config one column is a string in the
+  rows of some arms and an object in the rows of others. The older measured
+  versions of the library stop on it; the newer ones load it by keeping the
+  column as JSON. The boundary is between two adjacent releases, and the
+  note names them. The second config loads under every measured version.
+  The card prints the load line and does not say which version it needs.
+  Where the default config loads, the row count is the file's, timestamp
+  strings come back as datetimes, and one nested float comes back as a
+  neighbouring float in some rows; the note lists the path, the rows and the
+  size of the change. A reader that parses the file line by line gets the
+  file. None of this is a property of a registered result: the files are
+  the sealed ones, and what is described is one reader's handling of them.
+- **What was not done, and why.** The card is written by
+  `scripts/build_hf_artifacts.py`. One sentence there changes a builder
+  script, and with it the index, the cross-gzip receipt and the offline
+  proof, which are measured by commands this lane was told not to run (two
+  folder builds per receipt) and which belong to the D107 order. The files
+  themselves are sealed result inputs; making the column one type would be
+  a change to them or a second, derived file in the folder, and either is
+  the owner's choice. So the caveat is recorded as `open`, the gate says so
+  with exit 1, and the gate is not part of `make validate`,
+  `make hf-upload-gate` or the closing order: an incomplete card does not
+  make an upload unsafe. `docs/HF_UPLOAD_RUNBOOK.md` gains a section that
+  tells the person with the token to read the note before the last step.
+- **What the receipt is tied to.** The sha256 of each config file, the
+  card's front matter and the script. Not the index's source commit: the
+  closing walk rewrites the commit on the card, and the two files and the
+  front matter do not move with it, so the receipt is not a layer of the
+  order and does not go stale at `make release-refresh`.
+- **Rebuilt twice.** `measure` was run twice on this machine with the same
+  version list; the two receipts differ in the script's hash only (the
+  script was edited in between, without touching the probe's reading). The
+  row number in the library's error differs from run to run and is written
+  as a placeholder; nothing else moved.
+- **Limits.** The dataset viewer was not observed: its library version is
+  the hub's, it reads an uploaded copy, and nothing is uploaded. The loads
+  read a local directory, not the repository by name and tag. One `pyarrow`
+  and one python per `datasets` version, the ones the note names. Only the
+  listed versions ran. `check` does not run a load again: a recorded run
+  that was rewritten by hand, with the verdict derived from it, passes
+  `check`, and a test states that. The list of releases between the two
+  boundary versions is the public package index's answer at the time of
+  the measurement. The wheels were downloaded from that index on first use;
+  that is the only network the measurement used.
+- **For the owner.** Three ways to close the caveat, none taken: (a) a
+  sentence on the card naming the lowest version that loads, at the cost of
+  a builder change and a walk of the order from step `index`; (b) a derived
+  file in the folder in which the column has one type, beside the sealed
+  one, which needs its own entry and a builder change; (c) publish with the
+  card as it is and the note as the record. After any upload, the viewer of
+  the default config is looked at by eye.
+
+Reversal clause: delete `scripts/hf_viewer_loadability.py`,
+`tests/test_hf_viewer_loadability.py`, the receipt, the note, the three
+Makefile targets and the runbook section; no other file reads them, and
+the builder, the index and the receipts are as they were. If the card
+later states the version, `make hf-viewer-loadability-check` fails until
+`make hf-viewer-loadability` is run again, and the caveat then reads
+`stated_on_card`. Every reversal outside `results/ci/` restarts the D107
+order.

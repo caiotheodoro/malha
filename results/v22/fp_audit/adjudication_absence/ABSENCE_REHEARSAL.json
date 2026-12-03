@@ -1,0 +1,632 @@
+{
+ "abstentions": [
+  {
+   "a_second_file_is_refused": true,
+   "applied": true,
+   "case": "every_cell_empty",
+   "closed_and_verifies": true,
+   "dry_run_names_the_empty_cells": true,
+   "n_items_on_the_sheet": 33,
+   "n_left_empty": 33,
+   "n_resolved_by_a_third_person": 0,
+   "ok": true,
+   "reading_then_waits_on": "raters",
+   "reveal_has_a_p_value": false,
+   "reveal_n_answered": 0
+  },
+  {
+   "a_second_file_is_refused": true,
+   "applied": true,
+   "case": "one_cell_answered",
+   "closed_and_verifies": true,
+   "dry_run_names_the_empty_cells": true,
+   "n_items_on_the_sheet": 33,
+   "n_left_empty": 32,
+   "n_resolved_by_a_third_person": 1,
+   "ok": true,
+   "reading_then_waits_on": "raters",
+   "reveal_has_a_p_value": true,
+   "reveal_n_answered": 1
+  },
+  {
+   "a_second_file_is_refused": true,
+   "applied": true,
+   "case": "half_the_cells_empty",
+   "closed_and_verifies": true,
+   "dry_run_names_the_empty_cells": true,
+   "n_items_on_the_sheet": 33,
+   "n_left_empty": 16,
+   "n_resolved_by_a_third_person": 17,
+   "ok": true,
+   "reading_then_waits_on": "raters",
+   "reveal_has_a_p_value": true,
+   "reveal_n_answered": 17
+  },
+  {
+   "a_second_file_is_refused": true,
+   "applied": true,
+   "case": "one_cell_empty",
+   "closed_and_verifies": true,
+   "dry_run_names_the_empty_cells": true,
+   "n_items_on_the_sheet": 33,
+   "n_left_empty": 1,
+   "n_resolved_by_a_third_person": 32,
+   "ok": true,
+   "reading_then_waits_on": "raters",
+   "reveal_has_a_p_value": true,
+   "reveal_n_answered": 32
+  }
+ ],
+ "commands": [
+  {
+   "command": "scratch --out $T",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "import --root $T/review --role first --archive $T/first.tar --sha256 $(cat $T/first.sha256)",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-add --root $T/review --step import_first",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "import --root $T/review --role second --archive $T/second.tar --sha256 $(cat $T/second.sha256)",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-add --root $T/review --step import_second",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "lock --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-add --root $T/review --step lock",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "open --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-add --root $T/review --step open",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "issue --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-add --root $T/review --step issue",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-check --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "next --root $T/review",
+   "exit": 2,
+   "expected_exit": 2,
+   "ok": true
+  },
+  {
+   "command": "cp -r $T/review $T/abstains",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "withdraw --root $T/review --reason adjudicator_did_not_return --dry-run",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "withdraw --root $T/review --reason adjudicator_did_not_return",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-add --root $T/review --step withdraw",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "verify --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "next --root $T/review",
+   "exit": 2,
+   "expected_exit": 2,
+   "ok": true
+  },
+  {
+   "command": "fill --root $T/review --out $T/late.csv",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "apply --root $T/review --filled $T/late.csv",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "settle --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-add --root $T/review --step settle",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "count --root $T/review --policy adjudicate",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "close --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-add --root $T/review --step close",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "withdraw --root $T/review --reason adjudicator_did_not_return",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "seal --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-add --root $T/review --step seal",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "verify --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "reveal --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-check --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "fill --root $T/abstains --out $T/half.csv --leave-open 16",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "apply --root $T/abstains --filled $T/half.csv --dry-run",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "apply --root $T/abstains --filled $T/half.csv",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "chain-check --root $T/abstains",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "withdraw --root $T/abstains --reason adjudicator_declined",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "settle --root $T/abstains --leave-across-open",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "count --root $T/abstains --policy adjudicate",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "count --root $T/abstains --policy leave",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "close --root $T/abstains",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "seal --root $T/abstains",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "verify --root $T/abstains",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "reveal --root $T/abstains",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  }
+ ],
+ "decision": "D190",
+ "evidential_status": "exploratory",
+ "findings": [
+  "M02",
+  "M08",
+  "M11",
+  "B02"
+ ],
+ "generated_by": "scripts/fp_adjudication_absence.py",
+ "holds_a_code_or_an_item": false,
+ "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "kind": "adjudication_absence_rehearsal",
+ "label_on_every_filled_row": "DRY RUN placeholder written by scripts/fp_adjudication_rehearsal.py; not a verdict, not a review, no person judged anything",
+ "n_items_on_the_placeholder_sheet": 33,
+ "not_seen": [
+  "C03",
+  "C06"
+ ],
+ "ok": true,
+ "placeholder_ids": [
+  "dryrun_first",
+  "dryrun_second",
+  "dryrun_third"
+ ],
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "rows": [
+  {
+   "group": "missing",
+   "id": "M01",
+   "ok": true,
+   "what": "while the sheet is out the reading waits on the adjudicator with no deadline, and says what the owner can do if the sheet does not come back"
+  },
+  {
+   "group": "missing",
+   "id": "M02",
+   "observed": {
+    "d172": true,
+    "d181": true,
+    "here": [
+     "V03"
+    ],
+    "reveal": [
+     "L02"
+    ]
+   },
+   "ok": true,
+   "what": "FINDING: the two raters settle everything and the review is closed and sealed over the unreturned sheet with no withdrawal: the closure is written, and the adjudication trail then fails `adj-verify` of D172, `verify` of D181 and `verify` here, and the reveal is refused. A closed review cannot be repaired"
+  },
+  {
+   "group": "missing",
+   "id": "M03",
+   "ok": true,
+   "what": "a dry run of the withdrawal accepts, names the number of items on the sheet and writes nothing"
+  },
+  {
+   "group": "missing",
+   "id": "M04",
+   "ok": true,
+   "what": "the withdrawal writes its record and one trail entry, leaves the worksheet's bytes alone and puts no file of the adjudicator in place"
+  },
+  {
+   "group": "missing",
+   "id": "M05",
+   "ok": true,
+   "what": "the open review with a withdrawal verifies here; `adj-verify` of D172 and `verify` of D181, which know no withdrawal, do not pass it"
+  },
+  {
+   "group": "missing",
+   "id": "M06",
+   "ok": true,
+   "what": "the reading then sends what the sheet listed to the two raters and names no import"
+  },
+  {
+   "group": "missing",
+   "id": "M07",
+   "ok": true,
+   "what": "a file that arrives after the withdrawal is refused here (N10), with and without writing"
+  },
+  {
+   "d172_apply_accepted_the_late_file": true,
+   "group": "missing",
+   "id": "M08",
+   "ok": true,
+   "what": "FINDING: `adj-apply` of D172, called directly, knows no withdrawal and applies the late file; `verify` here then refuses the trail (V03, V08). After a withdrawal the import is this script's `apply`"
+  },
+  {
+   "group": "missing",
+   "id": "M09",
+   "ok": true,
+   "what": "settled by the two raters, the review closes, both trails verify, no row is resolved by a third person and the readings of D163 are computed"
+  },
+  {
+   "group": "missing",
+   "id": "M10",
+   "ok": true,
+   "what": "the reveal of a withdrawn sheet runs after the seal and counts nothing"
+  },
+  {
+   "closure_written_with_open_items_under_adjudicate": true,
+   "group": "missing",
+   "id": "M11",
+   "ok": true,
+   "what": "FINDING: when the raters leave what the sheet listed unresolved, the closure of D116 is written all the same and records how many stayed open; it does not read the owner's policy. The count of D163 is what says so: it fails under `adjudicate` and passes under `leave`"
+  },
+  {
+   "expected_check": "N02",
+   "group": "withdrawal_refused",
+   "id": "N-A",
+   "ok": true,
+   "what": "a file was received and applied: that is a reversal (D181), not a withdrawal"
+  },
+  {
+   "expected_check": "N03",
+   "group": "withdrawal_refused",
+   "id": "N-B",
+   "ok": true,
+   "what": "the review is closed and sealed"
+  },
+  {
+   "expected_check": "N04",
+   "group": "withdrawal_refused",
+   "id": "N-C",
+   "ok": true,
+   "what": "a reason that is not on the list"
+  },
+  {
+   "expected_check": "N05",
+   "group": "withdrawal_refused",
+   "id": "N-D",
+   "ok": true,
+   "what": "an adjudicator the owner did not name"
+  },
+  {
+   "expected_check": "N06",
+   "group": "withdrawal_refused",
+   "id": "N-E",
+   "ok": true,
+   "what": "a date before the sheet was issued"
+  },
+  {
+   "expected_check": "N07",
+   "group": "withdrawal_refused",
+   "id": "N-F",
+   "ok": true,
+   "what": "a file of the adjudicator is in place"
+  },
+  {
+   "expected_check": "N09",
+   "group": "withdrawal_refused",
+   "id": "N-G",
+   "ok": true,
+   "what": "a rater's verdict file changed after the lock"
+  },
+  {
+   "expected_check": "N01",
+   "group": "withdrawal_refused",
+   "id": "N-H",
+   "ok": true,
+   "what": "the adjudication trail removed"
+  },
+  {
+   "expected_check": "N02",
+   "group": "withdrawal_refused",
+   "id": "N-I",
+   "ok": true,
+   "what": "withdrawn already"
+  },
+  {
+   "group": "withdrawal_altered",
+   "id": "T-A",
+   "ok": true,
+   "what": "the closed review: the withdrawal's record removed"
+  },
+  {
+   "group": "withdrawal_altered",
+   "id": "T-B",
+   "ok": true,
+   "what": "the closed review: the reason in the record changed"
+  },
+  {
+   "group": "withdrawal_altered",
+   "id": "T-C",
+   "ok": true,
+   "what": "the closed review: the withdrawal cut out of the trail"
+  },
+  {
+   "group": "withdrawal_altered",
+   "id": "T-D",
+   "ok": true,
+   "what": "the closed review: a file of the adjudicator put in place"
+  },
+  {
+   "group": "abstain",
+   "id": "B01",
+   "ok": true,
+   "what": "a file with cells left empty is applied as it is: the empty cells stay empty, the count of rows a third person resolved is the number answered, and the reveal counts only those"
+  },
+  {
+   "group": "abstain",
+   "id": "B02",
+   "ok": true,
+   "what": "FINDING: a file with every cell empty is accepted by the import and uses the sheet up: a second file is refused, the reveal has no p value. An empty file is not a withdrawal; the dry run of the import says how many cells are empty before anything is written"
+  },
+  {
+   "group": "abstain",
+   "id": "B03",
+   "n_items_taken_back": 0,
+   "ok": true,
+   "what": "an empty file applied by mistake is taken back with the reversal of D181, which takes back no item; the sheet is void either way and is not issued again"
+  },
+  {
+   "group": "abstain",
+   "id": "B04",
+   "ok": true,
+   "what": "cells left empty by the adjudicator and then by the raters stay unresolved in the closed review; the count fails under `adjudicate`, passes under `leave`, and names their number"
+  },
+  {
+   "group": "ledger",
+   "id": "C01",
+   "ok": true,
+   "what": "a receipt is added after each of the nine steps, the head differs every time, and the ledger agrees with the closed review"
+  },
+  {
+   "group": "ledger",
+   "id": "C02",
+   "n_states": 9,
+   "ok": true,
+   "what": "the review returned whole to the state after any earlier step, the ledger kept: the check says so every time (C05)"
+  },
+  {
+   "group": "ledger",
+   "id": "C03",
+   "n_states": 8,
+   "ok": true,
+   "what": "NOT SEEN: the review and the ledger returned together to an earlier step: the shorter ledger is a whole chain and agrees with the review. Nothing in the two files tells"
+  },
+  {
+   "group": "ledger",
+   "id": "C04",
+   "n_states": 9,
+   "ok": true,
+   "what": "the same, compared with the head hash written down outside the files after the last step: seen every time (C06)"
+  },
+  {
+   "group": "ledger",
+   "id": "C05",
+   "ok": true,
+   "what": "a step undone and taken again another way (another file applied to the sheet as issued), the ledger kept: the check says the state is not the recorded one (C05) and a second receipt for the step is refused (C03)"
+  },
+  {
+   "group": "ledger",
+   "id": "C06",
+   "ok": true,
+   "what": "NOT SEEN without the head written down: with the ledger cut back as well, the other file's receipt is added and the chain is whole; its head is not the head written down after the first import"
+  },
+  {
+   "expected_check": "C01",
+   "group": "ledger_altered",
+   "id": "L-A",
+   "ok": true,
+   "what": "an entry removed from the middle"
+  },
+  {
+   "expected_check": "C01",
+   "group": "ledger_altered",
+   "id": "L-B",
+   "ok": true,
+   "what": "two entries exchanged"
+  },
+  {
+   "expected_check": "C01",
+   "group": "ledger_altered",
+   "id": "L-C",
+   "ok": true,
+   "what": "the state hash of an entry changed"
+  },
+  {
+   "expected_check": "C05",
+   "group": "ledger_altered",
+   "id": "L-D",
+   "ok": true,
+   "what": "the last entry removed"
+  },
+  {
+   "group": "ledger",
+   "id": "C07",
+   "ok": true,
+   "what": "a reversal of D181 and a withdrawal, both taken in the open, are steps with a receipt of their own and leave the chain whole"
+  },
+  {
+   "group": "ledger",
+   "id": "C08",
+   "ok": true,
+   "what": "a ledger inside one of the review's directories is refused"
+  },
+  {
+   "group": "repository",
+   "id": "Z01",
+   "ok": true,
+   "what": "the repository's verdict, reconciliation and guess directories are as they were, and `verify` says not_started"
+  }
+ ],
+ "schema": "malha-v22-fp-adjudication-absence-1",
+ "status": "post_hoc",
+ "what": "the blind adjudication on placeholder codes when the adjudicator does not return, returns late, or leaves cells empty; the withdrawal and its refusals; the ledger of receipts against a review returned to an earlier state. Says nothing about any claim, arm or model",
+ "written_in": "a temporary directory, deleted"
+}

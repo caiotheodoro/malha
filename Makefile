@@ -28,6 +28,7 @@
         fp-machine-dry-run fp-machine-dry-run-check fp-machine-dry-run-verify fp-packet-receipt \
         fp-packet-completion fp-packet-completion-check fp-packet-completion-verify fp-packet-completion-live fp-execution fp-execution-check fp-execution-preflight \
         fp-adjudication-rehearsal fp-adjudication-rehearsal-check fp-adjudication-rehearsal-verify fp-adjudication-rehearsal-commands \
+        fp-adjudication-absence fp-adjudication-absence-check fp-adjudication-absence-verify fp-adjudication-absence-commands \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
@@ -764,6 +765,18 @@ fp-adjudication-rehearsal-verify:  ## D181: offline, seconds: the record's rows,
 
 fp-adjudication-rehearsal-commands:  ## D181: the walk as commands on a scratch directory with placeholder codes; writes nothing in the repository
 	bash results/v22/fp_audit/adjudication_rehearsal/OWNER_REHEARSAL.sh
+
+fp-adjudication-absence:  ## D190: write the rehearsal of the absent and the abstaining adjudicator, the ledger of receipts, what unresolved items leave open, the owner's packet and the commands file
+	uv run python scripts/fp_adjudication_absence.py
+
+fp-adjudication-absence-check:  ## D190: the same run; fails unless the committed files are what it produces and every row holds
+	uv run python scripts/fp_adjudication_absence.py --check
+
+fp-adjudication-absence-verify:  ## D190: offline, seconds: the record's rows, the consequences recomputed from the committed sample and held to D181 where nothing is unresolved, the pages
+	uv run python scripts/fp_adjudication_absence.py verify
+
+fp-adjudication-absence-commands:  ## D190: the walk as commands on a scratch directory with placeholder codes; writes nothing in the repository
+	bash results/v22/fp_audit/adjudication_absence/OWNER_ABSENCE.sh
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

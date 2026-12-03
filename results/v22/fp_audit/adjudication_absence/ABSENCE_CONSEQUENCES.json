@@ -1,0 +1,865 @@
+{
+ "cells": {
+  "v22_subtle|clean|agent_v2_fixed+glm-flash": {
+   "n_false_positives": 47,
+   "n_items_both_raters_judge": 12,
+   "n_sampled": 27,
+   "share_left_open_if_every_shared_item_is_unresolved": 0.4255,
+   "share_one_unresolved_item_leaves_open": {
+    "largest": 0.0596,
+    "smallest": 0.0213
+   }
+  },
+  "v22|clean|agent_v2_fixed+glm-flash": {
+   "n_false_positives": 101,
+   "n_items_both_raters_judge": 17,
+   "n_sampled": 47,
+   "share_left_open_if_every_shared_item_is_unresolved": 0.3472,
+   "share_one_unresolved_item_leaves_open": {
+    "largest": 0.0318,
+    "smallest": 0.0099
+   }
+  },
+  "v22|noisy_scan|agent_v2_fixed+glm-flash": {
+   "n_false_positives": 82,
+   "n_items_both_raters_judge": 15,
+   "n_sampled": 38,
+   "share_left_open_if_every_shared_item_is_unresolved": 0.3806,
+   "share_one_unresolved_item_leaves_open": {
+    "largest": 0.0404,
+    "smallest": 0.0122
+   }
+  },
+  "v22|noisy_scan|agent_v2_ledger+deepseek": {
+   "n_false_positives": 7,
+   "n_items_both_raters_judge": 3,
+   "n_sampled": 7,
+   "share_left_open_if_every_shared_item_is_unresolved": 0.4286,
+   "share_one_unresolved_item_leaves_open": {
+    "largest": 0.1429,
+    "smallest": 0.1429
+   }
+  },
+  "v22|noisy_scan|agent_v2_vlm+glm-flash": {
+   "n_false_positives": 101,
+   "n_items_both_raters_judge": 18,
+   "n_sampled": 47,
+   "share_left_open_if_every_shared_item_is_unresolved": 0.3647,
+   "share_one_unresolved_item_leaves_open": {
+    "largest": 0.0327,
+    "smallest": 0.0099
+   }
+  },
+  "v22|noisy_scan|agent_v2_vlm_book4+glm-flash": {
+   "n_false_positives": 145,
+   "n_items_both_raters_judge": 20,
+   "n_sampled": 52,
+   "share_left_open_if_every_shared_item_is_unresolved": 0.3721,
+   "share_one_unresolved_item_leaves_open": {
+    "largest": 0.0229,
+    "smallest": 0.0069
+   }
+  }
+ },
+ "computed": "every sample the design can draw is enumerated with its probability; nothing is simulated",
+ "contrasts": {
+  "H1": {
+   "bracket": [
+    0.175,
+    0.2
+   ],
+   "bracket_width": 0.025,
+   "by_n_unresolved": [
+    {
+     "n_unresolved": 0,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 8,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.05,
+       "n_scenario_shares_not_placed_on_either_side": 6,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.4
+      },
+      "per_stratum": [
+       0,
+       0,
+       0
+      ],
+      "share_left_open": 0.0
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 8,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.05,
+       "n_scenario_shares_not_placed_on_either_side": 6,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.4
+      },
+      "per_stratum": [
+       0,
+       0,
+       0
+      ],
+      "share_left_open": 0.0
+     }
+    },
+    {
+     "n_unresolved": 1,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 8,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.05,
+       "n_scenario_shares_not_placed_on_either_side": 6,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.4
+      },
+      "per_stratum": [
+       0,
+       0,
+       1
+      ],
+      "share_left_open": 0.0081
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 8,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.05,
+       "n_scenario_shares_not_placed_on_either_side": 7,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "per_stratum": [
+       0,
+       1,
+       0
+      ],
+      "share_left_open": 0.027
+     }
+    },
+    {
+     "n_unresolved": 2,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 8,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.05,
+       "n_scenario_shares_not_placed_on_either_side": 6,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.4
+      },
+      "per_stratum": [
+       1,
+       0,
+       1
+      ],
+      "share_left_open": 0.0236
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 10,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.5
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 8,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "per_stratum": [
+       0,
+       2,
+       0
+      ],
+      "share_left_open": 0.054
+     }
+    },
+    {
+     "n_unresolved": 3,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 8,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 8,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "per_stratum": [
+       2,
+       0,
+       1
+      ],
+      "share_left_open": 0.039
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 10,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.5
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 9,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.5
+      },
+      "per_stratum": [
+       0,
+       3,
+       0
+      ],
+      "share_left_open": 0.081
+     }
+    },
+    {
+     "n_unresolved": 4,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 9,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 8,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "per_stratum": [
+       3,
+       0,
+       1
+      ],
+      "share_left_open": 0.0545
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 10,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.5
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 10,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.5
+      },
+      "per_stratum": [
+       0,
+       4,
+       0
+      ],
+      "share_left_open": 0.1081
+     }
+    },
+    {
+     "n_unresolved": 5,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 10,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.5
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 8,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.45
+      },
+      "per_stratum": [
+       4,
+       0,
+       1
+      ],
+      "share_left_open": 0.0699
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 11,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.55
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 10,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.5
+      },
+      "per_stratum": [
+       0,
+       5,
+       0
+      ],
+      "share_left_open": 0.1351
+     }
+    },
+    {
+     "n_unresolved": 6,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 10,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.5
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": 0.0,
+       "n_scenario_shares_not_placed_on_either_side": 9,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.5
+      },
+      "per_stratum": [
+       4,
+       1,
+       1
+      ],
+      "share_left_open": 0.0969
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 12,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.6
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 11,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.55
+      },
+      "per_stratum": [
+       0,
+       6,
+       0
+      ],
+      "share_left_open": 0.1621
+     }
+    },
+    {
+     "n_unresolved": 7,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 11,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.55
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 10,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.5
+      },
+      "per_stratum": [
+       4,
+       2,
+       1
+      ],
+      "share_left_open": 0.1239
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 12,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.6
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 12,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.6
+      },
+      "per_stratum": [
+       0,
+       7,
+       0
+      ],
+      "share_left_open": 0.1891
+     }
+    },
+    {
+     "n_unresolved": 8,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 11,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.55
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 11,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.55
+      },
+      "per_stratum": [
+       4,
+       3,
+       1
+      ],
+      "share_left_open": 0.151
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 13,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.65
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 12,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.6
+      },
+      "per_stratum": [
+       0,
+       8,
+       0
+      ],
+      "share_left_open": 0.2161
+     }
+    },
+    {
+     "n_unresolved": 9,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 12,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.6
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 11,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.55
+      },
+      "per_stratum": [
+       4,
+       4,
+       1
+      ],
+      "share_left_open": 0.178
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 13,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.65
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 13,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.65
+      },
+      "per_stratum": [
+       0,
+       9,
+       0
+      ],
+      "share_left_open": 0.2431
+     }
+    },
+    {
+     "n_unresolved": 10,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 12,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.6
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 12,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.6
+      },
+      "per_stratum": [
+       4,
+       5,
+       1
+      ],
+      "share_left_open": 0.205
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 14,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.7
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 13,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.65
+      },
+      "per_stratum": [
+       0,
+       10,
+       0
+      ],
+      "share_left_open": 0.2701
+     }
+    },
+    {
+     "n_unresolved": 11,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 13,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.65
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 13,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.65
+      },
+      "per_stratum": [
+       4,
+       6,
+       1
+      ],
+      "share_left_open": 0.232
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 15,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.75
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 14,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.7
+      },
+      "per_stratum": [
+       0,
+       11,
+       0
+      ],
+      "share_left_open": 0.2971
+     }
+    },
+    {
+     "n_unresolved": 12,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 14,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.7
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 13,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.65
+      },
+      "per_stratum": [
+       4,
+       7,
+       1
+      ],
+      "share_left_open": 0.259
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 15,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.75
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 14,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.7
+      },
+      "per_stratum": [
+       1,
+       11,
+       0
+      ],
+      "share_left_open": 0.3126
+     }
+    },
+    {
+     "n_unresolved": 13,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 14,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.7
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 14,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.7
+      },
+      "per_stratum": [
+       4,
+       8,
+       1
+      ],
+      "share_left_open": 0.286
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 15,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.75
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 14,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.7
+      },
+      "per_stratum": [
+       2,
+       11,
+       0
+      ],
+      "share_left_open": 0.328
+     }
+    },
+    {
+     "n_unresolved": 14,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 15,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.75
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 14,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.7
+      },
+      "per_stratum": [
+       4,
+       9,
+       1
+      ],
+      "share_left_open": 0.313
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 15,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.75
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 15,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.75
+      },
+      "per_stratum": [
+       3,
+       11,
+       0
+      ],
+      "share_left_open": 0.3435
+     }
+    },
+    {
+     "n_unresolved": 15,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 15,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.75
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 15,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.75
+      },
+      "per_stratum": [
+       4,
+       10,
+       1
+      ],
+      "share_left_open": 0.34
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 16,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.8
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 15,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.75
+      },
+      "per_stratum": [
+       4,
+       11,
+       0
+      ],
+      "share_left_open": 0.3589
+     }
+    },
+    {
+     "n_unresolved": 16,
+     "where_one_item_moves_the_share_least": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 16,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.8
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 15,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.75
+      },
+      "per_stratum": [
+       4,
+       11,
+       1
+      ],
+      "share_left_open": 0.3671
+     },
+     "where_one_item_moves_the_share_most": {
+      "exact_bounds": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 16,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.8
+      },
+      "normal": {
+       "largest_scenario_share_placed_on_the_unchanged_side": null,
+       "n_scenario_shares_not_placed_on_either_side": 15,
+       "smallest_scenario_share_placed_on_the_changed_side": 0.75
+      },
+      "per_stratum": [
+       4,
+       11,
+       1
+      ],
+      "share_left_open": 0.3671
+     }
+    }
+   ],
+   "cell": "v22|noisy_scan|agent_v2_vlm_book4+glm-flash",
+   "n_items_both_raters_judge": 16,
+   "reading": "decision_moves_inside_a_bracket",
+   "smallest_n_unresolved_at_which_no_scenario_share_is_placed": {
+    "exact_bounds|changed_side|where_one_item_moves_the_share_least": null,
+    "exact_bounds|changed_side|where_one_item_moves_the_share_most": null,
+    "exact_bounds|unchanged_side|where_one_item_moves_the_share_least": 4,
+    "exact_bounds|unchanged_side|where_one_item_moves_the_share_most": 2,
+    "normal|changed_side|where_one_item_moves_the_share_least": null,
+    "normal|changed_side|where_one_item_moves_the_share_most": null,
+    "normal|unchanged_side|where_one_item_moves_the_share_least": 7,
+    "normal|unchanged_side|where_one_item_moves_the_share_most": 4
+   },
+   "smallest_n_unresolved_at_which_the_share_left_open_is_wider_than_the_bracket": {
+    "where_one_item_moves_the_share_least": 3,
+    "where_one_item_moves_the_share_most": 1
+   },
+   "strata": [
+    {
+     "category": "class_present_uncited",
+     "reliability": 4,
+     "sampled": 10,
+     "size": 19
+    },
+    {
+     "category": "no_injected_counterpart",
+     "reliability": 11,
+     "sampled": 31,
+     "size": 103
+    },
+    {
+     "category": "other_class_at_defect_anchor",
+     "reliability": 1,
+     "sampled": 1,
+     "size": 1
+    }
+   ]
+  },
+  "H2": {
+   "reading": "decision_does_not_move"
+  },
+  "H3": {
+   "reading": "decision_does_not_move"
+  },
+  "H5": {
+   "reading": "decision_does_not_move"
+  }
+ },
+ "decision": "D190",
+ "definitions": {
+  "adverse_reading": "the unresolved items are counted against the side being placed: as not defensible for the changed side, as defensible for the unchanged side. The resolved count is the one a complete adjudication would give under the scenario of D172 (the same share in every stratum), from which up to that many are taken or to which they are added, within the sample's range",
+  "limit": "two placements of the unresolved items per count, not every placement; one spread of the share over the strata, not the three of D181. With no unresolved item the row is the reading of D181 for that spread",
+  "placed": "the interval of the adverse reading lies wholly on that side with at least the stated power",
+  "share_left_open": "the distance between the lower and the upper disagreement bound of D163 (reading A2) that the unresolved items alone account for: each stands for size / sampled false positives of its stratum",
+  "unresolved": "a disagreement across the defensible boundary that neither the adjudicator nor the two raters together resolved. It can only be an item both raters judge"
+ },
+ "evidential_status": "exploratory",
+ "generated_by": "scripts/fp_adjudication_absence.py",
+ "hand_audit_status_when_written": "not_done",
+ "inputs": {
+  "results/v22/fp_audit/adjudication_design/POWER_DESIGN.json": "326f2599c7d0a644ef819fe5f0470592dd29a5499a6868e87fad4b5871779871",
+  "results/v22/fp_audit/fp_audit.json": "45bad5cf46b9dbed3b18b8bed3a911fce0fef78dca84da1bb3468d8b2c07f3f5"
+ },
+ "kind": "absence_consequences",
+ "level": 0.95,
+ "power": 0.8,
+ "reveal": {
+  "alpha": 0.05,
+  "n_items_both_raters_judge": 85,
+  "power": 0.8,
+  "rows": [
+   {
+    "answered_items_needed": null,
+    "empty_cells_a_sheet_can_carry": {
+     "10": null,
+     "20": null,
+     "40": null,
+     "85": null
+    },
+    "preference": 0.6
+   },
+   {
+    "answered_items_needed": 54,
+    "empty_cells_a_sheet_can_carry": {
+     "10": null,
+     "20": null,
+     "40": null,
+     "85": 31
+    },
+    "preference": 0.7
+   },
+   {
+    "answered_items_needed": 23,
+    "empty_cells_a_sheet_can_carry": {
+     "10": null,
+     "20": null,
+     "40": 17,
+     "85": 62
+    },
+    "preference": 0.8
+   },
+   {
+    "answered_items_needed": 12,
+    "empty_cells_a_sheet_can_carry": {
+     "10": null,
+     "20": 8,
+     "40": 28,
+     "85": 73
+    },
+    "preference": 0.9
+   },
+   {
+    "answered_items_needed": 6,
+    "empty_cells_a_sheet_can_carry": {
+     "10": 4,
+     "20": 14,
+     "40": 34,
+     "85": 79
+    },
+    "preference": 1.0
+   }
+  ],
+  "smallest_n_at_which_any_outcome_is_below_alpha": 6,
+  "what": "the reveal counts answered cells only. `answered items needed` is the reading of D181; the other columns are a sheet of that many items less that number, empty where the sheet is too short even when every cell is answered. A sheet withdrawn as unreturned has none"
+ },
+ "schema": "malha-v22-fp-adjudication-absence-1",
+ "status": "post_hoc",
+ "what": "properties of the committed audit sample and of an adjudication sheet when items stay unresolved. No verdict exists and none is assumed; no figure here is about any claim, arm or model, and none is an expectation of how many items a person will leave open"
+}

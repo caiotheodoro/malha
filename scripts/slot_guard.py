@@ -14,7 +14,8 @@ This script does not repair that file. It makes the inference checkable for ever
   REACH       Static. A test file is in the tier when its source, or a program it names
               (an import, a `*.py` file name, a hyphenated make target beside the word
               `make`), names results/ci/. Followed transitively. `reach` prints the tier
-              with the chain that puts each file in it.
+              with the chain that puts each file in it. A test file that a committed
+              probe record saw open a file under results/ci/ is in the tier as well.
   TIER        `tier` runs pytest on the tier at HEAD and exits with pytest's code. It
               writes nothing in the tree. It is a gate of a closed head
               (`closure_runbook.VERIFY`, `make closure-verify`): the head is not verified
@@ -26,8 +27,9 @@ This script does not repair that file. It makes the inference checkable for ever
               record is about the commits it names, never about HEAD.
   PROBE       `probe FILE...` runs each test file in its own pytest process with an audit
               hook in that process and in every Python child, and lists the files under
-              results/ci/ that were opened. A file that opened one and is not in the
-              static tier shows the static rule to be unsound for it: exit 2.
+              results/ci/ that were opened. A file that opened one with no chain of
+              names is one the static rule misses (a program that walks the tree):
+              `--record` writes the record that puts it in the tier; without it, exit 2.
 
     uv run python scripts/slot_guard.py reach                    # the tier, printed
     uv run python scripts/slot_guard.py tier [FILE...]           # run it (make slot-tier)
@@ -228,13 +230,30 @@ def is_test_file(rel: str) -> bool:
     return rel.startswith("tests/") and Path(rel).name.startswith("test_") and rel.endswith(".py")
 
 
-def tier(root: Path = ROOT, g: dict | None = None) -> dict[str, list[str]]:
-    """test file -> the chain that puts it in the tier."""
+def static_tier(root: Path = ROOT, g: dict | None = None) -> dict[str, list[str]]:
+    """test file -> the chain of names that reaches results/ci/."""
     g = g or graph(root)
     if any(Path(rel).name == "conftest.py" for rel in chains(g)):
         # a conftest that reaches results/ci/ runs for every test below it
         return {rel: ["(a conftest.py reaches results/ci/)"] for rel in sorted(g["sources"]) if is_test_file(rel)}
     return {rel: c for rel, c in sorted(chains(g).items()) if is_test_file(rel)}
+
+
+def observed_readers(root: Path = ROOT) -> dict[str, list[str]]:
+    """test file -> the committed probe record in which it opened a file under results/ci/.
+    The text does not show how such a file gets there (it walks the tree); the record does."""
+    seen: dict[str, list[str]] = {}
+    for p in record_paths(root, "probe"):
+        for f in json.loads(p.read_text())["files"]:
+            if f["opened_under_results_ci"] and (root / f["file"]).is_file():
+                seen.setdefault(f["file"], [f["file"], f"{OUT_DIR}/{p.name}"])
+    return seen
+
+
+def tier(root: Path = ROOT, g: dict | None = None) -> dict[str, list[str]]:
+    """test file -> why it is in the tier: a chain of names, or a probe record that saw it read."""
+    named = static_tier(root, g)
+    return dict(sorted({**observed_readers(root), **named}.items()))
 
 
 def tree_walkers(root: Path = ROOT, g: dict | None = None) -> list[str]:
@@ -458,7 +477,7 @@ def kind_of(rel: str) -> str:
 
 # ------------------------------------------------------------------ the probe
 def probe(files: list[str], root: Path = ROOT, python: str = sys.executable, out=print) -> dict:
-    inside = tier(root)
+    inside = static_tier(root)
     rows = []
     with tempfile.TemporaryDirectory(prefix="slot-guard-") as tmp:
         hook = Path(tmp) / "hook"
@@ -486,7 +505,7 @@ def probe(files: list[str], root: Path = ROOT, python: str = sys.executable, out
             row["static_rule_unsound_here"] = bool(opened) and not row["in_static_tier"]
             rows.append(row)
             out(f"  {rel}: tier {'yes' if row['in_static_tier'] else 'no'}, opened {len(opened)} files under "
-                f"{CI_DIR}/, pytest exit {rc}" + ("  <-- NOT IN THE TIER" if row["static_rule_unsound_here"] else ""))
+                f"{CI_DIR}/, pytest exit {rc}" + ("  <-- READS IT WITHOUT NAMING IT" if row["static_rule_unsound_here"] else ""))
     return {"schema": SCHEMA_PROBE, "decision": DECISION,
             "what": (f"each test file run alone under an audit hook that lists the files under {CI_DIR}/ opened "
                      "by the pytest process and by every Python process it started; a control of the static "
@@ -570,7 +589,8 @@ def render(experiments: list[dict], probes: list[dict]) -> str:
               (f"{len(fs)} test files, each run alone under the audit hook; uncommitted paths in the tree it "
                f"ran in: {rec['uncommitted_paths']}. In the static tier: {sum(1 for f in fs if f['in_static_tier'])}. "
                f"Opened a file under `{CI_DIR}/`: {sum(1 for f in fs if f['opened_under_results_ci'])}. Opened "
-               f"one and are not in the tier: {sum(1 for f in fs if f['static_rule_unsound_here'])}."), "",
+               f"one with no chain of names that reaches it: {sum(1 for f in fs if f['static_rule_unsound_here'])}; "
+               "these are in the tier by this record."), "",
               "| test file | in the static tier | files opened under results/ci/ | of them slot files | pytest exit |",
               "|---|---|---|---|---|"]
         L += [f"| `{f['file']}` | {'yes' if f['in_static_tier'] else 'no'} | {len(f['opened_under_results_ci'])} | "
@@ -618,10 +638,14 @@ def check(root: Path = ROOT) -> tuple[list[str], dict]:
                     bad.append(f"{p.name}: `{r['target']}` depends on the slot and no test file of the tier "
                                "reaches it: a closing commit can make it stale with the tier green")
     for p, rec in zip(record_paths(root, "probe"), probes):
+        if p.name != f"probe_{str(rec['commit'])[:12]}.json":
+            bad.append(f"{p.name}: not named after its commit")
+        if rec.get("uncommitted_paths"):
+            bad.append(f"{p.name}: made on a tree with uncommitted paths, so it is about no commit")
         for f in rec["files"]:
+            # by construction of `tier`; held here so that a change to `tier` cannot drop it
             if f["opened_under_results_ci"] and f["file"] not in inside and (root / f["file"]).is_file():
-                bad.append(f"{p.name}: {f['file']} opened {f['opened_under_results_ci'][0]} and is not in the "
-                           "tier: the static rule does not see how it gets there")
+                bad.append(f"{p.name}: {f['file']} opened {f['opened_under_results_ci'][0]} and is not in the tier")
     if not experiments:
         bad.append(f"{OUT_DIR}/: no experiment record")
     f = root / RENDERING

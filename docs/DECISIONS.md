@@ -11308,3 +11308,109 @@ number, restore the one line of `results/ci/closure_runbook.py`; the control
 for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
+
+## D166 (wave-11 lane `slot-receipt-general-guard`) — POST HOC: the tests that can read `results/ci/` are a tier, the tier is a gate of a closed head, and the inference from the receipt commit to the final head is tested by replacing the slot in a scratch clone (2026-12-03)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No receipt, closing record, archived file or existing
+test is changed. No episode was run or rescored and no provider was called. No
+registered point, interval, decision or status changes. Numbers are not
+repeated here; they are in the generated file named below. The two generated
+files that carry the number of the last decision are not rebuilt in this lane;
+the integration renumbers the wave's entries (D067) and rebuilds them.
+
+What it answers. The independent verifier of the wave-10 head found (B1) that
+`results/ci/skip_profile/README.md` renders the receipts of the slot, that the
+closing commit which replaced the slot left it stale, that two tests of
+`tests/test_skip_profile.py` fail at the pushed head, and that
+`closure-fixedpoint-check`, `closure-verify` and `release-order` all pass
+there. Its third non-blocking note says the closing order has no step that
+runs the suite at the final head. This entry is about that note. It does not
+repair the file of B1.
+
+The inference that failed. A receipt names the tree without `results/ci/`
+(D080). The closing commits change only `results/ci/`, so the order reads the
+full-tier result of the receipt commit as the result of the final head. That
+holds for a test that reads nothing under `results/ci/` and for no other.
+
+What is added.
+
+- `scripts/slot_guard.py reach`: a test file is in the tier when its source,
+  or a program it names (an import, a `*.py` file name, a make target beside
+  the word `make`), names `results/ci/`, followed transitively; or when a
+  committed probe record saw it open a file there.
+- `make slot-tier` (`scripts/slot_guard.py tier`): pytest on the tier at the
+  working tree. It exits with pytest's code and writes nothing in the tree,
+  because `RELEASE_CLOSURE.json` names the hash of every other file under
+  `results/ci/` and a file written after it would make it about another tree.
+- `results/ci/closure_runbook.py`: `VERIFY` ends with `make slot-tier`, so
+  `make closure-verify` fails at a head where a test of the tier is red. No
+  step of the order is added, removed or reordered, and no step's "done"
+  changes.
+- `scripts/slot_guard.py experiment --commit X --slot-from Y`: two scratch
+  clones of X, the slot files of Y committed into one of them, and every
+  `*check*` make target whose program reaches `results/ci/` run in both.
+- `scripts/slot_guard.py probe FILE...`: each test file alone, with an audit
+  hook in the pytest process and in each Python child that lists the files
+  opened under `results/ci/`.
+- `make slot-guard-check` (also `tests/test_slot_guard.py`): fails when the
+  tier is not in `VERIFY`, when a gate an experiment found to depend on the
+  slot is reached by no test of the tier, when a record is misnamed or about
+  no commit, or when `results/ci/slot_guard/README.md` is not the rendering of
+  the records. It reads neither HEAD nor the slot, and each record is about
+  the commits it names, so a closing commit cannot make this lane's own
+  rendering stale. A test holds that.
+
+What was observed, in `results/ci/slot_guard/README.md` (generated).
+
+- Experiment: the slot of the wave-10 pushed head put into the wave-10 receipt
+  commit. The contents outside `results/ci/` are equal. `skip-profile-check`
+  passes with the slot of the commit and fails after the replacement, with a
+  message that names that rendering; one test file of the tier reaches it. The
+  receipt checks fail with the commit's own slot and pass after (the slot of
+  the commit is about the commit before it, by construction of the order);
+  `release-closure-check` fails in both, the commit not being a closed head.
+  The other gates run pass in both. Two targets were not run (their recipe
+  needs a make variable); the record says which.
+- Probe: of the test files outside the static tier that were probed, one
+  opened files under `results/ci/`, the slot among them:
+  `tests/test_release_gate.py`, whose privacy scan reads every tracked file.
+  No chain of names shows that. The record puts it in the tier. This is a
+  negative result about the static rule and stays visible in the rendering.
+- At this lane's head `make slot-tier` restricted to
+  `tests/test_skip_profile.py` exits non-zero on the two tests of B1. The
+  guard is red where the verifier's finding stands. That is the intended
+  reading, not a defect of this lane, and it is not a validation run.
+
+What this entry does not say, and its limits.
+
+- No final-head green run was made or is claimed. The lane ran
+  `tests/test_slot_guard.py`, the experiment, the probe of the files the
+  record lists, lint on the files touched, and the gates that read the files
+  it adds; it ran no full suite and no `make validate`.
+- B1 stands until the rendering of D158 is made independent of the slot or is
+  rendered again inside the closing order before the closing record; with
+  this entry, `make closure-verify` says so instead of passing.
+- The static rule is a text rule. The test files outside the tier that reach
+  a program which walks a tree are listed in the experiment record and were
+  not all probed; the files not probed are not decided.
+- The probe sees Python processes only. It was run with an interpreter that
+  lacks one dependency of two of the probed files; their pytest exit codes
+  are in the record and those two files are not decided by it.
+- The experiment replaces the five slot files only, and reads a gate by its
+  exit code. A gate that passes in both clones is shown independent of this
+  replacement, not of every slot.
+- `make closure-fixedpoint-check` does not run the tier; `make closure-verify`
+  does. A closing run that is read by the former alone is not guarded.
+- The hosted jobs still run on the pushed contents before the slot is
+  replaced; no hosted job runs the tier at the final head.
+
+Reversal clause: delete `scripts/slot_guard.py`, `tests/test_slot_guard.py`,
+`results/ci/slot_guard/` and the three `slot-*` targets of the `Makefile`,
+remove `["make", "slot-tier"]` and its comment from `VERIFY` in
+`results/ci/closure_runbook.py`, and restore the two lines that describe
+`closure-verify` in the `Makefile` and `docs/RELEASE_ORDERING.md`. Nothing
+else reads them. If an experiment or probe record is found not to hold on a
+later run of the same commits, the record stays in history and a dated entry
+says which of the two is wrong.

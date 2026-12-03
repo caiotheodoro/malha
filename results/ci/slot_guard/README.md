@@ -89,6 +89,29 @@ Limits of this record:
 - The gates are make targets with `check` in their name. A test that reads the slot and has no such target is not among them; the tier runs it.
 - Run with CPython 3.15.2, git version 2.56.0.
 
+## Probe at `da66ec445818`
+
+10 test files, each run alone under the audit hook; uncommitted paths in the tree it ran in: 0. In the static tier: 2. Opened a file under `results/ci/`: 3. Opened one with no chain of names that reaches it: 1; these are in the tier by this record.
+
+| test file | in the static tier | files opened under results/ci/ | of them slot files | pytest exit |
+|---|---|---|---|---|
+| `tests/test_arxiv_package.py` | no | 0 | 0 | 0 |
+| `tests/test_isolation.py` | no | 0 | 0 | 1 |
+| `tests/test_paper_date_line.py` | no | 0 | 0 | 0 |
+| `tests/test_paper_preflight.py` | no | 0 | 0 | 0 |
+| `tests/test_release_gate.py` | no | 81 | 5 | 0 |
+| `tests/test_release_packaging.py` | no | 0 | 0 | 0 |
+| `tests/test_repro_tooling.py` | no | 0 | 0 | 1 |
+| `tests/test_skip_profile.py` | yes | 36 | 4 | 1 |
+| `tests/test_skip_reconciliation.py` | yes | 36 | 4 | 0 |
+| `tests/test_v21_typed_figures.py` | no | 0 | 0 | 0 |
+
+Limits of this record:
+
+- A reader that is not a Python process (git, grep, a shell) is not seen.
+- A pytest exit code other than 0 is recorded and is not this record's subject.
+- Files not listed were not probed.
+
 ## What this does not say
 
 - It does not say a head validates. The tier is run by `make slot-tier` where the head is read.

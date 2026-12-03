@@ -224,7 +224,7 @@ def test_the_probe_sees_a_child_process_and_catches_the_reader_the_static_rule_m
     assert by["tests/test_walker.py"]["in_static_tier"] is False
     assert by["tests/test_walker.py"]["static_rule_unsound_here"] is True
     assert by["tests/test_other.py"]["opened_under_results_ci"] == []
-    assert any("NOT IN THE TIER" in ln and "test_walker" in ln for ln in said)
+    assert any("READS IT WITHOUT NAMING IT" in ln and "test_walker" in ln for ln in said)
     assert git(repo, "status", "--porcelain") == ""
 
 
@@ -274,18 +274,27 @@ def test_the_gate_fails_when_no_tier_test_reaches_a_slot_dependent_gate(recorded
     assert any("`view-check` depends on the slot and no test file of the tier reaches it" in b for b in bad)
 
 
-def test_the_gate_fails_on_a_probed_reader_outside_the_tier(recorded):
+def test_a_recorded_probe_puts_the_reader_the_names_miss_in_the_tier(recorded):
     repo = recorded
     commit(repo, "the records")
-    rec = sg.probe(["tests/test_walker.py"], root=repo, out=quiet)
-    (repo / sg.OUT_DIR / f"probe_{rec['commit'][:12]}.json").write_text(sg.dumps(rec))
+    assert "tests/test_walker.py" not in sg.tier(repo)
+    rec = sg.probe(["tests/test_walker.py", "tests/test_other.py"], root=repo, out=quiet)
+    assert rec["uncommitted_paths"] == 0
+    name = f"probe_{rec['commit'][:12]}.json"
+    (repo / sg.OUT_DIR / name).write_text(sg.dumps(rec))
     (repo / sg.RENDERING).write_text(sg.render(*sg.load_records(repo)))
-    bad = sg.check(repo)[0]
-    assert len(bad) == 1 and "tests/test_walker.py opened" in bad[0] and "not in the tier" in bad[0]
-    # naming the directory where the walk is called puts the file in the tier, and the gate holds
-    f = repo / "tests/test_walker.py"
-    f.write_text(f.read_text() + "# reads every file, results/ci/ included\n")
+    assert sg.tier(repo)["tests/test_walker.py"] == ["tests/test_walker.py", f"{sg.OUT_DIR}/{name}"]
+    assert "tests/test_other.py" not in sg.tier(repo)  # probed, opened nothing: stays out
     assert sg.check(repo)[0] == []
+    said = []
+    assert sg.run_tier(repo, only=["tests/test_walker.py"], out=said.append) == 0
+    # a record that is about no commit, or misnamed, is refused
+    (repo / sg.OUT_DIR / name).write_text(sg.dumps(dict(rec, uncommitted_paths=1)))
+    assert any("about no commit" in b for b in sg.check(repo)[0])
+    (repo / sg.OUT_DIR / name).write_text(sg.dumps(rec))
+    shutil.move(repo / sg.OUT_DIR / name, repo / sg.OUT_DIR / "probe_000000000000.json")
+    (repo / sg.RENDERING).write_text(sg.render(*sg.load_records(repo)))
+    assert any("not named after its commit" in b for b in sg.check(repo)[0])
 
 
 def test_the_gate_fails_on_a_stale_or_edited_rendering_and_on_a_misnamed_record(recorded):
@@ -310,6 +319,9 @@ def test_the_slot_names_and_the_content_hash_are_the_ones_the_receipts_use():
 
 def test_the_tier_of_this_tree_holds_the_file_that_failed_at_the_wave_10_head_and_this_one():
     tier = sg.tier()
+    # found by the probe, not by the names: the privacy scan reads every tracked file
+    assert tier["tests/test_release_gate.py"][-1].startswith(f"{sg.OUT_DIR}/probe_")
+    assert "tests/test_release_gate.py" not in sg.static_tier()
     assert "tests/test_skip_profile.py" in tier  # B1 of the wave-10 verifier report
     assert "tests/test_slot_guard.py" in tier
     assert tier["tests/test_skip_profile.py"][-1] == "scripts/skip_profile.py"

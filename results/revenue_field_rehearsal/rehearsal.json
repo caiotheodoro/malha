@@ -1,0 +1,1046 @@
+{
+ "_schema": "malha-revenue-field-migration-rehearsal-1",
+ "_note": "Post hoc, not registered. Nothing is decided, applied, repriced or pushed.",
+ "decision": "D166",
+ "lane": "revenue-field-migration-rehearsal",
+ "builds_on": [
+  "D111",
+  "D124",
+  "D136",
+  "D151",
+  "D161"
+ ],
+ "inputs_git_blob": {
+  "CONTRACTS.md": "102d2849aa55ba4be06881989bff33ceca2e2949",
+  "migration/revenue_field_draft/01_mechanism.patch": "7d2d479ff4a82936874747c1290f8e03940d7d06",
+  "migration/revenue_field_draft/02_option_C_defaults.patch": "f034d5091d0148b88d466468d7f55a1f90930001",
+  "migration/revenue_field_draft/02_option_W_defaults.patch": "c22eb7037aa7e4fbc62bab6d270ad616d37f82a6",
+  "migration/revenue_field_draft/DECISION_PACKAGE.json": "c32c3c00ae6af6681f6a065bdd81c354001981ff",
+  "migration/revenue_field_draft/contracts_option_B.patch": "7d802bff6d9f116d31664d807da9eff6e0f3d6d3",
+  "migration/revenue_field_draft/contracts_option_C.patch": "edd59f07f409245321549094ea80e00a7cc393b2",
+  "migration/revenue_field_draft/contracts_option_W.patch": "06f3ee66f7a34f48d791e074d1617ca7adfd77c8",
+  "migration/revenue_field_draft/test_revenue_entry_points.py": "457a8894fa8562b80818bb13b970b609b99aa96a",
+  "results/revenue_field_lineage/lineage.json": "08af13157d5cb7b1f80dedf07b1085c4de0796fb",
+  "results/v22/design/confirmatory_601_660.json": "3454fd40a5c6654ff394b72f309ebe809a4a041d",
+  "results/v22/design/subtle_701_730.json": "9a837ff701e51aa27e548c7da03ad80c3281ead5",
+  "results/v22/episodes_frontier.jsonl": "74a62127bf33e528053ceeb82fc420e9b99136f5",
+  "results/v22/episodes_v22.jsonl": "cb204aa2461ada74a63748d08f1854ee5e7915fd",
+  "scripts/frozen_base.py": "b3422c1f321936b051ad16b66a4273e06ed17d2c",
+  "scripts/release_gate.py": "92754a7f3e851fe7f56fe22b960d23bbaad3e89e",
+  "scripts/run_v2_ablation.py": "9bb9e1ea3806cf9674fe6095d84f277a85ca7a24",
+  "src/malha/cli.py": "02d991dfa36abb3d75db1728a7a6635e4a6246ad",
+  "tests/test_floors.py": "a230985652637de366a4d91c24ba105b06b9fcea",
+  "tests/test_scorer.py": "e803eba6ef45a9b258fcc1b1b1005fde3ebec059",
+  "tests/test_v22_runner.py": "f080bfaf18f68d383600dc94764b60aaa591e9bc"
+ },
+ "carried": {
+  "from": {
+   "results/revenue_field_lineage/lineage.json": "census.totals",
+   "migration/revenue_field_draft/DECISION_PACKAGE.json": "readers"
+  },
+  "files_with_a_priced_row": 70,
+  "census": {
+   "priced_rows": 16842,
+   "store_a_revenue": 16360,
+   "store_the_world_json_field": 16012,
+   "store_the_company_json_field_of_a_differing_world": 0,
+   "store_no_revenue": 482,
+   "world_not_rebuilt_here": 348,
+   "of_a_world_where_the_fields_differ": 2658,
+   "loss_moves": 86,
+   "loss_moves_and_is_in_the_d151_list": 54,
+   "loss_moves_and_is_a_line_no_d151_file_holds": 32
+  },
+  "readers_the_draft_routes": [
+   "scripts/run_v2_ablation.py",
+   "src/malha/cli.py"
+  ],
+  "readers_the_draft_does_not_route": 18
+ },
+ "commits": {
+  "scratch_repository": "git init, the objects of this repository as alternates, HEAD as the only ref, a sparse checkout; no remote",
+  "checked_out": [
+   "/src/",
+   "/scripts/",
+   "/tests/",
+   "/CONTRACTS.md",
+   "/taxonomy.json",
+   "/pyproject.toml",
+   "/results/provenance/",
+   "/results/v22/design/",
+   "/results/v22/pool/",
+   "/results/v22_revenue_field/",
+   "/results/v22/episodes_v22.jsonl",
+   "/results/v22/episodes_frontier.jsonl"
+  ],
+  "gate_command": "scripts/frozen_base.py gate (the first of the two commands of `make frozen-gate`; the append-only gate was not run)",
+  "at_the_start": {
+   "exit_code": 0,
+   "passes": true,
+   "bases_that_report_a_change": "none",
+   "bases_that_report_identical_files": "every listed base",
+   "changed_paths": [],
+   "commits_reported_as_touching_a_gated_path": 0,
+   "uncommitted_paths": [],
+   "other_lines": []
+  },
+  "options": {
+   "B": {
+    "patches_in_order": [
+     "01_mechanism.patch",
+     "contracts_option_B.patch"
+    ],
+    "applied_not_committed": {
+     "exit_code": 1,
+     "passes": false,
+     "bases_that_report_a_change": "none",
+     "bases_that_report_identical_files": "every listed base",
+     "changed_paths": [],
+     "commits_reported_as_touching_a_gated_path": 0,
+     "uncommitted_paths": [
+      "CONTRACTS.md",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py"
+     ],
+     "other_lines": []
+    },
+    "migration_commit": {
+     "files": [
+      "CONTRACTS.md",
+      "scripts/run_v2_ablation.py",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py",
+      "tests/test_revenue_entry_points.py"
+     ],
+     "files_under_a_gated_path": [
+      "CONTRACTS.md",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py"
+     ],
+     "lines_added": 272,
+     "lines_removed": 17
+    },
+    "migrated": {
+     "exit_code": 1,
+     "passes": false,
+     "bases_that_report_a_change": "every listed base",
+     "bases_that_report_identical_files": "none",
+     "changed_paths": [
+      "CONTRACTS.md",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py"
+     ],
+     "commits_reported_as_touching_a_gated_path": 1,
+     "uncommitted_paths": [],
+     "other_lines": []
+    },
+    "reverted": {
+     "tree_is_the_starting_tree": true,
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "none",
+      "bases_that_report_identical_files": "every listed base",
+      "changed_paths": [],
+      "commits_reported_as_touching_a_gated_path": 2,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "reverted_then_listed": {
+     "gated_paths_are_the_starting_ones": true,
+     "gate": {
+      "exit_code": 0,
+      "passes": true,
+      "bases_that_report_a_change": "none",
+      "bases_that_report_identical_files": "every listed base",
+      "changed_paths": [],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "migrated_then_listed": {
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "every base listed before the rehearsal",
+      "bases_that_report_identical_files": "only a base the rehearsal listed",
+      "changed_paths": [
+       "CONTRACTS.md",
+       "src/malha/cli.py",
+       "src/malha/eval/revenue.py"
+      ],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "listed_then_reverted": {
+     "gated_paths_are_the_starting_ones": true,
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "only a base the rehearsal listed",
+      "bases_that_report_identical_files": "every base listed before the rehearsal",
+      "changed_paths": [
+       "CONTRACTS.md",
+       "src/malha/cli.py",
+       "src/malha/eval/revenue.py"
+      ],
+      "commits_reported_as_touching_a_gated_path": 1,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "listed_then_reverted_then_listed": {
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "only a base the rehearsal listed",
+      "bases_that_report_identical_files": "some listed bases",
+      "changed_paths": [
+       "CONTRACTS.md",
+       "src/malha/cli.py",
+       "src/malha/eval/revenue.py"
+      ],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "commit_dropped": {
+     "head_is_the_starting_commit": true,
+     "tree_is_the_starting_tree": true,
+     "gate": {
+      "exit_code": 0,
+      "passes": true,
+      "bases_that_report_a_change": "none",
+      "bases_that_report_identical_files": "every listed base",
+      "changed_paths": [],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    }
+   },
+   "W": {
+    "patches_in_order": [
+     "01_mechanism.patch",
+     "02_option_W_defaults.patch",
+     "contracts_option_W.patch"
+    ],
+    "applied_not_committed": {
+     "exit_code": 1,
+     "passes": false,
+     "bases_that_report_a_change": "none",
+     "bases_that_report_identical_files": "every listed base",
+     "changed_paths": [],
+     "commits_reported_as_touching_a_gated_path": 0,
+     "uncommitted_paths": [
+      "CONTRACTS.md",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py"
+     ],
+     "other_lines": []
+    },
+    "migration_commit": {
+     "files": [
+      "CONTRACTS.md",
+      "scripts/run_v2_ablation.py",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py",
+      "tests/test_revenue_entry_points.py"
+     ],
+     "files_under_a_gated_path": [
+      "CONTRACTS.md",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py"
+     ],
+     "lines_added": 272,
+     "lines_removed": 17
+    },
+    "migrated": {
+     "exit_code": 1,
+     "passes": false,
+     "bases_that_report_a_change": "every listed base",
+     "bases_that_report_identical_files": "none",
+     "changed_paths": [
+      "CONTRACTS.md",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py"
+     ],
+     "commits_reported_as_touching_a_gated_path": 1,
+     "uncommitted_paths": [],
+     "other_lines": []
+    },
+    "reverted": {
+     "tree_is_the_starting_tree": true,
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "none",
+      "bases_that_report_identical_files": "every listed base",
+      "changed_paths": [],
+      "commits_reported_as_touching_a_gated_path": 2,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "reverted_then_listed": {
+     "gated_paths_are_the_starting_ones": true,
+     "gate": {
+      "exit_code": 0,
+      "passes": true,
+      "bases_that_report_a_change": "none",
+      "bases_that_report_identical_files": "every listed base",
+      "changed_paths": [],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "migrated_then_listed": {
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "every base listed before the rehearsal",
+      "bases_that_report_identical_files": "only a base the rehearsal listed",
+      "changed_paths": [
+       "CONTRACTS.md",
+       "src/malha/cli.py",
+       "src/malha/eval/revenue.py"
+      ],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "listed_then_reverted": {
+     "gated_paths_are_the_starting_ones": true,
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "only a base the rehearsal listed",
+      "bases_that_report_identical_files": "every base listed before the rehearsal",
+      "changed_paths": [
+       "CONTRACTS.md",
+       "src/malha/cli.py",
+       "src/malha/eval/revenue.py"
+      ],
+      "commits_reported_as_touching_a_gated_path": 1,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "listed_then_reverted_then_listed": {
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "only a base the rehearsal listed",
+      "bases_that_report_identical_files": "some listed bases",
+      "changed_paths": [
+       "CONTRACTS.md",
+       "src/malha/cli.py",
+       "src/malha/eval/revenue.py"
+      ],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "commit_dropped": {
+     "head_is_the_starting_commit": true,
+     "tree_is_the_starting_tree": true,
+     "gate": {
+      "exit_code": 0,
+      "passes": true,
+      "bases_that_report_a_change": "none",
+      "bases_that_report_identical_files": "every listed base",
+      "changed_paths": [],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    }
+   },
+   "C": {
+    "patches_in_order": [
+     "01_mechanism.patch",
+     "02_option_C_defaults.patch",
+     "contracts_option_C.patch"
+    ],
+    "applied_not_committed": {
+     "exit_code": 1,
+     "passes": false,
+     "bases_that_report_a_change": "none",
+     "bases_that_report_identical_files": "every listed base",
+     "changed_paths": [],
+     "commits_reported_as_touching_a_gated_path": 0,
+     "uncommitted_paths": [
+      "CONTRACTS.md",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py"
+     ],
+     "other_lines": []
+    },
+    "migration_commit": {
+     "files": [
+      "CONTRACTS.md",
+      "scripts/run_v2_ablation.py",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py",
+      "tests/test_revenue_entry_points.py"
+     ],
+     "files_under_a_gated_path": [
+      "CONTRACTS.md",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py"
+     ],
+     "lines_added": 272,
+     "lines_removed": 17
+    },
+    "migrated": {
+     "exit_code": 1,
+     "passes": false,
+     "bases_that_report_a_change": "every listed base",
+     "bases_that_report_identical_files": "none",
+     "changed_paths": [
+      "CONTRACTS.md",
+      "src/malha/cli.py",
+      "src/malha/eval/revenue.py"
+     ],
+     "commits_reported_as_touching_a_gated_path": 1,
+     "uncommitted_paths": [],
+     "other_lines": []
+    },
+    "reverted": {
+     "tree_is_the_starting_tree": true,
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "none",
+      "bases_that_report_identical_files": "every listed base",
+      "changed_paths": [],
+      "commits_reported_as_touching_a_gated_path": 2,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "reverted_then_listed": {
+     "gated_paths_are_the_starting_ones": true,
+     "gate": {
+      "exit_code": 0,
+      "passes": true,
+      "bases_that_report_a_change": "none",
+      "bases_that_report_identical_files": "every listed base",
+      "changed_paths": [],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "migrated_then_listed": {
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "every base listed before the rehearsal",
+      "bases_that_report_identical_files": "only a base the rehearsal listed",
+      "changed_paths": [
+       "CONTRACTS.md",
+       "src/malha/cli.py",
+       "src/malha/eval/revenue.py"
+      ],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "listed_then_reverted": {
+     "gated_paths_are_the_starting_ones": true,
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "only a base the rehearsal listed",
+      "bases_that_report_identical_files": "every base listed before the rehearsal",
+      "changed_paths": [
+       "CONTRACTS.md",
+       "src/malha/cli.py",
+       "src/malha/eval/revenue.py"
+      ],
+      "commits_reported_as_touching_a_gated_path": 1,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "listed_then_reverted_then_listed": {
+     "gate": {
+      "exit_code": 1,
+      "passes": false,
+      "bases_that_report_a_change": "only a base the rehearsal listed",
+      "bases_that_report_identical_files": "some listed bases",
+      "changed_paths": [
+       "CONTRACTS.md",
+       "src/malha/cli.py",
+       "src/malha/eval/revenue.py"
+      ],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    },
+    "commit_dropped": {
+     "head_is_the_starting_commit": true,
+     "tree_is_the_starting_tree": true,
+     "gate": {
+      "exit_code": 0,
+      "passes": true,
+      "bases_that_report_a_change": "none",
+      "bases_that_report_identical_files": "every listed base",
+      "changed_paths": [],
+      "commits_reported_as_touching_a_gated_path": 0,
+      "uncommitted_paths": [],
+      "other_lines": []
+     }
+    }
+   }
+  },
+  "staged": {
+   "W": {
+    "stage_2_patches": [
+     "02_option_W_defaults.patch",
+     "contracts_option_W.patch"
+    ],
+    "stage_2_tree_is_the_direct_option_tree": true,
+    "stage_2_reverted_tree_is_the_stage_1_tree": true,
+    "both_stages_reverted_tree_is_the_starting_tree": true
+   },
+   "C": {
+    "stage_2_patches": [
+     "02_option_C_defaults.patch",
+     "contracts_option_C.patch"
+    ],
+    "stage_2_tree_is_the_direct_option_tree": true,
+    "stage_2_reverted_tree_is_the_stage_1_tree": true,
+    "both_stages_reverted_tree_is_the_starting_tree": true
+   },
+   "W_to_C_tree_is_the_direct_C_tree": true
+  },
+  "conditions": {
+   "the_gate_passes_at_the_start": true,
+   "the_gate_fails_on_every_migrated_head": true,
+   "listing_the_migrated_head_makes_the_gate_pass": false,
+   "a_revert_restores_the_starting_tree": true,
+   "the_gate_passes_right_after_a_revert": false,
+   "the_gate_passes_once_the_reverted_head_is_listed": true,
+   "the_gate_passes_after_a_revert_of_a_listed_migrated_head": false,
+   "dropping_the_commit_restores_the_start_and_the_gate": true,
+   "the_staged_order_gives_the_direct_trees_and_each_stage_is_undone_alone": true
+  }
+ },
+ "pool": {
+  "noise": "clean",
+  "arms": [
+   "file_as_is",
+   "flag_everything",
+   "malha_rules"
+  ],
+  "designs": {
+   "confirmatory_601_660": "v22",
+   "subtle_701_730": "v22_subtle"
+  },
+  "worlds_emitted": 90,
+  "emitted_world_hash_equals_the_committed_pool_manifest": 90,
+  "worlds_where_the_fields_differ": [
+   [
+    "v22",
+    605
+   ],
+   [
+    "v22",
+    606
+   ],
+   [
+    "v22",
+    621
+   ],
+   [
+    "v22",
+    629
+   ],
+   [
+    "v22",
+    638
+   ],
+   [
+    "v22",
+    652
+   ],
+   [
+    "v22",
+    654
+   ],
+   [
+    "v22",
+    658
+   ],
+   [
+    "v22_subtle",
+    704
+   ],
+   [
+    "v22_subtle",
+    722
+   ]
+  ],
+  "flags_are_priced_on": "the worlds where the fields differ",
+  "trees": {
+   "frozen": {
+    "accepts_revenue_field": false,
+    "worlds": 90,
+    "runner_rows": 270,
+    "worlds_whose_malha_eval_default_output_differs_from_the_frozen_source": 0,
+    "worlds_whose_runner_default_rows_differ_from_the_frozen_source": 0,
+    "worlds_whose_malha_eval_default_loss_differs_from_the_frozen_source": [],
+    "worlds_whose_runner_default_loss_differs_from_the_frozen_source": [],
+    "worlds_where_the_entry_points_disagree_by_default": [
+     [
+      "v22",
+      658
+     ]
+    ],
+    "runner_default_rows_name_their_field": [
+     "None"
+    ],
+    "malha_eval_default_rows_name_their_field": [
+     "None"
+    ],
+    "runner_default_against_the_committed_rows": {
+     "committed_rows_compared": 270,
+     "same_loss": 270,
+     "same_stored_revenue": 270,
+     "same_on_every_key_the_frozen_runner_writes": 270,
+     "rows_whose_loss_a_default_rerun_does_not_reproduce": []
+    }
+   },
+   "B": {
+    "accepts_revenue_field": true,
+    "worlds": 90,
+    "runner_rows": 270,
+    "worlds_whose_malha_eval_default_output_differs_from_the_frozen_source": 0,
+    "worlds_whose_runner_default_rows_differ_from_the_frozen_source": 0,
+    "worlds_whose_malha_eval_default_loss_differs_from_the_frozen_source": [],
+    "worlds_whose_runner_default_loss_differs_from_the_frozen_source": [],
+    "worlds_where_the_entry_points_disagree_by_default": [
+     [
+      "v22",
+      658
+     ]
+    ],
+    "runner_default_rows_name_their_field": [
+     "None"
+    ],
+    "malha_eval_default_rows_name_their_field": [
+     "None"
+    ],
+    "runner_default_against_the_committed_rows": {
+     "committed_rows_compared": 270,
+     "same_loss": 270,
+     "same_stored_revenue": 270,
+     "same_on_every_key_the_frozen_runner_writes": 270,
+     "rows_whose_loss_a_default_rerun_does_not_reproduce": []
+    },
+    "flags": {
+     "worlds_priced_with_each_flag": 10,
+     "same_field_same_loss_through_both_entry_points": true,
+     "the_world_json_flag_gives_the_frozen_runner_loss": true,
+     "the_company_json_flag_gives_the_frozen_malha_eval_loss": true
+    }
+   },
+   "W": {
+    "accepts_revenue_field": true,
+    "worlds": 90,
+    "runner_rows": 270,
+    "worlds_whose_malha_eval_default_output_differs_from_the_frozen_source": 90,
+    "worlds_whose_runner_default_rows_differ_from_the_frozen_source": 0,
+    "worlds_whose_malha_eval_default_loss_differs_from_the_frozen_source": [
+     [
+      "v22",
+      658
+     ]
+    ],
+    "worlds_whose_runner_default_loss_differs_from_the_frozen_source": [],
+    "worlds_where_the_entry_points_disagree_by_default": [],
+    "runner_default_rows_name_their_field": [
+     "None"
+    ],
+    "malha_eval_default_rows_name_their_field": [
+     "world_json"
+    ],
+    "runner_default_against_the_committed_rows": {
+     "committed_rows_compared": 270,
+     "same_loss": 270,
+     "same_stored_revenue": 270,
+     "same_on_every_key_the_frozen_runner_writes": 270,
+     "rows_whose_loss_a_default_rerun_does_not_reproduce": []
+    },
+    "flags": {
+     "worlds_priced_with_each_flag": 10,
+     "same_field_same_loss_through_both_entry_points": true,
+     "the_world_json_flag_gives_the_frozen_runner_loss": true,
+     "the_company_json_flag_gives_the_frozen_malha_eval_loss": true
+    }
+   },
+   "C": {
+    "accepts_revenue_field": true,
+    "worlds": 90,
+    "runner_rows": 270,
+    "worlds_whose_malha_eval_default_output_differs_from_the_frozen_source": 0,
+    "worlds_whose_runner_default_rows_differ_from_the_frozen_source": 90,
+    "worlds_whose_malha_eval_default_loss_differs_from_the_frozen_source": [],
+    "worlds_whose_runner_default_loss_differs_from_the_frozen_source": [
+     [
+      "v22",
+      658
+     ]
+    ],
+    "worlds_where_the_entry_points_disagree_by_default": [],
+    "runner_default_rows_name_their_field": [
+     "company_json"
+    ],
+    "malha_eval_default_rows_name_their_field": [
+     "None"
+    ],
+    "runner_default_against_the_committed_rows": {
+     "committed_rows_compared": 270,
+     "same_loss": 268,
+     "same_stored_revenue": 240,
+     "same_on_every_key_the_frozen_runner_writes": 240,
+     "rows_whose_loss_a_default_rerun_does_not_reproduce": [
+      {
+       "pool": "v22",
+       "seed": 658,
+       "arm": "file_as_is",
+       "committed": "68047.34",
+       "rerun": "68049.08"
+      },
+      {
+       "pool": "v22",
+       "seed": 658,
+       "arm": "flag_everything",
+       "committed": "72797.34",
+       "rerun": "72799.08"
+      }
+     ]
+    },
+    "flags": {
+     "worlds_priced_with_each_flag": 10,
+     "same_field_same_loss_through_both_entry_points": true,
+     "the_world_json_flag_gives_the_frozen_runner_loss": true,
+     "the_company_json_flag_gives_the_frozen_malha_eval_loss": true
+    }
+   }
+  }
+ },
+ "tests": {
+  "files": [
+   "tests/test_v22_runner.py",
+   "tests/test_scorer.py",
+   "tests/test_floors.py"
+  ],
+  "draft_gate_test": "tests/test_revenue_entry_points.py",
+  "trees": {
+   "frozen": {
+    "existing_files": {
+     "pytest_exit_code": 0,
+     "tests": 24,
+     "passed": 24,
+     "failed": [],
+     "errors": [],
+     "skipped": [],
+     "same_outcome_test_by_test_as_the_frozen_source": true
+    }
+   },
+   "B": {
+    "existing_files": {
+     "pytest_exit_code": 0,
+     "tests": 24,
+     "passed": 24,
+     "failed": [],
+     "errors": [],
+     "skipped": [],
+     "same_outcome_test_by_test_as_the_frozen_source": true
+    },
+    "draft_gate_test": {
+     "pytest_exit_code": 1,
+     "tests": 13,
+     "passed": 12,
+     "failed": [
+      "test_defaults_agree"
+     ],
+     "errors": []
+    }
+   },
+   "W": {
+    "existing_files": {
+     "pytest_exit_code": 0,
+     "tests": 24,
+     "passed": 24,
+     "failed": [],
+     "errors": [],
+     "skipped": [],
+     "same_outcome_test_by_test_as_the_frozen_source": true
+    },
+    "draft_gate_test": {
+     "pytest_exit_code": 0,
+     "tests": 13,
+     "passed": 13,
+     "failed": [],
+     "errors": []
+    }
+   },
+   "C": {
+    "existing_files": {
+     "pytest_exit_code": 0,
+     "tests": 24,
+     "passed": 24,
+     "failed": [],
+     "errors": [],
+     "skipped": [],
+     "same_outcome_test_by_test_as_the_frozen_source": true
+    },
+    "draft_gate_test": {
+     "pytest_exit_code": 0,
+     "tests": 13,
+     "passed": 13,
+     "failed": [],
+     "errors": []
+    }
+   }
+  },
+  "test_files_that_name_an_edited_file": [
+   "tests/test_frozen_base.py",
+   "tests/test_posthoc_art12.py",
+   "tests/test_posthoc_h5_counterfactual.py",
+   "tests/test_posthoc_revenue_field.py",
+   "tests/test_posthoc_tax_base.py",
+   "tests/test_prereg_v3_execution_certificate.py",
+   "tests/test_prereg_v3_proof.py",
+   "tests/test_prereg_v3_remote_anchor.py",
+   "tests/test_release_gate.py",
+   "tests/test_revenue_field_owner_decision.py",
+   "tests/test_v22_missing_cells.py",
+   "tests/test_v22_missing_cells_e2e.py",
+   "tests/test_v22_runner.py",
+   "tests/test_v3_overlay_harness.py",
+   "tests/test_v3x_adoption_lineage.py",
+   "tests/test_v3x_migration_check.py",
+   "tests/test_v3x_seed521_adoption.py",
+   "tests/test_v3x_seed521_postanchor.py"
+  ],
+  "of_those_not_run_here": [
+   "tests/test_frozen_base.py",
+   "tests/test_posthoc_art12.py",
+   "tests/test_posthoc_h5_counterfactual.py",
+   "tests/test_posthoc_revenue_field.py",
+   "tests/test_posthoc_tax_base.py",
+   "tests/test_prereg_v3_execution_certificate.py",
+   "tests/test_prereg_v3_proof.py",
+   "tests/test_prereg_v3_remote_anchor.py",
+   "tests/test_release_gate.py",
+   "tests/test_revenue_field_owner_decision.py",
+   "tests/test_v22_missing_cells.py",
+   "tests/test_v22_missing_cells_e2e.py",
+   "tests/test_v3_overlay_harness.py",
+   "tests/test_v3x_adoption_lineage.py",
+   "tests/test_v3x_migration_check.py",
+   "tests/test_v3x_seed521_adoption.py",
+   "tests/test_v3x_seed521_postanchor.py"
+  ],
+  "test_files_tracked": 108
+ },
+ "pins": {
+  "searched": "every tracked file, for the first 12 characters of each identifier",
+  "identifiers": [
+   {
+    "of": "src/malha/cli.py",
+    "kind": "sha256",
+    "holders": [
+     "results/v22/posthoc_revenue_base/revenue_base.json",
+     "results/v22_revenue_field/revenue_field.json",
+     "results/v3x_seed521/ADOPTION_LINEAGE.json"
+    ],
+    "holders_d136_does_not_list": [],
+    "d136_holders_not_found": []
+   },
+   {
+    "of": "src/malha/cli.py",
+    "kind": "git blob",
+    "holders": [
+     "results/provenance/prereg_v3_closure.json",
+     "results/revenue_field_decision/decision_analysis.json",
+     "results/revenue_field_lineage/lineage.json"
+    ],
+    "holders_d136_does_not_list": [
+     "results/provenance/prereg_v3_closure.json",
+     "results/revenue_field_decision/decision_analysis.json",
+     "results/revenue_field_lineage/lineage.json"
+    ],
+    "d136_holders_not_found": []
+   },
+   {
+    "of": "scripts/run_v2_ablation.py",
+    "kind": "sha256",
+    "holders": [
+     "results/v22/posthoc_revenue_base/revenue_base.json",
+     "results/v22_revenue_field/revenue_field.json",
+     "results/v3x_seed521/ADOPTION_LINEAGE.json",
+     "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json"
+    ],
+    "holders_d136_does_not_list": [],
+    "d136_holders_not_found": []
+   },
+   {
+    "of": "scripts/run_v2_ablation.py",
+    "kind": "git blob",
+    "holders": [
+     "results/provenance/prereg_v3_closure.json",
+     "results/revenue_field_decision/decision_analysis.json",
+     "results/revenue_field_lineage/lineage.json"
+    ],
+    "holders_d136_does_not_list": [
+     "results/provenance/prereg_v3_closure.json",
+     "results/revenue_field_decision/decision_analysis.json",
+     "results/revenue_field_lineage/lineage.json"
+    ],
+    "d136_holders_not_found": []
+   },
+   {
+    "of": "CONTRACTS.md",
+    "kind": "sha256",
+    "holders": [
+     "release/hf-v2.2/MANIFEST.json",
+     "release/hf-v2.2/SHA256SUMS",
+     "results/v22/posthoc_art12/art12_reading.json",
+     "results/v22/posthoc_revenue_base/revenue_base.json",
+     "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
+     "results/v22_revenue_field/revenue_field.json"
+    ],
+    "holders_d136_does_not_list": [],
+    "d136_holders_not_found": []
+   },
+   {
+    "of": "CONTRACTS.md",
+    "kind": "git blob",
+    "holders": [
+     "release/hf-v2.2/MANIFEST.json",
+     "results/provenance/prereg_v3_closure.json",
+     "results/revenue_field_decision/decision_analysis.json",
+     "results/revenue_field_lineage/lineage.json"
+    ],
+    "holders_d136_does_not_list": [
+     "release/hf-v2.2/MANIFEST.json",
+     "results/provenance/prereg_v3_closure.json",
+     "results/revenue_field_decision/decision_analysis.json",
+     "results/revenue_field_lineage/lineage.json"
+    ],
+    "d136_holders_not_found": []
+   },
+   {
+    "of": "src",
+    "kind": "git tree",
+    "holders": [
+     "results/provenance/prereg_v3_closure.json"
+    ],
+    "holders_d136_does_not_list": [
+     "results/provenance/prereg_v3_closure.json"
+    ],
+    "d136_holders_not_found": []
+   },
+   {
+    "of": "src/malha",
+    "kind": "git tree",
+    "holders": [
+     "results/provenance/prereg_v3_closure.json"
+    ],
+    "holders_d136_does_not_list": [
+     "results/provenance/prereg_v3_closure.json"
+    ],
+    "d136_holders_not_found": []
+   },
+   {
+    "of": "src/malha/eval",
+    "kind": "git tree",
+    "holders": [
+     "results/provenance/prereg_v3_closure.json"
+    ],
+    "holders_d136_does_not_list": [
+     "results/provenance/prereg_v3_closure.json"
+    ],
+    "d136_holders_not_found": []
+   },
+   {
+    "of": "scripts",
+    "kind": "git tree",
+    "holders": [],
+    "holders_d136_does_not_list": [],
+    "d136_holders_not_found": []
+   }
+  ],
+  "holders": [
+   "release/hf-v2.2/MANIFEST.json",
+   "release/hf-v2.2/SHA256SUMS",
+   "results/provenance/prereg_v3_closure.json",
+   "results/revenue_field_decision/decision_analysis.json",
+   "results/revenue_field_lineage/lineage.json",
+   "results/v22/posthoc_art12/art12_reading.json",
+   "results/v22/posthoc_revenue_base/revenue_base.json",
+   "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
+   "results/v22_revenue_field/revenue_field.json",
+   "results/v3x_seed521/ADOPTION_LINEAGE.json",
+   "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json"
+  ],
+  "holders_d136_does_not_list": [
+   "results/provenance/prereg_v3_closure.json",
+   "results/revenue_field_decision/decision_analysis.json",
+   "results/revenue_field_lineage/lineage.json"
+  ],
+  "not_found_by_this": "a file that pins by a digest over several files, or by a commit"
+ },
+ "reading": {
+  "decided": false,
+  "applied_to_this_tree": false,
+  "conditions": {
+   "every_emitted_world_is_the_committed_pool_world": true,
+   "the_frozen_runner_reproduces_every_committed_clean_row_compared": true,
+   "option_B_changes_no_default_output_on_any_world": true,
+   "option_W_changes_no_runner_default_row_on_any_world": true,
+   "option_C_changes_no_malha_eval_default_output_on_any_world": true,
+   "the_entry_points_agree_by_default_on_every_world_under_W_and_under_C": true,
+   "a_flag_reproduces_the_frozen_loss_of_each_entry_point_under_every_option": true,
+   "the_existing_focused_tests_have_the_same_outcome_on_every_tree": true,
+   "gate: the_gate_passes_at_the_start": true,
+   "gate: the_gate_fails_on_every_migrated_head": true,
+   "gate: listing_the_migrated_head_makes_the_gate_pass": false,
+   "gate: a_revert_restores_the_starting_tree": true,
+   "gate: the_gate_passes_right_after_a_revert": false,
+   "gate: the_gate_passes_once_the_reverted_head_is_listed": true,
+   "gate: the_gate_passes_after_a_revert_of_a_listed_migrated_head": false,
+   "gate: dropping_the_commit_restores_the_start_and_the_gate": true,
+   "gate: the_staged_order_gives_the_direct_trees_and_each_stage_is_undone_alone": true
+  },
+  "evidence_that_is_insufficient": [
+   "Which filing's revenue the article means (D161). A legal judgment; nothing here bears on it and no tax professional reviewed this.",
+   "How an adopted tree passes the frozen gate. `scripts/frozen_base.py` compares the gated paths at HEAD with every listed base, so listing the migrated head (D136, adoption step 4, 'advance the frozen base') leaves it failing. An adoption needs the gate or its record to learn of an authorised edit; that change is not drafted here, is the owner's to authorise, and would be a change to a gate.",
+   "A way back once a migrated head is listed as a base. The record is append-only and the reverted tree then differs from a listed base; in the rehearsal the gate fails there and keeps failing after the reverted head is listed too.",
+   "Scan noise other than `clean`. The `mild_scan` and `noisy_scan` worlds were not emitted (their OCR layer takes minutes a world); the default of each option is measured on the clean worlds only.",
+   "Arms that call a provider. Only the three scripted arms were priced; the agent path of the runner is edited by the same patch and was not run on any tree.",
+   "The legacy pool, the overlay pools and the v1 tables. None was emitted or priced through a migrated tree (D161 says what is known of each).",
+   "The suite on a migrated tree. 3 existing test files and the draft gate test were run of 108 tracked; 17 files that name an edited file were not run and are listed. `make validate` was not run on any tree, and no hosted run saw a migrated head.",
+   "The rebuilds. No file that holds an identifier of an edited file was rebuilt on a migrated tree, so what else each rebuild changes, and whether every check that reads such a file passes afterwards, is not known. A file that pins by a digest over several files is not in the list.",
+   "`malha rollout`. The patch edits it; here it is exercised only by the draft gate test, on one world.",
+   "The readers the draft does not route (D136, section 3). They keep their field under every option and were not run.",
+   "The append-only gate, the release and closure order, and the Hugging Face package on a migrated tree. Not run."
+  ]
+ }
+}

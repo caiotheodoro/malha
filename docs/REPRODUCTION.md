@@ -123,6 +123,11 @@ v1 worlds looked for, and the D136 draft applied and reversed (D161):
 (a few minutes, one process; it needs the tag `prereg-v2` in the clone and no
 network). `scripts/revenue_field_lineage.py fetch-statute` is the one command
 that reads the statute page again; the check does not run it.
+The draft committed, gated, listed and taken back in a scratch repository, and
+every registered clean world priced on each migrated tree (D166):
+`docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md`; `make revenue-field-rehearsal-check`
+rebuilds it (several minutes, two processes, no network; nothing is applied to
+the tree and the scratch repository is deleted).
 
 Determinism, as a property rather than a promise:
 

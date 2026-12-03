@@ -11308,3 +11308,150 @@ number, restore the one line of `results/ci/closure_runbook.py`; the control
 for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
+
+## D166 (wave-11 lane `final-head-fulltier-evidence-design`) — POST HOC: the test tier of a commit is known only from a run that names that commit; `closure-verify` asks for one at HEAD; the wave-10 pushed head `4a2db80b6` ran red and is pinned as red, to be stored as red when wave 10 is archived; a wave's pushed head is green or red in the files, never neither and never both (2026-12-03)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, not `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md` or
+`PRE-REGISTRATION.md`, and no sealed result input. No step is added to or
+removed from a tier of `scripts/ci_validate.py`. No receipt, closing record,
+archive entry or stored final-head run is rewritten. No number in the paper
+or the README changes.
+
+**What was found.** The wave-10 independent verifier (finding B1) reported
+that the pushed head of `hillclimb/w10-integrated-malha`, `4a2db80b6`, fails
+its own test suite and its hosted run, while `closure-fixedpoint-check`,
+`closure-verify` and `release-order` pass there. This lane read the run
+through the GitHub REST API and confirms it: the run of that commit is
+completed with conclusion failure in both jobs; both jobs uploaded a receipt
+that names `4a2db80b6` as the commit it was run on, and in both the `test`
+step did not pass. The run is red. The figures are not typed here: `make
+final-head-tests-dry-run FINAL_HEAD_WAVE=w10` prints them from the API, and
+`results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.md` will hold them once
+the integration stores the run.
+
+**Why every gate said yes.** A receipt holds a hash of the tracked tree
+without `results/ci/` (D080), because receipts are committed after the run
+they record. The D107 order runs the receipts on one commit and then adds
+commits that change `results/ci/` only; every closing gate compares the
+hash, and the hash of the last commit equals that of the receipt commit.
+The test suite, however, reads files under `results/ci/`. The closing
+commits replaced the slot receipts, a rendering under `results/ci/` that a
+test holds to the slot went stale, and the suite failed on a commit whose
+receipts were green. Equal contents outside `results/ci/` do not carry a
+test result from one commit to another. No step of the order ran the suite
+at the last commit. D145 and D157 store the hosted run of the pushed head,
+but one wave later and only when it is green: a red pushed head could not
+be archived as green, and could not be archived at all, so wave 11 could
+not have reused the slot.
+
+**The rule.** The test tier of a commit is known from a run whose record
+names that commit, and from nothing else. `results/ci/final_head_tests.py`
+holds it in three places.
+
+1. *Before a head is called closed.* `make final-head-tests-run` refuses a
+   tree that differs from HEAD in any path, `results/ci/` and untracked
+   files included, runs the command of the `test` step (`uv run pytest`
+   with a JUnit report) and appends what happened to
+   `<git dir>/final-head-tests/<commit>.jsonl`: commit, tree, command, exit
+   code, counts, the names of failing tests, whether the run changed the
+   tree. `make final-head-tests-observe` appends the same kind of row from
+   the hosted run of HEAD and the receipts its jobs uploaded. `make
+   final-head-tests-gate` reads only and exits 0 when the last full row of
+   exactly HEAD is green, the tree is still HEAD, and the run collected the
+   number of tests the slot receipts about these contents collected. A run
+   of a selection or of another command is recorded and never read by the
+   gate. The gate is added to the gates of `make closure-verify`
+   (`results/ci/closure_runbook.py`, `VERIFY`), so `closure-verify` no
+   longer passes at a head with no green run of the suite on that head. The
+   rows are in no tree: a row about a commit cannot be in that commit, and
+   a later commit is another head. What a later reader holds is the hosted
+   run of the pushed head, stored at the archive (D145, or point 2).
+2. *At the archive, when the pushed head ran red.* `RED_FINAL_HEADS` in the
+   script pins the branch, the commit, the run id and the entry that says
+   so. `make final-head-tests FINAL_HEAD_WAVE=<wave>` reads the run once
+   and stores it, all or nothing, under `results/ci/final_head_tests/<wave>/`
+   with the file names D145 uses, so `results/ci/receipt_index.py` reads a
+   byte copy in the archive directory and renders the run as `not_green`.
+   It refuses a run of another commit, branch or workflow file, a run that
+   has not ended, a moved branch, a succeeded job without its receipt,
+   bytes that are not the digest the API gives, a receipt that names
+   another commit or tier or other contents, and a green run (D145 stores
+   those). `FINAL_HEAD_TESTS.md` is rendered from the stored files and git
+   and shows the red receipts of the commit beside the green slot receipts
+   of the earlier commit.
+3. *For every archived wave from wave 8 on.* `make final-head-tests-check`
+   (also the second command of `make ci-final-head-check`, so inside the
+   existing last step of the `extended` tier and in both hosted jobs) gives
+   the wave one of two states and fails on anything else: `green`, stored
+   by D145 with receipts that name the pinned commit itself and record no
+   failing test; or `red`, stored by this script and named, with its commit
+   and the word red, in the decision entry typed beside the pin. A wave in
+   both tables fails. A red pin not yet stored is `pending` while the wave
+   is open (exit 0; `STRICT=1` fails) and a failure once it is archived.
+   The pin must be the integrated head of the archive table and of
+   `results/provenance/frozen_bases.json`, and the archive copies must be
+   the stored bytes.
+
+**What this changes in D157, stated openly.** D157 says an archived wave
+from wave 8 on without a pin in `results/ci/final_head_evidence.py` fails.
+`coverage_problems` there now also accepts a pin in `RED_FINAL_HEADS`. This
+does not let a red head pass as green: the red pin is checked by the second
+command of the same make target, which fails unless the run is stored as
+red and disclosed here. It lets wave 10 be archived as what it is.
+
+**Wave 10.** `RED_FINAL_HEADS["w10"]` pins `4a2db80b694dd805957937721182a8b0f09c7719`
+on `hillclimb/w10-integrated-malha` and run 47002995860, disclosed in this
+entry. Nothing is stored by this lane: the integration that archives wave
+10 makes the one observation. In this tree the check prints wave 10 as
+`pending`. The slot receipts and `results/ci/W10_CLOSING.md` at that commit
+are not changed and remain true of the commit they name, `c51f9cbf8`; they
+were never a run of `4a2db80b6`.
+
+**Order for the integration.** After the last commit of the D107 order:
+`make final-head-tests-run` (the whole suite, once, on the closed head),
+then `make closure-verify`. After the push and the hosted run: `make
+final-head-tests-observe`. If a run at the last commit is red, the head is
+not closed: repair, and walk the order again. When wave 10 is archived:
+`make final-head-tests-dry-run FINAL_HEAD_WAVE=w10`, `make final-head-tests
+FINAL_HEAD_WAVE=w10`, commit `results/ci/final_head_tests/w10/`, copy
+`final_push_observation.json` and `final_push/` byte for byte into
+`results/ci/w10/`, then `make ci-final-head-check`.
+
+**What was checked in the lane, and what was not.**
+`tests/test_final_head_tests.py` runs the gate in scratch repositories
+(no run, green, red, exit 0 with a failure, nothing collected, no report, a
+run that changes the tree, a selection, another command, a commit that
+changes `results/ci/` only, another number collected than the slot) and
+replays the committed wave-8 observation and receipts through the store,
+as they are (green: refused) and with a failing test written into them
+(red: stored), and once per way of not being a run of the pinned commit,
+each with nothing written. The real wave-10 run was read with `fetch
+--dry-run` and judged red, and was stored into a scratch directory outside
+the tree to read the rendering; no file of it is committed. Not run in the
+lane, by the rule of the worker phase: the whole test suite, `make
+validate`, any tier of `scripts/ci_validate.py`, `make
+final-head-tests-run` on this tree, and the D107 order. Not done: the stale
+rendering behind B1 is not repaired here; `results/ci/receipt_index.py`
+still words a stored final-push observation as "a second run on the same
+contents", which is short of the truth for a red one; no static rule says
+which tests read the slot.
+
+The number of this entry appears in `results/ci/final_head_tests.py`
+(`disclosed_in` and comments), `results/ci/final_head_evidence.py`,
+`results/ci/closure_runbook.py`, the `Makefile`, `docs/CI-COVERAGE.md` and
+`tests/test_final_head_tests.py`; an integration that renumbers it changes
+those with it.
+
+Reversal clause: to withdraw the gate of `closure-verify`, remove the last
+element of `VERIFY` in `results/ci/closure_runbook.py`; the gates are then
+those of D133. To withdraw the red store, remove the second command of
+`ci-final-head-check` in the `Makefile`, the `red` argument of
+`coverage_problems` in `results/ci/final_head_evidence.py`, and
+`results/ci/final_head_tests.py` with its test; an archived wave without a
+green stored run then fails again as under D157, and wave 10 cannot be
+archived until a green run of its pushed head exists, which cannot happen
+for `4a2db80b6`. Files stored under `results/ci/final_head_tests/` are
+observations and are not deleted by a reversal. Every reversal is under
+`results/ci/`, `tests/`, `docs/` or the `Makefile`; one outside
+`results/ci/` restarts the D107 order.

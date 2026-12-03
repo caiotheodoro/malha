@@ -624,7 +624,12 @@ def check(repo: Path = ROOT, out=print) -> int:
 
 ID = ("-c", "user.name=rehearsal", "-c", "user.email=rehearsal" + "@" + "example.invalid",
       "-c", "commit.gpgsign=false")
-DATES = {"GIT_AUTHOR_DATE": "2000-01-01T00:00:00Z", "GIT_COMMITTER_DATE": "2000-01-01T00:00:00Z"}
+# Dates and names are fixed in the environment, which git reads before any configuration:
+# the commits of a scratch clone then have the same names on every machine and under any
+# wrapper of git, and the record that quotes them is the same file.
+_WHO = {"NAME": "rehearsal", "EMAIL": "rehearsal" + "@" + "example.invalid",
+        "DATE": "2000-01-01T00:00:00Z"}
+DATES = {f"GIT_{role}_{k}": v for role in ("AUTHOR", "COMMITTER") for k, v in _WHO.items()}
 
 
 def _sgit(repo: Path, *args: str) -> str:

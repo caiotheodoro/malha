@@ -13898,10 +13898,11 @@ repeated here; they are in the stored bundles and in
   there with one step per rule of the store. Every changed copy and every
   forbidden step was refused, and the scratch clone's gate stayed shut
   after the import. `rehearse --check` gives the committed record again.
-  Not always, as seen once: the first `--check` after this lane's commits
-  said the record was stale, the next `--write` gave the committed bytes,
-  and the reruns after it agreed. The differing step was not captured and
-  the cause is not known; `--check` now prints the first differing line.
+  It did not at first: a `--check` run in a shell whose environment named
+  a git author said the record was stale, because the scratch commits took
+  that name and the record quotes one of their hashes. The script now sets
+  the names in the environment of every scratch git call, a stale record
+  prints its first differing line, and the record did not change.
 - **Limits.** A shallow clone cannot read the whole history of the store
   and says so. The receipts of the hosted run a hosted row names are
   compared by hash with the receipts in the clone's tree and are not there

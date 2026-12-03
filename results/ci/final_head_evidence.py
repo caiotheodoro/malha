@@ -664,13 +664,32 @@ def archive_copy_problems(wave: str, ci_dir: Path = HERE) -> list[str]:
     return bad
 
 
-def coverage_problems(archive: dict | None = None) -> list[str]:
-    """An archived wave from REQUIRED_FROM on without a pin."""
+def red_pins() -> dict:
+    """wave -> the pin of a pushed head whose run did not end green. This script stores
+    green runs only; final_head_tests.py (D168) holds the others, stores them as red and
+    checks them (second command of `make ci-final-head-check`). Read from the file, not
+    imported at load: that script imports this one."""
+    f = HERE / "final_head_tests.py"
+    if not f.is_file():
+        return {}
+    key = "_malha_final_head_evidence_red"
+    if key not in sys.modules:
+        spec = importlib.util.spec_from_file_location(key, f)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[key] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules[key].RED_FINAL_HEADS
+
+
+def coverage_problems(archive: dict | None = None, red: dict | None = None) -> list[str]:
+    """An archived wave from REQUIRED_FROM on without a pin. Since D168 a pin of a red
+    pushed head counts as a pin here; that it is stored as red is the other check's."""
     archive = archived_waves() if archive is None else archive
+    red = red_pins() if red is None else red
     return [f"{w} is archived and has no pinned final head: the run of its pushed head "
             f"is neither stored nor checked"
             for w in sorted(archive, key=wave_number)
-            if wave_number(w) >= REQUIRED_FROM and w not in FINAL_HEADS]
+            if wave_number(w) >= REQUIRED_FROM and w not in FINAL_HEADS and w not in red]
 
 
 def pending(wave: str) -> tuple[str, list[str]]:

@@ -274,6 +274,33 @@ FINAL_HEAD_WAVE=<wave>`, then `make ci-final-head FINAL_HEAD_WAVE=<wave>`
 archive the wave with byte copies of the observation and receipts as wave 8
 was, then `make ci-final-head-check`.
 
+## The test tier on the last commit itself (D168)
+
+A green receipt in the slot is a run of the commit it names. The closing
+order then adds commits that change `results/ci/` only, and every closing
+gate compares the content hash without that directory. The suite reads
+files under it, so the hash being equal does not make the last commit
+green: the wave-10 pushed head `4a2db80b6` passed every closing gate and
+its own hosted run is red. `results/ci/final_head_tests.py` holds one rule:
+the test tier of a commit is known from a run that names that commit.
+
+| when | command | what it does |
+|---|---|---|
+| after the last commit of the closing order | `make final-head-tests-run` | the whole suite at a tree that is HEAD in every path; a row in `<git dir>/final-head-tests/<commit>.jsonl`; exit 0 green, 1 red, 2 refused |
+| after the hosted run of the pushed head ends | `make final-head-tests-observe` | the same kind of row from the run and its uploaded receipts (needs `GITHUB_TOKEN`; 3 while the run has not ended) |
+| inside `make closure-verify` | `make final-head-tests-gate` | exit 0 only when the last full row of exactly HEAD is green, the tree is HEAD, and the run collected what the slot receipts about these contents collected |
+| when a wave whose pushed head ran red is archived | `make final-head-tests-dry-run`, `make final-head-tests` (`FINAL_HEAD_WAVE=<wave>`) | stores the pinned red run and its receipts once, all or nothing, under `results/ci/final_head_tests/<wave>/`; refuses a green run, which is D145's |
+| every hosted tier | `make ci-final-head-check` (second command), `make final-head-tests-check` | each archived wave from wave 8 on is green and stored by D145 with receipts of the pinned commit itself, or red, stored and named in a decision entry; never both, never neither |
+
+The rows of the first two commands are in the git directory and in no
+tree: a row about a commit cannot be in that commit. They gate the clone
+that closes the head. The evidence a later reader holds is the stored
+hosted run of the pushed head, green under `results/ci/final_head/` or red
+under `results/ci/final_head_tests/`. A red pin that is not stored is
+`pending` while its wave is open and fails once the wave is archived. A
+pending line is not evidence. A row of a selection of tests, or of another
+command than the `test` step's, is recorded and never opens the gate.
+
 ## Reading a skip count (D127)
 
 Two receipts of one content hash can record different numbers of skipped

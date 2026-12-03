@@ -26,6 +26,7 @@
         fp-protocol fp-protocol-check fp-dry-run fp-role-packet fp-close \
         fp-machine-dry-run fp-machine-dry-run-check fp-machine-dry-run-verify fp-packet-receipt \
         fp-packet-completion fp-packet-completion-check fp-packet-completion-verify fp-packet-completion-live fp-execution fp-execution-check fp-execution-preflight \
+        fp-adjudication-rehearsal fp-adjudication-rehearsal-check fp-adjudication-rehearsal-verify fp-adjudication-rehearsal-commands \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
@@ -716,6 +717,18 @@ fp-adjudication-design-verify:  ## D172: offline, seconds: the record's verdict,
 
 fp-owner-next:  ## D172: the stage of the hand review from the files, who it waits on, the commands: exit 0 the coordinator can act, 2 it waits on a person, 1 a record is wrong; writes nothing
 	uv run python scripts/fp_adjudication_design.py owner-next
+
+fp-adjudication-rehearsal:  ## D181: write the rehearsal of the blind adjudication forward and back on placeholder codes, the separation limits and the commands file
+	uv run python scripts/fp_adjudication_rehearsal.py
+
+fp-adjudication-rehearsal-check:  ## D181: the same run; fails unless the committed files are what it produces and every row holds
+	uv run python scripts/fp_adjudication_rehearsal.py --check
+
+fp-adjudication-rehearsal-verify:  ## D181: offline, seconds: the record's rows, the limits recomputed from the committed sample, the pages
+	uv run python scripts/fp_adjudication_rehearsal.py verify
+
+fp-adjudication-rehearsal-commands:  ## D181: the walk as commands on a scratch directory with placeholder codes; writes nothing in the repository
+	bash results/v22/fp_audit/adjudication_rehearsal/OWNER_REHEARSAL.sh
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

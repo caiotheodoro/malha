@@ -1,0 +1,890 @@
+{
+ "commands": [
+  {
+   "command": "scratch --out $T",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "next --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "import --root $T/review --role first --archive $T/first.tar --sha256 $(cat $T/first.sha256)",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "next --root $T/review",
+   "exit": 2,
+   "expected_exit": 2,
+   "ok": true
+  },
+  {
+   "command": "import --root $T/review --role second --archive $T/second.tar --sha256 $(cat $T/second.sha256)",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "lock --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "open --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "next --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "issue --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "audit --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "receipt --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "next --root $T/review",
+   "exit": 2,
+   "expected_exit": 2,
+   "ok": true
+  },
+  {
+   "command": "fill --root $T/review --out $T/filled.csv",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "apply --root $T/review --filled $T/filled.csv --dry-run",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "apply --root $T/review --filled $T/filled.csv",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "cp -r $T/review $T/taken_back",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "settle --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "check --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "close --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "reveal --root $T/review",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "seal --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "verify --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "reveal --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "revert --root $T/review --reason wrong_file_applied",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "revert --root $T/taken_back --reason wrong_file_applied --dry-run",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "revert --root $T/taken_back --reason wrong_file_applied",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "verify --root $T/taken_back",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "apply --root $T/taken_back --filled $T/filled.csv",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "next --root $T/taken_back",
+   "exit": 2,
+   "expected_exit": 2,
+   "ok": true
+  },
+  {
+   "command": "settle --root $T/taken_back",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "close --root $T/taken_back",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "seal --root $T/taken_back",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "verify --root $T/taken_back",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "reveal --root $T/taken_back",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  }
+ ],
+ "counts_of_the_placeholder_pattern": {
+  "n_items_on_the_sheet": 33,
+  "reveal": {
+   "defensible_as_both_or_neither": 0,
+   "defensible_as_first_rater": 20,
+   "defensible_as_second_rater": 13,
+   "first_rater": 20,
+   "neither_shown_code": 0,
+   "second_rater": 13,
+   "shown_first": 17,
+   "shown_second": 16
+  },
+  "reveal_of_the_planted_adjudicators": {
+   "first_rater": {
+    "defensible_as_both_or_neither": 0,
+    "defensible_as_first_rater": 33,
+    "defensible_as_second_rater": 0,
+    "first_rater": 33,
+    "neither_shown_code": 0,
+    "second_rater": 0,
+    "shown_first": 14,
+    "shown_second": 19
+   },
+   "neither": {
+    "defensible_as_both_or_neither": 0,
+    "defensible_as_first_rater": 13,
+    "defensible_as_second_rater": 20,
+    "first_rater": 0,
+    "neither_shown_code": 33,
+    "second_rater": 0,
+    "shown_first": 0,
+    "shown_second": 0
+   },
+   "shown_first": {
+    "defensible_as_both_or_neither": 0,
+    "defensible_as_first_rater": 14,
+    "defensible_as_second_rater": 19,
+    "first_rater": 14,
+    "neither_shown_code": 0,
+    "second_rater": 19,
+    "shown_first": 33,
+    "shown_second": 0
+   }
+  }
+ },
+ "decision": "D181",
+ "evidential_status": "exploratory",
+ "forward": [
+  {
+   "adds": [
+    "blinding/dryrun_first.origin_guess.csv",
+    "reconciliation/TRAIL.jsonl",
+    "verdicts/dryrun_first.attest.json",
+    "verdicts/dryrun_first.csv",
+    "verdicts/dryrun_first.session.jsonl"
+   ],
+   "changes": [],
+   "expected_stage_after": "O04",
+   "id": "W01",
+   "ok": true,
+   "removes": [],
+   "stage_after": "O04",
+   "what": "the first rater's return is imported"
+  },
+  {
+   "adds": [
+    "blinding/dryrun_second.origin_guess.csv",
+    "verdicts/dryrun_second.attest.json",
+    "verdicts/dryrun_second.csv",
+    "verdicts/dryrun_second.session.jsonl"
+   ],
+   "changes": [
+    "reconciliation/TRAIL.jsonl"
+   ],
+   "expected_stage_after": "O05",
+   "id": "W02",
+   "ok": true,
+   "removes": [],
+   "stage_after": "O05",
+   "what": "the second rater's return is imported"
+  },
+  {
+   "adds": [
+    "reconciliation/dryrun_first__dryrun_second.lock.json"
+   ],
+   "changes": [
+    "reconciliation/TRAIL.jsonl"
+   ],
+   "expected_stage_after": "O06",
+   "id": "W03",
+   "ok": true,
+   "removes": [],
+   "stage_after": "O06",
+   "what": "intake check and lock"
+  },
+  {
+   "adds": [
+    "reconciliation/dryrun_first__dryrun_second.worksheet.csv"
+   ],
+   "changes": [
+    "reconciliation/TRAIL.jsonl"
+   ],
+   "expected_stage_after": "O07",
+   "id": "W04",
+   "ok": true,
+   "removes": [],
+   "stage_after": "O07",
+   "what": "the worksheet is opened"
+  },
+  {
+   "adds": [
+    "reconciliation/dryrun_first__dryrun_second.adjudication.dryrun_third.key.json",
+    "reconciliation/dryrun_first__dryrun_second.adjudication.dryrun_third.sheet.csv",
+    "reconciliation/dryrun_first__dryrun_second.adjudication.dryrun_third.trail.jsonl"
+   ],
+   "changes": [],
+   "expected_stage_after": "O08",
+   "id": "W05",
+   "ok": true,
+   "removes": [],
+   "stage_after": "O08",
+   "what": "the adjudication sheet is issued"
+  },
+  {
+   "adds": [
+    "reconciliation/dryrun_first__dryrun_second.adjudication.dryrun_third.filled.csv"
+   ],
+   "changes": [
+    "reconciliation/dryrun_first__dryrun_second.adjudication.dryrun_third.trail.jsonl",
+    "reconciliation/dryrun_first__dryrun_second.worksheet.csv"
+   ],
+   "expected_stage_after": "O09",
+   "id": "W06",
+   "ok": true,
+   "removes": [],
+   "stage_after": "O09",
+   "what": "the adjudicator's file is applied"
+  },
+  {
+   "adds": [
+    "reconciliation/dryrun_first__dryrun_second.reconciliation.json"
+   ],
+   "changes": [
+    "reconciliation/TRAIL.jsonl",
+    "reconciliation/dryrun_first__dryrun_second.worksheet.csv"
+   ],
+   "expected_stage_after": "O10",
+   "id": "W07",
+   "ok": true,
+   "removes": [],
+   "stage_after": "O10",
+   "what": "the two raters settle the rest; the reconciliation is checked"
+  },
+  {
+   "adds": [
+    "reconciliation/dryrun_first__dryrun_second.closure.json"
+   ],
+   "changes": [
+    "reconciliation/TRAIL.jsonl"
+   ],
+   "expected_stage_after": "O12",
+   "id": "W08",
+   "ok": true,
+   "removes": [],
+   "stage_after": "O12",
+   "what": "the review is closed"
+  },
+  {
+   "adds": [
+    "reconciliation/dryrun_first__dryrun_second.adjudication.dryrun_third.anchor.json",
+    "reconciliation/dryrun_first__dryrun_second.trail_anchor.json"
+   ],
+   "changes": [
+    "reconciliation/dryrun_first__dryrun_second.adjudication.dryrun_third.trail.jsonl"
+   ],
+   "expected_stage_after": "O12",
+   "id": "W09",
+   "ok": true,
+   "removes": [],
+   "stage_after": "O12",
+   "what": "both trails are sealed"
+  }
+ ],
+ "generated_by": "scripts/fp_adjudication_rehearsal.py",
+ "holds_a_code_or_an_item": false,
+ "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "kind": "adjudication_rehearsal",
+ "label_on_every_filled_row": "DRY RUN placeholder written by scripts/fp_adjudication_rehearsal.py; not a verdict, not a review, no person judged anything",
+ "not_seen": "a review returned whole to an earlier state, with the closure and the anchors removed as well, is that earlier state byte for byte: nothing computed from the files can tell. What tells is something kept outside them: the commit of each step, or a receipt written down after it",
+ "ok": true,
+ "one_step_undone_in_the_closed_review": [
+  {
+   "id": "W01",
+   "ok": true,
+   "seen_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "reconciliation"
+   ],
+   "what": "the first rater's return is imported"
+  },
+  {
+   "id": "W02",
+   "ok": true,
+   "seen_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "reconciliation"
+   ],
+   "what": "the second rater's return is imported"
+  },
+  {
+   "id": "W03",
+   "ok": true,
+   "seen_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail",
+    "reconciliation"
+   ],
+   "what": "intake check and lock"
+  },
+  {
+   "id": "W04",
+   "ok": true,
+   "seen_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail",
+    "reconciliation"
+   ],
+   "what": "the worksheet is opened"
+  },
+  {
+   "id": "W05",
+   "ok": true,
+   "seen_by": [
+    "adjudication_trail"
+   ],
+   "what": "the adjudication sheet is issued"
+  },
+  {
+   "id": "W06",
+   "ok": true,
+   "seen_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail"
+   ],
+   "what": "the adjudicator's file is applied"
+  },
+  {
+   "id": "W07",
+   "ok": true,
+   "seen_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail"
+   ],
+   "what": "the two raters settle the rest; the reconciliation is checked"
+  },
+  {
+   "id": "W08",
+   "ok": true,
+   "seen_by": [
+    "review_trail",
+    "closure",
+    "adjudication_trail"
+   ],
+   "what": "the review is closed"
+  },
+  {
+   "id": "W09",
+   "ok": true,
+   "seen_by": [
+    "review_trail",
+    "adjudication_trail"
+   ],
+   "what": "both trails are sealed"
+  }
+ ],
+ "placeholder_ids": [
+  "dryrun_first",
+  "dryrun_second",
+  "dryrun_third"
+ ],
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "rows": [
+  {
+   "group": "forward",
+   "id": "F01",
+   "ok": true,
+   "what": "every step is accepted and leaves the review at the stage the owner's reading names"
+  },
+  {
+   "group": "forward",
+   "id": "F02",
+   "ok": true,
+   "what": "no step removes a file, and the only files a later step changes are the worksheet and the two trails"
+  },
+  {
+   "group": "forward",
+   "id": "F03",
+   "ok": true,
+   "what": "the closed and sealed review passes every check"
+  },
+  {
+   "group": "forward",
+   "id": "F04",
+   "ok": true,
+   "what": "the receipt differs after every step"
+  },
+  {
+   "group": "reversal",
+   "id": "R01",
+   "ok": true,
+   "what": "a dry run of the reversal accepts, counts every answered item and writes nothing"
+  },
+  {
+   "group": "reversal",
+   "id": "R02",
+   "ok": true,
+   "what": "the reversal leaves the worksheet byte for byte as it was when the sheet was issued, and the adjudicator's file in place with its bytes"
+  },
+  {
+   "group": "reversal",
+   "id": "R03",
+   "ok": true,
+   "what": "the trail with the reversal verifies here, and `adj-verify` of D172, which knows no reversal, does not pass it"
+  },
+  {
+   "group": "reversal",
+   "id": "R04",
+   "ok": true,
+   "what": "a second reversal is refused (X02)"
+  },
+  {
+   "group": "reversal",
+   "id": "R05",
+   "ok": true,
+   "what": "the sheet is void: its file is not applied again (K07)"
+  },
+  {
+   "group": "reversal",
+   "id": "R06",
+   "ok": true,
+   "what": "the reading sends what is open to the two raters and names no import"
+  },
+  {
+   "group": "reversal",
+   "id": "R07",
+   "ok": true,
+   "what": "settled by the two raters, the review closes, both trails verify, no row is resolved by a third person, and the readings of D163 are computed"
+  },
+  {
+   "group": "reversal",
+   "id": "R08",
+   "ok": true,
+   "what": "the reveal of a sheet taken back counts nothing"
+  },
+  {
+   "expected_check": "X02",
+   "group": "reversal_refused",
+   "id": "X-A",
+   "ok": true,
+   "what": "nothing was applied yet"
+  },
+  {
+   "expected_check": "X03",
+   "group": "reversal_refused",
+   "id": "X-B",
+   "ok": true,
+   "what": "the review is closed and sealed"
+  },
+  {
+   "expected_check": "X04",
+   "group": "reversal_refused",
+   "id": "X-C",
+   "ok": true,
+   "what": "a reason that is not on the list"
+  },
+  {
+   "expected_check": "X05",
+   "group": "reversal_refused",
+   "id": "X-D",
+   "ok": true,
+   "what": "an adjudicator the owner did not name"
+  },
+  {
+   "expected_check": "X06",
+   "group": "reversal_refused",
+   "id": "X-E",
+   "ok": true,
+   "what": "a date before the import"
+  },
+  {
+   "expected_check": "X07",
+   "group": "reversal_refused",
+   "id": "X-F",
+   "ok": true,
+   "what": "the adjudicator's file changed after the import"
+  },
+  {
+   "expected_check": "X07",
+   "group": "reversal_refused",
+   "id": "X-G",
+   "ok": true,
+   "what": "a code under the adjudicator's id changed in the worksheet"
+  },
+  {
+   "expected_check": "X08",
+   "group": "reversal_refused",
+   "id": "X-H",
+   "ok": true,
+   "what": "a rater's verdict file changed after the lock"
+  },
+  {
+   "expected_check": "X01",
+   "group": "reversal_refused",
+   "id": "X-I",
+   "ok": true,
+   "what": "the adjudication trail removed"
+  },
+  {
+   "expected_check": "A04",
+   "group": "reversal_refused",
+   "id": "X-J",
+   "ok": true,
+   "what": "the key edited: every side the first rater's"
+  },
+  {
+   "group": "reversal_altered",
+   "id": "T-A",
+   "ok": true,
+   "seen_by": [
+    "adjudication_trail"
+   ],
+   "what": "the reason in the reversal's record changed to another on the list"
+  },
+  {
+   "group": "reversal_altered",
+   "id": "T-B",
+   "ok": true,
+   "seen_by": [
+    "adjudication_trail"
+   ],
+   "what": "the reversal's record removed"
+  },
+  {
+   "group": "reversal_altered",
+   "id": "T-C",
+   "ok": true,
+   "seen_by": [
+    "adjudication_trail"
+   ],
+   "what": "the reversal's entry cut out of the trail"
+  },
+  {
+   "group": "reversal_altered",
+   "id": "T-D",
+   "ok": true,
+   "seen_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail"
+   ],
+   "what": "one of the adjudicator's codes put back into the worksheet"
+  },
+  {
+   "group": "reversal_altered",
+   "id": "T-E",
+   "ok": true,
+   "seen_by": [],
+   "what": "nothing altered"
+  },
+  {
+   "group": "reveal",
+   "id": "L-A",
+   "ok": true,
+   "what": "before the closure the reveal is refused (L01)"
+  },
+  {
+   "group": "reveal",
+   "id": "L-B",
+   "ok": true,
+   "what": "closed but not sealed, the reveal is refused (L01)"
+  },
+  {
+   "group": "reveal",
+   "id": "L-C",
+   "ok": true,
+   "what": "closed and sealed, every answered item is counted once by position and once by rater, and the count by rater is the one read directly off the worksheet"
+  },
+  {
+   "group": "reveal",
+   "id": "L-D",
+   "ok": true,
+   "what": "with every side of the key exchanged the reveal is refused (L02): a key that does not belong to the sheet counts nothing"
+  },
+  {
+   "group": "reveal",
+   "id": "L-shown_first",
+   "ok": true,
+   "what": "a placeholder adjudicator that always answers `shown_first` is counted as such on every item"
+  },
+  {
+   "group": "reveal",
+   "id": "L-first_rater",
+   "ok": true,
+   "what": "a placeholder adjudicator that always answers `first_rater` is counted as such on every item"
+  },
+  {
+   "group": "reveal",
+   "id": "L-neither",
+   "ok": true,
+   "what": "a placeholder adjudicator that always answers `neither` is counted as such on every item"
+  },
+  {
+   "group": "open_item",
+   "id": "N01",
+   "ok": true,
+   "what": "with one item left open by the adjudicator, the reading of D172 still names the import and the adjudicator, and that import is refused (K07): a finding about the reading"
+  },
+  {
+   "group": "open_item",
+   "id": "N02",
+   "ok": true,
+   "what": "the reading here names the two raters and the worksheet"
+  },
+  {
+   "group": "open_item",
+   "id": "N03",
+   "ok": true,
+   "what": "settled by the two raters, the review closes and every check passes; the count of D163 shows the rows a third person resolved"
+  },
+  {
+   "group": "single_rater",
+   "id": "S01",
+   "ok": true,
+   "stages": [
+    "O03",
+    "O11",
+    "O12"
+   ],
+   "what": "one rater: the reading goes O03, O11, O12, the review closes and its trail is sealed and verifies"
+  },
+  {
+   "group": "repository",
+   "id": "Z01",
+   "ok": true,
+   "what": "the repository's verdict, reconciliation and guess directories are as they were, and `verify` says not_started"
+  }
+ ],
+ "schema": "malha-v22-fp-adjudication-rehearsal-1",
+ "status": "post_hoc",
+ "what": "the review with a blind adjudication walked forward on placeholder codes with a copy after every step, then taken back in three ways; the reveal; one rater; the same walk as commands. Says nothing about any claim, arm or model",
+ "whole_review_returned_to_before_a_step": [
+  {
+   "id": "W01",
+   "ok": true,
+   "receipt_differs_from_the_one_after_the_step": true,
+   "seen_with_the_closure_and_the_anchors_kept_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail",
+    "reconciliation"
+   ],
+   "the_files_are_those_of_the_earlier_state_byte_for_byte": true,
+   "what": "the first rater's return is imported"
+  },
+  {
+   "id": "W02",
+   "ok": true,
+   "receipt_differs_from_the_one_after_the_step": true,
+   "seen_with_the_closure_and_the_anchors_kept_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail",
+    "reconciliation"
+   ],
+   "the_files_are_those_of_the_earlier_state_byte_for_byte": true,
+   "what": "the second rater's return is imported"
+  },
+  {
+   "id": "W03",
+   "ok": true,
+   "receipt_differs_from_the_one_after_the_step": true,
+   "seen_with_the_closure_and_the_anchors_kept_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail",
+    "reconciliation"
+   ],
+   "the_files_are_those_of_the_earlier_state_byte_for_byte": true,
+   "what": "intake check and lock"
+  },
+  {
+   "id": "W04",
+   "ok": true,
+   "receipt_differs_from_the_one_after_the_step": true,
+   "seen_with_the_closure_and_the_anchors_kept_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail",
+    "reconciliation"
+   ],
+   "the_files_are_those_of_the_earlier_state_byte_for_byte": true,
+   "what": "the worksheet is opened"
+  },
+  {
+   "id": "W05",
+   "ok": true,
+   "receipt_differs_from_the_one_after_the_step": true,
+   "seen_with_the_closure_and_the_anchors_kept_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail"
+   ],
+   "the_files_are_those_of_the_earlier_state_byte_for_byte": true,
+   "what": "the adjudication sheet is issued"
+  },
+  {
+   "id": "W06",
+   "ok": true,
+   "receipt_differs_from_the_one_after_the_step": true,
+   "seen_with_the_closure_and_the_anchors_kept_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail"
+   ],
+   "the_files_are_those_of_the_earlier_state_byte_for_byte": true,
+   "what": "the adjudicator's file is applied"
+  },
+  {
+   "id": "W07",
+   "ok": true,
+   "receipt_differs_from_the_one_after_the_step": true,
+   "seen_with_the_closure_and_the_anchors_kept_by": [
+    "protocol",
+    "review_trail",
+    "closure",
+    "adjudication_trail"
+   ],
+   "the_files_are_those_of_the_earlier_state_byte_for_byte": true,
+   "what": "the two raters settle the rest; the reconciliation is checked"
+  },
+  {
+   "id": "W08",
+   "ok": true,
+   "receipt_differs_from_the_one_after_the_step": true,
+   "seen_with_the_closure_and_the_anchors_kept_by": [
+    "review_trail",
+    "adjudication_trail"
+   ],
+   "the_files_are_those_of_the_earlier_state_byte_for_byte": true,
+   "what": "the review is closed"
+  },
+  {
+   "id": "W09",
+   "ok": true,
+   "receipt_differs_from_the_one_after_the_step": true,
+   "seen_with_the_closure_and_the_anchors_kept_by": [
+    "adjudication_trail"
+   ],
+   "the_files_are_those_of_the_earlier_state_byte_for_byte": true,
+   "what": "both trails are sealed"
+  }
+ ],
+ "written_in": "a temporary directory, deleted"
+}

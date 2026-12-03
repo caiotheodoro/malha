@@ -1,0 +1,222 @@
+{
+ "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
+ "decision": "D080",
+ "tier": "full",
+ "commit": "4a2db80b694dd805957937721182a8b0f09c7719",
+ "content_tree_sha256": "c34746705a1ab16cb657c4bcf81c48ab9ee4ecb50763b2010abbd8057b5a2c24",
+ "content_tree_excludes": "results/ci/",
+ "tree_clean_before": true,
+ "tree_clean_after": true,
+ "changed_by_validation": [],
+ "runner": "github-actions",
+ "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+ "cpu_count": 4,
+ "tmpdir": "inherited",
+ "omp_thread_limit": null,
+ "tools": {
+  "uv": "uv 0.13.12 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.12.16",
+  "tesseract": "tesseract 5.5.5",
+  "pdflatex": "pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)",
+  "tectonic": null
+ },
+ "frozen_base": {
+  "ref": "hillclimb/w9-integrated-malha",
+  "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d",
+  "role": "previous_integrated_head",
+  "source": "results/provenance/frozen_bases.json",
+  "source_sha256": "676dd1a121fa570e5efd9fd66dfe5005ed6b38e5edf5e9adcf20c97c80bbde89",
+  "chain": [
+   {
+    "ref": "v22-exploratory-snapshot",
+    "wave": null,
+    "commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916"
+   },
+   {
+    "ref": "hillclimb/w1-integrated-malha",
+    "wave": 1,
+    "commit": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d"
+   },
+   {
+    "ref": "hillclimb/w2-integrated-malha",
+    "wave": 2,
+    "commit": "228bb9ba1f6188eb448eed162196e152d4835141"
+   },
+   {
+    "ref": "hillclimb/w3-integrated-malha",
+    "wave": 3,
+    "commit": "556a5f2300a080e75dabcd0ddef6829dfb1ccc2b"
+   },
+   {
+    "ref": "hillclimb/w4-integrated-malha",
+    "wave": 4,
+    "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+   },
+   {
+    "ref": "hillclimb/w5-integrated-malha",
+    "wave": 5,
+    "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3"
+   },
+   {
+    "ref": "hillclimb/w6-integrated-malha",
+    "wave": 6,
+    "commit": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d"
+   },
+   {
+    "ref": "hillclimb/w7-integrated-malha",
+    "wave": 7,
+    "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
+   },
+   {
+    "ref": "hillclimb/w8-integrated-malha",
+    "wave": 8,
+    "commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d"
+   },
+   {
+    "ref": "hillclimb/w9-integrated-malha",
+    "wave": 9,
+    "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": "lint",
+   "command": "make lint",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "test",
+   "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+   "status": "failed",
+   "exit_code": 1,
+   "seconds": 950,
+   "log_tail": [
+    "    - `tests.test_prereg_v3_owner_package::test_preflight_refuses_a_source_whose_tag_is_another_object` in `commit_base_tags`: the public ref that holds two files of the closure is not fetched here",
+    "    ",
+    "    Limits of this record:",
+    "    ",
+    "    - Only the tests reached by a site of the replayed causes were run: this is not a validation run and says nothing about the other tests, those of the other clone-axis causes included.",
+    "    - The interpreter is the one the replay was given, not the locked one of the receipts; a skip under the clone axis does not depend on it, a pass or a failure may.",
+    "    - The stand-in remote has the branches of the last fetch. A branch deleted from or added to the remote since is not seen.",
+    "    - Run with Python 3.15.2, pytest 9.2.0, git version 2.56.0.",
+    "    ",
+    "    ## What this does not say",
+    "    ",
+    "    - `plain_clone` has no receipt to compare with: the independent verifier's run left none. The replay shows what such a clone skips; it is not that run.",
+    "    - A skipped test is a check that did not run in that clone. The replay does not make the local receipt run it; a hosted receipt of the same contents did.",
+    "    - The hosted jobs were not rerun and GitHub was not read.",
+    "2 failed, 1844 passed in 949.43s (0:15:49)"
+   ],
+   "tests": {
+    "collected": 1846,
+    "passed": 1844,
+    "failed": [
+     "tests.test_skip_profile::test_the_gate_holds_here",
+     "tests.test_skip_profile::test_the_rendering_is_generated_and_types_no_figure"
+    ],
+    "errors": [],
+    "skipped": [],
+    "messages": {
+     "tests.test_skip_profile::test_the_gate_holds_here": "AssertionError: assert ['results/ci/...file-render)'] == []\n  \n  Left contains one more item: 'results/ci/skip_profile/README.md: not the rendering of the records and receipts (make skip-profile-render)'\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n  - []\n  + [\n  +     'results/ci/skip_profile/README.md: not the rendering of the records and '\n  +     'receipts (make skip-profil",
+     "tests.test_skip_profile::test_the_rendering_is_generated_and_types_no_figure": "AssertionError: assert '# Skips by k...s not read.\\n' == '# Skips by k...s not read.\\n'\n  \n  Skipping 2100 identical leading characters in diff, use -v to show\n  - esults/ci/w9/github_actions_full_receipt.json` | github-actions | `hosted` | 0 | 0 | `hosted_checkout` | 0 | yes |\n  ?          ---\n  + esults/ci/github_actions_full_receipt.json` | github-actions | `hosted` | 0 | 0 | `hosted_checkout` "
+    }
+   }
+  },
+  {
+   "step": "privacy_gate",
+   "command": "make privacy-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 22
+  },
+  {
+   "step": "provenance_gate",
+   "command": "make provenance-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 9
+  },
+  {
+   "step": "frozen_gate",
+   "command": "make frozen-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 1
+  },
+  {
+   "step": "repro_v22",
+   "command": "make repro-v22",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 451
+  },
+  {
+   "step": "repro_pool_sample",
+   "command": "make repro-pool",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 26
+  },
+  {
+   "step": "export_check",
+   "command": "make export-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 23
+  },
+  {
+   "step": "realism_check",
+   "command": "make realism-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 240
+  },
+  {
+   "step": "missing_cells_plan_check",
+   "command": "uv run python scripts/v22_missing_cells.py plan --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "missing_cells_backtest_check",
+   "command": "uv run python scripts/v22_missing_cells_backtest.py --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "ci_final_head_check",
+   "command": "make ci-final-head-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "arxiv_check",
+   "command": "make arxiv-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 13
+  },
+  {
+   "step": "paper_preflight_check",
+   "command": "make paper-preflight-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 3
+  }
+ ],
+ "failing_tests": [
+  "tests.test_skip_profile::test_the_gate_holds_here",
+  "tests.test_skip_profile::test_the_rendering_is_generated_and_types_no_figure"
+ ],
+ "skipped_tests": [],
+ "steps_not_passed": [
+  "test"
+ ],
+ "all_steps_passed": false
+}

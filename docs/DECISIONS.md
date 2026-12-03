@@ -11309,7 +11309,7 @@ for an unarchived earlier wave then fails for wave 10 and every later wave.
 To restore the five literals, join the string pieces; the privacy gate then
 fails. Every reversal outside `results/ci/` restarts the D107 order.
 
-## D166 (wave-11 lane `closure-stopped-calls-ledger-hardening`) — POST HOC: the closing ledger is held to its own history, failed evidence to the bytes its row names, and a call that is killed becomes a row written by the next call; each way a stop could be taken back or never written is reproduced in a scratch repository; the wave-9 and wave-10 ledgers and outcomes are not touched (2026-12-03)
+## D169 (wave-11 lane `closure-stopped-calls-ledger-hardening`) — POST HOC: the closing ledger is held to its own history, failed evidence to the bytes its row names, and a call that is killed becomes a row written by the next call; each way a stop could be taken back or never written is reproduced in a scratch repository; the wave-9 and wave-10 ledgers and outcomes are not touched (2026-12-03)
 
 Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
 no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

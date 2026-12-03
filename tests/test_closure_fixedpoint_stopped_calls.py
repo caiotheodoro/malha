@@ -471,7 +471,7 @@ def test_the_committed_ledgers_hold_under_the_new_checks_and_render_to_the_commi
 
 def test_the_runbook_and_the_script_say_what_is_and_is_not_a_row():
     doc = (ROOT / "docs/CLOSURE_FIXEDPOINT_RUNBOOK.md").read_text()
-    for needle in ("interrupted", "state_read", "Earlier receipt sets", "is not a prefix", "D166"):
+    for needle in ("interrupted", "state_read", "Earlier receipt sets", "is not a prefix", "D169"):
         assert needle in doc, needle
     assert fx.STOP_KINDS == ("refused", "not_holding_after_run", "interrupted")
     assert set(fx.BEFORE_WALK) == {"guards", "ledger", "report", "walk"}  # unchanged: no row there

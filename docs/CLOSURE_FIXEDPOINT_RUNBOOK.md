@@ -163,7 +163,7 @@ program file changed by something else is refused, not reloaded. The consistency
 does not cover origin moving between two reads. A stop row needs the lease, so a
 refused second session leaves no trace.
 
-## What a later commit or a dead call cannot take back (D166, wave-11 lane `closure-stopped-calls-ledger-hardening`)
+## What a later commit or a dead call cannot take back (D169, wave-11 lane `closure-stopped-calls-ledger-hardening`)
 
 Post hoc, and shown in scratch repositories only (`tests/test_closure_fixedpoint_stopped_calls.py`);
 no closing run was made with it. Each line is an attack the script as D155 left it let

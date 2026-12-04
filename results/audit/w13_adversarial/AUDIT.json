@@ -156,7 +156,7 @@
   "names_held_by_more_than_one_artifact": [
    "validation-receipt-full-d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
   ],
-  "observation_sha256": "0d758708a5af06d2ac6e4fc1c0f8722c4f9324446627fbdd4bf98fab3d4a3351",
+  "observation_sha256": "c63686f5182205dcddfb8d4243fe630a2d6315466734ba5b6a15affa868303fe",
   "files_of_the_audited_head_that_name_the_run": []
  },
  "closing_order_and_the_census": {
@@ -178,9 +178,10 @@
   ],
   "not_read_now": [
    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-   "migration/revenue_field_no_adoption/",
-   "results/ci/"
+   "migration/revenue_field_no_adoption/"
   ],
+  "not_counted_prefix_at_the_audited_head": null,
+  "not_counted_prefix_now": "results/ci/",
   "receipt_order": {
    "receipts": [
     {
@@ -259,7 +260,7 @@
   "sentence_at_the_audited_head": "without the date-format class it is not cheaper (post hoc)",
   "at_the_audited_head": true,
   "in_the_readme_now": false,
-  "sentence_held": "on the semantically reworded classes it finds 20 of 45 defects, without the date-format class the contrast is not resolved, with the mean against the agent (post hoc)",
+  "sentence_held": "on the semantically reworded classes it finds 20 of 45 defects, without the date-format class the contrast is not resolved in either direction",
   "held_sentence_in_the_readme_now": true,
   "held_by": "scripts/w12_adversarial_audit.py (prose_problems)",
   "left_as_written": "CITATION.cff, .zenodo.json, paper/blog.md and paper/malha.tex say `is not cheaper` of the same slice; the paper states the interval beside it. A change there needs the PDFs, the arXiv manifest and the release metadata rebuilt"

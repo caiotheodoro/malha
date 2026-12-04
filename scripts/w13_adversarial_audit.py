@@ -261,6 +261,10 @@ def closure_section(root: Path = ROOT) -> dict:
         "prose_suffixes": list(dp.PROSE_SUFFIXES),
         "not_read_at_the_audited_head": old.get("not_read"),
         "not_read_now": now.get("not_read"),
+        # D205 (the dedicated lane, taken at the integration, D211) keeps `not_read` as it was
+        # and states the layer as a prefix that is read and not counted
+        "not_counted_prefix_at_the_audited_head": (old.get("not_counted") or {}).get("prefix"),
+        "not_counted_prefix_now": (now.get("not_counted") or {}).get("prefix"),
         "receipt_order": receipt_order_section(root),
         "the_census_reads_the_layer_now": any(f.startswith(LAYER + "/") for f in dp._prose_files()),
         "what_this_does_not_hold": "a prose file a later commit adds outside the layer moves the count "
@@ -526,6 +530,8 @@ def render(rec: dict) -> str:
           f"{_codes(c['prose_files_added_under_the_layer_after_it'])}."), "",
           f"- not read by the census at the audited head: {_codes(c['not_read_at_the_audited_head'])}",
           f"- not read now: {_codes(c['not_read_now'])}",
+          f"- prefix read and not counted at the audited head: `{c['not_counted_prefix_at_the_audited_head']}`; "
+          f"now: `{c['not_counted_prefix_now']}`",
           f"- the census reads the layer now: {_yn(c['the_census_reads_the_layer_now'])}",
           f"- not held: {c['what_this_does_not_hold']}", "",
           "The tracked receipts of the audited head, and what changed after the commit each names:", ""]

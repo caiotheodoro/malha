@@ -80,7 +80,10 @@ def test_a_stored_final_head_run_that_was_rerun_needs_its_attempts(tmp_path):
 def test_the_census_does_not_read_the_layer_the_closing_order_writes():
     c = au.closure_section()
     assert c["the_census_reads_the_layer_now"] is False
-    assert au.LAYER + "/" in c["not_read_now"] and au.LAYER + "/" not in c["not_read_at_the_audited_head"]
+    # the census of the merged tree is D205's: the layer is a prefix that is read and not counted
+    # (D211); `not_read` is as it was at the audited head
+    assert c["not_counted_prefix_now"] == au.LAYER + "/" and c["not_counted_prefix_at_the_audited_head"] is None
+    assert au.LAYER + "/" not in c["not_read_at_the_audited_head"]
     # what the verifier found, from git: the order added prose under the layer after the record was built
     assert c["prose_files_added_under_the_layer_after_it"]
     assert all(f.startswith(au.LAYER + "/") for f in c["prose_files_added_under_the_layer_after_it"])

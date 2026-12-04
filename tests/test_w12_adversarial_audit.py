@@ -88,11 +88,9 @@ def test_the_readme_sentence_about_the_semantic_classes_is_held_to_the_split():
     s = copy.deepcopy(SPLIT)
     s["contrasts"]["without_surface_form_class"]["decision"] = "supported_direction"
     assert any("without the date-format class" in b for b in au.prose_problems(README, LLMS, s, CROSS))
-    # wave 14: the sentence says "not resolved, with the mean against the agent"; a mean on the
-    # agent's side, or a slice resolved against the agent, is another sentence too
-    s = copy.deepcopy(SPLIT)
-    s["contrasts"]["without_surface_form_class"]["point"] = 1.0
-    assert any("without the date-format class" in b for b in au.prose_problems(README, LLMS, s, CROSS))
+    # wave 14: a slice resolved against the agent is another sentence too. The sign of the mean
+    # is held by scripts/h5_first_read_wording.py (D206) and its own tests, not by this audit
+    # (D211: the sentence of the merged tree is D206's)
     s = copy.deepcopy(SPLIT)
     s["contrasts"]["without_surface_form_class"]["decision"] = "opposite_direction"
     assert any("without the date-format class" in b for b in au.prose_problems(README, LLMS, s, CROSS))

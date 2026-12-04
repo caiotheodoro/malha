@@ -134,7 +134,7 @@ Entries that left the work tree changed (the tree was put back before the next e
 
 ## 3. Pins (P)
 
-`git grep -l -F <sha256 of the file as committed>` over the tracked tree; a file listed holds the hash of the file as it is now, so its check refuses or its record is stale once the option changes the file. docs/DECISIONS.md, which every option appends to, is not searched: every dated entry changes it.
+`git grep -l -F <sha256 of the file as committed>` over the tracked tree; a file listed holds the hash of the file as it is now, so its check refuses or its record is stale once the option changes the file. docs/DECISIONS.md, which every option appends to, is not searched: every dated entry changes it. results/ci/ is not searched either: a closing order writes there after every lane check has run, and a record that order can stale is the failure the wave-13 verifier reported for another lane.
 
 | Option | File it changes | Tracked files that carry its sha256 now |
 |---|---|---|
@@ -298,3 +298,5 @@ The drafted engine adds exactly the D198 payload: False. Rules it adds beyond th
 - a build of record under P_patch (D174 part J ran one in its clone)
 - that a real owner entry passes the gates: the scratch entries carry the lines `entry-lines` prints, the UTC day of the build and a reversal clause
 - `execute` in this tree: there is no owner decision
+- a repair of what the readings found (the test that applies a draft once an owner file names it, the gate that reads a reverted commit as a touch, the test a taken-back decision leaves failing): no test, check or gate is edited by this lane
+- the pins outside this repository's tracked files and under results/ci/; a check that recomputes a hash without storing it is not found by a search for the hash

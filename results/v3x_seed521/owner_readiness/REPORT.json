@@ -993,7 +993,7 @@
     "tracked_files_that_pin_a_changed_file": []
    }
   },
-  "what": "`git grep -l -F <sha256 of the file as committed>` over the tracked tree; a file listed holds the hash of the file as it is now, so its check refuses or its record is stale once the option changes the file. docs/DECISIONS.md, which every option appends to, is not searched: every dated entry changes it"
+  "what": "`git grep -l -F <sha256 of the file as committed>` over the tracked tree; a file listed holds the hash of the file as it is now, so its check refuses or its record is stale once the option changes the file. docs/DECISIONS.md, which every option appends to, is not searched: every dated entry changes it. results/ci/ is not searched either: a closing order writes there after every lane check has run, and a record that order can stale is the failure the wave-13 verifier reported for another lane"
  },
  "W_walk": {
   "battery": {
@@ -2710,7 +2710,9 @@
   "the drafted engine on any world but the two D198 priced; mild_scan and noisy_scan; any agent; a price of the second finding on committed rows",
   "a build of record under P_patch (D174 part J ran one in its clone)",
   "that a real owner entry passes the gates: the scratch entries carry the lines `entry-lines` prints, the UTC day of the build and a reversal clause",
-  "`execute` in this tree: there is no owner decision"
+  "`execute` in this tree: there is no owner decision",
+  "a repair of what the readings found (the test that applies a draft once an owner file names it, the gate that reads a reverted commit as a touch, the test a taken-back decision leaves failing): no test, check or gate is edited by this lane",
+  "the pins outside this repository's tracked files and under results/ci/; a check that recomputes a hash without storing it is not found by a search for the hash"
  ],
  "protocol": {
   "file": "results/v3x_seed521/owner_readiness/PROTOCOL.json",

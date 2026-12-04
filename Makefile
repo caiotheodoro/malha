@@ -619,13 +619,13 @@ w12-adversarial-audit:  ## D199: rebuild the audit of the wave-12 integrated hea
 w12-adversarial-audit-check:  ## D199: write nothing; fails on a conflict marker line the audited head did not hold, on an H5 sentence the artifacts no longer say, and on a record that is not its rendering (also in the test suite)
 	@uv run python scripts/w12_adversarial_audit.py check
 
-w13-adversarial-audit:  ## D201: rebuild the audit of the wave-13 integrated head from git, committed artifacts and the stored observation of its hosted run (every attempt, the artifacts held twice under one name, the census and the closing order, the README sentence of the slice without the date-format class, the probes); writes results/audit/w13_adversarial/AUDIT.json and AUDIT.md, no network
+w13-adversarial-audit:  ## D210: rebuild the audit of the wave-13 integrated head from git, committed artifacts and the stored observation of its hosted run (every attempt, the artifacts held twice under one name, the census and the closing order, the README sentence of the slice without the date-format class, the probes); writes results/audit/w13_adversarial/AUDIT.json and AUDIT.md, no network
 	@uv run python scripts/w13_adversarial_audit.py build --write
 
-w13-adversarial-audit-check:  ## D201: write nothing; fails on a stored final-head run that was re-run and whose attempts are in no file, on a census that reads results/ci/ again, on the README sentence the field does not say, on a probe refused at the record and accepted now, and on a record that is not its rendering (also in the test suite)
+w13-adversarial-audit-check:  ## D210: write nothing; fails on a stored final-head run that was re-run and whose attempts are in no file, on a census that reads results/ci/ again, on the README sentence the field does not say, on a probe refused at the record and accepted now, and on a record that is not its rendering (also in the test suite)
 	@uv run python scripts/w13_adversarial_audit.py check
 
-w13-unaggregated-checks: final-head-local-check final-head-export-rehearsal-check repro-pool-env-check repro-pool-controls fp-adjudication-absence-check revenue-field-deepening-check revenue-field-no-adoption w12-adversarial-audit-check w13-adversarial-audit-check  ## D201: the lane checks the wave-13 verifier found in no aggregate gate (not blocking, 7), as one target; in no tier and not in make validate (minutes: the deepening check rebuilds)
+w13-unaggregated-checks: final-head-local-check final-head-export-rehearsal-check repro-pool-env-check repro-pool-controls fp-adjudication-absence-check revenue-field-deepening-check revenue-field-no-adoption w12-adversarial-audit-check w13-adversarial-audit-check  ## D210: the lane checks the wave-13 verifier found in no aggregate gate (not blocking, 7), as one target; in no tier and not in make validate (minutes: the deepening check rebuilds)
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
 	@uv run python scripts/release_record_ledger.py status

@@ -1,7 +1,7 @@
 {
  "schema": "malha-hosted-run-attempts/1",
  "what": "one workflow run as the GitHub REST API returned it: every attempt, the jobs of each attempt, the jobs the default listing gives, and every artifact with the names in its zip; trimmed to the keys read here. No receipt is stored: an artifact is named by the digest of its zip and of the receipt in it",
- "decision": "D201",
+ "decision": "D210",
  "repository": "caiotheodoro/malha",
  "branch": "hillclimb/w13-integrated-malha",
  "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",

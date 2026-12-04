@@ -1,4 +1,4 @@
-"""The wave-13 integrated head read against its verifier's report (D201, post hoc).
+"""The wave-13 integrated head read against its verifier's report (D210, post hoc).
 
     GITHUB_TOKEN=... uv run python scripts/w13_adversarial_audit.py observe   # network, once; all or nothing
     uv run python scripts/w13_adversarial_audit.py build --write             # the record and its rendering
@@ -59,7 +59,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D201"            # the lane's number; the integration may renumber
+DECISION = "D210"            # the lane's number; the integration may renumber
 LANE = "adversarial-w13-closure-release-audit"
 AUDITED_HEAD = "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
 BRANCH = "hillclimb/w13-integrated-malha"

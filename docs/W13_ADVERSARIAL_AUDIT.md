@@ -1,6 +1,6 @@
 # Wave-13 integrated head: adversarial audit (wave-14 lane `adversarial-w13-closure-release-audit`)
 
-POST HOC. Decision entry: `docs/DECISIONS.md` D201 (the lane's number; an integration
+POST HOC. Decision entry: `docs/DECISIONS.md` D210 (the lane's number; an integration
 may renumber). Audited head: `AUDITED_HEAD` of `scripts/w13_adversarial_audit.py`, the
 head the wave-13 verifier reported on with the verdict ready. Every count and reading
 is in `results/audit/w13_adversarial/AUDIT.md` (generated; `make w13-adversarial-audit`,

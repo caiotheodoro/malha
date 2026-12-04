@@ -370,7 +370,7 @@
  ],
  "observation": {
   "file": "results/ci/run_attempts/w13/attempts_observation.json",
-  "sha256": "c6d7092340773de19e13af339d9e30ca567f05def17e95fccd9fd6aa58ab86cf",
+  "sha256": "821b404777c5eb6d3870654c7adc5508a7f8211977cc7bf87bc3e68131ede9df",
   "observed_at_utc": "2026-12-04T02:06:27Z",
   "remote_head_of_branch_at_observation": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
  }

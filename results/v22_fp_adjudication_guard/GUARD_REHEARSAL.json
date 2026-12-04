@@ -1,0 +1,534 @@
+{
+ "answered": {
+  "B02": [
+   "R20",
+   "R21",
+   "R22",
+   "R23"
+  ],
+  "M02": [
+   "R01",
+   "R02",
+   "R03",
+   "R04"
+  ],
+  "M08": [
+   "R05",
+   "R06",
+   "R07",
+   "R08",
+   "R09",
+   "R10",
+   "R11",
+   "R12",
+   "R13"
+  ],
+  "M11": [
+   "R14",
+   "R15",
+   "R16",
+   "R17",
+   "R18",
+   "R19"
+  ]
+ },
+ "commands": [
+  {
+   "command": "scratch --out $T",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "import --root $T/review --role first --archive $T/first.tar --sha256 $(cat $T/first.sha256)",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "import --root $T/review --role second --archive $T/second.tar --sha256 $(cat $T/second.sha256)",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "lock --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "open --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "issue --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "cp -r $T/review $T/empty",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "cp -r $T/review $T/left",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "settle --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "close --root $T/review --dry-run",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "audit --root $T/review",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "withdraw --root $T/review --reason adjudicator_did_not_return",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "audit --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "fill --root $T/review --out $T/late.csv",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "apply --root $T/review --filled $T/late.csv",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "close --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "seal --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "verify --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "reveal --root $T/review",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "fill --root $T/empty --out $T/empty.csv --leave-open 33",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "apply --root $T/empty --filled $T/empty.csv --dry-run",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "apply --root $T/empty --filled $T/empty.csv",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "take-back --root $T/empty --dry-run",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "withdraw --root $T/empty --reason adjudicator_declined",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "verify --root $T/empty",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "withdraw --root $T/left --reason adjudicator_unavailable",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "settle --root $T/left --leave-across-open",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "close --root $T/left --dry-run",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "close --root $T/left",
+   "exit": 1,
+   "expected_exit": 1,
+   "ok": true
+  },
+  {
+   "command": "close --root $T/left --policy leave",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "seal --root $T/left",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "verify --root $T/left",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  },
+  {
+   "command": "audit --root $T/left --policy leave",
+   "exit": 0,
+   "expected_exit": 0,
+   "ok": true
+  }
+ ],
+ "decision": "D201",
+ "evidential_status": "exploratory",
+ "findings_of_d196": [
+  "M02",
+  "M08",
+  "M11",
+  "B02"
+ ],
+ "generated_by": "scripts/fp_adjudication_guard.py",
+ "holds_a_code_or_an_item": false,
+ "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "kind": "adjudication_guard_rehearsal",
+ "label_on_every_filled_row": "DRY RUN placeholder written by scripts/fp_adjudication_rehearsal.py; not a verdict, not a review, no person judged anything",
+ "n_items_on_the_placeholder_sheet": 33,
+ "not_prevented": [
+  "R04",
+  "R06",
+  "R13",
+  "R19",
+  "R23"
+ ],
+ "ok": true,
+ "placeholder_ids": [
+  "dryrun_first",
+  "dryrun_second",
+  "dryrun_third"
+ ],
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "rows": [
+  {
+   "answers": "M02",
+   "group": "unreturned",
+   "id": "R01",
+   "ok": true,
+   "what": "the two raters settle everything while the sheet is out and was not withdrawn: the guarded closure is refused (G01) with and without writing, and no file of the review changes"
+  },
+  {
+   "answers": "M02",
+   "group": "unreturned",
+   "id": "R02",
+   "ok": true,
+   "what": "the audit of the open review names the gap, says a command still repairs it, and writes nothing"
+  },
+  {
+   "answers": "M02",
+   "group": "unreturned",
+   "id": "R03",
+   "ok": true,
+   "what": "after the withdrawal the guarded closure is written, both trails verify, the audit refuses nothing and the reveal counts nothing"
+  },
+  {
+   "answers": "M02",
+   "group": "unreturned",
+   "id": "R04",
+   "ok": true,
+   "what": "NOT PREVENTED: the closure of D116 called directly, without the guard, is still written over the unreturned sheet. The audit of that closed review names it (G01), says no command repairs it, and the trail does not verify here"
+  },
+  {
+   "answers": "M08",
+   "group": "late_file",
+   "id": "R05",
+   "ok": true,
+   "what": "the guarded import refuses a file that arrives after the withdrawal (N10) with and without writing, and no file of the review changes"
+  },
+  {
+   "answers": "M08",
+   "group": "late_file",
+   "id": "R06",
+   "ok": true,
+   "what": "NOT PREVENTED: `adj-apply` of D172 called directly, without the guard, still applies the late file. The audit names it (G02) and says a command still repairs it"
+  },
+  {
+   "answers": "M08",
+   "group": "late_file",
+   "id": "R07",
+   "ok": true,
+   "what": "with the late file in the worksheet the guarded closure is refused (G02) with and without writing"
+  },
+  {
+   "answers": "M08",
+   "group": "late_file",
+   "id": "R08",
+   "ok": true,
+   "what": "a dry run of the take-back accepts, names how many items it would take back and writes nothing"
+  },
+  {
+   "answers": "M08",
+   "group": "late_file",
+   "id": "R09",
+   "ok": true,
+   "what": "the take-back writes its record and one trail entry, leaves the adjudicator's file in place, and the worksheet is byte for byte what it was at the withdrawal"
+  },
+  {
+   "answers": "M08",
+   "group": "late_file",
+   "id": "R10",
+   "ok": true,
+   "what": "the open review then verifies here and the audit refuses nothing for the sheet; `verify` of D172, D181 and D196, which know no take-back, do not pass it"
+  },
+  {
+   "answers": "M08",
+   "group": "late_file",
+   "id": "R11",
+   "ok": true,
+   "what": "a second file, and the same file again, are refused after the take-back (N10)"
+  },
+  {
+   "answers": "M08",
+   "group": "late_file",
+   "id": "R12",
+   "ok": true,
+   "what": "settled by the two raters, the guarded closure is written, both trails verify, no row is resolved by a third person and the reveal counts nothing"
+  },
+  {
+   "answers": "M08",
+   "group": "late_file",
+   "id": "R13",
+   "ok": true,
+   "what": "NOT PREVENTED: the closure of D116 called directly over a late file that was not taken back is written. The audit names it (G02) and says no command repairs it; the take-back is refused after the closure (U03)"
+  },
+  {
+   "expected_check": "U02",
+   "group": "take_back_refused",
+   "id": "U-A",
+   "ok": true,
+   "what": "a file applied to a sheet that was not withdrawn: that is the reversal of D181"
+  },
+  {
+   "expected_check": "U02",
+   "group": "take_back_refused",
+   "id": "U-B",
+   "ok": true,
+   "what": "a withdrawn sheet with no file applied"
+  },
+  {
+   "expected_check": "U02",
+   "group": "take_back_refused",
+   "id": "U-C",
+   "ok": true,
+   "what": "taken back already"
+  },
+  {
+   "expected_check": "U05",
+   "group": "take_back_refused",
+   "id": "U-D",
+   "ok": true,
+   "what": "an adjudicator the owner did not name"
+  },
+  {
+   "expected_check": "U06",
+   "group": "take_back_refused",
+   "id": "U-E",
+   "ok": true,
+   "what": "a date before the import"
+  },
+  {
+   "expected_check": "U07",
+   "group": "take_back_refused",
+   "id": "U-F",
+   "ok": true,
+   "what": "the adjudicator's file changed since it was applied"
+  },
+  {
+   "expected_check": "U07",
+   "group": "take_back_refused",
+   "id": "U-G",
+   "ok": true,
+   "what": "the withdrawal's record removed"
+  },
+  {
+   "expected_check": "U0",
+   "group": "take_back_refused",
+   "id": "U-H",
+   "ok": true,
+   "what": "the adjudication trail removed"
+  },
+  {
+   "group": "take_back_altered",
+   "id": "X-A",
+   "ok": true,
+   "what": "the closed review: the take-back's record removed"
+  },
+  {
+   "group": "take_back_altered",
+   "id": "X-B",
+   "ok": true,
+   "what": "the closed review: the take-back's record changed"
+  },
+  {
+   "group": "take_back_altered",
+   "id": "X-C",
+   "ok": true,
+   "what": "the closed review: the take-back cut out of the trail"
+  },
+  {
+   "group": "take_back_altered",
+   "id": "X-D",
+   "ok": true,
+   "what": "the closed review: the adjudicator's file removed"
+  },
+  {
+   "answers": "M11",
+   "group": "policy",
+   "id": "R14",
+   "ok": true,
+   "what": "what the withdrawn sheet listed is left unresolved by the raters: under the owner's policy `adjudicate` the guarded closure is refused (G03) with and without writing"
+  },
+  {
+   "answers": "M11",
+   "group": "policy",
+   "id": "R15",
+   "ok": true,
+   "what": "under the policy `leave` the same review is closed, both trails verify and the audit refuses nothing"
+  },
+  {
+   "answers": "M11",
+   "group": "policy",
+   "id": "R16",
+   "ok": true,
+   "what": "the same closed review read under `adjudicate`: the audit names the departure (G03) and says no command repairs it"
+  },
+  {
+   "answers": "M11",
+   "group": "policy",
+   "id": "R17",
+   "ok": true,
+   "what": "cells left empty by the adjudicator and then by the raters: the import is accepted, and the guarded closure is refused under `adjudicate` (G03)"
+  },
+  {
+   "answers": "M11",
+   "group": "policy",
+   "id": "R18",
+   "ok": true,
+   "what": "with no owner's decision to read, the policy is not evaluated: the closure is not refused for it and the notice says so"
+  },
+  {
+   "answers": "M11",
+   "group": "policy",
+   "id": "R19",
+   "ok": true,
+   "what": "NOT PREVENTED: the closure of D116 called directly, without the guard, is still written with items open under `adjudicate`; the audit names it (G03)"
+  },
+  {
+   "answers": "B02",
+   "group": "empty_file",
+   "id": "R20",
+   "ok": true,
+   "what": "the guarded import refuses a file with every cell empty (G04) with and without writing; no file of the adjudicator is in place and the trail holds the issue alone"
+  },
+  {
+   "answers": "B02",
+   "group": "empty_file",
+   "id": "R21",
+   "ok": true,
+   "what": "the sheet is not used up by the refused file: a file with answers is applied afterwards, or the sheet is withdrawn with a reason"
+  },
+  {
+   "answers": "B02",
+   "group": "empty_file",
+   "id": "R22",
+   "ok": true,
+   "what": "a file with one cell answered is applied as it is"
+  },
+  {
+   "answers": "B02",
+   "group": "empty_file",
+   "id": "R23",
+   "ok": true,
+   "what": "NOT PREVENTED: `adj-apply` of D172 called directly still applies the empty file and uses the sheet up. The audit says so in a notice (it does not stop a closure) and the reversal of D181 takes it back"
+  },
+  {
+   "group": "rollback",
+   "id": "R24",
+   "ok": true,
+   "what": "the audit, the verification, the reveal and a dry run of the closure write nothing in a closed review"
+  },
+  {
+   "group": "rollback",
+   "id": "R25",
+   "ok": true,
+   "what": "the review returned whole to the state after the withdrawal and walked again (late file, take-back, settle, close, seal) ends in the same files as the first walk"
+  },
+  {
+   "group": "rollback",
+   "id": "R26",
+   "ok": true,
+   "what": "in the ledger of D196 the late import and the take-back are receipts of their own (`apply`, `revert`) and the chain is whole; the review returned to the state with the late file applied is told from it (C05)"
+  },
+  {
+   "group": "repository",
+   "id": "Z01",
+   "ok": true,
+   "what": "the repository's verdict, reconciliation and guess directories are as they were, and `verify` says not_started"
+  }
+ ],
+ "schema": "malha-v22-fp-adjudication-guard-1",
+ "status": "post_hoc",
+ "what": "the four gaps D196 recorded in the adjudication tools, each walked on placeholder codes against the guarded closure and import, the take-back and the audit. Says nothing about any claim, arm or model",
+ "written_in": "a temporary directory, deleted"
+}

@@ -78,6 +78,11 @@ What the lanes' evidence is and is not, as each states it:
 - `scripts/lane_check_tier.py`: rows for the targets of the other lanes.
 - The two changed assertions of lane 10's tests and the two fields its
   audit gained.
+- Tests: those of the closing order and of the slot name wave 14 as the
+  open wave; the hand-over test reads the archived wave; the D207 paragraph
+  and the no-docker step of the D201 test (D211 says what failed and why).
+  `tests/test_closing_record_pushed_head.py` fails until the `pushed` step
+  of the order writes the entry of wave 14, and is not edited.
 - Rebuilt once by their own programs: the decision-range macro and tag
   statement, the PDFs, the arXiv manifest and preflight, the
   claim-readability record, the record of run attempts, the D210 audit, the

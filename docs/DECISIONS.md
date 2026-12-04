@@ -15936,8 +15936,13 @@ the generated files each lane entry names.
   wrote, not in the plan. The test now asserts step 3 against the files in
   `results/ci/`; that is a change outside `results/ci/`, so the receipts of
   walk 1 are about other contents and the order is walked again from this
-  commit. The red row of `bed9eee6739e` is stored as a bundle under
-  `results/ci/final_head_local/`. Before walk 1 one call of
+  commit. The red row of `bed9eee6739e` is exported as a bundle and carried
+  under `refs/malha/final-head-local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb`
+  on origin (D203), not in the tree: stored under
+  `results/ci/final_head_local/` it makes `make final-head-export-rehearsal-check`
+  fail, because one control of the D192 rehearsal (a local row that exited 1
+  and still says green) changes nothing in a row that is already red. That
+  control is not repaired here. Before walk 1 one call of
   `make closure-run` (the runbook without the ledger) was started by
   mistake and killed inside step `index`; it committed nothing, the files
   it left under `release/` were restored from HEAD, and it is in no ledger

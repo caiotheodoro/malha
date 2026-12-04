@@ -132,7 +132,7 @@ def test_a_field_that_reads_otherwise_fails_its_clause(clause):
 def test_the_cross_paragraph_types_no_figure_and_the_files_must_carry_it():
     para = au.cross_paragraph(README)
     assert para and au.CROSS_PATH in para and "post hoc" in para
-    # D201: the paper and the blog carry the qualification, so "not in the paper" is no longer what the
+    # D207: the paper and the blog carry the qualification, so "not in the paper" is no longer what the
     # paragraph says; scripts/h5_wording_qualification.py holds the clause that replaced it
     assert "not in the paper" not in para and "the paper and the blog carry the same qualification" in para
     without = README.replace(para, "")

@@ -14849,7 +14849,7 @@ the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
 
-## D201 (wave-14 lane `paper-blog-not-wording-qualification`) — POST HOC: the "date format, not wording" sentences of the paper, the blog and the handoff take the qualification D199 gave only the README and `llms.txt`; every such sentence of five files is listed with what qualifies it and an unlisted one is refused; the PDFs are rebuilt from the changed source; no figure of the cross is typed and no registered reading moves (2026-12-04)
+## D207 (wave-14 lane `paper-blog-not-wording-qualification`) — POST HOC: the "date format, not wording" sentences of the paper, the blog and the handoff take the qualification D199 gave only the README and `llms.txt`; every such sentence of five files is listed with what qualifies it and an unlisted one is refused; the PDFs are rebuilt from the changed source; no figure of the cross is typed and no registered reading moves (2026-12-04)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

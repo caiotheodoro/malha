@@ -25,7 +25,7 @@ Checks: 52 pass, 0 fail, 11 observations (an observation gates nothing).
 | pass | citations: every \cite key is in refs.bib and every entry is cited | `{"cited": 19, "entries": 19, "missing": [], "uncited": []}` |
 | pass | .zenodo.json references are the entries of refs.bib (author, title, venue, year), in order; regenerate with --write-zenodo | `{"differ": [], "entries": 19}` |
 | pass | .zenodo.json related_identifiers cite the arXiv identifiers of refs.bib | `{"only_bib": [], "only_zenodo": [], "refs_bib": 11, "zenodo": 11}` |
-| pass | decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md | `{"decisions_md": "D201", "paper": "D201"}` |
+| pass | decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md | `{"decisions_md": "D207", "paper": "D207"}` |
 | pass | arXiv abstract field: CITATION.cff abstract fits 1920 characters | `{"characters": 1434}` |
 | pass | PDF Info: Title and Author equal the source | `{"Author": "Caio Theodoro, Matheus Theodoro", "Title": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment"}` |
 | note | arXiv abstract field: the paper's own abstract, measured against 1920 characters (it does not fit; the field needs the shorter abstract) | `{"characters_about": 6263, "fits": false}` |

@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D201",
-        "paper": "D201"
+        "decisions_md": "D207",
+        "paper": "D207"
       },
       "group": "metadata",
       "status": "pass"

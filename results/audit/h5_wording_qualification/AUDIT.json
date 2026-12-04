@@ -1,6 +1,6 @@
 {
  "closes": "non-blocking finding 3 of the wave-13 verifier: the paper and the blog carried the `not wording` sentences that D199 qualified only in README.md and llms.txt",
- "decision": "D201",
+ "decision": "D207",
  "facts_read": {
   "advantage_not_measured": true,
   "assumed_level_not_an_arm": true,

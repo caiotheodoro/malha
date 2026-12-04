@@ -1,4 +1,4 @@
-"""The "date format, not wording" sentences and their qualification (D201, post hoc):
+"""The "date format, not wording" sentences and their qualification (D207, post hoc):
 scripts/h5_wording_qualification.py. Reads prose and two committed artifacts; no network, no build.
 """
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """The "date format, not wording" sentences of the first-read files, held to their qualification
-(D201, post hoc; closes non-blocking finding 3 of the wave-13 verifier).
+(D207, post hoc; closes non-blocking finding 3 of the wave-13 verifier).
 
     uv run python scripts/h5_wording_qualification.py build --write   # the record and its rendering
     uv run python scripts/h5_wording_qualification.py check           # write nothing; exit 1 on any failure
@@ -43,7 +43,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D201"            # the lane's number; the integration may renumber
+DECISION = "D207"            # the lane's number; the integration may renumber
 LANE = "paper-blog-not-wording-qualification"
 OUT_DIR = "results/audit/h5_wording_qualification"
 RECORD = f"{OUT_DIR}/AUDIT.json"

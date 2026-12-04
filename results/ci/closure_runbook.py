@@ -462,6 +462,11 @@ VERIFY = (["make", "release-closure-check"], ["make", "ci-receipt-check-all"],
           # that held the last archive, and every record of a later wave was added after it
           ["make", "slot-transition-gate"],
           ["make", "skip-profile-check"],
+          # D202: the check targets added since the wave-12 head that read results/ci/ and
+          # that an experiment saw hold at a receipt commit and at the closed head of one wave
+          # (scripts/lane_check_tier.py); no receipt hashes what they read, and a test of the
+          # tier of D167 does not always run the command
+          ["make", "lane-check-tier-closed"],
           # D178: every receipt names the head or an ancestor of it, states that commit's own
           # hash, and every commit after it changes only the files the order writes; read from
           # the objects of HEAD, before the run of the suite is asked for

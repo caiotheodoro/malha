@@ -22,7 +22,7 @@ summary names every failing and skipped test.
 |---|---|
 | `validate` | the four prerequisites of `make validate`, in order (`tests/test_ci_validate.py` holds the equality) |
 | `repro` | plus `make frozen-gate`, `make repro-v22`, `make repro-pool` |
-| `extended` | plus `make export-check`, `make realism-check`, the two missing-cells `--check` commands, `make ci-final-head-check` (D157) |
+| `extended` | plus `make export-check`, `make realism-check`, the two missing-cells `--check` commands, `make ci-final-head-check` (D157), `make lane-check-tier` (D202: the check targets added since the wave-12 head that open nothing under `results/ci/`; `docs/LANE_CHECK_TIER.md`) |
 | `full` | plus `make arxiv-check` and `make paper-preflight-check` (both compile the paper) |
 
 Why the second job is on another Ubuntu release: the arXiv package hash depends

@@ -14947,3 +14947,102 @@ the `status` rows of `scripts/repro_pool_env.py` and the assertion of
 `tests/test_repro_pool_env.py` from the wave-13 integrated head. Nothing
 registered depends on any of them. The finding about FriBiDi is not undone
 by removing its record.
+
+## D202 (wave-14 lane `aggregate-gate-new-targets`) — POST HOC: every make target added since the wave-12 head gets a row saying where it runs; the checks that open nothing under `results/ci/` become one step of the `extended` tier, the ones that read it and held at a receipt commit and at the closed head of wave 13 become one gate of `closure-verify`, and the rest are worker only with the reason typed; the placement is held to a probe and an experiment, not chosen; the stale D197 check is reproduced as the one that flips and is left outside both tiers until its census stops reading the closing records (2026-12-04)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, not `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md` or a
+`PRE-REGISTRATION` file, and no sealed result input. No agent episode was
+run or rescored, no provider was called, and no registered point, interval,
+decision or status changes. No number in the paper or the README changes.
+No count is typed here; the counts are in the generated files named below.
+This entry answers the wave-13 verifier's non-blocking finding 7 and
+reproduces the mechanism of its finding 1; it does not repair finding 1.
+
+- **What was reported.** The check targets of D192, D193, D196, D197 and
+  D199 were in no aggregate gate (their tests are in the suite), and
+  `make revenue-field-deepening-check` was stale at the closed head with
+  nothing to say so.
+- **Why one aggregate is not the answer.** A receipt is about the tracked
+  tree without `results/ci/` (D080), and the closing order ends with
+  commits that change only that directory. A check that reads
+  `results/ci/` and is a step of a receipt is read as covering a head it
+  did not run on. A check whose committed record the closing writes move,
+  made a gate of `closure-verify`, asks for a repair commit outside
+  `results/ci/`, which restarts the order, whose writes stale it again:
+  the recursion the lane was asked to avoid. So there are two tiers, and
+  a check that fits neither stays outside with its reason.
+- **The table.** `scripts/lane_check_tier.py` holds one row per make
+  target that is not in the Makefile of the wave-12 head
+  (`results/lane_check_tier/TARGETS_AT_BASE.json`, read from git): the
+  entry, the role (check, gate shut by design, builder, tool), where it
+  runs and why. `docs/LANE_CHECK_TIER.md` is its rendering with the
+  records beside each row.
+- **Receipt tier.** `make lane-check-tier`, step `lane_check_tier` of the
+  `extended` tier of `scripts/ci_validate.py` (and so of `full`): the
+  members whose programs opened no file under `results/ci/` under the
+  audit hook of D167 (`results/lane_check_tier/PROBE.json`). It holds
+  checks of D193, D196, D197 and D198. `revenue-field-adoption-gate` is a
+  member with a typed expected exit code of 2: shut by design, and an
+  exit 0 fails the tier.
+- **Closed-head tier.** `make lane-check-tier-closed`, a gate of
+  `make closure-verify` (`results/ci/closure_runbook.py`, `VERIFY`),
+  placed before the gates that run the suite: the members that read
+  `results/ci/` and that
+  `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json` saw
+  hold both at the commit the wave-13 receipts name and at the wave-13
+  closed head, two commits with the same contents outside `results/ci/`.
+  It holds checks of D190, D192 and D199.
+- **Worker only, on purpose.** Builders (they write), tools that need an
+  argument or a property of the machine (`final-head-export*`,
+  `repro-pool-probe`, `repro-pool-receipt`, `repro-pool-status`,
+  `fp-adjudication-absence-commands`), `seed521-blast-radius-build-check`
+  (minutes of rebuilding; its read-only sibling is the member), and
+  `revenue-field-deepening-check`. The last is the only recomputation of
+  the D197 report and fits neither tier as it stands: its probe opened
+  files under `results/ci/`, and the experiment saw it hold at the receipt
+  commit and fail at the closed head, which is the verifier's finding 1
+  reproduced from the two commits. Its row names the receipt tier as the
+  one it wants, and the static gate refuses to leave it outside once a
+  probe of its program opens nothing under `results/ci/`.
+  `fp-adjudication-absence-check` is placed in the suite: the named test
+  runs the same build and compares bytes.
+- **No recursive closure.** The tiers run recipes, not each other. A
+  member is a leaf whose recipe is `uv run python <program>`; an
+  aggregate, a builder, either tier, `validate`, `test`, `closure-verify`
+  and `slot-tier` are refused as members. Neither tier is a prerequisite
+  of `make validate`. The static gate (`make lane-check-tier-check`, also
+  `tests/test_lane_check_tier.py`) runs no member.
+- **Order.** Members run in the order of the table, each to its end; a
+  failing member does not stop the ones after it and the run names every
+  failure. A table the static gate does not accept is refused before any
+  member starts.
+- **Negative controls.** `make lane-check-tier-controls`, on scratch
+  trees, each also a test: the order; no early stop; a shut gate that
+  opens; a receipt member that reads the slot; a closed-head member that
+  flipped or that no experiment saw hold; a target with no row, a row that
+  is no target or was one at the base; a program changed after its probe;
+  an aggregate, a builder or the tier itself as member; a row left outside
+  the tier it wants; the wiring (step missing, gate missing, gate after a
+  suite gate, a recipe that hides the exit code); and that the probe sees
+  a file opened by a child Python process.
+- **What the lane ran.** The probe and the experiment (one process), the
+  static gate, the controls, both tiers once on the lane's tree, and the
+  test files named in the commit message; no broader validation. The
+  receipts in the slot are of commits whose `extended` tier did not have
+  the step; `tests/test_ci_validate.py` already holds a receipt to the
+  step list of its own commit (D157).
+- **Limits.** The probe sees Python processes only, and is held to the
+  bytes of the entry program of a recipe, not of the modules it imports.
+  The experiment is one closed wave. Exit codes in the probe are those of
+  the lane's machine. A `suite` placement is read by a person. A target
+  added by a later lane fails the static gate until it has a row; that is
+  the purpose and a cost to every integration. The edit to
+  `results/ci/closure_runbook.py` is a change under `results/ci/` that is
+  not a closing write, so the closing order is walked again at
+  integration, as for any lane commit.
+
+Reversal clause: revert the commits of this entry. The step leaves the
+`extended` tier, the gate leaves `closure-verify`, and the targets are again
+reached by no aggregate; no record of another entry moves. The reversal
+changes files outside `results/ci/` and so restarts the D107 order.

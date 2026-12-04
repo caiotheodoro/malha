@@ -61,7 +61,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D201"            # the lane's number; the integration may renumber
+DECISION = "D202"            # the lane's number; the integration may renumber
 LANE = "aggregate-gate-new-targets"
 BASE = "62cec51bc672fddd502334ccdcef64a147e90898"     # the wave-12 integrated head
 OUT_DIR = "results/lane_check_tier"

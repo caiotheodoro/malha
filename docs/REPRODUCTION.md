@@ -136,9 +136,9 @@ adopted (D197): `docs/REVENUE_FIELD_DECISION_DEEPENING.md`;
 no network; nothing is applied to the tree and the scratch copies are
 deleted). `make revenue-field-no-adoption` reads the tree and exits 0 while
 nothing of the draft is adopted; `make revenue-field-adoption-gate` exits 2
-by design; since D201 it is a member of `make lane-check-tier`, which
+by design; since D202 it is a member of `make lane-check-tier`, which
 expects that exit code.
-Where each check target added since the wave-12 head runs (D201):
+Where each check target added since the wave-12 head runs (D202):
 `docs/LANE_CHECK_TIER.md`. `make lane-check-tier` runs the ones that open
 nothing under `results/ci/` and is a step of the `extended` tier;
 `make lane-check-tier-closed` runs the ones that read it and is a gate of

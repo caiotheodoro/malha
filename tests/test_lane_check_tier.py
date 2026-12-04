@@ -1,4 +1,4 @@
-"""The check targets added since the wave-12 head: where each runs, and that it can run there (D201)."""
+"""The check targets added since the wave-12 head: where each runs, and that it can run there (D202)."""
 from __future__ import annotations
 
 import importlib.util

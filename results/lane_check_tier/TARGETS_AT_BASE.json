@@ -1,6 +1,6 @@
 {
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
-  "decision": "D201",
+  "decision": "D202",
   "schema": "malha-lane-check-tier-base-targets/1",
   "targets": [
     "append-only-gate",

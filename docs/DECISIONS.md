@@ -14849,7 +14849,7 @@ the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
 
-## D201 (wave-14 lane `aggregate-gate-new-targets`) — POST HOC: every make target added since the wave-12 head gets a row saying where it runs; the checks that open nothing under `results/ci/` become one step of the `extended` tier, the ones that read it and held at a receipt commit and at the closed head of wave 13 become one gate of `closure-verify`, and the rest are worker only with the reason typed; the placement is held to a probe and an experiment, not chosen; the stale D197 check is reproduced as the one that flips and is left outside both tiers until its census stops reading the closing records (2026-12-04)
+## D202 (wave-14 lane `aggregate-gate-new-targets`) — POST HOC: every make target added since the wave-12 head gets a row saying where it runs; the checks that open nothing under `results/ci/` become one step of the `extended` tier, the ones that read it and held at a receipt commit and at the closed head of wave 13 become one gate of `closure-verify`, and the rest are worker only with the reason typed; the placement is held to a probe and an experiment, not chosen; the stale D197 check is reproduced as the one that flips and is left outside both tiers until its census stops reading the closing records (2026-12-04)
 
 Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
 under `src/`, not `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md` or a

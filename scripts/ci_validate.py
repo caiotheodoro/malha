@@ -92,7 +92,7 @@ EXTENDED = [
     # needs the full history the frozen gate needs. It was reached only through
     # tests/test_final_head_evidence.py before; as a step, a receipt names it
     ("ci_final_head_check", ["make", "ci-final-head-check"], []),
-    # D201: the check targets added since the wave-12 head whose programs open nothing under
+    # D202: the check targets added since the wave-12 head whose programs open nothing under
     # results/ci/ (scripts/lane_check_tier.py holds the list and the probe behind it), each
     # run to its end and held to its expected exit code. They were reached by no step and,
     # where a test existed, it did not always run the command (wave-13 verifier, not blocking 7)

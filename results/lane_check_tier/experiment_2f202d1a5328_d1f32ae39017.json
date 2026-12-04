@@ -5,7 +5,7 @@
     "closed_head": "3bebaa9a49d1618fe5e59acb5c4a0b027f7211b0cf8ce2cc463cc10d5ae54948",
     "receipt_commit": "3bebaa9a49d1618fe5e59acb5c4a0b027f7211b0cf8ce2cc463cc10d5ae54948"
   },
-  "decision": "D201",
+  "decision": "D202",
   "limits": [
     "The clones are made from this repository's objects and have it as their only remote.",
     "A check is read by its exit code against the code the table expects; `says` is the first lines it printed.",

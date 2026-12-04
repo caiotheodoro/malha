@@ -1,5 +1,5 @@
 {
-  "commit": "114fab8e029ac4a684f8c5ff085798c88a585407",
+  "commit": "572a1f82e760bcb44c382dadf8f9ce9c06933316",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,8 +7,8 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "paper/tables/provenance_macros.tex",
-    "results/provenance/tag_statement.json"
+    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+    "results/revenue_field_deepening/deepening.json"
   ],
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
@@ -254,7 +254,7 @@
       "commands": [
         "scripts/revenue_field_decision_deepening.py check"
       ],
-      "exit_code": 1,
+      "exit_code": 0,
       "opened_by_kind": {
         "archive": 13,
         "closing_record": 12,
@@ -434,7 +434,7 @@
       "commands": [
         "scripts/revenue_field_decision_deepening.py check --no-recompute"
       ],
-      "exit_code": 1,
+      "exit_code": 0,
       "opened_by_kind": {
         "archive": 13,
         "closing_record": 12,
@@ -552,7 +552,7 @@
       "commands": [
         "scripts/v3x_seed521_owner_readiness.py check"
       ],
-      "exit_code": 1,
+      "exit_code": 0,
       "opened_by_kind": {},
       "opened_under_results_ci": [],
       "opens_results_ci": false,
@@ -578,7 +578,7 @@
       "commands": [
         "scripts/w13_adversarial_audit.py check"
       ],
-      "exit_code": 1,
+      "exit_code": 0,
       "opened_by_kind": {
         "archive": 11,
         "generated_directory": 5
@@ -603,7 +603,7 @@
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "scripts/w13_adversarial_audit.py": "2e6a4ba1a493d59c547ecd5afd1ca2d7480cd4b9"
+        "scripts/w13_adversarial_audit.py": "7f0467d797e26704c180d27a4830104a4e330e7d"
       },
       "target": "w13-adversarial-audit-check"
     }

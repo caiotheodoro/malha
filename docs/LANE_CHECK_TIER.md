@@ -70,7 +70,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 ## The records
 
-- `results/lane_check_tier/PROBE.json`: probed at `114fab8e029a`; 11 of 26 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `572a1f82e760`; 11 of 26 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

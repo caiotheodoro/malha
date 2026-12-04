@@ -1,0 +1,162 @@
+{
+ "_note": "Written and committed before the build. Post hoc and exploratory: the failure, its causes, the package, `execute` and the blast radius were known (D054, D056, D059, D069, D110, D162, D174, D182, D198).",
+ "_schema": "malha-seed521-owner-readiness-1-protocol",
+ "battery": {
+  "append_only gate": "scripts/append_only_gate.py gate",
+  "decision_metadata gate": "scripts/decision_metadata.py gate",
+  "frozen_base gate": "scripts/frozen_base.py gate",
+  "revenue-field-no-adoption": "scripts/revenue_field_decision_deepening.py execute",
+  "seed521-blast-radius-check": "scripts/v3x_seed521_blast_radius.py check",
+  "seed521-owner-check": "scripts/v3x_seed521_owner_package.py check",
+  "seed521-rehearsal-check": "scripts/v3x_seed521_owner_rehearsal.py check",
+  "seed521-remediation-check": "scripts/v3x_seed521_remediation.py check",
+  "tests/test_v3x_adoption_lineage.py": "pytest, this one file",
+  "tests/test_v3x_seed521_adoption.py": "pytest, this one file",
+  "tests/test_v3x_seed521_blast_radius.py": "pytest, this one file",
+  "tests/test_v3x_seed521_owner_package.py": "pytest, this one file",
+  "tests/test_v3x_seed521_owner_rehearsal.py": "pytest, this one file"
+ },
+ "known_when_written": "Read before this file: D162, D174 and D198 with their notes, so that with P_patch applied the owner check and the lineage check exit 1 (D174, J5) and that the rule arm of seed 521 gains a false positive under the drafted engine (D174, L08). Run before this file, in this tree and reading only: each battery entry once (all exit 0), and one probe of R8 outside the script: the two worlds were emitted by the frozen generator and read under a scratch copy of src/ with both generator drafts; every engine-reading arm gained the D198 payload and one more finding, of the rule INV-J150-I355, and the pre-pass baselines gained one finding. So R8 was expected to be false when this was written. Not known: any battery result in a decided, applied, committed, reverted or taken-back state other than the two exits D174 records; whether the tree objects agree; R2, R3, R6, R7; the pins as a list; the scores of R8.",
+ "lane": "seed521-owner-decision-implementation-readiness",
+ "not_decided_here": "any option; no owner file or entry is written in this tree",
+ "readings": {
+  "R1_control_every_check_passes_before_a_decision": "in the clone at the base commit every entry of the battery exits 0",
+  "R2_a_valid_decision_alone_moves_no_check": "for each option the battery of its decided state equals the battery of S0_no_decision",
+  "R3_keep_and_withdraw_change_two_files": "K2_executed and W2_executed differ from the base commit in the owner file and docs/DECISIONS.md and nothing else",
+  "R4_every_rollback_restores_the_work_tree": "the git tree object of the work tree in each rollback state equals that of the decided state it returns to (RESTORES)",
+  "R5_every_rollback_restores_the_battery": "the battery of each rollback state equals that of the decided state it returns to",
+  "R6_a_decision_taken_back_reads_as_no_decision": "K3_taken_back and W3_taken_back report awaiting_owner_decision and their battery equals that of S0_no_decision",
+  "R7_a_superseding_decision_can_be_executed": "in X1_K_superseded_by_P the preflight of P_patch says go",
+  "R8_the_drafted_engine_adds_the_priced_payload_and_nothing_else": "on each world D198 priced, built by the frozen generator with the signature D198 records, every engine-reading scripted arm under the engine of the generator drafts gains exactly the payload D198 priced and loses nothing"
+ },
+ "restores": {
+  "G3_rolled_back": "G1_decided",
+  "G5_reverted": "G1_decided",
+  "K2_executed": "K1_decided",
+  "P3_rolled_back": "P1_decided",
+  "P5_reverted": "P1_decided",
+  "W2_executed": "W1_decided"
+ },
+ "rule": {
+  "negative_result_stands": "copied from verdict.negative_result_stands of the D198 report; nothing this script measures can change it: no option makes the failed guard of the confirmatory pool pass (D054), and retroactive use is rejected on principle (D056)",
+  "option_chosen_here": "none; the choice is the owner's",
+  "readings": "each of R2..R8 is reported as it reads. A reading that does not hold is a finding for the owner and for a later lane; no check, test or gate is changed here to make it hold",
+  "rehearsal": "usable if R1 holds; otherwise not_usable_the_control_failed and the report is still written, with that verdict"
+ },
+ "sha256": {
+  "migration/adoption_revenue_draft/v3x_adoption.patch": "45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170",
+  "migration/gen3_draft/gate.patch": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+  "migration/gen3_draft/src.patch": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+  "results/v3x_seed521/ADOPTION.json": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
+  "results/v3x_seed521/OWNER_PACKAGE.json": "1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278",
+  "results/v3x_seed521/OWNER_REHEARSAL.json": "71c293493683ffdb93b566f0b087c3dd3e07184e1505377381be5b974e245338",
+  "results/v3x_seed521/blast_radius/REPORT.json": "5e27e24bff0e0fa7e4fed517a73a449cf8a6228ccee03fa45758e791e2323fa3",
+  "scripts/append_only_gate.py": "cd4e5bf99bbf0b258f124adb4b5c998cb22b18bcfdba4dde63baf27f634e2634",
+  "scripts/decision_metadata.py": "5ff61da70c196b2d93195cc425ed069f858120d38fb852bef925dcdcdbc6f0c6",
+  "scripts/frozen_base.py": "b17d9c185abd29e1e8a44180791984d1e0e0d52a63c351c6c7a272aa6cc16788",
+  "scripts/revenue_field_decision_deepening.py": "226a2f2fbabb454cd34fd7137e30af824e9b35fce4e2e199b95818f954fc2dc0",
+  "scripts/v3x_adoption.py": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
+  "scripts/v3x_seed521_blast_radius.py": "8473c84a992a51c35c4e04a2e23b1e72df979f968490888ce607f2fc9cae89a4",
+  "scripts/v3x_seed521_owner_package.py": "6ab384dcb353ad5d6168bca8a6aa70b72eb7a4819f93bc642392aa2fc9da99a6",
+  "scripts/v3x_seed521_owner_readiness.py": "1876da7d214f60efeb823eb4eed18ebee38de9a0dd6ee7cda22ab451e3833afd",
+  "scripts/v3x_seed521_owner_rehearsal.py": "4d4b5a6ba6704992f115a3833e396abc6a9a69f0c8a4983651acb0b8f0f7c473",
+  "scripts/v3x_seed521_remediation.py": "0a0d45db8066073a2053040fd54debe0d402b546f61c8b9b6d2ca13754982979",
+  "tests/test_v3x_adoption_lineage.py": "7c74bfbb440a5fdf61eed2dff6fc3e3f56a63030197823ed462fccbe0cd3c289",
+  "tests/test_v3x_seed521_adoption.py": "1a7003e4d11834d5bd858135c6cad599ac6463abd97626224242970bc03c233b",
+  "tests/test_v3x_seed521_blast_radius.py": "d9ef52780e81a6ba6be95a6898d40efa0478657127d97ef078a904b62279f55f",
+  "tests/test_v3x_seed521_owner_package.py": "e90d0e723a8b5ef8bcf5f07d9db56e3e01f12da361f6d6fa24f3abc93691a7ac",
+  "tests/test_v3x_seed521_owner_rehearsal.py": "f88c6492eae654eb1d56653598d7bf5167a7bb62275302f5e80eea1bc819315b"
+ },
+ "states": [
+  {
+   "option": null,
+   "reached_by": "reset: the clone at the base commit",
+   "state": "S0_no_decision"
+  },
+  {
+   "option": "K_keep",
+   "reached_by": "reset; a scratch owner file and its entry, one commit",
+   "state": "K1_decided"
+  },
+  {
+   "option": "K_keep",
+   "reached_by": "`execute --option K_keep`",
+   "state": "K2_executed"
+  },
+  {
+   "option": "K_keep",
+   "reached_by": "the owner file removed and a later scratch entry that withdraws the decision, one commit",
+   "state": "K3_taken_back"
+  },
+  {
+   "option": "W_withdraw",
+   "reached_by": "reset; a scratch owner file and its entry, one commit",
+   "state": "W1_decided"
+  },
+  {
+   "option": "W_withdraw",
+   "reached_by": "`execute --option W_withdraw`",
+   "state": "W2_executed"
+  },
+  {
+   "option": "W_withdraw",
+   "reached_by": "the owner file removed and a later scratch entry, one commit",
+   "state": "W3_taken_back"
+  },
+  {
+   "option": "P_patch",
+   "reached_by": "reset; a scratch owner file and its entry, one commit",
+   "state": "P1_decided"
+  },
+  {
+   "option": "P_patch",
+   "reached_by": "`execute --option P_patch`",
+   "state": "P2_applied"
+  },
+  {
+   "option": "P_patch",
+   "reached_by": "`execute --option P_patch --rollback`",
+   "state": "P3_rolled_back"
+  },
+  {
+   "option": "P_patch",
+   "reached_by": "`execute` again; the patched script and the protocol committed together; no build of record (D174 part J ran one)",
+   "state": "P4_committed"
+  },
+  {
+   "option": "P_patch",
+   "reached_by": "`git revert` of that commit",
+   "state": "P5_reverted"
+  },
+  {
+   "option": "G_adopt_gen3",
+   "reached_by": "reset; a scratch owner file and its entry, one commit",
+   "state": "G1_decided"
+  },
+  {
+   "option": "G_adopt_gen3",
+   "reached_by": "`execute --option G_adopt_gen3`",
+   "state": "G2_applied"
+  },
+  {
+   "option": "G_adopt_gen3",
+   "reached_by": "`execute --option G_adopt_gen3 --rollback`",
+   "state": "G3_rolled_back"
+  },
+  {
+   "option": "G_adopt_gen3",
+   "reached_by": "`execute` again; every file under src/ committed",
+   "state": "G4_committed"
+  },
+  {
+   "option": "G_adopt_gen3",
+   "reached_by": "`git revert` of that commit",
+   "state": "G5_reverted"
+  },
+  {
+   "option": "P_patch",
+   "reached_by": "reset; K_keep decided and committed, then the owner file replaced by one naming P_patch and a later scratch entry, one commit",
+   "state": "X1_K_superseded_by_P"
+  }
+ ]
+}

@@ -15,7 +15,12 @@
 >   `scan_cutoff_delivery`, not wording: `results/v22/h5_decomposition.json`
 >   (`scripts/build_v22_h5.py`, D058). A floor with a second date pattern was written outside
 >   `src/` and run post hoc (D065, `results/v22/posthoc_date_floor/`): against it the
->   registered direction is not resolved. It is not registered. A slice whose margin
+>   registered direction is not resolved. It is not registered. "Not wording" is the
+>   split of the mean by class, post hoc, and not a finding that the wording did
+>   nothing to the floor: credited with the recall it had on the reworded semantic
+>   classes under the original wording, an assumed reference level and not an arm,
+>   the frozen floor leaves the same margin unresolved with the date stamp as it ran
+>   (D183, `results/v22_h5_interaction/SUMMARY.md`). A slice whose margin
 >   cannot come from a surface format, and a floor frozen before that slice is seen,
 >   were not built.
 >   A rule that opens no scan and flags the last two delivery slips by file name

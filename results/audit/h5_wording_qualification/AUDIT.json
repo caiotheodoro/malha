@@ -1,0 +1,567 @@
+{
+ "closes": "non-blocking finding 3 of the wave-13 verifier: the paper and the blog carried the `not wording` sentences that D199 qualified only in README.md and llms.txt",
+ "decision": "D201",
+ "facts_read": {
+  "advantage_not_measured": true,
+  "assumed_level_not_an_arm": true,
+  "both_against_the_agent": true,
+  "credited_alone_not_resolved": true,
+  "floor_from_every_defect_to_none": true,
+  "no_interaction": true,
+  "no_repaired_rule": true,
+  "one_cell_one_arm": true,
+  "parser_alone_not_resolved": true,
+  "split_is_post_hoc": true,
+  "three_semantic_classes": true
+ },
+ "lane": "paper-blog-not-wording-qualification",
+ "not_done": [
+  "no figure of the cross is typed into the paper or the blog; they stay in the generated summary",
+  "no registered reading, number, table or macro changes; no episode is run or rescored",
+  "the README heading `the margin is a date format, not wording` is left as written and is listed as qualified by the paragraph below it",
+  "nothing is deposited, submitted, uploaded or tagged"
+ ],
+ "pdf": {
+  "file": "paper/malha.pdf",
+  "not_in_this_record": "whether the PDF was read: that depends on the machine, and `check` prints it",
+  "phrases_read_when_pdftotext_is_present": [
+   "The parser is not the only thing the margin rests on",
+   "That split by class is of the mean and is not a finding that the wording did nothing to the floor",
+   "are the split of the mean by class, not a finding that the wording did nothing to the floor",
+   "The rewording also took the floor's recall on the semantic classes from every defect to none"
+  ]
+ },
+ "schema": "malha-h5-wording-qualification/1",
+ "sources": {
+  "cross": "results/v22_h5_interaction/h5_interaction.json",
+  "figures_generated_in": "results/v22_h5_interaction/SUMMARY.md",
+  "split": "results/v22/h5_decomposition.json"
+ },
+ "states": {
+  "<qualifier id>": "a qualifier of the same file (and, in the paper, the same region), every clause read from a field",
+  "about the class": "the sentence says what the rewording of one class is and does not name the margin",
+  "in place": "the sentence carries one of: split by class, split of the mean, on the mean, of the mean"
+ },
+ "status": "post_hoc",
+ "status_of_margin_rests_on_the_parser_alone": "contradicted_under_reference_level",
+ "surfaces": {
+  "README.md": {
+   "anchors": [
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [],
+     "words": "and on the mean the whole margin is a delivery-stamp date format"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "readme_cross",
+     "regions": [],
+     "words": "supported as registered, and the margin is a date format, not wording.**"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "about the class",
+     "regions": [],
+     "words": "changes a date format and not a meaning, and must be its own row"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "readme_cross",
+     "regions": [],
+     "words": "more than all of it. On the three semantic classes"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "readme_cross",
+     "regions": [],
+     "words": "Four checks that could have contradicted \"the floor's pattern stops matching\" do not"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [],
+     "words": "**\"The whole margin\" is a reading of the mean (post hoc, D150).**"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [],
+     "words": "So \"a date format, not wording\" is the split of the mean by class"
+    }
+   ],
+   "qualifiers": [
+    {
+     "clauses": [
+      {
+       "holds": true,
+       "holds_when": "split_is_post_hoc",
+       "words": "**The parser is not the only thing that margin rests on (post hoc, D183).**"
+      },
+      {
+       "holds": true,
+       "holds_when": "always",
+       "words": "is the split of the mean by class, not a finding that the wording did nothing to the floor"
+      },
+      {
+       "holds": true,
+       "holds_when": "always",
+       "words": "the paper and the blog carry the same qualification in words, with no figure of the cross"
+      }
+     ],
+     "id": "readme_cross",
+     "present": true,
+     "region": null
+    }
+   ],
+   "trigger_matches": {
+    "about wording": 0,
+    "margin\\b[^.;]{0,80}\\bdate[- ]format": 2,
+    "more than all of": 1,
+    "not a meaning": 1,
+    "not wording": 2,
+    "pattern (?:stops matching|failed)": 1,
+    "whole margin": 2
+   }
+  },
+  "docs/HANDOFF.md": {
+   "anchors": [
+    {
+     "occurrences": 1,
+     "qualified": "handoff_cross",
+     "regions": [],
+     "words": "its margin is the date-format class `scan_cutoff_delivery`, not wording"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [],
+     "words": "\"Not wording\" is the split of the mean by class"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [],
+     "words": "Read the share's interval there before saying the whole margin is the parser"
+    }
+   ],
+   "qualifiers": [
+    {
+     "clauses": [
+      {
+       "holds": true,
+       "holds_when": "split_is_post_hoc",
+       "words": "\"Not wording\" is the split of the mean by class, post hoc, and not a finding that the wording did nothing to the floor"
+      },
+      {
+       "holds": true,
+       "holds_when": "assumed_level_not_an_arm",
+       "words": "an assumed reference level and not an arm"
+      },
+      {
+       "holds": true,
+       "holds_when": "credited_alone_not_resolved",
+       "words": "the frozen floor leaves the same margin unresolved with the date stamp as it ran"
+      },
+      {
+       "holds": true,
+       "holds_when": "always",
+       "words": "(D183, `results/v22_h5_interaction/SUMMARY.md`)"
+      }
+     ],
+     "id": "handoff_cross",
+     "present": true,
+     "region": null
+    }
+   ],
+   "trigger_matches": {
+    "about wording": 0,
+    "margin\\b[^.;]{0,80}\\bdate[- ]format": 1,
+    "more than all of": 0,
+    "not a meaning": 0,
+    "not wording": 2,
+    "pattern (?:stops matching|failed)": 0,
+    "whole margin": 1
+   }
+  },
+  "llms.txt": {
+   "anchors": [
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [],
+     "words": "the whole margin is a delivery-stamp date format the floors do not parse, not wording (`results/v22/h5_decomposition.json`); that split is of the mean and is post hoc"
+    }
+   ],
+   "qualifiers": [],
+   "trigger_matches": {
+    "about wording": 0,
+    "margin\\b[^.;]{0,80}\\bdate[- ]format": 1,
+    "more than all of": 0,
+    "not a meaning": 0,
+    "not wording": 1,
+    "pattern (?:stops matching|failed)": 0,
+    "whole margin": 1
+   }
+  },
+  "paper/blog.md": {
+   "anchors": [
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [],
+     "words": "Split by class, it is not a result about wording. The whole margin, on the mean, is one class whose rewording is a delivery-stamp date format"
+    }
+   ],
+   "qualifiers": [
+    {
+     "clauses": [
+      {
+       "holds": true,
+       "holds_when": "split_is_post_hoc",
+       "words": "That split is of the mean, and it is not a finding that the wording did nothing to the floor"
+      },
+      {
+       "holds": true,
+       "holds_when": "floor_from_every_defect_to_none",
+       "words": "the rewording also took the frozen floor from finding every defect of the three semantically reworded classes to finding none"
+      },
+      {
+       "holds": true,
+       "holds_when": "assumed_level_not_an_arm",
+       "words": "an assumed reference level and not an arm that ran"
+      },
+      {
+       "holds": true,
+       "holds_when": "credited_alone_not_resolved",
+       "words": "the frozen floor leaves the same margin unresolved with the date stamp as it ran"
+      },
+      {
+       "holds": true,
+       "holds_when": "both_against_the_agent",
+       "words": "with the date parser as well, the contrast reads against the agent"
+      },
+      {
+       "holds": true,
+       "holds_when": "split_is_post_hoc",
+       "words": "(post hoc, `results/v22_h5_interaction/SUMMARY.md`)"
+      },
+      {
+       "holds": true,
+       "holds_when": "no_repaired_rule",
+       "words": "No rule repaired for the new wording exists in the tree"
+      },
+      {
+       "holds": true,
+       "holds_when": "advantage_not_measured",
+       "words": "whether the agent has an advantage over one is not measured"
+      }
+     ],
+     "id": "blog_cross",
+     "present": true,
+     "region": null
+    }
+   ],
+   "trigger_matches": {
+    "about wording": 1,
+    "margin\\b[^.;]{0,80}\\bdate[- ]format": 1,
+    "more than all of": 0,
+    "not a meaning": 0,
+    "not wording": 0,
+    "pattern (?:stops matching|failed)": 0,
+    "whole margin": 1
+   }
+  },
+  "paper/malha.tex": {
+   "anchors": [
+    {
+     "occurrences": 1,
+     "qualified": "abstract_cross",
+     "regions": [
+      "abstract"
+     ],
+     "words": "That margin is one class, and its rewording is a date format, not a meaning"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [
+      "introduction"
+     ],
+     "words": "but the margin, split by class on the mean, is a date format the floor's stamp pattern does not parse"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [
+      "v22"
+     ],
+     "words": "\\paragraph{The subtle-wording slice: H5 is supported as registered, and the margin, split by class, is a date format.}"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "v22_cross",
+     "regions": [
+      "v22"
+     ],
+     "words": "more than all of it, because the other classes taken together are against the agent"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "v22_cross",
+     "regions": [
+      "v22"
+     ],
+     "words": "The ranking inverts because the floor's pattern stops matching."
+    },
+    {
+     "occurrences": 1,
+     "qualified": "v22_cross",
+     "regions": [
+      "v22"
+     ],
+     "words": "the registered margin is the price of one unparsed date format"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "v22_cross",
+     "regions": [
+      "v22"
+     ],
+     "words": "Third, the reading ``the floor's pattern stops matching'' was put against the checks"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "v22_cross",
+     "regions": [
+      "v22"
+     ],
+     "words": "the ranking inverts because of the one class where the agent lost nothing and the floor's pattern failed"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [
+      "v22"
+     ],
+     "words": "So ``the margin is a date format'', ``the floor's pattern stops matching'' and ``more than all of it'' in the paragraphs above are the split of the mean by class"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "about the class",
+     "regions": [
+      "limitations"
+     ],
+     "words": "for one of the four the change is a date format, not a meaning"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [
+      "limitations"
+     ],
+     "words": "its margin, split by class on the mean, comes from the date-format class"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [
+      "conclusion"
+     ],
+     "words": "Split by class on the mean, the whole margin is a delivery-stamp date format"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "appendix_cross",
+     "regions": [
+      "appendix"
+     ],
+     "words": "the prose no longer describes the H5 margin as a result about wording or meaning"
+    },
+    {
+     "occurrences": 1,
+     "qualified": "in place",
+     "regions": [
+      "appendix"
+     ],
+     "words": "which makes ``a date format, not a meaning'' a split of the mean by class"
+    }
+   ],
+   "qualifiers": [
+    {
+     "clauses": [
+      {
+       "holds": true,
+       "holds_when": "always",
+       "words": "That split by class is of the mean and is not a finding that the wording did nothing to the floor"
+      },
+      {
+       "holds": true,
+       "holds_when": "floor_from_every_defect_to_none",
+       "words": "credited with the recall it had on the semantic classes under the original wording"
+      },
+      {
+       "holds": true,
+       "holds_when": "assumed_level_not_an_arm",
+       "words": "an assumed reference level and not an arm that ran"
+      },
+      {
+       "holds": true,
+       "holds_when": "credited_alone_not_resolved",
+       "words": "the floor leaves the registered margin unresolved with the stamp as it ran (post hoc, \\S\\ref{sec:v22})"
+      }
+     ],
+     "id": "abstract_cross",
+     "present": true,
+     "region": "abstract"
+    },
+    {
+     "clauses": [
+      {
+       "holds": true,
+       "holds_when": "credited_alone_not_resolved",
+       "words": "and neither is it against the frozen floor credited with the semantic recall it had before the rewording"
+      },
+      {
+       "holds": true,
+       "holds_when": "assumed_level_not_an_arm",
+       "words": "an assumed reference level and not an arm that ran"
+      }
+     ],
+     "id": "introduction_cross",
+     "present": true,
+     "region": "introduction"
+    },
+    {
+     "clauses": [
+      {
+       "holds": true,
+       "holds_when": "split_is_post_hoc",
+       "words": "\\emph{The parser is not the only thing the margin rests on (post hoc, D183).}"
+      },
+      {
+       "holds": true,
+       "holds_when": "three_semantic_classes",
+       "words": "the wording of the three semantic classes"
+      },
+      {
+       "holds": true,
+       "holds_when": "floor_from_every_defect_to_none",
+       "words": "on which the floor found every defect under the original wording and finds none here"
+      },
+      {
+       "holds": true,
+       "holds_when": "no_interaction",
+       "words": "Crossed, the two add up with no interaction"
+      },
+      {
+       "holds": true,
+       "holds_when": "parser_alone_not_resolved",
+       "words": "With the date parser alone the registered margin is not resolved"
+      },
+      {
+       "holds": true,
+       "holds_when": "credited_alone_not_resolved",
+       "words": "no false positive added, it is not resolved either"
+      },
+      {
+       "holds": true,
+       "holds_when": "both_against_the_agent",
+       "words": "with both it reads against the agent"
+      },
+      {
+       "holds": true,
+       "holds_when": "assumed_level_not_an_arm",
+       "words": "The credited level is an assumed reference level, not an arm that ran"
+      },
+      {
+       "holds": true,
+       "holds_when": "no_repaired_rule",
+       "words": "no rule repaired for the new wording exists in the tree"
+      },
+      {
+       "holds": true,
+       "holds_when": "advantage_not_measured",
+       "words": "whether the agent has an advantage over one is not measured"
+      },
+      {
+       "holds": true,
+       "holds_when": "always",
+       "words": "are the split of the mean by class, not a finding that the wording did nothing to the floor"
+      },
+      {
+       "holds": true,
+       "holds_when": "one_cell_one_arm",
+       "words": "Not a registered reading, one cell, one agent arm"
+      },
+      {
+       "holds": true,
+       "holds_when": "always",
+       "words": "\\path{results/v22_h5_interaction/SUMMARY.md}"
+      }
+     ],
+     "id": "v22_cross",
+     "present": true,
+     "region": "v22"
+    },
+    {
+     "clauses": [
+      {
+       "holds": true,
+       "holds_when": "floor_from_every_defect_to_none",
+       "words": "The rewording also took the floor's recall on the semantic classes from every defect to none"
+      },
+      {
+       "holds": true,
+       "holds_when": "assumed_level_not_an_arm",
+       "words": "an assumed reference level and not an arm that ran"
+      },
+      {
+       "holds": true,
+       "holds_when": "credited_alone_not_resolved",
+       "words": "the floor leaves the margin unresolved with the stamp as it ran (post hoc)"
+      }
+     ],
+     "id": "conclusion_cross",
+     "present": true,
+     "region": "conclusion"
+    },
+    {
+     "clauses": [
+      {
+       "holds": true,
+       "holds_when": "assumed_level_not_an_arm",
+       "words": "D183 is post hoc: the date repair of D065 crossed with a semantic reference level that is assumed and is not an arm"
+      },
+      {
+       "holds": true,
+       "holds_when": "split_is_post_hoc",
+       "words": "which makes ``a date format, not a meaning'' a split of the mean by class (\\S\\ref{sec:v22})"
+      }
+     ],
+     "id": "appendix_cross",
+     "present": true,
+     "region": "appendix"
+    }
+   ],
+   "trigger_matches": {
+    "about wording": 1,
+    "margin\\b[^.;]{0,80}\\bdate[- ]format": 7,
+    "more than all of": 2,
+    "not a meaning": 3,
+    "not wording": 0,
+    "pattern (?:stops matching|failed)": 4,
+    "whole margin": 1
+   }
+  }
+ },
+ "triggers": [
+  "not wording",
+  "about wording",
+  "not a meaning",
+  "margin\\b[^.;]{0,80}\\bdate[- ]format",
+  "pattern (?:stops matching|failed)",
+  "whole margin",
+  "more than all of"
+ ]
+}

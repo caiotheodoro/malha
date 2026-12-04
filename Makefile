@@ -20,6 +20,7 @@
         release-records release-records-check release-records-status release-records-observe \
         w11-adversarial-audit w11-adversarial-audit-check \
         w12-adversarial-audit w12-adversarial-audit-check \
+        h5-wording-qualification h5-wording-qualification-check \
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         slot-tier slot-guard-check slot-guard-reach \
@@ -617,6 +618,12 @@ w12-adversarial-audit:  ## D199: rebuild the audit of the wave-12 integrated hea
 
 w12-adversarial-audit-check:  ## D199: write nothing; fails on a conflict marker line the audited head did not hold, on an H5 sentence the artifacts no longer say, and on a record that is not its rendering (also in the test suite)
 	@uv run python scripts/w12_adversarial_audit.py check
+
+h5-wording-qualification:  ## D201: rebuild the record of the "date format, not wording" sentences of the paper, the blog, README.md, llms.txt and docs/HANDOFF.md and of what qualifies each (post hoc; fields of the committed H5 split and cross); writes results/audit/h5_wording_qualification/AUDIT.json and AUDIT.md, no network
+	uv run python scripts/h5_wording_qualification.py build --write
+
+h5-wording-qualification-check:  ## D201: write nothing; fails on such a sentence in no listed anchor, on a listed sentence or qualifier that is gone, misplaced or typed with a figure, on a clause the artifacts no longer say, on a paper/malha.pdf without the qualification (read when pdftotext is present), and on a record that is not its rendering (also in the test suite)
+	@uv run python scripts/h5_wording_qualification.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
 	@uv run python scripts/release_record_ledger.py status

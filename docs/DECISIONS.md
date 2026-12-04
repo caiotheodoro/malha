@@ -14848,3 +14848,136 @@ Reversal clause: revert the merge commits of the lanes in reverse order and
 the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
+
+## D201 (wave-14 lane `paper-blog-not-wording-qualification`) — POST HOC: the "date format, not wording" sentences of the paper, the blog and the handoff take the qualification D199 gave only the README and `llms.txt`; every such sentence of five files is listed with what qualifies it and an unlisted one is refused; the PDFs are rebuilt from the changed source; no figure of the cross is typed and no registered reading moves (2026-12-04)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no world was built, no
+provider was called, and no registered number, interval, table, macro or
+reading changes. Nothing was tagged, uploaded, deposited, submitted or
+opened as a pull request, and no step of the D107 order is run. No earlier
+entry of this log is edited. The list of sentences, the clauses and the
+fields each clause is read from are in
+`results/audit/h5_wording_qualification/AUDIT.json` (written by
+`scripts/h5_wording_qualification.py`, rendered beside it as `AUDIT.md`);
+no figure is repeated here.
+
+- **Why.** Non-blocking finding 3 of the wave-13 verifier: the paper and
+  the blog still carried the "not wording" sentences that D199 qualified
+  only in the README and `llms.txt`, and D199 said so. D183 gives "the
+  registered margin rests on the date parser alone" the status
+  `contradicted_under_reference_level`. Read by class, "the margin is a
+  date format" is the split of the mean. Read as "the wording did nothing
+  to the floor" it is what the fields do not give: the rewording took the
+  frozen floor's recall on the semantic classes from every defect to none.
+- **Found by the census, beyond the two sentences D199 named.** The same
+  reading stood unqualified in the paper's abstract, its contribution
+  list, the heading and four sentences of the results section, the
+  limitations and the conclusion, and in `docs/HANDOFF.md`. The appendix
+  said the prose "no longer describes the H5 margin as a result about
+  wording or meaning", with nothing beside it.
+- **The paper (`paper/malha.tex`).** One paragraph is added to the v2.2
+  section below the D126 paragraph, headed post hoc and D183, with no
+  figure: the two changes the rewording made for the frozen floor, that
+  crossed they add up with no interaction, the three readings of the
+  cross, that the credited level is an assumed reference level and not an
+  arm that ran, that no repaired rule exists and the agent's advantage
+  over one is not measured, and that "the margin is a date format", "the
+  floor's pattern stops matching" and "more than all of it" above it are
+  the split of the mean by class. The sentences above it are left as
+  written and are listed as qualified by it. The abstract, the
+  contribution list and the conclusion each take one sentence of the
+  same content, because a reader of one of them does not reach the
+  section; the heading, the contribution list, the limitations and the
+  conclusion say "split by class" or "on the mean" in the sentence itself;
+  the appendix names D183 beside D058's sentence. The date line and the
+  two citation files move to the date of this entry
+  (`tests/test_paper_date_line.py` asks for no less than D183's).
+- **The blog (`paper/blog.md`).** "It is not a result about wording"
+  becomes "Split by class, it is not a result about wording", "the whole
+  margin" becomes "the whole margin, on the mean", and the sentences of
+  the cross follow the tolerant-floor sentence, with no figure.
+- **`docs/HANDOFF.md`** takes one sentence beside its "not wording".
+  **`README.md`**: the first screen says "on the mean the whole margin";
+  the paragraph of D199 said the cross was "not in the paper", which this
+  entry makes false, and now says the paper and the blog carry the same
+  qualification in words with no figure of the cross.
+  `tests/test_w12_adversarial_audit.py` asserted the old clause and asserts
+  the new one; no other assertion of it changes. The README heading "the
+  margin is a date format, not wording" is left as written and is listed
+  as qualified by that paragraph. `llms.txt` is not edited.
+- **The gate.** `make h5-wording-qualification-check` reads the five
+  files. A sentence that matches one of the listed patterns must lie
+  inside a listed anchor, and each anchor is in one of three states:
+  qualified in place (it carries "split by class", "on the mean" or the
+  like), about the class (it says what the rewording of one class is, as
+  the registration's own row does, and does not name the margin), or
+  qualified by a named qualifier of the same file and, in the paper, the
+  same region (abstract, introduction, results section, conclusion,
+  appendix), standing below it. Each clause of a qualifier is held to a
+  field of `results/v22_h5_interaction/h5_interaction.json` or
+  `results/v22/h5_decomposition.json`. The check fails on a new sentence
+  in no anchor, on a listed sentence that is gone (a rewording moves its
+  anchor with it), on a qualifier that is absent, misplaced or typed with
+  a figure, on a clause whose field reads otherwise, on a moved status of
+  D183, and on a record that is not its rendering. Where `pdftotext` is
+  present it reads `paper/malha.pdf` for four phrases of the
+  qualification, so a PDF built before this entry fails; without it the
+  check prints that the PDF was not read. The record holds no line
+  number, hash or count of another file, so a closing order does not
+  stale it (the cost the verifier's finding 1 names for D197).
+- **Negative controls.** In `tests/test_h5_wording_qualification.py`: each
+  sentence as it stood at the wave-13 head is refused; a new unqualified
+  sentence is refused in each of the five files; a qualifier removed,
+  reworded, moved out of its region or above its sentences is refused; a
+  typed figure is refused; each field mutated fails the clauses that rest
+  on it. Before the PDFs were rebuilt the check failed on the committed
+  PDF of the wave-13 head, with the four phrases named.
+- **Rebuilt.** `paper/malha.pdf` and its byte copy
+  `paper/malha_v22_draft.pdf` from the changed source with pdfLaTeX (the
+  build of `scripts/paper_preflight.py`), then
+  `paper/arxiv/MANIFEST.json` (`make arxiv-package`) and
+  `paper/arxiv/PREFLIGHT.json` and its rendering (`make paper-preflight`);
+  the decision-range macro and tag statement
+  (`scripts/provenance_consistency.py build`) and the record of
+  `scripts/claim_readability_audit.py`, for the changed prose files.
+  Nothing is deposited: the Zenodo and arXiv states are what they were.
+- **What this does not show.** The qualification is words about an
+  assumption: the credited level is not an arm, and D199's reading of it
+  at the lower end of its counts is not repeated in the paper. The
+  patterns are a list; a sentence that says the same thing in words none
+  of them matches is not caught. The qualifier of the README heading is
+  two paragraphs below it and the heading is unchanged. The cross of D150
+  is still not in the paper. No reviewer read the new paragraph.
+- **Declared after the fact.** The patterns, the anchors, the clauses and
+  the fields were typed after the artifacts and the verifier's report were
+  read. They hold the prose to the files; they predict nothing.
+- **Checked in the lane, and not.** Each whole:
+  `tests/test_h5_wording_qualification.py`,
+  `tests/test_w12_adversarial_audit.py`,
+  `tests/test_w10_adversarial_audit.py`,
+  `tests/test_claim_readability_audit.py`,
+  `tests/test_h5_date_floor_disclosure.py`,
+  `tests/test_framing_precision.py`, `tests/test_paper_date_line.py`,
+  `tests/test_paper_layout.py`, `tests/test_paper_preflight.py`,
+  `tests/test_arxiv_package.py`, `tests/test_v21_typed_figures.py`; `make
+  arxiv-check` and `make paper-preflight-check`; the privacy, frozen and
+  append-only gates; `ruff` on the two new files. Not run, by the rule of
+  the worker phase: the whole suite, `make validate`, any tier, the D107
+  order. The two targets are in no tier and not in `make validate`; the
+  test file is in the suite. Adding the check to an aggregate gate is the
+  integration's choice, as the verifier's finding 7 says of the earlier
+  ones.
+
+Reversal clause: to withdraw the gate, delete
+`scripts/h5_wording_qualification.py`,
+`results/audit/h5_wording_qualification/`,
+`tests/test_h5_wording_qualification.py` and the two
+`h5-wording-qualification` targets of the `Makefile`; nothing else reads
+them. To withdraw the prose, restore the sentences of `paper/malha.tex`,
+`paper/blog.md`, `docs/HANDOFF.md` and `README.md` and the assertion of
+`tests/test_w12_adversarial_audit.py`, rebuild both PDFs, the arXiv
+manifest, the preflight report and the claim-readability record; that
+restores sentences the cross of D183 qualifies and needs an entry that
+says why. Every reversal outside `results/ci/` restarts the D107 order.

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -94,7 +95,15 @@ def test_the_proposed_table_entry_is_read_from_git_and_is_the_entry_the_integrat
     assert ri.ARCHIVE[wave] == pr["entry"] and (CI / wave).is_dir()
     p = sh.plan(wave)
     assert p["problems"] == [] and [s["n"] for s in p["steps"]] == [1, 2, 3, 4, 5, 6]
-    assert all(s["done"] is True for s in p["steps"])
+    done = {s["n"]: s["done"] for s in p["steps"]}
+    assert all(done[n] is True for n in (1, 2, 4, 5, 6))
+    # step 3 is the order: the archive is committed while no record of a later wave exists. It
+    # held at the archive commit and stops reading as done once the closing order of the next
+    # wave has written its record (the first walk of wave 14 closed a head where this test
+    # asserted it still held, and the suite of that head was red on it: D211)
+    later = [n.name for n in CI.iterdir() if re.fullmatch(r"W(\d+)_CLOSING\.md", n.name)
+             and int(n.name[1:].split("_")[0]) > int(wave[1:])]
+    assert done[3] is (not later)
 
 
 def test_what_was_named_and_is_held_by_no_file_is_said_and_not_stored():

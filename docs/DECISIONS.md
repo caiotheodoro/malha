@@ -15923,6 +15923,27 @@ the generated files each lane entry names.
   archive and the `pushed` step of the next order, because the open wave has
   no pushed-head entry until that step writes one; it is left failing until
   then and is not edited.
+- **The first walk closed a head whose suite was red, and the order was
+  walked again.** Walk 1 of `results/ci/walks/w14.jsonl` closed
+  `bed9eee6739e`: the local receipt and both hosted receipts were green at
+  `ad45ff7fb607`, and the hosted run of that commit was green. The suite
+  run at the closed head (`make final-head-tests-run`) had one failure,
+  in the hand-over test as this integration had rewritten it: it asserted
+  that all six steps of the plan read as done, and step 3 (no closing
+  record of a later wave exists) stops holding when the order writes
+  `results/ci/W14_CLOSING.md`, which is after the commit the receipts ran
+  on. The receipts could not see it. The fault is in the test this entry
+  wrote, not in the plan. The test now asserts step 3 against the files in
+  `results/ci/`; that is a change outside `results/ci/`, so the receipts of
+  walk 1 are about other contents and the order is walked again from this
+  commit. The red row of `bed9eee6739e` is stored as a bundle under
+  `results/ci/final_head_local/`. Before walk 1 one call of
+  `make closure-run` (the runbook without the ledger) was started by
+  mistake and killed inside step `index`; it committed nothing, the files
+  it left under `release/` were restored from HEAD, and it is in no ledger
+  row because the ledger had not been opened. Hosted runs of commits pushed
+  during the walks and cancelled by the next push are listed in the
+  integrator's report outside the tree.
 - **`fp-close`.** D208 points the target at the guarded close. That is
   kept. The owner may apply D208's reversal clause for that target alone.
 - **What stays as the lanes left it.** `prereg-v3` is not pushed and no

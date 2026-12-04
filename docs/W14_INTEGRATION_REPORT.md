@@ -83,6 +83,9 @@ What the lanes' evidence is and is not, as each states it:
   and the no-docker step of the D201 test (D211 says what failed and why).
   `tests/test_closing_record_pushed_head.py` fails until the `pushed` step
   of the order writes the entry of wave 14, and is not edited.
+- The order was walked twice. The head walk 1 closed had one red test, the
+  hand-over test as rewritten here; it is repaired and D211 says how. The
+  ledger and `results/ci/W14_CLOSING_OUTCOME.md` carry both walks.
 - Rebuilt once by their own programs: the decision-range macro and tag
   statement, the PDFs, the arXiv manifest and preflight, the
   claim-readability record, the record of run attempts, the D210 audit, the

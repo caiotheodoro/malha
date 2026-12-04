@@ -1,0 +1,147 @@
+{
+ "clauses_held": {
+  "README.md": [
+   {
+    "clause": "the text agent is cheaper than the frozen rules",
+    "field": "registered",
+    "present": true
+   },
+   {
+    "clause": "on the semantically reworded classes it finds 20 of 45 defects, without the date-format class the contrast is not resolved in either direction (post hoc; the mean is against the agent and its interval includes zero)",
+    "field": "without_date_class",
+    "present": true
+   },
+   {
+    "clause": "against the same rules given a parser for that format (post hoc) the registered direction is not resolved",
+    "field": "date_tolerant_floor",
+    "present": true
+   }
+  ],
+  "llms.txt": [
+   {
+    "clause": "the text agent is cheaper than the frozen floors",
+    "field": "registered",
+    "present": true
+   },
+   {
+    "clause": "without the date-format class the contrast is not resolved in either direction (post hoc, `results/v22/h5_decomposition.json`)",
+    "field": "without_date_class",
+    "present": true
+   },
+   {
+    "clause": "the registered direction is not resolved",
+    "field": "date_tolerant_floor",
+    "present": true
+   }
+  ]
+ },
+ "convention": "Delta = EL(a) - EL(b), BRL per world; positive means b (the agent) is cheaper",
+ "decision": "D201",
+ "fields": {
+  "date_tolerant_floor": {
+   "ci95": [
+    -3454.811,
+    1189.8906666666667
+   ],
+   "decision": "not_resolved",
+   "path": "d058_proxy_vs_measurement.measured_date_tolerant_floor",
+   "point": -926.8493333333333,
+   "source": "results/v22/posthoc_date_floor/date_floor_counterfactual.json"
+  },
+  "registered": {
+   "ci95": [
+    3481.106333333333,
+    11841.461666666666
+   ],
+   "decision": "supported_direction",
+   "excludes_zero": true,
+   "n_a_cheaper": 12,
+   "n_b_cheaper": 18,
+   "n_worlds": 30,
+   "path": "contrasts.registered_all_classes",
+   "point": 7513.774666666666,
+   "source": "results/v22/h5_decomposition.json",
+   "status": "registered (H5)"
+  },
+  "without_date_class": {
+   "ci95": [
+    -3454.811,
+    1189.8906666666667
+   ],
+   "decision": "not_resolved",
+   "excludes_zero": false,
+   "n_a_cheaper": 18,
+   "n_b_cheaper": 11,
+   "n_worlds": 30,
+   "path": "contrasts.without_surface_form_class",
+   "point": -926.8493333333333,
+   "source": "results/v22/h5_decomposition.json",
+   "status": "post_hoc"
+  },
+  "worlds_without_date_defect": {
+   "ci95": [
+    -2005.464,
+    2179.6313333333333
+   ],
+   "decision": "not_resolved",
+   "excludes_zero": false,
+   "n_a_cheaper": 10,
+   "n_b_cheaper": 5,
+   "n_worlds": 15,
+   "path": "contrasts.worlds_without_surface_form_defect",
+   "point": 42.676,
+   "source": "results/v22/h5_decomposition.json",
+   "status": "post_hoc"
+  }
+ },
+ "figures_held_in_the_v22_section": [
+  {
+   "field": "without_date_class",
+   "present": true,
+   "text": "without the date-format class the contrast is -927 [-3,455, +1,190] (agent cheaper in 11 worlds, floor in 18)"
+  },
+  {
+   "field": "worlds_without_date_defect",
+   "present": true,
+   "text": "in the 15 without, +43 [-2,005, +2,180]"
+  }
+ ],
+ "finding": "wave-13 verifier, non-blocking 2",
+ "lane": "readme-not-resolved-wording-correction",
+ "left_as_written": {
+  "files": {
+   "paper/blog.md": {
+    "says_not_cheaper": 1
+   },
+   "paper/malha.tex": {
+    "says_not_cheaper": 2
+   }
+  },
+  "why": "the paper prints the interval beside the words; editing it needs the PDFs and the arXiv manifest rebuilt, which is the integration's. The count is of the words, not a verdict on each place"
+ },
+ "not_done": [
+  "no registered reading, number or interval changes; no episode is run or rescored",
+  "the paper and the blog are not edited; the PDFs are not rebuilt",
+  "no entry of the decision log is edited"
+ ],
+ "not_held_here": [
+  "the sentence that opens the README's first screen (`No measured agent beats ...`): it is about both pools and is no single field",
+  "the v2.1 block and the other hypotheses of the v2.2 section"
+ ],
+ "schema": "malha-h5-first-read-wording/1",
+ "status": "post_hoc",
+ "vocabulary": {
+  "not_resolved": "the contrast is not resolved in either direction",
+  "opposite_direction": "the floor is cheaper",
+  "supported_direction": "the agent is cheaper"
+ },
+ "wording_replaced": {
+  "in_the_readme_now": false,
+  "text": "without the date-format class it is not cheaper (post hoc)",
+  "why": "the field is not_resolved; `not cheaper` reads as a direction"
+ },
+ "words_of_direction_outside_a_derived_clause": {
+  "README.md": [],
+  "llms.txt": []
+ }
+}

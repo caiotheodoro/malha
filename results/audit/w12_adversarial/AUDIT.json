@@ -145,7 +145,7 @@
    "groups.semantic.tp_b": 20
   },
   "sentence_at_the_audited_head": "on the semantically reworded classes it finds 20 of 45 defects and is not cheaper",
-  "sentence_held": "on the semantically reworded classes it finds 20 of 45 defects, without the date-format class it is not cheaper (post hoc)",
+  "sentence_held": "on the semantically reworded classes it finds 20 of 45 defects, without the date-format class the contrast is not resolved in either direction",
   "source": "results/v22/h5_decomposition.json"
  },
  "reference_level_at_the_lower_ends": {

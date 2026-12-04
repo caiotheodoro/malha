@@ -33,6 +33,7 @@ rescored and no agent is run. The rule is in
   uv run python scripts/v3x_seed521_owner_readiness.py protocol
   uv run python scripts/v3x_seed521_owner_readiness.py build [--check]
   uv run python scripts/v3x_seed521_owner_readiness.py check     # read-only, seconds
+  uv run python scripts/v3x_seed521_owner_readiness.py render    # the note, from the report
 
 See docs/V3X_SEED521_OWNER_READINESS.md (generated).
 """
@@ -536,7 +537,7 @@ def pins_part() -> dict:
             if not (ROOT / f).exists():
                 rows[f] = {"exists_now": False, "tracked_files_that_carry_its_sha256": []}
                 continue
-            hit = _git("grep", "-l", "-F", _sha(f), "--", ".").splitlines()
+            hit = _git("grep", "-l", "-F", _sha(f), "--", ".", ":(exclude)results/ci").splitlines()
             rows[f] = {"exists_now": True, "tracked_files_that_carry_its_sha256":
                        sorted(x for x in hit if x not in own)}
         out[opt] = {"files": rows, "tracked_files_that_pin_a_changed_file": sorted(
@@ -545,7 +546,10 @@ def pins_part() -> dict:
                      "tree; a file listed holds the hash of the file as it is now, so its "
                      "check refuses or its record is stale once the option changes the file. "
                      "docs/DECISIONS.md, which every option appends to, is not searched: "
-                     "every dated entry changes it"),
+                     "every dated entry changes it. results/ci/ is not searched either: a "
+                     "closing order writes there after every lane check has run, and a "
+                     "record that order can stale is the failure the wave-13 verifier "
+                     "reported for another lane"),
             "by_option": out}
 
 
@@ -744,6 +748,13 @@ def build_report() -> dict:
             ("that a real owner entry passes the gates: the scratch entries carry the lines "
             "`entry-lines` prints, the UTC day of the build and a reversal clause"),
             "`execute` in this tree: there is no owner decision",
+            ("a repair of what the readings found (the test that applies a draft once an "
+             "owner file names it, the gate that reads a reverted commit as a touch, the "
+             "test a taken-back decision leaves failing): no test, check or gate is edited "
+             "by this lane"),
+            ("the pins outside this repository's tracked files and under results/ci/; a "
+             "check that recomputes a hash without storing it is not found by a search for "
+             "the hash"),
         ],
     }
 
@@ -761,6 +772,11 @@ def _v(x) -> str:
         else str(x)
 
 
+def _states(w: dict) -> list[tuple[str, dict]]:
+    """The states in the order the walk reached them (the file is key-sorted)."""
+    return [(s, w["states"][s]) for s, _o, _h in STATES]
+
+
 def render(doc: dict) -> str:
     w, e, o = doc["W_walk"], doc["E_engine"], doc["O_options"]
     L = [("# Seed 521: what each choice of the owner does, walked in a scratch clone "
@@ -770,7 +786,7 @@ def render(doc: dict) -> str:
          f"owner's decision is not here: it is `{OWNER_FILE}`, written by a person. "
          "Every owner file and entry used below was written in a scratch clone and deleted."),
          "", "## 1. Readings", "", "| Reading | Says | Holds |", "|---|---|---|"]
-    for k, v in doc["readings"].items():
+    for k, v in ((k, doc["readings"][k]) for k in READINGS):
         L.append(f"| `{k}` | {READINGS[k]} | {'yes' if v else 'no'} |")
     v = doc["verdict"]
     L += ["", (f"Rehearsal: `{v['rehearsal']}`. Negative result stands: "
@@ -779,7 +795,7 @@ def render(doc: dict) -> str:
           ("| State | Reached by | D162 state | Preflight forward / rollback | Files that "
           "differ from the base commit | Work tree equals | Battery entries that differ "
           "from `S0_no_decision` |"), "|---|---|---|---|---|---|---|"]
-    for n, r in w["states"].items():
+    for n, r in _states(w):
         pre = r["preflight"]
         L.append(f"| `{n}` | {r['reached_by']} | `{r['d162_state']}` | "
                  + (f"{pre['forward']['verdict']} / {pre['rollback']['verdict']}" if pre
@@ -791,7 +807,7 @@ def render(doc: dict) -> str:
     L += ["", "Entries that did not exit 0, by state:", "",
           "| State | Entry | Exit | Failing tests, or the last lines it printed |",
           "|---|---|---|---|"]
-    for n, r in w["states"].items():
+    for n, r in _states(w):
         for k, b in r["battery"].items():
             if b["exit"]:
                 what = _n(b["failed"]) if "failed" in b else " / ".join(b.get("says", []))
@@ -799,13 +815,13 @@ def render(doc: dict) -> str:
     L += ["", ("Entries that left the work tree changed (the tree was put back before the "
                "next entry):"), "", "| State | Entry | What `git status` gained |",
           "|---|---|---|"]
-    for n, r in w["states"].items():
+    for n, r in _states(w):
         for k, xs in r["battery_entries_that_write_the_work_tree"].items():
             L.append(f"| `{n}` | `{k}` | {_n(xs)} |")
     L += ["", "## 3. Pins (P)", "", doc["P_pins"]["what"] + ".", "",
           "| Option | File it changes | Tracked files that carry its sha256 now |",
           "|---|---|---|"]
-    for opt, p in doc["P_pins"]["by_option"].items():
+    for opt, p in ((k, doc["P_pins"]["by_option"][k]) for k in OPTIONS):
         if not p["files"]:
             L.append(f"| `{opt}` | none | |")
         for f, r in p["files"].items():
@@ -836,7 +852,7 @@ def render(doc: dict) -> str:
         L.append(f"| {s} | {_v(m['frozen_engine'])} | "
                  f"{_v(m['frozen_engine_plus_the_d198_payload'])} | {_v(m['drafted_engine'])} |")
     L += ["", "## 5. The options (O)", ""]
-    for opt, r in o.items():
+    for opt, r in ((k, o[k]) for k in OPTIONS):
         L += [f"### `{opt}`", "",
               f"- files that differ once decided: {_n(r['files_that_differ_once_decided'])}"]
         for s, xs in r["files_that_differ_once_carried_out"].items():
@@ -915,7 +931,12 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("build")
     b.add_argument("--check", action="store_true")
     sub.add_parser("check")
+    sub.add_parser("render")
     a = ap.parse_args(argv)
+    if a.cmd == "render":      # the note from the committed report; no clone, no world
+        NOTE.write_text(render(json.loads(REPORT.read_text())))
+        print(f"wrote {NOTE.relative_to(ROOT)}")
+        return 0
     if a.cmd == "protocol":
         OUT_DIR.mkdir(parents=True, exist_ok=True)
         PROTOCOL.write_text(json.dumps(protocol_doc(), indent=1, sort_keys=True) + "\n")

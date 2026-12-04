@@ -1,6 +1,8 @@
 .PHONY: spec sync sync-all validate test lint generate verify privacy-gate \
         bootstrap doctor tesseract5 rebuild-v22 repro-v22 repro-pool repro-pool-full repro fresh-clone-check \
         repro-pool-probe repro-pool-receipt repro-pool-env-check repro-pool-controls repro-pool-status \
+        repro-pool-container-plan repro-pool-container-preflight repro-pool-container-build \
+        repro-pool-container-receipt repro-pool-container-check repro-pool-container-controls \
         provenance-gate frozen-gate append-only-gate decision-metadata decision-metadata-check \
         decision-metadata-gate decision-merge-order export-check release release-check release-index \
         realism-audit realism-check arxiv-package arxiv-check \
@@ -113,6 +115,24 @@ repro-pool-controls:  ## D193: offline negative controls -- fake binaries, each 
 
 repro-pool-status:  ## D193: the tracked records about the pool check, each labelled hosted or local, sample or full, with its commit
 	uv run python scripts/repro_pool_env.py status
+
+repro-pool-container-plan:  ## D201: print the docker build and run commands of the container route for HEAD -- calls no docker, writes nothing
+	uv run python scripts/repro_pool_container.py plan
+
+repro-pool-container-preflight:  ## D201: is this host able to run the container route (a clone, a clean commit, docker, a daemon, an image of HEAD); exit 3 if refused -- builds nothing
+	uv run python scripts/repro_pool_container.py preflight
+
+repro-pool-container-build:  ## D201: git archive HEAD | docker build -f tools/repro-pool.Dockerfile, the image labelled with the commit (needs docker and the network once; pushes nothing)
+	uv run python scripts/repro_pool_container.py build
+
+repro-pool-container-receipt:  ## D201: refuse unless the image is of HEAD; run the pool sample inside it with --network none; write a receipt that says refused, reproduced or mismatch (OUT=<file>; default is gitignored; CPUS, WORKERS default 2)
+	uv run python scripts/repro_pool_container.py run --cpus $${CPUS:-2} --workers $${WORKERS:-2} $(if $(OUT),--out $(OUT),)
+
+repro-pool-container-check:  ## D201: the tracked container receipt reads as what it recorded (a local sample at the commit it names, not a hosted run, not the whole pool); runs no docker and no Tesseract
+	uv run python scripts/repro_pool_container.py check
+
+repro-pool-container-controls:  ## D201: offline negative controls -- fake docker programs, each must get its verdict; a refused host must start no container
+	uv run python scripts/repro_pool_container.py controls
 
 realism-audit:  ## D068: rebuild the generator texture audit and the v3 overlay diagnostics (minutes; no API)
 	uv run python scripts/audit_generator_realism.py

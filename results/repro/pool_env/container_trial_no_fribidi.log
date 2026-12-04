@@ -1,0 +1,32 @@
+# Output of one container of the first image built from tools/repro-pool.Dockerfile, before libfribidi0 was
+# added to it (D201). The image was built from an uncommitted tree (the wave-13 head plus an edited Dockerfile),
+# so the run has no commit, scripts/repro_pool_env.py wrote no receipt, and this file is a diagnostic log, not a
+# receipt: docker run --rm --network none --cpus 2 -e UV_OFFLINE=1 <image> make repro-pool-receipt WORKERS=2
+# The lines from the shell wrapper (make's exit code, the missing receipt, the time) are kept.
+uv run python scripts/repro_pool_env.py run --sample --workers ${WORKERS:-2} --out /tmp/r.json
+   Building malha @ file:///malha
+      Built malha @ file:///malha
+Uninstalled 1 package in 6ms
+Installed 1 package in 1ms
+regenerating 12 worlds with 2 workers (tesseract 5.5.5, python 3.12.16)
+MISMATCH confirmatory clean/seed601
+MISMATCH confirmatory clean/seed602
+MISMATCH confirmatory mild_scan/seed601
+MISMATCH confirmatory mild_scan/seed602
+MISMATCH confirmatory noisy_scan/seed601
+MISMATCH confirmatory noisy_scan/seed602
+MISMATCH subtle clean/seed701
+MISMATCH subtle clean/seed702
+MISMATCH subtle mild_scan/seed701
+MISMATCH subtle mild_scan/seed702
+verify_pool_repro: FAIL
+confirmatory: 0/6 regenerated worlds match (6/180 of the slice)
+subtle: 0/6 regenerated worlds match (6/90 of the slice)
+repro_pool_env: receipt not written: no commit
+make: *** [Makefile:106: repro-pool-receipt] Error 1
+make_exit 2
+head: cannot open '/tmp/r.json' for reading: No such file or directory
+
+real	1m1.151s
+user	0m0.024s
+sys	0m0.020s

@@ -14848,3 +14848,102 @@ Reversal clause: revert the merge commits of the lanes in reverse order and
 the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
+
+## D201 (wave-14 lane `tesseract5-repro-pool-container-harness`) — POST HOC: the container file of D193 is built from a commit and the pool sample is run inside it without network; the run has a tracked local receipt; the first image matched no world, because the generator needs FriBiDi on the system and nothing said so; the Dockerfile now installs it and the harness rejects a reproduction without it (2026-12-04)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No manifest under `results/v22/pool/`, no file under
+`results/ci/` and no earlier record under `results/repro/` is changed. The
+worlds regenerated here were scratch inside a container and were removed with
+it; no episode was run or rescored, no provider was called, and no registered
+number, interval or reading changes. Nothing was tagged, uploaded, deposited,
+submitted or opened as a pull request, and no image was pushed to a registry.
+
+- **Why.** The wave-13 verifier's fifth non-blocking finding: the tracked
+  pool receipt is a refusal, the reproductions with Tesseract 5 (the
+  integrator's and the verifier's) are untracked and local, and
+  `tools/repro-pool.Dockerfile` is unbuilt.
+- **What was added.** `scripts/repro_pool_container.py`, six commands.
+  `plan` prints the build and run commands for HEAD and calls no docker.
+  `preflight` gives one of nine verdicts, eight of them refusals (not a
+  clone; no commit; tracked files differ; no docker; no daemon; no image of
+  this commit; an image labelled with another commit or tree; an image
+  labelled with other hashes of the Dockerfile or the lock). `build` pipes
+  `git archive` of HEAD into `docker build` and labels the image with the
+  commit, its tree and those two hashes. `run` refuses unless such an image
+  is present, starts it with `--network none` and the clone's `.git`
+  read-only, and inside runs `make repro-pool-receipt` (D193) only after
+  `git status` finds the image's files equal to the commit; it writes one
+  receipt that holds the inner D193 receipt whole. `check` reads a receipt
+  without docker and fails unless the outcome follows from what was
+  recorded; when the clone holds the commit it compares the tree and the two
+  hashes with the files at that commit, and prints which inputs of the run
+  changed since. `controls` runs offline negative controls with shell
+  scripts named `docker`. Makefile: `repro-pool-container-plan`,
+  `-preflight`, `-build`, `-receipt`, `-check`, `-controls`; none is added
+  to `make validate`, to a tier of `scripts/ci_validate.py`, to
+  `fresh-clone-check` or to the D107 order. Tests:
+  `tests/test_repro_pool_container.py`, offline.
+- **What changed in existing files.** `tools/repro-pool.Dockerfile`: the
+  base image is named by digest and uv by version; the pinned Tesseract is
+  installed in a layer of its own, from the two files that define it;
+  `libfribidi0` is installed (below). `scripts/repro_pool_env.py status`
+  lists the container receipt when the file exists; no other path through
+  that script changes. `docs/REPRO_POOL_RUNBOOK.md`: route B is rewritten,
+  and the sentences that said the container file was not built now point at
+  the receipt. `tests/test_repro_pool_env.py`: the one assertion that the
+  runbook says "not built" is replaced by one that the runbook names the
+  receipt; the fact it held is no longer true.
+- **What the first image showed (a negative result, kept).** Built from the
+  Dockerfile as D193 left it, plus the two pins, the image had the pinned
+  Tesseract, passed the D193 probe as `manifest_build`, and matched no world
+  of the sample, clean worlds included:
+  `results/repro/pool_env/container_trial_no_fribidi.log`. That image was
+  built from an uncommitted tree, so the run has no commit and no receipt;
+  the file is a diagnostic log and says so in its head. The cause was found
+  by regenerating one clean world on the host and in the container and
+  comparing files: the scan PNGs and the OCR boxes differ, nothing else.
+  The Pillow wheel lays text out with Raqm only when it can load `libfribidi`
+  from the system; the minimal Ubuntu image has none, Pillow reported no
+  Raqm there, and its basic layout places glyphs elsewhere. With
+  `libfribidi0` in the image Pillow reports Raqm and the worlds match. So
+  the pool hashes depend on a system library that `uv.lock`, the Tesseract
+  lock, `scripts/bootstrap.sh` and `docs/REPRODUCTION.md` do not name. The
+  hosted runners and the machines of the earlier receipts have it.
+- **What the machine that wrote this entry recorded.**
+  `results/repro/pool_env/container_receipt.json`: outcome
+  `reproduced_sample`, at the commit that holds the harness and the
+  Dockerfile (the receipt names it; it is the parent of the commit that adds
+  the receipt), in an image built from that commit, without network, with
+  the image's pinned install. The counts, the image id, the base digest, the
+  versions Pillow reported and what git said inside are fields of the
+  receipt and are not typed here. `make repro-pool-container-check` and
+  `make repro-pool-status` print them.
+- **What this does not show.** The receipt is one local run of the sample on
+  one machine: it is not a hosted run, not every world of the pool, and the
+  image is in no registry, so a third party repeats the build and does not
+  inspect this one. The apt packages of the image, the installer script of
+  uv and the patch version of Python are not pinned. Two FriBiDi versions
+  were seen to give matching worlds (the host's and the image's, both
+  recorded: the image's in the receipt); no other was tried. The D193 probe
+  still does not read Pillow's layout, so `make repro-pool` on a machine
+  without FriBiDi ends as a mismatch on every world and not as a refusal;
+  that is a change to `scripts/repro_pool_env.py` and
+  `scripts/verify_pool_repro.py` left for a later entry, as is naming the
+  library in `scripts/bootstrap.sh --doctor` and `docs/REPRODUCTION.md`.
+  The tracked refusal of D193 (`local_receipt.json`) stays as it is: it is
+  the record of a machine without Tesseract 5 and is still true of it. A
+  later commit that changes the generator, a design, a manifest, the
+  Dockerfile, a lock or the bootstrap makes the receipt one of an earlier
+  state; the check then says which files changed and does not fail.
+
+Reversal clause: remove `scripts/repro_pool_container.py`,
+`tests/test_repro_pool_container.py`,
+`results/repro/pool_env/container_receipt.json`,
+`results/repro/pool_env/container_trial_no_fribidi.log` and the six Makefile
+targets; restore `tools/repro-pool.Dockerfile`, `docs/REPRO_POOL_RUNBOOK.md`,
+the `status` rows of `scripts/repro_pool_env.py` and the assertion of
+`tests/test_repro_pool_env.py` from the wave-13 integrated head. Nothing
+registered depends on any of them. The finding about FriBiDi is not undone
+by removing its record.

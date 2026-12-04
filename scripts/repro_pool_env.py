@@ -376,6 +376,24 @@ def cmd_run(a) -> int:
     return 0 if receipt["outcome"].startswith("reproduced") else 1
 
 
+def commit_problems(r: dict, slot: str | None, in_history=None) -> list[str]:
+    """The tracked receipt names a commit of this history (wave 14). `receipt_problems`
+    asks for forty hex digits and nothing more, so a receipt typed by hand about a commit
+    no clone holds read as well as one a machine wrote. This does not show that the run
+    took place: a receipt is a statement by whoever committed it, and stays one."""
+    commit = str(r.get("git_commit"))
+    if slot != "local" or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        return []
+    if in_history is None:
+        def in_history(c: str) -> bool:
+            return subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", c, "HEAD"],
+                                  capture_output=True, check=False).returncode == 0
+    if not in_history(commit):
+        return [(f"the tracked receipt names commit {commit[:12]}, which is not in the history "
+                "of HEAD: it is about no tree this clone can show")]
+    return []
+
+
 def cmd_check(a) -> int:
     path = Path(a.receipt)
     if not path.exists():
@@ -388,6 +406,7 @@ def cmd_check(a) -> int:
     now = manifest_builds(tuple(recorded) or SLICES)
     if recorded != now:
         bad.append(f"the receipt read manifest builds {recorded}; the tree holds {now}")
+    bad += commit_problems(r, slot)
     for b in bad:
         print(f"repro_pool_env check: {b}", file=sys.stderr)
     if bad:

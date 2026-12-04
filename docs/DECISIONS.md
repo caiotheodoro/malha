@@ -15753,3 +15753,59 @@ the protocol names, the affected readings are withdrawn by a dated entry.
 Removing the script, the test, the three Makefile targets, the note and
 `results/v3x_seed521/owner_readiness/` withdraws the lane; no other file
 depends on them.
+
+## D210 (wave-14 lane `adversarial-w13-closure-release-audit`) — POST HOC: the wave-13 integrated head read against its verifier's report; the re-run hosted run of the final head stored with every attempt, the census of D197 taken off the layer the closing order writes, a first-screen sentence held to its field (2026-12-04)
+
+Dated 2026-12-04. Post-freeze entry. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No program under `results/ci/`
+is changed. No agent episode was run or rescored, no provider was called,
+and no registered point, interval, decision or status changes. Nothing was
+tagged, uploaded or submitted. No count is typed here; counts are in
+`results/audit/w13_adversarial/AUDIT.md` (generated).
+
+- **The hosted run of the final head.** The run the verifier read is a
+  success on a re-run. `scripts/w13_adversarial_audit.py observe` stored one
+  answer of the Actions API under `results/audit/w13_adversarial/hosted/`:
+  every attempt, the jobs of each, the artifacts and the names in each zip.
+  The record derives from it which attempt a job started in, which artifact
+  name is held twice, and which steps the listing gives as unfinished. The
+  programs of the closing layer read the last attempt only; that is recorded
+  and not changed here. `check` refuses a stored final-push observation of a
+  re-run run whose attempts are in no file.
+- **The census of D197.** It read prose under `results/ci/`, so the closing
+  order made its record stale at the head it closed (the wave-13 verifier,
+  not blocking, 1). It no longer reads that directory. The record, the
+  no-adoption package and the document were rebuilt; the counts of files
+  read and searched changed and nothing else did. Before: the values at
+  `d1f32ae39` of `consequences.prose.prose_files_read` and
+  `consequences.printed_amounts.prose_files_searched` in
+  `results/revenue_field_deepening/deepening.json`.
+- **README, first screen.** "without the date-format class it is not
+  cheaper" is now "the contrast is not resolved, with the mean against the
+  agent", the two fields of `contrasts.without_surface_form_class` in
+  `results/v22/h5_decomposition.json` (the verifier, not blocking, 2).
+  `scripts/w12_adversarial_audit.py` holds the sentence to both; its record
+  and the claim-readability record were rebuilt. Nothing moves towards the
+  agent: the field was and is `not_resolved`.
+- **Receipt ordering.** The tracked receipts of the audited head name an
+  earlier commit. The record lists the paths changed between it and the
+  audited head, which of them are outside `results/ci/` and which are
+  programs. Read from git; nothing is changed.
+- **The tracked pool receipt** must name a commit in the history of HEAD
+  (`scripts/repro_pool_env.py check`). A receipt remains a statement.
+- **One target for the checks in no aggregate.** `make
+  w13-unaggregated-checks`. It is in no tier and not in `make validate`.
+- **Probes.** Files written by no run that a verifying program accepts are
+  listed with the program and the outcome. They are held one way: a probe
+  refused at the record may not be accepted later.
+- **What this entry does not show.** That the hosted run is what the API
+  said beyond the one stored answer; that a local bundle or a pool receipt
+  reports a run; that the fixed-point check has no gap (it was read, not
+  attacked in a scratch repository). The whole suite was not run in the
+  lane.
+
+Reversal clause: revert the commits of this entry. The census then reads
+`results/ci/` again and is stale after any closing order; the README
+sentence returns to the wording the verifier flagged. The stored
+observation cannot be made again once the run's artifacts expire.

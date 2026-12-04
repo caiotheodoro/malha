@@ -15884,6 +15884,17 @@ the generated files each lane entry names.
   stays worker-only, because its program still opens prose under
   `results/ci/` to say what it leaves out and no experiment at a receipt
   commit and a closed head exists for the program as it is now.
+- **The seed-521 readiness build and the name of this branch.** The build
+  of D209 walks a scratch clone that commits on top of a detached HEAD. In
+  a clone of a branch named like an integrated head, `scripts/frozen_base.py`
+  reads that branch as a later integrated head the record of bases does not
+  list, and the control state of the walk fails for that reason alone (a
+  first build here said `not_usable_the_control_failed`; that report is
+  not committed). The committed report was built with the local branch
+  under another name for the length of the build and nothing else changed.
+  `make seed521-owner-readiness-build-check` run on this branch under its
+  own name therefore reports drift; it is a worker-only row of D202's
+  table. The read-only check is the tier member and does not clone.
 - **`fp-close`.** D208 points the target at the guarded close. That is
   kept. The owner may apply D208's reversal clause for that target alone.
 - **What stays as the lanes left it.** `prereg-v3` is not pushed and no

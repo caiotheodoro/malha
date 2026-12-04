@@ -1,0 +1,267 @@
+{
+ "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
+ "decision": "D080",
+ "tier": "full",
+ "commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+ "content_tree_sha256": "3bebaa9a49d1618fe5e59acb5c4a0b027f7211b0cf8ce2cc463cc10d5ae54948",
+ "content_tree_excludes": "results/ci/",
+ "tree_clean_before": true,
+ "tree_clean_after": true,
+ "changed_by_validation": [],
+ "runner": "local",
+ "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+ "cpu_count": 8,
+ "tmpdir": "private to this run (--tmpdir)",
+ "omp_thread_limit": null,
+ "tools": {
+  "uv": "uv 0.13.10 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.12.16",
+  "tesseract": "tesseract 5.5.5",
+  "pdflatex": "pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)",
+  "tectonic": "tectonic 0.15.0Tectonic 0.15.0"
+ },
+ "frozen_base": {
+  "ref": "hillclimb/w12-integrated-malha",
+  "commit": "62cec51bc672fddd502334ccdcef64a147e90898",
+  "role": "previous_integrated_head",
+  "source": "results/provenance/frozen_bases.json",
+  "source_sha256": "5b289d51b7eeb55dd0521bbc8be8d559fd661f58d56e05dc8a74c0cd62b1f4f8",
+  "chain": [
+   {
+    "ref": "v22-exploratory-snapshot",
+    "wave": null,
+    "commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916"
+   },
+   {
+    "ref": "hillclimb/w1-integrated-malha",
+    "wave": 1,
+    "commit": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d"
+   },
+   {
+    "ref": "hillclimb/w2-integrated-malha",
+    "wave": 2,
+    "commit": "228bb9ba1f6188eb448eed162196e152d4835141"
+   },
+   {
+    "ref": "hillclimb/w3-integrated-malha",
+    "wave": 3,
+    "commit": "556a5f2300a080e75dabcd0ddef6829dfb1ccc2b"
+   },
+   {
+    "ref": "hillclimb/w4-integrated-malha",
+    "wave": 4,
+    "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+   },
+   {
+    "ref": "hillclimb/w5-integrated-malha",
+    "wave": 5,
+    "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3"
+   },
+   {
+    "ref": "hillclimb/w6-integrated-malha",
+    "wave": 6,
+    "commit": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d"
+   },
+   {
+    "ref": "hillclimb/w7-integrated-malha",
+    "wave": 7,
+    "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
+   },
+   {
+    "ref": "hillclimb/w8-integrated-malha",
+    "wave": 8,
+    "commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d"
+   },
+   {
+    "ref": "hillclimb/w9-integrated-malha",
+    "wave": 9,
+    "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d"
+   },
+   {
+    "ref": "hillclimb/w10-integrated-malha",
+    "wave": 10,
+    "commit": "4a2db80b694dd805957937721182a8b0f09c7719"
+   },
+   {
+    "ref": "hillclimb/w11-integrated-malha",
+    "wave": 11,
+    "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"
+   },
+   {
+    "ref": "hillclimb/w12-integrated-malha",
+    "wave": 12,
+    "commit": "62cec51bc672fddd502334ccdcef64a147e90898"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": "lint",
+   "command": "make lint",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "test",
+   "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 2674,
+   "tests": {
+    "collected": 2324,
+    "passed": 2317,
+    "failed": [],
+    "errors": [],
+    "skipped": [
+     {
+      "test": "tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable",
+      "reason": "the public ref that holds the gate-refused files is not fetched here"
+     },
+     {
+      "test": "tests.test_prereg_v3_execution_pack::test_guarded_push_and_rollback_against_a_scratch_remote",
+      "reason": "the public ref that holds two files of the closure is not fetched here"
+     },
+     {
+      "test": "tests.test_prereg_v3_owner_package::test_postflight_after_a_push_to_a_scratch_remote",
+      "reason": "the public ref that holds two files of the closure is not fetched here"
+     },
+     {
+      "test": "tests.test_prereg_v3_owner_package::test_preflight_is_no_go_without_a_decision_and_go_with_one",
+      "reason": "the public ref that holds two files of the closure is not fetched here"
+     },
+     {
+      "test": "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_set_date_a_tag_already_there_and_a_finding_no_longer_public",
+      "reason": "the public ref that holds two files of the closure is not fetched here"
+     },
+     {
+      "test": "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_source_whose_tag_is_another_object",
+      "reason": "the public ref that holds two files of the closure is not fetched here"
+     },
+     {
+      "test": "tests.test_v22_fp_adjudication_absence::test_nothing_of_d116_d163_d172_or_d181_is_edited",
+      "reason": "the wave-12 integrated head is not in this clone"
+     }
+    ],
+    "messages": {}
+   }
+  },
+  {
+   "step": "privacy_gate",
+   "command": "make privacy-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 34
+  },
+  {
+   "step": "provenance_gate",
+   "command": "make provenance-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 32
+  },
+  {
+   "step": "frozen_gate",
+   "command": "make frozen-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 3
+  },
+  {
+   "step": "repro_v22",
+   "command": "make repro-v22",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 616
+  },
+  {
+   "step": "repro_pool_sample",
+   "command": "make repro-pool",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 34
+  },
+  {
+   "step": "export_check",
+   "command": "make export-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 29
+  },
+  {
+   "step": "realism_check",
+   "command": "make realism-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 205
+  },
+  {
+   "step": "missing_cells_plan_check",
+   "command": "uv run python scripts/v22_missing_cells.py plan --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 1
+  },
+  {
+   "step": "missing_cells_backtest_check",
+   "command": "uv run python scripts/v22_missing_cells_backtest.py --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "ci_final_head_check",
+   "command": "make ci-final-head-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "arxiv_check",
+   "command": "make arxiv-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 36
+  },
+  {
+   "step": "paper_preflight_check",
+   "command": "make paper-preflight-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 5
+  }
+ ],
+ "failing_tests": [],
+ "skipped_tests": [
+  {
+   "test": "tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable",
+   "reason": "the public ref that holds the gate-refused files is not fetched here"
+  },
+  {
+   "test": "tests.test_prereg_v3_execution_pack::test_guarded_push_and_rollback_against_a_scratch_remote",
+   "reason": "the public ref that holds two files of the closure is not fetched here"
+  },
+  {
+   "test": "tests.test_prereg_v3_owner_package::test_postflight_after_a_push_to_a_scratch_remote",
+   "reason": "the public ref that holds two files of the closure is not fetched here"
+  },
+  {
+   "test": "tests.test_prereg_v3_owner_package::test_preflight_is_no_go_without_a_decision_and_go_with_one",
+   "reason": "the public ref that holds two files of the closure is not fetched here"
+  },
+  {
+   "test": "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_set_date_a_tag_already_there_and_a_finding_no_longer_public",
+   "reason": "the public ref that holds two files of the closure is not fetched here"
+  },
+  {
+   "test": "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_source_whose_tag_is_another_object",
+   "reason": "the public ref that holds two files of the closure is not fetched here"
+  },
+  {
+   "test": "tests.test_v22_fp_adjudication_absence::test_nothing_of_d116_d163_d172_or_d181_is_edited",
+   "reason": "the wave-12 integrated head is not in this clone"
+  }
+ ],
+ "steps_not_passed": [],
+ "all_steps_passed": true
+}

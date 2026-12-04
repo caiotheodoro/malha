@@ -114,6 +114,16 @@ ARCHIVE = {
             "slot_commit": "62cec51bc672fddd502334ccdcef64a147e90898",
             "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
             "gap_closed_by": None},
+    # wave 13: closed on its own branch; the receipts were run on cr.W13_RECEIPT_COMMIT and
+    # the pushed head differs from it under results/ci/ only. Archived at the wave-14
+    # integration (D211) by `slot_transition.py archive` from the objects of the slot
+    # commit, before any record of wave 14 existed (D190, D203). The hosted run of the
+    # pushed head was run twice; both attempts are in results/ci/run_attempts/w13/ (D204)
+    "w13": {"branch": "hillclimb/w13-integrated-malha",
+            "integrated_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+            "slot_commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+            "files": [*RECEIPT_NAMES, OBSERVATION_NAME, "fresh_clone_run.json"],
+            "gap_closed_by": None},
 }
 
 # wave -> the typed identifiers of a wave that made no closing run. Nothing here is a

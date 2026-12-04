@@ -157,11 +157,18 @@
     ".txt",
     ".cff"
    ],
-   "prose_files_read": 517,
+   "prose_files_read": 488,
    "not_read": [
     "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
     "migration/revenue_field_no_adoption/"
    ],
+   "not_counted": {
+    "prefix": "results/ci/",
+    "since_lane": "revenue-field-deepening-census-fix",
+    "why": "the D107 closing order writes its records under this prefix after every lane check has run, and a commit outside it restarts the order; a count of those files could not be current at a closed head",
+    "still_read_by": "the same expressions and the same renderings (`slot_findings`); a line there that names the revenue, or an amount printed there, fails `check` in both tiers and is listed, and a rebuild does not make it pass",
+    "how_many": "not stored: it changes with every closing order; `check` prints it for the tree it runs on"
+   },
    "files_with_a_line_that_names_the_revenue": 25,
    "by_kind": {
     "decisions log (append-only)": {
@@ -496,8 +503,9 @@
     "2 decimals, dot groups and decimal comma",
     "2 decimals, plain"
    ],
-   "prose_files_searched": 508,
+   "prose_files_searched": 479,
    "excluded": "the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package",
+   "not_counted_prefix": "results/ci/",
    "places_an_amount_is_printed": 70,
    "of_them_would_read_differently_on_the_other_field": 48,
    "files_with_a_place": [
@@ -1236,6 +1244,314 @@
      "would_read_differently": false,
      "amounts_that_print_so": 3
     }
+   ],
+   "amounts": [
+    {
+     "kind": "mean loss of a cell that moves",
+     "what": "confirmatory_601_660 clean file_as_is: mean loss over 60 rows",
+     "committed": "26430.16116666666666666666667",
+     "on_the_other_field": "26430.19016666666666666666667"
+    },
+    {
+     "kind": "summed loss of a cell that moves",
+     "what": "confirmatory_601_660 clean file_as_is: summed loss over 60 rows",
+     "committed": "1585809.67",
+     "on_the_other_field": "1585811.41"
+    },
+    {
+     "kind": "mean loss of a cell that moves",
+     "what": "confirmatory_601_660 clean flag_everything: mean loss over 60 rows",
+     "committed": "31180.16116666666666666666667",
+     "on_the_other_field": "31180.19016666666666666666667"
+    },
+    {
+     "kind": "summed loss of a cell that moves",
+     "what": "confirmatory_601_660 clean flag_everything: summed loss over 60 rows",
+     "committed": "1870809.67",
+     "on_the_other_field": "1870811.41"
+    },
+    {
+     "kind": "mean loss of a cell that moves",
+     "what": "confirmatory_601_660 mild_scan file_as_is: mean loss over 60 rows",
+     "committed": "26430.16116666666666666666667",
+     "on_the_other_field": "26430.19016666666666666666667"
+    },
+    {
+     "kind": "summed loss of a cell that moves",
+     "what": "confirmatory_601_660 mild_scan file_as_is: summed loss over 60 rows",
+     "committed": "1585809.67",
+     "on_the_other_field": "1585811.41"
+    },
+    {
+     "kind": "mean loss of a cell that moves",
+     "what": "confirmatory_601_660 mild_scan flag_everything: mean loss over 60 rows",
+     "committed": "31180.16116666666666666666667",
+     "on_the_other_field": "31180.19016666666666666666667"
+    },
+    {
+     "kind": "summed loss of a cell that moves",
+     "what": "confirmatory_601_660 mild_scan flag_everything: summed loss over 60 rows",
+     "committed": "1870809.67",
+     "on_the_other_field": "1870811.41"
+    },
+    {
+     "kind": "mean loss of a cell that moves",
+     "what": "confirmatory_601_660 noisy_scan file_as_is: mean loss over 60 rows",
+     "committed": "26430.16116666666666666666667",
+     "on_the_other_field": "26430.19016666666666666666667"
+    },
+    {
+     "kind": "summed loss of a cell that moves",
+     "what": "confirmatory_601_660 noisy_scan file_as_is: summed loss over 60 rows",
+     "committed": "1585809.67",
+     "on_the_other_field": "1585811.41"
+    },
+    {
+     "kind": "mean loss of a cell that moves",
+     "what": "confirmatory_601_660 noisy_scan flag_everything: mean loss over 60 rows",
+     "committed": "31180.16116666666666666666667",
+     "on_the_other_field": "31180.19016666666666666666667"
+    },
+    {
+     "kind": "summed loss of a cell that moves",
+     "what": "confirmatory_601_660 noisy_scan flag_everything: summed loss over 60 rows",
+     "committed": "1870809.67",
+     "on_the_other_field": "1870811.41"
+    },
+    {
+     "kind": "loss of a committed row that moves",
+     "what": "confirmatory_601_660 seed 658 clean file_as_is: row loss",
+     "committed": "68047.34",
+     "on_the_other_field": "68049.08"
+    },
+    {
+     "kind": "loss of a committed row that moves",
+     "what": "confirmatory_601_660 seed 658 clean flag_everything: row loss",
+     "committed": "72797.34",
+     "on_the_other_field": "72799.08"
+    },
+    {
+     "kind": "loss of a committed row that moves",
+     "what": "confirmatory_601_660 seed 658 mild_scan file_as_is: row loss",
+     "committed": "68047.34",
+     "on_the_other_field": "68049.08"
+    },
+    {
+     "kind": "loss of a committed row that moves",
+     "what": "confirmatory_601_660 seed 658 mild_scan flag_everything: row loss",
+     "committed": "72797.34",
+     "on_the_other_field": "72799.08"
+    },
+    {
+     "kind": "loss of a committed row that moves",
+     "what": "confirmatory_601_660 seed 658 noisy_scan file_as_is: row loss",
+     "committed": "68047.34",
+     "on_the_other_field": "68049.08"
+    },
+    {
+     "kind": "loss of a committed row that moves",
+     "what": "confirmatory_601_660 seed 658 noisy_scan flag_everything: row loss",
+     "committed": "72797.34",
+     "on_the_other_field": "72799.08"
+    },
+    {
+     "kind": "point of a legacy contrast that moves",
+     "what": "rules_minus_agent_v1+glm-flash|clean: point",
+     "committed": "-8267.700222222222",
+     "on_the_other_field": "-8246.613777777779"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "rules_minus_agent_v1+glm-flash|clean: lower bound",
+     "committed": "-14987.27488888889",
+     "on_the_other_field": "-14946.987555555555"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "rules_minus_agent_v1+glm-flash|clean: upper bound",
+     "committed": "-2135.3952222222224",
+     "on_the_other_field": "-2131.047777777778"
+    },
+    {
+     "kind": "point of a legacy contrast that moves",
+     "what": "ocr_minus_agent_v1+glm-flash|clean: point",
+     "committed": "-17745.597555555556",
+     "on_the_other_field": "-17724.51111111111"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "ocr_minus_agent_v1+glm-flash|clean: lower bound",
+     "committed": "-24724.015666666666",
+     "on_the_other_field": "-24681.828777777777"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "ocr_minus_agent_v1+glm-flash|clean: upper bound",
+     "committed": "-11080.722666666667",
+     "on_the_other_field": "-11073.585888888889"
+    },
+    {
+     "kind": "point of a legacy contrast that moves",
+     "what": "rules_minus_agent_v1_postd042+glm-flash|clean: point",
+     "committed": "-19436.53111111111",
+     "on_the_other_field": "-19408.25766666667"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "rules_minus_agent_v1_postd042+glm-flash|clean: lower bound",
+     "committed": "-26257.074555555555",
+     "on_the_other_field": "-26230.229333333333"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "rules_minus_agent_v1_postd042+glm-flash|clean: upper bound",
+     "committed": "-12840.455222222223",
+     "on_the_other_field": "-12818.39"
+    },
+    {
+     "kind": "point of a legacy contrast that moves",
+     "what": "ocr_minus_agent_v1_postd042+glm-flash|clean: point",
+     "committed": "-28914.428444444446",
+     "on_the_other_field": "-28886.155"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "ocr_minus_agent_v1_postd042+glm-flash|clean: lower bound",
+     "committed": "-35625.94411111111",
+     "on_the_other_field": "-35608.674666666666"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "ocr_minus_agent_v1_postd042+glm-flash|clean: upper bound",
+     "committed": "-22185.453",
+     "on_the_other_field": "-22166.58922222222"
+    },
+    {
+     "kind": "point of a legacy contrast that moves",
+     "what": "rules_minus_flag_everything|clean: point",
+     "committed": "-28117.200333333334",
+     "on_the_other_field": "-28082.212333333333"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "rules_minus_flag_everything|clean: lower bound",
+     "committed": "-36147.532666666666",
+     "on_the_other_field": "-36078.474"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "rules_minus_flag_everything|clean: upper bound",
+     "committed": "-20229.337",
+     "on_the_other_field": "-20214.55"
+    },
+    {
+     "kind": "point of a legacy contrast that moves",
+     "what": "rules_minus_flag_everything|mild_scan: point",
+     "committed": "-28117.200333333334",
+     "on_the_other_field": "-28082.212333333333"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "rules_minus_flag_everything|mild_scan: lower bound",
+     "committed": "-36147.532666666666",
+     "on_the_other_field": "-36078.474"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "rules_minus_flag_everything|mild_scan: upper bound",
+     "committed": "-20229.337",
+     "on_the_other_field": "-20214.55"
+    },
+    {
+     "kind": "point of a legacy contrast that moves",
+     "what": "rules_minus_flag_everything|noisy_scan: point",
+     "committed": "-28117.200333333334",
+     "on_the_other_field": "-28082.212333333333"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "rules_minus_flag_everything|noisy_scan: lower bound",
+     "committed": "-36147.532666666666",
+     "on_the_other_field": "-36078.474"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "rules_minus_flag_everything|noisy_scan: upper bound",
+     "committed": "-20229.337",
+     "on_the_other_field": "-20214.55"
+    },
+    {
+     "kind": "point of a legacy contrast that moves",
+     "what": "book4_minus_agent_v1+glm-flash|clean: point",
+     "committed": "-23878.28322222222",
+     "on_the_other_field": "-23857.19677777778"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "book4_minus_agent_v1+glm-flash|clean: lower bound",
+     "committed": "-31342.459666666666",
+     "on_the_other_field": "-31300.08822222222"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "book4_minus_agent_v1+glm-flash|clean: upper bound",
+     "committed": "-16810.152",
+     "on_the_other_field": "-16797.43666666667"
+    },
+    {
+     "kind": "point of a legacy contrast that moves",
+     "what": "book4_minus_agent_v1_postd042+glm-flash|clean: point",
+     "committed": "-35047.114111111114",
+     "on_the_other_field": "-35018.84066666666"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "book4_minus_agent_v1_postd042+glm-flash|clean: lower bound",
+     "committed": "-42113.58377777778",
+     "on_the_other_field": "-42084.58466666667"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "book4_minus_agent_v1_postd042+glm-flash|clean: upper bound",
+     "committed": "-28018.74",
+     "on_the_other_field": "-27986.806333333334"
+    },
+    {
+     "kind": "point of a legacy contrast that moves",
+     "what": "agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: point",
+     "committed": "29456.32711111111",
+     "on_the_other_field": "29428.053666666667"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: lower bound",
+     "committed": "22907.083666666666",
+     "on_the_other_field": "22868.894"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: upper bound",
+     "committed": "36019.26077777778",
+     "on_the_other_field": "35986.17055555555"
+    },
+    {
+     "kind": "point of a legacy contrast that moves",
+     "what": "agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: point",
+     "committed": "18287.496222222224",
+     "on_the_other_field": "18266.40977777778"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: lower bound",
+     "committed": "12020.206",
+     "on_the_other_field": "12001.768333333333"
+    },
+    {
+     "kind": "interval bound of a legacy contrast that moves",
+     "what": "agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: upper bound",
+     "committed": "24946.99188888889",
+     "on_the_other_field": "24909.928666666667"
+    }
    ]
   },
   "training": {
@@ -1612,6 +1928,7 @@
    }
   }
  },
+ "found_under_the_closing_slot": [],
  "registered_rows": {
   "rows_scored": 3157,
   "rows_whose_match_is_the_same_on_both_fields": 3157,
@@ -2416,6 +2733,7 @@
   "tree: no_file_of_the_draft_exists_in_the_tree": true,
   "tree: no_owner_decision_is_on_file": true,
   "readers: this_script_is_not_a_reader": true,
+  "prose: no_record_under_the_closing_slot_names_the_revenue_or_prints_an_amount": true,
   "training: trace_admission_reads_only_counts_of_the_match": true
  },
  "the_conditions_hold": true,

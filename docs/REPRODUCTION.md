@@ -146,6 +146,13 @@ nothing under `results/ci/` and is a step of the `extended` tier;
 no member; `make lane-check-tier-controls` runs the negative controls.
 `make revenue-field-deepening-check` is in neither tier, and that document
 says why.
+The counts of files in that document
+do not include prose under `results/ci/`, which the closing order writes
+last; that prose is still read, and fails the check if it names the revenue
+or prints an amount (D205). `make revenue-field-deepening-census-check`
+takes the counts again on the tree in seconds, builds no world, and is the
+function the suite runs; it fails when a lane has added a document, and
+`make revenue-field-deepening` is the repair.
 
 Determinism, as a property rather than a promise:
 

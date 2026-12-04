@@ -65,7 +65,9 @@ Readers under `src/` or `scripts/` that D136 does not list: none. Readers D136 l
 
 ### 2.2 Prose that names the revenue
 
-Tracked files with suffix `.md`, `.tex`, `.txt`, `.cff` read: 517 (this document and the package directory are not read); with a line that names the revenue: 25.
+Tracked files with suffix `.md`, `.tex`, `.txt`, `.cff` read: 488 (this document and the package directory are not read); with a line that names the revenue: 25.
+
+Prose under `results/ci/` is not in these counts (lane `revenue-field-deepening-census-fix`): the D107 closing order writes its records under this prefix after every lane check has run, and a commit outside it restarts the order; a count of those files could not be current at a closed head. It is still read, by the same expressions and the same renderings (`slot_findings`); a line there that names the revenue, or an amount printed there, fails `check` in both tiers and is listed, and a rebuild does not make it pass. How many such files there are is not stored: it changes with every closing order; `check` prints it for the tree it runs on. Found there by this build: nothing.
 
 | kind of file | files | lines that name the revenue |
 |---|---|---|
@@ -80,7 +82,7 @@ Under K no line changes. Under a source option the contract text changes by B: 1
 
 ### 2.3 Amounts printed in prose
 
-Amounts looked for: 51 (interval bound of a legacy contrast that moves: 22, loss of a committed row that moves: 6, mean loss of a cell that moves: 6, point of a legacy contrast that moves: 11, summed loss of a cell that moves: 6), each in the renderings 0 decimals, TeX brace groups; 0 decimals, TeX thin-space groups; 0 decimals, comma groups; 0 decimals, dot groups and decimal comma; 0 decimals, plain; 1 decimals, TeX brace groups; 1 decimals, TeX thin-space groups; 1 decimals, comma groups; 1 decimals, dot groups and decimal comma; 1 decimals, plain; 2 decimals, TeX brace groups; 2 decimals, TeX thin-space groups; 2 decimals, comma groups; 2 decimals, dot groups and decimal comma; 2 decimals, plain. Files searched: 508 (excluded: the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package).
+Amounts looked for: 51 (interval bound of a legacy contrast that moves: 22, loss of a committed row that moves: 6, mean loss of a cell that moves: 6, point of a legacy contrast that moves: 11, summed loss of a cell that moves: 6), each in the renderings 0 decimals, TeX brace groups; 0 decimals, TeX thin-space groups; 0 decimals, comma groups; 0 decimals, dot groups and decimal comma; 0 decimals, plain; 1 decimals, TeX brace groups; 1 decimals, TeX thin-space groups; 1 decimals, comma groups; 1 decimals, dot groups and decimal comma; 1 decimals, plain; 2 decimals, TeX brace groups; 2 decimals, TeX thin-space groups; 2 decimals, comma groups; 2 decimals, dot groups and decimal comma; 2 decimals, plain. Files searched: 479 (excluded: the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package; not counted: prose under `results/ci/`, as in 2.2).
 
 Places where one is printed: 70; of them, places where the amount on the other field would print differently at that precision: 48.
 
@@ -318,6 +320,7 @@ This is the rollback of the files. What it does not take back is in D173: once a
 | tree: no_file_of_the_draft_exists_in_the_tree | yes |
 | tree: no_owner_decision_is_on_file | yes |
 | readers: this_script_is_not_a_reader | yes |
+| prose: no_record_under_the_closing_slot_names_the_revenue_or_prints_an_amount | yes |
 | training: trace_admission_reads_only_counts_of_the_match | yes |
 
 ## 6. What this adds to the choice

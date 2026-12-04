@@ -1,0 +1,2753 @@
+{
+ "E_engine": {
+  "rules_the_drafted_engine_adds_beyond_the_payload": [
+   "INV-J150-I355"
+  ],
+  "the_drafted_engine_adds_exactly_the_d198_payload": false,
+  "what": "clean scans, the frozen generator, two engines in child interpreters: src/ of this tree, and src/ of the clone with migration/gen3_draft/src.patch and gate.patch applied by `execute`. D198's amended engine is the frozen one plus `INV-J100-AGG` in memory",
+  "worlds": {
+   "635": {
+    "arms": {
+     "malha_rules": {
+      "added": 2,
+      "added_beyond_the_payload": [
+       {
+        "citations": [
+         {
+          "file": "ecd.txt",
+          "key": "4",
+          "line": 1849,
+          "record": "J150"
+         }
+        ],
+        "defect_class": "INV-J150-I355",
+        "detail": "INV-J150-I355: J150 4=-9551584.81 vs I355 roll-up -2939894.27",
+        "receipt_ids": []
+       }
+      ],
+      "removed": 0,
+      "rules_added": [
+       "INV-J100-AGG",
+       "INV-J150-I355"
+      ],
+      "the_payload_is_among_the_added": true
+     },
+     "malha_rules_book4": {
+      "added": 2,
+      "added_beyond_the_payload": [
+       {
+        "citations": [
+         {
+          "file": "ecd.txt",
+          "key": "4",
+          "line": 1849,
+          "record": "J150"
+         }
+        ],
+        "defect_class": "INV-J150-I355",
+        "detail": "INV-J150-I355: J150 4=-9551584.81 vs I355 roll-up -2939894.27",
+        "receipt_ids": []
+       }
+      ],
+      "removed": 0,
+      "rules_added": [
+       "INV-J100-AGG",
+       "INV-J150-I355"
+      ],
+      "the_payload_is_among_the_added": true
+     },
+     "ocr_rules": {
+      "added": 2,
+      "added_beyond_the_payload": [
+       {
+        "citations": [
+         {
+          "file": "ecd.txt",
+          "key": "4",
+          "line": 1849,
+          "record": "J150"
+         }
+        ],
+        "defect_class": "INV-J150-I355",
+        "detail": "INV-J150-I355: J150 4=-9551584.81 vs I355 roll-up -2939894.27",
+        "receipt_ids": []
+       }
+      ],
+      "removed": 0,
+      "rules_added": [
+       "INV-J100-AGG",
+       "INV-J150-I355"
+      ],
+      "the_payload_is_among_the_added": true
+     },
+     "ocr_rules_book4": {
+      "added": 2,
+      "added_beyond_the_payload": [
+       {
+        "citations": [
+         {
+          "file": "ecd.txt",
+          "key": "4",
+          "line": 1849,
+          "record": "J150"
+         }
+        ],
+        "defect_class": "INV-J150-I355",
+        "detail": "INV-J150-I355: J150 4=-9551584.81 vs I355 roll-up -2939894.27",
+        "receipt_ids": []
+       }
+      ],
+      "removed": 0,
+      "rules_added": [
+       "INV-J100-AGG",
+       "INV-J150-I355"
+      ],
+      "the_payload_is_among_the_added": true
+     }
+    },
+    "envs": {
+     "malha_rules": {
+      "baseline_added_is_the_payload": true,
+      "baseline_rules_added": [
+       "INV-J100-AGG"
+      ],
+      "instruction_is_byte_equal": false
+     },
+     "malha_rules_book4": {
+      "baseline_added_is_the_payload": true,
+      "baseline_rules_added": [
+       "INV-J100-AGG"
+      ],
+      "instruction_is_byte_equal": false
+     },
+     "ocr_rules_book4": {
+      "baseline_added_is_the_payload": true,
+      "baseline_rules_added": [
+       "INV-J100-AGG"
+      ],
+      "instruction_is_byte_equal": false
+     }
+    },
+    "j100_row": "1",
+    "malha_rules_tp_fp_fn_neutral_loss": {
+     "drafted_engine": [
+      2,
+      1,
+      1,
+      "11233.23"
+     ],
+     "frozen_engine": [
+      1,
+      0,
+      2,
+      "28996.78"
+     ],
+     "frozen_engine_plus_the_d198_payload": [
+      2,
+      0,
+      1,
+      "10983.23"
+     ]
+    },
+    "pool": "v22",
+    "revenue_used": "receita_bruta of the committed clean malha_rules row of the seed in results/v22/episodes_v22.jsonl",
+    "signature_is_the_one_d198_records": true
+   },
+   "647": {
+    "arms": {
+     "malha_rules": {
+      "added": 2,
+      "added_beyond_the_payload": [
+       {
+        "citations": [
+         {
+          "file": "ecd.txt",
+          "key": "4",
+          "line": 1923,
+          "record": "J150"
+         }
+        ],
+        "defect_class": "INV-J150-I355",
+        "detail": "INV-J150-I355: J150 4=-10153474.87 vs I355 roll-up -3559995.81",
+        "receipt_ids": []
+       }
+      ],
+      "removed": 0,
+      "rules_added": [
+       "INV-J100-AGG",
+       "INV-J150-I355"
+      ],
+      "the_payload_is_among_the_added": true
+     },
+     "malha_rules_book4": {
+      "added": 2,
+      "added_beyond_the_payload": [
+       {
+        "citations": [
+         {
+          "file": "ecd.txt",
+          "key": "4",
+          "line": 1923,
+          "record": "J150"
+         }
+        ],
+        "defect_class": "INV-J150-I355",
+        "detail": "INV-J150-I355: J150 4=-10153474.87 vs I355 roll-up -3559995.81",
+        "receipt_ids": []
+       }
+      ],
+      "removed": 0,
+      "rules_added": [
+       "INV-J100-AGG",
+       "INV-J150-I355"
+      ],
+      "the_payload_is_among_the_added": true
+     },
+     "ocr_rules": {
+      "added": 2,
+      "added_beyond_the_payload": [
+       {
+        "citations": [
+         {
+          "file": "ecd.txt",
+          "key": "4",
+          "line": 1923,
+          "record": "J150"
+         }
+        ],
+        "defect_class": "INV-J150-I355",
+        "detail": "INV-J150-I355: J150 4=-10153474.87 vs I355 roll-up -3559995.81",
+        "receipt_ids": []
+       }
+      ],
+      "removed": 0,
+      "rules_added": [
+       "INV-J100-AGG",
+       "INV-J150-I355"
+      ],
+      "the_payload_is_among_the_added": true
+     },
+     "ocr_rules_book4": {
+      "added": 2,
+      "added_beyond_the_payload": [
+       {
+        "citations": [
+         {
+          "file": "ecd.txt",
+          "key": "4",
+          "line": 1923,
+          "record": "J150"
+         }
+        ],
+        "defect_class": "INV-J150-I355",
+        "detail": "INV-J150-I355: J150 4=-10153474.87 vs I355 roll-up -3559995.81",
+        "receipt_ids": []
+       }
+      ],
+      "removed": 0,
+      "rules_added": [
+       "INV-J100-AGG",
+       "INV-J150-I355"
+      ],
+      "the_payload_is_among_the_added": true
+     }
+    },
+    "envs": {
+     "malha_rules": {
+      "baseline_added_is_the_payload": true,
+      "baseline_rules_added": [
+       "INV-J100-AGG"
+      ],
+      "instruction_is_byte_equal": false
+     },
+     "malha_rules_book4": {
+      "baseline_added_is_the_payload": true,
+      "baseline_rules_added": [
+       "INV-J100-AGG"
+      ],
+      "instruction_is_byte_equal": false
+     },
+     "ocr_rules_book4": {
+      "baseline_added_is_the_payload": true,
+      "baseline_rules_added": [
+       "INV-J100-AGG"
+      ],
+      "instruction_is_byte_equal": false
+     }
+    },
+    "j100_row": "1.01",
+    "malha_rules_tp_fp_fn_neutral_loss": {
+     "drafted_engine": [
+      2,
+      1,
+      1,
+      "14217.17"
+     ],
+     "frozen_engine": [
+      1,
+      0,
+      2,
+      "35114.74"
+     ],
+     "frozen_engine_plus_the_d198_payload": [
+      2,
+      0,
+      1,
+      "13967.17"
+     ]
+    },
+    "pool": "v22",
+    "revenue_used": "receita_bruta of the committed clean malha_rules row of the seed in results/v22/episodes_v22.jsonl",
+    "signature_is_the_one_d198_records": true
+   }
+  }
+ },
+ "O_options": {
+  "G_adopt_gen3": {
+   "battery_entries_that_move_once_carried_out": {
+    "G2_applied": [
+     "frozen_base gate",
+     "revenue-field-no-adoption",
+     "seed521-blast-radius-check",
+     "seed521-remediation-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_blast_radius.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "G4_committed": [
+     "frozen_base gate",
+     "revenue-field-no-adoption",
+     "seed521-blast-radius-check",
+     "seed521-rehearsal-check",
+     "seed521-remediation-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_blast_radius.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ]
+   },
+   "battery_entries_that_move_once_decided": [
+    "tests/test_v3x_seed521_owner_package.py",
+    "tests/test_v3x_seed521_owner_rehearsal.py"
+   ],
+   "battery_entries_that_write_the_work_tree": {
+    "G1_decided": {
+     "tests/test_v3x_seed521_owner_package.py": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ]
+    },
+    "G2_applied": {},
+    "G4_committed": {}
+   },
+   "d198_link": {
+    "reading": "D198 priced the aggregate rule alone on committed rows. Where this is false the engine of the generator drafts is not that engine on the frozen worlds, and the prices of D198 are not the prices of a retroactive use of the drafts; `E_engine` lists what it adds",
+    "the_drafted_engine_adds_exactly_the_d198_payload": false
+   },
+   "files_that_differ_once_carried_out": {
+    "G2_applied": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md",
+     "M src/malha/cli.py",
+     "M src/malha/engine/invariants.py",
+     "M src/malha/eval/runner.py",
+     "M src/malha/forge/__init__.py",
+     "M src/malha/forge/defects.py",
+     "M src/malha/forge/generator.py",
+     "M src/malha/forge/ledger.py",
+     "M src/malha/oracle/oracle.py",
+     "? src/malha/forge/gate.py"
+    ],
+    "G4_committed": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "A src/malha/forge/gate.py",
+     "M docs/DECISIONS.md",
+     "M src/malha/cli.py",
+     "M src/malha/engine/invariants.py",
+     "M src/malha/eval/runner.py",
+     "M src/malha/forge/__init__.py",
+     "M src/malha/forge/defects.py",
+     "M src/malha/forge/generator.py",
+     "M src/malha/forge/ledger.py",
+     "M src/malha/oracle/oracle.py"
+    ]
+   },
+   "files_that_differ_once_decided": [
+    "A migration/seed521_owner/OWNER_DECISION.json",
+    "M docs/DECISIONS.md"
+   ],
+   "read_from_committed_artifacts": [
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "verdict/negative_result_stands",
+     "value": true
+    },
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "verdict/row_transform",
+     "value": "not_a_retroactive_fix"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/retroactive_use/verdict",
+     "value": "reject"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/src_adoption_now/verdict",
+     "value": "defer"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/design_of_record/verdict",
+     "value": "retain"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "preconditions",
+     "value": {
+      "P1_dated_entry_authorising_the_edit_under_src": false,
+      "P2_registration_naming_disjoint_seeds": false,
+      "P3_noisy_scans_gated": false,
+      "P4_an_agent_measured_on_a_draft_world": false
+     }
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/src_adoption_now/preconditions_unmet",
+     "value": [
+      "P1_dated_entry_authorising_the_edit_under_src",
+      "P2_registration_naming_disjoint_seeds",
+      "P3_noisy_scans_gated",
+      "P4_an_agent_measured_on_a_draft_world"
+     ]
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "retroactive_readings",
+     "value": {
+      "X1_anchor": false,
+      "X2_committed_floor_rows_would_change": 360,
+      "X3_agent_rows_fed_by_the_frozen_engine": 270
+     }
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "seeds/a_later_registration_must_avoid",
+     "value": [
+      [
+       501,
+       530
+      ],
+      [
+       601,
+       660
+      ],
+      [
+       701,
+       730
+      ],
+      [
+       801,
+       860
+      ],
+      [
+       8001,
+       8060
+      ],
+      [
+       8101,
+       8160
+      ]
+     ]
+    },
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "committed_rows/rows_on_a_moved_world",
+     "value": 233
+    },
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "committed_rows/rows_the_transform_touches",
+     "value": 209
+    },
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "committed_rows/touched_by_family",
+     "value": {
+      "agent": 17,
+      "engine_reading": 192
+     }
+    },
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "verdict/registered_readings",
+     "value": {
+      "S1_scripted_rows_only": "a_registered_decision_moves",
+      "S2_first_order": "no_registered_reading_moves"
+     }
+    },
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "conditions/T4_the_agent_reads_the_same_instruction",
+     "value": false
+    },
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "world_changing_candidates/C5_per_class_streams_and_agg_rule/agent_episodes_that_would_be_new_provider_runs",
+     "value": 268
+    },
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "world_changing_candidates/C5_per_class_streams_and_agg_rule/hypotheses_with_an_agent_cell_on_a_changed_world",
+     "value": [
+      "H1",
+      "H2",
+      "H3",
+      "H5"
+     ]
+    },
+    {
+     "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+     "path": "M_migration_rehearsal/not_rehearsed",
+     "value": [
+      "the suite against the patched tree: migration/gen3_draft/PINNED_TESTS.json is one run at an earlier head; an adopting entry reruns it",
+      "a build of record of results/v3x_seed521/ADOPTION_CORRECTED.json (part W built the same child in memory)",
+      "mild_scan and noisy_scan worlds, any agent, any pool"
+     ]
+    }
+   ],
+   "sealed_result_files_that_differ": {
+    "G2_applied": [],
+    "G4_committed": []
+   },
+   "tracked_files_that_pin_a_changed_file": [
+    "migration/revenue_field_draft/DECISION_PACKAGE.json",
+    "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
+    "results/revenue_field_deepening/deepening.json",
+    "results/v22/posthoc_revenue_base/revenue_base.json",
+    "results/v22_oracle_converse/oracle_converse.json",
+    "results/v22_revenue_field/revenue_field.json",
+    "results/v3_design/coverage_sweep.json",
+    "results/v3_design/seed521_design.json",
+    "results/v3x_seed521/ADOPTION_LINEAGE.json",
+    "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+    "results/v3x_seed521/PROTOCOL.json",
+    "results/v3x_seed521/blast_radius/PROTOCOL.json",
+    "results/v3x_seed521/remediation/PROTOCOL.json"
+   ],
+   "way_back": [
+    "G3_rolled_back",
+    "G5_reverted"
+   ]
+  },
+  "K_keep": {
+   "battery_entries_that_move_once_carried_out": {
+    "K2_executed": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ]
+   },
+   "battery_entries_that_move_once_decided": [
+    "tests/test_v3x_seed521_owner_package.py",
+    "tests/test_v3x_seed521_owner_rehearsal.py"
+   ],
+   "battery_entries_that_write_the_work_tree": {
+    "K1_decided": {},
+    "K2_executed": {}
+   },
+   "files_that_differ_once_carried_out": {
+    "K2_executed": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ]
+   },
+   "files_that_differ_once_decided": [
+    "A migration/seed521_owner/OWNER_DECISION.json",
+    "M docs/DECISIONS.md"
+   ],
+   "read_from_committed_artifacts": [
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "verdict/negative_result_stands",
+     "value": true
+    },
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "verdict/row_transform",
+     "value": "not_a_retroactive_fix"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/retroactive_use/verdict",
+     "value": "reject"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/src_adoption_now/verdict",
+     "value": "defer"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/design_of_record/verdict",
+     "value": "retain"
+    }
+   ],
+   "sealed_result_files_that_differ": {
+    "K2_executed": []
+   },
+   "tracked_files_that_pin_a_changed_file": [],
+   "way_back": [
+    "K2_executed"
+   ]
+  },
+  "P_patch": {
+   "battery_entries_that_move_once_carried_out": {
+    "P2_applied": [
+     "seed521-owner-check",
+     "seed521-rehearsal-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "P4_committed": [
+     "seed521-owner-check",
+     "seed521-rehearsal-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ]
+   },
+   "battery_entries_that_move_once_decided": [
+    "tests/test_v3x_seed521_owner_package.py",
+    "tests/test_v3x_seed521_owner_rehearsal.py"
+   ],
+   "battery_entries_that_write_the_work_tree": {
+    "P1_decided": {
+     "tests/test_v3x_seed521_owner_package.py": [
+      " M scripts/v3x_adoption.py"
+     ]
+    },
+    "P2_applied": {},
+    "P4_committed": {}
+   },
+   "files_that_differ_once_carried_out": {
+    "P2_applied": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md",
+     "M scripts/v3x_adoption.py",
+     "? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+    ],
+    "P4_committed": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "A results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json",
+     "M docs/DECISIONS.md",
+     "M scripts/v3x_adoption.py"
+    ]
+   },
+   "files_that_differ_once_decided": [
+    "A migration/seed521_owner/OWNER_DECISION.json",
+    "M docs/DECISIONS.md"
+   ],
+   "read_from_committed_artifacts": [
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "verdict/negative_result_stands",
+     "value": true
+    },
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "verdict/row_transform",
+     "value": "not_a_retroactive_fix"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/retroactive_use/verdict",
+     "value": "reject"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/src_adoption_now/verdict",
+     "value": "defer"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/design_of_record/verdict",
+     "value": "retain"
+    },
+    {
+     "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+     "path": "W_whole_designs/cell_by_cell/cells",
+     "value": [
+      {
+       "arm": "file_as_is",
+       "committed_minus_draft_brl": "71.90",
+       "design": "confirmatory_601_660",
+       "engine": "draft_engine",
+       "generator": "draft_generator_worlds",
+       "seed": 635
+      },
+      {
+       "arm": "flag_everything",
+       "committed_minus_draft_brl": "71.90",
+       "design": "confirmatory_601_660",
+       "engine": "draft_engine",
+       "generator": "draft_generator_worlds",
+       "seed": 635
+      },
+      {
+       "arm": "file_as_is",
+       "committed_minus_draft_brl": "71.90",
+       "design": "confirmatory_601_660",
+       "engine": "frozen_engine",
+       "generator": "draft_generator_worlds",
+       "seed": 635
+      },
+      {
+       "arm": "flag_everything",
+       "committed_minus_draft_brl": "71.90",
+       "design": "confirmatory_601_660",
+       "engine": "frozen_engine",
+       "generator": "draft_generator_worlds",
+       "seed": 635
+      },
+      {
+       "arm": "file_as_is",
+       "committed_minus_draft_brl": "1.74",
+       "design": "confirmatory_601_660",
+       "engine": "draft_engine",
+       "generator": "frozen_generator_worlds",
+       "seed": 658
+      },
+      {
+       "arm": "flag_everything",
+       "committed_minus_draft_brl": "1.74",
+       "design": "confirmatory_601_660",
+       "engine": "draft_engine",
+       "generator": "frozen_generator_worlds",
+       "seed": 658
+      },
+      {
+       "arm": "file_as_is",
+       "committed_minus_draft_brl": "1.74",
+       "design": "confirmatory_601_660",
+       "engine": "frozen_engine",
+       "generator": "frozen_generator_worlds",
+       "seed": 658
+      },
+      {
+       "arm": "flag_everything",
+       "committed_minus_draft_brl": "1.74",
+       "design": "confirmatory_601_660",
+       "engine": "frozen_engine",
+       "generator": "frozen_generator_worlds",
+       "seed": 658
+      }
+     ]
+    },
+    {
+     "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+     "path": "lane_reading/correction_draft",
+     "value": "K_keep: the build P_patch would produce was run here over the whole designs and restates ADOPTION_POSTANCHOR.json block by block, so P_patch adds a second file with no new reading and retires two guards"
+    },
+    {
+     "file": "results/v3x_seed521/OWNER_REHEARSAL.json",
+     "path": "J_p_patch_journey/every_step_holds",
+     "value": true
+    }
+   ],
+   "sealed_result_files_that_differ": {
+    "P2_applied": [],
+    "P4_committed": []
+   },
+   "tracked_files_that_pin_a_changed_file": [
+    "migration/seed521_owner/ADOPTION_CORRECTED_PROTOCOL.draft.json",
+    "results/v22_revenue_field/revenue_field.json",
+    "results/v3x_seed521/ADOPTION_LINEAGE.json",
+    "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json",
+    "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+    "results/v3x_seed521/OWNER_PACKAGE.json",
+    "results/v3x_seed521/OWNER_REHEARSAL.json"
+   ],
+   "way_back": [
+    "P3_rolled_back",
+    "P5_reverted"
+   ]
+  },
+  "W_withdraw": {
+   "battery_entries_that_move_once_carried_out": {
+    "W2_executed": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ]
+   },
+   "battery_entries_that_move_once_decided": [
+    "tests/test_v3x_seed521_owner_package.py",
+    "tests/test_v3x_seed521_owner_rehearsal.py"
+   ],
+   "battery_entries_that_write_the_work_tree": {
+    "W1_decided": {},
+    "W2_executed": {}
+   },
+   "files_that_differ_once_carried_out": {
+    "W2_executed": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ]
+   },
+   "files_that_differ_once_decided": [
+    "A migration/seed521_owner/OWNER_DECISION.json",
+    "M docs/DECISIONS.md"
+   ],
+   "read_from_committed_artifacts": [
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "verdict/negative_result_stands",
+     "value": true
+    },
+    {
+     "file": "results/v3x_seed521/blast_radius/REPORT.json",
+     "path": "verdict/row_transform",
+     "value": "not_a_retroactive_fix"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/retroactive_use/verdict",
+     "value": "reject"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/src_adoption_now/verdict",
+     "value": "defer"
+    },
+    {
+     "file": "results/v3x_seed521/ADOPTION.json",
+     "path": "decision_by_rule/design_of_record/verdict",
+     "value": "retain"
+    }
+   ],
+   "sealed_result_files_that_differ": {
+    "W2_executed": []
+   },
+   "tracked_files_that_pin_a_changed_file": [],
+   "way_back": [
+    "W2_executed"
+   ]
+  }
+ },
+ "P_pins": {
+  "by_option": {
+   "G_adopt_gen3": {
+    "files": {
+     "src/malha/cli.py": {
+      "exists_now": true,
+      "tracked_files_that_carry_its_sha256": [
+       "migration/revenue_field_draft/DECISION_PACKAGE.json",
+       "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
+       "results/revenue_field_deepening/deepening.json",
+       "results/v22/posthoc_revenue_base/revenue_base.json",
+       "results/v22_revenue_field/revenue_field.json",
+       "results/v3x_seed521/ADOPTION_LINEAGE.json"
+      ]
+     },
+     "src/malha/engine/invariants.py": {
+      "exists_now": true,
+      "tracked_files_that_carry_its_sha256": [
+       "results/v22_oracle_converse/oracle_converse.json",
+       "results/v3_design/coverage_sweep.json",
+       "results/v3_design/seed521_design.json",
+       "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+       "results/v3x_seed521/PROTOCOL.json",
+       "results/v3x_seed521/blast_radius/PROTOCOL.json",
+       "results/v3x_seed521/remediation/PROTOCOL.json"
+      ]
+     },
+     "src/malha/eval/runner.py": {
+      "exists_now": true,
+      "tracked_files_that_carry_its_sha256": []
+     },
+     "src/malha/forge/__init__.py": {
+      "exists_now": true,
+      "tracked_files_that_carry_its_sha256": [
+       "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+       "results/v3x_seed521/PROTOCOL.json"
+      ]
+     },
+     "src/malha/forge/defects.py": {
+      "exists_now": true,
+      "tracked_files_that_carry_its_sha256": [
+       "results/revenue_field_deepening/deepening.json",
+       "results/v22_revenue_field/revenue_field.json",
+       "results/v3_design/coverage_sweep.json",
+       "results/v3_design/seed521_design.json",
+       "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+       "results/v3x_seed521/PROTOCOL.json",
+       "results/v3x_seed521/blast_radius/PROTOCOL.json",
+       "results/v3x_seed521/remediation/PROTOCOL.json"
+      ]
+     },
+     "src/malha/forge/gate.py": {
+      "exists_now": false,
+      "tracked_files_that_carry_its_sha256": []
+     },
+     "src/malha/forge/generator.py": {
+      "exists_now": true,
+      "tracked_files_that_carry_its_sha256": [
+       "results/revenue_field_deepening/deepening.json",
+       "results/v22/posthoc_revenue_base/revenue_base.json",
+       "results/v22_revenue_field/revenue_field.json",
+       "results/v3_design/coverage_sweep.json",
+       "results/v3_design/seed521_design.json",
+       "results/v3x_seed521/ADOPTION_LINEAGE.json",
+       "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+       "results/v3x_seed521/PROTOCOL.json",
+       "results/v3x_seed521/blast_radius/PROTOCOL.json",
+       "results/v3x_seed521/remediation/PROTOCOL.json"
+      ]
+     },
+     "src/malha/forge/ledger.py": {
+      "exists_now": true,
+      "tracked_files_that_carry_its_sha256": [
+       "results/revenue_field_deepening/deepening.json",
+       "results/v22_revenue_field/revenue_field.json",
+       "results/v3_design/coverage_sweep.json",
+       "results/v3_design/seed521_design.json",
+       "results/v3x_seed521/ADOPTION_LINEAGE.json",
+       "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+       "results/v3x_seed521/PROTOCOL.json",
+       "results/v3x_seed521/remediation/PROTOCOL.json"
+      ]
+     },
+     "src/malha/oracle/oracle.py": {
+      "exists_now": true,
+      "tracked_files_that_carry_its_sha256": [
+       "results/v22_oracle_converse/oracle_converse.json",
+       "results/v3_design/coverage_sweep.json",
+       "results/v3_design/seed521_design.json",
+       "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+       "results/v3x_seed521/PROTOCOL.json",
+       "results/v3x_seed521/blast_radius/PROTOCOL.json",
+       "results/v3x_seed521/remediation/PROTOCOL.json"
+      ]
+     }
+    },
+    "tracked_files_that_pin_a_changed_file": [
+     "migration/revenue_field_draft/DECISION_PACKAGE.json",
+     "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
+     "results/revenue_field_deepening/deepening.json",
+     "results/v22/posthoc_revenue_base/revenue_base.json",
+     "results/v22_oracle_converse/oracle_converse.json",
+     "results/v22_revenue_field/revenue_field.json",
+     "results/v3_design/coverage_sweep.json",
+     "results/v3_design/seed521_design.json",
+     "results/v3x_seed521/ADOPTION_LINEAGE.json",
+     "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+     "results/v3x_seed521/PROTOCOL.json",
+     "results/v3x_seed521/blast_radius/PROTOCOL.json",
+     "results/v3x_seed521/remediation/PROTOCOL.json"
+    ]
+   },
+   "K_keep": {
+    "files": {},
+    "tracked_files_that_pin_a_changed_file": []
+   },
+   "P_patch": {
+    "files": {
+     "scripts/v3x_adoption.py": {
+      "exists_now": true,
+      "tracked_files_that_carry_its_sha256": [
+       "migration/seed521_owner/ADOPTION_CORRECTED_PROTOCOL.draft.json",
+       "results/v22_revenue_field/revenue_field.json",
+       "results/v3x_seed521/ADOPTION_LINEAGE.json",
+       "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json",
+       "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+       "results/v3x_seed521/OWNER_PACKAGE.json",
+       "results/v3x_seed521/OWNER_REHEARSAL.json"
+      ]
+     }
+    },
+    "tracked_files_that_pin_a_changed_file": [
+     "migration/seed521_owner/ADOPTION_CORRECTED_PROTOCOL.draft.json",
+     "results/v22_revenue_field/revenue_field.json",
+     "results/v3x_seed521/ADOPTION_LINEAGE.json",
+     "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json",
+     "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+     "results/v3x_seed521/OWNER_PACKAGE.json",
+     "results/v3x_seed521/OWNER_REHEARSAL.json"
+    ]
+   },
+   "W_withdraw": {
+    "files": {},
+    "tracked_files_that_pin_a_changed_file": []
+   }
+  },
+  "what": "`git grep -l -F <sha256 of the file as committed>` over the tracked tree; a file listed holds the hash of the file as it is now, so its check refuses or its record is stale once the option changes the file. docs/DECISIONS.md, which every option appends to, is not searched: every dated entry changes it. results/ci/ is not searched either: a closing order writes there after every lane check has run, and a record that order can stale is the failure the wave-13 verifier reported for another lane"
+ },
+ "W_walk": {
+  "battery": {
+   "append_only gate": "scripts/append_only_gate.py gate",
+   "decision_metadata gate": "scripts/decision_metadata.py gate",
+   "frozen_base gate": "scripts/frozen_base.py gate",
+   "revenue-field-no-adoption": "scripts/revenue_field_decision_deepening.py execute",
+   "seed521-blast-radius-check": "scripts/v3x_seed521_blast_radius.py check",
+   "seed521-owner-check": "scripts/v3x_seed521_owner_package.py check",
+   "seed521-rehearsal-check": "scripts/v3x_seed521_owner_rehearsal.py check",
+   "seed521-remediation-check": "scripts/v3x_seed521_remediation.py check",
+   "tests/test_v3x_adoption_lineage.py": "pytest, this one file",
+   "tests/test_v3x_seed521_adoption.py": "pytest, this one file",
+   "tests/test_v3x_seed521_blast_radius.py": "pytest, this one file",
+   "tests/test_v3x_seed521_owner_package.py": "pytest, this one file",
+   "tests/test_v3x_seed521_owner_rehearsal.py": "pytest, this one file"
+  },
+  "restores": {
+   "G3_rolled_back": "G1_decided",
+   "G5_reverted": "G1_decided",
+   "K2_executed": "K1_decided",
+   "P3_rolled_back": "P1_decided",
+   "P5_reverted": "P1_decided",
+   "W2_executed": "W1_decided"
+  },
+  "states": {
+   "G1_decided": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided",
+       "tests/test_v3x_seed521_owner_package.py::test_run_refuses_without_an_owner_decision_and_writes_nothing"
+      ],
+      "leaves_the_work_tree_changed": [
+       " M src/malha/cli.py",
+       " M src/malha/engine/invariants.py",
+       " M src/malha/eval/runner.py",
+       " M src/malha/forge/__init__.py",
+       " M src/malha/forge/defects.py",
+       " M src/malha/forge/generator.py",
+       " M src/malha/forge/ledger.py",
+       " M src/malha/oracle/oracle.py",
+       "?? src/malha/forge/gate.py"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {
+     "tests/test_v3x_seed521_owner_package.py": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ]
+    },
+    "d162_state": "decided_G_adopt_gen3_not_yet_applied",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "option": "G_adopt_gen3",
+    "preflight": {
+     "forward": {
+      "exit": 0,
+      "verdict": "go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "reset; a scratch owner file and its entry, one commit",
+    "state": "G1_decided",
+    "work_tree_equals_that_of": [
+     "G3_rolled_back",
+     "G5_reverted"
+    ]
+   },
+   "G2_applied": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 1,
+      "says": [
+       "UNCOMMITTED:  M src/malha/forge/defects.py",
+       "UNCOMMITTED:  M src/malha/forge/generator.py",
+       "UNCOMMITTED:  M src/malha/forge/ledger.py",
+       "UNCOMMITTED:  M src/malha/oracle/oracle.py",
+       "UNCOMMITTED: ?? src/malha/forge/gate.py",
+       "frozen gate: FAIL (previous integrated head hillclimb/w12-integrated-malha at <hex>; 13 bases from results/provenance/frozen_bases.json; 14 paths, sealed inputs included; 0 integrated-head refs in this clone checked for a later head)"
+      ]
+     },
+     "revenue-field-no-adoption": {
+      "exit": 1,
+      "says": [
+       "FOUND: src/malha/cli.py is not the file of the package",
+       "revenue-field-no-adoption: refused (edited_file_changed)"
+      ]
+     },
+     "seed521-blast-radius-check": {
+      "exit": 1,
+      "says": [
+       "FAIL: hashed files changed since the build: ['scripts/v3x_seed521_blast_radius.py', 'src/malha/engine/invariants.py', 'src/malha/forge/defects.py', 'src/malha/forge/generator.py', 'src/malha/oracle/oracle.py']",
+       "FAIL: an input of the measurement changed since the protocol: ['scripts/v3x_seed521_blast_radius.py', 'src/malha/engine/invariants.py', 'src/malha/forge/defects.py', 'src/malha/forge/generator.py', 'src/malha/oracle/oracle.py']",
+       "FAIL: the aggregate rule is in the engine: something was applied",
+       "seed521 blast radius: 3 failure(s)"
+      ]
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 1,
+      "says": [
+       "FAIL: K0_frozen: seed 521 built now does not read as the report says",
+       "FAIL: C1a_agg_rule_in_the_oracle_only: seed 521 built now does not read as the report says",
+       "FAIL: C1b_agg_rule_in_the_engine: seed 521 built now does not read as the report says",
+       "FAIL: C2_injector_analytic_rows_only: seed 521 built now does not read as the report says",
+       "FAIL: C3_cutoff_pick_on_a_side_stream: seed 521 built now does not read as the report says",
+       "FAIL: C6_relocate_break_transform: seed 521 built now does not read as the report says"
+      ]
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_adoption_lineage.py::test_read_only_check_passes",
+       "tests/test_v3x_adoption_lineage.py::test_the_lineage_hops_are_lines_of_this_tree"
+      ]
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_adoption.py::test_draft_engine_on_a_frozen_world_and_on_a_draft_world",
+       "tests/test_v3x_seed521_adoption.py::test_no_file_hashed_by_the_protocol_has_changed_since",
+       "tests/test_v3x_seed521_adoption.py::test_src_is_not_written_by_the_build"
+      ]
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_blast_radius.py::test_check_is_clean",
+       "tests/test_v3x_seed521_blast_radius.py::test_nothing_is_adopted_and_no_committed_record_was_rewritten"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_nothing_is_adopted_or_applied_and_the_artifact_of_record_is_untouched",
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided",
+       "tests/test_v3x_seed521_owner_package.py::test_run_refuses_without_an_owner_decision_and_writes_nothing"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "frozen_base gate",
+     "revenue-field-no-adoption",
+     "seed521-blast-radius-check",
+     "seed521-remediation-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_blast_radius.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {},
+    "d162_state": "decided_G_adopt_gen3",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md",
+     "M src/malha/cli.py",
+     "M src/malha/engine/invariants.py",
+     "M src/malha/eval/runner.py",
+     "M src/malha/forge/__init__.py",
+     "M src/malha/forge/defects.py",
+     "M src/malha/forge/generator.py",
+     "M src/malha/forge/ledger.py",
+     "M src/malha/oracle/oracle.py",
+     "? src/malha/forge/gate.py"
+    ],
+    "option": "G_adopt_gen3",
+    "preflight": {
+     "forward": {
+      "exit": 2,
+      "verdict": "no_go"
+     },
+     "rollback": {
+      "exit": 0,
+      "verdict": "go"
+     }
+    },
+    "reached_by": "`execute --option G_adopt_gen3`",
+    "state": "G2_applied",
+    "work_tree_equals_that_of": [
+     "G4_committed"
+    ]
+   },
+   "G3_rolled_back": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided",
+       "tests/test_v3x_seed521_owner_package.py::test_run_refuses_without_an_owner_decision_and_writes_nothing"
+      ],
+      "leaves_the_work_tree_changed": [
+       " M src/malha/cli.py",
+       " M src/malha/engine/invariants.py",
+       " M src/malha/eval/runner.py",
+       " M src/malha/forge/__init__.py",
+       " M src/malha/forge/defects.py",
+       " M src/malha/forge/generator.py",
+       " M src/malha/forge/ledger.py",
+       " M src/malha/oracle/oracle.py",
+       "?? src/malha/forge/gate.py"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {
+     "tests/test_v3x_seed521_owner_package.py": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ]
+    },
+    "d162_state": "decided_G_adopt_gen3_not_yet_applied",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "option": "G_adopt_gen3",
+    "preflight": {
+     "forward": {
+      "exit": 0,
+      "verdict": "go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "`execute --option G_adopt_gen3 --rollback`",
+    "state": "G3_rolled_back",
+    "work_tree_equals_that_of": [
+     "G1_decided",
+     "G5_reverted"
+    ]
+   },
+   "G4_committed": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 1,
+      "says": [
+       "CHANGED since hillclimb/w12-integrated-malha (<hex>): src/malha/forge/gate.py",
+       "CHANGED since hillclimb/w12-integrated-malha (<hex>): src/malha/forge/generator.py",
+       "CHANGED since hillclimb/w12-integrated-malha (<hex>): src/malha/forge/ledger.py",
+       "CHANGED since hillclimb/w12-integrated-malha (<hex>): src/malha/oracle/oracle.py",
+       "TOUCHED after hillclimb/w12-integrated-malha: commit <hex> changes a gated path",
+       "frozen gate: FAIL (previous integrated head hillclimb/w12-integrated-malha at <hex>; 13 bases from results/provenance/frozen_bases.json; 14 paths, sealed inputs included; 0 integrated-head refs in this clone checked for a later head)"
+      ]
+     },
+     "revenue-field-no-adoption": {
+      "exit": 1,
+      "says": [
+       "FOUND: src/malha/cli.py is not the file of the package",
+       "revenue-field-no-adoption: refused (edited_file_changed)"
+      ]
+     },
+     "seed521-blast-radius-check": {
+      "exit": 1,
+      "says": [
+       "FAIL: hashed files changed since the build: ['scripts/v3x_seed521_blast_radius.py', 'src/malha/engine/invariants.py', 'src/malha/forge/defects.py', 'src/malha/forge/generator.py', 'src/malha/oracle/oracle.py']",
+       "FAIL: an input of the measurement changed since the protocol: ['scripts/v3x_seed521_blast_radius.py', 'src/malha/engine/invariants.py', 'src/malha/forge/defects.py', 'src/malha/forge/generator.py', 'src/malha/oracle/oracle.py']",
+       "FAIL: the aggregate rule is in the engine: something was applied",
+       "seed521 blast radius: 3 failure(s)"
+      ]
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 1,
+      "says": [
+       "owner decision: the generator drafts are committed: HEAD's src/ is not the hashed one; the way back is `git revert <commit>`"
+      ]
+     },
+     "seed521-remediation-check": {
+      "exit": 1,
+      "says": [
+       "FAIL: K0_frozen: seed 521 built now does not read as the report says",
+       "FAIL: C1a_agg_rule_in_the_oracle_only: seed 521 built now does not read as the report says",
+       "FAIL: C1b_agg_rule_in_the_engine: seed 521 built now does not read as the report says",
+       "FAIL: C2_injector_analytic_rows_only: seed 521 built now does not read as the report says",
+       "FAIL: C3_cutoff_pick_on_a_side_stream: seed 521 built now does not read as the report says",
+       "FAIL: C6_relocate_break_transform: seed 521 built now does not read as the report says"
+      ]
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_adoption_lineage.py::test_read_only_check_passes",
+       "tests/test_v3x_adoption_lineage.py::test_the_lineage_hops_are_lines_of_this_tree"
+      ]
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_adoption.py::test_draft_engine_on_a_frozen_world_and_on_a_draft_world",
+       "tests/test_v3x_seed521_adoption.py::test_no_file_hashed_by_the_protocol_has_changed_since"
+      ]
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_blast_radius.py::test_check_is_clean",
+       "tests/test_v3x_seed521_blast_radius.py::test_nothing_is_adopted_and_no_committed_record_was_rewritten"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_nothing_is_adopted_or_applied_and_the_artifact_of_record_is_untouched",
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided",
+       "tests/test_v3x_seed521_owner_package.py::test_run_refuses_without_an_owner_decision_and_writes_nothing"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "frozen_base gate",
+     "revenue-field-no-adoption",
+     "seed521-blast-radius-check",
+     "seed521-rehearsal-check",
+     "seed521-remediation-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_blast_radius.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {},
+    "d162_state": "decided_G_adopt_gen3",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "A src/malha/forge/gate.py",
+     "M docs/DECISIONS.md",
+     "M src/malha/cli.py",
+     "M src/malha/engine/invariants.py",
+     "M src/malha/eval/runner.py",
+     "M src/malha/forge/__init__.py",
+     "M src/malha/forge/defects.py",
+     "M src/malha/forge/generator.py",
+     "M src/malha/forge/ledger.py",
+     "M src/malha/oracle/oracle.py"
+    ],
+    "option": "G_adopt_gen3",
+    "preflight": {
+     "forward": {
+      "exit": 2,
+      "verdict": "no_go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "`execute` again; every file under src/ committed",
+    "state": "G4_committed",
+    "work_tree_equals_that_of": [
+     "G2_applied"
+    ]
+   },
+   "G5_reverted": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 1,
+      "says": [
+       "identical to hillclimb/w10-integrated-malha (<hex>)",
+       "identical to hillclimb/w11-integrated-malha (<hex>)",
+       "identical to hillclimb/w12-integrated-malha (<hex>)",
+       "TOUCHED after hillclimb/w12-integrated-malha: commit <hex> changes a gated path",
+       "TOUCHED after hillclimb/w12-integrated-malha: commit <hex> changes a gated path",
+       "frozen gate: FAIL (previous integrated head hillclimb/w12-integrated-malha at <hex>; 13 bases from results/provenance/frozen_bases.json; 14 paths, sealed inputs included; 0 integrated-head refs in this clone checked for a later head)"
+      ]
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided",
+       "tests/test_v3x_seed521_owner_package.py::test_run_refuses_without_an_owner_decision_and_writes_nothing"
+      ],
+      "leaves_the_work_tree_changed": [
+       " M src/malha/cli.py",
+       " M src/malha/engine/invariants.py",
+       " M src/malha/eval/runner.py",
+       " M src/malha/forge/__init__.py",
+       " M src/malha/forge/defects.py",
+       " M src/malha/forge/generator.py",
+       " M src/malha/forge/ledger.py",
+       " M src/malha/oracle/oracle.py",
+       "?? src/malha/forge/gate.py"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "frozen_base gate",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {
+     "tests/test_v3x_seed521_owner_package.py": [
+      " M src/malha/cli.py",
+      " M src/malha/engine/invariants.py",
+      " M src/malha/eval/runner.py",
+      " M src/malha/forge/__init__.py",
+      " M src/malha/forge/defects.py",
+      " M src/malha/forge/generator.py",
+      " M src/malha/forge/ledger.py",
+      " M src/malha/oracle/oracle.py",
+      "?? src/malha/forge/gate.py"
+     ]
+    },
+    "d162_state": "decided_G_adopt_gen3_not_yet_applied",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "option": "G_adopt_gen3",
+    "preflight": {
+     "forward": {
+      "exit": 0,
+      "verdict": "go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "`git revert` of that commit",
+    "state": "G5_reverted",
+    "work_tree_equals_that_of": [
+     "G1_decided",
+     "G3_rolled_back"
+    ]
+   },
+   "K1_decided": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {},
+    "d162_state": "decided_K_keep",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "option": "K_keep",
+    "preflight": {
+     "forward": {
+      "exit": 0,
+      "verdict": "go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "reset; a scratch owner file and its entry, one commit",
+    "state": "K1_decided",
+    "work_tree_equals_that_of": [
+     "K2_executed"
+    ]
+   },
+   "K2_executed": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {},
+    "d162_state": "decided_K_keep",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "option": "K_keep",
+    "preflight": {
+     "forward": {
+      "exit": 0,
+      "verdict": "go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "`execute --option K_keep`",
+    "state": "K2_executed",
+    "work_tree_equals_that_of": [
+     "K1_decided"
+    ]
+   },
+   "K3_taken_back": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {},
+    "d162_state": "awaiting_owner_decision",
+    "differs_from_the_base_commit": [
+     "M docs/DECISIONS.md"
+    ],
+    "option": "K_keep",
+    "preflight": {
+     "forward": {
+      "exit": 2,
+      "verdict": "no_go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "the owner file removed and a later scratch entry that withdraws the decision, one commit",
+    "state": "K3_taken_back",
+    "work_tree_equals_that_of": []
+   },
+   "P1_decided": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_generated_files_are_the_script_s_and_the_entry_types_no_reading",
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided",
+       "tests/test_v3x_seed521_owner_package.py::test_run_refuses_without_an_owner_decision_and_writes_nothing"
+      ],
+      "leaves_the_work_tree_changed": [
+       " M scripts/v3x_adoption.py"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {
+     "tests/test_v3x_seed521_owner_package.py": [
+      " M scripts/v3x_adoption.py"
+     ]
+    },
+    "d162_state": "decided_P_patch_not_yet_applied",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "option": "P_patch",
+    "preflight": {
+     "forward": {
+      "exit": 0,
+      "verdict": "go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "reset; a scratch owner file and its entry, one commit",
+    "state": "P1_decided",
+    "work_tree_equals_that_of": [
+     "P3_rolled_back",
+     "P5_reverted"
+    ]
+   },
+   "P2_applied": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 1,
+      "says": [
+       "scripts/v3x_adoption.py no longer has the line the draft replaces exactly once"
+      ]
+     },
+     "seed521-rehearsal-check": {
+      "exit": 1,
+      "says": [
+       "hashed file changed: scripts/v3x_adoption.py"
+      ]
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_adoption_lineage.py::test_check_can_fail",
+       "tests/test_v3x_adoption_lineage.py::test_nothing_is_adopted_and_the_hashed_script_is_untouched",
+       "tests/test_v3x_adoption_lineage.py::test_read_only_check_passes",
+       "tests/test_v3x_adoption_lineage.py::test_the_draft_child_is_the_measured_child_without_its_second_view",
+       "tests/test_v3x_adoption_lineage.py::test_the_draft_patch_is_one_line_and_applies_to_a_copy_only",
+       "tests/test_v3x_adoption_lineage.py::test_the_lineage_hops_are_lines_of_this_tree"
+      ]
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_adoption.py::test_no_file_hashed_by_the_protocol_has_changed_since"
+      ]
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_draft_build_is_the_registered_reading_and_moves_no_verdict",
+       "tests/test_v3x_seed521_owner_package.py::test_generated_files_are_the_script_s_and_the_entry_types_no_reading",
+       "tests/test_v3x_seed521_owner_package.py::test_nothing_is_adopted_or_applied_and_the_artifact_of_record_is_untouched",
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided",
+       "tests/test_v3x_seed521_owner_package.py::test_run_refuses_without_an_owner_decision_and_writes_nothing"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_d162_package_and_the_frozen_scripts_are_untouched",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "seed521-owner-check",
+     "seed521-rehearsal-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {},
+    "d162_state": "decided_P_patch",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md",
+     "M scripts/v3x_adoption.py",
+     "? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+    ],
+    "option": "P_patch",
+    "preflight": {
+     "forward": {
+      "exit": 2,
+      "verdict": "no_go"
+     },
+     "rollback": {
+      "exit": 0,
+      "verdict": "go"
+     }
+    },
+    "reached_by": "`execute --option P_patch`",
+    "state": "P2_applied",
+    "work_tree_equals_that_of": [
+     "P4_committed"
+    ]
+   },
+   "P3_rolled_back": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_generated_files_are_the_script_s_and_the_entry_types_no_reading",
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided",
+       "tests/test_v3x_seed521_owner_package.py::test_run_refuses_without_an_owner_decision_and_writes_nothing"
+      ],
+      "leaves_the_work_tree_changed": [
+       " M scripts/v3x_adoption.py"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {
+     "tests/test_v3x_seed521_owner_package.py": [
+      " M scripts/v3x_adoption.py"
+     ]
+    },
+    "d162_state": "decided_P_patch_not_yet_applied",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "option": "P_patch",
+    "preflight": {
+     "forward": {
+      "exit": 0,
+      "verdict": "go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "`execute --option P_patch --rollback`",
+    "state": "P3_rolled_back",
+    "work_tree_equals_that_of": [
+     "P1_decided",
+     "P5_reverted"
+    ]
+   },
+   "P4_committed": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 1,
+      "says": [
+       "scripts/v3x_adoption.py no longer has the line the draft replaces exactly once"
+      ]
+     },
+     "seed521-rehearsal-check": {
+      "exit": 1,
+      "says": [
+       "hashed file changed: scripts/v3x_adoption.py"
+      ]
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_adoption_lineage.py::test_check_can_fail",
+       "tests/test_v3x_adoption_lineage.py::test_nothing_is_adopted_and_the_hashed_script_is_untouched",
+       "tests/test_v3x_adoption_lineage.py::test_read_only_check_passes",
+       "tests/test_v3x_adoption_lineage.py::test_the_draft_child_is_the_measured_child_without_its_second_view",
+       "tests/test_v3x_adoption_lineage.py::test_the_draft_patch_is_one_line_and_applies_to_a_copy_only",
+       "tests/test_v3x_adoption_lineage.py::test_the_lineage_hops_are_lines_of_this_tree"
+      ]
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_adoption.py::test_no_file_hashed_by_the_protocol_has_changed_since"
+      ]
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_draft_build_is_the_registered_reading_and_moves_no_verdict",
+       "tests/test_v3x_seed521_owner_package.py::test_generated_files_are_the_script_s_and_the_entry_types_no_reading",
+       "tests/test_v3x_seed521_owner_package.py::test_nothing_is_adopted_or_applied_and_the_artifact_of_record_is_untouched",
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided",
+       "tests/test_v3x_seed521_owner_package.py::test_run_refuses_without_an_owner_decision_and_writes_nothing"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_d162_package_and_the_frozen_scripts_are_untouched",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "seed521-owner-check",
+     "seed521-rehearsal-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {},
+    "d162_state": "decided_P_patch",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "A results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json",
+     "M docs/DECISIONS.md",
+     "M scripts/v3x_adoption.py"
+    ],
+    "option": "P_patch",
+    "preflight": {
+     "forward": {
+      "exit": 2,
+      "verdict": "no_go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "`execute` again; the patched script and the protocol committed together; no build of record (D174 part J ran one)",
+    "state": "P4_committed",
+    "work_tree_equals_that_of": [
+     "P2_applied"
+    ]
+   },
+   "P5_reverted": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_generated_files_are_the_script_s_and_the_entry_types_no_reading",
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided",
+       "tests/test_v3x_seed521_owner_package.py::test_run_refuses_without_an_owner_decision_and_writes_nothing"
+      ],
+      "leaves_the_work_tree_changed": [
+       " M scripts/v3x_adoption.py"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {
+     "tests/test_v3x_seed521_owner_package.py": [
+      " M scripts/v3x_adoption.py"
+     ]
+    },
+    "d162_state": "decided_P_patch_not_yet_applied",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "option": "P_patch",
+    "preflight": {
+     "forward": {
+      "exit": 0,
+      "verdict": "go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "`git revert` of that commit",
+    "state": "P5_reverted",
+    "work_tree_equals_that_of": [
+     "P1_decided",
+     "P3_rolled_back"
+    ]
+   },
+   "S0_no_decision": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 0,
+      "failed": []
+     }
+    },
+    "battery_entries_that_differ_from_S0": [],
+    "battery_entries_that_write_the_work_tree": {},
+    "d162_state": "awaiting_owner_decision",
+    "differs_from_the_base_commit": [],
+    "option": null,
+    "preflight": {},
+    "reached_by": "reset: the clone at the base commit",
+    "state": "S0_no_decision",
+    "work_tree_equals_that_of": []
+   },
+   "W1_decided": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {},
+    "d162_state": "decided_W_withdraw",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "option": "W_withdraw",
+    "preflight": {
+     "forward": {
+      "exit": 0,
+      "verdict": "go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "reset; a scratch owner file and its entry, one commit",
+    "state": "W1_decided",
+    "work_tree_equals_that_of": [
+     "W2_executed"
+    ]
+   },
+   "W2_executed": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {},
+    "d162_state": "decided_W_withdraw",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "option": "W_withdraw",
+    "preflight": {
+     "forward": {
+      "exit": 0,
+      "verdict": "go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "`execute --option W_withdraw`",
+    "state": "W2_executed",
+    "work_tree_equals_that_of": [
+     "W1_decided"
+    ]
+   },
+   "W3_taken_back": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {},
+    "d162_state": "awaiting_owner_decision",
+    "differs_from_the_base_commit": [
+     "M docs/DECISIONS.md"
+    ],
+    "option": "W_withdraw",
+    "preflight": {
+     "forward": {
+      "exit": 2,
+      "verdict": "no_go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "the owner file removed and a later scratch entry, one commit",
+    "state": "W3_taken_back",
+    "work_tree_equals_that_of": []
+   },
+   "X1_K_superseded_by_P": {
+    "battery": {
+     "append_only gate": {
+      "exit": 0
+     },
+     "decision_metadata gate": {
+      "exit": 0
+     },
+     "frozen_base gate": {
+      "exit": 0
+     },
+     "revenue-field-no-adoption": {
+      "exit": 0
+     },
+     "seed521-blast-radius-check": {
+      "exit": 0
+     },
+     "seed521-owner-check": {
+      "exit": 0
+     },
+     "seed521-rehearsal-check": {
+      "exit": 0
+     },
+     "seed521-remediation-check": {
+      "exit": 0
+     },
+     "tests/test_v3x_adoption_lineage.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_adoption.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_blast_radius.py": {
+      "exit": 0,
+      "failed": []
+     },
+     "tests/test_v3x_seed521_owner_package.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_package.py::test_generated_files_are_the_script_s_and_the_entry_types_no_reading",
+       "tests/test_v3x_seed521_owner_package.py::test_read_only_check_passes_and_the_owner_has_not_decided",
+       "tests/test_v3x_seed521_owner_package.py::test_run_refuses_without_an_owner_decision_and_writes_nothing"
+      ],
+      "leaves_the_work_tree_changed": [
+       " M scripts/v3x_adoption.py"
+      ]
+     },
+     "tests/test_v3x_seed521_owner_rehearsal.py": {
+      "exit": 1,
+      "failed": [
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_read_only_check_passes_and_nothing_is_decided_or_applied",
+       "tests/test_v3x_seed521_owner_rehearsal.py::test_the_entry_lines_bind_the_option_the_package_the_owner_file_and_the_patches"
+      ]
+     }
+    },
+    "battery_entries_that_differ_from_S0": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {
+     "tests/test_v3x_seed521_owner_package.py": [
+      " M scripts/v3x_adoption.py"
+     ]
+    },
+    "d162_state": "decided_P_patch_not_yet_applied",
+    "differs_from_the_base_commit": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "option": "P_patch",
+    "preflight": {
+     "forward": {
+      "exit": 0,
+      "verdict": "go"
+     },
+     "rollback": {
+      "exit": 2,
+      "verdict": "no_go"
+     }
+    },
+    "reached_by": "reset; K_keep decided and committed, then the owner file replaced by one naming P_patch and a later scratch entry, one commit",
+    "state": "X1_K_superseded_by_P",
+    "work_tree_equals_that_of": []
+   }
+  },
+  "where": "one scratch clone of this repository at HEAD under the system's temporary directory, sparse, reset between options and deleted afterwards; the owner files and entries are scratch, dated the UTC day of the build and signed `scratch rehearsal; not the owner`; this tree is not written"
+ },
+ "_note": "Post hoc, exploratory. Every decision below is a scratch file in a clone that was deleted; nothing is adopted, no draft is applied to this tree, no committed row is rescored, no agent was run.",
+ "_schema": "malha-seed521-owner-readiness-1",
+ "in_this_tree": {
+  "a_generator_file_hashed_by_the_adoption_protocol_differs": false,
+  "adoption_script_differs_from_the_hashed_file": false,
+  "an_entry_dated_as_the_scratch_entries_exists": false,
+  "an_owner_file_exists": false,
+  "corrected_artifact_or_protocol_exists": false,
+  "the_gate_file_of_the_draft_exists": false
+ },
+ "lane": "seed521-owner-decision-implementation-readiness",
+ "not_measured": [
+  "the whole suite in any state: thirteen battery entries, five of them single test files; migration/gen3_draft/PINNED_TESTS.json is still one run at an earlier head",
+  "the checks that rebuild (seed521-lineage-check, revenue-field-lineage-check and the build-checks): their pins are listed in P, their exits are not read",
+  "the drafted engine on any world but the two D198 priced; mild_scan and noisy_scan; any agent; a price of the second finding on committed rows",
+  "a build of record under P_patch (D174 part J ran one in its clone)",
+  "that a real owner entry passes the gates: the scratch entries carry the lines `entry-lines` prints, the UTC day of the build and a reversal clause",
+  "`execute` in this tree: there is no owner decision",
+  "a repair of what the readings found (the test that applies a draft once an owner file names it, the gate that reads a reverted commit as a touch, the test a taken-back decision leaves failing): no test, check or gate is edited by this lane",
+  "the pins outside this repository's tracked files and under results/ci/; a check that recomputes a hash without storing it is not found by a search for the hash"
+ ],
+ "protocol": {
+  "file": "results/v3x_seed521/owner_readiness/PROTOCOL.json",
+  "hashed_files_changed_since_the_protocol": [
+   "scripts/v3x_seed521_owner_readiness.py"
+  ],
+  "sha256": "ea8081811bcd4b9954047cf29e5878f78ce77b0eb855407686e22e4581fa0853"
+ },
+ "readings": {
+  "R1_control_every_check_passes_before_a_decision": true,
+  "R2_a_valid_decision_alone_moves_no_check": false,
+  "R3_keep_and_withdraw_change_two_files": true,
+  "R4_every_rollback_restores_the_work_tree": true,
+  "R5_every_rollback_restores_the_battery": false,
+  "R6_a_decision_taken_back_reads_as_no_decision": false,
+  "R7_a_superseding_decision_can_be_executed": true,
+  "R8_the_drafted_engine_adds_the_priced_payload_and_nothing_else": false,
+  "R9_no_battery_entry_writes_the_work_tree": false
+ },
+ "verdict": {
+  "negative_result_stands": true,
+  "option_chosen_here": null,
+  "readings_that_do_not_hold": [
+   "R2_a_valid_decision_alone_moves_no_check",
+   "R5_every_rollback_restores_the_battery",
+   "R6_a_decision_taken_back_reads_as_no_decision",
+   "R8_the_drafted_engine_adds_the_priced_payload_and_nothing_else",
+   "R9_no_battery_entry_writes_the_work_tree"
+  ],
+  "readings_that_hold": [
+   "R1_control_every_check_passes_before_a_decision",
+   "R3_keep_and_withdraw_change_two_files",
+   "R4_every_rollback_restores_the_work_tree",
+   "R7_a_superseding_decision_can_be_executed"
+  ],
+  "rehearsal": "usable"
+ }
+}

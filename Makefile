@@ -53,6 +53,7 @@
         seed521-rehearsal seed521-rehearsal-check seed521-owner-preflight seed521-owner-execute \
         seed521-remediation seed521-remediation-check seed521-remediation-build-check \
         seed521-blast-radius seed521-blast-radius-check seed521-blast-radius-build-check \
+        seed521-owner-readiness seed521-owner-readiness-check seed521-owner-readiness-build-check \
         revenue-field revenue-field-check revenue-field-owner revenue-field-owner-check \
         revenue-field-decision revenue-field-decision-check \
         revenue-field-lineage revenue-field-lineage-check \
@@ -371,6 +372,15 @@ seed521-blast-radius-check:  ## lane seed521-remediation-negative-result-deepeni
 
 seed521-blast-radius-build-check:  ## lane seed521-remediation-negative-result-deepening (D198): rebuild and fail on drift (minutes)
 	uv run python scripts/v3x_seed521_blast_radius.py build --check
+
+seed521-owner-readiness:  ## lane seed521-owner-decision-implementation-readiness: rebuild results/v3x_seed521/owner_readiness/REPORT.json and docs/V3X_SEED521_OWNER_READINESS.md (each option decided, carried out, taken back, committed and reverted in one scratch clone with a battery of checks after every step; the drafted engine on the two worlds D198 priced; minutes, one process; no API; nothing is applied here)
+	uv run python scripts/v3x_seed521_owner_readiness.py build
+
+seed521-owner-readiness-check:  ## lane seed521-owner-decision-implementation-readiness: read-only, seconds, no clone and no world; the report, its protocol, its rendering, the pins and every pointer into a committed artifact agree, no option is chosen and nothing is applied or decided in this tree
+	@uv run python scripts/v3x_seed521_owner_readiness.py check
+
+seed521-owner-readiness-build-check:  ## lane seed521-owner-decision-implementation-readiness: walk the clone again and fail on drift (minutes)
+	uv run python scripts/v3x_seed521_owner_readiness.py build --check
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 

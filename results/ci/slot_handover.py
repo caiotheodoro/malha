@@ -541,19 +541,19 @@ def render(r: dict) -> str:
           "No figure below is typed except the commits and names the last section says are. "
           "Nothing here was done in the tree: the archive of the wave and the entries of its "
           "tables are the integration's, in the order `make slot-handover-plan` prints."), "",
-         f"- Pushed head of wave {n}: `{r['pushed_head']}`. Its slot receipts were run on "
+         (f"- Pushed head of wave {n}: `{r['pushed_head']}`. Its slot receipts were run on "
          f"`{r['receipts_were_run_on']}`; the head differs from that commit under `results/ci/` "
-         f"only: {_yn(r['pushed_head_differs_from_it_under_results_ci_only'])}.",
+         f"only: {_yn(r['pushed_head_differs_from_it_under_results_ci_only'])}."),
          f"- Everything below came out as expected: **{_yn(r['all_as_expected'])}**.", "",
          "## The archive, in a clone at the pushed head", "",
          "| step | expected exit | exit | as expected | said |", "|---|---|---|---|---|"]
     for s in a["steps"]:
         L.append(f"| {s['step']} | {s['expected_exit']} | {s['exit']} | {_yn(s['as_expected'])} | "
                  f"{(s['said'] or '').replace('|', '/')} |")
-    L += ["", "What `slot_transition.wave_facts` says of the commit that added the archive, with "
-          "the table entry this script prints:", "",
-          "| order | every file is the pushed head's blob | slot unchanged in the parent | "
-          "later records in that tree | holds |", "|---|---|---|---|---|"]
+    L += ["", ("What `slot_transition.wave_facts` says of the commit that added the archive, with "
+          "the table entry this script prints:"), "",
+          ("| order | every file is the pushed head's blob | slot unchanged in the parent | "
+          "later records in that tree | holds |"), "|---|---|---|---|---|"]
     for name, f in (("archive first, slot untouched", a["in_order"]),
                     ("slot overwritten first, archive reconstructed",
                      a["reconstructed_after_the_slot_was_overwritten"]),
@@ -564,23 +564,23 @@ def render(r: dict) -> str:
                  f"{_yn(f['copied_in_place_from_an_unchanged_slot'])} | "
                  f"{', '.join(f'`{x}`' for x in late) or 'none'} | {_yn(f['holds'])} |")
     moved = a["receipts_left_in_the_slot_are_refused_as_the_next_wave_s"]
-    L += ["", f"- The commit that adds the archive changes `results/ci/` only: "
+    L += ["", (f"- The commit that adds the archive changes `results/ci/` only: "
           f"{_yn(a['in_order']['archive_commit_changes_results_ci_only'])}. So the receipts the "
           f"wave left in the slot are still about the contents of that commit; each of the "
           f"{len(moved)} is refused as a receipt of the next wave (`moved_receipt_problems`): "
           f"{_yn(all(moved.values()))}. The gate of D190 refuses that tree: "
-          f"{_yn(a['gate_of_the_scratch_tree_refuses'])}.",
-          "- The stored hosted run of the pushed head is copied beside the archive when "
+          f"{_yn(a['gate_of_the_scratch_tree_refuses'])}."),
+          ("- The stored hosted run of the pushed head is copied beside the archive when "
           f"`results/ci/final_head/{w}/` exists. At the pushed head it does not, so the "
-          "rehearsal copied none; storing it is step 1 of the plan.", "",
+          "rehearsal copied none; storing it is step 1 of the plan."), "",
           "## Bundles carried out of a clone without a commit", "",
           ("Each bundle stored for the pushed head is put under a ref of a scratch clone, the "
            "ref is pushed to a bare repository, the clone is removed, and a clone that never "
            "held the bundle fetches the ref, reads it by the rules of `verify`, stores it and "
            "commits. A second ref whose blob is not the bytes it is named by goes the same way."), "",
-          "| bundle | head and tree of the maker unchanged | branches in the bare repository | "
+          ("| bundle | head and tree of the maker unchanged | branches in the bare repository | "
           "read as | bytes equal | wrong ref refused | stored, checked after the commit | "
-          "reader's gate stays shut |", "|---|---|---|---|---|---|---|---|"]
+          "reader's gate stays shut |"), "|---|---|---|---|---|---|---|---|"]
     for c in r["carried_bundles"]:
         L.append(f"| `{Path(c['bundle']).name}` of `{c['commit'][:12]}` | "
                  f"{_yn(c['carry_out']['head_of_the_clone_unchanged'] and c['carry_out']['tree_of_the_clone_clean'])} | "
@@ -600,9 +600,9 @@ def render(r: dict) -> str:
                     "name by `make final-head-export-store` and is checked like any other."))
     if not r["named_and_held_by_no_file"]:
         L.append("- none")
-    L += ["", f"What is stored for `{r['pushed_head'][:12]}` is under "
+    L += ["", (f"What is stored for `{r['pushed_head'][:12]}` is under "
           f"`results/ci/final_head_local/{r['pushed_head']}/`; `make slot-handover-plan` says "
-          "from which sources its rows are.", ""]
+          "from which sources its rows are."), ""]
     return "\n".join(L)
 
 

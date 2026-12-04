@@ -699,8 +699,8 @@ def _mutations(b: dict, other_commit: str) -> list[tuple[str, dict]]:
         x = copy()
         rows = rows_of(x)
         tier(rows)["tests_green"] = False
-        out.append(("a hosted row has a tier whose tests are not green and still says green, "
-                    "rows re-hashed", put(x, rows)))
+        out.append((("a hosted row has a tier whose tests are not green and still says green, "
+                    "rows re-hashed"), put(x, rows)))
         x = copy()
         rows = rows_of(x)
         hosted(rows)["run_id"] = None

@@ -255,6 +255,30 @@ def test_controls_command_passes_on_any_machine(tmp_path):
 
 # ------------------------------------------------------- the tracked records
 
+def test_the_tracked_container_receipt_reads_as_what_it_recorded():
+    """Whatever the receipt says (a reproduction of the sample, or a refusal),
+    it must follow from what it recorded, be local, and hold no home path."""
+    text = C.CONTAINER_RECEIPT.read_text()
+    r = json.loads(text)
+    assert not C.receipt_problems(r)
+    assert r["runner"]["kind"] == "local" and "/home/" not in text and "/Users/" not in text
+    assert r["outcome"] != "reproduced_full"  # the harness runs the sample only
+    if r["outcome"] == "reproduced_sample":
+        rep = r["inner_receipt"]["pool_check"]["report"]
+        assert rep["covers_all_selected_slices_in_full"] is False
+        assert rep["worlds_regenerated"] == rep["worlds_matching"] > 0
+        for name, sl in rep["slices"].items():
+            assert sl["worlds_regenerated"] < sl["worlds_in_committed_manifest"], name
+        assert r["run"]["network"] == "none"
+    c = subprocess.run([sys.executable, str(SCRIPT), "check"], capture_output=True, text=True,
+                       check=False, cwd=ROOT)
+    assert c.returncode == 0, c.stderr
+    assert "not a hosted run and not the whole pool" in c.stdout
+    row = {x["file"]: x for x in E.status_rows()}["results/repro/pool_env/container_receipt.json"]
+    assert row["runner"] == "local" and row["commit"] == r["git_commit"]
+    assert row["outcome"] == r["outcome"]
+
+
 def test_the_log_of_the_image_without_fribidi_is_kept_and_is_not_a_receipt():
     log = (ROOT / "results" / "repro" / "pool_env" / "container_trial_no_fribidi.log").read_text()
     assert "not a\n# receipt" in log and "receipt not written: no commit" in log

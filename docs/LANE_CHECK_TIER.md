@@ -11,15 +11,15 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 | target | entry | role | where it runs | expected exit | opened under `results/ci/` (probe) | receipt commit → closed head (experiment) | why |
 |---|---|---|---|---|---|---|---|
-| `slot-transition-gate` | D190 | check | existing_gate | 0 | 3 generated_directory, 3 program, 3 slot | flips_to_hold | already a gate of closure-verify (closure_runbook.VERIFY, tests/test_slot_transition.py) |
-| `slot-transition-check` | D190 | check | closed_head_tier | 0 | 4 generated_directory, 3 program | holds_at_both | reads results/ci/slot_transition/ and the slot from git; seconds; no test runs the command on the tree |
-| `final-head-local-check` | D192 | check | closed_head_tier | 0 | 4 generated_directory, 3 program | holds_at_both | reads the store under results/ci/final_head_local/, which no receipt hashes; seconds |
-| `final-head-export-rehearsal-check` | D192 | check | closed_head_tier | 0 | 5 generated_directory, 3 program | holds_at_both | the only recomputation of results/ci/final_head_local/REHEARSAL.json: the test reads the record and does not run the rehearsal; scratch clones, seconds |
+| `slot-transition-gate` | D190 | check | existing_gate | 0 | 3 generated_directory, 1 program, 3 slot | flips_to_hold | already a gate of closure-verify (closure_runbook.VERIFY, tests/test_slot_transition.py) |
+| `slot-transition-check` | D190 | check | closed_head_tier | 0 | 4 generated_directory, 1 program | holds_at_both | reads results/ci/slot_transition/ and the slot from git; seconds; no test runs the command on the tree |
+| `final-head-local-check` | D192 | check | closed_head_tier | 0 | 5 generated_directory, 1 program | holds_at_both | reads the store under results/ci/final_head_local/, which no receipt hashes; seconds |
+| `final-head-export-rehearsal-check` | D192 | check | closed_head_tier | 0 | 6 generated_directory, 1 program | holds_at_both | the only recomputation of results/ci/final_head_local/REHEARSAL.json: the test reads the record and does not run the rehearsal; scratch clones, seconds |
 | `final-head-export-rehearsal` | D192 | builder | worker_only |  | not probed | not run | writes the rehearsal record |
 | `final-head-export` | D192 | tool | worker_only |  | not probed | not run | reads rows in the git directory of the clone that ran the suite; a fresh clone holds none and is refused, which is not a failure of the tree |
 | `final-head-export-verify` | D192 | tool | worker_only |  | not probed | not run | needs BUNDLE=<file>; what a third party runs |
 | `final-head-export-store` | D192 | tool | worker_only |  | not probed | not run | needs BUNDLE=<file>; writes into the tree |
-| `w12-adversarial-audit-check` | D199 | check | closed_head_tier | 0 | 11 archive, 12 closing_record, 5 generated_directory, 3 generated_top_level, 9 program | holds_at_both | refuses a conflict marker line in results/ci/*.md and *.py, files the closing order writes after the receipts; its record is built from the audited head and from files outside results/ci/ |
+| `w12-adversarial-audit-check` | D199 | check | closed_head_tier | 0 | 13 archive, 12 closing_record, 7 generated_directory, 3 generated_top_level, 11 program | holds_at_both | refuses a conflict marker line in results/ci/*.md and *.py, files the closing order writes after the receipts; its record is built from the audited head and from files outside results/ci/ |
 | `w12-adversarial-audit` | D199 | builder | worker_only |  | not probed | not run | writes the audit record |
 | `repro-pool-env-check` | D193 | check | receipt_tier | 0 | nothing | holds_at_both | the tracked local receipt reads as what it recorded; runs no Tesseract; seconds |
 | `repro-pool-controls` | D193 | check | receipt_tier | 0 | nothing | holds_at_both | offline controls with fake binaries; seconds |
@@ -32,15 +32,45 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `fp-adjudication-absence-commands` | D196 | tool | worker_only |  | not probed | not run | a shell walk on a scratch directory with placeholder codes; tests/test_v22_fp_adjudication_absence.py holds the file to the list |
 | `revenue-field-no-adoption` | D197 | check | receipt_tier | 0 | nothing | holds_at_both | executes the decision in force (reads only): exit 0 while nothing of the D136 draft is adopted |
 | `revenue-field-adoption-gate` | D197 | owner_gate | receipt_tier | 2 | nothing | holds_at_both | shut by design until the owner decides an adoption in a later entry: expected exit 2; an exit 0 with no such entry is a failure of this tier |
-| `revenue-field-deepening-check` | D197 | check | worker_only (wants receipt_tier) | 0 | 11 archive, 12 closing_record, 5 generated_directory, 3 generated_top_level, 9 program | flips_to_fail | the only recomputation of the D197 report, and it fits neither tier: its census opens prose under results/ci/ (so no receipt covers it), and the closing records the order writes are part of that census (so its committed record does not hold at the closed head; the experiment shows the flip). It joins the receipt tier when its probe opens nothing under results/ci/ |
+| `revenue-field-deepening-check` | D197 | check | worker_only (wants receipt_tier) | 0 | 13 archive, 12 closing_record, 7 generated_directory, 3 generated_top_level, 11 program | flips_to_fail | the only recomputation of the D197 report, and it is in neither tier: the experiment of the wave-13 head shows the flip of the program as it was then, whose census counted prose under results/ci/. Since D205 the census counts none of that prose, and the program still opens it to say what it left out, so the probe keeps it out of the receipt tier; no experiment at a receipt commit and a closed head exists for the program as it is now (D211). It joins the receipt tier when its probe opens nothing under results/ci/ |
 | `revenue-field-deepening` | D197 | builder | worker_only |  | not probed | not run | writes the report, the package and the document |
 | `seed521-blast-radius-check` | D198 | check | receipt_tier | 0 | nothing | holds_at_both | read-only, no world built: report, protocol and rendering agree and each named row is priced again |
 | `seed521-blast-radius-build-check` | D198 | check | worker_only | 0 | 4 ledger | holds_at_both | rebuilds two worlds and the registered analysis on scratch copies (minutes); the read-only check is the tier member; not among the lanes of the finding, left as it was |
 | `seed521-blast-radius` | D198 | builder | worker_only |  | not probed | not run | writes the report and its document |
+| `repro-pool-container-check` | D201 | check | receipt_tier | 0 | nothing | not run | the tracked container receipt reads as what it recorded; runs no docker and no Tesseract; seconds |
+| `repro-pool-container-controls` | D201 | check | receipt_tier | 0 | nothing | not run | offline controls with fake docker programs; seconds |
+| `repro-pool-container-plan` | D201 | tool | worker_only |  | not probed | not run | prints the commands of the container route; judges nothing |
+| `repro-pool-container-preflight` | D201 | tool | worker_only |  | not probed | not run | its exit code is a property of the host (docker, a daemon, an image of HEAD), not of the tree |
+| `repro-pool-container-build` | D201 | tool | worker_only |  | not probed | not run | needs docker and the network; builds an image |
+| `repro-pool-container-receipt` | D201 | tool | worker_only |  | not probed | not run | needs the image of HEAD and a docker daemon; writes a receipt |
+| `slot-handover-rehearsal-check` | D203 | check | worker_only | 0 | 6 generated_directory, 1 program | not run | reads and rehearses on results/ci/, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave, which the closed-head tier asks for: the program did not exist at a closed wave. Run by hand at the hand-over and at the final head |
+| `slot-handover-rehearsal` | D203 | builder | worker_only |  | not probed | not run | writes the rehearsal record |
+| `slot-handover-plan` | D203 | tool | worker_only |  | not probed | not run | prints the steps of the hand-over; judges nothing, writes nothing |
+| `final-head-carry-out` | D203 | tool | worker_only |  | not probed | not run | needs BUNDLE=<file>; writes a ref of the clone |
+| `final-head-carry-in` | D203 | tool | worker_only |  | not probed | not run | reads refs under refs/malha/ of the clone, which a fresh clone does not hold |
+| `run-attempts-check` | D204 | check | worker_only | 0 | 4 archive, 8 generated_directory, 1 program | not run | its records are under results/ci/run_attempts/, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand after the attempts of a run are stored and at the final head |
+| `run-attempts` | D204 | tool | worker_only |  | not probed | not run | needs GITHUB_TOKEN and the network; writes the stored attempts |
+| `run-attempts-dry-run` | D204 | tool | worker_only |  | not probed | not run | needs GITHUB_TOKEN and the network; writes nothing |
+| `revenue-field-deepening-census-check` | D205 | check | suite: `tests/test_revenue_field_decision_deepening.py::test_the_census_of_the_report_is_this_trees` | 0 | 13 archive, 12 closing_record, 7 generated_directory, 3 generated_top_level, 11 program | not run | the suite runs the same function on the committed tree; it reads prose under results/ci/ (and counts none of it), so it is not a step of a receipt |
+| `h5-first-read-wording-check` | D206 | check | receipt_tier | 0 | nothing | not run | writes nothing; reads README.md, llms.txt and the committed H5 artifacts; seconds |
+| `h5-first-read-wording` | D206 | builder | worker_only |  | not probed | not run | writes the wording record |
+| `h5-wording-qualification-check` | D207 | check | receipt_tier | 0 | nothing | not run | writes nothing; reads the paper, the blog, README.md, llms.txt, docs/HANDOFF.md and the committed H5 artifacts, and the committed PDF where pdftotext is installed; seconds |
+| `h5-wording-qualification` | D207 | builder | worker_only |  | not probed | not run | writes the qualification record |
+| `fp-adjudication-guard-verify` | D208 | check | receipt_tier | 0 | nothing | not run | offline, seconds: the record's rows and every finding of D196 answered by a row |
+| `fp-adjudication-guard-check` | D208 | check | worker_only | 0 | nothing | not run | repeats the whole rehearsal and compares bytes (half a minute); the verify target is the tier member |
+| `fp-adjudication-guard` | D208 | builder | worker_only |  | not probed | not run | writes the rehearsal, the audit and the commands |
+| `fp-adjudication-guard-commands` | D208 | tool | worker_only |  | not probed | not run | a shell walk on a scratch directory with placeholder codes |
+| `fp-close-audit` | D208 | tool | worker_only |  | not probed | not run | needs A=<id>; prints which gap of D196 a review is in |
+| `seed521-owner-readiness-check` | D209 | check | receipt_tier | 0 | nothing | not run | read-only, seconds, no clone and no world; its pins are searched outside results/ci/ |
+| `seed521-owner-readiness-build-check` | D209 | check | worker_only | 0 | nothing | not run | walks a scratch clone through every option again (minutes); the read-only check is the tier member |
+| `seed521-owner-readiness` | D209 | builder | worker_only |  | not probed | not run | writes the report and its document |
+| `w13-adversarial-audit-check` | D210 | check | worker_only | 0 | 11 archive, 5 generated_directory | not run | reads the stored hosted run and the attempts under results/ci/, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand at the final head; tests/test_w13_adversarial_audit.py reads the committed record in the suite |
+| `w13-adversarial-audit` | D210 | builder | worker_only |  | not probed | not run | writes the audit record |
+| `w13-unaggregated-checks` | D210 | tool | worker_only |  | not probed | not run | an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; the tiers are the gate, this target is a convenience and is in no gate |
 
 ## The records
 
-- `results/lane_check_tier/PROBE.json`: probed at `d1f32ae39017`; 7 of 14 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `114fab8e029a`; 11 of 26 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

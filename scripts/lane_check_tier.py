@@ -148,10 +148,12 @@ TABLE = [
         "shut by design until the owner decides an adoption in a later entry: expected exit 2; an exit 0 "
         "with no such entry is a failure of this tier", expect=2),
     row("revenue-field-deepening-check", "D197", CHECK, WORKER,
-        "the only recomputation of the D197 report, and it fits neither tier: its census opens prose under "
-        "results/ci/ (so no receipt covers it), and the closing records the order writes are part of that "
-        "census (so its committed record does not hold at the closed head; the experiment shows the flip). "
-        "It joins the receipt tier when its probe opens nothing under results/ci/",
+        "the only recomputation of the D197 report, and it is in neither tier: the experiment of the "
+        "wave-13 head shows the flip of the program as it was then, whose census counted prose under "
+        "results/ci/. Since D205 the census counts none of that prose, and the program still opens it to "
+        "say what it left out, so the probe keeps it out of the receipt tier; no experiment at a receipt "
+        "commit and a closed head exists for the program as it is now (D211). It joins the receipt tier "
+        "when its probe opens nothing under results/ci/",
         wanted=RECEIPT),
     row("revenue-field-deepening", "D197", BUILDER, WORKER, "writes the report, the package and the document"),
     # D198: the priced blast radius
@@ -161,6 +163,73 @@ TABLE = [
         "rebuilds two worlds and the registered analysis on scratch copies (minutes); the read-only check is "
         "the tier member; not among the lanes of the finding, left as it was"),
     row("seed521-blast-radius", "D198", BUILDER, WORKER, "writes the report and its document"),
+    # ---- the targets of the other wave-14 lanes, added at the integration (D211) ----
+    # D201: the pool sample in a container
+    row("repro-pool-container-check", "D201", CHECK, RECEIPT,
+        "the tracked container receipt reads as what it recorded; runs no docker and no Tesseract; seconds"),
+    row("repro-pool-container-controls", "D201", CHECK, RECEIPT,
+        "offline controls with fake docker programs; seconds"),
+    row("repro-pool-container-plan", "D201", TOOL, WORKER, "prints the commands of the container route; judges nothing"),
+    row("repro-pool-container-preflight", "D201", TOOL, WORKER,
+        "its exit code is a property of the host (docker, a daemon, an image of HEAD), not of the tree"),
+    row("repro-pool-container-build", "D201", TOOL, WORKER, "needs docker and the network; builds an image"),
+    row("repro-pool-container-receipt", "D201", TOOL, WORKER,
+        "needs the image of HEAD and a docker daemon; writes a receipt"),
+    # D203: the hand-over of the slot
+    row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
+        "reads and rehearses on results/ci/, so no receipt covers it; and no experiment record holds it at "
+        "a receipt commit and at the closed head of one wave, which the closed-head tier asks for: the "
+        "program did not exist at a closed wave. Run by hand at the hand-over and at the final head"),
+    row("slot-handover-rehearsal", "D203", BUILDER, WORKER, "writes the rehearsal record"),
+    row("slot-handover-plan", "D203", TOOL, WORKER, "prints the steps of the hand-over; judges nothing, writes nothing"),
+    row("final-head-carry-out", "D203", TOOL, WORKER, "needs BUNDLE=<file>; writes a ref of the clone"),
+    row("final-head-carry-in", "D203", TOOL, WORKER,
+        "reads refs under refs/malha/ of the clone, which a fresh clone does not hold"),
+    # D204: every attempt of a stored hosted run
+    row("run-attempts-check", "D204", CHECK, WORKER,
+        "its records are under results/ci/run_attempts/, so no receipt covers it; and no experiment record "
+        "holds it at a receipt commit and at the closed head of one wave: the program did not exist at a "
+        "closed wave. Run by hand after the attempts of a run are stored and at the final head"),
+    row("run-attempts", "D204", TOOL, WORKER, "needs GITHUB_TOKEN and the network; writes the stored attempts"),
+    row("run-attempts-dry-run", "D204", TOOL, WORKER, "needs GITHUB_TOKEN and the network; writes nothing"),
+    # D205: the census of the revenue-field report in two tiers
+    row("revenue-field-deepening-census-check", "D205", CHECK, SUITE,
+        "the suite runs the same function on the committed tree; it reads prose under results/ci/ (and "
+        "counts none of it), so it is not a step of a receipt",
+        test="tests/test_revenue_field_decision_deepening.py::test_the_census_of_the_report_is_this_trees"),
+    # D206, D207: the wording of the H5 slice without the date-format class
+    row("h5-first-read-wording-check", "D206", CHECK, RECEIPT,
+        "writes nothing; reads README.md, llms.txt and the committed H5 artifacts; seconds"),
+    row("h5-first-read-wording", "D206", BUILDER, WORKER, "writes the wording record"),
+    row("h5-wording-qualification-check", "D207", CHECK, RECEIPT,
+        "writes nothing; reads the paper, the blog, README.md, llms.txt, docs/HANDOFF.md and the committed "
+        "H5 artifacts, and the committed PDF where pdftotext is installed; seconds"),
+    row("h5-wording-qualification", "D207", BUILDER, WORKER, "writes the qualification record"),
+    # D208: the guarded closure of the false-positive adjudication
+    row("fp-adjudication-guard-verify", "D208", CHECK, RECEIPT,
+        "offline, seconds: the record's rows and every finding of D196 answered by a row"),
+    row("fp-adjudication-guard-check", "D208", CHECK, WORKER,
+        "repeats the whole rehearsal and compares bytes (half a minute); the verify target is the tier member"),
+    row("fp-adjudication-guard", "D208", BUILDER, WORKER, "writes the rehearsal, the audit and the commands"),
+    row("fp-adjudication-guard-commands", "D208", TOOL, WORKER,
+        "a shell walk on a scratch directory with placeholder codes"),
+    row("fp-close-audit", "D208", TOOL, WORKER, "needs A=<id>; prints which gap of D196 a review is in"),
+    # D209: the readiness of the seed-521 owner decision
+    row("seed521-owner-readiness-check", "D209", CHECK, RECEIPT,
+        "read-only, seconds, no clone and no world; its pins are searched outside results/ci/"),
+    row("seed521-owner-readiness-build-check", "D209", CHECK, WORKER,
+        "walks a scratch clone through every option again (minutes); the read-only check is the tier member"),
+    row("seed521-owner-readiness", "D209", BUILDER, WORKER, "writes the report and its document"),
+    # D210: the audit of the wave-13 head
+    row("w13-adversarial-audit-check", "D210", CHECK, WORKER,
+        "reads the stored hosted run and the attempts under results/ci/, so no receipt covers it; and no "
+        "experiment record holds it at a receipt commit and at the closed head of one wave: the program "
+        "did not exist at a closed wave. Run by hand at the final head; tests/test_w13_adversarial_audit.py "
+        "reads the committed record in the suite"),
+    row("w13-adversarial-audit", "D210", BUILDER, WORKER, "writes the audit record"),
+    row("w13-unaggregated-checks", "D210", TOOL, WORKER,
+        "an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; "
+        "the tiers are the gate, this target is a convenience and is in no gate"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",

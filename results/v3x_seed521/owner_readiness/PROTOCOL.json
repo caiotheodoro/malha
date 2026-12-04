@@ -1,6 +1,9 @@
 {
  "_note": "Written and committed before the build. Post hoc and exploratory: the failure, its causes, the package, `execute` and the blast radius were known (D054, D056, D059, D069, D110, D162, D174, D182, D198).",
  "_schema": "malha-seed521-owner-readiness-1-protocol",
+ "amendments": [
+  "A1, after the first build stopped and before any report was written. The first build (protocol as first committed, the commit before this amendment) read eight states and stopped at P2_applied: `execute --option P_patch` refused because scripts/v3x_adoption.py already differed from HEAD in the clone. A probe outside the script, in a clone with P_patch decided, ran the battery entry by entry and read `git status` after each: tests/test_v3x_seed521_owner_package.py left the file modified (its test of `run` calls `run_in_tree` in the tree it is run in, and with a valid owner file `run` applies the draft); the same probe saw seed521-remediation-check and four of the five test files exit 1 with P_patch decided. Changed by this amendment: the battery now compares the work tree before and after every entry, records what an entry leaves changed and puts the tree back before the next entry, so that every state is still the state STATES names; R9 is added. Known when amended: R9 is false and R2 is false for P_patch. No state, battery entry, reading R1..R8 or rule was changed, and no test or check was edited"
+ ],
  "battery": {
   "append_only gate": "scripts/append_only_gate.py gate",
   "decision_metadata gate": "scripts/decision_metadata.py gate",
@@ -27,7 +30,8 @@
   "R5_every_rollback_restores_the_battery": "the battery of each rollback state equals that of the decided state it returns to",
   "R6_a_decision_taken_back_reads_as_no_decision": "K3_taken_back and W3_taken_back report awaiting_owner_decision and their battery equals that of S0_no_decision",
   "R7_a_superseding_decision_can_be_executed": "in X1_K_superseded_by_P the preflight of P_patch says go",
-  "R8_the_drafted_engine_adds_the_priced_payload_and_nothing_else": "on each world D198 priced, built by the frozen generator with the signature D198 records, every engine-reading scripted arm under the engine of the generator drafts gains exactly the payload D198 priced and loses nothing"
+  "R8_the_drafted_engine_adds_the_priced_payload_and_nothing_else": "on each world D198 priced, built by the frozen generator with the signature D198 records, every engine-reading scripted arm under the engine of the generator drafts gains exactly the payload D198 priced and loses nothing",
+  "R9_no_battery_entry_writes_the_work_tree": "in every state, the work tree after each battery entry is the work tree before it (HEAD, `git status` and the bytes of every changed or new file)"
  },
  "restores": {
   "G3_rolled_back": "G1_decided",
@@ -40,7 +44,7 @@
  "rule": {
   "negative_result_stands": "copied from verdict.negative_result_stands of the D198 report; nothing this script measures can change it: no option makes the failed guard of the confirmatory pool pass (D054), and retroactive use is rejected on principle (D056)",
   "option_chosen_here": "none; the choice is the owner's",
-  "readings": "each of R2..R8 is reported as it reads. A reading that does not hold is a finding for the owner and for a later lane; no check, test or gate is changed here to make it hold",
+  "readings": "each of R2..R9 is reported as it reads. A reading that does not hold is a finding for the owner and for a later lane; no check, test or gate is changed here to make it hold",
   "rehearsal": "usable if R1 holds; otherwise not_usable_the_control_failed and the report is still written, with that verdict"
  },
  "sha256": {
@@ -58,7 +62,7 @@
   "scripts/v3x_adoption.py": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
   "scripts/v3x_seed521_blast_radius.py": "8473c84a992a51c35c4e04a2e23b1e72df979f968490888ce607f2fc9cae89a4",
   "scripts/v3x_seed521_owner_package.py": "6ab384dcb353ad5d6168bca8a6aa70b72eb7a4819f93bc642392aa2fc9da99a6",
-  "scripts/v3x_seed521_owner_readiness.py": "1876da7d214f60efeb823eb4eed18ebee38de9a0dd6ee7cda22ab451e3833afd",
+  "scripts/v3x_seed521_owner_readiness.py": "0b22681af9e15805eb7d168e8f00e5c55f026dd3c7e918048f7bd79dbd8e4633",
   "scripts/v3x_seed521_owner_rehearsal.py": "4d4b5a6ba6704992f115a3833e396abc6a9a69f0c8a4983651acb0b8f0f7c473",
   "scripts/v3x_seed521_remediation.py": "0a0d45db8066073a2053040fd54debe0d402b546f61c8b9b6d2ca13754982979",
   "tests/test_v3x_adoption_lineage.py": "7c74bfbb440a5fdf61eed2dff6fc3e3f56a63030197823ed462fccbe0cd3c289",

@@ -174,7 +174,26 @@ READINGS = {
         "on each world D198 priced, built by the frozen generator with the signature D198 "
         "records, every engine-reading scripted arm under the engine of the generator "
         "drafts gains exactly the payload D198 priced and loses nothing"),
+    "R9_no_battery_entry_writes_the_work_tree": (
+        "in every state, the work tree after each battery entry is the work tree before it "
+        "(HEAD, `git status` and the bytes of every changed or new file)"),
 }
+AMENDMENTS = [
+    ("A1, after the first build stopped and before any report was written. The first build "
+     "(protocol as first committed, the commit before this amendment) read eight states and "
+     "stopped at P2_applied: `execute --option P_patch` refused because "
+     "scripts/v3x_adoption.py already differed from HEAD in the clone. A probe outside the "
+     "script, in a clone with P_patch decided, ran the battery entry by entry and read "
+     "`git status` after each: tests/test_v3x_seed521_owner_package.py left the file "
+     "modified (its test of `run` calls `run_in_tree` in the tree it is run in, and with a "
+     "valid owner file `run` applies the draft); the same probe saw "
+     "seed521-remediation-check and four of the five test files exit 1 with P_patch "
+     "decided. Changed by this amendment: the battery now compares the work tree before "
+     "and after every entry, records what an entry leaves changed and puts the tree back "
+     "before the next entry, so that every state is still the state STATES names; R9 is "
+     "added. Known when amended: R9 is false and R2 is false for P_patch. No state, "
+     "battery entry, reading R1..R8 or rule was changed, and no test or check was edited"),
+]
 
 
 def _sha(rel: str, root: Path = ROOT) -> str:
@@ -266,8 +285,19 @@ class Clone(rh.Clone):
         if rc:
             raise SystemExit(f"execute {option} rollback={rollback} exited {rc}:\n{out[-1500:]}")
 
-    def battery(self) -> dict:
+    def restore(self, tree: str) -> None:
+        """Put the work tree back to a tree object `tree()` returned."""
+        env = {**os.environ, "GIT_INDEX_FILE": str(self.idx)}
+        self.idx.unlink(missing_ok=True)
+        for cmd in (["git", "read-tree", tree], ["git", "checkout-index", "-a", "-f"],
+                    ["git", "clean", "-fdq"]):
+            subprocess.run(cmd, cwd=self.dir, env=env, check=True, capture_output=True)
+
+    def battery(self, tree: str) -> dict:
+        """Every entry, each from the same work tree: an entry that leaves the tree
+        changed is recorded and the tree is put back before the next one."""
         out = {}
+        head, before, snap = self.git("rev-parse", "HEAD")[1], self.status(), self.snapshot()
         for name, cmd in BATTERY.items():
             if cmd == [PY]:
                 rc, text = self.run("-m", "pytest", "-q", "-p", "no:cacheprovider", "--tb=no",
@@ -279,6 +309,14 @@ class Clone(rh.Clone):
                 out[name] = {"exit": rc}
                 if rc:
                     out[name]["says"] = [_plain(x) for x in text.strip().splitlines()[-6:]]
+            if self.snapshot() != snap:
+                if self.git("rev-parse", "HEAD")[1] != head:
+                    raise SystemExit(f"{name} moved HEAD of the clone")
+                out[name]["leaves_the_work_tree_changed"] = sorted(
+                    set(self.status()) - set(before)) or ["the bytes of a file that differed"]
+                self.restore(tree)
+                if self.snapshot() != snap:
+                    raise SystemExit(f"the work tree could not be put back after {name}")
         return out
 
     def read(self, name: str, option: str | None, how: str) -> dict:
@@ -291,11 +329,12 @@ class Clone(rh.Clone):
                 pre["rollback" if rb else "forward"] = {
                     "verdict": json.loads(text)["verdict"] if text.startswith("{") else None,
                     "exit": rc}
+        tree = self.tree()
         return {"state": name, "option": option, "reached_by": how,
                 "d162_state": (st.get("state") if isinstance(st, dict) else None)
                 or _first_state(st),
                 "preflight": pre, "differs_from_the_base_commit": self.differs(),
-                "_tree": self.tree(), "battery": self.battery()}
+                "_tree": tree, "battery": self.battery(tree)}
 
 
 def _first_state(st) -> str | None:
@@ -355,6 +394,9 @@ def walk_part(c: Clone) -> tuple[dict, dict]:
                                                and trees[m] == trees[n])
         r["battery_entries_that_differ_from_S0"] = sorted(
             k for k in BATTERY if r["battery"][k] != base[k])
+        r["battery_entries_that_write_the_work_tree"] = {
+            k: b["leaves_the_work_tree_changed"] for k, b in r["battery"].items()
+            if "leaves_the_work_tree_changed" in b}
     return {"where": ("one scratch clone of this repository at HEAD under the system's "
                       "temporary directory, sparse, reset between options and deleted "
                       "afterwards; the owner files and entries are scratch, dated the UTC day "
@@ -555,6 +597,9 @@ def options_part(walk: dict, pins: dict, engine: dict) -> dict:
                 st[DECIDED[opt]]["battery_entries_that_differ_from_S0"],
             "battery_entries_that_move_once_carried_out": {
                 s: st[s]["battery_entries_that_differ_from_S0"] for s in fwd},
+            "battery_entries_that_write_the_work_tree": {
+                s: st[s]["battery_entries_that_write_the_work_tree"]
+                for s in [DECIDED[opt]] + fwd},
             "tracked_files_that_pin_a_changed_file":
                 pins["by_option"][opt]["tracked_files_that_pin_a_changed_file"],
             "way_back": [s for s, d in RESTORES.items() if d == DECIDED[opt]],
@@ -595,6 +640,8 @@ def readings_of(walk: dict, engine: dict) -> dict:
             st["X1_K_superseded_by_P"]["preflight"]["forward"]["verdict"] == "go",
         "R8_the_drafted_engine_adds_the_priced_payload_and_nothing_else":
             engine["the_drafted_engine_adds_exactly_the_d198_payload"],
+        "R9_no_battery_entry_writes_the_work_tree": not any(
+            r["battery_entries_that_write_the_work_tree"] for r in st.values()),
     }
 
 
@@ -632,6 +679,7 @@ def protocol_doc() -> dict:
             "written. Not known: any battery result in a decided, applied, committed, "
             "reverted or taken-back state other than the two exits D174 records; whether "
             "the tree objects agree; R2, R3, R6, R7; the pins as a list; the scores of R8."),
+        "amendments": AMENDMENTS,
         "states": [{"state": s, "option": o, "reached_by": h} for s, o, h in STATES],
         "restores": RESTORES,
         "battery": {k: ("pytest, this one file" if v == [PY] else " ".join(v))
@@ -640,7 +688,7 @@ def protocol_doc() -> dict:
         "rule": {
             "rehearsal": ("usable if R1 holds; otherwise not_usable_the_control_failed and "
                           "the report is still written, with that verdict"),
-            "readings": ("each of R2..R8 is reported as it reads. A reading that does not "
+            "readings": ("each of R2..R9 is reported as it reads. A reading that does not "
                          "hold is a finding for the owner and for a later lane; no check, "
                          "test or gate is changed here to make it hold"),
             "negative_result_stands": (
@@ -747,6 +795,12 @@ def render(doc: dict) -> str:
             if b["exit"]:
                 what = _n(b["failed"]) if "failed" in b else " / ".join(b.get("says", []))
                 L.append(f"| `{n}` | `{k}` | {b['exit']} | {what.replace('|', '¦')} |")
+    L += ["", ("Entries that left the work tree changed (the tree was put back before the "
+               "next entry):"), "", "| State | Entry | What `git status` gained |",
+          "|---|---|---|"]
+    for n, r in w["states"].items():
+        for k, xs in r["battery_entries_that_write_the_work_tree"].items():
+            L.append(f"| `{n}` | `{k}` | {_n(xs)} |")
     L += ["", "## 3. Pins (P)", "", doc["P_pins"]["what"] + ".", "",
           "| Option | File it changes | Tracked files that carry its sha256 now |",
           "|---|---|---|"]
@@ -792,6 +846,8 @@ def render(doc: dict) -> str:
                  f"{_n(r['battery_entries_that_move_once_decided'])}")
         for s, xs in r["battery_entries_that_move_once_carried_out"].items():
             L.append(f"- battery entries that move at `{s}`: {_n(xs)}")
+        for s, xs in r["battery_entries_that_write_the_work_tree"].items():
+            L.append(f"- battery entries that write the work tree at `{s}`: {_n(xs)}")
         L.append("- tracked files that pin a file it changes: "
                  f"{_n(r['tracked_files_that_pin_a_changed_file'])}")
         L.append(f"- way back, rehearsed: {_n(r['way_back'])}")

@@ -90,7 +90,8 @@ ADOPTION = "results/v3x_seed521/ADOPTION.json"
 PACKAGE = rh.PACKAGE
 REHEARSAL = "results/v3x_seed521/OWNER_REHEARSAL.json"
 SPARSE = rh.SPARSE + ["/tests/", "/docs/", "/results/v22/", "/results/repro/",
-                      "/results/revenue_field_deepening/", "/Makefile", "/README.md"]
+                      "/results/revenue_field_deepening/", "/results/v3_overlay/", "/Makefile",
+                      "/README.md"]
 
 PY = "tests"  # marks a battery entry that is one test file
 BATTERY = {

@@ -2,14 +2,14 @@
  "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
  "decision": "D080",
  "tier": "extended",
- "commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
- "content_tree_sha256": "3bebaa9a49d1618fe5e59acb5c4a0b027f7211b0cf8ce2cc463cc10d5ae54948",
+ "commit": "ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
+ "content_tree_sha256": "8080b2d07748976ca7855ecd3e11de0f9584695733df0c35bcf8b39020365896",
  "content_tree_excludes": "results/ci/",
  "tree_clean_before": true,
  "tree_clean_after": true,
  "changed_by_validation": [],
  "runner": "github-actions",
- "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
  "cpu_count": 4,
  "tmpdir": "inherited",
  "omp_thread_limit": null,
@@ -21,11 +21,11 @@
   "tectonic": null
  },
  "frozen_base": {
-  "ref": "hillclimb/w12-integrated-malha",
-  "commit": "62cec51bc672fddd502334ccdcef64a147e90898",
+  "ref": "hillclimb/w13-integrated-malha",
+  "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
   "role": "previous_integrated_head",
   "source": "results/provenance/frozen_bases.json",
-  "source_sha256": "5b289d51b7eeb55dd0521bbc8be8d559fd661f58d56e05dc8a74c0cd62b1f4f8",
+  "source_sha256": "269a10912f017ca9b31664b52081b47dd6a0b9c502d10fbd2da4ec550636828b",
   "chain": [
    {
     "ref": "v22-exploratory-snapshot",
@@ -91,6 +91,11 @@
     "ref": "hillclimb/w12-integrated-malha",
     "wave": 12,
     "commit": "62cec51bc672fddd502334ccdcef64a147e90898"
+   },
+   {
+    "ref": "hillclimb/w13-integrated-malha",
+    "wave": 13,
+    "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
    }
   ]
  },
@@ -107,13 +112,22 @@
    "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 1012,
+   "seconds": 1378,
    "tests": {
-    "collected": 2324,
-    "passed": 2324,
+    "collected": 2549,
+    "passed": 2547,
     "failed": [],
     "errors": [],
-    "skipped": [],
+    "skipped": [
+     {
+      "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+      "reason": "pdftotext is not on this machine"
+     },
+     {
+      "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+      "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+     }
+    ],
     "messages": {}
    }
   },
@@ -122,14 +136,14 @@
    "command": "make privacy-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 22
+   "seconds": 24
   },
   {
    "step": "provenance_gate",
    "command": "make provenance-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 19
+   "seconds": 22
   },
   {
    "step": "frozen_gate",
@@ -143,28 +157,28 @@
    "command": "make repro-v22",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 398
+   "seconds": 496
   },
   {
    "step": "repro_pool_sample",
    "command": "make repro-pool",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 23
+   "seconds": 25
   },
   {
    "step": "export_check",
    "command": "make export-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 23
+   "seconds": 25
   },
   {
    "step": "realism_check",
    "command": "make realism-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 209
+   "seconds": 240
   },
   {
    "step": "missing_cells_plan_check",
@@ -186,10 +200,26 @@
    "status": "passed",
    "exit_code": 0,
    "seconds": 0
+  },
+  {
+   "step": "lane_check_tier",
+   "command": "make lane-check-tier",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 6
   }
  ],
  "failing_tests": [],
- "skipped_tests": [],
+ "skipped_tests": [
+  {
+   "test": "tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+   "reason": "pdftotext is not on this machine"
+  },
+  {
+   "test": "tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification",
+   "reason": "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares the committed PDF with the source"
+  }
+ ],
  "steps_not_passed": [],
  "all_steps_passed": true
 }

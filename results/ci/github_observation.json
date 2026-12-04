@@ -2,12 +2,237 @@
  "what": "GitHub Actions runs of this repository as returned by the REST API",
  "decision": "D080",
  "repository": "caiotheodoro/malha",
- "observed_at_utc": "2026-12-03T22:33:50Z",
+ "observed_at_utc": "2026-12-04T07:37:52Z",
  "workflow_file": ".github/workflows/repro.yml",
  "observed": true,
- "total_runs_in_repository": 193,
+ "total_runs_in_repository": 208,
  "runs_listed": 100,
  "runs": [
+  {
+   "id": 47283853690,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "hillclimb/w14-integrated-malha",
+   "head_sha": "ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
+   "run_number": 208,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T06:45:47Z",
+   "updated_at": "2026-12-04T07:33:18Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47283853690"
+  },
+  {
+   "id": 47283819757,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "head_branch": "hillclimb/w14-integrated-malha",
+   "head_sha": "df3c209928871e47b31c01b43817f12a12c12001",
+   "run_number": 207,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T06:45:32Z",
+   "updated_at": "2026-12-04T06:45:48Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47283819757"
+  },
+  {
+   "id": 47282544153,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "head_branch": "hillclimb/w14-integrated-malha",
+   "head_sha": "44b05174756ff63ee8d2e7045d432a06e8ee9bcb",
+   "run_number": 206,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T06:35:44Z",
+   "updated_at": "2026-12-04T06:45:50Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47282544153"
+  },
+  {
+   "id": 47255818153,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w14/malha-seed521-owner-decision-implementation-readiness",
+   "head_sha": "806486c8176f9eaf0fe11698ec018d40b0cc4f68",
+   "run_number": 205,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T02:59:56Z",
+   "updated_at": "2026-12-04T03:43:16Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47255818153"
+  },
+  {
+   "id": 47255584274,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w14/malha-revenue-field-deepening-census-fix",
+   "head_sha": "26a87cb727a1a1562f7400382fd4908f7c6d46c0",
+   "run_number": 204,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T02:57:55Z",
+   "updated_at": "2026-12-04T03:43:19Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47255584274"
+  },
+  {
+   "id": 47255565299,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w14/malha-aggregate-gate-new-targets",
+   "head_sha": "d3c9252fddfd528790145e4b88227cdd79e70256",
+   "run_number": 203,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T02:57:46Z",
+   "updated_at": "2026-12-04T03:43:03Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47255565299"
+  },
+  {
+   "id": 47252651928,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w14/malha-adversarial-w13-closure-release-audit",
+   "head_sha": "f822ff103bf6ea40d95e7e7b49d2deba82eb2d29",
+   "run_number": 202,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T02:34:36Z",
+   "updated_at": "2026-12-04T03:09:37Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47252651928"
+  },
+  {
+   "id": 47252553843,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w14/malha-paper-blog-not-wording-qualification",
+   "head_sha": "5370757bc950fd8197c69635705d7d7802cf71e6",
+   "run_number": 201,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T02:33:50Z",
+   "updated_at": "2026-12-04T03:18:09Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47252553843"
+  },
+  {
+   "id": 47251795277,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w14/malha-final-head-row-archival-w13",
+   "head_sha": "4f3c9401378992725499e5503b123f039694b3fb",
+   "run_number": 200,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T02:28:07Z",
+   "updated_at": "2026-12-04T03:11:56Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47251795277"
+  },
+  {
+   "id": 47251636768,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w14/malha-fp-adjudication-tool-gap-repair",
+   "head_sha": "7f8c5565790aa5d20ee4e56a2f50137e16b5f599",
+   "run_number": 199,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T02:26:51Z",
+   "updated_at": "2026-12-04T03:10:58Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47251636768"
+  },
+  {
+   "id": 47250808616,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w14/malha-tesseract5-repro-pool-container-harness",
+   "head_sha": "be68dee664fd42645244d1895d19da58ad48b738",
+   "run_number": 198,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T02:20:27Z",
+   "updated_at": "2026-12-04T02:56:06Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47250808616"
+  },
+  {
+   "id": 47250716361,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w14/malha-cancelled-attempt-hosted-run-record",
+   "head_sha": "266ad178adf8c27c6aba869eab69e02f4347fe14",
+   "run_number": 197,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T02:19:46Z",
+   "updated_at": "2026-12-04T03:35:09Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47250716361"
+  },
+  {
+   "id": 47249658036,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "head_branch": "hillclimb/w14/malha-final-head-row-archival-w13",
+   "head_sha": "c4d26f469eb64f7e6347339a20cb41cc30b658f6",
+   "run_number": 196,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T02:11:36Z",
+   "updated_at": "2026-12-04T02:28:27Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47249658036"
+  },
+  {
+   "id": 47249136711,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "hillclimb/w14/malha-readme-not-resolved-wording-correction",
+   "head_sha": "ffbcd29650787ada0e6e2fb1f7997febe1b8a238",
+   "run_number": 195,
+   "run_attempt": 1,
+   "created_at": "2026-12-04T02:07:32Z",
+   "updated_at": "2026-12-04T02:50:42Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47249136711"
+  },
+  {
+   "id": 47219036052,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "hillclimb/w13-integrated-malha",
+   "head_sha": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+   "run_number": 194,
+   "run_attempt": 2,
+   "created_at": "2026-12-03T22:35:55Z",
+   "updated_at": "2026-12-04T00:29:04Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47219036052"
+  },
   {
    "id": 47207693340,
    "name": "repro",
@@ -1282,252 +1507,87 @@
    "created_at": "2026-12-02T11:14:00Z",
    "updated_at": "2026-12-02T11:48:15Z",
    "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46869147254"
-  },
-  {
-   "id": 46869143203,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "head_branch": "hillclimb/w8-integrated-malha",
-   "head_sha": "9d4f89ef00fab37254ec9d22082d8cf58195f513",
-   "run_number": 108,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T11:13:59Z",
-   "updated_at": "2026-12-02T11:14:02Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46869143203"
-  },
-  {
-   "id": 46868199341,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "head_branch": "hillclimb/w8-integrated-malha",
-   "head_sha": "7e1494daa99ead7384f8703b65035da1f51bc0b1",
-   "run_number": 107,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T11:08:19Z",
-   "updated_at": "2026-12-02T11:14:18Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46868199341"
-  },
-  {
-   "id": 46861881091,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "failure",
-   "head_branch": "hillclimb/w8-integrated-malha",
-   "head_sha": "4aebb1782d9dd6f42e592fa63fa064192324c1a8",
-   "run_number": 106,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T10:30:34Z",
-   "updated_at": "2026-12-02T11:00:20Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46861881091"
-  },
-  {
-   "id": 46861688850,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "head_branch": "hillclimb/w8-integrated-malha",
-   "head_sha": "bbc586d951732e826beb86c2b8ef2ddb86ee09f3",
-   "run_number": 105,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T10:29:29Z",
-   "updated_at": "2026-12-02T10:30:52Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46861688850"
-  },
-  {
-   "id": 46860753060,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "head_branch": "hillclimb/w8-integrated-malha",
-   "head_sha": "a2a229739e8d1f9fb427357fec47e02f6a70bc61",
-   "run_number": 104,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T10:23:58Z",
-   "updated_at": "2026-12-02T10:29:46Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46860753060"
-  },
-  {
-   "id": 46859910175,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "head_branch": "hillclimb/w8-integrated-malha",
-   "head_sha": "a795821cafe316a7cad62aa093f8c8414d4b8f94",
-   "run_number": 103,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T10:19:04Z",
-   "updated_at": "2026-12-02T10:24:16Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46859910175"
-  },
-  {
-   "id": 46855006544,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "failure",
-   "head_branch": "hillclimb/w8-integrated-malha",
-   "head_sha": "5f5d4c6beb8bf271e3f948697cdde541830d5371",
-   "run_number": 102,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T09:50:13Z",
-   "updated_at": "2026-12-02T10:17:27Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46855006544"
-  },
-  {
-   "id": 46854543380,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "head_branch": "hillclimb/w8-integrated-malha",
-   "head_sha": "9b19a556e4577d35ab46cfd1f904c65e715c8cdd",
-   "run_number": 101,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T09:47:27Z",
-   "updated_at": "2026-12-02T09:50:30Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46854543380"
-  },
-  {
-   "id": 46852557650,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "head_branch": "hillclimb/w8-integrated-malha",
-   "head_sha": "6bb9a87ecef7f99042501abd3b49f3345b2e6627",
-   "run_number": 100,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T09:35:39Z",
-   "updated_at": "2026-12-02T09:47:45Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46852557650"
-  },
-  {
-   "id": 46835135905,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "failure",
-   "head_branch": "hillclimb/w8/malha-h5-depth-rebuild-integration",
-   "head_sha": "1ef8687f52df2491f424e81af10864006ebc076d",
-   "run_number": 99,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T07:44:29Z",
-   "updated_at": "2026-12-02T08:15:18Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46835135905"
-  },
-  {
-   "id": 46832642960,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "failure",
-   "head_branch": "hillclimb/w8/malha-fp-blind-review-completion",
-   "head_sha": "2ed811d2ac7dc74505b9a00d8fb9f9aacc68184d",
-   "run_number": 98,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T07:26:21Z",
-   "updated_at": "2026-12-02T07:59:16Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46832642960"
-  },
-  {
-   "id": 46832209862,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "failure",
-   "head_branch": "hillclimb/w8/malha-preregv3-owner-execution-pack",
-   "head_sha": "9eb3050a79b585d8a19c4e12b48ecad6914d83b7",
-   "run_number": 97,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T07:23:11Z",
-   "updated_at": "2026-12-02T07:57:09Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46832209862"
-  },
-  {
-   "id": 46832119007,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "failure",
-   "head_branch": "hillclimb/w8/malha-adversarial-integration-audit",
-   "head_sha": "b37f3dd40f9a6ea618b7978894903fbdb592096f",
-   "run_number": 96,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T07:22:30Z",
-   "updated_at": "2026-12-02T07:50:09Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46832119007"
-  },
-  {
-   "id": 46831817628,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "failure",
-   "head_branch": "hillclimb/w8/malha-revenue-field-owner-decision",
-   "head_sha": "06a32d3f292fcd16c14987907cac30348399a766",
-   "run_number": 95,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T07:20:16Z",
-   "updated_at": "2026-12-02T07:45:19Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46831817628"
-  },
-  {
-   "id": 46831710725,
-   "name": "repro",
-   "path": ".github/workflows/repro.yml",
-   "event": "push",
-   "status": "completed",
-   "conclusion": "failure",
-   "head_branch": "hillclimb/w8/malha-frontier-quota-controller-hardening",
-   "head_sha": "1c31523204fa07648a34c329c430a20f2d790643",
-   "run_number": 94,
-   "run_attempt": 1,
-   "created_at": "2026-12-02T07:19:29Z",
-   "updated_at": "2026-12-02T07:40:57Z",
-   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/46831710725"
   }
  ],
  "branches": [
   {
-   "branch": "hillclimb/w13-integrated-malha",
-   "remote_head": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
-   "runs_on_branch": 4,
+   "branch": "hillclimb/w14-integrated-malha",
+   "remote_head": "ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
+   "runs_on_branch": 3,
    "runs_at_remote_head": [
     {
-     "id": 47207693340,
+     "id": 47283853690,
      "event": "push",
      "status": "completed",
      "conclusion": "success",
-     "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47207693340",
+     "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47283853690",
      "jobs": [
+      {
+       "name": "fresh-clone",
+       "status": "completed",
+       "conclusion": "success",
+       "started_at": "2026-12-04T06:45:53Z",
+       "completed_at": "2026-12-04T07:23:27Z",
+       "runner_os_label": "ubuntu-24.04",
+       "steps": [
+        {
+         "name": "Set up job",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "Run actions/checkout@v4",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "Run astral-sh/setup-uv@v6",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "Bootstrap (locked env + pinned Tesseract 5)",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "Job summary (step table, failing and skipped tests by name)",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "Upload receipt, JUnit report and step logs",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "Post Run astral-sh/setup-uv@v6",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "Post Run actions/checkout@v4",
+         "status": "completed",
+         "conclusion": "success"
+        },
+        {
+         "name": "Complete job",
+         "status": "completed",
+         "conclusion": "success"
+        }
+       ]
+      },
       {
        "name": "fresh-clone-tex",
        "status": "completed",
        "conclusion": "success",
-       "started_at": "2026-12-03T21:32:34Z",
-       "completed_at": "2026-12-03T22:07:34Z",
+       "started_at": "2026-12-04T06:45:53Z",
+       "completed_at": "2026-12-04T07:33:17Z",
        "runner_os_label": "ubuntu-22.04",
        "steps": [
         {
@@ -1586,82 +1646,22 @@
          "conclusion": "success"
         }
        ]
-      },
-      {
-       "name": "fresh-clone",
-       "status": "completed",
-       "conclusion": "success",
-       "started_at": "2026-12-03T21:32:35Z",
-       "completed_at": "2026-12-03T22:01:35Z",
-       "runner_os_label": "ubuntu-24.04",
-       "steps": [
-        {
-         "name": "Set up job",
-         "status": "completed",
-         "conclusion": "success"
-        },
-        {
-         "name": "Run actions/checkout@v4",
-         "status": "completed",
-         "conclusion": "success"
-        },
-        {
-         "name": "Run astral-sh/setup-uv@v6",
-         "status": "completed",
-         "conclusion": "success"
-        },
-        {
-         "name": "Bootstrap (locked env + pinned Tesseract 5)",
-         "status": "completed",
-         "conclusion": "success"
-        },
-        {
-         "name": "lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks",
-         "status": "completed",
-         "conclusion": "success"
-        },
-        {
-         "name": "Job summary (step table, failing and skipped tests by name)",
-         "status": "completed",
-         "conclusion": "success"
-        },
-        {
-         "name": "Upload receipt, JUnit report and step logs",
-         "status": "completed",
-         "conclusion": "success"
-        },
-        {
-         "name": "Post Run astral-sh/setup-uv@v6",
-         "status": "completed",
-         "conclusion": "success"
-        },
-        {
-         "name": "Post Run actions/checkout@v4",
-         "status": "completed",
-         "conclusion": "success"
-        },
-        {
-         "name": "Complete job",
-         "status": "completed",
-         "conclusion": "success"
-        }
-       ]
       }
      ],
      "artifacts": [
       {
-       "id": 15778645763,
-       "name": "validation-receipt-2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
-       "size_in_bytes": 57831,
+       "id": 15819465237,
+       "name": "validation-receipt-ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
+       "size_in_bytes": 64324,
        "expired": false,
-       "digest": "sha256:e161824bb6fd5a394380b1da2844969d41d06a6602092bf2c048e90274ff409e"
+       "digest": "sha256:9c28f865c59b311534a2b9520b520d4e7640dd375db7c9ca6c07ef48d2cdfc58"
       },
       {
-       "id": 15777693759,
-       "name": "validation-receipt-full-2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
-       "size_in_bytes": 59667,
+       "id": 15819042603,
+       "name": "validation-receipt-full-ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
+       "size_in_bytes": 65935,
        "expired": false,
-       "digest": "sha256:915226d09fe6c9bddf330dbe6cf19e2e55b9eb69a51e25bbd0a3ebdd7317caa0"
+       "digest": "sha256:cb0b47305545136f98a730082822b43cba46729168041a2a033ab804b09efa2e"
       }
      ]
     }
@@ -1672,17 +1672,17 @@
  "actions_receipts": [
   {
    "path": "results/ci/github_actions_receipt.json",
-   "run_id": 47207693340,
-   "artifact": "validation-receipt-2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
-   "artifact_zip_digest": "sha256:e161824bb6fd5a394380b1da2844969d41d06a6602092bf2c048e90274ff409e",
-   "sha256": "df4a269579c8d6eb09952fac19f2a47c204ac5435b508a2d375da4b72aeed7c2"
+   "run_id": 47283853690,
+   "artifact": "validation-receipt-ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
+   "artifact_zip_digest": "sha256:9c28f865c59b311534a2b9520b520d4e7640dd375db7c9ca6c07ef48d2cdfc58",
+   "sha256": "e1e1bf43f0f488ef4b760b3d8bd856e5178af51068ec14d426bf61ea83e78fde"
   },
   {
    "path": "results/ci/github_actions_full_receipt.json",
-   "run_id": 47207693340,
-   "artifact": "validation-receipt-full-2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
-   "artifact_zip_digest": "sha256:915226d09fe6c9bddf330dbe6cf19e2e55b9eb69a51e25bbd0a3ebdd7317caa0",
-   "sha256": "b9744b1490c22e0a2b890aaad464bf2e69015c76b5a6d1315503dc196370f5b7"
+   "run_id": 47283853690,
+   "artifact": "validation-receipt-full-ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
+   "artifact_zip_digest": "sha256:cb0b47305545136f98a730082822b43cba46729168041a2a033ab804b09efa2e",
+   "sha256": "5acf10a060733a542084af30735c8d3801ab267ac800a74846cc6ea55ffd93e4"
   }
  ],
  "actions_receipts_expected": [

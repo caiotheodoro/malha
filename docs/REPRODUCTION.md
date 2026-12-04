@@ -136,7 +136,13 @@ adopted (D197): `docs/REVENUE_FIELD_DECISION_DEEPENING.md`;
 no network; nothing is applied to the tree and the scratch copies are
 deleted). `make revenue-field-no-adoption` reads the tree and exits 0 while
 nothing of the draft is adopted; `make revenue-field-adoption-gate` exits 2
-by design and is in no other target.
+by design and is in no other target. The counts of files in that document
+do not include prose under `results/ci/`, which the closing order writes
+last; that prose is still read, and fails the check if it names the revenue
+or prints an amount (D201). `make revenue-field-deepening-census-check`
+takes the counts again on the tree in seconds, builds no world, and is the
+function the suite runs; it fails when a lane has added a document, and
+`make revenue-field-deepening` is the repair.
 
 Determinism, as a property rather than a promise:
 

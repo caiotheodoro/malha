@@ -14848,3 +14848,110 @@ Reversal clause: revert the merge commits of the lanes in reverse order and
 the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
+
+## D201 (wave-14 lane `revenue-field-deepening-census-fix`) — POST HOC: the census of D197 no longer counts prose under `results/ci/`, which the closing order writes after every lane check; that prose is still read and fails the check if it names the revenue or prints an amount; the census is taken again by a tier the suite runs; the report is rebuilt (2026-12-04)
+
+**Status.** Post hoc, exploratory, not registered. No registered number,
+committed row, frozen file, sealed input or protocol-hashed file changes. No
+file under `src/` changes. Nothing is adopted or decided about the two
+figures; D197's resolution stands as written and its entry is not edited.
+No provider was called. Nothing was tagged, uploaded, deposited, submitted
+or opened as a pull request. The number is the lane's; the integration may
+renumber it. The generated files name this change by the lane, not by the
+number, so a renumbering does not move them. Figures are not repeated here;
+they are in `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, which the script
+writes.
+
+**What was open.** The wave-13 verifier's non-blocking finding 1:
+`make revenue-field-deepening-check` exits non-zero at the wave-13 final
+head. D197's report counts every tracked prose file. The D107 closing order
+then added two records under `results/ci/`, and the two counts of files read
+moved by two. No list, verdict or priced figure moved. The check had passed
+before the order and was not run after it; it is in no tier, and the suite's
+test of the report did not take the census again. The verifier also noted
+that a rebuild would not have helped: a commit outside `results/ci/`
+restarts the order, and the order's next records stale the report again.
+
+**The cause, stated more widely than the finding.** The three parts of
+D197's section 2 that count tracked files and lines (readers, prose, printed
+amounts) are a census of the tree. A census is out of date whenever the tree
+gains or loses such a file or line. For a lane's document that is correct
+and repairable: the lane or the integration rebuilds before the order
+starts. For the order's own records it is not repairable by construction,
+because no commit can both follow the order and be outside it.
+
+**What was done.**
+
+1. *Exclusion, with the excluded files still read.* The census does not
+   count prose under `results/ci/`. The prefix is the one the closing order
+   uses (`CI` in `results/ci/evidence_atomicity.py`; a test holds the two
+   equal and holds every path of `closing_writes` under it). It is the rule
+   D080 already applies to a receipt, which is about the tree without that
+   directory. The prose under the prefix is read on every build and every
+   check by the same expressions and for the same renderings of the same
+   amounts (`slot_findings`). A line there that names the revenue, or an
+   amount printed there, is listed and fails the check in both tiers. A
+   rebuild does not make it pass: the build writes the finding into the
+   report and a condition that does not hold. How many files are under the
+   prefix is not stored, since that is the number that staled; the check
+   prints it for the tree it runs on. Programs under `results/ci/` are
+   still read by the readers' census: only prose is left out, and the order
+   adds no program.
+2. *Two tiers.* Tier 1 (`make revenue-field-deepening-census-check`, the
+   script's `check --no-recompute`) takes the three census parts again on
+   the tree and compares them with the report, key by key, and names what
+   moved. It builds no world and scores no row; the amounts it searches for
+   are the ones the report now stores. The suite runs the same function, so
+   every tier that runs the suite runs it. Tier 2
+   (`make revenue-field-deepening-check`) is the whole build, as before, and
+   is what says the stored amounts are the amounts.
+3. *The report rebuilt.* `make revenue-field-deepening` on this tree. Against
+   the committed report the differences are the two counts of files (each
+   lower by the number of prose files under the prefix), the new keys that
+   state the exclusion and store the amounts, and one new condition. The
+   lists of files and places, every verdict, the attacks, the rollback and
+   the package are byte equal; the package file did not change.
+4. *Tests.* `tests/test_revenue_field_decision_deepening.py` changes the
+   tree the census sees, without writing a file: the two wave-13 records
+   removed; the records of three later orders added one after another,
+   taken from the order's own list of what it may write; a lane document
+   and the records in either order and the listing reversed and shuffled; a
+   lane document alone (tier 1 fails and names the count); six paths that
+   only look like the prefix (counted); a record under the prefix that
+   names the revenue, once for each expression of the census, and one that
+   prints an amount (listed, fails); a report edited or rebuilt to accept
+   such a record (fails); a report with the wave-13 counts (fails); a report
+   built before this change (refused).
+
+**What it found.** On this tree nothing under `results/ci/` names the
+revenue or prints one of the amounts. The verifier's reading is confirmed:
+before this change the check failed here and the rebuilt counts differed
+from the committed ones by the two records.
+
+**What it does not show.** That the report is current at any later head.
+Tier 1 fails, as it should, when a lane adds, removes or renames a tracked
+prose or Python file, moves a line that prints one of the amounts, or adds
+a line that names the revenue, the decisions log included; the repair is
+one rebuild before the closing order starts, and after this lane is merged
+with others that rebuild is needed. The steps of the order that rewrite
+files outside `results/ci/` (`docs/HF_OFFLINE_PROOF.md`,
+`docs/HF_CROSS_GZIP.md`) are counted like any document: they exist already,
+so the counts hold, and if one of them came to name the revenue tier 1
+would fail after that step. Tier 1 does not rebuild the attacks, the
+rollback or the package, and does not notice a change of this script that
+leaves the census alone; tier 2 does. Tier 2 is still in no aggregate
+target. The whole suite and `make validate` were not run in the lane.
+
+**What is added or changed.** `scripts/revenue_field_decision_deepening.py`
+(the prefix, `slot_findings`, `census`, `check_census`; `part_prose` and
+`part_printed` share their reading with `slot_findings`),
+`results/revenue_field_deepening/deepening.json` and
+`docs/REVENUE_FIELD_DECISION_DEEPENING.md` (rebuilt),
+`tests/test_revenue_field_decision_deepening.py`, one Makefile target, one
+sentence in `docs/REPRODUCTION.md`.
+
+Reversal clause: revert the commits of this lane. The report, document and
+script are then D197's, and `make revenue-field-deepening-check` fails
+again at any head that has a record under `results/ci/` newer than the
+report. Nothing else depends on the change. Any reversal changes files
+outside `results/ci/` and so restarts the D107 order.

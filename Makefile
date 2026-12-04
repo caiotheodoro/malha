@@ -20,6 +20,8 @@
         release-records release-records-check release-records-status release-records-observe \
         w11-adversarial-audit w11-adversarial-audit-check \
         w12-adversarial-audit w12-adversarial-audit-check \
+        lane-check-tier lane-check-tier-closed lane-check-tier-plan lane-check-tier-probe lane-check-tier-experiment \
+        lane-check-tier-controls lane-check-tier-build lane-check-tier-check \
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         slot-tier slot-guard-check slot-guard-reach \
@@ -551,7 +553,7 @@ closure-plan:  ## D133: where HEAD stands in the D107 closing order, step by ste
 closure-run:  ## D133: walk the D107 closing order from where HEAD stands until closed (0), refused (2) or blocked on a push, a token or a hosted run (3); one commit per step, of that step's paths only; resumable; CLOSURE_FLAGS=--push lets it push
 	uv run python results/ci/closure_runbook.py run --apply $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),) $(CLOSURE_FLAGS)
 
-closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, slot-transition-gate (D190), skip-profile-check (D166), evidence-atomicity-gate (D178), final-head-tests-gate since D168, the tests that can read results/ci/ (D167, slot-tier), the wave's closing record); writes nothing in the tree
+closure-verify:  ## D133: the gates of a closed head, one after the other (release-closure-check, ci-receipt-check-all, fresh-receipt-check, ci-archive-check, slot-transition-gate (D190), skip-profile-check (D166), lane-check-tier-closed (D201), evidence-atomicity-gate (D178), final-head-tests-gate since D168, the tests that can read results/ci/ (D167, slot-tier), the wave's closing record); writes nothing in the tree
 	uv run python results/ci/closure_runbook.py verify $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
 
 CLOSURE_SESSION ?=
@@ -623,6 +625,30 @@ release-records-status:  ## D171: print the ledger rows and the owner's choices;
 
 release-records-observe:  ## D171: one `git ls-remote` of the hillclimb branches and tags into results/audit/release_records/remote_branch_survey.json; reads the remote, writes nothing to it
 	uv run python scripts/release_record_ledger.py observe
+
+lane-check-tier:  ## D201: the receipt tier of the check targets added since the wave-12 head: each member's recipe run to its end in the order of scripts/lane_check_tier.py, each exit code held to the one expected (a gate shut by design is expected shut); members open no file under results/ci/; a step of the extended tier; refuses (exit 2) a table `lane-check-tier-check` does not accept; writes nothing
+	@uv run python scripts/lane_check_tier.py run --tier receipt
+
+lane-check-tier-closed:  ## D201: the closed-head tier: the members that read results/ci/ and that an experiment saw hold at a receipt commit and at the closed head of the same wave; a gate of `make closure-verify`, before the gates that run the suite; writes nothing
+	@uv run python scripts/lane_check_tier.py run --tier closed
+
+lane-check-tier-plan:  ## D201: print every target added since the wave-12 head with where it runs (a tier, the suite, worker only) and why; runs nothing
+	@uv run python scripts/lane_check_tier.py plan
+
+lane-check-tier-probe:  ## D201: run each check target under the audit hook of D167 and write which files under results/ci/ its program opened (results/lane_check_tier/PROBE.json; ONLY="t1 t2" for some rows); minutes, one process; then `make lane-check-tier-build`
+	uv run python scripts/lane_check_tier.py probe --write $(if $(ONLY),--only $(ONLY),)
+
+lane-check-tier-experiment:  ## D201: RECEIPT_COMMIT=<commit the receipts of a closed wave name> CLOSED_HEAD=<that wave's closed head>: run each check target in a scratch clone of each and write which hold at both and which flip; about those commits, never about HEAD; minutes, one process
+	uv run python scripts/lane_check_tier.py experiment --receipt-commit $(RECEIPT_COMMIT) --closed-head $(CLOSED_HEAD) --write $(if $(ONLY),--only $(ONLY),)
+
+lane-check-tier-controls:  ## D201: negative controls on scratch files (order, no early stop, a shut gate that opens, a member that reads the slot, a member the closing writes move, a target with no row, a program changed after its probe, an aggregate as member, the wiring); seconds, no network
+	@uv run python scripts/lane_check_tier.py controls
+
+lane-check-tier-build:  ## D201: write results/lane_check_tier/TARGETS_AT_BASE.json from git and docs/LANE_CHECK_TIER.md from the table and the records
+	@uv run python scripts/lane_check_tier.py build
+
+lane-check-tier-check:  ## D201: the static gate: every target added since the wave-12 head has a row, each tier member fits its tier by the committed probe and experiment records, the tiers are wired into the extended tier and closure-verify, the document is the rendering; runs no member (also in the test suite)
+	@uv run python scripts/lane_check_tier.py --check
 
 slot-transition-check:  ## D190: results/ci/slot_transition/ is what git gives: for each archived wave the commit that added its archive, that each file is the blob of the slot commit there, that the slot was unchanged in its parent and that no record of a later wave was in that tree; waves from wave 11 on must hold, earlier ones are recorded as they are; wave 12 is recomputed as closed by wave 11's order; never about HEAD (also in the test suite)
 	@uv run python results/ci/slot_transition.py --check

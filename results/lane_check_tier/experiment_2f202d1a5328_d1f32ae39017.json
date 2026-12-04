@@ -1,0 +1,313 @@
+{
+  "closed_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+  "closed_head_descends_from_receipt_commit": true,
+  "content_tree_sha256": {
+    "closed_head": "3bebaa9a49d1618fe5e59acb5c4a0b027f7211b0cf8ce2cc463cc10d5ae54948",
+    "receipt_commit": "3bebaa9a49d1618fe5e59acb5c4a0b027f7211b0cf8ce2cc463cc10d5ae54948"
+  },
+  "decision": "D201",
+  "limits": [
+    "The clones are made from this repository's objects and have it as their only remote.",
+    "A check is read by its exit code against the code the table expects; `says` is the first lines it printed.",
+    "One closed wave. A check that holds at both commits here can still hold a record that another wave's closing writes move.",
+    "The interpreter and the installed packages are this machine's, the same in both clones."
+  ],
+  "paths_changed_between": [
+    {
+      "kind": "generated_top_level",
+      "path": "results/ci/RELEASE_CLOSURE.json"
+    },
+    {
+      "kind": "generated_top_level",
+      "path": "results/ci/RELEASE_CLOSURE.md"
+    },
+    {
+      "kind": "closing_record",
+      "path": "results/ci/W13_CLOSING.md"
+    },
+    {
+      "kind": "closing_record",
+      "path": "results/ci/W13_CLOSING_OUTCOME.md"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/fresh_clone_run.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/github_actions_full_receipt.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/github_actions_receipt.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/github_observation.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/validation_receipt.json"
+    },
+    {
+      "kind": "ledger",
+      "path": "results/ci/walks/w13.jsonl"
+    }
+  ],
+  "receipt_commit": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+  "same_contents_outside_results_ci": true,
+  "schema": "malha-lane-check-tier-experiment/1",
+  "targets": [
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "slot transition gate: ok (no receipt in the slot is a stored or archived one, each was run on a commit that held the last archive, every record of a later wave was added after it; open: w13)"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 2,
+        "says": [
+          "slot transition gate: REFUSED (results/ci/validation_receipt.json: its bytes are those of `results/ci/w11/validation_receipt.json`: a stored receipt moved or left in the slot, not a run of the open wa",
+          "slot transition gate: REFUSED (results/ci/validation_receipt.json: the commit it names, `12d631593b2f`, does not hold the archive of w11 as this tree does (6 of 6 file(s), first `results/ci/w11/final_"
+        ]
+      },
+      "target": "slot-transition-gate",
+      "verdict": "flips_to_hold"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "slot transition: ok (2 files equal the rendering; archived under the rule and holding: w11; recorded as they are: w4, w5, w7, w8, w9, w10)"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "slot transition: ok (2 files equal the rendering; archived under the rule and holding: w11; recorded as they are: w4, w5, w7, w8, w9, w10)"
+        ]
+      },
+      "target": "slot-transition-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "final head local: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json: consistent, green at 62cec51bc672",
+          "final head local: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json: consistent, green at 62cec51bc672"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "final head local: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json: consistent, green at 62cec51bc672",
+          "final head local: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json: consistent, green at 62cec51bc672"
+        ]
+      },
+      "target": "final-head-local-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "final head export rehearsal: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json: 21 step(s), all as expected",
+          "final head export rehearsal: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json: 21 step(s), all as expected"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "final head export rehearsal: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json: 21 step(s), all as expected",
+          "final head export rehearsal: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json: 21 step(s), all as expected"
+        ]
+      },
+      "target": "final-head-export-rehearsal-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "w12 adversarial audit (D199): ok: the log holds no conflict marker line beyond those of 62cec51bc672, the held files hold none, the H5 sentences are what the artifacts hold, the record is current"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "w12 adversarial audit (D199): ok: the log holds no conflict marker line beyond those of 62cec51bc672, the held files hold none, the H5 sentences are what the artifacts hold, the record is current"
+        ]
+      },
+      "target": "w12-adversarial-audit-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "repro_pool_env check: ok: local_receipt.json is a local receipt at ae85da595310, outcome refused_environment (0 worlds regenerated)"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "repro_pool_env check: ok: local_receipt.json is a local receipt at ae85da595310, outcome refused_environment (0 worlds regenerated)"
+        ]
+      },
+      "target": "repro-pool-env-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "ok   nothing on PATH, variable unset: no_binary",
+          "ok   variable points at a file that is absent: env_points_nowhere"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "ok   nothing on PATH, variable unset: no_binary",
+          "ok   variable points at a file that is absent: env_points_nowhere"
+        ]
+      },
+      "target": "repro-pool-controls",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "fp adjudication absence verify: ok"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "fp adjudication absence verify: ok"
+        ]
+      },
+      "target": "fp-adjudication-absence-verify",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "fp adjudication absence: ok"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "fp adjudication absence: ok"
+        ]
+      },
+      "target": "fp-adjudication-absence-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "revenue-field-no-adoption: no_adoption (awaiting_owner_decision)"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "revenue-field-no-adoption: no_adoption (awaiting_owner_decision)"
+        ]
+      },
+      "target": "revenue-field-no-adoption",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 2,
+        "says": [
+          "revenue-field-adoption-gate: no_adoption (awaiting_owner_decision) - no adoption is decided; exit 2 by design"
+        ]
+      },
+      "expect_exit": 2,
+      "receipt_commit": {
+        "exit_code": 2,
+        "says": [
+          "revenue-field-adoption-gate: no_adoption (awaiting_owner_decision) - no adoption is decided; exit 2 by design"
+        ]
+      },
+      "target": "revenue-field-adoption-gate",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 1,
+        "says": [
+          "STALE: results/revenue_field_deepening/deepening.json is not what the script writes now",
+          "revenue-field-deepening-check: FAIL"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "revenue-field-deepening-check: ok"
+        ]
+      },
+      "target": "revenue-field-deepening-check",
+      "verdict": "flips_to_fail"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "seed521 blast radius: ok"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "seed521 blast radius: ok"
+        ]
+      },
+      "target": "seed521-blast-radius-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "seed521 blast radius build-check: ok"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "seed521 blast radius build-check: ok"
+        ]
+      },
+      "target": "seed521-blast-radius-build-check",
+      "verdict": "holds_at_both"
+    }
+  ],
+  "targets_selected": null,
+  "tools": {
+    "git": "git version 2.56.0"
+  },
+  "what": "each check target's recipe run as `python <program> <args>` in two scratch clones: the commit the receipts of a closed wave name, and the head that wave's closing order produced; about the commits named and the programs as they were there, not about HEAD; not a validation run"
+}

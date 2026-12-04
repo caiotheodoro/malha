@@ -136,7 +136,16 @@ adopted (D197): `docs/REVENUE_FIELD_DECISION_DEEPENING.md`;
 no network; nothing is applied to the tree and the scratch copies are
 deleted). `make revenue-field-no-adoption` reads the tree and exits 0 while
 nothing of the draft is adopted; `make revenue-field-adoption-gate` exits 2
-by design and is in no other target.
+by design; since D201 it is a member of `make lane-check-tier`, which
+expects that exit code.
+Where each check target added since the wave-12 head runs (D201):
+`docs/LANE_CHECK_TIER.md`. `make lane-check-tier` runs the ones that open
+nothing under `results/ci/` and is a step of the `extended` tier;
+`make lane-check-tier-closed` runs the ones that read it and is a gate of
+`make closure-verify`; `make lane-check-tier-check` holds the table and runs
+no member; `make lane-check-tier-controls` runs the negative controls.
+`make revenue-field-deepening-check` is in neither tier, and that document
+says why.
 
 Determinism, as a property rather than a promise:
 

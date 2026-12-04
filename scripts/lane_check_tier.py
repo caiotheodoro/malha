@@ -1,0 +1,941 @@
+"""Where the check targets added since the wave-12 head run, and a run of them (post hoc).
+
+The wave-13 verifier report, not blocking 7: the check targets of five lanes were in no
+aggregate gate, and one of them was stale at the closed head with nothing to say so (not
+blocking 1). This script holds a table of every make target added after BASE and two
+tiers that run the ones that can be run without closing on themselves.
+
+A check can sit in one of two places, and which one is measured, not chosen:
+
+  RECEIPT  a step of the `extended` tier of scripts/ci_validate.py (`make lane-check-tier`),
+           so every receipt, local and hosted, names it. A receipt is about the tracked
+           tree without results/ci/ (D080), and the closing order ends with commits that
+           change only that directory. A member therefore opens no file under results/ci/:
+           the probe below lists what each program opened.
+  CLOSED   a gate of `make closure-verify` (`make lane-check-tier-closed`), run at the head
+           the closing order produced. A member may read results/ci/. It may not hold a
+           committed record that the closing writes move, because the repair is then a
+           commit the order has to be walked again for, and the walk writes again: the
+           experiment below runs each program at the commit the receipts of a closed wave
+           name and at that wave's closed head, and a member holds at both.
+
+A check that fits neither is `worker_only` with its reason, and `wanted` names the tier it
+would join. `--check` refuses to leave it outside once its probe says it fits.
+
+    uv run python scripts/lane_check_tier.py plan                 # the table, printed
+    uv run python scripts/lane_check_tier.py run --tier receipt   # make lane-check-tier
+    uv run python scripts/lane_check_tier.py run --tier closed    # make lane-check-tier-closed
+    uv run python scripts/lane_check_tier.py probe --write        # what each program opens under results/ci/
+    uv run python scripts/lane_check_tier.py experiment --receipt-commit A --closed-head B --write
+    uv run python scripts/lane_check_tier.py controls             # negative controls, scratch files, no network
+    uv run python scripts/lane_check_tier.py build                # base target list and the document
+    uv run python scripts/lane_check_tier.py --check              # the static gate; runs no member
+
+`run` executes the recipe lines of each member as the Makefile has them, in the order of
+the table, never stops at a failure, and compares each exit code with the one the table
+expects (a gate that is shut by design is expected shut). It refuses to run, exit 2, on a
+table `--check` does not accept. It writes nothing.
+
+What this does not see, and says so: a reader that is not a Python process (git, grep, a
+shell); a program reached through a module it imports is probed with it, but the probe is
+held to the blob of the entry program only; the experiment is about the two commits it
+names and the programs as those commits had them. `suite` rows name a test that calls the
+check on the committed tree; that the test and the target are the same check is read by a
+person, the gate holds only that the test is there and, where the program opens
+results/ci/, that its file is in the tier of D167. Nothing here is a validation run of a
+head, and no receipt, test, frozen file or registered result is changed.
+"""
+from __future__ import annotations
+
+import argparse
+import functools
+import importlib.util
+import json
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DECISION = "D201"            # the lane's number; the integration may renumber
+LANE = "aggregate-gate-new-targets"
+BASE = "62cec51bc672fddd502334ccdcef64a147e90898"     # the wave-12 integrated head
+OUT_DIR = "results/lane_check_tier"
+BASE_TARGETS = f"{OUT_DIR}/TARGETS_AT_BASE.json"
+PROBE = f"{OUT_DIR}/PROBE.json"
+DOC = "docs/LANE_CHECK_TIER.md"
+CI_DIR = "results/ci"
+SCHEMA_PROBE = "malha-lane-check-tier-probe/1"
+SCHEMA_EXPERIMENT = "malha-lane-check-tier-experiment/1"
+SCHEMA_BASE = "malha-lane-check-tier-base-targets/1"
+
+RECEIPT, CLOSED, EXISTING, SUITE, WORKER = ("receipt_tier", "closed_head_tier", "existing_gate", "suite",
+                                            "worker_only")
+TIERS = {"receipt": RECEIPT, "closed": CLOSED}
+TIER_TARGET = {RECEIPT: "lane-check-tier", CLOSED: "lane-check-tier-closed"}
+CHECK, OWNER_GATE, BUILDER, TOOL = "check", "owner_gate", "builder", "tool"
+# the step of scripts/ci_validate.py and the gate of results/ci/closure_runbook.py
+STEP = ("lane_check_tier", ["make", TIER_TARGET[RECEIPT]], [])
+GATE = ["make", TIER_TARGET[CLOSED]]
+SUITE_GATES = (["make", "final-head-tests-gate"], ["make", "slot-tier"])
+RUNBOOK = f"{CI_DIR}/closure_runbook.py"
+CI_VALIDATE = "scripts/ci_validate.py"
+OK, FAILED, REFUSED = 0, 1, 2
+MEMBER_TIMEOUT = 1800
+
+
+def row(target, decision, role, placement, why, *, expect=0, test=None, wanted=None):
+    return {"target": target, "decision": decision, "role": role, "placement": placement, "why": why,
+            "expect_exit": expect if role in (CHECK, OWNER_GATE) else None, "test": test, "wanted": wanted}
+
+
+# Every make target added after BASE, in the order the tiers run. `why` is typed and is
+# what a reader is asked to accept; the placement of a tier member is held to the records.
+TABLE = [
+    # D190: the slot changes hands
+    row("slot-transition-gate", "D190", CHECK, EXISTING,
+        "already a gate of closure-verify (closure_runbook.VERIFY, tests/test_slot_transition.py)"),
+    row("slot-transition-check", "D190", CHECK, CLOSED,
+        "reads results/ci/slot_transition/ and the slot from git; seconds; no test runs the command on the tree"),
+    # D192: local final-head rows as a file
+    row("final-head-local-check", "D192", CHECK, CLOSED,
+        "reads the store under results/ci/final_head_local/, which no receipt hashes; seconds"),
+    row("final-head-export-rehearsal-check", "D192", CHECK, CLOSED,
+        "the only recomputation of results/ci/final_head_local/REHEARSAL.json: the test reads the record and "
+        "does not run the rehearsal; scratch clones, seconds"),
+    row("final-head-export-rehearsal", "D192", BUILDER, WORKER, "writes the rehearsal record"),
+    row("final-head-export", "D192", TOOL, WORKER,
+        "reads rows in the git directory of the clone that ran the suite; a fresh clone holds none and is "
+        "refused, which is not a failure of the tree"),
+    row("final-head-export-verify", "D192", TOOL, WORKER, "needs BUNDLE=<file>; what a third party runs"),
+    row("final-head-export-store", "D192", TOOL, WORKER, "needs BUNDLE=<file>; writes into the tree"),
+    # D199: the audit of the wave-12 head
+    row("w12-adversarial-audit-check", "D199", CHECK, CLOSED,
+        "refuses a conflict marker line in results/ci/*.md and *.py, files the closing order writes after the "
+        "receipts; its record is built from the audited head and from files outside results/ci/"),
+    row("w12-adversarial-audit", "D199", BUILDER, WORKER, "writes the audit record"),
+    # D193: the Tesseract of the pool check
+    row("repro-pool-env-check", "D193", CHECK, RECEIPT,
+        "the tracked local receipt reads as what it recorded; runs no Tesseract; seconds"),
+    row("repro-pool-controls", "D193", CHECK, RECEIPT, "offline controls with fake binaries; seconds"),
+    row("repro-pool-status", "D193", TOOL, WORKER,
+        "prints the records about the pool check and judges nothing; reads the slot receipts; "
+        "tests/test_repro_pool_env.py holds its labels"),
+    row("repro-pool-probe", "D193", TOOL, WORKER,
+        "its exit code is a property of the machine (the Tesseract on PATH), not of the tree: exit 3 where "
+        "the distribution's build is installed, 0 where the pinned one is"),
+    row("repro-pool-receipt", "D193", TOOL, WORKER,
+        "regenerates pool worlds; needs the pinned Tesseract; `make repro-pool` is the step of the repro tier"),
+    # D196: the absent adjudicator
+    row("fp-adjudication-absence-verify", "D196", CHECK, RECEIPT,
+        "offline, seconds: the record's rows and the consequences recomputed from the committed sample"),
+    row("fp-adjudication-absence-check", "D196", CHECK, SUITE,
+        "the same run inside the suite: the fixture builds every file and the test compares bytes; the "
+        "target would repeat that run in the tier",
+        test="tests/test_v22_fp_adjudication_absence.py::test_committed_files_are_what_the_script_writes"),
+    row("fp-adjudication-absence", "D196", BUILDER, WORKER, "writes the rehearsal, ledger, packet and commands"),
+    row("fp-adjudication-absence-commands", "D196", TOOL, WORKER,
+        "a shell walk on a scratch directory with placeholder codes; "
+        "tests/test_v22_fp_adjudication_absence.py holds the file to the list"),
+    # D197: the revenue-field consequences
+    row("revenue-field-no-adoption", "D197", CHECK, RECEIPT,
+        "executes the decision in force (reads only): exit 0 while nothing of the D136 draft is adopted"),
+    row("revenue-field-adoption-gate", "D197", OWNER_GATE, RECEIPT,
+        "shut by design until the owner decides an adoption in a later entry: expected exit 2; an exit 0 "
+        "with no such entry is a failure of this tier", expect=2),
+    row("revenue-field-deepening-check", "D197", CHECK, WORKER,
+        "the only recomputation of the D197 report, and it fits neither tier: its census opens prose under "
+        "results/ci/ (so no receipt covers it), and the closing records the order writes are part of that "
+        "census (so its committed record does not hold at the closed head; the experiment shows the flip). "
+        "It joins the receipt tier when its probe opens nothing under results/ci/",
+        wanted=RECEIPT),
+    row("revenue-field-deepening", "D197", BUILDER, WORKER, "writes the report, the package and the document"),
+    # D198: the priced blast radius
+    row("seed521-blast-radius-check", "D198", CHECK, RECEIPT,
+        "read-only, no world built: report, protocol and rendering agree and each named row is priced again"),
+    row("seed521-blast-radius-build-check", "D198", CHECK, WORKER,
+        "rebuilds two worlds and the registered analysis on scratch copies (minutes); the read-only check is "
+        "the tier member; not among the lanes of the finding, left as it was"),
+    row("seed521-blast-radius", "D198", BUILDER, WORKER, "writes the report and its document"),
+]
+OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
+               "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
+               "lane-check-tier-check")
+
+
+def _load(rel: str, root: Path = ROOT):
+    key = "_lane_check_tier_" + re.sub(r"\W", "_", rel)
+    spec = importlib.util.spec_from_file_location(key, root / rel)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[key] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+SG = _load("scripts/slot_guard.py")        # the audit hook, the scrubbed environment, the Makefile reader
+
+
+def dumps(obj) -> str:
+    return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def git(*args: str, cwd: Path = ROOT) -> str:
+    p = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=False)
+    return p.stdout.strip() if p.returncode == 0 else ""
+
+
+def recipe(target: str, targets: dict[str, list[str]]) -> tuple[list[list[str]], str | None]:
+    """The recipe lines of a target as argument lists, and why they cannot be run as written."""
+    lines = targets.get(target)
+    if lines is None:
+        return [], "not a target of the Makefile"
+    if lines[0].strip():
+        return [], f"has prerequisites (`{lines[0].strip()}`): an aggregate, not a leaf"
+    cmds = []
+    for ln in lines[1:]:
+        ln = re.sub(r"\$\(if [^()]*(?:\([^()]*\)[^()]*)*\)", "", ln.lstrip("@")).strip()
+        if "$" in ln or "|" in ln or ";" in ln or "&" in ln:
+            return [], f"a recipe line needs a variable or a shell: `{ln[:80]}`"
+        m = re.match(r"^uv run python (\S+\.py)\b(.*)$", ln)
+        if not m:
+            return [], f"a recipe line is not `uv run python <program>`: `{ln[:80]}`"
+        cmds.append([m.group(1), *shlex.split(m.group(2))])
+    return (cmds, None) if cmds else ([], "has no recipe")
+
+
+def blob_of(rel: str, root: Path = ROOT) -> str | None:
+    """The git blob id of the file as the working tree has it."""
+    f = root / rel
+    if not f.is_file():
+        return None
+    p = subprocess.run(["git", "hash-object", "--", str(f)], cwd=root, capture_output=True, text=True, check=False)
+    return p.stdout.strip() or None
+
+
+def members(tier: str, table: list[dict] = TABLE) -> list[dict]:
+    return [r for r in table if r["placement"] == tier]
+
+
+def load_json(rel: str, root: Path = ROOT):
+    f = root / rel
+    return json.loads(f.read_text()) if f.is_file() else None
+
+
+def experiments(root: Path = ROOT) -> list[dict]:
+    return [json.loads(p.read_text()) for p in sorted((root / OUT_DIR).glob("experiment_*.json"))]
+
+
+# ------------------------------------------------------------------ the base list
+def base_targets_from_git(root: Path = ROOT) -> list[str] | None:
+    p = subprocess.run(["git", "show", f"{BASE}:Makefile"], cwd=root, capture_output=True, text=True, check=False)
+    if p.returncode != 0:
+        return None
+    return sorted(set(re.findall(r"^([A-Za-z0-9_-]+):(?!=)", p.stdout, re.MULTILINE)))
+
+
+# ------------------------------------------------------------------ the probe
+def run_program(cmds: list[list[str]], root: Path, python: str, extra_env: dict | None = None,
+                timeout: int = MEMBER_TIMEOUT) -> tuple[int | None, list[str]]:
+    """Each command of a recipe as `python <program> <args>` at `root`; stops at the first
+    that does not exit 0, as make does. Returns the exit code and the first lines said."""
+    said: list[str] = []
+    for cmd in cmds:
+        try:
+            p = subprocess.run([python, *cmd], cwd=root, env=SG.child_env(root, extra_env), capture_output=True,
+                               text=True, check=False, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return None, said
+        said += [ln.rstrip()[:200].replace(str(root), "<root>") for ln in (p.stdout + p.stderr).splitlines()
+                 if ln.strip()][:2]
+        if p.returncode != 0:
+            return p.returncode, said[:3]
+    return 0, said[:3]
+
+
+def probe_one(cmds: list[list[str]], root: Path, python: str, tmp: Path, tag: str) -> tuple[int | None, list[str]]:
+    hook = tmp / "hook"
+    hook.mkdir(exist_ok=True)
+    (hook / "sitecustomize.py").write_text(SG.HOOK)
+    log = tmp / f"{tag}.log"
+    env = {SG.ENV_ROOT: str(root.resolve()), SG.ENV_LOG: str(log),
+           "PYTHONPATH": f"{hook}{os.pathsep}{root / 'src'}"}
+    rc, _ = run_program(cmds, root, python, env)
+    opened = sorted({ln.partition("\t")[0] for ln in (log.read_text().splitlines() if log.is_file() else [])})
+    return rc, opened
+
+
+def probe(root: Path = ROOT, table: list[dict] = TABLE, python: str = sys.executable, only: list[str] | None = None,
+          out=print) -> dict:
+    targets = SG.make_targets(root)
+    rows = []
+    with tempfile.TemporaryDirectory(prefix="lane-check-tier-") as tmp:
+        for i, r in enumerate(table):
+            if r["role"] not in (CHECK, OWNER_GATE) or (only and r["target"] not in only):
+                continue
+            cmds, why = recipe(r["target"], targets)
+            if why:
+                rows.append({"target": r["target"], "not_run": why})
+                continue
+            rc, opened = probe_one(cmds, root, python, Path(tmp), str(i))
+            kinds: dict[str, int] = {}
+            for rel in opened:
+                kinds[SG.kind_of(rel)] = kinds.get(SG.kind_of(rel), 0) + 1
+            programs = sorted({c[0] for c in cmds})
+            rows.append({"target": r["target"], "commands": [" ".join(c) for c in cmds],
+                         "program_blobs": {p: blob_of(p, root) for p in programs}, "exit_code": rc,
+                         "opened_under_results_ci": opened, "opened_by_kind": dict(sorted(kinds.items())),
+                         "opens_results_ci": bool(opened)})
+            out(f"  {r['target']}: exit {rc}, opened {len(opened)} files under {CI_DIR}/")
+    return {"schema": SCHEMA_PROBE, "decision": DECISION,
+            "what": ("each check target's recipe run as `python <program> <args>` under an audit hook that lists "
+                     f"the files under {CI_DIR}/ opened by that process and by every Python process it started "
+                     "(the hook of D167, scripts/slot_guard.py); not a validation run"),
+            "commit": git("rev-parse", "HEAD", cwd=root) or None,
+            "paths_changed_outside_this_lane_s_files": sorted(
+                ln[3:] for ln in subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True,
+                                                text=True, check=False).stdout.splitlines()
+                if not _own_path(ln[3:])),
+            "targets": rows,
+            "limits": ["A reader that is not a Python process (git, grep, a shell) is not seen.",
+                       ("The exit code is recorded as it was on this machine; for a row outside a tier it is "
+                       "not this record's subject."),
+                       ("A row is about the blobs it names; `--check` asks for a new probe of a tier member, or "
+                       "of a row that names the tier it wants, when the entry program has other bytes.")]}
+
+
+def _own_path(rel: str) -> bool:
+    return rel.startswith(OUT_DIR + "/") or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
+                                                    "Makefile", CI_VALIDATE, RUNBOOK, "docs/DECISIONS.md",
+                                                    "docs/CI-COVERAGE.md", "docs/RELEASE_ORDERING.md",
+                                                    "docs/REPRODUCTION.md")
+
+
+# ------------------------------------------------------------------ the experiment
+def holds(rc: int | None, expect: int) -> bool:
+    return rc is not None and rc == expect
+
+
+def verdict(a: bool, b: bool) -> str:
+    return {(True, True): "holds_at_both", (True, False): "flips_to_fail",
+            (False, True): "flips_to_hold", (False, False): "fails_at_both"}[(a, b)]
+
+
+def experiment(receipt_commit: str, closed_head: str, root: Path = ROOT, table: list[dict] = TABLE,
+               python: str = sys.executable, workdir: Path | None = None, only: list[str] | None = None,
+               out=print) -> dict:
+    """Each check program at the commit the receipts of a closed wave name and at the head
+    that wave's order produced. Same contents outside results/ci/, so a check that holds at
+    the first and not at the second is one the closing writes move."""
+    a, b = (git("rev-parse", f"{c}^{{commit}}", cwd=root) for c in (receipt_commit, closed_head))
+    if not a or not b:
+        raise SystemExit("lane check tier: a commit of the experiment is not in this clone")
+    tmp = Path(workdir or tempfile.mkdtemp(prefix="lane-check-tier-")).resolve()
+    tmp.mkdir(parents=True, exist_ok=True)
+    clones = {}
+    for name, c in (("receipt_commit", a), ("closed_head", b)):
+        d = tmp / name
+        if d.exists():
+            shutil.rmtree(d)
+        subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", str(root), str(d)], check=True)
+        subprocess.run(["git", "checkout", "-q", "-B", "lane-check-tier", c], cwd=d, check=True)
+        clones[name] = d
+    changed = git("diff", "--name-only", a, b, cwd=root).splitlines()
+    rows = []
+    for r in table:
+        if r["role"] not in (CHECK, OWNER_GATE) or (only and r["target"] not in only):
+            continue
+        res = {}
+        for name, d in clones.items():
+            cmds, why = recipe(r["target"], SG.make_targets(d))
+            if why:
+                res[name] = {"not_run": why}
+                continue
+            rc, said = run_program(cmds, d, python)
+            res[name] = {"exit_code": rc, "says": [s.replace(str(tmp), "<scratch>") for s in said]}
+        if any("not_run" in v for v in res.values()):
+            rows.append({"target": r["target"], "expect_exit": r["expect_exit"], **res, "verdict": "not_run"})
+        else:
+            v = verdict(*(holds(res[n]["exit_code"], r["expect_exit"]) for n in ("receipt_commit", "closed_head")))
+            rows.append({"target": r["target"], "expect_exit": r["expect_exit"], **res, "verdict": v})
+        out(f"  {r['target']}: {rows[-1]['verdict']}")
+    rec = {"schema": SCHEMA_EXPERIMENT, "decision": DECISION,
+           "what": ("each check target's recipe run as `python <program> <args>` in two scratch clones: the "
+                    "commit the receipts of a closed wave name, and the head that wave's closing order "
+                    "produced; about the commits named and the programs as they were there, not about HEAD; "
+                    "not a validation run"),
+           "receipt_commit": a, "closed_head": b,
+           "closed_head_descends_from_receipt_commit": subprocess.run(
+               ["git", "merge-base", "--is-ancestor", a, b], cwd=root, check=False).returncode == 0,
+           "content_tree_sha256": {"receipt_commit": SG.content_digest(a, root),
+                                   "closed_head": SG.content_digest(b, root)},
+           "same_contents_outside_results_ci": SG.content_digest(a, root) == SG.content_digest(b, root),
+           "paths_changed_between": [{"path": p, "kind": SG.kind_of(p) if p.startswith(CI_DIR + "/") else "outside"}
+                                     for p in changed],
+           "targets": rows, "targets_selected": only,
+           "limits": ["The clones are made from this repository's objects and have it as their only remote.",
+                      ("A check is read by its exit code against the code the table expects; `says` is the "
+                      "first lines it printed."),
+                      ("One closed wave. A check that holds at both commits here can still hold a record that "
+                      "another wave's closing writes move."),
+                      "The interpreter and the installed packages are this machine's, the same in both clones."],
+           "tools": {"git": git("--version")}}
+    if workdir is None:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return rec
+
+
+def experiment_name(rec: dict) -> str:
+    return f"experiment_{rec['receipt_commit'][:12]}_{rec['closed_head'][:12]}.json"
+
+
+# ------------------------------------------------------------------ the static gate
+def wiring_problems(root: Path = ROOT) -> list[str]:
+    bad = []
+    f = root / CI_VALIDATE
+    text = f.read_text() if f.is_file() else ""
+    m = re.search(r"^EXTENDED = \[(.*?)^\]", text, re.MULTILINE | re.DOTALL)
+    step = f'("{STEP[0]}", {json.dumps(STEP[1])}, [])'
+    if not m or step not in m.group(1):
+        bad.append(f"{CI_VALIDATE}: EXTENDED does not hold {step}: no receipt would name the receipt tier")
+    f = root / RUNBOOK
+    text = f.read_text() if f.is_file() else ""
+    m = re.search(r"^VERIFY = \((.*?)^\s*$", text, re.MULTILINE | re.DOTALL)
+    body = re.sub(r"#.*", "", m.group(1)) if m else ""
+    gates = [json.loads(g) for g in re.findall(r"\[[^\[\]]*\]", body)]
+    if GATE not in gates:
+        bad.append(f"{RUNBOOK}: VERIFY does not hold {json.dumps(GATE)}: `make closure-verify` would pass a "
+                   "head on which a closed-head member fails")
+    else:
+        for later in SUITE_GATES:
+            if later in gates and gates.index(GATE) > gates.index(later):
+                bad.append(f"{RUNBOOK}: VERIFY runs {json.dumps(GATE)} after {json.dumps(later)}: the gates that "
+                           "run no test are judged before the ones that run the suite, and `slot-tier` is last")
+    targets = SG.make_targets(root)
+    for tier, t in TIER_TARGET.items():
+        want = f"uv run python scripts/lane_check_tier.py run --tier {'receipt' if tier == RECEIPT else 'closed'}"
+        if [ln.lstrip("@") for ln in targets.get(t, [""])[1:]] != [want]:
+            bad.append(f"Makefile: `{t}` is not the one line `{want}`")
+    return bad
+
+
+def check_problems(root: Path = ROOT, table: list[dict] = TABLE, wiring: bool = True,
+                   tier_of_d167=None) -> list[str]:
+    bad = []
+    targets = SG.make_targets(root)
+    names = [r["target"] for r in table]
+    by = {r["target"]: r for r in table}
+    if len(set(names)) != len(names):
+        bad.append("the table names a target twice")
+    # 1. every target added after BASE has a row, and every row is a target
+    base = load_json(BASE_TARGETS, root)
+    if not base or base.get("schema") != SCHEMA_BASE or base.get("base") != BASE:
+        bad.append(f"{BASE_TARGETS} is missing or is not the list of {BASE[:12]}")
+        at_base = set()
+    else:
+        at_base = set(base["targets"])
+        from_git = base_targets_from_git(root)
+        if from_git is not None and from_git != base["targets"]:
+            bad.append(f"{BASE_TARGETS} is not the target list of the Makefile at {BASE[:12]}")
+    for t in sorted(targets):
+        if t not in at_base and t not in by and t not in OWN_TARGETS:
+            bad.append(f"Makefile: `{t}` was added after {BASE[:12]} and has no row in TABLE of "
+                       "scripts/lane_check_tier.py: say where it runs (a tier, the suite, or worker only and why)")
+    for t in names:
+        if t not in targets:
+            bad.append(f"TABLE: `{t}` is not a target of the Makefile")
+        elif t in at_base:
+            bad.append(f"TABLE: `{t}` was a target at {BASE[:12]}: not a new target")
+    # 2. what a row may say
+    probe_rec = load_json(PROBE, root) or {}
+    probed = {p["target"]: p for p in probe_rec.get("targets", [])}
+    flips = {}
+    for e in experiments(root):
+        for p in e.get("targets", []):
+            flips.setdefault(p["target"], []).append((p["verdict"], experiment_name(e)))
+    for r in table:
+        t, place = r["target"], r["placement"]
+        if place not in (RECEIPT, CLOSED, EXISTING, SUITE, WORKER):
+            bad.append(f"`{t}`: `{place}` is not a placement")
+            continue
+        if not r["why"].strip():
+            bad.append(f"`{t}`: no reason typed")
+        in_tier = place in (RECEIPT, CLOSED)
+        if in_tier and r["role"] not in (CHECK, OWNER_GATE):
+            bad.append(f"`{t}`: a {r['role']} is not run by a tier (it writes, or needs an argument or a machine)")
+        if r["role"] == OWNER_GATE and not r["expect_exit"]:
+            bad.append(f"`{t}`: a gate shut by design is expected to exit non-zero, and the code is typed")
+        if in_tier and (t in OWN_TARGETS or t in ("validate", "test", "closure-verify", "slot-tier")):
+            bad.append(f"`{t}`: a tier does not run itself or the gate it is a step of")
+        if in_tier or r["wanted"]:
+            cmds, why = recipe(t, targets)
+            p = probed.get(t)
+            if why and t in targets:
+                bad.append(f"`{t}`: {why}; a tier member is a leaf whose recipe is run as written")
+            elif not p or "not_run" in p:
+                bad.append(f"`{t}`: no probe row in {PROBE}: run `make lane-check-tier-probe`")
+            else:
+                stale = [prog for prog, b in p["program_blobs"].items() if blob_of(prog, root) != b]
+                stale += [c[0] for c in cmds if c[0] not in p["program_blobs"]]
+                if stale or p["commands"] != [" ".join(c) for c in cmds]:
+                    bad.append(f"`{t}`: the probe row is of other bytes of {', '.join(sorted(set(stale))) or 'its recipe'}"
+                               ": run `make lane-check-tier-probe` (the placement rests on what the program opens)")
+                else:
+                    if place == RECEIPT and p["opens_results_ci"]:
+                        bad.append(f"`{t}`: in the receipt tier, and its probe opened {len(p['opened_under_results_ci'])} "
+                                   f"file(s) under {CI_DIR}/ (first: {p['opened_under_results_ci'][0]}): a receipt "
+                                   "does not hash that directory, so the step would be read as covering a head "
+                                   "it did not run on")
+                    if in_tier and p["exit_code"] != r["expect_exit"]:
+                        bad.append(f"`{t}`: the probe saw exit {p['exit_code']}, the table expects {r['expect_exit']}")
+                    if r["wanted"] == RECEIPT and not in_tier and not p["opens_results_ci"]:
+                        bad.append(f"`{t}`: its probe opens nothing under {CI_DIR}/ and the table still leaves it "
+                                   f"outside the receipt tier it wants: move it (placement {RECEIPT})")
+        if in_tier:
+            seen = flips.get(t, [])
+            moved = [name for v, name in seen if v == "flips_to_fail"]
+            if moved:
+                bad.append(f"`{t}`: in a tier, and {moved[0]} saw it hold at the receipt commit and fail at the "
+                           "closed head: its committed record is moved by the closing writes, and a gate on it "
+                           "would ask for a walk that stales it again")
+            if place == CLOSED and not any(v == "holds_at_both" for v, _ in seen):
+                bad.append(f"`{t}`: in the closed-head tier, and no experiment record saw it hold at a receipt "
+                           "commit and at the closed head of the same wave")
+        if place == SUITE:
+            file, _, func = (r["test"] or "").partition("::")
+            f = root / file
+            if not file or not f.is_file() or not re.search(rf"^def {re.escape(func)}\(", f.read_text(), re.MULTILINE):
+                bad.append(f"`{t}`: placed in the suite, and `{r['test']}` is not a test function of the tree")
+            else:
+                p = probed.get(t)
+                if not p or "not_run" in p:
+                    bad.append(f"`{t}`: no probe row in {PROBE}: run `make lane-check-tier-probe`")
+                elif p["opens_results_ci"]:
+                    tier = tier_of_d167(root) if tier_of_d167 else SG.tier(root)
+                    if file not in tier:
+                        bad.append(f"`{t}`: its program opens {CI_DIR}/ and {file} is not in the tier of D167: "
+                                   "nothing runs the check at the closed head")
+    if wiring:
+        bad += wiring_problems(root)
+        doc = root / DOC
+        if not doc.is_file() or doc.read_text() != render(root, table):
+            bad.append(f"{DOC} is not the rendering of the table and the records: run `make lane-check-tier-build`")
+    return bad
+
+
+# ------------------------------------------------------------------ the run
+def make_runner(cmd: list[str], root: Path) -> int:
+    return subprocess.run(["uv", "run", "python", *cmd], cwd=root, check=False, timeout=MEMBER_TIMEOUT).returncode
+
+
+def run(tier: str, root: Path = ROOT, table: list[dict] = TABLE, runner=make_runner, out=print,
+        problems=None) -> int:
+    """The members of one tier, in the order of the table, each to its end."""
+    place = TIERS[tier]
+    if out is print:        # a member writes to the same stream: keep the lines in the order they happened
+        out = functools.partial(print, flush=True)
+    bad = check_problems(root, table) if problems is None else problems
+    if bad:
+        out(f"lane check tier ({DECISION}): refused: the table does not hold, no member was run:")
+        for b in bad:
+            out(f"  - {b}")
+        return REFUSED
+    targets = SG.make_targets(root)
+    failed = []
+    for r in members(place, table):
+        cmds, _ = recipe(r["target"], targets)
+        rc = 0
+        for cmd in cmds:
+            rc = runner(cmd, root)
+            if rc != 0:
+                break
+        ok = rc == r["expect_exit"]
+        shut = " (shut by design)" if r["role"] == OWNER_GATE else ""
+        out(f"lane check tier: {'ok    ' if ok else 'FAILED'} `make {r['target']}` exit {rc}, expected "
+            f"{r['expect_exit']}{shut}")
+        if not ok:
+            failed.append(r["target"])
+    n = len(members(place, table))
+    head = git("rev-parse", "HEAD", cwd=root)[:12] or "no commit"
+    if failed:
+        out(f"lane check tier: {tier}: RED at {head}: {len(failed)} of {n} members: {', '.join(failed)}")
+        return FAILED
+    out(f"lane check tier: {tier}: {n} of {n} members as expected at {head}; the members left to the suite or "
+        "to a worker are listed by `make lane-check-tier-plan`")
+    return OK
+
+
+# ------------------------------------------------------------------ rendering
+def render(root: Path = ROOT, table: list[dict] = TABLE) -> str:
+    probe_rec = load_json(PROBE, root) or {}
+    probed = {p["target"]: p for p in probe_rec.get("targets", [])}
+    exps = experiments(root)
+    L = [f"# Where the check targets added since the wave-12 head run ({DECISION}, post hoc)", "",
+         (f"Generated by `scripts/lane_check_tier.py build` from the table in that script, `{PROBE}` and the "
+         f"experiment records beside it. Do not edit; `make lane-check-tier-check` compares it."), "",
+         ("A receipt is about the tracked tree without `results/ci/`, and the closing order ends with commits "
+         "that change only that directory. So a check target runs in one of two places:"), "",
+         (f"- **receipt tier** (`make {TIER_TARGET[RECEIPT]}`, step `{STEP[0]}` of the `extended` tier of "
+         f"`{CI_VALIDATE}`): the program opened no file under `results/ci/` when probed."),
+         (f"- **closed-head tier** (`make {TIER_TARGET[CLOSED]}`, a gate of `make closure-verify`): the program "
+         "reads `results/ci/`, and an experiment saw it hold at the commit the receipts of a closed wave name "
+         "and at that wave's closed head."), "",
+         ("A check that fits neither is `worker_only`, with the tier it would join where there is one. The "
+         "tiers run recipes, not each other: no member is an aggregate, and neither tier is a member of "
+         "either."), "",
+         ("| target | entry | role | where it runs | expected exit | opened under `results/ci/` (probe) | "
+         "receipt commit → closed head (experiment) | why |"),
+         "|---|---|---|---|---|---|---|---|"]
+    for r in table:
+        p = probed.get(r["target"])
+        opened = "not probed" if not p or "not_run" in p else (
+            "nothing" if not p["opens_results_ci"] else
+            ", ".join(f"{n} {k}" for k, n in p["opened_by_kind"].items()))
+        seen = [next((f"{t['verdict']}" for t in e["targets"] if t["target"] == r["target"]), None) for e in exps]
+        seen = [s for s in seen if s]
+        where = r["placement"] + (f" (wants {r['wanted']})" if r["wanted"] else "")
+        if r["placement"] == SUITE:
+            where += f": `{r['test']}`"
+        L.append(f"| `{r['target']}` | {r['decision']} | {r['role']} | {where} | "
+                 f"{'' if r['expect_exit'] is None else r['expect_exit']} | {opened} | "
+                 f"{', '.join(seen) or 'not run'} | {r['why']} |")
+    L += ["", "## The records", ""]
+    if probe_rec:
+        L.append(f"- `{PROBE}`: probed at `{(probe_rec.get('commit') or '')[:12]}`; "
+                 f"{sum(1 for p in probed.values() if p.get('opens_results_ci'))} of {len(probed)} programs opened "
+                 "a file under `results/ci/`.")
+    for e in exps:
+        n = {v: sum(1 for t in e["targets"] if t["verdict"] == v) for v in sorted({t["verdict"] for t in e["targets"]})}
+        L.append(f"- `{OUT_DIR}/{experiment_name(e)}`: receipt commit `{e['receipt_commit'][:12]}`, closed head "
+                 f"`{e['closed_head'][:12]}`, same contents outside `results/ci/`: "
+                 f"{'yes' if e['same_contents_outside_results_ci'] else 'no'}; "
+                 + ", ".join(f"{k} {v}" for k, v in n.items()) + ". Flipped to fail: "
+                 + (", ".join(f"`{t['target']}`" for t in e["targets"] if t["verdict"] == "flips_to_fail") or "none")
+                 + ".")
+    L += ["", "## What the gate holds (`make lane-check-tier-check`, also in the suite)", ""]
+    L += [f"- {s}" for s in RULES]
+    L += ["", "## Negative controls (`make lane-check-tier-controls`)", ""]
+    L += [f"- `{name}`: {what}" for name, what, _ in CONTROLS]
+    L += ["", "## Limits", "",
+          "- A reader that is not a Python process is not seen by the probe.",
+          "- The probe is held to the bytes of the entry program of a recipe, not of the modules it imports.",
+          "- The experiment is one closed wave, with the programs as its two commits had them.",
+          "- A `suite` row names a test; that the test is the same check as the target is read by a person.",
+          ("- A target added by a later lane fails the gate until it has a row. That is the point of the gate "
+          "and a cost to every integration."), ""]
+    return "\n".join(L)
+
+
+RULES = [
+    "every make target added after the base commit has a row, and every row is such a target",
+    ("a tier member is a check or a gate shut by design, a leaf whose recipe is `uv run python <program>`, "
+    "and never a tier, `validate`, `test`, `closure-verify` or `slot-tier`"),
+    "a tier member, and a row that names the tier it wants, has a probe row of the bytes its entry program has now",
+    "a member of the receipt tier opened nothing under `results/ci/`",
+    "no tier member flipped to fail in an experiment; a member of the closed-head tier held at both commits of one",
+    "a row that wants the receipt tier and opens nothing under `results/ci/` is not left outside it",
+    "a `suite` row names a test function of the tree, in the tier of D167 when the program opens `results/ci/`",
+    ("the receipt tier is a step of `extended`; the closed-head tier is a gate of `closure-verify`, before the "
+    "gates that run the suite"),
+    "a gate shut by design has a typed non-zero expected exit, and the run fails when it exits anything else",
+]
+
+
+# ------------------------------------------------------------------ negative controls
+def _scratch(tmp: Path, programs: dict[str, str], table: list[dict], probe_rows: dict | None = None,
+             experiment_rows: dict | None = None, base: list[str] = ("old-check",)) -> Path:
+    """A scratch tree: a Makefile with one leaf per program, a table, the records."""
+    root = tmp
+    (root / "scripts").mkdir(parents=True, exist_ok=True)
+    (root / OUT_DIR).mkdir(parents=True, exist_ok=True)
+    (root / "src").mkdir(exist_ok=True)
+    mk = ["old-check:", "\t@uv run python scripts/old.py", ""]
+    for name, body in programs.items():
+        (root / "scripts" / f"{name}.py").write_text(body)
+        mk += [f"{name}:  ## a leaf", f"\t@uv run python scripts/{name}.py", ""]
+    (root / "Makefile").write_text("\n".join(mk))
+    (root / BASE_TARGETS).write_text(dumps({"schema": SCHEMA_BASE, "base": BASE, "targets": sorted(base)}))
+    rows = []
+    for r in table:
+        if r["role"] not in (CHECK, OWNER_GATE) or r["target"] not in programs:
+            continue
+        prog = f"scripts/{r['target']}.py"
+        extra = (probe_rows or {}).get(r["target"], {})
+        opened = extra.get("opened", [])
+        rows.append({"target": r["target"], "commands": [prog],
+                     "program_blobs": {prog: extra.get("blob", blob_of(prog, root))},
+                     "exit_code": extra.get("exit_code", r["expect_exit"]), "opened_under_results_ci": opened,
+                     "opened_by_kind": {"generated_top_level": len(opened)} if opened else {},
+                     "opens_results_ci": bool(opened)})
+    (root / PROBE).write_text(dumps({"schema": SCHEMA_PROBE, "commit": None, "targets": rows}))
+    if experiment_rows is not None:
+        (root / OUT_DIR / f"experiment_{'a' * 12}_{'b' * 12}.json").write_text(dumps({
+            "schema": SCHEMA_EXPERIMENT, "receipt_commit": "a" * 40, "closed_head": "b" * 40,
+            "same_contents_outside_results_ci": True,
+            "targets": [{"target": t, "verdict": v} for t, v in experiment_rows.items()]}))
+    return root
+
+
+def _py_runner(calls: list[str]):
+    def runner(cmd, root):
+        calls.append(cmd[0])
+        return subprocess.run([sys.executable, *cmd], cwd=root, capture_output=True, check=False).returncode
+    return runner
+
+
+EXIT0, EXIT1, EXIT2 = "raise SystemExit(0)\n", "raise SystemExit(1)\n", "raise SystemExit(2)\n"
+
+
+def _static(root, table):
+    return check_problems(root, table, wiring=False, tier_of_d167=lambda r: set())
+
+
+def c_order(tmp):
+    t = [row(n, "D0", CHECK, RECEIPT, "x") for n in ("b-check", "a-check", "c-check")]
+    root = _scratch(tmp, {n: EXIT0 for n in ("a-check", "b-check", "c-check")}, t)
+    calls, said = [], []
+    rc = run("receipt", root, t, _py_runner(calls), said.append, problems=_static(root, t))
+    return rc == OK and calls == ["scripts/b-check.py", "scripts/a-check.py", "scripts/c-check.py"]
+
+
+def c_no_early_stop(tmp):
+    t = [row(n, "D0", CHECK, RECEIPT, "x") for n in ("a-check", "b-check", "c-check")]
+    root = _scratch(tmp, {"a-check": EXIT1, "b-check": EXIT0, "c-check": EXIT1}, t,
+                    probe_rows={"a-check": {"exit_code": 0}, "c-check": {"exit_code": 0}})
+    calls, said = [], []
+    rc = run("receipt", root, t, _py_runner(calls), said.append, problems=_static(root, t))
+    return (rc == FAILED and len(calls) == 3 and "RED" in said[-1] and "a-check, c-check" in said[-1]
+            and sum("FAILED" in s for s in said) == 2)
+
+
+def c_shut_gate_opens(tmp):
+    t = [row("owner-gate", "D0", OWNER_GATE, RECEIPT, "x", expect=2)]
+    shut = _scratch(tmp / "shut", {"owner-gate": EXIT2}, t)
+    opened = _scratch(tmp / "open", {"owner-gate": EXIT0}, t, probe_rows={"owner-gate": {"exit_code": 2}})
+    said = []
+    a = run("receipt", shut, t, _py_runner([]), said.append, problems=_static(shut, t))
+    b = run("receipt", opened, t, _py_runner([]), said.append, problems=_static(opened, t))
+    untyped = [row("owner-gate", "D0", OWNER_GATE, RECEIPT, "x", expect=0)]
+    return a == OK and b == FAILED and any("expected to exit non-zero" in p for p in _static(shut, untyped))
+
+
+def c_receipt_member_reads_slot(tmp):
+    t = [row("a-check", "D0", CHECK, RECEIPT, "x")]
+    root = _scratch(tmp, {"a-check": EXIT0}, t, probe_rows={"a-check": {"opened": ["results/ci/W99_CLOSING.md"]}})
+    bad = _static(root, t)
+    calls, said = [], []
+    rc = run("receipt", root, t, _py_runner(calls), said.append, problems=bad)
+    return any("a receipt does not hash that directory" in b for b in bad) and rc == REFUSED and not calls
+
+
+def c_closure_dependent_member(tmp):
+    t = [row("a-check", "D0", CHECK, CLOSED, "x")]
+    flip = _scratch(tmp / "flip", {"a-check": EXIT0}, t, experiment_rows={"a-check": "flips_to_fail"})
+    none = _scratch(tmp / "none", {"a-check": EXIT0}, t)
+    held = _scratch(tmp / "held", {"a-check": EXIT0}, t, experiment_rows={"a-check": "holds_at_both"})
+    return (any("moved by the closing writes" in b for b in _static(flip, t))
+            and any("no experiment record" in b for b in _static(none, t)) and _static(held, t) == [])
+
+
+def c_unclassified_target(tmp):
+    t = [row("a-check", "D0", CHECK, RECEIPT, "x")]
+    root = _scratch(tmp, {"a-check": EXIT0, "new-check": EXIT0}, t)
+    bad = _static(root, t)
+    ghost = t + [row("gone-check", "D0", CHECK, WORKER, "x"), row("old-check", "D0", CHECK, WORKER, "x")]
+    bad2 = _static(_scratch(tmp / "g", {"a-check": EXIT0}, ghost), ghost)
+    return (any("`new-check` was added after" in b for b in bad) and any("`gone-check` is not a target" in b for b in bad2)
+            and any("`old-check` was a target at" in b for b in bad2))
+
+
+def c_program_changed_after_probe(tmp):
+    t = [row("a-check", "D0", CHECK, RECEIPT, "x")]
+    root = _scratch(tmp, {"a-check": EXIT0}, t)
+    before = _static(root, t)
+    (root / "scripts/a-check.py").write_text("open('results/ci/x')\n")
+    return before == [] and any("the probe row is of other bytes" in b for b in _static(root, t))
+
+
+def c_aggregate_or_self_member(tmp):
+    t = [row("agg-check", "D0", CHECK, RECEIPT, "x"), row("build-it", "D0", BUILDER, RECEIPT, "x"),
+         row("lane-check-tier", "D0", CHECK, CLOSED, "x")]
+    root = _scratch(tmp, {"agg-check": EXIT0, "build-it": EXIT0}, t)
+    mk = (root / "Makefile").read_text().replace("agg-check:  ## a leaf", "agg-check: old-check  ## not a leaf")
+    (root / "Makefile").write_text(mk + "lane-check-tier:\n\t@uv run python scripts/lane_check_tier.py run --tier receipt\n")
+    bad = _static(root, t)
+    return (any("an aggregate, not a leaf" in b for b in bad) and any("a builder is not run by a tier" in b for b in bad)
+            and any("does not run itself" in b for b in bad))
+
+
+def c_wanted_row_left_outside(tmp):
+    t = [row("a-check", "D0", CHECK, WORKER, "x", wanted=RECEIPT)]
+    reads = _scratch(tmp / "reads", {"a-check": EXIT0}, t, probe_rows={"a-check": {"opened": ["results/ci/W99_CLOSING.md"]}})
+    free = _scratch(tmp / "free", {"a-check": EXIT0}, t)
+    return _static(reads, t) == [] and any("still leaves it outside" in b for b in _static(free, t))
+
+
+def c_wiring(tmp):
+    (tmp / "scripts").mkdir(parents=True)
+    (tmp / CI_DIR).mkdir(parents=True)
+    step = f'    ("{STEP[0]}", {json.dumps(STEP[1])}, []),\n'
+    tier = lambda *g: "VERIFY = (" + ",\n          ".join(json.dumps(list(x)) for x in g) + ")\n\n\ndef verify():\n    pass\n"
+    mk = "".join(f"{t}:\n\t@uv run python scripts/lane_check_tier.py run --tier {k}\n\n"
+                 for k, t in (("receipt", TIER_TARGET[RECEIPT]), ("closed", TIER_TARGET[CLOSED])))
+    seen = []
+    for ext, ver, makefile in (
+            ("EXTENDED = [\n" + step + "]\n", tier(GATE, *SUITE_GATES), mk),                 # holds
+            ("EXTENDED = [\n]\n", tier(GATE, *SUITE_GATES), mk),                             # no step
+            ("EXTENDED = [\n" + step + "]\n", tier(*SUITE_GATES), mk),                       # no gate
+            ("EXTENDED = [\n" + step + "]\n", tier(SUITE_GATES[0], GATE, SUITE_GATES[1]), mk),   # after the suite gate
+            ("EXTENDED = [\n" + step + "]\n", tier(*SUITE_GATES, GATE), mk),                 # after slot-tier
+            ("EXTENDED = [\n" + step + "]\n", tier(GATE, *SUITE_GATES), mk.replace("--tier closed", "--tier closed || true"))):
+        (tmp / CI_VALIDATE).write_text(ext)
+        (tmp / RUNBOOK).write_text(ver)
+        (tmp / "Makefile").write_text(makefile)
+        seen.append(wiring_problems(tmp))
+    return (seen[0] == [] and any("EXTENDED does not hold" in b for b in seen[1])
+            and any("VERIFY does not hold" in b for b in seen[2]) and any("after" in b for b in seen[3])
+            and any("after" in b for b in seen[4]) and any("is not the one line" in b for b in seen[5]))
+
+
+def c_probe_sees_an_open(tmp):
+    (tmp / CI_DIR).mkdir(parents=True)
+    (tmp / "scripts").mkdir()
+    (tmp / "src").mkdir()
+    (tmp / CI_DIR / "W99_CLOSING.md").write_text("x\n")
+    (tmp / "other.md").write_text("x\n")
+    (tmp / "scripts/reads.py").write_text(
+        "import subprocess, sys\nsubprocess.run([sys.executable, '-c', \"open('results/ci/W99_CLOSING.md').read()\"], check=True)\n")
+    (tmp / "scripts/does_not.py").write_text("open('other.md').read()\n")
+    with tempfile.TemporaryDirectory(prefix="lane-check-tier-") as t:
+        a = probe_one([["scripts/reads.py"]], tmp, sys.executable, Path(t), "a")
+        b = probe_one([["scripts/does_not.py"]], tmp, sys.executable, Path(t), "b")
+    return a == (0, ["results/ci/W99_CLOSING.md"]) and b == (0, [])
+
+
+CONTROLS = [
+    ("order", "members run in the order of the table, not of their names", c_order),
+    ("no_early_stop", "a failing member does not stop the ones after it, and the run is red with both named",
+     c_no_early_stop),
+    ("shut_gate_opens", ("a gate shut by design that exits 0 fails the run; one typed with expected exit 0 is "
+     "refused"), c_shut_gate_opens),
+    ("receipt_member_reads_slot", ("a receipt-tier member whose probe opened a file under results/ci/ is refused "
+     "and the run starts no member"), c_receipt_member_reads_slot),
+    ("closure_dependent_member", ("a closed-head member that an experiment saw flip to fail is refused, and so is "
+     "one no experiment saw hold"), c_closure_dependent_member),
+    ("unclassified_target", ("a target added after the base with no row is refused; so is a row that is no "
+     "target, or was one at the base"), c_unclassified_target),
+    ("program_changed_after_probe", ("a member whose entry program changed after the probe is refused until "
+     "probed again"), c_program_changed_after_probe),
+    ("aggregate_or_self_member", "an aggregate, a builder and the tier itself are refused as members",
+     c_aggregate_or_self_member),
+    ("wanted_row_left_outside", ("a row that wants the receipt tier is refused outside it once its probe opens "
+     "nothing under results/ci/, and accepted outside it while it does"), c_wanted_row_left_outside),
+    ("wiring", ("the step missing from the extended tier, the gate missing from closure-verify or placed after a "
+     "gate that runs the suite, and a recipe that hides the exit code are each refused"), c_wiring),
+    ("probe_sees_an_open", ("the probe lists a file under results/ci/ opened by a child Python process and lists "
+     "nothing for a program that opens none"), c_probe_sees_an_open),
+]
+
+
+def controls(out=print) -> int:
+    failed = []
+    for name, what, fn in CONTROLS:
+        with tempfile.TemporaryDirectory(prefix="lane-check-tier-") as tmp:
+            ok = bool(fn(Path(tmp)))
+        out(f"lane check tier: control {name}: {'as expected' if ok else 'NOT AS EXPECTED'}: {what}")
+        if not ok:
+            failed.append(name)
+    out(f"lane check tier: {len(CONTROLS) - len(failed)} of {len(CONTROLS)} controls as expected")
+    return FAILED if failed else OK
+
+
+# ------------------------------------------------------------------ commands
+def plan(root: Path = ROOT, table: list[dict] = TABLE, out=print) -> int:
+    for place in (RECEIPT, CLOSED, EXISTING, SUITE, WORKER):
+        rows = members(place, table)
+        tier = f" (make {TIER_TARGET[place]})" if place in TIER_TARGET else ""
+        out(f"{place}{tier}: {len(rows)}")
+        for r in rows:
+            exp = "" if r["expect_exit"] in (None, 0) else f" [expected exit {r['expect_exit']}]"
+            want = f" [wants {r['wanted']}]" if r["wanted"] else ""
+            out(f"  {r['target']} ({r['decision']}, {r['role']}){exp}{want}: {r['why']}")
+    return OK
+
+
+def build(root: Path = ROOT) -> int:
+    from_git = base_targets_from_git(root)
+    if from_git is None:
+        print(f"lane check tier: {BASE[:12]} is not in this clone: the base list is left as it is")
+    else:
+        (root / OUT_DIR).mkdir(parents=True, exist_ok=True)
+        (root / BASE_TARGETS).write_text(dumps({
+            "schema": SCHEMA_BASE, "decision": DECISION, "base": BASE,
+            "what": "the make targets of the Makefile at the base commit (git show <base>:Makefile); a target "
+                    "that is not here was added after it",
+            "targets": from_git}))
+    (root / DOC).write_text(render(root))
+    print(f"lane check tier: wrote {BASE_TARGETS if from_git is not None else '(no base list)'} and {DOC}")
+    return OK
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("cmd", nargs="?", choices=("plan", "run", "probe", "experiment", "controls", "build"))
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--tier", choices=sorted(TIERS))
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--only", nargs="*", default=None, help="probe, experiment: these targets only (merged into the record)")
+    ap.add_argument("--receipt-commit")
+    ap.add_argument("--closed-head")
+    ap.add_argument("--workdir", default=None, help="experiment: keep the scratch clones here")
+    a = ap.parse_args(argv)
+    if a.check:
+        bad = check_problems()
+        for b in bad:
+            print(f"lane check tier: {b}")
+        if not bad:
+            print(f"lane check tier ({DECISION}): {len(TABLE)} targets added after {BASE[:12]} have a row: "
+                  + ", ".join(f"{len(members(p))} {p}" for p in (RECEIPT, CLOSED, EXISTING, SUITE, WORKER))
+                  + "; the tiers are wired and hold their rules; no member was run")
+        return FAILED if bad else OK
+    if a.cmd == "plan":
+        return plan()
+    if a.cmd == "run":
+        if not a.tier:
+            ap.error("run needs --tier")
+        return run(a.tier)
+    if a.cmd == "controls":
+        return controls()
+    if a.cmd == "build":
+        return build()
+    if a.cmd == "probe":
+        rec = probe(only=a.only)
+        if a.only and (old := load_json(PROBE)):
+            new = {p["target"]: p for p in rec["targets"]}
+            rec["targets"] = [new.pop(p["target"], p) for p in old["targets"]] + list(new.values())
+            rec["rows_probed_at"] = {**old.get("rows_probed_at", {}), **{t: rec["commit"] for t in a.only}}
+        if a.write:
+            (ROOT / OUT_DIR).mkdir(parents=True, exist_ok=True)
+            (ROOT / PROBE).write_text(dumps(rec))
+            print(f"lane check tier: wrote {PROBE}; run `make lane-check-tier-build` for the document")
+        return OK
+    if a.cmd == "experiment":
+        if not (a.receipt_commit and a.closed_head):
+            ap.error("experiment needs --receipt-commit and --closed-head")
+        rec = experiment(a.receipt_commit, a.closed_head, workdir=Path(a.workdir) if a.workdir else None, only=a.only)
+        if a.write:
+            (ROOT / OUT_DIR).mkdir(parents=True, exist_ok=True)
+            (ROOT / OUT_DIR / experiment_name(rec)).write_text(dumps(rec))
+            print(f"lane check tier: wrote {OUT_DIR}/{experiment_name(rec)}")
+        else:
+            print(dumps(rec))
+        return OK
+    ap.print_help()
+    return REFUSED
+
+
+if __name__ == "__main__":
+    sys.exit(main())

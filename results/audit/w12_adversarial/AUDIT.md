@@ -26,9 +26,10 @@ Fields of `results/v22/h5_decomposition.json`:
 - `groups.semantic.defects`: 45
 - `contrasts.semantic_classes_only.decision`: supported_direction
 - `contrasts.without_surface_form_class.decision`: not_resolved
+- `contrasts.without_surface_form_class.point is below zero (against the agent)`: True
 
 - at the audited head (present): "on the semantically reworded classes it finds 20 of 45 defects and is not cheaper"
-- held now: "on the semantically reworded classes it finds 20 of 45 defects, without the date-format class it is not cheaper (post hoc)"
+- held now: "on the semantically reworded classes it finds 20 of 45 defects, without the date-format class the contrast is not resolved, with the mean against the agent (post hoc)"
 
 ## 3. The cross of the two repairs in the first-read files
 

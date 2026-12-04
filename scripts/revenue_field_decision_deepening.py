@@ -69,6 +69,11 @@ OUT = "results/revenue_field_deepening/deepening.json"
 DOC = "docs/REVENUE_FIELD_DECISION_DEEPENING.md"
 PKG_DIR = "migration/revenue_field_no_adoption"
 PKG = f"{PKG_DIR}/NO_ADOPTION_PACKAGE.json"
+# The receipts layer. The D107 closing order writes prose there (a closing record, an outcome)
+# after the source is fixed, and a commit of the order may change nothing outside it. A census
+# that read it was stale at every closed head (the wave-13 verifier report, not blocking, 1:
+# two files more at the final head than at the build). It is not read.
+LAYER_DIR = "results/ci"
 SCRATCH = REPO / "results" / "generated"
 D = Decimal
 
@@ -301,7 +306,7 @@ def part_readers() -> dict:
 
 def _prose_files() -> list[str]:
     return [f for f in _tracked() if f.endswith(PROSE_SUFFIXES) and f != DOC
-            and not f.startswith(PKG_DIR + "/")]
+            and not f.startswith((PKG_DIR + "/", LAYER_DIR + "/"))]
 
 
 def _prose_kind(rel: str, head: str) -> str:
@@ -347,7 +352,7 @@ def part_prose() -> dict:
         contract[opt] = {"lines_added": int(p[0]), "lines_removed": int(p[1]), "file": p[2]}
     return {
         "suffixes": list(PROSE_SUFFIXES), "prose_files_read": len(_prose_files()),
-        "not_read": [DOC, PKG_DIR + "/"],
+        "not_read": [DOC, PKG_DIR + "/", LAYER_DIR + "/"],
         "files_with_a_line_that_names_the_revenue": len(files),
         "by_kind": dict(sorted(kinds.items())),
         "files": files,
@@ -422,7 +427,7 @@ def part_printed(candidates: list[dict]) -> dict:
                                          for k in _renderings(D(c["committed"]))}),
         "prose_files_searched": len(corpus),
         "excluded": "the documents of the revenue-field lanes, which print both figures by "
-                    "construction, and this lane's own document and package",
+                    "construction, this lane's own document and package, and the receipts layer",
         "places_an_amount_is_printed": len(hits),
         "of_them_would_read_differently_on_the_other_field":
             sum(h["would_read_differently"] for h in hits),
@@ -1220,8 +1225,9 @@ def render(rep: dict, pkg: dict) -> str:
           f"Readers D136 lists that are not found now: {_code(rd['d136_readers_not_found_now'])}. "
           "None of the readers in the table is routed by the draft; each keeps its field under every option."), "",
           "### 2.2 Prose that names the revenue", "",
-          (f"Tracked files with suffix {_code(pr['suffixes'])} read: {pr['prose_files_read']} (this document and "
-          f"the package directory are not read); with a line that names the revenue: "
+          (f"Tracked files with suffix {_code(pr['suffixes'])} read: {pr['prose_files_read']} (not read: "
+          f"{_code(pr['not_read'])}; the last is the receipts layer, which the closing order writes after "
+          f"the source is fixed); with a line that names the revenue: "
           f"{pr['files_with_a_line_that_names_the_revenue']}."), ""]
     L += _table(["kind of file", "files", "lines that name the revenue"],
                 [[k, v["files"], v["lines_that_name_the_revenue"]] for k, v in pr["by_kind"].items()])

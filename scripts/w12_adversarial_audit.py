@@ -67,8 +67,10 @@ EXACT_LEVEL = Decimal("0.95")   # two-sided, for the lower end of a count that f
 
 # 2. the first screen of the README
 UNSCOPED = "on the semantically reworded classes it finds {tp} of {n} defects and is not cheaper"
+# wave 14 (the wave-13 verifier report, not blocking, 2): the sentence said "it is not cheaper"
+# of a contrast whose field is `not_resolved`. It now says the field, and the side of the mean
 SCOPED = ("on the semantically reworded classes it finds {tp} of {n} defects, without the date-format "
-          "class it is not cheaper (post hoc)")
+          "class the contrast is not resolved, with the mean against the agent (post hoc)")
 # 3. sentences of the cross: text -> (file, what must hold for it to be written)
 CROSS_HEAD = "**The parser is not the only thing that margin rests on (post hoc, D183).**"
 CROSS_PATH = "results/v22_h5_interaction/SUMMARY.md"
@@ -189,15 +191,19 @@ def prose_problems(readme: str, llms: str, split: dict, cross: dict) -> list[str
     c = split.get("contrasts") or {}
     fill = {"tp": sem.get("tp_b"), "n": sem.get("defects")}
     sem_for_agent = (c.get("semantic_classes_only") or {}).get("decision") == "supported_direction"
-    without_for_agent = (c.get("without_surface_form_class") or {}).get("decision") == "supported_direction"
+    without = c.get("without_surface_form_class") or {}
+    point = without.get("point")
+    without_as_said = (without.get("decision") == "not_resolved"
+                       and isinstance(point, (int, float)) and point < 0)
     if sem_for_agent and UNSCOPED.format(**fill) in readme:
         bad.append(f"{README}: says the agent is not cheaper on the semantically reworded classes; "
                    f"`contrasts.semantic_classes_only` of {H5_SPLIT} reads them for the agent")
     if SCOPED.format(**fill) not in readme:
         bad.append(f"{README}: the first screen does not carry `{SCOPED.format(**fill)}`")
-    elif without_for_agent:
-        bad.append(f"{README}: says the agent is not cheaper without the date-format class; "
-                   f"`contrasts.without_surface_form_class` of {H5_SPLIT} reads for the agent")
+    elif not without_as_said:
+        bad.append(f"{README}: says that without the date-format class the contrast is not resolved, "
+                   f"with the mean against the agent; `contrasts.without_surface_form_class` of "
+                   f"{H5_SPLIT} holds decision {without.get('decision')} and point {point}")
     if status_of(cross, "margin_rests_on_the_parser_alone") == "contradicted_under_reference_level":
         para = cross_paragraph(readme)
         if para is None:
@@ -295,6 +301,8 @@ def build(root: Path = ROOT) -> dict:
                 "groups.semantic.tp_b": sem["tp_b"], "groups.semantic.defects": sem["defects"],
                 "contrasts.semantic_classes_only.decision": c["semantic_classes_only"]["decision"],
                 "contrasts.without_surface_form_class.decision": c["without_surface_form_class"]["decision"],
+                "contrasts.without_surface_form_class.point is below zero (against the agent)":
+                    c["without_surface_form_class"]["point"] < 0,
             },
             "source": H5_SPLIT,
             "sentence_at_the_audited_head": UNSCOPED.format(tp=sem["tp_b"], n=sem["defects"]),

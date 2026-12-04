@@ -56,7 +56,7 @@
  },
  "consequences": {
   "readers": {
-   "python_files_read": 340,
+   "python_files_read": 342,
    "files_that_read_a_field": 23,
    "by_root": {
     "scripts": 16,
@@ -157,10 +157,11 @@
     ".txt",
     ".cff"
    ],
-   "prose_files_read": 517,
+   "prose_files_read": 490,
    "not_read": [
     "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "migration/revenue_field_no_adoption/"
+    "migration/revenue_field_no_adoption/",
+    "results/ci/"
    ],
    "files_with_a_line_that_names_the_revenue": 25,
    "by_kind": {
@@ -496,8 +497,8 @@
     "2 decimals, dot groups and decimal comma",
     "2 decimals, plain"
    ],
-   "prose_files_searched": 508,
-   "excluded": "the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package",
+   "prose_files_searched": 481,
+   "excluded": "the documents of the revenue-field lanes, which print both figures by construction, this lane's own document and package, and the receipts layer",
    "places_an_amount_is_printed": 70,
    "of_them_would_read_differently_on_the_other_field": 48,
    "files_with_a_place": [

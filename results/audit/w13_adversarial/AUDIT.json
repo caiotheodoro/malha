@@ -1,0 +1,333 @@
+{
+ "schema": "malha-w13-adversarial-audit/1",
+ "decision": "D201",
+ "lane": "adversarial-w13-closure-release-audit",
+ "status": "post_hoc",
+ "audited_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+ "hosted_run_of_the_final_head": {
+  "observation": "results/audit/w13_adversarial/hosted/d1f32ae390174cd88bc20e8ccc47d1e0128515a8.json",
+  "observed_at_utc": "2026-12-04T02:12:49Z",
+  "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+  "run_id": 47219036052,
+  "run_as_listed": {
+   "status": "completed",
+   "conclusion": "success",
+   "run_attempt": 2
+  },
+  "attempts": [
+   {
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "run_started_at": "2026-12-03T22:35:55Z",
+    "updated_at": "2026-12-03T23:51:18Z",
+    "jobs": [
+     {
+      "name": "fresh-clone",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:35:59Z",
+      "completed_at": "2026-12-03T23:04:55Z",
+      "started_in_this_attempt": true
+     },
+     {
+      "name": "fresh-clone-tex",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-03T22:35:59Z",
+      "completed_at": "2026-12-03T23:51:17Z",
+      "started_in_this_attempt": true
+     }
+    ]
+   },
+   {
+    "attempt": 2,
+    "status": "completed",
+    "conclusion": "success",
+    "run_started_at": "2026-12-03T23:52:08Z",
+    "updated_at": "2026-12-04T00:29:04Z",
+    "jobs": [
+     {
+      "name": "fresh-clone",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:35:59Z",
+      "completed_at": "2026-12-03T23:04:55Z",
+      "started_in_this_attempt": false
+     },
+     {
+      "name": "fresh-clone-tex",
+      "conclusion": "success",
+      "started_at": "2026-12-03T23:52:13Z",
+      "completed_at": "2026-12-04T00:29:04Z",
+      "started_in_this_attempt": true
+     }
+    ]
+   }
+  ],
+  "earlier_attempts_that_are_not_a_success": [
+   1
+  ],
+  "jobs_of_the_last_attempt_that_did_not_start_in_it": [
+   "fresh-clone"
+  ],
+  "steps_listed_unfinished_in_a_job_that_concluded": [
+   {
+    "job": "fresh-clone-tex",
+    "job_conclusion": "success",
+    "step": 6,
+    "status": "in_progress",
+    "conclusion": null
+   },
+   {
+    "job": "fresh-clone-tex",
+    "job_conclusion": "success",
+    "step": 7,
+    "status": "pending",
+    "conclusion": null
+   },
+   {
+    "job": "fresh-clone-tex",
+    "job_conclusion": "success",
+    "step": 8,
+    "status": "pending",
+    "conclusion": null
+   },
+   {
+    "job": "fresh-clone-tex",
+    "job_conclusion": "success",
+    "step": 15,
+    "status": "pending",
+    "conclusion": null
+   },
+   {
+    "job": "fresh-clone-tex",
+    "job_conclusion": "success",
+    "step": 16,
+    "status": "pending",
+    "conclusion": null
+   }
+  ],
+  "artifacts_by_name": {
+   "validation-receipt-d1f32ae390174cd88bc20e8ccc47d1e0128515a8": [
+    {
+     "id": 15783615684,
+     "created_at": "2026-12-03T23:04:53Z",
+     "created_during_attempt": 1,
+     "zip_digest": "sha256:f5562ef64f44c08fc0fe614b016755eb1fc730a38b82d63c66265d2feaceb853",
+     "digest_is_the_zip_downloaded": true,
+     "holds_a_receipt": true,
+     "receipt_sha256": "65ba7165c63be3330bb903d133e082dfdac4715caa058660dcefadd0c91e4a02",
+     "tier": "extended",
+     "receipt_commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+     "steps": 12,
+     "steps_passed": 12,
+     "all_steps_passed": true,
+     "failing_tests": 0,
+     "skipped_tests": 0,
+     "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+    }
+   ],
+   "validation-receipt-full-d1f32ae390174cd88bc20e8ccc47d1e0128515a8": [
+    {
+     "id": 15786152717,
+     "created_at": "2026-12-03T23:51:13Z",
+     "created_during_attempt": 1,
+     "zip_digest": "sha256:8d9d966986fa9ad1a2b7cd7c01c3837a29490f26621fb61dc64e639b6e431f8c",
+     "digest_is_the_zip_downloaded": true,
+     "holds_a_receipt": false
+    },
+    {
+     "id": 15788233171,
+     "created_at": "2026-12-04T00:29:01Z",
+     "created_during_attempt": 2,
+     "zip_digest": "sha256:90a68dc9a9f19aa38f05be87da18173bff693f8eceee53ed5072cc0d08c6d3bc",
+     "digest_is_the_zip_downloaded": true,
+     "holds_a_receipt": true,
+     "receipt_sha256": "1a59649bbf3a16ba2028781ffbca8275650bf5e934a6487d3a0419abffdddadb",
+     "tier": "full",
+     "receipt_commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+     "steps": 14,
+     "steps_passed": 14,
+     "all_steps_passed": true,
+     "failing_tests": 0,
+     "skipped_tests": 0,
+     "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35"
+    }
+   ]
+  },
+  "names_held_by_more_than_one_artifact": [
+   "validation-receipt-full-d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
+  ],
+  "observation_sha256": "0d758708a5af06d2ac6e4fc1c0f8722c4f9324446627fbdd4bf98fab3d4a3351",
+  "files_of_the_audited_head_that_name_the_run": []
+ },
+ "closing_order_and_the_census": {
+  "record": "results/revenue_field_deepening/deepening.json",
+  "commit_that_last_wrote_the_record_before_the_audited_head": "2f6e3936e3a9d756734e40ab96d6988bb28b811e",
+  "prose_files_added_under_the_layer_after_it": [
+   "results/ci/W13_CLOSING.md",
+   "results/ci/W13_CLOSING_OUTCOME.md"
+  ],
+  "prose_suffixes": [
+   ".md",
+   ".tex",
+   ".txt",
+   ".cff"
+  ],
+  "not_read_at_the_audited_head": [
+   "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+   "migration/revenue_field_no_adoption/"
+  ],
+  "not_read_now": [
+   "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+   "migration/revenue_field_no_adoption/",
+   "results/ci/"
+  ],
+  "receipt_order": {
+   "receipts": [
+    {
+     "receipt": "results/ci/validation_receipt.json",
+     "commit_the_receipt_names": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+     "is_the_audited_head": false,
+     "in_the_history_of_the_audited_head": true,
+     "paths_changed_up_to_the_audited_head": [
+      "results/ci/RELEASE_CLOSURE.json",
+      "results/ci/RELEASE_CLOSURE.md",
+      "results/ci/W13_CLOSING.md",
+      "results/ci/W13_CLOSING_OUTCOME.md",
+      "results/ci/fresh_clone_run.json",
+      "results/ci/github_actions_full_receipt.json",
+      "results/ci/github_actions_receipt.json",
+      "results/ci/github_observation.json",
+      "results/ci/validation_receipt.json",
+      "results/ci/walks/w13.jsonl"
+     ],
+     "outside_the_layer": [],
+     "programs_among_them": []
+    },
+    {
+     "receipt": "results/ci/github_actions_receipt.json",
+     "commit_the_receipt_names": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+     "is_the_audited_head": false,
+     "in_the_history_of_the_audited_head": true,
+     "paths_changed_up_to_the_audited_head": [
+      "results/ci/RELEASE_CLOSURE.json",
+      "results/ci/RELEASE_CLOSURE.md",
+      "results/ci/W13_CLOSING.md",
+      "results/ci/W13_CLOSING_OUTCOME.md",
+      "results/ci/fresh_clone_run.json",
+      "results/ci/github_actions_full_receipt.json",
+      "results/ci/github_actions_receipt.json",
+      "results/ci/github_observation.json",
+      "results/ci/validation_receipt.json",
+      "results/ci/walks/w13.jsonl"
+     ],
+     "outside_the_layer": [],
+     "programs_among_them": []
+    },
+    {
+     "receipt": "results/ci/github_actions_full_receipt.json",
+     "commit_the_receipt_names": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+     "is_the_audited_head": false,
+     "in_the_history_of_the_audited_head": true,
+     "paths_changed_up_to_the_audited_head": [
+      "results/ci/RELEASE_CLOSURE.json",
+      "results/ci/RELEASE_CLOSURE.md",
+      "results/ci/W13_CLOSING.md",
+      "results/ci/W13_CLOSING_OUTCOME.md",
+      "results/ci/fresh_clone_run.json",
+      "results/ci/github_actions_full_receipt.json",
+      "results/ci/github_actions_receipt.json",
+      "results/ci/github_observation.json",
+      "results/ci/validation_receipt.json",
+      "results/ci/walks/w13.jsonl"
+     ],
+     "outside_the_layer": [],
+     "programs_among_them": []
+    }
+   ],
+   "what_this_does_not_hold": "a file under the layer that is not a program and that a test reads (a receipt, a ledger, a record) is among the paths changed; the suite at the audited head read other bytes of them than the receipted run did"
+  },
+  "the_census_reads_the_layer_now": false,
+  "what_this_does_not_hold": "a prose file a later commit adds outside the layer moves the count of files read as before; such a commit is source, and the order starts again after it"
+ },
+ "readme_first_screen": {
+  "source": "results/v22/h5_decomposition.json",
+  "fields": {
+   "contrasts.without_surface_form_class.decision": "not_resolved",
+   "contrasts.without_surface_form_class.excludes_zero": false,
+   "contrasts.without_surface_form_class.point is below zero (against the agent)": true
+  },
+  "sentence_at_the_audited_head": "without the date-format class it is not cheaper (post hoc)",
+  "at_the_audited_head": true,
+  "in_the_readme_now": false,
+  "sentence_held": "on the semantically reworded classes it finds 20 of 45 defects, without the date-format class the contrast is not resolved, with the mean against the agent (post hoc)",
+  "held_sentence_in_the_readme_now": true,
+  "held_by": "scripts/w12_adversarial_audit.py (prose_problems)",
+  "left_as_written": "CITATION.cff, .zenodo.json, paper/blog.md and paper/malha.tex say `is not cheaper` of the same slice; the paper states the interval beside it. A change there needs the PDFs, the arXiv manifest and the release metadata rebuilt"
+ },
+ "unaggregated_checks": {
+  "aggregate_target": "w13-unaggregated-checks",
+  "targets": [
+   "final-head-local-check",
+   "final-head-export-rehearsal-check",
+   "repro-pool-env-check",
+   "repro-pool-controls",
+   "fp-adjudication-absence-check",
+   "revenue-field-deepening-check",
+   "revenue-field-no-adoption",
+   "w12-adversarial-audit-check",
+   "w13-adversarial-audit-check"
+  ],
+  "in_make_validate_or_a_tier": false
+ },
+ "probes": [
+  {
+   "id": "export_invented_ids",
+   "kind": "forgery",
+   "program": "results/ci/final_head_export.py verify",
+   "on": "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
+   "what": "every case id replaced by the id of a test no file holds, outcomes and counts kept, cases re-hashed; verified without --collected",
+   "outcome": "accepted"
+  },
+  {
+   "id": "export_no_case_list",
+   "kind": "forgery",
+   "program": "results/ci/final_head_export.py verify",
+   "on": "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
+   "what": "the case list removed: rows only",
+   "outcome": "accepted"
+  },
+  {
+   "id": "export_one_case_failed",
+   "kind": "control",
+   "program": "results/ci/final_head_export.py verify",
+   "on": "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
+   "what": "one case turned failed, cases re-hashed (a control: the counts no longer fit the row)",
+   "outcome": "refused"
+  },
+  {
+   "id": "pool_receipt_typed_no_commit",
+   "kind": "forgery",
+   "program": "scripts/repro_pool_env.py check",
+   "on": "results/repro/pool_env/local_receipt.json",
+   "what": "the tracked refusal retyped as a full reproduction on the manifests' Tesseract, about a commit no clone holds",
+   "outcome": "refused"
+  },
+  {
+   "id": "pool_receipt_typed_real_commit",
+   "kind": "forgery",
+   "program": "scripts/repro_pool_env.py check",
+   "on": "results/repro/pool_env/local_receipt.json",
+   "what": "the same retyped receipt about the audited head: no world was regenerated and every field fits",
+   "outcome": "accepted"
+  },
+  {
+   "id": "fetch_rules_on_the_stored_listing",
+   "kind": "reading",
+   "program": "results/ci/final_head_evidence.py run_problems",
+   "on": "results/audit/w13_adversarial/hosted/d1f32ae390174cd88bc20e8ccc47d1e0128515a8.json",
+   "what": "the rules `fetch` applies to the pinned run, applied to the run and the jobs as the default listing gave them when observed (a step with no conclusion is not a success)",
+   "outcome": "refused",
+   "problems": 1
+  }
+ ]
+}

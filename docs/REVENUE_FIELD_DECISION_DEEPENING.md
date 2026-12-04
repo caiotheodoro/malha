@@ -50,7 +50,7 @@ An adoption needs:
 
 ### 2.1 Programs that read a field
 
-Tracked Python files read: 340; that read a field: 23 (`scripts/` 16, `src/` 1, `tests/` 4, `training/` 2). D136 scanned `src`, `scripts`.
+Tracked Python files read: 342; that read a field: 23 (`scripts/` 16, `src/` 1, `tests/` 4, `training/` 2). D136 scanned `src`, `scripts`.
 
 | reader outside what D136 scanned | world.json lines | company.json lines |
 |---|---|---|
@@ -65,7 +65,7 @@ Readers under `src/` or `scripts/` that D136 does not list: none. Readers D136 l
 
 ### 2.2 Prose that names the revenue
 
-Tracked files with suffix `.md`, `.tex`, `.txt`, `.cff` read: 517 (this document and the package directory are not read); with a line that names the revenue: 25.
+Tracked files with suffix `.md`, `.tex`, `.txt`, `.cff` read: 490 (not read: `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `migration/revenue_field_no_adoption/`, `results/ci/`; the last is the receipts layer, which the closing order writes after the source is fixed); with a line that names the revenue: 25.
 
 | kind of file | files | lines that name the revenue |
 |---|---|---|
@@ -80,7 +80,7 @@ Under K no line changes. Under a source option the contract text changes by B: 1
 
 ### 2.3 Amounts printed in prose
 
-Amounts looked for: 51 (interval bound of a legacy contrast that moves: 22, loss of a committed row that moves: 6, mean loss of a cell that moves: 6, point of a legacy contrast that moves: 11, summed loss of a cell that moves: 6), each in the renderings 0 decimals, TeX brace groups; 0 decimals, TeX thin-space groups; 0 decimals, comma groups; 0 decimals, dot groups and decimal comma; 0 decimals, plain; 1 decimals, TeX brace groups; 1 decimals, TeX thin-space groups; 1 decimals, comma groups; 1 decimals, dot groups and decimal comma; 1 decimals, plain; 2 decimals, TeX brace groups; 2 decimals, TeX thin-space groups; 2 decimals, comma groups; 2 decimals, dot groups and decimal comma; 2 decimals, plain. Files searched: 508 (excluded: the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package).
+Amounts looked for: 51 (interval bound of a legacy contrast that moves: 22, loss of a committed row that moves: 6, mean loss of a cell that moves: 6, point of a legacy contrast that moves: 11, summed loss of a cell that moves: 6), each in the renderings 0 decimals, TeX brace groups; 0 decimals, TeX thin-space groups; 0 decimals, comma groups; 0 decimals, dot groups and decimal comma; 0 decimals, plain; 1 decimals, TeX brace groups; 1 decimals, TeX thin-space groups; 1 decimals, comma groups; 1 decimals, dot groups and decimal comma; 1 decimals, plain; 2 decimals, TeX brace groups; 2 decimals, TeX thin-space groups; 2 decimals, comma groups; 2 decimals, dot groups and decimal comma; 2 decimals, plain. Files searched: 481 (excluded: the documents of the revenue-field lanes, which print both figures by construction, this lane's own document and package, and the receipts layer).
 
 Places where one is printed: 70; of them, places where the amount on the other field would print differently at that precision: 48.
 

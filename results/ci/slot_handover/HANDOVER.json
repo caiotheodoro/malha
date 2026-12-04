@@ -1,6 +1,6 @@
 {
  "schema": "malha-slot-handover/1",
- "decision": "D201",
+ "decision": "D203",
  "depends_on_head": false,
  "wave": "w13",
  "what": "the hand-over of the slot and of the final-head rows of the wave, walked in scratch clones at its pushed head (shared objects, results/ci/ checked out, fixed names and dates) by results/ci/slot_handover.py. Nothing in the tree was archived, no test was run, no ref was pushed to a host",

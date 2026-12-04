@@ -693,7 +693,7 @@ def _mutations(b: dict, other_commit: str) -> list[tuple[str, dict]]:
         rows = rows_of(x)
         local(rows)["pytest_environment_set"] = ["PYTEST_ADDOPTS"]
         out.append(("a full local row had a pytest variable set, rows re-hashed", put(x, rows)))
-    # D201: a bundle whose rows are all hosted (the local rows of d1f32ae39 were lost with
+    # D203: a bundle whose rows are all hosted (the local rows of d1f32ae39 were lost with
     # their clones) had no control of its own, and the three above raised on it
     if "hosted" in has and (hosted(rows_of(b)).get("hosted") or {}).get("tiers"):
         x = copy()
@@ -862,7 +862,7 @@ def rehearsal(source: Path = ROOT, collected: str | None = None,
     if block is not None:
         block = {**block, "equal_to_the_case_ids_of": [r["bundle"] for r in recs if
                  r["case_ids_sha256"] == block.get("ids_sha256")]}
-        # D201: the ids were collected in a checkout of block["commit"]; a bundle of another
+        # D203: the ids were collected in a checkout of block["commit"]; a bundle of another
         # commit, or one that holds no case list (hosted rows only), is not compared with
         # them and says so, where it used to be counted as a difference
         of = block.get("commit") or []

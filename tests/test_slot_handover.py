@@ -1,4 +1,4 @@
-"""The hand-over of the slot and of the final-head rows, planned and rehearsed (results/ci/slot_handover.py, D201).
+"""The hand-over of the slot and of the final-head rows, planned and rehearsed (results/ci/slot_handover.py, D203).
 
 The committed record is read as it is and held to the tree. The carry is walked in
 scratch repositories: a bundle leaves a clone under a ref, with no commit, and is read

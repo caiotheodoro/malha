@@ -325,7 +325,7 @@ own clone and neither the store nor a bundle; no command above writes a
 row. The six Makefile targets are in no aggregate gate; `tests/test_final_head_export.py`
 holds the committed store.
 
-### Handing a closed wave over (D201)
+### Handing a closed wave over (D203)
 
 Two things about a closed head need a later commit: its slot is archived before the
 next wave has a record (D190), and the rows about it are stored (D192).

@@ -14849,7 +14849,7 @@ the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
 
-## D201 (wave-14 lane `final-head-row-archival-w13`) — POST HOC: the hand-over of the wave-13 slot and of the rows about its pushed head is planned and rehearsed on scratch clones, and nothing is archived here; the local rows of that head were in two git directories that were removed before any commit could store them and are not stored; the hosted run of that head, read again through the API, is stored as a bundle; a bundle can leave a clone under a ref of its own, with no commit; the rehearsal of D192 raised on a bundle with no local row and is repaired (2026-12-04)
+## D203 (wave-14 lane `final-head-row-archival-w13`) — POST HOC: the hand-over of the wave-13 slot and of the rows about its pushed head is planned and rehearsed on scratch clones, and nothing is archived here; the local rows of that head were in two git directories that were removed before any commit could store them and are not stored; the hosted run of that head, read again through the API, is stored as a bundle; a bundle can leave a clone under a ref of its own, with no commit; the rehearsal of D192 raised on a bundle with no local row and is repaired (2026-12-04)
 
 Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
 no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and

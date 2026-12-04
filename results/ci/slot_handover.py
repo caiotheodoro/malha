@@ -1,4 +1,4 @@
-"""The hand-over of the slot and of the final-head rows of a closed wave, planned and rehearsed (D201).
+"""The hand-over of the slot and of the final-head rows of a closed wave, planned and rehearsed (D203).
 
     uv run python results/ci/slot_handover.py plan                 # what the archive of the open wave needs, in order, and what is done; writes nothing
     uv run python results/ci/slot_handover.py carry-out FILE       # a bundle as a blob under refs/malha/final-head-local/ of this clone; no commit, no branch moves
@@ -512,7 +512,7 @@ def rehearsal(wave: str | None = None, source: Path = ROOT) -> dict:
     held = {Path(p).stem for p in files}
     lost = [{**x, "held_now": x["sha256_16"] in held} for x in LOST if x["commit"] == head]
     return {
-        "schema": SCHEMA, "decision": "D201", "depends_on_head": False, "wave": wave,
+        "schema": SCHEMA, "decision": "D203", "depends_on_head": False, "wave": wave,
         "what": "the hand-over of the slot and of the final-head rows of the wave, walked in "
                 "scratch clones at its pushed head (shared objects, results/ci/ checked out, "
                 "fixed names and dates) by results/ci/slot_handover.py. Nothing in the tree "

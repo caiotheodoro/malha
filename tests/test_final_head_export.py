@@ -268,7 +268,7 @@ def test_the_committed_store_holds_and_its_rehearsal_is_about_it():
         assert r["import"]["as_expected"] and r["gate_after_import"]["refuses"]
         assert r["gate_after_import"]["rows_in_the_git_directory"] == 0
         # one control per rule that can be asked of the bundle: four of any bundle, three
-        # of a local row, three of a hosted row (D201), three of a case list
+        # of a local row, three of a hosted row (D203), three of a case list
         sources = {x["source"] for x in fx.parse_rows(b["rows_file"]["text"])}
         listed = isinstance(b["junit"], dict) and "cases" in b["junit"]
         want = 4 + 3 * ("local" in sources) + 3 * ("hosted" in sources) + 3 * listed
@@ -286,7 +286,7 @@ def test_the_committed_store_holds_and_its_rehearsal_is_about_it():
     assert compared and block["equal_to_the_case_ids_of"] == compared
     assert {r["case_ids_sha256"] for r in rec["bundles"]
             if r["bundle"] in compared} == {block["ids_sha256"]}
-    # D201: a bundle is left out of the comparison only for a reason that can be read
+    # D203: a bundle is left out of the comparison only for a reason that can be read
     # from it: no case list, or rows of another commit than the ids were collected at
     for r in rec["bundles"]:
         if r["bundle"] in block["not_compared"]:
@@ -294,7 +294,7 @@ def test_the_committed_store_holds_and_its_rehearsal_is_about_it():
 
 
 def test_a_bundle_of_hosted_rows_only_has_controls_of_its_own_and_is_rehearsed(tmp_path):
-    """D201: the rehearsal raised on a bundle with no local row, which is what is left of
+    """D203: the rehearsal raised on a bundle with no local row, which is what is left of
     a head whose local rows went with their clones."""
     repo = _repo(tmp_path)
     commit, tree = ft.head_of(repo)

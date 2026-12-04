@@ -1,4 +1,4 @@
-"""Every attempt of a pinned hosted run (results/ci/run_attempts.py, D201).
+"""Every attempt of a pinned hosted run (results/ci/run_attempts.py, D204).
 
 The committed observation is read once unchanged and once per way of hiding an attempt
 that did not end green or of counting it. Unchanged, the reading is the committed

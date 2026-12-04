@@ -682,13 +682,13 @@ ci-final-head-dry-run:  ## D157: every request and every rule of ci-final-head f
 	@uv run python results/ci/final_head_evidence.py fetch --wave $(FINAL_HEAD_WAVE) --dry-run
 
 RUN_ATTEMPTS_WAVE ?= w13
-run-attempts:  ## D201: read every attempt of the pinned hosted run of RUN_ATTEMPTS_WAVE once (the run, each attempt, its jobs with steps and annotations, the artifacts and their receipts) and store it under results/ci/run_attempts/<wave>/; all or nothing, never replaced: refuses an attempt left out, of another commit or not completed, an artifact no single job uploaded, and a green run with a tier that has no receipt from a job that succeeded (needs GITHUB_TOKEN; exit 3 without one, 2 when refused)
+run-attempts:  ## D204: read every attempt of the pinned hosted run of RUN_ATTEMPTS_WAVE once (the run, each attempt, its jobs with steps and annotations, the artifacts and their receipts) and store it under results/ci/run_attempts/<wave>/; all or nothing, never replaced: refuses an attempt left out, of another commit or not completed, an artifact no single job uploaded, and a green run with a tier that has no receipt from a job that succeeded (needs GITHUB_TOKEN; exit 3 without one, 2 when refused)
 	@uv run python results/ci/run_attempts.py fetch --wave $(RUN_ATTEMPTS_WAVE)
 
-run-attempts-dry-run:  ## D201: every request and every rule of run-attempts for RUN_ATTEMPTS_WAVE; writes nothing (needs GITHUB_TOKEN)
+run-attempts-dry-run:  ## D204: every request and every rule of run-attempts for RUN_ATTEMPTS_WAVE; writes nothing (needs GITHUB_TOKEN)
 	@uv run python results/ci/run_attempts.py fetch --wave $(RUN_ATTEMPTS_WAVE) --dry-run
 
-run-attempts-check:  ## D201: every stored attempt record is what its observation and receipts render to: attempts 1..N all present, an attempt that did not conclude success counts as no validation run, a job an attempt lists and did not run is named as carried, an artifact of a job that did not succeed is never counted; a run D145 or D168 stored at a later attempt has a record here and D145 took the counted artifacts; from the stored files and git, no network; never about HEAD
+run-attempts-check:  ## D204: every stored attempt record is what its observation and receipts render to: attempts 1..N all present, an attempt that did not conclude success counts as no validation run, a job an attempt lists and did not run is named as carried, an artifact of a job that did not succeed is never counted; a run D145 or D168 stored at a later attempt has a record here and D145 took the counted artifacts; from the stored files and git, no network; never about HEAD
 	@uv run python results/ci/run_attempts.py check
 
 skip-reconcile:  ## D127: write results/ci/SKIP_RECONCILIATION.{json,md}: every skip of every archived receipt under its declared cause, and why receipts of one content hash skip different tests; about the archive, never HEAD

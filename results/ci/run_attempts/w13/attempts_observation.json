@@ -1,6 +1,6 @@
 {
  "what": "every attempt of one GitHub Actions run as returned by the REST API: the run, each attempt, the jobs of each attempt with their steps and annotations, and the artifacts of the run; trimmed to the keys read by results/ci/run_attempts.py; no actor is stored",
- "decision": "D201",
+ "decision": "D204",
  "repository": "caiotheodoro/malha",
  "workflow_file": ".github/workflows/repro.yml",
  "observed_at_utc": "2026-12-04T02:06:27Z",

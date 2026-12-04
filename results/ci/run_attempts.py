@@ -1,4 +1,4 @@
-"""Every attempt of a pinned hosted run, stored, and which of them validated what (D201).
+"""Every attempt of a pinned hosted run, stored, and which of them validated what (D204).
 
     uv run python results/ci/run_attempts.py fetch --wave w13             # needs GITHUB_TOKEN; one observation, all or nothing
     uv run python results/ci/run_attempts.py fetch --wave w13 --dry-run   # the same requests and rules, nothing written
@@ -85,7 +85,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DECISION = "D201"
+DECISION = "D204"
 
 
 def _load(name: str):

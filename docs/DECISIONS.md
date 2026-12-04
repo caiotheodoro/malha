@@ -14849,7 +14849,7 @@ the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
 
-## D201 (wave-14 lane `cancelled-attempt-hosted-run-record`) — POST HOC: the hosted run of the wave-13 pushed head was run twice under one run id, and both attempts are now stored; the first is cancelled, stays in the record and counts as no validation run; the second concluded success and did not run every tier, which the record says; an artifact of the cancelled job is listed and never counted; a store that reads only the last attempt of a run is checked against this record; no receipt is reconciled and no gate is opened (2026-12-04)
+## D204 (wave-14 lane `cancelled-attempt-hosted-run-record`) — POST HOC: the hosted run of the wave-13 pushed head was run twice under one run id, and both attempts are now stored; the first is cancelled, stays in the record and counts as no validation run; the second concluded success and did not run every tier, which the record says; an artifact of the cancelled job is listed and never counted; a store that reads only the last attempt of a run is checked against this record; no receipt is reconciled and no gate is opened (2026-12-04)
 
 Post hoc, tooling and evidence about a commit that is already closed. No
 frozen file is edited: nothing under `src/`, no `PRE-REGISTRATION*.md`,

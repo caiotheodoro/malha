@@ -14849,7 +14849,7 @@ the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
 
-## D201 (wave-14 lane `revenue-field-deepening-census-fix`) — POST HOC: the census of D197 no longer counts prose under `results/ci/`, which the closing order writes after every lane check; that prose is still read and fails the check if it names the revenue or prints an amount; the census is taken again by a tier the suite runs; the report is rebuilt (2026-12-04)
+## D205 (wave-14 lane `revenue-field-deepening-census-fix`) — POST HOC: the census of D197 no longer counts prose under `results/ci/`, which the closing order writes after every lane check; that prose is still read and fails the check if it names the revenue or prints an amount; the census is taken again by a tier the suite runs; the report is rebuilt (2026-12-04)
 
 **Status.** Post hoc, exploratory, not registered. No registered number,
 committed row, frozen file, sealed input or protocol-hashed file changes. No

@@ -14848,3 +14848,89 @@ Reversal clause: revert the merge commits of the lanes in reverse order and
 the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
+
+## D201 (wave-14 lane `cancelled-attempt-hosted-run-record`) — POST HOC: the hosted run of the wave-13 pushed head was run twice under one run id, and both attempts are now stored; the first is cancelled, stays in the record and counts as no validation run; the second concluded success and did not run every tier, which the record says; an artifact of the cancelled job is listed and never counted; a store that reads only the last attempt of a run is checked against this record; no receipt is reconciled and no gate is opened (2026-12-04)
+
+Post hoc, tooling and evidence about a commit that is already closed. No
+frozen file is edited: nothing under `src/`, no `PRE-REGISTRATION*.md`,
+`CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no sealed result input. No
+episode is run or rescored, and no registered point, interval, decision or
+status changes. Every path added is under `results/ci/` or `tests/`, or is
+the Makefile or this file. Counts and times are not repeated here; they are
+in `results/ci/run_attempts/w13/RUN_ATTEMPTS.json` and its rendering.
+
+- **What it answers.** The wave-13 verifier report, not blocking, 4: the
+  cancelled first attempt of run 47219036052 of `d1f32ae39` was told only
+  in the integrator's report outside the tree. The REST path of a run
+  answers with its last attempt, so the stores of D145 and D168 keep a
+  conclusion and a bare attempt number, and a run that was green once
+  cannot be told from a run that was run until it was green.
+- **What is stored.** `results/ci/run_attempts.py fetch` read, once, the
+  run, each attempt from the first to the last, the jobs of each attempt
+  with their steps and annotations, the artifacts of the run and the bytes
+  of each artifact. It wrote the observation trimmed to the keys it reads,
+  the validation receipt of each artifact that holds one, byte for byte,
+  and the reading of those files (`RUN_ATTEMPTS.json`, `.md`). All or
+  nothing; an observation is made once and not replaced. No actor is
+  stored: who started, stopped or re-ran an attempt is not in the tree.
+- **The rule for counting.** An attempt counts as a validation run only
+  when it is completed, concluded `success` and each of its jobs concluded
+  `success`. The first attempt of this run concluded `cancelled` and counts
+  as none. It is listed with its jobs, the step that was cancelled, and the
+  annotations of the cancelled job in the API's own words; the job's time
+  limit is read from the workflow file at the commit and compared with the
+  time the job took. No cause is typed.
+- **What the reading found beyond the report.** The second attempt ran only
+  the job that had not succeeded. It lists the other job with the times of
+  its first execution, and the script calls such a job `carried` and names
+  the one earlier job it is the copy of. The extended-tier receipt of this
+  head is therefore the one a job uploaded during the cancelled attempt:
+  the job concluded `success` and its receipt is green, the attempt it ran
+  in is not a validation run, and no attempt that counts ran that tier. The
+  record states this per tier and in a field of its own; "success on
+  attempt 2" is true of the run and is not the statement that attempt 2
+  validated both tiers.
+- **Two artifacts of one name.** The cancelled job uploaded an artifact
+  with the name of the full-tier receipt and no receipt in it. An artifact
+  is credited to the one executed job of its tier whose time span holds the
+  artifact's creation time; a receipt counts only when that job concluded
+  `success` and the receipt is green, names the commit and is about its
+  contents. `final_head_evidence.py` takes the first artifact the API lists
+  under a name; that script is not edited here. `run_attempts.py check`
+  compares what D145 stores for a wave with the artifacts counted here, by
+  digest, once D145 has stored the run.
+- **Negative controls** (`tests/test_run_attempts.py`, on changed copies of
+  the committed observation). Against hiding: an attempt left out, the run
+  renumbered to one attempt, the cancelled job left out, its artifact left
+  out, a rendering without the first attempt, a run that D145 or D168
+  stored at a later attempt with no record here. Against counting: every
+  conclusion other than `success`, the cancelled attempt relabelled, a
+  record edited to list it as counted, a green receipt placed in the
+  cancelled job's artifact, the only receipt of a tier credited to the
+  cancelled job, a carried job passed off as run again, a D145 store that
+  took the cancelled job's artifact or read another attempt. The replay of
+  `fetch` through a double of the API stores the committed observation and
+  asks for every attempt.
+- **Limits.** The record is a reading of what the API answered once, and
+  an observation edited consistently in every field would read as
+  consistent; the digests of the artifacts are the API's and can be asked
+  for again while the artifacts are kept. The API lists steps of the
+  second attempt's executed job as not completed although the job is
+  `success`; the record says the step list is not final and reads the job's
+  conclusion and its receipt. The same answer would make
+  `final_head_evidence.py fetch` refuse this run under its rule on step
+  conclusions; that rule is not weakened here, and how wave 13's pushed
+  head is stored under D145 is the integration's choice. Crediting an
+  artifact by time span rests on the API's clocks. Wave 13 is pinned in no
+  D145 or D168 table in this tree, so the comparison with those stores is
+  held by tests on doubles and runs for real once a pin exists. The three
+  Makefile targets are in no aggregate gate; the test file is in the suite.
+  This lane ran that test file and the static gates it names in its report,
+  not the whole suite.
+
+Reversal clause: delete `results/ci/run_attempts.py`,
+`results/ci/run_attempts/`, `tests/test_run_attempts.py` and the three
+`run-attempts` targets of the Makefile. No other program reads these
+files and no gate depends on them. The cancelled attempt is then again in
+no tracked file. A change under `tests/` or to the Makefile restarts the
+D107 order.

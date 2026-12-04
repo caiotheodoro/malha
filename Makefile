@@ -25,6 +25,7 @@
         lane-check-tier lane-check-tier-closed lane-check-tier-plan lane-check-tier-probe lane-check-tier-experiment \
         lane-check-tier-controls lane-check-tier-build lane-check-tier-check \
         h5-first-read-wording h5-first-read-wording-check \
+        h5-wording-qualification h5-wording-qualification-check \
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         slot-tier slot-guard-check slot-guard-reach \
@@ -650,6 +651,12 @@ h5-first-read-wording:  ## D206 (wave-13 verifier, non-blocking 2): write result
 
 h5-first-read-wording-check:  ## D206: write nothing; fails when a derived clause is absent, when a word of direction stands outside a derived clause in either passage, when the v2.2 line does not carry the figures of the two unresolved slices, or when the record is not current (also in the test suite)
 	@uv run python scripts/h5_first_read_wording.py check
+
+h5-wording-qualification:  ## D207: rebuild the record of the "date format, not wording" sentences of the paper, the blog, README.md, llms.txt and docs/HANDOFF.md and of what qualifies each (post hoc; fields of the committed H5 split and cross); writes results/audit/h5_wording_qualification/AUDIT.json and AUDIT.md, no network
+	uv run python scripts/h5_wording_qualification.py build --write
+
+h5-wording-qualification-check:  ## D207: write nothing; fails on such a sentence in no listed anchor, on a listed sentence or qualifier that is gone, misplaced or typed with a figure, on a clause the artifacts no longer say, on a paper/malha.pdf without the qualification (read when pdftotext is present), and on a record that is not its rendering (also in the test suite)
+	@uv run python scripts/h5_wording_qualification.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
 	@uv run python scripts/release_record_ledger.py status

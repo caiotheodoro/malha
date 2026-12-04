@@ -134,7 +134,7 @@
 \author{Caio Theodoro\qquad Matheus Theodoro\\
 \small Avenza Cloud (\texttt{avenza.cloud})\\
 \small \href{https://orcid.org/0009-0005-7343-981X}{ORCID 0009-0005-7343-981X} (C.T.)\quad\href{https://orcid.org/0009-0001-4061-4117}{ORCID 0009-0001-4061-4117} (M.T.)}
-\date{First version 25 November 2026; corrected draft 30 November 2026; post hoc sections added until 2 December 2026}
+\date{First version 25 November 2026; corrected draft 30 November 2026; post hoc sections added until 4 December 2026}
 
 \begin{document}
 \maketitle
@@ -208,7 +208,11 @@ date rule after the fact finds all \vphDateTolDefects{} of those defects and giv
 the same \vphDateTolDelta{} \vphDateTolCI{} (post hoc, \vphDateTolVerdict{}). A rule that opens no
 scan finds them too: flagging the last two delivery slips of every world by file
 name finds all \vppTwoTP{} at \vppTwoFP{} false positives, and the floor with it reads
-\vppTwoDelta{} \vppTwoCI{} against the agent (post hoc, \vppTwoVerdict{}). The slice therefore does not show
+\vppTwoDelta{} \vppTwoCI{} against the agent (post hoc, \vppTwoVerdict{}). That split by class is of the mean
+and is not a finding that the wording did nothing to the floor: credited with the
+recall it had on the semantic classes under the original wording, an assumed
+reference level and not an arm that ran, the floor leaves the registered margin
+unresolved with the stamp as it ran (post hoc, \S\ref{sec:v22}). The slice therefore does not show
 that the agent reads meaning the rules miss; a rule written against the new lexicon
 recovers all of these defects. malha does \emph{not} show agents exceeding strong deterministic
 automation; on these synthetic worlds scan noise breaks the reading step, and
@@ -275,13 +279,15 @@ result as it stands: the status of each is stated where it is reported.
   cheapest pipeline measured is the vision model used as a page transcriber in front
   of the same deterministic rules. On a slice whose wording the frozen keyword lists
   do not cover, the registered contrast favours the text agent
-  (\vttHfiveDelta{} BRL \vttHfiveCI{} against the strong floor), but the margin is a
-  date format the floor's stamp pattern does not parse; on the semantically reworded
+  (\vttHfiveDelta{} BRL \vttHfiveCI{} against the strong floor), but the margin, split by
+  class on the mean, is a date format the floor's stamp pattern does not parse; on the semantically reworded
   classes the agent finds \vttHfiveSemTP{} of \vttHfiveSemN{} defects and, without
   the date-format class, is not cheaper (\vttHfiveNoSurfDelta{}
   \vttHfiveNoSurfCI{}, post hoc); against a floor that parses that format, run
   post hoc, the registered direction is not resolved
-  (\vphDateTolDelta{} \vphDateTolCI{}). The oracle guard of this study failed, so every one of these
+  (\vphDateTolDelta{} \vphDateTolCI{}), and neither is it against the frozen floor
+  credited with the semantic recall it had before the rewording, an assumed
+  reference level and not an arm that ran. The oracle guard of this study failed, so every one of these
   readings is exploratory.
 \item \textbf{Why 8B imitation and bounded local RL still fail (\S\ref{sec:trainability}).}
   Supervised fine-tuning on verified traces produces format-perfect policies that emit
@@ -1361,7 +1367,7 @@ in v2.2, on the legacy locked pool, by scan-noise regime, with paired contrasts 
 \label{tab:v22legacy}
 \end{table}
 
-\paragraph{The subtle-wording slice: H5 is supported as registered, and the margin is a date format.}
+\paragraph{The subtle-wording slice: H5 is supported as registered, and the margin, split by class, is a date format.}
 Section~\ref{sec:limitations} notes that the strong floor may overstate what
 deterministic rules achieve when injected defects carry overt narration. The subtle
 slice keeps the taxonomy and pricing and rewords the evidence of four classes so
@@ -1643,6 +1649,24 @@ known, the tolerant floor was written by someone who had seen the format, the
 comparison across wordings is unpaired, a count is not a registered endpoint, and
 no false positive was audited by hand.
 
+\emph{The parser is not the only thing the margin rests on (post hoc, D183).} The
+rewording changed two things for the frozen floor at once: the format of the
+delivery stamp, and the wording of the three semantic classes, on which the floor
+found every defect under the original wording and finds none here. Crossed, the
+two add up with no interaction. With the date parser alone the registered margin is
+not resolved, which is the tolerant floor above; with the stamp as it ran and the
+floor credited with the semantic recall it had under the original wording, no false
+positive added, it is not resolved either; with both it reads against the agent.
+The credited level is an assumed reference level, not an arm that ran: no rule
+repaired for the new wording exists in the tree, and whether the agent has an
+advantage over one is not measured. So ``the margin is a date format'', ``the
+floor's pattern stops matching'' and ``more than all of it'' in the paragraphs
+above are the split of the mean by class, not a finding that the wording did
+nothing to the floor. Not a registered reading, one cell, one agent arm. No
+figure of the cross is typed in this paper; they are generated in
+\path{results/v22_h5_interaction/SUMMARY.md} by
+\path{scripts/posthoc_h5_interaction.py}.
+
 \begin{table}[!htb]
 \centering\footnotesize
 \vtwotwotable[L{95pt}L{60pt}rrR{28pt}R{28pt}R{28pt}R{28pt}R{45pt}rr]{tables/v22_h5_classes}{H5 by defect class: exposure, true and false positives of
@@ -1766,7 +1790,7 @@ regenerated pool the pixel agent and the hybrid were run under
 so the v2.1 clean-to-noisy degradation comparison can be re-checked for the text
 agent alone. On the subtle slice only the text agent under \texttt{clean} was run.
 The H5 reading rests on 30 worlds, on a false-positive count that was not audited by
-hand, and on rules frozen before the subtle wording was written; its margin comes
+hand, and on rules frozen before the subtle wording was written; its margin, split by class on the mean, comes
 from the date-format class, and the contrast without that class, the split by
 world and the semantic-class slice are post hoc (D058). No floor with a second date
 pattern was registered; the one run afterwards (D065) was written knowing the format,
@@ -1935,7 +1959,8 @@ None of this is confirmatory. The v2.2 oracle guard failed and it tested one
 flash-class model with one prompt. The one hypothesis about evidence the rules were
 not written against is supported as registered (\vttHfiveDelta{} BRL
 \vttHfiveCI{} on \vttHfiveN{} worlds, at \vttHfiveAgentFP{} false positives to the
-floor's \vttHfiveFloorFP{}), and it does not show what its name suggests. The whole
+floor's \vttHfiveFloorFP{}), and it does not show what its name suggests. Split by
+class on the mean, the whole
 margin is a delivery-stamp date format that the floor's pattern does not parse; on
 the semantically reworded classes the agent finds \vttHfiveSemTP{} of
 \vttHfiveSemN{} defects, and without the date-format class the contrast is
@@ -1943,6 +1968,9 @@ the semantically reworded classes the agent finds \vttHfiveSemTP{} of
 format-tolerant date rule after the fact measures the same \vphDateTolDelta{}
 \vphDateTolCI{}, \vphDateTolVerdict{} (post hoc), and a guess on the last two
 delivery slips that opens no scan leaves it at \vppTwoDelta{} \vppTwoCI{} (post hoc).
+The rewording also took the floor's recall on the semantic classes from every defect
+to none, and credited with that recall, an assumed reference level and not an arm
+that ran, the floor leaves the margin unresolved with the stamp as it ran (post hoc).
 Both means in an agent arm's favour also lean on a price that is not the statute's:
 with the substantive principal taken as a tax on the document value instead of the
 value itself, the H1 mean changes sign below about \vtbHoneSignPct{}\% and reads
@@ -2139,7 +2167,10 @@ this paper does not use: a post hoc audit of generator texture, the diagnosis of
 legacy gate failure, a backtest of the cost estimates for the unmeasured cells,
 evidence sheets for the hand audit that is still not done, and release packaging.
 D073 replaces the tag statement of this appendix with what the tag audit observed,
-and D077 records how these were merged. D086 is post hoc: a rule that opens no scan,
+and D077 records how these were merged. D183 is post hoc: the date repair of D065
+crossed with a semantic reference level that is assumed and is not an arm, which
+makes ``a date format, not a meaning'' a split of the mean by class
+(\S\ref{sec:v22}). D086 is post hoc: a rule that opens no scan,
 scored on the delivery-cutoff class (\S\ref{sec:v22}). The per-world counts, the replication table in \S\ref{sec:v22} and
 Tables~\ref{tab:v22floormatrix}--\ref{tab:v22costdetail} are not part of the
 registered analysis.

@@ -1,0 +1,188 @@
+{
+ "schema": "malha-slot-handover/1",
+ "decision": "D201",
+ "depends_on_head": false,
+ "wave": "w13",
+ "what": "the hand-over of the slot and of the final-head rows of the wave, walked in scratch clones at its pushed head (shared objects, results/ci/ checked out, fixed names and dates) by results/ci/slot_handover.py. Nothing in the tree was archived, no test was run, no ref was pushed to a host",
+ "pushed_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+ "receipts_were_run_on": "2f202d1a53289e0239cdbecf6a88aedb70e7ad91",
+ "pushed_head_differs_from_it_under_results_ci_only": true,
+ "proposal_problems": [],
+ "archive": {
+  "wave": "w13",
+  "at": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+  "table_entry": {
+   "branch": "hillclimb/w13-integrated-malha",
+   "integrated_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+   "slot_commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+   "files": [
+    "validation_receipt.json",
+    "github_actions_receipt.json",
+    "github_actions_full_receipt.json",
+    "github_observation.json",
+    "fresh_clone_run.json"
+   ],
+   "gap_closed_by": null
+  },
+  "steps": [
+   {
+    "step": "archive while the tree holds W14_CLOSING.md",
+    "expected_exit": 2,
+    "exit": 2,
+    "as_expected": true,
+    "said": "slot transition: refused - W14_CLOSING.md exist(s): a wave is archived before a record of a later wave exists, and an archive made afterwards is not added",
+    "nothing_written": true
+   },
+   {
+    "step": "archive from a slot commit that does not hold the wave's record",
+    "expected_exit": 2,
+    "exit": 2,
+    "as_expected": true,
+    "said": "slot transition: refused - 62cec51bc672 holds no results/ci/W13_CLOSING.md: the slot commit of a wave is a commit that holds its record",
+    "nothing_written": true
+   },
+   {
+    "step": "archive over a destination that holds other bytes",
+    "expected_exit": 2,
+    "exit": 2,
+    "as_expected": true,
+    "said": "slot transition: refused - w13/validation_receipt.json exists with other bytes: an archived file is never rewritten",
+    "nothing_else_written": true
+   },
+   {
+    "step": "archive",
+    "expected_exit": 0,
+    "exit": 0,
+    "as_expected": true,
+    "said": null,
+    "files": 5,
+    "each_is_the_blob_of_the_pushed_head": true,
+    "stored_run_of_the_pushed_head_copied": null
+   },
+   {
+    "step": "archive again",
+    "expected_exit": 0,
+    "exit": 0,
+    "as_expected": true,
+    "said": null,
+    "tree_unchanged": true
+   },
+   {
+    "step": "archive after the slot was overwritten (from the objects of the pushed head)",
+    "expected_exit": 0,
+    "exit": 0,
+    "as_expected": true,
+    "said": null
+   },
+   {
+    "step": "archive after the record of the next wave was committed",
+    "expected_exit": 2,
+    "exit": 2,
+    "as_expected": true,
+    "said": "slot transition: refused - W14_CLOSING.md exist(s): a wave is archived before a record of a later wave exists, and an archive made afterwards is not added"
+   }
+  ],
+  "in_order": {
+   "archive_commit": "e0b007ebb3d6105ffdfa94ef9b7e8e9c3df5090d",
+   "slot_commit_is_an_ancestor_of_it": true,
+   "every_file_is_the_blob_of_the_slot_commit": true,
+   "copied_in_place_from_an_unchanged_slot": true,
+   "own_record_in_the_tree_of_the_archive_commit": true,
+   "records_of_later_waves_in_the_tree_of_the_archive_commit": [],
+   "holds": true,
+   "what_does_not_hold": [],
+   "archive_commit_changes_results_ci_only": true
+  },
+  "receipts_left_in_the_slot_are_refused_as_the_next_wave_s": {
+   "validation_receipt.json": true,
+   "github_actions_receipt.json": true,
+   "github_actions_full_receipt.json": true
+  },
+  "gate_of_the_scratch_tree_refuses": true,
+  "gate_first_refusal": "results/ci/validation_receipt.json: its bytes are those of `results/ci/w13/validation_receipt.json`: a stored receipt moved or left in the slot, not a run of the open wave",
+  "reconstructed_after_the_slot_was_overwritten": {
+   "archive_commit": "aab73b830db7e4e90be806433135d8398f2602c6",
+   "slot_commit_is_an_ancestor_of_it": true,
+   "every_file_is_the_blob_of_the_slot_commit": true,
+   "copied_in_place_from_an_unchanged_slot": false,
+   "own_record_in_the_tree_of_the_archive_commit": true,
+   "records_of_later_waves_in_the_tree_of_the_archive_commit": [],
+   "holds": false,
+   "what_does_not_hold": [
+    "w13: the slot no longer held the archived blobs when the archive was committed; the copy was reconstructed from history"
+   ]
+  },
+  "placed_after_the_record_of_the_next_wave": {
+   "archive_commit": "5902f6e24a365e400d7fd3b60988076c9bba6a6c",
+   "slot_commit_is_an_ancestor_of_it": true,
+   "every_file_is_the_blob_of_the_slot_commit": true,
+   "copied_in_place_from_an_unchanged_slot": true,
+   "own_record_in_the_tree_of_the_archive_commit": true,
+   "records_of_later_waves_in_the_tree_of_the_archive_commit": [
+    "W14_CLOSING.md"
+   ],
+   "holds": false,
+   "what_does_not_hold": [
+    "w13: W14_CLOSING.md existed when the archive was committed"
+   ],
+   "gate_names_the_record": true
+  },
+  "all_as_expected": true
+ },
+ "carried_bundles": [
+  {
+   "bundle": "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
+   "sha256": "b92a4bb4787a2cc9f7c2a4a5963be87372d0d6f1bc469cccf8b45697c3c23d90",
+   "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+   "ref": "refs/malha/final-head-local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9",
+   "carry_out": {
+    "exit": 0,
+    "head_of_the_clone_unchanged": true,
+    "tree_of_the_clone_clean": true
+   },
+   "remote_holds": {
+    "refs": 2,
+    "branches": 0
+   },
+   "carry_in": {
+    "refs_read": 2,
+    "the_bundle": {
+     "problems": [],
+     "verdict": "green",
+     "bytes_equal": true
+    },
+    "control_a_ref_whose_blob_is_not_its_name": {
+     "refused": true,
+     "first_refusal": "the blob is not the bytes the ref is named by"
+    }
+   },
+   "store_in_the_reader": {
+    "exit_with_the_refused_ref_present": 2,
+    "stored": true,
+    "nothing_stored_for_the_refused_ref": true,
+    "check_before_the_commit": 0,
+    "check_after_the_commit": 0
+   },
+   "gate_of_the_reader_stays_shut": true,
+   "all_as_expected": true
+  }
+ ],
+ "named_and_held_by_no_file": [
+  {
+   "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+   "sha256_16": "3bbc2346d9bef05e",
+   "of": "the wave-13 verifier's clone (a local run of the whole suite)",
+   "named_by": "the wave-13 verifier report, not blocking, 6",
+   "held_now": false
+  },
+  {
+   "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+   "sha256_16": "df6adcc6dcb064c0",
+   "of": "the wave-13 integrator's clone, exported before its hosted row was appended",
+   "named_by": "a listing of that clone's git directory by this lane",
+   "held_now": false
+  }
+ ],
+ "what_is_typed": "the pushed head, and the names under `named_and_held_by_no_file` with who named them; every other value is recomputed",
+ "all_as_expected": true
+}

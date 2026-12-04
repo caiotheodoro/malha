@@ -325,6 +325,27 @@ own clone and neither the store nor a bundle; no command above writes a
 row. The six Makefile targets are in no aggregate gate; `tests/test_final_head_export.py`
 holds the committed store.
 
+### Handing a closed wave over (D201)
+
+Two things about a closed head need a later commit: its slot is archived before the
+next wave has a record (D190), and the rows about it are stored (D192).
+`results/ci/slot_handover.py` does neither in the tree.
+
+- `make slot-handover-plan` prints the steps in the order they are committed, which of
+  them hold in the tree read, the entry for `receipt_index.ARCHIVE` as git gives it, and
+  the bundles that were named and are held by no file. It writes nothing.
+- `make slot-handover-rehearsal` walks the archive in scratch clones at the pushed head,
+  with each wrong order, and writes `results/ci/slot_handover/`; `-check` reruns it.
+- `make final-head-carry-out BUNDLE=<file>` puts a bundle under
+  `refs/malha/final-head-local/` of the clone, so it can be pushed with no commit and no
+  branch moved; `make final-head-carry-in` reads such refs in another clone and, with
+  `STORE=1`, stores them. Whether a host accepts the ref was not observed.
+
+The local rows of the wave-13 head were in two git directories that were removed before
+a commit stored them; the generated note under `results/ci/slot_handover/` names them.
+What is stored for that head is its hosted run, read again through the API. None of the
+five targets is in an aggregate gate.
+
 ## Reading a skip count (D127)
 
 Two receipts of one content hash can record different numbers of skipped

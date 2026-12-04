@@ -1,0 +1,278 @@
+"""The container route of the pool check: its preflight, its refusals and its
+receipts (D201).
+
+Everything here is offline: `docker` is a shell script written into tmp_path,
+no image is built and no container is started. The tracked container receipt
+is read as a file; the run that wrote it is not repeated."""
+from __future__ import annotations
+
+import copy
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts" / "repro_pool_container.py"
+
+
+def _load(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+C = _load("repro_pool_container_t", SCRIPT)
+E = C._env_module()
+
+
+# ------------------------------------------------------------- the preflight
+
+def test_every_host_verdict_has_a_control_and_gets_it(tmp_path):
+    cases = C.control_cases(tmp_path)
+    assert {want for *_x, want in cases} == set(C.VERDICTS)
+    for name, env, state, want in cases:
+        p = C.preflight(env, state)
+        assert p["verdict"] == want, name
+        assert p["ready"] is (want == "ready"), name
+
+
+def test_a_build_needs_no_image_and_is_still_refused_without_docker(tmp_path):
+    cases = {name: (env, state) for name, env, state, _w in C.control_cases(tmp_path)}
+    env, state = cases["a daemon without an image of this commit"]
+    assert C.preflight(env, state, for_build=True)["verdict"] == "ready"
+    for name in ("no docker on PATH", "docker without a daemon", "a tracked file changed"):
+        env, state = cases[name]
+        p = C.preflight(env, state, for_build=True)
+        assert p["verdict"] in C.BUILD_BLOCKERS and not p["ready"], name
+
+
+def test_the_commands_name_the_commit_and_cut_the_network():
+    s = C.control_state()
+    build = C.build_argv(s)
+    assert build[:4] == ["docker", "build", "-f", C.DOCKERFILE_REL] and build[-1] == "-"
+    for k, v in C.want_labels(s).items():
+        assert f"{k}={v}" in build
+    run = C.run_argv(s, cpus=2, workers=2, shown=True)
+    assert run[run.index("--network") + 1] == "none"
+    assert any(x.endswith("/.git:ro") for x in run)  # the clone's .git, read-only
+    assert f"MALHA_EXPECT_COMMIT={s['commit']}" in run and C.image_tag(s["commit"]) in run
+    shared = C.run_argv({**s, "alternates": ["/srv/store/objects"]}, cpus=2, workers=2)
+    assert "/srv/store/objects:/srv/store/objects:ro" in shared
+    # inside, the pool check runs only behind the comparison with the commit
+    inner = C.INNER
+    assert inner.index("MALHA_EXPECT_COMMIT") < inner.index("make repro-pool-receipt")
+    assert "push" not in inner and "curl" not in inner
+
+
+# ---------------------------------------------------------------- receipts
+
+def _report(n=12, match=12):
+    version = min({b for v in E.manifest_builds().values() for b in v})
+    return {"worlds_regenerated": n, "worlds_matching": match, "all_selected_match": n == match,
+            "covers_all_selected_slices_in_full": False,
+            "mismatches": [] if n == match else [{"slice": "subtle", "world": "x"}],
+            "tesseract_version": version}
+
+
+def _inner(tmp_path, state, report=None, exit_code=0):
+    case = next(c for c in E.control_cases(tmp_path) if c[2] == "manifest_build")
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GITHUB_")}
+    r = E.build_receipt(E.probe(case[1]), ["--sample"], exit_code,
+                        _report() if report is None else report, env)
+    r["git_commit"], r["git_dirty_generator"] = state["commit"], False
+    r["probe"]["observation"]["source"] = "pinned_install"
+    return r
+
+
+def _ready(tmp_path):
+    name, env, state, _w = C.control_cases(tmp_path)[-1]
+    assert name == "an image of this commit"
+    return state, C.preflight(env, state)
+
+
+def _left(state, inner, **inside):
+    return {"created": True, "container_exit_code": 0, "inner_receipt": inner,
+            "in_container": {"commit": state["commit"], "tracked_status": "",
+                             "status_exit": "0", "git_stderr": "", "uv": "uv 0", "os": "x",
+                             "text_layout": {"pillow": "0", "raqm": True, "fribidi": "1"},
+                             "pool_check_refused_by_image": False,
+                             "make_exit": 0 if inner else None, **inside}}
+
+
+def _reproduced(tmp_path):
+    state, p = _ready(tmp_path)
+    return C.build_receipt(state, p, _left(state, _inner(tmp_path, state)), cpus=2, workers=2)
+
+
+def test_a_reproduction_in_the_container_reads_as_a_local_sample(tmp_path):
+    r = _reproduced(tmp_path)
+    assert r["outcome"] == "reproduced_sample" and not C.receipt_problems(r)
+    assert r["runner"] == {"kind": "local", "container": "docker", "github": None}
+    assert "not a hosted runner" in r["reading"] and "not all of" in r["reading"]
+    assert r["run"]["network"] == "none" and r["image"]["base_pinned_by_digest"] is True
+    text = json.dumps(r)
+    assert "/home/" not in text and "/Users/" not in text
+
+
+def test_refusals_are_receipts_and_none_is_a_reproduction(tmp_path):
+    cases = C.control_cases(tmp_path)
+    for name, env, state, want in cases:
+        if want in ("ready", "no_commit"):
+            continue
+        r = C.build_receipt(state, C.preflight(env, state), None, cpus=2, workers=2)
+        assert r["outcome"] == "refused_host" and r["run"] is None, name
+        assert r["inner_receipt"] is None and "not a reproduction" in r["reading"], name
+        forged = {**r, "outcome": "reproduced_sample",
+                  "reading": C.OUTCOMES["reproduced_sample"]}
+        assert C.receipt_problems(forged), name
+    state, p = _ready(tmp_path)
+    left = _left(state, None, tracked_status="M Makefile", pool_check_refused_by_image=True)
+    r = C.build_receipt(state, p, left, cpus=2, workers=2)
+    assert r["outcome"] == "refused_image" and not C.receipt_problems(r)
+    r["inner_receipt"] = _inner(tmp_path, state)
+    assert C.receipt_problems(r)
+    # the Tesseract inside refused, a hash differed, the container left nothing
+    refused = E.build_receipt(E.probe(E.control_cases(tmp_path)[3][1]), ["--sample"], None, None,
+                              {})
+    refused["git_commit"], refused["git_dirty_generator"] = state["commit"], False
+    r = C.build_receipt(state, p, _left(state, refused, make_exit=2), cpus=2, workers=2)
+    assert r["outcome"] == "refused_environment" and not C.receipt_problems(r)
+    bad = _inner(tmp_path, state, report=_report(12, 11), exit_code=1)
+    r = C.build_receipt(state, p, _left(state, bad, make_exit=2), cpus=2, workers=2)
+    assert r["outcome"] == "mismatch" and not C.receipt_problems(r)
+    r = C.build_receipt(state, p, _left(state, None), cpus=2, workers=2)
+    assert r["outcome"] == "error" and not C.receipt_problems(r)
+
+
+TAMPERINGS = [
+    ("a hosted runner", lambda r: r["runner"].update(kind="github-actions")),
+    ("the network left on", lambda r: r["run"].update(network="bridge")),
+    ("a command without --network none",
+     lambda r: r["run"].update(argv=[x for x in r["run"]["argv"] if x != "none"])),
+    ("an image of another commit", lambda r: r["image"]["labels"].update(
+        {"malha.commit": "a" * 40})),
+    ("an image of another Dockerfile", lambda r: r["image"].update(dockerfile_sha256="a" * 64)),
+    ("a base said to be pinned and named by tag", lambda r: r["image"].update(
+        base_image="ubuntu:24.04")),
+    ("no image", lambda r: r.update(image=None)),
+    ("another commit inside", lambda r: r["run"]["in_container"].update(commit="a" * 40)),
+    ("changed files inside", lambda r: r["run"]["in_container"].update(
+        tracked_status="M src/malha/forge/scans.py")),
+    ("an in-container refusal left in", lambda r: r["run"]["in_container"].update(
+        pool_check_refused_by_image=True)),
+    ("Pillow without Raqm", lambda r: r["run"]["in_container"]["text_layout"].update(raqm=False)),
+    ("no reading of the text layout", lambda r: r["run"]["in_container"].update(
+        text_layout=None)),
+    ("make did not exit 0", lambda r: r["run"]["in_container"].update(make_exit=2)),
+    ("another program inside", lambda r: r["run"].update(inner_program_sha256="a" * 64)),
+    ("no inner receipt", lambda r: r.update(inner_receipt=None)),
+    ("the inner receipt of another commit", lambda r: r["inner_receipt"].update(
+        git_commit="a" * 40)),
+    ("the inner receipt with changed generator files", lambda r: r["inner_receipt"].update(
+        git_dirty_generator=True)),
+    ("the inner receipt's worlds rewritten", lambda r: r["inner_receipt"]["pool_check"][
+        "report"].update(worlds_matching=11)),
+    ("a Tesseract from PATH", lambda r: r["inner_receipt"]["probe"]["observation"].update(
+        source="path")),
+    ("an inner mismatch under a reproduction", lambda r: r["inner_receipt"].update(
+        outcome="mismatch", reading=E.OUTCOMES["mismatch"])),
+    ("a sample presented as the whole pool", lambda r: r.update(outcome="reproduced_full")),
+    ("the reading of another outcome", lambda r: r.update(reading=C.OUTCOMES["mismatch"])),
+    ("a host refusal with a run", lambda r: r["preflight"].update(
+        verdict="no_image", ready=False)),
+    ("no commit", lambda r: r.update(git_commit="")),
+]
+
+
+@pytest.mark.parametrize("name,change", TAMPERINGS, ids=[n for n, _ in TAMPERINGS])
+def test_a_tampered_reproduction_is_rejected(tmp_path, name, change):
+    r = _reproduced(tmp_path)
+    assert not C.receipt_problems(r)
+    change(r)
+    assert C.receipt_problems(r), name
+
+
+# ----------------------------------------------------- the commands, end to end
+
+def _cli(args, env, tmp_path):
+    return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True,
+                          check=False, cwd=ROOT, env={**env, "HOME": str(tmp_path)})
+
+
+def _logged_docker(tmp_path, **kw):
+    calls = tmp_path / "calls.log"
+    C.fake_docker(tmp_path / "bin" / "docker", calls=calls, **kw)
+    return {"PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin"}, calls
+
+
+def _started(calls: Path) -> list[str]:
+    seen = calls.read_text().splitlines() if calls.exists() else []
+    return [c for c in seen if c.split(" ")[0] in ("build", "create", "start", "run", "cp", "rm")]
+
+
+def test_plan_calls_no_docker_and_writes_nothing(tmp_path):
+    env, calls = _logged_docker(tmp_path)
+    r = _cli(["plan"], env, tmp_path)
+    assert r.returncode == 0, r.stderr
+    assert "--network none" in r.stdout and "git archive --format=tar" in r.stdout
+    assert "plan only" in r.stdout and not calls.exists()
+
+
+def test_run_and_build_on_a_host_without_an_image_start_nothing(tmp_path):
+    env, calls = _logged_docker(tmp_path)  # a daemon, no image
+    out = tmp_path / "receipt.json"
+    r = _cli(["run", "--out", str(out)], env, tmp_path)
+    assert r.returncode == C.EXIT_REFUSED and "REFUSED" in r.stderr
+    receipt = json.loads(out.read_text())
+    # a clone with uncommitted work is refused one step earlier; both are host refusals
+    assert receipt["preflight"]["verdict"] in ("no_image", "tracked_files_differ")
+    assert receipt["outcome"] == "refused_host" and receipt["inner_receipt"] is None
+    assert not _started(calls)
+    c = _cli(["check", "--receipt", str(out)], env, tmp_path)
+    assert c.returncode == 0 and "outcome refused_host" in c.stdout
+    receipt["outcome"], receipt["reading"] = "reproduced_sample", C.OUTCOMES["reproduced_sample"]
+    out.write_text(json.dumps(receipt))
+    c = _cli(["check", "--receipt", str(out)], env, tmp_path)
+    assert c.returncode == 1 and "the host was refused" in c.stderr
+    nodocker = {"PATH": f"{tmp_path / 'none'}:/usr/bin:/bin"}
+    b = _cli(["build"], nodocker, tmp_path)
+    assert b.returncode == C.EXIT_REFUSED and "Nothing was built" in b.stderr
+    assert _cli(["preflight"], nodocker, tmp_path).returncode == C.EXIT_REFUSED
+
+
+def test_controls_command_passes_on_any_machine(tmp_path):
+    r = _cli(["controls"], {"PATH": "/usr/bin:/bin"}, tmp_path)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "FAIL" not in r.stdout and "nothing reproduced" in r.stdout
+
+
+# ------------------------------------------------------- the tracked records
+
+def test_the_log_of_the_image_without_fribidi_is_kept_and_is_not_a_receipt():
+    log = (ROOT / "results" / "repro" / "pool_env" / "container_trial_no_fribidi.log").read_text()
+    assert "not a\n# receipt" in log and "receipt not written: no commit" in log
+    assert "verify_pool_repro: FAIL" in log and "MISMATCH confirmatory clean/" in log
+
+
+def test_runbook_makefile_and_container_file_agree_with_the_script():
+    mk = (ROOT / "Makefile").read_text()
+    for target in ("plan", "preflight", "build", "receipt", "check", "controls"):
+        t = f"repro-pool-container-{target}"
+        assert re.search(rf"^\.PHONY:.*(?:\\\n.*)*\b{t}\b", mk, re.MULTILINE), t
+        assert re.search(rf"^{t}:", mk, re.MULTILINE), t
+    book = (ROOT / "docs" / "REPRO_POOL_RUNBOOK.md").read_text()
+    for word in (*C.VERDICTS, *C.OUTCOMES):
+        assert f"`{word}`" in book, word
+    docker = (ROOT / C.DOCKERFILE_REL).read_text()
+    assert "@sha256:" in (C.base_image(docker) or "")  # the base by digest
+    assert re.search(r"astral\.sh/uv/\d+\.\d+\.\d+/install\.sh", docker)  # uv by version
+    assert re.search(r"apt-get install[^\n]*\n\s+libfribidi0", docker)  # Raqm needs it
+    assert not re.search(r"apt-get install(?:[^\n]*\\\n)*[^\n]*tesseract", docker)
+    assert copy.deepcopy(C.LABELS) == tuple(C.want_labels(C.control_state()))

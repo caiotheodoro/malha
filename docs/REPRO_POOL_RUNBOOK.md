@@ -88,8 +88,9 @@ hosted run. It runs no Tesseract and contacts nothing.
 | `results/ci/validation_receipt.json` | local (`runner: local`) | the same step, on a machine with the pinned install |
 | `results/repro/pool_repro_report.json` | not recorded in the file (it has a platform string and no runner field) | every world of both slices |
 | `results/repro/pool_env/local_receipt.json` | local | none: a refusal |
+| `results/repro/pool_env/container_receipt.json` | local, in a docker container without network (D201) | as the receipt says: the sample or none; never the whole pool |
 
-The last row is the receipt of the machine this note was written on. Its
+The fourth row is the receipt of the machine this note was first written on. Its
 outcome is `refused_environment`: the binary on `PATH` there is outside 5.x,
 no pinned install was present, and none was made. That machine regenerated no
 world. The receipt is evidence of the refusal and of nothing else. It is the
@@ -101,7 +102,8 @@ commit is read from the `repro` workflow run of that commit (route C).
 
 ## Making a machine able to run it
 
-Nothing below was run on the machine that wrote this note.
+Route A was not run on the machine that wrote this note. Route B was, later
+(D201); its record is the container receipt.
 
 **Route A: pinned user-space install (linux-64, no sudo, needs the network once).**
 
@@ -116,27 +118,83 @@ Outside `make`, export the variable first:
 If the install exists and was not selected, the probe says so in its note.
 `.tools/` is ignored by git; removing the directory undoes the install.
 
-**Route B: container (optional).** `tools/repro-pool.Dockerfile` installs the
+**Route B: container (D201).** `tools/repro-pool.Dockerfile` installs the
 same lock inside an Ubuntu image, so the host needs Docker and nothing else.
-The file is written and not built: no image has been built from it and no
-receipt in the tree comes from it. Its base image is named by tag and its uv
-by the installer script, so the container pins Tesseract and not the rest.
+`scripts/repro_pool_container.py` builds the image from a commit, runs the
+sample inside it and writes a receipt. Whether that was done, at which commit
+and with what result is not typed here: it is read from
+`results/repro/pool_env/container_receipt.json`
+(`make repro-pool-container-check`, `make repro-pool-status`).
 
 ```bash
-git archive --format=tar HEAD | docker build -f tools/repro-pool.Dockerfile -t malha-repro-pool -
-docker run --rm malha-repro-pool                       # make repro-pool
+make repro-pool-container-plan       # print the commands; calls no docker, writes nothing
+make repro-pool-container-preflight  # can this host do it; exit 3 if refused
+make repro-pool-container-build      # git archive HEAD | docker build ... -   (network: once, here)
+make repro-pool-container-receipt    # docker create --network none ...; a receipt (OUT=<file>)
 ```
 
-For a receipt, the script needs the commit, which the archive does not carry.
-Mount a clone:
+The build context is `git archive` of HEAD, so the image holds the tracked
+files of one commit and no `.git`. The image is tagged
+`malha-repro-pool:<commit, 12 digits>` and labelled with the commit, its tree
+and the SHA-256 of the Dockerfile and of the lock at that commit. The run is
+refused unless an image with those labels is present. The container gets no
+network (`--network none`, `UV_OFFLINE=1`) and the clone's `.git` read-only
+(for a `git clone --shared`, the object store it borrows from as well).
+Inside, before anything else, `git status` must find the image's files equal
+to the commit; only then does `make repro-pool-receipt` run, so the D193
+receipt written inside names the commit and is held whole in the container
+receipt. Nothing is mounted writable, and the container is removed after its
+files are copied out.
 
-```bash
-docker run --rm -v "$PWD":/work -w /work malha-repro-pool \
-  bash -c 'git config --global --add safe.directory /work && bash scripts/bootstrap.sh --with-tesseract && make repro-pool-receipt'
-```
+| preflight verdict | the run | meaning |
+|---|---|---|
+| `not_a_clone` | refused, exit 3 | no `.git` directory of its own (an archive, a linked worktree) |
+| `no_commit` | refused, exit 3 | git gave no commit for HEAD |
+| `tracked_files_differ` | refused, exit 3 | uncommitted changes to tracked files: the image would not be the tree |
+| `no_docker` | refused, exit 3 | no `docker` on `PATH` |
+| `daemon_unreachable` | refused, exit 3 | `docker version` reached no daemon |
+| `no_image` | refused, exit 3 | no image tagged for this commit: build first |
+| `image_of_other_commit` | refused, exit 3 | the image's labels name another commit or tree, or none (an image built by hand) |
+| `image_of_other_dockerfile` | refused, exit 3 | the image's labels name other hashes of the Dockerfile or the lock |
+| `ready` | starts | an image of this commit is present |
 
-That writes `.venv/` and `.tools/` into the mounted clone, both ignored by
-git. A receipt made this way has `runner.kind: local`.
+| container `outcome` | worlds regenerated | exit |
+|---|---|---|
+| `refused_host` | none; no container started | 3 |
+| `refused_image` | none; git inside the container found other files than the commit | 3 |
+| `refused_environment` | none; the Tesseract inside was refused (the D193 verdicts) | 3 |
+| `reproduced_sample` | part of each slice, every hash equal | 0 |
+| `mismatch` | some, at least one hash differs | 1 |
+| `error` | unknown: the container left no receipt of the pool check | 1 |
+
+The harness runs the sample only; a container receipt never says
+`reproduced_full`. `make repro-pool-container-check` reads a receipt without
+docker: the outcome must follow from the preflight, the labels, what git said
+inside and the inner receipt (which must pass `repro_pool_env.py`'s own
+reading and use the image's pinned install); when the clone holds the commit,
+the tree and the two hashes are compared with the files at that commit. A
+receipt of an earlier commit passes with a note that lists which inputs of the
+run changed since, if any.
+
+What is pinned in the image: the base by digest, uv by version, micromamba by
+SHA-256, the Tesseract packages by the lock, the Python packages by `uv.lock`.
+What is not: the packages `apt-get` installs, the patch version of the Python
+uv downloads, the uv installer script. The image is local: it is pushed to no
+registry, and a receipt is the word of the machine that wrote it.
+
+**The generator needs FriBiDi, and nothing in the repository said so.** The
+first image built from the Dockerfile had the pinned Tesseract and matched no
+world of the sample, clean worlds included
+(`results/repro/pool_env/container_trial_no_fribidi.log`; a diagnostic log of
+an uncommitted tree, not a receipt). The cause is not Tesseract. The Pillow
+wheel lays text out with Raqm only if it can load `libfribidi` from the
+system; a minimal image has none, Pillow then uses its basic layout, and the
+scan PNGs come out with other glyph positions. The Dockerfile now installs
+`libfribidi0`, the harness records what Pillow reports inside the container
+(`run.in_container.text_layout`) and rejects a reproduction without Raqm. The
+D193 probe does not read this: on a machine without FriBiDi it says
+`manifest_build` or `not_needed`, and the comparison then fails as a
+mismatch, not as a refusal.
 
 **Route C: the hosted workflow.** `.github/workflows/repro.yml` runs
 `bash scripts/bootstrap.sh --with-tesseract` and then the validation tiers,
@@ -162,6 +220,15 @@ made. No real Tesseract and no network are used, and no world is regenerated.
 a sample presented as full, a rewritten verdict or version) and the binary
 that lies about its build.
 
+`make repro-pool-container-controls` does the same for the container route
+with shell scripts named `docker`: one per preflight verdict, then a refused
+host, which must give a refusal receipt, call no `build`, `create` or `start`,
+and be rejected when relabelled a reproduction. No image is built and no
+container started. `tests/test_repro_pool_container.py` holds those cases and
+the tamperings of a container reproduction (network left on, another commit
+inside, changed files inside, Pillow without Raqm, a Tesseract from `PATH`,
+a hosted label, a sample presented as the whole pool).
+
 ## What this does not settle
 
 - The pool check was not run on the machine that wrote this note, in the
@@ -171,4 +238,12 @@ that lies about its build.
 - The hosted workflow does not call `repro-pool-receipt`. Hosted evidence of
   the pool sample is still the `repro_pool_sample` step of the
   `scripts/ci_validate.py` receipt.
-- The container file is untested.
+- The container receipt is one local run of the sample. It is not a hosted
+  run, not every world, and not a statement about a later commit;
+  `make repro-pool-container-check` prints which inputs changed since. The
+  image is on one machine and in no registry.
+- The D193 probe does not read Pillow's text layout, so a machine without
+  FriBiDi is not refused by `make repro-pool`; it gets a mismatch on every
+  world. Only the container harness reads it.
+- `make fresh-clone-check`, the hosted workflow and the validation tiers do
+  not call the container targets, and no aggregate gate does.

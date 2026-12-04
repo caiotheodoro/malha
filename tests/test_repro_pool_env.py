@@ -322,7 +322,9 @@ def test_runbook_makefile_and_container_file_agree_with_the_script():
         assert f"`{verdict}`" in book, verdict
     for outcome in E.OUTCOMES:
         assert f"`{outcome}`" in book, outcome
-    assert "not built" in book  # the container file was written, not exercised
+    # what was built from the container file is read from its receipt (D201),
+    # not typed into the runbook
+    assert "results/repro/pool_env/container_receipt.json" in book
     docker = (ROOT / "tools" / "repro-pool.Dockerfile").read_text()
     assert "scripts/bootstrap.sh --with-tesseract" in docker
     # the container takes Tesseract from the pinned lock, never from apt

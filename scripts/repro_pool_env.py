@@ -49,6 +49,7 @@ SLICES = ("confirmatory", "subtle")
 LOCK = ROOT / "tools" / "tesseract5-linux-64.lock"
 PINNED_REL = ".tools/tesseract5/bin/tesseract"
 LOCAL_RECEIPT = ROOT / "results" / "repro" / "pool_env" / "local_receipt.json"
+CONTAINER_RECEIPT = ROOT / "results" / "repro" / "pool_env" / "container_receipt.json"
 TESSERACT_ENV = "MALHA_TESSERACT_CMD"
 LANG = "por"
 EXIT_REFUSED = 3  # verify_pool_repro.py: 0 match, 1 mismatch, 3 environment refused
@@ -434,6 +435,16 @@ def status_rows() -> list[dict]:
             "none" if not r["pool_check"]["called"] else "see receipt", r["outcome"],
             r["git_commit"], o.get("version"),
             f"verdict {r['probe']['verdict']}; {r['pool_check']['worlds_regenerated']} worlds")
+    if CONTAINER_RECEIPT.exists():  # written by scripts/repro_pool_container.py (D201)
+        r = json.loads(CONTAINER_RECEIPT.read_text())
+        inner = r.get("inner_receipt") or {}
+        pc = inner.get("pool_check") or {}
+        add(str(CONTAINER_RECEIPT.relative_to(ROOT)), r["runner"]["kind"],
+            "sample" if r["outcome"] in ("reproduced_sample", "mismatch") else "none",
+            r["outcome"], r["git_commit"],
+            ((inner.get("probe") or {}).get("observation") or {}).get("version"),
+            f"docker container without network, image {(r.get('image') or {}).get('tag')}; "
+            f"{pc.get('worlds_matching', 0)}/{pc.get('worlds_regenerated', 0)} worlds")
     return rows
 
 

@@ -49,7 +49,7 @@
         revenue-field-decision revenue-field-decision-check \
         revenue-field-lineage revenue-field-lineage-check \
         revenue-field-rehearsal revenue-field-rehearsal-check \
-        revenue-field-deepening revenue-field-deepening-check revenue-field-no-adoption revenue-field-adoption-gate \
+        revenue-field-deepening revenue-field-deepening-check revenue-field-deepening-census-check revenue-field-no-adoption revenue-field-adoption-gate \
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
         h5-depth h5-depth-check h5-depth-chain-check \
@@ -243,6 +243,9 @@ revenue-field-deepening:  ## lane revenue-field-migration-decision-deepening (D1
 
 revenue-field-deepening-check:  ## same build; write nothing; fail unless the committed report, package and document are what the script writes now and the decision in force on this tree is no adoption
 	@uv run python scripts/revenue_field_decision_deepening.py check
+
+revenue-field-deepening-census-check:  ## tier 1 of that check (seconds; no world built, nothing written): the rendering, the input hashes, the decision in force, and the census of readers, prose and printed amounts taken again on this tree; prose under results/ci/ is read and not counted, and fails the check if it names the revenue or prints an amount. The suite runs the same function
+	@uv run python scripts/revenue_field_decision_deepening.py check --no-recompute
 
 revenue-field-no-adoption:  ## D197: execute the decision in force on this tree (reads only); exit 0 while nothing of the D136 draft is adopted, 1 if a draft file is found applied or changed, 2 if an owner decision names an adoption (which this package does not execute)
 	@uv run python scripts/revenue_field_decision_deepening.py execute

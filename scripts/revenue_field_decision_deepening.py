@@ -2,6 +2,7 @@
 
     uv run python scripts/revenue_field_decision_deepening.py build          # rebuild report, document, package
     uv run python scripts/revenue_field_decision_deepening.py check          # same build, write nothing, compare
+    uv run python scripts/revenue_field_decision_deepening.py check --no-recompute   # the census tier only (seconds)
     uv run python scripts/revenue_field_decision_deepening.py execute        # the no-adoption decision, on this tree
     uv run python scripts/revenue_field_decision_deepening.py adoption-gate  # exits 2 until an adoption is decided
 
@@ -34,6 +35,20 @@ committed row, no file under `src/` and no sealed input. It applies no patch
 to the tree, writes no owner decision, calls no provider and no network. The
 worlds of the attacks are not a registered design: they are post hoc and are
 chosen here. It does not say which field the statute means.
+
+Two tiers, and what the census leaves out (wave-14 lane
+`revenue-field-deepening-census-fix`). The parts under 1 that count tracked
+files and lines (readers, prose, printed amounts) are a census of the tree,
+so they are out of date whenever the tree gains or loses such a file or
+line. Tier 1 (`check --no-recompute`, seconds, also run by the suite)
+takes that census again and compares it with the committed report; tier 2
+(`check`) is the whole build. The census does not count prose under
+`results/ci/`: the D107 closing order writes its records there after every
+lane check has run, a receipt is about the tree without that directory
+(D080), and a commit outside it restarts the order, so a census that
+counted those files could not be current at any closed head. What is left
+out is still read, by the same expressions: a line there that names the
+revenue, or a printed amount, fails both tiers and is not a count.
 
 The two fields are read by keys built at run time, so this file is not a
 reader in the D124 list. No number is typed here.
@@ -100,6 +115,11 @@ TRAINING_PROGRAMS = ("training/mlx_grpo.py", "training/mlx_eval.py", "training/m
 PROSE_SUFFIXES = (".md", ".tex", ".txt", ".cff")
 FROZEN_PROSE = re.compile(r"^(CONTRACTS\.md|AGENTS\.md|PRE-REGISTRATION[^/]*\.md)$")
 DECISIONS_LOG = "docs/DECISIONS.md"
+# The slot of the D107 closing order. Prose under it is not in the census (see the docstring);
+# it is read by `slot_findings`, and anything found there fails the check.
+CLOSING_SLOT = "results/ci/"
+CENSUS_LANE = "revenue-field-deepening-census-fix"
+SLOT_CONDITION = "prose: no_record_under_the_closing_slot_names_the_revenue_or_prints_an_amount"
 # documents of the revenue-field lanes: they print both figures by construction
 RF_DOCS = re.compile(r"^(docs/REVENUE_FIELD_[^/]*\.md|migration/revenue_field_[^/]*/.*|"
                      r"results/v22_revenue_field/SUMMARY\.md|results/v22/posthoc_revenue_base/SUMMARY\.md)$")
@@ -299,9 +319,90 @@ def part_readers() -> dict:
     }
 
 
+def _text(rel: str) -> str:
+    return (REPO / rel).read_text(errors="replace")
+
+
+def _all_prose() -> list[str]:
+    return sorted(f for f in _tracked() if f.endswith(PROSE_SUFFIXES) and f != DOC
+                  and not f.startswith(PKG_DIR + "/"))
+
+
 def _prose_files() -> list[str]:
-    return [f for f in _tracked() if f.endswith(PROSE_SUFFIXES) and f != DOC
-            and not f.startswith(PKG_DIR + "/")]
+    """The census: tracked prose outside the slot of the closing order."""
+    return [f for f in _all_prose() if not f.startswith(CLOSING_SLOT)]
+
+
+def _slot_prose() -> list[str]:
+    """Tracked prose under the slot of the closing order: read, never counted."""
+    return [f for f in _all_prose() if f.startswith(CLOSING_SLOT)]
+
+
+def _revenue_patterns() -> dict:
+    return {"names the world.json field": re.compile(re.escape(TF)),
+            "names the company.json field": re.compile(re.escape(RBP)),
+            "names a revenue field without saying which": re.compile(re.escape(RB) + r"(?!_periodo)"),
+            "names the flag of the draft": re.compile(r"--revenue-field"),
+            "says receita bruta in words": re.compile(r"receita bruta|gross revenue|revenue field",
+                                                      re.IGNORECASE)}
+
+
+def _revenue_lines(rel: str) -> tuple[dict, list[int], str]:
+    """(lines per expression, numbers of the lines that match any, the text) of one file."""
+    pats = _revenue_patterns()
+    text = _text(rel)
+    lines = text.splitlines()
+    hit = {k: sum(bool(p.search(ln)) for ln in lines) for k, p in pats.items()}
+    return hit, [i for i, ln in enumerate(lines, 1) if any(p.search(ln) for p in pats.values())], text
+
+
+def _places(candidates: list[dict], files: list[str]) -> list[dict]:
+    """Every line of `files` on which a rendering of a candidate amount is printed."""
+    corpus = []
+    for rel in files:
+        text = _text(rel)
+        corpus.append((rel, text, text.splitlines()))
+    hits = []
+    for c in candidates:
+        mine, other = _renderings(D(c["committed"])), _renderings(D(c["on_the_other_field"]))
+        seen = set()
+        for kind, text in sorted(mine.items()):
+            pat = re.compile(r"(?<![\d.,{}\\])" + re.escape(text) + r"(?![\d{]|[.,]\d)")
+            for rel, whole, lines in corpus:
+                if text not in whole:
+                    continue
+                for i, ln in enumerate(lines, 1):
+                    if pat.search(ln) and (rel, i, text) not in seen:
+                        seen.add((rel, i, text))
+                        hits.append({"what": c["what"], "file": rel, "line": i, "printed": text,
+                                     "rendering": kind.rsplit(",", 1)[0],
+                                     "the_other_field_prints": other.get(kind),
+                                     "would_read_differently": other.get(kind) != text})
+    # one place is one printed amount on one line, whatever number of committed amounts print so
+    merged: dict[tuple, dict] = {}
+    for h in sorted(hits, key=lambda h: (h["file"], h["line"], h["printed"], h["what"])):
+        key = (h["file"], h["line"], h["printed"])
+        if key not in merged:
+            merged[key] = {**h, "amounts_that_print_so": 0}
+        m = merged[key]
+        m["amounts_that_print_so"] += 1
+        m["would_read_differently"] = m["would_read_differently"] or h["would_read_differently"]
+    return list(merged.values())
+
+
+def slot_findings(candidates: list[dict]) -> list[str]:
+    """What the census would have counted under the slot of the closing order. Empty, or the
+    check fails: a record there that names the revenue or prints an amount is not left out
+    silently, and no rebuild makes it pass."""
+    out = []
+    slot = _slot_prose()
+    for rel in slot:
+        _, numbers, _ = _revenue_lines(rel)
+        out += [f"{rel}:{i} names the revenue and is under {CLOSING_SLOT}, which the census does not count"
+                for i in numbers]
+    out += [f"{h['file']}:{h['line']} prints `{h['printed']}` ({h['what']}) and is under {CLOSING_SLOT}, "
+            "which the census does not count" for h in _places(candidates, slot)]
+    return out
 
 
 def _prose_kind(rel: str, head: str) -> str:
@@ -319,18 +420,10 @@ def _prose_kind(rel: str, head: str) -> str:
 
 
 def part_prose() -> dict:
-    pats = {"names the world.json field": re.compile(re.escape(TF)),
-            "names the company.json field": re.compile(re.escape(RBP)),
-            "names a revenue field without saying which": re.compile(re.escape(RB) + r"(?!_periodo)"),
-            "names the flag of the draft": re.compile(r"--revenue-field"),
-            "says receita bruta in words": re.compile(r"receita bruta|gross revenue|revenue field",
-                                                      re.IGNORECASE)}
     files, kinds = [], {}
     for rel in _prose_files():
-        text = (REPO / rel).read_text(errors="replace")
-        lines = text.splitlines()
-        hit = {k: sum(bool(p.search(ln)) for ln in lines) for k, p in pats.items()}
-        any_line = sum(any(p.search(ln) for p in pats.values()) for ln in lines)
+        hit, numbers, text = _revenue_lines(rel)
+        any_line = len(numbers)
         if not any_line:
             continue
         kind = _prose_kind(rel, text[:600])
@@ -348,6 +441,17 @@ def part_prose() -> dict:
     return {
         "suffixes": list(PROSE_SUFFIXES), "prose_files_read": len(_prose_files()),
         "not_read": [DOC, PKG_DIR + "/"],
+        "not_counted": {
+            "prefix": CLOSING_SLOT, "since_lane": CENSUS_LANE,
+            "why": "the D107 closing order writes its records under this prefix after every lane "
+                   "check has run, and a commit outside it restarts the order; a count of those "
+                   "files could not be current at a closed head",
+            "still_read_by": "the same expressions and the same renderings (`slot_findings`); a "
+                             "line there that names the revenue, or an amount printed there, fails "
+                             "`check` in both tiers and is listed, and a rebuild does not make it pass",
+            "how_many": "not stored: it changes with every closing order; `check` prints it for the "
+                        "tree it runs on",
+        },
         "files_with_a_line_that_names_the_revenue": len(files),
         "by_kind": dict(sorted(kinds.items())),
         "files": files,
@@ -383,46 +487,17 @@ def _renderings(x: Decimal) -> dict[str, str]:
 def part_printed(candidates: list[dict]) -> dict:
     """Where prose prints a committed amount that is another amount on the other field, and
     whether the other amount would print differently at the precision used there."""
-    corpus = []
-    for rel in _prose_files():
-        if RF_DOCS.match(rel):
-            continue
-        text = (REPO / rel).read_text(errors="replace")
-        corpus.append((rel, text, text.splitlines()))
-    hits = []
-    for c in candidates:
-        mine, other = _renderings(D(c["committed"])), _renderings(D(c["on_the_other_field"]))
-        seen = set()
-        for kind, text in sorted(mine.items()):
-            pat = re.compile(r"(?<![\d.,{}\\])" + re.escape(text) + r"(?![\d{]|[.,]\d)")
-            for rel, whole, lines in corpus:
-                if text not in whole:
-                    continue
-                for i, ln in enumerate(lines, 1):
-                    if pat.search(ln) and (rel, i, text) not in seen:
-                        seen.add((rel, i, text))
-                        hits.append({"what": c["what"], "file": rel, "line": i, "printed": text,
-                                     "rendering": kind.rsplit(",", 1)[0],
-                                     "the_other_field_prints": other.get(kind),
-                                     "would_read_differently": other.get(kind) != text})
-    # one place is one printed amount on one line, whatever number of committed amounts print so
-    merged: dict[tuple, dict] = {}
-    for h in sorted(hits, key=lambda h: (h["file"], h["line"], h["printed"], h["what"])):
-        key = (h["file"], h["line"], h["printed"])
-        if key not in merged:
-            merged[key] = {**h, "amounts_that_print_so": 0}
-        m = merged[key]
-        m["amounts_that_print_so"] += 1
-        m["would_read_differently"] = m["would_read_differently"] or h["would_read_differently"]
-    hits = list(merged.values())
+    searched = [rel for rel in _prose_files() if not RF_DOCS.match(rel)]
+    hits = _places(candidates, searched)
     return {
         "amounts_looked_for": len(candidates),
         "by_kind_of_amount": dict(sorted(Counter(c["kind"] for c in candidates).items())),
         "renderings_per_amount": sorted({k.rsplit(",", 1)[0] for c in candidates
                                          for k in _renderings(D(c["committed"]))}),
-        "prose_files_searched": len(corpus),
+        "prose_files_searched": len(searched),
         "excluded": "the documents of the revenue-field lanes, which print both figures by "
                     "construction, and this lane's own document and package",
+        "not_counted_prefix": CLOSING_SLOT,
         "places_an_amount_is_printed": len(hits),
         "of_them_would_read_differently_on_the_other_field":
             sum(h["would_read_differently"] for h in hits),
@@ -430,6 +505,9 @@ def part_printed(candidates: list[dict]) -> dict:
         "files_with_a_place_that_would_read_differently":
             sorted({h["file"] for h in hits if h["would_read_differently"]}),
         "places": hits,
+        # the amounts themselves, so that the census tier can search for them again without
+        # scoring a row; the whole build is what says they are the amounts
+        "amounts": candidates,
     }
 
 
@@ -1101,6 +1179,7 @@ def build(scratch: Path | None = None) -> tuple[dict, dict]:
                    "on_the_other_field": str(D(repr(c["on_company_json_field"]["ci95"][i])))}
                   for i, side in enumerate(("lower", "upper"))))]
         printed = part_printed(cands)
+        in_slot = slot_findings(cands)
         hyp = part_hypothetical(rows["differing_worlds"])
         training = part_training(readers)
         attacks = part_attacks(rows, hyp, training)
@@ -1143,6 +1222,7 @@ def build(scratch: Path | None = None) -> tuple[dict, dict]:
             pkg["on_this_tree"]["outcome"] == "no_adoption",
         **{f"tree: {k}": v for k, v in live.items()},
         "readers: this_script_is_not_a_reader": not readers["this_script_is_a_reader"],
+        SLOT_CONDITION: not in_slot,
         "training: trace_admission_reads_only_counts_of_the_match":
             training["trace_admission"]["every_such_key_is_a_count_of_the_match"],
     }
@@ -1154,6 +1234,7 @@ def build(scratch: Path | None = None) -> tuple[dict, dict]:
            "inputs_sha256": _inputs(),
            "consequences": {"readers": readers, "prose": prose, "printed_amounts": printed,
                             "training": training},
+           "found_under_the_closing_slot": in_slot,
            "registered_rows": rows["report"], "hypothetical_presentation_miss": hyp,
            "attacks": attacks, "rollback": rollback,
            "no_adoption_package": {"file": PKG, "verdict_on_this_tree": pkg["on_this_tree"]["verdict"],
@@ -1222,7 +1303,11 @@ def render(rep: dict, pkg: dict) -> str:
           "### 2.2 Prose that names the revenue", "",
           (f"Tracked files with suffix {_code(pr['suffixes'])} read: {pr['prose_files_read']} (this document and "
           f"the package directory are not read); with a line that names the revenue: "
-          f"{pr['files_with_a_line_that_names_the_revenue']}."), ""]
+          f"{pr['files_with_a_line_that_names_the_revenue']}."), "",
+          (f"Prose under `{pr['not_counted']['prefix']}` is not in these counts (lane `{pr['not_counted']['since_lane']}`): "
+          f"{pr['not_counted']['why']}. It is still read, by {pr['not_counted']['still_read_by']}. "
+          f"How many such files there are is {pr['not_counted']['how_many']}. Found there by this build: "
+          + (_code(rep["found_under_the_closing_slot"]) if rep["found_under_the_closing_slot"] else "nothing") + "."), ""]
     L += _table(["kind of file", "files", "lines that name the revenue"],
                 [[k, v["files"], v["lines_that_name_the_revenue"]] for k, v in pr["by_kind"].items()])
     L += ["Under K no line changes. Under a source option the contract text changes by "
@@ -1236,7 +1321,7 @@ def render(rep: dict, pkg: dict) -> str:
           f"Amounts looked for: {pa['amounts_looked_for']} ("
           + ", ".join(f"{k}: {v}" for k, v in pa["by_kind_of_amount"].items()) + "), each in the renderings "
           + "; ".join(pa["renderings_per_amount"]) + f". Files searched: {pa['prose_files_searched']} "
-          f"(excluded: {pa['excluded']}).", "",
+          f"(excluded: {pa['excluded']}; not counted: prose under `{pa['not_counted_prefix']}`, as in 2.2).", "",
           (f"Places where one is printed: {pa['places_an_amount_is_printed']}; of them, places where the amount "
           f"on the other field would print differently at that precision: "
           f"{pa['of_them_would_read_differently_on_the_other_field']}."), ""]
@@ -1350,6 +1435,53 @@ def _write(rel: str, text: str) -> None:
     tmp.replace(path)
 
 
+def census(candidates: list[dict]) -> dict:
+    """Tier 1: the parts of the report that count tracked files and lines, taken again on this
+    tree. No world is built and no row is scored; the amounts are the ones the report holds."""
+    return {"readers": part_readers(), "prose": part_prose(), "printed_amounts": part_printed(candidates)}
+
+
+def _differences(old, new, at: str = "", limit: int = 6) -> list[str]:
+    """Where two JSON values differ, as paths; enough to say what moved, not a full diff."""
+    if type(old) is not type(new):
+        return [f"{at or '.'}: {type(old).__name__} in the report, {type(new).__name__} on this tree"]
+    if isinstance(old, dict):
+        out = []
+        for k in sorted(set(old) | set(new), key=str):
+            if k not in old or k not in new:
+                out.append(f"{at}.{k}: only {'on this tree' if k in new else 'in the report'}")
+            else:
+                out += _differences(old[k], new[k], f"{at}.{k}", limit)
+        return out[:limit]
+    if isinstance(old, list) and len(old) != len(new):
+        return [f"{at}: {len(old)} entries in the report, {len(new)} on this tree"]
+    if isinstance(old, list):
+        return [d for i, (x, y) in enumerate(zip(old, new)) for d in _differences(x, y, f"{at}[{i}]", limit)][:limit]
+    return [] if old == new else [f"{at}: {old!r} in the report, {new!r} on this tree"]
+
+
+def check_census(rep: dict) -> list[str]:
+    """Tier 1 of the check. Seconds; the suite runs it."""
+    bad = []
+    try:
+        cands = rep["consequences"]["printed_amounts"]["amounts"]
+        if rep["consequences"]["prose"]["not_counted"]["prefix"] != CLOSING_SLOT:
+            return [f"{OUT} was built with another prefix left out of the census than {CLOSING_SLOT}"]
+    except KeyError as e:
+        return [f"{OUT} has no {e}: it was built before the census had two tiers"]
+    found = slot_findings(cands)
+    bad += found
+    if rep.get("found_under_the_closing_slot") != found or rep["conditions"].get(SLOT_CONDITION) is not (not found):
+        bad.append(f"{OUT} does not say what is found under {CLOSING_SLOT} on this tree")
+    now = json.loads(_dump(census(cands)))
+    for part in ("readers", "prose", "printed_amounts"):
+        diff = _differences(rep["consequences"][part], now[part], part)
+        if diff:
+            bad.append(f"the census of {OUT} is not this tree's (rebuild: make revenue-field-deepening): "
+                       + "; ".join(diff))
+    return bad
+
+
 def check(recompute: bool = True) -> list[str]:
     O = _load_script("revenue_field_owner_decision")
     for rel in (OUT, DOC, PKG):
@@ -1357,6 +1489,8 @@ def check(recompute: bool = True) -> list[str]:
             return [f"missing {rel}"]
     rep_text, pkg_text = (REPO / OUT).read_text(), (REPO / PKG).read_text()
     rep, pkg = json.loads(rep_text), json.loads(pkg_text)
+    if "not_counted" not in rep.get("consequences", {}).get("prose", {}):
+        return [f"{OUT} was built before the census had two tiers (rebuild: make revenue-field-deepening)"]
     bad = []
     if (REPO / DOC).read_text() != render(rep, pkg):
         bad.append(f"{DOC} is not render({OUT}, {PKG})")
@@ -1370,6 +1504,7 @@ def check(recompute: bool = True) -> list[str]:
     got = execute(pkg)
     if got["outcome"] != "no_adoption":
         bad.append(f"execute on this tree: {got['verdict']}: {'; '.join(got['findings'])}")
+    bad += check_census(rep)
     if recompute and not bad:
         new_rep, new_pkg = build()
         if _dump(new_rep) != rep_text:
@@ -1383,7 +1518,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", choices=["build", "check", "execute", "adoption-gate"])
     ap.add_argument("--no-recompute", action="store_true",
-                    help="with check: the rendering, the input hashes and execute only")
+                    help="with check: tier 1 only: the rendering, the input hashes, execute and the "
+                         "census of readers, prose and printed amounts; no world is built")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         rep, pkg = build()
@@ -1396,7 +1532,9 @@ def main(argv=None) -> int:
         bad = check(recompute=not a.no_recompute)
         for b in bad:
             print("STALE:", b)
-        print("revenue-field-deepening-check:", "FAIL" if bad else "ok")
+        print(f"prose under {CLOSING_SLOT} on this tree, read and not counted: {len(_slot_prose())} files")
+        print("revenue-field-deepening-check" + ("-census:" if a.no_recompute else ":"),
+              "FAIL" if bad else "ok")
         return 1 if bad else 0
     got = execute(json.loads((REPO / PKG).read_text()))
     for f in got["findings"]:

@@ -123,7 +123,7 @@ CAUSES = {
     "pdftotext_absent": {
         "axis": "machine",
         "what": "no `pdftotext` binary (poppler-utils), so a committed PDF is not read as text",
-        "hosted": "the `fresh-clone-tex` job installs poppler-utils and does not skip; the `validate` "
+        "hosted": "the `fresh-clone-tex` job installs poppler-utils and does not skip; the `fresh-clone` "
                   "job installs none and skips unless its image carries one",
         "local_fresh_clone": "depends on the machine: the bootstrap does not install poppler-utils",
     },
@@ -202,8 +202,8 @@ SITES = (
     ("tests/test_v3x_migration_check.py", "test_protocol_was_committed_before_the_report",
      "history not available (shallow or uncommitted)", "history_absent"),
     ("tests/test_h5_wording_qualification.py", "test_the_committed_pdf_carries_the_qualification",
-     "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares "
-     "the committed PDF with the source", "pdftotext_absent"),
+     ("pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares "
+      "the committed PDF with the source"), "pdftotext_absent"),
     ("tests/test_h5_wording_qualification.py",
      "test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
      "pdftotext is not on this machine", "pdftotext_absent"),

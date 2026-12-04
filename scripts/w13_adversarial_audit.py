@@ -530,8 +530,8 @@ def render(rec: dict) -> str:
           f"{_codes(c['prose_files_added_under_the_layer_after_it'])}."), "",
           f"- not read by the census at the audited head: {_codes(c['not_read_at_the_audited_head'])}",
           f"- not read now: {_codes(c['not_read_now'])}",
-          f"- prefix read and not counted at the audited head: `{c['not_counted_prefix_at_the_audited_head']}`; "
-          f"now: `{c['not_counted_prefix_now']}`",
+          (f"- prefix read and not counted at the audited head: `{c['not_counted_prefix_at_the_audited_head']}`; "
+           f"now: `{c['not_counted_prefix_now']}`"),
           f"- the census reads the layer now: {_yn(c['the_census_reads_the_layer_now'])}",
           f"- not held: {c['what_this_does_not_hold']}", "",
           "The tracked receipts of the audited head, and what changed after the commit each names:", ""]

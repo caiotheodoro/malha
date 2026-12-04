@@ -1,0 +1,192 @@
+{
+ "what": "GitHub Actions runs of one commit as returned by the REST API, listed by commit id; runs of other commits are not listed",
+ "repository": "caiotheodoro/malha",
+ "workflow_file": ".github/workflows/repro.yml",
+ "observed_at_utc": "2026-12-04T03:53:01Z",
+ "wave": "w13",
+ "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+ "branch": "hillclimb/w13-integrated-malha",
+ "remote_head_of_branch_at_observation": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+ "pinned_run_id": 47219036052,
+ "runs": [
+  {
+   "id": 47219036052,
+   "name": "repro",
+   "path": ".github/workflows/repro.yml",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "hillclimb/w13-integrated-malha",
+   "head_sha": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+   "run_number": 194,
+   "run_attempt": 2,
+   "created_at": "2026-12-03T22:35:55Z",
+   "updated_at": "2026-12-04T00:29:04Z",
+   "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47219036052",
+   "jobs": [
+    {
+     "name": "fresh-clone-tex",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-03T23:52:13Z",
+     "completed_at": "2026-12-04T00:29:04Z",
+     "runner_os_label": "ubuntu-22.04",
+     "steps": [
+      {
+       "name": "Set up job",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "TeX Live and poppler from the distribution (no recommends, as on the machine that wrote the manifest)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Bootstrap (locked env + pinned Tesseract 5)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "every step of the extended tier, then arxiv-check and paper-preflight-check",
+       "status": "in_progress",
+       "conclusion": null
+      },
+      {
+       "name": "Job summary (step table, failing and skipped tests by name)",
+       "status": "pending",
+       "conclusion": null
+      },
+      {
+       "name": "Upload receipt, JUnit report and step logs",
+       "status": "pending",
+       "conclusion": null
+      },
+      {
+       "name": "Post Run astral-sh/setup-uv@v6",
+       "status": "pending",
+       "conclusion": null
+      },
+      {
+       "name": "Post Run actions/checkout@v4",
+       "status": "pending",
+       "conclusion": null
+      }
+     ]
+    },
+    {
+     "name": "fresh-clone",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-03T22:35:59Z",
+     "completed_at": "2026-12-03T23:04:55Z",
+     "runner_os_label": "ubuntu-24.04",
+     "steps": [
+      {
+       "name": "Set up job",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Bootstrap (locked env + pinned Tesseract 5)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "lint, tests, privacy, provenance, frozen gate, rebuild byte-identity, pool sample, export/realism/missing-cells checks",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Job summary (step table, failing and skipped tests by name)",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Upload receipt, JUnit report and step logs",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Post Run astral-sh/setup-uv@v6",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Post Run actions/checkout@v4",
+       "status": "completed",
+       "conclusion": "success"
+      },
+      {
+       "name": "Complete job",
+       "status": "completed",
+       "conclusion": "success"
+      }
+     ]
+    }
+   ],
+   "artifacts": [
+    {
+     "id": 15788233171,
+     "name": "validation-receipt-full-d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+     "size_in_bytes": 59824,
+     "expired": false,
+     "digest": "sha256:90a68dc9a9f19aa38f05be87da18173bff693f8eceee53ed5072cc0d08c6d3bc"
+    },
+    {
+     "id": 15786152717,
+     "name": "validation-receipt-full-d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+     "size_in_bytes": 385,
+     "expired": false,
+     "digest": "sha256:8d9d966986fa9ad1a2b7cd7c01c3837a29490f26621fb61dc64e639b6e431f8c"
+    },
+    {
+     "id": 15783615684,
+     "name": "validation-receipt-d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+     "size_in_bytes": 57775,
+     "expired": false,
+     "digest": "sha256:f5562ef64f44c08fc0fe614b016755eb1fc730a38b82d63c66265d2feaceb853"
+    }
+   ]
+  }
+ ],
+ "receipts": [
+  {
+   "path": "results/ci/final_head/w13/final_push/github_actions_receipt.json",
+   "run_id": 47219036052,
+   "artifact": "validation-receipt-d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+   "artifact_zip_digest": "sha256:f5562ef64f44c08fc0fe614b016755eb1fc730a38b82d63c66265d2feaceb853",
+   "sha256": "65ba7165c63be3330bb903d133e082dfdac4715caa058660dcefadd0c91e4a02"
+  },
+  {
+   "path": "results/ci/final_head/w13/final_push/github_actions_full_receipt.json",
+   "run_id": 47219036052,
+   "artifact": "validation-receipt-full-d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+   "artifact_zip_digest": "sha256:90a68dc9a9f19aa38f05be87da18173bff693f8eceee53ed5072cc0d08c6d3bc",
+   "sha256": "1a59649bbf3a16ba2028781ffbca8275650bf5e934a6487d3a0419abffdddadb",
+   "artifact_id": 15788233171,
+   "artifacts_of_that_name": 2
+  }
+ ],
+ "notes": []
+}

@@ -45,6 +45,21 @@ It refuses, and writes nothing, when
   - a hosted receipt of the pinned commit and the slot receipt of the same tier disagree
     on the step list, a step status, the number of tests collected or the frozen base.
 
+A run that was run again (D211, wave-14 integration). The REST API lists the jobs of the
+last attempt, and for a job of a re-run it can go on listing steps as `in_progress` or
+`pending` after the job concluded `success`; it also lists every artifact of every
+attempt, so one name can be held twice. Neither is read on trust and neither rule above
+is dropped. A step the API lists as completed with a conclusion other than success or
+skipped is refused as before. A step it does not list as completed is refused as before
+too, unless the record of every attempt of that run (results/ci/run_attempts/<wave>/,
+D204) is stored without a problem, is of the pinned commit and run and of the same
+attempt, names that job as concluded `success` with a step list that is not final, and
+counts for the job's tier a receipt whose every step passed: then the conclusion of the
+job and the steps of its receipt are what is read. Where one artifact name is held more
+than once, the artifact that record counts for the tier (the one uploaded by the job
+that succeeded) is the one read, and without such a record the run is refused; it was
+the first one listed before, whichever job uploaded it.
+
 `check` repeats every one of these from the stored files and from git objects of the
 pinned commits. It needs no token, reads nothing from HEAD or the working tree outside
 results/ci/final_head/<wave>/, and fails when a stored byte or the rendering moved.
@@ -120,6 +135,12 @@ FINAL_HEADS = {
     "w11": {"branch": "hillclimb/w12-integrated-malha",
             "final_head": "62cec51bc672fddd502334ccdcef64a147e90898",
             "run_id": 47115268207},
+    # wave 13: closed on its own branch. The run was re-run once: attempt 1 was cancelled
+    # (the fresh-clone-tex job met its time limit) and attempt 2 ran that job again;
+    # results/ci/run_attempts/w13/ holds both attempts (D204)
+    "w13": {"branch": "hillclimb/w13-integrated-malha",
+            "final_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+            "run_id": 47219036052},
 }
 # the first wave whose pushed head has a stored run (D145). An archived wave from this
 # one on must have a pin and a stored run; earlier waves keep what the index says of them
@@ -230,7 +251,53 @@ def slot_facts(final: str) -> tuple[dict, list[str]]:
 # ------------------------------------------------------------------ the rules
 
 
-def run_problems(run: dict | None, pin: dict) -> list[str]:
+ATTEMPTS = "run_attempts"                       # results/ci/run_attempts/<wave>/ (D204)
+ATTEMPTS_RECORD = "RUN_ATTEMPTS.json"
+
+
+def attempts_record(wave: str, pin: dict, ci_dir: Path = HERE) -> dict | None:
+    """The stored record of every attempt of the pinned run (D204), or None when there is
+    none, it has a problem of its own, or it is of another commit or run."""
+    f = ci_dir / ATTEMPTS / wave / ATTEMPTS_RECORD
+    if not f.is_file():
+        return None
+    try:
+        rec = json.loads(f.read_text())
+    except ValueError:
+        return None
+    if rec.get("problems") != [] or rec.get("commit") != pin["final_head"] \
+            or rec.get("run_id") != pin["run_id"]:
+        return None
+    return rec
+
+
+def open_step_jobs(run: dict, attempts: dict | None) -> set[str]:
+    """Names of the jobs whose step list the attempts record holds as not final: the job
+    concluded success in the attempt the run is at, and the receipt the record counts for
+    a tier was uploaded by that very job with every step passed."""
+    if not attempts or (attempts.get("run") or {}).get("run_attempt") != run.get("run_attempt"):
+        return set()
+    out = set()
+    for j in attempts.get("jobs_concluded_success_whose_step_list_is_not_final", []):
+        if j.get("attempt") != run.get("run_attempt"):
+            continue
+        if any(t.get("job_id") == j.get("job_id") and t.get("job") == j.get("job")
+               and t.get("job_conclusion") == "success" and t.get("steps")
+               and t.get("steps") == t.get("steps_passed") for t in attempts.get("tiers", [])):
+            out.add(j.get("job"))
+    return out
+
+
+def counted_artifact(tier: str, attempts: dict | None) -> int | None:
+    for t in (attempts or {}).get("tiers", []):
+        if t.get("tier") == tier and t.get("job_conclusion") == "success":
+            return t.get("counted_artifact")
+    return None
+
+
+def run_problems(run: dict | None, pin: dict, attempts: dict | None = None) -> list[str]:
+    """`attempts` is the D204 record of the run, when one is stored; without it every step
+    that is not a completed success or skip is refused, as before D211."""
     final, rid = pin["final_head"], pin["run_id"]
     if run is None:
         return [f"run {rid} is not among the runs observed"]
@@ -248,10 +315,14 @@ def run_problems(run: dict | None, pin: dict) -> list[str]:
     jobs = run.get("jobs") or []
     if len(jobs) < len(ci.ACTIONS_RECEIPTS):
         bad.append(f"run {rid} lists {len(jobs)} job(s); the workflow has one per hosted tier")
+    not_final = open_step_jobs(run, attempts)
     for j in jobs:
         if j.get("conclusion") != "success":
             bad.append(f"job {j.get('name')} of run {rid} concluded {j.get('conclusion')}")
-        if any(s.get("conclusion") not in ("success", "skipped") for s in j.get("steps", [])):
+        held = j.get("conclusion") == "success" and j.get("name") in not_final
+        if any(s.get("conclusion") not in ("success", "skipped")
+               and not (held and s.get("status") != "completed" and s.get("conclusion") is None)
+               for s in j.get("steps", [])):
             bad.append(f"job {j.get('name')} of run {rid} has a workflow step that did not succeed")
     return bad
 
@@ -318,7 +389,8 @@ def collect(wave: str, api, download, remote_head: str | None, now: str) -> tupl
                   else _detail(rid, api))
         runs.append({**{k: r.get(k) for k in ci.RUN_KEYS}, **detail})
     run = next((r for r in runs if r["id"] == rid), None)
-    problems += run_problems(run, pin) + other_run_problems(runs, pin)
+    attempts = attempts_record(wave, pin)
+    problems += run_problems(run, pin, attempts) + other_run_problems(runs, pin)
     if problems:                               # no artifact of a run that is refused is read
         raise Refused(problems)
     content = facts["final_head_content_tree_sha256"]
@@ -328,7 +400,17 @@ def collect(wave: str, api, download, remote_head: str | None, now: str) -> tupl
     stored = []
     for tier, dest in ci.ACTIONS_RECEIPTS.items():
         want = ARTIFACT_PREFIX[tier] + final
-        art = next((a for a in run["artifacts"] if a["name"] == want), None)
+        named = [a for a in run["artifacts"] if a["name"] == want]
+        if len(named) > 1:                     # a run that was run again holds a name per attempt
+            counted = counted_artifact(tier, attempts)
+            art = next((a for a in named if a["id"] == counted), None)
+            if art is None:
+                problems.append(f"run {rid} holds {len(named)} artifacts named {want} and no stored "
+                                f"record of its attempts ({ci.CI_DIR}/{ATTEMPTS}/{wave}/) says which "
+                                "one the job that succeeded uploaded")
+                continue
+        else:
+            art = named[0] if named else None
         if art is None or art.get("expired"):
             problems.append(f"run {rid} has no unexpired artifact {want}")
             continue
@@ -353,7 +435,9 @@ def collect(wave: str, api, download, remote_head: str | None, now: str) -> tupl
         files[Path(dest).name] = data
         stored.append({"path": logical(wave, Path(dest).name), "run_id": rid,
                        "artifact": art["name"], "artifact_zip_digest": digest,
-                       "sha256": sha256(data)})
+                       "sha256": sha256(data),
+                       **({"artifact_id": art["id"], "artifacts_of_that_name": len(named)}
+                          if len(named) > 1 else {})})
     if problems:
         raise Refused(problems)
     obs = {"what": "GitHub Actions runs of one commit as returned by the REST API, listed by "
@@ -423,7 +507,8 @@ def evidence(wave: str, ci_dir: Path = HERE) -> dict:
         problems.append("stale: the branch did not point at the pinned commit when it was read")
     runs = obs.get("runs", [])
     run = next((r for r in runs if r.get("id") == rid), None)
-    problems += run_problems(run, pin) + other_run_problems(runs, pin)
+    attempts = attempts_record(wave, pin, ci_dir)
+    problems += run_problems(run, pin, attempts) + other_run_problems(runs, pin)
     if run is not None:
         out["run"] = {**{k: run.get(k) for k in ("id", "event", "status", "conclusion",
                                                  "head_branch", "head_sha", "run_attempt",

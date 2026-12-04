@@ -118,7 +118,7 @@ WAVES = {"w4": (HERE / "w4", W4_HEAD, HERE / "W4_CLOSING.md"),
          # wave 12 has no entry and gets none (CLOSED_BY_EARLIER_ORDER below).
          # wave 13: closed by its own integration (results/ci/closure_fixedpoint.py, walk 1)
          # and archived in w13/ at the wave-14 integration (D211), in the order
-         # results/ci/slot_handover.py prints (D203). The record is about
+         # the hand-over plan prints (D203). The record is about
          # W13_RECEIPT_COMMIT, the commit the three receipts were run on.
          "w13": (HERE / "w13", W13_RECEIPT_COMMIT, HERE / "W13_CLOSING.md"),
          # wave 14: the open wave. The receipts are the top-level slot and the record is

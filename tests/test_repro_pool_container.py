@@ -11,6 +11,7 @@ import importlib.util
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -241,7 +242,12 @@ def test_run_and_build_on_a_host_without_an_image_start_nothing(tmp_path):
     out.write_text(json.dumps(receipt))
     c = _cli(["check", "--receipt", str(out)], env, tmp_path)
     assert c.returncode == 1 and "the host was refused" in c.stderr
-    nodocker = {"PATH": f"{tmp_path / 'none'}:/usr/bin:/bin"}
+    # a PATH with git and no docker: on a host whose /usr/bin holds docker, /usr/bin on the
+    # PATH would build an image here (it did, at the wave-14 integration, D211)
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    (tools / "git").symlink_to(shutil.which("git"))
+    nodocker = {"PATH": f"{tmp_path / 'none'}:{tools}"}
     b = _cli(["build"], nodocker, tmp_path)
     assert b.returncode == C.EXIT_REFUSED and "Nothing was built" in b.stderr
     assert _cli(["preflight"], nodocker, tmp_path).returncode == C.EXIT_REFUSED

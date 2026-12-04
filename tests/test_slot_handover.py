@@ -80,19 +80,21 @@ def test_the_committed_record_is_of_the_typed_head_and_everything_came_out_as_ex
     assert sh.NOTE.read_text() == sh.render(rec)
 
 
-def test_the_proposed_table_entry_is_read_from_git_and_the_tree_is_not_archived_here():
-    wave = sh.open_wave()
+def test_the_proposed_table_entry_is_read_from_git_and_is_the_entry_the_integration_typed():
+    # the lane planned the hand-over of wave 13 and archived nothing; the wave-14 integration
+    # walked the six steps (D211), so the entry this script reads from git is held to the
+    # one typed in the table, and every step of the plan reads as done
+    [wave] = sh.HANDOVER
+    assert sh.open_wave() != wave and wave in cr.ARCHIVED
     pr = sh.proposed(wave)
     assert pr["problems"] == [] and pr["pushed_head_differs_from_it_under_results_ci_only"]
     assert pr["receipts_were_run_on"] != pr["entry"]["integrated_head"]
     assert pr["entry"]["branch"] == cr.branch_of(wave)
     assert set(pr["entry"]) == set(ri.ARCHIVE["w11"])
-    # this lane archives nothing: the wave is in no table and has no directory
-    assert wave not in ri.ARCHIVE and not (CI / wave).exists()
+    assert ri.ARCHIVE[wave] == pr["entry"] and (CI / wave).is_dir()
     p = sh.plan(wave)
     assert p["problems"] == [] and [s["n"] for s in p["steps"]] == [1, 2, 3, 4, 5, 6]
-    done = {s["n"]: s["done"] for s in p["steps"]}
-    assert done[3] is True and done[4] is False and done[5] is False and done[6] is False
+    assert all(s["done"] is True for s in p["steps"])
 
 
 def test_what_was_named_and_is_held_by_no_file_is_said_and_not_stored():

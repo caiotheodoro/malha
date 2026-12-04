@@ -56,7 +56,7 @@ def test_the_record_is_the_rendering_and_earlier_waves_are_recorded_as_they_are(
     for p, text in texts.items():
         assert p.read_text() == text, p.name
     by = {w["wave"]: w for w in t["waves"]}
-    assert [w for w in by if by[w]["required"]] == ["w11"]
+    assert [w for w in by if by[w]["required"]] == ["w11", "w13"]
     # wave 4 was archived by the commit that also held the wave-5 record: recorded, not repaired
     assert not by["w4"]["holds"] and "W5_CLOSING.md" in by["w4"]["records_of_later_waves_in_the_tree_of_the_archive_commit"]
 
@@ -67,9 +67,9 @@ def test_wave_12_has_no_slot_of_its_own_and_none_can_be_added():
     assert c["integrated_head"] == ri.ARCHIVE["w11"]["integrated_head"]
     d = ROOT / ci.CI_DIR
     assert "w12" not in cr.WAVES and not (d / "W12_CLOSING.md").exists() and not (d / "w12").exists()
-    assert [w for w in cr.WAVES if w not in cr.ARCHIVED] == ["w13"]
+    assert [w for w in cr.WAVES if w not in cr.ARCHIVED] == ["w14"]
     # the header of a later record says what wave 12 is, and does not call it a wave without receipts
-    assert "Wave 12 has no record of its own" in cr.render("w13")
+    assert "Wave 12 has no record of its own" in cr.render("w14")
 
 
 def test_negative_control_a_wave_12_record_or_directory_is_refused(tmp_path):
@@ -106,7 +106,8 @@ def test_negative_control_the_receipts_wave_11_left_in_the_slot_pass_every_hash_
     r = json.loads(archived[NAMES[0]])
     r["host"] = "edited"
     [only] = cr.moved_receipt_problems(json.dumps(r).encode())
-    assert "does not hold the archive of w11" in only
+    # the last archive is wave 13's since the wave-14 integration (D211): the commit is held to that one
+    assert "does not hold the archive of w13" in only
 
 
 def test_negative_control_a_record_of_the_open_wave_rendered_from_moved_receipts_says_no(tmp_path, monkeypatch):

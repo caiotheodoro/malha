@@ -152,7 +152,8 @@ def test_paper_and_docs_use_generated_figures_and_keep_the_label(art):
     assert "None of this is a registered reading" in para
     assert "no false positive was audited by hand" in para
     # no figure is typed in that paragraph: digits appear only in price labels and in `k`
-    bare = re.sub(r"R\\\$[0-9{},]+|\\S[0-9.]+|D0?[0-9]+|\\ref\{[^}]*\}", "", para)
+    # (a file name in \\path{} is not a figure: D207 put a paragraph that names two files before the table)
+    bare = re.sub(r"R\\\$[0-9{},]+|\\S[0-9.]+|D0?[0-9]+|\\ref\{[^}]*\}|\\path\{[^}]*\}", "", para)
     assert not re.search(r"\d", bare), re.findall(r".{20}\d.{20}", bare)
     # the registered H5 sentence above it is untouched
     assert "That result stands as registered." in flat

@@ -15895,6 +15895,34 @@ the generated files each lane entry names.
   `make seed521-owner-readiness-build-check` run on this branch under its
   own name therefore reports drift; it is a worker-only row of D202's
   table. The read-only check is the tier member and does not clone.
+- **Tests that state which wave is open, and three that the merged tree
+  failed.** The suite of the merged tree, run once before the order, failed
+  in ten files (`.git` holds the log; it is not a receipt). The tests of the
+  closing order name the open wave and follow it at every archive (D141,
+  D154, D165, D176, D190): `tests/test_closure_fixedpoint.py`,
+  `tests/test_closure_fixedpoint_refusals.py`, `tests/test_closure_runbook.py`
+  and `tests/test_slot_transition.py` now say `w14`, and the archived wave
+  13 is in the sets they assert; the refusal of a moved receipt is asserted
+  against the archive of wave 13, the last one. `tests/test_slot_handover.py`
+  asserted that the tree is not archived, which was the lane's state: it now
+  asserts that the entry the plan reads from git is the entry typed in
+  `results/ci/receipt_index.py` and that all six steps read as done. Three
+  failures were not about the wave. `tests/test_posthoc_h5_depth.py` reads
+  the paragraph up to the next table for typed digits and D207 put a
+  paragraph there that names two files; a name in `\path{}` is left out of
+  the reading, and nothing else is. `tests/test_repro_pool_container.py` (D201) ran `build`
+  with `/usr/bin` on the PATH to mean a host without docker; this host has
+  docker there, so the test built an image of the tree instead of being
+  refused (`malha-repro-pool:3a6ee02ad1ea`; the daemon also lists one tagged
+  `d2c738255044`, a commit of the lane, made before the integration began). The PATH of that step
+  now holds git and nothing else. The images are on this machine, the
+  integration ran no receipt in them, and nothing here says the container reproduces
+  anything. `scripts/skip_reconciliation.py` named a hosted job `validate`
+  that the workflow does not have; it names `fresh-clone`.
+  `tests/test_closing_record_pushed_head.py` fails on any tree between an
+  archive and the `pushed` step of the next order, because the open wave has
+  no pushed-head entry until that step writes one; it is left failing until
+  then and is not edited.
 - **`fp-close`.** D208 points the target at the guarded close. That is
   kept. The owner may apply D208's reversal clause for that target alone.
 - **What stays as the lanes left it.** `prereg-v3` is not pushed and no

@@ -56,7 +56,7 @@
  },
  "consequences": {
   "readers": {
-   "python_files_read": 340,
+   "python_files_read": 359,
    "files_that_read_a_field": 23,
    "by_root": {
     "scripts": 16,
@@ -157,7 +157,7 @@
     ".txt",
     ".cff"
    ],
-   "prose_files_read": 488,
+   "prose_files_read": 497,
    "not_read": [
     "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
     "migration/revenue_field_no_adoption/"
@@ -503,7 +503,7 @@
     "2 decimals, dot groups and decimal comma",
     "2 decimals, plain"
    ],
-   "prose_files_searched": 479,
+   "prose_files_searched": 488,
    "excluded": "the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package",
    "not_counted_prefix": "results/ci/",
    "places_an_amount_is_printed": 70,
@@ -837,7 +837,7 @@
     {
      "what": "agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: lower bound",
      "file": "paper/malha.tex",
-     "line": 883,
+     "line": 889,
      "printed": "22{,}907",
      "rendering": "0 decimals, TeX brace groups",
      "the_other_field_prints": "22{,}869",
@@ -847,7 +847,7 @@
     {
      "what": "agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: point",
      "file": "paper/malha.tex",
-     "line": 883,
+     "line": 889,
      "printed": "29{,}456",
      "rendering": "0 decimals, TeX brace groups",
      "the_other_field_prints": "29{,}428",
@@ -857,7 +857,7 @@
     {
      "what": "agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: upper bound",
      "file": "paper/malha.tex",
-     "line": 883,
+     "line": 889,
      "printed": "36{,}019",
      "rendering": "0 decimals, TeX brace groups",
      "the_other_field_prints": "35{,}986",
@@ -867,7 +867,7 @@
     {
      "what": "rules_minus_agent_v1_postd042+glm-flash|clean: upper bound",
      "file": "paper/malha.tex",
-     "line": 885,
+     "line": 891,
      "printed": "12{,}840",
      "rendering": "0 decimals, TeX brace groups",
      "the_other_field_prints": "12{,}818",
@@ -877,7 +877,7 @@
     {
      "what": "rules_minus_agent_v1_postd042+glm-flash|clean: point",
      "file": "paper/malha.tex",
-     "line": 885,
+     "line": 891,
      "printed": "19{,}437",
      "rendering": "0 decimals, TeX brace groups",
      "the_other_field_prints": "19{,}408",
@@ -887,7 +887,7 @@
     {
      "what": "rules_minus_agent_v1_postd042+glm-flash|clean: lower bound",
      "file": "paper/malha.tex",
-     "line": 885,
+     "line": 891,
      "printed": "26{,}257",
      "rendering": "0 decimals, TeX brace groups",
      "the_other_field_prints": "26{,}230",
@@ -897,7 +897,7 @@
     {
      "what": "agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: lower bound",
      "file": "paper/malha.tex",
-     "line": 886,
+     "line": 892,
      "printed": "12{,}020",
      "rendering": "0 decimals, TeX brace groups",
      "the_other_field_prints": "12{,}002",
@@ -907,7 +907,7 @@
     {
      "what": "agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: point",
      "file": "paper/malha.tex",
-     "line": 886,
+     "line": 892,
      "printed": "18{,}287",
      "rendering": "0 decimals, TeX brace groups",
      "the_other_field_prints": "18{,}266",
@@ -917,7 +917,7 @@
     {
      "what": "agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: upper bound",
      "file": "paper/malha.tex",
-     "line": 886,
+     "line": 892,
      "printed": "24{,}947",
      "rendering": "0 decimals, TeX brace groups",
      "the_other_field_prints": "24{,}910",

@@ -50,7 +50,7 @@ An adoption needs:
 
 ### 2.1 Programs that read a field
 
-Tracked Python files read: 340; that read a field: 23 (`scripts/` 16, `src/` 1, `tests/` 4, `training/` 2). D136 scanned `src`, `scripts`.
+Tracked Python files read: 359; that read a field: 23 (`scripts/` 16, `src/` 1, `tests/` 4, `training/` 2). D136 scanned `src`, `scripts`.
 
 | reader outside what D136 scanned | world.json lines | company.json lines |
 |---|---|---|
@@ -65,7 +65,7 @@ Readers under `src/` or `scripts/` that D136 does not list: none. Readers D136 l
 
 ### 2.2 Prose that names the revenue
 
-Tracked files with suffix `.md`, `.tex`, `.txt`, `.cff` read: 488 (this document and the package directory are not read); with a line that names the revenue: 25.
+Tracked files with suffix `.md`, `.tex`, `.txt`, `.cff` read: 497 (this document and the package directory are not read); with a line that names the revenue: 25.
 
 Prose under `results/ci/` is not in these counts (lane `revenue-field-deepening-census-fix`): the D107 closing order writes its records under this prefix after every lane check has run, and a commit outside it restarts the order; a count of those files could not be current at a closed head. It is still read, by the same expressions and the same renderings (`slot_findings`); a line there that names the revenue, or an amount printed there, fails `check` in both tiers and is listed, and a rebuild does not make it pass. How many such files there are is not stored: it changes with every closing order; `check` prints it for the tree it runs on. Found there by this build: nothing.
 
@@ -82,7 +82,7 @@ Under K no line changes. Under a source option the contract text changes by B: 1
 
 ### 2.3 Amounts printed in prose
 
-Amounts looked for: 51 (interval bound of a legacy contrast that moves: 22, loss of a committed row that moves: 6, mean loss of a cell that moves: 6, point of a legacy contrast that moves: 11, summed loss of a cell that moves: 6), each in the renderings 0 decimals, TeX brace groups; 0 decimals, TeX thin-space groups; 0 decimals, comma groups; 0 decimals, dot groups and decimal comma; 0 decimals, plain; 1 decimals, TeX brace groups; 1 decimals, TeX thin-space groups; 1 decimals, comma groups; 1 decimals, dot groups and decimal comma; 1 decimals, plain; 2 decimals, TeX brace groups; 2 decimals, TeX thin-space groups; 2 decimals, comma groups; 2 decimals, dot groups and decimal comma; 2 decimals, plain. Files searched: 479 (excluded: the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package; not counted: prose under `results/ci/`, as in 2.2).
+Amounts looked for: 51 (interval bound of a legacy contrast that moves: 22, loss of a committed row that moves: 6, mean loss of a cell that moves: 6, point of a legacy contrast that moves: 11, summed loss of a cell that moves: 6), each in the renderings 0 decimals, TeX brace groups; 0 decimals, TeX thin-space groups; 0 decimals, comma groups; 0 decimals, dot groups and decimal comma; 0 decimals, plain; 1 decimals, TeX brace groups; 1 decimals, TeX thin-space groups; 1 decimals, comma groups; 1 decimals, dot groups and decimal comma; 1 decimals, plain; 2 decimals, TeX brace groups; 2 decimals, TeX thin-space groups; 2 decimals, comma groups; 2 decimals, dot groups and decimal comma; 2 decimals, plain. Files searched: 488 (excluded: the documents of the revenue-field lanes, which print both figures by construction, and this lane's own document and package; not counted: prose under `results/ci/`, as in 2.2).
 
 Places where one is printed: 70; of them, places where the amount on the other field would print differently at that precision: 48.
 
@@ -117,15 +117,15 @@ Places where one is printed: 70; of them, places where the amount on the other f
 | `paper/blog.md` | 21 | agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: lower bound | 1 | `22,907` | `22,869` | yes |
 | `paper/blog.md` | 21 | agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: point | 1 | `29,456` | `29,428` | yes |
 | `paper/blog.md` | 21 | agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: upper bound | 1 | `36,019` | `35,986` | yes |
-| `paper/malha.tex` | 883 | agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: lower bound | 1 | `22{,}907` | `22{,}869` | yes |
-| `paper/malha.tex` | 883 | agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: point | 1 | `29{,}456` | `29{,}428` | yes |
-| `paper/malha.tex` | 883 | agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: upper bound | 1 | `36{,}019` | `35{,}986` | yes |
-| `paper/malha.tex` | 885 | rules_minus_agent_v1_postd042+glm-flash|clean: upper bound | 1 | `12{,}840` | `12{,}818` | yes |
-| `paper/malha.tex` | 885 | rules_minus_agent_v1_postd042+glm-flash|clean: point | 1 | `19{,}437` | `19{,}408` | yes |
-| `paper/malha.tex` | 885 | rules_minus_agent_v1_postd042+glm-flash|clean: lower bound | 1 | `26{,}257` | `26{,}230` | yes |
-| `paper/malha.tex` | 886 | agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: lower bound | 1 | `12{,}020` | `12{,}002` | yes |
-| `paper/malha.tex` | 886 | agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: point | 1 | `18{,}287` | `18{,}266` | yes |
-| `paper/malha.tex` | 886 | agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: upper bound | 1 | `24{,}947` | `24{,}910` | yes |
+| `paper/malha.tex` | 889 | agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: lower bound | 1 | `22{,}907` | `22{,}869` | yes |
+| `paper/malha.tex` | 889 | agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: point | 1 | `29{,}456` | `29{,}428` | yes |
+| `paper/malha.tex` | 889 | agentv1postd042_minus_agent_v2_vlm+glm-flash|clean: upper bound | 1 | `36{,}019` | `35{,}986` | yes |
+| `paper/malha.tex` | 891 | rules_minus_agent_v1_postd042+glm-flash|clean: upper bound | 1 | `12{,}840` | `12{,}818` | yes |
+| `paper/malha.tex` | 891 | rules_minus_agent_v1_postd042+glm-flash|clean: point | 1 | `19{,}437` | `19{,}408` | yes |
+| `paper/malha.tex` | 891 | rules_minus_agent_v1_postd042+glm-flash|clean: lower bound | 1 | `26{,}257` | `26{,}230` | yes |
+| `paper/malha.tex` | 892 | agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: lower bound | 1 | `12{,}020` | `12{,}002` | yes |
+| `paper/malha.tex` | 892 | agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: point | 1 | `18{,}287` | `18{,}266` | yes |
+| `paper/malha.tex` | 892 | agentv1_pred042_minus_agent_v2_vlm+glm-flash|clean: upper bound | 1 | `24{,}947` | `24{,}910` | yes |
 | `paper/tables/v22_floor_matrix.tex` | 6 | confirmatory_601_660 clean flag_everything: mean loss over 60 rows | 3 | `31,180` | `31,180` | no |
 | `paper/tables/v22_floor_matrix.tex` | 7 | confirmatory_601_660 clean file_as_is: mean loss over 60 rows | 3 | `26,430` | `26,430` | no |
 | `paper/tables/v22_primary_grid.tex` | 6 | confirmatory_601_660 clean file_as_is: mean loss over 60 rows | 3 | `26,430` | `26,430` | no |

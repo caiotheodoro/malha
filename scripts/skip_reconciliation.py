@@ -119,6 +119,14 @@ CAUSES = {
         "hosted": "the same on every runner: it depends on the tree",
         "local_fresh_clone": "the same on every runner",
     },
+    # added at the wave-14 integration (D211) for two sites of the D207 lane's tests
+    "pdftotext_absent": {
+        "axis": "machine",
+        "what": "no `pdftotext` binary (poppler-utils), so a committed PDF is not read as text",
+        "hosted": "the `fresh-clone-tex` job installs poppler-utils and does not skip; the `validate` "
+                  "job installs none and skips unless its image carries one",
+        "local_fresh_clone": "depends on the machine: the bootstrap does not install poppler-utils",
+    },
     # added at the wave-7 integration (D130) for one site of the D122 lane's tests
     "artifact_names_no_case": {
         "axis": "content",
@@ -193,6 +201,14 @@ SITES = (
     # lane that wrote them and the lane that wrote this list did not see each other
     ("tests/test_v3x_migration_check.py", "test_protocol_was_committed_before_the_report",
      "history not available (shallow or uncommitted)", "history_absent"),
+    ("tests/test_h5_wording_qualification.py", "test_the_committed_pdf_carries_the_qualification",
+     "pdftotext is not on this machine: the PDF is not read here; make arxiv-check compares "
+     "the committed PDF with the source", "pdftotext_absent"),
+    ("tests/test_h5_wording_qualification.py",
+     "test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported",
+     "pdftotext is not on this machine", "pdftotext_absent"),
+    ("tests/test_w13_adversarial_audit.py", "pytestmark", "the audited head is not in this clone",
+     "history_absent"),
     ("tests/test_v3x_migration_check.py", "test_pinned_tests_file_is_for_the_committed_patches",
      "migration/gen3_draft/PINNED_TESTS.json not built", "artifact_not_committed"),
     ("tests/test_v3x_seed521_postanchor.py", "art",

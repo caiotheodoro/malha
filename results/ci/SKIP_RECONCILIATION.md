@@ -13,7 +13,7 @@ A count is comparable between two receipts only after each skip is put under its
 | `clone` | which commits, tags and other objects the clone fetched | yes |
 | `machine` | a tool installed on the machine | yes |
 
-Declared in the script: 35 skip sites under `tests/`, 8 causes. The causes the archived receipts recorded:
+Declared in the script: 38 skip sites under `tests/`, 9 causes. The causes the archived receipts recorded:
 
 - `closure_object_not_fetched` (axis `clone`): two files the recorded `prereg-v3` tag reaches are neither in the tree nor embedded (`results/provenance/prereg_v3_closure.json`, `public_locator`); they are in a commit that only another public branch reaches. A clone that fetched that branch resolves them from git.
   - hosted job: does not skip: `actions/checkout` with `fetch-depth: 0` fetches every branch

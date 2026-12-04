@@ -14849,7 +14849,7 @@ the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
 
-## D201 (wave-14 lane `seed521-owner-decision-implementation-readiness`) — POST HOC: each option of the seed-521 owner package is decided, carried out, taken back, committed and reverted in one scratch clone with the same battery of checks after every step; every rollback restores the work tree; a test file applies a draft once an owner file names it, a reverted commit under `src/` still fails the frozen gate, and the engine of the generator drafts is not the engine D198 priced; nothing is repaired, chosen or adopted and the negative result stands (2026-12-04)
+## D209 (wave-14 lane `seed521-owner-decision-implementation-readiness`) — POST HOC: each option of the seed-521 owner package is decided, carried out, taken back, committed and reverted in one scratch clone with the same battery of checks after every step; every rollback restores the work tree; a test file applies a draft once an owner file names it, a reverted commit under `src/` still fails the frozen gate, and the engine of the generator drafts is not the engine D198 priced; nothing is repaired, chosen or adopted and the negative result stands (2026-12-04)
 
 Post-freeze entry, exploratory. No frozen file is edited: nothing under
 `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`

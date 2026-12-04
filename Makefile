@@ -780,10 +780,10 @@ fp-dry-run:  ## D116: every step of the review on placeholder codes in a tempora
 fp-role-packet:  ## D116: ROLE=first|second POOL=<scratch> OUT=<new dir>: write one rater's packet and verify it
 	uv run python scripts/fp_protocol.py packet --role $(ROLE) --pool $(POOL) --out $(OUT)
 
-fp-close:  ## D116, D201: A=<id> [B=<id2>]: the closure of D116 behind the refusals of D201 (a sheet out and not withdrawn, a late file not taken back, the owner's policy); DRY=1 writes nothing
+fp-close:  ## D116, D208: A=<id> [B=<id2>]: the closure of D116 behind the refusals of D208 (a sheet out and not withdrawn, a late file not taken back, the owner's policy); DRY=1 writes nothing
 	uv run python scripts/fp_adjudication_guard.py close --a $(A) $(if $(B),--b $(B),) $(if $(DRY),--dry-run,)
 
-fp-close-audit:  ## D201: A=<id> [B=<id2>]: which of the four gaps of D196 a review, open or closed, is in; exit 1 when one is; writes nothing
+fp-close-audit:  ## D208: A=<id> [B=<id2>]: which of the four gaps of D196 a review, open or closed, is in; exit 1 when one is; writes nothing
 	uv run python scripts/fp_adjudication_guard.py audit --a $(A) $(if $(B),--b $(B),)
 
 fp-machine-dry-run:  ## D137: six patterns of placeholder codes, the trail, the opened files and their controls; writes machine_dry_run/
@@ -855,16 +855,16 @@ fp-adjudication-absence-verify:  ## D196: offline, seconds: the record's rows, t
 fp-adjudication-absence-commands:  ## D196: the walk as commands on a scratch directory with placeholder codes; writes nothing in the repository
 	bash results/v22/fp_audit/adjudication_absence/OWNER_ABSENCE.sh
 
-fp-adjudication-guard:  ## D201: write the rehearsal of the guarded closure and import, the take-back and the audit against the four gaps of D196, and the commands file
+fp-adjudication-guard:  ## D208: write the rehearsal of the guarded closure and import, the take-back and the audit against the four gaps of D196, and the commands file
 	uv run python scripts/fp_adjudication_guard.py
 
-fp-adjudication-guard-check:  ## D201: the same run; fails unless the committed files are what it produces and every row holds
+fp-adjudication-guard-check:  ## D208: the same run; fails unless the committed files are what it produces and every row holds
 	uv run python scripts/fp_adjudication_guard.py --check
 
-fp-adjudication-guard-verify:  ## D201: offline, seconds: the record's rows, every finding of D196 answered by a row, the pages
+fp-adjudication-guard-verify:  ## D208: offline, seconds: the record's rows, every finding of D196 answered by a row, the pages
 	uv run python scripts/fp_adjudication_guard.py verify
 
-fp-adjudication-guard-commands:  ## D201: the walk as commands on a scratch directory with placeholder codes; writes nothing in the repository
+fp-adjudication-guard-commands:  ## D208: the walk as commands on a scratch directory with placeholder codes; writes nothing in the repository
 	bash results/v22_fp_adjudication_guard/OWNER_GUARD.sh
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)

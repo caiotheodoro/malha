@@ -14849,7 +14849,7 @@ the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
 
-## D201 (wave-14 lane `fp-adjudication-tool-gap-repair`) — POST HOC: the four gaps D196 recorded in the false-positive adjudication tools are closed at a guarded closure and import, with a recorded take-back for a late file and an audit that names each gap in an open or closed review; the earlier tools are not edited and, called directly, still do what D196 found; rehearsed on placeholder codes; still no human verdict (2026-12-04)
+## D208 (wave-14 lane `fp-adjudication-tool-gap-repair`) — POST HOC: the four gaps D196 recorded in the false-positive adjudication tools are closed at a guarded closure and import, with a recorded take-back for a late file and an audit that names each gap in an open or closed review; the earlier tools are not edited and, called directly, still do what D196 found; rehearsed on placeholder codes; still no human verdict (2026-12-04)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no

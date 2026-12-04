@@ -3,7 +3,7 @@
 repair (M02, M08, M11, B02), each closed by a refusal at a guarded entry point or by a
 recorded take-back, and rehearsed on placeholder codes.
 
-POST HOC (docs/DECISIONS.md D201). Nobody has judged anything and this script judges nothing.
+POST HOC (docs/DECISIONS.md D208). Nobody has judged anything and this script judges nothing.
 It edits no file of D116, D163, D172, D181 or D196: `scripts/fp_protocol.py` is part of the
 protocol hash and is not touched. It adds, beside them:
 
@@ -49,7 +49,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = "scripts/fp_adjudication_guard.py"
 SCHEMA = "malha-v22-fp-adjudication-guard-1"
-DECISION = "D201"
+DECISION = "D208"
 OUT_DIR = "results/v22_fp_adjudication_guard"
 RECORD = f"{OUT_DIR}/GUARD_REHEARSAL.json"
 RECORD_MD = f"{OUT_DIR}/GUARD_REHEARSAL.md"

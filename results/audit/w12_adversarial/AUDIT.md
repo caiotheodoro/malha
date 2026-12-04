@@ -28,7 +28,7 @@ Fields of `results/v22/h5_decomposition.json`:
 - `contrasts.without_surface_form_class.decision`: not_resolved
 
 - at the audited head (present): "on the semantically reworded classes it finds 20 of 45 defects and is not cheaper"
-- held now: "on the semantically reworded classes it finds 20 of 45 defects, without the date-format class it is not cheaper (post hoc)"
+- held now: "on the semantically reworded classes it finds 20 of 45 defects, without the date-format class the contrast is not resolved in either direction"
 
 ## 3. The cross of the two repairs in the first-read files
 

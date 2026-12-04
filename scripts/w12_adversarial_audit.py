@@ -15,7 +15,8 @@ committed artifact, and one attack that did not land:
 2. The first screen of `README.md` said the agent "is not cheaper" on the semantically
    reworded classes. The committed split (results/v22/h5_decomposition.json) reads the
    semantic classes for the agent; what is not for the agent is the slice without the
-   date-format class. The sentence is held to the two fields.
+   date-format class. The sentence is held to the two fields. D206 words that slice as its
+   field reads (`not_resolved`, not "not cheaper"); SCOPED is the sentence since then.
 3. The post hoc cross of the two repairs (results/v22_h5_interaction/h5_interaction.json)
    gives "the margin rests on the parser alone" the status `contradicted_under_reference_level`,
    and no first-read file said so beside "the whole margin is a date format, not wording".
@@ -67,8 +68,10 @@ EXACT_LEVEL = Decimal("0.95")   # two-sided, for the lower end of a count that f
 
 # 2. the first screen of the README
 UNSCOPED = "on the semantically reworded classes it finds {tp} of {n} defects and is not cheaper"
+# since D206 (wave-13 verifier, non-blocking 2) the slice is worded as its field reads, `not_resolved`;
+# the whole clause, with "post hoc" and the sign of the mean, is held by scripts/h5_first_read_wording.py
 SCOPED = ("on the semantically reworded classes it finds {tp} of {n} defects, without the date-format "
-          "class it is not cheaper (post hoc)")
+          "class the contrast is not resolved in either direction")
 # 3. sentences of the cross: text -> (file, what must hold for it to be written)
 CROSS_HEAD = "**The parser is not the only thing that margin rests on (post hoc, D183).**"
 CROSS_PATH = "results/v22_h5_interaction/SUMMARY.md"
@@ -189,15 +192,15 @@ def prose_problems(readme: str, llms: str, split: dict, cross: dict) -> list[str
     c = split.get("contrasts") or {}
     fill = {"tp": sem.get("tp_b"), "n": sem.get("defects")}
     sem_for_agent = (c.get("semantic_classes_only") or {}).get("decision") == "supported_direction"
-    without_for_agent = (c.get("without_surface_form_class") or {}).get("decision") == "supported_direction"
+    without = (c.get("without_surface_form_class") or {}).get("decision")
     if sem_for_agent and UNSCOPED.format(**fill) in readme:
         bad.append(f"{README}: says the agent is not cheaper on the semantically reworded classes; "
                    f"`contrasts.semantic_classes_only` of {H5_SPLIT} reads them for the agent")
     if SCOPED.format(**fill) not in readme:
         bad.append(f"{README}: the first screen does not carry `{SCOPED.format(**fill)}`")
-    elif without_for_agent:
-        bad.append(f"{README}: says the agent is not cheaper without the date-format class; "
-                   f"`contrasts.without_surface_form_class` of {H5_SPLIT} reads for the agent")
+    elif without != "not_resolved":
+        bad.append(f"{README}: says the contrast is not resolved without the date-format class; "
+                   f"`contrasts.without_surface_form_class` of {H5_SPLIT} reads `{without}`")
     if status_of(cross, "margin_rests_on_the_parser_alone") == "contradicted_under_reference_level":
         para = cross_paragraph(readme)
         if para is None:

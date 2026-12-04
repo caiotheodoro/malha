@@ -15334,3 +15334,84 @@ script are then D197's, and `make revenue-field-deepening-check` fails
 again at any head that has a record under `results/ci/` newer than the
 report. Nothing else depends on the change. Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
+
+## D206 (wave-14 lane `readme-not-resolved-wording-correction`) — POST HOC: the README's first screen said that without the date-format class the agent "is not cheaper" where the field is `not_resolved`; the clause is now derived from the decision field, in the same words in either direction, in the README and in `llms.txt`; the paper and the blog are left as written and counted (2026-12-04)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No episode was run or rescored, no world was built, no
+provider was called, and no registered number, interval or reading changes.
+Nothing was tagged, uploaded, deposited, submitted or opened as a pull
+request. No receipt, closing record, ledger row, archived file or step of
+the D107 order is changed or run. No earlier entry of this log is edited.
+Every count, sign and reading named here is a field of
+`results/audit/h5_first_read_wording/wording.json` (written by
+`scripts/h5_first_read_wording.py`); no figure is repeated here.
+
+- **Why.** The wave-13 verifier's non-blocking finding 2. D199 corrected
+  the first screen of the README so that "is not cheaper" was said of the
+  slice without the date-format class and not of the semantic classes. The
+  field of that slice (`contrasts.without_surface_form_class` of
+  `results/v22/h5_decomposition.json`) is `not_resolved`: its mean is
+  against the agent and its interval includes zero. "Not cheaper" is true
+  of the mean and is read as a direction, which the registered decision
+  rule does not give. The wording leaned against the agent; the project
+  does not overstate in that direction either.
+- **What changed in the prose.** One clause of the README's first screen
+  and one clause added to the v2.2 line of `llms.txt`. Both now say the
+  contrast without the date-format class is not resolved in either
+  direction, post hoc. The README says beside it which side the mean is on
+  and that the interval includes zero; those are read from the field
+  (`fields.without_date_class`) and are not a reading. The count of
+  semantic defects in the sentence is the one D199 held. The v2.2 section
+  of the README, which quotes the slice with its interval and world counts
+  and gives it no direction, is byte for byte what it was. No sentence
+  moves towards the agent: the registered H5 reading, "the whole margin is
+  a date format", the false-positive qualifications and the D065 and D183
+  paragraphs are unchanged.
+- **How it is held.** `scripts/h5_first_read_wording.py` has one clause per
+  decision value (`vocabulary`) and writes each H5 clause of the two
+  passages from the decision of its contrast: the registered contrast, the
+  slice without the date-format class, the measured date-tolerant floor of
+  D065. `check` (`make h5-first-read-wording-check`) fails when a derived
+  clause is absent; when, with the derived clauses taken out, a word of
+  direction is left in either passage; when "not cheaper" or "not dearer"
+  stands in a passage while the field is `not_resolved`; when a decision
+  does not agree with its own interval or has no wording; when the v2.2
+  H5 line does not carry the point, interval and world counts of the two
+  unresolved slices as the artifact holds them; and when the record is not
+  current. `tests/test_h5_first_read_wording.py` puts the sentence of D199
+  back, writes each direction over the unresolved slice (for the agent and
+  against it), moves the field to each other decision, and moves a figure;
+  each is refused.
+- **D199's own check.** `scripts/w12_adversarial_audit.py` held the README
+  to the sentence D199 wrote (`SCOPED`). That constant is now the opening
+  of the new clause, its refusal fires when the field is anything but
+  `not_resolved`, and its record (`results/audit/w12_adversarial/`) is
+  rebuilt: `sentence_held` changes and nothing else does. The sentence of
+  the audited head and the finding of D199 are as they were.
+  `results/audit/claim_readability/claim_readability.json` (D185) hashes the
+  two files and is rebuilt; its eight rules hold and its rendering is
+  unchanged.
+- **Left as written, and counted.** `paper/malha.tex` and `paper/blog.md`
+  still say "not cheaper" of the same slice
+  (`left_as_written.files`). The paper prints the interval beside the
+  words. Editing the source needs the PDFs and the arXiv manifest rebuilt,
+  which is the integration's; the blog should take the same clause when
+  that is done. The sentence that opens the README's first screen is about
+  both pools, is no single field, and is not held by this script
+  (`not_held_here`).
+- **What this entry does not show.** It is a correction of wording. It adds
+  no evidence about the slice, which stays unresolved and post hoc, one
+  model, one prompt, one episode per world. The new script and test are two
+  more tracked Python files, so the file census of D197
+  (`results/revenue_field_deepening/`), already stale at the wave-13 head
+  (verifier, non-blocking 1), is not made current here; no new prose file
+  is added. The new check target is in no aggregate gate; its test runs in
+  the suite. Only focused tests were run in the lane.
+
+Reversal clause: revert the commits of this entry. The README then carries
+the clause of D199 again, `llms.txt` loses the added clause, `SCOPED` and
+the two rebuilt records return to their wave-13 bytes, and
+`scripts/h5_first_read_wording.py`, its test, its record and the two
+Makefile targets are removed. No registered reading depends on any of it.

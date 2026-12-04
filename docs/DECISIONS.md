@@ -15046,3 +15046,98 @@ Reversal clause: revert the commits of this entry. The step leaves the
 `extended` tier, the gate leaves `closure-verify`, and the targets are again
 reached by no aggregate; no record of another entry moves. The reversal
 changes files outside `results/ci/` and so restarts the D107 order.
+
+## D203 (wave-14 lane `final-head-row-archival-w13`) — POST HOC: the hand-over of the wave-13 slot and of the rows about its pushed head is planned and rehearsed on scratch clones, and nothing is archived here; the local rows of that head were in two git directories that were removed before any commit could store them and are not stored; the hosted run of that head, read again through the API, is stored as a bundle; a bundle can leave a clone under a ref of its own, with no commit; the rehearsal of D192 raised on a bundle with no local row and is repaired (2026-12-04)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and
+no sealed result input. No agent episode was run or rescored, no provider
+was called, and no registered point, interval, decision or status changes.
+Numbers are not repeated here; they are in the generated files named
+below. Nothing was tagged, uploaded, submitted or opened as a pull request,
+and no ref other than this lane's branch was pushed. This entry answers the
+wave-13 verifier report, not blocking, 6. It closes no head.
+
+- **What was lost, and is said.** The verifier named a bundle of its own
+  local run of the wave-13 head for a later commit to store, and the
+  integrator's clone held another. This lane listed both files in the git
+  directories of those clones on the shared machine; at its next command
+  the directory that held every wave-13 clone was gone. No copy was found
+  on the machine. Neither bundle is stored and no local row of that head is
+  in the tree. `results/ci/slot_handover.py` types the two names (`LOST`)
+  with who named each, the record and the plan print them as held by no
+  file, and because a name is the commit and the first hex of the SHA-256
+  of the file, a copy found later stores under that name and is checked
+  like any other. The counts of those two local runs are in the reports of
+  the people who made them and in no file here.
+- **What is stored.** While this lane's checkout was still exactly the
+  wave-13 head, `make final-head-tests-observe` read the hosted run of that
+  commit once through the API and wrote one hosted row; the bundle of that
+  row is `results/ci/final_head_local/<that commit>/`. It has no case list
+  (a hosted row has no JUnit report beside it). A hosted row names a run
+  that anyone can read again on GitHub while the host keeps it; the two
+  receipts it names by hash are not in the tree, and `verify` notes that.
+  This lane did not run the suite.
+- **A defect of D192's rehearsal.** `final_head_export.py rehearse` raised
+  on a bundle with no local row, the only kind left for this head. Its
+  controls of a local row are now applied only where a local row exists,
+  a hosted row gets three of its own (a tier that is not green under a
+  green verdict, no run named, a receipt of another commit), and a bundle
+  with no case list, or of another commit than the ids were collected at,
+  is listed as not compared with them, where it was counted as differing.
+  The two bundles of the wave-12 head gain the hosted controls where they
+  hold a hosted row and nothing else in their records moves.
+  `REHEARSAL.json` is rebuilt.
+- **The plan.** `make slot-handover-plan` prints, from the tree and git,
+  the six steps of the hand-over in the order they must be committed and
+  which hold: the hosted run of the pushed head stored (D157), every
+  bundle that still exists stored, no record of a later wave, the table
+  entries, the archive (`slot_transition.py archive`, D190) in one commit
+  that leaves the slot untouched, the re-rendering and its checks. The
+  entry for `receipt_index.ARCHIVE` is printed from git: the commit the
+  slot receipts name, and that the pushed head differs from it under
+  `results/ci/` only. The plan is committed nowhere, since the hand-over
+  changes every answer. What is typed is the pushed head.
+- **The rehearsal.** `make slot-handover-rehearsal` walks the archive in a
+  scratch clone at the pushed head with the entry the plan prints, and
+  writes `results/ci/slot_handover/`. Archiving is refused while a record
+  of the next wave is in the tree, from a slot commit without the wave's
+  record, and over other bytes. The archive made first holds under
+  `slot_transition.wave_facts`; one reconstructed after the slot was
+  overwritten does not, and one placed by hand after the record of the
+  next wave does not and is named by the gate. The commit that adds the
+  archive changes `results/ci/` only, so the receipts left in the slot are
+  still about its contents, and each is refused as the next wave's. The
+  record names scratch commits made with fixed names and dates at a fixed
+  commit and does not move with HEAD; it moves when a bundle of that head
+  is stored.
+- **The carry.** A row about a head cannot be in that head, and until this
+  entry it waited in a git directory for the next commit. `make
+  final-head-carry-out` writes a consistent bundle as a blob under
+  `refs/malha/final-head-local/<commit>/<16 hex of its SHA-256>` of the
+  clone: no commit, no branch moved, nothing in the tree. `make
+  final-head-carry-in` reads every such ref by the rules of `verify`,
+  refuses a ref whose blob is not the bytes it is named by, of another
+  commit, or not a blob, and with `STORE=1` stores what is consistent as
+  D192 does. The rehearsal carries each bundle stored for the pushed head
+  from a clone that is then removed, through a bare repository that
+  receives no branch, into a clone that never held it, stores and commits
+  it there, and the reader's gate stays shut.
+- **What this does not show, and what is left.** Nothing in the tree is
+  archived: steps 1, 4, 5 and 6 of the plan are the integration's, and a
+  sibling lane stores the hosted run with its cancelled attempt. That a
+  host accepts a ref under `refs/malha/` was not observed; none was
+  pushed. A carried bundle shows no more than a stored one: that the
+  statement fits the commit, not that a run took place. The hosted run
+  can be read only while the host keeps it. The five Makefile targets are
+  in no aggregate gate. Only `tests/test_slot_handover.py`,
+  `tests/test_final_head_export.py` and `tests/test_slot_transition.py`
+  were run; the whole suite was not.
+
+Reversal clause: delete `results/ci/slot_handover.py`, `results/ci/slot_handover/`,
+`tests/test_slot_handover.py`, the five Makefile targets and the section of
+`docs/CI-COVERAGE.md`. To take back the repair of the rehearsal, revert the
+change to `results/ci/final_head_export.py` and its test; the rehearsal then
+raises on the stored bundle of the wave-13 head, which D192 forbids removing
+while the tool exists. A change under `tests/`, `docs/` or to the Makefile
+restarts the D107 order.

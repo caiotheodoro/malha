@@ -267,12 +267,54 @@ def test_the_committed_store_holds_and_its_rehearsal_is_about_it():
         assert r["sha256"] == fx.sha256(data) and r["commit"] == b["commit"]
         assert r["import"]["as_expected"] and r["gate_after_import"]["refuses"]
         assert r["gate_after_import"]["rows_in_the_git_directory"] == 0
-        assert len(r["import_controls"]) == 10 and len(r["tracked_path"]) == 9
+        # one control per rule that can be asked of the bundle: four of any bundle, three
+        # of a local row, three of a hosted row (D203), three of a case list
+        sources = {x["source"] for x in fx.parse_rows(b["rows_file"]["text"])}
+        listed = isinstance(b["junit"], dict) and "cases" in b["junit"]
+        want = 4 + 3 * ("local" in sources) + 3 * ("hosted" in sources) + 3 * listed
+        assert len(r["import_controls"]) == want and len(r["tracked_path"]) == 9
         for s in r["import_controls"] + r["tracked_path"]:
             assert s["as_expected"] and (s["exit"] == 0) == (s["first_refusal"] is None), s
+        if not listed:                       # hosted rows only: no case list, and it says so
+            assert r["case_ids_sha256"] is None and r["cases_are_the_ids_collected"] is None
+            continue
         ids = [c.partition("\t")[2] for c in b["junit"]["cases"]]
         assert r["case_ids_sha256"] == fx.ids_sha256(ids)
         assert all("[" not in i or re.search(r"\[#[0-9a-f]{12}\]$", i) for i in ids)
     block = rec["collected_ids"]
-    assert block["equal_to_the_case_ids_of"] == files
-    assert {r["case_ids_sha256"] for r in rec["bundles"]} == {block["ids_sha256"]}
+    compared = [f for f in files if f not in block["not_compared"]]
+    assert compared and block["equal_to_the_case_ids_of"] == compared
+    assert {r["case_ids_sha256"] for r in rec["bundles"]
+            if r["bundle"] in compared} == {block["ids_sha256"]}
+    # D203: a bundle is left out of the comparison only for a reason that can be read
+    # from it: no case list, or rows of another commit than the ids were collected at
+    for r in rec["bundles"]:
+        if r["bundle"] in block["not_compared"]:
+            assert r["case_ids_sha256"] is None or r["commit"] not in block["commit"]
+
+
+def test_a_bundle_of_hosted_rows_only_has_controls_of_its_own_and_is_rehearsed(tmp_path):
+    """D203: the rehearsal raised on a bundle with no local row, which is what is left of
+    a head whose local rows went with their clones."""
+    repo = _repo(tmp_path)
+    commit, tree = ft.head_of(repo)
+    tier = {"tier": "extended", "commit": commit, "green": True, "tests_green": True,
+            "receipt_stored": True, "sha256": "0" * 64,
+            "tests": {"collected": 3, "passed": 3, "failed": [], "errors": [], "skipped": 0}}
+    ft.append_row({"schema": ft.RUN_SCHEMA, "source": "hosted", "commit": commit, "tree": tree,
+                   "full": True, "run_id": 1, "verdict": "green", "finished_utc": "2000-01-01T00:00:00Z",
+                   "hosted": {"verdict": "green", "run_conclusion": "success", "tiers": [tier],
+                              "jobs_not_succeeded": [], "failing_tests": [],
+                              "other_runs_of_the_commit_not_green": []}}, repo)
+    rc, dest, lines = _export(repo, tmp_path)
+    assert rc == fx.OK, lines
+    b = json.loads(dest.read_bytes())
+    assert b["junit"] is None and fx.verify(dest.read_bytes(), repo)["state"] == "consistent"
+    other = _git(repo, "commit-tree", f"{commit}^{{tree}}", "-m", "another")
+    muts = fx._mutations(b, other)
+    names = [n for n, _ in muts]
+    assert len(muts) == 7 and sum("hosted row" in n for n in names) == 3
+    assert not any("local row" in n or "case" in n for n in names)
+    for name, x in muts:
+        res = fx.verify(fx._dump(x), repo)
+        assert res["state"] != "consistent", name

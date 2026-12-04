@@ -668,23 +668,48 @@ def _mutations(b: dict, other_commit: str) -> list[tuple[str, dict]]:
     def local(rows):
         return next(r for r in rows if r.get("source") == "local")
 
+    def hosted(rows):
+        return next(r for r in rows if r.get("source") == "hosted")
+
+    def tier(rows):
+        return hosted(rows)["hosted"]["tiers"][0]
+
+    has = {r.get("source") for r in rows_of(b)}
     out = []
     x = copy()
     x["rows_file"]["text"] = x["rows_file"]["text"].replace('"passed": ', '"passed": 1', 1)
     out.append(("rows edited, hash kept", x))
-    x = copy()
-    rows = rows_of(x)
-    local(rows)["tests"]["passed"] += 1
-    local(rows)["tests"]["collected"] += 1
-    out.append(("a local row counts one more passed test, rows re-hashed", put(x, rows)))
-    x = copy()
-    rows = rows_of(x)
-    local(rows).update(exit_code=1)
-    out.append(("a local row exited 1 and still says green, rows re-hashed", put(x, rows)))
-    x = copy()
-    rows = rows_of(x)
-    local(rows)["pytest_environment_set"] = ["PYTEST_ADDOPTS"]
-    out.append(("a full local row had a pytest variable set, rows re-hashed", put(x, rows)))
+    if "local" in has:
+        x = copy()
+        rows = rows_of(x)
+        local(rows)["tests"]["passed"] += 1
+        local(rows)["tests"]["collected"] += 1
+        out.append(("a local row counts one more passed test, rows re-hashed", put(x, rows)))
+        x = copy()
+        rows = rows_of(x)
+        local(rows).update(exit_code=1)
+        out.append(("a local row exited 1 and still says green, rows re-hashed", put(x, rows)))
+        x = copy()
+        rows = rows_of(x)
+        local(rows)["pytest_environment_set"] = ["PYTEST_ADDOPTS"]
+        out.append(("a full local row had a pytest variable set, rows re-hashed", put(x, rows)))
+    # D203: a bundle whose rows are all hosted (the local rows of d1f32ae39 were lost with
+    # their clones) had no control of its own, and the three above raised on it
+    if "hosted" in has and (hosted(rows_of(b)).get("hosted") or {}).get("tiers"):
+        x = copy()
+        rows = rows_of(x)
+        tier(rows)["tests_green"] = False
+        out.append((("a hosted row has a tier whose tests are not green and still says green, "
+                    "rows re-hashed"), put(x, rows)))
+        x = copy()
+        rows = rows_of(x)
+        hosted(rows)["run_id"] = None
+        out.append(("a hosted row names no run, rows re-hashed", put(x, rows)))
+        x = copy()
+        rows = rows_of(x)
+        tier(rows)["commit"] = other_commit
+        out.append(("a hosted row holds a receipt of another commit, rows re-hashed",
+                    put(x, rows)))
     x = copy()
     rows = rows_of(x)
     for r in rows:
@@ -837,7 +862,16 @@ def rehearsal(source: Path = ROOT, collected: str | None = None,
     if block is not None:
         block = {**block, "equal_to_the_case_ids_of": [r["bundle"] for r in recs if
                  r["case_ids_sha256"] == block.get("ids_sha256")]}
+        # D203: the ids were collected in a checkout of block["commit"]; a bundle of another
+        # commit, or one that holds no case list (hosted rows only), is not compared with
+        # them and says so, where it used to be counted as a difference
+        of = block.get("commit") or []
+        block["not_compared"] = [r["bundle"] for r in recs
+                                 if r["case_ids_sha256"] is None or r["commit"] not in of]
         for r in recs:
+            if r["bundle"] in block["not_compared"]:
+                r["cases_are_the_ids_collected"] = None
+                continue
             r["cases_are_the_ids_collected"] = r["bundle"] in block["equal_to_the_case_ids_of"]
             r["all_as_expected"] = r["all_as_expected"] and r["cases_are_the_ids_collected"]
     return {"schema": REHEARSAL_SCHEMA, "collected_ids": block,

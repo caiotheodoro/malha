@@ -15,7 +15,7 @@ committed artifact, and one attack that did not land:
 2. The first screen of `README.md` said the agent "is not cheaper" on the semantically
    reworded classes. The committed split (results/v22/h5_decomposition.json) reads the
    semantic classes for the agent; what is not for the agent is the slice without the
-   date-format class. The sentence is held to the two fields. D201 words that slice as its
+   date-format class. The sentence is held to the two fields. D206 words that slice as its
    field reads (`not_resolved`, not "not cheaper"); SCOPED is the sentence since then.
 3. The post hoc cross of the two repairs (results/v22_h5_interaction/h5_interaction.json)
    gives "the margin rests on the parser alone" the status `contradicted_under_reference_level`,
@@ -68,7 +68,7 @@ EXACT_LEVEL = Decimal("0.95")   # two-sided, for the lower end of a count that f
 
 # 2. the first screen of the README
 UNSCOPED = "on the semantically reworded classes it finds {tp} of {n} defects and is not cheaper"
-# since D201 (wave-13 verifier, non-blocking 2) the slice is worded as its field reads, `not_resolved`;
+# since D206 (wave-13 verifier, non-blocking 2) the slice is worded as its field reads, `not_resolved`;
 # the whole clause, with "post hoc" and the sign of the mean, is held by scripts/h5_first_read_wording.py
 SCOPED = ("on the semantically reworded classes it finds {tp} of {n} defects, without the date-format "
           "class the contrast is not resolved in either direction")

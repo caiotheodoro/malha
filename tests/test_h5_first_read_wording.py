@@ -1,4 +1,4 @@
-"""The H5 wording of README.md and llms.txt is derived from the decision fields (D201, post hoc).
+"""The H5 wording of README.md and llms.txt is derived from the decision fields (D206, post hoc).
 
 scripts/h5_first_read_wording.py. Committed files only: no world, no episode, no network, no git.
 """

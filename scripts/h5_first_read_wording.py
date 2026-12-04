@@ -1,4 +1,4 @@
-"""The H5 sentences of the first-read files say what the decision field says (D201, post hoc).
+"""The H5 sentences of the first-read files say what the decision field says (D206, post hoc).
 
     uv run python scripts/h5_first_read_wording.py build --write   # the record
     uv run python scripts/h5_first_read_wording.py check           # write nothing; exit 1 on any failure
@@ -39,7 +39,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D201"            # the lane's number; the integration may renumber
+DECISION = "D206"            # the lane's number; the integration may renumber
 LANE = "readme-not-resolved-wording-correction"
 OUT_DIR = "results/audit/h5_first_read_wording"
 RECORD = f"{OUT_DIR}/wording.json"

@@ -14849,7 +14849,7 @@ the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
 
-## D201 (wave-14 lane `readme-not-resolved-wording-correction`) — POST HOC: the README's first screen said that without the date-format class the agent "is not cheaper" where the field is `not_resolved`; the clause is now derived from the decision field, in the same words in either direction, in the README and in `llms.txt`; the paper and the blog are left as written and counted (2026-12-04)
+## D206 (wave-14 lane `readme-not-resolved-wording-correction`) — POST HOC: the README's first screen said that without the date-format class the agent "is not cheaper" where the field is `not_resolved`; the clause is now derived from the decision field, in the same words in either direction, in the README and in `llms.txt`; the paper and the blog are left as written and counted (2026-12-04)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

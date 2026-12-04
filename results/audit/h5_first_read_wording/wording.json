@@ -36,7 +36,7 @@
   ]
  },
  "convention": "Delta = EL(a) - EL(b), BRL per world; positive means b (the agent) is cheaper",
- "decision": "D201",
+ "decision": "D206",
  "fields": {
   "date_tolerant_floor": {
    "ci95": [

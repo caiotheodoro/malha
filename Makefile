@@ -619,10 +619,10 @@ w12-adversarial-audit:  ## D199: rebuild the audit of the wave-12 integrated hea
 w12-adversarial-audit-check:  ## D199: write nothing; fails on a conflict marker line the audited head did not hold, on an H5 sentence the artifacts no longer say, and on a record that is not its rendering (also in the test suite)
 	@uv run python scripts/w12_adversarial_audit.py check
 
-h5-first-read-wording:  ## D201 (wave-13 verifier, non-blocking 2): write results/audit/h5_first_read_wording/wording.json, the H5 clauses of the README's first screen and of llms.txt as the decision fields of results/v22/h5_decomposition.json and of the date-floor counterfactual derive them (a not_resolved contrast is worded "not resolved in either direction", never "not cheaper"); reads committed files only
+h5-first-read-wording:  ## D206 (wave-13 verifier, non-blocking 2): write results/audit/h5_first_read_wording/wording.json, the H5 clauses of the README's first screen and of llms.txt as the decision fields of results/v22/h5_decomposition.json and of the date-floor counterfactual derive them (a not_resolved contrast is worded "not resolved in either direction", never "not cheaper"); reads committed files only
 	uv run python scripts/h5_first_read_wording.py build --write
 
-h5-first-read-wording-check:  ## D201: write nothing; fails when a derived clause is absent, when a word of direction stands outside a derived clause in either passage, when the v2.2 line does not carry the figures of the two unresolved slices, or when the record is not current (also in the test suite)
+h5-first-read-wording-check:  ## D206: write nothing; fails when a derived clause is absent, when a word of direction stands outside a derived clause in either passage, when the v2.2 line does not carry the figures of the two unresolved slices, or when the record is not current (also in the test suite)
 	@uv run python scripts/h5_first_read_wording.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing

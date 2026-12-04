@@ -15809,3 +15809,101 @@ Reversal clause: revert the commits of this entry. The census then reads
 `results/ci/` again and is stale after any closing order; the README
 sentence returns to the wording the verifier flagged. The stored
 observation cannot be made again once the run's artifacts expire.
+
+## D211 — wave-14 integration: ten lanes merged, entries renumbered in merge order, the slot of `results/ci/` handed from wave 13 to wave 14 in the order D203 prints, and the closing order of wave 14 walked on the merged tree; the head is closed by that walk and not by this entry (2026-12-04)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes.
+Nothing was tagged, uploaded, submitted or opened as a pull request. No
+count is typed here; counts are in the receipts under `results/ci/` and in
+the generated files each lane entry names.
+
+- **Lanes.** Ten were offered and ten are merged, each by a merge commit
+  that keeps the lane's commits in history: D201 (the container file of
+  D193 built and the pool sample run inside it), D202 (every new make
+  target placed in a tier, a suite test or a stated worker-only row), D203
+  (the local final-head rows carried out of a git directory, and the order
+  of a slot hand-over), D204 (every attempt of a hosted run that was run
+  again), D205 (the census of the revenue-field report counts no prose
+  under `results/ci/`), D206 (the README sentence worded as its field
+  reads), D207 (the same qualification in the paper and the blog), D208
+  (the four tool gaps of D196), D209 (what each owner choice about seed 521
+  would execute, rehearsed on copies), D210 (adversarial audit of the
+  wave-13 head). Every lane numbered its entry D201. They were renumbered
+  in merge order on preparation commits (D067 rule); the first is
+  unchanged, because its receipt names files at a commit. The entries are
+  the lanes' text, byte for byte, with the number replaced.
+- **Where two lanes repaired the same thing.** D210 also changed the census
+  (D205's subject), the README sentence (D206's) and the sentence constant
+  of `scripts/w12_adversarial_audit.py`. The merged tree keeps the
+  dedicated lanes' programs and wording for those files and D210's own
+  audit, record, tests and the commit rule it added to
+  `scripts/repro_pool_env.py`. Two assertions of D210's tests were written
+  against its own variants and are changed to what the merged tree holds:
+  the audit now also reports the prefix D205's census reads and does not
+  count, and the test asks for that prefix instead of an entry of
+  `not_read`; the assertion that the w12 audit refuses a mean on the
+  agent's side is removed from that audit's test, because the sign of the
+  mean is held by `scripts/h5_first_read_wording.py` (D206) and its tests.
+  No rule of a gate is dropped by either change. The text of D210 above
+  describes its own variants where it speaks of those three files.
+- **A stored run that was run again.** `results/ci/final_head_evidence.py`
+  refused the hosted run of the wave-13 head: the API lists steps of the
+  job of the second attempt as not completed although the job concluded
+  success, and the run holds two artifacts of one name. The rule added
+  here is narrow: a step without a conclusion is accepted only for a job
+  that concluded success and that the committed record of D204
+  (`results/ci/run_attempts/<wave>/`) names, for that attempt, with every
+  step of its own receipt passed; of two artifacts of one name the one
+  that record counts is read. Without the record the refusal is as before
+  (`tests/test_final_head_rerun.py`; the D210 audit calls the function
+  without the record and still sees the refusal). The run is stored under
+  `results/ci/final_head/w13/`.
+- **The slot.** Wave 13 is archived (`results/ci/w13/`) by
+  `slot_transition.py archive` from the objects of its slot commit, in one
+  commit that changes `results/ci/` only, before any record of wave 14
+  existed. Wave 13's receipts are not receipts of wave 14: the receipts of
+  this closing run are made on the merged tree, by a fresh clone locally
+  and by the hosted workflow of the pushed commit.
+  `closing_record.PUSHED_HEAD` of wave 14 is entered by the wrapper during
+  the walk. Two local bundles of rows about the wave-13 head that D203
+  names are held by no file and stay named as lost.
+- **What the integration rebuilt, once, on the merged tree.** The record of
+  frozen bases gains the wave-13 integrated head. The decision-range macro
+  and tag statement, the paper PDFs and the arXiv manifest and preflight
+  (under the pinned Python), the claim-readability record, the skip
+  reconciliation, the record of run attempts, the D210 audit, the
+  revenue-field deepening report and the seed-521 readiness report are
+  written again by their own programs. `scripts/skip_reconciliation.py`
+  gains one cause, `pdftotext_absent`, for two tests of D207 that read the
+  committed PDF, and the site of D210's test module.
+  `scripts/lane_check_tier.py` gains a row for every target of D201 and
+  D203 to D210, placed by the rules of D202; `revenue-field-deepening-check`
+  stays worker-only, because its program still opens prose under
+  `results/ci/` to say what it leaves out and no experiment at a receipt
+  commit and a closed head exists for the program as it is now.
+- **`fp-close`.** D208 points the target at the guarded close. That is
+  kept. The owner may apply D208's reversal clause for that target alone.
+- **What stays as the lanes left it.** `prereg-v3` is not pushed and no
+  owner decision exists. Nothing is on Hugging Face and nothing was
+  submitted to arXiv. No human false-positive verdict exists. The
+  revenue-field and seed-521 choices are the owner's and nothing is
+  adopted; D209 rehearses and decides nothing. The container receipt of
+  D201 is of the machine and commit it names and was not made again here.
+- **What this entry does not show.** It is written before the order is
+  walked. Whether the head that holds it is closed is what
+  `make closure-fixedpoint-check CLOSURE_WAVE=w14` and
+  `make closure-verify CLOSURE_WAVE=w14` print at that head; a failed walk
+  or a stopped call of the run is a row of `results/ci/walks/w14.jsonl`,
+  and a hosted run that did not end green is in the observation and, for
+  the final head, under `results/ci/run_attempts/` once a later commit
+  stores it.
+
+Reversal clause: revert the merge commits of the lanes in reverse order and
+the commits of this entry; each lane entry carries its own clause. Reverting
+the archive commit makes wave 13 the open wave again (D190's clause).
+Reverting the re-run rule makes `final_head_evidence.py` refuse the wave-13
+run again, and D157 then lets wave 13 not be archived. Any reversal changes
+files outside `results/ci/` and so restarts the D107 order.

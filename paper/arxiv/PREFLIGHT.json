@@ -602,11 +602,11 @@
       "detail": {
         "release/hf-v2.2": {
           "paper_changed_since": [],
-          "source_commit": "44b05174756ff63ee8d2e7045d432a06e8ee9bcb"
+          "source_commit": "80ff0388edba5390975311789102d2ba5979ab92"
         },
         "release/v22-exploratory": {
           "paper_changed_since": [],
-          "source_commit": "44b05174756ff63ee8d2e7045d432a06e8ee9bcb"
+          "source_commit": "80ff0388edba5390975311789102d2ba5979ab92"
         }
       },
       "group": "package",

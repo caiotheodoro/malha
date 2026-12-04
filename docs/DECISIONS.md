@@ -14848,3 +14848,140 @@ Reversal clause: revert the merge commits of the lanes in reverse order and
 the commits of this entry; each lane entry carries its own clause. Wave 11
 is then the open wave again (D190's clause). Any reversal changes files
 outside `results/ci/` and so restarts the D107 order.
+
+## D201 (wave-14 lane `seed521-owner-decision-implementation-readiness`) — POST HOC: each option of the seed-521 owner package is decided, carried out, taken back, committed and reverted in one scratch clone with the same battery of checks after every step; every rollback restores the work tree; a test file applies a draft once an owner file names it, a reverted commit under `src/` still fails the frozen gate, and the engine of the generator drafts is not the engine D198 priced; nothing is repaired, chosen or adopted and the negative result stands (2026-12-04)
+
+Post-freeze entry, exploratory. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json`
+and no sealed result input. No owner file and no owner entry is written in
+this tree, no draft is applied to it, no committed row is rescored and no
+agent was run. Every reading is a field of
+`results/v3x_seed521/owner_readiness/REPORT.json`, written by
+`scripts/v3x_seed521_owner_readiness.py build`; the rendering is
+`docs/V3X_SEED521_OWNER_READINESS.md` (generated). The artifact is cited
+instead of the value.
+
+D162 wrote the owner's package, D174 a guarded `execute`, D198 the priced
+blast radius of the aggregate rule alone. None of them read what the tree's
+own checks do after a decision exists, whether a way back restores the checks
+as well as the files, or whether the engine an adoption would install is the
+engine D198 priced. This entry reads those three, in scratch.
+
+- **The rule came first, and was amended once before any report.**
+  `results/v3x_seed521/owner_readiness/PROTOCOL.json` names the states, the
+  battery, the readings and the rule, and was committed with the script before
+  a build (`build` refuses otherwise). It says what was known: R8 was expected
+  to be false from a probe made before the file was written. The first build
+  stopped part-way, at the state that applies the correction draft, because a
+  battery entry had already applied it. The protocol was then amended
+  (`amendments`, A1) and committed again before any report existed: the
+  battery compares the work tree before and after every entry, records what
+  an entry leaves changed and puts the tree back, and R9 was added, known
+  false when added. No state, battery entry, earlier reading or rule changed.
+  Both versions are in the history of the file.
+- **The walk** (`W_walk`). One sparse scratch clone of HEAD. For each option
+  a scratch owner file and a well-formed scratch entry are committed there,
+  the option is executed, rolled back, executed again and committed, and the
+  commit reverted; the two options that change no file are taken back by a
+  later scratch entry; one state replaces a decision by another. After every
+  step: the state D162's rule reports, the preflight of `execute` both ways,
+  the files that differ from the base commit, the git tree object of the work
+  tree, and the battery.
+- **What holds** (`verdict.readings_that_hold`). The control: every battery
+  entry passes in the clone before a decision. The two options that change no
+  file differ from the base in the owner file and the log only. Every
+  rollback, by `execute --rollback` and by `git revert`, gives the work tree
+  of the decided state, tree object for tree object
+  (`W_walk.states.*.work_tree_equals_that_of`). A decision superseded by a
+  later one can be executed.
+- **What does not hold** (`verdict.readings_that_do_not_hold`), each a
+  finding for the owner and none repaired here:
+  - *A decision alone moves checks* (R2). With any valid owner file two test
+    files of the battery fail: they assert that the owner has not decided.
+    Every head after a decision is red on them until they are changed, by any
+    option, the two that change no file included
+    (`O_options.*.battery_entries_that_move_once_decided`).
+  - *A test file writes the tree once a decision exists* (R9).
+    `tests/test_v3x_seed521_owner_package.py` calls the in-tree `run` of D162
+    to assert that it refuses. With an owner file naming the correction draft
+    or the generator drafts, `run` does not refuse: the test applies the draft
+    to the work tree it is run in and then fails, in the decided, rolled-back
+    and reverted states (`W_walk.states.*.battery_entries_that_write_the_work_tree`).
+    For the generator drafts that is every file the drafts name under `src/`.
+    The same test goes on to call `run` with the rollback flag, which for
+    that option is a checkout and a clean of `src/`; the walk did not reach
+    that call (the test stops at its first failing assertion), and the source
+    says it would delete uncommitted work under `src/`. So after either of
+    those decisions, running the suite before `execute` leaves a tree that
+    `execute` refuses, which is what stopped the first build.
+  - *A taken-back decision does not read as no decision* (R6). D162's rule
+    reports no decision, and one test of the rehearsal file still fails.
+  - *A reverted commit of the generator drafts still fails the frozen gate*
+    (R5). The work tree is that of the decided state and every other battery
+    entry agrees; the frozen-base gate reads the two commits as touches of a
+    gated path. `git revert` is a way back for the files and not for the gate;
+    before a commit, `execute --rollback` is a way back for both.
+  - *The engine of the generator drafts is not the engine D198 priced* (R8;
+    `E_engine`). On the two frozen worlds D198 priced, every engine-reading
+    scripted arm under the drafted engine gains the payload D198 priced and
+    one more finding, of a rule the drafts add
+    (`E_engine.rules_the_drafted_engine_adds_beyond_the_payload`); nothing is
+    removed. The locked pre-pass baseline gains the payload only, and the
+    instruction differs, as D198 found. The rule arm on those worlds is scored
+    three ways (`E_engine.worlds.*.malha_rules_tp_fp_fn_neutral_loss`): the
+    extra finding is a false positive there. So the prices and readings of
+    D198 are those of the aggregate rule alone; they are a lower bound on what
+    moves under a retroactive use of the drafts on those worlds, not its
+    price. Retroactive use stays rejected (D056, D110) and this adds a reason.
+- **Per option** (`O_options`): the files that differ once decided and once
+  carried out, with the sealed result files among them (none for any option);
+  the battery entries that move; the entries that write the tree; the tracked
+  files that hold the hash of a file the option changes (`P_pins`), which
+  refuse or go stale when it changes; the ways back that were walked; and
+  pointers into the committed artifacts of D110, D162, D174 and D198 for what
+  moves among committed rows and registered readings. `check` reads every
+  pointer again.
+- **The negative result stands** (`verdict.negative_result_stands`, copied
+  from D198's report; the rule cannot set it otherwise and a test holds that).
+  No option makes the failed guard of the confirmatory pool pass, and none
+  is chosen (`verdict.option_chosen_here`).
+
+Disclosed: the script changed after the protocol was first committed, and
+`protocol.hashed_files_changed_since_the_protocol` lists it. In order: the
+amendment above; the clone's checkout gained `results/v3_overlay/`, without
+which one battery entry failed in the control for want of a file; the note
+is rendered in the order of the walk and can be rendered from the report; the
+pin search leaves `results/ci/` out, because a closing order writes there
+after the lane checks have run (the wave-13 verifier's non-blocking finding 1
+is that failure in another lane). The report was built twice. The first
+complete build is in the history; the second followed the change to the pin
+search, and apart from the two texts that change edited it is byte-equal to
+the first. Two probes were run outside the script while finding the cause of
+the stopped build and are named in the amendment. The worker's environment
+was another checkout's virtualenv called directly with this tree's `src/` on
+the path, not `uv run`. `build --check` was not run.
+
+Not done, and not claimed:
+
+- A repair. The test that applies a draft, the two test files that assert no
+  decision, and the gate's reading of a revert are as they were; the protocol
+  forbids changing a check to make a reading hold. A later lane that repairs
+  them should make the test refuse before it calls `run` when an owner file
+  exists, and rerun this walk.
+- The whole suite in any state; the checks that rebuild; any world but the
+  two; any scan noise but clean; any agent; a price of the second finding on
+  committed rows (`not_measured`).
+- That a real owner entry passes the gates. The scratch entries carry the
+  lines `entry-lines` prints and passed the append-only and metadata gates in
+  the clone; a real entry is the owner's.
+
+Tests: `tests/test_v3x_seed521_owner_readiness.py` (seconds; no clone, no
+world). `make seed521-owner-readiness-check` is read-only; `make
+seed521-owner-readiness-build-check` walks the clone again and fails on drift
+(minutes). Neither is in an aggregate gate.
+
+Reversal clause: if a rebuild drifts, or a state is found not to be the state
+the protocol names, the affected readings are withdrawn by a dated entry.
+Removing the script, the test, the three Makefile targets, the note and
+`results/v3x_seed521/owner_readiness/` withdraws the lane; no other file
+depends on them.

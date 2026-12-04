@@ -15548,3 +15548,71 @@ them. To withdraw the prose, restore the sentences of `paper/malha.tex`,
 manifest, the preflight report and the claim-readability record; that
 restores sentences the cross of D183 qualifies and needs an entry that
 says why. Every reversal outside `results/ci/` restarts the D107 order.
+
+## D208 (wave-14 lane `fp-adjudication-tool-gap-repair`) — POST HOC: the four gaps D196 recorded in the false-positive adjudication tools are closed at a guarded closure and import, with a recorded take-back for a late file and an audit that names each gap in an open or closed review; the earlier tools are not edited and, called directly, still do what D196 found; rehearsed on placeholder codes; still no human verdict (2026-12-04)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row, no sealed result input and no earlier entry of this file. No
+file of `fp_protocol.INSTRUMENT_FILES`, no issued file and no file of D116,
+D163, D172, D181 or D196 is edited, and nothing under `results/v22/` changes
+(a test asserts it); the protocol hash is the one of wave 13. No episode was
+run or rescored and no reported number changes. Numbers are not repeated
+here; `results/v22_fp_adjudication_guard/` holds them. No person and no
+model judged anything; every filled cell of the rehearsal is a labelled
+placeholder in a temporary directory. The number is the lane's; the
+integration may renumber it (`DECISION` in
+`scripts/fp_adjudication_guard.py` is the one place the generated files take
+it from).
+
+- **What was open.** The wave-13 verifier's non-blocking finding 8: the
+  four tool gaps of D196 (rows M02, M08, M11, B02 of
+  `ABSENCE_REHEARSAL.md`) were recorded and not repaired.
+- **What is added.** `scripts/fp_adjudication_guard.py`, which imports the
+  functions of D116 to D196 and edits none. `close` writes the closure of
+  D116 only when three checks pass: no sheet is out unreturned and not
+  withdrawn (G01, for M02); no file applied after a withdrawal is still in
+  the worksheet (G02, for M08); under the owner's policy `adjudicate`
+  nothing across the defensible boundary is unresolved (G03, for M11).
+  `apply` is the import of D196 and also refuses a file with every cell
+  empty before anything is written (G04, for B02). `take-back` takes a file
+  applied after a withdrawal back out of the worksheet before the closure,
+  with a record and a trail entry `ADJ_LATE_REVERT`; `verify` and `reveal`
+  read such a trail. `audit` names the gaps of a review, open or closed,
+  and writes nothing.
+- **What changes for a caller.** `make fp-close` now calls the guarded
+  `close` (and takes `DRY=1`); with no adjudication sheet and no owner's
+  decision file it writes what `scripts/fp_protocol.py close` writes.
+  `make fp-close-audit` is new.
+- **What is not repaired, and why.** `scripts/fp_protocol.py close` and
+  `scripts/fp_adjudication_design.py adj-apply`, called directly, behave as
+  D196 found: the first is covered by the protocol hash and an edit would
+  be a new protocol; the second belongs to D172, whose files D181 and D196
+  hold unedited. The rehearsal keeps one row per gap headed NOT PREVENTED
+  for this. A review already closed over a gap is not repaired by any
+  command; `audit` says so.
+- **Limits of this entry.** A trail with a take-back verifies under this
+  script only; `adj-verify` of D172 and `verify` of D181 and D196 refuse it
+  (a rehearsal row holds that). With no owner's decision file the policy is
+  not evaluated and a notice says so. G03 is refused with no override: a
+  closure that departs from `adjudicate` is taken by changing the owner's
+  decision in the open, or by the direct call with a dated entry. The
+  empty file applied through the direct call is a notice of the audit, not
+  a refusal of the closure. The ledger of D196 has no step of its own for
+  a take-back; it is recorded under `revert`. `OWNER_GUARD.sh` was run
+  under a shell once in the lane; the test runs its lines in process.
+- **Left to the integration.** The number of this entry. `make validate`
+  and the whole suite were not run in the lane. The new directory is in no
+  release layer, writer listing or provenance listing, and
+  `fp-adjudication-guard-check` is wired into no gate; counts of tracked
+  files kept by other lanes move with the new files.
+
+Reversal clause: delete `scripts/fp_adjudication_guard.py`,
+`tests/test_v22_fp_adjudication_guard.py`,
+`results/v22_fp_adjudication_guard/`,
+`docs/W14_FP_ADJUDICATION_GUARD_REPORT.md` and the Makefile targets named
+`fp-adjudication-guard*` and `fp-close-audit`, and point `fp-close` back at
+`scripts/fp_protocol.py close`. Nothing else reads them. If a late file was
+taken back on a real review with this script before the reversal, its trail
+holds an `ADJ_LATE_REVERT` entry that D172, D181 and D196 refuse; that
+review is then verified with the script at the commit that took it back.

@@ -1,0 +1,15 @@
+{
+ "schema": "malha-final-head-export/1",
+ "what": "rows of <git dir>/final-head-tests/<commit>.jsonl as final_head_tests.py wrote them, byte for byte, and the id and outcome of every test case of the JUnit report beside them. A local row is a statement by whoever ran the suite; this file shows that the statement fits the commit, not that the run took place",
+ "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+ "tree": "47c9fe016e1c4274e003aef60f0ae21c42de4f5a",
+ "content_tree_sha256": "3bebaa9a49d1618fe5e59acb5c4a0b027f7211b0cf8ce2cc463cc10d5ae54948",
+ "said_by": "wave-14 lane final-head-row-archival-w13: the hosted run of d1f32ae39 read through the Actions API on the shared machine; the suite was not run by this lane",
+ "rows_file": {
+  "name": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8.jsonl",
+  "sha256": "70fdc90a0bf5103abeaa2c66e18ff5c92c3ed48479cbf63ab835d1b4dda09298",
+  "rows": 1,
+  "text": "{\"commit\": \"d1f32ae390174cd88bc20e8ccc47d1e0128515a8\", \"finished_utc\": \"2026-12-04T02:05:11Z\", \"full\": true, \"hosted\": {\"failing_tests\": [], \"jobs_not_succeeded\": [], \"other_runs_of_the_commit_not_green\": [], \"run_conclusion\": \"success\", \"steps_not_passed\": [], \"tests_verdict\": \"green\", \"tiers\": [{\"commit\": \"d1f32ae390174cd88bc20e8ccc47d1e0128515a8\", \"file\": \"github_actions_receipt.json\", \"green\": true, \"platform\": \"Linux-7.0.0-1018-aws-x86_64-with-glibc2.39\", \"receipt_stored\": true, \"sha256\": \"65ba7165c63be3330bb903d133e082dfdac4715caa058660dcefadd0c91e4a02\", \"steps\": 12, \"steps_not_passed\": [], \"tests\": {\"collected\": 2324, \"errors\": [], \"failed\": [], \"passed\": 2324, \"skipped\": 0}, \"tests_green\": true, \"tier\": \"extended\"}, {\"commit\": \"d1f32ae390174cd88bc20e8ccc47d1e0128515a8\", \"file\": \"github_actions_full_receipt.json\", \"green\": true, \"platform\": \"Linux-6.8.0-1073-azure-x86_64-with-glibc2.35\", \"receipt_stored\": true, \"sha256\": \"1a59649bbf3a16ba2028781ffbca8275650bf5e934a6487d3a0419abffdddadb\", \"steps\": 14, \"steps_not_passed\": [], \"tests\": {\"collected\": 2324, \"errors\": [], \"failed\": [], \"passed\": 2324, \"skipped\": 0}, \"tests_green\": true, \"tier\": \"full\"}], \"verdict\": \"green\"}, \"run_id\": 47219036052, \"run_ids_of_the_commit\": [47219036052], \"schema\": \"malha-final-head-test-run/1\", \"source\": \"hosted\", \"tree\": \"47c9fe016e1c4274e003aef60f0ae21c42de4f5a\", \"verdict\": \"green\"}\n"
+ },
+ "junit": null
+}

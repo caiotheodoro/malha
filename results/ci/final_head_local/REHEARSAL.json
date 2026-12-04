@@ -10,6 +10,9 @@
   "equal_to_the_case_ids_of": [
    "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
    "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json"
+  ],
+  "not_compared": [
+   "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json"
   ]
  },
  "what": "every stored bundle read in a scratch clone at its commit (shared objects, only the store checked out), with one changed copy per rule of `verify`; then stored, committed and checked there, with one step per rule of the store. Scratch commits carry a fixed date, so a rerun gives these bytes. No test is run and no row is written in any git directory",
@@ -220,6 +223,27 @@
      "first_refusal": "row 1 says full=True and its command and environment say False"
     },
     {
+     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 2: the hosted block says green and its tiers, jobs and runs give red"
+    },
+    {
+     "control": "a hosted row names no run, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 2 is hosted and names no run"
+    },
+    {
+     "control": "a hosted row holds a receipt of another commit, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 2: the extended receipt is of 1eeeef11e60904a9170a18a7398c614a9ce74ba5, not of the bundle's commit"
+    },
+    {
      "control": "the rows moved to another commit of the clone, rows re-hashed",
      "expected_exit": 2,
      "exit": 2,
@@ -333,6 +357,142 @@
    ],
    "all_as_expected": true,
    "cases_are_the_ids_collected": true
+  },
+  {
+   "bundle": "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
+   "sha256": "b92a4bb4787a2cc9f7c2a4a5963be87372d0d6f1bc469cccf8b45697c3c23d90",
+   "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+   "case_ids_sha256": null,
+   "import": {
+    "expected_exit": 0,
+    "exit": 0,
+    "state": "consistent",
+    "verdict": "green",
+    "problems": [],
+    "as_expected": true
+   },
+   "import_controls": [
+    {
+     "control": "rows edited, hash kept",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the rows are not the bytes the bundle hashes"
+    },
+    {
+     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1: the hosted block says green and its tiers, jobs and runs give red"
+    },
+    {
+     "control": "a hosted row names no run, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1 is hosted and names no run"
+    },
+    {
+     "control": "a hosted row holds a receipt of another commit, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1: the extended receipt is of c26533eb594121d11cb1166c5f3da7297cd324f7, not of the bundle's commit"
+    },
+    {
+     "control": "the rows moved to another commit of the clone, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "git gives tree dd1f84efa56b485409f716360d4151a623fb9a28 for c26533eb5941, the bundle 47c9fe016e1c4274e003aef60f0ae21c42de4f5a"
+    },
+    {
+     "control": "another contents hash",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the contents hash of the bundle is not the one git gives for the commit"
+    },
+    {
+     "control": "a commit that no clone holds, rows re-hashed",
+     "expected_exit": 3,
+     "exit": 3,
+     "as_expected": true,
+     "first_refusal": "commit 0000000000000000000000000000000000000000 is not in this clone; nothing about it can be recomputed here"
+    }
+   ],
+   "gate_after_import": {
+    "refuses": true,
+    "rows_in_the_git_directory": 0
+   },
+   "tracked_path": [
+    {
+     "step": "store at the commit itself (its child will carry the file)",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "store the same bytes again",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "check before the commit",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "check after the commit that adds it",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "store rows of a commit that HEAD does not descend from",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1: the extended receipt is of d1f32ae390174cd88bc20e8ccc47d1e0128515a8, not of the bundle's commit"
+    },
+    {
+     "step": "check with such a file placed by hand",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/fe26fd41fa21d806d24bf26191348016b525818f/825976995ada3728.json: row 1: the extended receipt is of d1f32ae390174cd88bc20e8ccc47d1e0128515a8, not of the bundle's commit"
+    },
+    {
+     "step": "check after a stored file was edited in place",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json: the file is not the bytes its name is the hash of"
+    },
+    {
+     "step": "check after the edit was committed and the bytes put back",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json: the history of the file is not one addition (M in a317900675e7, M in 19a40273b84a)"
+    },
+    {
+     "step": "check after a stored file was removed by a commit",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json was stored and is no longer in the tree: a stored file is not removed"
+    }
+   ],
+   "all_as_expected": true,
+   "cases_are_the_ids_collected": null
   }
  ],
  "all_as_expected": true

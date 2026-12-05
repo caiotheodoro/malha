@@ -175,6 +175,13 @@ TABLE = [
     row("repro-pool-container-build", "D201", TOOL, WORKER, "needs docker and the network; builds an image"),
     row("repro-pool-container-receipt", "D201", TOOL, WORKER,
         "needs the image of HEAD and a docker daemon; writes a receipt"),
+    # D216: the exact-image/full-scope strengthening of the container route
+    row("repro-pool-full-receipt", "D216", TOOL, WORKER,
+        "regenerates every selected pool world on the host; needs the pinned Tesseract and minutes"),
+    row("repro-pool-container-full-plan", "D216", TOOL, WORKER,
+        "prints the full-pool container command as a dry-run; judges nothing, writes nothing"),
+    row("repro-pool-container-full-receipt", "D216", TOOL, WORKER,
+        "regenerates every selected pool world in the container; needs the exact image and minutes"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it; and no experiment record holds it at "
@@ -230,8 +237,8 @@ TABLE = [
     row("w13-unaggregated-checks", "D210", TOOL, WORKER,
         "an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; "
         "the tiers are the gate, this target is a convenience and is in no gate"),
-    # D212: the row census of the revenue-field lineage in two tiers
-    row("revenue-field-lineage-census-check", "D212", CHECK, SUITE,
+    # D216: the row census of the revenue-field lineage in two tiers
+    row("revenue-field-lineage-census-check", "D216", CHECK, SUITE,
         "the suite runs the same function on the committed tree; it scans JSON rows under results/ci/ "
         "without counting them, so it is not a step of a receipt",
         test="tests/test_revenue_field_lineage.py::test_the_census_of_the_report_is_this_trees"),

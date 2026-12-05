@@ -423,8 +423,10 @@ def status_rows() -> list[dict]:
     rows = []
 
     def add(rel, kind, scope, outcome, commit, tess, note=""):
+        full = scope == "full" and outcome in ("reproduced_full", "passed")
         rows.append({"file": rel, "runner": kind, "scope": scope, "outcome": outcome,
                      "commit": commit, "is_head": bool(commit) and commit == head,
+                     "counts_as_full_pool_reproduction": full,
                      "tesseract": tess, "note": note})
 
     for rel in ("results/ci/github_actions_receipt.json",
@@ -454,12 +456,16 @@ def status_rows() -> list[dict]:
             "none" if not r["pool_check"]["called"] else "see receipt", r["outcome"],
             r["git_commit"], o.get("version"),
             f"verdict {r['probe']['verdict']}; {r['pool_check']['worlds_regenerated']} worlds")
-    if CONTAINER_RECEIPT.exists():  # written by scripts/repro_pool_container.py (D201)
-        r = json.loads(CONTAINER_RECEIPT.read_text())
+    # written by scripts/repro_pool_container.py: container_receipt.json is
+    # the D201 record, container_receipt_<wave>.json later ones (D216)
+    for f in sorted((ROOT / "results" / "repro" / "pool_env").glob("container_receipt*.json")):
+        r = json.loads(f.read_text())
         inner = r.get("inner_receipt") or {}
         pc = inner.get("pool_check") or {}
-        add(str(CONTAINER_RECEIPT.relative_to(ROOT)), r["runner"]["kind"],
-            "sample" if r["outcome"] in ("reproduced_sample", "mismatch") else "none",
+        requested = r.get("pool_scope") or "sample"  # the D201 receipt predates the field
+        scope = requested if r["outcome"] in ("reproduced_sample", "reproduced_full", "mismatch") \
+            else "none"
+        add(str(f.relative_to(ROOT)), r["runner"]["kind"], scope,
             r["outcome"], r["git_commit"],
             ((inner.get("probe") or {}).get("observation") or {}).get("version"),
             f"docker container without network, image {(r.get('image') or {}).get('tag')}; "
@@ -475,6 +481,8 @@ def cmd_status(a) -> int:
     for r in rows:
         print(f"{r['file']}\n    runner {r['runner']}; scope {r['scope']}; outcome {r['outcome']}; "
               f"commit {str(r['commit'])[:12]}{' (HEAD)' if r['is_head'] else ''}; "
+              f"counts as full-pool reproduction: "
+              f"{'yes' if r['counts_as_full_pool_reproduction'] else 'no'}; "
               f"tesseract {r['tesseract']}; {r['note']}")
     if not any(r["is_head"] and r["runner"] == "github-actions" for r in rows):
         print("no tracked hosted record is of HEAD: a hosted run of this commit is read from the "

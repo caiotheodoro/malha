@@ -1,9 +1,9 @@
 # The pool check and its Tesseract: what a machine can say, and how to make it say more
 
-Post hoc (`docs/DECISIONS.md` D193). This note changes no registered file,
-result or reading. It is about one command, `make repro-pool` (tier 3 of
-`docs/REPRODUCTION.md`), and the one thing outside the repository that it
-depends on.
+Post hoc (`docs/DECISIONS.md` D193; the exact-image and scope work is D216).
+This note changes no registered file, result or reading. It is about one
+command, `make repro-pool` (tier 3 of `docs/REPRODUCTION.md`), and the one
+thing outside the repository that it depends on.
 
 ## The dependency
 
@@ -88,7 +88,8 @@ hosted run. It runs no Tesseract and contacts nothing.
 | `results/ci/validation_receipt.json` | local (`runner: local`) | the same step, on a machine with the pinned install |
 | `results/repro/pool_repro_report.json` | not recorded in the file (it has a platform string and no runner field) | every world of both slices |
 | `results/repro/pool_env/local_receipt.json` | local | none: a refusal |
-| `results/repro/pool_env/container_receipt.json` | local, in a docker container without network (D201) | as the receipt says: the sample or none; never the whole pool |
+| `results/repro/pool_env/container_receipt.json` | local, in a docker container without network (D201) | the sample, at the earlier commit the receipt names; never the whole pool |
+| `results/repro/pool_env/container_receipt_w15.json` | local, in a docker container without network (D216) | as the receipt says; a sample is never the whole pool, and no receipt extends to a later commit |
 
 The fourth row is the receipt of the machine this note was first written on. Its
 outcome is `refused_environment`: the binary on `PATH` there is outside 5.x,
@@ -118,33 +119,40 @@ Outside `make`, export the variable first:
 If the install exists and was not selected, the probe says so in its note.
 `.tools/` is ignored by git; removing the directory undoes the install.
 
-**Route B: container (D201).** `tools/repro-pool.Dockerfile` installs the
-same lock inside an Ubuntu image, so the host needs Docker and nothing else.
-`scripts/repro_pool_container.py` builds the image from a commit, runs the
-sample inside it and writes a receipt. Whether that was done, at which commit
-and with what result is not typed here: it is read from
-`results/repro/pool_env/container_receipt.json`
-(`make repro-pool-container-check`, `make repro-pool-status`).
+**Route B: container (D201, extended in D216).** `tools/repro-pool.Dockerfile`
+installs the same lock inside an Ubuntu image, so the host needs Docker and
+nothing else. `scripts/repro_pool_container.py` builds the image from a
+commit, runs the sample by default (or the full pool only when explicitly
+asked) inside it and writes a receipt. Whether that was done, at which commit
+and with what result is not typed here: it is read from the tracked
+`container_receipt*.json` files (`make repro-pool-container-check`,
+`make repro-pool-status`).
 
 ```bash
-make repro-pool-container-plan       # print the commands; calls no docker, writes nothing
-make repro-pool-container-preflight  # can this host do it; exit 3 if refused
-make repro-pool-container-build      # git archive HEAD | docker build ... -   (network: once, here)
-make repro-pool-container-receipt    # docker create --network none ...; a receipt (OUT=<file>)
+make repro-pool-container-plan        # print the sample commands; calls no docker, writes nothing
+make repro-pool-container-full-plan   # print the full-pool command; still a dry-run
+make repro-pool-container-preflight   # can this host do it; exit 3 if refused
+make repro-pool-container-build       # git archive HEAD | docker build ... -   (network: once, here)
+make repro-pool-container-receipt     # the sample in the exact image; a receipt (OUT=<file>)
+make repro-pool-container-full-receipt  # every selected world in the exact image (minutes)
 ```
 
 The build context is `git archive` of HEAD, so the image holds the tracked
 files of one commit and no `.git`. The image is tagged
-`malha-repro-pool:<commit, 12 digits>` and labelled with the commit, its tree
-and the SHA-256 of the Dockerfile and of the lock at that commit. The run is
-refused unless an image with those labels is present. The container gets no
-network (`--network none`, `UV_OFFLINE=1`) and the clone's `.git` read-only
-(for a `git clone --shared`, the object store it borrows from as well).
-Inside, before anything else, `git status` must find the image's files equal
-to the commit; only then does `make repro-pool-receipt` run, so the D193
-receipt written inside names the commit and is held whole in the container
-receipt. Nothing is mounted writable, and the container is removed after its
-files are copied out.
+`malha-repro-pool:<commit, 12 digits>` for the build and labelled with the
+commit, its tree and the SHA-256 of the Dockerfile and of the lock at that
+commit. The run is refused unless an image with those labels is present, and
+a D216 run then uses the exact inspected image id, not the mutable tag: a tag
+retagged between preflight and `docker create` is not the image the receipt
+can describe. The container gets no network (`--network none`, `UV_OFFLINE=1`)
+and the clone's `.git` read-only (for a `git clone --shared`, the object
+store it borrows from as well). Inside, before anything else, `git status`
+must find the image's tracked files equal to the commit and `git ls-files
+--others --exclude-standard` must find no unignored extra file; only then
+does `make repro-pool-receipt` (sample) or `make repro-pool-full-receipt`
+run, so the D193 receipt written inside names the commit and is held whole
+in the container receipt. Nothing is mounted writable, and the container is
+removed after its files are copied out.
 
 | preflight verdict | the run | meaning |
 |---|---|---|
@@ -164,17 +172,27 @@ files are copied out.
 | `refused_image` | none; git inside the container found other files than the commit | 3 |
 | `refused_environment` | none; the Tesseract inside was refused (the D193 verdicts) | 3 |
 | `reproduced_sample` | part of each slice, every hash equal | 0 |
+| `reproduced_full` | every world of the selected slices, every hash equal | 0 |
 | `mismatch` | some, at least one hash differs | 1 |
 | `error` | unknown: the container left no receipt of the pool check | 1 |
 
-The harness runs the sample only; a container receipt never says
-`reproduced_full`. `make repro-pool-container-check` reads a receipt without
-docker: the outcome must follow from the preflight, the labels, what git said
-inside and the inner receipt (which must pass `repro_pool_env.py`'s own
-reading and use the image's pinned install); when the clone holds the commit,
-the tree and the two hashes are compared with the files at that commit. A
-receipt of an earlier commit passes with a note that lists which inputs of the
-run changed since, if any.
+The default harness run is the sample. The full-pool command exists, is a
+dry-run under `repro-pool-container-full-plan`, and regenerates every selected
+world only when `repro-pool-container-full-receipt` is explicitly invoked. The
+two in-container programs are different and their hashes are recorded, so a
+sample cannot be silently renamed full-pool evidence. A v2 receipt also
+carries a machine-readable claim boundary: whether it is full-pool evidence
+and that it never extends to a later commit or another machine.
+`make repro-pool-container-check` reads every tracked `container_receipt*.json`
+without docker: the outcome must follow from the preflight, the labels, the
+exact image reference, what git said inside and the inner receipt (which must
+pass `repro_pool_env.py`'s own reading and use the image's pinned install);
+when the clone holds the commit, the tree and the two hashes are compared
+with the files at that commit. A receipt of an earlier commit passes with a
+note that lists which inputs of the run changed since, if any. Even when no
+input changed, that note does not make the receipt exact final-head evidence:
+the exact inspected image is evidence for the commit it names, and sample
+evidence is never evidence of the whole pool.
 
 What is pinned in the image: the base by digest, uv by version, micromamba by
 SHA-256, the Tesseract packages by the lock, the Python packages by `uv.lock`.
@@ -223,11 +241,14 @@ that lies about its build.
 `make repro-pool-container-controls` does the same for the container route
 with shell scripts named `docker`: one per preflight verdict, then a refused
 host, which must give a refusal receipt, call no `build`, `create` or `start`,
-and be rejected when relabelled a reproduction. No image is built and no
-container started. `tests/test_repro_pool_container.py` holds those cases and
-the tamperings of a container reproduction (network left on, another commit
-inside, changed files inside, Pillow without Raqm, a Tesseract from `PATH`,
-a hosted label, a sample presented as the whole pool).
+and be rejected when relabelled a reproduction. The D216 controls also reject
+the mutable image tag in place of the inspected image id, an unignored extra
+source file inside the image, and sample evidence relabelled `reproduced_full`.
+No image is built and no container started. `tests/test_repro_pool_container.py`
+holds those cases and the tamperings of a container reproduction (network left
+on, another commit inside, changed or extra files inside, Pillow without Raqm,
+a Tesseract from `PATH`, a hosted label, a sample presented as the whole pool,
+and a rewritten claim boundary).
 
 ## What this does not settle
 
@@ -238,10 +259,14 @@ a hosted label, a sample presented as the whole pool).
 - The hosted workflow does not call `repro-pool-receipt`. Hosted evidence of
   the pool sample is still the `repro_pool_sample` step of the
   `scripts/ci_validate.py` receipt.
-- The container receipt is one local run of the sample. It is not a hosted
-  run, not every world, and not a statement about a later commit;
-  `make repro-pool-container-check` prints which inputs changed since. The
-  image is on one machine and in no registry.
+- Each container receipt is one local run on one machine, at the commit it
+  names. A sample receipt is not every world, and no container receipt is a
+  statement about a later commit; `make repro-pool-container-check` prints
+  which inputs changed since and refuses to call current-input evidence exact
+  final-head evidence. The image is on one machine and in no registry. The
+  full-pool container path is implemented and dry-run printable, but unless a
+  tracked receipt has outcome `reproduced_full`, no full-pool container
+  reproduction is claimed.
 - The D193 probe does not read Pillow's text layout, so a machine without
   FriBiDi is not refused by `make repro-pool`; it gets a mismatch on every
   world. Only the container harness reads it.

@@ -1,11 +1,13 @@
-# Container for tier 3 of docs/REPRODUCTION.md: the v2.2 pool sample on a
-# machine whose own Tesseract is refused (docs/REPRO_POOL_RUNBOOK.md, route B;
-# D193, D201).
+# Container for tier 3 of docs/REPRODUCTION.md: the v2.2 pool sample by
+# default, or the full pool only when that explicit harness command is chosen,
+# on a machine whose own Tesseract is refused (docs/REPRO_POOL_RUNBOOK.md,
+# route B; D193, D201, D216).
 #
 # Whether an image was built from this file, at which commit, and what the
-# pool check gave inside it is not stated here: it is read from
-# results/repro/pool_env/container_receipt.json (`make repro-pool-container-check`,
-# `make repro-pool-status`). A receipt is of the commit it names, on the
+# pool check gave inside it is not stated here: it is read from the tracked
+# results/repro/pool_env/container_receipt*.json files
+# (`make repro-pool-container-check`, `make repro-pool-status`). A receipt is
+# of the commit it names, on the
 # machine that wrote it, and is a local run. The hosted workflow
 # (.github/workflows/repro.yml) does the same two steps on a GitHub runner.
 #
@@ -23,7 +25,8 @@
 #
 #   make repro-pool-container-plan       # print the commands; contacts nothing
 #   make repro-pool-container-build      # git archive HEAD | docker build ... -
-#   make repro-pool-container-receipt    # docker run --network none ..., then a receipt
+#   make repro-pool-container-receipt    # the sample in the exact inspected image
+#   make repro-pool-container-full-plan  # the full-pool command, printed only
 #
 # By hand, the same build is
 #

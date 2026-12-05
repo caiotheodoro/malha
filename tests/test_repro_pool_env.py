@@ -308,13 +308,19 @@ def test_status_labels_each_tracked_record_hosted_or_local():
             assert row["scope"] == "sample"
     assert rows["results/repro/pool_env/local_receipt.json"]["runner"] == "local"
     assert rows["results/repro/pool_env/local_receipt.json"]["scope"] == "none"
+    assert rows["results/repro/pool_env/local_receipt.json"][
+        "counts_as_full_pool_reproduction"] is False
+    assert rows["results/repro/pool_env/container_receipt.json"][
+        "counts_as_full_pool_reproduction"] is False
     assert rows["results/repro/pool_repro_report.json"]["runner"].startswith("not recorded")
+    assert rows["results/repro/pool_repro_report.json"][
+        "counts_as_full_pool_reproduction"] is True
 
 
 def test_runbook_makefile_and_container_file_agree_with_the_script():
     mk = (ROOT / "Makefile").read_text()
-    for target in ("repro-pool-probe", "repro-pool-receipt", "repro-pool-env-check",
-                   "repro-pool-controls", "repro-pool-status"):
+    for target in ("repro-pool-probe", "repro-pool-receipt", "repro-pool-full-receipt",
+                   "repro-pool-env-check", "repro-pool-controls", "repro-pool-status"):
         assert re.search(rf"^\.PHONY:.*(?:\\\n.*)*\b{target}\b", mk, re.MULTILINE), target
         assert re.search(rf"^{target}:", mk, re.MULTILINE), target
     book = (ROOT / "docs" / "REPRO_POOL_RUNBOOK.md").read_text()

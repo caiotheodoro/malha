@@ -16924,12 +16924,13 @@ opened as a pull request, and no image was pushed to a registry.
   comparison, Pillow layout reading and inner D193 receipt are fields of that
   file and are not typed here. No full-pool world was regenerated.
 - **What is refreshed.** Unlike the wave-15 receipt, the wave-16 receipt names
-  the wave-15 integrated head itself. The files this lane adds or edits are
-  the receipt, its test, the runbook and this entry; none is an input of the
-  pool run as `repository_problems` enumerates them, so the refresh is also
-  current-input evidence at the lane tree while remaining evidence only of the
-  commit it names. That distinction does not make it exact evidence of the
-  lane head or of any later integrated head.
+  the wave-15 integrated head itself. The evidence files this lane adds or
+  edits are the receipt, its test, the runbook and this entry; the only other
+  file is the append-only frozen-base record named below. None is an input of
+  the pool run as `repository_problems` enumerates them, so the refresh is
+  also current-input evidence at the lane tree while remaining evidence only
+  of the commit it names. That distinction does not make it exact evidence of
+  the lane head or of any later integrated head.
 - **Frozen-base bookkeeping.** This lane descends from the wave-15 integrated
   head, so the committed base record that still ended at wave 14 made
   `make frozen-gate` call the lane stale. `scripts/frozen_base.py advance`

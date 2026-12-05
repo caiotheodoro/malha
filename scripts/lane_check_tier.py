@@ -262,6 +262,11 @@ TABLE = [
         "check repair commit handles in the suite (`make revenue-field-execution`, seconds)",
         test="tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now"),
     row("revenue-field-execution", "D220", BUILDER, WORKER, "writes the report and its document"),
+    # D223: the cascade freshness detector and ordering rehearsal
+    row("revenue-field-cascade-check", "D223", CHECK, WORKER,
+        "merge-maintenance across artifacts whose strong rebuilds are worker-only; its cheap freshness "
+        "checks scan the closing slot without counting it, so no receipt covers it"),
+    row("revenue-field-cascade", "D223", BUILDER, WORKER, "writes the cascade report"),
     # D221: the audit of the wave-14 head
     row("w14-adversarial-audit-check", "D221", CHECK, WORKER,
         "reads the stored hosted run, the closing ledger and committed final-head export evidence under "

@@ -2,6 +2,9 @@
 
     uv run python scripts/revenue_field_execution_deepening.py build    # rebuild report + document
     uv run python scripts/revenue_field_execution_deepening.py check    # same build, write nothing, compare
+    uv run python scripts/revenue_field_execution_deepening.py cascade-build     # rebuild the cascade detector report
+    uv run python scripts/revenue_field_execution_deepening.py cascade-check     # the detector, write nothing
+    uv run python scripts/revenue_field_execution_deepening.py cascade-controls  # print the scratch rehearsal
 
 Why this exists (the lane `revenue-field-owner-decision-package-deepening`).
 D136 put the revenue-field choice to the owner and listed what each option
@@ -37,7 +40,8 @@ script takes it up without deciding anything:
 What it is NOT. It is not registered and moves no registered number. It
 applies no patch to the tree, edits no frozen file, rewrites no committed
 row, writes no owner decision, calls no provider and no network, and
-rebuilds no artifact: every rebuild step is named, not run. It does not say
+rebuilds none of the four artifacts the cascade detector watches: every
+rebuild step is named, not run. It does not say
 which field the statute means, and it does not recommend an option.
 
 No number is typed here: every figure in the document is computed at build
@@ -49,6 +53,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -89,6 +94,62 @@ SCAN_LIMIT = 40 * 1024 * 1024
 #    because they print the short hashes they report.
 SCAN_EXCLUDE_PREFIXES = ("results/ci/", "results/revenue_field_execution/")
 SCAN_EXCLUDE_FILES = {"docs/REVENUE_FIELD_EXECUTION_DEEPENING.md"}
+
+CASCADE_OUT = "results/revenue_field_cascade/cascade.json"
+CASCADE_SCHEMA = "malha-revenue-field-cascade-1"
+# The generated documents are not markdown inputs to the cascade report: this
+# registry is the boundary of what a merge can make stale. The statute excerpt
+# is deliberately absent from lineage outputs: `build` reads it, while
+# `fetch-statute` is the only command that writes it.
+CASCADE_STAGES = {
+    "lineage": {
+        "report": "results/revenue_field_lineage/lineage.json",
+        "pin_field": "inputs_git_blob",
+        "pin_kind": "git_blob",
+        "builder_target": "revenue-field-lineage",
+        "check_target": "revenue-field-lineage-check",
+        "outputs": [
+            "results/revenue_field_lineage/lineage.json",
+            "docs/REVENUE_FIELD_LINEAGE.md",
+            "migration/revenue_field_staged/STAGED_DRAFT.md",
+            "migration/revenue_field_staged/FIELD_LABELS.draft.json",
+        ],
+    },
+    "rehearsal": {
+        "report": "results/revenue_field_rehearsal/rehearsal.json",
+        "pin_field": "inputs_git_blob",
+        "pin_kind": "git_blob",
+        "builder_target": "revenue-field-rehearsal",
+        "check_target": "revenue-field-rehearsal-check",
+        "outputs": [
+            "results/revenue_field_rehearsal/rehearsal.json",
+            "docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md",
+        ],
+    },
+    "deepening": {
+        "report": "results/revenue_field_deepening/deepening.json",
+        "pin_field": "inputs_sha256",
+        "pin_kind": "sha256",
+        "builder_target": "revenue-field-deepening",
+        "check_target": "revenue-field-deepening-check",
+        "outputs": [
+            "results/revenue_field_deepening/deepening.json",
+            "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
+            "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+        ],
+    },
+    "execution": {
+        "report": "results/revenue_field_execution/execution.json",
+        "pin_field": "inputs_sha256",
+        "pin_kind": "sha256",
+        "builder_target": "revenue-field-execution",
+        "check_target": "revenue-field-execution-check",
+        "outputs": [
+            "results/revenue_field_execution/execution.json",
+            "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
+        ],
+    },
+}
 
 
 def _sha(path: Path) -> str:
@@ -237,6 +298,508 @@ def rebuild_scripts(artifacts: list[str], targets: dict[str, list[str]]) -> dict
                 hits.append(f"scripts/{s.name}")
         out[art] = hits
     return out
+
+
+# ---------------------------------------------------------------------------
+# cascade freshness automation (D223)
+# ---------------------------------------------------------------------------
+
+
+def _blob_bytes(data: bytes) -> str:
+    """The git blob id of bytes, without asking git to hash a file."""
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def _pin_digest(data: bytes, kind: str) -> str:
+    if kind == "git_blob":
+        return _blob_bytes(data)
+    if kind == "sha256":
+        return hashlib.sha256(data).hexdigest()
+    raise ValueError(f"unknown pin kind {kind}")
+
+
+def _cascade_dump(obj) -> str:
+    return json.dumps(obj, indent=1, sort_keys=True) + "\n"
+
+
+def _topological_order(nodes: list[str], edges: list[dict]) -> tuple[list[str], list[str]]:
+    """A deterministic upstream-before-downstream order, and the nodes left
+    in a cycle when no such order exists."""
+    index = {k: i for i, k in enumerate(nodes)}
+    adj = {k: [] for k in nodes}
+    indegree = {k: 0 for k in nodes}
+    for e in edges:
+        up, down = e["upstream"], e["downstream"]
+        if up in adj and down in indegree:
+            adj[up].append(down)
+            indegree[down] += 1
+    ready = sorted((k for k in nodes if not indegree[k]), key=index.get)
+    out = []
+    while ready:
+        k = ready.pop(0)
+        out.append(k)
+        for down in sorted(adj[k], key=index.get):
+            indegree[down] -= 1
+            if not indegree[down]:
+                ready.append(down)
+                ready.sort(key=index.get)
+    cyclic = sorted((k for k in nodes if indegree[k]), key=index.get)
+    return out, cyclic
+
+
+def evaluate_cascade(root: Path = REPO, stages: dict | None = None,
+                     extra_stale: dict[str, list[str]] | None = None) -> dict:
+    """Evaluate the declared pins of the cascade artifacts against the bytes
+    now on disk. No timestamp, commit id, file time or artifact-written verdict
+    is an input. The returned `pin_material` is internal redaction evidence and
+    is never copied into the public report."""
+    stages = stages or CASCADE_STAGES
+    extra_stale = extra_stale or {}
+    keys = list(stages)
+    info: dict[str, dict] = {}
+    pins_by: dict[str, set[str]] = {}
+    pin_material: set[str] = set()
+    for key in keys:
+        spec = stages[key]
+        report_rel = spec["report"]
+        outputs = list(spec["outputs"])
+        rec = {
+            "report": report_rel,
+            "pin_field": spec["pin_field"],
+            "pin_kind": spec["pin_kind"],
+            "builder_target": spec["builder_target"],
+            "check_target": spec["check_target"],
+            "outputs": outputs,
+            "report_present": False,
+            "report_valid": False,
+            "invalid_reason": None,
+            "declared_input_count": 0,
+            "missing_inputs": [],
+            "unreadable_inputs": [],
+            "changed_inputs": [],
+            "output_files_missing": [rel for rel in outputs if not (root / rel).is_file()],
+            "direct_self_references": [],
+        }
+        pins: dict[str, str] = {}
+        rp = root / report_rel
+        if rp.is_file():
+            rec["report_present"] = True
+            try:
+                rep = json.loads(rp.read_text())
+                raw = rep.get(spec["pin_field"])
+                if not isinstance(raw, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in raw.items()):
+                    rec["invalid_reason"] = f"{spec['pin_field']} is not a string-to-string object"
+                else:
+                    pins = dict(raw)
+                    rec["report_valid"] = True
+            except (OSError, json.JSONDecodeError) as exc:
+                rec["invalid_reason"] = type(exc).__name__
+        missing, unreadable, changed = [], [], []
+        for rel, recorded in sorted(pins.items()):
+            pin_material.add(recorded)
+            f = root / rel
+            if not f.exists():
+                missing.append(rel)
+                continue
+            if not f.is_file():
+                unreadable.append(rel)
+                continue
+            try:
+                actual = _pin_digest(f.read_bytes(), spec["pin_kind"])
+            except OSError:
+                unreadable.append(rel)
+                continue
+            pin_material.add(actual)
+            if actual != recorded:
+                changed.append(rel)
+        rec["declared_input_count"] = len(pins)
+        rec["missing_inputs"] = missing
+        rec["unreadable_inputs"] = unreadable
+        rec["changed_inputs"] = changed
+        rec["direct_self_references"] = sorted(set(pins) & set(outputs))
+        info[key] = rec
+        pins_by[key] = set(pins)
+
+    edges = []
+    dependencies = {k: [] for k in keys}
+    for up in keys:
+        for down in keys:
+            if up == down:
+                continue
+            evidence = sorted(set(stages[up]["outputs"]) & pins_by.get(down, set()))
+            if evidence:
+                edges.append({"upstream": up, "downstream": down, "upstream_outputs_pinned": evidence})
+                dependencies[down].append(up)
+    for rows in dependencies.values():
+        rows.sort(key=keys.index)
+    order, cyclic = _topological_order(keys, edges)
+    walk = order or keys
+
+    direct_reasons: dict[str, list[str]] = {}
+    for key in keys:
+        rec = info[key]
+        reasons = []
+        if not rec["report_present"]:
+            reasons.append("report_missing")
+        elif not rec["report_valid"]:
+            reasons.append("report_invalid")
+        if rec["missing_inputs"]:
+            reasons.append("declared_input_missing")
+        if rec["unreadable_inputs"]:
+            reasons.append("declared_input_unreadable")
+        if rec["changed_inputs"]:
+            reasons.append("declared_input_changed")
+        if rec["output_files_missing"]:
+            reasons.append("registered_output_missing")
+        reasons += list(extra_stale.get(key, []))
+        direct_reasons[key] = reasons
+
+    required = {k: bool(direct_reasons[k]) for k in keys}
+    inherited = {k: [] for k in keys}
+    for up in walk:
+        if not required.get(up):
+            continue
+        for e in edges:
+            if e["upstream"] != up:
+                continue
+            down = e["downstream"]
+            if up not in inherited[down]:
+                inherited[down].append(up)
+            required[down] = True
+    self_referential = any(info[key]["direct_self_references"] for key in keys)
+    rebuild_order_valid = not cyclic and not self_referential
+    rebuild_order = [k for k in walk if required.get(k)] if rebuild_order_valid else []
+    findings = []
+    for key in keys:
+        if info[key]["direct_self_references"]:
+            findings.append(f"{key} declares one of its own outputs as an input")
+    if cyclic:
+        findings.append("the inferred dependency graph has a cycle: " + ", ".join(cyclic))
+    if any(CASCADE_OUT in pins_by.get(k, set()) for k in keys):
+        findings.append(f"{CASCADE_OUT} is a declared input of the cascade it reports")
+
+    public_stages = {}
+    for key in keys:
+        rec = dict(info[key])
+        rec["upstream_dependencies"] = dependencies[key]
+        rec["direct_rebuild_required"] = bool(direct_reasons[key])
+        rec["direct_rebuild_reasons"] = direct_reasons[key]
+        rec["rebuild_required_inherited_from"] = inherited[key]
+        rec["rebuild_required"] = required[key]
+        if rec["changed_inputs"] or rec["missing_inputs"] or rec["unreadable_inputs"]:
+            rec["input_state"] = "stale"
+        elif not rec["report_present"]:
+            rec["input_state"] = "missing_report"
+        elif not rec["report_valid"]:
+            rec["input_state"] = "invalid_report"
+        else:
+            rec["input_state"] = "current"
+        public_stages[key] = rec
+    return {
+        "stage_details": public_stages,
+        "edges": edges,
+        "dependency_order": order,
+        "cyclic_nodes": cyclic,
+        "direct_rebuild_required": {k: bool(direct_reasons[k]) for k in keys},
+        "rebuild_required": required,
+        "rebuild_order_valid": rebuild_order_valid,
+        "rebuild_order": rebuild_order,
+        "control_findings": findings,
+        "pin_material": pin_material,
+        "declared_inputs": {k: sorted(pins_by.get(k, set())) for k in keys},
+    }
+
+
+def _write_json_at(root: Path, rel: str, obj) -> None:
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj, sort_keys=True) + "\n")
+
+
+def _synthetic_cascade(root: Path) -> dict:
+    """A miniature four-stage cascade in a scratch directory. The names mirror
+    the real dependency shape; none of the real artifacts is copied."""
+    keys = ["lineage", "rehearsal", "deepening", "execution"]
+    specs = {}
+    for key in keys:
+        report = f"artifacts/{key}.json"
+        specs[key] = {
+            "report": report,
+            "pin_field": "inputs_sha256",
+            "pin_kind": "sha256",
+            "builder_target": f"build-{key}",
+            "check_target": f"check-{key}",
+            "outputs": [report],
+        }
+    inputs = {
+        "lineage": ["inputs/base.txt"],
+        "rehearsal": ["artifacts/lineage.json", "inputs/rehearsal.txt"],
+        "deepening": ["artifacts/rehearsal.json", "inputs/deepening.txt"],
+        "execution": ["artifacts/deepening.json", "inputs/execution.txt"],
+    }
+    for rel in sorted({x for rows in inputs.values() for x in rows if x.startswith("inputs/")}):
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(f"scratch input {rel}\n")
+    for key in keys:
+        spec = specs[key]
+        pins = {}
+        for rel in inputs[key]:
+            pins[rel] = _pin_digest((root / rel).read_bytes(), "sha256")
+        _write_json_at(root, spec["report"], {"inputs_sha256": pins})
+    return specs
+
+
+def rehearse_cascade_ordering() -> dict:
+    """Rehearse the detector and its ordering in temporary scratch directories.
+    The mutations imitate merge-time input changes; no real artifact or builder
+    is run. Each expected order is fixed here as a control, then compared with
+    the detector's order."""
+    cases = []
+    all_passed = True
+    with tempfile.TemporaryDirectory(prefix="rf_cascade_") as tmp:
+        base = Path(tmp)
+        mutations = [
+            ("clean", None, [], None),
+            ("lineage_input_changed_after_merge", "inputs/base.txt",
+             ["lineage", "rehearsal", "deepening", "execution"], None),
+            ("rehearsal_input_changed_after_merge", "inputs/rehearsal.txt",
+             ["rehearsal", "deepening", "execution"], None),
+            ("deepening_input_changed_after_merge", "inputs/deepening.txt",
+             ["deepening", "execution"], None),
+            ("execution_input_changed_after_merge", "inputs/execution.txt", ["execution"], None),
+            # a merge can add a file a census reads without changing any
+            # declared pin: the cheap freshness check is the detector, and
+            # the same downstream suffix must follow
+            ("deepening_census_changed_after_merge", None,
+             ["deepening", "execution"], {"deepening": ["cheap_freshness_check_reports_drift"]}),
+        ]
+        for name, mutate, expected, extra in mutations:
+            root = base / name
+            specs = _synthetic_cascade(root)
+            if mutate:
+                with (root / mutate).open("a") as f:
+                    f.write("merge-time change\n")
+            got = evaluate_cascade(root, specs, extra_stale=extra)["rebuild_order"]
+            passed = got == expected
+            all_passed &= passed
+            cases.append({"case": name, "mutated_input": mutate,
+                          "expected_rebuild_order": expected, "rebuild_order": got,
+                          "passed": passed})
+
+        root = base / "direct_self_reference"
+        specs = _synthetic_cascade(root)
+        report = specs["execution"]["report"]
+        obj = json.loads((root / report).read_text())
+        obj["inputs_sha256"][report] = "0" * 64
+        _write_json_at(root, report, obj)
+        ev = evaluate_cascade(root, specs)
+        passed = bool(ev["stage_details"]["execution"]["direct_self_references"]) and bool(ev["control_findings"])
+        all_passed &= passed
+        cases.append({"case": "direct_self_reference_is_a_control_failure",
+                      "mutated_input": report, "expected_rebuild_order": None,
+                      "rebuild_order": ev["rebuild_order"], "passed": passed})
+
+        root = base / "dependency_cycle"
+        specs = {
+            "first": {"report": "a.json", "pin_field": "inputs_sha256", "pin_kind": "sha256",
+                      "builder_target": "build-a", "check_target": "check-a", "outputs": ["a.json"]},
+            "second": {"report": "b.json", "pin_field": "inputs_sha256", "pin_kind": "sha256",
+                       "builder_target": "build-b", "check_target": "check-b", "outputs": ["b.json"]},
+        }
+        root.mkdir(parents=True, exist_ok=True)
+        _write_json_at(root, "a.json", {"inputs_sha256": {"b.json": "0" * 64}})
+        _write_json_at(root, "b.json", {"inputs_sha256": {"a.json": "0" * 64}})
+        ev = evaluate_cascade(root, specs)
+        passed = bool(ev["cyclic_nodes"]) and any("cycle" in x for x in ev["control_findings"])
+        all_passed &= passed
+        cases.append({"case": "dependency_cycle_is_a_control_failure",
+                      "mutated_input": None, "expected_rebuild_order": None,
+                      "rebuild_order": ev["rebuild_order"], "passed": passed})
+    return {"temporary_scratch_directories_removed": True,
+            "cases": cases, "all_cases_passed": all_passed,
+            "ordering_rule": "a stage is never ordered before an upstream stage whose output it pins"}
+
+
+def _load_cascade_script(rel: str):
+    key = "_malha_cascade_" + rel.rsplit("/", 1)[-1].removesuffix(".py")
+    if key in sys.modules:
+        return sys.modules[key]
+    spec = importlib.util.spec_from_file_location(key, REPO / rel)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[key] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _redact_pin_like(text: str) -> str:
+    """A diagnostic with pin-shaped hexadecimal material removed. The cascade
+    report may say that a check failed, but may not become a pin holder itself."""
+    return re.sub(r"[0-9a-f]{12,}", "<pin-like-hex>", text)
+
+
+def cheap_freshness_checks() -> dict:
+    """The seconds-level freshness checks the four artifacts already have.
+
+    Lineage, rehearsal and deepening expose their census tier as
+    `check(recompute=False)`. Execution has no separate census tier because
+    its whole check is seconds; it is still a check, not a builder target, and
+    writes nothing. An exception is evidence of failure, never a pass."""
+    scripts = {
+        "lineage": "scripts/revenue_field_lineage.py",
+        "rehearsal": "scripts/revenue_field_migration_rehearsal.py",
+        "deepening": "scripts/revenue_field_decision_deepening.py",
+    }
+    out = {}
+    for key, rel in scripts.items():
+        try:
+            problems = _load_cascade_script(rel).check(recompute=False)
+            out[key] = {"command": "check --no-recompute", "passed": not problems,
+                        "problem_count": len(problems),
+                        "problem_samples_redacted": [_redact_pin_like(x[:240]) for x in problems[:3]]}
+        except Exception as exc:  # noqa: BLE001 — the detector reports any check failure and fails closed
+            out[key] = {"command": "check --no-recompute", "passed": False, "problem_count": None,
+                        "problem_samples_redacted": [], "exception_type": type(exc).__name__}
+    try:
+        problems = check()
+        out["execution"] = {"command": "check", "passed": not problems,
+                            "problem_count": len(problems),
+                            "problem_samples_redacted": [_redact_pin_like(x[:240]) for x in problems[:3]]}
+    except Exception as exc:  # noqa: BLE001 — the detector reports any check failure and fails closed
+        out["execution"] = {"command": "check", "passed": False, "problem_count": None,
+                            "problem_samples_redacted": [], "exception_type": type(exc).__name__}
+    return out
+
+
+def build_cascade() -> dict:
+    cheap = cheap_freshness_checks()
+    extra = {k: ["cheap_freshness_check_reports_drift"] for k, r in cheap.items() if not r["passed"]}
+    ev = evaluate_cascade(REPO, extra_stale=extra)
+    for key, rec in ev["stage_details"].items():
+        rec["cheap_freshness_check"] = cheap.get(key, {"passed": False, "problem_count": None,
+                                                       "problem_samples_redacted": [],
+                                                       "exception_type": "missing_check_result"})
+    rehearsal = rehearse_cascade_ordering()
+    make_text = (REPO / "Makefile").read_text(encoding="utf-8")
+    target_lines = make_text.splitlines()
+    violations = list(ev["control_findings"])
+    for key, rec in ev["stage_details"].items():
+        for kind in ("builder_target", "check_target"):
+            target = rec[kind]
+            present = any(ln.startswith(target + ":") for ln in target_lines)
+            rec[f"{kind}_declared_in_makefile"] = present
+            if not present:
+                violations.append(f"{key}: `{target}` is not a Makefile target")
+    if not rehearsal["all_cases_passed"]:
+        violations.append("the scratch ordering rehearsal has a failed case")
+    required = ev["rebuild_required"]
+    order = ev["rebuild_order"]
+    rep = {
+        "_schema": CASCADE_SCHEMA,
+        "_note": ("Generated by scripts/revenue_field_execution_deepening.py cascade-build. "
+                  "Post hoc, not registered. This is a freshness detector and ordering rehearsal: "
+                  "it runs no artifact builder, applies no patch, edits no frozen file, rewrites no "
+                  "committed row, writes no owner decision, calls no provider and no network."),
+        "decision": "D223",
+        "lane": "revenue-field-cascade-automation",
+        "builds_on": ["D161", "D173", "D197", "D220"],
+        "detection_rule": {
+            "compares": "each digest declared by a committed artifact with the digest recomputed from current file bytes",
+            "uses_file_bytes_not_file_times": True,
+            "uses_no_commit_id_or_timestamp": True,
+            "propagation": "conservative: when an upstream artifact is stale, every downstream artifact that pins one of its outputs is rebuilt after it even before the upstream bytes are known",
+        },
+        "stages": ev["stage_details"],
+        "dependencies": ev["edges"],
+        "dependency_order": ev["dependency_order"],
+        "rebuild_required": required,
+        "rebuild_order_valid": ev["rebuild_order_valid"],
+        "rebuild_order": order,
+        "rebuild_commands": [f"make {ev['stage_details'][k]['builder_target']}" for k in order],
+        "scratch_rehearsal": rehearsal,
+        "self_reference_resistance": {
+            "direct_output_self_reference_free": not any(
+                r["direct_self_references"] for r in ev["stage_details"].values()),
+            "dependency_graph_acyclic": not ev["cyclic_nodes"],
+            "cascade_output_is_not_a_declared_input": not any(
+                CASCADE_OUT in rows for rows in ev["declared_inputs"].values()),
+            "cascade_output_is_not_python_or_censused_prose": not CASCADE_OUT.endswith(
+                (".py", ".md", ".tex", ".txt", ".cff")),
+            "cascade_output_carries_no_priced_row_list": None,
+            "raw_pin_material_absent_from_this_report": None,
+            "raw_pin_material_in_output_count": None,
+            "hex_like_material_absent_from_this_report": None,
+            "hex_like_material_in_output_count": None,
+            "violations": violations,
+        },
+    }
+    # The lineage census reads a JSON document as priced rows only when the
+    # document itself is a list or its top-level `rows` is one. Mirror that
+    # shape exactly, using the lineage script's loss keys rather than a copy.
+    lin = _load_cascade_script("scripts/revenue_field_lineage.py")
+    rows = rep if isinstance(rep, list) else rep.get("rows") if isinstance(rep, dict) else None
+    carries_priced_rows = isinstance(rows, list) and any(
+        isinstance(r, dict) and any(k in r for k in lin.LOSS_KEYS) for r in rows)
+    rep["self_reference_resistance"]["cascade_output_carries_no_priced_row_list"] = not carries_priced_rows
+    if carries_priced_rows:
+        rep["self_reference_resistance"]["violations"].append(
+            "the cascade report itself has the JSON shape of priced rows")
+    # Redaction is controlled against the bytes that will be committed, after
+    # every path and count is present. Raw pin material is deliberately not
+    # printed even when this control fails; printing it would create the pin
+    # the control exists to prevent.
+    # Scan to a fixed point: the count and boolean fields are themselves part
+    # of the serialized report. In practice one rewrite reaches the fixed
+    # point because those fields are small decimal integers and booleans, but
+    # the loop is the control rather than the assumption.
+    ctrl = rep["self_reference_resistance"]
+    fixed = False
+    for _ in range(3):
+        body = _cascade_dump(rep)
+        leaks = 0
+        for digest in ev["pin_material"]:
+            if digest and (digest in body or (len(digest) >= 12 and digest[:12] in body)):
+                leaks += 1
+        hex_like = len(re.findall(r"[0-9a-f]{12,}", body))
+        want = (leaks, leaks == 0, hex_like, hex_like == 0)
+        have = (ctrl["raw_pin_material_in_output_count"],
+                ctrl["raw_pin_material_absent_from_this_report"],
+                ctrl["hex_like_material_in_output_count"],
+                ctrl["hex_like_material_absent_from_this_report"])
+        if want == have:
+            fixed = True
+            break
+        (ctrl["raw_pin_material_in_output_count"],
+         ctrl["raw_pin_material_absent_from_this_report"],
+         ctrl["hex_like_material_in_output_count"],
+         ctrl["hex_like_material_absent_from_this_report"]) = want
+    if not fixed:
+        ctrl["violations"].append("the pin-material scan of the cascade report did not reach a fixed point")
+    if ctrl["raw_pin_material_in_output_count"]:
+        ctrl["violations"].append(
+            "raw pin material would be embedded in the cascade report")
+    if ctrl["hex_like_material_in_output_count"]:
+        ctrl["violations"].append(
+            "pin-shaped hexadecimal material would be embedded in the cascade report")
+    return rep
+
+
+def check_cascade() -> list[str]:
+    rep = build_cascade()
+    problems = []
+    committed = REPO / CASCADE_OUT
+    if not committed.exists():
+        problems.append(f"{CASCADE_OUT} is not committed")
+    elif committed.read_text() != _cascade_dump(rep):
+        problems.append(f"{CASCADE_OUT} is not what the script writes now")
+    if rep["rebuild_order"]:
+        problems.append("cascade artifacts require rebuild in this order: " + ", ".join(rep["rebuild_order"]))
+    violations = rep["self_reference_resistance"]["violations"]
+    if violations:
+        problems.append("self-reference controls fail: " + "; ".join(violations))
+    if not rep["scratch_rehearsal"]["all_cases_passed"]:
+        problems.append("the scratch ordering rehearsal has a failed case")
+    return problems
 
 
 def _copy_touched(scratch: Path, patches: list[str]) -> None:
@@ -672,7 +1235,7 @@ def check() -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("cmd", choices=("build", "check"))
+    ap.add_argument("cmd", choices=("build", "check", "cascade-build", "cascade-check", "cascade-controls"))
     args = ap.parse_args(argv)
     if args.cmd == "build":
         rep = build()
@@ -682,6 +1245,23 @@ def main(argv=None) -> int:
         (REPO / DOC).write_text(render(rep))
         print(f"wrote {OUT} and {DOC}")
         return 0
+    if args.cmd == "cascade-build":
+        rep = build_cascade()
+        out = REPO / CASCADE_OUT
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(_cascade_dump(rep))
+        print(f"wrote {CASCADE_OUT}")
+        return 0
+    if args.cmd == "cascade-controls":
+        rehearsal = rehearse_cascade_ordering()
+        print(json.dumps(rehearsal, indent=1, sort_keys=True))
+        return 0 if rehearsal["all_cases_passed"] else 1
+    if args.cmd == "cascade-check":
+        problems = check_cascade()
+        for p in problems:
+            print("FAIL:", p)
+        print(f"revenue-field-cascade-check: {len(problems)} problem(s)")
+        return 2 if problems else 0
     problems = check()
     for p in problems:
         print("FAIL:", p)

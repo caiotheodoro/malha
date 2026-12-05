@@ -1,12 +1,17 @@
 {
-  "commit": "e7144298793e321159025df56c3dcf1926a9a151",
+  "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [],
+  "paths_changed_outside_this_lane_s_files": [
+    "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
+    "results/v3x_seed521/decision_consequence/",
+    "scripts/v3x_seed521_decision_consequence.py",
+    "tests/test_v3x_seed521_decision_consequence.py"
+  ],
   "rows_probed_at": {
     "final-head-export-rehearsal-check": "e7144298793e321159025df56c3dcf1926a9a151",
     "final-head-local-check": "e7144298793e321159025df56c3dcf1926a9a151",
@@ -18,6 +23,7 @@
     "repro-pool-env-check": "e7144298793e321159025df56c3dcf1926a9a151",
     "revenue-field-execution-check": "e7144298793e321159025df56c3dcf1926a9a151",
     "revenue-field-lineage-census-check": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+    "seed521-decision-consequence-check": "00df87dc626cf1664900e883d12614b96ff67a0e",
     "seed521-owner-readiness-check": "e7144298793e321159025df56c3dcf1926a9a151",
     "slot-transition-check": "e7144298793e321159025df56c3dcf1926a9a151"
   },
@@ -788,6 +794,19 @@
         "scripts/revenue_field_execution_deepening.py": "5c6bb8c7a0caded41b5eebd51abd5eb512b833b2"
       },
       "target": "revenue-field-execution-check"
+    },
+    {
+      "commands": [
+        "scripts/v3x_seed521_decision_consequence.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/v3x_seed521_decision_consequence.py": "2d266654cde1b3aeb3300b80e2c5a51f05816975"
+      },
+      "target": "seed521-decision-consequence-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

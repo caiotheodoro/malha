@@ -404,6 +404,12 @@ seed521-owner-readiness-check:  ## lane seed521-owner-decision-implementation-re
 seed521-owner-readiness-build-check:  ## lane seed521-owner-decision-implementation-readiness: walk the clone again and fail on drift (minutes)
 	uv run python scripts/v3x_seed521_owner_readiness.py build --check
 
+seed521-decision-consequence:  ## lane seed521-decision-consequence-science (D223): rebuild results/v3x_seed521/decision_consequence/REPORT.json and docs/V3X_SEED521_DECISION_CONSEQUENCE.md from the committed seed-521 artifacts (seconds, read-only inputs; no world, clone, provider, network, patch or owner decision)
+	uv run python scripts/v3x_seed521_decision_consequence.py build
+
+seed521-decision-consequence-check:  ## lane seed521-decision-consequence-science (D223): read-only, seconds; the consequence report and rendering are what the script writes, every evidence pointer resolves, the negative result is preserved and nothing is adopted or decided
+	@uv run python scripts/v3x_seed521_decision_consequence.py check
+
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
 
 spec:        ## extract spec tables from vendored sources

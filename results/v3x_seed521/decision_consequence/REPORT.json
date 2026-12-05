@@ -1,0 +1,2110 @@
+{
+ "_note": "Post hoc, exploratory. Generated from committed artifacts only; not registered, not an adoption decision, not a recommendation, and not a rerun of any agent. The negative result is preserved as a result, not hidden by the consequence analysis.",
+ "_schema": "malha-seed521-decision-consequence-1",
+ "counterfactuals": {
+  "adoption_consequences": {
+   "artifact_of_record": {
+    "design_of_record": {
+     "verdict": "retain"
+    },
+    "file": "results/v3x_seed521/ADOPTION.json",
+    "preconditions": {
+     "P1_dated_entry_authorising_the_edit_under_src": false,
+     "P2_registration_naming_disjoint_seeds": false,
+     "P3_noisy_scans_gated": false,
+     "P4_an_agent_measured_on_a_draft_world": false
+    },
+    "retroactive_use": {
+     "on_evidence": "not interpreted: the anchor does not hold",
+     "on_principle": "D056",
+     "verdict": "reject"
+    },
+    "src_adoption_now": {
+     "evidence_false": [],
+     "evidence_unmeasured": [],
+     "preconditions_unmet": [
+      "P1_dated_entry_authorising_the_edit_under_src",
+      "P2_registration_naming_disjoint_seeds",
+      "P3_noisy_scans_gated",
+      "P4_an_agent_measured_on_a_draft_world"
+     ],
+     "verdict": "defer"
+    }
+   },
+   "p_patch_build_as_measured_in_the_owner_package": {
+    "decision_by_rule": {
+     "design_of_record": {
+      "verdict": "retain"
+     },
+     "retroactive_use": {
+      "on_evidence": "reject",
+      "on_principle": "D056",
+      "verdict": "reject"
+     },
+     "src_adoption_now": {
+      "evidence_false": [],
+      "evidence_unmeasured": [],
+      "preconditions_unmet": [
+       "P1_dated_entry_authorising_the_edit_under_src",
+       "P2_registration_naming_disjoint_seeds",
+       "P3_noisy_scans_gated",
+       "P4_an_agent_measured_on_a_draft_world"
+      ],
+      "verdict": "defer"
+     }
+    },
+    "every_block_equals_ADOPTION_POSTANCHOR": true,
+    "verdicts_that_differ_from_the_artifact_of_record": []
+   },
+   "postanchor_reading": {
+    "design_of_record": {
+     "verdict": "retain"
+    },
+    "file": "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
+    "preconditions": {
+     "P1_dated_entry_authorising_the_edit_under_src": false,
+     "P2_registration_naming_disjoint_seeds": false,
+     "P3_noisy_scans_gated": false,
+     "P4_an_agent_measured_on_a_draft_world": false
+    },
+    "retroactive_use": {
+     "on_evidence": "reject",
+     "on_principle": "D056",
+     "verdict": "reject"
+    },
+    "src_adoption_now": {
+     "evidence_false": [],
+     "evidence_unmeasured": [],
+     "preconditions_unmet": [
+      "P1_dated_entry_authorising_the_edit_under_src",
+      "P2_registration_naming_disjoint_seeds",
+      "P3_noisy_scans_gated",
+      "P4_an_agent_measured_on_a_draft_world"
+     ],
+     "verdict": "defer"
+    }
+   },
+   "whole_design_measurements": {
+    "cells_that_differ_in_anything_but_the_loss": [],
+    "cells_the_lineage_artifact_predicts": 8,
+    "cells_whose_loss_differs": 8,
+    "moved_cell_rows": [
+     {
+      "arm": "file_as_is",
+      "committed_minus_draft_brl": "71.90",
+      "design": "confirmatory_601_660",
+      "engine": "draft_engine",
+      "generator": "draft_generator_worlds",
+      "seed": 635
+     },
+     {
+      "arm": "flag_everything",
+      "committed_minus_draft_brl": "71.90",
+      "design": "confirmatory_601_660",
+      "engine": "draft_engine",
+      "generator": "draft_generator_worlds",
+      "seed": 635
+     },
+     {
+      "arm": "file_as_is",
+      "committed_minus_draft_brl": "71.90",
+      "design": "confirmatory_601_660",
+      "engine": "frozen_engine",
+      "generator": "draft_generator_worlds",
+      "seed": 635
+     },
+     {
+      "arm": "flag_everything",
+      "committed_minus_draft_brl": "71.90",
+      "design": "confirmatory_601_660",
+      "engine": "frozen_engine",
+      "generator": "draft_generator_worlds",
+      "seed": 635
+     },
+     {
+      "arm": "file_as_is",
+      "committed_minus_draft_brl": "1.74",
+      "design": "confirmatory_601_660",
+      "engine": "draft_engine",
+      "generator": "frozen_generator_worlds",
+      "seed": 658
+     },
+     {
+      "arm": "flag_everything",
+      "committed_minus_draft_brl": "1.74",
+      "design": "confirmatory_601_660",
+      "engine": "draft_engine",
+      "generator": "frozen_generator_worlds",
+      "seed": 658
+     },
+     {
+      "arm": "file_as_is",
+      "committed_minus_draft_brl": "1.74",
+      "design": "confirmatory_601_660",
+      "engine": "frozen_engine",
+      "generator": "frozen_generator_worlds",
+      "seed": 658
+     },
+     {
+      "arm": "flag_everything",
+      "committed_minus_draft_brl": "1.74",
+      "design": "confirmatory_601_660",
+      "engine": "frozen_engine",
+      "generator": "frozen_generator_worlds",
+      "seed": 658
+     }
+    ],
+    "placebo_child_reads_every_world_as_the_committed_child": true,
+    "the_two_sets_and_their_amounts_are_equal": true,
+    "world_arm_cells_read_under_both_children": 2160
+   }
+  },
+  "decision_fields_that_move": [
+   {
+    "companion_point_move": null,
+    "decision_fields_that_move": {
+     "bca_decision": {
+      "S0_committed": "supported_direction",
+      "S1_scripted_rows_only": "not_resolved"
+     }
+    },
+    "hypothesis": "H1",
+    "numbers_move": true,
+    "point_move": -652.6853333333333,
+    "scenario": "S1_scripted_rows_only"
+   }
+  ],
+  "decision_movements": [
+   {
+    "companion_point_move": null,
+    "decision_fields_that_move": {
+     "bca_decision": {
+      "S0_committed": "supported_direction",
+      "S1_scripted_rows_only": "not_resolved"
+     }
+    },
+    "hypothesis": "H1",
+    "numbers_move": true,
+    "point_move": -652.6853333333333,
+    "scenario": "S1_scripted_rows_only"
+   },
+   {
+    "companion_point_move": null,
+    "decision_fields_that_move": {},
+    "hypothesis": "H2",
+    "numbers_move": true,
+    "point_move": 652.6853333333329,
+    "scenario": "S1_scripted_rows_only"
+   },
+   {
+    "companion_point_move": null,
+    "decision_fields_that_move": {},
+    "hypothesis": "H3",
+    "numbers_move": false,
+    "point_move": 0.0,
+    "scenario": "S1_scripted_rows_only"
+   },
+   {
+    "companion_point_move": null,
+    "decision_fields_that_move": {},
+    "hypothesis": "H4",
+    "numbers_move": false,
+    "point_move": 0.0,
+    "scenario": "S1_scripted_rows_only"
+   },
+   {
+    "companion_point_move": -652.6853333333338,
+    "decision_fields_that_move": {},
+    "hypothesis": "H5",
+    "numbers_move": true,
+    "point_move": 0.0,
+    "scenario": "S1_scripted_rows_only"
+   },
+   {
+    "companion_point_move": null,
+    "decision_fields_that_move": {},
+    "hypothesis": "H1",
+    "numbers_move": false,
+    "point_move": 0.0,
+    "scenario": "S2_first_order"
+   },
+   {
+    "companion_point_move": null,
+    "decision_fields_that_move": {},
+    "hypothesis": "H2",
+    "numbers_move": false,
+    "point_move": 0.0,
+    "scenario": "S2_first_order"
+   },
+   {
+    "companion_point_move": null,
+    "decision_fields_that_move": {},
+    "hypothesis": "H3",
+    "numbers_move": false,
+    "point_move": 0.0,
+    "scenario": "S2_first_order"
+   },
+   {
+    "companion_point_move": null,
+    "decision_fields_that_move": {},
+    "hypothesis": "H4",
+    "numbers_move": false,
+    "point_move": 0.0,
+    "scenario": "S2_first_order"
+   },
+   {
+    "companion_point_move": 0.0,
+    "decision_fields_that_move": {},
+    "hypothesis": "H5",
+    "numbers_move": false,
+    "point_move": 0.0,
+    "scenario": "S2_first_order"
+   }
+  ],
+  "option_consequences": {
+   "G_adopt_gen3": {
+    "counterfactual_or_reading_consequence": "the generator-draft engine is not the exact engine whose blast radius D198 priced, so the priced payload cannot be transferred as the whole adoption consequence without further measurement",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+      "path": "O_options/G_adopt_gen3/preconditions_of_the_rule_now",
+      "value": {
+       "P1_dated_entry_authorising_the_edit_under_src": {
+        "holds": false,
+        "why": "no entry authorises it; this lane's own constraint forbids it. Only the owner's entry makes this true"
+       },
+       "P2_registration_naming_disjoint_seeds": {
+        "holds": false,
+        "why": "no prereg-v4 exists; prereg-v3 is not pushed (D103)"
+       },
+       "P3_noisy_scans_gated": {
+        "holds": false,
+        "why": "mild_scan and noisy_scan worlds of the draft generator were never built (D099 \u00a77); not built here either"
+       },
+       "P4_an_agent_measured_on_a_draft_world": {
+        "holds": false,
+        "why": "no agent arm has read a draft world; the pre-pass an agent receives changes with the engine"
+       }
+      }
+     },
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "E_engine/the_drafted_engine_adds_exactly_the_d198_payload",
+      "value": false
+     },
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "E_engine/rules_the_drafted_engine_adds_beyond_the_payload",
+      "value": [
+       "INV-J150-I355"
+      ]
+     }
+    ],
+    "negative_result_boundary": "a prospective generator correction does not license retroactive rewriting of spent episodes",
+    "precondition_evidence_gaps_the_file_does_not_create": [
+     {
+      "holds_now": false,
+      "precondition": "P2_registration_naming_disjoint_seeds",
+      "why": "no prereg-v4 exists; prereg-v3 is not pushed (D103)"
+     },
+     {
+      "holds_now": false,
+      "precondition": "P3_noisy_scans_gated",
+      "why": "mild_scan and noisy_scan worlds of the draft generator were never built (D099 \u00a77); not built here either"
+     },
+     {
+      "holds_now": false,
+      "precondition": "P4_an_agent_measured_on_a_draft_world",
+      "why": "no agent arm has read a draft world; the pre-pass an agent receives changes with the engine"
+     }
+    ],
+    "what_a_valid_decision_can_close": "only the owner-authorization part of the path; the objective evidence preconditions remain measurements or registrations outside the decision file",
+    "what_the_decision_file_alone_does_not_create": [
+     "a registration naming disjoint seeds",
+     "gated mild_scan or noisy_scan worlds of the draft generator",
+     "an agent measured on a draft world",
+     "a suite run against the patched tree at the adopting head"
+    ]
+   },
+   "K_keep": {
+    "counterfactual_or_reading_consequence": "no counterfactual is enacted; ADOPTION.json remains the artifact of record and ADOPTION_POSTANCHOR.json remains the separate post-anchor reading",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+      "path": "O_options/K_keep/what",
+      "value": "the tree as it is. ADOPTION.json stays the artifact of record with X1_anchor false; ADOPTION_POSTANCHOR.json is the reading with the registered input; the generator drafts stay drafts"
+     },
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "O_options/K_keep/files_that_differ_once_carried_out",
+      "value": {
+       "K2_executed": [
+        "A migration/seed521_owner/OWNER_DECISION.json",
+        "M docs/DECISIONS.md"
+       ]
+      }
+     }
+    ],
+    "negative_result_boundary": "nothing in the option rewrites a committed row or hides the failure",
+    "what_a_valid_decision_can_close": "the owner question while leaving the tree, the artifact of record and the drafts as they are",
+    "what_the_decision_file_alone_does_not_create": [
+     "a new measurement",
+     "a reconciliation of the first artifact with the post-anchor reading beyond the package already committed",
+     "any satisfaction of the generator-adoption preconditions"
+    ]
+   },
+   "P_patch": {
+    "counterfactual_or_reading_consequence": "the build measured in the owner package equals ADOPTION_POSTANCHOR.json in every block and has no verdict differing from the artifact of record; it is therefore not a new scientific reading, though it changes the artifact lineage and guards",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+      "path": "O_options/P_patch/what_it_returns_as_measured_here/every_block_equals_ADOPTION_POSTANCHOR",
+      "value": true
+     },
+     {
+      "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+      "path": "O_options/P_patch/what_it_returns_as_measured_here/verdicts_that_differ_from_the_artifact_of_record",
+      "value": []
+     },
+     {
+      "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+      "path": "O_options/P_patch/guards_it_trips_by_design",
+      "value": [
+       "make seed521-lineage-check",
+       "tests/test_v3x_adoption_lineage.py",
+       "tests/test_v3x_seed521_adoption.py (the protocol hash)",
+       "make seed521-owner-check until the owner file exists"
+      ]
+     }
+    ],
+    "negative_result_boundary": "the artifact of record is preserved under its first protocol; the corrected artifact must be a new name, not a rewrite",
+    "what_a_valid_decision_can_close": "the guarded application of the correction-script patch and a corrected-artifact build under a new protocol and a new name",
+    "what_the_decision_file_alone_does_not_create": [
+     "the patch application",
+     "the protocol commit required before the build",
+     "the corrected artifact build",
+     "the retirement or re-pointing of guards the patch trips by design"
+    ]
+   },
+   "W_withdraw": {
+    "counterfactual_or_reading_consequence": "the rule's design evidence is presently all true, so withdrawal is not forced by the rule even though the owner may choose it",
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+      "path": "O_options/W_withdraw/evidence_now",
+      "value": {
+       "E1_d099_rules_hold": true,
+       "E2_design_pools_pass_the_gate": true,
+       "E3_no_new_false_positive": true,
+       "E4_floor_moves_only_where_predicted": true,
+       "E5_engine_blind_arms_unmoved": true
+      }
+     },
+     {
+      "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+      "path": "O_options/W_withdraw/requires",
+      "value": [
+       "by the rule, a design reading rebuilt false; none is (evidence of ADOPTION.json). The owner may still withdraw it, as a choice and not as a verdict of the rule"
+      ]
+     }
+    ],
+    "negative_result_boundary": "withdrawal leaves the negative result and the drafts as history rather than erasing them",
+    "what_a_valid_decision_can_close": "the withdrawal of the design as a candidate of a later registration, as an owner choice rather than as a verdict of the rule",
+    "what_the_decision_file_alone_does_not_create": [
+     "a false design reading",
+     "a removal of the drafts or evidence from history",
+     "a measurement supporting withdrawal"
+    ]
+   }
+  },
+  "scenario_rule": {
+   "S0_committed": "the merged file as committed; the anchor",
+   "S1_scripted_rows_only": "every engine-reading scripted row of a moved world gains the payload; agent rows as committed; no engine produces this state",
+   "S2_first_order": "S1 plus the locked pre-pass finding on agent rows, with the agents' own findings held as committed; no run has shown that counterfactual"
+  },
+  "scenarios": {
+   "S0_committed": {
+    "hypotheses": {
+     "H1": {
+      "bca_decision": "supported_direction",
+      "ci95": [
+       -94.64516666666667,
+       1608.7123333333334
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 0.12998700129987,
+      "point": 679.2691666666667,
+      "primary_decision": "not_resolved",
+      "verdict": "not_resolved"
+     },
+     "H2": {
+      "bca_decision": "supported_direction",
+      "ci95": [
+       4155.242166666667,
+       9850.609666666667
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 9.999000099990002e-05,
+      "point": 6776.585333333333,
+      "primary_decision": "supported_direction",
+      "verdict": "supported"
+     },
+     "H3": {
+      "bca_decision": "not_resolved",
+      "ci95": [
+       -1903.6941666666667,
+       2051.184333333333
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 0.9984001599840016,
+      "point": -2.716666666666667,
+      "primary_decision": "not_resolved",
+      "verdict": "not_resolved"
+     },
+     "H4": {
+      "bca_decision": "effect_detected",
+      "ci95": [
+       918.8795,
+       4369.835666666667
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 9.999000099990002e-05,
+      "point": 2455.5598333333332,
+      "primary_decision": "effect_detected",
+      "verdict": "supported"
+     },
+     "H5": {
+      "bca_decision": "supported_direction",
+      "ci95": [
+       3481.106333333333,
+       11841.461666666666
+      ],
+      "companion_point": -6452.270333333333,
+      "evidential_status": "exploratory",
+      "perm_p": 0.000999900009999,
+      "point": 7513.774666666666,
+      "primary_decision": "supported_direction",
+      "verdict": "supported"
+     }
+    },
+    "hypotheses_equal_the_committed_record": true,
+    "hypotheses_whose_decisions_move": [],
+    "hypotheses_whose_numbers_move": [],
+    "readings": {
+     "R1_registered_verdicts_unchanged": true,
+     "R2_registered_decisions_unchanged": true,
+     "R3_registered_numbers_unchanged": true
+    },
+    "rows_moved_in_the_merged_file": 0
+   },
+   "S1_scripted_rows_only": {
+    "hypotheses": {
+     "H1": {
+      "bca_decision": "not_resolved",
+      "ci95": [
+       -976.4751666666667,
+       1013.6893333333334
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 0.9585041495850415,
+      "point": 26.583833333333335,
+      "primary_decision": "not_resolved",
+      "verdict": "not_resolved"
+     },
+     "H2": {
+      "bca_decision": "supported_direction",
+      "ci95": [
+       4617.991166666667,
+       10681.8615
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 9.999000099990002e-05,
+      "point": 7429.270666666666,
+      "primary_decision": "supported_direction",
+      "verdict": "supported"
+     },
+     "H3": {
+      "bca_decision": "not_resolved",
+      "ci95": [
+       -1903.6941666666667,
+       2051.184333333333
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 0.9984001599840016,
+      "point": -2.716666666666667,
+      "primary_decision": "not_resolved",
+      "verdict": "not_resolved"
+     },
+     "H4": {
+      "bca_decision": "effect_detected",
+      "ci95": [
+       918.8795,
+       4369.835666666667
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 9.999000099990002e-05,
+      "point": 2455.5598333333332,
+      "primary_decision": "effect_detected",
+      "verdict": "supported"
+     },
+     "H5": {
+      "bca_decision": "supported_direction",
+      "ci95": [
+       3481.106333333333,
+       11841.461666666666
+      ],
+      "companion_point": -7104.955666666667,
+      "evidential_status": "exploratory",
+      "perm_p": 0.000999900009999,
+      "point": 7513.774666666666,
+      "primary_decision": "supported_direction",
+      "verdict": "supported"
+     }
+    },
+    "hypotheses_equal_the_committed_record": null,
+    "hypotheses_whose_decisions_move": [
+     "H1"
+    ],
+    "hypotheses_whose_numbers_move": [
+     "H1",
+     "H2",
+     "H5"
+    ],
+    "readings": {
+     "R1_registered_verdicts_unchanged": true,
+     "R2_registered_decisions_unchanged": false,
+     "R3_registered_numbers_unchanged": false
+    },
+    "rows_moved_in_the_merged_file": 52
+   },
+   "S2_first_order": {
+    "hypotheses": {
+     "H1": {
+      "bca_decision": "supported_direction",
+      "ci95": [
+       -94.64516666666667,
+       1608.7123333333334
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 0.12998700129987,
+      "point": 679.2691666666667,
+      "primary_decision": "not_resolved",
+      "verdict": "not_resolved"
+     },
+     "H2": {
+      "bca_decision": "supported_direction",
+      "ci95": [
+       4155.242166666667,
+       9850.609666666667
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 9.999000099990002e-05,
+      "point": 6776.585333333333,
+      "primary_decision": "supported_direction",
+      "verdict": "supported"
+     },
+     "H3": {
+      "bca_decision": "not_resolved",
+      "ci95": [
+       -1903.6941666666667,
+       2051.184333333333
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 0.9984001599840016,
+      "point": -2.716666666666667,
+      "primary_decision": "not_resolved",
+      "verdict": "not_resolved"
+     },
+     "H4": {
+      "bca_decision": "effect_detected",
+      "ci95": [
+       918.8795,
+       4369.835666666667
+      ],
+      "companion_point": null,
+      "evidential_status": "exploratory",
+      "perm_p": 9.999000099990002e-05,
+      "point": 2455.5598333333332,
+      "primary_decision": "effect_detected",
+      "verdict": "supported"
+     },
+     "H5": {
+      "bca_decision": "supported_direction",
+      "ci95": [
+       3481.106333333333,
+       11841.461666666666
+      ],
+      "companion_point": -6452.270333333333,
+      "evidential_status": "exploratory",
+      "perm_p": 0.000999900009999,
+      "point": 7513.774666666666,
+      "primary_decision": "supported_direction",
+      "verdict": "supported"
+     }
+    },
+    "hypotheses_equal_the_committed_record": null,
+    "hypotheses_whose_decisions_move": [],
+    "hypotheses_whose_numbers_move": [],
+    "readings": {
+     "R1_registered_verdicts_unchanged": true,
+     "R2_registered_decisions_unchanged": true,
+     "R3_registered_numbers_unchanged": true
+    },
+    "rows_moved_in_the_merged_file": 60
+   }
+  },
+  "world_changing_candidates": {
+   "C1a_agg_rule_in_the_oracle_only": {
+    "agent_episodes_that_would_be_new_provider_runs": 0,
+    "aggregate_rule": "oracle",
+    "cause_addressed": "second (the row is not read), at the gate",
+    "committed_rows_on_changed_worlds": {},
+    "hypotheses_with_an_agent_cell_on_a_changed_world": [],
+    "prospective_readings": {
+     "P1_seed_521_passes_the_gate": true,
+     "P2_every_pool_built_here_at_100": true,
+     "P3_no_finding_on_a_row_nobody_broke": true,
+     "P4_the_class_of_failure_is_removed": true
+    },
+    "prospective_verdict": "candidate_for_a_later_registration",
+    "registered_worlds_changed": {
+     "v22": 0,
+     "v22_subtle": 0
+    },
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 4,
+    "retroactive_verdict": "not_a_retroactive_fix"
+   },
+   "C1b_agg_rule_in_the_engine": {
+    "agent_episodes_that_would_be_new_provider_runs": 0,
+    "aggregate_rule": "engine",
+    "cause_addressed": "second (the row is not read), in the engine",
+    "committed_rows_on_changed_worlds": {},
+    "hypotheses_with_an_agent_cell_on_a_changed_world": [],
+    "prospective_readings": {
+     "P1_seed_521_passes_the_gate": true,
+     "P2_every_pool_built_here_at_100": true,
+     "P3_no_finding_on_a_row_nobody_broke": true,
+     "P4_the_class_of_failure_is_removed": true
+    },
+    "prospective_verdict": "candidate_for_a_later_registration",
+    "registered_worlds_changed": {
+     "v22": 0,
+     "v22_subtle": 0
+    },
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 3,
+    "retroactive_verdict": "not_a_retroactive_fix"
+   },
+   "C2_injector_analytic_rows_only": {
+    "agent_episodes_that_would_be_new_provider_runs": 16,
+    "aggregate_rule": "nowhere",
+    "cause_addressed": "second (the row is not read), at the injector",
+    "committed_rows_on_changed_worlds": {
+     "agent": 16,
+     "engine_blind": 24,
+     "engine_reading": 104
+    },
+    "hypotheses_with_an_agent_cell_on_a_changed_world": [
+     "H1",
+     "H2",
+     "H3",
+     "H5"
+    ],
+    "prospective_readings": {
+     "P1_seed_521_passes_the_gate": true,
+     "P2_every_pool_built_here_at_100": true,
+     "P3_no_finding_on_a_row_nobody_broke": true,
+     "P4_the_class_of_failure_is_removed": true
+    },
+    "prospective_verdict": "candidate_for_a_later_registration",
+    "registered_worlds_changed": {
+     "v22": 4,
+     "v22_subtle": 0
+    },
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 2,
+    "retroactive_verdict": "not_a_retroactive_fix"
+   },
+   "C3_cutoff_pick_on_a_side_stream": {
+    "agent_episodes_that_would_be_new_provider_runs": 72,
+    "aggregate_rule": "nowhere",
+    "cause_addressed": "first (the stream is one draw longer), undone",
+    "committed_rows_on_changed_worlds": {
+     "agent": 72,
+     "engine_blind": 168,
+     "engine_reading": 728
+    },
+    "hypotheses_with_an_agent_cell_on_a_changed_world": [
+     "H1",
+     "H2",
+     "H3",
+     "H5"
+    ],
+    "prospective_readings": {
+     "P1_seed_521_passes_the_gate": true,
+     "P2_every_pool_built_here_at_100": false,
+     "P3_no_finding_on_a_row_nobody_broke": true,
+     "P4_the_class_of_failure_is_removed": false
+    },
+    "prospective_verdict": "not_a_candidate",
+    "registered_worlds_changed": {
+     "v22": 14,
+     "v22_subtle": 14
+    },
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 1,
+    "retroactive_verdict": "not_a_retroactive_fix"
+   },
+   "C4_per_class_streams": {
+    "agent_episodes_that_would_be_new_provider_runs": 268,
+    "aggregate_rule": "nowhere",
+    "cause_addressed": "first (one shared stream), replaced",
+    "committed_rows_on_changed_worlds": {
+     "agent": 268,
+     "engine_blind": 522,
+     "engine_reading": 2262
+    },
+    "hypotheses_with_an_agent_cell_on_a_changed_world": [
+     "H1",
+     "H2",
+     "H3",
+     "H5"
+    ],
+    "prospective_readings": {
+     "P1_seed_521_passes_the_gate": true,
+     "P2_every_pool_built_here_at_100": false,
+     "P3_no_finding_on_a_row_nobody_broke": true,
+     "P4_the_class_of_failure_is_removed": false
+    },
+    "prospective_verdict": "not_a_candidate",
+    "registered_worlds_changed": {
+     "v22": 58,
+     "v22_subtle": 29
+    },
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 2,
+    "retroactive_verdict": "not_a_retroactive_fix"
+   },
+   "C5_per_class_streams_and_agg_rule": {
+    "agent_episodes_that_would_be_new_provider_runs": 268,
+    "aggregate_rule": "engine",
+    "cause_addressed": "both",
+    "committed_rows_on_changed_worlds": {
+     "agent": 268,
+     "engine_blind": 522,
+     "engine_reading": 2262
+    },
+    "hypotheses_with_an_agent_cell_on_a_changed_world": [
+     "H1",
+     "H2",
+     "H3",
+     "H5"
+    ],
+    "prospective_readings": {
+     "P1_seed_521_passes_the_gate": true,
+     "P2_every_pool_built_here_at_100": true,
+     "P3_no_finding_on_a_row_nobody_broke": true,
+     "P4_the_class_of_failure_is_removed": true
+    },
+    "prospective_verdict": "candidate_for_a_later_registration",
+    "registered_worlds_changed": {
+     "v22": 58,
+     "v22_subtle": 29
+    },
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 2,
+    "retroactive_verdict": "not_a_retroactive_fix"
+   },
+   "C6_relocate_break_transform": {
+    "agent_episodes_that_would_be_new_provider_runs": 8,
+    "aggregate_rule": "nowhere",
+    "cause_addressed": "second, on the built world instead of the generator",
+    "committed_rows_on_changed_worlds": {
+     "agent": 8,
+     "engine_blind": 12,
+     "engine_reading": 52
+    },
+    "hypotheses_with_an_agent_cell_on_a_changed_world": [
+     "H1",
+     "H2",
+     "H3",
+     "H5"
+    ],
+    "prospective_readings": {
+     "P1_seed_521_passes_the_gate": true,
+     "P2_every_pool_built_here_at_100": true,
+     "P3_no_finding_on_a_row_nobody_broke": true,
+     "P4_the_class_of_failure_is_removed": false
+    },
+    "prospective_verdict": "not_a_candidate",
+    "registered_worlds_changed": {
+     "v22": 2,
+     "v22_subtle": 0
+    },
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 2,
+    "retroactive_verdict": "not_a_retroactive_fix"
+   },
+   "K0_frozen": {
+    "agent_episodes_that_would_be_new_provider_runs": 0,
+    "aggregate_rule": "nowhere",
+    "cause_addressed": "none",
+    "committed_rows_on_changed_worlds": {},
+    "hypotheses_with_an_agent_cell_on_a_changed_world": [],
+    "prospective_readings": {
+     "P1_seed_521_passes_the_gate": false,
+     "P2_every_pool_built_here_at_100": false,
+     "P3_no_finding_on_a_row_nobody_broke": true,
+     "P4_the_class_of_failure_is_removed": false
+    },
+    "prospective_verdict": "not_a_candidate",
+    "registered_worlds_changed": {
+     "v22": 0,
+     "v22_subtle": 0
+    },
+    "retroactive_conditions_measured": 4,
+    "retroactive_conditions_measured_that_hold": 2,
+    "retroactive_verdict": "not_a_retroactive_fix"
+   }
+  }
+ },
+ "decision": "D223",
+ "generated_by": "scripts/v3x_seed521_decision_consequence.py",
+ "implementation_readiness": {
+  "a_superseding_decision_can_be_executed": true,
+  "by_option": {
+   "G_adopt_gen3": {
+    "all_battery_entries_that_move_once_carried_out": [
+     "frozen_base gate",
+     "revenue-field-no-adoption",
+     "seed521-blast-radius-check",
+     "seed521-rehearsal-check",
+     "seed521-remediation-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_blast_radius.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "all_files_that_differ_once_carried_out": [
+     "? src/malha/forge/gate.py",
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "A src/malha/forge/gate.py",
+     "M docs/DECISIONS.md",
+     "M src/malha/cli.py",
+     "M src/malha/engine/invariants.py",
+     "M src/malha/eval/runner.py",
+     "M src/malha/forge/__init__.py",
+     "M src/malha/forge/defects.py",
+     "M src/malha/forge/generator.py",
+     "M src/malha/forge/ledger.py",
+     "M src/malha/oracle/oracle.py"
+    ],
+    "battery_entries_that_move_once_carried_out": {
+     "G2_applied": [
+      "frozen_base gate",
+      "revenue-field-no-adoption",
+      "seed521-blast-radius-check",
+      "seed521-remediation-check",
+      "tests/test_v3x_adoption_lineage.py",
+      "tests/test_v3x_seed521_adoption.py",
+      "tests/test_v3x_seed521_blast_radius.py",
+      "tests/test_v3x_seed521_owner_package.py",
+      "tests/test_v3x_seed521_owner_rehearsal.py"
+     ],
+     "G4_committed": [
+      "frozen_base gate",
+      "revenue-field-no-adoption",
+      "seed521-blast-radius-check",
+      "seed521-rehearsal-check",
+      "seed521-remediation-check",
+      "tests/test_v3x_adoption_lineage.py",
+      "tests/test_v3x_seed521_adoption.py",
+      "tests/test_v3x_seed521_blast_radius.py",
+      "tests/test_v3x_seed521_owner_package.py",
+      "tests/test_v3x_seed521_owner_rehearsal.py"
+     ]
+    },
+    "battery_entries_that_move_once_decided": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {
+     "G1_decided": {
+      "tests/test_v3x_seed521_owner_package.py": [
+       " M src/malha/cli.py",
+       " M src/malha/engine/invariants.py",
+       " M src/malha/eval/runner.py",
+       " M src/malha/forge/__init__.py",
+       " M src/malha/forge/defects.py",
+       " M src/malha/forge/generator.py",
+       " M src/malha/forge/ledger.py",
+       " M src/malha/oracle/oracle.py",
+       "?? src/malha/forge/gate.py"
+      ]
+     },
+     "G2_applied": {},
+     "G4_committed": {}
+    },
+    "d198_link": {
+     "reading": "D198 priced the aggregate rule alone on committed rows. Where this is false the engine of the generator drafts is not that engine on the frozen worlds, and the prices of D198 are not the prices of a retroactive use of the drafts; `E_engine` lists what it adds",
+     "the_drafted_engine_adds_exactly_the_d198_payload": false
+    },
+    "decision_alone_is_guard_neutral": false,
+    "execution_is_guard_neutral": false,
+    "files_that_differ_once_carried_out": {
+     "G2_applied": [
+      "A migration/seed521_owner/OWNER_DECISION.json",
+      "M docs/DECISIONS.md",
+      "M src/malha/cli.py",
+      "M src/malha/engine/invariants.py",
+      "M src/malha/eval/runner.py",
+      "M src/malha/forge/__init__.py",
+      "M src/malha/forge/defects.py",
+      "M src/malha/forge/generator.py",
+      "M src/malha/forge/ledger.py",
+      "M src/malha/oracle/oracle.py",
+      "? src/malha/forge/gate.py"
+     ],
+     "G4_committed": [
+      "A migration/seed521_owner/OWNER_DECISION.json",
+      "A src/malha/forge/gate.py",
+      "M docs/DECISIONS.md",
+      "M src/malha/cli.py",
+      "M src/malha/engine/invariants.py",
+      "M src/malha/eval/runner.py",
+      "M src/malha/forge/__init__.py",
+      "M src/malha/forge/defects.py",
+      "M src/malha/forge/generator.py",
+      "M src/malha/forge/ledger.py",
+      "M src/malha/oracle/oracle.py"
+     ]
+    },
+    "files_that_differ_once_decided": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "forward_transcript": [
+     "write migration/seed521_owner/OWNER_DECISION.json and the dated entry it names",
+     "uv run python scripts/v3x_seed521_owner_package.py run --option G_adopt_gen3",
+     "make seed521-pinned-tests   # two suite runs",
+     "generate and gate the newly registered seeds only; no spent range"
+    ],
+    "preconditions_of_the_rule_now": {
+     "P1_dated_entry_authorising_the_edit_under_src": {
+      "holds": false,
+      "why": "no entry authorises it; this lane's own constraint forbids it. Only the owner's entry makes this true"
+     },
+     "P2_registration_naming_disjoint_seeds": {
+      "holds": false,
+      "why": "no prereg-v4 exists; prereg-v3 is not pushed (D103)"
+     },
+     "P3_noisy_scans_gated": {
+      "holds": false,
+      "why": "mild_scan and noisy_scan worlds of the draft generator were never built (D099 \u00a77); not built here either"
+     },
+     "P4_an_agent_measured_on_a_draft_world": {
+      "holds": false,
+      "why": "no agent arm has read a draft world; the pre-pass an agent receives changes with the engine"
+     }
+    },
+    "rehearsed": "M_migration_rehearsal.G_gen3 (apply, guards, two smoke seeds, both rollbacks); not rehearsed: the suite, noisy scans, an agent",
+    "requires": [
+     "the four preconditions the rule counts (below), each attested in the owner file with where it is met",
+     "the suite rerun against the patched tree at the adopting head (migration/gen3_draft/PINNED_TESTS.json is one run at an earlier head)",
+     "a new frozen base: make frozen-gate refuses the edit until the entry authorises it"
+    ],
+    "reverse_apply_is_a_clean_rollback": false,
+    "rollback_transcript": [
+     "uv run python scripts/v3x_seed521_owner_package.py run --option G_adopt_gen3 --rollback",
+     "(git checkout HEAD -- src && git clean -fd -- src; git apply -R leaves an empty file behind, step G4)"
+    ],
+    "sealed_result_files_that_differ": {
+     "G2_applied": [],
+     "G4_committed": []
+    },
+    "touches_src_once_carried_out": true,
+    "tracked_files_that_pin_a_changed_file": [
+     "migration/revenue_field_draft/DECISION_PACKAGE.json",
+     "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
+     "results/revenue_field_deepening/deepening.json",
+     "results/v22/posthoc_revenue_base/revenue_base.json",
+     "results/v22_oracle_converse/oracle_converse.json",
+     "results/v22_revenue_field/revenue_field.json",
+     "results/v3_design/coverage_sweep.json",
+     "results/v3_design/seed521_design.json",
+     "results/v3x_seed521/ADOPTION_LINEAGE.json",
+     "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+     "results/v3x_seed521/PROTOCOL.json",
+     "results/v3x_seed521/blast_radius/PROTOCOL.json",
+     "results/v3x_seed521/remediation/PROTOCOL.json"
+    ],
+    "tracked_files_that_pin_a_changed_file_count": 13,
+    "verdict_of_the_rule_now": {
+     "evidence_false": [],
+     "evidence_unmeasured": [],
+     "preconditions_unmet": [
+      "P1_dated_entry_authorising_the_edit_under_src",
+      "P2_registration_naming_disjoint_seeds",
+      "P3_noisy_scans_gated",
+      "P4_an_agent_measured_on_a_draft_world"
+     ],
+     "verdict": "defer"
+    },
+    "verify_transcript": [
+     "make frozen-gate",
+     "make seed521-owner-check"
+    ],
+    "way_back_states": [
+     "G3_rolled_back",
+     "G5_reverted"
+    ],
+    "what": "apply migration/gen3_draft/src.patch and migration/gen3_draft/gate.patch under src/ as the generator of record"
+   },
+   "K_keep": {
+    "all_battery_entries_that_move_once_carried_out": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "all_files_that_differ_once_carried_out": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "battery_entries_that_move_once_carried_out": {
+     "K2_executed": [
+      "tests/test_v3x_seed521_owner_package.py",
+      "tests/test_v3x_seed521_owner_rehearsal.py"
+     ]
+    },
+    "battery_entries_that_move_once_decided": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {
+     "K1_decided": {},
+     "K2_executed": {}
+    },
+    "d198_link": null,
+    "decision_alone_is_guard_neutral": false,
+    "execution_is_guard_neutral": false,
+    "files_that_differ_once_carried_out": {
+     "K2_executed": [
+      "A migration/seed521_owner/OWNER_DECISION.json",
+      "M docs/DECISIONS.md"
+     ]
+    },
+    "files_that_differ_once_decided": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "forward_transcript": [],
+    "rehearsed": "this is the state every check of this package runs in",
+    "requires": [
+     "nothing; an owner file choosing it closes the question"
+    ],
+    "rollback_transcript": [],
+    "sealed_result_files_that_differ": {
+     "K2_executed": []
+    },
+    "touches_src_once_carried_out": false,
+    "tracked_files_that_pin_a_changed_file": [],
+    "tracked_files_that_pin_a_changed_file_count": 0,
+    "verify_transcript": [
+     "make seed521-owner-check",
+     "make seed521-lineage-check"
+    ],
+    "way_back_states": [
+     "K2_executed"
+    ],
+    "what": "the tree as it is. ADOPTION.json stays the artifact of record with X1_anchor false; ADOPTION_POSTANCHOR.json is the reading with the registered input; the generator drafts stay drafts"
+   },
+   "P_patch": {
+    "all_battery_entries_that_move_once_carried_out": [
+     "seed521-owner-check",
+     "seed521-rehearsal-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py",
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "all_files_that_differ_once_carried_out": [
+     "? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json",
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "A results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json",
+     "M docs/DECISIONS.md",
+     "M scripts/v3x_adoption.py"
+    ],
+    "battery_entries_that_move_once_carried_out": {
+     "P2_applied": [
+      "seed521-owner-check",
+      "seed521-rehearsal-check",
+      "tests/test_v3x_adoption_lineage.py",
+      "tests/test_v3x_seed521_adoption.py",
+      "tests/test_v3x_seed521_owner_package.py",
+      "tests/test_v3x_seed521_owner_rehearsal.py"
+     ],
+     "P4_committed": [
+      "seed521-owner-check",
+      "seed521-rehearsal-check",
+      "tests/test_v3x_adoption_lineage.py",
+      "tests/test_v3x_seed521_adoption.py",
+      "tests/test_v3x_seed521_owner_package.py",
+      "tests/test_v3x_seed521_owner_rehearsal.py"
+     ]
+    },
+    "battery_entries_that_move_once_decided": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {
+     "P1_decided": {
+      "tests/test_v3x_seed521_owner_package.py": [
+       " M scripts/v3x_adoption.py"
+      ]
+     },
+     "P2_applied": {},
+     "P4_committed": {}
+    },
+    "d198_link": null,
+    "decision_alone_is_guard_neutral": false,
+    "execution_is_guard_neutral": false,
+    "files_that_differ_once_carried_out": {
+     "P2_applied": [
+      "A migration/seed521_owner/OWNER_DECISION.json",
+      "M docs/DECISIONS.md",
+      "M scripts/v3x_adoption.py",
+      "? results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json"
+     ],
+     "P4_committed": [
+      "A migration/seed521_owner/OWNER_DECISION.json",
+      "A results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json",
+      "M docs/DECISIONS.md",
+      "M scripts/v3x_adoption.py"
+     ]
+    },
+    "files_that_differ_once_decided": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "forward_transcript": [
+     "write migration/seed521_owner/OWNER_DECISION.json and the dated entry it names",
+     "uv run python scripts/v3x_seed521_owner_package.py run --option P_patch",
+     "git add scripts/v3x_adoption.py results/v3x_seed521/ADOPTION_CORRECTED_PROTOCOL.json && git commit   # the protocol, before the build",
+     "uv run python scripts/v3x_adoption.py build --workers 2 --out results/v3x_seed521/ADOPTION_CORRECTED.json",
+     "state in the entry that scripts/v3x_adoption_lineage.py check and tests/test_v3x_adoption_lineage.py now refuse by design, and retire or re-point them"
+    ],
+    "guards_it_trips_by_design": [
+     "make seed521-lineage-check",
+     "tests/test_v3x_adoption_lineage.py",
+     "tests/test_v3x_seed521_adoption.py (the protocol hash)",
+     "make seed521-owner-check until the owner file exists"
+    ],
+    "rehearsed": "M_migration_rehearsal.P_patch; the build itself in W_whole_designs.draft_child",
+    "requires": [
+     "a dated entry of the owner naming scripts/v3x_adoption.py as the hashed file that changes (D123, reason 1)",
+     "a new protocol file committed before the rebuild that states the first outcome and the registered-input reading were both known (D123, reason 2)",
+     "the rebuilt artifact under a new name; results/v3x_seed521/ADOPTION.json stays the artifact of record of the first protocol"
+    ],
+    "rollback_transcript": [
+     "uv run python scripts/v3x_seed521_owner_package.py run --option P_patch --rollback   # before a commit",
+     "git revert <the commit>                         # after one"
+    ],
+    "sealed_result_files_that_differ": {
+     "P2_applied": [],
+     "P4_committed": []
+    },
+    "touches_src_once_carried_out": false,
+    "tracked_files_that_pin_a_changed_file": [
+     "migration/seed521_owner/ADOPTION_CORRECTED_PROTOCOL.draft.json",
+     "results/v22_revenue_field/revenue_field.json",
+     "results/v3x_seed521/ADOPTION_LINEAGE.json",
+     "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json",
+     "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+     "results/v3x_seed521/OWNER_PACKAGE.json",
+     "results/v3x_seed521/OWNER_REHEARSAL.json"
+    ],
+    "tracked_files_that_pin_a_changed_file_count": 7,
+    "verify_transcript": [
+     "compare results/v3x_seed521/ADOPTION_CORRECTED.json with W_whole_designs.draft_child of this file"
+    ],
+    "way_back_states": [
+     "P3_rolled_back",
+     "P5_reverted"
+    ],
+    "what": "apply migration/adoption_revenue_draft/v3x_adoption.patch to scripts/v3x_adoption.py and build results/v3x_seed521/ADOPTION_CORRECTED.json under a new protocol",
+    "what_it_returns_as_measured_here": {
+     "decision_by_rule": {
+      "design_of_record": {
+       "verdict": "retain"
+      },
+      "retroactive_use": {
+       "on_evidence": "reject",
+       "on_principle": "D056",
+       "verdict": "reject"
+      },
+      "src_adoption_now": {
+       "evidence_false": [],
+       "evidence_unmeasured": [],
+       "preconditions_unmet": [
+        "P1_dated_entry_authorising_the_edit_under_src",
+        "P2_registration_naming_disjoint_seeds",
+        "P3_noisy_scans_gated",
+        "P4_an_agent_measured_on_a_draft_world"
+       ],
+       "verdict": "defer"
+      }
+     },
+     "every_block_equals_ADOPTION_POSTANCHOR": true,
+     "verdicts_that_differ_from_the_artifact_of_record": []
+    }
+   },
+   "W_withdraw": {
+    "all_battery_entries_that_move_once_carried_out": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "all_files_that_differ_once_carried_out": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "battery_entries_that_move_once_carried_out": {
+     "W2_executed": [
+      "tests/test_v3x_seed521_owner_package.py",
+      "tests/test_v3x_seed521_owner_rehearsal.py"
+     ]
+    },
+    "battery_entries_that_move_once_decided": [
+     "tests/test_v3x_seed521_owner_package.py",
+     "tests/test_v3x_seed521_owner_rehearsal.py"
+    ],
+    "battery_entries_that_write_the_work_tree": {
+     "W1_decided": {},
+     "W2_executed": {}
+    },
+    "d198_link": null,
+    "decision_alone_is_guard_neutral": false,
+    "evidence_now": {
+     "E1_d099_rules_hold": true,
+     "E2_design_pools_pass_the_gate": true,
+     "E3_no_new_false_positive": true,
+     "E4_floor_moves_only_where_predicted": true,
+     "E5_engine_blind_arms_unmoved": true
+    },
+    "execution_is_guard_neutral": false,
+    "files_that_differ_once_carried_out": {
+     "W2_executed": [
+      "A migration/seed521_owner/OWNER_DECISION.json",
+      "M docs/DECISIONS.md"
+     ]
+    },
+    "files_that_differ_once_decided": [
+     "A migration/seed521_owner/OWNER_DECISION.json",
+     "M docs/DECISIONS.md"
+    ],
+    "forward_transcript": [
+     "write the owner file and its entry; no file is removed"
+    ],
+    "rehearsed": "nothing to rehearse: no file changes",
+    "requires": [
+     "by the rule, a design reading rebuilt false; none is (evidence of ADOPTION.json). The owner may still withdraw it, as a choice and not as a verdict of the rule"
+    ],
+    "rollback_transcript": [
+     "a later dated entry"
+    ],
+    "sealed_result_files_that_differ": {
+     "W2_executed": []
+    },
+    "touches_src_once_carried_out": false,
+    "tracked_files_that_pin_a_changed_file": [],
+    "tracked_files_that_pin_a_changed_file_count": 0,
+    "verify_transcript": [
+     "make seed521-owner-check"
+    ],
+    "way_back_states": [
+     "W2_executed"
+    ],
+    "what": "withdraw the design as the candidate of a later registration; the drafts stay in the tree as history"
+   }
+  },
+  "implementation_is_guard_neutral": false,
+  "readings": {
+   "R1_control_every_check_passes_before_a_decision": true,
+   "R2_a_valid_decision_alone_moves_no_check": false,
+   "R3_keep_and_withdraw_change_two_files": true,
+   "R4_every_rollback_restores_the_work_tree": true,
+   "R5_every_rollback_restores_the_battery": false,
+   "R6_a_decision_taken_back_reads_as_no_decision": false,
+   "R7_a_superseding_decision_can_be_executed": true,
+   "R8_the_drafted_engine_adds_the_priced_payload_and_nothing_else": false,
+   "R9_no_battery_entry_writes_the_work_tree": false
+  },
+  "readings_that_do_not_hold": [
+   {
+    "id": "R2_a_valid_decision_alone_moves_no_check",
+    "statement": "for each option the battery of its decided state equals the battery of S0_no_decision"
+   },
+   {
+    "id": "R5_every_rollback_restores_the_battery",
+    "statement": "the battery of each rollback state equals that of the decided state it returns to"
+   },
+   {
+    "id": "R6_a_decision_taken_back_reads_as_no_decision",
+    "statement": "K3_taken_back and W3_taken_back report awaiting_owner_decision and their battery equals that of S0_no_decision"
+   },
+   {
+    "id": "R8_the_drafted_engine_adds_the_priced_payload_and_nothing_else",
+    "statement": "on each world D198 priced, built by the frozen generator with the signature D198 records, every engine-reading scripted arm under the engine of the generator drafts gains exactly the payload D198 priced and loses nothing"
+   },
+   {
+    "id": "R9_no_battery_entry_writes_the_work_tree",
+    "statement": "in every state, the work tree after each battery entry is the work tree before it (HEAD, `git status` and the bytes of every changed or new file)"
+   }
+  ],
+  "readings_that_hold": [
+   {
+    "id": "R1_control_every_check_passes_before_a_decision",
+    "statement": "in the clone at the base commit every entry of the battery exits 0"
+   },
+   {
+    "id": "R3_keep_and_withdraw_change_two_files",
+    "statement": "K2_executed and W2_executed differ from the base commit in the owner file and docs/DECISIONS.md and nothing else"
+   },
+   {
+    "id": "R4_every_rollback_restores_the_work_tree",
+    "statement": "the git tree object of the work tree in each rollback state equals that of the decided state it returns to (RESTORES)"
+   },
+   {
+    "id": "R7_a_superseding_decision_can_be_executed",
+    "statement": "in X1_K_superseded_by_P the preflight of P_patch says go"
+   }
+  ],
+  "rollback_restores_the_battery": false,
+  "rollback_restores_the_work_tree": true,
+  "walk_verdict": {
+   "negative_result_stands": true,
+   "option_chosen_here": null,
+   "readings_that_do_not_hold": [
+    "R2_a_valid_decision_alone_moves_no_check",
+    "R5_every_rollback_restores_the_battery",
+    "R6_a_decision_taken_back_reads_as_no_decision",
+    "R8_the_drafted_engine_adds_the_priced_payload_and_nothing_else",
+    "R9_no_battery_entry_writes_the_work_tree"
+   ],
+   "readings_that_hold": [
+    "R1_control_every_check_passes_before_a_decision",
+    "R3_keep_and_withdraw_change_two_files",
+    "R4_every_rollback_restores_the_work_tree",
+    "R7_a_superseding_decision_can_be_executed"
+   ],
+   "rehearsal": "usable"
+  }
+ },
+ "inputs_sha256": {
+  "results/v3x_seed521/ADOPTION.json": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
+  "results/v3x_seed521/ADOPTION_LINEAGE.json": "9d73856f192bab26f39bfb4c3bca76668bae2e18232926197b2060c20ffd269a",
+  "results/v3x_seed521/ADOPTION_POSTANCHOR.json": "415191d7398e560d4e972eea49073e76331609c6fe37d84a410c2cb3d43dc7a8",
+  "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json": "0c8a50f6affa8f530cf7a2dff91791b6b0236dcdc4d0cf9416414f2f9767e5e1",
+  "results/v3x_seed521/ADOPTION_PROTOCOL.json": "6fe95f0dddb33edb49a5f2037485cf6f408733410ce0220774d8b878c4693de8",
+  "results/v3x_seed521/OWNER_PACKAGE.json": "1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278",
+  "results/v3x_seed521/OWNER_REHEARSAL.json": "71c293493683ffdb93b566f0b087c3dd3e07184e1505377381be5b974e245338",
+  "results/v3x_seed521/blast_radius/PROTOCOL.json": "50050d784c1139011e9c903e2f3d1982f9a8c6a8d614200c3671638e1e6c734f",
+  "results/v3x_seed521/blast_radius/REPORT.json": "5e27e24bff0e0fa7e4fed517a73a449cf8a6228ccee03fa45758e791e2323fa3",
+  "results/v3x_seed521/owner_readiness/PROTOCOL.json": "80b1488e6c6fd6c048ab3b90c3df80d353f1017a887fd631335963bf697df2b7",
+  "results/v3x_seed521/owner_readiness/REPORT.json": "b966ace7ecfba8478a8bc50cdb3b159d3fb37e6ee79bd2bbac57f0c98321fdad",
+  "results/v3x_seed521/remediation/PROTOCOL.json": "0187217820b6877db9a9d1f9f8dbecb94cf60c9c6228dcd2c7ab7c8d8860d719",
+  "results/v3x_seed521/remediation/REPORT.json": "90f803bd722b4ebf94ccae3c7e8e2d73871b79ecd5a5682afa884d04c9baec1d"
+ },
+ "lane": "seed521-decision-consequence-science",
+ "mechanism": {
+  "chain": [
+   {
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/remediation/REPORT.json",
+      "path": "overall/the_frozen_tree_reproduces_the_failure",
+      "value": true
+     }
+    ],
+    "id": "M1_the_failure_is_reproduced_by_the_frozen_tree",
+    "what": "the frozen tree reproduces the seed-521 failure; the consequence analysis starts from a measured failure, not a hypothetical one"
+   },
+   {
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "committed_rows/rows_on_a_moved_world",
+      "value": 233
+     },
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "moved_worlds/635/payload_is_one_finding_and_the_same_for_every_arm",
+      "value": true
+     },
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "moved_worlds/647/payload_is_one_finding_and_the_same_for_every_arm",
+      "value": true
+     }
+    ],
+    "id": "M2_the_engine_level_payload_is_localized_to_two_registered_worlds",
+    "what": "the priced engine-level correction touches 2 registered worlds, seeds 635, 647; in each it adds one j100_vs_i155_break finding on the aggregate J100 row"
+   },
+   {
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "conditions/T1_the_transform_gives_the_rerun_on_clean_scripted_rows",
+      "value": true
+     },
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "conditions/T2_every_row_the_transform_touches_holds_the_frozen_engine_findings",
+      "value": true
+     },
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "conditions/T3_the_locked_pre_pass_gains_the_payload_and_nothing_else",
+      "value": true
+     },
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "verdict/row_transform",
+      "value": "not_a_retroactive_fix"
+     }
+    ],
+    "id": "M3_the_scripted_transform_is_mechanically_exact_but_not_a_retroactive_fix",
+    "what": "the clean scripted-row transform matches an amended-engine rerun and preserves the frozen engine findings, yet the verdict of the blast-radius protocol remains not_a_retroactive_fix"
+   },
+   {
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "conditions/T4_the_agent_reads_the_same_instruction",
+      "value": false
+     },
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "not_measured/0",
+      "value": "an agent under the amended engine: its instruction differs (`moved_worlds.*.envs.*.instruction_lines_added`), so its own findings on those worlds are unknown; S1 and S2 bracket the locked finding only"
+     }
+    ],
+    "id": "M4_the_agent_counterfactual_is_not_identified_because_the_instruction_changes",
+    "what": "the locked pre-pass gains the payload, but the instruction an agent reads is not byte-equal under the amended engine; therefore no committed agent episode identifies what an agent would have done"
+   },
+   {
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "verdict/registered_readings/S1_scripted_rows_only",
+      "value": "a_registered_decision_moves"
+     },
+     {
+      "file": "results/v3x_seed521/blast_radius/REPORT.json",
+      "path": "verdict/registered_readings/S2_first_order",
+      "value": "no_registered_reading_moves"
+     }
+    ],
+    "id": "M5_the_two_brackets_have_different_registered_consequences",
+    "what": "the scripted-only bracket moves the H1 BCa decision even though no engine produces that state; the first-order bracket moves no registered reading while assuming the agents' own findings unchanged, which no run has shown"
+   },
+   {
+    "evidence": [
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "E_engine/the_drafted_engine_adds_exactly_the_d198_payload",
+      "value": false
+     },
+     {
+      "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+      "path": "E_engine/rules_the_drafted_engine_adds_beyond_the_payload",
+      "value": [
+       "INV-J150-I355"
+      ]
+     }
+    ],
+    "id": "M6_the_generator_draft_engine_is_not_the_priced_engine",
+    "what": "the engine produced by the generator drafts does not add exactly the priced D198 payload: it adds at least one rule beyond it, so the priced blast radius does not transfer as the full consequence of G_adopt_gen3"
+   }
+  ],
+  "conditions": {
+   "T1_the_transform_gives_the_rerun_on_clean_scripted_rows": true,
+   "T2_every_row_the_transform_touches_holds_the_frozen_engine_findings": true,
+   "T3_the_locked_pre_pass_gains_the_payload_and_nothing_else": true,
+   "T4_the_agent_reads_the_same_instruction": false,
+   "T5_not_a_reading_amended_after_the_failure": false
+  },
+  "moved_worlds": {
+   "635": {
+    "broken_j100_row": "1",
+    "instruction_is_byte_equal_by_env": {
+     "malha_rules": false,
+     "malha_rules_book4": false,
+     "ocr_rules_book4": false
+    },
+    "instruction_lines_added_by_env": {
+     "malha_rules": 1,
+     "malha_rules_book4": 1,
+     "ocr_rules_book4": 1
+    },
+    "payload_citation": {
+     "file": "ecd.txt",
+     "key": "1",
+     "line": 1828,
+     "record": "J100"
+    },
+    "payload_defect_class": "j100_vs_i155_break",
+    "payload_is_one_finding_and_the_same_for_every_arm": true,
+    "pool": "v22"
+   },
+   "647": {
+    "broken_j100_row": "1.01",
+    "instruction_is_byte_equal_by_env": {
+     "malha_rules": false,
+     "malha_rules_book4": false,
+     "ocr_rules_book4": false
+    },
+    "instruction_lines_added_by_env": {
+     "malha_rules": 1,
+     "malha_rules_book4": 1,
+     "ocr_rules_book4": 1
+    },
+    "payload_citation": {
+     "file": "ecd.txt",
+     "key": "1.01",
+     "line": 1903,
+     "record": "J100"
+    },
+    "payload_defect_class": "j100_vs_i155_break",
+    "payload_is_one_finding_and_the_same_for_every_arm": true,
+    "pool": "v22"
+   }
+  },
+  "row_counts": {
+   "rows_on_a_moved_world": 233,
+   "rows_the_transform_touches": 209,
+   "touched_rows_that_already_cite_the_broken_row": 0,
+   "touched_rows_that_do_not_hold_the_frozen_engine_findings": 0
+  }
+ },
+ "missing_inputs": [],
+ "negative_result_preservation": {
+  "evidence": [
+   {
+    "file": "results/v3x_seed521/remediation/REPORT.json",
+    "path": "overall/negative_result_stands",
+    "value": true
+   },
+   {
+    "file": "results/v3x_seed521/remediation/REPORT.json",
+    "path": "overall/honest_retroactive_fixes",
+    "value": []
+   },
+   {
+    "file": "results/v3x_seed521/blast_radius/REPORT.json",
+    "path": "verdict/negative_result_stands",
+    "value": true
+   },
+   {
+    "file": "results/v3x_seed521/blast_radius/REPORT.json",
+    "path": "verdict/row_transform",
+    "value": "not_a_retroactive_fix"
+   },
+   {
+    "file": "results/v3x_seed521/owner_readiness/REPORT.json",
+    "path": "verdict/negative_result_stands",
+    "value": true
+   },
+   {
+    "file": "results/v3x_seed521/ADOPTION.json",
+    "path": "decision_by_rule/retroactive_use/verdict",
+    "value": "reject"
+   },
+   {
+    "file": "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
+    "path": "decision_by_rule/retroactive_use/verdict",
+    "value": "reject"
+   },
+   {
+    "file": "results/v3x_seed521/ADOPTION.json",
+    "path": "decision_by_rule/src_adoption_now/verdict",
+    "value": "defer"
+   },
+   {
+    "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+    "path": "artifact_of_record/replaced_here",
+    "value": false
+   },
+   {
+    "file": "results/v3x_seed521/OWNER_PACKAGE.json",
+    "path": "adopted_here",
+    "value": []
+   }
+  ],
+  "preserved": true,
+  "what_preservation_means": [
+   "the artifact of record is not replaced in this tree",
+   "retroactive use is rejected by the committed rule in both the first and post-anchor readings",
+   "the row transform is labelled not_a_retroactive_fix",
+   "the unmeasured agent counterfactual remains unmeasured",
+   "the owner package adopts nothing"
+  ],
+  "what_would_not_preserve_it": [
+   "rewriting a committed row as though the amended engine had produced it",
+   "treating S2_first_order as an agent rerun",
+   "treating the generator drafts' engine as the engine whose blast radius D198 priced without measuring the extra rules",
+   "removing the negative-result wording because a prospective candidate passes its gate"
+  ]
+ },
+ "no_adoption_decision": true,
+ "not_measured": {
+  "blast_radius": [
+   "an agent under the amended engine: its instruction differs (`moved_worlds.*.envs.*.instruction_lines_added`), so its own findings on those worlds are unknown; S1 and S2 bracket the locked finding only",
+   "the scripted arms that read an external OCR cache, and any arm under mild_scan or noisy_scan, were not rerun: their rows are transformed, and T2 is the check that they hold the engine's findings; the books do not depend on the scan noise (src/malha/forge/generator.py `emit`)",
+   "results/v22/analysis.json, the tables and the paper: not rebuilt on a scenario",
+   "the legacy gen 2.0 world of seed 521, the ledger change and the J150 rule of the composed draft (D099, D121): as in D182",
+   "any candidate applied under src/: none was"
+  ],
+  "owner_package": [
+   "mild_scan and noisy_scan worlds of either generator",
+   "any agent arm, any loss profile other than neutral",
+   "the suite against the patched generator at this head",
+   "the legacy pool 501-530 under its own generator version; seed 521 is read here by this tree's generators with the class draw, as a smoke seed, which is not the legacy world D069 traced",
+   "which revenue field the statute means (the owner's question, D136)",
+   "`run` on this tree: it was exercised only as a refusal"
+  ],
+  "owner_readiness": [
+   "the whole suite in any state: thirteen battery entries, five of them single test files; migration/gen3_draft/PINNED_TESTS.json is still one run at an earlier head",
+   "the checks that rebuild (seed521-lineage-check, revenue-field-lineage-check and the build-checks): their pins are listed in P, their exits are not read",
+   "the drafted engine on any world but the two D198 priced; mild_scan and noisy_scan; any agent; a price of the second finding on committed rows",
+   "a build of record under P_patch (D174 part J ran one in its clone)",
+   "that a real owner entry passes the gates: the scratch entries carry the lines `entry-lines` prints, the UTC day of the build and a reversal clause",
+   "`execute` in this tree: there is no owner decision",
+   "a repair of what the readings found (the test that applies a draft once an owner file names it, the gate that reads a reverted commit as a touch, the test a taken-back decision leaves failing): no test, check or gate is edited by this lane",
+   "the pins outside this repository's tracked files and under results/ci/; a check that recomputes a hash without storing it is not found by a search for the hash"
+  ]
+ },
+ "owner_packet": {
+  "artifact_packet_complete_before_this_lane_s_outputs": true,
+  "artifact_packet_pins_current": true,
+  "artifacts": [
+   {
+    "bytes": 18316,
+    "exists": true,
+    "expected": "present",
+    "path": "docs/V3X_SEED521_OWNER_PACKAGE.md",
+    "role": "human rendering of the owner package: closure, whole-design measurements, migration rehearsal, attacks, options and lane reading",
+    "sha256": "4b6ea8f7d112ea393c6cac975cd53ea73ddf43279e43544d8dbf431a8d50795b",
+    "use": "read; do not edit by hand"
+   },
+   {
+    "bytes": 36603,
+    "exists": true,
+    "expected": "present",
+    "path": "results/v3x_seed521/OWNER_PACKAGE.json",
+    "role": "machine-readable owner package and decision rule evidence",
+    "sha256": "1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278",
+    "use": "read and cite; its sha256 is bound in the owner decision template"
+   },
+   {
+    "expected": "present",
+    "hashing": "not pinned inside the artifact it describes; the check regenerates the report and the rendering and compares both byte-for-byte",
+    "path": "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
+    "role": "this consequence ledger in prose",
+    "self_generated": true,
+    "use": "read; do not edit by hand"
+   },
+   {
+    "expected": "present",
+    "hashing": "not pinned inside the artifact it describes; the check regenerates the report and the rendering and compares both byte-for-byte",
+    "path": "results/v3x_seed521/decision_consequence/REPORT.json",
+    "role": "machine-readable consequence ledger",
+    "self_generated": true,
+    "use": "read and diff; regenerate only with the lane script"
+   },
+   {
+    "bytes": 48664,
+    "exists": true,
+    "expected": "present",
+    "path": "docs/V3X_SEED521_OWNER_READINESS.md",
+    "role": "human rendering of the implementation-readiness walk",
+    "sha256": "882a4be406eb8f780049e3fe390494dca9eba5786fc5f377da0512610af0b7aa",
+    "use": "read; do not edit by hand"
+   },
+   {
+    "bytes": 85788,
+    "exists": true,
+    "expected": "present",
+    "path": "results/v3x_seed521/owner_readiness/REPORT.json",
+    "role": "state-by-state implementation consequences of deciding, executing, committing, rolling back and reverting each option",
+    "sha256": "b966ace7ecfba8478a8bc50cdb3b159d3fb37e6ee79bd2bbac57f0c98321fdad",
+    "use": "read before writing any owner decision"
+   },
+   {
+    "bytes": 16821,
+    "exists": true,
+    "expected": "present",
+    "path": "docs/V3X_SEED521_OWNER_REHEARSAL.md",
+    "role": "human rendering of the guarded owner rehearsal",
+    "sha256": "774f4bda679d97546e6c286a94678c532cefe2c6d5ee2475a7f027b4998250c3",
+    "use": "read; do not edit by hand"
+   },
+   {
+    "bytes": 43752,
+    "exists": true,
+    "expected": "present",
+    "path": "results/v3x_seed521/OWNER_REHEARSAL.json",
+    "role": "machine-readable rehearsal of decision templates, preflight, execute and rollback controls",
+    "sha256": "71c293493683ffdb93b566f0b087c3dd3e07184e1505377381be5b974e245338",
+    "use": "read before executing an option"
+   },
+   {
+    "bytes": 16482,
+    "exists": true,
+    "expected": "present",
+    "path": "docs/V3X_SEED521_BLAST_RADIUS.md",
+    "role": "human rendering of the priced engine-level blast radius",
+    "sha256": "cf2ff9def85b150bed5ef80a04b7e729ba72fbf87bd7c4aa73bea2478c08fd37",
+    "use": "read; do not edit by hand"
+   },
+   {
+    "bytes": 298087,
+    "exists": true,
+    "expected": "present",
+    "path": "results/v3x_seed521/blast_radius/REPORT.json",
+    "role": "machine-readable priced blast radius and counterfactual registered analyses",
+    "sha256": "5e27e24bff0e0fa7e4fed517a73a449cf8a6228ccee03fa45758e791e2323fa3",
+    "use": "read; its scenarios are brackets, not agent reruns"
+   },
+   {
+    "bytes": 11956,
+    "exists": true,
+    "expected": "present",
+    "path": "docs/V3X_SEED521_REMEDIATION.md",
+    "role": "human rendering of the root-cause remediation candidates",
+    "sha256": "825dd650f50a333b4069034b698e7f1b86c55522930edcc2a3067302aa539735",
+    "use": "read; do not edit by hand"
+   },
+   {
+    "bytes": 129730,
+    "exists": true,
+    "expected": "present",
+    "path": "results/v3x_seed521/remediation/REPORT.json",
+    "role": "machine-readable candidate outcomes and negative-result verdict",
+    "sha256": "90f803bd722b4ebf94ccae3c7e8e2d73871b79ecd5a5682afa884d04c9baec1d",
+    "use": "read before treating any candidate as prospective or retroactive"
+   },
+   {
+    "bytes": 22382,
+    "exists": true,
+    "expected": "present",
+    "path": "docs/V3X_SEED521_ADOPTION.md",
+    "role": "human reading of the first adoption artifact and its status",
+    "sha256": "1a914159f3a467a829011d3fe6e8470f7558065ba05b799fc06e128ab03982f7",
+    "use": "read as context; the machine-readable artifact of record governs"
+   },
+   {
+    "bytes": 11888,
+    "exists": true,
+    "expected": "present",
+    "path": "docs/V3X_SEED521_LINEAGE.md",
+    "role": "human rendering of the revenue-input lineage and post-anchor correction context",
+    "sha256": "5f449186568313a467e37b235c354b9f73854e380936a87c0e4302a7ce2497be",
+    "use": "read before P_patch; the machine-readable lineage artifact governs"
+   },
+   {
+    "bytes": 25338,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
+    "path": "results/v3x_seed521/ADOPTION.json",
+    "role": "artifact of record of the first adoption protocol",
+    "sha256": "9da311ca9c81f8feb1806d301904e670942051ab75cdbdab8885a48846bcea8d",
+    "use": "preserve byte-for-byte as the artifact of record"
+   },
+   {
+    "bytes": 35306,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "415191d7398e560d4e972eea49073e76331609c6fe37d84a410c2cb3d43dc7a8",
+    "path": "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
+    "role": "post-anchor reading with the registered input",
+    "sha256": "415191d7398e560d4e972eea49073e76331609c6fe37d84a410c2cb3d43dc7a8",
+    "use": "read beside the artifact of record; it is not a replacement here"
+   },
+   {
+    "bytes": 62608,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "9d73856f192bab26f39bfb4c3bca76668bae2e18232926197b2060c20ffd269a",
+    "path": "results/v3x_seed521/ADOPTION_LINEAGE.json",
+    "role": "lineage artifact tying the first and post-anchor readings together",
+    "sha256": "9d73856f192bab26f39bfb4c3bca76668bae2e18232926197b2060c20ffd269a",
+    "use": "read before P_patch; the patch trips its guards by design"
+   },
+   {
+    "bytes": 7441,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "6fe95f0dddb33edb49a5f2037485cf6f408733410ce0220774d8b878c4693de8",
+    "path": "results/v3x_seed521/ADOPTION_PROTOCOL.json",
+    "role": "protocol of the artifact of record",
+    "sha256": "6fe95f0dddb33edb49a5f2037485cf6f408733410ce0220774d8b878c4693de8",
+    "use": "preserve; do not edit after the fact"
+   },
+   {
+    "bytes": 4615,
+    "exists": true,
+    "expected": "present",
+    "path": "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json",
+    "role": "protocol of the post-anchor reading",
+    "sha256": "0c8a50f6affa8f530cf7a2dff91791b6b0236dcdc4d0cf9416414f2f9767e5e1",
+    "use": "preserve; do not edit after the fact"
+   },
+   {
+    "bytes": 615,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170",
+    "path": "migration/adoption_revenue_draft/v3x_adoption.patch",
+    "role": "the one-line correction-script draft of option P_patch",
+    "sha256": "45ce8020030e1d9b0b84934e08be479e5ed7e490ce562c27763b94699ac2e170",
+    "use": "apply only through the guarded owner execution path"
+   },
+   {
+    "bytes": 3118,
+    "exists": true,
+    "expected": "present",
+    "path": "migration/seed521_owner/ADOPTION_CORRECTED_PROTOCOL.draft.json",
+    "role": "draft protocol for the corrected adoption artifact, written before any such build",
+    "sha256": "de47124cfb0dbe8b9d5177c590650249ef9df37b31a04eee1cb8b94cecc43049",
+    "use": "copy to the committed protocol name only inside the P_patch transcript"
+   },
+   {
+    "bytes": 12342,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+    "path": "migration/gen3_draft/src.patch",
+    "role": "generator draft of option G_adopt_gen3",
+    "sha256": "8e0a924d0f64a3bf07f7dec834e3471933086d18797b5df09e6860f25ec11df8",
+    "use": "apply only through the guarded owner execution path"
+   },
+   {
+    "bytes": 7795,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+    "path": "migration/gen3_draft/gate.patch",
+    "role": "gate draft of option G_adopt_gen3",
+    "sha256": "f57c82d175ee3c46d01fbf5555021b0519259c0fdfb5ab8499f6ca77260cbaf7",
+    "use": "apply only through the guarded owner execution path"
+   },
+   {
+    "bytes": 5419,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "a675b558014ddb69544fe4f330ffee18d5081c425f0537a441b2fbeaf7ab467b",
+    "path": "migration/gen3_draft/PINNED_TESTS.json",
+    "role": "pinned suite run of the generator drafts at an earlier head",
+    "sha256": "a675b558014ddb69544fe4f330ffee18d5081c425f0537a441b2fbeaf7ab467b",
+    "use": "read as historical evidence; not a suite run at the adopting head"
+   },
+   {
+    "bytes": 75144,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "6ab384dcb353ad5d6168bca8a6aa70b72eb7a4819f93bc642392aa2fc9da99a6",
+    "path": "scripts/v3x_seed521_owner_package.py",
+    "role": "executable owner-package script: decision template, status, guarded run and package check",
+    "sha256": "6ab384dcb353ad5d6168bca8a6aa70b72eb7a4819f93bc642392aa2fc9da99a6",
+    "use": "run only through the printed interfaces; never hand-edit a decision into existence"
+   },
+   {
+    "bytes": 62739,
+    "exists": true,
+    "expected": "present",
+    "path": "scripts/v3x_seed521_owner_rehearsal.py",
+    "role": "executable preflight and execute/rollback guard",
+    "sha256": "4d4b5a6ba6704992f115a3833e396abc6a9a69f0c8a4983651acb0b8f0f7c473",
+    "use": "run only through the printed preflight/execute interfaces after the owner file exists"
+   },
+   {
+    "bytes": 57416,
+    "exists": true,
+    "expected": "present",
+    "path": "scripts/v3x_seed521_owner_readiness.py",
+    "role": "producer and checker of the implementation-readiness evidence",
+    "sha256": "184623841f37b5d823c72c867863d1a1a2c9dcc34ec0b8c3810d74c1833c0b58",
+    "use": "use its read-only check; the strong walk is a worker/integration artifact, not an owner prerequisite"
+   },
+   {
+    "bytes": 49800,
+    "exists": true,
+    "expected": "present",
+    "path": "scripts/v3x_seed521_blast_radius.py",
+    "role": "producer and checker of the blast-radius evidence",
+    "sha256": "8473c84a992a51c35c4e04a2e23b1e72df979f968490888ce607f2fc9cae89a4",
+    "use": "use its read-only check when auditing the evidence; do not treat its scenarios as episodes"
+   },
+   {
+    "bytes": 49412,
+    "exists": true,
+    "expected": "present",
+    "path": "scripts/v3x_seed521_remediation.py",
+    "role": "producer and checker of the remediation-candidate evidence",
+    "sha256": "0a0d45db8066073a2053040fd54debe0d402b546f61c8b9b6d2ca13754982979",
+    "use": "use its read-only check when auditing the evidence"
+   },
+   {
+    "exists": false,
+    "expected": "absent_until_the_owner_decides",
+    "path": "migration/seed521_owner/OWNER_DECISION.json",
+    "role": "the owner's written decision",
+    "use": "written by a person with the printed template; no lane script writes it"
+   },
+   {
+    "bytes": 16065,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "f6e98b80ca744ab2615a36fbb101814e13dcbb1045cab6fc73f7f9552601f71f",
+    "path": "results/v22/design/confirmatory_601_660.json",
+    "role": "input, guard or patch pinned by sha256 in the owner package",
+    "sha256": "f6e98b80ca744ab2615a36fbb101814e13dcbb1045cab6fc73f7f9552601f71f",
+    "use": "preserve byte-for-byte while the owner package is the evidence package; read the package for why it binds"
+   },
+   {
+    "bytes": 13436,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "e3e88fed262465f9d204d598e82597d2b0a6bdbfa74c45dcb5d8863552484e3d",
+    "path": "results/v22/design/subtle_701_730.json",
+    "role": "input, guard or patch pinned by sha256 in the owner package",
+    "sha256": "e3e88fed262465f9d204d598e82597d2b0a6bdbfa74c45dcb5d8863552484e3d",
+    "use": "preserve byte-for-byte while the owner package is the evidence package; read the package for why it binds"
+   },
+   {
+    "bytes": 8629251,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a",
+    "path": "results/v22/episodes_v22.jsonl",
+    "role": "input, guard or patch pinned by sha256 in the owner package",
+    "sha256": "a6ab72b9451a13f4ec571d5d52ec239ecfe02e80d4b5e069adad0e1bb02f920a",
+    "use": "preserve byte-for-byte while the owner package is the evidence package; read the package for why it binds"
+   },
+   {
+    "bytes": 8243,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "e058489ec489af5e8efd0a965ac99dc49e3f6180eed3ad9a78a2e829d8bc44d6",
+    "path": "results/v3x_seed521/ANCHOR_CAUSE.json",
+    "role": "input, guard or patch pinned by sha256 in the owner package",
+    "sha256": "e058489ec489af5e8efd0a965ac99dc49e3f6180eed3ad9a78a2e829d8bc44d6",
+    "use": "preserve byte-for-byte while the owner package is the evidence package; read the package for why it binds"
+   },
+   {
+    "bytes": 13141,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "b17d9c185abd29e1e8a44180791984d1e0e0d52a63c351c6c7a272aa6cc16788",
+    "path": "scripts/frozen_base.py",
+    "role": "input, guard or patch pinned by sha256 in the owner package",
+    "sha256": "b17d9c185abd29e1e8a44180791984d1e0e0d52a63c351c6c7a272aa6cc16788",
+    "use": "preserve byte-for-byte while the owner package is the evidence package; read the package for why it binds"
+   },
+   {
+    "bytes": 32963,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
+    "path": "scripts/v3x_adoption.py",
+    "role": "input, guard or patch pinned by sha256 in the owner package",
+    "sha256": "7f9d6721d3648c059cec3ed3ca186acacb5a780b7802cbd771495d0ffca2b905",
+    "use": "preserve byte-for-byte while the owner package is the evidence package; read the package for why it binds"
+   },
+   {
+    "bytes": 47845,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "bce143ba1e7e0942dec368d6bf737f22d7f3957e564619ecfceefb6d40731961",
+    "path": "scripts/v3x_adoption_lineage.py",
+    "role": "input, guard or patch pinned by sha256 in the owner package",
+    "sha256": "bce143ba1e7e0942dec368d6bf737f22d7f3957e564619ecfceefb6d40731961",
+    "use": "preserve byte-for-byte while the owner package is the evidence package; read the package for why it binds"
+   },
+   {
+    "bytes": 20326,
+    "exists": true,
+    "expected": "present",
+    "matches_owner_package_pin": true,
+    "owner_package_pin_sha256": "687d511005130f997b17e8c4010de339bd45b982129587b8f4ae87872a688542",
+    "path": "scripts/v3x_adoption_postanchor.py",
+    "role": "input, guard or patch pinned by sha256 in the owner package",
+    "sha256": "687d511005130f997b17e8c4010de339bd45b982129587b8f4ae87872a688542",
+    "use": "preserve byte-for-byte while the owner package is the evidence package; read the package for why it binds"
+   }
+  ],
+  "decision_file": {
+   "exists": false,
+   "options": [
+    "K_keep",
+    "P_patch",
+    "G_adopt_gen3",
+    "W_withdraw"
+   ],
+   "path": "migration/seed521_owner/OWNER_DECISION.json",
+   "schema": "malha-v3x-seed521-owner-decision/1",
+   "template_command": "uv run python scripts/v3x_seed521_owner_package.py decision-template --option <option>",
+   "what_run_does_without_it": "refuses, exit 2, and writes nothing",
+   "written_by": "a person; no script here writes it"
+  },
+  "exact_execution_interfaces": {
+   "decision_template": "uv run python scripts/v3x_seed521_owner_package.py decision-template --option <option>",
+   "execute_make_target": "make seed521-owner-execute OPTION=<K_keep|P_patch|G_adopt_gen3|W_withdraw>",
+   "owner_check_make_target": "make seed521-owner-check",
+   "preflight_make_target": "make seed521-owner-preflight OPTION=<K_keep|P_patch|G_adopt_gen3|W_withdraw>",
+   "readiness_check_make_target": "make seed521-owner-readiness-check",
+   "run": "uv run python scripts/v3x_seed521_owner_package.py run --option <option>",
+   "status_make_target": "make seed521-owner-status"
+  }
+ },
+ "verdict": {
+  "artifact_packet_complete_before_this_lane_s_outputs": true,
+  "artifact_packet_pins_current": true,
+  "d198_prices_transfer_exactly_to_g_adopt_gen3": false,
+  "implementation_is_guard_neutral": false,
+  "implementation_readiness_walk": "usable",
+  "negative_result_preserved": true,
+  "no_adoption_decision": true,
+  "retroactive_fix_exists": false,
+  "state": "exact_owner_packet_current; no adoption decision; negative result preserved"
+ }
+}

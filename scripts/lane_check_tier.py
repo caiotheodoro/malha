@@ -270,6 +270,12 @@ TABLE = [
         "Run by hand at the final head; tests/test_w14_adversarial_audit.py reads the committed record in "
         "the suite"),
     row("w14-adversarial-audit", "D221", BUILDER, WORKER, "writes the audit record"),
+    # D223: the seed-521 decision-consequence ledger
+    row("seed521-decision-consequence-check", "D223", CHECK, RECEIPT,
+        "read-only, seconds: regenerates the consequence ledger in memory, resolves every evidence pointer, "
+        "and opens nothing under results/ci/"),
+    row("seed521-decision-consequence", "D223", BUILDER, WORKER,
+        "writes the consequence report and its document"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",

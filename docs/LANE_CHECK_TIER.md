@@ -79,10 +79,12 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `revenue-field-execution` | D220 | builder | worker_only |  | not probed | not run | writes the report and its document |
 | `w14-adversarial-audit-check` | D221 | check | worker_only | 0 | not probed | not run | reads the stored hosted run, the closing ledger and committed final-head export evidence under results/ci/ or derived from it, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand at the final head; tests/test_w14_adversarial_audit.py reads the committed record in the suite |
 | `w14-adversarial-audit` | D221 | builder | worker_only |  | not probed | not run | writes the audit record |
+| `seed521-decision-consequence-check` | D223 | check | receipt_tier | 0 | nothing | not run | read-only, seconds: regenerates the consequence ledger in memory, resolves every evidence pointer, and opens nothing under results/ci/ |
+| `seed521-decision-consequence` | D223 | builder | worker_only |  | not probed | not run | writes the consequence report and its document |
 
 ## The records
 
-- `results/lane_check_tier/PROBE.json`: probed at `e7144298793e`; 12 of 29 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `00df87dc626c`; 12 of 30 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

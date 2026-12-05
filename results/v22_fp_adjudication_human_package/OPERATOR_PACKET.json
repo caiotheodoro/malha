@@ -1,0 +1,214 @@
+{
+ "decision": "D212",
+ "evidential_status": "operator instructions; no verdict and no review data",
+ "generated_by": "scripts/fp_adjudication_human_package.py",
+ "kind": "operator_packet",
+ "ordering_invariant": "issue/audit -> import or withdrawal/rollback -> reconciliation check -> guarded close -> seals -> verification -> reveal -> estimate",
+ "schema": "malha-v22-fp-adjudication-human-package-1",
+ "status": "post_hoc",
+ "steps": [
+  {
+   "command": "if test ! -e results/v22/fp_audit/execution/OWNER_DECISION.json; then cp results/v22/fp_audit/execution/OWNER_DECISION.template.json results/v22/fp_audit/execution/OWNER_DECISION.json; fi",
+   "gate": "the owner, not a program, replaces every null",
+   "phase": "0_owner_decision",
+   "when": "before any packet is handed over",
+   "writes": "the owner's decision file only if absent"
+  },
+  {
+   "command": "uv run python scripts/fp_execution.py preflight",
+   "gate": "exit 0 is go; exit 2 waits on the owner; exit 1 is a wrong record",
+   "phase": "0_owner_decision",
+   "when": "after the owner writes the decision",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_human_package.py audit-current",
+   "gate": "prints exactly which decision, rater, reconciliation and adjudication files are absent",
+   "phase": "0_owner_decision",
+   "when": "at the same point and before every later stage",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/check_v22_fp_verdicts.py --strict",
+   "gate": "errors make a sheet unusable",
+   "phase": "1_lock",
+   "when": "both raters' four files are in place",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_review.py reconcile lock --a \"$A\" --b \"$B\"",
+   "gate": "never rewritten",
+   "phase": "1_lock",
+   "when": "intake has no errors",
+   "writes": "the lock"
+  },
+  {
+   "command": "uv run python scripts/fp_review.py reconcile open --a \"$A\" --b \"$B\"",
+   "gate": "the independent sheets are not edited",
+   "phase": "1_lock",
+   "when": "after the lock",
+   "writes": "the reconciliation worksheet"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_design.py adj-issue --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+   "gate": "the draw is a function of the lock",
+   "phase": "2_issue",
+   "when": "the raters leave an across-boundary disagreement open and the owner chose adjudication",
+   "writes": "the blind adjudication sheet, key and first trail entry"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_design.py adj-audit --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+   "gate": "the sides and order are the draw's",
+   "phase": "2_issue",
+   "when": "immediately after issue",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_human_package.py audit-data --sheet \"$SHEET\" --filled \"$FILLED\"",
+   "gate": "exactly which rows lack required fields; answered values are not printed",
+   "phase": "3_returned_file",
+   "when": "a file comes back, before importing it",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_guard.py apply --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --filled \"$FILLED\" --dry-run",
+   "gate": "G04 refuses an all-empty file; N10 refuses a file after withdrawal",
+   "phase": "3_returned_file",
+   "when": "the file is repairable or intentionally partial",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_guard.py apply --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --filled \"$FILLED\"",
+   "gate": "the import is atomic",
+   "phase": "3_returned_file",
+   "when": "the dry run accepts",
+   "writes": "the returned file in place and the worksheet answers it contains"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_absence.py withdraw --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason \"$REASON\" --dry-run",
+   "gate": "only an unreturned sheet can be withdrawn",
+   "phase": "4_no_return",
+   "when": "the adjudicator does not return the sheet",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_absence.py withdraw --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason \"$REASON\"",
+   "gate": "the sheet is void; what it listed returns to the two raters",
+   "phase": "4_no_return",
+   "when": "the dry run accepts",
+   "writes": "the withdrawal record and trail entry"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_guard.py take-back --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --dry-run",
+   "gate": "U-codes refuse a closure, a wrong file or a second take-back",
+   "phase": "5_rollback_late",
+   "when": "a late file was applied after withdrawal through the unguarded older tool",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_guard.py take-back --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+   "gate": "the late file itself is left in place as evidence of what arrived",
+   "phase": "5_rollback_late",
+   "when": "the dry run accepts and the review is still open",
+   "writes": "the late take-back record and trail entry; the worksheet returns to its withdrawal bytes"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_rehearsal.py revert --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason wrong_file_applied --dry-run",
+   "gate": "X-codes refuse a closure, a changed file or a second reversal",
+   "phase": "5_rollback_ordinary",
+   "when": "a non-late import was wrong and the review is still open",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_rehearsal.py revert --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason wrong_file_applied",
+   "gate": "the file itself is left in place",
+   "phase": "5_rollback_ordinary",
+   "when": "the dry run accepts",
+   "writes": "the reversal record and trail entry; the sheet is void"
+  },
+  {
+   "command": "uv run python scripts/fp_review.py reconcile check --a \"$A\" --b \"$B\"",
+   "gate": "the sheets and guesses are still the locked ones",
+   "phase": "6_before_closure",
+   "when": "after the raters settle what remains",
+   "writes": "the reconciliation report"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_guard.py audit --a \"$A\" --b \"$B\"",
+   "gate": "names any open D196 gap",
+   "phase": "6_before_closure",
+   "when": "before closure",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_guard.py close --a \"$A\" --b \"$B\" --dry-run",
+   "gate": "the guarded closure of D208",
+   "phase": "7_closure",
+   "when": "the audit refuses nothing",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_guard.py close --a \"$A\" --b \"$B\"",
+   "gate": "never rewritten",
+   "phase": "7_closure",
+   "when": "the dry run accepts",
+   "writes": "the closure"
+  },
+  {
+   "command": "uv run python scripts/fp_execution.py trail-seal --a \"$A\" --b \"$B\"",
+   "gate": "commit it with the closure",
+   "phase": "8_seal",
+   "when": "immediately after closure",
+   "writes": "the review trail anchor"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_design.py adj-seal --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+   "gate": "sealed against the same closure",
+   "phase": "8_seal",
+   "when": "after the review trail anchor, if an adjudication sheet was issued",
+   "writes": "the adjudication close entry and anchor"
+  },
+  {
+   "command": "uv run python scripts/fp_execution.py trail-verify --a \"$A\" --b \"$B\"",
+   "gate": "the review trail verifies against its anchor",
+   "phase": "9_verify_reveal",
+   "when": "after both seals",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_guard.py verify --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+   "gate": "reads ordinary, withdrawn, reverted and late-taken-back trails",
+   "phase": "9_verify_reveal",
+   "when": "after both seals, if an adjudication sheet was issued",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/fp_adjudication_guard.py reveal --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\"",
+   "gate": "reads the key after closure; refused before it",
+   "phase": "9_verify_reveal",
+   "when": "only after verification, if an adjudication sheet was issued",
+   "writes": "nothing"
+  },
+  {
+   "command": "uv run python scripts/build_v22_fp_audit.py",
+   "gate": "not before closure: it prints results by cell",
+   "phase": "10_estimate",
+   "when": "only after closure",
+   "writes": "the audit estimate"
+  },
+  {
+   "command": "uv run python scripts/fp_execution.py sensitivity --a \"$A\" --b \"$B\"",
+   "gate": "the readings fixed in the analysis plan",
+   "phase": "10_estimate",
+   "when": "after the estimate",
+   "writes": "nothing"
+  }
+ ],
+ "variables": {
+  "A": "first rater id",
+  "ADJ": "adjudicator id",
+  "B": "second rater id",
+  "FILLED": "returned adjudication CSV",
+  "SHEET": "issued adjudication sheet path derived from the ids"
+ }
+}

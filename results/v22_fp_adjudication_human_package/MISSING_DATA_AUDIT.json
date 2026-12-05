@@ -1,0 +1,107 @@
+{
+ "decision": "D212",
+ "evidential_status": "read-only readiness audit; holds no verdict, no code and no item id",
+ "generated_by": "scripts/fp_adjudication_human_package.py",
+ "inputs": [
+  {
+   "path": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+   "present": false,
+   "required": "required_before_any_packet",
+   "sha256": null,
+   "why": "the owner's decision"
+  },
+  {
+   "path": "verdicts/<first-id>.*",
+   "present": false,
+   "required": "not_nameable_yet",
+   "sha256": null,
+   "why": "the first rater's four files; the id is in the absent or invalid owner decision"
+  },
+  {
+   "path": "verdicts/<second-id>.*",
+   "present": false,
+   "required": "not_nameable_yet",
+   "sha256": null,
+   "why": "the second rater's four files; the id is in the absent or invalid owner decision"
+  }
+ ],
+ "kind": "review_missing_data_audit",
+ "machine_preflight_rows": [
+  {
+   "id": "G1",
+   "ok": true,
+   "problems": [],
+   "state": null,
+   "what": "every issued file is the pinned one"
+  },
+  {
+   "id": "G2",
+   "ok": true,
+   "problems": [],
+   "state": null,
+   "what": "the committed protocol manifest is of the instrument as it is"
+  },
+  {
+   "id": "G3",
+   "ok": true,
+   "problems": [],
+   "state": "not_started",
+   "what": "the review's files are in a consistent order"
+  },
+  {
+   "id": "G4",
+   "ok": true,
+   "problems": [],
+   "state": null,
+   "what": "the machine dry run of D137 reads ok"
+  },
+  {
+   "id": "G5",
+   "ok": true,
+   "problems": [],
+   "state": "present",
+   "what": "both rater packets were built with real scan images and verified"
+  },
+  {
+   "id": "G6",
+   "ok": true,
+   "problems": [],
+   "state": null,
+   "what": "the packets' contents and archives were checked (D144)"
+  },
+  {
+   "id": "G7",
+   "ok": true,
+   "problems": [],
+   "state": null,
+   "what": "the dry run of the return, the trail and the readings reads ok under this protocol and plan"
+  },
+  {
+   "id": "G8",
+   "ok": false,
+   "problems": [
+    "results/v22/fp_audit/execution/OWNER_DECISION.json is absent"
+   ],
+   "state": "awaiting_owner_decision",
+   "what": "the owner's decision is written and complete"
+  }
+ ],
+ "missing_required_now": [
+  "results/v22/fp_audit/execution/OWNER_DECISION.json"
+ ],
+ "observed_rater_file_sets": [],
+ "ok": true,
+ "owner_decision": {
+  "present": false,
+  "problems": [
+   "results/v22/fp_audit/execution/OWNER_DECISION.json is absent"
+  ],
+  "valid": false
+ },
+ "preflight_reason": "awaiting_owner_decision",
+ "preflight_verdict": "no_go",
+ "reading": "no review has started; every absent required row is input not yet supplied",
+ "review_state": "not_started",
+ "schema": "malha-v22-fp-adjudication-human-package-1",
+ "status": "post_hoc"
+}

@@ -1655,6 +1655,204 @@
    "gap_closed_at_next_wave": null
   },
   {
+   "wave": "w15",
+   "kind": "archived",
+   "branch": "hillclimb/w15-integrated-malha",
+   "integrated_head": "00df87dc626cf1664900e883d12614b96ff67a0e",
+   "receipts_about_commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+   "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+   "integrated_head_content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+   "integrated_head_has_the_same_contents_outside_results_ci": true,
+   "state": "closed",
+   "state_meaning": "every expected receipt is present, green and about the contents of the commit",
+   "receipts_present": 3,
+   "receipts_expected": 3,
+   "receipts_absent": [],
+   "steps_recorded_not_passed": 0,
+   "tests_recorded_failed_or_errored": 0,
+   "record": {
+    "path": "results/ci/W15_CLOSING.md",
+    "sha256": "5131283ba5728b6a900e23662f4d1b9e6316a2f186c185f4514d64027717b999",
+    "verdict_line": "yes",
+    "equals_rendering_of_archived_receipts": true,
+    "byte_identical_to": "00df87dc626cf1664900e883d12614b96ff67a0e:results/ci/W15_CLOSING.md"
+   },
+   "receipts": [
+    {
+     "receipt": "validation_receipt.json",
+     "job": "local",
+     "present": true,
+     "tier": "full",
+     "commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+     "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+     "problems": [],
+     "steps": 15,
+     "steps_passed": 15,
+     "tests": {
+      "collected": 2625,
+      "passed": 2618,
+      "failed_or_errored": 0,
+      "skipped": 7
+     }
+    },
+    {
+     "receipt": "github_actions_receipt.json",
+     "job": "hosted fresh-clone",
+     "present": true,
+     "tier": "extended",
+     "commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+     "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+     "problems": [],
+     "steps": 13,
+     "steps_passed": 13,
+     "tests": {
+      "collected": 2625,
+      "passed": 2623,
+      "failed_or_errored": 0,
+      "skipped": 2
+     }
+    },
+    {
+     "receipt": "github_actions_full_receipt.json",
+     "job": "hosted fresh-clone-tex",
+     "present": true,
+     "tier": "full",
+     "commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+     "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+     "problems": [],
+     "steps": 15,
+     "steps_passed": 15,
+     "tests": {
+      "collected": 2625,
+      "passed": 2625,
+      "failed_or_errored": 0,
+      "skipped": 0
+     }
+    }
+   ],
+   "files": [
+    {
+     "path": "results/ci/w15/validation_receipt.json",
+     "sha256": "fbcc766043b0eb6a2a2625ea071be562b721a8e4dc29aaa738823ee81056a46b",
+     "byte_identical_to": "00df87dc626cf1664900e883d12614b96ff67a0e:results/ci/validation_receipt.json"
+    },
+    {
+     "path": "results/ci/w15/github_actions_receipt.json",
+     "sha256": "e5a69872aa76537a590ee8a33854365f9bdf0f1ef0e84344fd8d0a0748303e83",
+     "byte_identical_to": "00df87dc626cf1664900e883d12614b96ff67a0e:results/ci/github_actions_receipt.json"
+    },
+    {
+     "path": "results/ci/w15/github_actions_full_receipt.json",
+     "sha256": "6f7316bd1b05ba5b18f50d56b2b2ec49e59146772aff1f8ac42beefd713c945f",
+     "byte_identical_to": "00df87dc626cf1664900e883d12614b96ff67a0e:results/ci/github_actions_full_receipt.json"
+    },
+    {
+     "path": "results/ci/w15/github_observation.json",
+     "sha256": "c1d4cf67c8acc6967b17e0bbc85732a3c617cc1dd77c362567240291178d0b15",
+     "byte_identical_to": "00df87dc626cf1664900e883d12614b96ff67a0e:results/ci/github_observation.json"
+    },
+    {
+     "path": "results/ci/w15/fresh_clone_run.json",
+     "sha256": "4cca8736911d516bd991b67b3eb17092009f7a705f31e073bf159eab03337173",
+     "byte_identical_to": "00df87dc626cf1664900e883d12614b96ff67a0e:results/ci/fresh_clone_run.json"
+    }
+   ],
+   "hosted_observation_at_closing": {
+    "file": "results/ci/w15/github_observation.json",
+    "observed_at_utc": "2026-12-05T15:47:14Z",
+    "branches": [
+     {
+      "branch": "hillclimb/w15-integrated-malha",
+      "remote_head": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+      "verdict": "green_at_head",
+      "run_ids": [
+       47533028830
+      ]
+     }
+    ],
+    "runs_listed_of_any_branch": 100,
+    "note": "the `runs` list in that file is every run the repository had then, lane branches included; only `branches` is about the integrated branch"
+   },
+   "final_push_observation": {
+    "state": "green_with_both_receipts",
+    "file": "results/ci/w15/final_push_observation.json",
+    "file_sha256": "7757d9a127f5ab1337dfb341e9cdc3512dfa3be499b3ac80ef0f59c0628dd6bc",
+    "observed_at_utc": "2026-12-05T20:37:21Z",
+    "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+    "runs": [
+     {
+      "id": 47538429336,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_branch": "hillclimb/w15-integrated-malha",
+      "html_url": "https://github.com/caiotheodoro/malha/actions/runs/47538429336",
+      "jobs": [
+       {
+        "name": "fresh-clone-tex",
+        "runner_os_label": "ubuntu-22.04",
+        "conclusion": "success",
+        "steps_succeeded": 11,
+        "steps": 11
+       },
+       {
+        "name": "fresh-clone",
+        "runner_os_label": "ubuntu-24.04",
+        "conclusion": "success",
+        "steps_succeeded": 10,
+        "steps": 10
+       }
+      ]
+     }
+    ],
+    "receipts": [
+     {
+      "path": "results/ci/final_head/w15/final_push/github_actions_receipt.json",
+      "sha256": "383e720f0db715fa3a4df839f42d86ada99b2d0e62d47efa70cecc0f91ffdd12",
+      "run_id": 47538429336,
+      "artifact": "validation-receipt-00df87dc626cf1664900e883d12614b96ff67a0e",
+      "tier": "extended",
+      "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+      "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+      "problems": [],
+      "steps": 13,
+      "steps_passed": 13,
+      "tests": {
+       "collected": 2625,
+       "passed": 2623,
+       "failed_or_errored": 0,
+       "skipped": 2
+      },
+      "about_the_wave_contents": true,
+      "run_on_the_integrated_head": true
+     },
+     {
+      "path": "results/ci/final_head/w15/final_push/github_actions_full_receipt.json",
+      "sha256": "3d08243133cfb84e970c0c5b96098b33e20639c997486405d320585120ad2049",
+      "run_id": 47538429336,
+      "artifact": "validation-receipt-full-00df87dc626cf1664900e883d12614b96ff67a0e",
+      "tier": "full",
+      "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+      "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+      "problems": [],
+      "steps": 15,
+      "steps_passed": 15,
+      "tests": {
+       "collected": 2625,
+       "passed": 2625,
+       "failed_or_errored": 0,
+       "skipped": 0
+      },
+      "about_the_wave_contents": true,
+      "run_on_the_integrated_head": true
+     }
+    ],
+    "meaning": "the workflow run that the push of the integrated head started; it is a second run on the same contents and is not what the record was rendered from"
+   },
+   "gap_closed_by": null,
+   "gap_closed_at_next_wave": null
+  },
+  {
    "wave": "w6",
    "kind": "retrospective",
    "retrospective": true,

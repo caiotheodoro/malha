@@ -11,8 +11,8 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 ## Aggregate coverage reading (D223)
 
-- `28` of `85` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `46` of `57` worker-only rows are builders or tools, and `11` are checks.
-- Worker-only rows by machine-checked justification: `awaiting_closed_experiment` 7, `builder_writes_artifacts` 18, `covered_strong_check` 3, `receipt_blocked_by_results_ci` 1, `tool_clone_state` 2, `tool_host_or_network` 10, `tool_needs_argument` 6, `tool_operator_convenience` 9, `tool_superseded_aggregate` 1.
+- `29` of `87` rows are in the receipt tier, the closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: `47` of `58` worker-only rows are builders or tools, and `11` are checks.
+- Worker-only rows by machine-checked justification: `awaiting_closed_experiment` 7, `builder_writes_artifacts` 19, `covered_strong_check` 3, `receipt_blocked_by_results_ci` 1, `tool_clone_state` 2, `tool_host_or_network` 10, `tool_needs_argument` 6, `tool_operator_convenience` 9, `tool_superseded_aggregate` 1.
 - A `covered_strong_check` stays runnable by hand and names the aggregate check covering the same artifact; an `awaiting_closed_experiment` row names the closed-head tier and is refused once an experiment saw it hold at both commits; `receipt_blocked_by_results_ci` is the one recorded receipt-tier exception.
 - Worker-only checks: `revenue-field-deepening-check` (receipt_blocked_by_results_ci, wants `receipt_tier`); `seed521-blast-radius-build-check` (covered_strong_check, covered by `seed521-blast-radius-check`); `slot-handover-rehearsal-check` (awaiting_closed_experiment, wants `closed_head_tier`); `run-attempts-check` (awaiting_closed_experiment, wants `closed_head_tier`); `seed521-owner-readiness-build-check` (covered_strong_check, covered by `seed521-owner-readiness-check`); `w13-adversarial-audit-check` (awaiting_closed_experiment, wants `closed_head_tier`); `fp-adjudication-execution-automation-check` (covered_strong_check, covered by `fp-adjudication-execution-automation-verify`); `revenue-field-cascade-check` (awaiting_closed_experiment, wants `closed_head_tier`); `w14-adversarial-audit-check` (awaiting_closed_experiment, wants `closed_head_tier`); `final-head-transport-check` (awaiting_closed_experiment, wants `closed_head_tier`); `final-head-transport-scope-check` (awaiting_closed_experiment, wants `closed_head_tier`).
 
@@ -103,11 +103,13 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `final-head-transport-check` | D223 | check | worker_only (wants closed_head_tier) | 0 | 7 generated_directory, 4 program | not run | awaiting_closed_experiment | reads the pinned observations and tracked final-head store under results/ci/, so no receipt covers it; no experiment record holds it at a receipt commit and closed head because the program did not exist at a closed wave. Run by hand at the final head; tests/test_final_head_transport.py reads the committed pins |
 | `final-head-transport-scope` | D223 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the closure-scope rendering |
 | `final-head-transport-scope-check` | D223 | check | worker_only (wants closed_head_tier) | 0 | 5 generated_directory, 4 program | not run | awaiting_closed_experiment | reads the pinned observations under results/ci/ and compares their rendering; worker-only for the same closed-wave experiment reason as final-head-transport-check |
+| `seed521-decision-consequence-check` | D223 | check | receipt_tier | 0 | nothing | not run |  | read-only, seconds: regenerates the consequence ledger in memory, resolves every evidence pointer, and opens nothing under results/ci/ |
+| `seed521-decision-consequence` | D223 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the consequence report and its document |
 
 ## The records
 
-- `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`11` worker-only checks, `46` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `569d9414ef60`; 16 of 39 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`11` worker-only checks, `47` worker-only builders/tools).
+- `results/lane_check_tier/PROBE.json`: probed at `52cd49a8c859`; 16 of 40 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

@@ -17426,3 +17426,102 @@ report, make targets, tests and D202 rows go with it; the lineage,
 rehearsal, deepening and execution artifacts are as they were, no frozen
 file or sealed input is touched, and the decision in force does not move
 because nothing in this entry moved it.
+
+## D223 (wave-16 lane `seed521-decision-consequence-science`) — POST HOC: the seed-521 owner decision now has one generated consequence ledger joining the blast-radius mechanism, the counterfactual brackets, the adoption-rule consequences, the implementation-readiness walk, the preservation of the negative result and the exact owner artifact packet; nothing is adopted, rebuilt, applied or decided (2026-12-05)
+
+**Status.** Post hoc, exploratory, not registered. No frozen file is edited:
+nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No committed row is rewritten or
+rescored, no artifact input of the lane is rebuilt, no world is built, no clone
+is made, no patch is applied, no agent or provider is run and no network is
+called. `migration/seed521_owner/OWNER_DECISION.json` is still absent; nothing
+is adopted or decided and no option is recommended. Nothing was tagged,
+uploaded, deposited, submitted or opened as a pull request. The number is the
+lane's; the integration may renumber it. Figures are not repeated here; they
+are in `results/v3x_seed521/decision_consequence/REPORT.json` and its generated
+rendering.
+
+**What was open.** The seed-521 evidence already existed in pieces: D182
+measured remediation candidates, D198 priced the engine-level blast radius,
+D162 put the owner's package together, D174 rehearsed the guarded execution
+path, and the readiness walk carried out each option in a scratch clone. What
+no artifact did was join those pieces as decision-consequence science. In
+particular, the mechanism of the blast radius, the difference between the two
+counterfactual brackets, the consequence of the fact that the generator-draft
+engine is not the engine D198 priced, the non-guard-neutral implementation
+consequences of even a valid owner decision, the preservation predicates of
+the negative result, and the exact files an owner needs were each present
+somewhere but not checkable as one ledger. The wave-15 verifier's owner-item
+finding remains open by design; this lane deepens the package and does not
+close it.
+
+**What was done.** One script,
+`scripts/v3x_seed521_decision_consequence.py`, writes
+`results/v3x_seed521/decision_consequence/REPORT.json` and
+`docs/V3X_SEED521_DECISION_CONSEQUENCE.md`. One focused test file holds the
+generated files to the script, resolves every evidence pointer back into the
+committed artifact it names, recomputes the negative-result predicates and
+refuses a decision, an adoption or a self-pinned output hash. Two make targets
+build and check the ledger. The check is placed in the receipt tier of the
+D202 table because the probe ran it and saw no opened file under
+`results/ci/`; the builder is worker-only because it writes the two generated
+files.
+
+The ledger is derived, not typed. Its mechanism chain starts with the frozen
+tree reproducing the failure, follows the aggregate-row payload on the moved
+registered worlds, separates the mechanically exact scripted-row transform
+from a retroactive fix, and carries the decisive identification problem: the
+agent instruction changes, so no committed agent episode is the counterfactual
+episode. It prints the registered-analysis brackets without calling either one
+a run. It joins each world-changing candidate to the rows and agent episodes a
+counterfactual would have to replace. It carries forward the adoption rule's
+own verdicts and the owner package's whole-design measurement, and separates
+what each owner decision can close from evidence that no decision file can
+create: a registration, noisy-scan worlds, an agent measurement, a patch
+application, a protocol commit, a corrected build and a suite run are acts or
+evidence outside the file itself. Its readiness section states,
+rather than smooths over, the consequences found by the walk:
+a decision is visible to negative guards even before execution, rollback of
+the work tree and rollback of the check battery are different properties, and
+reverse-apply is not the clean rollback of the generator drafts. Its owner
+packet names the exact evidence files, protocols, patches, draft protocol,
+historical pinned-test file, decision template, execution interfaces,
+executable guard scripts and every input, guard or patch whose sha256 the
+owner package pins. The two files written by this lane are marked
+self-generated and are not pinned by a hash inside themselves; the check
+regenerates both byte-for-byte instead.
+
+**Negative-result preservation.** The ledger does not treat the seed-521
+failure as a defect to be quietly removed. It recomputes the preservation
+predicates from the committed artifacts: the artifact of record is not
+replaced, retroactive use is rejected in both the first and post-anchor
+readings, the row transform remains labelled as not a retroactive fix, no
+honest retroactive fix is present in the remediation measurement, the owner
+package adopts nothing and the unmeasured agent counterfactual remains
+unmeasured. It also states what would violate preservation: rewriting rows as
+though the amended engine had produced them, treating the first-order bracket
+as an agent rerun, transferring the D198 prices to the generator drafts
+without measuring their extra engine rule, or removing the negative-result
+wording because a prospective candidate passes a gate.
+
+**What this does not do.** It does not decide or recommend an option, write or
+template a real owner file, authorize a frozen edit, rerun an agent, rebuild a
+pool, apply or reverse a patch in this tree, retire a guard, repair the
+readiness findings, or measure which revenue field the statute means. The
+counterfactual rows are brackets of committed evidence, not episodes. The
+implementation transcripts are copied from the owner package and are not
+executed. The exactness of the artifact packet is at the inputs' current
+committed bytes; a later change to one of those inputs makes this ledger stale
+rather than silently current.
+
+**Focused evidence on this lane.** The script build and read-only check pass;
+the focused pytest file passes; the focused lane-check-tier test file passes;
+ruff on the lane's script and test passes; the lane-check-tier static gate
+passes with the new probe row. No broad validation, full suite, multi-clone
+rehearsal, world build or heavyweight check was run in the worker phase.
+
+Reversal clause: revert the commit of this entry. The generated report and
+rendering, the script, the focused test, the two Makefile targets, the two
+rows of the D202 table and that table's probe/rendering updates go with it.
+No input artifact, committed row, frozen file, owner decision or adoption
+state is touched, because this entry created or changed none of them.

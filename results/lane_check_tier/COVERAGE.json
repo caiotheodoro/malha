@@ -1,14 +1,14 @@
 {
-  "aggregate_or_suite_targets": 28,
+  "aggregate_or_suite_targets": 29,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D223",
   "extends": "D202",
   "placements": {
     "closed_head_tier": 4,
     "existing_gate": 1,
-    "receipt_tier": 18,
+    "receipt_tier": 19,
     "suite": 5,
-    "worker_only": 57
+    "worker_only": 58
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -16,12 +16,12 @@
     "the coverage denominator is targets, not checks: most worker-only rows write or operate artifacts"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 85,
+  "targets": 87,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
       "awaiting_closed_experiment": 7,
-      "builder_writes_artifacts": 18,
+      "builder_writes_artifacts": 19,
       "covered_strong_check": 3,
       "receipt_blocked_by_results_ci": 1,
       "tool_clone_state": 2,
@@ -31,7 +31,7 @@
       "tool_superseded_aggregate": 1
     },
     "by_role": {
-      "builder": 18,
+      "builder": 19,
       "check": 11,
       "tool": 28
     },
@@ -107,7 +107,7 @@
       }
     ],
     "checks": 11,
-    "non_checks": 46,
-    "total": 57
+    "non_checks": 47,
+    "total": 58
   }
 }

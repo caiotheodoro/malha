@@ -327,6 +327,12 @@ TABLE = [
         "reads the pinned observations under results/ci/ and compares their rendering; worker-only for the same "
         "closed-wave experiment reason as final-head-transport-check",
         wanted=CLOSED),
+    # D223: the seed-521 decision-consequence ledger
+    row("seed521-decision-consequence-check", "D223", CHECK, RECEIPT,
+        "read-only, seconds: regenerates the consequence ledger in memory, resolves every evidence pointer, "
+        "and opens nothing under results/ci/"),
+    row("seed521-decision-consequence", "D223", BUILDER, WORKER,
+        "writes the consequence report and its document"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -416,6 +422,7 @@ WORKER_JUSTIFICATIONS = {
     "fp-adjudication-execution-drills": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "revenue-field-cascade-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "revenue-field-cascade": {"kind": BUILDER_WRITES},
+    "seed521-decision-consequence": {"kind": BUILDER_WRITES},
 }
 
 

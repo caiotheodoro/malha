@@ -53,7 +53,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `repro-pool-full-receipt` | D216 | tool | worker_only |  | not probed | not run | tool_host_or_network | regenerates every selected pool world on the host; needs the pinned Tesseract and minutes |
 | `repro-pool-container-full-plan` | D216 | tool | worker_only |  | not probed | not run | tool_operator_convenience | prints the full-pool container command as a dry-run; judges nothing, writes nothing |
 | `repro-pool-container-full-receipt` | D216 | tool | worker_only |  | not probed | not run | tool_host_or_network | regenerates every selected pool world in the container; needs the exact image and minutes |
-| `slot-handover-rehearsal-check` | D203 | check | worker_only (wants closed_head_tier) | 0 | 6 generated_directory, 7 program | not run | awaiting_closed_experiment | reads and rehearses on results/ci/, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave, which the closed-head tier asks for: the program did not exist at a closed wave. Run by hand at the hand-over and at the final head |
+| `slot-handover-rehearsal-check` | D203 | check | worker_only (wants closed_head_tier) | 0 | 6 generated_directory, 1 program | not run | awaiting_closed_experiment | reads and rehearses on results/ci/, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave, which the closed-head tier asks for: the program did not exist at a closed wave. Run by hand at the hand-over and at the final head |
 | `slot-handover-rehearsal` | D203 | builder | worker_only |  | not probed | not run | builder_writes_artifacts | writes the rehearsal record |
 | `slot-handover-plan` | D203 | tool | worker_only |  | not probed | not run | tool_operator_convenience | prints the steps of the hand-over; judges nothing, writes nothing |
 | `final-head-carry-out` | D203 | tool | worker_only |  | not probed | not run | tool_needs_argument | needs BUNDLE=<file>; writes a ref of the clone |
@@ -111,7 +111,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 ## The records
 
 - `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`12` worker-only checks, `48` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `edbcc2d6340c`; 17 of 41 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `e1db796ae304`; 17 of 41 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

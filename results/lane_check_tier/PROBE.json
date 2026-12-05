@@ -1,42 +1,12 @@
 {
-  "commit": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
+  "commit": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [
-    "docs/CLOSURE_FIXEDPOINT_RUNBOOK.md",
-    "docs/W16_FP_ADJUDICATION_EXECUTION_AUTOMATION_REPORT.md",
-    "results/audit/w15_adversarial/AUDIT.json",
-    "results/audit/w15_adversarial/AUDIT.md",
-    "results/audit/w15_adversarial/hosted/00df87dc626cf1664900e883d12614b96ff67a0e.json",
-    "results/ci/final_head_transport.py",
-    "results/closure_semantics/w15_step_failed_semantics.json",
-    "results/closure_semantics/w15_step_failed_semantics.md",
-    "results/revenue_field_cascade/cascade.json",
-    "results/v22_fp_adjudication_execution_automation/AUDIT_REGENERATION.json",
-    "results/v22_fp_adjudication_execution_automation/AUDIT_REGENERATION.md",
-    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
-    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
-    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
-    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
-    "results/v22_fp_adjudication_execution_automation/README.md",
-    "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.json",
-    "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.md",
-    "results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.json",
-    "results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.md",
-    "results/v3x_seed521/decision_consequence/REPORT.json",
-    "scripts/closure_step_semantics.py",
-    "scripts/fp_adjudication_execution_automation.py",
-    "scripts/revenue_field_execution_deepening.py",
-    "scripts/v3x_seed521_decision_consequence.py",
-    "scripts/w15_adversarial_audit.py",
-    "tests/test_closure_step_semantics.py",
-    "tests/test_v22_fp_adjudication_execution_automation.py",
-    "tests/test_w15_adversarial_audit.py"
-  ],
+  "paths_changed_outside_this_lane_s_files": [],
   "rows_probed_at": {
     "final-head-transport-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "final-head-transport-observe": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
@@ -55,6 +25,7 @@
     "fp-adjudication-human-package-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
     "revenue-field-cascade-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "seed521-decision-consequence-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
+    "slot-handover-rehearsal-check": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
     "w15-adversarial-audit-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe"
   },
   "schema": "malha-lane-check-tier-probe/1",
@@ -452,7 +423,7 @@
       "exit_code": 0,
       "opened_by_kind": {
         "generated_directory": 6,
-        "program": 7
+        "program": 1
       },
       "opened_under_results_ci": [
         "results/ci/__pycache__/closing_record.cpython-312.pyc",
@@ -461,17 +432,11 @@
         "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
         "results/ci/__pycache__/receipt_index.cpython-312.pyc",
         "results/ci/__pycache__/slot_transition.cpython-312.pyc",
-        "results/ci/closing_record.py",
-        "results/ci/final_head_evidence.py",
-        "results/ci/final_head_export.py",
-        "results/ci/final_head_tests.py",
-        "results/ci/receipt_index.py",
-        "results/ci/slot_handover.py",
-        "results/ci/slot_transition.py"
+        "results/ci/slot_handover.py"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/slot_handover.py": "d9871f665339eaa4aa18f30ddc158a9ae0eb6727"
+        "results/ci/slot_handover.py": "e378d1ae1dcabaeff790b2b0f09d6eb28ca4f9f6"
       },
       "target": "slot-handover-rehearsal-check"
     },

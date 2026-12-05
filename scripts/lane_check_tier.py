@@ -175,6 +175,13 @@ TABLE = [
     row("repro-pool-container-build", "D201", TOOL, WORKER, "needs docker and the network; builds an image"),
     row("repro-pool-container-receipt", "D201", TOOL, WORKER,
         "needs the image of HEAD and a docker daemon; writes a receipt"),
+    # D212: the exact-image/full-scope strengthening of the container route
+    row("repro-pool-full-receipt", "D212", TOOL, WORKER,
+        "regenerates every selected pool world on the host; needs the pinned Tesseract and minutes"),
+    row("repro-pool-container-full-plan", "D212", TOOL, WORKER,
+        "prints the full-pool container command as a dry-run; judges nothing, writes nothing"),
+    row("repro-pool-container-full-receipt", "D212", TOOL, WORKER,
+        "regenerates every selected pool world in the container; needs the exact image and minutes"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it; and no experiment record holds it at "

@@ -1,6 +1,7 @@
-"""Build the pool-check container from a commit, run the pool sample inside it
-with no network, and write a receipt that says what was built, from which
-commit, and what the check gave (D201; route B of docs/REPRO_POOL_RUNBOOK.md).
+"""Build the pool-check container from a commit, run the pool sample (or, only
+when explicitly asked, the full pool) inside it with no network, and write a
+receipt that says what was built, from which commit, at what scope, and what
+the check gave (D201, extended in D212; route B of docs/REPRO_POOL_RUNBOOK.md).
 
 `tools/repro-pool.Dockerfile` installs the Tesseract pinned in
 `tools/tesseract5-linux-64.lock` into an image whose files are `git archive` of
@@ -14,21 +15,21 @@ one commit. This script is the only writer of a container receipt:
   build     `git archive HEAD | docker build`, the image labelled with the
             commit, its tree and the hashes of the Dockerfile and the lock.
             Needs the network once.
-  run       refuse unless the image is of HEAD; start it with `--network none`
+  run       refuse unless the image of HEAD passes the exact labels; start the
+            inspected image id (never the mutable tag) with `--network none`
             and the clone's .git mounted read-only; inside, refuse unless git
-            finds the image's files equal to the commit; then
-            `make repro-pool-receipt` (scripts/repro_pool_env.py, D193). Write
-            one receipt that holds that inner receipt.
-  check     read a container receipt and fail unless its outcome follows from
-            what it recorded. Runs no docker and no Tesseract.
+            finds the image's files exactly the commit; then the scope's
+            receipt target. Write one receipt that holds the inner receipt.
+  check     read the tracked container receipts and fail unless each outcome
+            follows from what it recorded. Runs no docker and no Tesseract.
   controls  offline negative controls: fake `docker` programs, each of which
             must get the verdict written beside it; a refused run must start
             no container.
 
-What a container receipt is: a local run, on the machine that wrote it, of the
-sample (part of each slice), at the commit it names. It is not a hosted run,
-not the whole pool, and not a statement about any other commit. A refusal is
-a receipt too and is not a reproduction.
+What a container receipt is: a local run, on the machine that wrote it, at the
+commit and scope it names. A sample receipt is not the whole pool; even a full
+receipt is not a statement about any other commit or machine. A refusal is a
+receipt too and is not a reproduction.
 
 Nothing here writes under results/v22/, edits a manifest, or pushes an image.
 """
@@ -98,15 +99,19 @@ OUTCOMES = {
                          "the selected worlds were regenerated and every hash equals the "
                          "committed manifest. The selection is part of each slice, not all of "
                          "it. The run is local: one machine, one image, not a hosted runner.",
+    "reproduced_full": "Inside a container built from the commit named here, with no network, "
+                       "every world of the selected slices was regenerated and every hash equals "
+                       "the committed manifest. The run is local: one machine, one image, not a "
+                       "hosted runner.",
     "mismatch": "Inside the container worlds were regenerated and at least one hash differs "
                 "from the committed manifest.",
     "error": "The container ran and left no receipt of the pool check; nothing is known from "
              "this run.",
 }
 
-# The program the container runs. It writes what it saw under /out, which the
-# harness copies out; it decides nothing beyond the one refusal.
-INNER = r"""
+# The program the D201 container ran. A v1 receipt is read against exactly
+# this program: it is historical evidence, not the program a new run uses.
+INNER_V1 = r"""
 mkdir -p /out
 git rev-parse HEAD > /out/commit 2> /out/git_err || true
 git status --porcelain --untracked-files=no > /out/status 2>> /out/git_err
@@ -124,6 +129,40 @@ else
 fi
 exit 0
 """
+
+# The program a new container run uses (D212). Besides the D201 comparison of
+# tracked files it also refuses a source file git does not track. Ignored
+# files are expected: the image holds .venv/ and .tools/, and the pool check
+# writes under results/generated/. An extra unignored file under src/ would be
+# invisible to `git status --untracked-files=no` and is not.
+INNER = r"""
+mkdir -p /out
+git rev-parse HEAD > /out/commit 2> /out/git_err || true
+git status --porcelain --untracked-files=no > /out/status 2>> /out/git_err
+echo $? > /out/status_exit
+git ls-files --others --exclude-standard > /out/untracked_before 2>> /out/git_err
+echo $? > /out/untracked_exit
+uv --version > /out/uv 2>&1 || true
+( . /etc/os-release && echo "$PRETTY_NAME" ) > /out/os 2>&1 || true
+.venv/bin/python -c 'import json; from PIL import features as f, __version__ as v; print(json.dumps({"pillow": v, "raqm": bool(f.check("raqm")), "fribidi": f.version("fribidi"), "harfbuzz": f.version("harfbuzz"), "freetype": f.version("freetype2")}))' > /out/text_layout 2> /out/text_layout_err || true
+if [ "$(cat /out/commit)" = "$MALHA_EXPECT_COMMIT" ] && [ "$(cat /out/status_exit)" = 0 ] \
+   && [ ! -s /out/status ] && [ "$(cat /out/untracked_exit)" = 0 ] \
+   && [ ! -s /out/untracked_before ]; then
+  make repro-pool-receipt OUT=/out/receipt.json WORKERS="$MALHA_WORKERS"
+  echo $? > /out/make_exit
+else
+  echo "image files are not exactly the commit $MALHA_EXPECT_COMMIT; the pool check was not run" >&2
+  echo refused > /out/refused
+fi
+exit 0
+"""
+# The same program with the full-pool receipt target substituted. Keeping it
+# separate from the sample program makes the scope a property of the exact
+# program hash, not only of prose in the receipt.
+INNER_FULL = INNER.replace("make repro-pool-receipt", "make repro-pool-full-receipt")
+SCOPES = ("sample", "full")
+INNER_PROGRAMS = {"sample": INNER, "full": INNER_FULL}
+HARNESS_VERSION = 2
 
 
 def _env_module():
@@ -272,21 +311,28 @@ def build_argv(state: dict) -> list[str]:
     return argv + ["-"]
 
 
-def run_argv(state: dict, *, cpus: int, workers: int, shown: bool = False) -> list[str]:
-    """`docker create` for the run. With `shown`, host paths are written as a
-    receipt may hold them."""
+def run_argv(state: dict, *, cpus: int, workers: int, scope: str = "sample",
+             image_id: str | None = None, shown: bool = False) -> list[str]:
+    """`docker create` for the run. With `shown`, host paths and the exact
+    image reference are written as a receipt may hold them. A real run uses
+    the inspected image id, not the mutable tag."""
+    if scope not in SCOPES:
+        raise ValueError(f"unknown pool scope {scope!r}")
     gitdir = "<clone>/.git" if shown else str(ROOT / ".git")
+    image_ref = image_id or ("<inspected-image-id>" if shown else image_tag(state["commit"]))
     argv = ["docker", "create", "--network", "none", "--cpus", str(cpus),
             "-e", "UV_OFFLINE=1", "-e", "GIT_OPTIONAL_LOCKS=0",
             "-e", "GIT_CONFIG_COUNT=1", "-e", "GIT_CONFIG_KEY_0=safe.directory",
             "-e", f"GIT_CONFIG_VALUE_0={WORKDIR}",
             "-e", f"MALHA_EXPECT_COMMIT={state['commit']}", "-e", f"MALHA_WORKERS={workers}",
+            "-e", f"MALHA_POOL_SCOPE={scope}",
             "-v", f"{gitdir}:{WORKDIR}/.git:ro"]
     for i, alt in enumerate(state["alternates"]):
         if os.path.isabs(alt):  # a `git clone --shared`: the objects live elsewhere
             argv += ["-v", f"<alternate-objects-{i}>:<same-path>:ro" if shown
                      else f"{alt}:{alt}:ro"]
-    return argv + [image_tag(state["commit"]), "bash", "-c", "<INNER>" if shown else INNER]
+    program = INNER_PROGRAMS[scope]
+    return argv + [image_ref, "bash", "-c", "<INNER>" if shown else program]
 
 
 def cmd_plan(a) -> int:
@@ -294,19 +340,24 @@ def cmd_plan(a) -> int:
     if not s["commit"]:
         print("repro_pool_container plan: no commit (not a clone)", file=sys.stderr)
         return EXIT_REFUSED
+    scope = "full" if a.full else "sample"
     print(f"commit      {s['commit']}\ntree        {s['tree']}")
     print(f"dockerfile  {DOCKERFILE_REL} sha256 {s['dockerfile_sha256']}")
     print(f"base image  {s['base_image']}")
     print(f"lock        {LOCK_REL} sha256 {s['lock_sha256']}")
+    print(f"pool scope  {scope}")
     print("\n# build (needs the network: apt, uv, the Python packages, the pinned Tesseract)")
     print(f"git archive --format=tar {s['commit']} | " + " ".join(build_argv(s)))
     print("\n# run (no network; the clone's .git read-only; the files copied out, then removed)")
-    print(" ".join(run_argv(s, cpus=a.cpus, workers=a.workers, shown=True)))
+    print(" ".join(run_argv(s, cpus=a.cpus, workers=a.workers, scope=scope, shown=True)))
     print("docker start -a <container> ; docker cp <container>:/out/. <scratch> ; "
           "docker rm <container>")
     print("\n# <INNER>, the program the container runs:")
-    print(INNER.strip())
-    print("\nplan only: no docker was called, nothing was built, run or written")
+    print(INNER_PROGRAMS[scope].strip())
+    boundary = ("every selected world" if scope == "full" else
+                "the sample only; it is never evidence of the whole pool")
+    print(f"\nplan only: no docker was called, nothing was built, run or written; "
+          f"if run, this command would test {boundary} at the commit named above")
     return 0
 
 
@@ -362,9 +413,9 @@ def _json(text: str | None):
 
 
 def run_container(state: dict, env: dict[str, str], *, cpus: int, workers: int,
-                  log: Path) -> dict:
+                  scope: str, image_id: str, log: Path) -> dict:
     """Create, start, copy /out, remove. Returns what the container left."""
-    argv = run_argv(state, cpus=cpus, workers=workers)
+    argv = run_argv(state, cpus=cpus, workers=workers, scope=scope, image_id=image_id)
     c = _docker(argv[1:], env, capture_output=True, text=True)
     cid = c.stdout.strip().splitlines()[-1] if c.returncode == 0 and c.stdout.strip() else None
     left = {"created": cid is not None, "container_exit_code": None, "in_container": None,
@@ -385,6 +436,8 @@ def run_container(state: dict, env: dict[str, str], *, cpus: int, workers: int,
                     "commit": _read(out, "commit"),
                     "tracked_status": _read(out, "status"),
                     "status_exit": _read(out, "status_exit"),
+                    "untracked_before": _read(out, "untracked_before"),
+                    "untracked_exit": _read(out, "untracked_exit"),
                     "git_stderr": _read(out, "git_err"),
                     "uv": _read(out, "uv"),
                     "os": _read(out, "os"),
@@ -413,18 +466,41 @@ def outcome_of(p: dict, left: dict | None) -> str:
     return o if o in OUTCOMES else "error"
 
 
-def build_receipt(state: dict, p: dict, left: dict | None, *, cpus: int, workers: int) -> dict:
+def claim_for(outcome: str) -> dict:
+    """The boundary a receipt may be cited for, derived from its outcome. A
+    sample is never full-pool evidence; no local container receipt extends to
+    another machine or to a later commit."""
+    return {
+        "scope_of_reproduction": ("full" if outcome == "reproduced_full" else
+                                  "sample" if outcome == "reproduced_sample" else "none"),
+        "full_pool_reproduction": outcome == "reproduced_full",
+        "extends_to_later_commits": False,
+        "extends_to_other_machines": False,
+        "hosted_run": False,
+    }
+
+
+def build_receipt(state: dict, p: dict, left: dict | None, *, cpus: int, workers: int,
+                  scope: str = "sample") -> dict:
+    if scope not in SCOPES:
+        raise ValueError(f"unknown pool scope {scope!r}")
     outcome = outcome_of(p, left)
     started = left is not None and left["created"]
+    image_id = (p.get("image") or {}).get("id")
+    target = "repro-pool-full-receipt" if scope == "full" else "repro-pool-receipt"
+    program = INNER_PROGRAMS[scope]
     return {
         "schema": SCHEMA,
+        "harness_version": HARNESS_VERSION,
         "what": "one call of scripts/repro_pool_container.py run: the host preflight, and only "
-                "if it was ready a container of the image of this commit, without network, "
-                "running `make repro-pool-receipt`",
+                "if it was ready a container of the exact inspected image of this commit, "
+                f"without network, running `make {target}`",
         "lane": LANE,
         "recorded_utc": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "git_commit": state["commit"],
         "git_tree": state["tree"],
+        "pool_scope": scope,
+        "claim": claim_for(outcome),
         "runner": {"kind": "local", "container": "docker", "github": None},
         "host": {"platform": platform.platform(), "docker_server": p["docker_server"]},
         "preflight": {k: p[k] for k in ("for", "verdict", "ready", "note", "docker_on_path",
@@ -437,8 +513,12 @@ def build_receipt(state: dict, p: dict, left: dict | None, *, cpus: int, workers
             "base_pinned_by_digest": "@sha256:" in (state["base_image"] or ""),
         },
         "run": None if not started else {
-            "argv": run_argv(state, cpus=cpus, workers=workers, shown=True),
-            "inner_program_sha256": _sha256(INNER.encode()),
+            "argv": run_argv(state, cpus=cpus, workers=workers, scope=scope,
+                             image_id=image_id, shown=True),
+            "image_reference": image_id,
+            "scope": scope,
+            "make_target": target,
+            "inner_program_sha256": _sha256(program.encode()),
             "network": "none", "cpus": cpus, "workers": workers,
             "container_exit_code": left["container_exit_code"],
             "in_container": left["in_container"],
@@ -458,6 +538,18 @@ def receipt_problems(r: dict) -> list[str]:
     outcome, p = r.get("outcome"), r.get("preflight") or {}
     image, run, inner = r.get("image"), r.get("run"), r.get("inner_receipt")
     commit = str(r.get("git_commit"))
+    version = r.get("harness_version", 1)  # D201 receipts predate the field
+    if version not in (1, 2):
+        bad.append(f"unknown harness_version {version!r}")
+        version = 1
+    scope = "sample" if version == 1 else r.get("pool_scope")
+    if scope not in SCOPES:
+        bad.append(f"unknown pool scope {scope!r}")
+        scope = "sample"
+    if version == 1 and outcome == "reproduced_full":
+        bad.append("the v1 harness ran the sample only and cannot carry a full reproduction")
+    if version == 2 and r.get("claim") != claim_for(outcome):
+        bad.append("the claim boundary is not the one the outcome gives")
     if outcome not in OUTCOMES:
         return [f"unknown outcome {outcome!r}"]
     if r.get("reading") != OUTCOMES[outcome]:
@@ -500,22 +592,44 @@ def receipt_problems(r: dict) -> list[str]:
     net = any(x == "--network" and argv[i + 1:i + 2] == ["none"] for i, x in enumerate(argv))
     if run.get("network") != "none" or not net:
         bad.append("the run does not show `--network none`")
-    if image.get("tag") not in argv:
-        bad.append("the run's command does not name the image")
-    if run.get("inner_program_sha256") != _sha256(INNER.encode()):
-        bad.append("the program run inside the container is not the one this script holds")
+    if version == 1:
+        if image.get("tag") not in argv:
+            bad.append("the v1 run's command does not name the image tag")
+    else:
+        image_ref = run.get("image_reference")
+        if image_ref != image.get("id"):
+            bad.append("the run does not name the exact inspected image id")
+        if image_ref not in argv:
+            bad.append("the run's command does not use the exact image id")
+        if image.get("tag") in argv:
+            bad.append("the exact-image run uses the mutable image tag")
+        if run.get("scope") != scope:
+            bad.append("the run scope and the receipt scope disagree")
+        target = "repro-pool-full-receipt" if scope == "full" else "repro-pool-receipt"
+        if run.get("make_target") != target:
+            bad.append("the make target is not the target of the receipt's scope")
+    program = INNER_V1 if version == 1 else INNER_PROGRAMS[scope]
+    if run.get("inner_program_sha256") != _sha256(program.encode()):
+        bad.append("the program run inside the container is not the one this scope holds")
     inside = run.get("in_container") or {}
     image_refused = bool(inside.get("pool_check_refused_by_image"))
     files_equal = (inside.get("commit") == commit and inside.get("tracked_status") == ""
                    and inside.get("status_exit") == "0")
+    if version == 2:
+        files_equal = files_equal and inside.get("untracked_before") == "" \
+            and inside.get("untracked_exit") == "0"
     if image_refused != (outcome == "refused_image"):
         bad.append("the in-container refusal and the outcome disagree")
     if image_refused and (inner is not None or files_equal):
         bad.append("an image refusal that carries a pool check, or whose files equal the commit")
-    if outcome in ("refused_environment", "reproduced_sample", "mismatch"):
+    if outcome == "reproduced_sample" and scope != "sample":
+        bad.append("a sample reproduction under a non-sample scope")
+    if outcome == "reproduced_full" and scope != "full":
+        bad.append("a full-pool reproduction without a full-pool run")
+    if outcome in ("refused_environment", "reproduced_sample", "reproduced_full", "mismatch"):
         if not files_equal:
-            bad.append("git inside the container did not find the image's files equal to the "
-                       "commit, and the receipt carries a pool check")
+            bad.append("git inside the container did not find the image's files exactly equal "
+                       "to the commit, and the receipt carries a pool check")
         if not isinstance(inner, dict):
             return bad + [f"outcome {outcome!r} without the inner receipt"]
         E = _env_module()
@@ -528,7 +642,7 @@ def receipt_problems(r: dict) -> list[str]:
             bad.append("the inner receipt saw changed generator files")
         if (inner.get("runner") or {}).get("kind") != "local":
             bad.append("the inner receipt says it was hosted")
-        if outcome == "reproduced_sample":
+        if outcome in ("reproduced_sample", "reproduced_full"):
             obs = (inner.get("probe") or {}).get("observation") or {}
             if obs.get("source") != "pinned_install":
                 bad.append("a container reproduction whose Tesseract is not the pinned install "
@@ -536,7 +650,7 @@ def receipt_problems(r: dict) -> list[str]:
             if (inside.get("text_layout") or {}).get("raqm") is not True:
                 bad.append("a reproduction in a container whose Pillow reports no Raqm layout")
             if inside.get("make_exit") != 0:
-                bad.append("a reproduction whose `make repro-pool-receipt` did not exit 0")
+                bad.append("a reproduction whose pool-receipt make target did not exit 0")
     elif inner is not None:
         bad.append(f"outcome {outcome!r} carries an inner receipt")
     return bad
@@ -585,30 +699,34 @@ def repository_problems(r: dict) -> tuple[list[str], list[str]]:
                        "scripts/bootstrap.sh")
         if changed:
             notes.append("the receipt is of an earlier commit and these inputs of the run "
-                         "changed since: " + ", ".join(changed.splitlines()))
+                         "changed since: " + ", ".join(changed.splitlines()) + "; it is not "
+                         "evidence for the inputs of HEAD")
         else:
             notes.append(f"the receipt is of {commit[:12]}, not of HEAD; no input of the run "
                          "(generator, designs, manifests, Dockerfile, locks, bootstrap) "
-                         "changed since")
+                         "changed since. It is current-input evidence for the commit it names, "
+                         "not exact final-head evidence, and it never extends to a later commit")
     return bad, notes
 
 
 def cmd_run(a) -> int:
     env = dict(os.environ)
     state = git_state()
+    scope = "full" if a.full else "sample"
     p = preflight(env, state)
     left = None
     if p["ready"]:
         SCRATCH.mkdir(parents=True, exist_ok=True)
-        log = SCRATCH / f"run_{state['commit'][:12]}.log"
-        left = run_container(state, env, cpus=a.cpus, workers=a.workers, log=log)
+        log = SCRATCH / f"run_{scope}_{state['commit'][:12]}.log"
+        left = run_container(state, env, cpus=a.cpus, workers=a.workers, scope=scope,
+                             image_id=p["image"]["id"], log=log)
         print(f"repro_pool_container run: container output at {log}")
     else:
         print(f"repro_pool_container run: REFUSED ({p['verdict']}): {p['note']}. "
               "No container was started and no world was regenerated.", file=sys.stderr)
     if not state["commit"]:
         return EXIT_REFUSED  # no commit, no receipt
-    receipt = build_receipt(state, p, left, cpus=a.cpus, workers=a.workers)
+    receipt = build_receipt(state, p, left, cpus=a.cpus, workers=a.workers, scope=scope)
     bad = receipt_problems(receipt)
     if bad:  # never write a receipt this script would itself reject
         print("repro_pool_container: receipt not written: " + "; ".join(bad), file=sys.stderr)
@@ -624,15 +742,12 @@ def cmd_run(a) -> int:
     print(f"repro_pool_container: {receipt['outcome']}; receipt at {out}")
     if receipt["outcome"].startswith("refused"):
         return EXIT_REFUSED
-    return 0 if receipt["outcome"] == "reproduced_sample" else 1
+    return 0 if receipt["outcome"] in ("reproduced_sample", "reproduced_full") else 1
 
 
-def cmd_check(a) -> int:
-    path = Path(a.receipt)
+def check_one(path: Path) -> tuple[list[str], list[str], dict | None]:
     if not path.exists():
-        print(f"repro_pool_container check: no receipt at {path}: the container route has no "
-              "record here", file=sys.stderr)
-        return 1
+        return [f"no receipt at {path}: the container route has no record here"], [], None
     text = path.read_text()
     r = json.loads(text)
     bad = receipt_problems(r)
@@ -640,18 +755,45 @@ def cmd_check(a) -> int:
     bad += more
     if "/home/" in text or "/Users/" in text:
         bad.append("the receipt holds a home path")
-    for b in bad:
-        print(f"repro_pool_container check: {b}", file=sys.stderr)
-    if bad:
-        return 1
-    for n in notes:
-        print(f"repro_pool_container check: note: {n}")
+    return bad, notes, r
+
+
+def tracked_receipts() -> list[Path]:
+    """The committed container receipts, old and new. `container_receipt.json`
+    is the D201 record; later receipts use `container_receipt_<wave>.json`."""
+    d = ROOT / "results" / "repro" / "pool_env"
+    return sorted(d.glob("container_receipt*.json"))
+
+
+def print_check_result(path: Path, r: dict) -> None:
     pc = (r.get("inner_receipt") or {}).get("pool_check") or {}
+    scope = r.get("pool_scope") or "sample"
+    boundary = ("every selected world" if r["outcome"] == "reproduced_full" else
+                "not the whole pool" if r["outcome"] == "reproduced_sample" else
+                "no reproduction")
     print(f"repro_pool_container check: ok: {path.name} is a local container receipt at "
-          f"{r['git_commit'][:12]}, outcome {r['outcome']} "
+          f"{r['git_commit'][:12]}, outcome {r['outcome']}, scope {scope} "
           f"({pc.get('worlds_matching', 0)} of {pc.get('worlds_regenerated', 0)} regenerated "
-          "worlds match); it is not a hosted run and not the whole pool")
-    return 0
+          f"worlds match); it is not a hosted run; {boundary}")
+
+
+def cmd_check(a) -> int:
+    paths = [Path(a.receipt)] if a.receipt else tracked_receipts()
+    if not paths:
+        print("repro_pool_container check: no tracked container receipt", file=sys.stderr)
+        return 1
+    failed = False
+    for path in paths:
+        bad, notes, r = check_one(path)
+        for b in bad:
+            print(f"repro_pool_container check: {path.name}: {b}", file=sys.stderr)
+        if bad or r is None:
+            failed = True
+            continue
+        for n in notes:
+            print(f"repro_pool_container check: {path.name}: note: {n}")
+        print_check_result(path, r)
+    return 1 if failed else 0
 
 
 # --------------------------------------------------------- negative controls
@@ -764,6 +906,68 @@ def cmd_controls(a) -> int:
         failed += not ok
         print(f"{'ok  ' if ok else 'FAIL'} that receipt relabelled `reproduced_sample` is "
               "rejected")
+
+        # exact-image and scope controls on a synthetic in-memory reproduction.
+        # The Tesseract is still fake; no container and no world exists here.
+        E = _env_module()
+        cases = E.control_cases(tmp)
+        _name, env5, _want = next(c for c in cases if c[2] == "manifest_build")
+        ep = E.probe(env5)
+        version = ep["observation"]["version"]
+        report = {"worlds_regenerated": 1, "worlds_matching": 1, "all_selected_match": True,
+                  "covers_all_selected_slices_in_full": False, "mismatches": [],
+                  "tesseract_version": version}
+        inner = E.build_receipt(ep, ["--sample"], 0, report, {})
+        inner["git_commit"], inner["git_dirty_generator"] = s["commit"], False
+        inner["probe"]["observation"]["source"] = "pinned_install"
+        good_env = {"PATH": f"{tmp / 'good'}:/usr/bin:/bin"}
+        ready = preflight(good_env, s)
+        left = {"created": True, "container_exit_code": 0, "inner_receipt": inner,
+                "in_container": {"commit": s["commit"], "tracked_status": "", "status_exit": "0",
+                                 "untracked_before": "", "untracked_exit": "0",
+                                 "git_stderr": "", "uv": "uv 0", "os": "x",
+                                 "text_layout": {"pillow": "0", "raqm": True, "fribidi": "1"},
+                                 "pool_check_refused_by_image": False, "make_exit": 0}}
+        good_run = build_receipt(s, ready, left, cpus=2, workers=2)
+        ok = ready["ready"] and good_run["outcome"] == "reproduced_sample" \
+            and not receipt_problems(good_run)
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} a v2 sample reproduction control reads clean "
+              f"(image reference {good_run['run']['image_reference']})")
+
+        def clone_receipt(x):
+            return json.loads(json.dumps(x))
+
+        mutable = clone_receipt(good_run)
+        tag = mutable["image"]["tag"]
+        mutable["run"]["image_reference"] = tag
+        mutable["run"]["argv"] = [tag if x == mutable["image"]["id"] else x
+                                  for x in mutable["run"]["argv"]]
+        ok = bool(receipt_problems(mutable))
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} the same receipt using the mutable image tag is "
+              "rejected")
+
+        untracked = clone_receipt(good_run)
+        untracked["run"]["in_container"]["untracked_before"] = "src/malha/added.py\n"
+        ok = bool(receipt_problems(untracked))
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} a reproduction with an unignored extra source file "
+              "is rejected")
+
+        full_claim = clone_receipt(good_run)
+        full_claim["outcome"] = "reproduced_full"
+        full_claim["reading"] = OUTCOMES["reproduced_full"]
+        full_claim["claim"] = claim_for("reproduced_full")
+        ok = bool(receipt_problems(full_claim))
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} sample evidence relabelled `reproduced_full` is "
+              "rejected")
+        ok = INNER_FULL != INNER and "make repro-pool-full-receipt" in INNER_FULL \
+            and INNER_PROGRAMS["sample"] == INNER and INNER_PROGRAMS["full"] == INNER_FULL
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} the sample and full in-container programs are "
+              "distinct and name their own receipt targets")
     print(f"repro_pool_container controls: {'ok' if not failed else f'{failed} FAILED'} "
           "(fake docker only; no image built, no container started, nothing reproduced)")
     return 1 if failed else 0
@@ -780,6 +984,7 @@ def main() -> int:
 
     s = sub.add_parser("plan")
     sizing(s)
+    s.add_argument("--full", action="store_true", help="print the full-pool run; still a dry-run")
     s.set_defaults(fn=cmd_plan)
     s = sub.add_parser("preflight")
     s.add_argument("--for-build", action="store_true")
@@ -789,12 +994,15 @@ def main() -> int:
     s.set_defaults(fn=cmd_build)
     s = sub.add_parser("run")
     sizing(s)
+    s.add_argument("--full", action="store_true",
+                   help="regenerate every selected world (minutes); default is the sample")
     s.add_argument("--out", default=str(SCRATCH / "receipt.json"),
-                   help="default is gitignored; the tracked container receipt is "
-                        "results/repro/pool_env/container_receipt.json")
+                   help="default is gitignored; committed receipts live under "
+                        "results/repro/pool_env/container_receipt*.json")
     s.set_defaults(fn=cmd_run)
     s = sub.add_parser("check")
-    s.add_argument("--receipt", default=str(CONTAINER_RECEIPT))
+    s.add_argument("--receipt",
+                   help="one receipt; default checks every tracked container_receipt*.json")
     s.set_defaults(fn=cmd_check)
     s = sub.add_parser("controls")
     s.set_defaults(fn=cmd_controls)

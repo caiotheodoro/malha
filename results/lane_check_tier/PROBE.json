@@ -1,5 +1,5 @@
 {
-  "commit": "572a1f82e760bcb44c382dadf8f9ce9c06933316",
+  "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,9 +7,19 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "results/revenue_field_deepening/deepening.json"
+    "docs/REPRO_POOL_RUNBOOK.md",
+    "scripts/repro_pool_container.py",
+    "scripts/repro_pool_env.py",
+    "tests/test_repro_pool_container.py",
+    "tests/test_repro_pool_env.py",
+    "tools/repro-pool.Dockerfile"
   ],
+  "rows_probed_at": {
+    "repro-pool-container-check": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+    "repro-pool-container-controls": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+    "repro-pool-controls": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+    "repro-pool-env-check": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+  },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
     {
@@ -181,7 +191,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_env.py": "5f51f01544a94e39371ac161405b0c40a3f3f69a"
+        "scripts/repro_pool_env.py": "073b5c078130da503f0e122c798a08a2c6855b9f"
       },
       "target": "repro-pool-env-check"
     },
@@ -194,7 +204,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_env.py": "5f51f01544a94e39371ac161405b0c40a3f3f69a"
+        "scripts/repro_pool_env.py": "073b5c078130da503f0e122c798a08a2c6855b9f"
       },
       "target": "repro-pool-controls"
     },
@@ -358,7 +368,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_container.py": "2913a195af1b104d01652bf9fc7b6cd805a89fde"
+        "scripts/repro_pool_container.py": "336516c41a48c31104db1b9c34519d36036b5ed3"
       },
       "target": "repro-pool-container-check"
     },
@@ -371,7 +381,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_container.py": "2913a195af1b104d01652bf9fc7b6cd805a89fde"
+        "scripts/repro_pool_container.py": "336516c41a48c31104db1b9c34519d36036b5ed3"
       },
       "target": "repro-pool-container-controls"
     },

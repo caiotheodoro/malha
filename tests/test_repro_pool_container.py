@@ -1,5 +1,5 @@
 """The container route of the pool check: its preflight, its refusals and its
-receipts (D201).
+receipts (D201, extended in D212).
 
 Everything here is offline: `docker` is a shell script written into tmp_path,
 no image is built and no container is started. The tracked container receipt
@@ -54,39 +54,48 @@ def test_a_build_needs_no_image_and_is_still_refused_without_docker(tmp_path):
         assert p["verdict"] in C.BUILD_BLOCKERS and not p["ready"], name
 
 
-def test_the_commands_name_the_commit_and_cut_the_network():
+def test_the_commands_name_the_commit_the_exact_image_and_cut_the_network():
     s = C.control_state()
     build = C.build_argv(s)
     assert build[:4] == ["docker", "build", "-f", C.DOCKERFILE_REL] and build[-1] == "-"
     for k, v in C.want_labels(s).items():
         assert f"{k}={v}" in build
-    run = C.run_argv(s, cpus=2, workers=2, shown=True)
+    image_id = "sha256:" + "1" * 64
+    run = C.run_argv(s, cpus=2, workers=2, image_id=image_id, shown=True)
     assert run[run.index("--network") + 1] == "none"
     assert any(x.endswith("/.git:ro") for x in run)  # the clone's .git, read-only
-    assert f"MALHA_EXPECT_COMMIT={s['commit']}" in run and C.image_tag(s["commit"]) in run
+    assert f"MALHA_EXPECT_COMMIT={s['commit']}" in run
+    assert image_id in run and C.image_tag(s["commit"]) not in run  # never the mutable tag
+    assert "MALHA_POOL_SCOPE=sample" in run
+    full = C.run_argv(s, cpus=2, workers=2, scope="full", image_id=image_id)
+    assert "MALHA_POOL_SCOPE=full" in full and full[-1] == C.INNER_FULL
     shared = C.run_argv({**s, "alternates": ["/srv/store/objects"]}, cpus=2, workers=2)
     assert "/srv/store/objects:/srv/store/objects:ro" in shared
-    # inside, the pool check runs only behind the comparison with the commit
+    # inside, the pool check runs only behind the exact comparison with the commit
     inner = C.INNER
     assert inner.index("MALHA_EXPECT_COMMIT") < inner.index("make repro-pool-receipt")
+    assert "git ls-files --others --exclude-standard" in inner
+    assert "make repro-pool-full-receipt" in C.INNER_FULL
+    assert C.INNER_FULL != C.INNER and C.INNER_V1 != C.INNER
     assert "push" not in inner and "curl" not in inner
 
 
 # ---------------------------------------------------------------- receipts
 
-def _report(n=12, match=12):
+def _report(n=12, match=12, full=False):
     version = min({b for v in E.manifest_builds().values() for b in v})
     return {"worlds_regenerated": n, "worlds_matching": match, "all_selected_match": n == match,
-            "covers_all_selected_slices_in_full": False,
+            "covers_all_selected_slices_in_full": full,
             "mismatches": [] if n == match else [{"slice": "subtle", "world": "x"}],
             "tesseract_version": version}
 
 
-def _inner(tmp_path, state, report=None, exit_code=0):
+def _inner(tmp_path, state, report=None, exit_code=0, full=False):
     case = next(c for c in E.control_cases(tmp_path) if c[2] == "manifest_build")
     env = {k: v for k, v in os.environ.items() if not k.startswith("GITHUB_")}
-    r = E.build_receipt(E.probe(case[1]), ["--sample"], exit_code,
-                        _report() if report is None else report, env)
+    args = [] if full else ["--sample"]
+    r = E.build_receipt(E.probe(case[1]), args, exit_code,
+                        _report(full=full) if report is None else report, env)
     r["git_commit"], r["git_dirty_generator"] = state["commit"], False
     r["probe"]["observation"]["source"] = "pinned_install"
     return r
@@ -101,7 +110,8 @@ def _ready(tmp_path):
 def _left(state, inner, **inside):
     return {"created": True, "container_exit_code": 0, "inner_receipt": inner,
             "in_container": {"commit": state["commit"], "tracked_status": "",
-                             "status_exit": "0", "git_stderr": "", "uv": "uv 0", "os": "x",
+                             "status_exit": "0", "untracked_before": "", "untracked_exit": "0",
+                             "git_stderr": "", "uv": "uv 0", "os": "x",
                              "text_layout": {"pillow": "0", "raqm": True, "fribidi": "1"},
                              "pool_check_refused_by_image": False,
                              "make_exit": 0 if inner else None, **inside}}
@@ -118,8 +128,26 @@ def test_a_reproduction_in_the_container_reads_as_a_local_sample(tmp_path):
     assert r["runner"] == {"kind": "local", "container": "docker", "github": None}
     assert "not a hosted runner" in r["reading"] and "not all of" in r["reading"]
     assert r["run"]["network"] == "none" and r["image"]["base_pinned_by_digest"] is True
+    assert r["harness_version"] == 2 and r["pool_scope"] == "sample"
+    assert r["claim"] == C.claim_for("reproduced_sample")
+    assert r["claim"]["full_pool_reproduction"] is False
+    assert r["run"]["image_reference"] == r["image"]["id"]
+    assert r["run"]["image_reference"] in r["run"]["argv"]
+    assert r["image"]["tag"] not in r["run"]["argv"]
     text = json.dumps(r)
     assert "/home/" not in text and "/Users/" not in text
+
+
+def test_a_full_reproduction_is_possible_only_under_the_full_program(tmp_path):
+    state, p = _ready(tmp_path)
+    inner = _inner(tmp_path, state, full=True)
+    r = C.build_receipt(state, p, _left(state, inner), cpus=2, workers=2, scope="full")
+    assert r["outcome"] == "reproduced_full" and not C.receipt_problems(r)
+    assert r["pool_scope"] == "full" and r["claim"]["full_pool_reproduction"] is True
+    assert r["run"]["make_target"] == "repro-pool-full-receipt"
+    assert r["run"]["inner_program_sha256"] == C._sha256(C.INNER_FULL.encode())
+    as_sample = C.build_receipt(state, p, _left(state, inner), cpus=2, workers=2, scope="sample")
+    assert C.receipt_problems(as_sample)
 
 
 def test_refusals_are_receipts_and_none_is_a_reproduction(tmp_path):
@@ -168,6 +196,20 @@ TAMPERINGS = [
         tracked_status="M src/malha/forge/scans.py")),
     ("an in-container refusal left in", lambda r: r["run"]["in_container"].update(
         pool_check_refused_by_image=True)),
+    ("an unignored extra source file inside", lambda r: r["run"]["in_container"].update(
+        untracked_before="src/malha/added.py\n")),
+    ("the mutable image tag instead of the image id", lambda r: (
+        r["run"].update(image_reference=r["image"]["tag"]),
+        r["run"].update(argv=[r["image"]["tag"] if x == r["image"]["id"] else x
+                              for x in r["run"]["argv"]]))),
+    ("the exact image reference removed", lambda r: r["run"].update(image_reference=None)),
+    ("the scope rewritten to full", lambda r: r["run"].update(scope="full")),
+    ("the make target rewritten to full", lambda r: r["run"].update(
+        make_target="repro-pool-full-receipt")),
+    ("the claim calling the sample full-pool evidence", lambda r: r["claim"].update(
+        full_pool_reproduction=True)),
+    ("the claim extending to later commits", lambda r: r["claim"].update(
+        extends_to_later_commits=True)),
     ("Pillow without Raqm", lambda r: r["run"]["in_container"]["text_layout"].update(raqm=False)),
     ("no reading of the text layout", lambda r: r["run"]["in_container"].update(
         text_layout=None)),
@@ -224,6 +266,9 @@ def test_plan_calls_no_docker_and_writes_nothing(tmp_path):
     assert r.returncode == 0, r.stderr
     assert "--network none" in r.stdout and "git archive --format=tar" in r.stdout
     assert "plan only" in r.stdout and not calls.exists()
+    f = _cli(["plan", "--full"], env, tmp_path)
+    assert f.returncode == 0 and "make repro-pool-full-receipt" in f.stdout
+    assert "every selected world" in f.stdout and not calls.exists()
 
 
 def test_run_and_build_on_a_host_without_an_image_start_nothing(tmp_path):
@@ -279,8 +324,9 @@ def test_the_tracked_container_receipt_reads_as_what_it_recorded():
     c = subprocess.run([sys.executable, str(SCRIPT), "check"], capture_output=True, text=True,
                        check=False, cwd=ROOT)
     assert c.returncode == 0, c.stderr
-    assert "not a hosted run and not the whole pool" in c.stdout
+    assert "not a hosted run; not the whole pool" in c.stdout
     row = {x["file"]: x for x in E.status_rows()}["results/repro/pool_env/container_receipt.json"]
+    assert row["counts_as_full_pool_reproduction"] is False
     assert row["runner"] == "local" and row["commit"] == r["git_commit"]
     assert row["outcome"] == r["outcome"]
 
@@ -293,7 +339,8 @@ def test_the_log_of_the_image_without_fribidi_is_kept_and_is_not_a_receipt():
 
 def test_runbook_makefile_and_container_file_agree_with_the_script():
     mk = (ROOT / "Makefile").read_text()
-    for target in ("plan", "preflight", "build", "receipt", "check", "controls"):
+    for target in ("plan", "full-plan", "preflight", "build", "receipt", "full-receipt",
+                   "check", "controls"):
         t = f"repro-pool-container-{target}"
         assert re.search(rf"^\.PHONY:.*(?:\\\n.*)*\b{t}\b", mk, re.MULTILINE), t
         assert re.search(rf"^{t}:", mk, re.MULTILINE), t
@@ -305,4 +352,7 @@ def test_runbook_makefile_and_container_file_agree_with_the_script():
     assert re.search(r"astral\.sh/uv/\d+\.\d+\.\d+/install\.sh", docker)  # uv by version
     assert re.search(r"apt-get install[^\n]*\n\s+libfribidi0", docker)  # Raqm needs it
     assert not re.search(r"apt-get install(?:[^\n]*\\\n)*[^\n]*tesseract", docker)
+    assert "repro-pool-full-receipt" in mk
+    assert "container_receipt_w15.json" in book
+    assert "exact inspected image" in book and "never evidence of the whole pool" in book
     assert copy.deepcopy(C.LABELS) == tuple(C.want_labels(C.control_state()))

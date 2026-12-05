@@ -1,15 +1,23 @@
 {
-  "commit": "e7144298793e321159025df56c3dcf1926a9a151",
+  "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [],
+  "paths_changed_outside_this_lane_s_files": [
+    "docs/W16_FP_ADJUDICATION_EXECUTION_AUTOMATION_REPORT.md",
+    "results/v22_fp_adjudication_execution_automation/",
+    "scripts/fp_adjudication_execution_automation.py",
+    "tests/test_v22_fp_adjudication_execution_automation.py"
+  ],
   "rows_probed_at": {
     "final-head-export-rehearsal-check": "e7144298793e321159025df56c3dcf1926a9a151",
     "final-head-local-check": "e7144298793e321159025df56c3dcf1926a9a151",
+    "fp-adjudication-execution-automation-verify": "00df87dc626cf1664900e883d12614b96ff67a0e",
+    "fp-adjudication-execution-operator-next": "00df87dc626cf1664900e883d12614b96ff67a0e",
+    "fp-adjudication-execution-owner-preconditions": "00df87dc626cf1664900e883d12614b96ff67a0e",
     "fp-adjudication-human-package-verify": "e7144298793e321159025df56c3dcf1926a9a151",
     "h5-first-read-wording-check": "e7144298793e321159025df56c3dcf1926a9a151",
     "repro-pool-container-check": "e7144298793e321159025df56c3dcf1926a9a151",
@@ -788,6 +796,45 @@
         "scripts/revenue_field_execution_deepening.py": "5c6bb8c7a0caded41b5eebd51abd5eb512b833b2"
       },
       "target": "revenue-field-execution-check"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_automation.py verify"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_automation.py": "0dd11ad3a2fa971fdd5973513e563960e3ec310f"
+      },
+      "target": "fp-adjudication-execution-automation-verify"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_automation.py owner-preconditions"
+      ],
+      "exit_code": 2,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_automation.py": "0dd11ad3a2fa971fdd5973513e563960e3ec310f"
+      },
+      "target": "fp-adjudication-execution-owner-preconditions"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_automation.py operator-next"
+      ],
+      "exit_code": 2,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_automation.py": "0dd11ad3a2fa971fdd5973513e563960e3ec310f"
+      },
+      "target": "fp-adjudication-execution-operator-next"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

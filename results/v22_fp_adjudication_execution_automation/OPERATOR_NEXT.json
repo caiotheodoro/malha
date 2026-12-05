@@ -1,0 +1,32 @@
+{
+ "audit_refresh_command": "uv run python scripts/fp_adjudication_execution_automation.py refresh-audit",
+ "commands": [
+  "if test ! -e results/v22/fp_audit/execution/OWNER_DECISION.json; then cp results/v22/fp_audit/execution/OWNER_DECISION.template.json results/v22/fp_audit/execution/OWNER_DECISION.json; fi",
+  "# the owner, not a program, replaces every null in the decision file",
+  "uv run python scripts/fp_adjudication_execution_automation.py owner-preconditions",
+  "uv run python scripts/fp_adjudication_execution_automation.py refresh-audit"
+ ],
+ "decision": "D223",
+ "exit_code": 2,
+ "generated_by": "scripts/fp_adjudication_execution_automation.py",
+ "kind": "execution_automation_operator_next",
+ "preflight": {
+  "reason": "awaiting_owner_decision",
+  "verdict": "no_go"
+ },
+ "says": "the exact next step and its branches; it takes none, judges nothing and prints no verdict, code or item id",
+ "schema": "malha-v22-fp-adjudication-design-1",
+ "shell_setup": [
+  "cd <repository-root>",
+  "A='<first-rater-id>'",
+  "B='<second-rater-id>'",
+  "ADJ='<adjudicator-id>'",
+  "FILLED='<path-to-returned-adjudication-csv>'",
+  "REASON=adjudicator_did_not_return   # or adjudicator_declined, adjudicator_unavailable",
+  "SHEET=\"results/v22/fp_audit/reconciliation/${A}__${B}.adjudication.${ADJ}.sheet.csv\""
+ ],
+ "stage": "O01",
+ "supersedes": "the command list of D172 owner-next only where that list predates the guarded D208 closure/import; the stage reading itself is unchanged",
+ "waits_on": "owner",
+ "what": "the owner has not decided"
+}

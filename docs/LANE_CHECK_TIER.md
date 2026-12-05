@@ -75,6 +75,14 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `fp-adjudication-human-package-check` | D219 | check | worker_only | 0 | not probed | not run | repeats the synthetic rehearsal and compares bytes (tens of seconds); the verify target is the tier member |
 | `fp-adjudication-human-package` | D219 | builder | worker_only |  | not probed | not run | writes the operator packet, missing-data audit and rehearsal artifacts |
 | `fp-adjudication-human-package-audit` | D219 | tool | worker_only |  | not probed | not run | prints the current missing-data audit; depends on the review state and is for the operator |
+| `fp-adjudication-execution-automation-verify` | D223 | check | receipt_tier | 0 | nothing | not run | read-only, seconds: the state-dependent artifacts are current and the drill records are coherent; no scratch walk |
+| `fp-adjudication-execution-owner-preconditions` | D223 | owner_gate | receipt_tier | 2 | nothing | not run | read-only, seconds; shut by design while the owner's decision is absent |
+| `fp-adjudication-execution-operator-next` | D223 | owner_gate | receipt_tier | 2 | nothing | not run | read-only, seconds; shut by design while the review waits on the owner |
+| `fp-adjudication-execution-automation-check` | D223 | check | worker_only | 0 | not probed | not run | repeats the synthetic CSV and rollback drills and compares bytes (tens of seconds); the verify target is the tier member |
+| `fp-adjudication-execution-automation` | D223 | builder | worker_only |  | not probed | not run | writes the automation artifacts and refreshes state-dependent D219 renderings |
+| `fp-adjudication-execution-refresh-audit` | D223 | tool | worker_only |  | not probed | not run | writes state-dependent generated audit/operator artifacts; depends on the review state and is for the operator |
+| `fp-adjudication-execution-validate-csv` | D223 | tool | worker_only |  | not probed | not run | needs SHEET=<issued csv> and FILLED=<returned csv>; prints validation only |
+| `fp-adjudication-execution-drills` | D223 | tool | worker_only |  | not probed | not run | repeats the rollback drill matrix on temporary placeholder codes; prints it and writes nothing |
 | `revenue-field-execution-check` | D220 | check | suite: `tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now` | 0 | nothing | not run | the suite runs the same function on the committed tree; the scan opens no file under results/ci/ (they are excluded by prefix, as in D205). It is not placed in the receipt tier because it is a census of the whole tracked tree: a lane that adds a file pinning a hash of an edited file makes the committed report stale, and a receipt of a merged head would then be red for a reason a lane check repair commit handles in the suite (`make revenue-field-execution`, seconds) |
 | `revenue-field-execution` | D220 | builder | worker_only |  | not probed | not run | writes the report and its document |
 | `w14-adversarial-audit-check` | D221 | check | worker_only | 0 | not probed | not run | reads the stored hosted run, the closing ledger and committed final-head export evidence under results/ci/ or derived from it, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand at the final head; tests/test_w14_adversarial_audit.py reads the committed record in the suite |
@@ -82,7 +90,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 ## The records
 
-- `results/lane_check_tier/PROBE.json`: probed at `e7144298793e`; 12 of 29 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `00df87dc626c`; 12 of 32 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

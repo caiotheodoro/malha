@@ -44,6 +44,8 @@
         fp-adjudication-absence fp-adjudication-absence-check fp-adjudication-absence-verify fp-adjudication-absence-commands \
         fp-adjudication-guard fp-adjudication-guard-check fp-adjudication-guard-verify fp-adjudication-guard-commands fp-close-audit \
         fp-adjudication-human-package fp-adjudication-human-package-check fp-adjudication-human-package-verify fp-adjudication-human-package-audit \
+        fp-adjudication-execution-automation fp-adjudication-execution-automation-check fp-adjudication-execution-automation-verify fp-adjudication-execution-refresh-audit \
+        fp-adjudication-execution-owner-preconditions fp-adjudication-execution-operator-next fp-adjudication-execution-validate-csv fp-adjudication-execution-drills \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
@@ -1015,6 +1017,30 @@ fp-adjudication-human-package-verify:  ## D219: offline, seconds: committed arti
 
 fp-adjudication-human-package-audit:  ## D219: read-only audit of which decision, rater, reconciliation and adjudication files are absent now
 	uv run python scripts/fp_adjudication_human_package.py audit-current
+
+fp-adjudication-execution-automation:  ## D223: write the execution-automation artifacts and refresh the state-dependent D219 audit renderings
+	uv run python scripts/fp_adjudication_execution_automation.py
+
+fp-adjudication-execution-automation-check:  ## D223: the same run; fails unless the committed files are what it produces and every drill holds
+	uv run python scripts/fp_adjudication_execution_automation.py --check
+
+fp-adjudication-execution-automation-verify:  ## D223: offline, seconds: committed artifacts current, rollback/CSV drill records coherent, no unguarded real-use command
+	uv run python scripts/fp_adjudication_execution_automation.py verify
+
+fp-adjudication-execution-refresh-audit:  ## D223: regenerate only the state-dependent missing-data audit, precondition and operator-next artifacts; DRY=1 prints what would change
+	uv run python scripts/fp_adjudication_execution_automation.py refresh-audit $(if $(DRY),--dry-run,)
+
+fp-adjudication-execution-owner-preconditions:  ## D223: machine-readable owner-decision and machine-record preconditions: exit 0 go, 2 no-go, 1 a record is wrong; writes nothing
+	uv run python scripts/fp_adjudication_execution_automation.py owner-preconditions
+
+fp-adjudication-execution-operator-next:  ## D223: the exact current operator next step with guarded adjudication commands: exit 0 coordinator can act, 2 waits on a person, 1 a record is wrong; writes nothing
+	uv run python scripts/fp_adjudication_execution_automation.py operator-next
+
+fp-adjudication-execution-validate-csv:  ## D223: SHEET=<issued csv> FILLED=<returned csv>: validate a returned adjudication CSV and print the operator disposition; writes nothing
+	uv run python scripts/fp_adjudication_execution_automation.py validate-csv --sheet "$(SHEET)" --filled "$(FILLED)"
+
+fp-adjudication-execution-drills:  ## D223: rerun the rollback drill matrix on temporary placeholder codes and print it; writes nothing in the repository
+	uv run python scripts/fp_adjudication_execution_automation.py drills
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

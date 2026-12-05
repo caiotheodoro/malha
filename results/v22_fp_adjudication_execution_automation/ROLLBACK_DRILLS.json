@@ -1,0 +1,56 @@
+{
+ "commands": {
+  "late_file_after_withdrawal": [
+   "uv run python scripts/fp_adjudication_guard.py take-back --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --dry-run",
+   "uv run python scripts/fp_adjudication_guard.py take-back --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\""
+  ],
+  "ordinary_rollback_before_closure": [
+   "uv run python scripts/fp_adjudication_rehearsal.py revert --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason wrong_file_applied --dry-run",
+   "uv run python scripts/fp_adjudication_rehearsal.py revert --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason wrong_file_applied"
+  ],
+  "withdrawal_without_late_file": [
+   "uv run python scripts/fp_adjudication_absence.py withdraw --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason \"$REASON\" --dry-run",
+   "uv run python scripts/fp_adjudication_absence.py withdraw --a \"$A\" --b \"$B\" --adjudicator \"$ADJ\" --reason \"$REASON\""
+  ]
+ },
+ "controls": {
+  "each_write_has_a_prior_dry_run": true,
+  "late_uses_guarded_take_back": true,
+  "no_unguarded_close_or_import": true,
+  "ordinary_uses_revert": true
+ },
+ "decision": "D223",
+ "evidential_status": "synthetic rollback drills on placeholder codes; no verdict",
+ "generated_by": "scripts/fp_adjudication_execution_automation.py",
+ "holds_a_code_or_an_item": false,
+ "kind": "rollback_drill_matrix",
+ "ok": true,
+ "rerun": "uv run python scripts/fp_adjudication_execution_automation.py drills",
+ "rows": [
+  {
+   "group": "rollback",
+   "id": "P04",
+   "ok": true,
+   "what": "a wrong ordinary import is taken back before closure with the D181 reversal: the dry run writes nothing, the worksheet returns to its issued bytes, the closed trail verifies, and the reveal is void"
+  },
+  {
+   "group": "rollback",
+   "id": "P05",
+   "ok": true,
+   "what": "after a withdrawal the guarded import refuses a late file; when the unguarded older importer is rehearsed as having applied one, the D208 take-back restores the withdrawal worksheet before closure and the reveal counts nothing"
+  },
+  {
+   "group": "rollback",
+   "id": "P06",
+   "ok": true,
+   "what": "a sheet withdrawn as unreturned and never applied closes through the guarded closure, verifies, and its reveal is void with zero answers"
+  }
+ ],
+ "schema": "malha-v22-fp-adjudication-execution-automation-1",
+ "source_rehearsal": {
+  "decision": "D219",
+  "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+  "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815"
+ },
+ "status": "post_hoc"
+}

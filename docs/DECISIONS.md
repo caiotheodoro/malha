@@ -16898,3 +16898,90 @@ the archive commit makes wave 14 the open wave again (D190's clause).
 Reverting the frozen-base advance makes the formal frozen gate stale again
 without finding a frozen-file difference. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D223 (wave-16 lane `fp-adjudication-execution-automation`) — POST HOC: the execution automation of the human false-positive adjudication regenerates the state-dependent missing-data audit and operator artifacts in one command, decomposes the owner-decision preconditions, validates returned CSV files without copying answers, reruns rollback drills on placeholders, and prints the exact next operator step through the guarded tools; no person or model judged anything and nothing is decided (2026-12-05)
+
+Post-freeze entry, exploratory. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`,
+no episode row, no sealed result input and no earlier entry of this file. No
+file of D116, D163, D172, D181, D196 or D208 is edited, and nothing under
+`results/v22/` changes. The fixed operator packet and rehearsal records of D219
+are not edited. The only earlier-entry files this automation writes are the
+state-dependent generated `MISSING_DATA_AUDIT` renderings and package README of
+D219, written byte-for-byte by D219's own rendering functions; it never writes a
+review file. No episode was run or rescored, no provider was called, and no
+reported number changes. No person and no model judged anything; every filled
+cell of the drills was a placeholder in a temporary directory. Numbers are not
+repeated here; `results/v22_fp_adjudication_execution_automation/` holds them.
+The number is the lane's; the integration may renumber it.
+
+- **What was open.** D219 gave the exact packet and proved the rollback paths,
+  but its missing-data audit was explicitly a snapshot to regenerate by hand.
+  The stage output of D172 still carried examples written before the guarded
+  D208 closure/import. The owner-decision preconditions, returned-file audit,
+  rollback evidence and next-step output were separate readings the operator
+  had to assemble in the right order. This entry automates that assembly; it
+  does not start the review and cannot supply the missing person or owner
+  decision.
+- **What is added.** `scripts/fp_adjudication_execution_automation.py` writes
+  `results/v22_fp_adjudication_execution_automation/`.
+  `OWNER_PRECONDITIONS.json` and `.md` decompose the owner decision and the
+  machine-side preflight rows. `OPERATOR_NEXT.json` and `.md` print the current
+  stage of the review with shell setup, exact commands and, while an
+  adjudication sheet is out, the returned-file, no-return and rollback branches;
+  adjudication execution is routed through the guarded D208 commands and the
+  returned-file audit of D219. `RETURNED_CSV_DRILLS.json` and `.md` exercise
+  complete, partial, all-empty, malformed and field-count-broken synthetic CSV
+  files and report dispositions, counts and line numbers without copying an
+  answered value. `ROLLBACK_DRILLS.json` and `.md` rerun the D219 rollback
+  rehearsal on placeholder codes and hold the exact dry-run-then-write command
+  pairs. `AUDIT_REGENERATION.json` and `.md` fix the regeneration contract.
+  The `refresh-audit` command rewrites only the state-dependent generated audit,
+  precondition, operator-next and README artifacts; `--dry-run` writes nothing.
+- **What changes for a caller.** New make targets are
+  `fp-adjudication-execution-automation`, `-check`, `-verify`,
+  `fp-adjudication-execution-refresh-audit`,
+  `fp-adjudication-execution-owner-preconditions`,
+  `fp-adjudication-execution-operator-next`,
+  `fp-adjudication-execution-validate-csv` and
+  `fp-adjudication-execution-drills`. The verify target is read-only and is a
+  receipt-tier row of D202. The two state commands are owner gates in the same
+  tier and are shut by design while the owner has not decided. The byte-for-byte
+  rebuild remains worker-only because it repeats the synthetic drills.
+- **What is not repaired, and why.** The runbook of D172 is still the record
+  of that entry and is not edited; the operator-next output of this entry is
+  the operational correction where the older examples predate the guarded
+  tools. The unguarded entry points still behave as D196 and D208 record when
+  called directly. A review already closed over a gap is not repaired. CSV
+  validation does not decide whether intentional partial abstention is
+  acceptable; the adjudicator and owner do. It does not print a verdict, an
+  item id or the content of an answered cell. Audit regeneration cannot prove
+  that a person wrote a file; it hashes files and compares machine records.
+- **Limits of this entry.** The state-dependent artifacts are of the tree when
+  generated and become stale when an owner decision, rater file, reconciliation
+  file or adjudication file appears; `verify` is intended to fail then until
+  `refresh-audit` is run. The rollback drills are evidence about the tools on
+  the placeholder draw of the earlier entries, not about the prevalence of any
+  defect or about what a human will find. The returned-CSV drills cover the
+  implemented shape and consistency refusals, not every way a CSV can be
+  misleading. The operator-next stage reading is inherited from D172; this
+  entry corrects the commands for adjudication execution, not the underlying
+  review state machine.
+- **Left to the integration.** The number of this entry. `make validate` and
+  the whole suite were not run in the lane. The lane ran its own test file,
+  the byte-for-byte automation check, the read-only verify target, the
+  lane-check table's probe, build and static gate, and `ruff` on the files it
+  touched. Other records that count tracked files or rebuild broad wave
+  artifacts were not rebuilt.
+
+Reversal clause: delete `scripts/fp_adjudication_execution_automation.py`,
+`tests/test_v22_fp_adjudication_execution_automation.py`,
+`results/v22_fp_adjudication_execution_automation/`,
+`docs/W16_FP_ADJUDICATION_EXECUTION_AUTOMATION_REPORT.md`, the
+`fp-adjudication-execution*` Makefile targets, and the D223 rows of
+`scripts/lane_check_tier.py`; rerun `make lane-check-tier-build` and restore
+`docs/LANE_CHECK_TIER.md` and `results/lane_check_tier/PROBE.json` to what
+that writes, and regenerate the D219 missing-data audit and README with
+`make fp-adjudication-human-package`. Nothing else reads them. No review file
+written by a person is part of this entry; if one exists later it is outside
+this reversal.

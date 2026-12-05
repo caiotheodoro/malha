@@ -17055,3 +17055,50 @@ full-pool container debt unchanged; the frozen gate is again structurally
 stale on a descendant of the wave-15 integrated head until another lane or the
 integration appends that base. Reverting this entry does not alter the frozen
 files, the committed pool manifests, any image or any remote ref.
+
+## D223 — wave-16 lane `closure-fixedpoint-branch-ergonomics`: the fixed-point branch refusal names the exact branch, exact origin ref and fresh-clone repair; strictness unchanged (2026-12-05)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no receipt was run or refreshed, and no registered point, interval,
+decision or status changes. Nothing was tagged, uploaded, submitted or opened
+as a pull request.
+
+- **Finding answered.** The wave-15 independent verifier's non-blocking
+  finding 5: a fresh-clone verifier on a differently named local branch was
+  correctly refused by `closure-fixedpoint-check`, but the refusal only hinted
+  at `--branch` and did not say which local branch and which origin ref the
+  fixed-point statement is exact about.
+- **What changed.** `results/ci/closure_fixedpoint.py` still applies the same
+  branch rule; nothing about what passes is relaxed. When the rule refuses,
+  the output now names the current branch, the required local branch, the
+  required `refs/heads/<branch>` on origin holding HEAD itself, and the
+  fresh-clone commands that put a verifier on that branch before rerunning
+  `make closure-fixedpoint-check CLOSURE_WAVE=<wave>`. It also states that
+  `--branch` chooses another origin ref to inspect and is not a verifier
+  workaround; a custom-branch invocation is labeled as not the canonical
+  verification. The command-line help and the refusal of a branch that names
+  no wave now say the same thing.
+- **Scratch negative controls.** `tests/test_closure_fixedpoint.py` gains
+  controls in scratch repositories: a differently named verifier branch is
+  still refused with no command run and no ledger written; a custom `--branch`
+  refusal names both the invocation's ref and the wave's recorded closing
+  branch; and the exactly named branch passes the branch guard. These controls
+  do not close a wave and do not use a real receipt.
+- **Documentation.** `docs/CLOSURE_FIXEDPOINT_RUNBOOK.md` now has a
+  fresh-clone verifier section: the fixed point is branch/ref exact, a
+  detached HEAD or same commit under another local name is a checkout refusal
+  rather than a red receipt, and the exact fetch/switch/check sequence is
+  printed. The Makefile description of the check names the exactness.
+- **What this entry does not show.** No fresh-clone full validation was run,
+  no hosted run was read, no fixed point at this lane's head is claimed, and
+  the control that the exact branch passes is the scratch guard control only.
+  The behavior of `--branch` is documented, not removed. No owner decision is
+  made.
+
+Reversal clause: revert the commits of this entry. The actionable refusal,
+the command-line wording, the scratch controls and the fresh-clone verifier
+section are removed; the branch rule returns to the same strictness with the
+older, less explanatory output. No frozen file, receipt, registered result or
+owner action is affected either way.

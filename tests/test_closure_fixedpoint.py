@@ -532,6 +532,62 @@ def test_a_head_closed_by_the_runbook_alone_is_not_a_fixed_point_and_says_why(wo
     assert rc == fx.OPEN and "`pushed_head_entry`: PUSHED_HEAD has no entry" in out and "`outcome`" in out
 
 
+# ---------------------------------------------------------------- branch/ref ergonomics
+
+def test_negative_control_a_differently_named_verifier_branch_is_refused_with_the_exact_fix(world):
+    """Wave-15 verifier N5 in scratch: the refusal stays strict and now says which local
+    branch and which origin ref the check is about, and how a fresh clone gets there."""
+    want = fx.rb.branch_of(WAVE)
+    assert want != BRANCH                                           # the scratch checkout is the wrong name
+    lines: list[str] = []
+    rc = fx.check(world.repo, WAVE, remote_head=world.remote_head, out=lines.append)
+    out = "\n".join(lines)
+    assert rc == fx.OPEN
+    assert f"HEAD is on `{BRANCH}`, not on `{want}`" in out
+    assert "the same commit checked out under another local name is not this verification" in out
+    assert f"local branch `{want}` checked out here" in out
+    assert f"origin ref `refs/heads/{want}`" in out
+    assert (f"fresh-clone verifier action 1: `git fetch origin refs/heads/{want}:"
+            f"refs/remotes/origin/{want}`") in out
+    assert f"git switch -c {want} --track origin/{want}" in out
+    assert f"make closure-fixedpoint-check CLOSURE_WAVE={WAVE}" in out
+    assert "`--branch` is not a verifier workaround" in out
+    assert world.calls == [] and not (world.repo / LEDGER).exists()
+
+
+def test_negative_control_a_custom_branch_refusal_says_it_is_not_the_canonical_verification(world):
+    want = fx.rb.branch_of(WAVE)
+    lines: list[str] = []
+    rc = fx.check(world.repo, WAVE, branch="elsewhere", remote_head=world.remote_head,
+                  out=lines.append)
+    out = "\n".join(lines)
+    assert rc == fx.OPEN
+    assert "exact requirement for this invocation: local branch `elsewhere`" in out
+    assert "origin ref `refs/heads/elsewhere`" in out
+    assert f"this invocation passed `--branch elsewhere`; the wave's recorded closing branch is `{want}`" in out
+    assert "reruns without `--branch` on that branch" in out
+    assert world.calls == []
+
+
+def test_scratch_control_the_exactly_named_branch_passes_the_branch_guard(world):
+    want = fx.rb.branch_of(WAVE)
+    g(world.repo, "branch", "-m", want)
+    assert fx.wave_problems(world.repo, WAVE, None) == []
+
+
+def test_the_fresh_clone_verifier_docs_and_cli_help_state_the_exact_branch_ref_rule():
+    doc = (ROOT / "docs/CLOSURE_FIXEDPOINT_RUNBOOK.md").read_text()
+    for needle in ("## For a fresh-clone verifier", "branch/ref exact", "refs/heads/<branch>",
+                   "git switch -c <branch> --track origin/<branch>",
+                   "not a verifier workaround", "not a red receipt"):
+        assert needle in doc
+    src = (ROOT / "results/ci/closure_fixedpoint.py").read_text()
+    assert "the closing branch closing_record.py gives the wave" in src
+    assert "choosing another ref" in src and "changes what is inspected" in src
+    assert "exact requirement for this invocation" in src
+    assert "fresh-clone verifier action 3" in src
+
+
 # ---------------------------------------------------------------- this branch
 
 def test_this_branch_holds_the_script_where_it_moves_no_content_hash_and_names_it_in_the_runbook():

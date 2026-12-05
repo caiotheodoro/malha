@@ -973,6 +973,59 @@ def fixed_point_problems(s: dict) -> list[str]:
     return bad + [f"uncommitted: {x}" for x in s["uncommitted_paths"][:8]]
 
 
+def branch_refusal_lines(repo: Path, wave: str, branch: str | None) -> list[str]:
+    """The exact checkout a branch mismatch refuses, and what a verifier does next.
+
+    This changes the explanation, not the rule: the local branch still has to be the
+    branch whose origin ref is being judged. Naming the ref matters because the fixed
+    point is a statement about `refs/heads/<branch>` on origin, not only about a commit.
+    """
+    here = ro.git("rev-parse", "--abbrev-ref", "HEAD", repo=repo)
+    want = branch or rb.branch_of(wave)
+    canonical = rb.branch_of(wave)
+    lines = [
+        (f"HEAD is on `{here}`, not on `{want}`: the fixed point is exact about branch and "
+         "ref; the same commit checked out under another local name is not this verification"),
+        (f"exact requirement for this invocation: local branch `{want}` checked out here, and "
+         f"origin ref `refs/heads/{want}` holding HEAD itself"),
+        (f"fresh-clone verifier action 1: `git fetch origin "
+         f"refs/heads/{want}:refs/remotes/origin/{want}`"),
+        (f"fresh-clone verifier action 2: if the branch exists use `git switch {want}`; in a "
+         f"fresh clone use `git switch -c {want} --track origin/{want}`"),
+        (f"fresh-clone verifier action 3: rerun `make closure-fixedpoint-check "
+         f"CLOSURE_WAVE={wave}`"),
+    ]
+    if branch is None:
+        lines.append("`--branch` is not a verifier workaround: it chooses a different origin "
+                     "ref to inspect, so it does not verify the wave's canonical fixed point")
+    elif branch != canonical:
+        lines.append(f"this invocation passed `--branch {branch}`; the wave's recorded closing "
+                     f"branch is `{canonical}`, and a verifier of the canonical fixed point "
+                     "reruns without `--branch` on that branch")
+    return lines
+
+
+def wave_problems(repo: Path, wave: str, branch: str | None) -> list[str]:
+    """The runbook's wave guards with the fixed-point branch refusal made actionable."""
+    bad = rb.wave_problems(repo, wave, branch)
+    here = ro.git("rev-parse", "--abbrev-ref", "HEAD", repo=repo)
+    want = branch or rb.branch_of(wave)
+    if here == want:
+        return bad
+    prefix = f"HEAD is on `{here}`, not on `{want}`"
+    out, inserted = [], False
+    for problem in bad:
+        if problem.startswith(prefix):
+            if not inserted:
+                out.extend(branch_refusal_lines(repo, wave, branch))
+                inserted = True
+        else:
+            out.append(problem)
+    if not inserted:
+        out.extend(branch_refusal_lines(repo, wave, branch))
+    return out
+
+
 def render(s: dict) -> str:
     lease = s["lease"]
     lines = [f"closure fixed point: wave {s['wave']}, branch `{s['branch']}`, HEAD {s['head'][:12]}, "
@@ -1413,7 +1466,7 @@ def advance(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, *, s
             execute: bool = False, push: bool = False, take_over: str | None = None, checks=None,
             remote_head=rb.default_remote_head, runner=rb.default_runner, env=os.environ,
             out=print, found_journal: str | Path | None = None) -> int:
-    bad = rb.wave_problems(repo, wave, branch)
+    bad = wave_problems(repo, wave, branch)
     if bad:
         out("closure fixed point: refused\n  - " + "\n  - ".join(bad))
         return REFUSED
@@ -1514,7 +1567,7 @@ def _state_refused(repo, wave, session, prev, e, out) -> int:
 def check(repo: Path = ROOT, wave: str = "w8", branch: str | None = None, checks=None,
           remote_head=rb.default_remote_head, out=print) -> int:
     """Exit 0 only at the fixed point. Reads only."""
-    bad = rb.wave_problems(repo, wave, branch)
+    bad = wave_problems(repo, wave, branch)
     if not bad:
         try:
             s = state(repo, wave, branch, checks, remote_head)
@@ -1534,7 +1587,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", choices=("plan", "run", "check", "stanza", "lease", "release"))
     ap.add_argument("--wave", default=None, help="default: read from the branch name")
-    ap.add_argument("--branch", default=None, help="default: hillclimb/<wave>-integrated-malha")
+    ap.add_argument("--branch", default=None,
+                    help="default: the closing branch closing_record.py gives the wave "
+                         "(usually hillclimb/<wave>-integrated-malha); choosing another ref "
+                         "changes what is inspected")
     ap.add_argument("--session", default=os.environ.get("MALHA_CLOSURE_SESSION"),
                     help="the name of this integrator session; required to write")
     ap.add_argument("--take-over", default=None, metavar="SESSION",
@@ -1559,9 +1615,14 @@ def main(argv=None) -> int:
         return OK if done else REFUSED
     wave = a.wave
     if wave is None:
-        wave = rb.wave_of_branch(ro.git("rev-parse", "--abbrev-ref", "HEAD"))
+        here = ro.git("rev-parse", "--abbrev-ref", "HEAD")
+        wave = rb.wave_of_branch(here)
         if wave is None:
-            print("closure fixed point: refused: the branch does not name a wave; pass --wave")
+            print(f"closure fixed point: refused: HEAD is on `{here}`, which does not name a wave; "
+                  "integration branches are `hillclimb/<wave>-integrated-malha` unless "
+                  "closing_record.CLOSING_BRANCH says otherwise. Pass --wave after checking out "
+                  "the wave's exact branch; `--branch` chooses another ref to inspect and is not "
+                  "a verifier workaround")
             return REFUSED
     if a.cmd == "stanza":
         print(stanza(wave))

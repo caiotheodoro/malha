@@ -238,11 +238,20 @@ TABLE = [
     row("w13-unaggregated-checks", "D210", TOOL, WORKER,
         "an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; "
         "the tiers are the gate, this target is a convenience and is in no gate"),
-    # D216: the row census of the revenue-field lineage in two tiers
-    row("revenue-field-lineage-census-check", "D216", CHECK, SUITE,
+    # D212: the row census of the revenue-field lineage in two tiers
+    row("revenue-field-lineage-census-check", "D212", CHECK, SUITE,
         "the suite runs the same function on the committed tree; it scans JSON rows under results/ci/ "
         "without counting them, so it is not a step of a receipt",
         test="tests/test_revenue_field_lineage.py::test_the_census_of_the_report_is_this_trees"),
+    # D219: the human adjudication operator package
+    row("fp-adjudication-human-package-verify", "D219", CHECK, RECEIPT,
+        "read-only, seconds: the committed packet, missing-data audit and rehearsal renderings agree; no scratch walk"),
+    row("fp-adjudication-human-package-check", "D219", CHECK, WORKER,
+        "repeats the synthetic rehearsal and compares bytes (tens of seconds); the verify target is the tier member"),
+    row("fp-adjudication-human-package", "D219", BUILDER, WORKER,
+        "writes the operator packet, missing-data audit and rehearsal artifacts"),
+    row("fp-adjudication-human-package-audit", "D219", TOOL, WORKER,
+        "prints the current missing-data audit; depends on the review state and is for the operator"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",

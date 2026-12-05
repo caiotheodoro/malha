@@ -1,0 +1,70 @@
+{
+ "decision": "D219",
+ "evidential_status": "synthetic rehearsal on placeholder codes; no human verdict and no model judgment",
+ "generated_by": "scripts/fp_adjudication_human_package.py",
+ "holds_a_code_or_an_item": false,
+ "issued_pin_sha256": "5a30dfb0154ec62345ac5a42dccb7ce38b52958147d234c8fa90b3630dea7cc4",
+ "kind": "human_adjudication_package_rehearsal",
+ "n_items_on_placeholder_sheet": 33,
+ "ok": true,
+ "placeholder_ids": [
+  "dryrun_first",
+  "dryrun_second",
+  "dryrun_third"
+ ],
+ "protocol_sha256": "52ea97fa4f2fb5335d71f76846adebb3bb55d18785554b2325b50aded1d76815",
+ "rows": [
+  {
+   "group": "import_reveal",
+   "id": "P01",
+   "n_answered": 33,
+   "n_items": 33,
+   "ok": true,
+   "what": "a complete file audits complete, a dry run writes nothing, the guarded import applies it, the reveal is refused before closure (L01), and after closure and seals it counts every placeholder answer"
+  },
+  {
+   "group": "missing_data",
+   "id": "P02",
+   "n_answered": 31,
+   "n_empty": 2,
+   "ok": true,
+   "what": "a partial file is reported incomplete but not malformed: the audit names the exact rows with empty verdict fields, the guarded import accepts the partial abstention, and the reveal counts only the answered rows"
+  },
+  {
+   "checks": {
+    "audit_empty": true,
+    "closed": true,
+    "corrected_applied": true,
+    "no_filled_file": true,
+    "refused_g04": true,
+    "revealed_all": true,
+    "unchanged": true,
+    "verified": true
+   },
+   "group": "missing_data",
+   "id": "P03",
+   "ok": true,
+   "what": "an all-empty file audits incomplete, the guarded import refuses it under G04 with and without writing and leaves the sheet usable, and a corrected file is then imported and revealed"
+  },
+  {
+   "group": "rollback",
+   "id": "P04",
+   "ok": true,
+   "what": "a wrong ordinary import is taken back before closure with the D181 reversal: the dry run writes nothing, the worksheet returns to its issued bytes, the closed trail verifies, and the reveal is void"
+  },
+  {
+   "group": "rollback",
+   "id": "P05",
+   "ok": true,
+   "what": "after a withdrawal the guarded import refuses a late file; when the unguarded older importer is rehearsed as having applied one, the D208 take-back restores the withdrawal worksheet before closure and the reveal counts nothing"
+  },
+  {
+   "group": "rollback",
+   "id": "P06",
+   "ok": true,
+   "what": "a sheet withdrawn as unreturned and never applied closes through the guarded closure, verifies, and its reveal is void with zero answers"
+  }
+ ],
+ "schema": "malha-v22-fp-adjudication-human-package-1",
+ "status": "post_hoc"
+}

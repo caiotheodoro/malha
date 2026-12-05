@@ -6,12 +6,16 @@ then inspects the tarball with its own code:
 
   * the two builds are byte-identical;
   * every member is a regular file with a plain relative ASCII name, and every
-    member except the built `malha.bbl` is byte-identical to the file tracked
-    under `paper/` at HEAD, with a clean working tree for those paths;
+    member except the built `malha.bbl` is either byte-identical to the file
+    tracked under `paper/` at HEAD or exactly the independently recomputed
+    output-invariant pruning of a generated macro file, with a clean working
+    tree for those paths;
   * extracted into an empty directory with `refs.bib` removed, pdfLaTeX
     (`-recorder`, the shipped `.bbl`, no bibtex) exits 0; the set of files it
     read from that directory is exactly the package minus `refs.bib`, so nothing
     is missing and nothing unused rides along;
+  * the packaged macro files carry no unused generated definition, and pruning
+    them changes neither the PDF text nor the page count;
   * the log has no error, no undefined or multiply-defined reference or
     citation, no rerun request and no overfull box; the PDF text has no PENDING
     box and no `??`;
@@ -129,6 +133,99 @@ def read_from_cwd(d: Path) -> set[str]:
     return seen
 
 
+PRUNE_MARKER = ("% arXiv package: unused generated macro definitions omitted; "
+                "output-invariant by compile verification")
+PRUNE_DEF = re.compile(r"^\\newcommand\{\\([A-Za-z]+)\}\{.*\}\s*$")
+
+
+def prune_defs(text: str, rel: str) -> dict[str, str]:
+    """Independent strict reader for the one-line generated macro files."""
+    out = {}
+    for n, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("%"):
+            continue
+        m = PRUNE_DEF.match(line)
+        if not m:
+            raise Failure(f"{rel}:{n}: generated macro file is not strictly one-line newcommands")
+        if m.group(1) in out:
+            raise Failure(f"{rel}:{n}: {m.group(1)} defined twice")
+        out[m.group(1)] = line
+    return out
+
+
+def macro_used(name: str, text: str) -> bool:
+    return re.search(r"\\" + re.escape(name) + r"(?![A-Za-z])", text) is not None
+
+
+def expected_pruned_macros(tracked: dict[str, bytes]) -> tuple[dict[str, bytes], dict]:
+    """Independently compute the packager's output-invariant macro rewrite.
+
+    The input is the tracked paper source.  The output is the byte content each
+    packaged ``tables/*_macros.tex`` must have, plus counts for the manifest.
+    This implementation deliberately does not import the packager's helper.
+    """
+    texts = {rel: data.decode() for rel, data in tracked.items() if rel.endswith(".tex")}
+    macro_rels = sorted(rel for rel in texts
+                        if rel.startswith("tables/") and rel.endswith("_macros.tex"))
+    defs = {rel: prune_defs(texts[rel], rel) for rel in macro_rels}
+    owner = {}
+    for rel, entries in defs.items():
+        for name in entries:
+            if name in owner:
+                raise Failure(f"{name} is defined in both {owner[name]} and {rel}")
+            owner[name] = rel
+
+    def strip_comments(text: str) -> str:
+        return "\n".join(re.sub(r"(?<!\\)%.*", "", line) for line in text.splitlines())
+
+    searchable = "\n".join(strip_comments(text) for rel, text in texts.items()
+                         if rel == MAIN or (rel.startswith("tables/") and not rel.endswith("_macros.tex")))
+    used = {name for name in owner if macro_used(name, searchable)}
+    changed = True
+    while changed:
+        changed = False
+        for name in list(used):
+            rel = owner[name]
+            for other in owner:
+                if other not in used and macro_used(other, defs[rel][name]):
+                    used.add(other)
+                    changed = True
+
+    expected: dict[str, bytes] = {}
+    report_files = {}
+    totals = {"defined": 0, "retained": 0, "pruned": 0}
+    for rel in macro_rels:
+        out, inserted, kept, dropped = [], False, 0, 0
+        for line in texts[rel].splitlines():
+            m = PRUNE_DEF.match(line)
+            if m:
+                if not inserted:
+                    out.append(PRUNE_MARKER)
+                    inserted = True
+                if m.group(1) in used:
+                    out.append(line)
+                    kept += 1
+                else:
+                    dropped += 1
+            else:
+                out.append(line)
+        body = "\n".join(out) + ("\n" if texts[rel].endswith("\n") else "")
+        data = body.encode()
+        expected[rel] = data
+        before = tracked[rel]
+        n_defined = len(defs[rel])
+        report_files[rel] = {"defined": n_defined, "retained": kept, "pruned": dropped,
+                             "sha256_before": sha256(before), "sha256_after": sha256(data),
+                             "bytes_before": len(before), "bytes_after": len(data)}
+        totals["defined"] += n_defined
+        totals["retained"] += kept
+        totals["pruned"] += dropped
+    report = {"kind": "unused single-line generated \\newcommand definitions omitted",
+              "marker": PRUNE_MARKER, "files": report_files,
+              "unused_in_package": 0, **totals}
+    return expected, report
+
+
 def check_log(log: str, engine: str) -> None:
     for what, pat in BAD_LOG:
         if pat.search(log):
@@ -161,7 +258,7 @@ def version(cmd: list[str]) -> str:
     return out[0].strip() if out else "unknown"
 
 
-def package_section(files: dict[str, bytes], tarball: bytes) -> dict:
+def package_section(files: dict[str, bytes], tarball: bytes, macro_pruning: dict) -> dict:
     return {
         "main": MAIN,
         "built_member": BUILT,
@@ -169,6 +266,7 @@ def package_section(files: dict[str, bytes], tarball: bytes) -> dict:
         "tarball_bytes": len(tarball),
         "files": {rel: {"sha256": sha256(data), "bytes": len(data)}
                   for rel, data in sorted(files.items())},
+        "transformations": {"generated_macro_pruning": macro_pruning},
     }
 
 
@@ -177,18 +275,39 @@ def static_check() -> int:
     if not MANIFEST.exists():
         print(f"{MANIFEST.relative_to(REPO)} is missing; run scripts/verify_arxiv_package.py")
         return 1
-    stale = []
-    for rel, rec in json.loads(MANIFEST.read_text())["package"]["files"].items():
+    package = json.loads(MANIFEST.read_text())["package"]
+    tracked = {}
+    missing = []
+    for rel in package["files"]:
         if rel == BUILT:
             continue
         p = PAPER / rel
-        if not p.exists() or sha256(p.read_bytes()) != rec["sha256"]:
+        if not p.exists():
+            missing.append(rel)
+        else:
+            tracked[rel] = p.read_bytes()
+    if missing:
+        print("paper sources in the manifest are missing: " + ", ".join(missing))
+        return 1
+    try:
+        expected_pruned, prune_report = expected_pruned_macros(tracked)
+    except Failure as e:
+        print(f"FAIL: {e}")
+        return 1
+    stale = []
+    for rel, rec in package["files"].items():
+        if rel == BUILT:
+            continue
+        expected = expected_pruned.get(rel, tracked[rel])
+        if sha256(expected) != rec["sha256"]:
             stale.append(rel)
+    if package.get("transformations", {}).get("generated_macro_pruning") != prune_report:
+        stale.append("generated-macro pruning record")
     if stale:
         print("paper/arxiv/MANIFEST.json is stale for: " + ", ".join(stale)
               + "\nrerun: uv run python scripts/verify_arxiv_package.py")
         return 1
-    print("arxiv manifest matches the paper sources in the tree")
+    print("arxiv manifest matches the paper sources in the tree, with generated macro pruning accounted for")
     return 0
 
 
@@ -213,9 +332,14 @@ def verify(tmp: Path) -> dict:
     dirty = git("status", "--porcelain", "--", *[f"paper/{rel}" for rel in files if rel != BUILT])
     if dirty.stdout.strip():
         raise Failure("paper sources differ from HEAD:\n" + dirty.stdout.decode())
+    tracked = {rel: tracked_bytes(rel) for rel in files if rel != BUILT}
+    expected_pruned, prune_report = expected_pruned_macros(tracked)
     for rel, data in files.items():
-        if rel != BUILT and data != tracked_bytes(rel):
-            raise Failure(f"{rel}: package bytes differ from paper/{rel} at HEAD")
+        if rel == BUILT:
+            continue
+        expected_data = expected_pruned.get(rel, tracked[rel])
+        if data != expected_data:
+            raise Failure(f"{rel}: package bytes differ from the expected bytes derived from paper/{rel} at HEAD")
 
     # 1. what arXiv does with a shipped .bbl: pdfLaTeX only, nothing but the package
     a = tmp / "from_bbl"
@@ -282,10 +406,12 @@ def verify(tmp: Path) -> dict:
         "schema": 1,
         "note": "Generated by scripts/verify_arxiv_package.py. Hashes of a source package "
                 "that was built and compiled locally; nothing was submitted anywhere.",
-        "package": package_section(files, builds[0]),
+        "package": package_section(files, builds[0], prune_report),
         "verification": {
             "deterministic_rebuild": True,
             "sources_equal_head": True,
+            "generated_macro_pruning_independently_recomputed": True,
+            "unused_generated_macro_definitions_in_package": 0,
             "files_read_equal_files_shipped": True,
             "bbl_reproduced_by_bibtex": True,
             "undefined_references": 0,

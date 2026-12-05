@@ -15972,3 +15972,136 @@ the archive commit makes wave 13 the open wave again (D190's clause).
 Reverting the re-run rule makes `final_head_evidence.py` refuse the wave-13
 run again, and D157 then lets wave 13 not be archived. Any reversal changes
 files outside `results/ci/` and so restarts the D107 order.
+
+## D212 (wave-15 lane `revenue-field-owner-decision-package-deepening`) — POST HOC: the execution package of the revenue-field owner decision is deepened into a generated artifact: the exact freshness closure of the files the D136 draft edits measured by scanning every tracked file at HEAD, the D136 pinned-by list checked against that scan, the rollback and patch-ordering of every option rehearsed on scratch copies, the sensitivity of the unresolved H5 wording computed from the committed rows, and the ordered implementation transcripts of the adopting options generated and not executed; nothing is adopted, rebuilt or decided (2026-12-05)
+
+**Status.** Post hoc, exploratory, not registered. No registered number,
+committed row, frozen file, sealed input or protocol-hashed file changes. No
+file under `src/` changes. Nothing is adopted or decided about the two
+revenue figures: no owner decision is written, `migration/revenue_field_draft/OWNER_DECISION.json`
+does not exist, and the decision in force remains the D197 one, which this
+lane's build executes again and reports. No artifact outside this lane's own
+two files is rebuilt: the implementation transcripts name every rebuild step
+and run none of them. No provider and no network was called. Nothing was
+tagged, uploaded, deposited, submitted or opened as a pull request. The
+number is the lane's; the integration may renumber it. The generated files
+name this lane, and a renumbering moves only this entry and the row of
+`scripts/lane_check_tier.py`. Figures are not repeated here; they are in
+`docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, which the script writes.
+
+**What was open.** D136 put the revenue-field choice to the owner and listed
+what each option touches; D161, D173 and D197 measured the lineage,
+rehearsed the migration as commits and executed the decision in force. What
+none of them states exactly is the execution package itself, in four parts.
+First, *freshness*: which committed files pin a hash of a file the draft
+edits was the list D136 wrote by analysis, not a scan, and an adoption would
+invalidate all of them at once while no list said in which order they would
+have to be rebuilt, or by which target. Second, *the freshness of the draft
+itself*: a draft patch that no longer applies at HEAD is not an executable
+option, and nothing checked forward application, reverse application and
+patch ordering at HEAD. Third, *the unresolved H5 wording*: the wave-14
+verifier's non-blocking finding 2 records that the paper and the blog still
+say "not cheaper" for a contrast whose field is `not_resolved`; whether the
+revenue-field choice interacts with that debt — could move those readings,
+or would have to be sequenced against their correction — was not computed.
+Fourth, *implementation rehearsal*: the ordered transcript of an adoption,
+from the owner decision entry through the patches to the ordered rebuilds,
+existed as prose adoption steps in D136 but not as a generated, checked
+sequence.
+
+**What was done.** One script, `scripts/revenue_field_execution_deepening.py`,
+writing `results/revenue_field_execution/execution.json` and
+`docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`; one test file; two make
+targets (`revenue-field-execution`, `revenue-field-execution-check`); two
+rows of the D202 table. The build runs in seconds, calls nothing external
+and rebuilds nothing.
+
+1. *The freshness closure is measured, not listed.* Every tracked file is
+   scanned for the sha256 of each file the draft edits — full hash, and the
+   first twelve characters as prose prints them. The scan is of what
+   `git ls-files` names, never of what `ls` finds. Two exclusions, stated in
+   the report: `results/ci/`, whose records the closing order writes after
+   every lane check has run, so a census that counted them could not be
+   current at a closed head (the argument of D205 applied to this scan), and
+   the report and document of this lane themselves, which print the short
+   hashes they report. Second-order dependents — files that pin a
+   first-order pinner — are computed one level up and the closure is stated
+   exact for those two levels and no deeper. Measured at this head: the list
+   D136 wrote is still exact outside the decision package itself, which pins
+   the hashes in its own `inputs_sha256` by design. Each pinner is tied to
+   the make target that rebuilds it, read from the Makefile by target
+   blocks, or to the script that names it when no target does; some pinners
+   have no target and some have neither, and the report says which.
+2. *The draft is rehearsed at HEAD.* Each adopting option's patches are
+   applied, in the package's order, to a scratch copy of exactly the files
+   they touch — `git apply` outside a repository, no clone, no build — and
+   reversed in the opposite order. Measured for B, W and C: the forward
+   application applies, the reverse applies, the bytes after the reversal
+   are the bytes before, and nothing the mechanism creates survives the
+   reversal. The ordering bites as it must: a defaults patch without the
+   mechanism does not apply, because it edits the file the mechanism
+   creates. This is weaker than the whole-tree rehearsals of D161 and D173
+   and does not repeat them; it is the check that the draft is still
+   executable at the head it sits on, which those lanes did not keep
+   current.
+3. *H5 is invariant to the choice, computed.* The rows whose loss moves on
+   the other field are all in pool `v22`, arms `file_as_is` and
+   `flag_everything`. The cells every H5 reading is computed on use the
+   arms of the agent and the rules floor. The overlap is empty: zero moved
+   rows sit in any H5 cell, so the choice can neither resolve the
+   `not_resolved` readings nor make the wording debt worse, and the
+   correction of that wording belongs in no adoption's execution order.
+   Where the choice binds at all, the largest relative movement of a moved
+   cell is small against the cell's summed loss; the report prints it. This
+   does not
+   correct the wording of the paper or the blog — finding 2 of the wave-14
+   report is another lane's or the integration's — and it does not excuse
+   it either; it states that the two debts are independent.
+4. *The transcripts are generated, not executed.* For each adopting option:
+   the owner decision entry and the decision file, the frozen-gate
+   authorization, the patches in order, the gate test, the rebuild of every
+   first-order pinner in an order in which no artifact is rebuilt before an
+   artifact it pins, and the replacement of the D197 no-adoption package,
+   which refuses every tree on which a draft file is applied. K has no
+   transcript: it is the state of the tree.
+
+**What this does not do.** It decides nothing and recommends nothing; the
+report carries `decided: false` and `applied_to_this_tree: false`. No
+artifact is rebuilt, so the freshness closure is a measurement of what an
+adoption would invalidate, not a plan that was carried out. The closure is
+exact for two levels of pinning at HEAD; deeper levels are not computed. The
+rollback rehearsal is of copies of the files each patch touches, not of a
+clone. Which figure the statute means is a legal judgment not made here.
+
+**The wave-14 verifier's non-blocking finding 1, measured and left open.**
+`make revenue-field-lineage-check` and `make revenue-field-rehearsal-check`
+were stale at the wave-14 final head. The lineage build was run once on
+this lane head as a measurement and not committed: against the committed
+report the only key that differs is the census count of files read, higher
+by the row files the wave-14 lanes added — no measurement, verdict, filing
+figure or rollback row of the report moves. The staleness is therefore the
+census class D205 names and nothing worse; it is also exactly the class
+this entry's closure makes exact. The rebuilt files were restored because
+committing them would stale the D197 report, whose inputs pin the lineage
+report, the cascade would then require the deepening build in the worker
+phase, and both artifacts go stale again the moment a sibling lane adds a
+row file: the rebuild belongs to the integration, immediately before the
+closure, when the tree has stopped moving. The migration rehearsal was not
+run at all: it emits and prices every registered clean world on several
+scratch trees, which is the multi-clone reproduction a worker phase does
+not run. Whether the two checks are rebuilt before the wave-15 closure or
+re-tiered is the integration's choice; the artifacts here are as the
+wave-14 head left them, and the suite-tier census check of D197 passes on
+this tree as it did there.
+
+**Placement.** `revenue-field-execution-check` is a census of the tracked
+tree and goes stale when a lane adds a file that pins a hash of an edited
+file; the repair is `make revenue-field-execution`, seconds. It is placed in
+the suite tier of the D202 table with the same reasoning as D205's census
+check, and its probe opens nothing under `results/ci/`.
+
+Reversal clause: revert the commit of this entry. The two generated files,
+the script, the test file, the Makefile targets, the probe row and the two
+rows of the D202 table go with it; no other artifact, committed row or
+frozen file is touched, and the decision in force does not move, because
+nothing in this entry moved it.

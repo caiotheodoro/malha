@@ -160,6 +160,12 @@
     "where": "drop_added_refs",
     "kind": "ref_write",
     "declared": "deletes the made-up integrated-head branches of the scratch repository again"
+   },
+   {
+    "file": "scripts/v3x_seed521_owner_readiness.py",
+    "where": "scrub_integrated_refs",
+    "kind": "ref_write",
+    "declared": "deletes inherited integrated-head refs inside the scratch clone the readiness walk has just initialised under a temporary directory; that repository has no remote"
    }
   ],
   "undeclared": 0

@@ -32,8 +32,8 @@
         "sha256": "2a895448321d45b6b1efa4b3358d7be8dd3df8fc6045ac16b86bc0765a475e33"
       },
       "malha.tex": {
-        "bytes": 168049,
-        "sha256": "dea5a9aae5347dd3b6a857c4eb43d3fa7baf73ae98c8cb1a2d2197245f0bcea3"
+        "bytes": 168444,
+        "sha256": "08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"
       },
       "refs.bib": {
         "bytes": 4364,
@@ -53,7 +53,7 @@
       },
       "tables/provenance_macros.tex": {
         "bytes": 1441,
-        "sha256": "aad3b5c3d89bbb0897b91443126fe5306ecb8176a0aa98ff3b7ced31853a9182"
+        "sha256": "42d9d9bf2515a2c56628c67d3da520bd8fa3ddbddc66a0b778b375f6efc682cf"
       },
       "tables/provenance_tags.tex": {
         "bytes": 670,
@@ -245,8 +245,8 @@
       }
     },
     "main": "malha.tex",
-    "tarball_bytes": 282400,
-    "tarball_sha256": "e3594e823e41c5e2c2195e40f9dedaf228277d0287278696ba089d5693a4f393",
+    "tarball_bytes": 282470,
+    "tarball_sha256": "03efce9aab4a38fd7c05da667c3c6df4826f7e5391b9f16c81f887660cd3bcc5",
     "transformations": {
       "generated_macro_pruning": {
         "defined": 526,
@@ -275,8 +275,8 @@
             "defined": 11,
             "pruned": 1,
             "retained": 10,
-            "sha256_after": "aad3b5c3d89bbb0897b91443126fe5306ecb8176a0aa98ff3b7ced31853a9182",
-            "sha256_before": "74d6544d6d5188971ad9b3d7cade3f68fd3694cea82774d2e889e3934232bf98"
+            "sha256_after": "42d9d9bf2515a2c56628c67d3da520bd8fa3ddbddc66a0b778b375f6efc682cf",
+            "sha256_before": "061284d464928bf9b595685eb89c4e1a220d102e924d09270b09971b1aa5dcaa"
           },
           "tables/v22_art12_macros.tex": {
             "bytes_after": 756,
@@ -353,7 +353,7 @@
   "schema": 1,
   "verification": {
     "bbl_reproduced_by_bibtex": true,
-    "committed_pdf_sha256": "b50ac2481b8c2a6fe9e9134c32668e8db67ce5f9a6680d045b2a600f9c632a03",
+    "committed_pdf_sha256": "a1a54845afd7c448458486394f3119abfaf7a43cc3a4b84ba6141326472f07c0",
     "committed_pdf_text_equal": true,
     "deterministic_rebuild": true,
     "engines": {

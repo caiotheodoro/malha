@@ -79,6 +79,12 @@ DECLARED_SITES = {
         "repository only, so that the frozen-base tool can list it there",
     ("scripts/revenue_field_migration_rehearsal.py", "drop_added_refs", "ref_write"):
         "deletes the made-up integrated-head branches of the scratch repository again",
+    # wave-15 lane seed521-owner-readiness-drift-repair (D214): the same confinement as
+    # the rehearsal above. The function is called only with `self.dir`, the scratch clone
+    # the readiness walk has just made; it never names this repository.
+    ("scripts/v3x_seed521_owner_readiness.py", "scrub_integrated_refs", "ref_write"):
+        "deletes inherited integrated-head refs inside the scratch clone the readiness walk "
+        "has just initialised under a temporary directory; that repository has no remote",
 }
 STATES = ("not_started", "decision_invalid", "declined", "decided_preflight_pending", "ready_to_push",
           "pushed_records_pending", "pushed_records_migrated", "inconsistent")

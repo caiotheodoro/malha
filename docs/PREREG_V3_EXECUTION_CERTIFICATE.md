@@ -129,7 +129,7 @@ Pack states with no rollback section of their own: `decision_invalid`, `declined
 | `staged_directory_is_not_this_clone` | ok | /tmp/prereg-v3-staged, filled by `stage` |
 | `remote_then_lists_the_recorded_object_and_commit` | ok | what `git ls-remote` must print after a push |
 | `push_verdict_is_quoted_from_the_closure` | ok | owner_waiver_required |
-| `pack_found_no_program_that_sends_or_makes_a_tag` | ok | 4 declared site(s), none a push; read: Makefile, scripts, .github, src |
+| `pack_found_no_program_that_sends_or_makes_a_tag` | ok | 5 declared site(s), none a push; read: Makefile, scripts, .github, src |
 | `pack_forbids_force_tag_making_signing_and_dates` | ok | the pack's list of nevers |
 
 The owner's command as the pack prints it, quoted here for comparison and permitted only by a `push` verdict:
@@ -167,11 +167,11 @@ git -C /tmp/prereg-v3-staged push --porcelain --no-follow-tags https://github.co
 | `results/provenance/prereg_v3_objects.json` | `376a2bcff9ecd62919cab389947eb40e821913dea4fb470d76f18b047333db78` |
 | `results/provenance/prereg_v3_proof.json` | `dd8be7e8c9a046a6e167a2eb182d332a2b988446def922b6535ff6b90d13f471` |
 | `results/provenance/prereg_v3_owner_package.json` | `1fad519d55f05ee289cfe63b522433810c338a7f92b68ecc31f8cc6094e17458` |
-| `results/provenance/prereg_v3_execution_pack.json` | `ebb19d88720933dfd8252394c095b6e8b80f14a153938a1caa829658d5178bd5` |
+| `results/provenance/prereg_v3_execution_pack.json` | `3bed52eb4c8696e0f4eed451334dc3d5f4fed5b77e306169034d1a7822b2a38c` |
 | `results/provenance/tag_audit.json` | `f76fb4a20074c6134f3faa54000a5822e3314de6be7517eafb65d8bcd1eaa06a` |
 | `results/provenance/prereg_v3_owner_preflight.json` | `066a9cb419c496247b952828a5691e77d6ffb87ce4d548d78a329feb3465ca24` |
 | `results/provenance/prereg_v3_owner_postflight.json` | `5ad102a919d50ac140e8c16cc5987c2f7c9ff83df650a67122e03b3ba0d3f8ed` |
 | `results/provenance/prereg_v3_certificate_observation.json` | `0c67ea361191d700a21ac5b4047aea6c6956d17f176299ff0966627e7991be43` |
 | `results/provenance/prereg_v3_owner_decision.json` | not in the tree |
 
-SHA-256 of the certificate's body (canonical JSON without this field): `007feefb2856188a918c57c736155ab94c148f6d6b953f94a02965b74143ea4c`
+SHA-256 of the certificate's body (canonical JSON without this field): `43332ea874ea50ba18bdda2bb95b6c2d174d9c6dc31b726405245e886a8c64d7`

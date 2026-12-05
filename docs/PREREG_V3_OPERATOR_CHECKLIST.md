@@ -175,4 +175,4 @@ Exit code 0 of the table is the records' permission. The gate then asks what no 
 
 50 of 50 negative controls are stopped: 2 of group `decision_file`, 22 of group `moved_tag`, 17 of group `package_mismatch`, 9 of group `reading`. They are listed in `docs/PREREG_V3_OWNER_EXECUTION_PACKET.md`. Each is a fixture in a scratch directory or a stand-in for git's answers; no control ran git against a repository that holds a tag, and none read the remote.
 
-SHA-256 of the packet's body this page was written from: `152f4318f03315ffd3d59eccda94bf32f910724304f2f04286ebc307e27401ca`
+SHA-256 of the packet's body this page was written from: `f9201b27934107c0dbf5b174e5bc6685af4f1010fd773c9aa17f11b6b9a51a1b`

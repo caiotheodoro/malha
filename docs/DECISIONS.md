@@ -17603,3 +17603,97 @@ Makefile targets and the lane-check table rows go with it; the wave-15 ledger,
 outcome, receipts, frozen files, sealed inputs and owner packages are as they
 were. Reverting this entry does not restore the mutable remote ref if it moves,
 and it does not alter the remote.
+## D232 — wave-16 integration: nine lanes merged, entries renumbered in merge order, the slot of `results/ci/` handed from wave 15 to wave 16 in the order D217 prints, and the closing order of wave 16 walked on the merged tree; the head is closed by that walk and not by this entry (2026-12-05)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes.
+Nothing was tagged, uploaded, submitted or opened as a pull request. No
+count is typed here; counts are in the receipts under `results/ci/` and in
+the generated files each lane entry names.
+
+- **Lanes.** Ten were offered. Nine produced pushed checkpoint branches and
+  are merged, each by a merge commit that keeps the lane's commits in
+  history: D223 (machine-checked aggregate coverage of the lane-check
+  table), D224 (current-input local sample container evidence at the wave-15
+  integrated head, still not full-pool evidence), D225 (fixed-point branch
+  refusal ergonomics without relaxing the branch rule), D226 (typed
+  completion evidence for stopped closure rows without rewriting history),
+  D227 (append-only final-head transport pinning and closure-scope
+  rendering), D228 (false-positive adjudication execution automation with no
+  human verdict), D229 (the revenue-field cascade freshness detector),
+  D230 (the seed-521 owner-decision consequence ledger), and D231 (hostile
+  audit of the wave-15 closure and receipts). The lane
+  `h5-semantic-statistical-deepening` produced no branch or checkpoint
+  evidence because its worker session failed; nothing of it is merged.
+- **Renumbering.** Every offered lane numbered its entry D223. The entries
+  are renumbered in merge order as D223 to D231; the first is unchanged. The
+  renumbering is carried consistently into Makefile descriptions, lane-tier
+  rows, scripts, tests, generated artifacts and the generated lane-tier
+  coverage rendering. No gate rule, refusal, evidence boundary or test
+  oracle is weakened.
+- **Where integration edited beyond a lane.** Worker-only rows added by the
+  lanes were given machine-checked justifications under D223's closed
+  taxonomy rather than left unclassified; rows whose checks read
+  `results/ci/` name the closed-head tier they wait for. Lane-tier probes
+  were rerun for every new or changed tier-relevant program. Lane-generated
+  artifacts that embed their decision numbers were rebuilt by their own
+  programs. These are wiring and freshness repairs, not new scientific
+  evidence.
+- **Dependent artifacts.** Because renumbering and integration test edits
+  move declared input pins of the exploratory revenue-field artifacts, the
+  cascade is rebuilt in the order D229 infers: migration rehearsal,
+  decision deepening, execution deepening, then the cascade report. This is
+  freshness maintenance of exploratory artifacts and adopts no revenue-field
+  option. The seed-521 decision-consequence ledger, closure-step semantics,
+  false-positive adjudication automation artifacts, wave-15 audit and
+  final-head transport scope are likewise regenerated only by their own
+  programs where their inputs moved.
+- **The frozen-base record.** D224 had already appended the wave-15
+  integrated head as append-only provenance bookkeeping. Integration keeps
+  that append and verifies the frozen paths directly: no frozen file or
+  sealed result input differs from the wave-15 integrated head. The append
+  itself neither closes nor validates anything.
+- **The slot.** The hosted run of the wave-15 pushed head is pinned and
+  stored under `results/ci/final_head/w15/` before the archive, including
+  both hosted receipts and the observation. The exact-final-head local
+  export bundle already carried into the tracked store by D227 remains
+  append-only and visible. Wave 15 is archived (`results/ci/w15/`) by
+  `slot_transition.py archive` from the objects of its slot commit, in one
+  commit that changes `results/ci/` only, before any record of wave 16
+  existed. The transition and receipt index are rendered again; the slot
+  gate then correctly refuses the wave-15 receipts left in the slot as
+  moved evidence until wave 16 replaces them. Wave 15's stopped and failed
+  intermediate rows remain in its ledger and outcome; none is hidden or
+  rewritten.
+- **Tests that state which wave is open.** The closure fixed-point,
+  fixed-point-refusal, runbook and slot-transition tests are advanced from
+  wave 15 to wave 16, and their archived-wave expectations gain wave 15.
+  `tests/test_closing_record_pushed_head.py` remains the designed open-wave
+  failure between the archive and the `pushed` step of the next order and
+  is not edited.
+- **What stays as the lanes left it.** `prereg-v3` is not pushed and no
+  owner decision exists. Nothing is uploaded to Hugging Face and nothing is
+  submitted to arXiv. No human false-positive verdict exists. The
+  revenue-field and seed-521 choices are the owner's and nothing is adopted.
+  D224 remains local sample container evidence; no full-pool, hosted or
+  third-party reproduction is claimed. D231's release-metadata wording gap
+  is surfaced and not repaired here because its cascade is a separate owner
+  or later integration choice. No red or stopped intermediate run is
+  removed.
+- **What this entry does not show.** It is written before the order is
+  walked. Whether the head that holds it is closed is what
+  `make closure-fixedpoint-check CLOSURE_WAVE=w16` and
+  `make closure-verify CLOSURE_WAVE=w16` print at that head; a failed walk
+  or a stopped call of the run is a row of `results/ci/walks/w16.jsonl`,
+  and a hosted run that did not end green is in the observation and, for
+  the final head, under `results/ci/run_attempts/` once a later commit
+  stores it.
+
+Reversal clause: revert the merge commits of the lanes in reverse order and
+the commits of this entry; each lane entry carries its own clause. Reverting
+the archive commit makes wave 15 the open wave again (D190's clause).
+Reverting the renumbering repair does not change any lane's content but
+restores the collision it repaired. Any reversal changes files outside
+`results/ci/` and so restarts the D107 order.

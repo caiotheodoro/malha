@@ -15972,3 +15972,78 @@ the archive commit makes wave 13 the open wave again (D190's clause).
 Reverting the re-run rule makes `final_head_evidence.py` refuse the wave-13
 run again, and D157 then lets wave 13 not be archived. Any reversal changes
 files outside `results/ci/` and so restarts the D107 order.
+
+## D212 (wave-15 lane `repro-pool-final-head-container-evidence`) — POST HOC: the container route now starts the exact inspected image id rather than a mutable tag, refuses an unignored extra source file inside the image, separates the sample and full-pool programs and claim boundaries, and has a new local sample receipt whose inputs are the ones the final tree still has; the full-pool container path is implemented and printable as a dry-run but was not run, and no sample is counted as full-pool reproduction (2026-12-05)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No manifest under `results/v22/pool/`, no episode or
+agent output, and no file under `results/ci/` is changed. The worlds
+regenerated here were scratch inside a container and were removed with it;
+no provider was called and no registered number, interval, decision or
+reading changes. Nothing was tagged, uploaded, deposited, submitted or opened
+as a pull request, and no image was pushed to a registry.
+
+- **Why.** The wave-14 verifier's third non-blocking finding: D201's tracked
+  container receipt was local and sample-only, and inputs of the run had
+  changed since the earlier commit it named. The finding also asked that
+  sample evidence never be read as full-pool reproduction.
+- **Exact image and exact tree.** A D201 run used the mutable image tag in
+  `docker create`; a retag between preflight and create would not be the
+  image preflight inspected. New receipts are harness version 2: the run uses
+  the inspected image id, records it in the command, and the checker rejects
+  the mutable tag, a missing image reference, or a different scope or make
+  target. Inside the container, the D201 tracked-file comparison is kept and
+  `git ls-files --others --exclude-standard` must also be empty, so an
+  unignored extra source file is an image refusal rather than invisible
+  untracked content. Ignored toolchain and generated directories remain
+  expected. The D201 receipt is not rewritten or rejected as a historical v1
+  receipt; the checker reads it against the v1 program it records.
+- **Scope cannot be relabelled.** `repro-pool-full-receipt` runs the D193
+  receipt command without `--sample`; the container has distinct sample and
+  full in-container programs whose hashes are recorded. A v2 receipt carries
+  `pool_scope` and a machine-readable `claim`: whether it is full-pool
+  evidence, and that it never extends to a later commit, another machine or
+  a hosted runner. The controls and tests reject sample evidence relabelled
+  `reproduced_full`, a full claim on sample evidence, a rewritten scope, and
+  a claim extended to later commits. `repro-pool-status` now prints the
+  derived full-pool-evidence bit for every record.
+- **What the machine recorded.** The image was built from the implementation
+  commit of this lane with Docker present on this host. The sample was then
+  regenerated inside that exact image without network.
+  `results/repro/pool_env/container_receipt_w15.json` is the receipt: outcome
+  `reproduced_sample`, local, sample scope, every regenerated world matching,
+  with the image id, base digest, Pillow layout reading, in-container git
+  comparison and inner D193 receipt held in the file. Counts and versions are
+  fields of the receipt and are not typed here. The full-pool container
+  command was printed with `plan --full`; that dry-run called no docker,
+  wrote nothing and regenerated nothing. The full pool was not run.
+- **Why this is current-input evidence, not exact final-head evidence.** A
+  tracked receipt cannot name the commit that adds the receipt itself. The
+  receipt names the implementation commit; the commit that adds it changes
+  the receipt, this entry and tests, none of which is an input of the pool
+  run as `repository_problems` enumerates them. `make repro-pool-container-check`
+  therefore reports that no input of the run changed since, while also saying
+  that this is not exact final-head evidence and never extends to a later
+  commit. That distinction is deliberate and is not a loophole for calling
+  the sample a full-pool reproduction.
+- **Aggregate placing.** The new full-receipt and full-plan targets are
+  worker-only rows of D202's table. The strengthened container check and
+  controls remain receipt-tier rows; their probe rows were taken again and
+  open nothing under `results/ci/`. No full-pool target joins an aggregate
+  gate, because it regenerates the pool and takes minutes.
+- **What this does not show.** It is not a hosted run, not a third-party
+  reproduction, not a full-pool reproduction, and not evidence that any
+  other machine can build the image. The apt packages, the uv installer and
+  the Python patch version remain unpinned as D201 recorded. The image is
+  local and in no registry. A future input change makes the receipt earlier
+  evidence again; the check names the changed inputs. The D201 receipt stays
+  in the tree as the earlier sample and its changed-input note is not hidden.
+
+Reversal clause: remove `results/repro/pool_env/container_receipt_w15.json`,
+the full-receipt and full-plan Makefile targets, the harness-version-2 exact
+image, untracked-file, scope and claim checks of `scripts/repro_pool_container.py`,
+the status fields added to `scripts/repro_pool_env.py`, the D212 rows and probe
+rendering of the lane-check table, and the D212 tests and runbook text; restore
+those files from the wave-14 integrated head. Nothing registered depends on
+any of them, and the D201 historical receipt remains as it was.

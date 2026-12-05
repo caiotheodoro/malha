@@ -331,6 +331,27 @@ def test_the_tracked_container_receipt_reads_as_what_it_recorded():
     assert row["outcome"] == r["outcome"]
 
 
+def test_the_w15_container_receipt_is_exact_image_current_input_sample_evidence():
+    """The wave-15 receipt is a stronger local sample: exact image reference,
+    exact in-container source comparison, no input of the run changed at the
+    commit that adds it. It is still not full-pool or exact final-head evidence."""
+    path = ROOT / "results" / "repro" / "pool_env" / "container_receipt_w15.json"
+    r = json.loads(path.read_text())
+    assert not C.receipt_problems(r)
+    assert r["harness_version"] == 2 and r["outcome"] == "reproduced_sample"
+    assert r["pool_scope"] == "sample" and r["claim"]["full_pool_reproduction"] is False
+    assert r["claim"]["extends_to_later_commits"] is False
+    assert r["run"]["image_reference"] == r["image"]["id"]
+    assert r["run"]["image_reference"] in r["run"]["argv"]
+    assert r["image"]["tag"] not in r["run"]["argv"]
+    inside = r["run"]["in_container"]
+    assert inside["untracked_before"] == "" and inside["untracked_exit"] == "0"
+    rep = r["inner_receipt"]["pool_check"]["report"]
+    assert rep["covers_all_selected_slices_in_full"] is False
+    row = {x["file"]: x for x in E.status_rows()}[str(path.relative_to(ROOT))]
+    assert row["scope"] == "sample" and row["counts_as_full_pool_reproduction"] is False
+
+
 def test_the_log_of_the_image_without_fribidi_is_kept_and_is_not_a_receipt():
     log = (ROOT / "results" / "repro" / "pool_env" / "container_trial_no_fribidi.log").read_text()
     assert "not a\n# receipt" in log and "receipt not written: no commit" in log

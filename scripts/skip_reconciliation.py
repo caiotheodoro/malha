@@ -209,6 +209,8 @@ SITES = (
      "pdftotext is not on this machine", "pdftotext_absent"),
     ("tests/test_w13_adversarial_audit.py", "pytestmark", "the audited head is not in this clone",
      "history_absent"),
+    ("tests/test_w14_adversarial_audit.py", "pytestmark", "the audited head is not in this clone",
+     "history_absent"),
     ("tests/test_v3x_migration_check.py", "test_pinned_tests_file_is_for_the_committed_patches",
      "migration/gen3_draft/PINNED_TESTS.json not built", "artifact_not_committed"),
     ("tests/test_v3x_seed521_postanchor.py", "art",

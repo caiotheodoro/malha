@@ -352,6 +352,57 @@ def test_the_w15_container_receipt_is_exact_image_current_input_sample_evidence(
     assert row["scope"] == "sample" and row["counts_as_full_pool_reproduction"] is False
 
 
+W15_INTEGRATED_HEAD = "00df87dc626cf1664900e883d12614b96ff67a0e"
+
+
+def test_the_w16_container_receipt_is_exact_integrated_head_sample_evidence():
+    """The wave-16 refresh names the wave-15 integrated head itself. It is a
+    local sample in the exact image, never full-pool evidence, and not evidence
+    of the later lane or integration head."""
+    path = ROOT / "results" / "repro" / "pool_env" / "container_receipt_w16.json"
+    r = json.loads(path.read_text())
+    assert not C.receipt_problems(r)
+    assert r["git_commit"] == W15_INTEGRATED_HEAD
+    assert r["harness_version"] == 2 and r["outcome"] == "reproduced_sample"
+    assert r["pool_scope"] == "sample" and r["claim"] == C.claim_for("reproduced_sample")
+    assert r["claim"]["scope_of_reproduction"] == "sample"
+    assert r["claim"]["full_pool_reproduction"] is False
+    assert r["claim"]["extends_to_later_commits"] is False
+    assert r["claim"]["hosted_run"] is False
+    assert r["run"]["image_reference"] == r["image"]["id"]
+    assert r["run"]["image_reference"] in r["run"]["argv"]
+    assert r["image"]["tag"] not in r["run"]["argv"]
+    inside = r["run"]["in_container"]
+    assert inside["commit"] == W15_INTEGRATED_HEAD
+    assert inside["tracked_status"] == "" and inside["untracked_before"] == ""
+    rep = r["inner_receipt"]["pool_check"]["report"]
+    assert rep["covers_all_selected_slices_in_full"] is False
+    row = {x["file"]: x for x in E.status_rows()}[str(path.relative_to(ROOT))]
+    assert row["commit"] == W15_INTEGRATED_HEAD
+    assert row["scope"] == "sample" and row["counts_as_full_pool_reproduction"] is False
+
+
+def test_every_tracked_container_receipt_keeps_the_machine_readable_scope_boundary():
+    """The committed claims are machine-readable in both directions: a sample
+    never carries the full-pool bit, and only the full program's outcome may."""
+    rows = {x["file"]: x for x in E.status_rows()}
+    for path in sorted((ROOT / "results" / "repro" / "pool_env").glob("container_receipt*.json")):
+        r = json.loads(path.read_text())
+        assert not C.receipt_problems(r), path.name
+        version = r.get("harness_version", 1)
+        if version == 1:
+            assert r["outcome"] != "reproduced_full", path.name
+            continue
+        assert r["claim"] == C.claim_for(r["outcome"]), path.name
+        assert r["claim"]["scope_of_reproduction"] in ("none", "sample", "full")
+        assert r["claim"]["full_pool_reproduction"] is (r["outcome"] == "reproduced_full")
+        row = rows[str(path.relative_to(ROOT))]
+        assert row["counts_as_full_pool_reproduction"] is (
+            row["scope"] == "full" and row["outcome"] == "reproduced_full")
+        if r["outcome"] == "reproduced_sample":
+            assert row["scope"] == "sample" and row["counts_as_full_pool_reproduction"] is False
+
+
 def test_the_log_of_the_image_without_fribidi_is_kept_and_is_not_a_receipt():
     log = (ROOT / "results" / "repro" / "pool_env" / "container_trial_no_fribidi.log").read_text()
     assert "not a\n# receipt" in log and "receipt not written: no commit" in log
@@ -374,6 +425,7 @@ def test_runbook_makefile_and_container_file_agree_with_the_script():
     assert re.search(r"apt-get install[^\n]*\n\s+libfribidi0", docker)  # Raqm needs it
     assert not re.search(r"apt-get install(?:[^\n]*\\\n)*[^\n]*tesseract", docker)
     assert "repro-pool-full-receipt" in mk
-    assert "container_receipt_w15.json" in book
+    assert "container_receipt_w15.json" in book and "container_receipt_w16.json" in book
     assert "exact inspected image" in book and "never evidence of the whole pool" in book
+    assert "no full-pool container reproduction is claimed" in book
     assert copy.deepcopy(C.LABELS) == tuple(C.want_labels(C.control_state()))

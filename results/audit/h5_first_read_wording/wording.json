@@ -36,7 +36,8 @@
   ]
  },
  "convention": "Delta = EL(a) - EL(b), BRL per world; positive means b (the agent) is cheaper",
- "decision": "D206",
+ "decision": "D212",
+ "extends": "D206",
  "fields": {
   "date_tolerant_floor": {
    "ci95": [
@@ -106,29 +107,98 @@
    "text": "in the 15 without, +43 [-2,005, +2,180]"
   }
  ],
- "finding": "wave-13 verifier, non-blocking 2",
- "lane": "readme-not-resolved-wording-correction",
- "left_as_written": {
-  "files": {
-   "paper/blog.md": {
-    "says_not_cheaper": 1
-   },
-   "paper/malha.tex": {
-    "says_not_cheaper": 2
-   }
-  },
-  "why": "the paper prints the interval beside the words; editing it needs the PDFs and the arXiv manifest rebuilt, which is the integration's. The count is of the words, not a verdict on each place"
+ "finding": "wave-13 verifier, non-blocking 2, left by D206 in the paper and the blog; wave-14 verifier, non-blocking 2",
+ "lane": "paper-blog-not-cheaper-wording-repair",
+ "not_cheaper_occurrences_in_the_paper_and_blog": {
+  "paper/blog.md": 0,
+  "paper/malha.tex": 0
  },
  "not_done": [
   "no registered reading, number or interval changes; no episode is run or rescored",
-  "the paper and the blog are not edited; the PDFs are not rebuilt",
-  "no entry of the decision log is edited"
+  "no entry of the decision log is edited",
+  "nothing is tagged, uploaded, deposited, submitted or opened as a pull request"
  ],
  "not_held_here": [
   "the sentence that opens the README's first screen (`No measured agent beats ...`): it is about both pools and is no single field",
-  "the v2.1 block and the other hypotheses of the v2.2 section"
+  "the v2.1 block and the other hypotheses of the v2.2 section",
+  "uses of a word of direction outside the narrow H5 windows of the paper and the blog, including the registered H5 direction and contrasts that are not these two post-hoc slices"
  ],
- "schema": "malha-h5-first-read-wording/1",
+ "paper_blog": {
+  "clauses": {
+   "blog_date_tolerant_floor": {
+    "clause": "when the floor is given a parser for that date format and rerun, also post hoc, the contrast is not resolved in either direction (-927 [-3,455, +1,190] BRL per world, floor loss minus agent loss; the mean is against the agent and its interval includes zero)",
+    "field": "date_tolerant_floor",
+    "file": "paper/blog.md",
+    "present": true
+   },
+   "blog_without_date_class": {
+    "clause": "with the date-format class set aside (a post hoc reading), the contrast is not resolved in either direction (-927 [-3,455, +1,190] BRL per world, floor loss minus agent loss; the mean is against the agent and its interval includes zero)",
+    "field": "without_date_class",
+    "file": "paper/blog.md",
+    "present": true
+   },
+   "paper_introduction_date_tolerant_floor": {
+    "clause": "against a floor that parses that format, run post hoc, the contrast is not resolved in either direction (\\vphDateTolDelta{} \\vphDateTolCI{}; the mean is against the agent and its interval includes zero)",
+    "field": "date_tolerant_floor",
+    "file": "paper/malha.tex",
+    "present": true
+   },
+   "paper_introduction_without_date_class": {
+    "clause": "without the date-format class the contrast is not resolved in either direction (\\vttHfiveNoSurfDelta{} \\vttHfiveNoSurfCI{}, post hoc; the mean is against the agent and its interval includes zero)",
+    "field": "without_date_class",
+    "file": "paper/malha.tex",
+    "present": true
+   },
+   "paper_results_date_tolerant_floor": {
+    "clause": "for a floor given a parser for that format, the contrast is not resolved in either direction (\\vphDateTolDelta{} \\vphDateTolCI{}, post hoc; the mean is against the agent and its interval includes zero)",
+    "field": "date_tolerant_floor",
+    "file": "paper/malha.tex",
+    "present": true
+   },
+   "paper_results_without_date_class": {
+    "clause": "with the date-format class set aside, the contrast is not resolved in either direction (\\vttHfiveNoSurfDelta{} \\vttHfiveNoSurfCI{}, post hoc; the mean is against the agent and its interval includes zero)",
+    "field": "without_date_class",
+    "file": "paper/malha.tex",
+    "present": true
+   }
+  },
+  "windows": {
+   "blog_v22": {
+    "clauses": [
+     "blog_without_date_class",
+     "blog_date_tolerant_floor"
+    ],
+    "end": "That split is of the mean",
+    "file": "paper/blog.md",
+    "present": true,
+    "start": "with the date-format class set aside",
+    "words_of_direction_outside_a_derived_clause": []
+   },
+   "paper_introduction": {
+    "clauses": [
+     "paper_introduction_without_date_class",
+     "paper_introduction_date_tolerant_floor"
+    ],
+    "end": "The oracle guard of this study failed",
+    "file": "paper/malha.tex",
+    "present": true,
+    "start": "on the semantically reworded classes the agent finds",
+    "words_of_direction_outside_a_derived_clause": []
+   },
+   "paper_results": {
+    "clauses": [
+     "paper_results_without_date_class",
+     "paper_results_date_tolerant_floor"
+    ],
+    "end": "The objection therefore",
+    "file": "paper/malha.tex",
+    "present": true,
+    "start": "classes whose meaning was reworded it finds",
+    "words_of_direction_outside_a_derived_clause": []
+   }
+  }
+ },
+ "schema": "malha-h5-first-read-wording/2",
  "status": "post_hoc",
  "vocabulary": {
   "not_resolved": "the contrast is not resolved in either direction",

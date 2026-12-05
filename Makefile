@@ -658,10 +658,10 @@ w12-adversarial-audit:  ## D199: rebuild the audit of the wave-12 integrated hea
 w12-adversarial-audit-check:  ## D199: write nothing; fails on a conflict marker line the audited head did not hold, on an H5 sentence the artifacts no longer say, and on a record that is not its rendering (also in the test suite)
 	@uv run python scripts/w12_adversarial_audit.py check
 
-h5-first-read-wording:  ## D206 (wave-13 verifier, non-blocking 2): write results/audit/h5_first_read_wording/wording.json, the H5 clauses of the README's first screen and of llms.txt as the decision fields of results/v22/h5_decomposition.json and of the date-floor counterfactual derive them (a not_resolved contrast is worded "not resolved in either direction", never "not cheaper"); reads committed files only
+h5-first-read-wording:  ## D206/D212 (verifier not_resolved wording findings): write results/audit/h5_first_read_wording/wording.json, the H5 clauses of the README's first screen, llms.txt, the paper and the blog as the decision fields of results/v22/h5_decomposition.json and of the date-floor counterfactual derive them (a not_resolved contrast is worded "not resolved in either direction", never "not cheaper"); reads committed files only
 	uv run python scripts/h5_first_read_wording.py build --write
 
-h5-first-read-wording-check:  ## D206: write nothing; fails when a derived clause is absent, when a word of direction stands outside a derived clause in either passage, when the v2.2 line does not carry the figures of the two unresolved slices, or when the record is not current (also in the test suite)
+h5-first-read-wording-check:  ## D206/D212: write nothing; fails when a derived clause is absent, when a word of direction stands outside a derived clause or an anchored paper/blog window, when the v2.2 line does not carry the figures of the two unresolved slices, when a paper/blog interval is not the artifact's, or when the record is not current (also in the test suite)
 	@uv run python scripts/h5_first_read_wording.py check
 
 h5-wording-qualification:  ## D207: rebuild the record of the "date format, not wording" sentences of the paper, the blog, README.md, llms.txt and docs/HANDOFF.md and of what qualifies each (post hoc; fields of the committed H5 split and cross); writes results/audit/h5_wording_qualification/AUDIT.json and AUDIT.md, no network

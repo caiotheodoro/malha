@@ -58,8 +58,8 @@ def test_paper_front_matter_carries_the_post_hoc_reading():
     for m in re.finditer(r"\\vphDateTolDelta", flat):
         window = flat[max(0, m.start() - 1500):m.end() + 300]
         assert "post hoc" in window, window[-200:]
-    assert ("against a floor that parses that format, run post hoc, the registered "
-            "direction is not resolved (\\vphDateTolDelta{}") in flat   # contribution list
+    assert ("against a floor that parses that format, run post hoc, the contrast is not "
+            "resolved in either direction (\\vphDateTolDelta{}") in flat   # contribution list
     assert "H5 is supported as registered" in flat
 
 

@@ -15972,3 +15972,81 @@ the archive commit makes wave 13 the open wave again (D190's clause).
 Reverting the re-run rule makes `final_head_evidence.py` refuse the wave-13
 run again, and D157 then lets wave 13 not be archived. Any reversal changes
 files outside `results/ci/` and so restarts the D107 order.
+
+## D212 (wave-15 lane `paper-blog-not-cheaper-wording-repair`) — POST HOC: the three paper/blog sentences that still said "not cheaper" of a `not_resolved` H5 contrast now say the contrast is not resolved in either direction; the intervals stay beside the wording, the same decision-field vocabulary is anchored in the paper and the blog, and a stray direction in either direction is refused; no registered reading moves (2026-12-05)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v22/` or `results/v2/` changes. No
+episode was run or rescored, no world was built, no provider was called, and no
+registered number, interval, table, macro or reading changes. Nothing was
+tagged, uploaded, deposited, submitted or opened as a pull request, and no step
+of the D107 order is run. No earlier entry of this log is edited. The fields,
+clauses, windows and counts named here are in
+`results/audit/h5_first_read_wording/wording.json` (written by
+`scripts/h5_first_read_wording.py`); no figure is repeated here.
+
+- **Why.** Non-blocking finding 2 of the wave-14 verifier: D206 had corrected
+  the README and `llms.txt` but intentionally left one sentence of
+  `paper/blog.md` and two of `paper/malha.tex` saying "not cheaper" where
+  `contrasts.without_surface_form_class` of `results/v22/h5_decomposition.json`
+  reads `not_resolved`. The mean is against the agent, but the interval includes
+  zero; the project does not overstate against the agent any more than it may
+  overstate for the agent.
+- **The prose.** The two paper passages and the one blog passage now say that
+  the contrast is not resolved in either direction, post hoc, and say beside it
+  which side the mean is on and that the interval includes zero. The measured
+  date-tolerant-floor counterfactual is worded the same way. In the paper the
+  generated point and interval macros remain in the sentence itself; in the
+  blog, which has no macro layer, the point, interval, unit and floor-minus-agent
+  sign convention are printed in the sentence and are held to the committed
+  artifacts by the gate. The registered H5 direction, the false-positive
+  qualifications, the class split, and the D183 qualification are unchanged.
+- **The anchored gate.** `scripts/h5_first_read_wording.py` is schema
+  `malha-h5-first-read-wording/2`. It now derives six exact paper/blog clauses
+  from the same two decision fields: two in the paper's contribution list, two
+  in its v2.2 results reading, and two in the blog. The paper clauses carry the
+  generated interval macros; the blog clauses carry the artifact-formatted
+  interval string. Three narrow windows (paper introduction, paper results,
+  blog v2.2) must retain their anchors; with every derived clause removed, no
+  comparative direction word may remain. While the field is `not_resolved`, the
+  phrases "not cheaper" and "not dearer" are refused anywhere in the paper or
+  the blog. `tests/test_h5_first_read_wording.py` puts the old wording back,
+  writes directions for and against the agent into the windows, moves the
+  decision field, moves a figure, and removes each kind of anchor; each is
+  refused. `tests/test_h5_date_floor_disclosure.py` now asks for the corrected
+  contribution-list sentence rather than the older compressed one.
+- **Rebuilt records.** The wording record, the claim-readability record and its
+  rendering, the lane-check probe row for `h5-first-read-wording-check`, and
+  the lane-check document are rebuilt. `scripts/lane_check_tier.py` now says
+  truthfully that the receipt-tier check reads the paper and the blog as well
+  as the first-read files. Because this entry advances the decision range, the
+  provenance macros are regenerated; the PDFs, the arXiv manifest and the paper
+  preflight report are rebuilt after that as in D207. Nothing is deposited.
+- **Left outside this lane.** `CITATION.cff` and `.zenodo.json` are release
+  metadata rather than the three paper/blog sentences named by the verifier;
+  they are not edited here. The wave-13 adversarial audit is a historical audit
+  of that head and is not rewritten. The gate's windows are deliberately narrow:
+  legitimate directional statements about the registered H5 contrast and about
+  other contrasts outside those windows are not censored. The exact-clause list
+  cannot catch every paraphrase, though the windows catch comparative direction
+  words in the passages they cover. No reviewer read the new wording.
+- **Checked in the lane, and not.** Focused checks only: the H5 wording test
+  file; the H5 qualification, claim-readability, date-floor-disclosure and
+  posthoc-H5-depth test files; `scripts/h5_first_read_wording.py check`;
+  `scripts/h5_wording_qualification.py check`;
+  `scripts/claim_readability_audit.py --check`; `scripts/lane_check_tier.py
+  --check`; ruff on the edited Python files; the lane probe of only
+  `h5-first-read-wording-check`; the PDF/arxiv/preflight rebuilds named above.
+  Not run, by the worker-phase rule: the whole suite, `make validate`, a receipt
+  tier, the closing order, or any multi-clone or dataset mutation check.
+
+Reversal clause: restore the three sentences of `paper/malha.tex` and
+`paper/blog.md` and the assertion of `tests/test_h5_date_floor_disclosure.py`;
+revert `scripts/h5_first_read_wording.py`, `tests/test_h5_first_read_wording.py`,
+the two Makefile target descriptions and the lane-table row to D206's form;
+rebuild the wording record, claim-readability record, lane-check probe and
+document, provenance macros, PDFs, arXiv manifest and preflight report. That
+restores wording the `not_resolved` field does not support and therefore needs
+a dated entry saying why. No registered reading depends on the reversal. Any
+reversal outside `results/ci/` restarts the D107 order.

@@ -1,4 +1,5 @@
-"""The H5 wording of README.md and llms.txt is derived from the decision fields (D206, post hoc).
+"""The H5 wording of README.md, llms.txt, the paper and the blog is derived from the decision fields
+(D206/D212, post hoc).
 
 scripts/h5_first_read_wording.py. Committed files only: no world, no episode, no network, no git.
 """
@@ -20,6 +21,8 @@ SPLIT = json.loads((REPO / hw.H5_SPLIT).read_text())
 FLOOR = json.loads((REPO / hw.DATE_FLOOR).read_text())
 README = (REPO / hw.README).read_text()
 LLMS = (REPO / hw.LLMS).read_text()
+PAPER = (REPO / hw.PAPER).read_text()
+BLOG = (REPO / hw.BLOG).read_text()
 WITHOUT = "without_surface_form_class"
 
 
@@ -40,6 +43,11 @@ def test_the_record_is_current_and_every_rule_holds_here():
     assert all(row["present"] for rows in rec["clauses_held"].values() for row in rows)
     assert all(row["present"] for row in rec["figures_held_in_the_v22_section"])
     assert rec["words_of_direction_outside_a_derived_clause"] == {hw.README: [], hw.LLMS: []}
+    assert all(row["present"] for row in rec["paper_blog"]["clauses"].values())
+    assert all(row["present"] for row in rec["paper_blog"]["windows"].values())
+    assert not [w for row in rec["paper_blog"]["windows"].values()
+                for w in row["words_of_direction_outside_a_derived_clause"]]
+    assert rec["not_cheaper_occurrences_in_the_paper_and_blog"] == {hw.PAPER: 0, hw.BLOG: 0}
     assert rec["wording_replaced"]["in_the_readme_now"] is False
 
 
@@ -53,6 +61,59 @@ def test_the_committed_field_is_not_resolved_and_is_worded_so_in_both_files():
     # the sign of the mean is said beside the reading, from the field, and is not the reading
     side = "against" if c["point"] < 0 else "for"
     assert f"the mean is {side} the agent and its interval includes zero" in _clause(hw.README, "without_date_class")
+
+
+def test_the_paper_and_blog_clauses_are_the_derived_ones_and_carry_the_intervals():
+    rows = hw.paper_blog_clauses(SPLIT, FLOOR)
+    texts = {hw.PAPER: hw.canon(PAPER), hw.BLOG: hw.canon(BLOG)}
+    assert len(rows) == 6
+    for key, row in rows.items():
+        assert hw.VOCABULARY["not_resolved"] in row["clause"], key
+        assert hw.canon(row["clause"]) in texts[row["file"]], key
+        assert "post hoc" in row["clause"], key
+    for key in ("paper_introduction_without_date_class", "paper_results_without_date_class"):
+        assert r"\vttHfiveNoSurfDelta{} \vttHfiveNoSurfCI{}" in rows[key]["clause"]
+    for key in ("paper_introduction_date_tolerant_floor", "paper_results_date_tolerant_floor"):
+        assert r"\vphDateTolDelta{} \vphDateTolCI{}" in rows[key]["clause"]
+    for key in ("blog_without_date_class", "blog_date_tolerant_floor"):
+        field = rows[key]["field"]
+        c = hw.fields(SPLIT, FLOOR)[field]
+        assert hw.blog_interval(c) in rows[key]["clause"]
+        assert hw.blog_interval(c) in BLOG
+
+
+@pytest.mark.parametrize("phrase", ["the floor is cheaper", "the agent is cheaper", "not cheaper",
+                                    "not dearer", "the floor wins", "the agent is behind"])
+def test_neither_direction_can_be_written_in_the_paper_or_blog_windows(phrase):
+    """Overstating against the agent and overstating for it are refused alike there too."""
+    for name, text in ((hw.PAPER, PAPER), (hw.BLOG, BLOG)):
+        mutated = text.replace(hw.VOCABULARY["not_resolved"], phrase, 1)
+        assert mutated != text
+        pair = (mutated, BLOG) if name == hw.PAPER else (PAPER, mutated)
+        bad = hw.paper_blog_problems(*pair, SPLIT, FLOOR)
+        assert any(b.startswith(name) and "anchored H5 clause" in b for b in bad), bad
+        assert any(b.startswith(name) and ("gives a direction outside" in b or "where the field is not_resolved" in b)
+                   for b in bad), bad
+
+
+def test_the_paper_and_blog_clauses_move_with_the_decision_and_the_figures():
+    s = _split("supported_direction", 900.0, [100.0, 1700.0])
+    bad = hw.paper_blog_problems(PAPER, BLOG, s, FLOOR)
+    assert any("paper_introduction_without_date_class" in b or "the anchored H5 clause" in b for b in bad), bad
+    assert any(hw.BLOG in b and "anchored H5 clause" in b for b in bad), bad
+    s = copy.deepcopy(SPLIT)
+    s["contrasts"][WITHOUT]["point"] += 1.0
+    assert any(hw.BLOG in b and "anchored H5 clause" in b
+               for b in hw.paper_blog_problems(PAPER, BLOG, s, FLOOR))
+
+
+def test_a_missing_paper_or_blog_anchor_fails_instead_of_passing_unread():
+    paper = PAPER.replace("on the semantically reworded\n  classes the agent finds", "on the classes the agent finds", 1)
+    assert any("paper_introduction" in b and "missing its start or end" in b
+               for b in hw.paper_blog_problems(paper, BLOG, SPLIT, FLOOR))
+    blog = BLOG.replace("That split is of the mean", "That reading is of the mean", 1)
+    assert any("blog_v22" in b and "missing its start or end" in b
+               for b in hw.paper_blog_problems(PAPER, blog, SPLIT, FLOOR))
 
 
 def test_the_wording_of_d199_is_refused_while_the_field_is_not_resolved():
@@ -143,13 +204,13 @@ def test_a_passage_without_its_anchors_fails_instead_of_passing_unread():
     assert any(b.startswith(hw.LLMS) and "no H5 passage" in b for b in bad)
 
 
-def test_the_record_counts_the_places_left_as_written_and_edits_none():
+def test_the_record_holds_the_repaired_paper_and_blog_census():
     rec = json.loads((REPO / hw.RECORD).read_text())
-    left = rec["left_as_written"]["files"]
-    assert sorted(left) == sorted(hw.LEFT_AS_WRITTEN)
-    for rel, row in left.items():
-        assert row["says_not_cheaper"] == hw.flat((REPO / rel).read_text()).count("not cheaper")
-    assert rec["status"] == "post_hoc"
+    assert sorted(rec["paper_blog"]["clauses"]) == sorted(hw.paper_blog_clauses(SPLIT, FLOOR))
+    assert sorted(rec["paper_blog"]["windows"]) == sorted(hw.PB_WINDOWS)
+    assert rec["not_cheaper_occurrences_in_the_paper_and_blog"] == {
+        rel: hw.canon((REPO / rel).read_text()).count("not cheaper") for rel in hw.PAPER_BLOG}
+    assert rec["status"] == "post_hoc" and rec["extends"] == "D206"
 
 
 def test_the_audit_of_d199_holds_the_same_sentence():

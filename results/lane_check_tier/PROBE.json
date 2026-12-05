@@ -1,5 +1,5 @@
 {
-  "commit": "572a1f82e760bcb44c382dadf8f9ce9c06933316",
+  "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,9 +7,17 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "results/revenue_field_deepening/deepening.json"
+    "docs/CLAIM_READABILITY_AUDIT.md",
+    "paper/blog.md",
+    "paper/malha.tex",
+    "results/audit/claim_readability/claim_readability.json",
+    "results/audit/h5_first_read_wording/wording.json",
+    "scripts/h5_first_read_wording.py",
+    "tests/test_h5_first_read_wording.py"
   ],
+  "rows_probed_at": {
+    "h5-first-read-wording-check": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+  },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
     {
@@ -505,7 +513,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/h5_first_read_wording.py": "02e6cc9592579e631fcb095b1da6c30fc670355c"
+        "scripts/h5_first_read_wording.py": "7b9c882f0f141522a13796ef7cdd39c17f063642"
       },
       "target": "h5-first-read-wording-check"
     },

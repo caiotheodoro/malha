@@ -33,15 +33,15 @@ From `results/v2/analysis.json` (profile `neutral_r250`; `ocr_rules_book4` again
 |---|---|---|
 | `paper/blog.md:13` | `ocr_minus_agent_v2_vlm+glm-flash / noisy_scan` | yes |
 | `paper/blog.md:15` | `book4_minus_agent_v2_vlm+glm-flash / clean`, `book4_minus_agent_v2_vlm+glm-flash / mild_scan` | yes |
-| `paper/malha.tex:487` | interval in the paragraph | yes |
-| `paper/malha.tex:487` | interval in the paragraph | yes |
-| `paper/malha.tex:517` | interval in the paragraph | yes |
-| `paper/malha.tex:807` | `ocr_minus_agent_v2_vlm+glm-flash / noisy_scan` | yes |
-| `paper/malha.tex:807` | interval in the paragraph | yes |
-| `paper/malha.tex:853` | `book4_minus_agent_v2_vlm+glm-flash / clean`, `book4_minus_agent_v2_vlm+glm-flash / mild_scan` | yes |
-| `paper/malha.tex:883` | `rules_minus_agent_v1_postd042+glm-flash / clean` | yes |
-| `paper/malha.tex:897` | `ocr_minus_agent_v2_vlm+glm-flash / noisy_scan` | yes |
-| `paper/malha.tex:2252` | `rules_minus_qwen3-8b-v2-grpo / clean` | yes |
+| `paper/malha.tex:489` | interval in the paragraph | yes |
+| `paper/malha.tex:489` | interval in the paragraph | yes |
+| `paper/malha.tex:519` | interval in the paragraph | yes |
+| `paper/malha.tex:809` | `ocr_minus_agent_v2_vlm+glm-flash / noisy_scan` | yes |
+| `paper/malha.tex:809` | interval in the paragraph | yes |
+| `paper/malha.tex:855` | `book4_minus_agent_v2_vlm+glm-flash / clean`, `book4_minus_agent_v2_vlm+glm-flash / mild_scan` | yes |
+| `paper/malha.tex:885` | `rules_minus_agent_v1_postd042+glm-flash / clean` | yes |
+| `paper/malha.tex:899` | `ocr_minus_agent_v2_vlm+glm-flash / noisy_scan` | yes |
+| `paper/malha.tex:2257` | `rules_minus_qwen3-8b-v2-grpo / clean` | yes |
 
 ## Paragraphs that state the withdrawn pixel reading
 
@@ -52,9 +52,9 @@ From `results/v2/analysis.json` (profile `neutral_r250`; `ocr_rules_book4` again
 | `paper/blog.md:25` | yes |
 | `paper/malha.tex:173` | yes |
 | `paper/malha.tex:249` | yes |
-| `paper/malha.tex:707` | yes |
-| `paper/malha.tex:897` | yes |
-| `paper/malha.tex:1318` | yes |
+| `paper/malha.tex:709` | yes |
+| `paper/malha.tex:899` | yes |
+| `paper/malha.tex:1320` | yes |
 
 ## Typed figures of the v2.1 results section
 
@@ -66,51 +66,51 @@ Rows and columns are counted in the generated file; a caption with no status wor
 
 | line | label | source | rows | columns | scaled or rotated | caption words | status word |
 |---|---|---|---|---|---|---|---|
-| 438 | `fig:pipeline` | `figures/fig1_pipeline` |  |  | no | 102 | (none) |
-| 502 | `tab:headline` | `tables/headline` | 7 | 3 | no | 81 | Post-hoc |
-| 533 | `tab:regime` | `tables/regime` | 4 | 3 | no | 52 | Exploratory |
-| 545 | `fig:regime` | `figures/fig2_regime_map` |  |  | no | 43 | Exploratory |
-| 564 | `tab:slice` | `tables/slice` | 4 | 6 | no | 58 | Exploratory |
-| 624 | `fig:geometry` | `figures/fig3_failure_geometry` |  |  | no | 58 | Exploratory |
-| 897 | `fig:v21crossover` | `figures/fig5_v21_noise_crossover` |  |  | no | 137 | post-hoc |
-| 918 | `tab:v2grid` | `tables/v2_primary_grid` | 19 | 4 | no | 138 | leak |
-| 939 | `tab:v2contrasts` | `tables/v2_contrasts` | 21 | 3 | yes | 42 | Legacy |
-| 950 | `tab:v2sensitivity` | `tables/v2_sensitivity_h1` | 7 | 7 | yes | 72 | Legacy |
-| 974 | `tab:v2scan` | `tables/v2_scan_noise` | 13 | 7 | no | 78 | Legacy |
-| 990 | `tab:v2costs` | `tables/v2_api_costs` | 17 | 7 | yes | 64 | (none) |
-| 1056 | `tab:v22design` | `tables/v22_design` | 5 | 9 | no | 30 | (none) |
-| 1080 | `tab:v22inventory` | `tables/v22_scan_inventory` | 9 | 5 | no | 11 | (none) |
-| 1100 | `tab:v22grid` | `tables/v22_primary_grid` | 16 | 7 | no | 21 | Exploratory |
-| 1108 | `tab:v22contrasts` | `tables/v22_contrasts` | 27 | 8 | yes | 10 | exploratory |
-| 1117 | `fig:v22ladder` | `figures/fig6_v22_ladder` |  |  | no | 17 | exploratory |
-| 1130 | `tab:v22perworld` | `tables/v22_perworld` | 15 | 7 | no | 47 | Exploratory |
-| 1265 | `tab:v22taxbase` | `tables/v22_posthoc_tax_base` | 8 | 7 | yes | 100 | Post hoc |
-| 1342 | `tab:v22replication` | `tables/v22_replication` | 6 | 5 | no | 53 | Legacy |
-| 1361 | `tab:v22legacy` | `tables/v22_legacy_new_arms` | 10 | 7 | no | 11 | legacy |
-| 1507 | `tab:v22datefloor` | `tables/v22_posthoc_date_floor` | 12 | 6 | no | 50 | Post hoc |
-| 1559 | `tab:v22positional` | `tables/v22_posthoc_positional` | 12 | 8 | no | 69 | Post hoc |
-| 1670 | `tab:v22h5classes` | `tables/v22_h5_classes` | 13 | 11 | no | 74 | exploratory |
-| 1683 | `tab:v22h5contrasts` | `tables/v22_h5_contrasts` | 13 | 5 | no | 36 | post hoc |
-| 1692 | `tab:v22subtle` | `tables/v22_subtle` | 46 | 9 | no | 43 | exploratory |
-| 1708 | `tab:v22frontier` | `tables/v22_frontier` | 4 | 6 | no | 9 | exploratory |
-| 2078 | `tab:provtags` | `tables/provenance_tags` | 5 | 7 | no | 28 | (none) |
-| 2294 | `tab:qwen_eval` | `tables/qwen_eval` | 7 | 5 | no | 52 | Diagnostic |
-| 2326 | `fig:collapse` | `figures/fig4_collapse` |  |  | no | 55 | Diagnostic |
-| 2350 | `tab:taxonomy` | `tables/taxonomy` | 20 | 4 | no | 60 | (none) |
-| 2384 | `tab:v22scan` | `tables/v22_scan_noise` | 46 | 6 | no | 8 | exploratory |
-| 2396 | `tab:v22strict` | `tables/v22_strict_citation` | 46 | 6 | no | 6 | exploratory |
-| 2405 | `tab:v22costs` | `tables/v22_api_costs` | 14 | 8 | no | 4 | (none) |
-| 2422 | `tab:v22floormatrix` | `tables/v22_floor_matrix` | 13 | 5 | yes | 37 | Post hoc |
-| 2433 | `tab:v22completeness` | `tables/v22_completeness` | 18 | 7 | no | 17 | (none) |
-| 2442 | `tab:v22floormatrixsubtle` | `tables/v22_floor_matrix_subtle` | 11 | 3 | no | 24 | post hoc |
-| 2452 | `tab:v22h5texture` | `tables/v22_h5_texture_fp` | 34 | 10 | no | 54 | post hoc |
-| 2464 | `tab:v22costdetail` | `tables/v22_cost_detail` | 22 | 11 | yes | 35 | Post hoc |
-| 2474 | `tab:v22fpcells` | `tables/v22_fp_audit_cells` | 7 | 14 | yes | 105 | Post hoc |
-| 2490 | `tab:v22fpbound` | `tables/v22_fp_audit_bound` | 5 | 8 | yes | 92 | Post hoc |
-| 2505 | `tab:v22robust` | `tables/v22_posthoc_robustness` | 7 | 9 | yes | 88 | Post hoc |
-| 2519 | `tab:v22texturesens` | `tables/v22_texture_fp_sensitivity` | 21 | 6 | no | 47 | Post hoc |
-| 2530 | `tab:v22h5ledger` | `tables/v22_h5_depth_ledger` | 8 | 11 | yes | 96 | Post hoc |
-| 2545 | `tab:v22h5swap` | `tables/v22_h5_depth_swap` | 17 | 6 | no | 86 | Post hoc |
+| 440 | `fig:pipeline` | `figures/fig1_pipeline` |  |  | no | 102 | (none) |
+| 504 | `tab:headline` | `tables/headline` | 7 | 3 | no | 81 | Post-hoc |
+| 535 | `tab:regime` | `tables/regime` | 4 | 3 | no | 52 | Exploratory |
+| 547 | `fig:regime` | `figures/fig2_regime_map` |  |  | no | 43 | Exploratory |
+| 566 | `tab:slice` | `tables/slice` | 4 | 6 | no | 58 | Exploratory |
+| 626 | `fig:geometry` | `figures/fig3_failure_geometry` |  |  | no | 58 | Exploratory |
+| 899 | `fig:v21crossover` | `figures/fig5_v21_noise_crossover` |  |  | no | 137 | post-hoc |
+| 920 | `tab:v2grid` | `tables/v2_primary_grid` | 19 | 4 | no | 138 | leak |
+| 941 | `tab:v2contrasts` | `tables/v2_contrasts` | 21 | 3 | yes | 42 | Legacy |
+| 952 | `tab:v2sensitivity` | `tables/v2_sensitivity_h1` | 7 | 7 | yes | 72 | Legacy |
+| 976 | `tab:v2scan` | `tables/v2_scan_noise` | 13 | 7 | no | 78 | Legacy |
+| 992 | `tab:v2costs` | `tables/v2_api_costs` | 17 | 7 | yes | 64 | (none) |
+| 1058 | `tab:v22design` | `tables/v22_design` | 5 | 9 | no | 30 | (none) |
+| 1082 | `tab:v22inventory` | `tables/v22_scan_inventory` | 9 | 5 | no | 11 | (none) |
+| 1102 | `tab:v22grid` | `tables/v22_primary_grid` | 16 | 7 | no | 21 | Exploratory |
+| 1110 | `tab:v22contrasts` | `tables/v22_contrasts` | 27 | 8 | yes | 10 | exploratory |
+| 1119 | `fig:v22ladder` | `figures/fig6_v22_ladder` |  |  | no | 17 | exploratory |
+| 1132 | `tab:v22perworld` | `tables/v22_perworld` | 15 | 7 | no | 47 | Exploratory |
+| 1267 | `tab:v22taxbase` | `tables/v22_posthoc_tax_base` | 8 | 7 | yes | 100 | Post hoc |
+| 1344 | `tab:v22replication` | `tables/v22_replication` | 6 | 5 | no | 53 | Legacy |
+| 1363 | `tab:v22legacy` | `tables/v22_legacy_new_arms` | 10 | 7 | no | 11 | legacy |
+| 1509 | `tab:v22datefloor` | `tables/v22_posthoc_date_floor` | 12 | 6 | no | 50 | Post hoc |
+| 1561 | `tab:v22positional` | `tables/v22_posthoc_positional` | 12 | 8 | no | 69 | Post hoc |
+| 1672 | `tab:v22h5classes` | `tables/v22_h5_classes` | 13 | 11 | no | 74 | exploratory |
+| 1685 | `tab:v22h5contrasts` | `tables/v22_h5_contrasts` | 13 | 5 | no | 36 | post hoc |
+| 1694 | `tab:v22subtle` | `tables/v22_subtle` | 46 | 9 | no | 43 | exploratory |
+| 1710 | `tab:v22frontier` | `tables/v22_frontier` | 4 | 6 | no | 9 | exploratory |
+| 2083 | `tab:provtags` | `tables/provenance_tags` | 5 | 7 | no | 28 | (none) |
+| 2299 | `tab:qwen_eval` | `tables/qwen_eval` | 7 | 5 | no | 52 | Diagnostic |
+| 2331 | `fig:collapse` | `figures/fig4_collapse` |  |  | no | 55 | Diagnostic |
+| 2355 | `tab:taxonomy` | `tables/taxonomy` | 20 | 4 | no | 60 | (none) |
+| 2389 | `tab:v22scan` | `tables/v22_scan_noise` | 46 | 6 | no | 8 | exploratory |
+| 2401 | `tab:v22strict` | `tables/v22_strict_citation` | 46 | 6 | no | 6 | exploratory |
+| 2410 | `tab:v22costs` | `tables/v22_api_costs` | 14 | 8 | no | 4 | (none) |
+| 2427 | `tab:v22floormatrix` | `tables/v22_floor_matrix` | 13 | 5 | yes | 37 | Post hoc |
+| 2438 | `tab:v22completeness` | `tables/v22_completeness` | 18 | 7 | no | 17 | (none) |
+| 2447 | `tab:v22floormatrixsubtle` | `tables/v22_floor_matrix_subtle` | 11 | 3 | no | 24 | post hoc |
+| 2457 | `tab:v22h5texture` | `tables/v22_h5_texture_fp` | 34 | 10 | no | 54 | post hoc |
+| 2469 | `tab:v22costdetail` | `tables/v22_cost_detail` | 22 | 11 | yes | 35 | Post hoc |
+| 2479 | `tab:v22fpcells` | `tables/v22_fp_audit_cells` | 7 | 14 | yes | 105 | Post hoc |
+| 2495 | `tab:v22fpbound` | `tables/v22_fp_audit_bound` | 5 | 8 | yes | 92 | Post hoc |
+| 2510 | `tab:v22robust` | `tables/v22_posthoc_robustness` | 7 | 9 | yes | 88 | Post hoc |
+| 2524 | `tab:v22texturesens` | `tables/v22_texture_fp_sensitivity` | 21 | 6 | no | 47 | Post hoc |
+| 2535 | `tab:v22h5ledger` | `tables/v22_h5_depth_ledger` | 8 | 11 | yes | 96 | Post hoc |
+| 2550 | `tab:v22h5swap` | `tables/v22_h5_depth_swap` | 17 | 6 | no | 86 | Post hoc |
 
 No reading, so no status word asked: `fig:pipeline` (a drawing of the pipeline); `tab:v22design` (the design, from the registration and the pool manifests); `tab:v22inventory` (the scan inventory and the oracle gate of the pool); `tab:v22costs` (measured token cost); `tab:v22completeness` (which cells were run); `tab:v2costs` (measured token cost); `tab:provtags` (the tag audit); `tab:taxonomy` (the taxonomy).
 

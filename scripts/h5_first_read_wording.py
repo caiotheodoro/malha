@@ -25,10 +25,12 @@ not cheaper" nor "the floor is not cheaper". The sign of the mean and the fact t
 interval includes zero are said beside it, from the fields, and are not a reading.
 
 What is typed: the three clauses of VOCABULARY, the words around them, DIRECTION, the
-passage anchors. Every count, sign and decision is read. The paper and the blog are not
-edited (the PDFs and the arXiv manifest would need rebuilding); the record counts the
-places where they still say "not cheaper". Nothing is decided, adopted, tagged or
-uploaded, and no registered reading or number changes.
+passage anchors. Every count, sign, interval and decision is read. D212 extends the same
+rule to the paper and the blog: each unresolved contrast there carries the same derived
+words, with the paper's generated interval macros or the blog's artifact-formatted interval
+beside them, and the anchored H5 windows are refused a stray word of direction in either
+direction. Nothing is decided, adopted, tagged or uploaded, and no registered reading or
+number changes.
 """
 from __future__ import annotations
 
@@ -39,16 +41,19 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D206"            # the lane's number; the integration may renumber
-LANE = "readme-not-resolved-wording-correction"
+DECISION = "D212"            # the lane's number; the integration may renumber
+EXTENDS = "D206"
+LANE = "paper-blog-not-cheaper-wording-repair"
 OUT_DIR = "results/audit/h5_first_read_wording"
 RECORD = f"{OUT_DIR}/wording.json"
-SCHEMA = "malha-h5-first-read-wording/1"
+SCHEMA = "malha-h5-first-read-wording/2"
 H5_SPLIT = "results/v22/h5_decomposition.json"
 DATE_FLOOR = "results/v22/posthoc_date_floor/date_floor_counterfactual.json"
 README = "README.md"
 LLMS = "llms.txt"
-LEFT_AS_WRITTEN = ("paper/malha.tex", "paper/blog.md")
+PAPER = "paper/malha.tex"
+BLOG = "paper/blog.md"
+PAPER_BLOG = (PAPER, BLOG)
 
 # the decision of a floor-minus-agent contrast -> the only words used for it
 VOCABULARY = {
@@ -170,6 +175,127 @@ def figures(split: dict, floor: dict) -> dict:
     }
 
 
+# --- the paper and the blog -----------------------------------------------------------------------
+
+def canon(s: str) -> str:
+    return flat(s).lower()
+
+
+def blog_interval(c: dict) -> str:
+    """The contrast's own figures, in the units and sign convention of the split artifact."""
+    return f"{interval(c)} BRL per world, floor loss minus agent loss"
+
+
+def paper_blog_clauses(split: dict, floor: dict) -> dict:
+    """Anchored clauses of the paper and the blog, derived from the same decision fields.
+
+    The paper's intervals are the generated macros already printed beside the sentences;
+    the blog has no macro layer, so its interval string is derived here in the split's own
+    sign convention. A moved field derives another clause and the committed one is refused.
+    """
+    f = fields(split, floor)
+    wo, tol = f["without_date_class"], f["date_tolerant_floor"]
+    return {
+        "paper_introduction_without_date_class": {
+            "file": PAPER, "field": "without_date_class",
+            "clause": (f"without the date-format class {reading(wo)} "
+                       f"(\\vttHfiveNoSurfDelta{{}} \\vttHfiveNoSurfCI{{}}, post hoc{beside(wo)})")},
+        "paper_introduction_date_tolerant_floor": {
+            "file": PAPER, "field": "date_tolerant_floor",
+            "clause": (f"against a floor that parses that format, run post hoc, {reading(tol)} "
+                       f"(\\vphDateTolDelta{{}} \\vphDateTolCI{{}}{beside(tol)})")},
+        "paper_results_without_date_class": {
+            "file": PAPER, "field": "without_date_class",
+            "clause": (f"with the date-format class set aside, {reading(wo)} "
+                       f"(\\vttHfiveNoSurfDelta{{}} \\vttHfiveNoSurfCI{{}}, post hoc{beside(wo)})")},
+        "paper_results_date_tolerant_floor": {
+            "file": PAPER, "field": "date_tolerant_floor",
+            "clause": (f"for a floor given a parser for that format, {reading(tol)} "
+                       f"(\\vphDateTolDelta{{}} \\vphDateTolCI{{}}, post hoc{beside(tol)})")},
+        "blog_without_date_class": {
+            "file": BLOG, "field": "without_date_class",
+            "clause": (f"with the date-format class set aside (a post hoc reading), {reading(wo)} "
+                       f"({blog_interval(wo)}{beside(wo)})")},
+        "blog_date_tolerant_floor": {
+            "file": BLOG, "field": "date_tolerant_floor",
+            "clause": (f"when the floor is given a parser for that date format and rerun, also post hoc, "
+                       f"{reading(tol)} ({blog_interval(tol)}{beside(tol)})")},
+    }
+
+
+# narrow H5 passages in which no direction may stand outside the derived clauses. The
+# registered H5 direction is outside these windows; these are only the two post-hoc contrasts.
+PB_WINDOWS = {
+    "paper_introduction": {
+        "file": PAPER,
+        "start": "on the semantically reworded classes the agent finds",
+        "end": "The oracle guard of this study failed",
+        "clauses": ("paper_introduction_without_date_class", "paper_introduction_date_tolerant_floor"),
+    },
+    "paper_results": {
+        "file": PAPER,
+        "start": "classes whose meaning was reworded it finds",
+        "end": "The objection therefore",
+        "clauses": ("paper_results_without_date_class", "paper_results_date_tolerant_floor"),
+    },
+    "blog_v22": {
+        "file": BLOG,
+        "start": "with the date-format class set aside",
+        "end": "That split is of the mean",
+        "clauses": ("blog_without_date_class", "blog_date_tolerant_floor"),
+    },
+}
+
+
+def scan_paper_blog(rows: dict, texts: dict[str, str]) -> tuple[list[str], dict]:
+    """(problems, audit) of the exact clauses and the narrow windows around them."""
+    bad, audit = [], {}
+    for key, row in rows.items():
+        present = canon(row["clause"]) in texts[row["file"]]
+        if not present:
+            bad.append(f"{row['file']}: the anchored H5 clause `{row['clause']}` is absent "
+                       f"(`{row['field']}`; the decision field derives another wording)")
+        audit[key] = {**row, "present": present}
+    windows = {}
+    for name, w in PB_WINDOWS.items():
+        text = texts[w["file"]]
+        start, end = canon(w["start"]), canon(w["end"])
+        si = text.find(start)
+        ei = text.find(end, si + len(start)) if si >= 0 else -1
+        row = {"file": w["file"], "start": w["start"], "end": w["end"], "present": si >= 0 and ei >= 0,
+               "clauses": list(w["clauses"]), "words_of_direction_outside_a_derived_clause": []}
+        if not row["present"]:
+            bad.append(f"{w['file']}: the anchored H5 window `{name}` is missing its start or end")
+        else:
+            segment = text[si:ei]
+            for ck in w["clauses"]:
+                segment = segment.replace(canon(rows[ck]["clause"]), " ")
+            row["words_of_direction_outside_a_derived_clause"] = [
+                f"{m.group(0)} (…{segment[max(0, m.start() - 40):m.end() + 20].strip()}…)"
+                for m in DIRECTION.finditer(segment)]
+            for word in row["words_of_direction_outside_a_derived_clause"]:
+                bad.append(f"{w['file']}: the anchored H5 window `{name}` gives a direction outside "
+                           f"a clause derived from a field: {word}")
+        windows[name] = row
+    return bad, {"clauses": audit, "windows": windows}
+
+
+def paper_blog_problems(paper: str, blog: str, split: dict, floor: dict) -> list[str]:
+    try:
+        rows = paper_blog_clauses(split, floor)
+    except ValueError as e:
+        return [f"{H5_SPLIT}: {e}"]
+    texts = {PAPER: canon(paper), BLOG: canon(blog)}
+    bad, _ = scan_paper_blog(rows, texts)
+    f = fields(split, floor)
+    if f["without_date_class"]["decision"] == "not_resolved":
+        for file, text in texts.items():
+            for phrase in REFUSED_WHEN_UNRESOLVED:
+                if phrase in text:
+                    bad.append(f"{file}: says `{phrase}` where the field is not_resolved")
+    return bad
+
+
 # --- the passages --------------------------------------------------------------------------------
 
 def readme_passage(readme: str, split: dict) -> str | None:
@@ -243,15 +369,16 @@ def prose_problems(readme: str, llms: str, split: dict, floor: dict) -> list[str
 def build(root: Path = ROOT) -> dict:
     split, floor = load(H5_SPLIT, root), load(DATE_FLOOR, root)
     readme, llms = (root / README).read_text(), (root / LLMS).read_text()
+    paper, blog = (root / PAPER).read_text(), (root / BLOG).read_text()
     want = clauses(split, floor)
     passages = {README: readme_passage(readme, split), LLMS: llms_passage(llms)}
-    left = {}
-    for rel in LEFT_AS_WRITTEN:
-        text = flat((root / rel).read_text())
-        left[rel] = {"says_not_cheaper": len(re.findall(r"\bnot cheaper\b", text))}
+    pb_rows = paper_blog_clauses(split, floor)
+    pb_texts = {PAPER: canon(paper), BLOG: canon(blog)}
+    _, pb_scan = scan_paper_blog(pb_rows, pb_texts)
     return {
-        "schema": SCHEMA, "decision": DECISION, "lane": LANE, "status": "post_hoc",
-        "finding": "wave-13 verifier, non-blocking 2",
+        "schema": SCHEMA, "decision": DECISION, "extends": EXTENDS, "lane": LANE, "status": "post_hoc",
+        "finding": ("wave-13 verifier, non-blocking 2, left by D206 in the paper and the blog; "
+                    "wave-14 verifier, non-blocking 2"),
         "convention": split["convention"],
         "fields": fields(split, floor),
         "vocabulary": VOCABULARY,
@@ -262,23 +389,22 @@ def build(root: Path = ROOT) -> dict:
         "figures_held_in_the_v22_section": [
             {"text": t, "field": k, "present": t in (v22_passage(readme) or "")}
             for t, k in figures(split, floor).items()],
+        "paper_blog": pb_scan,
+        "not_cheaper_occurrences_in_the_paper_and_blog": {
+            f: len(re.findall(r"\bnot cheaper\b", text)) for f, text in pb_texts.items()},
         "wording_replaced": {"text": REPLACED, "in_the_readme_now": REPLACED in flat(readme),
                              "why": "the field is not_resolved; `not cheaper` reads as a direction"},
-        "left_as_written": {
-            "files": left,
-            "why": "the paper prints the interval beside the words; editing it needs the PDFs and the arXiv "
-                   "manifest rebuilt, which is the integration's. The count is of the words, not a verdict "
-                   "on each place",
-        },
         "not_held_here": [
             ("the sentence that opens the README's first screen (`No measured agent beats ...`): it is about "
              "both pools and is no single field"),
             "the v2.1 block and the other hypotheses of the v2.2 section",
+            ("uses of a word of direction outside the narrow H5 windows of the paper and the blog, "
+             "including the registered H5 direction and contrasts that are not these two post-hoc slices"),
         ],
         "not_done": [
             "no registered reading, number or interval changes; no episode is run or rescored",
-            "the paper and the blog are not edited; the PDFs are not rebuilt",
             "no entry of the decision log is edited",
+            "nothing is tagged, uploaded, deposited, submitted or opened as a pull request",
         ],
     }
 
@@ -290,8 +416,7 @@ def dumps(rec: dict) -> str:
 def check(root: Path = ROOT) -> list[str]:
     split, floor = load(H5_SPLIT, root), load(DATE_FLOOR, root)
     bad = prose_problems((root / README).read_text(), (root / LLMS).read_text(), split, floor)
-    if bad:
-        return bad
+    bad += paper_blog_problems((root / PAPER).read_text(), (root / BLOG).read_text(), split, floor)
     p = root / RECORD
     if not p.exists() or p.read_text() != dumps(build(root)):
         bad.append(f"{RECORD} is not what this script writes; run `make h5-first-read-wording`")
@@ -316,8 +441,9 @@ def main(argv=None) -> int:
     for b in bad:
         print(f"h5 first-read wording: {b}")
     if not bad:
-        print(f"h5 first-read wording ({DECISION}): ok: the H5 clauses of {README} and {LLMS} are the ones the "
-              "decision fields derive, no word of direction stands outside them, the record is current")
+        print(f"h5 first-read wording ({DECISION}): ok: the H5 clauses of {README}, {LLMS}, {PAPER} and {BLOG} "
+              "are the ones the decision fields derive, no word of direction stands outside the anchored "
+              "windows, the record is current")
     return 1 if bad else 0
 
 

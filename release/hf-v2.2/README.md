@@ -33,13 +33,13 @@ script from a generated file of that commit.
 | | |
 |---|---|
 | source repository | https://github.com/caiotheodoro/malha |
-| source commit | `80ff0388edba5390975311789102d2ba5979ab92` |
-| source tree | `b1a2d5a884e1f5222a3229fac9d48a8576724019` |
-| committer time (UTC epoch) | 1796373780 |
-| loose files under `v2.2/` | 426 (26,043,551 bytes) |
-| bundles under `v2.2/release/bundles/` | 6 (20,064,225 bytes; 7418 files + 2 symlinks of the commit) |
-| files in this folder | 442 (64,576,842 bytes) |
-| commit-invariant digest | `19333ecb5d90e03cfdaea0d7bc4eeba1de7c7aa5ab3c5a65f4fb19827fce07dc` |
+| source commit | `0470e3faeefa5f3aa8c1b959a2f4cdb05a5041a0` |
+| source tree | `ba6b150f00f3f8fbbbeb4b1aa19df56a33b50e72` |
+| committer time (UTC epoch) | 1796480278 |
+| loose files under `v2.2/` | 426 (26,109,718 bytes) |
+| bundles under `v2.2/release/bundles/` | 6 (20,422,353 bytes; 7479 files + 2 symlinks of the commit) |
+| files in this folder | 442 (65,382,627 bytes) |
+| commit-invariant digest | `04ce48e4a58a4ab58979afd302f3feabc0db192f05583b4dafd64495d7dc45a3` |
 
 ## Versions in this repository
 
@@ -139,12 +139,12 @@ bundles keep them as symlinks.
 
 | archive | files | bytes | sha256 | contents |
 |---|---|---|---|---|
-| `v2.2/release/bundles/malha-v2.2-results-v22.tar.gz` | 5274 | 5,625,123 | `e37aa26c5bdde4c043e0b190094d9b8487f58cc47df6730d52d9e583ba2d06ac` | v2.2 exploratory measurement: episodes, shards, manifests, analysis, VLM transcripts |
-| `v2.2/release/bundles/malha-v2.2-results-v2.tar.gz` | 1231 | 1,457,618 | `fd3d50fc2b5df50001130599c66a76930be364bc5a6387e1caf4248f26f4d712` | v2 / v2.1 measurement: episodes, analysis, expert traces, generated tables |
-| `v2.2/release/bundles/malha-v2.2-results-v1.tar.gz` | 326 | 2,138,426 | `265950875c1ea6e02a9b4ab1c1e0899f7b29fc6b7daec4af1a7a829712cf541f` | v1 rollout and probe reports (legacy, exploratory) |
-| `v2.2/release/bundles/malha-v2.2-paper.tar.gz` | 72 | 2,337,303 | `f55ad0a17c4c7e90f1722358158547f22af9b10bb653093bdefeef67785e7547` | LaTeX source of the paper with generated tables and figures |
-| `v2.2/release/bundles/malha-v2.2-training.tar.gz` | 11 | 11,919 | `c17219e8bb5fb143045b45888a03eb9a2fb9b6cc8d4cce365defab7a5914689b` | SFT/GRPO training scripts and diagnostic reports (no weights) |
-| `v2.2/release/bundles/malha-v2.2-source.tar.gz` | 504 | 8,493,836 | `f84471210a8aa9e4b1680d0d12acc7713e24bd53525bdbc3d2179cd9a9603378` | code, tests, scripts, specs, frozen contract and pre-registrations, docs, decision log |
+| `v2.2/release/bundles/malha-v2.2-results-v22.tar.gz` | 5274 | 5,625,222 | `7c9519e153be70919961bf60c9e7686c2d04154cce5c872e264d0d4868c44ee9` | v2.2 exploratory measurement: episodes, shards, manifests, analysis, VLM transcripts |
+| `v2.2/release/bundles/malha-v2.2-results-v2.tar.gz` | 1231 | 1,457,643 | `70d75f2e16545ce9169ce005ba56adf1633dd9f9fb24a8b79d97558efc1aeacf` | v2 / v2.1 measurement: episodes, analysis, expert traces, generated tables |
+| `v2.2/release/bundles/malha-v2.2-results-v1.tar.gz` | 374 | 2,396,775 | `194aed40b6d15bdc50d837f9e960fcf582738c5a442d60111baf9b849f8a068a` | v1 rollout and probe reports (legacy, exploratory) |
+| `v2.2/release/bundles/malha-v2.2-paper.tar.gz` | 73 | 2,339,667 | `bb573ccb5995c12ec559f5c2ba22691ff6c672ac677152f96de9a237aa41f1b0` | LaTeX source of the paper with generated tables and figures |
+| `v2.2/release/bundles/malha-v2.2-training.tar.gz` | 11 | 11,920 | `5f02cb63edd9ba86dd422390361ae215b51948c773b3dba28d918fe6dd2a0a7b` | SFT/GRPO training scripts and diagnostic reports (no weights) |
+| `v2.2/release/bundles/malha-v2.2-source.tar.gz` | 516 | 8,591,126 | `bdffad8dfceabb70f11aa753181ab1c8dab631f357837c7208b6336e9871745e` | code, tests, scripts, specs, frozen contract and pre-registrations, docs, decision log |
 
 Not in this folder, because they are not tracked in git: the generated world
 pools, agent trajectories, Tesseract caches and model weights. The clean worlds
@@ -162,7 +162,7 @@ From a checkout of the repository at the source commit:
 
 ```bash
 uv run python scripts/build_hf_artifacts.py verify --dir <this directory>
-uv run python scripts/build_hf_artifacts.py build --ref 80ff0388edba5390975311789102d2ba5979ab92 --out /tmp/hf-rebuild
+uv run python scripts/build_hf_artifacts.py build --ref 0470e3faeefa5f3aa8c1b959a2f4cdb05a5041a0 --out /tmp/hf-rebuild
 diff /tmp/hf-rebuild/MANIFEST.json <this directory>/MANIFEST.json
 ```
 
@@ -185,7 +185,7 @@ same on every machine.
 Key-shape gate: 426 files, 0 findings, 0 allowlisted.
 Privacy gate: 426 files, 0 findings, 0 allowlisted.
 The bundle build refuses `.env` files, weights, provider workspace ids, machine
-paths and credential-shaped strings (7420 files scanned, 0 problems).
+paths and credential-shaped strings (7481 files scanned, 0 problems).
 
 ## License
 

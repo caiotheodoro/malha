@@ -15972,3 +15972,65 @@ the archive commit makes wave 13 the open wave again (D190's clause).
 Reverting the re-run rule makes `final_head_evidence.py` refuse the wave-13
 run again, and D157 then lets wave 13 not be archived. Any reversal changes
 files outside `results/ci/` and so restarts the D107 order.
+
+## D212 — wave-14 adversarial closure and receipts audit: the fixed point read hostilely, red intermediate runs surfaced, the two final-head export blobs carried into the tree, and the remaining loopholes named (2026-12-05)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes. Nothing
+was tagged, uploaded, submitted or opened as a pull request. The heavy rebuild
+checks the wave-14 verifier found failing were not rerun in this lane.
+
+- **What is added.** `scripts/w14_adversarial_audit.py` and the generated
+  record under `results/audit/w14_adversarial/` audit the wave-14 integrated
+  head named there. The record reads the fixed-point ledger and outcome, the
+  committed hosted observation of the closing branch, the container receipt,
+  the generated-artifact pins and census boundary, the H5 wording surfaces at
+  the audited head, and the stored observation of the final hosted run. Its
+  rendering is `results/audit/w14_adversarial/AUDIT.md`;
+  `make w14-adversarial-audit-check` recomputes it and compares bytes.
+- **Final-head evidence continuity.** The final-head export blobs named by the
+  remote refs at the lane's start are committed byte for byte under
+  `results/audit/w14_adversarial/final_head_exports/`: the red row of the
+  superseded head and the green rows of the final head. Their file names are
+  the git object ids the refs then named, and the audit verifies both bundles
+  with `results/ci/final_head_export.py`. This preserves the statements and
+  their consistency evidence; it does not show that either run took place, and
+  it does not make an imported row open the final-head gate.
+- **Red intermediate accounting.** The audit tabulates every run of the
+  wave-14 integrated branch in the committed observation and says which red
+  run ids are absent from both the append-only ledger and the rendered
+  outcome. The ledger is not rewritten. The correction here is visibility and
+  a regression gate in the audit, not a retroactive alteration of the closing
+  chain.
+- **What the audit confirms as limited.** The container receipt is local,
+  sample-only, and of an earlier commit; the fixed-point relation does not
+  close over final-head export refs; the seed-521 strong rebuild is
+  branch-name sensitive even when its protocol-hashed files are unchanged; the
+  revenue-field lineage census count moved at the audited head although its
+  declared input pins did not.
+- **Wording left visible, not repaired here.** At the audited head the H5
+  contrast without the date-format class is `not_resolved`, while directional
+  `not cheaper` wording remains in the paper, blog and release metadata as
+  counted by the audit. The first-read gate hard-covers README.md and
+  llms.txt only. This entry does not edit the paper, the blog, the metadata,
+  the PDFs or the arXiv package; correcting them remains open and is not
+  hidden by this audit.
+- **Aggregation.** `make w14-adversarial-audit` rebuilds the record without
+  network. `make w14-adversarial-audit-check` is worker-only in D202's table
+  because it reads the closing layer and because no experiment yet holds it at
+  a receipt commit and at a closed head; `tests/test_w14_adversarial_audit.py`
+  runs the same check in the suite. `docs/LANE_CHECK_TIER.md` is regenerated.
+- **What this entry does not show.** That the hosted run is what GitHub
+  returned beyond the one stored observation; that the mutable remote refs
+  still point where they pointed when the bundles were copied; that the heavy
+  generated artifacts reproduce; that the container reproduces the final head
+  or the whole pool; that the red accounting of the closing system is complete
+  in a future wave. No owner decision is made.
+
+Reversal clause: revert the commits of this entry. The audit, the committed
+final-head export copies, the stored final hosted observation, the target
+rows and the suite test are removed; the wave-14 ledger and outcome are as
+they were, and the evidence-continuity correction is withdrawn. The remote
+refs themselves are not altered by this entry or by reverting it.

@@ -27,6 +27,7 @@
         h5-first-read-wording h5-first-read-wording-check \
         h5-wording-qualification h5-wording-qualification-check \
         w13-adversarial-audit w13-adversarial-audit-check w13-unaggregated-checks \
+        w14-adversarial-audit w14-adversarial-audit-check \
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         slot-tier slot-guard-check slot-guard-reach \
@@ -677,6 +678,12 @@ w13-adversarial-audit-check:  ## D210: write nothing; fails on a stored final-he
 	@uv run python scripts/w13_adversarial_audit.py check
 
 w13-unaggregated-checks: final-head-local-check final-head-export-rehearsal-check repro-pool-env-check repro-pool-controls fp-adjudication-absence-check revenue-field-deepening-check revenue-field-no-adoption w12-adversarial-audit-check w13-adversarial-audit-check  ## D210: the lane checks the wave-13 verifier found in no aggregate gate (not blocking, 7), as one target; in no tier and not in make validate (minutes: the deepening check rebuilds)
+
+w14-adversarial-audit:  ## D212: rebuild the audit of the wave-14 integrated head from git, committed artifacts, the stored observation of its final hosted run and the two final-head export blobs carried out of remote refs (fixed-point scope, red intermediate accounting, container limits, generated-artifact staleness, wording-gate boundaries, accepted-checkpoint loopholes); writes results/audit/w14_adversarial/AUDIT.json and AUDIT.md, no network
+	@uv run python scripts/w14_adversarial_audit.py build --write
+
+w14-adversarial-audit-check:  ## D212: write nothing; fails when either committed export blob is absent, altered, inconsistent or of the wrong verdict, when the stored final hosted observation does not fit the green export row, when the red-run accounting changes silently, or when the record is not its rendering (also in the test suite)
+	@uv run python scripts/w14_adversarial_audit.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
 	@uv run python scripts/release_record_ledger.py status

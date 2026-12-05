@@ -67,6 +67,8 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `w13-adversarial-audit-check` | D210 | check | worker_only | 0 | 11 archive, 5 generated_directory | not run | reads the stored hosted run and the attempts under results/ci/, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand at the final head; tests/test_w13_adversarial_audit.py reads the committed record in the suite |
 | `w13-adversarial-audit` | D210 | builder | worker_only |  | not probed | not run | writes the audit record |
 | `w13-unaggregated-checks` | D210 | tool | worker_only |  | not probed | not run | an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; the tiers are the gate, this target is a convenience and is in no gate |
+| `w14-adversarial-audit-check` | D212 | check | worker_only | 0 | not probed | not run | reads the stored hosted run, the closing ledger and committed final-head export evidence under results/ci/ or derived from it, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand at the final head; tests/test_w14_adversarial_audit.py reads the committed record in the suite |
+| `w14-adversarial-audit` | D212 | builder | worker_only |  | not probed | not run | writes the audit record |
 
 ## The records
 

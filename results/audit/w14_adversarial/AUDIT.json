@@ -1,0 +1,693 @@
+{
+ "accepted_checkpoint_loopholes": [
+  {
+   "closed": true,
+   "correction": "both bundles are committed byte for byte under results/audit/w14_adversarial/final_head_exports",
+   "id": "final_head_rows_only_in_refs",
+   "severity": "evidence_continuity",
+   "state": "corrected_here_for_the_two_exported_rows"
+  },
+  {
+   "closed": true,
+   "correction": "this audit tabulates every run of the branch in the committed observation",
+   "id": "red_intermediate_runs_not_surfaced",
+   "red_run_ids_absent_from_the_ledger_and_outcome": [
+    47291031525,
+    47301717225
+   ],
+   "severity": "accounting_visibility",
+   "state": "surfaced_here_not_written_into_the_frozen_ledger"
+  },
+  {
+   "closed": true,
+   "id": "container_is_sample_local_earlier_commit",
+   "severity": "overreading_risk",
+   "state": "surfaced_here; the receipt itself already carries the caveat"
+  },
+  {
+   "cheap_evidence": {
+    "lineage_census_file_count_moved": true
+   },
+   "closed": false,
+   "id": "strong_generated_artifacts_stale",
+   "severity": "reproducibility_debt",
+   "state": "left_open; no heavy builder rerun in this lane"
+  },
+  {
+   "closed": false,
+   "files_holding_a_directional_phrase": [
+    ".zenodo.json",
+    "CITATION.cff",
+    "paper/blog.md",
+    "paper/malha.tex"
+   ],
+   "id": "wording_gate_counts_without_refusing",
+   "severity": "public_wording",
+   "state": "surfaced_here; the directional phrases are not corrected by this audit alone"
+  },
+  {
+   "closed": true,
+   "id": "fixed_point_not_export_ref_closure",
+   "severity": "closure_scope",
+   "state": "surfaced_here; export consistency is checked by this audit, not added to the fixed point"
+  }
+ ],
+ "audited_branch": "hillclimb/w14-integrated-malha",
+ "audited_head": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+ "container_evidence": {
+  "commit": "d2c73825504477566154bb4124b94f6a791a2f7b",
+  "covers_all_selected_slices_in_full": false,
+  "in_the_history_of_the_audited_head": true,
+  "is_the_audited_head": false,
+  "network": "none",
+  "not_evidence_of": [
+   "the final head",
+   "the whole pool",
+   "a hosted runner",
+   "a reproduction after the files listed here changed"
+  ],
+  "outcome": "reproduced_sample",
+  "programs_or_generator_inputs_changed_up_to_the_audited_head": [
+   "scripts/repro_pool_env.py"
+  ],
+  "reading_is_exactly": "Inside a container built from the commit named here, with no network, the selected worlds were regenerated and every hash equals the committed manifest. The selection is part of each slice, not all of it. The run is local: one machine, one image, not a hosted runner.",
+  "receipt": "results/repro/pool_env/container_receipt.json",
+  "runner_kind": "local",
+  "slices": {
+   "confirmatory": {
+    "covers_whole_slice": false,
+    "worlds_in_committed_manifest": 180,
+    "worlds_regenerated": 6
+   },
+   "subtle": {
+    "covers_whole_slice": false,
+    "worlds_in_committed_manifest": 90,
+    "worlds_regenerated": 6
+   }
+  },
+  "tesseract_version": "5.5.5",
+  "worlds_matching": 12,
+  "worlds_regenerated": 12
+ },
+ "decision": "D212",
+ "final_head_exports": {
+  "refs_observed": {
+   "bed9eee6739e15a77d45b280147f4d1a6108af48": {
+    "expected_verdict": "red",
+    "object": "ccd41b8d57f872bd5af83d9b57a46d9b4ba8bcd5",
+    "ref": "refs/malha/final-head-local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb"
+   },
+   "fb33f4917dcae57e57dde80903ae62dcb063365a": {
+    "expected_verdict": "green",
+    "object": "f12150da6baf47108f8e3a52d47defce2298acdc",
+    "ref": "refs/malha/final-head-local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435"
+   }
+  },
+  "rows": [
+   {
+    "bytes": 268777,
+    "commit": "bed9eee6739e15a77d45b280147f4d1a6108af48",
+    "content_tree_sha256": "8080b2d07748976ca7855ecd3e11de0f9584695733df0c35bcf8b39020365896",
+    "expected_verdict": "red",
+    "file": "results/audit/w14_adversarial/final_head_exports/ccd41b8d57f872bd5af83d9b57a46d9b4ba8bcd5.json",
+    "git_blob_id": "ccd41b8d57f872bd5af83d9b57a46d9b4ba8bcd5",
+    "git_blob_id_matches_ref_object": true,
+    "junit_cases": 2549,
+    "object": "ccd41b8d57f872bd5af83d9b57a46d9b4ba8bcd5",
+    "present": true,
+    "ref": "refs/malha/final-head-local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb",
+    "row_summaries": [
+     {
+      "collected": 2549,
+      "exit_code": 1,
+      "failed": 1,
+      "run_id": null,
+      "source": "local",
+      "verdict": "red"
+     }
+    ],
+    "rows": [
+     {
+      "changed_by_the_run": [],
+      "command": [
+       "uv",
+       "run",
+       "pytest",
+       "--junitxml=<git dir>/final-head-tests/bed9eee6739e15a77d45b280147f4d1a6108af48.junit.xml"
+      ],
+      "commit": "bed9eee6739e15a77d45b280147f4d1a6108af48",
+      "exit_code": 1,
+      "finished_utc": "2026-12-04T08:25:41Z",
+      "full": true,
+      "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+      "pytest_environment_set": [],
+      "schema": "malha-final-head-test-run/1",
+      "seconds": 2475,
+      "source": "local",
+      "started_utc": "2026-12-04T07:44:26Z",
+      "tests": {
+       "collected": 2549,
+       "errors": [],
+       "failed": [
+        "tests.test_slot_handover::test_the_proposed_table_entry_is_read_from_git_and_is_the_entry_the_integration_typed"
+       ],
+       "passed": 2548,
+       "skipped": 0
+      },
+      "tree": "a47f7619b2a66231179f86c828f6e3822ac70a7c",
+      "tree_clean_after": true,
+      "tree_clean_before": true,
+      "verdict": "red"
+     }
+    ],
+    "schema": "malha-final-head-export/1",
+    "sha256": "19e1bb8347a9bebbb175e9e1f0d4df6cb65bdede6eed60215085ceda811ed330",
+    "sha256_prefix_in_ref": "19e1bb8347a9bebb",
+    "sha256_prefix_matches_file": true,
+    "verify_notes": 3,
+    "verify_problems": 0,
+    "verify_state": "consistent",
+    "verify_verdict": "red",
+    "what_verify_does_not_show": "that the run took place; consistency with git is recomputed"
+   },
+   {
+    "bytes": 270196,
+    "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+    "content_tree_sha256": "7580492b9d18a22055b16e19b8ddad46b1aee6ba451cfa9e67bec96d9d765964",
+    "expected_verdict": "green",
+    "file": "results/audit/w14_adversarial/final_head_exports/f12150da6baf47108f8e3a52d47defce2298acdc.json",
+    "git_blob_id": "f12150da6baf47108f8e3a52d47defce2298acdc",
+    "git_blob_id_matches_ref_object": true,
+    "junit_cases": 2549,
+    "object": "f12150da6baf47108f8e3a52d47defce2298acdc",
+    "present": true,
+    "ref": "refs/malha/final-head-local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435",
+    "row_summaries": [
+     {
+      "collected": 2549,
+      "exit_code": 0,
+      "failed": 0,
+      "run_id": null,
+      "source": "local",
+      "verdict": "green"
+     },
+     {
+      "collected": null,
+      "exit_code": null,
+      "failed": 0,
+      "run_id": 47319382552,
+      "source": "hosted",
+      "verdict": "green"
+     }
+    ],
+    "rows": [
+     {
+      "changed_by_the_run": [],
+      "command": [
+       "uv",
+       "run",
+       "pytest",
+       "--junitxml=<git dir>/final-head-tests/fb33f4917dcae57e57dde80903ae62dcb063365a.junit.xml"
+      ],
+      "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+      "exit_code": 0,
+      "finished_utc": "2026-12-04T11:29:02Z",
+      "full": true,
+      "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+      "pytest_environment_set": [],
+      "schema": "malha-final-head-test-run/1",
+      "seconds": 2405,
+      "source": "local",
+      "started_utc": "2026-12-04T10:48:56Z",
+      "tests": {
+       "collected": 2549,
+       "errors": [],
+       "failed": [],
+       "passed": 2549,
+       "skipped": 0
+      },
+      "tree": "991b037eed04f1fb96d46f05e15e36bb574b7ef2",
+      "tree_clean_after": true,
+      "tree_clean_before": true,
+      "verdict": "green"
+     },
+     {
+      "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+      "finished_utc": "2026-12-04T11:47:09Z",
+      "full": true,
+      "hosted": {
+       "failing_tests": [],
+       "jobs_not_succeeded": [],
+       "other_runs_of_the_commit_not_green": [],
+       "run_conclusion": "success",
+       "steps_not_passed": [],
+       "tests_verdict": "green",
+       "tiers": [
+        {
+         "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+         "file": "github_actions_receipt.json",
+         "green": true,
+         "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+         "receipt_stored": true,
+         "sha256": "8a140d09d21b0dcdce76f58b44ec9cad9f5b5879bc76e1fd6b48dd21d168e326",
+         "steps": 13,
+         "steps_not_passed": [],
+         "tests": {
+          "collected": 2549,
+          "errors": [],
+          "failed": [],
+          "passed": 2547,
+          "skipped": 2
+         },
+         "tests_green": true,
+         "tier": "extended"
+        },
+        {
+         "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+         "file": "github_actions_full_receipt.json",
+         "green": true,
+         "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+         "receipt_stored": true,
+         "sha256": "7a229b579182801ccbeb46affffcdcf0038e7d476d6a8e60dda675bee5114920",
+         "steps": 15,
+         "steps_not_passed": [],
+         "tests": {
+          "collected": 2549,
+          "errors": [],
+          "failed": [],
+          "passed": 2549,
+          "skipped": 0
+         },
+         "tests_green": true,
+         "tier": "full"
+        }
+       ],
+       "verdict": "green"
+      },
+      "run_id": 47319382552,
+      "run_ids_of_the_commit": [
+       47319382552
+      ],
+      "schema": "malha-final-head-test-run/1",
+      "source": "hosted",
+      "tree": "991b037eed04f1fb96d46f05e15e36bb574b7ef2",
+      "verdict": "green"
+     }
+    ],
+    "schema": "malha-final-head-export/1",
+    "sha256": "711052ca793f84358daedab79d67074a2e3d916de017d9e9b25120a5dfdb6d38",
+    "sha256_prefix_in_ref": "711052ca793f8435",
+    "sha256_prefix_matches_file": true,
+    "verify_notes": 5,
+    "verify_problems": 0,
+    "verify_state": "consistent",
+    "verify_verdict": "green",
+    "what_verify_does_not_show": "that the run took place; consistency with git is recomputed"
+   }
+  ]
+ },
+ "fixed_point_closure": {
+  "closing_record_summarizes_only_the_green_run_at_the_receipt_commit": true,
+  "events": {
+   "call_stopped": 3,
+   "pushed_head_entry": 2,
+   "receipts_closed": 2,
+   "step_failed": 1,
+   "walk_open": 2
+  },
+  "fixedpoint_is_not_evidence_continuity": "the fixed-point check reads the ledger, slot, pushed branch and outcome; final-head export refs are outside that closure relation",
+  "fixedpoint_program_mentions_final_head_exports": false,
+  "hosted_run_ids_in_step_failed_rows": [],
+  "last_content_tree_sha256": "7580492b9d18a22055b16e19b8ddad46b1aee6ba451cfa9e67bec96d9d765964",
+  "last_event": "receipts_closed",
+  "ledger": "results/ci/walks/w14.jsonl",
+  "outcome": "results/ci/W14_CLOSING_OUTCOME.md",
+  "outcome_mentions_hosted_run_id": false,
+  "red_final_head_export_file": "results/audit/w14_adversarial/final_head_exports/ccd41b8d57f872bd5af83d9b57a46d9b4ba8bcd5.json",
+  "red_final_head_export_in_tracked_audit_evidence": true,
+  "rows": 10,
+  "step_failed_rows": [
+   {
+    "exit_code": 2,
+    "head": "9b18807d391fe6586c6a72b66da3c2c17b4c76d0",
+    "hosted_runs": [],
+    "step": "local_receipt",
+    "walk": 2
+   }
+  ],
+  "walks": 2
+ },
+ "hosted_run_of_the_final_head": {
+  "artifact_receipt_sha256_by_tier": {
+   "extended": "8a140d09d21b0dcdce76f58b44ec9cad9f5b5879bc76e1fd6b48dd21d168e326",
+   "full": "7a229b579182801ccbeb46affffcdcf0038e7d476d6a8e60dda675bee5114920"
+  },
+  "artifact_receipts_match_the_final_export_row": true,
+  "artifacts_by_name": {
+   "validation-receipt-fb33f4917dcae57e57dde80903ae62dcb063365a": [
+    {
+     "all_steps_passed": true,
+     "created_at": "2026-12-04T11:29:25Z",
+     "digest_is_the_zip_downloaded": true,
+     "failing_tests": 0,
+     "holds_a_receipt": true,
+     "id": 15837157564,
+     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+     "receipt_commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+     "receipt_sha256": "8a140d09d21b0dcdce76f58b44ec9cad9f5b5879bc76e1fd6b48dd21d168e326",
+     "skipped_tests": 2,
+     "steps": 13,
+     "steps_passed": 13,
+     "tier": "extended"
+    }
+   ],
+   "validation-receipt-full-fb33f4917dcae57e57dde80903ae62dcb063365a": [
+    {
+     "all_steps_passed": true,
+     "created_at": "2026-12-04T11:15:34Z",
+     "digest_is_the_zip_downloaded": true,
+     "failing_tests": 0,
+     "holds_a_receipt": true,
+     "id": 15835526175,
+     "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+     "receipt_commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+     "receipt_sha256": "7a229b579182801ccbeb46affffcdcf0038e7d476d6a8e60dda675bee5114920",
+     "skipped_tests": 0,
+     "steps": 15,
+     "steps_passed": 15,
+     "tier": "full"
+    }
+   ]
+  },
+  "attempt_count_stored": 1,
+  "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+  "final_export_hosted_receipt_sha256_by_tier": {
+   "extended": "8a140d09d21b0dcdce76f58b44ec9cad9f5b5879bc76e1fd6b48dd21d168e326",
+   "full": "7a229b579182801ccbeb46affffcdcf0038e7d476d6a8e60dda675bee5114920"
+  },
+  "jobs": [
+   {
+    "conclusion": "success",
+    "name": "fresh-clone",
+    "steps": 10
+   },
+   {
+    "conclusion": "success",
+    "name": "fresh-clone-tex",
+    "steps": 11
+   }
+  ],
+  "names_held_by_more_than_one_artifact": [],
+  "observation": "results/audit/w14_adversarial/hosted/fb33f4917dcae57e57dde80903ae62dcb063365a.json",
+  "observation_sha256": "e0bd1ce6d29ffeb983d6cae028966322e272099f91f93bd954635598001b1246",
+  "observed_at_utc": "2026-12-05T12:09:32Z",
+  "run_as_listed": {
+   "conclusion": "success",
+   "run_attempt": 1,
+   "status": "completed"
+  },
+  "run_id": 47319382552,
+  "run_id_is_the_final_export_hosted_row": true,
+  "steps_listed_unfinished_in_a_job_that_concluded": []
+ },
+ "lane": "adversarial-w14-closure-receipts-audit",
+ "red_intermediate_accounting": {
+  "cancelled_runs": [
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-04T06:35:44Z",
+    "head_sha": "44b05174756ff63ee8d2e7045d432a06e8ee9bcb",
+    "id": 47282544153,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-04T06:45:32Z",
+    "head_sha": "df3c209928871e47b31c01b43817f12a12c12001",
+    "id": 47283819757,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-04T08:39:45Z",
+    "head_sha": "cbe79efeb6ee6470798603e596f3668c9579f87f",
+    "id": 47299487972,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-04T08:43:18Z",
+    "head_sha": "80ff0388edba5390975311789102d2ba5979ab92",
+    "id": 47300002341,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-04T08:54:56Z",
+    "head_sha": "aca2d70ab98ce57fc15ed98840548b101731d55e",
+    "id": 47301696950,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   }
+  ],
+  "observation": "results/ci/github_observation.json",
+  "observed_at_utc": "2026-12-04T10:46:18Z",
+  "red_run_ids_absent_from_the_ledger_and_outcome": [
+   47291031525,
+   47301717225
+  ],
+  "red_runs": [
+   {
+    "conclusion": "failure",
+    "created_at": "2026-12-04T07:39:53Z",
+    "head_sha": "bed9eee6739e15a77d45b280147f4d1a6108af48",
+    "id": 47291031525,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "failure",
+    "created_at": "2026-12-04T08:55:05Z",
+    "head_sha": "9b18807d391fe6586c6a72b66da3c2c17b4c76d0",
+    "id": 47301717225,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   }
+  ],
+  "runs": [
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-04T06:35:44Z",
+    "head_sha": "44b05174756ff63ee8d2e7045d432a06e8ee9bcb",
+    "id": 47282544153,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-04T06:45:32Z",
+    "head_sha": "df3c209928871e47b31c01b43817f12a12c12001",
+    "id": 47283819757,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-04T06:45:47Z",
+    "head_sha": "ad45ff7fb6076cde221bc25377f66e3ef6d0b4fd",
+    "id": 47283853690,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "failure",
+    "created_at": "2026-12-04T07:39:53Z",
+    "head_sha": "bed9eee6739e15a77d45b280147f4d1a6108af48",
+    "id": 47291031525,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-04T08:39:45Z",
+    "head_sha": "cbe79efeb6ee6470798603e596f3668c9579f87f",
+    "id": 47299487972,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-04T08:43:18Z",
+    "head_sha": "80ff0388edba5390975311789102d2ba5979ab92",
+    "id": 47300002341,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-04T08:54:56Z",
+    "head_sha": "aca2d70ab98ce57fc15ed98840548b101731d55e",
+    "id": 47301696950,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "failure",
+    "created_at": "2026-12-04T08:55:05Z",
+    "head_sha": "9b18807d391fe6586c6a72b66da3c2c17b4c76d0",
+    "id": 47301717225,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-04T09:58:40Z",
+    "head_sha": "d4d3ef33229c861fa656a378eaaec3330cb6c675",
+    "id": 47311533317,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   }
+  ],
+  "runs_listed_in_observation": 100,
+  "runs_of_the_integrated_branch_listed": 9,
+  "what_the_observation_is": "the newest 100 runs of the repository at one read; complete for the branch in that page, not a promise about runs outside the page"
+ },
+ "schema": "malha-w14-adversarial-audit/1",
+ "stale_generated_artifacts": {
+  "checks": {
+   "revenue-field-lineage-check": {
+    "artifact": "results/revenue_field_lineage/lineage.json",
+    "candidate_file_count_moved": true,
+    "candidate_files_now": 6215,
+    "census_files_read_recorded": 6204,
+    "declared_input_blob_mismatches": []
+   },
+   "revenue-field-rehearsal-check": {
+    "artifact": "results/revenue_field_rehearsal/rehearsal.json",
+    "carries_lineage_census_totals": true,
+    "declared_input_blob_mismatches": [],
+    "staleness_inherited_when_lineage_census_moves": true
+   },
+   "seed521-owner-readiness-build-check": {
+    "artifact": "results/v3x_seed521/owner_readiness/REPORT.json",
+    "audited_branch": "hillclimb/w14-integrated-malha",
+    "audited_branch_matches_the_integrated_ref_pattern": true,
+    "branch dependent_rebuild_hazard": "the scratch clone inherits refs; a branch named like a later integrated head is read by frozen_base as one the frozen-bases record does not list",
+    "frozen_base_integrated_ref_pattern": "hillclimb/w{wave}-integrated-malha",
+    "protocol_hashed_file_mismatches_now": []
+   }
+  },
+  "method": "cheap reads only: declared input pins, the census file count, and the branch-name mechanism disclosed in D211. The three strong builders were not rerun in this lane",
+  "not_shown_here": "the exact exit of any strong rebuild check on this lane's machine"
+ },
+ "status": "post_hoc",
+ "wording_gates": {
+  "counts_by_file": {
+   ".zenodo.json": {
+    "not cheaper": 1,
+    "not dearer": 0
+   },
+   "CITATION.cff": {
+    "not cheaper": 1,
+    "not dearer": 0
+   },
+   "README.md": {
+    "not cheaper": 0,
+    "not dearer": 0
+   },
+   "llms.txt": {
+    "not cheaper": 0,
+    "not dearer": 0
+   },
+   "paper/blog.md": {
+    "not cheaper": 1,
+    "not dearer": 0
+   },
+   "paper/malha.tex": {
+    "not cheaper": 2,
+    "not dearer": 0
+   }
+  },
+  "decision": "not_resolved",
+  "files_holding_a_directional_phrase": [
+   ".zenodo.json",
+   "CITATION.cff",
+   "paper/blog.md",
+   "paper/malha.tex"
+  ],
+  "gate_boundary_at_the_audited_head": {
+   "counted_but_not_refused_files": [
+    "paper/malha.tex",
+    "paper/blog.md"
+   ],
+   "hard_gated_files": [
+    "README.md",
+    "llms.txt"
+   ],
+   "outside_the_count": [
+    "CITATION.cff",
+    ".zenodo.json"
+   ]
+  },
+  "interval_includes_zero": true,
+  "loophole": "when the field is not_resolved, the first-read gate refuses the phrases only in README.md and llms.txt; paper/blog/metadata occurrences are counted in a record or left outside it, and counting is not a refusal",
+  "phrases_counted": [
+   "not cheaper",
+   "not dearer"
+  ],
+  "point_is_below_zero_against_the_agent": true,
+  "source": "results/v22/h5_decomposition.json"
+ }
+}

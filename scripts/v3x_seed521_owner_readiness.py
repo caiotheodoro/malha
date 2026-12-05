@@ -196,7 +196,56 @@ AMENDMENTS = [
      "before the next entry, so that every state is still the state STATES names; R9 is "
      "added. Known when amended: R9 is false and R2 is false for P_patch. No state, "
      "battery entry, reading R1..R8 or rule was changed, and no test or check was edited"),
+    ("A2, after the wave-14 closing order and before any wave-15 report. The strong rebuild "
+     "drifted at the wave-14 head because a scratch clone inherits the refs of the checkout "
+     "it is made from: when that checkout holds a ref named like the wave-14 integrated head, "
+     "the first scratch commit makes it a proper ancestor of HEAD, and the frozen-base gate "
+     "in the control state reads the committed record, which then ended at wave 13, as stale. "
+     "That ref is a property of the checkout's namespace, not of the tree being rehearsed. "
+     "Changed by this amendment: immediately after the scratch checkout and before its first "
+     "scratch commit, every local or remote ref in the scratch clone whose short name matches "
+     "the committed integrated-head pattern is deleted; the control is inside the scratch "
+     "clone only, and scripts/frozen_base.py and the real repository's refs are not changed. "
+     "Known when amended: in a focused probe with the wave-14 ref present the frozen-base "
+     "gate failed for exactly that staleness line, and with integrated-head refs removed it "
+     "passed; no state, battery entry, reading R1..R9 or rule is changed, no test, check or "
+     "gate is edited to make a reading hold, and no owner option is chosen"),
 ]
+
+
+def integrated_ref_rx(pattern: str) -> re.Pattern:
+    """The refs `scripts/frozen_base.py` reads as integrated heads, for one pattern."""
+    pat = re.escape(pattern).replace(re.escape("{wave}"), r"(\d+)")
+    return re.compile(rf"refs/(?:heads|remotes/[^/]+)/({pat})")
+
+
+def scrub_integrated_refs(cwd: Path, pattern: str) -> list[str]:
+    """Delete integrated-head refs in a scratch clone, never in this repository.
+
+    The refs a clone inherits are transport noise for this rehearsal: whether the source
+    checkout itself is a lane branch, a detached verification clone, or an integrated-head
+    branch must not change what the owner options do to the files. Deleting every ref that
+    matches the committed pattern makes that namespace input deterministic. The real
+    frozen-base gate is not bypassed here; it still runs in the battery, with zero such
+    refs in the scratch clone, and the gate in the real repository is untouched.
+    """
+    rx = integrated_ref_rx(pattern)
+    def git(*args: str) -> str:
+        r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True,
+                           check=False)
+        if r.returncode:
+            raise SystemExit(f"scratch ref control failed: git {' '.join(args)}\n"
+                             f"{(r.stderr or r.stdout)[-1000:]}")
+        return r.stdout
+    names = sorted(x for x in git("for-each-ref", "--format=%(refname)",
+                                  "refs/heads", "refs/remotes").splitlines() if rx.fullmatch(x))
+    for name in names:
+        git("update-ref", "-d", name)
+    left = sorted(x for x in git("for-each-ref", "--format=%(refname)",
+                                 "refs/heads", "refs/remotes").splitlines() if rx.fullmatch(x))
+    if left:
+        raise SystemExit(f"scratch ref control left integrated-head refs: {left}")
+    return names
 
 
 def _sha(rel: str, root: Path = ROOT) -> str:
@@ -223,12 +272,33 @@ def _git(*a: str) -> str:
 # --------------------------------------------------------------------------
 class Clone(rh.Clone):
     def __init__(self, td: Path):
-        keep = rh.SPARSE
-        rh.SPARSE = SPARSE
-        try:
-            super().__init__(td)
-        finally:
-            rh.SPARSE = keep
+        """The rehearsal clone, with its integrated-head refs made deterministic.
+
+        This is the initializer of the owner rehearsal with one added control. A plain
+        clone inherits every local branch of the checkout it is made from as a remote ref;
+        on an integrated-head checkout that makes the frozen-base gate read the transport
+        namespace rather than the tree (D211). The control deletes those refs here, in the
+        scratch clone only, before the first scratch commit.
+        """
+        dirty = [x for x in _git("status", "--porcelain", "--", "scripts", "src", "migration",
+                                 "results/v3x_seed521", DECISIONS).splitlines()
+                 if x[3:] not in (rh.SELF, rh.OUT.relative_to(ROOT).as_posix())]
+        if dirty:
+            raise SystemExit("refusing: the rehearsal clones HEAD and these paths differ from "
+                             "it:\n" + "\n".join(dirty))
+        self.dir = td / "clone"
+        for cmd in (["git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(self.dir)],
+                    ["git", "-C", str(self.dir), "sparse-checkout", "set", "--no-cone"] + SPARSE,
+                    ["git", "-C", str(self.dir), "checkout", "-q", "--detach", "HEAD"]):
+            rc, out = rh._run(cmd, td)
+            if rc:
+                raise SystemExit(f"{' '.join(cmd[:4])} failed:\n{out[-2000:]}")
+        rec = json.loads((self.dir / "results/provenance/frozen_bases.json").read_text())
+        scrub_integrated_refs(self.dir, rec["integrated_ref_pattern"])
+        (self.dir / rh.SELF).write_text((ROOT / rh.SELF).read_text())
+        self.git("add", rh.SELF)
+        self.commit("scratch: the rehearsal script as the work tree has it", allow_empty=True)
+        self.base = self.git("rev-parse", "HEAD")[1].strip()
         self.idx = td / "index"
         self.today = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d")
 
@@ -402,7 +472,11 @@ def walk_part(c: Clone) -> tuple[dict, dict]:
             if "leaves_the_work_tree_changed" in b}
     return {"where": ("one scratch clone of this repository at HEAD under the system's "
                       "temporary directory, sparse, reset between options and deleted "
-                      "afterwards; the owner files and entries are scratch, dated the UTC day "
+                      "afterwards; every local or remote ref of the clone whose short name "
+                      "matches the committed integrated-head pattern is deleted before the "
+                      "first scratch commit, so the branch namespace of the checkout the "
+                      "clone came from is not an input; the owner files and entries are "
+                      "scratch, dated the UTC day "
                       f"of the build and signed `{SCRATCH_BY}`; this tree is not written"),
             "battery": {k: ("pytest, this one file" if v == [PY] else " ".join(v))
                         for k, v in BATTERY.items()},

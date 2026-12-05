@@ -1,5 +1,5 @@
 {
- "_schema": "malha-revenue-field-lineage-1",
+ "_schema": "malha-revenue-field-lineage-2",
  "_note": "Post hoc, not registered. Nothing is decided, applied or repriced.",
  "decision": "D161",
  "lane": "revenue-field-owner-decision-deepening",
@@ -9,6 +9,15 @@
   "D136",
   "D151"
  ],
+ "evidence_status": {
+  "status": "current reproducible exploratory evidence while the input pins and the census tier pass",
+  "historical_when": "an input pin or the census tier fails: the artifact is then historical support for the tree it was built from, not current evidence",
+  "freshness_tier": "`make revenue-field-lineage-census-check` (`scripts/revenue_field_lineage.py check --no-recompute`); the suite runs `check_census` on the committed report",
+  "strong_tier": "`make revenue-field-lineage-check` (`scripts/revenue_field_lineage.py check`), which rebuilds worlds and scratch trees",
+  "closing_slot_rule": "`results/ci/` is not counted because the closing order writes there after the lane checks; it is scanned for priced rows and one priced row fails both tiers",
+  "registered": false,
+  "repair_lane": "revenue-field-lineage-rebuild-tier-repair"
+ },
  "inputs_git_blob": {
   "results/v22/posthoc_art12/art12_reading.json": "c9bb74621bc5501d4777ebc372939b50e161bea1",
   "results/revenue_field_decision/decision_analysis.json": "7be1ec47fe271ce1e572b58019c5309b85d60233",
@@ -606,6 +615,728 @@
     "differing_worlds_that_carry_it": 13
    }
   },
+  "world_fields": [
+   {
+    "pool": "legacy_v2",
+    "seed": 501,
+    "world_json": "6347043.38",
+    "company_json": "6330074.54"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 502,
+    "world_json": "6740537.20",
+    "company_json": "6740537.20"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 503,
+    "world_json": "4907161.75",
+    "company_json": "4871114.01"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 504,
+    "world_json": "5419050.71",
+    "company_json": "5419050.71"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 505,
+    "world_json": "5128929.26",
+    "company_json": "5108899.34"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 506,
+    "world_json": "6730386.77",
+    "company_json": "6730386.77"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 507,
+    "world_json": "6845206.02",
+    "company_json": "6845206.02"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 508,
+    "world_json": "6427314.44",
+    "company_json": "6427314.44"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 509,
+    "world_json": "5444746.74",
+    "company_json": "5444746.74"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 510,
+    "world_json": "5696378.65",
+    "company_json": "5696378.65"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 511,
+    "world_json": "6361871.79",
+    "company_json": "6361871.79"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 512,
+    "world_json": "6924848.66",
+    "company_json": "6946011.75"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 513,
+    "world_json": "7241373.96",
+    "company_json": "7154125.61"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 514,
+    "world_json": "6380912.43",
+    "company_json": "6380912.43"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 515,
+    "world_json": "6022059.99",
+    "company_json": "6022059.99"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 516,
+    "world_json": "6891706.06",
+    "company_json": "6891706.06"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 517,
+    "world_json": "5990195.20",
+    "company_json": "5990195.20"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 518,
+    "world_json": "5479099.09",
+    "company_json": "5479099.09"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 519,
+    "world_json": "5680842.79",
+    "company_json": "5680842.79"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 520,
+    "world_json": "5835125.57",
+    "company_json": "5835125.57"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 521,
+    "world_json": "6940532.46",
+    "company_json": "6940532.46"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 522,
+    "world_json": "6414143.91",
+    "company_json": "6414143.91"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 523,
+    "world_json": "7084239.52",
+    "company_json": "7084239.52"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 524,
+    "world_json": "6068825.76",
+    "company_json": "6068825.76"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 525,
+    "world_json": "6377904.45",
+    "company_json": "6257042.14"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 526,
+    "world_json": "6768414.81",
+    "company_json": "6667836.24"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 527,
+    "world_json": "5734307.18",
+    "company_json": "5734307.18"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 528,
+    "world_json": "5715774.24",
+    "company_json": "5715774.24"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 529,
+    "world_json": "5559061.01",
+    "company_json": "5559061.01"
+   },
+   {
+    "pool": "legacy_v2",
+    "seed": 530,
+    "world_json": "5895343.06",
+    "company_json": "5829040.08"
+   },
+   {
+    "pool": "v22",
+    "seed": 601,
+    "world_json": "4928293.41",
+    "company_json": "4928293.41"
+   },
+   {
+    "pool": "v22",
+    "seed": 602,
+    "world_json": "5275953.16",
+    "company_json": "5275953.16"
+   },
+   {
+    "pool": "v22",
+    "seed": 603,
+    "world_json": "5753492.08",
+    "company_json": "5753492.08"
+   },
+   {
+    "pool": "v22",
+    "seed": 604,
+    "world_json": "6642832.57",
+    "company_json": "6642832.57"
+   },
+   {
+    "pool": "v22",
+    "seed": 605,
+    "world_json": "5695673.22",
+    "company_json": "5695819.89"
+   },
+   {
+    "pool": "v22",
+    "seed": 606,
+    "world_json": "6176963.27",
+    "company_json": "6148442.87"
+   },
+   {
+    "pool": "v22",
+    "seed": 607,
+    "world_json": "6315347.32",
+    "company_json": "6315347.32"
+   },
+   {
+    "pool": "v22",
+    "seed": 608,
+    "world_json": "5186985.98",
+    "company_json": "5186985.98"
+   },
+   {
+    "pool": "v22",
+    "seed": 609,
+    "world_json": "5226889.35",
+    "company_json": "5226889.35"
+   },
+   {
+    "pool": "v22",
+    "seed": 610,
+    "world_json": "6396559.58",
+    "company_json": "6396559.58"
+   },
+   {
+    "pool": "v22",
+    "seed": 611,
+    "world_json": "5679405.97",
+    "company_json": "5679405.97"
+   },
+   {
+    "pool": "v22",
+    "seed": 612,
+    "world_json": "6908582.96",
+    "company_json": "6908582.96"
+   },
+   {
+    "pool": "v22",
+    "seed": 613,
+    "world_json": "5597362.87",
+    "company_json": "5597362.87"
+   },
+   {
+    "pool": "v22",
+    "seed": 614,
+    "world_json": "6419901.76",
+    "company_json": "6419901.76"
+   },
+   {
+    "pool": "v22",
+    "seed": 615,
+    "world_json": "5814986.92",
+    "company_json": "5814986.92"
+   },
+   {
+    "pool": "v22",
+    "seed": 616,
+    "world_json": "6202029.09",
+    "company_json": "6202029.09"
+   },
+   {
+    "pool": "v22",
+    "seed": 617,
+    "world_json": "5726294.91",
+    "company_json": "5726294.91"
+   },
+   {
+    "pool": "v22",
+    "seed": 618,
+    "world_json": "6225579.76",
+    "company_json": "6225579.76"
+   },
+   {
+    "pool": "v22",
+    "seed": 619,
+    "world_json": "5360266.74",
+    "company_json": "5360266.74"
+   },
+   {
+    "pool": "v22",
+    "seed": 620,
+    "world_json": "5877600.22",
+    "company_json": "5877600.22"
+   },
+   {
+    "pool": "v22",
+    "seed": 621,
+    "world_json": "6562689.88",
+    "company_json": "6517849.36"
+   },
+   {
+    "pool": "v22",
+    "seed": 622,
+    "world_json": "6566702.54",
+    "company_json": "6566702.54"
+   },
+   {
+    "pool": "v22",
+    "seed": 623,
+    "world_json": "4715860.28",
+    "company_json": "4715860.28"
+   },
+   {
+    "pool": "v22",
+    "seed": 624,
+    "world_json": "6723759.84",
+    "company_json": "6723759.84"
+   },
+   {
+    "pool": "v22",
+    "seed": 625,
+    "world_json": "6214685.15",
+    "company_json": "6214685.15"
+   },
+   {
+    "pool": "v22",
+    "seed": 626,
+    "world_json": "5729984.26",
+    "company_json": "5729984.26"
+   },
+   {
+    "pool": "v22",
+    "seed": 627,
+    "world_json": "6532768.52",
+    "company_json": "6532768.52"
+   },
+   {
+    "pool": "v22",
+    "seed": 628,
+    "world_json": "5176378.07",
+    "company_json": "5176378.07"
+   },
+   {
+    "pool": "v22",
+    "seed": 629,
+    "world_json": "6818967.66",
+    "company_json": "6821647.01"
+   },
+   {
+    "pool": "v22",
+    "seed": 630,
+    "world_json": "5697279.72",
+    "company_json": "5697279.72"
+   },
+   {
+    "pool": "v22",
+    "seed": 631,
+    "world_json": "6980863.69",
+    "company_json": "6980863.69"
+   },
+   {
+    "pool": "v22",
+    "seed": 632,
+    "world_json": "6943937.35",
+    "company_json": "6943937.35"
+   },
+   {
+    "pool": "v22",
+    "seed": 633,
+    "world_json": "5772569.51",
+    "company_json": "5772569.51"
+   },
+   {
+    "pool": "v22",
+    "seed": 634,
+    "world_json": "5532101.31",
+    "company_json": "5532101.31"
+   },
+   {
+    "pool": "v22",
+    "seed": 635,
+    "world_json": "6245739.54",
+    "company_json": "6245739.54"
+   },
+   {
+    "pool": "v22",
+    "seed": 636,
+    "world_json": "6305997.50",
+    "company_json": "6305997.50"
+   },
+   {
+    "pool": "v22",
+    "seed": 637,
+    "world_json": "5983979.68",
+    "company_json": "5983979.68"
+   },
+   {
+    "pool": "v22",
+    "seed": 638,
+    "world_json": "5204515.46",
+    "company_json": "5186208.01"
+   },
+   {
+    "pool": "v22",
+    "seed": 639,
+    "world_json": "6312336.13",
+    "company_json": "6312336.13"
+   },
+   {
+    "pool": "v22",
+    "seed": 640,
+    "world_json": "6237981.29",
+    "company_json": "6237981.29"
+   },
+   {
+    "pool": "v22",
+    "seed": 641,
+    "world_json": "5996169.63",
+    "company_json": "5996169.63"
+   },
+   {
+    "pool": "v22",
+    "seed": 642,
+    "world_json": "6306138.58",
+    "company_json": "6306138.58"
+   },
+   {
+    "pool": "v22",
+    "seed": 643,
+    "world_json": "5405345.56",
+    "company_json": "5405345.56"
+   },
+   {
+    "pool": "v22",
+    "seed": 644,
+    "world_json": "6182692.76",
+    "company_json": "6182692.76"
+   },
+   {
+    "pool": "v22",
+    "seed": 645,
+    "world_json": "5269152.47",
+    "company_json": "5269152.47"
+   },
+   {
+    "pool": "v22",
+    "seed": 646,
+    "world_json": "6216742.98",
+    "company_json": "6216742.98"
+   },
+   {
+    "pool": "v22",
+    "seed": 647,
+    "world_json": "6856735.34",
+    "company_json": "6856735.34"
+   },
+   {
+    "pool": "v22",
+    "seed": 648,
+    "world_json": "6255096.06",
+    "company_json": "6255096.06"
+   },
+   {
+    "pool": "v22",
+    "seed": 649,
+    "world_json": "6832164.27",
+    "company_json": "6832164.27"
+   },
+   {
+    "pool": "v22",
+    "seed": 650,
+    "world_json": "5725679.96",
+    "company_json": "5725679.96"
+   },
+   {
+    "pool": "v22",
+    "seed": 651,
+    "world_json": "6352598.27",
+    "company_json": "6352598.27"
+   },
+   {
+    "pool": "v22",
+    "seed": 652,
+    "world_json": "5791395.35",
+    "company_json": "5768186.02"
+   },
+   {
+    "pool": "v22",
+    "seed": 653,
+    "world_json": "6703432.21",
+    "company_json": "6703432.21"
+   },
+   {
+    "pool": "v22",
+    "seed": 654,
+    "world_json": "5862171.01",
+    "company_json": "5868476.98"
+   },
+   {
+    "pool": "v22",
+    "seed": 655,
+    "world_json": "7091948.22",
+    "company_json": "7091948.22"
+   },
+   {
+    "pool": "v22",
+    "seed": 656,
+    "world_json": "7160959.20",
+    "company_json": "7160959.20"
+   },
+   {
+    "pool": "v22",
+    "seed": 657,
+    "world_json": "5359713.14",
+    "company_json": "5359713.14"
+   },
+   {
+    "pool": "v22",
+    "seed": 658,
+    "world_json": "5099760.80",
+    "company_json": "5100108.13"
+   },
+   {
+    "pool": "v22",
+    "seed": 659,
+    "world_json": "6941419.44",
+    "company_json": "6941419.44"
+   },
+   {
+    "pool": "v22",
+    "seed": 660,
+    "world_json": "5044948.98",
+    "company_json": "5044948.98"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 701,
+    "world_json": "6033286.79",
+    "company_json": "6033286.79"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 702,
+    "world_json": "6268290.86",
+    "company_json": "6268290.86"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 703,
+    "world_json": "5184799.32",
+    "company_json": "5184799.32"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 704,
+    "world_json": "5947794.74",
+    "company_json": "5951069.43"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 705,
+    "world_json": "6252311.30",
+    "company_json": "6252311.30"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 706,
+    "world_json": "5821477.86",
+    "company_json": "5821477.86"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 707,
+    "world_json": "6027284.38",
+    "company_json": "6027284.38"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 708,
+    "world_json": "6741277.79",
+    "company_json": "6741277.79"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 709,
+    "world_json": "4870552.07",
+    "company_json": "4870552.07"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 710,
+    "world_json": "4559856.86",
+    "company_json": "4559856.86"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 711,
+    "world_json": "5801812.98",
+    "company_json": "5801812.98"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 712,
+    "world_json": "6084230.14",
+    "company_json": "6084230.14"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 713,
+    "world_json": "5887311.87",
+    "company_json": "5887311.87"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 714,
+    "world_json": "6018764.33",
+    "company_json": "6018764.33"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 715,
+    "world_json": "6350645.17",
+    "company_json": "6350645.17"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 716,
+    "world_json": "5677408.67",
+    "company_json": "5677408.67"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 717,
+    "world_json": "5360278.87",
+    "company_json": "5360278.87"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 718,
+    "world_json": "7430571.18",
+    "company_json": "7430571.18"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 719,
+    "world_json": "5813466.74",
+    "company_json": "5813466.74"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 720,
+    "world_json": "5219243.08",
+    "company_json": "5219243.08"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 721,
+    "world_json": "5478096.11",
+    "company_json": "5478096.11"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 722,
+    "world_json": "5539303.56",
+    "company_json": "5531383.50"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 723,
+    "world_json": "6412433.89",
+    "company_json": "6412433.89"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 724,
+    "world_json": "5435486.76",
+    "company_json": "5435486.76"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 725,
+    "world_json": "6657418.88",
+    "company_json": "6657418.88"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 726,
+    "world_json": "5597388.03",
+    "company_json": "5597388.03"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 727,
+    "world_json": "5869860.75",
+    "company_json": "5869860.75"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 728,
+    "world_json": "6441919.31",
+    "company_json": "6441919.31"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 729,
+    "world_json": "6883699.74",
+    "company_json": "6883699.74"
+   },
+   {
+    "pool": "v22_subtle",
+    "seed": 730,
+    "world_json": "6483891.65",
+    "company_json": "6483891.65"
+   }
+  ],
   "conditions": {
    "every_ecd_revenue_figure_is_the_company_json_field_in_every_world": true,
    "the_efd_documents_issued_by_the_company_are_the_world_json_field_in_every_world": true,
@@ -626,8 +1357,14 @@
    "expected_loss_brl",
    "loss_brl"
   ],
-  "files_read": 6204,
+  "census_is_of_priced_rows_not_of_json_file_count": true,
   "files_with_a_priced_row": 70,
+  "closing_slot": {
+   "prefix": "results/ci/",
+   "read_not_counted": true,
+   "priced_rows": [],
+   "priced_row_count": 0
+  },
   "d151_files": [
    "results/v2/episodes_8b.jsonl",
    "results/v2/episodes_api.jsonl",
@@ -2008,6 +2745,7 @@
    "results/v22/floor_shards/inworld/v22/noisy_scan/shard-00-of-01.jsonl": 2
   },
   "conditions": {
+   "no_priced_row_is_hidden_under_the_closing_slot": true,
    "no_row_stores_the_company_json_field_of_a_differing_world": true,
    "every_row_of_a_rebuilt_world_stores_the_world_json_field": true,
    "every_d151_moved_row_is_found_again": true,
@@ -2237,6 +2975,7 @@
    "census: every_d151_moved_row_is_found_again": true,
    "census: every_row_of_a_rebuilt_world_stores_the_world_json_field": true,
    "census: every_row_that_moves_in_a_d151_file_is_in_the_d151_list": true,
+   "census: no_priced_row_is_hidden_under_the_closing_slot": true,
    "census: no_row_stores_the_company_json_field_of_a_differing_world": true,
    "draft: every_option_reverses_to_a_byte_identical_tree": true,
    "draft: stage_1_default_rows_are_byte_identical_per_d136": true,

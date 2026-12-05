@@ -6,8 +6,10 @@ or between the report and the committed files it reads. Nothing here rebuilds
 the report (`make revenue-field-lineage-check` does)."""
 from __future__ import annotations
 
+import copy
 import importlib.util
 import json
+import random
 import sys
 from decimal import Decimal as D
 from pathlib import Path
@@ -136,3 +138,164 @@ def test_reversibility_conditions_are_what_the_options_say(rep):
         o["tree_after_reversal_is_byte_identical_to_the_start"] and o["every_patch_reverses"]
         for o in rv["options"].values())
     assert all(G.NEW_FILE in o["files_created"] for o in rv["options"].values())
+
+
+# ---------------------------------------------------------------------------
+# the row census and the closing order (wave-15 lane revenue-field-lineage-rebuild-tier-repair)
+# ---------------------------------------------------------------------------
+
+
+def _load_ci(name: str):
+    key = f"_malha_test_rf_lineage_ci_{name}"
+    if key in sys.modules:
+        return sys.modules[key]
+    s = importlib.util.spec_from_file_location(key, REPO / "results" / "ci" / f"{name}.py")
+    mod = importlib.util.module_from_spec(s)
+    sys.modules[key] = mod
+    s.loader.exec_module(mod)
+    return mod
+
+
+EA = _load_ci("evidence_atomicity")
+REAL_GIT, REAL_RECORDS = G._git, G._records
+
+
+def _closing_records(wave: str) -> dict[str, list[dict]]:
+    """JSON files a closing order of `wave` may write (its own exact list, plus rows under
+    the walk prefix), with no priced row in them."""
+    exact, prefixes = EA.closing_writes(wave)
+    names = [x for x in exact if x.endswith((".json", ".jsonl"))]
+    for pre in prefixes:
+        names += [f"{pre}walk-1/superseded-slot/validation_receipt.json",
+                  f"{pre}walk-2/failed-local_receipt/rows.jsonl"]
+    return {n: [] for n in names}
+
+
+def _tree(monkeypatch, add: dict[str, list[dict]] | None = None, drop=(), order=None):
+    """The tree the census sees, without writing a file: files added as parsed rows,
+    dropped, or returned by git in another order. Each call starts from the real tree."""
+    add = add or {}
+    real = REAL_GIT("ls-files", G.ROW_ROOT).split()
+    names = [f for f in real if f not in drop] + [f for f in add if f not in real]
+    if order:
+        names = order(names)
+
+    def git(*args):
+        if args == ("ls-files", G.ROW_ROOT):
+            return "\n".join(names) + "\n"
+        return REAL_GIT(*args)
+
+    def records(rel):
+        if rel in add:
+            for i, r in enumerate(add[rel], 1):
+                yield i, json.dumps(r, separators=(",", ":")) if rel.endswith(".jsonl") else None, r
+        else:
+            yield from REAL_RECORDS(rel)
+
+    monkeypatch.setattr(G, "_git", git)
+    monkeypatch.setattr(G, "_records", records)
+
+
+def test_the_census_of_the_report_is_this_trees(rep):
+    """Tier 1. What `make revenue-field-lineage-census-check` runs; fails on a stale row census."""
+    assert G.check_census(rep) == []
+
+
+def test_the_closing_slot_left_out_is_the_slot_the_closing_order_writes(rep):
+    assert G.CLOSING_SLOT == EA.CI
+    for wave in ("w14", "w15", "w99"):
+        exact, prefixes = EA.closing_writes(wave)
+        assert all(x.startswith(G.CLOSING_SLOT) for x in (*exact, *prefixes))
+    cs = rep["census"]
+    assert cs["closing_slot"]["prefix"] == cs["closing_slot"]["prefix"] == G.CLOSING_SLOT
+    assert cs["closing_slot"]["read_not_counted"] is True
+    assert not [f for f in G._row_files() if f.startswith(G.CLOSING_SLOT)]
+    assert G._closing_slot_files()                          # the exclusion is doing something here
+    assert rep["census"]["conditions"][G.SLOT_CONDITION] is True
+
+
+def test_records_of_later_closing_orders_do_not_move_the_census(rep, monkeypatch):
+    """Mutation/ordering control: wave-14 records, then two later orders, one after another."""
+    add = {}
+    for wave in ("w14", "w15", "w16"):
+        add.update(_closing_records(wave))
+        _tree(monkeypatch, add=add)
+        assert G.check_census(rep) == []
+    for wave in ("w14", "w15", "w16"):
+        assert any(f"walks/{wave}" in name for name in add)
+
+
+def test_removing_the_actual_wave14_closing_files_does_not_move_the_census(rep, monkeypatch):
+    """The order runs after the lane checks either way: presence or absence of its slot files
+    is not the row census."""
+    drop = set(G._closing_slot_files())
+    assert drop
+    _tree(monkeypatch, drop=drop)
+    assert G.check_census(rep) == []
+
+
+def test_no_row_artifacts_and_file_order_do_not_move_the_census(rep, monkeypatch):
+    """The wave-14 failure mode was a count of JSON files. A no-row artifact is not a row
+    census change, in either insertion order and in reverse or shuffled git order."""
+    lane = {"results/w15_lane/no_rows.json": []}
+    records = _closing_records("w14")
+    orders = (None, lambda xs: list(reversed(xs)), lambda xs: random.Random(14).sample(xs, len(xs)))
+    seen = []
+    for add in ({**lane, **records}, {**records, **lane}):
+        for order in orders:
+            _tree(monkeypatch, add=add, order=order)
+            seen.append(json.loads(G._dump(G.part_census(G.worlds_from_report(rep)))))
+    assert all(x == seen[0] for x in seen)
+    assert seen[0] == rep["census"]
+    assert G.check_census(rep) == []
+
+
+def test_a_priced_row_outside_the_slot_stales_tier_one(rep, monkeypatch):
+    row = {"expected_loss_brl": "1.00"}
+    _tree(monkeypatch, add={"results/w15_lane/priced.jsonl": [row]})
+    bad = G.check_census(rep)
+    assert bad and any("the row census" in b and "make revenue-field-lineage" in b for b in bad)
+    assert not any("under results/ci/" in b for b in bad)
+
+
+def test_a_priced_row_under_the_slot_is_not_hidden_and_no_rebuild_makes_it_pass(rep, monkeypatch):
+    row = {"expected_loss_brl": "1.00"}
+    name = "results/ci/walks/w14/walk-9/priced.jsonl"
+    _tree(monkeypatch, add={name: [row]})
+    assert name not in G._row_files() and name in G._closing_slot_files()
+    bad = G.check_census(rep)
+    assert any(b.startswith(f"{name}:1 is a priced row under {G.CLOSING_SLOT}") for b in bad)
+    # What a rebuild on that tree writes: the row and a false condition. It still fails,
+    # because the point of the guard is that the exclusion must not hide it.
+    rebuilt = copy.deepcopy(rep)
+    rebuilt["census"] = json.loads(G._dump(G.part_census(G.worlds_from_report(rep))))
+    assert rebuilt["census"]["conditions"][G.SLOT_CONDITION] is False
+    assert any("is a priced row under" in b for b in G.check_census(rebuilt))
+
+
+def test_a_report_before_the_two_tiers_is_refused_not_passed(rep):
+    old = copy.deepcopy(rep)
+    old["_schema"] = "malha-revenue-field-lineage-1"
+    assert G.check_census(old) and "two-tier census" in G.check_census(old)[0]
+    old = copy.deepcopy(rep)
+    del old["filings"]["world_fields"]
+    assert G.check_census(old) and "two tiers" in G.check_census(old)[0]
+
+
+def test_the_artifact_says_when_it_is_current_and_when_it_is_historical(rep):
+    st = rep["evidence_status"]
+    assert st["registered"] is False and st["repair_lane"] == G.CENSUS_LANE
+    assert "current reproducible exploratory evidence" in st["status"]
+    assert "historical support" in st["historical_when"]
+    doc = (REPO / G.DOC).read_text()
+    assert "**Current or historical.**" in doc
+    assert "not current evidence" in doc and "Priced rows found there" in doc
+
+
+def test_the_makefile_has_the_census_tier_and_both_tiers_call_the_same_script():
+    mk = (REPO / "Makefile").read_text()
+    assert "\nrevenue-field-lineage-census-check:" in mk
+    body = mk.split("\nrevenue-field-lineage-census-check:")[1].split("\n\n")[0]
+    assert f"{G.SCRIPT} check --no-recompute" in body
+    phony = mk.split(".PHONY:")[1].split("\n\n")[0]
+    assert "revenue-field-lineage-census-check" in phony

@@ -74,7 +74,11 @@ Worlds where the fields differ:
 
 ## 3. Every committed priced row
 
-Every tracked `.json` and `.jsonl` file under `results/` except `results/v22/pool/`, `results/generated/`, `results/ci/`, `results/revenue_field_lineage/` is read (6204 files); a priced row is a record with one of `neutral_loss`, `expected_loss_brl`, `loss_brl`. Files with a priced row: 70. D151 scored 7 of them. A row that stores its defects, findings and revenue is scored by the frozen scorer on each field (profile `neutral`).
+Every tracked `.json` and `.jsonl` file under `results/` except `results/v22/pool/`, `results/generated/`, `results/ci/`, `results/revenue_field_lineage/` is scanned; a priced row is a record with one of `neutral_loss`, `expected_loss_brl`, `loss_brl`. Files with a priced row: 70. D151 scored 7 of them. A row that stores its defects, findings and revenue is scored by the frozen scorer on each field (profile `neutral`). The artifact does not store how many JSON files were scanned: that count is not the census and was what later no-row artifacts staled. A file that adds, removes or changes a priced row moves the census; a JSON file with no priced row does not.
+
+`results/ci/` is not counted because the closing order writes there after the lane checks. It is still scanned on every build and check. Priced rows found there: 0; one would be listed here and fail both tiers, so the exclusion hides no row.
+
+**Current or historical.** This is current reproducible exploratory evidence only while the input pins and tier 1 pass. Tier 1 is `make revenue-field-lineage-census-check` (`check --no-recompute`): it takes this census again from the world-field table stored in the report, builds no world, and is run by the suite. Tier 2 is `make revenue-field-lineage-check`: the rebuild described above. If either tier or an input pin fails, this document is historical support for the tree it was built from, not current evidence.
 
 | kind of file | files | priced rows |
 |---|---|---|
@@ -214,6 +218,7 @@ Lines whose loss moves and that no file D151 scored holds: 32 (`results/v2/episo
 
 | condition | holds |
 |---|---|
+| no priced row is hidden under the closing slot | yes |
 | no row stores the company json field of a differing world | yes |
 | every row of a rebuilt world stores the world json field | yes |
 | every d151 moved row is found again | yes |
@@ -260,6 +265,7 @@ The staged draft is `migration/revenue_field_staged/STAGED_DRAFT.md`; the label 
 | census: every_d151_moved_row_is_found_again | yes |
 | census: every_row_of_a_rebuilt_world_stores_the_world_json_field | yes |
 | census: every_row_that_moves_in_a_d151_file_is_in_the_d151_list | yes |
+| census: no_priced_row_is_hidden_under_the_closing_slot | yes |
 | census: no_row_stores_the_company_json_field_of_a_differing_world | yes |
 | draft: every_option_reverses_to_a_byte_identical_tree | yes |
 | draft: stage_1_default_rows_are_byte_identical_per_d136 | yes |

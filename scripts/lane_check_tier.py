@@ -230,6 +230,11 @@ TABLE = [
     row("w13-unaggregated-checks", "D210", TOOL, WORKER,
         "an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; "
         "the tiers are the gate, this target is a convenience and is in no gate"),
+    # D212: the row census of the revenue-field lineage in two tiers
+    row("revenue-field-lineage-census-check", "D212", CHECK, SUITE,
+        "the suite runs the same function on the committed tree; it scans JSON rows under results/ci/ "
+        "without counting them, so it is not a step of a receipt",
+        test="tests/test_revenue_field_lineage.py::test_the_census_of_the_report_is_this_trees"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",

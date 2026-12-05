@@ -121,7 +121,12 @@ The two fields in the filings of every world, every committed priced row, the
 v1 worlds looked for, and the D136 draft applied and reversed (D161):
 `docs/REVENUE_FIELD_LINEAGE.md`; `make revenue-field-lineage-check` rebuilds it
 (a few minutes, one process; it needs the tag `prereg-v2` in the clone and no
-network). `scripts/revenue_field_lineage.py fetch-statute` is the one command
+network). `make revenue-field-lineage-census-check` is the seconds tier: it
+takes the row census again without building a world, and the suite runs the
+same function. The census counts no file under `results/ci/` (the closing
+order writes there after the lane checks) but scans that slot for priced rows;
+one priced row there fails the check rather than silently staling the report.
+`scripts/revenue_field_lineage.py fetch-statute` is the one command
 that reads the statute page again; the check does not run it.
 The draft committed, gated, listed and taken back in a scratch repository, and
 every registered clean world priced on each migrated tree (D173):

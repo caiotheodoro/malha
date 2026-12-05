@@ -15972,3 +15972,101 @@ the archive commit makes wave 13 the open wave again (D190's clause).
 Reverting the re-run rule makes `final_head_evidence.py` refuse the wave-13
 run again, and D157 then lets wave 13 not be archived. Any reversal changes
 files outside `results/ci/` and so restarts the D107 order.
+
+## D212 (wave-15 lane `revenue-field-lineage-rebuild-tier-repair`) — POST HOC: the D161 lineage census is split into a seconds freshness tier and the full rebuild tier; the count of JSON files is no longer the census, closing-order files are scanned but not counted, mutation and ordering controls show what stale means, and the report says when it is current evidence or historical support (2026-12-05)
+
+**Status.** Post hoc, exploratory, not registered. No frozen file is edited:
+nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No agent episode was run or
+rescored, no provider was called, no owner decision was written, and nothing
+is adopted. Nothing was tagged, uploaded, deposited, submitted or opened as a
+pull request. The number is the lane's; the integration may renumber it. No
+figure is repeated here; the census and the conditions are fields of
+`results/revenue_field_lineage/lineage.json` and their rendering is
+`docs/REVENUE_FIELD_LINEAGE.md`.
+
+**What was open.** The wave-14 verifier's first non-blocking finding:
+`make revenue-field-lineage-check` failed at the final head. The cause was
+narrower than the failure. D161's census read every tracked JSON file under
+`results/` and stored how many it read; later wave-14 artifacts added files
+with no priced row, so only that count moved. The priced-row census, the
+filing figures and every verdict did not move. A rebuild alone would have
+recreated the same failure at the next no-row artifact, and records written
+by the closing order raised the ordering problem D205 had already repaired
+for D197.
+
+**What was done.**
+
+1. *The census is the rows, not the file count.* The report no longer stores
+   the number of JSON files scanned. A file that adds, removes or changes a
+   priced row moves the census; a JSON artifact with no priced row does not.
+   The report stores the world-field table needed to score the committed rows
+   again, so the census can be taken again without rebuilding a world. The
+   generator, designs, scorer and other inputs remain pinned, and a change to
+   one is staleness before the stored table is used.
+2. *The closing slot is excluded but not silent.* `results/ci/` remains
+   outside the census because the D107 order writes there after lane checks.
+   Its JSON files are scanned on every build and check. A priced row there is
+   listed in the artifact, makes the condition false and fails both tiers; a
+   rebuild on such a tree does not make it pass. The other exclusions of
+   D161 are unchanged and remain disclosed in the report.
+3. *Two tiers.* `make revenue-field-lineage-census-check` is tier 1: static
+   renderings, input pins and the row census taken again in seconds, with no
+   world built. The suite runs the same function. `make
+   revenue-field-lineage-check` remains the strong tier: it rebuilds the
+   worlds, the v1 search and the scratch reversibility walk and compares
+   every generated file. `scripts/lane_check_tier.py` places the new target
+   in the suite, not the receipt tier, because it opens files under
+   `results/ci/`; the probe and generated table were rebuilt.
+4. *Current versus historical is written down.* The artifact now states that
+   it is current reproducible exploratory evidence only while the input pins
+   and the freshness tier pass. Otherwise it is historical support for the
+   tree it was built from, not current evidence. This is a status rule, not
+   a decision about the revenue field.
+5. *Mutation and ordering controls.* The tests change only the tree the
+   census sees, without writing files: records of the wave-14 order and of
+   two later orders added one after another; the actual closing files
+   removed; lane artifacts and closing records added in either order and the
+   git file order reversed and shuffled; paths outside the slot with no row;
+   a priced row outside the slot; and a priced row under the slot. The no-row
+   and closing-record mutations do not move the census. Either priced-row
+   mutation fails tier 1, and the under-slot mutation still fails after a
+   simulated rebuild that records it.
+
+**What was run in the lane.** `scripts/revenue_field_lineage.py build` wrote
+the artifact again on this tree. `scripts/revenue_field_lineage.py check
+--no-recompute` exited 0. `scripts/revenue_field_lineage.py check` exited 0.
+`pytest -q tests/test_revenue_field_lineage.py` and `pytest -q
+tests/test_lane_check_tier.py` passed. `scripts/lane_check_tier.py probe
+--only revenue-field-lineage-census-check --write`, `build` and `--check`
+exited 0, as did `scripts/slot_guard.py --check`. Ruff passed on the Python
+files changed by the lane. The whole suite and `make validate` were not run.
+
+**What it does not show.** The strong tier is still minutes and worker-only;
+tier 1 does not rebuild worlds or the scratch migration and trusts the stored
+world-field table until the strong tier is run. The census still reads only
+the row shapes D161 defined, and the other skipped prefixes remain a disclosed
+limitation. The report decides nothing about the legal question and moves no
+registered number. Changing `results/revenue_field_lineage/lineage.json`
+changes a hash that D173 and D197 pin, and this entry is itself prose of the
+kind the D197 census counts. Those dependent records were not rebuilt in this
+lane: the D173 repair is a sibling wave-15 lane, and the integration must
+rebuild or merge repairs for every dependent artifact before closure. Their
+stale-pin failures in this isolated lane are not hidden and are not evidence
+that a priced figure moved.
+
+**What is added or changed.** `scripts/revenue_field_lineage.py`;
+`results/revenue_field_lineage/lineage.json` and
+`docs/REVENUE_FIELD_LINEAGE.md` rebuilt by it; the generated staged drafts
+under `migration/revenue_field_staged/` rewritten byte-identically unless the
+report changed what they render; `tests/test_revenue_field_lineage.py`; the
+`revenue-field-lineage-census-check` Makefile target; the row, probe record
+and rendering of `scripts/lane_check_tier.py`; and the reproduction note in
+`docs/REPRODUCTION.md`.
+
+Reversal clause: revert the commits of this lane. The lineage report is then
+again the stale schema-1 artifact and `make revenue-field-lineage-check`
+fails on the wave-14 head for the reason the verifier recorded; the new
+suite tier, mutation controls and lane-tier row are removed with it. No
+registered result moves either way. Any reversal changes files outside
+`results/ci/` and so restarts the D107 order.

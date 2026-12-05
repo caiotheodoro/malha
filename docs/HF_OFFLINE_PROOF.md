@@ -7,8 +7,8 @@ here can upload, and the hub in the attack rows is a model, not the hub.
 
 ## 1. The package
 
-Source commit `432283eed07bc69b49fc69336baf06c5f41ce83f` (the commit `release/hf-v2.2` named when this was measured). Files in the folder: 442.
-Commit-invariant digest: `3377db9e2b336197a23dd242f768c869d00aceaa748f7af6712770392d09278b`.
+Source commit `7b38cc70129dcdf083198ac1b5cb828b61e609b3` (the commit `release/hf-v2.2` named when this was measured). Files in the folder: 442.
+Commit-invariant digest: `a51025c6cd7bb6296d62bd70602609965758a8e4d46bc9152e15cb24d1ce3660`.
 
 Independent audit: none of these checks calls `verify` of the builder.
 
@@ -16,20 +16,20 @@ Independent audit: none of these checks calls `verify` of the builder.
 |---|---|---|
 | coreutils sha256sum accepts SHA256SUMS | yes | {"n_lines": 441} |
 | SHA256SUMS lists every other file of the folder and nothing else | yes | {"n_files": 442} |
-| SHA256SUMS and FILES.sha256 are in byte order of path and name no path twice | yes | {"n_lines": {"SHA256SUMS": 441, "v2.2/release/FILES.sha256": 7479}} |
+| SHA256SUMS and FILES.sha256 are in byte order of path and name no path twice | yes | {"n_lines": {"SHA256SUMS": 441, "v2.2/release/FILES.sha256": 7533}} |
 | release/SHA256SUMS names no path twice and lists the archives in the order of RELEASE.json | yes | {"n_lines": 10, "order": "as RELEASE.json states it; not sorted by path"} |
 | the JSON index files are their own sorted-key serialisation, byte for byte | yes | {"files": ["MANIFEST.json", "VERSIONS.json", "v2.2/release/RELEASE.json"]} |
 | no symlink, no BUILDINFO.json, nothing outside v2.2/ but the four root files | yes |  |
 | the gzip program accepts every archive | yes | {"n_archives": 7} |
 | gzip headers carry no time and no file name | yes |  |
-| bundle members are sorted by path, each path is in one bundle, all under one prefix | yes | {"n_bundles": 6, "n_members": 7481} |
-| bundle members have one mtime and no owner | yes | {"member_mtime": [1796481488]} |
-| FILES.sha256 is the sha256 of every regular bundle member | yes | {"n_lines": 7479} |
+| bundle members are sorted by path, each path is in one bundle, all under one prefix | yes | {"n_bundles": 6, "n_members": 7535} |
+| bundle members have one mtime and no owner | yes | {"member_mtime": [1796506480]} |
+| FILES.sha256 is the sha256 of every regular bundle member | yes | {"n_lines": 7533} |
 | every loose copy equals the bundle member of the same path | yes | {"n_loose": 426} |
-| the bundles hold the tree of the source commit, blob for blob and mode for mode | yes | {"commit": "432283eed07bc69b49fc69336baf06c5f41ce83f", "excluded_prefix": "release/", "n_tracked": 7481} |
+| the bundles hold the tree of the source commit, blob for blob and mode for mode | yes | {"commit": "7b38cc70129dcdf083198ac1b5cb828b61e609b3", "excluded_prefix": "release/", "n_tracked": 7535} |
 | the member mtime is the committer time and the manifest names the commit's tree | yes |  |
 | every loose copy is the git blob of its path at the source commit | yes | {"n_loose": 426} |
-| snapshot members that are tracked paths equal the commit's blobs | yes | {"members_that_are_not_tracked_paths": ["malha-v2.2-slim/RELEASE_MANIFEST.json"], "n_members": 3348} |
+| snapshot members that are tracked paths equal the commit's blobs | yes | {"members_that_are_not_tracked_paths": ["malha-v2.2-slim/RELEASE_MANIFEST.json"], "n_members": 3402} |
 
 Checks: 16. Failed: 0.
 

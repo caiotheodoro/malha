@@ -12,9 +12,9 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | target | entry | role | where it runs | expected exit | opened under `results/ci/` (probe) | receipt commit → closed head (experiment) | why |
 |---|---|---|---|---|---|---|---|
 | `slot-transition-gate` | D190 | check | existing_gate | 0 | 3 generated_directory, 1 program, 3 slot | flips_to_hold | already a gate of closure-verify (closure_runbook.VERIFY, tests/test_slot_transition.py) |
-| `slot-transition-check` | D190 | check | closed_head_tier | 0 | 4 generated_directory, 1 program | holds_at_both | reads results/ci/slot_transition/ and the slot from git; seconds; no test runs the command on the tree |
-| `final-head-local-check` | D192 | check | closed_head_tier | 0 | 5 generated_directory, 1 program | holds_at_both | reads the store under results/ci/final_head_local/, which no receipt hashes; seconds |
-| `final-head-export-rehearsal-check` | D192 | check | closed_head_tier | 0 | 6 generated_directory, 1 program | holds_at_both | the only recomputation of results/ci/final_head_local/REHEARSAL.json: the test reads the record and does not run the rehearsal; scratch clones, seconds |
+| `slot-transition-check` | D190 | check | closed_head_tier | 0 | 4 generated_directory, 3 program | holds_at_both | reads results/ci/slot_transition/ and the slot from git; seconds; no test runs the command on the tree |
+| `final-head-local-check` | D192 | check | closed_head_tier | 0 | 7 generated_directory, 3 program | holds_at_both | reads the store under results/ci/final_head_local/, which no receipt hashes; seconds |
+| `final-head-export-rehearsal-check` | D192 | check | closed_head_tier | 0 | 8 generated_directory, 3 program | holds_at_both | the only recomputation of results/ci/final_head_local/REHEARSAL.json: the test reads the record and does not run the rehearsal; scratch clones, seconds |
 | `final-head-export-rehearsal` | D192 | builder | worker_only |  | not probed | not run | writes the rehearsal record |
 | `final-head-export` | D192 | tool | worker_only |  | not probed | not run | reads rows in the git directory of the clone that ran the suite; a fresh clone holds none and is refused, which is not a failure of the tree |
 | `final-head-export-verify` | D192 | tool | worker_only |  | not probed | not run | needs BUNDLE=<file>; what a third party runs |
@@ -43,16 +43,19 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `repro-pool-container-preflight` | D201 | tool | worker_only |  | not probed | not run | its exit code is a property of the host (docker, a daemon, an image of HEAD), not of the tree |
 | `repro-pool-container-build` | D201 | tool | worker_only |  | not probed | not run | needs docker and the network; builds an image |
 | `repro-pool-container-receipt` | D201 | tool | worker_only |  | not probed | not run | needs the image of HEAD and a docker daemon; writes a receipt |
+| `repro-pool-full-receipt` | D216 | tool | worker_only |  | not probed | not run | regenerates every selected pool world on the host; needs the pinned Tesseract and minutes |
+| `repro-pool-container-full-plan` | D216 | tool | worker_only |  | not probed | not run | prints the full-pool container command as a dry-run; judges nothing, writes nothing |
+| `repro-pool-container-full-receipt` | D216 | tool | worker_only |  | not probed | not run | regenerates every selected pool world in the container; needs the exact image and minutes |
 | `slot-handover-rehearsal-check` | D203 | check | worker_only | 0 | 6 generated_directory, 1 program | not run | reads and rehearses on results/ci/, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave, which the closed-head tier asks for: the program did not exist at a closed wave. Run by hand at the hand-over and at the final head |
 | `slot-handover-rehearsal` | D203 | builder | worker_only |  | not probed | not run | writes the rehearsal record |
 | `slot-handover-plan` | D203 | tool | worker_only |  | not probed | not run | prints the steps of the hand-over; judges nothing, writes nothing |
 | `final-head-carry-out` | D203 | tool | worker_only |  | not probed | not run | needs BUNDLE=<file>; writes a ref of the clone |
-| `final-head-carry-in` | D203 | tool | worker_only |  | not probed | not run | reads refs under refs/malha/ of the clone, which a fresh clone does not hold |
+| `final-head-carry-in` | D203 | tool | worker_only |  | not probed | not run | reads refs under refs/malha/ of the clone, which a fresh clone does not hold; FETCH=1 fetches them from origin without moving a branch |
 | `run-attempts-check` | D204 | check | worker_only | 0 | 4 archive, 8 generated_directory, 1 program | not run | its records are under results/ci/run_attempts/, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand after the attempts of a run are stored and at the final head |
 | `run-attempts` | D204 | tool | worker_only |  | not probed | not run | needs GITHUB_TOKEN and the network; writes the stored attempts |
 | `run-attempts-dry-run` | D204 | tool | worker_only |  | not probed | not run | needs GITHUB_TOKEN and the network; writes nothing |
 | `revenue-field-deepening-census-check` | D205 | check | suite: `tests/test_revenue_field_decision_deepening.py::test_the_census_of_the_report_is_this_trees` | 0 | 13 archive, 12 closing_record, 7 generated_directory, 3 generated_top_level, 11 program | not run | the suite runs the same function on the committed tree; it reads prose under results/ci/ (and counts none of it), so it is not a step of a receipt |
-| `h5-first-read-wording-check` | D206 | check | receipt_tier | 0 | nothing | not run | writes nothing; reads README.md, llms.txt and the committed H5 artifacts; seconds |
+| `h5-first-read-wording-check` | D206 | check | receipt_tier | 0 | nothing | not run | writes nothing; reads README.md, llms.txt, the paper, the blog and the committed H5 artifacts; seconds |
 | `h5-first-read-wording` | D206 | builder | worker_only |  | not probed | not run | writes the wording record |
 | `h5-wording-qualification-check` | D207 | check | receipt_tier | 0 | nothing | not run | writes nothing; reads the paper, the blog, README.md, llms.txt, docs/HANDOFF.md and the committed H5 artifacts, and the committed PDF where pdftotext is installed; seconds |
 | `h5-wording-qualification` | D207 | builder | worker_only |  | not probed | not run | writes the qualification record |
@@ -68,10 +71,18 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `w13-adversarial-audit` | D210 | builder | worker_only |  | not probed | not run | writes the audit record |
 | `w13-unaggregated-checks` | D210 | tool | worker_only |  | not probed | not run | an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; the tiers are the gate, this target is a convenience and is in no gate |
 | `revenue-field-lineage-census-check` | D212 | check | suite: `tests/test_revenue_field_lineage.py::test_the_census_of_the_report_is_this_trees` | 0 | 75 archive, 18 generated_directory, 3 generated_top_level, 14 ledger, 5 slot | not run | the suite runs the same function on the committed tree; it scans JSON rows under results/ci/ without counting them, so it is not a step of a receipt |
+| `fp-adjudication-human-package-verify` | D219 | check | receipt_tier | 0 | nothing | not run | read-only, seconds: the committed packet, missing-data audit and rehearsal renderings agree; no scratch walk |
+| `fp-adjudication-human-package-check` | D219 | check | worker_only | 0 | not probed | not run | repeats the synthetic rehearsal and compares bytes (tens of seconds); the verify target is the tier member |
+| `fp-adjudication-human-package` | D219 | builder | worker_only |  | not probed | not run | writes the operator packet, missing-data audit and rehearsal artifacts |
+| `fp-adjudication-human-package-audit` | D219 | tool | worker_only |  | not probed | not run | prints the current missing-data audit; depends on the review state and is for the operator |
+| `revenue-field-execution-check` | D220 | check | suite: `tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now` | 0 | nothing | not run | the suite runs the same function on the committed tree; the scan opens no file under results/ci/ (they are excluded by prefix, as in D205). It is not placed in the receipt tier because it is a census of the whole tracked tree: a lane that adds a file pinning a hash of an edited file makes the committed report stale, and a receipt of a merged head would then be red for a reason a lane check repair commit handles in the suite (`make revenue-field-execution`, seconds) |
+| `revenue-field-execution` | D220 | builder | worker_only |  | not probed | not run | writes the report and its document |
+| `w14-adversarial-audit-check` | D221 | check | worker_only | 0 | not probed | not run | reads the stored hosted run, the closing ledger and committed final-head export evidence under results/ci/ or derived from it, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand at the final head; tests/test_w14_adversarial_audit.py reads the committed record in the suite |
+| `w14-adversarial-audit` | D221 | builder | worker_only |  | not probed | not run | writes the audit record |
 
 ## The records
 
-- `results/lane_check_tier/PROBE.json`: probed at `fb33f4917dca`; 12 of 27 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `e7144298793e`; 12 of 29 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

@@ -1,5 +1,5 @@
 """The H5 wording of README.md, llms.txt, the paper and the blog is derived from the decision fields
-(D206/D212, post hoc).
+(D206/D215, post hoc).
 
 scripts/h5_first_read_wording.py. Committed files only: no world, no episode, no network, no git.
 """

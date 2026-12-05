@@ -410,8 +410,8 @@ def container_section(root: Path = ROOT) -> dict:
         "tesseract_version": report.get("tesseract_version"),
         "programs_or_generator_inputs_changed_up_to_the_audited_head": interesting,
         "reading_is_exactly": r.get("reading"),
-        "not_evidence_of": ["the final head", "the whole pool", "a hosted runner", "a reproduction after "
-                            "the files listed here changed"],
+        "not_evidence_of": ["the final head", "the whole pool", "a hosted runner", ("a reproduction after "
+                            "the files listed here changed")],
     }
 
 
@@ -718,7 +718,7 @@ def observe(root: Path = ROOT) -> int:
                 raise
             with urllib.request.urlopen(e.headers["Location"], timeout=300) as f:
                 return f.read()
-    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     obs = collect(api, download, now)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(obs, indent=1, ensure_ascii=False) + "\n")

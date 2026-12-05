@@ -399,7 +399,7 @@
   ],
   "names_held_by_more_than_one_artifact": [],
   "observation": "results/audit/w14_adversarial/hosted/fb33f4917dcae57e57dde80903ae62dcb063365a.json",
-  "observation_sha256": "e0bd1ce6d29ffeb983d6cae028966322e272099f91f93bd954635598001b1246",
+  "observation_sha256": "3e0357cfff9e4b09bfa7d86989c08490877df5703b0308d70176719f704943d5",
   "observed_at_utc": "2026-12-05T12:09:32Z",
   "run_as_listed": {
    "conclusion": "success",

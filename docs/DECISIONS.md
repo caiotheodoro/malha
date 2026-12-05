@@ -16370,8 +16370,8 @@ as a pull request, and no image was pushed to a registry.
 Reversal clause: remove `results/repro/pool_env/container_receipt_w15.json`,
 the full-receipt and full-plan Makefile targets, the harness-version-2 exact
 image, untracked-file, scope and claim checks of `scripts/repro_pool_container.py`,
-the status fields added to `scripts/repro_pool_env.py`, the D212 rows and probe
-rendering of the lane-check table, and the D212 tests and runbook text; restore
+the status fields added to `scripts/repro_pool_env.py`, the D216 rows and probe
+rendering of the lane-check table, and the D216 tests and runbook text; restore
 those files from the wave-14 integrated head. Nothing registered depends on
 any of them, and the D201 historical receipt remains as it was.
 
@@ -16599,7 +16599,7 @@ Reversal clause: delete `scripts/fp_adjudication_human_package.py`,
 `tests/test_v22_fp_adjudication_human_package.py`,
 `results/v22_fp_adjudication_human_package/`,
 `docs/W15_FP_ADJUDICATION_HUMAN_PACKAGE_REPORT.md`, the four
-`fp-adjudication-human-package*` Makefile targets, and the D212 rows of
+`fp-adjudication-human-package*` Makefile targets, and the D219 rows of
 `scripts/lane_check_tier.py`; rerun `make lane-check-tier-build` and restore
 `docs/LANE_CHECK_TIER.md` and `results/lane_check_tier/PROBE.json` to what
 that writes. Nothing else reads them. No review file written by a person is

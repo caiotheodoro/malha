@@ -67,11 +67,14 @@ BASE = "62cec51bc672fddd502334ccdcef64a147e90898"     # the wave-12 integrated h
 OUT_DIR = "results/lane_check_tier"
 BASE_TARGETS = f"{OUT_DIR}/TARGETS_AT_BASE.json"
 PROBE = f"{OUT_DIR}/PROBE.json"
+COVERAGE = f"{OUT_DIR}/COVERAGE.json"
+COVERAGE_DECISION = "D223"
 DOC = "docs/LANE_CHECK_TIER.md"
 CI_DIR = "results/ci"
 SCHEMA_PROBE = "malha-lane-check-tier-probe/1"
 SCHEMA_EXPERIMENT = "malha-lane-check-tier-experiment/1"
 SCHEMA_BASE = "malha-lane-check-tier-base-targets/1"
+SCHEMA_COVERAGE = "malha-lane-check-aggregate-coverage/1"
 
 RECEIPT, CLOSED, EXISTING, SUITE, WORKER = ("receipt_tier", "closed_head_tier", "existing_gate", "suite",
                                             "worker_only")
@@ -186,7 +189,8 @@ TABLE = [
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it; and no experiment record holds it at "
         "a receipt commit and at the closed head of one wave, which the closed-head tier asks for: the "
-        "program did not exist at a closed wave. Run by hand at the hand-over and at the final head"),
+        "program did not exist at a closed wave. Run by hand at the hand-over and at the final head",
+        wanted=CLOSED),
     row("slot-handover-rehearsal", "D203", BUILDER, WORKER, "writes the rehearsal record"),
     row("slot-handover-plan", "D203", TOOL, WORKER, "prints the steps of the hand-over; judges nothing, writes nothing"),
     row("final-head-carry-out", "D203", TOOL, WORKER, "needs BUNDLE=<file>; writes a ref of the clone"),
@@ -197,7 +201,8 @@ TABLE = [
     row("run-attempts-check", "D204", CHECK, WORKER,
         "its records are under results/ci/run_attempts/, so no receipt covers it; and no experiment record "
         "holds it at a receipt commit and at the closed head of one wave: the program did not exist at a "
-        "closed wave. Run by hand after the attempts of a run are stored and at the final head"),
+        "closed wave. Run by hand after the attempts of a run are stored and at the final head",
+        wanted=CLOSED),
     row("run-attempts", "D204", TOOL, WORKER, "needs GITHUB_TOKEN and the network; writes the stored attempts"),
     row("run-attempts-dry-run", "D204", TOOL, WORKER, "needs GITHUB_TOKEN and the network; writes nothing"),
     # D205: the census of the revenue-field report in two tiers
@@ -216,8 +221,9 @@ TABLE = [
     # D208: the guarded closure of the false-positive adjudication
     row("fp-adjudication-guard-verify", "D208", CHECK, RECEIPT,
         "offline, seconds: the record's rows and every finding of D196 answered by a row"),
-    row("fp-adjudication-guard-check", "D208", CHECK, WORKER,
-        "repeats the whole rehearsal and compares bytes (half a minute); the verify target is the tier member"),
+    row("fp-adjudication-guard-check", "D208", CHECK, RECEIPT,
+        "the byte-for-byte rehearsal is offline, seconds to half a minute, and its probe opens nothing under "
+        "results/ci/; the strong check itself is a receipt-tier member beside the seconds-long verify target"),
     row("fp-adjudication-guard", "D208", BUILDER, WORKER, "writes the rehearsal, the audit and the commands"),
     row("fp-adjudication-guard-commands", "D208", TOOL, WORKER,
         "a shell walk on a scratch directory with placeholder codes"),
@@ -233,7 +239,8 @@ TABLE = [
         "reads the stored hosted run and the attempts under results/ci/, so no receipt covers it; and no "
         "experiment record holds it at a receipt commit and at the closed head of one wave: the program "
         "did not exist at a closed wave. Run by hand at the final head; tests/test_w13_adversarial_audit.py "
-        "reads the committed record in the suite"),
+        "reads the committed record in the suite",
+        wanted=CLOSED),
     row("w13-adversarial-audit", "D210", BUILDER, WORKER, "writes the audit record"),
     row("w13-unaggregated-checks", "D210", TOOL, WORKER,
         "an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; "
@@ -247,8 +254,9 @@ TABLE = [
     # D219: the human adjudication operator package
     row("fp-adjudication-human-package-verify", "D219", CHECK, RECEIPT,
         "read-only, seconds: the committed packet, missing-data audit and rehearsal renderings agree; no scratch walk"),
-    row("fp-adjudication-human-package-check", "D219", CHECK, WORKER,
-        "repeats the synthetic rehearsal and compares bytes (tens of seconds); the verify target is the tier member"),
+    row("fp-adjudication-human-package-check", "D219", CHECK, RECEIPT,
+        "the byte-for-byte synthetic rehearsal is offline, tens of seconds, and its probe opens nothing under "
+        "results/ci/; the strong check itself is a receipt-tier member beside the seconds-long verify target"),
     row("fp-adjudication-human-package", "D219", BUILDER, WORKER,
         "writes the operator packet, missing-data audit and rehearsal artifacts"),
     row("fp-adjudication-human-package-audit", "D219", TOOL, WORKER,
@@ -268,12 +276,85 @@ TABLE = [
         "results/ci/ or derived from it, so no receipt covers it; and no experiment record holds it at a "
         "receipt commit and at the closed head of one wave: the program did not exist at a closed wave. "
         "Run by hand at the final head; tests/test_w14_adversarial_audit.py reads the committed record in "
-        "the suite"),
+        "the suite",
+        wanted=CLOSED),
     row("w14-adversarial-audit", "D221", BUILDER, WORKER, "writes the audit record"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
                "lane-check-tier-check")
+
+
+# D223: a worker_only row is not a residual bucket. It carries one machine-checked
+# justification of a closed enumeration. Builders and tools are not failed checks; only a
+# row whose role is `check` is a check left outside the aggregate tiers.
+BUILDER_WRITES = "builder_writes_artifacts"
+TOOL_NEEDS_ARGUMENT = "tool_needs_argument"
+TOOL_HOST_OR_NETWORK = "tool_host_or_network"
+TOOL_CLONE_STATE = "tool_clone_state"
+TOOL_OPERATOR_CONVENIENCE = "tool_operator_convenience"
+TOOL_SUPERSEDED_AGGREGATE = "tool_superseded_aggregate"
+COVERED_STRONG_CHECK = "covered_strong_check"
+AWAITING_CLOSED_EXPERIMENT = "awaiting_closed_experiment"
+RECEIPT_BLOCKED_BY_RESULTS_CI = "receipt_blocked_by_results_ci"
+TOOL_KINDS = {TOOL_NEEDS_ARGUMENT, TOOL_HOST_OR_NETWORK, TOOL_CLONE_STATE,
+              TOOL_OPERATOR_CONVENIENCE, TOOL_SUPERSEDED_AGGREGATE}
+CHECK_WORKER_KINDS = {COVERED_STRONG_CHECK, AWAITING_CLOSED_EXPERIMENT, RECEIPT_BLOCKED_BY_RESULTS_CI}
+WORKER_KIND_ROLE = {BUILDER: {BUILDER_WRITES}, TOOL: TOOL_KINDS, CHECK: CHECK_WORKER_KINDS,
+                    OWNER_GATE: set()}
+AGGREGATE_PLACEMENTS = (RECEIPT, CLOSED, EXISTING, SUITE)
+
+# The reason each worker_only row is outside the tiers. `covered_by` names the aggregate
+# member that already covers the same artifact when the row is a slower byte-for-byte or
+# scratch-clone recomputation; it is not a permission to drop the stronger check.
+WORKER_JUSTIFICATIONS = {
+    "final-head-export-rehearsal": {"kind": BUILDER_WRITES},
+    "final-head-export": {"kind": TOOL_CLONE_STATE},
+    "final-head-export-verify": {"kind": TOOL_NEEDS_ARGUMENT},
+    "final-head-export-store": {"kind": TOOL_NEEDS_ARGUMENT},
+    "w12-adversarial-audit": {"kind": BUILDER_WRITES},
+    "repro-pool-status": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "repro-pool-probe": {"kind": TOOL_HOST_OR_NETWORK},
+    "repro-pool-receipt": {"kind": TOOL_HOST_OR_NETWORK},
+    "fp-adjudication-absence": {"kind": BUILDER_WRITES},
+    "fp-adjudication-absence-commands": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "revenue-field-deepening-check": {"kind": RECEIPT_BLOCKED_BY_RESULTS_CI},
+    "revenue-field-deepening": {"kind": BUILDER_WRITES},
+    "seed521-blast-radius-build-check": {"kind": COVERED_STRONG_CHECK,
+                                          "covered_by": "seed521-blast-radius-check"},
+    "seed521-blast-radius": {"kind": BUILDER_WRITES},
+    "repro-pool-container-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "repro-pool-container-preflight": {"kind": TOOL_HOST_OR_NETWORK},
+    "repro-pool-container-build": {"kind": TOOL_HOST_OR_NETWORK},
+    "repro-pool-container-receipt": {"kind": TOOL_HOST_OR_NETWORK},
+    "repro-pool-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
+    "repro-pool-container-full-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "repro-pool-container-full-receipt": {"kind": TOOL_HOST_OR_NETWORK},
+    "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
+    "slot-handover-rehearsal": {"kind": BUILDER_WRITES},
+    "slot-handover-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "final-head-carry-out": {"kind": TOOL_NEEDS_ARGUMENT},
+    "final-head-carry-in": {"kind": TOOL_CLONE_STATE},
+    "run-attempts-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
+    "run-attempts": {"kind": TOOL_HOST_OR_NETWORK},
+    "run-attempts-dry-run": {"kind": TOOL_HOST_OR_NETWORK},
+    "h5-first-read-wording": {"kind": BUILDER_WRITES},
+    "h5-wording-qualification": {"kind": BUILDER_WRITES},
+    "fp-adjudication-guard": {"kind": BUILDER_WRITES},
+    "fp-adjudication-guard-commands": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "fp-close-audit": {"kind": TOOL_NEEDS_ARGUMENT},
+    "seed521-owner-readiness-build-check": {"kind": COVERED_STRONG_CHECK,
+                                             "covered_by": "seed521-owner-readiness-check"},
+    "seed521-owner-readiness": {"kind": BUILDER_WRITES},
+    "w13-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
+    "w13-adversarial-audit": {"kind": BUILDER_WRITES},
+    "w13-unaggregated-checks": {"kind": TOOL_SUPERSEDED_AGGREGATE},
+    "fp-adjudication-human-package": {"kind": BUILDER_WRITES},
+    "fp-adjudication-human-package-audit": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "revenue-field-execution": {"kind": BUILDER_WRITES},
+    "w14-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
+    "w14-adversarial-audit": {"kind": BUILDER_WRITES},
+}
 
 
 def _load(rel: str, root: Path = ROOT):
@@ -501,6 +582,115 @@ def experiment_name(rec: dict) -> str:
     return f"experiment_{rec['receipt_commit'][:12]}_{rec['closed_head'][:12]}.json"
 
 
+# ------------------------------------------------------------------ aggregate coverage
+def _counts(values) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for value in values:
+        out[value] = out.get(value, 0) + 1
+    return dict(sorted(out.items()))
+
+
+def coverage(root: Path = ROOT, table: list[dict] = TABLE) -> dict:
+    """The coverage reading of the table, derived every time; no number is typed."""
+    worker = members(WORKER, table)
+    worker_checks = [r for r in worker if r["role"] in (CHECK, OWNER_GATE)]
+    aggregate = [r for r in table if r["placement"] in AGGREGATE_PLACEMENTS]
+    kinds = {r["target"]: (WORKER_JUSTIFICATIONS.get(r["target"]) or {}).get("kind", "unclassified")
+             for r in worker}
+    check_rows = []
+    for r in worker_checks:
+        info = WORKER_JUSTIFICATIONS.get(r["target"]) or {}
+        row = {"target": r["target"], "decision": r["decision"], "kind": info.get("kind"),
+               "wanted": r["wanted"]}
+        if info.get("covered_by"):
+            row["covered_by"] = info["covered_by"]
+        check_rows.append(row)
+    return {"schema": SCHEMA_COVERAGE, "decision": COVERAGE_DECISION, "extends": DECISION, "base": BASE,
+            "what": ("the aggregate-coverage reading of the lane-check table: which rows run in the receipt "
+                     "or closed-head tier, an existing gate or the suite, and why each worker-only row is "
+                     "outside; derived from scripts/lane_check_tier.py, with no typed count"),
+            "targets": len(table),
+            "placements": _counts(r["placement"] for r in table),
+            "aggregate_or_suite_targets": len(aggregate),
+            "worker_only": {"total": len(worker), "checks": len(worker_checks),
+                            "non_checks": len(worker) - len(worker_checks),
+                            "by_kind": _counts(kinds.values()),
+                            "by_role": _counts(r["role"] for r in worker),
+                            "check_rows": check_rows},
+            "reading": ["a builder or tool outside the tiers is not an unaggregated check",
+                        ("a worker-only check is outside only as a covered stronger recomputation, as a "
+                         "results/ci reader waiting for the closed-wave experiment, or as the recorded "
+                         "receipt-tier exception"),
+                        "the coverage denominator is targets, not checks: most worker-only rows write or operate artifacts"]}
+
+
+def worker_coverage_problems(table: list[dict], probed: dict | None = None, flips: dict | None = None,
+                             justifications: dict | None = None) -> list[str]:
+    """Machine-checked worker-only justifications. This is what keeps `worker_only` from
+    becoming the residual bucket the verifier warned about."""
+    probed = probed or {}
+    flips = flips or {}
+    justifications = WORKER_JUSTIFICATIONS if justifications is None else justifications
+    by = {r["target"]: r for r in table}
+    bad = []
+    known = {BUILDER_WRITES, *TOOL_KINDS, *CHECK_WORKER_KINDS}
+    for target, info in justifications.items():
+        r = by.get(target)
+        if r is None:
+            if len(table) >= len(justifications):
+                bad.append(f"worker justification: `{target}` is not a row of the table")
+        elif r["placement"] != WORKER:
+            bad.append(f"worker justification: `{target}` is now {r['placement']}: remove the worker-only "
+                       "justification instead of leaving a stale reason")
+        if set(info) - {"kind", "covered_by"}:
+            bad.append(f"worker justification: `{target}` has keys other than kind and covered_by")
+    for r in table:
+        if r["placement"] != WORKER:
+            continue
+        t = r["target"]
+        info = justifications.get(t)
+        if not info:
+            bad.append(f"`{t}`: worker_only with no machine-readable justification (kind; covered_by where "
+                       "the row is a covered strong check)")
+            continue
+        kind = info.get("kind")
+        if kind not in known:
+            bad.append(f"`{t}`: `{kind}` is not a worker-only justification kind")
+            continue
+        if kind not in WORKER_KIND_ROLE.get(r["role"], set()):
+            bad.append(f"`{t}`: `{kind}` is not a justification a {r['role']} may carry")
+            continue
+        p = probed.get(t)
+        if kind == COVERED_STRONG_CHECK:
+            covered = info.get("covered_by")
+            other = by.get(covered or "")
+            if not covered or covered == t or other is None:
+                bad.append(f"`{t}`: covered_strong_check needs covered_by naming another row of the table")
+            elif other["role"] != CHECK:
+                bad.append(f"`{t}`: covered_by `{covered}` is not a check")
+            elif other["placement"] not in AGGREGATE_PLACEMENTS:
+                bad.append(f"`{t}`: covered_by `{covered}` is itself outside the aggregate tiers, existing "
+                           "gates and suite: the worker-only reason would cover nothing")
+        if kind == AWAITING_CLOSED_EXPERIMENT:
+            if r["wanted"] != CLOSED:
+                bad.append(f"`{t}`: awaiting_closed_experiment must name `{CLOSED}` as the tier it wants")
+            if not p or "not_run" in p:
+                bad.append(f"`{t}`: awaiting_closed_experiment has no probe row of the bytes it has now")
+            elif not p["opens_results_ci"]:
+                bad.append(f"`{t}`: awaiting_closed_experiment, but its probe opened nothing under "
+                           f"{CI_DIR}/: correct the kind or move it toward the receipt tier")
+            if any(v == "holds_at_both" for v, _ in flips.get(t, [])):
+                bad.append(f"`{t}`: an experiment saw it hold at a receipt commit and at the closed head, "
+                           f"and it wants {CLOSED}: move it into that tier")
+        if kind == RECEIPT_BLOCKED_BY_RESULTS_CI:
+            if r["wanted"] != RECEIPT:
+                bad.append(f"`{t}`: receipt_blocked_by_results_ci must name `{RECEIPT}` as the tier it wants")
+            if p and "not_run" not in p and not p["opens_results_ci"]:
+                bad.append(f"`{t}`: receipt_blocked_by_results_ci, but its probe opened nothing under "
+                           f"{CI_DIR}/: the existing promotion rule applies")
+    return bad
+
+
 # ------------------------------------------------------------------ the static gate
 def wiring_problems(root: Path = ROOT) -> list[str]:
     bad = []
@@ -627,11 +817,14 @@ def check_problems(root: Path = ROOT, table: list[dict] = TABLE, wiring: bool = 
                     if file not in tier:
                         bad.append(f"`{t}`: its program opens {CI_DIR}/ and {file} is not in the tier of D167: "
                                    "nothing runs the check at the closed head")
+    bad += worker_coverage_problems(table, probed, flips)
     if wiring:
         bad += wiring_problems(root)
         doc = root / DOC
         if not doc.is_file() or doc.read_text() != render(root, table):
             bad.append(f"{DOC} is not the rendering of the table and the records: run `make lane-check-tier-build`")
+        if load_json(COVERAGE, root) != coverage(root, table):
+            bad.append(f"{COVERAGE} is not the coverage reading of the table: run `make lane-check-tier-build`")
     return bad
 
 
@@ -682,6 +875,8 @@ def render(root: Path = ROOT, table: list[dict] = TABLE) -> str:
     probe_rec = load_json(PROBE, root) or {}
     probed = {p["target"]: p for p in probe_rec.get("targets", [])}
     exps = experiments(root)
+    cov = coverage(root, table)
+    worker_cov = cov["worker_only"]
     L = [f"# Where the check targets added since the wave-12 head run ({DECISION}, post hoc)", "",
          (f"Generated by `scripts/lane_check_tier.py build` from the table in that script, `{PROBE}` and the "
          f"experiment records beside it. Do not edit; `make lane-check-tier-check` compares it."), "",
@@ -695,9 +890,26 @@ def render(root: Path = ROOT, table: list[dict] = TABLE) -> str:
          ("A check that fits neither is `worker_only`, with the tier it would join where there is one. The "
          "tiers run recipes, not each other: no member is an aggregate, and neither tier is a member of "
          "either."), "",
+         f"## Aggregate coverage reading ({COVERAGE_DECISION})", "",
+         (f"- `{cov['aggregate_or_suite_targets']}` of `{cov['targets']}` rows are in the receipt tier, the "
+          "closed-head tier, an existing gate or the suite. The rest are not a pile of unaggregated checks: "
+          f"`{worker_cov['non_checks']}` of `{worker_cov['total']}` worker-only rows are builders or tools, "
+          f"and `{worker_cov['checks']}` are checks."),
+         "- Worker-only rows by machine-checked justification: "
+         + ", ".join(f"`{k}` {n}" for k, n in worker_cov["by_kind"].items()) + ".",
+         ("- A `covered_strong_check` stays runnable by hand and names the aggregate check covering the same "
+          "artifact; an `awaiting_closed_experiment` row names the closed-head tier and is refused once an "
+          "experiment saw it hold at both commits; `receipt_blocked_by_results_ci` is the one recorded "
+          "receipt-tier exception."),
+         "- Worker-only checks: "
+         + "; ".join(f"`{r['target']}` ({r['kind']}"
+                     + (f", covered by `{r['covered_by']}`" if r.get("covered_by") else "")
+                     + (f", wants `{r['wanted']}`" if r.get("wanted") else "") + ")"
+                     for r in worker_cov["check_rows"]) + ".",
+         "",
          ("| target | entry | role | where it runs | expected exit | opened under `results/ci/` (probe) | "
-         "receipt commit → closed head (experiment) | why |"),
-         "|---|---|---|---|---|---|---|---|"]
+         "receipt commit → closed head (experiment) | worker justification | why |"),
+         "|---|---|---|---|---|---|---|---|---|"]
     for r in table:
         p = probed.get(r["target"])
         opened = "not probed" if not p or "not_run" in p else (
@@ -708,10 +920,17 @@ def render(root: Path = ROOT, table: list[dict] = TABLE) -> str:
         where = r["placement"] + (f" (wants {r['wanted']})" if r["wanted"] else "")
         if r["placement"] == SUITE:
             where += f": `{r['test']}`"
+        info = WORKER_JUSTIFICATIONS.get(r["target"], {}) if r["placement"] == WORKER else {}
+        justification = info.get("kind", "")
+        if info.get("covered_by"):
+            justification += f"; covered by `{info['covered_by']}`"
         L.append(f"| `{r['target']}` | {r['decision']} | {r['role']} | {where} | "
                  f"{'' if r['expect_exit'] is None else r['expect_exit']} | {opened} | "
-                 f"{', '.join(seen) or 'not run'} | {r['why']} |")
+                 f"{', '.join(seen) or 'not run'} | {justification} | {r['why']} |")
     L += ["", "## The records", ""]
+    L.append(f"- `{COVERAGE}`: the machine-readable form of the coverage reading above "
+             f"(`{worker_cov['checks']}` worker-only checks, `{worker_cov['non_checks']}` worker-only "
+             "builders/tools).")
     if probe_rec:
         L.append(f"- `{PROBE}`: probed at `{(probe_rec.get('commit') or '')[:12]}`; "
                  f"{sum(1 for p in probed.values() if p.get('opens_results_ci'))} of {len(probed)} programs opened "
@@ -746,6 +965,13 @@ RULES = [
     "a member of the receipt tier opened nothing under `results/ci/`",
     "no tier member flipped to fail in an experiment; a member of the closed-head tier held at both commits of one",
     "a row that wants the receipt tier and opens nothing under `results/ci/` is not left outside it",
+    ("every worker-only row carries one machine-readable justification of a closed enumeration, consistent "
+     "with its role; a builder writes artifacts and a tool's argument, host, network, clone-state or "
+     "convenience reason is explicit"),
+    ("a covered strong check names another check in the receipt tier, closed-head tier, an existing gate or "
+     "the suite; a worker-only check waiting for the closed-head experiment reads `results/ci/`, names that "
+     "tier, and is refused once the experiment saw it hold"),
+    "the generated coverage artifact and document are the table's current reading, not typed prose",
     "a `suite` row names a test function of the tree, in the tier of D167 when the program opens `results/ci/`",
     ("the receipt tier is a step of `extended`; the closed-head tier is a gate of `closure-verify`, before the "
     "gates that run the suite"),
@@ -879,10 +1105,53 @@ def c_aggregate_or_self_member(tmp):
 
 
 def c_wanted_row_left_outside(tmp):
-    t = [row("a-check", "D0", CHECK, WORKER, "x", wanted=RECEIPT)]
-    reads = _scratch(tmp / "reads", {"a-check": EXIT0}, t, probe_rows={"a-check": {"opened": ["results/ci/W99_CLOSING.md"]}})
-    free = _scratch(tmp / "free", {"a-check": EXIT0}, t)
+    name = "revenue-field-deepening-check"
+    t = [row(name, "D0", CHECK, WORKER, "x", wanted=RECEIPT)]
+    reads = _scratch(tmp / "reads", {name: EXIT0}, t, probe_rows={name: {"opened": ["results/ci/W99_CLOSING.md"]}})
+    free = _scratch(tmp / "free", {name: EXIT0}, t)
     return _static(reads, t) == [] and any("still leaves it outside" in b for b in _static(free, t))
+
+
+def c_worker_reason_closed_enum(tmp):
+    builder = row("build-it", "D0", BUILDER, WORKER, "x")
+    check = row("a-check", "D0", CHECK, WORKER, "x")
+    missing = worker_coverage_problems([builder], justifications={})
+    wrong_role = worker_coverage_problems([builder], justifications={"build-it": {"kind": COVERED_STRONG_CHECK}})
+    unknown = worker_coverage_problems([check], justifications={"a-check": {"kind": "because"}})
+    good = worker_coverage_problems([builder], justifications={"build-it": {"kind": BUILDER_WRITES}})
+    stale = worker_coverage_problems([dict(builder, placement=RECEIPT)],
+                                     justifications={"build-it": {"kind": BUILDER_WRITES}})
+    return (any("no machine-readable justification" in b for b in missing)
+            and any("not a justification a builder" in b for b in wrong_role)
+            and any("not a worker-only justification kind" in b for b in unknown)
+            and good == [] and any("remove the worker-only justification" in b for b in stale))
+
+
+def c_covered_strong_cover_must_aggregate(tmp):
+    strong = row("strong-check", "D0", CHECK, WORKER, "x")
+    cover_worker = row("cover-check", "D0", CHECK, WORKER, "x")
+    cover_receipt = dict(cover_worker, placement=RECEIPT)
+    just = {"strong-check": {"kind": COVERED_STRONG_CHECK, "covered_by": "cover-check"},
+            "cover-check": {"kind": COVERED_STRONG_CHECK, "covered_by": "cover-check"}}
+    bad = worker_coverage_problems([strong, cover_worker], justifications=just)
+    good = worker_coverage_problems([strong, cover_receipt],
+                                    justifications={"strong-check": just["strong-check"]})
+    self_cover = worker_coverage_problems([strong], justifications={
+        "strong-check": {"kind": COVERED_STRONG_CHECK, "covered_by": "strong-check"}})
+    return (any("cover nothing" in b for b in bad) and good == []
+            and any("naming another row" in b for b in self_cover))
+
+
+def c_closed_experiment_promotion(tmp):
+    audit = row("audit-check", "D0", CHECK, WORKER, "x", wanted=CLOSED)
+    just = {"audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT}}
+    opened = {"audit-check": {"opens_results_ci": True}}
+    free = {"audit-check": {"opens_results_ci": False}}
+    waiting = worker_coverage_problems([audit], opened, {}, just)
+    promoted = worker_coverage_problems([audit], opened, {"audit-check": [("holds_at_both", "experiment_x")]}, just)
+    wrong_kind = worker_coverage_problems([audit], free, {}, just)
+    return (waiting == [] and any("move it into that tier" in b for b in promoted)
+            and any("opened nothing" in b for b in wrong_kind))
 
 
 def c_wiring(tmp):
@@ -942,6 +1211,13 @@ CONTROLS = [
      c_aggregate_or_self_member),
     ("wanted_row_left_outside", ("a row that wants the receipt tier is refused outside it once its probe opens "
      "nothing under results/ci/, and accepted outside it while it does"), c_wanted_row_left_outside),
+    ("worker_reason_closed_enum", ("a worker-only row with no machine-readable reason, an unknown kind, a kind "
+     "its role may not carry, or a stale reason after promotion is refused"), c_worker_reason_closed_enum),
+    ("covered_strong_cover_must_aggregate", ("a covered strong check whose covering row is itself outside every "
+     "aggregate placement, or whose cover is itself, is refused"), c_covered_strong_cover_must_aggregate),
+    ("closed_experiment_promotion", ("a worker-only check waiting for the closed-head experiment is accepted "
+     "while the evidence is absent, refused when its probe opens nothing under results/ci/, and refused once "
+     "an experiment saw it hold at both commits"), c_closed_experiment_promotion),
     ("wiring", ("the step missing from the extended tier, the gate missing from closure-verify or placed after a "
      "gate that runs the suite, and a recipe that hides the exit code are each refused"), c_wiring),
     ("probe_sees_an_open", ("the probe lists a file under results/ci/ opened by a child Python process and lists "
@@ -970,7 +1246,9 @@ def plan(root: Path = ROOT, table: list[dict] = TABLE, out=print) -> int:
         for r in rows:
             exp = "" if r["expect_exit"] in (None, 0) else f" [expected exit {r['expect_exit']}]"
             want = f" [wants {r['wanted']}]" if r["wanted"] else ""
-            out(f"  {r['target']} ({r['decision']}, {r['role']}){exp}{want}: {r['why']}")
+            info = WORKER_JUSTIFICATIONS.get(r["target"], {}) if r["placement"] == WORKER else {}
+            kind = f" [{info['kind']}]" if info.get("kind") else ""
+            out(f"  {r['target']} ({r['decision']}, {r['role']}){exp}{want}{kind}: {r['why']}")
     return OK
 
 
@@ -985,8 +1263,10 @@ def build(root: Path = ROOT) -> int:
             "what": "the make targets of the Makefile at the base commit (git show <base>:Makefile); a target "
                     "that is not here was added after it",
             "targets": from_git}))
+    (root / OUT_DIR).mkdir(parents=True, exist_ok=True)
+    (root / COVERAGE).write_text(dumps(coverage(root)))
     (root / DOC).write_text(render(root))
-    print(f"lane check tier: wrote {BASE_TARGETS if from_git is not None else '(no base list)'} and {DOC}")
+    print(f"lane check tier: wrote {BASE_TARGETS if from_git is not None else '(no base list)'}, {COVERAGE} and {DOC}")
     return OK
 
 

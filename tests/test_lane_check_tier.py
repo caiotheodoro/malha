@@ -126,6 +126,24 @@ def test_a_row_moved_into_the_wrong_tier_is_refused_on_this_tree():
     assert any("has no row" in b for b in lt.check_problems(ROOT, lt.TABLE[1:], wiring=False))
 
 
+def test_the_coverage_artifact_distinguishes_worker_checks_from_builders_and_tools():
+    committed = json.loads((ROOT / lt.COVERAGE).read_text())
+    assert committed == lt.coverage()
+    worker = committed["worker_only"]
+    rows = [r for r in lt.TABLE if r["placement"] == lt.WORKER]
+    assert worker["total"] == len(rows)
+    assert worker["checks"] + worker["non_checks"] == worker["total"]
+    assert worker["by_role"]["builder"] + worker["by_role"]["tool"] == worker["non_checks"]
+    assert len(worker["check_rows"]) == worker["checks"]
+    assert all(r["kind"] for r in worker["check_rows"])
+    # the two byte-for-byte rehearsal checks are not merely covered by their read-only verifies:
+    # they are cheap enough to run as themselves in the receipt tier, so they do
+    assert {"fp-adjudication-guard-check", "fp-adjudication-human-package-check"} <= {
+        r["target"] for r in lt.members(lt.RECEIPT)}
+    awaiting = [r for r in worker["check_rows"] if r["kind"] == lt.AWAITING_CLOSED_EXPERIMENT]
+    assert awaiting and all(r["wanted"] == lt.CLOSED for r in awaiting)
+
+
 def test_the_document_and_the_makefile_name_what_the_script_holds():
     doc = (ROOT / lt.DOC).read_text()
     assert doc == lt.render()

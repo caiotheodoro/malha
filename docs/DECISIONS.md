@@ -16898,3 +16898,86 @@ the archive commit makes wave 14 the open wave again (D190's clause).
 Reverting the frozen-base advance makes the formal frozen gate stale again
 without finding a frozen-file difference. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D223 — wave-16 lane `lane-check-aggregate-coverage-design`: worker-only lane-check rows carry machine-checked justifications, cheap byte-for-byte rehearsal checks join the receipt tier, and the coverage reading is generated rather than left to prose (2026-12-05)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, not `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md` or a
+`PRE-REGISTRATION` file, and no sealed result input. No agent episode was
+run or rescored, no provider was called, and no registered point, interval,
+decision or status changes. Nothing was tagged, uploaded, submitted or
+opened as a pull request. No count is typed here; the counts are in
+`results/lane_check_tier/COVERAGE.json` and the generated document named
+below. This entry answers the wave-15 verifier's non-blocking finding about
+worker-only lane-check targets.
+
+- **What was reported.** Most rows of D202's table were worker-only. The
+  table was honest, but `worker_only` mixed builders, operator tools and
+  real checks, so a reader could mistake a green receipt-tier run for
+  coverage of every check added by the wave.
+- **The design.** `worker_only` is no longer a residual bucket.
+  `scripts/lane_check_tier.py` carries a closed enumeration of
+  machine-checked justifications. A builder's justification is that it
+  writes the artifacts a check compares. A tool's justification names the
+  argument, host or network dependency, clone-local state, operator
+  convenience, or superseded aggregate that keeps it outside a validation
+  gate. A worker-only check is exactly one of the following kinds: a stronger
+  recomputation covered by a named aggregate check, a reader of `results/ci/`
+  waiting for the same-wave closed-head experiment, or the recorded receipt-tier
+  exception whose probe still opens `results/ci/`. The generated coverage
+  artifact separates worker-only builders and tools from worker-only checks
+  so the denominator cannot be misread.
+- **Aggregate membership strengthened.** `fp-adjudication-guard-check` and
+  `fp-adjudication-human-package-check` move into the receipt tier. Both are
+  leaf, offline byte-for-byte rehearsal checks; their probes opened nothing
+  under `results/ci/` and exited as expected. Their read-only verify siblings
+  remain members too: the strong checks are aggregated as themselves, not
+  weakened into the cheaper checks.
+- **Explicitly left outside.** The seed-521 strong rebuild checks remain
+  worker-only as covered stronger recomputations: each names its read-only
+  aggregate member in `covered_by`, and each remains runnable by hand. The
+  slot hand-over, run-attempts, wave-13 audit and wave-14 audit checks read
+  the closing layer, now name the closed-head tier as the tier they want, and
+  remain outside it because no experiment record yet saw them hold at a
+  receipt commit and at the closed head of one wave. The revenue-field
+  deepening recomputation remains the recorded receipt-tier exception. No
+  experiment was manufactured to promote those rows, and no check was removed
+  or made weaker to improve the aggregate count.
+- **Recursion and ordering.** No make target, tier or prerequisite is added,
+  so the closure graph is unchanged. The tiers still run leaf recipes in the
+  order of the table, never themselves; the closed-head tier remains before
+  the gates that run the suite. The new promotion rule is one-way evidence:
+  a worker-only check waiting for the closed-head experiment is refused once
+  an experiment saw it hold at both commits, and a covered strong check is
+  refused if its named cover is itself outside every aggregate placement.
+- **Negative controls.** The lane-tier controls now also cover a missing,
+  unknown, role-inconsistent or stale worker-only justification; a covered
+  strong check whose cover is absent, itself, or unaggregated; and a
+  closed-head candidate whose probe opens nothing or whose experiment already
+  supports promotion. The pre-existing controls for ordering, no early stop,
+  shut gates, closure-dependent members, aggregates as members and wiring are
+  unchanged.
+- **What the lane ran.** Focused probes of the rows whose bytes or probe
+  state were missing or stale, the promoted byte-for-byte checks through
+  their make targets, the generated build, the static lane-check gate, the
+  lane-tier negative controls, the single lane-tier test file, the privacy
+  gate, and ruff on the edited Python files. The frozen gate passed at the
+  wave-15 base before the lane commit; after any lane commit it is stale by
+  the project's frozen-base bookkeeping because the record of integrated
+  heads still ends at wave 14, a bookkeeping advance the wave integration
+  owns. The lane additionally compared the frozen paths directly and found no diff.
+  It did not run the full test suite, a closing-order validation, a
+  scratch-clone experiment, or either minutes-long seed-521 strong rebuild.
+  Those are integration or owner-scope evidence, not evidence this lane claims.
+- **Limits.** `covered_by` is machine-held to the covering row's placement,
+  while the judgment that the covering and covered checks concern the same
+  artifact remains a documented design judgment read by a person. The
+  classification does not turn builders or tools into validation checks, and the worker-only checks
+  waiting for a closed-wave experiment remain unaggregated until that evidence
+  exists.
+
+Reversal clause: revert the commits of this entry. The promoted rehearsal
+checks return to worker-only rows, the machine-readable justifications,
+coverage artifact, controls and tests are removed, and the D202 table is as
+it was. No frozen file, sealed input, registered result or owner decision is affected
+in either direction.

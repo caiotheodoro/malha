@@ -103,7 +103,7 @@ Existing files run: `tests/test_v22_runner.py`, `tests/test_scorer.py`, `tests/t
 | W | 24 | 24 | none | yes | 13 of 13 | none |
 | C | 24 | 24 | none | yes | 13 of 13 | none |
 
-Test files that name an edited file: 20; of them not run here: `tests/test_frozen_base.py`, `tests/test_posthoc_art12.py`, `tests/test_posthoc_h5_counterfactual.py`, `tests/test_posthoc_revenue_field.py`, `tests/test_posthoc_tax_base.py`, `tests/test_prereg_v3_execution_certificate.py`, `tests/test_prereg_v3_proof.py`, `tests/test_prereg_v3_remote_anchor.py`, `tests/test_release_gate.py`, `tests/test_revenue_field_owner_decision.py`, `tests/test_v22_fp_adjudication_absence.py`, `tests/test_v22_fp_adjudication_guard.py`, `tests/test_v22_missing_cells.py`, `tests/test_v22_missing_cells_e2e.py`, `tests/test_v3_overlay_harness.py`, `tests/test_v3x_adoption_lineage.py`, `tests/test_v3x_migration_check.py`, `tests/test_v3x_seed521_adoption.py`, `tests/test_v3x_seed521_postanchor.py`.
+Test files that name an edited file: 22; of them not run here: `tests/test_frozen_base.py`, `tests/test_posthoc_art12.py`, `tests/test_posthoc_h5_counterfactual.py`, `tests/test_posthoc_revenue_field.py`, `tests/test_posthoc_tax_base.py`, `tests/test_prereg_v3_execution_certificate.py`, `tests/test_prereg_v3_proof.py`, `tests/test_prereg_v3_remote_anchor.py`, `tests/test_release_gate.py`, `tests/test_revenue_field_execution_deepening.py`, `tests/test_revenue_field_owner_decision.py`, `tests/test_v22_fp_adjudication_absence.py`, `tests/test_v22_fp_adjudication_guard.py`, `tests/test_v22_fp_adjudication_human_package.py`, `tests/test_v22_missing_cells.py`, `tests/test_v22_missing_cells_e2e.py`, `tests/test_v3_overlay_harness.py`, `tests/test_v3x_adoption_lineage.py`, `tests/test_v3x_migration_check.py`, `tests/test_v3x_seed521_adoption.py`, `tests/test_v3x_seed521_postanchor.py`.
 
 ## 5. Files that hold an identifier of an edited file
 
@@ -111,18 +111,18 @@ Searched: every tracked file outside results/ci/, and every tracked Python progr
 
 | identifier of | kind | holders | holders D136 does not list |
 |---|---|---|---|
-| `src/malha/cli.py` | sha256 | 6 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md` |
+| `src/malha/cli.py` | sha256 | 8 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `results/revenue_field_execution/execution.json` |
 | `src/malha/cli.py` | git blob | 3 | `results/provenance/prereg_v3_closure.json`, `results/revenue_field_decision/decision_analysis.json`, `results/revenue_field_lineage/lineage.json` |
-| `scripts/run_v2_ablation.py` | sha256 | 7 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md` |
+| `scripts/run_v2_ablation.py` | sha256 | 9 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `results/revenue_field_execution/execution.json` |
 | `scripts/run_v2_ablation.py` | git blob | 3 | `results/provenance/prereg_v3_closure.json`, `results/revenue_field_decision/decision_analysis.json`, `results/revenue_field_lineage/lineage.json` |
-| `CONTRACTS.md` | sha256 | 9 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md` |
+| `CONTRACTS.md` | sha256 | 11 | `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `results/revenue_field_execution/execution.json` |
 | `CONTRACTS.md` | git blob | 4 | `release/hf-v2.2/MANIFEST.json`, `results/provenance/prereg_v3_closure.json`, `results/revenue_field_decision/decision_analysis.json`, `results/revenue_field_lineage/lineage.json` |
 | `src` | git tree | 1 | `results/provenance/prereg_v3_closure.json` |
 | `src/malha` | git tree | 1 | `results/provenance/prereg_v3_closure.json` |
 | `src/malha/eval` | git tree | 1 | `results/provenance/prereg_v3_closure.json` |
 | `scripts` | git tree | 0 | none |
 
-All holders (14): `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json`, `release/hf-v2.2/MANIFEST.json`, `release/hf-v2.2/SHA256SUMS`, `results/provenance/prereg_v3_closure.json`, `results/revenue_field_decision/decision_analysis.json`, `results/revenue_field_deepening/deepening.json`, `results/revenue_field_lineage/lineage.json`, `results/v22/posthoc_art12/art12_reading.json`, `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22/posthoc_tax_base/tax_base_sensitivity.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`, `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`.
+All holders (16): `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `docs/REVENUE_FIELD_EXECUTION_DEEPENING.md`, `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json`, `release/hf-v2.2/MANIFEST.json`, `release/hf-v2.2/SHA256SUMS`, `results/provenance/prereg_v3_closure.json`, `results/revenue_field_decision/decision_analysis.json`, `results/revenue_field_deepening/deepening.json`, `results/revenue_field_execution/execution.json`, `results/revenue_field_lineage/lineage.json`, `results/v22/posthoc_art12/art12_reading.json`, `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22/posthoc_tax_base/tax_base_sensitivity.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`, `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`.
 
 Closing-slot evidence: records under results/ci/ that are not Python programs are evidence of past trees, are never rebuilt by an adoption, and are not holders.
 
@@ -162,7 +162,7 @@ Evidence that is insufficient:
 - Scan noise other than `clean`. The `mild_scan` and `noisy_scan` worlds were not emitted (their OCR layer takes minutes a world); the default of each option is measured on the clean worlds only.
 - Arms that call a provider. Only the three scripted arms were priced; the agent path of the runner is edited by the same patch and was not run on any tree.
 - The legacy pool, the overlay pools and the v1 tables. None was emitted or priced through a migrated tree (D161 says what is known of each).
-- The suite on a migrated tree. 3 existing test files and the draft gate test were run; 19 files that name an edited file were not run and are listed. `make validate` was not run on any tree, and no hosted run saw a migrated head.
+- The suite on a migrated tree. 3 existing test files and the draft gate test were run; 21 files that name an edited file were not run and are listed. `make validate` was not run on any tree, and no hosted run saw a migrated head.
 - The rebuilds. No file that holds an identifier of an edited file was rebuilt on a migrated tree, so what else each rebuild changes, and whether every check that reads such a file passes afterwards, is not known. A file that pins by a digest over several files is not in the list.
 - `malha rollout`. The patch edits it; here it is exercised only by the draft gate test, on one world.
 - The readers the draft does not route (D136, section 3). They keep their field under every option and were not run.

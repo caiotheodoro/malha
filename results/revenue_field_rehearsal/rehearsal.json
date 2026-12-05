@@ -22,8 +22,8 @@
   "migration/revenue_field_draft/contracts_option_W.patch": "06f3ee66f7a34f48d791e074d1617ca7adfd77c8",
   "migration/revenue_field_draft/test_revenue_entry_points.py": "457a8894fa8562b80818bb13b970b609b99aa96a",
   "pyproject.toml": "49f3e1c3ed73e223ed3856f88e4c4d1e4891c929",
-  "results/provenance/frozen_bases.json": "2013bfef9602bc8dcb872110184d5140eba6c0a3",
-  "results/revenue_field_lineage/lineage.json": "f38f838c59f934b8ddd29b9bfd0ad39f879ecd2a",
+  "results/provenance/frozen_bases.json": "67a49d7f647af9af24b8dd2a2bc6fb26f06a4c0f",
+  "results/revenue_field_lineage/lineage.json": "a5a0321d28e1ad2ff652d613f788137ecb6860cb",
   "results/v22/design/confirmatory_601_660.json": "3454fd40a5c6654ff394b72f309ebe809a4a041d",
   "results/v22/design/subtle_701_730.json": "9a837ff701e51aa27e548c7da03ad80c3281ead5",
   "results/v22/episodes_frontier.jsonl": "74a62127bf33e528053ceeb82fc420e9b99136f5",
@@ -896,9 +896,11 @@
    "tests/test_prereg_v3_proof.py",
    "tests/test_prereg_v3_remote_anchor.py",
    "tests/test_release_gate.py",
+   "tests/test_revenue_field_execution_deepening.py",
    "tests/test_revenue_field_owner_decision.py",
    "tests/test_v22_fp_adjudication_absence.py",
    "tests/test_v22_fp_adjudication_guard.py",
+   "tests/test_v22_fp_adjudication_human_package.py",
    "tests/test_v22_missing_cells.py",
    "tests/test_v22_missing_cells_e2e.py",
    "tests/test_v22_runner.py",
@@ -918,9 +920,11 @@
    "tests/test_prereg_v3_proof.py",
    "tests/test_prereg_v3_remote_anchor.py",
    "tests/test_release_gate.py",
+   "tests/test_revenue_field_execution_deepening.py",
    "tests/test_revenue_field_owner_decision.py",
    "tests/test_v22_fp_adjudication_absence.py",
    "tests/test_v22_fp_adjudication_guard.py",
+   "tests/test_v22_fp_adjudication_human_package.py",
    "tests/test_v22_missing_cells.py",
    "tests/test_v22_missing_cells_e2e.py",
    "tests/test_v3_overlay_harness.py",
@@ -939,14 +943,18 @@
     "kind": "sha256",
     "holders": [
      "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+     "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
      "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
      "results/revenue_field_deepening/deepening.json",
+     "results/revenue_field_execution/execution.json",
      "results/v22/posthoc_revenue_base/revenue_base.json",
      "results/v22_revenue_field/revenue_field.json",
      "results/v3x_seed521/ADOPTION_LINEAGE.json"
     ],
     "holders_d136_does_not_list": [
-     "docs/REVENUE_FIELD_DECISION_DEEPENING.md"
+     "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+     "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
+     "results/revenue_field_execution/execution.json"
     ],
     "d136_holders_not_found": []
    },
@@ -970,15 +978,19 @@
     "kind": "sha256",
     "holders": [
      "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+     "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
      "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
      "results/revenue_field_deepening/deepening.json",
+     "results/revenue_field_execution/execution.json",
      "results/v22/posthoc_revenue_base/revenue_base.json",
      "results/v22_revenue_field/revenue_field.json",
      "results/v3x_seed521/ADOPTION_LINEAGE.json",
      "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json"
     ],
     "holders_d136_does_not_list": [
-     "docs/REVENUE_FIELD_DECISION_DEEPENING.md"
+     "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+     "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
+     "results/revenue_field_execution/execution.json"
     ],
     "d136_holders_not_found": []
    },
@@ -1002,17 +1014,21 @@
     "kind": "sha256",
     "holders": [
      "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+     "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
      "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
      "release/hf-v2.2/MANIFEST.json",
      "release/hf-v2.2/SHA256SUMS",
      "results/revenue_field_deepening/deepening.json",
+     "results/revenue_field_execution/execution.json",
      "results/v22/posthoc_art12/art12_reading.json",
      "results/v22/posthoc_revenue_base/revenue_base.json",
      "results/v22/posthoc_tax_base/tax_base_sensitivity.json",
      "results/v22_revenue_field/revenue_field.json"
     ],
     "holders_d136_does_not_list": [
-     "docs/REVENUE_FIELD_DECISION_DEEPENING.md"
+     "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+     "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
+     "results/revenue_field_execution/execution.json"
     ],
     "d136_holders_not_found": []
    },
@@ -1076,12 +1092,14 @@
   ],
   "holders": [
    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+   "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
    "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
    "release/hf-v2.2/MANIFEST.json",
    "release/hf-v2.2/SHA256SUMS",
    "results/provenance/prereg_v3_closure.json",
    "results/revenue_field_decision/decision_analysis.json",
    "results/revenue_field_deepening/deepening.json",
+   "results/revenue_field_execution/execution.json",
    "results/revenue_field_lineage/lineage.json",
    "results/v22/posthoc_art12/art12_reading.json",
    "results/v22/posthoc_revenue_base/revenue_base.json",
@@ -1092,8 +1110,10 @@
   ],
   "holders_d136_does_not_list": [
    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+   "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
    "results/provenance/prereg_v3_closure.json",
    "results/revenue_field_decision/decision_analysis.json",
+   "results/revenue_field_execution/execution.json",
    "results/revenue_field_lineage/lineage.json"
   ],
   "not_found_by_this": "a file that pins by a digest over several files, or by a commit"
@@ -1127,7 +1147,7 @@
    "Scan noise other than `clean`. The `mild_scan` and `noisy_scan` worlds were not emitted (their OCR layer takes minutes a world); the default of each option is measured on the clean worlds only.",
    "Arms that call a provider. Only the three scripted arms were priced; the agent path of the runner is edited by the same patch and was not run on any tree.",
    "The legacy pool, the overlay pools and the v1 tables. None was emitted or priced through a migrated tree (D161 says what is known of each).",
-   "The suite on a migrated tree. 3 existing test files and the draft gate test were run; 19 files that name an edited file were not run and are listed. `make validate` was not run on any tree, and no hosted run saw a migrated head.",
+   "The suite on a migrated tree. 3 existing test files and the draft gate test were run; 21 files that name an edited file were not run and are listed. `make validate` was not run on any tree, and no hosted run saw a migrated head.",
    "The rebuilds. No file that holds an identifier of an edited file was rebuilt on a migrated tree, so what else each rebuild changes, and whether every check that reads such a file passes afterwards, is not known. A file that pins by a digest over several files is not in the list.",
    "`malha rollout`. The patch edits it; here it is exercised only by the draft gate test, on one world.",
    "The readers the draft does not route (D136, section 3). They keep their field under every option and were not run.",

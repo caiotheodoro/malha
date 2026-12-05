@@ -1140,7 +1140,7 @@
        "UNCOMMITTED:  M src/malha/forge/ledger.py",
        "UNCOMMITTED:  M src/malha/oracle/oracle.py",
        "UNCOMMITTED: ?? src/malha/forge/gate.py",
-       "frozen gate: FAIL (previous integrated head hillclimb/w13-integrated-malha at <hex>; 14 bases from results/provenance/frozen_bases.json; 14 paths, sealed inputs included; 0 integrated-head refs in this clone checked for a later head)"
+       "frozen gate: FAIL (previous integrated head hillclimb/w14-integrated-malha at <hex>; 15 bases from results/provenance/frozen_bases.json; 14 paths, sealed inputs included; 0 integrated-head refs in this clone checked for a later head)"
       ]
      },
      "revenue-field-no-adoption": {
@@ -1372,12 +1372,12 @@
      "frozen_base gate": {
       "exit": 1,
       "says": [
-       "CHANGED since hillclimb/w13-integrated-malha (<hex>): src/malha/forge/gate.py",
-       "CHANGED since hillclimb/w13-integrated-malha (<hex>): src/malha/forge/generator.py",
-       "CHANGED since hillclimb/w13-integrated-malha (<hex>): src/malha/forge/ledger.py",
-       "CHANGED since hillclimb/w13-integrated-malha (<hex>): src/malha/oracle/oracle.py",
-       "TOUCHED after hillclimb/w13-integrated-malha: commit <hex> changes a gated path",
-       "frozen gate: FAIL (previous integrated head hillclimb/w13-integrated-malha at <hex>; 14 bases from results/provenance/frozen_bases.json; 14 paths, sealed inputs included; 0 integrated-head refs in this clone checked for a later head)"
+       "CHANGED since hillclimb/w14-integrated-malha (<hex>): src/malha/forge/gate.py",
+       "CHANGED since hillclimb/w14-integrated-malha (<hex>): src/malha/forge/generator.py",
+       "CHANGED since hillclimb/w14-integrated-malha (<hex>): src/malha/forge/ledger.py",
+       "CHANGED since hillclimb/w14-integrated-malha (<hex>): src/malha/oracle/oracle.py",
+       "TOUCHED after hillclimb/w14-integrated-malha: commit <hex> changes a gated path",
+       "frozen gate: FAIL (previous integrated head hillclimb/w14-integrated-malha at <hex>; 15 bases from results/provenance/frozen_bases.json; 14 paths, sealed inputs included; 0 integrated-head refs in this clone checked for a later head)"
       ]
      },
      "revenue-field-no-adoption": {
@@ -1508,12 +1508,12 @@
      "frozen_base gate": {
       "exit": 1,
       "says": [
-       "identical to hillclimb/w11-integrated-malha (<hex>)",
        "identical to hillclimb/w12-integrated-malha (<hex>)",
        "identical to hillclimb/w13-integrated-malha (<hex>)",
-       "TOUCHED after hillclimb/w13-integrated-malha: commit <hex> changes a gated path",
-       "TOUCHED after hillclimb/w13-integrated-malha: commit <hex> changes a gated path",
-       "frozen gate: FAIL (previous integrated head hillclimb/w13-integrated-malha at <hex>; 14 bases from results/provenance/frozen_bases.json; 14 paths, sealed inputs included; 0 integrated-head refs in this clone checked for a later head)"
+       "identical to hillclimb/w14-integrated-malha (<hex>)",
+       "TOUCHED after hillclimb/w14-integrated-malha: commit <hex> changes a gated path",
+       "TOUCHED after hillclimb/w14-integrated-malha: commit <hex> changes a gated path",
+       "frozen gate: FAIL (previous integrated head hillclimb/w14-integrated-malha at <hex>; 15 bases from results/provenance/frozen_bases.json; 14 paths, sealed inputs included; 0 integrated-head refs in this clone checked for a later head)"
       ]
      },
      "revenue-field-no-adoption": {

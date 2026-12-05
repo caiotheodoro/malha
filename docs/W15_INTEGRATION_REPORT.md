@@ -93,6 +93,17 @@ What the lanes' evidence is and is not, as each states it:
 - Rebuilt once by their own programs where their inputs moved: the wording,
   qualification and claim-readability records, the decision-range macro and
   tag statement, both PDFs, the arXiv manifest and preflight.
+- Rebuilt again after the wave-14 frozen base and archive changed their
+  input pins: the migration rehearsal, the seed-521 readiness rehearsal, and
+  the revenue-field deepening/execution cascade. The seed-521 report now
+  names the wave-14 base in its negative-control readings; nothing about the
+  owner choice changes.
+- An exploratory `make validate` begun before those rebuilds was stopped at
+  24% of pytest after the rebuilds changed the tree it was measuring. It is
+  not evidence for or against the final head. The closing order's fresh
+  receipt and the D168 final-head runs are the evidence this report waits
+  for; the one failure already visible in that partial run was the expected
+  open-wave `PUSHED_HEAD` test named above.
 - D222 and this report.
 - `closing_record.PUSHED_HEAD` of wave 15 is written by the wrapper in the
   walk, not typed.

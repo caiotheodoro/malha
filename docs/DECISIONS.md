@@ -16898,3 +16898,81 @@ the archive commit makes wave 14 the open wave again (D190's clause).
 Reverting the frozen-base advance makes the formal frozen gate stale again
 without finding a frozen-file difference. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D223 (wave-16 lane `adversarial-w15-closure-receipts-audit`) — POST HOC: the wave-15 integrated head read hostilely against its verifier report; the final-head export blob and one detailed final-hosted-run observation are carried into the tree, while the receipt-identity boundary, stopped-row ergonomics, lane-check coverage, container scope, release-metadata wording and owner-package gaps are surfaced without rewriting the closed wave (2026-12-05)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes. Nothing
+was tagged, uploaded, submitted or opened as a pull request. The network reads
+of the lane were ordinary git ref/branch reads, the fetch of the export blob,
+and GitHub API reads of the same hosted run; none wrote anything to the remote.
+One detailed API observation is committed beside the audit.
+
+- **What is added.** `scripts/w15_adversarial_audit.py`, the generated record
+  and rendering under `results/audit/w15_adversarial/`, and
+  `tests/test_w15_adversarial_audit.py` audit the wave-15 integrated head named
+  there. `make w15-adversarial-audit-check` recomputes the record without
+  network and compares bytes. The check is worker-only in the lane-check table
+  for the same reason the wave-14 audit is; the suite test reads the committed
+  record. `docs/LANE_CHECK_TIER.md` is regenerated.
+- **Export evidence continuity.** The exact-final-head export blob held at the
+  lane's start only under the mutable remote ref named in the audit is committed
+  byte for byte under `results/audit/w15_adversarial/final_head_exports/`. The
+  audit recomputes the blob id, the SHA-256 prefix in the ref name and the
+  bundle's consistency with the commit. This preserves a statement and its
+  consistency evidence; it does not show that the run took place and imports no
+  row into the final-head gate.
+- **Hosted evidence continuity.** The committed branch observation of wave 15
+  predates the final head and therefore cannot contain the final hosted run.
+  One detailed API observation of that run is now committed under
+  `results/audit/w15_adversarial/hosted/`: attempts, job steps, artifact zip
+  digests, validation-receipt digests and JUnit outcome counts inside the
+  artifacts, together with the tag refs and open-pull-request count visible in
+  the same read. The artifact zips themselves are not stored. This corrects the
+  evidence-continuity gap without claiming independent re-execution.
+- **Fresh-clone receipt identity.** The audit states the boundary exactly: the
+  local fresh-clone full-tier receipt is a run of the receipt commit, not of the
+  final head. The final head is content-identical only outside `results/ci/`,
+  while tests in this repository can read `results/ci/`. The exact-head local
+  export and the exact-head hosted observation mitigate that boundary; neither
+  rewrites the receipt into a run of the final head.
+- **Numbered wave-15 verifier findings.** The container evidence is read as
+  sample, local, earlier-commit evidence whose inputs changed before the final
+  head; no full-pool or final-head container claim is added. The lane-check
+  census at the audited head is computed from the table as it then was and the
+  worker-only coverage remains visible; the audit also states when a worker-only
+  row names an equivalent suite test, so the tier count is not misread as a
+  count of checks never run. The two `step_failed` rows are tabulated
+  with the fact that neither the rows nor the outcome lines themselves carry
+  the stopped-early nuance; the append-only wave-15 ledger is not rewritten.
+  Owner items remain open by design. The branch-name sensitivity of the
+  fixed-point check is not changed here because the closure program lives under
+  `results/ci/` and changing it is integration work, not an audit correction.
+- **A wording gap the wave-15 verifier's paper/blog grep did not cover.** At
+  the audited head the paper and blog no longer carry `not cheaper` for the
+  unresolved H5 contrast, but `CITATION.cff`, `.zenodo.json` and the copy-ready
+  arXiv abstract field still do. The audit surfaces and gates the finding. It
+  deliberately does not edit those metadata files in this lane: correcting them
+  cascades into the arXiv/package/preflight and release artifacts, which is not
+  the smallest safe worker-phase correction.
+- **Owner packages.** The prereg-v3 certificate, revenue-field execution
+  package and false-positive adjudication package are read as packages that
+  prepare decisions. None is a decision, and this lane makes none. The detailed
+  hosted observation records that no `prereg-v3` tag and no open pull request
+  was visible in that read; it is one observation, not a permanent remote state.
+
+**What this does not show.** That the hosted run can be read again in the same
+state tomorrow; that the mutable export ref still points where it pointed when
+copied; that the container reproduces the whole pool or the final head; that a
+worker-only lane check is incorrect merely because it is worker-only; that the
+metadata wording is corrected; or that any owner choice should be made. No
+registered reading moves.
+
+Reversal clause: revert the commits of this entry. The audit, the committed
+final-head export copy, the detailed hosted observation, the suite test, the
+Makefile targets and the lane-check table rows go with it; the wave-15 ledger,
+outcome, receipts, frozen files, sealed inputs and owner packages are as they
+were. Reverting this entry does not restore the mutable remote ref if it moves,
+and it does not alter the remote.

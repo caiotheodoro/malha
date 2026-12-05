@@ -7,6 +7,7 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -137,9 +138,56 @@ def test_what_an_entry_writes_is_recorded_per_state_and_r9_reads_it(doc):
 
 def test_the_amendment_is_in_the_protocol_and_says_what_was_known():
     proto = json.loads(rd.PROTOCOL.read_text())
-    assert proto["amendments"] == rd.AMENDMENTS and len(rd.AMENDMENTS) == 1
+    assert proto["amendments"] == rd.AMENDMENTS and len(rd.AMENDMENTS) == 2
     assert "R9 is false" in proto["amendments"][0]
     assert "no test or check was edited" in proto["amendments"][0]
+    assert "integrated-head pattern" in proto["amendments"][1]
+    assert "no owner option is chosen" in proto["amendments"][1]
+
+
+def test_integrated_ref_pattern_matches_integrated_heads_and_not_lane_branches():
+    rx = rd.integrated_ref_rx("hillclimb/w{wave}-integrated-malha")
+    assert rx.fullmatch("refs/heads/hillclimb/w14-integrated-malha")
+    assert rx.fullmatch("refs/remotes/origin/hillclimb/w14-integrated-malha")
+    assert not rx.fullmatch("refs/heads/hillclimb/w14/malha-seed521-owner-readiness")
+    assert not rx.fullmatch("refs/remotes/origin/hillclimb/w14/malha-seed521-owner-readiness")
+    assert not rx.fullmatch("refs/remotes/origin/HEAD")
+
+
+def test_scrub_integrated_refs_removes_only_integrated_refs_in_the_scratch_repo(tmp_path):
+    repo = tmp_path / "scratch-repo"
+    repo.mkdir()
+
+    def git(*args: str) -> str:
+        r = subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True,
+                           check=False)
+        assert r.returncode == 0, r.stderr or r.stdout
+        return r.stdout.strip()
+
+    git("init", "-q")
+    (repo / "f").write_text("x\n")
+    git("add", "f")
+    git("-c", "user.name=t", "-c", "user.email=t" + "@example.invalid",
+        "commit", "-q", "-m", "init")
+    head = git("rev-parse", "HEAD")
+    integrated = [
+        "refs/heads/hillclimb/w14-integrated-malha",
+        "refs/remotes/origin/hillclimb/w14-integrated-malha",
+        "refs/remotes/upstream/hillclimb/w13-integrated-malha",
+    ]
+    keep = [
+        "refs/heads/hillclimb/w14/malha-seed521-owner-readiness",
+        "refs/remotes/origin/main",
+    ]
+    for ref in integrated + keep:
+        git("update-ref", ref, head)
+    removed = rd.scrub_integrated_refs(repo, "hillclimb/w{wave}-integrated-malha")
+    assert removed == sorted(integrated)
+    remaining = set(git("for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes")
+                    .splitlines())
+    assert all(x in remaining for x in keep)
+    assert all(x not in remaining for x in integrated)
+    assert rd.scrub_integrated_refs(repo, "hillclimb/w{wave}-integrated-malha") == []
 
 
 def test_a_reading_that_does_not_hold_is_listed_and_not_hidden(doc):

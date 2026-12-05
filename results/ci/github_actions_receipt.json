@@ -2,30 +2,30 @@
  "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
  "decision": "D080",
  "tier": "extended",
- "commit": "d4d3ef33229c861fa656a378eaaec3330cb6c675",
- "content_tree_sha256": "7580492b9d18a22055b16e19b8ddad46b1aee6ba451cfa9e67bec96d9d765964",
+ "commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+ "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
  "content_tree_excludes": "results/ci/",
  "tree_clean_before": true,
  "tree_clean_after": true,
  "changed_by_validation": [],
  "runner": "github-actions",
- "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
  "cpu_count": 4,
  "tmpdir": "inherited",
  "omp_thread_limit": null,
  "tools": {
-  "uv": "uv 0.13.12 (x86_64-unknown-linux-gnu)",
+  "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
   "python": "Python 3.12.3",
   "tesseract": "tesseract 5.5.5",
   "pdflatex": null,
   "tectonic": null
  },
  "frozen_base": {
-  "ref": "hillclimb/w13-integrated-malha",
-  "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
+  "ref": "hillclimb/w14-integrated-malha",
+  "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
   "role": "previous_integrated_head",
   "source": "results/provenance/frozen_bases.json",
-  "source_sha256": "269a10912f017ca9b31664b52081b47dd6a0b9c502d10fbd2da4ec550636828b",
+  "source_sha256": "ad5dc68e0d09fe40a2ad639b199a5ec91ba9fa5bfc5afd2a8bbf21e456cf0272",
   "chain": [
    {
     "ref": "v22-exploratory-snapshot",
@@ -96,6 +96,11 @@
     "ref": "hillclimb/w13-integrated-malha",
     "wave": 13,
     "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
+   },
+   {
+    "ref": "hillclimb/w14-integrated-malha",
+    "wave": 14,
+    "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a"
    }
   ]
  },
@@ -112,10 +117,10 @@
    "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 1152,
+   "seconds": 1573,
    "tests": {
-    "collected": 2549,
-    "passed": 2547,
+    "collected": 2625,
+    "passed": 2623,
     "failed": [],
     "errors": [],
     "skipped": [
@@ -136,49 +141,49 @@
    "command": "make privacy-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 23
+   "seconds": 30
   },
   {
    "step": "provenance_gate",
    "command": "make provenance-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 19
+   "seconds": 25
   },
   {
    "step": "frozen_gate",
    "command": "make frozen-gate",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 2
+   "seconds": 3
   },
   {
    "step": "repro_v22",
    "command": "make repro-v22",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 397
+   "seconds": 504
   },
   {
    "step": "repro_pool_sample",
    "command": "make repro-pool",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 23
+   "seconds": 30
   },
   {
    "step": "export_check",
    "command": "make export-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 24
+   "seconds": 30
   },
   {
    "step": "realism_check",
    "command": "make realism-check",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 208
+   "seconds": 290
   },
   {
    "step": "missing_cells_plan_check",
@@ -206,7 +211,7 @@
    "command": "make lane-check-tier",
    "status": "passed",
    "exit_code": 0,
-   "seconds": 5
+   "seconds": 9
   }
  ],
  "failing_tests": [],

@@ -1227,15 +1227,17 @@
     },
     "touches_src_once_carried_out": false,
     "tracked_files_that_pin_a_changed_file": [
+     "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
      "migration/seed521_owner/ADOPTION_CORRECTED_PROTOCOL.draft.json",
      "results/v22_revenue_field/revenue_field.json",
      "results/v3x_seed521/ADOPTION_LINEAGE.json",
      "results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json",
      "results/v3x_seed521/ADOPTION_PROTOCOL.json",
      "results/v3x_seed521/OWNER_PACKAGE.json",
-     "results/v3x_seed521/OWNER_REHEARSAL.json"
+     "results/v3x_seed521/OWNER_REHEARSAL.json",
+     "results/v3x_seed521/decision_consequence/REPORT.json"
     ],
-    "tracked_files_that_pin_a_changed_file_count": 7,
+    "tracked_files_that_pin_a_changed_file_count": 9,
     "verify_transcript": [
      "compare results/v3x_seed521/ADOPTION_CORRECTED.json with W_whole_designs.draft_child of this file"
     ],
@@ -1422,7 +1424,7 @@
   "results/v3x_seed521/blast_radius/PROTOCOL.json": "50050d784c1139011e9c903e2f3d1982f9a8c6a8d614200c3671638e1e6c734f",
   "results/v3x_seed521/blast_radius/REPORT.json": "5e27e24bff0e0fa7e4fed517a73a449cf8a6228ccee03fa45758e791e2323fa3",
   "results/v3x_seed521/owner_readiness/PROTOCOL.json": "80b1488e6c6fd6c048ab3b90c3df80d353f1017a887fd631335963bf697df2b7",
-  "results/v3x_seed521/owner_readiness/REPORT.json": "b966ace7ecfba8478a8bc50cdb3b159d3fb37e6ee79bd2bbac57f0c98321fdad",
+  "results/v3x_seed521/owner_readiness/REPORT.json": "92149af71220db4b1f5ab1f8f9099fa1a1919ca47297c38ba1e5b13e3ce8cfac",
   "results/v3x_seed521/remediation/PROTOCOL.json": "0187217820b6877db9a9d1f9f8dbecb94cf60c9c6228dcd2c7ab7c8d8860d719",
   "results/v3x_seed521/remediation/REPORT.json": "90f803bd722b4ebf94ccae3c7e8e2d73871b79ecd5a5682afa884d04c9baec1d"
  },
@@ -1734,21 +1736,21 @@
     "use": "read and diff; regenerate only with the lane script"
    },
    {
-    "bytes": 48664,
+    "bytes": 48864,
     "exists": true,
     "expected": "present",
     "path": "docs/V3X_SEED521_OWNER_READINESS.md",
     "role": "human rendering of the implementation-readiness walk",
-    "sha256": "882a4be406eb8f780049e3fe390494dca9eba5786fc5f377da0512610af0b7aa",
+    "sha256": "e6454f11b5ee73cc0520f453b600e6ec9748eb8c4d7a50c83517918fe7d8e636",
     "use": "read; do not edit by hand"
    },
    {
-    "bytes": 85788,
+    "bytes": 86120,
     "exists": true,
     "expected": "present",
     "path": "results/v3x_seed521/owner_readiness/REPORT.json",
     "role": "state-by-state implementation consequences of deciding, executing, committing, rolling back and reverting each option",
-    "sha256": "b966ace7ecfba8478a8bc50cdb3b159d3fb37e6ee79bd2bbac57f0c98321fdad",
+    "sha256": "92149af71220db4b1f5ab1f8f9099fa1a1919ca47297c38ba1e5b13e3ce8cfac",
     "use": "read before writing any owner decision"
    },
    {

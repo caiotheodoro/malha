@@ -31,6 +31,7 @@ Evidence run on a commit is evidence of a head when that commit is the head or a
 | w11 | `62cec51bc672` | `12d631593b2f` | 2 | 10 | `atomic` | none |
 | w13 | `d1f32ae39017` | `2f202d1a5328` | 2 | 10 | `atomic` | none |
 | w14 | `fb33f4917dca` | `d4d3ef33229c` | 2 | 10 | `atomic` | none |
+| w15 | `00df87dc626c` | `57c2f6fb82a3` | 2 | 10 | `atomic` | none |
 
 ### Wave 5: `not_atomic`
 
@@ -119,6 +120,18 @@ Evidence run on a commit is evidence of a head when that commit is the head or a
 - After `d4d3ef33229c`: 2 commit(s).
   - `d0977b672399` (1 parent(s)): `results/ci/W14_CLOSING.md`, `results/ci/W14_CLOSING_OUTCOME.md`, `results/ci/fresh_clone_run.json`, `results/ci/github_actions_full_receipt.json`, `results/ci/github_actions_receipt.json`, `results/ci/github_observation.json`, `results/ci/validation_receipt.json`, `results/ci/walks/w14.jsonl`
   - `fb33f4917dca` (1 parent(s)): `results/ci/RELEASE_CLOSURE.json`, `results/ci/RELEASE_CLOSURE.md`
+- Every rule that applies holds.
+
+### Wave 15: `atomic`
+
+- Integrated head `00df87dc626cf1664900e883d12614b96ff67a0e`, contents `9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47`.
+- `results/ci/validation_receipt.json` was run on `57c2f6fb82a3c56dffca7fe673281702362a4f3f`.
+- `results/ci/github_actions_receipt.json` was run on `57c2f6fb82a3c56dffca7fe673281702362a4f3f`.
+- `results/ci/github_actions_full_receipt.json` was run on `57c2f6fb82a3c56dffca7fe673281702362a4f3f`.
+- Pushed-head entry of the last walk: `2d1f81303c4a8173d2a3fe06b9c4a9696a528d9e`.
+- After `57c2f6fb82a3`: 2 commit(s).
+  - `bb8b1a578ccd` (1 parent(s)): `results/ci/W15_CLOSING.md`, `results/ci/W15_CLOSING_OUTCOME.md`, `results/ci/fresh_clone_run.json`, `results/ci/github_actions_full_receipt.json`, `results/ci/github_actions_receipt.json`, `results/ci/github_observation.json`, `results/ci/validation_receipt.json`, `results/ci/walks/w15.jsonl`
+  - `00df87dc626c` (1 parent(s)): `results/ci/RELEASE_CLOSURE.json`, `results/ci/RELEASE_CLOSURE.md`
 - Every rule that applies holds.
 
 ## The dependency graph

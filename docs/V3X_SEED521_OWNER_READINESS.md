@@ -20,7 +20,7 @@ Rehearsal: `usable`. Negative result stands: True. Option chosen here: none.
 
 ## 2. The walk (W)
 
-one scratch clone of this repository at HEAD under the system's temporary directory, sparse, reset between options and deleted afterwards; the owner files and entries are scratch, dated the UTC day of the build and signed `scratch rehearsal; not the owner`; this tree is not written.
+one scratch clone of this repository at HEAD under the system's temporary directory, sparse, reset between options and deleted afterwards; every local or remote ref of the clone whose short name matches the committed integrated-head pattern is deleted before the first scratch commit, so the branch namespace of the checkout the clone came from is not an input; the owner files and entries are scratch, dated the UTC day of the build and signed `scratch rehearsal; not the owner`; this tree is not written.
 
 | State | Reached by | D162 state | Preflight forward / rollback | Files that differ from the base commit | Work tree equals | Battery entries that differ from `S0_no_decision` |
 |---|---|---|---|---|---|---|

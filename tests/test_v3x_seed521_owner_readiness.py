@@ -190,6 +190,15 @@ def test_scrub_integrated_refs_removes_only_integrated_refs_in_the_scratch_repo(
     assert rd.scrub_integrated_refs(repo, "hillclimb/w{wave}-integrated-malha") == []
 
 
+def test_the_walk_invokes_the_ref_control_before_the_first_scratch_commit():
+    text = (ROOT / rd.SELF).read_text()
+    init = text.split("class Clone", 1)[1].split("    def tree", 1)[0]
+    assert "scrub_integrated_refs(self.dir" in init
+    assert init.index("scrub_integrated_refs(self.dir") < init.index(
+        'self.commit("scratch: the rehearsal script as the work tree has it"')
+    assert init.count("scrub_integrated_refs(self.dir") == 1
+
+
 def test_a_reading_that_does_not_hold_is_listed_and_not_hidden(doc):
     v = doc["verdict"]
     assert sorted(v["readings_that_hold"] + v["readings_that_do_not_hold"]) == sorted(rd.READINGS)

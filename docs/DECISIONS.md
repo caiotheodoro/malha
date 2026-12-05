@@ -15972,3 +15972,81 @@ the archive commit makes wave 13 the open wave again (D190's clause).
 Reverting the re-run rule makes `final_head_evidence.py` refuse the wave-13
 run again, and D157 then lets wave 13 not be archived. Any reversal changes
 files outside `results/ci/` and so restarts the D107 order.
+
+## D212 (wave-15 lane `seed521-owner-readiness-drift-repair`) — POST HOC: the seed-521 readiness rebuild drift is the scratch clone's inherited integrated-head ref, not a moved result input; the clone namespace is deterministic under a protocol amendment, the report is rebuilt, the heavy check stays worker-only and the negative result stands (2026-12-05)
+
+Post-freeze entry, exploratory. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No owner file or owner entry is
+written in this tree, no draft is applied to it, no committed row is
+rescored, no agent was run, no provider was called, and no registered point,
+interval, decision or status changes. The artifact is
+`results/v3x_seed521/owner_readiness/REPORT.json`; its rendering is
+`docs/V3X_SEED521_OWNER_READINESS.md` (generated).
+
+- **The exact moving input.** The wave-14 verifier's `DRIFT` at
+  `fb33f4917` was reproduced as a namespace input, not as a change to a
+  sealed input or a committed result row. A scratch clone made from a
+  checkout holding a ref named `hillclimb/w14-integrated-malha` inherits
+  that ref. The first scratch commit of the readiness walk then makes the
+  wave-14 integrated head a proper ancestor of the scratch `HEAD`, while
+  the committed frozen-base record in that tree still ends at wave 13;
+  `scripts/frozen_base.py` correctly reports the later integrated head as
+  unrecorded. In the focused probe, holding the tree constant, the gate
+  failed with that ref present and passed after only integrated-head refs
+  were removed inside the scratch clone. The closing-order bytes under
+  `results/ci/` are outside the walk and outside the pin search; the other
+  files changed after the D209 rebuild are either outside the sparse walk,
+  prose or tests the battery does not read, or the append-only decision log
+  whose passing exit is unchanged. The regenerated report is evidence for
+  that reading: its states, engine part, pins, options, readings and
+  verdict are the same as the previous report's; the intended differences
+  are the amended protocol hash and the walk's disclosure of the ref
+  control.
+- **The repair.** `results/v3x_seed521/owner_readiness/PROTOCOL.json` was
+  amended as A2 and committed before the wave-15 build. After the scratch
+  checkout and before its first scratch commit,
+  `scripts/v3x_seed521_owner_readiness.py` now deletes every local or
+  remote ref in that scratch clone whose short name matches the committed
+  integrated-head pattern. The control is confined to the scratch clone:
+  `scripts/frozen_base.py` is unchanged, no ref of this repository is
+  deleted by the control, and the battery still runs the real frozen-base
+  gate. `tests/test_v3x_seed521_owner_readiness.py` now exercises the ref
+  pattern and the deletion behavior in a temporary repository and checks
+  that the walk invokes the control before the first scratch commit.
+- **Tiering.** The read-only `make seed521-owner-readiness-check` remains
+  the receipt-tier member: seconds, no clone and no world. The strong
+  `make seed521-owner-readiness-build-check` remains worker-only because it
+  walks every option in a scratch clone and builds the two worlds D198
+  priced; it is not promoted into an aggregate tier by this lane. The new
+  unit controls run in the ordinary test file. This is a repair of the
+  rebuild input, not a weakening of the strong check and not a change to
+  the frozen gate.
+- **The rebuilt artifact.** The report and rendering were written by one
+  full `build` after A2, in a checkout deliberately holding the adverse
+  wave-14 integrated-head ref. The first attempt in this lane stopped
+  before writing a report because the first reused virtualenv lacked a
+  project dependency; the successful build used another existing sibling
+  virtualenv with the project dependencies, and no dependency was
+  installed. The report says `rehearsal` is usable, its
+  `negative_result_stands` is copied from D198, and
+  `option_chosen_here` is none. The negative findings of D209 are not
+  repaired or hidden: the readings about a decision moving checks, a
+  reverted commit and the battery, a taken-back decision, the drafted
+  engine not being the engine D198 priced, and a battery entry writing the
+  work tree still do not hold.
+
+Not done, and not claimed: the substantive owner-package defects those
+negative readings describe are not repaired; no owner choice is made; and
+the whole suite was not run here. This entry does append to the decision
+log, which the sparse walk carries, but the battery's passing exits do not
+record its content; the worker-only strong check is the control that must
+be used before closure if byte equality at the final head is to be
+verified rather than inferred.
+
+Reversal clause: revert the commits of this entry. The A2 protocol
+amendment, the scratch-ref control, its tests and the rebuilt report are
+then withdrawn together; the D209 report returns, and the strong rebuild
+again depends on whether the checkout that made the scratch clone holds an
+integrated-head ref. Nothing in this entry adopts or rejects an owner
+option, and reverting it changes no registered result.

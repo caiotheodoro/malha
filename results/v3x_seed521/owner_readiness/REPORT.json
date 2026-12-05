@@ -2691,7 +2691,7 @@
     "work_tree_equals_that_of": []
    }
   },
-  "where": "one scratch clone of this repository at HEAD under the system's temporary directory, sparse, reset between options and deleted afterwards; the owner files and entries are scratch, dated the UTC day of the build and signed `scratch rehearsal; not the owner`; this tree is not written"
+  "where": "one scratch clone of this repository at HEAD under the system's temporary directory, sparse, reset between options and deleted afterwards; every local or remote ref of the clone whose short name matches the committed integrated-head pattern is deleted before the first scratch commit, so the branch namespace of the checkout the clone came from is not an input; the owner files and entries are scratch, dated the UTC day of the build and signed `scratch rehearsal; not the owner`; this tree is not written"
  },
  "_note": "Post hoc, exploratory. Every decision below is a scratch file in a clone that was deleted; nothing is adopted, no draft is applied to this tree, no committed row is rescored, no agent was run.",
  "_schema": "malha-seed521-owner-readiness-1",
@@ -2717,7 +2717,7 @@
  "protocol": {
   "file": "results/v3x_seed521/owner_readiness/PROTOCOL.json",
   "hashed_files_changed_since_the_protocol": [],
-  "sha256": "0ab8f5dcc9829fb46f91a17e83861a8683ff54af7e0c23303236d7bf98c42ba8"
+  "sha256": "80b1488e6c6fd6c048ab3b90c3df80d353f1017a887fd631335963bf697df2b7"
  },
  "readings": {
   "R1_control_every_check_passes_before_a_decision": true,

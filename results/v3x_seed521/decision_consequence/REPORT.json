@@ -880,7 +880,7 @@
    }
   }
  },
- "decision": "D223",
+ "decision": "D230",
  "generated_by": "scripts/v3x_seed521_decision_consequence.py",
  "implementation_readiness": {
   "a_superseding_decision_can_be_executed": true,

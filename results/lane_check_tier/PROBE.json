@@ -1,5 +1,5 @@
 {
-  "commit": "e50f0315330ff97e620b82d738e0bc31f7ba44dc",
+  "commit": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,32 +7,55 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
+    "docs/CLOSURE_FIXEDPOINT_RUNBOOK.md",
+    "docs/W16_FP_ADJUDICATION_EXECUTION_AUTOMATION_REPORT.md",
     "results/audit/w15_adversarial/AUDIT.json",
     "results/audit/w15_adversarial/AUDIT.md",
-    "results/audit/w15_adversarial/final_head_exports/2ef337bacf2619ed24882b4bf72c61c42b665edb.json",
     "results/audit/w15_adversarial/hosted/00df87dc626cf1664900e883d12614b96ff67a0e.json",
+    "results/ci/final_head_transport.py",
+    "results/closure_semantics/w15_step_failed_semantics.json",
+    "results/closure_semantics/w15_step_failed_semantics.md",
+    "results/revenue_field_cascade/cascade.json",
+    "results/v22_fp_adjudication_execution_automation/AUDIT_REGENERATION.json",
+    "results/v22_fp_adjudication_execution_automation/AUDIT_REGENERATION.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.json",
+    "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.md",
+    "results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.json",
+    "results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.md",
+    "results/v3x_seed521/decision_consequence/REPORT.json",
+    "scripts/closure_step_semantics.py",
+    "scripts/fp_adjudication_execution_automation.py",
+    "scripts/revenue_field_execution_deepening.py",
+    "scripts/v3x_seed521_decision_consequence.py",
     "scripts/w15_adversarial_audit.py",
+    "tests/test_closure_step_semantics.py",
+    "tests/test_v22_fp_adjudication_execution_automation.py",
     "tests/test_w15_adversarial_audit.py"
   ],
   "rows_probed_at": {
-    "final-head-transport-check": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
+    "final-head-transport-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "final-head-transport-observe": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
     "final-head-transport-pin": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
     "final-head-transport-scope": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
-    "final-head-transport-scope-check": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
+    "final-head-transport-scope-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "fp-adjudication-execution-automation": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
     "fp-adjudication-execution-automation-check": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
-    "fp-adjudication-execution-automation-verify": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
+    "fp-adjudication-execution-automation-verify": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "fp-adjudication-execution-drills": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
-    "fp-adjudication-execution-operator-next": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
-    "fp-adjudication-execution-owner-preconditions": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
+    "fp-adjudication-execution-operator-next": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
+    "fp-adjudication-execution-owner-preconditions": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "fp-adjudication-execution-refresh-audit": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
     "fp-adjudication-execution-validate-csv": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
     "fp-adjudication-guard-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
     "fp-adjudication-human-package-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
-    "revenue-field-cascade-check": "569d9414ef60b2a1e60c2983716043aca8225ccc",
-    "seed521-decision-consequence-check": "52cd49a8c859f411a10268bad2e08201d7411ace",
-    "w15-adversarial-audit-check": "e50f0315330ff97e620b82d738e0bc31f7ba44dc"
+    "revenue-field-cascade-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
+    "seed521-decision-consequence-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
+    "w15-adversarial-audit-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe"
   },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
@@ -923,24 +946,21 @@
       "exit_code": 0,
       "opened_by_kind": {
         "generated_directory": 7,
-        "program": 4
+        "program": 1
       },
       "opened_under_results_ci": [
         "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
         "results/ci/__pycache__/final_head_export.cpython-312.pyc",
         "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
-        "results/ci/final_head_evidence.py",
-        "results/ci/final_head_export.py",
         "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
         "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
         "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
-        "results/ci/final_head_tests.py",
         "results/ci/final_head_transport.py",
         "results/ci/final_head_transport/observations/6f9c723da3f95358.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_transport.py": "8eebe1d12682673e4a95027352beee8a26779169"
+        "results/ci/final_head_transport.py": "2b60ea64fd3110ac4ccdbbe4af33d79cb603542f"
       },
       "target": "final-head-transport-check"
     },
@@ -951,22 +971,19 @@
       "exit_code": 0,
       "opened_by_kind": {
         "generated_directory": 5,
-        "program": 4
+        "program": 1
       },
       "opened_under_results_ci": [
         "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
         "results/ci/__pycache__/final_head_export.cpython-312.pyc",
         "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
-        "results/ci/final_head_evidence.py",
-        "results/ci/final_head_export.py",
-        "results/ci/final_head_tests.py",
         "results/ci/final_head_transport.py",
         "results/ci/final_head_transport/CLOSURE_SCOPE.md",
         "results/ci/final_head_transport/observations/6f9c723da3f95358.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_transport.py": "8eebe1d12682673e4a95027352beee8a26779169"
+        "results/ci/final_head_transport.py": "2b60ea64fd3110ac4ccdbbe4af33d79cb603542f"
       },
       "target": "final-head-transport-scope-check"
     },
@@ -979,7 +996,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/fp_adjudication_execution_automation.py": "0dd11ad3a2fa971fdd5973513e563960e3ec310f"
+        "scripts/fp_adjudication_execution_automation.py": "4db338197c648dc1219d545c4ee6ac6356d5954c"
       },
       "target": "fp-adjudication-execution-automation-verify"
     },
@@ -992,7 +1009,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/fp_adjudication_execution_automation.py": "0dd11ad3a2fa971fdd5973513e563960e3ec310f"
+        "scripts/fp_adjudication_execution_automation.py": "4db338197c648dc1219d545c4ee6ac6356d5954c"
       },
       "target": "fp-adjudication-execution-owner-preconditions"
     },
@@ -1005,7 +1022,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/fp_adjudication_execution_automation.py": "0dd11ad3a2fa971fdd5973513e563960e3ec310f"
+        "scripts/fp_adjudication_execution_automation.py": "4db338197c648dc1219d545c4ee6ac6356d5954c"
       },
       "target": "fp-adjudication-execution-operator-next"
     },
@@ -1229,7 +1246,7 @@
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "scripts/revenue_field_execution_deepening.py": "bb32181812041f61e251c71b5525decc00aa6427"
+        "scripts/revenue_field_execution_deepening.py": "aa60fe307da5ac5ece8bdfabe564cc3a34ac5e6c"
       },
       "target": "revenue-field-cascade-check"
     },
@@ -1242,7 +1259,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/v3x_seed521_decision_consequence.py": "2d266654cde1b3aeb3300b80e2c5a51f05816975"
+        "scripts/v3x_seed521_decision_consequence.py": "b1ecbde431c14438271490a9125912787c59839e"
       },
       "target": "seed521-decision-consequence-check"
     },
@@ -1252,20 +1269,16 @@
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "generated_directory": 3,
-        "program": 3
+        "generated_directory": 3
       },
       "opened_under_results_ci": [
         "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
         "results/ci/__pycache__/final_head_export.cpython-312.pyc",
-        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
-        "results/ci/final_head_evidence.py",
-        "results/ci/final_head_export.py",
-        "results/ci/final_head_tests.py"
+        "results/ci/__pycache__/final_head_tests.cpython-312.pyc"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "scripts/w15_adversarial_audit.py": "3028cd6801e5cbcf3df0734511f7770b9ebca411"
+        "scripts/w15_adversarial_audit.py": "02ee633f19f48c24fe4d6b8647d7bb11310b5a13"
       },
       "target": "w15-adversarial-audit-check"
     }

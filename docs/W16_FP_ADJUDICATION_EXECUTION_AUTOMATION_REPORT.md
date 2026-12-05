@@ -1,6 +1,6 @@
 # Wave 16, lane `fp-adjudication-execution-automation` — report
 
-Decision entry: D223 (the number is the integration's to settle). Branch:
+Decision entry: D228 (the number is the integration's to settle). Branch:
 `hillclimb/w16/malha-fp-adjudication-execution-automation`, from
 `hillclimb/w15-integrated-malha`. No human verdict or guess was created, and none from a
 program is committed. Numbers are in `results/v22_fp_adjudication_execution_automation/`.
@@ -18,8 +18,8 @@ would otherwise have to regenerate and assemble by hand.
 | `results/v22_fp_adjudication_execution_automation/` | `OPERATOR_NEXT.md/.json`, `OWNER_PRECONDITIONS.md/.json`, `RETURNED_CSV_DRILLS.md/.json`, `ROLLBACK_DRILLS.md/.json`, `AUDIT_REGENERATION.md/.json`, `README.md` |
 | `tests/test_v22_fp_adjudication_execution_automation.py` | new, offline apart from deterministic scratch drills; no skip |
 | `Makefile` | new execution-automation builder/check/verify and operator-facing state/validation/drill targets |
-| `scripts/lane_check_tier.py`, `docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/PROBE.json` | D223 rows; verify plus the two read-only state gates are receipt-tier rows, the rebuild and operator tools remain worker-only |
-| `docs/DECISIONS.md` | D223, appended |
+| `scripts/lane_check_tier.py`, `docs/LANE_CHECK_TIER.md`, `results/lane_check_tier/PROBE.json` | D228 rows; verify plus the two read-only state gates are receipt-tier rows, the rebuild and operator tools remain worker-only |
+| `docs/DECISIONS.md` | D228, appended |
 
 Not changed: every issued file, every file of D116, D163, D172, D181, D196 and D208,
 anything under `results/v22/`, the protocol hash, anything frozen or sealed. The fixed

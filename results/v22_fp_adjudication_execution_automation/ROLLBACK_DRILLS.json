@@ -19,7 +19,7 @@
   "no_unguarded_close_or_import": true,
   "ordinary_uses_revert": true
  },
- "decision": "D223",
+ "decision": "D228",
  "evidential_status": "synthetic rollback drills on placeholder codes; no verdict",
  "generated_by": "scripts/fp_adjudication_execution_automation.py",
  "holds_a_code_or_an_item": false,

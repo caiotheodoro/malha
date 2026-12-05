@@ -1,4 +1,4 @@
-"""D223: adversarial tests of the closure-ledger step-failure migration reader.
+"""D226: adversarial tests of the closure-ledger step-failure migration reader.
 
 The attacks are against the reader, not only its happy path: a missing or replaced evidence
 copy, a hand-written `completion_evidence` claim, an unavailable byte copy, a tampered

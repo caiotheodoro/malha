@@ -301,7 +301,7 @@ def rebuild_scripts(artifacts: list[str], targets: dict[str, list[str]]) -> dict
 
 
 # ---------------------------------------------------------------------------
-# cascade freshness automation (D223)
+# cascade freshness automation (D229)
 # ---------------------------------------------------------------------------
 
 
@@ -700,7 +700,7 @@ def build_cascade() -> dict:
                   "Post hoc, not registered. This is a freshness detector and ordering rehearsal: "
                   "it runs no artifact builder, applies no patch, edits no frozen file, rewrites no "
                   "committed row, writes no owner decision, calls no provider and no network."),
-        "decision": "D223",
+        "decision": "D229",
         "lane": "revenue-field-cascade-automation",
         "builds_on": ["D161", "D173", "D197", "D220"],
         "detection_rule": {

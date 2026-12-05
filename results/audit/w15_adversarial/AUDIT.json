@@ -95,7 +95,7 @@
   "worlds_matching": 12,
   "worlds_regenerated": 12
  },
- "decision": "D223",
+ "decision": "D231",
  "final_head_exports": {
   "refs_observed": {
    "00df87dc626cf1664900e883d12614b96ff67a0e": {
@@ -464,7 +464,7 @@
    }
   ],
   "observation": "results/audit/w15_adversarial/hosted/00df87dc626cf1664900e883d12614b96ff67a0e.json",
-  "observation_sha256": "3d731803bab218068b767b3167f5b7bf9fc79d244f39c1795948f86439678958",
+  "observation_sha256": "e95924876a4676734ba6439b4efd24d941fdc2cc110f3cbf24d88190574c3c97",
   "observed_at_utc": "2026-12-05T19:40:49Z",
   "remote_read_in_the_same_observation": {
    "open_pull_requests": 0,

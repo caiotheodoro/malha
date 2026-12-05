@@ -16982,7 +16982,7 @@ coverage artifact, controls and tests are removed, and the D202 table is as
 it was. No frozen file, sealed input, registered result or owner decision is affected
 in either direction.
 
-## D223 (wave-16 lane `container-final-head-full-pool-evidence`) — POST HOC: the container evidence is refreshed at the wave-15 integrated head with an exact-image local sample receipt, the sample/full boundary is held explicitly in machine-readable claims and tests, and the full-pool container reproduction remains honestly absent rather than inferred from the sample (2026-12-05)
+## D224 (wave-16 lane `container-final-head-full-pool-evidence`) — POST HOC: the container evidence is refreshed at the wave-15 integrated head with an exact-image local sample receipt, the sample/full boundary is held explicitly in machine-readable claims and tests, and the full-pool container reproduction remains honestly absent rather than inferred from the sample (2026-12-05)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -17056,7 +17056,7 @@ stale on a descendant of the wave-15 integrated head until another lane or the
 integration appends that base. Reverting this entry does not alter the frozen
 files, the committed pool manifests, any image or any remote ref.
 
-## D223 — wave-16 lane `closure-fixedpoint-branch-ergonomics`: the fixed-point branch refusal names the exact branch, exact origin ref and fresh-clone repair; strictness unchanged (2026-12-05)
+## D225 — wave-16 lane `closure-fixedpoint-branch-ergonomics`: the fixed-point branch refusal names the exact branch, exact origin ref and fresh-clone repair; strictness unchanged (2026-12-05)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -17103,7 +17103,7 @@ section are removed; the branch rule returns to the same strictness with the
 older, less explanatory output. No frozen file, receipt, registered result or
 owner action is affected either way.
 
-## D223 — stopped-early local-receipt closure rows made machine-distinguishable from completed red rows without rewriting the append-only ledger (2026-12-05)
+## D226 — stopped-early local-receipt closure rows made machine-distinguishable from completed red rows without rewriting the append-only ledger (2026-12-05)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
@@ -17172,7 +17172,7 @@ removed, and the wave-15 ledger and outcome remain as they were. Reverting
 does not rewrite the append-only ledger and does not move any registered or
 sealed result.
 
-## D223 (wave-16 lane `final-head-export-ref-trust-hardening`) — POST HOC: the wave-15 final-head export bundle is carried into the append-only tracked store, transport refs are pinned to immutable blob identities by archived observations, moved or missing refs are detectable against those pins, and the boundary of fixed-point closure is rendered explicitly; red rows are retained as rows (2026-12-05)
+## D227 (wave-16 lane `final-head-export-ref-trust-hardening`) — POST HOC: the wave-15 final-head export bundle is carried into the append-only tracked store, transport refs are pinned to immutable blob identities by archived observations, moved or missing refs are detectable against those pins, and the boundary of fixed-point closure is rendered explicitly; red rows are retained as rows (2026-12-05)
 
 This is a post-hoc evidence hardening addition outside the frozen files. It does not edit
 `src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, `PRE-REGISTRATION*.md`, or a sealed
@@ -17233,7 +17233,7 @@ carried by clones or remotes; it does not alter any frozen file, sealed input, l
 or result. Any such reversal changes files outside `results/ci/` as well and therefore
 restarts the D107 order.
 
-## D223 (wave-16 lane `fp-adjudication-execution-automation`) — POST HOC: the execution automation of the human false-positive adjudication regenerates the state-dependent missing-data audit and operator artifacts in one command, decomposes the owner-decision preconditions, validates returned CSV files without copying answers, reruns rollback drills on placeholders, and prints the exact next operator step through the guarded tools; no person or model judged anything and nothing is decided (2026-12-05)
+## D228 (wave-16 lane `fp-adjudication-execution-automation`) — POST HOC: the execution automation of the human false-positive adjudication regenerates the state-dependent missing-data audit and operator artifacts in one command, decomposes the owner-decision preconditions, validates returned CSV files without copying answers, reruns rollback drills on placeholders, and prints the exact next operator step through the guarded tools; no person or model judged anything and nothing is decided (2026-12-05)
 
 Post-freeze entry, exploratory. No frozen file is edited: nothing under
 `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`,
@@ -17312,7 +17312,7 @@ Reversal clause: delete `scripts/fp_adjudication_execution_automation.py`,
 `tests/test_v22_fp_adjudication_execution_automation.py`,
 `results/v22_fp_adjudication_execution_automation/`,
 `docs/W16_FP_ADJUDICATION_EXECUTION_AUTOMATION_REPORT.md`, the
-`fp-adjudication-execution*` Makefile targets, and the D223 rows of
+`fp-adjudication-execution*` Makefile targets, and the D228 rows of
 `scripts/lane_check_tier.py`; rerun `make lane-check-tier-build` and restore
 `docs/LANE_CHECK_TIER.md` and `results/lane_check_tier/PROBE.json` to what
 that writes, and regenerate the D219 missing-data audit and README with
@@ -17320,7 +17320,7 @@ that writes, and regenerate the D219 missing-data audit and README with
 written by a person is part of this entry; if one exists later it is outside
 this reversal.
 
-## D223 (wave-16 lane `revenue-field-cascade-automation`) — POST HOC: the revenue-field artifact cascade is detected rather than remembered: declared pins of the lineage, rehearsal, deepening and execution artifacts are compared with current bytes, conservative rebuild ordering is inferred from the pins and rehearsed in scratch, and freshness controls refuse direct self-reference, dependency cycles and leakage of raw pin material into the detector's own report; nothing is adopted, rebuilt or decided (2026-12-05)
+## D229 (wave-16 lane `revenue-field-cascade-automation`) — POST HOC: the revenue-field artifact cascade is detected rather than remembered: declared pins of the lineage, rehearsal, deepening and execution artifacts are compared with current bytes, conservative rebuild ordering is inferred from the pins and rehearsed in scratch, and freshness controls refuse direct self-reference, dependency cycles and leakage of raw pin material into the detector's own report; nothing is adopted, rebuilt or decided (2026-12-05)
 
 **Status.** Post hoc, exploratory, not registered. No registered number,
 committed row, frozen file, sealed input or protocol-hashed file changes. No
@@ -17427,7 +17427,7 @@ rehearsal, deepening and execution artifacts are as they were, no frozen
 file or sealed input is touched, and the decision in force does not move
 because nothing in this entry moved it.
 
-## D223 (wave-16 lane `seed521-decision-consequence-science`) — POST HOC: the seed-521 owner decision now has one generated consequence ledger joining the blast-radius mechanism, the counterfactual brackets, the adoption-rule consequences, the implementation-readiness walk, the preservation of the negative result and the exact owner artifact packet; nothing is adopted, rebuilt, applied or decided (2026-12-05)
+## D230 (wave-16 lane `seed521-decision-consequence-science`) — POST HOC: the seed-521 owner decision now has one generated consequence ledger joining the blast-radius mechanism, the counterfactual brackets, the adoption-rule consequences, the implementation-readiness walk, the preservation of the negative result and the exact owner artifact packet; nothing is adopted, rebuilt, applied or decided (2026-12-05)
 
 **Status.** Post hoc, exploratory, not registered. No frozen file is edited:
 nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
@@ -17526,7 +17526,7 @@ rows of the D202 table and that table's probe/rendering updates go with it.
 No input artifact, committed row, frozen file, owner decision or adoption
 state is touched, because this entry created or changed none of them.
 
-## D223 (wave-16 lane `adversarial-w15-closure-receipts-audit`) — POST HOC: the wave-15 integrated head read hostilely against its verifier report; the final-head export blob and one detailed final-hosted-run observation are carried into the tree, while the receipt-identity boundary, stopped-row ergonomics, lane-check coverage, container scope, release-metadata wording and owner-package gaps are surfaced without rewriting the closed wave (2026-12-05)
+## D231 (wave-16 lane `adversarial-w15-closure-receipts-audit`) — POST HOC: the wave-15 integrated head read hostilely against its verifier report; the final-head export blob and one detailed final-hosted-run observation are carried into the tree, while the receipt-identity boundary, stopped-row ergonomics, lane-check coverage, container scope, release-metadata wording and owner-package gaps are surfaced without rewriting the closed wave (2026-12-05)
 
 Post-freeze entry. No frozen file is edited: nothing under `src/`, no
 `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no

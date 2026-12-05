@@ -1,4 +1,4 @@
-"""Pinned observations of the mutable refs that carry final-head export bundles (D223).
+"""Pinned observations of the mutable refs that carry final-head export bundles (D227).
 
     uv run python results/ci/final_head_transport.py observe [--remote origin] [--out FILE]
     uv run python results/ci/final_head_transport.py pin FILE

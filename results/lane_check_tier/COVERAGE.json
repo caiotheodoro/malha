@@ -76,13 +76,13 @@
       },
       {
         "covered_by": "fp-adjudication-execution-automation-verify",
-        "decision": "D223",
+        "decision": "D228",
         "kind": "covered_strong_check",
         "target": "fp-adjudication-execution-automation-check",
         "wanted": null
       },
       {
-        "decision": "D223",
+        "decision": "D229",
         "kind": "awaiting_closed_experiment",
         "target": "revenue-field-cascade-check",
         "wanted": "closed_head_tier"
@@ -94,19 +94,19 @@
         "wanted": "closed_head_tier"
       },
       {
-        "decision": "D223",
+        "decision": "D227",
         "kind": "awaiting_closed_experiment",
         "target": "final-head-transport-check",
         "wanted": "closed_head_tier"
       },
       {
-        "decision": "D223",
+        "decision": "D227",
         "kind": "awaiting_closed_experiment",
         "target": "final-head-transport-scope-check",
         "wanted": "closed_head_tier"
       },
       {
-        "decision": "D223",
+        "decision": "D231",
         "kind": "awaiting_closed_experiment",
         "target": "w15-adversarial-audit-check",
         "wanted": "closed_head_tier"

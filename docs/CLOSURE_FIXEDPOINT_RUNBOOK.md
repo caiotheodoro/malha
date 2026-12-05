@@ -99,7 +99,7 @@ hosted run at the pushed head that completed with `failure`, `timed_out` or
 `startup_failure` is recorded by its run id; a run that is pending only blocks. A
 repeated call that finds the same failure with the same bytes adds no row.
 
-Since D223 a row also carries `completion_evidence`, derived from the bytes the failed
+Since D225 a row also carries `completion_evidence`, derived from the bytes the failed
 command left rather than from the exit code. `red_receipt_evidence` is the only value
 that is positive evidence of a completed red validation run. In particular
 `no_receipt_evidence` means the row names no differing local-receipt bytes; it is

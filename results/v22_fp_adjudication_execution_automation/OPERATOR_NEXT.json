@@ -6,7 +6,7 @@
   "uv run python scripts/fp_adjudication_execution_automation.py owner-preconditions",
   "uv run python scripts/fp_adjudication_execution_automation.py refresh-audit"
  ],
- "decision": "D223",
+ "decision": "D228",
  "exit_code": 2,
  "generated_by": "scripts/fp_adjudication_execution_automation.py",
  "kind": "execution_automation_operator_next",

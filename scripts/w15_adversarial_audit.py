@@ -1,4 +1,4 @@
-"""The wave-15 integrated head read hostilely against its verifier's report (D223, post hoc).
+"""The wave-15 integrated head read hostilely against its verifier's report (D231, post hoc).
 
     GITHUB_TOKEN=... uv run python scripts/w15_adversarial_audit.py observe   # network, once
     uv run python scripts/w15_adversarial_audit.py build --write              # record + rendering
@@ -47,7 +47,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D223"
+DECISION = "D231"
 LANE = "adversarial-w15-closure-receipts-audit"
 AUDITED_HEAD = "00df87dc626cf1664900e883d12614b96ff67a0e"
 RECEIPT_COMMIT = "57c2f6fb82a3c56dffca7fe673281702362a4f3f"

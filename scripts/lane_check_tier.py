@@ -261,22 +261,22 @@ TABLE = [
         "writes the operator packet, missing-data audit and rehearsal artifacts"),
     row("fp-adjudication-human-package-audit", "D219", TOOL, WORKER,
         "prints the current missing-data audit; depends on the review state and is for the operator"),
-    # D223: execution automation around the human adjudication package
-    row("fp-adjudication-execution-automation-verify", "D223", CHECK, RECEIPT,
+    # D228: execution automation around the human adjudication package
+    row("fp-adjudication-execution-automation-verify", "D228", CHECK, RECEIPT,
         "read-only, seconds: the state-dependent artifacts are current and the drill records are coherent; no scratch walk"),
-    row("fp-adjudication-execution-owner-preconditions", "D223", OWNER_GATE, RECEIPT,
+    row("fp-adjudication-execution-owner-preconditions", "D228", OWNER_GATE, RECEIPT,
         "read-only, seconds; shut by design while the owner's decision is absent", expect=2),
-    row("fp-adjudication-execution-operator-next", "D223", OWNER_GATE, RECEIPT,
+    row("fp-adjudication-execution-operator-next", "D228", OWNER_GATE, RECEIPT,
         "read-only, seconds; shut by design while the review waits on the owner", expect=2),
-    row("fp-adjudication-execution-automation-check", "D223", CHECK, WORKER,
+    row("fp-adjudication-execution-automation-check", "D228", CHECK, WORKER,
         "repeats the synthetic CSV and rollback drills and compares bytes (tens of seconds); the verify target is the tier member"),
-    row("fp-adjudication-execution-automation", "D223", BUILDER, WORKER,
+    row("fp-adjudication-execution-automation", "D228", BUILDER, WORKER,
         "writes the automation artifacts and refreshes state-dependent D219 renderings"),
-    row("fp-adjudication-execution-refresh-audit", "D223", TOOL, WORKER,
+    row("fp-adjudication-execution-refresh-audit", "D228", TOOL, WORKER,
         "writes state-dependent generated audit/operator artifacts; depends on the review state and is for the operator"),
-    row("fp-adjudication-execution-validate-csv", "D223", TOOL, WORKER,
+    row("fp-adjudication-execution-validate-csv", "D228", TOOL, WORKER,
         "needs SHEET=<issued csv> and FILLED=<returned csv>; prints validation only"),
-    row("fp-adjudication-execution-drills", "D223", TOOL, WORKER,
+    row("fp-adjudication-execution-drills", "D228", TOOL, WORKER,
         "repeats the rollback drill matrix on temporary placeholder codes; prints it and writes nothing"),
     # D220: the execution package of the revenue-field choice, deepened
     row("revenue-field-execution-check", "D220", CHECK, SUITE,
@@ -287,12 +287,12 @@ TABLE = [
         "check repair commit handles in the suite (`make revenue-field-execution`, seconds)",
         test="tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now"),
     row("revenue-field-execution", "D220", BUILDER, WORKER, "writes the report and its document"),
-    # D223: the cascade freshness detector and ordering rehearsal
-    row("revenue-field-cascade-check", "D223", CHECK, WORKER,
+    # D229: the cascade freshness detector and ordering rehearsal
+    row("revenue-field-cascade-check", "D229", CHECK, WORKER,
         "merge-maintenance across artifacts whose strong rebuilds are worker-only; its cheap freshness "
         "checks scan the closing slot without counting it, so no receipt covers it",
         wanted=CLOSED),
-    row("revenue-field-cascade", "D223", BUILDER, WORKER, "writes the cascade report"),
+    row("revenue-field-cascade", "D229", BUILDER, WORKER, "writes the cascade report"),
     # D221: the audit of the wave-14 head
     row("w14-adversarial-audit-check", "D221", CHECK, WORKER,
         "reads the stored hosted run, the closing ledger and committed final-head export evidence under "
@@ -302,46 +302,46 @@ TABLE = [
         "the suite",
         wanted=CLOSED),
     row("w14-adversarial-audit", "D221", BUILDER, WORKER, "writes the audit record"),
-    # D223: completion semantics of step_failed closure-ledger rows
-    row("closure-step-semantics-check", "D223", CHECK, SUITE,
+    # D226: completion semantics of step_failed closure-ledger rows
+    row("closure-step-semantics-check", "D226", CHECK, SUITE,
         "the suite runs the same read-only check on the committed migration artifact; it reads the "
         "closing ledger under results/ci/, so it is not a receipt-tier member, and the target would "
         "repeat the suite test",
         test="tests/test_closure_step_semantics.py::test_committed_w15_migration_distinguishes_the_stopped_early_rows_without_rewriting_closure_evidence"),
-    row("closure-step-semantics", "D223", BUILDER, WORKER,
+    row("closure-step-semantics", "D226", BUILDER, WORKER,
         "writes the machine-readable migration artifact and its Markdown rendering"),
-    # D223: pinned observations of final-head transport refs
-    row("final-head-transport-observe", "D223", TOOL, WORKER,
+    # D227: pinned observations of final-head transport refs
+    row("final-head-transport-observe", "D227", TOOL, WORKER,
         "needs a remote advertisement and writes one dated observation outside the tree; evidence collection, "
         "not a validation gate"),
-    row("final-head-transport-pin", "D223", TOOL, WORKER,
+    row("final-head-transport-pin", "D227", TOOL, WORKER,
         "needs OBSERVATION=<file> and writes the pinned observation into the tree"),
-    row("final-head-transport-check", "D223", CHECK, WORKER,
+    row("final-head-transport-check", "D227", CHECK, WORKER,
         "reads the pinned observations and tracked final-head store under results/ci/, so no receipt covers it; "
         "no experiment record holds it at a receipt commit and closed head because the program did not exist at "
         "a closed wave. Run by hand at the final head; tests/test_final_head_transport.py reads the committed pins",
         wanted=CLOSED),
-    row("final-head-transport-scope", "D223", BUILDER, WORKER,
+    row("final-head-transport-scope", "D227", BUILDER, WORKER,
         "writes the closure-scope rendering"),
-    row("final-head-transport-scope-check", "D223", CHECK, WORKER,
+    row("final-head-transport-scope-check", "D227", CHECK, WORKER,
         "reads the pinned observations under results/ci/ and compares their rendering; worker-only for the same "
         "closed-wave experiment reason as final-head-transport-check",
         wanted=CLOSED),
-    # D223: the seed-521 decision-consequence ledger
-    row("seed521-decision-consequence-check", "D223", CHECK, RECEIPT,
+    # D230: the seed-521 decision-consequence ledger
+    row("seed521-decision-consequence-check", "D230", CHECK, RECEIPT,
         "read-only, seconds: regenerates the consequence ledger in memory, resolves every evidence pointer, "
         "and opens nothing under results/ci/"),
-    row("seed521-decision-consequence", "D223", BUILDER, WORKER,
+    row("seed521-decision-consequence", "D230", BUILDER, WORKER,
         "writes the consequence report and its document"),
-    # D223: the audit of the wave-15 head
-    row("w15-adversarial-audit-check", "D223", CHECK, WORKER,
+    # D231: the audit of the wave-15 head
+    row("w15-adversarial-audit-check", "D231", CHECK, WORKER,
         "reads the committed detailed final-run observation, the closing ledger and committed final-head "
         "export evidence under results/ci/ or derived from it, so no receipt covers it; and no experiment "
         "record holds it at a receipt commit and at the closed head of one wave: the program did not exist "
         "at a closed wave. Run by hand at the final head; tests/test_w15_adversarial_audit.py reads the "
         "committed record in the suite",
         wanted=CLOSED),
-    row("w15-adversarial-audit", "D223", BUILDER, WORKER, "writes the audit record"),
+    row("w15-adversarial-audit", "D231", BUILDER, WORKER, "writes the audit record"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",

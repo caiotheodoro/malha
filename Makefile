@@ -306,10 +306,10 @@ revenue-field-execution:  ## lane revenue-field-owner-decision-package-deepening
 revenue-field-execution-check:  ## same build; write nothing; fail unless the committed report and document are what the script writes now, no draft file is applied and the decision in force on this tree is no adoption
 	@uv run python scripts/revenue_field_execution_deepening.py check
 
-revenue-field-cascade:  ## D223: rebuild results/revenue_field_cascade/cascade.json (which lineage/rehearsal/deepening/execution artifacts are stale after the current tree's merges, the conservative rebuild order, and a scratch ordering rehearsal; seconds; no artifact builder, no pool, no API, no network)
+revenue-field-cascade:  ## D229: rebuild results/revenue_field_cascade/cascade.json (which lineage/rehearsal/deepening/execution artifacts are stale after the current tree's merges, the conservative rebuild order, and a scratch ordering rehearsal; seconds; no artifact builder, no pool, no API, no network)
 	@uv run python scripts/revenue_field_execution_deepening.py cascade-build
 
-revenue-field-cascade-check:  ## D223: same detector, write nothing; fail when a cascade artifact needs rebuild, the committed report is not current, or an ordering/self-reference control fails
+revenue-field-cascade-check:  ## D229: same detector, write nothing; fail when a cascade artifact needs rebuild, the committed report is not current, or an ordering/self-reference control fails
 	@uv run python scripts/revenue_field_execution_deepening.py cascade-check
 
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now
@@ -414,10 +414,10 @@ seed521-owner-readiness-check:  ## lane seed521-owner-decision-implementation-re
 seed521-owner-readiness-build-check:  ## lane seed521-owner-decision-implementation-readiness: walk the clone again and fail on drift (minutes)
 	uv run python scripts/v3x_seed521_owner_readiness.py build --check
 
-seed521-decision-consequence:  ## lane seed521-decision-consequence-science (D223): rebuild results/v3x_seed521/decision_consequence/REPORT.json and docs/V3X_SEED521_DECISION_CONSEQUENCE.md from the committed seed-521 artifacts (seconds, read-only inputs; no world, clone, provider, network, patch or owner decision)
+seed521-decision-consequence:  ## lane seed521-decision-consequence-science (D230): rebuild results/v3x_seed521/decision_consequence/REPORT.json and docs/V3X_SEED521_DECISION_CONSEQUENCE.md from the committed seed-521 artifacts (seconds, read-only inputs; no world, clone, provider, network, patch or owner decision)
 	uv run python scripts/v3x_seed521_decision_consequence.py build
 
-seed521-decision-consequence-check:  ## lane seed521-decision-consequence-science (D223): read-only, seconds; the consequence report and rendering are what the script writes, every evidence pointer resolves, the negative result is preserved and nothing is adopted or decided
+seed521-decision-consequence-check:  ## lane seed521-decision-consequence-science (D230): read-only, seconds; the consequence report and rendering are what the script writes, every evidence pointer resolves, the negative result is preserved and nothing is adopted or decided
 	@uv run python scripts/v3x_seed521_decision_consequence.py check
 
 repro: validate repro-v22 repro-pool  ## everything a fresh clone can check without an API key
@@ -647,10 +647,10 @@ closure-stopped-calls-posthoc-check:  ## D155, POST HOC: the record of the wave-
 closure-fixedpoint-stanza:  ## D148: print the closing-outcome stanza the wave's integration report must carry in its source commit
 	@uv run python results/ci/closure_fixedpoint.py stanza $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
 
-closure-step-semantics:  ## D223, POST HOC: write the machine-readable migration reading of step_failed closure-ledger rows beside the append-only ledger; rewrites no ledger row, outcome or receipt
+closure-step-semantics:  ## D226, POST HOC: write the machine-readable migration reading of step_failed closure-ledger rows beside the append-only ledger; rewrites no ledger row, outcome or receipt
 	uv run python scripts/closure_step_semantics.py write --wave w15
 
-closure-step-semantics-check:  ## D223, POST HOC: fail unless the committed step-failure semantics artifacts are recomputed from the ledger and evidence; a bare step_failed row or exit code is never completed-red evidence
+closure-step-semantics-check:  ## D226, POST HOC: fail unless the committed step-failure semantics artifacts are recomputed from the ledger and evidence; a bare step_failed row or exit code is never completed-red evidence
 	@uv run python scripts/closure_step_semantics.py check --wave w15
 
 HF_OTHER_PYTHON ?=
@@ -727,10 +727,10 @@ w14-adversarial-audit:  ## D221: rebuild the audit of the wave-14 integrated hea
 w14-adversarial-audit-check:  ## D221: write nothing; fails when either committed export blob is absent, altered, inconsistent or of the wrong verdict, when the stored final hosted observation does not fit the green export row, when the red-run accounting changes silently, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w14_adversarial_audit.py check
 
-w15-adversarial-audit:  ## D223: rebuild the audit of the wave-15 integrated head from git, committed artifacts, the committed final-run API observation and the final-head export blob carried out of its remote ref (receipt identity, fixed-point row wording, lane-check coverage, container limits, metadata wording and owner-package gaps); writes results/audit/w15_adversarial/AUDIT.json and AUDIT.md, no network
+w15-adversarial-audit:  ## D231: rebuild the audit of the wave-15 integrated head from git, committed artifacts, the committed final-run API observation and the final-head export blob carried out of its remote ref (receipt identity, fixed-point row wording, lane-check coverage, container limits, metadata wording and owner-package gaps); writes results/audit/w15_adversarial/AUDIT.json and AUDIT.md, no network
 	@uv run python scripts/w15_adversarial_audit.py build --write
 
-w15-adversarial-audit-check:  ## D223: write nothing; fails when the committed export blob is absent, altered or inconsistent, when the final hosted observation is not green exact-head evidence with matching artifact digests, or when the record is not its rendering (also in the test suite)
+w15-adversarial-audit-check:  ## D231: write nothing; fails when the committed export blob is absent, altered or inconsistent, when the final hosted observation is not green exact-head evidence with matching artifact digests, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w15_adversarial_audit.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
@@ -833,19 +833,19 @@ final-head-carry-out:  ## D203: BUNDLE=<file>; a consistent bundle as a blob und
 final-head-carry-in:  ## D203: read every ref under refs/malha/final-head-local/ of this clone by the rules of final-head-export-verify and refuse one whose blob is not its name; FETCH=1 first fetches the refs from origin without moving a branch, STORE=1 also stores each consistent bundle as final-head-export-store does; writes no row and opens no gate
 	@uv run python results/ci/slot_handover.py carry-in $(if $(FETCH),--fetch,) $(if $(STORE),--store,)
 
-final-head-transport-observe:  ## D223: observe the mutable final-head transport refs of REMOTE (default origin), bind each advertised ref to its immutable object id and bundle hash, keep malformed or red rows as rows, and write one observation outside the tree or to OUT=<file>; no branch or transport ref of this clone moves
+final-head-transport-observe:  ## D227: observe the mutable final-head transport refs of REMOTE (default origin), bind each advertised ref to its immutable object id and bundle hash, keep malformed or red rows as rows, and write one observation outside the tree or to OUT=<file>; no branch or transport ref of this clone moves
 	@uv run python results/ci/final_head_transport.py observe --remote $(if $(REMOTE),$(REMOTE),origin) $(if $(OUT),--out $(OUT),)
 
-final-head-transport-pin:  ## D223: OBSERVATION=<file>; pin a transport observation, green or red, under results/ci/final_head_transport/observations/<16 hex of its SHA-256>.json; never replaced
+final-head-transport-pin:  ## D227: OBSERVATION=<file>; pin a transport observation, green or red, under results/ci/final_head_transport/observations/<16 hex of its SHA-256>.json; never replaced
 	@uv run python results/ci/final_head_transport.py pin $(OBSERVATION)
 
-final-head-transport-check:  ## D223: recompute every pinned transport observation from git and the tracked bundle store, hold the pin directory append-only, and detect refs moved or no longer advertised across pins; REMOTE=<name> also compares a live advertisement; no network without REMOTE
+final-head-transport-check:  ## D227: recompute every pinned transport observation from git and the tracked bundle store, hold the pin directory append-only, and detect refs moved or no longer advertised across pins; REMOTE=<name> also compares a live advertisement; no network without REMOTE
 	@uv run python results/ci/final_head_transport.py check $(if $(REMOTE),--remote $(REMOTE),)
 
-final-head-transport-scope:  ## D223: regenerate results/ci/final_head_transport/CLOSURE_SCOPE.md from the pinned observations and the fixed-point boundary this layer does not cross
+final-head-transport-scope:  ## D227: regenerate results/ci/final_head_transport/CLOSURE_SCOPE.md from the pinned observations and the fixed-point boundary this layer does not cross
 	@uv run python results/ci/final_head_transport.py scope --write
 
-final-head-transport-scope-check:  ## D223: fail unless the closure-scope rendering is what the pinned observations render to
+final-head-transport-scope-check:  ## D227: fail unless the closure-scope rendering is what the pinned observations render to
 	@uv run python results/ci/final_head_transport.py scope --check
 
 ci-final-head-dry-run:  ## D157: every request and every rule of ci-final-head for FINAL_HEAD_WAVE, printing what would be stored; writes nothing and replaces nothing (needs GITHUB_TOKEN; exit 3 without one, 2 when refused)
@@ -1059,28 +1059,28 @@ fp-adjudication-human-package-verify:  ## D219: offline, seconds: committed arti
 fp-adjudication-human-package-audit:  ## D219: read-only audit of which decision, rater, reconciliation and adjudication files are absent now
 	uv run python scripts/fp_adjudication_human_package.py audit-current
 
-fp-adjudication-execution-automation:  ## D223: write the execution-automation artifacts and refresh the state-dependent D219 audit renderings
+fp-adjudication-execution-automation:  ## D228: write the execution-automation artifacts and refresh the state-dependent D219 audit renderings
 	uv run python scripts/fp_adjudication_execution_automation.py
 
-fp-adjudication-execution-automation-check:  ## D223: the same run; fails unless the committed files are what it produces and every drill holds
+fp-adjudication-execution-automation-check:  ## D228: the same run; fails unless the committed files are what it produces and every drill holds
 	uv run python scripts/fp_adjudication_execution_automation.py --check
 
-fp-adjudication-execution-automation-verify:  ## D223: offline, seconds: committed artifacts current, rollback/CSV drill records coherent, no unguarded real-use command
+fp-adjudication-execution-automation-verify:  ## D228: offline, seconds: committed artifacts current, rollback/CSV drill records coherent, no unguarded real-use command
 	uv run python scripts/fp_adjudication_execution_automation.py verify
 
-fp-adjudication-execution-refresh-audit:  ## D223: regenerate only the state-dependent missing-data audit, precondition and operator-next artifacts; DRY=1 prints what would change
+fp-adjudication-execution-refresh-audit:  ## D228: regenerate only the state-dependent missing-data audit, precondition and operator-next artifacts; DRY=1 prints what would change
 	uv run python scripts/fp_adjudication_execution_automation.py refresh-audit $(if $(DRY),--dry-run,)
 
-fp-adjudication-execution-owner-preconditions:  ## D223: machine-readable owner-decision and machine-record preconditions: exit 0 go, 2 no-go, 1 a record is wrong; writes nothing
+fp-adjudication-execution-owner-preconditions:  ## D228: machine-readable owner-decision and machine-record preconditions: exit 0 go, 2 no-go, 1 a record is wrong; writes nothing
 	uv run python scripts/fp_adjudication_execution_automation.py owner-preconditions
 
-fp-adjudication-execution-operator-next:  ## D223: the exact current operator next step with guarded adjudication commands: exit 0 coordinator can act, 2 waits on a person, 1 a record is wrong; writes nothing
+fp-adjudication-execution-operator-next:  ## D228: the exact current operator next step with guarded adjudication commands: exit 0 coordinator can act, 2 waits on a person, 1 a record is wrong; writes nothing
 	uv run python scripts/fp_adjudication_execution_automation.py operator-next
 
-fp-adjudication-execution-validate-csv:  ## D223: SHEET=<issued csv> FILLED=<returned csv>: validate a returned adjudication CSV and print the operator disposition; writes nothing
+fp-adjudication-execution-validate-csv:  ## D228: SHEET=<issued csv> FILLED=<returned csv>: validate a returned adjudication CSV and print the operator disposition; writes nothing
 	uv run python scripts/fp_adjudication_execution_automation.py validate-csv --sheet "$(SHEET)" --filled "$(FILLED)"
 
-fp-adjudication-execution-drills:  ## D223: rerun the rollback drill matrix on temporary placeholder codes and print it; writes nothing in the repository
+fp-adjudication-execution-drills:  ## D228: rerun the rollback drill matrix on temporary placeholder codes and print it; writes nothing in the repository
 	uv run python scripts/fp_adjudication_execution_automation.py drills
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)

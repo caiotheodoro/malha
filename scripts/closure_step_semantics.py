@@ -1,4 +1,4 @@
-"""POST HOC (D223): machine-readable completion semantics of `step_failed` ledger rows.
+"""POST HOC (D226): machine-readable completion semantics of `step_failed` ledger rows.
 
     uv run python scripts/closure_step_semantics.py write --wave w15   # render the migration artifact
     uv run python scripts/closure_step_semantics.py check --wave w15   # the artifact is this rendering
@@ -43,7 +43,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISION = "D223"
+DECISION = "D226"
 SCHEMA = "malha-closure-step-semantics/1"
 DEFAULT_WAVE = "w15"
 UNAVAILABLE = "receipt_evidence_unavailable"

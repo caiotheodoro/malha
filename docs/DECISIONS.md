@@ -16070,3 +16070,76 @@ fails on the wave-14 head for the reason the verifier recorded; the new
 suite tier, mutation controls and lane-tier row are removed with it. No
 registered result moves either way. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D213 (wave-15 lane `revenue-field-rehearsal-rebuild-tier-repair`) — POST HOC: the revenue-field migration rehearsal is rebuilt at the wave-14 tree, its cheap and strong tiers are named honestly, ordinary closing evidence is taken out of the pin-holder ordering loop while operational validation programs stay in it, and adversarial controls hold input drift, census drift, zero-collection and promotion of the strong check; the strong rebuild check is not weakened (2026-12-05)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`, no
+episode row and no sealed result input. No agent episode was run or rescored,
+no provider was called, no owner decision was written, and no registered point,
+interval, decision or status changes. Nothing was tagged, uploaded, submitted
+or opened as a pull request. Numbers are not repeated here; the rebuilt
+artifact holds them. The number is the lane's; the integration may renumber
+it.
+
+- **What was open.** The wave-14 verifier's first non-blocking finding:
+  `make revenue-field-rehearsal-check` rebuilt files other than the committed
+  ones. The committed report itself was internally consistent, but its input
+  list did not name every ordering input and its cheap check did not repeat
+  the tree censuses that could move under a later wave.
+- **What the rebuild found.** The rehearsal was built again on the wave-14
+  tree. No rehearsed loss, frozen-gate state, rollback outcome or focused-test
+  outcome moved. The substantive drift was the test census: the guard test of
+  D208 now names an edited file and is listed as not run by the rehearsal.
+  The artifact and its rendering now carry that current census.
+- **Cheap tier.** `scripts/revenue_field_migration_rehearsal.py check
+  --no-recompute` now also compares the frozen-base record, the pool
+  manifests, the owner-decision program, the locked Python/dependency inputs,
+  the tracked source files, the pin-holder census and the test census. It is
+  the tier the suite runs through `tests/test_revenue_field_migration_rehearsal.py`.
+  It emits no world and walks no scratch repository. Its failure means the
+  committed artifact is stale evidence, not that the revenue-field draft has
+  a new scientific outcome.
+- **Strong tier.** `make revenue-field-rehearsal-check` remains the full
+  byte-for-byte rebuild: scratch commits, gate states, rollback, every
+  registered clean world and the focused tests. No part of it was replaced by
+  the cheap tier. It is labelled worker-only rather than silently promoted:
+  it takes minutes, needs full history, and its pin census covers operational
+  Python programs under `results/ci/`, which a validation receipt does not
+  hash. It is not presented as a receipt-tier or closed-head-tier member.
+- **Ordering scope.** Files under `results/ci/` that are evidence records are
+  no longer pin holders, because they are statements about past trees and are
+  never rebuilt by an adoption; Python programs there are operational
+  validation code and remain in scope. Thus ordinary closing evidence does
+  not stale the artifact, while a repair outside `results/ci/` still has to
+  precede validation receipts and the closing order.
+- **Adversarial controls.** The rehearsal's test file now holds controls for
+  an added, removed or changed input; a new pin holder; a new test file that
+  names an edited file; closing evidence that must not move the artifact;
+  an operational validation program that must remain in scope; a pytest run
+  that collects nothing and must not become a zero-test artifact; and the
+  strong target's recipe, which must remain the full check and must not be
+  silently promoted while the scope above holds.
+- **Environment honesty.** A first worker-phase rebuild in this lane used a
+  virtual environment without the development test dependencies and produced
+  a zero-test artifact in the working tree. It was discarded before commit,
+  the artifact was rebuilt with the locked dependency set already present in
+  the wave-14 integrator environment, and the script now refuses to write or
+  accept a pytest run that collects no test as if it were evidence.
+- **Docs.** `docs/REPRODUCTION.md` and the `Makefile` description now state
+  the two tiers and the repair order. `docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md`
+  is generated and is not hand-edited.
+- **Checked in the lane, and not.** The focused file
+  `tests/test_revenue_field_migration_rehearsal.py` passed; ruff passed on
+  the edited script and test file; the cheap check exited 0; the full strong
+  check exited 0 with the dependency-complete environment named above. Not
+  run, by the rule of the worker phase: the whole suite, `make validate`,
+  any validation tier, multi-clone reproduction and the closing order. No
+  registered result was rerun.
+
+Reversal clause: revert the commits of this entry. The artifact returns to
+its stale wave-14 form, the cheap tier stops detecting the added inputs and
+census drift, closing evidence is again scanned as a possible holder without
+the operational/evidence distinction, and a dependency-poor pytest run can
+again be serialized as zero tests. Any reversal outside `results/ci/`
+restarts the D107 order.

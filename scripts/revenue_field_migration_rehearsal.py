@@ -31,6 +31,21 @@ no patch to this tree, rewrites no committed row, writes no owner decision,
 calls no provider and pushes nothing. No number is typed here; commit ids of
 the scratch repository are not recorded, so the output does not depend on
 the commit it is built at.
+
+Two tiers, and the order they may run in (wave-15 lane
+`revenue-field-rehearsal-rebuild-tier-repair`). Tier 1 is
+`check --no-recompute`: seconds, no world emitted, and the suite runs it. It
+compares the committed report's inputs and rendering and repeats the two cheap
+censuses of the tree (the pin holders and the test files that name an edited
+file), so a wave that adds such a file makes the artifact visibly stale before
+any strong rebuild. Tier 2 is `check`: the full byte-for-byte rebuild above.
+It remains a worker-only strong check, not a receipt step: it takes minutes,
+needs full history, and its pin census covers operational tracked files,
+including Python programs under `results/ci/`; a receipt does not hash that
+directory. Evidence records under `results/ci/` are not pin holders because
+they are evidence of past trees and are never rebuilt by an adoption. A repair
+of this artifact outside `results/ci/` must therefore happen before the
+validation receipts and the closing order, never as a post-receipt fix.
 """
 from __future__ import annotations
 
@@ -56,6 +71,7 @@ BUILDS_ON = ("D111", "D124", "D136", "D151", "D161")
 OUT = "results/revenue_field_rehearsal/rehearsal.json"
 DOC = "docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md"
 SCRATCH = REPO / "results" / "generated"
+CI_EVIDENCE = "results/ci/"
 
 PACKAGE = "migration/revenue_field_draft/DECISION_PACKAGE.json"
 OWNER_DECISION = "migration/revenue_field_draft/OWNER_DECISION.json"
@@ -202,12 +218,30 @@ def option_patches(key: str) -> list[str]:
     return [*o["source_patches"], o["contract_patch"]]
 
 
+def tracked_src_files() -> list[str]:
+    """Every tracked source file. The source is frozen, but the rehearsal's whole
+    measurement depends on it; a violation is stale evidence here as well as a
+    frozen-gate failure."""
+    out = _git("ls-files", "-z", "--", "src")
+    return sorted(x for x in out.split("\0") if x)
+
+
 def inputs() -> list[str]:
+    """Files whose bytes feed the expensive parts directly. The cheap tier also
+    repeats the pin and test censuses; those two are how files not named here
+    (a new test that names an edited file, or a new holder of a pin) stale the
+    report without being mistaken for a rendering error."""
     O = _owner()
-    return sorted({PACKAGE, LINEAGE, "CONTRACTS.md", "src/malha/cli.py", "scripts/run_v2_ablation.py",
-                   "scripts/frozen_base.py", "scripts/release_gate.py", *O._draft_files(),
-                   *FOCUSED_TESTS, *O.ROW_FILES,
-                   *(f"results/v22/design/{n}.json" for n in DESIGNS)})
+    manifests = []
+    for name in DESIGNS:
+        slice_name = _json(f"results/v22/design/{name}.json")["slice"]
+        manifests.append(f"results/v22/pool/{slice_name}/POOL_MANIFEST.json")
+    return sorted({PACKAGE, LINEAGE, BASES, "CONTRACTS.md", "taxonomy.json",
+                   ".python-version", "pyproject.toml", "uv.lock",
+                   "scripts/revenue_field_owner_decision.py",
+                   "scripts/run_v2_ablation.py", "scripts/frozen_base.py", "scripts/release_gate.py",
+                   *tracked_src_files(), *O._draft_files(), *FOCUSED_TESTS, *O.ROW_FILES,
+                   *(f"results/v22/design/{n}.json" for n in DESIGNS), *manifests})
 
 
 # ---------------------------------------------------------------------------
@@ -621,7 +655,20 @@ def run_tests(root: Path, files: list[str]) -> dict:
                 "error" if "error" in kinds else "failed" if "failure" in kinds
                 else "skipped" if "skipped" in kinds else "passed")
         xml.unlink()
+    if not tests:
+        raise RuntimeError(
+            "pytest collected no test in the rehearsal tree; the run is not evidence "
+            f"(exit {p.returncode}). Install the locked dev environment rather than "
+            f"writing a zero-test artifact. Last output: {(p.stderr or p.stdout)[-400:]}")
     return {"pytest_exit_code": p.returncode, "tests": tests}
+
+
+def test_census() -> dict:
+    """The cheap test-file census, separated so the no-recompute tier can repeat it."""
+    refs = _git("grep", "-l", "-E", r"malha\.cli|run_v2_ablation|CONTRACTS\.md", "--", "tests",
+                ok=(0, 1)).split()
+    return {"test_files_that_name_an_edited_file": sorted(refs),
+            "of_those_not_run_here": sorted(set(refs) - set(FOCUSED_TESTS))}
 
 
 def part_tests(repo: Repo, migrated: dict[str, str]) -> dict:
@@ -647,16 +694,20 @@ def part_tests(repo: Repo, migrated: dict[str, str]) -> dict:
                                       "errors": by(g, "error")}
         out["trees"][name] = rec
     repo.to(repo.start)
-    refs = _git("grep", "-l", "-E", r"malha\.cli|run_v2_ablation|CONTRACTS\.md", "--", "tests",
-                ok=(0, 1)).split()
-    out["test_files_that_name_an_edited_file"] = sorted(refs)
-    out["of_those_not_run_here"] = sorted(set(refs) - set(FOCUSED_TESTS))
+    out.update(test_census())
     return out
 
 
 # ---------------------------------------------------------------------------
 # 4. what holds an identifier of an edited file
 # ---------------------------------------------------------------------------
+
+def holder_in_scope(rel: str) -> bool:
+    """Adoption-facing files. Evidence records of the closing slot are out of
+    scope because they are statements about past trees and are never rebuilt;
+    Python programs there are operational validation code and stay in scope."""
+    return not rel.startswith(CI_EVIDENCE) or rel.endswith(".py")
+
 
 def part_pins() -> dict:
     O = _owner()
@@ -670,13 +721,17 @@ def part_pins() -> dict:
     own = {OUT, DOC, PACKAGE}
     rows = []
     for i in idents:
-        holders = sorted(set(_git("grep", "-l", "-F", i["id"][:PREFIX], ok=(0, 1)).split()) - own)
+        found = sorted(set(_git("grep", "-l", "-F", i["id"][:PREFIX], ok=(0, 1)).split()) - own)
+        holders = sorted(h for h in found if holder_in_scope(h))
         listed = set(d136.get(i["of"], [])) if i["kind"] == "sha256" else set()
         rows.append({"of": i["of"], "kind": i["kind"], "holders": holders,
                      "holders_d136_does_not_list": sorted(set(holders) - listed),
                      "d136_holders_not_found": sorted(listed - set(holders))})
     allh = sorted({h for r in rows for h in r["holders"]})
-    return {"searched": f"every tracked file, for the first {PREFIX} characters of each identifier",
+    return {"searched": (f"every tracked file outside {CI_EVIDENCE}, and every tracked Python program "
+                         f"under it, for the first {PREFIX} characters of each identifier"),
+            "closing_slot_evidence": ("records under results/ci/ that are not Python programs are evidence "
+                                      "of past trees, are never rebuilt by an adoption, and are not holders"),
             "identifiers": rows, "holders": allh,
             "holders_d136_does_not_list": sorted(
                 set(allh) - {h for hs in d136.values() for h in hs}),
@@ -778,6 +833,62 @@ def part_reading(commits: dict, pool: dict, tests: dict, pins: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# ordering and the cheap tier
+# ---------------------------------------------------------------------------
+
+def part_ordering() -> dict:
+    return {
+        "cheap_tier": ("`check --no-recompute`: no world is emitted and no scratch repository is walked; "
+                       "the inputs, the rendering, the pin census and the test census are compared. "
+                       "tests/test_revenue_field_migration_rehearsal.py runs this tier in the suite."),
+        "strong_tier": ("`check`: the full rehearsal is recomputed and the report and document must be "
+                        "byte-for-byte what the script writes now."),
+        "strong_tier_placement": ("worker-only. It takes minutes, needs full history, and its pin census "
+                                  "covers operational tracked files, including Python programs under "
+                                  "results/ci/; a receipt does not hash that directory. It is not a "
+                                  "receipt-tier or closed-head-tier member."),
+        "evidence_scope": ("records under results/ci/ that are not Python programs are evidence of past "
+                           "trees and are never rebuilt by an adoption, so they are not pin holders; "
+                           "Python programs there are operational validation code and remain in scope"),
+        "repair_order": ("when the cheap tier or the strong tier reports drift, rebuild this artifact after "
+                         "the integration inputs have settled and before validation receipts and the closing "
+                         "order. A repair commit outside results/ci/ restarts the closing order; a repair "
+                         "after receipts is not a repair of the head those receipts are about."),
+        "stale_means": ("the committed artifact is not current evidence; it is not a failure of the revenue-field "
+                        "draft, and it decides nothing"),
+    }
+
+
+def input_problems(rep: dict, current_inputs: dict[str, str] | None = None) -> list[str]:
+    """Input drift, including inputs added to the rule after the report was built.
+    `current_inputs` is injectable so the ordering controls need no rebuild."""
+    old = rep.get("inputs_git_blob", {})
+    current = {rel: _blob(rel) for rel in inputs()} if current_inputs is None else current_inputs
+    problems = []
+    for rel in sorted(set(old) - set(current)):
+        problems.append(f"{rel} is an input of the report but is no longer an input of the script")
+    for rel in sorted(set(current) - set(old)):
+        problems.append(f"{rel} is an input of the script and is not named by the report")
+    for rel in sorted(set(old) & set(current)):
+        if current[rel] != old[rel]:
+            problems.append(f"{rel} changed since the report was built")
+    return problems
+
+
+def census_problems(rep: dict, pins: dict | None = None, census: dict | None = None) -> list[str]:
+    """The two cheap tree censuses. Injectable for adversarial ordering controls."""
+    pins = part_pins() if pins is None else pins
+    census = test_census() if census is None else census
+    problems = []
+    if pins != rep["pins"]:
+        problems.append("the pin-holder census changed since the report was built")
+    for key, current in census.items():
+        if rep["tests"].get(key) != current:
+            problems.append(f"the test census changed since the report was built ({key})")
+    return problems
+
+
+# ---------------------------------------------------------------------------
 # build, render, check
 # ---------------------------------------------------------------------------
 
@@ -801,6 +912,7 @@ def build(scratch: Path | None = None) -> dict:
                 "_note": "Post hoc, not registered. Nothing is decided, applied, repriced or pushed.",
                 "decision": DECISION, "lane": LANE, "builds_on": list(BUILDS_ON),
                 "inputs_git_blob": {rel: _blob(rel) for rel in inputs()},
+                "ordering": part_ordering(),
                 "carried": part_carried(), "commits": commits, "pool": pool, "tests": tests,
                 "pins": pins, "reading": part_reading(commits, pool, tests, pins)}
     finally:
@@ -842,7 +954,8 @@ def _gate_cell(g: dict) -> str:
 
 
 def render(rep: dict) -> str:
-    cm, pl, ts, pn, rd, ca = (rep[k] for k in ("commits", "pool", "tests", "pins", "reading", "carried"))
+    cm, pl, ts, pn, rd, ca, od = (rep[k] for k in
+                                  ("commits", "pool", "tests", "pins", "reading", "carried", "ordering"))
     d = rep["decision"]
     L = [f"# The revenue field: the draft rehearsed as commits (post hoc, {d})", "",
          (f"Generated by `{SCRIPT}` from `{OUT}`. Not edited by hand. Not registered. Nothing here "
@@ -865,6 +978,13 @@ def render(rep: dict) -> str:
          (f"- Readers the draft routes: {_n(ca['readers_the_draft_routes'])}; readers it does not: "
          f"{ca['readers_the_draft_does_not_route']}."),
          "- No option reprices a committed row (D136).", "",
+         "## Tiers and the closing order", "",
+         f"- Cheap tier: {od['cheap_tier']}",
+         f"- Strong tier: {od['strong_tier']}",
+         f"- Placement of the strong tier: {od['strong_tier_placement']}",
+         f"- Evidence scope: {od['evidence_scope']}.",
+         f"- Repair order: {od['repair_order']}",
+         f"- Stale means: {od['stale_means']}.", "",
          "## 2. Each option as a commit, and the frozen gate", "",
          (f"Scratch repository: {cm['scratch_repository']}. Gate: {cm['gate_command']}. "
          f"At the start the gate {_gate_cell(cm['at_the_start'])}."), ""]
@@ -982,6 +1102,7 @@ def render(rep: dict) -> str:
                 [[f"`{r['of']}`", r["kind"], len(r["holders"]), _n(r["holders_d136_does_not_list"])
                   if r["kind"] == "sha256" else _n(r["holders"])] for r in pn["identifiers"]])
     L += [f"All holders ({len(pn['holders'])}): {_n(pn['holders'])}.", "",
+          f"Closing-slot evidence: {pn['closing_slot_evidence']}.", "",
           f"Not found by this: {pn['not_found_by_this']}. None was rebuilt on a migrated tree.", "",
           "## 6. The conditions", ""]
     L += _table(["condition", "holds"], [[k, _yn(v)] for k, v in rd["conditions"].items()])
@@ -1005,9 +1126,9 @@ def check(recompute: bool = True) -> list[str]:
     if not (REPO / OUT).exists():
         return problems + [f"{OUT} is missing"]
     rep = _json(OUT)
-    for rel, blob in rep["inputs_git_blob"].items():
-        if _blob(rel) != blob:
-            problems.append(f"{rel} changed since the report was built")
+    problems += input_problems(rep)
+    if not recompute:
+        problems += census_problems(rep)
     if rep["reading"]["decided"] or rep["reading"]["applied_to_this_tree"]:
         problems.append("the report says something is decided or applied")
     for rel, text in outputs(build() if recompute else rep).items():

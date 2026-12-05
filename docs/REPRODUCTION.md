@@ -132,7 +132,14 @@ The draft committed, gated, listed and taken back in a scratch repository, and
 every registered clean world priced on each migrated tree (D173):
 `docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md`; `make revenue-field-rehearsal-check`
 rebuilds it (several minutes, two processes, no network; nothing is applied to
-the tree and the scratch repository is deleted).
+the tree and the scratch repository is deleted). That full rebuild is the
+strong worker-only tier. The cheap tier is
+`uv run python scripts/revenue_field_migration_rehearsal.py check --no-recompute`,
+also run inside the suite: it compares inputs, rendering, the pin census and
+the test census without emitting a world. Records of the closing slot are not
+pin holders unless they are operational Python programs, so ordinary closing
+evidence does not stale the artifact; a repair outside `results/ci/` still has
+to be made before validation receipts and the closing order.
 Readers, prose and training consequences of the choice, the equivalence
 assumptions run against worlds built in memory, the rollback of each option
 byte for byte on a scratch copy, and the executed decision that nothing is

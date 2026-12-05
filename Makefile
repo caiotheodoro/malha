@@ -266,7 +266,7 @@ revenue-field-lineage-census-check:  ## tier 1 of the lineage check (seconds; no
 revenue-field-rehearsal:  ## lane revenue-field-migration-rehearsal (D173): rebuild results/revenue_field_rehearsal/rehearsal.json and docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md (each option of the D136 draft committed, gated, listed and taken back in a scratch repository; every registered clean world emitted and priced on each tree, two processes; four test files on each tree; several minutes; no pool, no API, no network, nothing pushed)
 	@uv run python scripts/revenue_field_migration_rehearsal.py build
 
-revenue-field-rehearsal-check:  ## same build; write nothing; fail unless the committed report and document are what the script writes now and nothing is applied or decided
+revenue-field-rehearsal-check:  ## strong worker-only tier: same full build; write nothing; fail unless the committed report and document are what the script writes now and nothing is applied or decided (the cheap input/census tier is check --no-recompute, run in the suite)
 	@uv run python scripts/revenue_field_migration_rehearsal.py check
 
 revenue-field-deepening:  ## lane revenue-field-migration-decision-deepening (D197): rebuild results/revenue_field_deepening/deepening.json, migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json and docs/REVENUE_FIELD_DECISION_DEEPENING.md (readers, prose and training consequences; attacks on worlds built in memory; rollback and the executed decision on scratch copies; a few minutes, one process; no pool, no API, no network)

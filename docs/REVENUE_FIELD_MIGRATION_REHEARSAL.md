@@ -12,6 +12,15 @@ From `results/revenue_field_lineage/lineage.json` (D161) and `migration/revenue_
 - Readers the draft routes: `scripts/run_v2_ablation.py`, `src/malha/cli.py`; readers it does not: 19.
 - No option reprices a committed row (D136).
 
+## Tiers and the closing order
+
+- Cheap tier: `check --no-recompute`: no world is emitted and no scratch repository is walked; the inputs, the rendering, the pin census and the test census are compared. tests/test_revenue_field_migration_rehearsal.py runs this tier in the suite.
+- Strong tier: `check`: the full rehearsal is recomputed and the report and document must be byte-for-byte what the script writes now.
+- Placement of the strong tier: worker-only. It takes minutes, needs full history, and its pin census covers operational tracked files, including Python programs under results/ci/; a receipt does not hash that directory. It is not a receipt-tier or closed-head-tier member.
+- Evidence scope: records under results/ci/ that are not Python programs are evidence of past trees and are never rebuilt by an adoption, so they are not pin holders; Python programs there are operational validation code and remain in scope.
+- Repair order: when the cheap tier or the strong tier reports drift, rebuild this artifact after the integration inputs have settled and before validation receipts and the closing order. A repair commit outside results/ci/ restarts the closing order; a repair after receipts is not a repair of the head those receipts are about.
+- Stale means: the committed artifact is not current evidence; it is not a failure of the revenue-field draft, and it decides nothing.
+
 ## 2. Each option as a commit, and the frozen gate
 
 Scratch repository: git init, the objects of this repository as alternates, HEAD as the only ref, a sparse checkout; no remote and no integrated-head ref, so the gate's staleness rule has nothing to read there. Gate: scripts/frozen_base.py gate (the first of the two commands of `make frozen-gate`; the append-only gate was not run). At the start the gate passes.
@@ -94,11 +103,11 @@ Existing files run: `tests/test_v22_runner.py`, `tests/test_scorer.py`, `tests/t
 | W | 24 | 24 | none | yes | 13 of 13 | none |
 | C | 24 | 24 | none | yes | 13 of 13 | none |
 
-Test files that name an edited file: 19; of them not run here: `tests/test_frozen_base.py`, `tests/test_posthoc_art12.py`, `tests/test_posthoc_h5_counterfactual.py`, `tests/test_posthoc_revenue_field.py`, `tests/test_posthoc_tax_base.py`, `tests/test_prereg_v3_execution_certificate.py`, `tests/test_prereg_v3_proof.py`, `tests/test_prereg_v3_remote_anchor.py`, `tests/test_release_gate.py`, `tests/test_revenue_field_owner_decision.py`, `tests/test_v22_fp_adjudication_absence.py`, `tests/test_v22_missing_cells.py`, `tests/test_v22_missing_cells_e2e.py`, `tests/test_v3_overlay_harness.py`, `tests/test_v3x_adoption_lineage.py`, `tests/test_v3x_migration_check.py`, `tests/test_v3x_seed521_adoption.py`, `tests/test_v3x_seed521_postanchor.py`.
+Test files that name an edited file: 20; of them not run here: `tests/test_frozen_base.py`, `tests/test_posthoc_art12.py`, `tests/test_posthoc_h5_counterfactual.py`, `tests/test_posthoc_revenue_field.py`, `tests/test_posthoc_tax_base.py`, `tests/test_prereg_v3_execution_certificate.py`, `tests/test_prereg_v3_proof.py`, `tests/test_prereg_v3_remote_anchor.py`, `tests/test_release_gate.py`, `tests/test_revenue_field_owner_decision.py`, `tests/test_v22_fp_adjudication_absence.py`, `tests/test_v22_fp_adjudication_guard.py`, `tests/test_v22_missing_cells.py`, `tests/test_v22_missing_cells_e2e.py`, `tests/test_v3_overlay_harness.py`, `tests/test_v3x_adoption_lineage.py`, `tests/test_v3x_migration_check.py`, `tests/test_v3x_seed521_adoption.py`, `tests/test_v3x_seed521_postanchor.py`.
 
 ## 5. Files that hold an identifier of an edited file
 
-Searched: every tracked file, for the first 12 characters of each identifier.
+Searched: every tracked file outside results/ci/, and every tracked Python program under it, for the first 12 characters of each identifier.
 
 | identifier of | kind | holders | holders D136 does not list |
 |---|---|---|---|
@@ -114,6 +123,8 @@ Searched: every tracked file, for the first 12 characters of each identifier.
 | `scripts` | git tree | 0 | none |
 
 All holders (14): `docs/REVENUE_FIELD_DECISION_DEEPENING.md`, `migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json`, `release/hf-v2.2/MANIFEST.json`, `release/hf-v2.2/SHA256SUMS`, `results/provenance/prereg_v3_closure.json`, `results/revenue_field_decision/decision_analysis.json`, `results/revenue_field_deepening/deepening.json`, `results/revenue_field_lineage/lineage.json`, `results/v22/posthoc_art12/art12_reading.json`, `results/v22/posthoc_revenue_base/revenue_base.json`, `results/v22/posthoc_tax_base/tax_base_sensitivity.json`, `results/v22_revenue_field/revenue_field.json`, `results/v3x_seed521/ADOPTION_LINEAGE.json`, `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json`.
+
+Closing-slot evidence: records under results/ci/ that are not Python programs are evidence of past trees, are never rebuilt by an adoption, and are not holders.
 
 Not found by this: a file that pins by a digest over several files, or by a commit. None was rebuilt on a migrated tree.
 
@@ -151,7 +162,7 @@ Evidence that is insufficient:
 - Scan noise other than `clean`. The `mild_scan` and `noisy_scan` worlds were not emitted (their OCR layer takes minutes a world); the default of each option is measured on the clean worlds only.
 - Arms that call a provider. Only the three scripted arms were priced; the agent path of the runner is edited by the same patch and was not run on any tree.
 - The legacy pool, the overlay pools and the v1 tables. None was emitted or priced through a migrated tree (D161 says what is known of each).
-- The suite on a migrated tree. 3 existing test files and the draft gate test were run; 18 files that name an edited file were not run and are listed. `make validate` was not run on any tree, and no hosted run saw a migrated head.
+- The suite on a migrated tree. 3 existing test files and the draft gate test were run; 19 files that name an edited file were not run and are listed. `make validate` was not run on any tree, and no hosted run saw a migrated head.
 - The rebuilds. No file that holds an identifier of an edited file was rebuilt on a migrated tree, so what else each rebuild changes, and whether every check that reads such a file passes afterwards, is not known. A file that pins by a digest over several files is not in the list.
 - `malha rollout`. The patch edits it; here it is exercised only by the draft gate test, on one world.
 - The readers the draft does not route (D136, section 3). They keep their field under every option and were not run.

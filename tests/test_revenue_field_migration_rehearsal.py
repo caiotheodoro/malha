@@ -187,3 +187,75 @@ def test_the_tests_part_and_the_pins_are_what_the_tree_says(rep):
     d136 = json.loads((REPO / G.PACKAGE).read_text())["pinned_by"]
     assert not [r for r in pn["identifiers"] if r["d136_holders_not_found"]]
     assert {h for hs in d136.values() for h in hs} <= set(pn["holders"])
+
+
+def test_the_pin_scope_keeps_operational_code_and_excludes_closing_evidence():
+    """Adversarial ordering control: a normal closing record must not move this
+    artifact, while an operational validation program remains in the census."""
+    assert G.holder_in_scope("docs/REPRODUCTION.md")
+    assert G.holder_in_scope("results/revenue_field_lineage/lineage.json")
+    assert G.holder_in_scope("results/ci/closure_runbook.py")
+    assert not G.holder_in_scope("results/ci/walks/w99.jsonl")
+    assert not G.holder_in_scope("results/ci/W99_CLOSING.md")
+    assert not G.holder_in_scope("results/ci/github_actions_receipt.json")
+
+
+def test_input_drift_controls_name_added_removed_and_changed_inputs(rep):
+    current = dict(rep["inputs_git_blob"])
+    assert G.input_problems(rep, current) == []
+    added = {**current, "tests/test_adversarial_ordering_added.py": "0" * 40}
+    assert any("tests/test_adversarial_ordering_added.py is an input of the script" in p
+               for p in G.input_problems(rep, added))
+    removed_key = G.BASES
+    removed = {k: v for k, v in current.items() if k != removed_key}
+    assert any(f"{removed_key} is an input of the report" in p for p in G.input_problems(rep, removed))
+    changed = dict(current)
+    changed[removed_key] = "0" * 40 if current[removed_key] != "0" * 40 else "1" * 40
+    assert any(f"{removed_key} changed since the report was built" in p
+               for p in G.input_problems(rep, changed))
+
+
+def test_census_drift_controls_catch_a_new_holder_and_a_new_test(rep):
+    same_census = {k: rep["tests"][k] for k in
+                   ("test_files_that_name_an_edited_file", "of_those_not_run_here")}
+    assert G.census_problems(rep, pins=rep["pins"], census=same_census) == []
+
+    pins = json.loads(json.dumps(rep["pins"]))
+    pins["holders"] = sorted({*pins["holders"], "migration/adversarial_holder.json"})
+    assert any("pin-holder census" in p
+               for p in G.census_problems(rep, pins=pins, census=same_census))
+
+    census = json.loads(json.dumps(same_census))
+    census["test_files_that_name_an_edited_file"] = sorted(
+        {*census["test_files_that_name_an_edited_file"], "tests/test_adversarial_ordering_added.py"})
+    assert any("test census" in p and "test_files_that_name_an_edited_file" in p
+               for p in G.census_problems(rep, pins=rep["pins"], census=census))
+
+
+def test_a_pytest_run_that_collects_nothing_is_refused(monkeypatch, tmp_path):
+    """Adversarial environment control: missing dev dependencies may not become
+    a plausible-looking artifact with zero tests."""
+    class Result:
+        returncode = 0
+        stdout = "no tests ran"
+        stderr = ""
+
+    monkeypatch.setattr(G.subprocess, "run", lambda *a, **k: Result())
+    with pytest.raises(RuntimeError, match="collected no test"):
+        G.run_tests(tmp_path, ["tests/test_v22_runner.py"])
+
+
+def test_the_two_tier_order_is_explicit_and_the_strong_check_is_not_weakened(rep):
+    od = rep["ordering"]
+    assert od["strong_tier_placement"].startswith("worker-only")
+    assert "before validation receipts and the closing order" in od["repair_order"]
+    assert "not pin holders" in od["evidence_scope"]
+    assert "not holders" in rep["pins"]["closing_slot_evidence"]
+    assert "Python program" in rep["pins"]["searched"]
+    mk = (REPO / "Makefile").read_text()
+    strong = mk.split("revenue-field-rehearsal-check:", 1)[1].split("\n\n", 1)[0]
+    recipes = [ln.strip().lstrip("@") for ln in strong.splitlines() if ln.startswith("\t")]
+    assert recipes == ["uv run python scripts/revenue_field_migration_rehearsal.py check"]
+    # It must not be silently promoted to a receipt step while its pin census
+    # still covers operational Python programs under results/ci/.
+    assert "revenue-field-rehearsal-check" not in (REPO / "scripts/ci_validate.py").read_text()

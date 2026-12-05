@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D211",
-        "paper": "D211"
+        "decisions_md": "D212",
+        "paper": "D212"
       },
       "group": "metadata",
       "status": "pass"
@@ -99,6 +99,17 @@
       "check": "arXiv abstract field: CITATION.cff abstract fits 1920 characters",
       "detail": {
         "characters": 1434
+      },
+      "group": "metadata",
+      "status": "pass"
+    },
+    {
+      "check": "arXiv abstract field: paper/arxiv/ABSTRACT_FIELD.txt is exactly the CITATION.cff abstract, measured character-for-character, and fits",
+      "detail": {
+        "characters_exact": 1434,
+        "file_present": true,
+        "limit": 1920,
+        "sha256": "083bece8ee555b7684f74cf8cc56faf5a5bafaef5dc13afe4d9fd3989442b8f4"
       },
       "group": "metadata",
       "status": "pass"
@@ -113,10 +124,10 @@
       "status": "pass"
     },
     {
-      "check": "arXiv abstract field: the paper's own abstract, measured against 1920 characters (it does not fit; the field needs the shorter abstract)",
+      "check": "arXiv abstract field: the paper's own abstract, approximate length from extracted PDF text, against 1920 characters (it does not fit; the exact copy-ready field is checked statically)",
       "detail": {
-        "characters_about": 6263,
-        "fits": false
+        "fits": false,
+        "pdf_extracted_characters_about": 6263
       },
       "group": "metadata",
       "status": "note"
@@ -197,7 +208,7 @@
       "status": "pass"
     },
     {
-      "check": "generated macros defined and not used by the source (they print nothing)",
+      "check": "generated macros defined and not used by the source (they print nothing; the arXiv package omits them)",
       "detail": {
         "by_file": {
           "tables/prereg_v3_anchor_macros.tex": {
@@ -411,6 +422,18 @@
       "status": "note"
     },
     {
+      "check": "arXiv package: generated-macro pruning is recorded, internally consistent and leaves no unused generated definition in the package",
+      "detail": {
+        "defined": 526,
+        "hash_mismatch": [],
+        "pruned": 161,
+        "retained": 365,
+        "totals_bad": false
+      },
+      "group": "macros",
+      "status": "pass"
+    },
+    {
       "check": "every table and figure file the source names exists (no PENDING box)",
       "detail": {
         "figures": 6,
@@ -424,17 +447,12 @@
       "check": "tables the source reads are byte-identical to their copy under results/",
       "detail": {
         "differ": [],
-        "identical": 25,
+        "identical": 30,
         "no_copy_under_results": [
-          "headline.tex",
           "prereg_v3_anchor_macros.tex",
           "prereg_v3_proof_macros.tex",
           "provenance_macros.tex",
           "provenance_tags.tex",
-          "qwen_eval.tex",
-          "regime.tex",
-          "slice.tex",
-          "taxonomy.tex",
           "v22_art12_macros.tex",
           "v22_h5_depth_ledger.tex",
           "v22_h5_depth_macros.tex",
@@ -458,16 +476,16 @@
       "status": "pass"
     },
     {
-      "check": "tables read by the source with no copy under results/ and no generator header (v1 tables; their numbers are not re-derived by this script)",
-      "detail": [
-        "headline.tex",
-        "qwen_eval.tex",
-        "regime.tex",
-        "slice.tex",
-        "taxonomy.tex"
-      ],
+      "check": "tables read by the source with no copy under results/ and no generator header (legacy files not covered by a derivation)",
+      "detail": [],
       "group": "macros",
       "status": "note"
+    },
+    {
+      "check": "the five v1 tables are exactly re-derived from committed inputs (build_v1_paper_tables.py --check)",
+      "detail": "ok: five v1 paper tables are exactly re-derived from committed inputs",
+      "group": "macros",
+      "status": "pass"
     },
     {
       "check": "files under paper/tables and paper/figures the source does not read (not in the arXiv package)",
@@ -575,13 +593,13 @@
     },
     {
       "check": "arXiv manifest matches the tracked sources (verify_arxiv_package.py --static)",
-      "detail": "arxiv manifest matches the paper sources in the tree",
+      "detail": "arxiv manifest matches the paper sources in the tree, with generated macro pruning accounted for",
       "group": "package",
       "status": "pass"
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "51820718f9705c1b265ed3a83cc7017f08a0c82d982cb06486b976f66e83dd7d",
+      "detail": "b50ac2481b8c2a6fe9e9134c32668e8db67ce5f9a6680d045b2a600f9c632a03",
       "group": "package",
       "status": "pass"
     },
@@ -601,11 +619,23 @@
       "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
       "detail": {
         "release/hf-v2.2": {
-          "paper_changed_since": [],
+          "paper_changed_since": [
+            "paper/arxiv/ABSTRACT_FIELD.txt",
+            "paper/arxiv/MANIFEST.json",
+            "paper/malha.pdf",
+            "paper/malha_v22_draft.pdf",
+            "paper/tables/provenance_macros.tex"
+          ],
           "source_commit": "80ff0388edba5390975311789102d2ba5979ab92"
         },
         "release/v22-exploratory": {
-          "paper_changed_since": [],
+          "paper_changed_since": [
+            "paper/arxiv/ABSTRACT_FIELD.txt",
+            "paper/arxiv/MANIFEST.json",
+            "paper/malha.pdf",
+            "paper/malha_v22_draft.pdf",
+            "paper/tables/provenance_macros.tex"
+          ],
           "source_commit": "80ff0388edba5390975311789102d2ba5979ab92"
         }
       },
@@ -800,6 +830,7 @@
       "tables": 40
     },
     "metadata": {
+      "arxiv_abstract_field_file": "paper/arxiv/ABSTRACT_FIELD.txt",
       "citation_abstract_chars": 1434,
       "citation_abstract_sha256": "bde7c9692f1a8af67d50a9d56521fcdd9b221e929666ccbabf8521109b68358c",
       "tex": {
@@ -822,8 +853,8 @@
     },
     "package": {
       "arxiv_files": 60,
-      "arxiv_tarball_sha256": "c4a80e6e23b76855deabb37589f01a08c7e8d6b4772b5aeaf13883da13b6aa3e",
-      "committed_pdf_sha256": "51820718f9705c1b265ed3a83cc7017f08a0c82d982cb06486b976f66e83dd7d",
+      "arxiv_tarball_sha256": "e3594e823e41c5e2c2195e40f9dedaf228277d0287278696ba089d5693a4f393",
+      "committed_pdf_sha256": "b50ac2481b8c2a6fe9e9134c32668e8db67ce5f9a6680d045b2a600f9c632a03",
       "malha_tex_sha256": "dea5a9aae5347dd3b6a857c4eb43d3fa7baf73ae98c8cb1a2d2197245f0bcea3"
     }
   },

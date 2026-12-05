@@ -5,12 +5,12 @@ Nothing was submitted, uploaded or deposited. No result of the paper is read or
 compared here: these are checks of the document and its package.
 
 - Source `paper/malha.tex`: sha256 `dea5a9aae5347dd3b6a857c4eb43d3fa7baf73ae98c8cb1a2d2197245f0bcea3`
-- Committed `paper/malha.pdf`: sha256 `51820718f9705c1b265ed3a83cc7017f08a0c82d982cb06486b976f66e83dd7d`
-- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `c4a80e6e23b76855deabb37589f01a08c7e8d6b4772b5aeaf13883da13b6aa3e`
+- Committed `paper/malha.pdf`: sha256 `b50ac2481b8c2a6fe9e9134c32668e8db67ce5f9a6680d045b2a600f9c632a03`
+- arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `e3594e823e41c5e2c2195e40f9dedaf228277d0287278696ba089d5693a4f393`
 - Built: 61 pages, 6 figures, 40 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
 
-Checks: 52 pass, 0 fail, 11 observations (an observation gates nothing).
+Checks: 55 pass, 0 fail, 11 observations (an observation gates nothing).
 
 ## metadata
 
@@ -25,10 +25,11 @@ Checks: 52 pass, 0 fail, 11 observations (an observation gates nothing).
 | pass | citations: every \cite key is in refs.bib and every entry is cited | `{"cited": 19, "entries": 19, "missing": [], "uncited": []}` |
 | pass | .zenodo.json references are the entries of refs.bib (author, title, venue, year), in order; regenerate with --write-zenodo | `{"differ": [], "entries": 19}` |
 | pass | .zenodo.json related_identifiers cite the arXiv identifiers of refs.bib | `{"only_bib": [], "only_zenodo": [], "refs_bib": 11, "zenodo": 11}` |
-| pass | decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md | `{"decisions_md": "D211", "paper": "D211"}` |
+| pass | decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md | `{"decisions_md": "D212", "paper": "D212"}` |
 | pass | arXiv abstract field: CITATION.cff abstract fits 1920 characters | `{"characters": 1434}` |
+| pass | arXiv abstract field: paper/arxiv/ABSTRACT_FIELD.txt is exactly the CITATION.cff abstract, measured character-for-character, and fits | `{"characters_exact": 1434, "file_present": true, "limit": 1920, "sha256": "083bece8ee555b7684f74cf8cc56faf5a5bafaef5dc13afe4d9fd3989442b8f4"}` |
 | pass | PDF Info: Title and Author equal the source | `{"Author": "Caio Theodoro, Matheus Theodoro", "Title": "Priced, not passed: what accounting agents actually lose in a SPED-native audit environment"}` |
-| note | arXiv abstract field: the paper's own abstract, measured against 1920 characters (it does not fit; the field needs the shorter abstract) | `{"characters_about": 6263, "fits": false}` |
+| note | arXiv abstract field: the paper's own abstract, approximate length from extracted PDF text, against 1920 characters (it does not fit; the exact copy-ready field is checked statically) | `{"fits": false, "pdf_extracted_characters_about": 6263}` |
 
 ## macros
 
@@ -39,10 +40,12 @@ Checks: 52 pass, 0 fail, 11 observations (an observation gates nothing).
 | pass | every generated macro has a prefix this script looks for in the source (a macro outside them could be used or redefined unseen) | `{"outside": {}, "prefixes": "(?:vtt\|vph\|vpp\|vtb\|vat\|vrb\|vhd\|prov\|prv)"}` |
 | pass | every generated macro the source uses is defined in a generated file | `{"undefined": [], "used": 365}` |
 | pass | no generated macro is defined twice or redefined in the source | `{"in_source": [], "twice": []}` |
-| note | generated macros defined and not used by the source (they print nothing) | `{"by_file": {"tables/prereg_v3_anchor_macros.tex": {"defined": 1, "used": 1}, "tables/prereg_v3_proof_macros.tex": {"defined": 7, "used": 1}, "tables/provenance_macros.tex": {"defined": 11, "used": 10}, "tables/v22_art12_macros.tex": {"defined": 14, "used": 12}, "tables/v22_h5_depth_macros.tex": ...` |
+| note | generated macros defined and not used by the source (they print nothing; the arXiv package omits them) | `{"by_file": {"tables/prereg_v3_anchor_macros.tex": {"defined": 1, "used": 1}, "tables/prereg_v3_proof_macros.tex": {"defined": 7, "used": 1}, "tables/provenance_macros.tex": {"defined": 11, "used": 10}, "tables/v22_art12_macros.tex": {"defined": 14, "used": 12}, "tables/v22_h5_depth_macros.tex": ...` |
+| pass | arXiv package: generated-macro pruning is recorded, internally consistent and leaves no unused generated definition in the package | `{"defined": 526, "hash_mismatch": [], "pruned": 161, "retained": 365, "totals_bad": false}` |
 | pass | every table and figure file the source names exists (no PENDING box) | `{"figures": 6, "missing": [], "tables": 51}` |
-| pass | tables the source reads are byte-identical to their copy under results/ | `{"differ": [], "identical": 25, "no_copy_under_results": ["headline.tex", "prereg_v3_anchor_macros.tex", "prereg_v3_proof_macros.tex", "provenance_macros.tex", "provenance_tags.tex", "qwen_eval.tex", "regime.tex", "slice.tex", "taxonomy.tex", "v22_art12_macros.tex", "v22_h5_depth_ledger.tex", "v2...` |
-| note | tables read by the source with no copy under results/ and no generator header (v1 tables; their numbers are not re-derived by this script) | `["headline.tex", "qwen_eval.tex", "regime.tex", "slice.tex", "taxonomy.tex"]` |
+| pass | tables the source reads are byte-identical to their copy under results/ | `{"differ": [], "identical": 30, "no_copy_under_results": ["prereg_v3_anchor_macros.tex", "prereg_v3_proof_macros.tex", "provenance_macros.tex", "provenance_tags.tex", "v22_art12_macros.tex", "v22_h5_depth_ledger.tex", "v22_h5_depth_macros.tex", "v22_h5_depth_swap.tex", "v22_perworld.tex", "v22_po...` |
+| note | tables read by the source with no copy under results/ and no generator header (legacy files not covered by a derivation) | `[]` |
+| pass | the five v1 tables are exactly re-derived from committed inputs (build_v1_paper_tables.py --check) | `"ok: five v1 paper tables are exactly re-derived from committed inputs"` |
 | note | files under paper/tables and paper/figures the source does not read (not in the arXiv package) | `["figures/fig7_v22_regime_boundary", "tables/v22_repl_v21", "tables/v22_signs"]` |
 
 ## navigation
@@ -66,11 +69,11 @@ Checks: 52 pass, 0 fail, 11 observations (an observation gates nothing).
 
 | status | check | detail |
 |---|---|---|
-| pass | arXiv manifest matches the tracked sources (verify_arxiv_package.py --static) | `"arxiv manifest matches the paper sources in the tree"` |
-| pass | arXiv manifest names the committed paper/malha.pdf | `"51820718f9705c1b265ed3a83cc7017f08a0c82d982cb06486b976f66e83dd7d"` |
+| pass | arXiv manifest matches the tracked sources (verify_arxiv_package.py --static) | `"arxiv manifest matches the paper sources in the tree, with generated macro pruning accounted for"` |
+| pass | arXiv manifest names the committed paper/malha.pdf | `"b50ac2481b8c2a6fe9e9134c32668e8db67ce5f9a6680d045b2a600f9c632a03"` |
 | pass | arXiv manifest hashes the present paper/malha.tex | `"dea5a9aae5347dd3b6a857c4eb43d3fa7baf73ae98c8cb1a2d2197245f0bcea3"` |
 | note | paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source) | `true` |
-| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": [], "source_commit": "80ff0388edba5390975311789102d2ba5979ab92"}, "release/v22-exploratory": {"paper_changed_since": [], "source_commit": "80ff0388edba5390975311789102d2ba5979ab92"}}` |
+| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": ["paper/arxiv/ABSTRACT_FIELD.txt", "paper/arxiv/MANIFEST.json", "paper/malha.pdf", "paper/malha_v22_draft.pdf", "paper/tables/provenance_macros.tex"], "source_commit": "80ff0388edba5390975311789102d2ba5979ab92"}, "release/v22-exploratory": {"paper_chang...` |
 | pass | the committed PDF has the text and page count of a build of this source | `{"pages_built": 61, "pages_committed": 61}` |
 | pass | page count equals the arXiv manifest's | `61` |
 
@@ -107,7 +110,7 @@ Checks: 52 pass, 0 fail, 11 observations (an observation gates nothing).
 - Whether any number is right. `make repro-v22` rebuilds the generated tables and
   macros from the committed results; this script only checks that the paper reads
   those files.
-- The v1 tables with no generator header (listed above) against their artifacts.
+- Whether the authors choose the copy-ready abstract text for the submission form.
 - Reading order, wording, and whether a figure is legible: the pages were also read
   by eye for this report, which a program cannot attest.
 - The arXiv category, the choice of abstract for the abstract field, and the

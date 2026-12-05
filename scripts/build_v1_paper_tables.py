@@ -37,7 +37,7 @@ import importlib.util
 import json
 import random
 import re
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -385,7 +385,8 @@ def write_outputs() -> dict:
 def problems() -> list[str]:
     try:
         tables = build_tables()
-    except Exception as e:  # the CLI reports one concise failure
+    except (ValueError, KeyError, TypeError, IndexError, OSError) as e:
+        # the CLI reports one concise failure
         return [f"derivation failed: {e}"]
     out = []
     if sorted(tables) != sorted(TABLE_NAMES):

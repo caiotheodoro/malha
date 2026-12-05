@@ -82,10 +82,10 @@ def test_the_committed_record_is_of_the_typed_head_and_everything_came_out_as_ex
 
 
 def test_the_proposed_table_entry_is_read_from_git_and_is_the_entry_the_integration_typed():
-    # the lane planned the hand-over of wave 13 and archived nothing; the wave-14 integration
+    # the wave-13 lane planned the hand-over and archived nothing; the wave-14 integration
     # walked the six steps (D211), so the entry this script reads from git is held to the
     # one typed in the table, and every step of the plan reads as done
-    [wave] = sh.HANDOVER
+    wave = "w13"
     assert sh.open_wave() != wave and wave in cr.ARCHIVED
     pr = sh.proposed(wave)
     assert pr["problems"] == [] and pr["pushed_head_differs_from_it_under_results_ci_only"]
@@ -104,6 +104,32 @@ def test_the_proposed_table_entry_is_read_from_git_and_is_the_entry_the_integrat
     later = [n.name for n in CI.iterdir() if re.fullmatch(r"W(\d+)_CLOSING\.md", n.name)
              and int(n.name[1:].split("_")[0]) > int(wave[1:])]
     assert done[3] is (not later)
+
+
+def test_the_wave14_rehearsal_is_of_the_typed_head_and_the_plan_shows_what_integration_owes():
+    wave = "w14"
+    record, note = sh.record_paths(wave)
+    rec = json.loads(record.read_text())
+    head = sh.HANDOVER[wave]["pushed_head"]
+    assert rec["wave"] == wave and rec["pushed_head"] == head
+    assert rec["schema"] == sh.SCHEMA and rec["all_as_expected"] is True
+    assert rec["archive"]["table_entry"] == sh.proposed(wave)["entry"]
+    fixture = rec["archive"]["hosted_row_copy_fixture"]
+    assert fixture["files"] and all(x["copied_byte_for_byte"] for x in fixture["files"].values())
+    assert len(rec["carried_bundles"]) == 1
+    carried = rec["carried_bundles"][0]
+    assert carried["commit"] == head and carried["all_as_expected"] is True
+    assert carried["sha256"] == fx.sha256((ROOT / carried["bundle"]).read_bytes())
+    assert note.read_text() == sh.render(rec)
+    p = sh.plan(wave)
+    assert p["problems"] == [] and p["pushed_head"] == head
+    done = {s["n"]: s["done"] for s in p["steps"]}
+    assert done[2] is True and p["steps"][1]["local_row_stored"] is True
+    if wave in cr.ARCHIVED:
+        assert all(done[n] is True for n in (1, 2, 4, 5, 6))
+    else:
+        assert done[1] is False and p["next"] == 1   # the hosted row is the integration's first commit
+        assert all(done[n] is False for n in (4, 5, 6))
 
 
 def test_what_was_named_and_is_held_by_no_file_is_said_and_not_stored():
@@ -139,8 +165,9 @@ def test_a_bundle_leaves_a_clone_under_a_ref_without_a_commit_and_is_stored_else
     other = tmp_path / "other"
     _git(tmp_path, "clone", "-q", str(repo), str(other))
     assert sh.carry_in(other, out=lines.append) == sh.OK and "holds no ref" in lines[-1]
-    _git(other, "fetch", "-q", str(remote), f"{sh.REF_PREFIX}/*:{sh.REF_PREFIX}/*")
-    assert sh.carry_in(other, store=True, out=lines.append) == sh.OK, lines
+    _git(other, "remote", "add", "carrier", str(remote))
+    assert sh.carry_in(other, store=True, fetch=True, remote="carrier", out=lines.append) == sh.OK, lines
+    assert any("no branch moved" in x for x in lines)
     stored = other / fx.stored_path(bundle.read_bytes(), head)
     assert stored.read_bytes() == bundle.read_bytes()
     assert ft.rows_of(head, other) == [] and ft.gate_problems(other)[0]   # no row, gate shut

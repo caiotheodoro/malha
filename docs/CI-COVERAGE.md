@@ -325,7 +325,7 @@ own clone and neither the store nor a bundle; no command above writes a
 row. The six Makefile targets are in no aggregate gate; `tests/test_final_head_export.py`
 holds the committed store.
 
-### Handing a closed wave over (D203)
+### Handing a closed wave over (D203, D212)
 
 Two things about a closed head need a later commit: its slot is archived before the
 next wave has a record (D190), and the rows about it are stored (D192).
@@ -335,11 +335,15 @@ next wave has a record (D190), and the rows about it are stored (D192).
   them hold in the tree read, the entry for `receipt_index.ARCHIVE` as git gives it, and
   the bundles that were named and are held by no file. It writes nothing.
 - `make slot-handover-rehearsal` walks the archive in scratch clones at the pushed head,
-  with each wrong order, and writes `results/ci/slot_handover/`; `-check` reruns it.
+  with each wrong order, exercises the hosted-row byte-copy path with a fixture marked as
+  one, and writes `results/ci/slot_handover/<wave>/` (wave 13 keeps the two files written
+  before the record became wave-specific); `-check` reruns it.
 - `make final-head-carry-out BUNDLE=<file>` puts a bundle under
   `refs/malha/final-head-local/` of the clone, so it can be pushed with no commit and no
-  branch moved; `make final-head-carry-in` reads such refs in another clone and, with
-  `STORE=1`, stores them. Whether a host accepts the ref was not observed.
+  branch moved; `make final-head-carry-in FETCH=1` fetches such refs from origin without
+  moving a branch and reads them, and `STORE=1` stores every consistent one. A ref is
+  transport, not evidence: the tracked store is the durable hand-over, and a bundle still
+  does not show that the run it reports took place.
 
 The local rows of the wave-13 head were in two git directories that were removed before
 a commit stored them; the generated note under `results/ci/slot_handover/` names them.

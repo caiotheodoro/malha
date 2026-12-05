@@ -1,5 +1,5 @@
 {
-  "commit": "572a1f82e760bcb44c382dadf8f9ce9c06933316",
+  "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,9 +7,24 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "results/revenue_field_deepening/deepening.json"
+    "results/ci/final_head_evidence.py",
+    "results/ci/final_head_export.py",
+    "results/ci/final_head_local/REHEARSAL.json",
+    "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/",
+    "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/",
+    "results/ci/slot_handover.py",
+    "results/ci/slot_handover/w14/",
+    "results/ci/slot_transition.py",
+    "tests/test_final_head_evidence.py",
+    "tests/test_final_head_export.py",
+    "tests/test_slot_handover.py",
+    "tests/test_slot_transition.py"
   ],
+  "rows_probed_at": {
+    "final-head-export-rehearsal-check": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+    "final-head-local-check": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+    "slot-transition-check": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+  },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
     {
@@ -55,7 +70,7 @@
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/slot_transition.py": "97474943828790253cb9553718551efe023538a1"
+        "results/ci/slot_transition.py": "affb220d1cf1de007b0e1b9f059c466fd4322dcc"
       },
       "target": "slot-transition-check"
     },
@@ -65,7 +80,7 @@
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "generated_directory": 5,
+        "generated_directory": 7,
         "program": 1
       },
       "opened_under_results_ci": [
@@ -74,11 +89,13 @@
         "results/ci/final_head_export.py",
         "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
         "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
-        "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json"
+        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
+        "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
+        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_export.py": "a4b5916120aed66f8bd15be3c29a0d2b72e19cd5"
+        "results/ci/final_head_export.py": "13310efb5e459687c6fc76344a37314e48ce79a0"
       },
       "target": "final-head-local-check"
     },
@@ -88,7 +105,7 @@
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "generated_directory": 6,
+        "generated_directory": 8,
         "program": 1
       },
       "opened_under_results_ci": [
@@ -98,11 +115,13 @@
         "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
         "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
         "results/ci/final_head_local/REHEARSAL.json",
-        "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json"
+        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
+        "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
+        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/final_head_export.py": "a4b5916120aed66f8bd15be3c29a0d2b72e19cd5"
+        "results/ci/final_head_export.py": "13310efb5e459687c6fc76344a37314e48ce79a0"
       },
       "target": "final-head-export-rehearsal-check"
     },

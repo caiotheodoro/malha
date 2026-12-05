@@ -13,8 +13,8 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 |---|---|---|---|---|---|---|---|
 | `slot-transition-gate` | D190 | check | existing_gate | 0 | 3 generated_directory, 1 program, 3 slot | flips_to_hold | already a gate of closure-verify (closure_runbook.VERIFY, tests/test_slot_transition.py) |
 | `slot-transition-check` | D190 | check | closed_head_tier | 0 | 4 generated_directory, 1 program | holds_at_both | reads results/ci/slot_transition/ and the slot from git; seconds; no test runs the command on the tree |
-| `final-head-local-check` | D192 | check | closed_head_tier | 0 | 5 generated_directory, 1 program | holds_at_both | reads the store under results/ci/final_head_local/, which no receipt hashes; seconds |
-| `final-head-export-rehearsal-check` | D192 | check | closed_head_tier | 0 | 6 generated_directory, 1 program | holds_at_both | the only recomputation of results/ci/final_head_local/REHEARSAL.json: the test reads the record and does not run the rehearsal; scratch clones, seconds |
+| `final-head-local-check` | D192 | check | closed_head_tier | 0 | 7 generated_directory, 1 program | holds_at_both | reads the store under results/ci/final_head_local/, which no receipt hashes; seconds |
+| `final-head-export-rehearsal-check` | D192 | check | closed_head_tier | 0 | 8 generated_directory, 1 program | holds_at_both | the only recomputation of results/ci/final_head_local/REHEARSAL.json: the test reads the record and does not run the rehearsal; scratch clones, seconds |
 | `final-head-export-rehearsal` | D192 | builder | worker_only |  | not probed | not run | writes the rehearsal record |
 | `final-head-export` | D192 | tool | worker_only |  | not probed | not run | reads rows in the git directory of the clone that ran the suite; a fresh clone holds none and is refused, which is not a failure of the tree |
 | `final-head-export-verify` | D192 | tool | worker_only |  | not probed | not run | needs BUNDLE=<file>; what a third party runs |
@@ -47,7 +47,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `slot-handover-rehearsal` | D203 | builder | worker_only |  | not probed | not run | writes the rehearsal record |
 | `slot-handover-plan` | D203 | tool | worker_only |  | not probed | not run | prints the steps of the hand-over; judges nothing, writes nothing |
 | `final-head-carry-out` | D203 | tool | worker_only |  | not probed | not run | needs BUNDLE=<file>; writes a ref of the clone |
-| `final-head-carry-in` | D203 | tool | worker_only |  | not probed | not run | reads refs under refs/malha/ of the clone, which a fresh clone does not hold |
+| `final-head-carry-in` | D203 | tool | worker_only |  | not probed | not run | reads refs under refs/malha/ of the clone, which a fresh clone does not hold; FETCH=1 fetches them from origin without moving a branch |
 | `run-attempts-check` | D204 | check | worker_only | 0 | 4 archive, 8 generated_directory, 1 program | not run | its records are under results/ci/run_attempts/, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand after the attempts of a run are stored and at the final head |
 | `run-attempts` | D204 | tool | worker_only |  | not probed | not run | needs GITHUB_TOKEN and the network; writes the stored attempts |
 | `run-attempts-dry-run` | D204 | tool | worker_only |  | not probed | not run | needs GITHUB_TOKEN and the network; writes nothing |
@@ -70,7 +70,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 
 ## The records
 
-- `results/lane_check_tier/PROBE.json`: probed at `572a1f82e760`; 11 of 26 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `fb33f4917dca`; 11 of 26 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

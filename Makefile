@@ -767,16 +767,16 @@ slot-handover-plan:  ## D203: what the archive of the open wave and the storing 
 	@uv run python results/ci/slot_handover.py plan $(if $(HANDOVER_WAVE),--wave $(HANDOVER_WAVE),)
 
 slot-handover-rehearsal:  ## D203: walk the archive of the open wave in scratch clones at its pushed head, with each wrong order, and carry every bundle stored for that head from a clone that is then removed to one that never held it; write results/ci/slot_handover/; archives nothing in the tree, runs no test, pushes nothing
-	@uv run python results/ci/slot_handover.py rehearse --write
+	@uv run python results/ci/slot_handover.py rehearse --write $(if $(HANDOVER_WAVE),--wave $(HANDOVER_WAVE),)
 
 slot-handover-rehearsal-check:  ## D203: the same rehearsal, writing nothing in the tree; fails unless the committed record is what it gives; in no aggregate gate
-	@uv run python results/ci/slot_handover.py rehearse --check
+	@uv run python results/ci/slot_handover.py rehearse --check $(if $(HANDOVER_WAVE),--wave $(HANDOVER_WAVE),)
 
 final-head-carry-out:  ## D203: BUNDLE=<file>; a consistent bundle as a blob under refs/malha/final-head-local/<commit>/<16 hex> of this clone, so it can be pushed without a commit and without moving a branch; refuses a ref that holds other bytes; writes nothing in the tree
 	@uv run python results/ci/slot_handover.py carry-out $(BUNDLE)
 
-final-head-carry-in:  ## D203: read every ref under refs/malha/final-head-local/ of this clone by the rules of final-head-export-verify and refuse one whose blob is not its name; STORE=1 also stores each consistent bundle as final-head-export-store does; writes no row and opens no gate
-	@uv run python results/ci/slot_handover.py carry-in $(if $(STORE),--store,)
+final-head-carry-in:  ## D203: read every ref under refs/malha/final-head-local/ of this clone by the rules of final-head-export-verify and refuse one whose blob is not its name; FETCH=1 first fetches the refs from origin without moving a branch, STORE=1 also stores each consistent bundle as final-head-export-store does; writes no row and opens no gate
+	@uv run python results/ci/slot_handover.py carry-in $(if $(FETCH),--fetch,) $(if $(STORE),--store,)
 
 ci-final-head-dry-run:  ## D157: every request and every rule of ci-final-head for FINAL_HEAD_WAVE, printing what would be stored; writes nothing and replaces nothing (needs GITHUB_TOKEN; exit 3 without one, 2 when refused)
 	@uv run python results/ci/final_head_evidence.py fetch --wave $(FINAL_HEAD_WAVE) --dry-run

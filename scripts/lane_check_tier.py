@@ -184,7 +184,8 @@ TABLE = [
     row("slot-handover-plan", "D203", TOOL, WORKER, "prints the steps of the hand-over; judges nothing, writes nothing"),
     row("final-head-carry-out", "D203", TOOL, WORKER, "needs BUNDLE=<file>; writes a ref of the clone"),
     row("final-head-carry-in", "D203", TOOL, WORKER,
-        "reads refs under refs/malha/ of the clone, which a fresh clone does not hold"),
+        "reads refs under refs/malha/ of the clone, which a fresh clone does not hold; FETCH=1 "
+        "fetches them from origin without moving a branch"),
     # D204: every attempt of a stored hosted run
     row("run-attempts-check", "D204", CHECK, WORKER,
         "its records are under results/ci/run_attempts/, so no receipt covers it; and no experiment record "

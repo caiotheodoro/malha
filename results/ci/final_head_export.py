@@ -687,7 +687,13 @@ def _mutations(b: dict, other_commit: str) -> list[tuple[str, dict]]:
         out.append(("a local row counts one more passed test, rows re-hashed", put(x, rows)))
         x = copy()
         rows = rows_of(x)
-        local(rows).update(exit_code=1)
+        row = local(rows)
+        if row.get("verdict") == "green":
+            row.update(exit_code=1)
+        else:
+            # a red row already has the exit code its verdict gives; the same rule is broken
+            # from the other side, so a stored red run gets a control that still changes something
+            row.update(verdict="green")
         out.append(("a local row exited 1 and still says green, rows re-hashed", put(x, rows)))
         x = copy()
         rows = rows_of(x)

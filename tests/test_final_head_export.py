@@ -135,6 +135,17 @@ def test_every_changed_copy_of_a_bundle_is_refused(tmp_path):
     assert fx.exit_of(fx.verify(b"{}", other)) == fx.REFUSED
 
 
+def test_the_exit_code_control_still_changes_a_row_that_is_already_red(tmp_path):
+    repo, dest = _made(tmp_path, failed=1)
+    other = _third_party(repo, tmp_path)
+    b = json.loads(dest.read_bytes())
+    controls = dict(fx._mutations(b, ft.head_of(repo)[0]))
+    changed = controls["a local row exited 1 and still says green, rows re-hashed"]
+    res = fx.verify(fx._dump(changed), other)
+    assert fx.exit_of(res) == fx.REFUSED
+    assert any("says green and its fields give red" in p for p in res["problems"])
+
+
 def test_the_case_ids_are_held_to_the_ids_collected(tmp_path):
     repo, dest = _made(tmp_path)
     ids = "".join(f"tests/t.py::t{i}[{SECRET}-{i}]\n" for i in range(3)) + "\n3 tests collected\n"

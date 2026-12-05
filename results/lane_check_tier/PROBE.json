@@ -1,29 +1,23 @@
 {
-  "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+  "commit": "dc30ea24245adbfed706515c726e99eccbc36a60",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [],
+  "paths_changed_outside_this_lane_s_files": [
+    "docs/CLOSURE_FIXEDPOINT_RUNBOOK.md",
+    "results/ci/closure_fixedpoint.py",
+    "results/closure_semantics/w15_step_failed_semantics.json",
+    "results/closure_semantics/w15_step_failed_semantics.md",
+    "scripts/closure_step_semantics.py",
+    "tests/test_closure_fixedpoint.py",
+    "tests/test_closure_step_semantics.py"
+  ],
   "rows_probed_at": {
-    "final-head-export-rehearsal-check": "e7144298793e321159025df56c3dcf1926a9a151",
-    "final-head-local-check": "e7144298793e321159025df56c3dcf1926a9a151",
-    "fp-adjudication-human-package-check": "00df87dc626cf1664900e883d12614b96ff67a0e",
-    "fp-adjudication-human-package-verify": "e7144298793e321159025df56c3dcf1926a9a151",
-    "h5-first-read-wording-check": "e7144298793e321159025df56c3dcf1926a9a151",
-    "repro-pool-container-check": "e7144298793e321159025df56c3dcf1926a9a151",
-    "repro-pool-container-controls": "e7144298793e321159025df56c3dcf1926a9a151",
-    "repro-pool-controls": "e7144298793e321159025df56c3dcf1926a9a151",
-    "repro-pool-env-check": "e7144298793e321159025df56c3dcf1926a9a151",
-    "revenue-field-execution-check": "e7144298793e321159025df56c3dcf1926a9a151",
-    "revenue-field-lineage-census-check": "fb33f4917dcae57e57dde80903ae62dcb063365a",
-    "seed521-owner-readiness-check": "e7144298793e321159025df56c3dcf1926a9a151",
-    "slot-handover-rehearsal-check": "00df87dc626cf1664900e883d12614b96ff67a0e",
-    "slot-transition-check": "e7144298793e321159025df56c3dcf1926a9a151",
-    "w13-adversarial-audit-check": "00df87dc626cf1664900e883d12614b96ff67a0e",
-    "w14-adversarial-audit-check": "00df87dc626cf1664900e883d12614b96ff67a0e"
+    "fp-adjudication-guard-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
+    "fp-adjudication-human-package-check": "dc30ea24245adbfed706515c726e99eccbc36a60"
   },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
@@ -31,24 +25,26 @@
       "commands": [
         "results/ci/slot_transition.py gate"
       ],
-      "exit_code": 2,
+      "exit_code": 0,
       "opened_by_kind": {
         "generated_directory": 3,
-        "program": 1,
+        "program": 3,
         "slot": 3
       },
       "opened_under_results_ci": [
         "results/ci/__pycache__/closing_record.cpython-312.pyc",
         "results/ci/__pycache__/receipt_index.cpython-312.pyc",
+        "results/ci/closing_record.py",
         "results/ci/github_actions_full_receipt.json",
         "results/ci/github_actions_receipt.json",
+        "results/ci/receipt_index.py",
         "results/ci/slot_transition.py",
         "results/ci/slot_transition/TRANSITION.json",
         "results/ci/validation_receipt.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/slot_transition.py": "97474943828790253cb9553718551efe023538a1"
+        "results/ci/slot_transition.py": "affb220d1cf1de007b0e1b9f059c466fd4322dcc"
       },
       "target": "slot-transition-gate"
     },
@@ -137,10 +133,11 @@
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "archive": 13,
-        "closing_record": 12,
-        "generated_directory": 7,
+        "archive": 15,
+        "closing_record": 16,
+        "generated_directory": 8,
         "generated_top_level": 3,
+        "ledger": 1,
         "program": 11
       },
       "opened_under_results_ci": [
@@ -153,6 +150,10 @@
         "results/ci/W11_CLOSING_OUTCOME.md",
         "results/ci/W13_CLOSING.md",
         "results/ci/W13_CLOSING_OUTCOME.md",
+        "results/ci/W14_CLOSING.md",
+        "results/ci/W14_CLOSING_OUTCOME.md",
+        "results/ci/W15_CLOSING.md",
+        "results/ci/W15_CLOSING_OUTCOME.md",
         "results/ci/W4_CLOSING.md",
         "results/ci/W5_CLOSING.md",
         "results/ci/W7_CLOSING.md",
@@ -166,6 +167,7 @@
         "results/ci/evidence_atomicity/README.md",
         "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head_evidence.py",
@@ -179,17 +181,20 @@
         "results/ci/slot_guard/README.md",
         "results/ci/slot_handover.py",
         "results/ci/slot_handover/README.md",
+        "results/ci/slot_handover/w14/README.md",
         "results/ci/slot_transition.py",
         "results/ci/slot_transition/README.md",
         "results/ci/w10/README.md",
         "results/ci/w11/README.md",
         "results/ci/w13/README.md",
+        "results/ci/w14/README.md",
         "results/ci/w4/README.md",
         "results/ci/w5/README.md",
         "results/ci/w6/README.md",
         "results/ci/w7/README.md",
         "results/ci/w8/README.md",
-        "results/ci/w9/README.md"
+        "results/ci/w9/README.md",
+        "results/ci/walks/w14/walk-1/superseded-slot/README.md"
       ],
       "opens_results_ci": true,
       "program_blobs": {
@@ -240,7 +245,7 @@
       "commands": [
         "scripts/fp_adjudication_absence.py --check"
       ],
-      "exit_code": 0,
+      "exit_code": 1,
       "opened_by_kind": {},
       "opened_under_results_ci": [],
       "opens_results_ci": false,
@@ -279,12 +284,13 @@
       "commands": [
         "scripts/revenue_field_decision_deepening.py check"
       ],
-      "exit_code": 0,
+      "exit_code": 1,
       "opened_by_kind": {
-        "archive": 13,
-        "closing_record": 12,
-        "generated_directory": 7,
+        "archive": 15,
+        "closing_record": 16,
+        "generated_directory": 8,
         "generated_top_level": 3,
+        "ledger": 1,
         "program": 11
       },
       "opened_under_results_ci": [
@@ -297,6 +303,10 @@
         "results/ci/W11_CLOSING_OUTCOME.md",
         "results/ci/W13_CLOSING.md",
         "results/ci/W13_CLOSING_OUTCOME.md",
+        "results/ci/W14_CLOSING.md",
+        "results/ci/W14_CLOSING_OUTCOME.md",
+        "results/ci/W15_CLOSING.md",
+        "results/ci/W15_CLOSING_OUTCOME.md",
         "results/ci/W4_CLOSING.md",
         "results/ci/W5_CLOSING.md",
         "results/ci/W7_CLOSING.md",
@@ -310,6 +320,7 @@
         "results/ci/evidence_atomicity/README.md",
         "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head_evidence.py",
@@ -323,17 +334,20 @@
         "results/ci/slot_guard/README.md",
         "results/ci/slot_handover.py",
         "results/ci/slot_handover/README.md",
+        "results/ci/slot_handover/w14/README.md",
         "results/ci/slot_transition.py",
         "results/ci/slot_transition/README.md",
         "results/ci/w10/README.md",
         "results/ci/w11/README.md",
         "results/ci/w13/README.md",
+        "results/ci/w14/README.md",
         "results/ci/w4/README.md",
         "results/ci/w5/README.md",
         "results/ci/w6/README.md",
         "results/ci/w7/README.md",
         "results/ci/w8/README.md",
-        "results/ci/w9/README.md"
+        "results/ci/w9/README.md",
+        "results/ci/walks/w14/walk-1/superseded-slot/README.md"
       ],
       "opens_results_ci": true,
       "program_blobs": {
@@ -358,17 +372,10 @@
       "commands": [
         "scripts/v3x_seed521_blast_radius.py build --check"
       ],
-      "exit_code": 0,
-      "opened_by_kind": {
-        "ledger": 4
-      },
-      "opened_under_results_ci": [
-        "results/ci/walks/w10.jsonl",
-        "results/ci/walks/w11.jsonl",
-        "results/ci/walks/w13.jsonl",
-        "results/ci/walks/w9.jsonl"
-      ],
-      "opens_results_ci": true,
+      "exit_code": 1,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
       "program_blobs": {
         "scripts/v3x_seed521_blast_radius.py": "f0341aba8365765f98fc02de73761b0a79a69acd"
       },
@@ -436,17 +443,20 @@
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "archive": 4,
+        "archive": 5,
         "generated_directory": 8,
-        "program": 1
+        "program": 3
       },
       "opened_under_results_ci": [
         "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
         "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
         "results/ci/final_head/w11/final_push_observation.json",
         "results/ci/final_head/w13/final_push_observation.json",
+        "results/ci/final_head/w14/final_push_observation.json",
         "results/ci/final_head/w8/final_push_observation.json",
         "results/ci/final_head/w9/final_push_observation.json",
+        "results/ci/final_head_evidence.py",
+        "results/ci/final_head_tests.py",
         "results/ci/final_head_tests/w10/final_push_observation.json",
         "results/ci/run_attempts.py",
         "results/ci/run_attempts/w13/RUN_ATTEMPTS.json",
@@ -465,12 +475,13 @@
       "commands": [
         "scripts/revenue_field_decision_deepening.py check --no-recompute"
       ],
-      "exit_code": 0,
+      "exit_code": 1,
       "opened_by_kind": {
-        "archive": 13,
-        "closing_record": 12,
-        "generated_directory": 7,
+        "archive": 15,
+        "closing_record": 16,
+        "generated_directory": 8,
         "generated_top_level": 3,
+        "ledger": 1,
         "program": 11
       },
       "opened_under_results_ci": [
@@ -483,6 +494,10 @@
         "results/ci/W11_CLOSING_OUTCOME.md",
         "results/ci/W13_CLOSING.md",
         "results/ci/W13_CLOSING_OUTCOME.md",
+        "results/ci/W14_CLOSING.md",
+        "results/ci/W14_CLOSING_OUTCOME.md",
+        "results/ci/W15_CLOSING.md",
+        "results/ci/W15_CLOSING_OUTCOME.md",
         "results/ci/W4_CLOSING.md",
         "results/ci/W5_CLOSING.md",
         "results/ci/W7_CLOSING.md",
@@ -496,6 +511,7 @@
         "results/ci/evidence_atomicity/README.md",
         "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head_evidence.py",
@@ -509,17 +525,20 @@
         "results/ci/slot_guard/README.md",
         "results/ci/slot_handover.py",
         "results/ci/slot_handover/README.md",
+        "results/ci/slot_handover/w14/README.md",
         "results/ci/slot_transition.py",
         "results/ci/slot_transition/README.md",
         "results/ci/w10/README.md",
         "results/ci/w11/README.md",
         "results/ci/w13/README.md",
+        "results/ci/w14/README.md",
         "results/ci/w4/README.md",
         "results/ci/w5/README.md",
         "results/ci/w6/README.md",
         "results/ci/w7/README.md",
         "results/ci/w8/README.md",
-        "results/ci/w9/README.md"
+        "results/ci/w9/README.md",
+        "results/ci/walks/w14/walk-1/superseded-slot/README.md"
       ],
       "opens_results_ci": true,
       "program_blobs": {
@@ -601,7 +620,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/v3x_seed521_owner_readiness.py": "256182df171c86be0bd1190153688e35a27ce9c6"
+        "scripts/v3x_seed521_owner_readiness.py": "6eccd99c8378687190a8d1c2a996b5e5a1643fb1"
       },
       "target": "seed521-owner-readiness-build-check"
     },
@@ -650,10 +669,10 @@
       ],
       "exit_code": 0,
       "opened_by_kind": {
-        "archive": 75,
-        "generated_directory": 18,
+        "archive": 87,
+        "generated_directory": 21,
         "generated_top_level": 3,
-        "ledger": 14,
+        "ledger": 15,
         "slot": 5
       },
       "opened_under_results_ci": [
@@ -669,6 +688,10 @@
         "results/ci/final_head/w13/final_push/github_actions_full_receipt.json",
         "results/ci/final_head/w13/final_push/github_actions_receipt.json",
         "results/ci/final_head/w13/final_push_observation.json",
+        "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.json",
+        "results/ci/final_head/w14/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head/w14/final_push/github_actions_receipt.json",
+        "results/ci/final_head/w14/final_push_observation.json",
         "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.json",
         "results/ci/final_head/w8/final_push/github_actions_full_receipt.json",
         "results/ci/final_head/w8/final_push/github_actions_receipt.json",
@@ -680,7 +703,9 @@
         "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
         "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json",
         "results/ci/final_head_local/REHEARSAL.json",
+        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
         "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
+        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
         "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.json",
         "results/ci/final_head_tests/w10/final_push/github_actions_full_receipt.json",
         "results/ci/final_head_tests/w10/final_push/github_actions_receipt.json",
@@ -697,6 +722,7 @@
         "results/ci/slot_guard/experiment_c51f9cbf88af_4a2db80b694d.json",
         "results/ci/slot_guard/probe_da66ec445818.json",
         "results/ci/slot_handover/HANDOVER.json",
+        "results/ci/slot_handover/w14/HANDOVER.json",
         "results/ci/slot_transition/TRANSITION.json",
         "results/ci/validation_receipt.json",
         "results/ci/w10/final_push/github_actions_full_receipt.json",
@@ -723,6 +749,14 @@
         "results/ci/w13/github_actions_receipt.json",
         "results/ci/w13/github_observation.json",
         "results/ci/w13/validation_receipt.json",
+        "results/ci/w14/final_push/github_actions_full_receipt.json",
+        "results/ci/w14/final_push/github_actions_receipt.json",
+        "results/ci/w14/final_push_observation.json",
+        "results/ci/w14/fresh_clone_run.json",
+        "results/ci/w14/github_actions_full_receipt.json",
+        "results/ci/w14/github_actions_receipt.json",
+        "results/ci/w14/github_observation.json",
+        "results/ci/w14/validation_receipt.json",
         "results/ci/w4/github_actions_full_receipt.json",
         "results/ci/w4/github_actions_receipt.json",
         "results/ci/w4/github_observation.json",
@@ -771,6 +805,7 @@
         "results/ci/walks/w14/walk-1/superseded-slot/validation_receipt.json",
         "results/ci/walks/w14/walk-2/failed-local_receipt/5f3dbe00dbc8-validation_receipt.json",
         "results/ci/walks/w14/walk-2/failed-local_receipt/ae57347480be-fresh_clone_run.json",
+        "results/ci/walks/w15.jsonl",
         "results/ci/walks/w9.jsonl"
       ],
       "opens_results_ci": true,
@@ -794,19 +829,6 @@
     },
     {
       "commands": [
-        "scripts/revenue_field_execution_deepening.py check"
-      ],
-      "exit_code": 2,
-      "opened_by_kind": {},
-      "opened_under_results_ci": [],
-      "opens_results_ci": false,
-      "program_blobs": {
-        "scripts/revenue_field_execution_deepening.py": "5c6bb8c7a0caded41b5eebd51abd5eb512b833b2"
-      },
-      "target": "revenue-field-execution-check"
-    },
-    {
-      "commands": [
         "scripts/fp_adjudication_human_package.py --check"
       ],
       "exit_code": 0,
@@ -817,6 +839,19 @@
         "scripts/fp_adjudication_human_package.py": "3814ed0233057e4a3da749300459fd24283c1cb8"
       },
       "target": "fp-adjudication-human-package-check"
+    },
+    {
+      "commands": [
+        "scripts/revenue_field_execution_deepening.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/revenue_field_execution_deepening.py": "5c6bb8c7a0caded41b5eebd51abd5eb512b833b2"
+      },
+      "target": "revenue-field-execution-check"
     },
     {
       "commands": [
@@ -840,6 +875,31 @@
         "scripts/w14_adversarial_audit.py": "00e77ba48d4605c3f193d9beaf1e6279b6247c5d"
       },
       "target": "w14-adversarial-audit-check"
+    },
+    {
+      "commands": [
+        "scripts/closure_step_semantics.py check --wave w15"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 3,
+        "ledger": 1,
+        "program": 3
+      },
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/closing_record.cpython-312.pyc",
+        "results/ci/__pycache__/closure_fixedpoint.cpython-312.pyc",
+        "results/ci/__pycache__/closure_runbook.cpython-312.pyc",
+        "results/ci/closing_record.py",
+        "results/ci/closure_fixedpoint.py",
+        "results/ci/closure_runbook.py",
+        "results/ci/walks/w15.jsonl"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "scripts/closure_step_semantics.py": "971fcf289dd0a83df71b3d9c77715dad121aaac5"
+      },
+      "target": "closure-step-semantics-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

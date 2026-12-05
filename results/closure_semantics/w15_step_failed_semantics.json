@@ -1,0 +1,88 @@
+{
+ "decision": "D223",
+ "ledger": {
+  "path": "results/ci/walks/w15.jsonl",
+  "rows": 8,
+  "sha256": "7a801720694770917bef47ca17f2a3219dfb39b38543dcc0901fbc00a618600b",
+  "step_failed_rows": 2
+ },
+ "limits": [
+  "`no_receipt_evidence` does not prove why a command stopped; it proves only that the row names no local-receipt bytes.",
+  "A receipt left in the slot is interpreted as JSON evidence, not revalidated as a receipt of any head.",
+  "When evidence bytes are unavailable, a row's own completion field is unverified and is not positive evidence.",
+  "This artifact is a migration reading beside the append-only ledger, not a ledger event and not a receipt."
+ ],
+ "post_hoc": true,
+ "problems": [],
+ "reader_rules": {
+  "bare_step_failed_is_not_completed_red_evidence": true,
+  "completion_values": [
+   "not_a_receipt_step",
+   "red_receipt_evidence",
+   "receipt_evidence_not_read_red",
+   "unparseable_receipt_evidence",
+   "no_receipt_evidence",
+   "receipt_evidence_unavailable"
+  ],
+  "exit_code_is_not_completed_red_evidence": true,
+  "only_positive_completed_red_value": "red_receipt_evidence",
+  "row_field_is_a_claim_recomputed_when_bytes_are_available": true
+ },
+ "rows": [
+  {
+   "command": [
+    "make",
+    "fresh-receipt",
+    "CI_TIER=full"
+   ],
+   "completion_evidence": "no_receipt_evidence",
+   "completion_evidence_in_row": null,
+   "completion_evidence_verification": "recomputed_from_evidence",
+   "evidence": [],
+   "evidence_location": "no_evidence_entry",
+   "exit_code": 2,
+   "migration": {
+    "ledger_row_rewritten": false,
+    "legacy_row_migrated_in_memory": true,
+    "rule": "the absent field is derived from the evidence the row names"
+   },
+   "positive_completed_red_evidence": false,
+   "reader_verdict": "no_positive_completed_red_evidence",
+   "row_sha256": "55670002c5e14d9d9d4f88e996d1cb4fc9493131fca5835cbdf02978ce9eadc2",
+   "seq": 4,
+   "step": "local_receipt",
+   "stopped_or_interrupted_reading": "compatible_but_not_proven",
+   "walk": 1
+  },
+  {
+   "command": [
+    "make",
+    "fresh-receipt",
+    "CI_TIER=full"
+   ],
+   "completion_evidence": "no_receipt_evidence",
+   "completion_evidence_in_row": null,
+   "completion_evidence_verification": "recomputed_from_evidence",
+   "evidence": [],
+   "evidence_location": "no_evidence_entry",
+   "exit_code": 2,
+   "migration": {
+    "ledger_row_rewritten": false,
+    "legacy_row_migrated_in_memory": true,
+    "rule": "the absent field is derived from the evidence the row names"
+   },
+   "positive_completed_red_evidence": false,
+   "reader_verdict": "no_positive_completed_red_evidence",
+   "row_sha256": "a95a66ec537be9d37ef59a8c946ec28a114644d7085a2acdbbe671a689cf1cd8",
+   "seq": 7,
+   "step": "local_receipt",
+   "stopped_or_interrupted_reading": "compatible_but_not_proven",
+   "walk": 2
+  }
+ ],
+ "rows_with_positive_completed_red_evidence": 0,
+ "rows_without_positive_completed_red_evidence": 2,
+ "schema": "malha-closure-step-semantics/1",
+ "wave": "w15",
+ "what": "machine-readable completion semantics of step_failed closure-ledger rows; legacy rows migrated in memory from their evidence, new explanatory row fields recomputed against that evidence; no ledger row or outcome is rewritten"
+}

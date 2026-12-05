@@ -279,6 +279,14 @@ TABLE = [
         "the suite",
         wanted=CLOSED),
     row("w14-adversarial-audit", "D221", BUILDER, WORKER, "writes the audit record"),
+    # D223: completion semantics of step_failed closure-ledger rows
+    row("closure-step-semantics-check", "D223", CHECK, SUITE,
+        "the suite runs the same read-only check on the committed migration artifact; it reads the "
+        "closing ledger under results/ci/, so it is not a receipt-tier member, and the target would "
+        "repeat the suite test",
+        test="tests/test_closure_step_semantics.py::test_committed_w15_migration_distinguishes_the_stopped_early_rows_without_rewriting_closure_evidence"),
+    row("closure-step-semantics", "D223", BUILDER, WORKER,
+        "writes the machine-readable migration artifact and its Markdown rendering"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -354,6 +362,7 @@ WORKER_JUSTIFICATIONS = {
     "revenue-field-execution": {"kind": BUILDER_WRITES},
     "w14-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "w14-adversarial-audit": {"kind": BUILDER_WRITES},
+    "closure-step-semantics": {"kind": BUILDER_WRITES},
 }
 
 

@@ -16898,3 +16898,64 @@ the archive commit makes wave 14 the open wave again (D190's clause).
 Reverting the frozen-base advance makes the formal frozen gate stale again
 without finding a frozen-file difference. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D223 (wave-16 lane `final-head-export-ref-trust-hardening`) — POST HOC: the wave-15 final-head export bundle is carried into the append-only tracked store, transport refs are pinned to immutable blob identities by archived observations, moved or missing refs are detectable against those pins, and the boundary of fixed-point closure is rendered explicitly; red rows are retained as rows (2026-12-05)
+
+This is a post-hoc evidence hardening addition outside the frozen files. It does not edit
+`src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`, `PRE-REGISTRATION*.md`, or a sealed
+result input; it does not move a registered reading; it is not a validation run of the
+head; it submits nothing and makes no owner decision.
+
+- **The mutable-ref debt.** D203 carried final-head export bundles under
+  `refs/malha/final-head-local/<commit>/<16 hex>` so a bundle could move between clones
+  without a commit. The wave-15 verifier read the wave-15 bundle on origin only through
+  such a ref. That transport is useful and mutable: the ref is neither a branch nor a
+  tracked file, and a later force-update or deletion leaves no commit for
+  `closure-fixedpoint-check` to see. The fixed point was never evidence about it.
+- **The wave-15 bundle is now archived.** `make final-head-carry-in FETCH=1 STORE=1`
+  read the three refs origin then advertised by the rules of D192. The wave-15 bundle
+  verified consistent and green at its commit and is stored as
+  `results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json`.
+  The two wave-14 bundles already stored byte-for-byte were not rewritten. In particular
+  the consistent red bundle of superseded head `bed9eee6739e15a77d45b280147f4d1a6108af48`
+  remains visible; this lane does not delete, rewrite or downgrade red rows.
+- **Pinned transport observations.** `results/ci/final_head_transport.py` observes a
+  remote advertisement without updating a branch or transport ref, binds every advertised
+  ref to its git object id and blob SHA-256 where the object can be fetched, re-verifies
+  the bundle, and records whether the same bytes are archived in the tracked store. A pin
+  is content-addressed under `results/ci/final_head_transport/observations/`; malformed,
+  unfetchable, inconsistent and red rows are kept in the observation with their problems.
+  Pinning a red observation is allowed because it is evidence. The check recomputes pins
+  from git and the tracked store, holds the pin directory append-only, and compares
+  successive snapshots so a moved object or a ref that stops being advertised is a problem.
+  `REMOTE=<name>` adds a live comparison without writing the live reading.
+- **Scope, not inflation.** `results/ci/final_head_transport/CLOSURE_SCOPE.md` is generated
+  from the pins and says what fixed-point closure does close over (the ordered steps,
+  ledger chain and prefix history, committed failed evidence, derived pushed-head entry,
+  outcome rendering, release-close record, origin branch tip at check time, and the
+  contents-identity rule) and what it does not close over (mutable transport refs, rows
+  never exported or stored, later remote state, host object retention, whether a local
+  test run truly took place, and scientific claims outside the evidence chain). Movement
+  detection is one-sided: it can prove two readings differ, never that a host did not move
+  a ref and later restore the same object.
+- **Negative controls.** `tests/test_final_head_transport.py` uses file-path remotes only:
+  a good ref is bound to the hash of its blob and then to the tracked archive; a ref is
+  moved to other bytes and the move is detected; the ref is deleted and its absence from a
+  later advertisement is detected; a ref whose blob is not its name is kept as a red row;
+  pins are content-addressed; and the closure program is held not to read this transport
+  namespace. `scripts/lane_check_tier.py` names the new targets worker-only with the reason;
+  none is in a receipt tier or the fixed point.
+
+What this does not show: it does not prove the wave-15 local pytest execution took place
+(a local row remains a statement that fits the commit; the hosted row is the independently
+readable execution evidence), does not make remote transport immutable, and does not close
+the owner items or the full-pool container debt. A future movement is detected only against
+a pinned or live comparison when the check is run.
+
+Reversal clause: revert this entry, `results/ci/final_head_transport.py`, the pinned
+observation and scope rendering, `tests/test_final_head_transport.py`, the Makefile target
+additions, the lane-tier rows and rendering, and the stored wave-15 bundle file. Reverting
+the stored bundle removes the durable tracked copy but not the immutable objects already
+carried by clones or remotes; it does not alter any frozen file, sealed input, ledger row,
+or result. Any such reversal changes files outside `results/ci/` as well and therefore
+restarts the D107 order.

@@ -788,7 +788,7 @@ final-head-export-rehearsal:  ## D192: read every stored bundle in a scratch clo
 final-head-export-rehearsal-check:  ## D192: the same rehearsal, writing nothing in the tree; fails unless the committed record is what it gives
 	@uv run python results/ci/final_head_export.py rehearse --check
 
-.PHONY: slot-handover-plan slot-handover-rehearsal slot-handover-rehearsal-check final-head-carry-out final-head-carry-in
+.PHONY: slot-handover-plan slot-handover-rehearsal slot-handover-rehearsal-check final-head-carry-out final-head-carry-in final-head-transport-observe final-head-transport-pin final-head-transport-check final-head-transport-scope final-head-transport-scope-check
 
 slot-handover-plan:  ## D203: what the archive of the open wave and the storing of the rows about its pushed head need, in the order they are committed, and which steps hold in the tree read; prints the table entry from git and the bundles that were named and are held by no file; writes nothing and is committed nowhere
 	@uv run python results/ci/slot_handover.py plan $(if $(HANDOVER_WAVE),--wave $(HANDOVER_WAVE),)
@@ -804,6 +804,21 @@ final-head-carry-out:  ## D203: BUNDLE=<file>; a consistent bundle as a blob und
 
 final-head-carry-in:  ## D203: read every ref under refs/malha/final-head-local/ of this clone by the rules of final-head-export-verify and refuse one whose blob is not its name; FETCH=1 first fetches the refs from origin without moving a branch, STORE=1 also stores each consistent bundle as final-head-export-store does; writes no row and opens no gate
 	@uv run python results/ci/slot_handover.py carry-in $(if $(FETCH),--fetch,) $(if $(STORE),--store,)
+
+final-head-transport-observe:  ## D223: observe the mutable final-head transport refs of REMOTE (default origin), bind each advertised ref to its immutable object id and bundle hash, keep malformed or red rows as rows, and write one observation outside the tree or to OUT=<file>; no branch or transport ref of this clone moves
+	@uv run python results/ci/final_head_transport.py observe --remote $(if $(REMOTE),$(REMOTE),origin) $(if $(OUT),--out $(OUT),)
+
+final-head-transport-pin:  ## D223: OBSERVATION=<file>; pin a transport observation, green or red, under results/ci/final_head_transport/observations/<16 hex of its SHA-256>.json; never replaced
+	@uv run python results/ci/final_head_transport.py pin $(OBSERVATION)
+
+final-head-transport-check:  ## D223: recompute every pinned transport observation from git and the tracked bundle store, hold the pin directory append-only, and detect refs moved or no longer advertised across pins; REMOTE=<name> also compares a live advertisement; no network without REMOTE
+	@uv run python results/ci/final_head_transport.py check $(if $(REMOTE),--remote $(REMOTE),)
+
+final-head-transport-scope:  ## D223: regenerate results/ci/final_head_transport/CLOSURE_SCOPE.md from the pinned observations and the fixed-point boundary this layer does not cross
+	@uv run python results/ci/final_head_transport.py scope --write
+
+final-head-transport-scope-check:  ## D223: fail unless the closure-scope rendering is what the pinned observations render to
+	@uv run python results/ci/final_head_transport.py scope --check
 
 ci-final-head-dry-run:  ## D157: every request and every rule of ci-final-head for FINAL_HEAD_WAVE, printing what would be stored; writes nothing and replaces nothing (needs GITHUB_TOKEN; exit 3 without one, 2 when refused)
 	@uv run python results/ci/final_head_evidence.py fetch --wave $(FINAL_HEAD_WAVE) --dry-run

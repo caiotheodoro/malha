@@ -79,6 +79,11 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `revenue-field-execution` | D220 | builder | worker_only |  | not probed | not run | writes the report and its document |
 | `w14-adversarial-audit-check` | D221 | check | worker_only | 0 | not probed | not run | reads the stored hosted run, the closing ledger and committed final-head export evidence under results/ci/ or derived from it, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand at the final head; tests/test_w14_adversarial_audit.py reads the committed record in the suite |
 | `w14-adversarial-audit` | D221 | builder | worker_only |  | not probed | not run | writes the audit record |
+| `final-head-transport-observe` | D223 | tool | worker_only |  | not probed | not run | needs a remote advertisement and writes one dated observation outside the tree; evidence collection, not a validation gate |
+| `final-head-transport-pin` | D223 | tool | worker_only |  | not probed | not run | needs OBSERVATION=<file> and writes the pinned observation into the tree |
+| `final-head-transport-check` | D223 | check | worker_only | 0 | not probed | not run | reads the pinned observations and tracked final-head store under results/ci/, so no receipt covers it; no experiment record holds it at a receipt commit and closed head because the program did not exist at a closed wave. Run by hand at the final head; tests/test_final_head_transport.py reads the committed pins |
+| `final-head-transport-scope` | D223 | builder | worker_only |  | not probed | not run | writes the closure-scope rendering |
+| `final-head-transport-scope-check` | D223 | check | worker_only | 0 | not probed | not run | reads the pinned observations under results/ci/ and compares their rendering; worker-only for the same closed-wave experiment reason as final-head-transport-check |
 
 ## The records
 

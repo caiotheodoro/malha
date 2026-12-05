@@ -16981,3 +16981,77 @@ checks return to worker-only rows, the machine-readable justifications,
 coverage artifact, controls and tests are removed, and the D202 table is as
 it was. No frozen file, sealed input, registered result or owner decision is affected
 in either direction.
+
+## D223 (wave-16 lane `container-final-head-full-pool-evidence`) — POST HOC: the container evidence is refreshed at the wave-15 integrated head with an exact-image local sample receipt, the sample/full boundary is held explicitly in machine-readable claims and tests, and the full-pool container reproduction remains honestly absent rather than inferred from the sample (2026-12-05)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. Nothing under `results/v22/` or `results/ci/` is changed.
+The worlds regenerated here were scratch inside a container and were removed
+with it; no provider was called and no registered number, interval, decision
+or reading changes. Nothing was tagged, uploaded, deposited, submitted or
+opened as a pull request, and no image was pushed to a registry.
+
+- **Why.** The wave-15 verifier's first non-blocking finding: the wave-15
+  container receipt was honest sample evidence but stale for the inputs of the
+  integrated head, and the final-head/full-pool container debt was still
+  standing. The lane instruction for wave 16 makes the honesty boundary part of
+  the work: refresh the exact-input evidence where feasible, and never count a
+  sample as full-pool reproduction.
+- **What was run.** Docker and a daemon were present on this worker. The image
+  was built from the wave-15 integrated head by `git archive` through the D201
+  harness, labelled with that commit, its tree and the hashes of the Dockerfile
+  and lock, and then the pool sample was run inside the exact inspected image
+  id with no network. `results/repro/pool_env/container_receipt_w16.json` is
+  the receipt. Its outcome, counts, versions, image id, in-container git
+  comparison, Pillow layout reading and inner D193 receipt are fields of that
+  file and are not typed here. No full-pool world was regenerated.
+- **What is refreshed.** Unlike the wave-15 receipt, the wave-16 receipt names
+  the wave-15 integrated head itself. The evidence files this lane adds or
+  edits are the receipt, its test, the runbook and this entry; the only other
+  file is the append-only frozen-base record named below. None is an input of
+  the pool run as `repository_problems` enumerates them, so the refresh is
+  also current-input evidence at the lane tree while remaining evidence only
+  of the commit it names. That distinction does not make it exact evidence of
+  the lane head or of any later integrated head.
+- **Frozen-base bookkeeping.** This lane descends from the wave-15 integrated
+  head, so the committed base record that still ended at wave 14 made
+  `make frozen-gate` call the lane stale. `scripts/frozen_base.py advance`
+  appended the wave-15 integrated head to `results/provenance/frozen_bases.json`.
+  That is append-only provenance bookkeeping of a head already in history: no
+  frozen file or sealed input is edited, and the append itself neither closes
+  nor validates anything.
+- **Machine-readable scope.** The receipt carries the harness-version-2
+  `claim`: sample scope, no full-pool reproduction, no extension to later
+  commits or other machines, and no hosted run. The tests now read every
+  tracked container receipt in both directions: the claim must be the one its
+  outcome permits, a sample row must not carry the full-pool bit in
+  `repro-pool-status`, and only the full program's outcome may do so. No
+  harness rule, checker, refusal or test oracle is weakened; the D201 and D216
+  receipts remain in the tree with their own scopes and staleness notes.
+- **What was not run.** The full-pool container command remains implemented
+  and dry-run printable, but the full regeneration was not executed in this
+  worker phase: it is the broad all-world regeneration the wave instructions
+  reserve outside ordinary worker work, and the worker resource envelope does
+  not make it feasible here. This entry therefore does not close the full-pool
+  half of the debt. It closes only the exact-input/final-integrated-head half
+  and leaves the absence of full-pool evidence explicit rather than letting
+  the sample fill it.
+- **What this does not show.** It is not a hosted run, not a third-party
+  reproduction, not a full-pool reproduction, and not evidence that another
+  machine can build the image. The image is local and in no registry. The apt
+  packages, the uv installer and the Python patch version remain unpinned as
+  the runbook records. A future change to a pool input makes the receipt
+  earlier evidence again, and the checker names that change.
+
+Reversal clause: remove `results/repro/pool_env/container_receipt_w16.json`,
+the wave-16 receipt and scope-boundary tests of
+`tests/test_repro_pool_container.py`, the wave-16 paragraph of
+`docs/REPRO_POOL_RUNBOOK.md`, the appended wave-15 row of
+`results/provenance/frozen_bases.json`, and this entry. The wave-15 container
+evidence then remains exactly as it was: exact-image local sample evidence at
+its own implementation commit, stale for the integrated inputs, with the
+full-pool container debt unchanged; the frozen gate is again structurally
+stale on a descendant of the wave-15 integrated head until another lane or the
+integration appends that base. Reverting this entry does not alter the frozen
+files, the committed pool manifests, any image or any remote ref.

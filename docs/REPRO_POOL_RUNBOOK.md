@@ -194,6 +194,18 @@ input changed, that note does not make the receipt exact final-head evidence:
 the exact inspected image is evidence for the commit it names, and sample
 evidence is never evidence of the whole pool.
 
+The wave-16 refresh is `results/repro/pool_env/container_receipt_w16.json`:
+the image and the sample run name the wave-15 integrated head itself,
+answering the changed-input staleness of the earlier sample receipts for
+that head. It remains a local sample receipt. Its
+machine-readable claim says the scope is sample, that it is not full-pool
+reproduction, and that it extends neither to later commits nor to other
+machines. The full-pool container run was not executed in the wave-16 worker
+phase: regenerating every selected world is beyond the worker-phase resource
+envelope, so no full-pool container reproduction is claimed. That absence is
+not repaired by the sample receipt; it remains visible in the receipt's
+`claim` and in `make repro-pool-status --json`.
+
 What is pinned in the image: the base by digest, uv by version, micromamba by
 SHA-256, the Tesseract packages by the lock, the Python packages by `uv.lock`.
 What is not: the packages `apt-get` installs, the patch version of the Python

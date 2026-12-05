@@ -28,7 +28,7 @@ still closes a head, and such a head fails `closure-fixedpoint-check` and says w
 | `make closure-fixedpoint-stanza CLOSURE_WAVE=w9` | prints the stanza the wave's integration report must carry |
 | `make closure-fixedpoint-plan CLOSURE_WAVE=w9` | prints every step and the first that does not hold; runs, writes and commits nothing, takes no lease |
 | `make closure-fixedpoint-run CLOSURE_WAVE=w9 CLOSURE_SESSION=<name> CLOSURE_FLAGS=--push` | walks the order under the lease; exit 0 closed, 2 refused, 3 blocked |
-| `make closure-fixedpoint-check CLOSURE_WAVE=w9` | exit 0 only when HEAD is the fixed point; reads only (and origin) |
+| `make closure-fixedpoint-check CLOSURE_WAVE=w9` | exit 0 only when HEAD is the fixed point on the exact branch/ref the wave uses; reads only (and origin) |
 | `uv run python results/ci/closure_fixedpoint.py lease` | says who holds the lease |
 | `uv run python results/ci/closure_fixedpoint.py release --session <name>` | gives the lease back |
 
@@ -276,6 +276,42 @@ head whose entry holds makes no commit.
 rendering of the ledger and is about HEAD's contents, the report carries the stanza,
 origin holds HEAD itself (D155) and nothing is uncommitted. At that head `run --apply` runs no command, appends no
 row and makes no commit.
+
+## For a fresh-clone verifier
+
+`closure-fixedpoint-check` is branch/ref exact on purpose. The branch the wave uses is
+`closing_record.py`'s `branch_of(<wave>)`: normally
+`hillclimb/<wave>-integrated-malha`, or the branch `CLOSING_BRANCH` names for an
+exceptional wave. A passing check means all of these together:
+
+- the local checkout is on that exact branch name;
+- origin's `refs/heads/<branch>` is the ref being read;
+- that origin ref holds HEAD itself (`tail_pushed`), not merely a commit with the same
+  contents or an ancestor of HEAD.
+
+A detached HEAD, or the same commit checked out as `verify-<wave>` or another local
+name, is therefore refused. That refusal is about the verifier's checkout, not a red receipt
+of the integrated head. `CLOSURE_WAVE=<wave>` selects the wave but does not
+relax the branch rule. `--branch` selects a different origin ref to inspect, so it is
+a tool for an integrator's non-default invocation and not a verifier workaround: a
+check run with it is not the canonical fixed-point verification of the wave's recorded
+closing branch.
+
+In a clean fresh clone, the checkout is:
+
+```sh
+git fetch origin refs/heads/<branch>:refs/remotes/origin/<branch>
+# when the branch already exists locally:
+git switch <branch>
+# when it does not:
+git switch -c <branch> --track origin/<branch>
+make closure-fixedpoint-check CLOSURE_WAVE=<wave>
+```
+
+The refusal itself prints the current branch, the required local branch,
+the required `refs/heads/<branch>`, and these commands for the wave being checked. If
+they disagree with this document, the refusal is the one to follow: it is computed
+from the tree being verified.
 
 ## For the integrator of a wave
 

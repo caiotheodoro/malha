@@ -89,8 +89,8 @@
     {
       "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
       "detail": {
-        "decisions_md": "D222",
-        "paper": "D222"
+        "decisions_md": "D232",
+        "paper": "D232"
       },
       "group": "metadata",
       "status": "pass"
@@ -599,7 +599,7 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "a1a54845afd7c448458486394f3119abfaf7a43cc3a4b84ba6141326472f07c0",
+      "detail": "275924a21b2b035b552747ad4646ca46bf40eb2d05003bfdc76298b98aeaf643",
       "group": "package",
       "status": "pass"
     },
@@ -620,11 +620,11 @@
       "detail": {
         "release/hf-v2.2": {
           "paper_changed_since": [],
-          "source_commit": "432283eed07bc69b49fc69336baf06c5f41ce83f"
+          "source_commit": "7b38cc70129dcdf083198ac1b5cb828b61e609b3"
         },
         "release/v22-exploratory": {
           "paper_changed_since": [],
-          "source_commit": "432283eed07bc69b49fc69336baf06c5f41ce83f"
+          "source_commit": "7b38cc70129dcdf083198ac1b5cb828b61e609b3"
         }
       },
       "group": "package",
@@ -841,8 +841,8 @@
     },
     "package": {
       "arxiv_files": 60,
-      "arxiv_tarball_sha256": "03efce9aab4a38fd7c05da667c3c6df4826f7e5391b9f16c81f887660cd3bcc5",
-      "committed_pdf_sha256": "a1a54845afd7c448458486394f3119abfaf7a43cc3a4b84ba6141326472f07c0",
+      "arxiv_tarball_sha256": "9fbe82b55c66c9e0ce4ad74ad98c6fba030dd4768c95d665acea4c4da91032a8",
+      "committed_pdf_sha256": "275924a21b2b035b552747ad4646ca46bf40eb2d05003bfdc76298b98aeaf643",
       "malha_tex_sha256": "08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"
     }
   },

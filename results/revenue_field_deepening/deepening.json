@@ -56,7 +56,7 @@
  },
  "consequences": {
   "readers": {
-   "python_files_read": 359,
+   "python_files_read": 361,
    "files_that_read_a_field": 23,
    "by_root": {
     "scripts": 16,
@@ -157,7 +157,7 @@
     ".txt",
     ".cff"
    ],
-   "prose_files_read": 497,
+   "prose_files_read": 498,
    "not_read": [
     "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
     "migration/revenue_field_no_adoption/"

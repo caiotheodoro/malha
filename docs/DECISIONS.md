@@ -16090,9 +16090,16 @@ closure, when the tree has stopped moving. The migration rehearsal was not
 run at all: it emits and prices every registered clean world on several
 scratch trees, which is the multi-clone reproduction a worker phase does
 not run. Whether the two checks are rebuilt before the wave-15 closure or
-re-tiered is the integration's choice; the artifacts here are as the
-wave-14 head left them, and the suite-tier census check of D197 passes on
-this tree as it did there.
+re-tiered is the integration's choice; the lineage and rehearsal artifacts
+here are as the wave-14 head left them. One cascade of this lane could not
+be avoided: its own script, test and document are tracked Python and prose
+files, so the D197 census — which counts exactly those — went stale as the
+lane was committed, and `make revenue-field-deepening` was run once on this
+tree. Against the committed report the only differences are the census
+counts themselves (the files and lines this lane adds) and their rendering;
+no reader, finding, attack, rollback row or executed outcome moves, and the
+no-adoption package is byte-identical. The lane's own report pins the
+deepening report among its inputs and was rebuilt after it, in seconds.
 
 **Placement.** `revenue-field-execution-check` is a census of the tracked
 tree and goes stale when a lane adds a file that pins a hash of an edited

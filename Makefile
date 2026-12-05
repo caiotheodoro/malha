@@ -57,7 +57,7 @@
         seed521-owner-readiness seed521-owner-readiness-check seed521-owner-readiness-build-check \
         revenue-field revenue-field-check revenue-field-owner revenue-field-owner-check \
         revenue-field-decision revenue-field-decision-check \
-        revenue-field-lineage revenue-field-lineage-check \
+        revenue-field-lineage revenue-field-lineage-check revenue-field-lineage-census-check \
         revenue-field-rehearsal revenue-field-rehearsal-check \
         revenue-field-deepening revenue-field-deepening-check revenue-field-deepening-census-check revenue-field-no-adoption revenue-field-adoption-gate \
         paper-preflight paper-preflight-check \
@@ -257,8 +257,11 @@ revenue-field-decision-check:  ## same build; write nothing; fail unless the com
 revenue-field-lineage:  ## lane revenue-field-owner-decision-deepening: rebuild results/revenue_field_lineage/lineage.json, docs/REVENUE_FIELD_LINEAGE.md and the staged draft under migration/revenue_field_staged/ (both filings of every registered and legacy world rendered in memory, every committed priced row read, the D136 draft applied and reversed on scratch copies; a few minutes; no pool, no API, no network)
 	@uv run python scripts/revenue_field_lineage.py build
 
-revenue-field-lineage-check:  ## same build; write nothing; fail unless the committed report, document and drafts are what the script writes now and nothing is applied or decided
+revenue-field-lineage-check:  ## tier 2 of the lineage check: same build; write nothing; fail unless the committed report, document and drafts are what the script writes now and nothing is applied, decided or hidden under the closing slot
 	@uv run python scripts/revenue_field_lineage.py check
+
+revenue-field-lineage-census-check:  ## tier 1 of the lineage check (seconds; no world built, nothing written): the rendering, input pins and row census taken again on this tree; results/ci/ is scanned but not counted, and a priced row there fails. The suite runs the same function
+	@uv run python scripts/revenue_field_lineage.py check --no-recompute
 
 revenue-field-rehearsal:  ## lane revenue-field-migration-rehearsal (D173): rebuild results/revenue_field_rehearsal/rehearsal.json and docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md (each option of the D136 draft committed, gated, listed and taken back in a scratch repository; every registered clean world emitted and priced on each tree, two processes; four test files on each tree; several minutes; no pool, no API, no network, nothing pushed)
 	@uv run python scripts/revenue_field_migration_rehearsal.py build

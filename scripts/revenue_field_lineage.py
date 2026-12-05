@@ -19,8 +19,15 @@ left open and is taken up here:
   scratch copy and reversed; a staged order is compared with the direct one.
 
 `build` writes the report, its rendering, the staged draft and the label
-draft. `check` rebuilds in memory and compares; it fails if a draft patch is
-applied or an owner decision is on file. `fetch-statute` reads the article
+draft. There are two check tiers, after the wave-15 lane
+`revenue-field-lineage-rebuild-tier-repair`: tier 1 (`check --no-recompute`)
+takes the row census again from the world-field table the report stores,
+without building a world, and fails when a lane artifact changes that census;
+tier 2 (`check`) rebuilds in memory and compares. Both fail if a draft patch
+is applied, an owner decision is on file, or a priced row is found under
+`results/ci/`. That directory is not counted in the census because the D107
+closing order writes there after the lane checks; it is still scanned, so an
+excluded row is not silent. `fetch-statute` reads the article
 again from the source the D101 report names and writes the excerpt file; no
 other command touches the network. No provider is called and no frozen file,
 committed row or sealed input is written."""
@@ -41,10 +48,12 @@ from decimal import Decimal
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "src"))
 SCRIPT = "scripts/revenue_field_lineage.py"
-SCHEMA = "malha-revenue-field-lineage-1"
+SCHEMA = "malha-revenue-field-lineage-2"
 DECISION = "D161"            # the lane's number; the integration may renumber
 LANE = "revenue-field-owner-decision-deepening"
+CENSUS_LANE = "revenue-field-lineage-rebuild-tier-repair"
 BUILDS_ON = ("D101", "D124", "D136", "D151")
 OUT = "results/revenue_field_lineage/lineage.json"
 STATUTE = "results/revenue_field_lineage/statute_excerpt.json"
@@ -65,7 +74,12 @@ LEGACY_POOL = "legacy_v2"
 LEGACY_TAG = "prereg-v2"
 V1_SOURCES = ("head", LEGACY_TAG)
 ROW_ROOT = "results"
+# The pool and generated trees are inputs or scratch, and this report does not census itself.
+# results/ci/ is the D107 closing slot: written after the lane checks, so not counted; it is
+# nevertheless scanned by closing_slot_priced_rows below and a priced row there fails the check.
 ROW_SKIP = ("results/v22/pool/", "results/generated/", "results/ci/", "results/revenue_field_lineage/")
+CLOSING_SLOT = "results/ci/"
+SLOT_CONDITION = "no_priced_row_is_hidden_under_the_closing_slot"
 LOSS_KEYS = ("neutral_loss", "expected_loss_brl", "loss_brl")
 BASE_PHRASE = "receita bruta da pessoa jurídica no período a que se refere a escrituração"
 INPUTS = (ART12, ANALYSIS, PACKAGE, STATUTE, "CONTRACTS.md", "taxonomy.json",
@@ -366,6 +380,10 @@ def part_filings(head: dict, legacy: dict) -> tuple[dict, dict[tuple, dict]]:
         out["pools"][pool] = dict(sorted(c.items()))
     out["d151_keys_read"] = sorted(k for p in an["worlds"].values() for k in p if "differ" in k and "seed" in k)
     out["classes_carried_by_differing_worlds"] = {k: dict(v) for k, v in sorted(by_class.items())}
+    # Tier 1 takes the census again without rebuilding a world. These are the only world values it
+    # needs; the input pins above still make a generator or design change fail before this table is used.
+    out["world_fields"] = [{"pool": p, "seed": s, "world_json": str(v["S"]), "company_json": str(v["L"])}
+                           for (p, s), v in sorted(worlds.items(), key=lambda kv: (kv[0][0], kv[0][1]))]
     n = sum(p["worlds"] for p in out["pools"].values())
     tot = lambda key: sum(p.get(key, 0) for p in out["pools"].values())
     out["conditions"] = {
@@ -385,9 +403,29 @@ def part_filings(head: dict, legacy: dict) -> tuple[dict, dict[tuple, dict]]:
 # 3. every committed priced row
 # ---------------------------------------------------------------------------
 
+def _result_json_files() -> list[str]:
+    """Every tracked JSON or JSONL file under the row root, in a stable order."""
+    return sorted(f for f in _git("ls-files", ROW_ROOT).split() if f.endswith((".jsonl", ".json")))
+
+
 def _row_files() -> list[str]:
-    return [f for f in _git("ls-files", ROW_ROOT).split()
-            if f.endswith((".jsonl", ".json")) and not f.startswith(ROW_SKIP)]
+    return [f for f in _result_json_files() if not f.startswith(ROW_SKIP)]
+
+
+def _closing_slot_files() -> list[str]:
+    return [f for f in _result_json_files() if f.startswith(CLOSING_SLOT)]
+
+
+def closing_slot_priced_rows() -> list[dict]:
+    """Priced rows under the closing slot. They are not census rows; one is a failure,
+    because excluding the slot must not hide a row a later closing write adds."""
+    rows = []
+    for rel in _closing_slot_files():
+        for i, _ln, r in _records(rel):
+            rows.append({"file": rel, "line": i,
+                         "loss_keys": [k for k in LOSS_KEYS if k in r],
+                         "counted_in_the_census": False})
+    return rows
 
 
 def _records(rel: str):
@@ -426,6 +464,7 @@ def part_census(worlds: dict[tuple, dict]) -> dict:
     d151_files = sorted({g["file"] for g in an["rows"]["by_file_and_pool"]})
     d151_moved = {(m["file"], m["line"]) for m in an["rows"]["moved_rows"]}
     seen_d151 = {_sha(ln.encode()) for rel in d151_files for _i, ln, _r in _records(rel) if ln}
+    slot_rows = closing_slot_priced_rows()
     files, moved, moved_hashes = [], [], set()
     total = Counter()
     for rel in _row_files():
@@ -481,12 +520,16 @@ def part_census(worlds: dict[tuple, dict]) -> dict:
             total[f"priced rows: {kind}"] += c["priced_rows"]
     new_moved = [m for m in moved if m["a_line_no_d151_file_holds"]]
     return {"row_root": ROW_ROOT, "skipped_prefixes": list(ROW_SKIP), "loss_keys": list(LOSS_KEYS),
-            "files_read": len(_row_files()), "files_with_a_priced_row": len(files),
+            "census_is_of_priced_rows_not_of_json_file_count": True,
+            "files_with_a_priced_row": len(files),
+            "closing_slot": {"prefix": CLOSING_SLOT, "read_not_counted": True,
+                             "priced_rows": slot_rows, "priced_row_count": len(slot_rows)},
             "d151_files": d151_files, "totals": dict(sorted(total.items())), "files": files,
             "moved_rows_outside_the_d151_files": moved,
             "moved_lines_no_d151_file_holds": len(new_moved),
             "moved_lines_no_d151_file_holds_by_file": dict(Counter(m["file"] for m in new_moved)),
             "conditions": {
+                SLOT_CONDITION: not slot_rows,
                 "no_row_stores_the_company_json_field_of_a_differing_world":
                     total["store_the_company_json_field_of_a_differing_world"] == 0,
                 "every_row_of_a_rebuilt_world_stores_the_world_json_field":
@@ -498,6 +541,78 @@ def part_census(worlds: dict[tuple, dict]) -> dict:
                     f.get("loss_moves", 0) == f.get("loss_moves_and_is_in_the_d151_list", 0)
                     for f in files if f["file"] in d151_files),
             }}
+
+
+def _differences(old, new, at: str = "", limit: int = 6) -> list[str]:
+    """Where two JSON values differ, as paths; enough to say what moved, not a full diff."""
+    if type(old) is not type(new):
+        return [f"{at or '.'}: {type(old).__name__} in the report, {type(new).__name__} on this tree"]
+    if isinstance(old, dict):
+        out = []
+        for k in sorted(set(old) | set(new), key=str):
+            if k not in old or k not in new:
+                out.append(f"{at}.{k}: only {'on this tree' if k in new else 'in the report'}")
+            else:
+                out += _differences(old[k], new[k], f"{at}.{k}", limit)
+        return out[:limit]
+    if isinstance(old, list) and len(old) != len(new):
+        return [f"{at}: {len(old)} entries in the report, {len(new)} on this tree"]
+    if isinstance(old, list):
+        return [d for i, (x, y) in enumerate(zip(old, new)) for d in _differences(x, y, f"{at}[{i}]", limit)][:limit]
+    return [] if old == new else [f"{at}: {old!r} in the report, {new!r} on this tree"]
+
+
+def worlds_from_report(rep: dict) -> dict[tuple, dict]:
+    """The world-field table tier 1 uses, as the in-memory map `part_census` expects."""
+    return {(w["pool"], w["seed"]): {"S": D(w["world_json"]), "L": D(w["company_json"])}
+            for w in rep["filings"]["world_fields"]}
+
+
+def check_census(rep: dict) -> list[str]:
+    """Tier 1: take the row census again from the report's world-field table.
+
+    Seconds; no world is built. The world table is not trusted as a generator input: the
+    caller also checks every input hash, so a generator, design or scorer change is stale
+    before this comparison is read. A JSON artifact with no priced row does not move the
+    census; one with a priced row does. The closing slot is scanned either way.
+    """
+    try:
+        if rep["_schema"] != SCHEMA:
+            return [f"{OUT} has schema {rep['_schema']}, not {SCHEMA}: rebuild it with the two-tier census"]
+        if rep["census"]["closing_slot"]["prefix"] != CLOSING_SLOT:
+            return [f"{OUT} was built with another closing-slot prefix than {CLOSING_SLOT}"]
+        if not rep["census"]["census_is_of_priced_rows_not_of_json_file_count"]:
+            return [f"{OUT} still stales on the count of JSON files, not on the row census"]
+        worlds = worlds_from_report(rep)
+        if not worlds:
+            return [f"{OUT} stores no world-field table for the census tier"]
+    except KeyError as e:
+        return [f"{OUT} has no {e}: it was built before the lineage census had two tiers"]
+    now = json.loads(_dump(part_census(worlds)))
+    bad = []
+    hidden = now["closing_slot"]["priced_rows"]
+    for h in hidden:
+        bad.append(f"{h['file']}:{h['line']} is a priced row under {CLOSING_SLOT}, which the census does not count")
+    diff = _differences(rep["census"], now, "census")
+    if diff:
+        bad.append(f"the row census of {OUT} is not this tree's (rebuild: make revenue-field-lineage): "
+                   + "; ".join(diff))
+    return bad
+
+
+def evidence_status() -> dict:
+    return {
+        "status": "current reproducible exploratory evidence while the input pins and the census tier pass",
+        "historical_when": ("an input pin or the census tier fails: the artifact is then historical support "
+                            "for the tree it was built from, not current evidence"),
+        "freshness_tier": (f"`make revenue-field-lineage-census-check` (`{SCRIPT} check --no-recompute`); "
+                           "the suite runs `check_census` on the committed report"),
+        "strong_tier": f"`make revenue-field-lineage-check` (`{SCRIPT} check`), which rebuilds worlds and scratch trees",
+        "closing_slot_rule": (f"`{CLOSING_SLOT}` is not counted because the closing order writes there after "
+                              "the lane checks; it is scanned for priced rows and one priced row fails both tiers"),
+        "registered": False,
+        "repair_lane": CENSUS_LANE,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -724,6 +839,7 @@ def build(scratch: Path | None = None) -> dict:
         return {"_schema": SCHEMA,
                 "_note": "Post hoc, not registered. Nothing is decided, applied or repriced.",
                 "decision": DECISION, "lane": LANE, "builds_on": list(BUILDS_ON),
+                "evidence_status": evidence_status(),
                 "inputs_git_blob": {rel: _blob(rel) for rel in INPUTS},
                 "legal": legal, "filings": filings, "census": census, "v1": v1,
                 "reversibility": rev, "labels": label_draft(census),
@@ -806,11 +922,27 @@ def render(rep: dict) -> str:
     L += _table(["condition", "holds"], [[k.replace("_", " "), _yn(v)] for k, v in fl["conditions"].items()])
     L += ["## 3. Every committed priced row", "",
           f"Every tracked `.json` and `.jsonl` file under `{cs['row_root']}/` except "
-          + ", ".join(f"`{p}`" for p in cs["skipped_prefixes"]) + f" is read ({cs['files_read']} files); a priced "
+          + ", ".join(f"`{p}`" for p in cs["skipped_prefixes"]) + " is scanned; a priced "
           "row is a record with one of " + ", ".join(f"`{k}`" for k in cs["loss_keys"])
           + f". Files with a priced row: {cs['files_with_a_priced_row']}. D151 scored {len(cs['d151_files'])} of them. "
           "A row that stores its defects, findings and revenue is scored by the frozen scorer on each field "
-          "(profile `neutral`).", ""]
+          "(profile `neutral`). The artifact does not store how many JSON files were scanned: that count is not "
+          "the census and was what later no-row artifacts staled. A file that adds, removes or changes a priced "
+          "row moves the census; a JSON file with no priced row does not.", "",
+          (f"`{cs['closing_slot']['prefix']}` is not counted because the closing order writes there after the "
+           "lane checks. It is still scanned on every build and check. Priced rows found there: "
+           f"{cs['closing_slot']['priced_row_count']}; one would be listed here and fail both tiers, so the "
+           "exclusion hides no row."), "",
+          ("**Current or historical.** This is current reproducible exploratory evidence only while the input "
+           "pins and tier 1 pass. Tier 1 is `make revenue-field-lineage-census-check` "
+           "(`check --no-recompute`): it takes this census again from the world-field table stored in the "
+           "report, builds no world, and is run by the suite. Tier 2 is `make revenue-field-lineage-check`: "
+           "the rebuild described above. If either tier or an input pin fails, this document is historical "
+           "support for the tree it was built from, not current evidence."), ""]
+    if cs["closing_slot"]["priced_rows"]:
+        L += _table(["file under the closing slot", "line", "loss keys"],
+                    [[f"`{h['file']}`", h["line"], ", ".join(f"`{k}`" for k in h["loss_keys"])]
+                     for h in cs["closing_slot"]["priced_rows"]])
     t = cs["totals"]
     kinds = ("scored by D151", "not in D151", "world not rebuilt here", "stores no revenue")
     L += _table(["kind of file", "files", "priced rows"],
@@ -956,14 +1088,19 @@ def check(recompute: bool = True) -> list[str]:
     if not (REPO / OUT).exists():
         return problems + [f"{OUT} is missing"]
     rep = _json(OUT)
+    if rep.get("_schema") != SCHEMA:
+        return problems + check_census(rep)
     for rel, blob in rep["inputs_git_blob"].items():
         if _blob(rel) != blob:
             problems.append(f"{rel} changed since the report was built")
     if rep["reading"]["decided"]:
         problems.append("the report says something is decided")
+    problems += check_census(rep)
     cur = {**rep, "labels": _json(LABELS)} if (REPO / LABELS).exists() else None
     if cur is None:
         return problems + [f"{LABELS} is missing"]
+    if recompute and problems:
+        return problems
     for rel, text in outputs(build() if recompute else cur).items():
         if not (REPO / rel).exists() or (REPO / rel).read_text() != text:
             problems.append(f"{rel} is not what the script writes now" if recompute
@@ -974,7 +1111,8 @@ def check(recompute: bool = True) -> list[str]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("command", choices=("build", "check", "fetch-statute"))
-    ap.add_argument("--no-recompute", action="store_true")
+    ap.add_argument("--no-recompute", action="store_true",
+                    help="with check: tier 1 only: static renderings, input pins, and the row census taken again; no world is built")
     a = ap.parse_args(argv)
     if a.command == "fetch-statute":
         return fetch_statute()
@@ -988,7 +1126,8 @@ def main(argv=None) -> int:
     problems = check(recompute=not a.no_recompute)
     for p in problems:
         print(f"FAIL: {p}", file=sys.stderr)
-    print("revenue-field-lineage-check: " + ("ok" if not problems else f"{len(problems)} problem(s)"))
+    print(("revenue-field-lineage-census-check: " if a.no_recompute else "revenue-field-lineage-check: ")
+          + ("ok" if not problems else f"{len(problems)} problem(s)"))
     return 1 if problems else 0
 
 

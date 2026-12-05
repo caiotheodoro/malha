@@ -166,7 +166,7 @@ def branch_of(wave: str) -> str:
 ARCHIVED = frozenset(w for w, (_, ref, _) in WAVES.items() if ref != "HEAD")
 # open wave -> the integrated head as it was pushed and as its verifier read it (D132).
 # The record is compared with this commit; nothing about it is typed in the record.
-PUSHED_HEAD: dict[str, str] = {"w16": "ec1fa7d7fe24cffb64e0a5ad9f12a791e66ae0da"}
+PUSHED_HEAD: dict[str, str] = {"w16": "72cba693eaccd793ceb9b9eef2d9d5a4cbc3ff49"}
 # archived wave -> the same commit for a record that was rendered with those sentences
 # while its wave was open. They are recomputed against the commit the record is pinned
 # to, so they do not move with HEAD (D141). Waves 4 and 5 have no such sentences.

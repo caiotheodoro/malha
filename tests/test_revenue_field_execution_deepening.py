@@ -138,3 +138,71 @@ def test_no_patch_is_applied_to_the_tree_and_no_hashes_are_typed_in_this_lane():
                           "src/malha/cli.py", "scripts/run_v2_ablation.py", "CONTRACTS.md"],
                          capture_output=True, text=True, check=False).stdout
     assert out.strip() == "", "an edited file of the draft is dirty in the tree"
+
+
+def _cascade() -> dict:
+    return json.loads((REPO / E.CASCADE_OUT).read_text())
+
+
+def test_the_cascade_report_is_what_the_script_writes_now():
+    assert E.check_cascade() == []
+
+
+def test_the_cascade_dependency_shape_and_order_are_inferred_from_pins():
+    rep = _cascade()
+    stages = rep["stages"]
+    assert sorted(stages) == ["deepening", "execution", "lineage", "rehearsal"]
+    assert rep["dependency_order"] == ["lineage", "rehearsal", "deepening", "execution"]
+    assert stages["lineage"]["upstream_dependencies"] == []
+    assert stages["rehearsal"]["upstream_dependencies"] == ["lineage"]
+    assert stages["deepening"]["upstream_dependencies"] == ["lineage", "rehearsal"]
+    assert stages["execution"]["upstream_dependencies"] == ["deepening"]
+    assert all(not r["rebuild_required"] for r in stages.values())
+    assert all(r["cheap_freshness_check"]["passed"] for r in stages.values())
+    assert rep["rebuild_order"] == []
+
+
+def test_the_cascade_scratch_rehearsal_covers_the_merge_suffixes_and_refusals():
+    rep = _cascade()
+    rehearsal = rep["scratch_rehearsal"]
+    assert rehearsal["all_cases_passed"] is True
+    assert rehearsal["temporary_scratch_directories_removed"] is True
+    cases = {c["case"]: c for c in rehearsal["cases"]}
+    assert cases["lineage_input_changed_after_merge"]["rebuild_order"] == [
+        "lineage", "rehearsal", "deepening", "execution"]
+    assert cases["rehearsal_input_changed_after_merge"]["rebuild_order"] == [
+        "rehearsal", "deepening", "execution"]
+    assert cases["deepening_input_changed_after_merge"]["rebuild_order"] == ["deepening", "execution"]
+    assert cases["execution_input_changed_after_merge"]["rebuild_order"] == ["execution"]
+    assert cases["deepening_census_changed_after_merge"]["rebuild_order"] == ["deepening", "execution"]
+    assert cases["direct_self_reference_is_a_control_failure"]["passed"] is True
+    assert cases["direct_self_reference_is_a_control_failure"]["rebuild_order"] == []
+    assert cases["dependency_cycle_is_a_control_failure"]["passed"] is True
+    assert cases["dependency_cycle_is_a_control_failure"]["rebuild_order"] == []
+
+
+def test_cascade_diagnostics_redact_even_embedded_pin_like_hex():
+    digest = "a" * 64
+    assert E._redact_pin_like(f"prefix{digest}suffix") == "prefix<pin-like-hex>suffix"
+    assert E._redact_pin_like(digest + "f") == "<pin-like-hex>"
+
+
+def test_the_cascade_report_embeds_no_pin_material():
+    text = (REPO / E.CASCADE_OUT).read_text()
+    ev = E.evaluate_cascade(REPO)
+    assert ev["pin_material"], "the control is vacuous if no input pin was read"
+    for digest in ev["pin_material"]:
+        assert digest not in text
+        assert digest[:12] not in text
+    rep = _cascade()
+    controls = rep["self_reference_resistance"]
+    assert controls["raw_pin_material_absent_from_this_report"] is True
+    assert controls["raw_pin_material_in_output_count"] == 0
+    assert controls["hex_like_material_absent_from_this_report"] is True
+    assert controls["hex_like_material_in_output_count"] == 0
+    assert controls["direct_output_self_reference_free"] is True
+    assert controls["dependency_graph_acyclic"] is True
+    assert controls["cascade_output_is_not_a_declared_input"] is True
+    assert controls["cascade_output_is_not_python_or_censused_prose"] is True
+    assert controls["cascade_output_carries_no_priced_row_list"] is True
+    assert controls["violations"] == []

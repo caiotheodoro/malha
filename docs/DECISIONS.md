@@ -17319,3 +17319,110 @@ that writes, and regenerate the D219 missing-data audit and README with
 `make fp-adjudication-human-package`. Nothing else reads them. No review file
 written by a person is part of this entry; if one exists later it is outside
 this reversal.
+
+## D223 (wave-16 lane `revenue-field-cascade-automation`) — POST HOC: the revenue-field artifact cascade is detected rather than remembered: declared pins of the lineage, rehearsal, deepening and execution artifacts are compared with current bytes, conservative rebuild ordering is inferred from the pins and rehearsed in scratch, and freshness controls refuse direct self-reference, dependency cycles and leakage of raw pin material into the detector's own report; nothing is adopted, rebuilt or decided (2026-12-05)
+
+**Status.** Post hoc, exploratory, not registered. No registered number,
+committed row, frozen file, sealed input or protocol-hashed file changes. No
+file under `src/` changes. Nothing is adopted or decided about the
+revenue-field choice: no owner decision is written and the decision in force
+does not move. No lineage, rehearsal, deepening or execution artifact is
+rebuilt by the detector; it reports what would have to be rebuilt. No
+provider and no network was called. Nothing was tagged, uploaded, deposited,
+submitted or opened as a pull request. The number is the lane's; a later
+integration may renumber it. Figures are not repeated here; the generated
+report is `results/revenue_field_cascade/cascade.json`.
+
+**What was open.** D161, D173, D197 and D220 each pin their inputs and each
+say in prose that a change can stale the next artifact. D222 then repaired
+the cascade by hand in merge order. What the tree did not have was a
+detector that answers, after an arbitrary merge, which of those four
+artifacts are stale now; that derives the downstream invalidation from the
+pins rather than from a typed list; that rehearses whether the derived order
+really puts upstream work first; and that survives the self-reference
+hazard created by a report about hash-pinned artifacts. A detector that
+prints the hashes it compares can become another pin holder, and a report
+that pins its own output can make naive freshness unclosable.
+
+**What was done.** `scripts/revenue_field_execution_deepening.py` gains
+three subcommands, `cascade-build`, `cascade-check` and `cascade-controls`.
+No Python file is added: the implementation lives in the existing execution
+script because the D197 census counts tracked Python files. No markdown or
+text rendering is added for the same reason; the committed artifact is the
+JSON report. Two make targets, `revenue-field-cascade` and
+`revenue-field-cascade-check`, invoke the build and the check. Focused tests
+were added to the existing execution test file, and the D202 lane-tier
+table and rendering gained worker-only rows.
+
+1. *Detection is byte comparison plus the artifacts' own cheap freshness
+   tiers, not memory.* For each of the four named artifacts the detector
+   reads the artifact's declared input pins, in the pin format that artifact
+   already uses (`git` blob ids for the lineage and rehearsal reports,
+   sha256 for the deepening and execution reports), and recomputes the
+   digest from current file bytes. Missing, unreadable and changed inputs
+   are distinguished, as are missing registered outputs. It uses no file
+   time, commit id or timestamp. Because a merge can add a file a census or
+   dynamic input rule reads without changing an old pin, the detector also
+   runs the seconds-level check each artifact already exposes (`check
+   --no-recompute` for lineage, rehearsal and deepening; the whole
+   seconds-level `check` for execution). Those checks write nothing; the
+   census ones scan the closing slot without counting it, which is one
+   reason the cascade check stays worker-only. Diagnostic samples are
+   pin-redacted; the decision is the pass/fail and the count.
+2. *The cascade is inferred, not typed as a conclusion.* A dependency edge
+   exists when a downstream artifact's declared inputs include a registered
+   output of an upstream artifact. The inferred order is topological. If an
+   upstream artifact is directly stale, downstream artifacts are marked for
+   rebuild conservatively even though their pins still match the old
+   upstream bytes: the future upstream bytes are not yet known. The order
+   printed by the report is therefore a safe maintenance order, not a claim
+   that every semantic output must move.
+3. *Ordering is rehearsed in scratch.* Temporary directories hold a
+   miniature four-stage cascade with the same dependency shape. Merge-like
+   mutations of each stage's private input are expected to invalidate exactly
+   that stage's downstream suffix, and the clean control is expected to
+   invalidate nothing. A census-only change, represented as cheap-check
+   drift with no changed pin, is expected to invalidate the same downstream
+   suffix. A direct self-reference and a two-node dependency cycle are
+   expected to be control failures and to produce no trusted rebuild order.
+   The artifact records whether each rehearsal passed and that the
+   temporary directories were removed; no real builder runs.
+4. *Freshness is self-reference-resistant.* A stage may not declare one of
+   its registered outputs as an input; the inferred dependency graph must be
+   acyclic; the cascade report may not be an input to the cascade it
+   reports. The report also scans its own serialized bytes for every full
+   input digest it compared and for the short prefix form prose often uses,
+   and records only whether such material is absent. Raw pin material is not
+   printed even on failure, because printing it would create the pin the
+   control exists to prevent; pin-shaped hexadecimal material of any
+   provenance is refused in the serialized report. The output is not Python
+   or censused prose and does not have the JSON shape of a priced-row list,
+   so the act of tracking it does not move the censuses it reads. The
+   output carries no commit id or timestamp, so a byte-for-byte check can
+   be fixed-point stable.
+5. *Placement is deliberately conservative.* The check is worker-only in
+   the D202 table. It is merge-maintenance across artifacts whose strong
+   rebuilds are themselves worker-only, and the cheap freshness checks it
+   composes scan the closing slot without counting it, so no receipt covers
+   it. No closed-head experiment yet holds it either. This leaves the
+   wave-15 verifier's aggregation limitation visible rather than pretending
+   the new check is covered by an existing tier.
+
+**What this does not do.** It does not run `make revenue-field-lineage`,
+`make revenue-field-rehearsal`, `make revenue-field-deepening` or
+`make revenue-field-execution`; the strong rehearsal remains the multi-clone
+work a worker phase does not run. It does not decide that a pin mismatch is
+a semantic difference, only that the pinned evidence is stale. Its output
+registry is explicit and its inference is only as good as the artifacts'
+declared pins and the seconds-level checks it composes; a semantic change
+that neither moves a pin nor moves one of those checks is not seen. It does
+not cover every artifact the D220 execution transcript names, only the four in
+this lane's title. It does not read a merge base: after a merge it compares
+the current tree, which is the question an integrator has to answer. It
+moves no owner choice and no registered reading.
+
+Reversal clause: revert the commit of this entry. The cascade subcommands,
+report, make targets, tests and D202 rows go with it; the lineage,
+rehearsal, deepening and execution artifacts are as they were, no frozen
+file or sealed input is touched, and the decision in force does not move
+because nothing in this entry moved it.

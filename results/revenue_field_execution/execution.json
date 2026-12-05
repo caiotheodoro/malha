@@ -324,6 +324,7 @@
        "seed521-adoption",
        "seed521-anchor-cause",
        "seed521-blast-radius",
+       "seed521-decision-consequence",
        "seed521-lineage",
        "seed521-migration",
        "seed521-overlay",
@@ -334,7 +335,7 @@
        "seed521-remediation"
       ],
       "step": 11,
-      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
+      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
      },
      {
       "artifact": "migration/revenue_field_draft/DECISION_PACKAGE.json",
@@ -476,6 +477,7 @@
        "seed521-adoption",
        "seed521-anchor-cause",
        "seed521-blast-radius",
+       "seed521-decision-consequence",
        "seed521-lineage",
        "seed521-migration",
        "seed521-overlay",
@@ -486,7 +488,7 @@
        "seed521-remediation"
       ],
       "step": 12,
-      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
+      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
      },
      {
       "artifact": "migration/revenue_field_draft/DECISION_PACKAGE.json",
@@ -628,6 +630,7 @@
        "seed521-adoption",
        "seed521-anchor-cause",
        "seed521-blast-radius",
+       "seed521-decision-consequence",
        "seed521-lineage",
        "seed521-migration",
        "seed521-overlay",
@@ -638,7 +641,7 @@
        "seed521-remediation"
       ],
       "step": 12,
-      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
+      "what": "rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)"
      },
      {
       "artifact": "migration/revenue_field_draft/DECISION_PACKAGE.json",
@@ -829,11 +832,13 @@
   ],
   "levels_computed": 2,
   "second_order_files": [
+   "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
    "release/hf-v2.2/UPLOAD_PLAN.json",
    "release/hf-v2.2/UPLOAD_PLAN.md",
    "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
    "results/v3x_seed521/OWNER_PACKAGE.json",
-   "results/v3x_seed521/OWNER_REHEARSAL.json"
+   "results/v3x_seed521/OWNER_REHEARSAL.json",
+   "results/v3x_seed521/decision_consequence/REPORT.json"
   ]
  },
  "h5_sensitivity": {
@@ -921,7 +926,7 @@
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
   "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json": "9b5e64196bac61d60d7952821d19bda746311a2c55dc84f48fd3e095f10bf37c",
   "results/audit/h5_first_read_wording/wording.json": "40899bda59219d8ccc041a0b70abf9d137d15eeff94a7364633f205ed1459ddb",
-  "results/revenue_field_deepening/deepening.json": "1c16910efb83069816793dddc13d9f1df109d0e48f2e9a5ed9675d1a4f40e0cc",
+  "results/revenue_field_deepening/deepening.json": "05f6e700e2b062d8e4a4d5158d6747bdc9d89616e9a0452a8428fcac9b6736f0",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_revenue_field/revenue_field.json": "9d2c08f7e6e3ffa1b0e1925b142211257c74bfaff456b50bc1df6cbc3cba8480"
  },
@@ -986,6 +991,7 @@
    "seed521-adoption",
    "seed521-anchor-cause",
    "seed521-blast-radius",
+   "seed521-decision-consequence",
    "seed521-lineage",
    "seed521-migration",
    "seed521-overlay",

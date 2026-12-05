@@ -31,7 +31,7 @@ First-order pinners (full hash) and short-hash mentions, and the make target tha
 | `results/v22/posthoc_tax_base/tax_base_sensitivity.json` | full | no make target names it; named by `scripts/posthoc_tax_base.py` |
 | `results/v22_revenue_field/revenue_field.json` | full | `make revenue-field` |
 | `results/v3x_seed521/ADOPTION_LINEAGE.json` | full | `make seed521-lineage` |
-| `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json` | full | `make seed521-adoption` or `make seed521-anchor-cause` or `make seed521-blast-radius` or `make seed521-lineage` or `make seed521-migration` or `make seed521-overlay` or `make seed521-owner-package` or `make seed521-owner-readiness` or `make seed521-postanchor` or `make seed521-rehearsal` or `make seed521-remediation` |
+| `results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json` | full | `make seed521-adoption` or `make seed521-anchor-cause` or `make seed521-blast-radius` or `make seed521-decision-consequence` or `make seed521-lineage` or `make seed521-migration` or `make seed521-overlay` or `make seed521-owner-package` or `make seed521-owner-readiness` or `make seed521-postanchor` or `make seed521-rehearsal` or `make seed521-remediation` |
 
 The list D136 wrote, checked against the scan at HEAD (the decision package pins the hashes in its own `inputs_sha256` by design and is not a pin the list missed):
 
@@ -45,12 +45,14 @@ Short-hash mentions (the first twelve characters, as prose prints them; mentions
 - `docs/REVENUE_FIELD_DECISION_DEEPENING.md` mentions `scripts/run_v2_ablation.py`
 - `docs/REVENUE_FIELD_DECISION_DEEPENING.md` mentions `CONTRACTS.md`
 
-Second-order dependents (tracked files that pin a first-order pinner): 5. The closure is computed to two levels and no deeper; a deeper level, if one exists, is not claimed.
+Second-order dependents (tracked files that pin a first-order pinner): 7. The closure is computed to two levels and no deeper; a deeper level, if one exists, is not claimed.
+- `docs/V3X_SEED521_DECISION_CONSEQUENCE.md`
 - `release/hf-v2.2/UPLOAD_PLAN.json`
 - `release/hf-v2.2/UPLOAD_PLAN.md`
 - `results/v3x_seed521/ADOPTION_POSTANCHOR.json`
 - `results/v3x_seed521/OWNER_PACKAGE.json`
 - `results/v3x_seed521/OWNER_REHEARSAL.json`
+- `results/v3x_seed521/decision_consequence/REPORT.json`
 
 Hash kinds found: full, short12. A short-hash mention (first 12 characters, as prose documents print them) is reported as a mention, not a pin of record.
 
@@ -106,7 +108,7 @@ Generated, not executed. The artifact rebuild order (an artifact is never rebuil
 8. *rebuild_artifact*: rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)
 9. *rebuild_artifact*: rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)
 10. *rebuild_artifact*: rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)
-11. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
+11. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
 12. *rebuild_artifact*: rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)
 13. *rebuild_artifact*: rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)
 14. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)
@@ -128,7 +130,7 @@ Generated, not executed. The artifact rebuild order (an artifact is never rebuil
 9. *rebuild_artifact*: rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)
 10. *rebuild_artifact*: rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)
 11. *rebuild_artifact*: rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)
-12. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
+12. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
 13. *rebuild_artifact*: rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)
 14. *rebuild_artifact*: rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)
 15. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)
@@ -150,7 +152,7 @@ Generated, not executed. The artifact rebuild order (an artifact is never rebuil
 9. *rebuild_artifact*: rebuild results/v22/posthoc_revenue_base/revenue_base.json (make revenue-base)
 10. *rebuild_artifact*: rebuild results/v22/posthoc_tax_base/tax_base_sensitivity.json (no make target names it: rebuilt by the script that writes it)
 11. *rebuild_artifact*: rebuild results/v22_revenue_field/revenue_field.json (make revenue-field)
-12. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
+12. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_POSTANCHOR_PROTOCOL.json (make seed521-adoption or make seed521-anchor-cause or make seed521-blast-radius or make seed521-decision-consequence or make seed521-lineage or make seed521-migration or make seed521-overlay or make seed521-owner-package or make seed521-owner-readiness or make seed521-postanchor or make seed521-rehearsal or make seed521-remediation)
 13. *rebuild_artifact*: rebuild migration/revenue_field_draft/DECISION_PACKAGE.json (make revenue-field-owner)
 14. *rebuild_artifact*: rebuild release/hf-v2.2/MANIFEST.json (no make target names it: rebuilt by the script that writes it)
 15. *rebuild_artifact*: rebuild results/v3x_seed521/ADOPTION_LINEAGE.json (make seed521-lineage)

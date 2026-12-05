@@ -727,6 +727,12 @@ w14-adversarial-audit:  ## D221: rebuild the audit of the wave-14 integrated hea
 w14-adversarial-audit-check:  ## D221: write nothing; fails when either committed export blob is absent, altered, inconsistent or of the wrong verdict, when the stored final hosted observation does not fit the green export row, when the red-run accounting changes silently, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w14_adversarial_audit.py check
 
+w15-adversarial-audit:  ## D223: rebuild the audit of the wave-15 integrated head from git, committed artifacts, the committed final-run API observation and the final-head export blob carried out of its remote ref (receipt identity, fixed-point row wording, lane-check coverage, container limits, metadata wording and owner-package gaps); writes results/audit/w15_adversarial/AUDIT.json and AUDIT.md, no network
+	@uv run python scripts/w15_adversarial_audit.py build --write
+
+w15-adversarial-audit-check:  ## D223: write nothing; fails when the committed export blob is absent, altered or inconsistent, when the final hosted observation is not green exact-head evidence with matching artifact digests, or when the record is not its rendering (also in the test suite)
+	@uv run python scripts/w15_adversarial_audit.py check
+
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
 	@uv run python scripts/release_record_ledger.py status
 

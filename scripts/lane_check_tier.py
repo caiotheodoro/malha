@@ -333,6 +333,15 @@ TABLE = [
         "and opens nothing under results/ci/"),
     row("seed521-decision-consequence", "D223", BUILDER, WORKER,
         "writes the consequence report and its document"),
+    # D223: the audit of the wave-15 head
+    row("w15-adversarial-audit-check", "D223", CHECK, WORKER,
+        "reads the committed detailed final-run observation, the closing ledger and committed final-head "
+        "export evidence under results/ci/ or derived from it, so no receipt covers it; and no experiment "
+        "record holds it at a receipt commit and at the closed head of one wave: the program did not exist "
+        "at a closed wave. Run by hand at the final head; tests/test_w15_adversarial_audit.py reads the "
+        "committed record in the suite",
+        wanted=CLOSED),
+    row("w15-adversarial-audit", "D223", BUILDER, WORKER, "writes the audit record"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -423,6 +432,8 @@ WORKER_JUSTIFICATIONS = {
     "revenue-field-cascade-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "revenue-field-cascade": {"kind": BUILDER_WRITES},
     "seed521-decision-consequence": {"kind": BUILDER_WRITES},
+    "w15-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
+    "w15-adversarial-audit": {"kind": BUILDER_WRITES},
 }
 
 

@@ -1,0 +1,658 @@
+{
+ "accepted_checkpoint_loopholes": [
+  {
+   "closed": true,
+   "id": "final_head_export_only_in_mutable_ref",
+   "severity": "evidence_continuity",
+   "state": "corrected_here_by_a_byte_for_byte_committed_copy"
+  },
+  {
+   "closed": true,
+   "id": "final_hosted_run_not_in_committed_branch_observation",
+   "severity": "evidence_continuity",
+   "state": "corrected_here_by_one_detailed_committed_api_observation"
+  },
+  {
+   "closed": true,
+   "id": "fresh_clone_receipt_identity_excludes_results_ci",
+   "severity": "evidence_scope",
+   "state": "surfaced; exact-head hosted evidence mitigates but does not rewrite the local receipt"
+  },
+  {
+   "closed": false,
+   "id": "step_failed_rows_do_not_say_stopped_early",
+   "severity": "ledger_ergonomics",
+   "state": "surfaced here; the append-only wave-15 ledger is not rewritten"
+  },
+  {
+   "closed": false,
+   "id": "lane_checks_mostly_worker_only",
+   "severity": "aggregation_coverage",
+   "state": "surfaced; no target is retiered by this audit"
+  },
+  {
+   "closed": false,
+   "id": "container_sample_local_earlier_commit",
+   "severity": "overreading_risk",
+   "state": "surfaced; full-pool/final-head reproduction remains open"
+  },
+  {
+   "closed": false,
+   "id": "release_metadata_directional_wording",
+   "severity": "public_wording",
+   "state": "surfaced; repairing metadata cascades into release/package artifacts and is not hidden"
+  },
+  {
+   "closed": false,
+   "id": "owner_packages_still_open",
+   "severity": "owner_decision",
+   "state": "intentionally open; no owner decision is made here"
+  }
+ ],
+ "audited_branch": "hillclimb/w15-integrated-malha",
+ "audited_head": "00df87dc626cf1664900e883d12614b96ff67a0e",
+ "container_evidence": {
+  "claim": {
+   "extends_to_later_commits": false,
+   "extends_to_other_machines": false,
+   "full_pool_reproduction": false,
+   "hosted_run": false,
+   "scope_of_reproduction": "sample"
+  },
+  "commit": "7806e4b85436c05cfe4b53bbd0f4565a19921fd1",
+  "covers_all_selected_slices_in_full": false,
+  "image_id": "sha256:57a01a3e7097f2823c74988c3bafd8b0b4802f6e804b089ad1de04c461e05ae0",
+  "in_the_history_of_the_audited_head": true,
+  "is_the_audited_head": false,
+  "network": "none",
+  "not_evidence_of": [
+   "the final head",
+   "the whole pool",
+   "a hosted runner",
+   "a reproduction after the files listed here changed"
+  ],
+  "outcome": "reproduced_sample",
+  "pool_scope": "sample",
+  "programs_or_generator_inputs_changed_up_to_the_audited_head": [
+   "scripts/repro_pool_container.py",
+   "scripts/repro_pool_env.py",
+   "tools/repro-pool.Dockerfile"
+  ],
+  "receipt": "results/repro/pool_env/container_receipt_w15.json",
+  "runner_kind": "local",
+  "slices": {
+   "confirmatory": {
+    "covers_whole_slice": false,
+    "worlds_in_committed_manifest": 180,
+    "worlds_regenerated": 6
+   },
+   "subtle": {
+    "covers_whole_slice": false,
+    "worlds_in_committed_manifest": 90,
+    "worlds_regenerated": 6
+   }
+  },
+  "worlds_matching": 12,
+  "worlds_regenerated": 12
+ },
+ "decision": "D223",
+ "final_head_exports": {
+  "refs_observed": {
+   "00df87dc626cf1664900e883d12614b96ff67a0e": {
+    "expected_verdict": "green",
+    "object": "2ef337bacf2619ed24882b4bf72c61c42b665edb",
+    "ref": "refs/malha/final-head-local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874"
+   }
+  },
+  "rows": [
+   {
+    "bytes": 277463,
+    "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+    "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+    "expected_verdict": "green",
+    "file": "results/audit/w15_adversarial/final_head_exports/2ef337bacf2619ed24882b4bf72c61c42b665edb.json",
+    "git_blob_id": "2ef337bacf2619ed24882b4bf72c61c42b665edb",
+    "git_blob_id_matches_ref_object": true,
+    "junit_cases": 2625,
+    "object": "2ef337bacf2619ed24882b4bf72c61c42b665edb",
+    "present": true,
+    "ref": "refs/malha/final-head-local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874",
+    "row_count": 1,
+    "row_summaries": [
+     {
+      "collected": 2625,
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 2625,
+      "run_id": null,
+      "skipped": 0,
+      "source": "local",
+      "verdict": "green"
+     }
+    ],
+    "schema": "malha-final-head-export/1",
+    "sha256": "8bf72dd8a7e7a8741128c0702f021554a3be463213ed662baacecef409c7b577",
+    "sha256_prefix_in_ref": "8bf72dd8a7e7a874",
+    "sha256_prefix_matches_file": true,
+    "sources_in_rows": [
+     "local"
+    ],
+    "verify_notes": 3,
+    "verify_problems": 0,
+    "verify_state": "consistent",
+    "verify_verdict": "green",
+    "what_verify_does_not_show": "that the run took place; consistency with git is recomputed"
+   }
+  ]
+ },
+ "fixed_point_closure": {
+  "correction_here_not_ledger_rewrite": "the rows are tabulated in this audit; the append-only wave-15 ledger is not rewritten",
+  "events": {
+   "call_stopped": 1,
+   "pushed_head_entry": 2,
+   "receipts_closed": 1,
+   "step_failed": 2,
+   "walk_open": 2
+  },
+  "fixedpoint_program_mentions_final_head_exports": false,
+  "fixedpoint_scope_limit": "the fixed point reads ledger, slot, pushed branch and outcome; final-head export refs and detailed final-run API observations are outside that relation",
+  "last_content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+  "last_event": "receipts_closed",
+  "ledger": "results/ci/walks/w15.jsonl",
+  "outcome": "results/ci/W15_CLOSING_OUTCOME.md",
+  "outcome_failed_step_lines": [
+   "- walk 1, step `local_receipt`: `make fresh-receipt CI_TIER=full` exited 2 at `839cccf0e1ec` (contents `c4a0f184863f7947`).",
+   "- walk 2, step `local_receipt`: `make fresh-receipt CI_TIER=full` exited 2 at `2842f489a4ea` (contents `9453be1a5d81989e`)."
+  ],
+  "outcome_failed_step_lines_carry_stopped_early_nuance": false,
+  "rows": 8,
+  "step_failed_rows": [
+   {
+    "content_tree_sha256": "c4a0f184863f7947437aba014ce537b107644deb74ff2baa8dd5b7b390bedbfc",
+    "evidence_entries": 0,
+    "exit_code": 2,
+    "head": "839cccf0e1ecca22eaa143bf0f055e9667904cce",
+    "hosted_run_ids": [],
+    "row_says_stopped_early": false,
+    "row_says_whether_the_command_completed": false,
+    "step": "local_receipt",
+    "walk": 1
+   },
+   {
+    "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+    "evidence_entries": 0,
+    "exit_code": 2,
+    "head": "2842f489a4eaca93b2ffb3f6448d2a30de776bfc",
+    "hosted_run_ids": [],
+    "row_says_stopped_early": false,
+    "row_says_whether_the_command_completed": false,
+    "step": "local_receipt",
+    "walk": 2
+   }
+  ],
+  "walks": 2
+ },
+ "fresh_clone_receipt_identity": {
+  "audited_head": "00df87dc626cf1664900e883d12614b96ff67a0e",
+  "audited_head_has_same_content_tree_hash": true,
+  "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+  "diff_receipt_commit_to_audited_head_excluding_results_ci": [],
+  "fresh_clone_commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+  "fresh_clone_run": "results/ci/fresh_clone_run.json",
+  "identity_boundary": "the receipt run is a run of the receipt commit; the final head is content-identical only when results/ci/ is excluded, and tests in this repository can read results/ci/",
+  "mitigating_exact_head_evidence": [
+   "the exported exact-head local pytest row",
+   "the exact-head hosted fresh-clone workflow observed in this audit"
+  ],
+  "receipt_commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+  "receipt_is_of_the_audited_head": false,
+  "receipt_steps": 15,
+  "receipt_steps_passed": 15,
+  "receipt_tests": {
+   "collected": 2625,
+   "errors": 0,
+   "failed": 0,
+   "passed": 2618,
+   "skipped": 7
+  },
+  "results_ci_paths_changed_after_the_receipt": [
+   "results/ci/RELEASE_CLOSURE.json",
+   "results/ci/RELEASE_CLOSURE.md",
+   "results/ci/W15_CLOSING.md",
+   "results/ci/W15_CLOSING_OUTCOME.md",
+   "results/ci/fresh_clone_run.json",
+   "results/ci/github_actions_full_receipt.json",
+   "results/ci/github_actions_receipt.json",
+   "results/ci/github_observation.json",
+   "results/ci/validation_receipt.json",
+   "results/ci/walks/w15.jsonl"
+  ],
+  "validation_receipt": "results/ci/validation_receipt.json"
+ },
+ "hosted_run_accounting_at_the_receipt_commit": {
+  "cancelled_runs": [
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:19:24Z",
+    "head_sha": "0470e3faeefa5f3aa8c1b959a2f4cdb05a5041a0",
+    "id": 47529863405,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:28:38Z",
+    "head_sha": "7a0000494a076d63adfc45f8e12b3e833b9ec179",
+    "id": 47530735207,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:28:44Z",
+    "head_sha": "839cccf0e1ecca22eaa143bf0f055e9667904cce",
+    "id": 47530743618,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:38:26Z",
+    "head_sha": "432283eed07bc69b49fc69336baf06c5f41ce83f",
+    "id": 47531664036,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:46:11Z",
+    "head_sha": "2d1f81303c4a8173d2a3fe06b9c4a9696a528d9e",
+    "id": 47532386495,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:46:18Z",
+    "head_sha": "2842f489a4eaca93b2ffb3f6448d2a30de776bfc",
+    "id": 47532397908,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   }
+  ],
+  "final_run_id": 47538429336,
+  "final_run_is_in_this_committed_observation": false,
+  "observation": "results/ci/github_observation.json",
+  "observed_at_utc": "2026-12-05T15:47:14Z",
+  "red_runs": [],
+  "runs": [
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:19:24Z",
+    "head_sha": "0470e3faeefa5f3aa8c1b959a2f4cdb05a5041a0",
+    "id": 47529863405,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:28:38Z",
+    "head_sha": "7a0000494a076d63adfc45f8e12b3e833b9ec179",
+    "id": 47530735207,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:28:44Z",
+    "head_sha": "839cccf0e1ecca22eaa143bf0f055e9667904cce",
+    "id": 47530743618,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:38:26Z",
+    "head_sha": "432283eed07bc69b49fc69336baf06c5f41ce83f",
+    "id": 47531664036,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:46:11Z",
+    "head_sha": "2d1f81303c4a8173d2a3fe06b9c4a9696a528d9e",
+    "id": 47532386495,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-05T14:46:18Z",
+    "head_sha": "2842f489a4eaca93b2ffb3f6448d2a30de776bfc",
+    "id": 47532397908,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-05T14:53:12Z",
+    "head_sha": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+    "id": 47533028830,
+    "in_a_step_failed_hosted_runs_field": false,
+    "in_the_ledger_text": false,
+    "in_the_outcome_text": false,
+    "run_attempt": 1,
+    "status": "completed"
+   }
+  ],
+  "runs_listed_in_observation": 100,
+  "runs_of_the_integrated_branch_listed": 7,
+  "what_the_observation_is": "the newest 100 runs of the repository at one read before the final head existed; complete for that page, not evidence about the later final run"
+ },
+ "hosted_run_of_the_final_head": {
+  "artifact_tiers": [
+   "extended",
+   "full"
+  ],
+  "artifacts": [
+   {
+    "all_steps_passed": true,
+    "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+    "digest_is_the_zip_downloaded": true,
+    "expired": false,
+    "id": 15941239827,
+    "junit": {
+     "bytes": 361913,
+     "cases": 2625,
+     "errors": 0,
+     "failed": 0,
+     "passed": 2623,
+     "sha256": "7c464a06b4f21ef77c82e360b59da1dfd699c20a3293689922ffb2a6b4a519bb",
+     "skipped": 2
+    },
+    "name": "validation-receipt-00df87dc626cf1664900e883d12614b96ff67a0e",
+    "receipt_commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+    "receipt_sha256": "383e720f0db715fa3a4df839f42d86ada99b2d0e62d47efa70cecc0f91ffdd12",
+    "steps": 13,
+    "steps_passed": 13,
+    "tier": "extended"
+   },
+   {
+    "all_steps_passed": true,
+    "content_tree_sha256": "9453be1a5d81989e03c38bdc7414b9d2163b5a24d9113c2297ccd79c8008ad47",
+    "digest_is_the_zip_downloaded": true,
+    "expired": false,
+    "id": 15941314234,
+    "junit": {
+     "bytes": 361347,
+     "cases": 2625,
+     "errors": 0,
+     "failed": 0,
+     "passed": 2625,
+     "sha256": "a21f3ef8da52bea51eb431db52e02d7d0106c682b1f239bdd09b166f9279dcc7",
+     "skipped": 0
+    },
+    "name": "validation-receipt-full-00df87dc626cf1664900e883d12614b96ff67a0e",
+    "receipt_commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+    "receipt_sha256": "3d08243133cfb84e970c0c5b96098b33e20639c997486405d320585120ad2049",
+    "steps": 15,
+    "steps_passed": 15,
+    "tier": "full"
+   }
+  ],
+  "attempt_count_stored": 1,
+  "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+  "every_receipt_is_green": true,
+  "every_receipt_is_of_the_audited_head": true,
+  "every_unexpired_artifact_digest_matches_the_downloaded_zip": true,
+  "full_artifact_junit": {
+   "bytes": 361347,
+   "cases": 2625,
+   "errors": 0,
+   "failed": 0,
+   "passed": 2625,
+   "sha256": "a21f3ef8da52bea51eb431db52e02d7d0106c682b1f239bdd09b166f9279dcc7",
+   "skipped": 0
+  },
+  "jobs": [
+   {
+    "conclusion": "success",
+    "name": "fresh-clone-tex",
+    "steps": 11
+   },
+   {
+    "conclusion": "success",
+    "name": "fresh-clone",
+    "steps": 10
+   }
+  ],
+  "observation": "results/audit/w15_adversarial/hosted/00df87dc626cf1664900e883d12614b96ff67a0e.json",
+  "observation_sha256": "3d731803bab218068b767b3167f5b7bf9fc79d244f39c1795948f86439678958",
+  "observed_at_utc": "2026-12-05T19:40:49Z",
+  "remote_read_in_the_same_observation": {
+   "open_pull_requests": 0,
+   "prereg_v3_tag_visible": false,
+   "tag_refs": [
+    "refs/tags/prereg-v1",
+    "refs/tags/prereg-v2",
+    "refs/tags/v2.1-corrected-artifacts"
+   ]
+  },
+  "run_as_listed": {
+   "conclusion": "success",
+   "run_attempt": 1,
+   "status": "completed"
+  },
+  "run_id": 47538429336,
+  "steps_listed_unfinished_in_a_job_that_concluded": []
+ },
+ "lane": "adversarial-w15-closure-receipts-audit",
+ "lane_check_coverage": {
+  "check_placements": {
+   "closed_head_tier": 4,
+   "existing_gate": 1,
+   "receipt_tier": 13,
+   "suite": 4,
+   "worker_only": 9
+  },
+  "checks_and_owner_gates": 31,
+  "placements": {
+   "closed_head_tier": 4,
+   "existing_gate": 1,
+   "receipt_tier": 13,
+   "suite": 4,
+   "worker_only": 46
+  },
+  "reading": "the tier wiring is explicit, but most targets added since the wave-12 base were still not members of an aggregate tier at the audited head; the raw worker-only count is not itself a count of checks never executed, because some rows name an equivalent suite test",
+  "script_at_audited_head": "scripts/lane_check_tier.py",
+  "targets": 68,
+  "worker_only_checks": [
+   "fp-adjudication-guard-check",
+   "fp-adjudication-human-package-check",
+   "revenue-field-deepening-check",
+   "run-attempts-check",
+   "seed521-blast-radius-build-check",
+   "seed521-owner-readiness-build-check",
+   "slot-handover-rehearsal-check",
+   "w13-adversarial-audit-check",
+   "w14-adversarial-audit-check"
+  ],
+  "worker_only_checks_with_a_suite_test_named_in_the_row": [
+   "w13-adversarial-audit-check",
+   "w14-adversarial-audit-check"
+  ],
+  "worker_only_targets": [
+   "final-head-carry-in",
+   "final-head-carry-out",
+   "final-head-export",
+   "final-head-export-rehearsal",
+   "final-head-export-store",
+   "final-head-export-verify",
+   "fp-adjudication-absence",
+   "fp-adjudication-absence-commands",
+   "fp-adjudication-guard",
+   "fp-adjudication-guard-check",
+   "fp-adjudication-guard-commands",
+   "fp-adjudication-human-package",
+   "fp-adjudication-human-package-audit",
+   "fp-adjudication-human-package-check",
+   "fp-close-audit",
+   "h5-first-read-wording",
+   "h5-wording-qualification",
+   "repro-pool-container-build",
+   "repro-pool-container-full-plan",
+   "repro-pool-container-full-receipt",
+   "repro-pool-container-plan",
+   "repro-pool-container-preflight",
+   "repro-pool-container-receipt",
+   "repro-pool-full-receipt",
+   "repro-pool-probe",
+   "repro-pool-receipt",
+   "repro-pool-status",
+   "revenue-field-deepening",
+   "revenue-field-deepening-check",
+   "revenue-field-execution",
+   "run-attempts",
+   "run-attempts-check",
+   "run-attempts-dry-run",
+   "seed521-blast-radius",
+   "seed521-blast-radius-build-check",
+   "seed521-owner-readiness",
+   "seed521-owner-readiness-build-check",
+   "slot-handover-plan",
+   "slot-handover-rehearsal",
+   "slot-handover-rehearsal-check",
+   "w12-adversarial-audit",
+   "w13-adversarial-audit",
+   "w13-adversarial-audit-check",
+   "w13-unaggregated-checks",
+   "w14-adversarial-audit",
+   "w14-adversarial-audit-check"
+  ]
+ },
+ "owner_packages": {
+  "fp_missing_data_audit": "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+  "fp_missing_required_now": [
+   "results/v22/fp_audit/execution/OWNER_DECISION.json"
+  ],
+  "fp_owner_decision": {
+   "present": false,
+   "problems": [
+    "results/v22/fp_audit/execution/OWNER_DECISION.json is absent"
+   ],
+   "valid": false
+  },
+  "fp_preflight_verdict": "no_go",
+  "owner_decision_input_present": false,
+  "prereg_certificate": "results/provenance/prereg_v3_execution_certificate.json",
+  "prereg_verdict": "no_push",
+  "reading": "the packages prepare owner choices; none of them is a decision, and this audit makes none",
+  "remote_states_recorded": [
+   "not_pushed"
+  ],
+  "revenue_applied_to_this_tree": false,
+  "revenue_decided": false,
+  "revenue_execution": "results/revenue_field_execution/execution.json"
+ },
+ "receipt_commit": "57c2f6fb82a3c56dffca7fe673281702362a4f3f",
+ "schema": "malha-w15-adversarial-audit/1",
+ "status": "post_hoc",
+ "wording_gaps": {
+  "counts_by_file": {
+   ".zenodo.json": {
+    "not cheaper": 1,
+    "not dearer": 0
+   },
+   "CITATION.cff": {
+    "not cheaper": 1,
+    "not dearer": 0
+   },
+   "README.md": {
+    "not cheaper": 0,
+    "not dearer": 0
+   },
+   "llms.txt": {
+    "not cheaper": 0,
+    "not dearer": 0
+   },
+   "paper/arxiv/ABSTRACT_FIELD.txt": {
+    "not cheaper": 1,
+    "not dearer": 0
+   },
+   "paper/blog.md": {
+    "not cheaper": 0,
+    "not dearer": 0
+   },
+   "paper/malha.tex": {
+    "not cheaper": 0,
+    "not dearer": 0
+   }
+  },
+  "decision": "not_resolved",
+  "files_holding_a_directional_phrase": [
+   ".zenodo.json",
+   "CITATION.cff",
+   "paper/arxiv/ABSTRACT_FIELD.txt"
+  ],
+  "gap": "the paper and blog were repaired in wave 15, but the release metadata and the copy-ready submission abstract still say `not cheaper` of the same unresolved contrast",
+  "gate_boundary_at_the_audited_head": {
+   "hard_gated_files": [
+    "README.md",
+    "llms.txt",
+    "paper/malha.tex",
+    "paper/blog.md"
+   ],
+   "outside_the_refusal": [
+    "CITATION.cff",
+    ".zenodo.json",
+    "paper/arxiv/ABSTRACT_FIELD.txt"
+   ]
+  },
+  "interval_includes_zero": true,
+  "metadata_or_submission_field_holds_the_phrase": true,
+  "paper_and_blog_hold_the_phrase": false,
+  "phrases_counted": [
+   "not cheaper",
+   "not dearer"
+  ],
+  "point_is_below_zero_against_the_agent": true,
+  "source": "results/v22/h5_decomposition.json"
+ }
+}

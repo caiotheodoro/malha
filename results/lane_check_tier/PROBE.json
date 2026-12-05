@@ -1,5 +1,5 @@
 {
-  "commit": "52cd49a8c859f411a10268bad2e08201d7411ace",
+  "commit": "e50f0315330ff97e620b82d738e0bc31f7ba44dc",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,10 +7,12 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
-    "results/v3x_seed521/decision_consequence/REPORT.json",
-    "scripts/v3x_seed521_decision_consequence.py",
-    "tests/test_v3x_seed521_decision_consequence.py"
+    "results/audit/w15_adversarial/AUDIT.json",
+    "results/audit/w15_adversarial/AUDIT.md",
+    "results/audit/w15_adversarial/final_head_exports/2ef337bacf2619ed24882b4bf72c61c42b665edb.json",
+    "results/audit/w15_adversarial/hosted/00df87dc626cf1664900e883d12614b96ff67a0e.json",
+    "scripts/w15_adversarial_audit.py",
+    "tests/test_w15_adversarial_audit.py"
   ],
   "rows_probed_at": {
     "final-head-transport-check": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
@@ -29,7 +31,8 @@
     "fp-adjudication-guard-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
     "fp-adjudication-human-package-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
     "revenue-field-cascade-check": "569d9414ef60b2a1e60c2983716043aca8225ccc",
-    "seed521-decision-consequence-check": "52cd49a8c859f411a10268bad2e08201d7411ace"
+    "seed521-decision-consequence-check": "52cd49a8c859f411a10268bad2e08201d7411ace",
+    "w15-adversarial-audit-check": "e50f0315330ff97e620b82d738e0bc31f7ba44dc"
   },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
@@ -1242,6 +1245,29 @@
         "scripts/v3x_seed521_decision_consequence.py": "2d266654cde1b3aeb3300b80e2c5a51f05816975"
       },
       "target": "seed521-decision-consequence-check"
+    },
+    {
+      "commands": [
+        "scripts/w15_adversarial_audit.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 3,
+        "program": 3
+      },
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
+        "results/ci/final_head_evidence.py",
+        "results/ci/final_head_export.py",
+        "results/ci/final_head_tests.py"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "scripts/w15_adversarial_audit.py": "3028cd6801e5cbcf3df0734511f7770b9ebca411"
+      },
+      "target": "w15-adversarial-audit-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

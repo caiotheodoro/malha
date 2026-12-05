@@ -8,7 +8,7 @@
     "existing_gate": 1,
     "receipt_tier": 19,
     "suite": 5,
-    "worker_only": 58
+    "worker_only": 60
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -16,12 +16,12 @@
     "the coverage denominator is targets, not checks: most worker-only rows write or operate artifacts"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 87,
+  "targets": 89,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
-      "awaiting_closed_experiment": 7,
-      "builder_writes_artifacts": 19,
+      "awaiting_closed_experiment": 8,
+      "builder_writes_artifacts": 20,
       "covered_strong_check": 3,
       "receipt_blocked_by_results_ci": 1,
       "tool_clone_state": 2,
@@ -31,8 +31,8 @@
       "tool_superseded_aggregate": 1
     },
     "by_role": {
-      "builder": 19,
-      "check": 11,
+      "builder": 20,
+      "check": 12,
       "tool": 28
     },
     "check_rows": [
@@ -104,10 +104,16 @@
         "kind": "awaiting_closed_experiment",
         "target": "final-head-transport-scope-check",
         "wanted": "closed_head_tier"
+      },
+      {
+        "decision": "D223",
+        "kind": "awaiting_closed_experiment",
+        "target": "w15-adversarial-audit-check",
+        "wanted": "closed_head_tier"
       }
     ],
-    "checks": 11,
-    "non_checks": 47,
-    "total": 58
+    "checks": 12,
+    "non_checks": 48,
+    "total": 60
   }
 }

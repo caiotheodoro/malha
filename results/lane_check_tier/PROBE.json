@@ -1,5 +1,5 @@
 {
-  "commit": "dc30ea24245adbfed706515c726e99eccbc36a60",
+  "commit": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,15 +7,19 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/CLOSURE_FIXEDPOINT_RUNBOOK.md",
-    "results/ci/closure_fixedpoint.py",
-    "results/closure_semantics/w15_step_failed_semantics.json",
-    "results/closure_semantics/w15_step_failed_semantics.md",
-    "scripts/closure_step_semantics.py",
-    "tests/test_closure_fixedpoint.py",
-    "tests/test_closure_step_semantics.py"
+    "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
+    "results/ci/final_head_local/REHEARSAL.json",
+    "results/ci/final_head_transport.py",
+    "results/ci/final_head_transport/CLOSURE_SCOPE.md",
+    "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
+    "tests/test_final_head_transport.py"
   ],
   "rows_probed_at": {
+    "final-head-transport-check": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
+    "final-head-transport-observe": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
+    "final-head-transport-pin": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
+    "final-head-transport-scope": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
+    "final-head-transport-scope-check": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
     "fp-adjudication-guard-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
     "fp-adjudication-human-package-check": "dc30ea24245adbfed706515c726e99eccbc36a60"
   },
@@ -900,6 +904,60 @@
         "scripts/closure_step_semantics.py": "971fcf289dd0a83df71b3d9c77715dad121aaac5"
       },
       "target": "closure-step-semantics-check"
+    },
+    {
+      "commands": [
+        "results/ci/final_head_transport.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 7,
+        "program": 4
+      },
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
+        "results/ci/final_head_evidence.py",
+        "results/ci/final_head_export.py",
+        "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
+        "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
+        "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
+        "results/ci/final_head_tests.py",
+        "results/ci/final_head_transport.py",
+        "results/ci/final_head_transport/observations/6f9c723da3f95358.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "results/ci/final_head_transport.py": "8eebe1d12682673e4a95027352beee8a26779169"
+      },
+      "target": "final-head-transport-check"
+    },
+    {
+      "commands": [
+        "results/ci/final_head_transport.py scope --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 5,
+        "program": 4
+      },
+      "opened_under_results_ci": [
+        "results/ci/__pycache__/final_head_evidence.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_export.cpython-312.pyc",
+        "results/ci/__pycache__/final_head_tests.cpython-312.pyc",
+        "results/ci/final_head_evidence.py",
+        "results/ci/final_head_export.py",
+        "results/ci/final_head_tests.py",
+        "results/ci/final_head_transport.py",
+        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
+        "results/ci/final_head_transport/observations/6f9c723da3f95358.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "results/ci/final_head_transport.py": "8eebe1d12682673e4a95027352beee8a26779169"
+      },
+      "target": "final-head-transport-scope-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

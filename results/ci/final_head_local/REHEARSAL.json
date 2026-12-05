@@ -12,6 +12,7 @@
    "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json"
   ],
   "not_compared": [
+   "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
    "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
    "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
    "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json"
@@ -25,6 +26,163 @@
   "3": "the commit is not in the clone"
  },
  "bundles": [
+  {
+   "bundle": "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
+   "sha256": "8bf72dd8a7e7a8741128c0702f021554a3be463213ed662baacecef409c7b577",
+   "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+   "case_ids_sha256": "2d56b64adcc074e266473843d982c9599e39c416446d8a780adc3086e67a7963",
+   "import": {
+    "expected_exit": 0,
+    "exit": 0,
+    "state": "consistent",
+    "verdict": "green",
+    "problems": [],
+    "as_expected": true
+   },
+   "import_controls": [
+    {
+     "control": "rows edited, hash kept",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the rows are not the bytes the bundle hashes"
+    },
+    {
+     "control": "a local row counts one more passed test, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list counts 2625 collected, 2625 passed, 0 failed, 0 errored, 0 skipped and row 1 says 2626 collected, 2626 passed, 0 failed, 0 errored, 0 skipped"
+    },
+    {
+     "control": "a local row exited 1 and still says green, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1 says green and its fields give red"
+    },
+    {
+     "control": "a full local row had a pytest variable set, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1 says full=True and its command and environment say False"
+    },
+    {
+     "control": "the rows moved to another commit of the clone, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "git gives tree 4deab9c4c3081f65b766419ffa09d1b37b968c25 for bb8b1a578ccd, the bundle d3d46ab4441aa457e93a187022ec0c6a84e2d38f"
+    },
+    {
+     "control": "another contents hash",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the contents hash of the bundle is not the one git gives for the commit"
+    },
+    {
+     "control": "a commit that no clone holds, rows re-hashed",
+     "expected_exit": 3,
+     "exit": 3,
+     "as_expected": true,
+     "first_refusal": "commit 0000000000000000000000000000000000000000 is not in this clone; nothing about it can be recomputed here"
+    },
+    {
+     "control": "one case removed, cases re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list counts 2624 collected, 2624 passed, 0 failed, 0 errored, 0 skipped and row 1 says 2625 collected, 2625 passed, 0 failed, 0 errored, 0 skipped"
+    },
+    {
+     "control": "one case turned failed, cases re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list counts 2625 collected, 2624 passed, 1 failed, 0 errored, 0 skipped and row 1 says 2625 collected, 2625 passed, 0 failed, 0 errored, 0 skipped"
+    },
+    {
+     "control": "one case renamed, hash kept",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list is not the bytes the bundle hashes"
+    }
+   ],
+   "gate_after_import": {
+    "refuses": true,
+    "rows_in_the_git_directory": 0
+   },
+   "tracked_path": [
+    {
+     "step": "store at the commit itself (its child will carry the file)",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "store the same bytes again",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "check before the commit",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "check after the commit that adds it",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "store rows of a commit that HEAD does not descend from",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "9947d3e02156 is neither HEAD nor an ancestor of HEAD: rows of a commit are stored by a descendant of it"
+    },
+    {
+     "step": "check with such a file placed by hand",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/9947d3e02156f3c935c305fb0a672b8d99968f14/5b05edfeda2fea3d.json: the bundle's commit is neither HEAD nor an ancestor of HEAD"
+    },
+    {
+     "step": "check after a stored file was edited in place",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json: the file is not the bytes its name is the hash of"
+    },
+    {
+     "step": "check after the edit was committed and the bytes put back",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json: the history of the file is not one addition (M in bd949daf2a7d, M in 482102f45cba)"
+    },
+    {
+     "step": "check after a stored file was removed by a commit",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json was stored and is no longer in the tree: a stored file is not removed"
+    }
+   ],
+   "all_as_expected": true,
+   "cases_are_the_ids_collected": null
+  },
   {
    "bundle": "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json",
    "sha256": "34ef884d2c221cb7d564b015b907236b7c207db99178ee2b548ea7012317defd",

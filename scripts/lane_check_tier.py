@@ -287,6 +287,23 @@ TABLE = [
         test="tests/test_closure_step_semantics.py::test_committed_w15_migration_distinguishes_the_stopped_early_rows_without_rewriting_closure_evidence"),
     row("closure-step-semantics", "D223", BUILDER, WORKER,
         "writes the machine-readable migration artifact and its Markdown rendering"),
+    # D223: pinned observations of final-head transport refs
+    row("final-head-transport-observe", "D223", TOOL, WORKER,
+        "needs a remote advertisement and writes one dated observation outside the tree; evidence collection, "
+        "not a validation gate"),
+    row("final-head-transport-pin", "D223", TOOL, WORKER,
+        "needs OBSERVATION=<file> and writes the pinned observation into the tree"),
+    row("final-head-transport-check", "D223", CHECK, WORKER,
+        "reads the pinned observations and tracked final-head store under results/ci/, so no receipt covers it; "
+        "no experiment record holds it at a receipt commit and closed head because the program did not exist at "
+        "a closed wave. Run by hand at the final head; tests/test_final_head_transport.py reads the committed pins",
+        wanted=CLOSED),
+    row("final-head-transport-scope", "D223", BUILDER, WORKER,
+        "writes the closure-scope rendering"),
+    row("final-head-transport-scope-check", "D223", CHECK, WORKER,
+        "reads the pinned observations under results/ci/ and compares their rendering; worker-only for the same "
+        "closed-wave experiment reason as final-head-transport-check",
+        wanted=CLOSED),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -363,6 +380,11 @@ WORKER_JUSTIFICATIONS = {
     "w14-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "w14-adversarial-audit": {"kind": BUILDER_WRITES},
     "closure-step-semantics": {"kind": BUILDER_WRITES},
+    "final-head-transport-observe": {"kind": TOOL_HOST_OR_NETWORK},
+    "final-head-transport-pin": {"kind": TOOL_NEEDS_ARGUMENT},
+    "final-head-transport-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
+    "final-head-transport-scope": {"kind": BUILDER_WRITES},
+    "final-head-transport-scope-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
 }
 
 

@@ -8,7 +8,7 @@
     "existing_gate": 1,
     "receipt_tier": 15,
     "suite": 5,
-    "worker_only": 45
+    "worker_only": 50
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -16,24 +16,24 @@
     "the coverage denominator is targets, not checks: most worker-only rows write or operate artifacts"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 70,
+  "targets": 75,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
-      "awaiting_closed_experiment": 4,
-      "builder_writes_artifacts": 15,
+      "awaiting_closed_experiment": 6,
+      "builder_writes_artifacts": 16,
       "covered_strong_check": 2,
       "receipt_blocked_by_results_ci": 1,
       "tool_clone_state": 2,
-      "tool_host_or_network": 9,
-      "tool_needs_argument": 4,
+      "tool_host_or_network": 10,
+      "tool_needs_argument": 5,
       "tool_operator_convenience": 7,
       "tool_superseded_aggregate": 1
     },
     "by_role": {
-      "builder": 15,
-      "check": 7,
-      "tool": 23
+      "builder": 16,
+      "check": 9,
+      "tool": 25
     },
     "check_rows": [
       {
@@ -79,10 +79,22 @@
         "kind": "awaiting_closed_experiment",
         "target": "w14-adversarial-audit-check",
         "wanted": "closed_head_tier"
+      },
+      {
+        "decision": "D223",
+        "kind": "awaiting_closed_experiment",
+        "target": "final-head-transport-check",
+        "wanted": "closed_head_tier"
+      },
+      {
+        "decision": "D223",
+        "kind": "awaiting_closed_experiment",
+        "target": "final-head-transport-scope-check",
+        "wanted": "closed_head_tier"
       }
     ],
-    "checks": 7,
-    "non_checks": 38,
-    "total": 45
+    "checks": 9,
+    "non_checks": 41,
+    "total": 50
   }
 }

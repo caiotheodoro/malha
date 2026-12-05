@@ -99,7 +99,7 @@ def test_neither_direction_can_be_written_in_the_paper_or_blog_windows(phrase):
 def test_the_paper_and_blog_clauses_move_with_the_decision_and_the_figures():
     s = _split("supported_direction", 900.0, [100.0, 1700.0])
     bad = hw.paper_blog_problems(PAPER, BLOG, s, FLOOR)
-    assert any("paper_introduction_without_date_class" in b or "the anchored H5 clause" in b for b in bad), bad
+    assert any(hw.PAPER in b and "anchored H5 clause" in b for b in bad), bad
     assert any(hw.BLOG in b and "anchored H5 clause" in b for b in bad), bad
     s = copy.deepcopy(SPLIT)
     s["contrasts"][WITHOUT]["point"] += 1.0

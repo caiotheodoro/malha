@@ -632,12 +632,11 @@ closure-stopped-calls-posthoc-check:  ## D155, POST HOC: the record of the wave-
 closure-fixedpoint-stanza:  ## D148: print the closing-outcome stanza the wave's integration report must carry in its source commit
 	@uv run python results/ci/closure_fixedpoint.py stanza $(if $(CLOSURE_WAVE),--wave $(CLOSURE_WAVE),)
 
-STEP_SEMANTICS_WAVE ?= w15
 closure-step-semantics:  ## D223, POST HOC: write the machine-readable migration reading of step_failed closure-ledger rows beside the append-only ledger; rewrites no ledger row, outcome or receipt
-	uv run python scripts/closure_step_semantics.py write --wave $(STEP_SEMANTICS_WAVE)
+	uv run python scripts/closure_step_semantics.py write --wave w15
 
 closure-step-semantics-check:  ## D223, POST HOC: fail unless the committed step-failure semantics artifacts are recomputed from the ledger and evidence; a bare step_failed row or exit code is never completed-red evidence
-	@uv run python scripts/closure_step_semantics.py check --wave $(STEP_SEMANTICS_WAVE)
+	@uv run python scripts/closure_step_semantics.py check --wave w15
 
 HF_OTHER_PYTHON ?=
 hf-cross-gzip:  ## D089: build the folder once per gzip implementation on this machine and record what moved; uploads nothing

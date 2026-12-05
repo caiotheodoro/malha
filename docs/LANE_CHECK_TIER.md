@@ -79,12 +79,12 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `revenue-field-execution` | D220 | builder | worker_only |  | not probed | not run | writes the report and its document |
 | `w14-adversarial-audit-check` | D221 | check | worker_only | 0 | not probed | not run | reads the stored hosted run, the closing ledger and committed final-head export evidence under results/ci/ or derived from it, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand at the final head; tests/test_w14_adversarial_audit.py reads the committed record in the suite |
 | `w14-adversarial-audit` | D221 | builder | worker_only |  | not probed | not run | writes the audit record |
-| `closure-step-semantics-check` | D223 | check | worker_only | 0 | not probed | not run | reads the closing ledger and evidence copies under results/ci/, which no receipt hashes; no experiment record holds it at a receipt commit and at a closed head because the program is new. tests/test_closure_step_semantics.py attacks the reader in scratch repositories and reads the committed migration artifact in the suite |
+| `closure-step-semantics-check` | D223 | check | suite: `tests/test_closure_step_semantics.py::test_committed_w15_migration_distinguishes_the_stopped_early_rows_without_rewriting_closure_evidence` | 0 | 3 generated_directory, 1 ledger, 2 program | not run | the suite runs the same read-only check on the committed migration artifact; it reads the closing ledger under results/ci/, so it is not a receipt-tier member, and the target would repeat the suite test |
 | `closure-step-semantics` | D223 | builder | worker_only |  | not probed | not run | writes the machine-readable migration artifact and its Markdown rendering |
 
 ## The records
 
-- `results/lane_check_tier/PROBE.json`: probed at `e7144298793e`; 12 of 29 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `c6cf4143637e`; 13 of 30 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

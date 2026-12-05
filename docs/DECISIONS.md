@@ -16947,11 +16947,13 @@ post-hoc repair of closure evidence semantics, not a result measurement.
   counts; `tests/test_closure_fixedpoint.py` holds the new row field on both
   receipt and non-receipt steps and on a local command that stops before
   receipt evidence exists.
-- **Placement.** `closure-step-semantics-check` is worker-only in
-  `scripts/lane_check_tier.py`: it reads the closing ledger and evidence
-  under `results/ci/`, which no receipt hashes, and there is no experiment
-  record of the new program at a receipt commit and a closed head. This is a
-  placement limitation, not a claim of receipt-tier coverage.
+- **Placement.** `closure-step-semantics-check` is placed as covered by the
+  suite in `scripts/lane_check_tier.py`: the same read-only check runs in
+  `tests/test_closure_step_semantics.py`. It is not in the receipt tier
+  because its probe reads the closing ledger and evidence under `results/ci/`,
+  which no receipt hashes, and there is no experiment record of the new
+  program at a receipt commit and a closed head. This is a placement
+  limitation, not a claim of receipt-tier coverage.
 - **What this does not show.** It does not prove why either historical
   command stopped, reconstruct output that was not stored, convert the rows
   into receipts, or change any verdict of the wave-15 closing run. It does

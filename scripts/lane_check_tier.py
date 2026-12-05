@@ -271,11 +271,11 @@ TABLE = [
         "the suite"),
     row("w14-adversarial-audit", "D221", BUILDER, WORKER, "writes the audit record"),
     # D223: completion semantics of step_failed closure-ledger rows
-    row("closure-step-semantics-check", "D223", CHECK, WORKER,
-        "reads the closing ledger and evidence copies under results/ci/, which no receipt hashes; no "
-        "experiment record holds it at a receipt commit and at a closed head because the program is new. "
-        "tests/test_closure_step_semantics.py attacks the reader in scratch repositories and reads the "
-        "committed migration artifact in the suite"),
+    row("closure-step-semantics-check", "D223", CHECK, SUITE,
+        "the suite runs the same read-only check on the committed migration artifact; it reads the "
+        "closing ledger under results/ci/, so it is not a receipt-tier member, and the target would "
+        "repeat the suite test",
+        test="tests/test_closure_step_semantics.py::test_committed_w15_migration_distinguishes_the_stopped_early_rows_without_rewriting_closure_evidence"),
     row("closure-step-semantics", "D223", BUILDER, WORKER,
         "writes the machine-readable migration artifact and its Markdown rendering"),
 ]

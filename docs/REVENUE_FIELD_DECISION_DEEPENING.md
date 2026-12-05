@@ -50,7 +50,7 @@ An adoption needs:
 
 ### 2.1 Programs that read a field
 
-Tracked Python files read: 359; that read a field: 23 (`scripts/` 16, `src/` 1, `tests/` 4, `training/` 2). D136 scanned `src`, `scripts`.
+Tracked Python files read: 361; that read a field: 23 (`scripts/` 16, `src/` 1, `tests/` 4, `training/` 2). D136 scanned `src`, `scripts`.
 
 | reader outside what D136 scanned | world.json lines | company.json lines |
 |---|---|---|
@@ -65,7 +65,7 @@ Readers under `src/` or `scripts/` that D136 does not list: none. Readers D136 l
 
 ### 2.2 Prose that names the revenue
 
-Tracked files with suffix `.md`, `.tex`, `.txt`, `.cff` read: 497 (this document and the package directory are not read); with a line that names the revenue: 25.
+Tracked files with suffix `.md`, `.tex`, `.txt`, `.cff` read: 498 (this document and the package directory are not read); with a line that names the revenue: 25.
 
 Prose under `results/ci/` is not in these counts (lane `revenue-field-deepening-census-fix`): the D107 closing order writes its records under this prefix after every lane check has run, and a commit outside it restarts the order; a count of those files could not be current at a closed head. It is still read, by the same expressions and the same renderings (`slot_findings`); a line there that names the revenue, or an amount printed there, fails `check` in both tiers and is listed, and a rebuild does not make it pass. How many such files there are is not stored: it changes with every closing order; `check` prints it for the tree it runs on. Found there by this build: nothing.
 

@@ -238,6 +238,7 @@ TABLE = [
     row("w13-unaggregated-checks", "D210", TOOL, WORKER,
         "an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; "
         "the tiers are the gate, this target is a convenience and is in no gate"),
+    # ---- wave-15 lanes ----
     # D212: the row census of the revenue-field lineage in two tiers
     row("revenue-field-lineage-census-check", "D212", CHECK, SUITE,
         "the suite runs the same function on the committed tree; it scans JSON rows under results/ci/ "
@@ -252,6 +253,15 @@ TABLE = [
         "writes the operator packet, missing-data audit and rehearsal artifacts"),
     row("fp-adjudication-human-package-audit", "D219", TOOL, WORKER,
         "prints the current missing-data audit; depends on the review state and is for the operator"),
+    # D220: the execution package of the revenue-field choice, deepened
+    row("revenue-field-execution-check", "D220", CHECK, SUITE,
+        "the suite runs the same function on the committed tree; the scan opens no file under results/ci/ "
+        "(they are excluded by prefix, as in D205). It is not placed in the receipt tier because it is a "
+        "census of the whole tracked tree: a lane that adds a file pinning a hash of an edited file makes "
+        "the committed report stale, and a receipt of a merged head would then be red for a reason a lane "
+        "check repair commit handles in the suite (`make revenue-field-execution`, seconds)",
+        test="tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now"),
+    row("revenue-field-execution", "D220", BUILDER, WORKER, "writes the report and its document"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",

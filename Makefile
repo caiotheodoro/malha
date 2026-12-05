@@ -61,6 +61,7 @@
         revenue-field-lineage revenue-field-lineage-check revenue-field-lineage-census-check \
         revenue-field-rehearsal revenue-field-rehearsal-check \
         revenue-field-deepening revenue-field-deepening-check revenue-field-deepening-census-check revenue-field-no-adoption revenue-field-adoption-gate \
+        revenue-field-execution revenue-field-execution-check \
         paper-preflight paper-preflight-check \
         writers-audit writers-check \
         h5-depth h5-depth-check h5-depth-chain-check \
@@ -293,6 +294,12 @@ revenue-field-no-adoption:  ## D197: execute the decision in force on this tree 
 
 revenue-field-adoption-gate:  ## D197: exits 2 by design until an adoption is decided by the owner in a later entry; not part of validate
 	@uv run python scripts/revenue_field_decision_deepening.py adoption-gate
+
+revenue-field-execution:  ## lane revenue-field-owner-decision-package-deepening (D220): rebuild results/revenue_field_execution/execution.json and docs/REVENUE_FIELD_EXECUTION_DEEPENING.md (the exact freshness closure of the files the D136 draft edits, the rollback rehearsal of each option's patches on scratch copies, the sensitivity of the unresolved H5 wording, and the implementation transcripts; seconds, one process; no pool, no API, no network, nothing rebuilt, nothing decided)
+	@uv run python scripts/revenue_field_execution_deepening.py build
+
+revenue-field-execution-check:  ## same build; write nothing; fail unless the committed report and document are what the script writes now, no draft file is applied and the decision in force on this tree is no adoption
+	@uv run python scripts/revenue_field_execution_deepening.py check
 
 coverage-design-check:  ## D094: fail unless results/v3_design/coverage_sweep.json is what the script writes now
 	uv run python scripts/v3_coverage_design.py build --check --workers $${WORKERS:-4}

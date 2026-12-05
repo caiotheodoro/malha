@@ -230,6 +230,15 @@ TABLE = [
     row("w13-unaggregated-checks", "D210", TOOL, WORKER,
         "an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; "
         "the tiers are the gate, this target is a convenience and is in no gate"),
+    # D212: the human adjudication operator package
+    row("fp-adjudication-human-package-verify", "D212", CHECK, RECEIPT,
+        "read-only, seconds: the committed packet, missing-data audit and rehearsal renderings agree; no scratch walk"),
+    row("fp-adjudication-human-package-check", "D212", CHECK, WORKER,
+        "repeats the synthetic rehearsal and compares bytes (tens of seconds); the verify target is the tier member"),
+    row("fp-adjudication-human-package", "D212", BUILDER, WORKER,
+        "writes the operator packet, missing-data audit and rehearsal artifacts"),
+    row("fp-adjudication-human-package-audit", "D212", TOOL, WORKER,
+        "prints the current missing-data audit; depends on the review state and is for the operator"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",

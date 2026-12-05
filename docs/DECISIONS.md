@@ -15972,3 +15972,80 @@ the archive commit makes wave 13 the open wave again (D190's clause).
 Reverting the re-run rule makes `final_head_evidence.py` refuse the wave-13
 run again, and D157 then lets wave 13 not be archived. Any reversal changes
 files outside `results/ci/` and so restarts the D107 order.
+
+## D212 (wave-15 lane `fp-adjudication-human-package-deepening`) — POST HOC: the human false-positive adjudication has an exact operator packet using the guarded D208 tools, a read-only missing-data audit, and synthetic import, reveal and rollback rehearsals; no person or model judged anything and nothing is decided (2026-12-05)
+
+Post-freeze entry, exploratory. No frozen file is edited: nothing under
+`src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `taxonomy.json`, `AGENTS.md`,
+no episode row, no sealed result input and no earlier entry of this file. No
+file of `fp_protocol.INSTRUMENT_FILES`, no issued file and no file of D116,
+D163, D172, D181, D196 or D208 is edited, and nothing under `results/v22/`
+changes. No episode was run or rescored and no reported number changes. No
+person and no model judged anything; every filled cell of the rehearsal was a
+placeholder in a temporary directory. Numbers are not repeated here;
+`results/v22_fp_adjudication_human_package/` holds them. The number is the
+lane's; the integration may renumber it.
+
+- **What was open.** The wave-14 verifier preserved the owner item "human
+  false-positive adjudication" by design. D208 had repaired the tool gaps and
+  rehearsed them, but the operator still had to assemble the real sequence from
+  several entries: the older runbook still names the unguarded closure, the
+  exact rollback order was distributed across rehearsals, and no read-only
+  audit said which human inputs or returned-file fields were missing. This
+  entry deepens readiness; it does not start the review and cannot supply the
+  missing person.
+- **What is added.** `scripts/fp_adjudication_human_package.py` writes
+  `results/v22_fp_adjudication_human_package/`. `OPERATOR_PACKET.md` and
+  `.json` give the exact commands in order: owner decision and preflight,
+  intake, lock, worksheet, blind issue and audit, returned-file audit,
+  guarded dry-run and real import, withdrawal, the late-file take-back of
+  D208, the ordinary reversal of D181, reconciliation check, guarded audit
+  and closure, review-trail seal, adjudication seal, verification, reveal
+  and estimate. The packet names the older unguarded closure/import only to
+  forbid their direct use. `MISSING_DATA_AUDIT.json` and `.md` hash rather
+  than read any human file and report what is absent now; `audit-data`
+  compares a returned CSV with the issued sheet and reports line and
+  adjudication order for missing required fields without copying an answered
+  value. `PACKAGE_REHEARSAL.json` and `.md` walk synthetic complete, partial
+  and all-empty returns, a pre-closure reveal refusal, an ordinary rollback,
+  a withdrawal, a rehearsed late import through the older unguarded importer
+  labelled as the mistake, its D208 take-back, closure, verification and
+  reveal. The rehearsal records counts and booleans, no placeholder code and
+  no item id.
+- **What changes for a caller.** New make targets are
+  `fp-adjudication-human-package`, `-check`, `-verify` and `-audit`. The
+  verify target is read-only and is a receipt-tier row of D202; the byte-for-byte
+  rebuild remains worker-only because it repeats the scratch rehearsal. The
+  audit target prints the current missing-data audit and writes nothing.
+- **What is not repaired, and why.** `OWNER_RUNBOOK.md` of D172 still names
+  the closure of D116 because that file and the tools it belongs to are not
+  edited; the exact packet of this entry is the operator-facing correction.
+  The unguarded entry points still behave as D196 and D208 record when
+  called directly. A review already closed over a gap is not repaired.
+  `audit-data` does not decide whether an intentionally partial return is
+  acceptable; the adjudicator and owner do. It does not print a verdict, an
+  item id or the content of an answered cell.
+- **Limits of this entry.** The missing-data audit is of the tree when it is
+  generated: once an owner decision or human file exists it must be generated
+  again, and the verify target says so. It hashes human files and cannot prove
+  that a person wrote them. The rehearsal uses the placeholder raters and the
+  placeholder adjudication draw of the earlier entries; it is evidence about
+  the tools, not about the prevalence of any defect or about what a human will
+  find. The preflight rows are read from the committed machine-side records,
+  not a new reproduction of the scan packets. The direct unguarded import in
+  one rehearsal row is a synthetic negative control, not an instruction.
+- **Left to the integration.** The number of this entry. `make validate` and
+  the whole suite were not run in the lane. The lane ran its own test file,
+  the lane-check table's static gate, the byte-for-byte package check, the
+  read-only verify target and `ruff` on the files it touched. Other records
+  that count tracked files or rebuild broad wave artifacts were not rebuilt.
+
+Reversal clause: delete `scripts/fp_adjudication_human_package.py`,
+`tests/test_v22_fp_adjudication_human_package.py`,
+`results/v22_fp_adjudication_human_package/`,
+`docs/W15_FP_ADJUDICATION_HUMAN_PACKAGE_REPORT.md`, the four
+`fp-adjudication-human-package*` Makefile targets, and the D212 rows of
+`scripts/lane_check_tier.py`; rerun `make lane-check-tier-build` and restore
+`docs/LANE_CHECK_TIER.md` and `results/lane_check_tier/PROBE.json` to what
+that writes. Nothing else reads them. No review file written by a person is
+part of this entry; if one exists later it is outside this reversal.

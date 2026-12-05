@@ -42,6 +42,7 @@
         fp-adjudication-rehearsal fp-adjudication-rehearsal-check fp-adjudication-rehearsal-verify fp-adjudication-rehearsal-commands \
         fp-adjudication-absence fp-adjudication-absence-check fp-adjudication-absence-verify fp-adjudication-absence-commands \
         fp-adjudication-guard fp-adjudication-guard-check fp-adjudication-guard-verify fp-adjudication-guard-commands fp-close-audit \
+        fp-adjudication-human-package fp-adjudication-human-package-check fp-adjudication-human-package-verify fp-adjudication-human-package-audit \
         seed521-design seed521-design-check \
         coverage-design coverage-design-check \
         seed521-overlay seed521-overlay-check seed521-overlay-world \
@@ -976,6 +977,18 @@ fp-adjudication-guard-verify:  ## D208: offline, seconds: the record's rows, eve
 
 fp-adjudication-guard-commands:  ## D208: the walk as commands on a scratch directory with placeholder codes; writes nothing in the repository
 	bash results/v22_fp_adjudication_guard/OWNER_GUARD.sh
+
+fp-adjudication-human-package:  ## D212: write the exact operator packet, the missing-data audit and the synthetic import/reveal/rollback rehearsals
+	uv run python scripts/fp_adjudication_human_package.py
+
+fp-adjudication-human-package-check:  ## D212: the same run; fails unless the committed files are what it produces and every rehearsal row holds
+	uv run python scripts/fp_adjudication_human_package.py --check
+
+fp-adjudication-human-package-verify:  ## D212: offline, seconds: committed artifacts coherent, guarded commands present, no unguarded real-use command
+	uv run python scripts/fp_adjudication_human_package.py verify
+
+fp-adjudication-human-package-audit:  ## D212: read-only audit of which decision, rater, reconciliation and adjudication files are absent now
+	uv run python scripts/fp_adjudication_human_package.py audit-current
 
 fp-status:   ## D082: progress of the hand audit per filed sheet (counts only, no code)
 	uv run python scripts/fp_review.py status

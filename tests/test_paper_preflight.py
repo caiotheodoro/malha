@@ -102,3 +102,34 @@ def test_the_printed_tally_does_not_count_an_observation_as_a_check_that_holds()
     m = _load()
     rows = [{"status": "pass"}, {"status": "note"}, {"status": "note"}, {"status": "FAIL"}]
     assert m.tally(rows) == "1 pass, 1 fail, 2 observations that gate nothing"
+
+
+def test_copy_ready_arxiv_abstract_field_is_exact_and_measured():
+    m = _load()
+    text = m.ABSTRACT_FIELD.read_text()
+    abstract = m.citation_abstract()
+    assert text == abstract + "\n"
+    assert 0 < len(abstract) <= m.ARXIV_ABSTRACT_LIMIT
+    c = m.Checks()
+    m.check_metadata(c, m.uncommented(m.TEX.read_text()))
+    row = next(r for r in c.rows if "ABSTRACT_FIELD.txt" in r["check"])
+    assert row["status"] == "pass"
+    assert row["detail"]["characters_exact"] == len(abstract)
+
+
+def test_copy_ready_arxiv_abstract_field_missing_is_a_failure(tmp_path, monkeypatch):
+    m = _load()
+    monkeypatch.setattr(m, "ABSTRACT_FIELD", tmp_path / "ABSENT.txt")
+    c = m.Checks()
+    m.check_metadata(c, m.uncommented(m.TEX.read_text()))
+    row = next(r for r in c.rows if "ABSTRACT_FIELD.txt" in r["check"])
+    assert row["status"] == "FAIL"
+    assert row["detail"]["file_present"] is False
+
+
+def test_static_preflight_has_a_passing_v1_rederivation_row():
+    m = _load()
+    c = m.Checks()
+    m.static(c)
+    row = next(r for r in c.rows if "five v1 tables" in r["check"])
+    assert row["status"] == "pass"

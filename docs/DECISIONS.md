@@ -15972,3 +15972,74 @@ the archive commit makes wave 13 the open wave again (D190's clause).
 Reverting the re-run rule makes `final_head_evidence.py` refuse the wave-13
 run again, and D157 then lets wave 13 not be archived. Any reversal changes
 files outside `results/ci/` and so restarts the D107 order.
+## D212 (wave-15 lane `arxiv-packaging-nongating-repairs`) — POST HOC: the non-gating arXiv packaging gaps are repaired without submission: a copy-ready abstract field is derived exactly from the existing citation metadata, unused generated macro definitions are omitted only inside the staged package under independent recomputation and compile equality, and the legacy v1 tables are byte-for-byte re-derived into `results/v1/`; no result moves (2026-12-05)
+
+Post-freeze entry, post hoc. Nothing was submitted, uploaded, deposited or
+tagged. No file under `src/`, `taxonomy.json`, `CONTRACTS.md`, `AGENTS.md`,
+`PRE-REGISTRATION*` or a sealed result input was edited. No episode was run,
+rerun, dropped or rescored, and no registered point, interval, decision or
+status changes. The v1 rows remain the leak-exposed exploratory measurements
+the paper already says they are.
+
+- **Abstract field.** `paper/arxiv/ABSTRACT_FIELD.txt` is not new abstract
+  wording: it is the existing `CITATION.cff` abstract normalized exactly as
+  `scripts/paper_preflight.py` already reads it, with one trailing newline.
+  The preflight now checks the file byte-for-byte, measures its character
+  count exactly against the arXiv metadata-field limit, and keeps the full
+  paper abstract only as an approximate PDF-extraction observation. Which
+  text the authors put in a future submission form remains their choice;
+  nothing is chosen or submitted here.
+- **Unused generated macros.** The paper's generated macro files remain the
+  complete artifact families in the tree. `scripts/package_arxiv.py` now
+  prunes only unused single-line `\newcommand` definitions in its temporary
+  staging tree. The rewrite fails closed on a macro-file shape it cannot
+  prove inert, retains transitive uses, and never edits `paper/`.
+  `scripts/verify_arxiv_package.py` independently recomputes the expected
+  bytes without importing the packager's helper, records the transformation
+  in `paper/arxiv/MANIFEST.json`, requires zero unused generated definitions
+  in the package, and still compiles the package back to the committed PDF's
+  text and page count. The source tree's unused-family inventory remains a
+  non-gating preflight observation, while the package row is a gate.
+- **v1 tables.** `scripts/build_v1_paper_tables.py` re-derives the five
+  legacy tables from the committed v1 rollouts, the regime re-scoring
+  artifact, the class slice, the qwen base rows, the frozen taxonomy, the
+  frozen loss module and the stable text of D018. It writes byte-identical
+  copies and a derivation manifest under `results/v1/`; it does not edit the
+  paper copies. The post-hoc union row is reconstructed only when every
+  hydrogen episode is in one of the two outcome states the caption states,
+  and fails closed otherwise. The exact reproduction shows that the union
+  interval used a different bootstrap seed from the other paired v1 rows;
+  the manifest records both seeds rather than hiding the inconsistency.
+  `scripts/paper_preflight.py` now runs the derivation check statically.
+- **Limits.** This is packaging and provenance infrastructure, not a new
+  measurement. arXiv's own TeX installation and submission form were not
+  used. The full paper abstract still does not fit the metadata field. The
+  generated macro families still contain unused definitions in the tree by
+  design; only the package omits them. The qwen SFT column rests on D018's
+  recorded zero-findings outcome, not on a newly recovered episode file.
+  The v1 derivation preserves the legacy table bytes exactly, including the
+  exploratory status already printed in the paper.
+- **Checked in the lane, and not.** Focused tests:
+  `tests/test_v1_paper_tables.py`, `tests/test_arxiv_package.py` and
+  `tests/test_paper_preflight.py`; Python syntax compilation of the changed
+  scripts; `scripts/build_v1_paper_tables.py --check`;
+  `scripts/paper_preflight.py --static`; a full
+  `scripts/paper_preflight.py --check` rehearsal, whose only failure was the
+  then-stale committed report; and one full
+  `scripts/verify_arxiv_package.py` rebuild before this entry, which wrote
+  the new manifest after compiling the pruned package with both local TeX
+  engines. After the decision-range macro and PDFs were rebuilt, the same
+  lane-focused checks were run again as the artifacts required. Not run, by
+  the rule of the worker phase: the whole suite, `make validate`, any broad
+  tier, pool reproduction, or a submission action of any kind.
+
+Reversal clause: revert this entry and the lane's commits. In particular,
+remove `paper/arxiv/ABSTRACT_FIELD.txt`, `results/v1/`,
+`scripts/arxiv_macro_prune.py`, `scripts/build_v1_paper_tables.py` and
+`tests/test_v1_paper_tables.py`; restore `scripts/package_arxiv.py`,
+`scripts/verify_arxiv_package.py`, `scripts/paper_preflight.py`,
+`tests/test_arxiv_package.py` and `tests/test_paper_preflight.py`; then
+rebuild the decision-range artifacts, both PDFs, the arXiv manifest and the
+preflight outputs. No result depends on any of these files, and reversing
+them restores the three packaging limitations as observations rather than
+changing a measurement.

@@ -2,7 +2,10 @@
 
 The package holds malha.tex, refs.bib, a pre-built malha.bbl and only the table
 and figure files the source actually reads (commented lines are ignored), so a
-stale or unused generated file cannot ride along. A file the source names but the
+stale or unused generated file cannot ride along. Inside those files, generated
+macro definitions the source cannot use are omitted only in the staged package;
+the independent verifier recomputes that rewrite and compares the compiled PDF
+with the committed paper. A file the source names but the
 tree lacks is fatal: the paper would print a PENDING box. The tarball is
 extracted into an empty directory and compiled there with every engine found
 (pdflatex + bibtex, which is what arXiv runs, and tectonic); a compile that
@@ -28,6 +31,8 @@ import subprocess
 import tarfile
 import tempfile
 from pathlib import Path
+
+import arxiv_macro_prune
 
 REPO = Path(__file__).resolve().parent.parent
 ROOT = REPO / "paper"
@@ -147,6 +152,11 @@ def main(argv=None) -> int:
         for rel in files:
             (stage / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / rel, stage / rel)
+        # Packaging-only, output-invariant cleanup: generated macro files in the
+        # paper are complete families, while the arXiv source carries only the
+        # definitions this source can use.  The independent verifier recomputes
+        # the rewrite and the compile compares the PDF with the committed one.
+        prune_report = arxiv_macro_prune.prune_staged_tree(stage, main=MAIN)
         # the .bbl arXiv will use, built from the staged files only
         if have_pdflatex:
             pdflatex_build(stage, with_bibtex=True)
@@ -192,6 +202,8 @@ def main(argv=None) -> int:
     if not have_pdflatex:
         print(f"NOT verified with pdflatex: {why_not}")
     print(f"left out, not read by {MAIN}: {unused or 'nothing'}")
+    print(f"generated macro definitions in the package: {prune_report['retained']} retained, "
+          f"{prune_report['pruned']} unused omitted")
     return 0
 
 

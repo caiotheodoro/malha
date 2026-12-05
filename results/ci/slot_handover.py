@@ -90,7 +90,10 @@ OK, RED, REFUSED = 0, 1, 2
 HANDOVER = {"w13": {"pushed_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"},
             # the head of hillclimb/w14-integrated-malha as the wave-14 verifier read it;
             # its slot receipts were run on an ancestor and differ under results/ci/ only
-            "w14": {"pushed_head": "fb33f4917dcae57e57dde80903ae62dcb063365a"}}
+            "w14": {"pushed_head": "fb33f4917dcae57e57dde80903ae62dcb063365a"},
+            # the head of hillclimb/w15-integrated-malha as the wave-15 verifier read it;
+            # its slot receipts were run on an ancestor and differ under results/ci/ only
+            "w15": {"pushed_head": "00df87dc626cf1664900e883d12614b96ff67a0e"}}
 # Bundles that were named and are held by no file this lane could read. Typed: the names
 # were listed by this lane with `ls` in the git directories of the two clones on the
 # shared machine, and the directory that held both clones was gone at the next command.

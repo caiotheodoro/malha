@@ -726,13 +726,13 @@ lane-check-tier-probe:  ## D202: run each check target under the audit hook of D
 lane-check-tier-experiment:  ## D202: RECEIPT_COMMIT=<commit the receipts of a closed wave name> CLOSED_HEAD=<that wave's closed head>: run each check target in a scratch clone of each and write which hold at both and which flip; about those commits, never about HEAD; minutes, one process
 	uv run python scripts/lane_check_tier.py experiment --receipt-commit $(RECEIPT_COMMIT) --closed-head $(CLOSED_HEAD) --write $(if $(ONLY),--only $(ONLY),)
 
-lane-check-tier-controls:  ## D202: negative controls on scratch files (order, no early stop, a shut gate that opens, a member that reads the slot, a member the closing writes move, a target with no row, a program changed after its probe, an aggregate as member, the wiring); seconds, no network
+lane-check-tier-controls:  ## D202/D223: negative controls on scratch files (order, no early stop, a shut gate that opens, a member that reads the slot, a member the closing writes move, a target with no row, a program changed after its probe, an aggregate as member, worker-only justification and promotion rules, the wiring); seconds, no network
 	@uv run python scripts/lane_check_tier.py controls
 
-lane-check-tier-build:  ## D202: write results/lane_check_tier/TARGETS_AT_BASE.json from git and docs/LANE_CHECK_TIER.md from the table and the records
+lane-check-tier-build:  ## D202/D223: write results/lane_check_tier/TARGETS_AT_BASE.json from git, results/lane_check_tier/COVERAGE.json and docs/LANE_CHECK_TIER.md from the table and the records
 	@uv run python scripts/lane_check_tier.py build
 
-lane-check-tier-check:  ## D202: the static gate: every target added since the wave-12 head has a row, each tier member fits its tier by the committed probe and experiment records, the tiers are wired into the extended tier and closure-verify, the document is the rendering; runs no member (also in the test suite)
+lane-check-tier-check:  ## D202/D223: the static gate: every target added since the wave-12 head has a row, each tier member fits its tier by the committed probe and experiment records, worker-only rows carry machine-checked justifications, the tiers are wired into the extended tier and closure-verify, the coverage artifact and document are the rendering; runs no member (also in the test suite)
 	@uv run python scripts/lane_check_tier.py --check
 
 slot-transition-check:  ## D190: results/ci/slot_transition/ is what git gives: for each archived wave the commit that added its archive, that each file is the blob of the slot commit there, that the slot was unchanged in its parent and that no record of a later wave was in that tree; waves from wave 11 on must hold, earlier ones are recorded as they are; wave 12 is recomputed as closed by wave 11's order; never about HEAD (also in the test suite)

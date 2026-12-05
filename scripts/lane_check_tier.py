@@ -262,6 +262,14 @@ TABLE = [
         "check repair commit handles in the suite (`make revenue-field-execution`, seconds)",
         test="tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now"),
     row("revenue-field-execution", "D220", BUILDER, WORKER, "writes the report and its document"),
+    # D221: the audit of the wave-14 head
+    row("w14-adversarial-audit-check", "D221", CHECK, WORKER,
+        "reads the stored hosted run, the closing ledger and committed final-head export evidence under "
+        "results/ci/ or derived from it, so no receipt covers it; and no experiment record holds it at a "
+        "receipt commit and at the closed head of one wave: the program did not exist at a closed wave. "
+        "Run by hand at the final head; tests/test_w14_adversarial_audit.py reads the committed record in "
+        "the suite"),
+    row("w14-adversarial-audit", "D221", BUILDER, WORKER, "writes the audit record"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",

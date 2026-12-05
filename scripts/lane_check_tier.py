@@ -261,6 +261,23 @@ TABLE = [
         "writes the operator packet, missing-data audit and rehearsal artifacts"),
     row("fp-adjudication-human-package-audit", "D219", TOOL, WORKER,
         "prints the current missing-data audit; depends on the review state and is for the operator"),
+    # D223: execution automation around the human adjudication package
+    row("fp-adjudication-execution-automation-verify", "D223", CHECK, RECEIPT,
+        "read-only, seconds: the state-dependent artifacts are current and the drill records are coherent; no scratch walk"),
+    row("fp-adjudication-execution-owner-preconditions", "D223", OWNER_GATE, RECEIPT,
+        "read-only, seconds; shut by design while the owner's decision is absent", expect=2),
+    row("fp-adjudication-execution-operator-next", "D223", OWNER_GATE, RECEIPT,
+        "read-only, seconds; shut by design while the review waits on the owner", expect=2),
+    row("fp-adjudication-execution-automation-check", "D223", CHECK, WORKER,
+        "repeats the synthetic CSV and rollback drills and compares bytes (tens of seconds); the verify target is the tier member"),
+    row("fp-adjudication-execution-automation", "D223", BUILDER, WORKER,
+        "writes the automation artifacts and refreshes state-dependent D219 renderings"),
+    row("fp-adjudication-execution-refresh-audit", "D223", TOOL, WORKER,
+        "writes state-dependent generated audit/operator artifacts; depends on the review state and is for the operator"),
+    row("fp-adjudication-execution-validate-csv", "D223", TOOL, WORKER,
+        "needs SHEET=<issued csv> and FILLED=<returned csv>; prints validation only"),
+    row("fp-adjudication-execution-drills", "D223", TOOL, WORKER,
+        "repeats the rollback drill matrix on temporary placeholder codes; prints it and writes nothing"),
     # D220: the execution package of the revenue-field choice, deepened
     row("revenue-field-execution-check", "D220", CHECK, SUITE,
         "the suite runs the same function on the committed tree; the scan opens no file under results/ci/ "
@@ -385,6 +402,12 @@ WORKER_JUSTIFICATIONS = {
     "final-head-transport-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "final-head-transport-scope": {"kind": BUILDER_WRITES},
     "final-head-transport-scope-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
+    "fp-adjudication-execution-automation-check": {"kind": COVERED_STRONG_CHECK,
+                                                    "covered_by": "fp-adjudication-execution-automation-verify"},
+    "fp-adjudication-execution-automation": {"kind": BUILDER_WRITES},
+    "fp-adjudication-execution-refresh-audit": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "fp-adjudication-execution-validate-csv": {"kind": TOOL_NEEDS_ARGUMENT},
+    "fp-adjudication-execution-drills": {"kind": TOOL_OPERATOR_CONVENIENCE},
 }
 
 

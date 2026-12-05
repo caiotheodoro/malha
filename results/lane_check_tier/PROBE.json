@@ -1,5 +1,5 @@
 {
-  "commit": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
+  "commit": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,12 +7,20 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json",
-    "results/ci/final_head_local/REHEARSAL.json",
-    "results/ci/final_head_transport.py",
-    "results/ci/final_head_transport/CLOSURE_SCOPE.md",
-    "results/ci/final_head_transport/observations/6f9c723da3f95358.json",
-    "tests/test_final_head_transport.py"
+    "docs/W16_FP_ADJUDICATION_EXECUTION_AUTOMATION_REPORT.md",
+    "results/v22_fp_adjudication_execution_automation/AUDIT_REGENERATION.json",
+    "results/v22_fp_adjudication_execution_automation/AUDIT_REGENERATION.md",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+    "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+    "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+    "results/v22_fp_adjudication_execution_automation/README.md",
+    "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.json",
+    "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.md",
+    "results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.json",
+    "results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.md",
+    "scripts/fp_adjudication_execution_automation.py",
+    "tests/test_v22_fp_adjudication_execution_automation.py"
   ],
   "rows_probed_at": {
     "final-head-transport-check": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
@@ -20,6 +28,14 @@
     "final-head-transport-pin": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
     "final-head-transport-scope": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
     "final-head-transport-scope-check": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
+    "fp-adjudication-execution-automation": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
+    "fp-adjudication-execution-automation-check": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
+    "fp-adjudication-execution-automation-verify": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
+    "fp-adjudication-execution-drills": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
+    "fp-adjudication-execution-operator-next": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
+    "fp-adjudication-execution-owner-preconditions": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
+    "fp-adjudication-execution-refresh-audit": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
+    "fp-adjudication-execution-validate-csv": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
     "fp-adjudication-guard-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
     "fp-adjudication-human-package-check": "dc30ea24245adbfed706515c726e99eccbc36a60"
   },
@@ -958,6 +974,58 @@
         "results/ci/final_head_transport.py": "8eebe1d12682673e4a95027352beee8a26779169"
       },
       "target": "final-head-transport-scope-check"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_automation.py verify"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_automation.py": "0dd11ad3a2fa971fdd5973513e563960e3ec310f"
+      },
+      "target": "fp-adjudication-execution-automation-verify"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_automation.py owner-preconditions"
+      ],
+      "exit_code": 2,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_automation.py": "0dd11ad3a2fa971fdd5973513e563960e3ec310f"
+      },
+      "target": "fp-adjudication-execution-owner-preconditions"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_automation.py operator-next"
+      ],
+      "exit_code": 2,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_automation.py": "0dd11ad3a2fa971fdd5973513e563960e3ec310f"
+      },
+      "target": "fp-adjudication-execution-operator-next"
+    },
+    {
+      "commands": [
+        "scripts/fp_adjudication_execution_automation.py --check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/fp_adjudication_execution_automation.py": "0dd11ad3a2fa971fdd5973513e563960e3ec310f"
+      },
+      "target": "fp-adjudication-execution-automation-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

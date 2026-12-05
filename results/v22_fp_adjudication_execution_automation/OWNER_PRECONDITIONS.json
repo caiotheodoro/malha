@@ -1,0 +1,75 @@
+{
+ "decision": "D223",
+ "decision_path": "results/v22/fp_audit/execution/OWNER_DECISION.json",
+ "decision_present": false,
+ "decision_problems": [
+  "results/v22/fp_audit/execution/OWNER_DECISION.json is absent"
+ ],
+ "decision_row": {
+  "id": "G8",
+  "ok": false,
+  "problems": [
+   "results/v22/fp_audit/execution/OWNER_DECISION.json is absent"
+  ],
+  "state": "awaiting_owner_decision",
+  "what": "the owner's decision is written and complete"
+ },
+ "decision_valid": false,
+ "evidential_status": "read-only readiness evidence; no verdict and no review data",
+ "exit_code": 2,
+ "generated_by": "scripts/fp_adjudication_execution_automation.py",
+ "kind": "owner_decision_preconditions",
+ "machine_rows": [
+  {
+   "id": "G1",
+   "ok": true,
+   "problems": [],
+   "what": "every issued file is the pinned one"
+  },
+  {
+   "id": "G2",
+   "ok": true,
+   "problems": [],
+   "what": "the committed protocol manifest is of the instrument as it is"
+  },
+  {
+   "id": "G3",
+   "ok": true,
+   "problems": [],
+   "state": "not_started",
+   "what": "the review's files are in a consistent order"
+  },
+  {
+   "id": "G4",
+   "ok": true,
+   "problems": [],
+   "what": "the machine dry run of D137 reads ok"
+  },
+  {
+   "id": "G5",
+   "ok": true,
+   "problems": [],
+   "state": "present",
+   "what": "both rater packets were built with real scan images and verified"
+  },
+  {
+   "id": "G6",
+   "ok": true,
+   "problems": [],
+   "what": "the packets' contents and archives were checked (D144)"
+  },
+  {
+   "id": "G7",
+   "ok": true,
+   "problems": [],
+   "what": "the dry run of the return, the trail and the readings reads ok under this protocol and plan"
+  }
+ ],
+ "machine_rows_ok": true,
+ "operator_reading": "no-go: the owner decision is absent or incomplete",
+ "preflight_reason": "awaiting_owner_decision",
+ "preflight_verdict": "no_go",
+ "review_state": "not_started",
+ "schema": "malha-v22-fp-adjudication-execution-automation-1",
+ "status": "post_hoc"
+}

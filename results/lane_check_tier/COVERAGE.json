@@ -1,14 +1,14 @@
 {
-  "aggregate_or_suite_targets": 25,
+  "aggregate_or_suite_targets": 28,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D223",
   "extends": "D202",
   "placements": {
     "closed_head_tier": 4,
     "existing_gate": 1,
-    "receipt_tier": 15,
+    "receipt_tier": 18,
     "suite": 5,
-    "worker_only": 50
+    "worker_only": 55
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -16,24 +16,24 @@
     "the coverage denominator is targets, not checks: most worker-only rows write or operate artifacts"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 75,
+  "targets": 83,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
       "awaiting_closed_experiment": 6,
-      "builder_writes_artifacts": 16,
-      "covered_strong_check": 2,
+      "builder_writes_artifacts": 17,
+      "covered_strong_check": 3,
       "receipt_blocked_by_results_ci": 1,
       "tool_clone_state": 2,
       "tool_host_or_network": 10,
-      "tool_needs_argument": 5,
-      "tool_operator_convenience": 7,
+      "tool_needs_argument": 6,
+      "tool_operator_convenience": 9,
       "tool_superseded_aggregate": 1
     },
     "by_role": {
-      "builder": 16,
-      "check": 9,
-      "tool": 25
+      "builder": 17,
+      "check": 10,
+      "tool": 28
     },
     "check_rows": [
       {
@@ -75,6 +75,13 @@
         "wanted": "closed_head_tier"
       },
       {
+        "covered_by": "fp-adjudication-execution-automation-verify",
+        "decision": "D223",
+        "kind": "covered_strong_check",
+        "target": "fp-adjudication-execution-automation-check",
+        "wanted": null
+      },
+      {
         "decision": "D221",
         "kind": "awaiting_closed_experiment",
         "target": "w14-adversarial-audit-check",
@@ -93,8 +100,8 @@
         "wanted": "closed_head_tier"
       }
     ],
-    "checks": 9,
-    "non_checks": 41,
-    "total": 50
+    "checks": 10,
+    "non_checks": 45,
+    "total": 55
   }
 }

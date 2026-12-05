@@ -1,0 +1,37 @@
+{
+ "command": "uv run python scripts/fp_adjudication_execution_automation.py refresh-audit",
+ "decision": "D223",
+ "does_not_write": [
+  "a verdict",
+  "a rater file",
+  "an adjudication sheet",
+  "a worksheet",
+  "a closure",
+  "a seal",
+  "a key",
+  "a decision"
+ ],
+ "dry_run_command": "uv run python scripts/fp_adjudication_execution_automation.py refresh-audit --dry-run",
+ "evidential_status": "operator automation specification; no review data",
+ "generated_by": "scripts/fp_adjudication_execution_automation.py",
+ "invariants": [
+  "the synthetic rehearsal is not rerun by refresh-audit",
+  "the committed rehearsal record is read only to re-render dependent prose",
+  "the missing-data audit hashes human files and never copies their contents",
+  "the dry run prints the same path list and changes no byte"
+ ],
+ "kind": "audit_regeneration_specification",
+ "schema": "malha-v22-fp-adjudication-execution-automation-1",
+ "status": "post_hoc",
+ "why": "D219's audit is a snapshot; once owner or human files exist it must be regenerated",
+ "writes": [
+  "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json",
+  "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md",
+  "results/v22_fp_adjudication_human_package/README.md",
+  "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json",
+  "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md",
+  "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json",
+  "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md",
+  "results/v22_fp_adjudication_execution_automation/README.md"
+ ]
+}

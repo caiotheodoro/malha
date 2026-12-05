@@ -1,0 +1,295 @@
+{
+ "decision": "D223",
+ "evidential_status": "synthetic file-shape drills; no human or model judgment",
+ "generated_by": "scripts/fp_adjudication_execution_automation.py",
+ "holds_a_code_or_an_item": false,
+ "kind": "returned_csv_validation_drills",
+ "ok": true,
+ "rows": [
+  {
+   "expected": {
+    "complete": true,
+    "disposition": "complete_ready_for_guarded_dry_run",
+    "malformed": false
+   },
+   "id": "C01_complete",
+   "observed": {
+    "complete": true,
+    "counts": {
+     "answered": 2,
+     "code_outside_codebook": 0,
+     "complete_rows": 2,
+     "missing_verdict": 0,
+     "notes_without_verdict": 0,
+     "verdict_missing_notes": 0
+    },
+    "disposition": "complete_ready_for_guarded_dry_run",
+    "exit_code": 0,
+    "malformed": false,
+    "rows_with_issues": [],
+    "structural_error_count": 0
+   },
+   "ok": true
+  },
+  {
+   "expected": {
+    "complete": false,
+    "disposition": "incomplete_partial_abstention_confirm_it_is_intentional_then_guarded_dry_run",
+    "malformed": false
+   },
+   "id": "C02_partial",
+   "observed": {
+    "complete": false,
+    "counts": {
+     "answered": 1,
+     "code_outside_codebook": 0,
+     "complete_rows": 1,
+     "missing_verdict": 1,
+     "notes_without_verdict": 0,
+     "verdict_missing_notes": 0
+    },
+    "disposition": "incomplete_partial_abstention_confirm_it_is_intentional_then_guarded_dry_run",
+    "exit_code": 2,
+    "malformed": false,
+    "rows_with_issues": [
+     {
+      "adj_order": "2",
+      "csv_line": 3,
+      "malformed": [],
+      "missing": [
+       "resolved_verdict"
+      ]
+     }
+    ],
+    "structural_error_count": 0
+   },
+   "ok": true
+  },
+  {
+   "expected": {
+    "complete": false,
+    "disposition": "all_empty_do_not_import_ask_for_a_corrected_file_or_withdraw",
+    "malformed": false
+   },
+   "id": "C03_all_empty",
+   "observed": {
+    "complete": false,
+    "counts": {
+     "answered": 0,
+     "code_outside_codebook": 0,
+     "complete_rows": 0,
+     "missing_verdict": 2,
+     "notes_without_verdict": 0,
+     "verdict_missing_notes": 0
+    },
+    "disposition": "all_empty_do_not_import_ask_for_a_corrected_file_or_withdraw",
+    "exit_code": 2,
+    "malformed": false,
+    "rows_with_issues": [
+     {
+      "adj_order": "1",
+      "csv_line": 2,
+      "malformed": [],
+      "missing": [
+       "resolved_verdict"
+      ]
+     },
+     {
+      "adj_order": "2",
+      "csv_line": 3,
+      "malformed": [],
+      "missing": [
+       "resolved_verdict"
+      ]
+     }
+    ],
+    "structural_error_count": 0
+   },
+   "ok": true
+  },
+  {
+   "expected": {
+    "disposition": "malformed_return_to_adjudicator_for_correction_do_not_import",
+    "malformed": true
+   },
+   "id": "C04_verdict_without_notes",
+   "observed": {
+    "complete": false,
+    "counts": {
+     "answered": 1,
+     "code_outside_codebook": 0,
+     "complete_rows": 0,
+     "missing_verdict": 1,
+     "notes_without_verdict": 0,
+     "verdict_missing_notes": 1
+    },
+    "disposition": "malformed_return_to_adjudicator_for_correction_do_not_import",
+    "exit_code": 1,
+    "malformed": true,
+    "rows_with_issues": [
+     {
+      "adj_order": "1",
+      "csv_line": 2,
+      "malformed": [
+       "a filled verdict needs resolution_notes"
+      ],
+      "missing": [
+       "resolution_notes"
+      ]
+     },
+     {
+      "adj_order": "2",
+      "csv_line": 3,
+      "malformed": [],
+      "missing": [
+       "resolved_verdict"
+      ]
+     }
+    ],
+    "structural_error_count": 0
+   },
+   "ok": true
+  },
+  {
+   "expected": {
+    "disposition": "malformed_return_to_adjudicator_for_correction_do_not_import",
+    "malformed": true
+   },
+   "id": "C05_notes_without_verdict",
+   "observed": {
+    "complete": false,
+    "counts": {
+     "answered": 0,
+     "code_outside_codebook": 0,
+     "complete_rows": 0,
+     "missing_verdict": 2,
+     "notes_without_verdict": 1,
+     "verdict_missing_notes": 0
+    },
+    "disposition": "malformed_return_to_adjudicator_for_correction_do_not_import",
+    "exit_code": 1,
+    "malformed": true,
+    "rows_with_issues": [
+     {
+      "adj_order": "1",
+      "csv_line": 2,
+      "malformed": [
+       "resolution_notes without a verdict"
+      ],
+      "missing": [
+       "resolved_verdict"
+      ]
+     },
+     {
+      "adj_order": "2",
+      "csv_line": 3,
+      "malformed": [],
+      "missing": [
+       "resolved_verdict"
+      ]
+     }
+    ],
+    "structural_error_count": 0
+   },
+   "ok": true
+  },
+  {
+   "expected": {
+    "disposition": "malformed_return_to_adjudicator_for_correction_do_not_import",
+    "malformed": true
+   },
+   "id": "C06_code_outside_codebook",
+   "observed": {
+    "complete": false,
+    "counts": {
+     "answered": 1,
+     "code_outside_codebook": 1,
+     "complete_rows": 0,
+     "missing_verdict": 1,
+     "notes_without_verdict": 0,
+     "verdict_missing_notes": 0
+    },
+    "disposition": "malformed_return_to_adjudicator_for_correction_do_not_import",
+    "exit_code": 1,
+    "malformed": true,
+    "rows_with_issues": [
+     {
+      "adj_order": "1",
+      "csv_line": 2,
+      "malformed": [
+       "the verdict is outside the codebook"
+      ],
+      "missing": []
+     },
+     {
+      "adj_order": "2",
+      "csv_line": 3,
+      "malformed": [],
+      "missing": [
+       "resolved_verdict"
+      ]
+     }
+    ],
+    "structural_error_count": 0
+   },
+   "ok": true
+  },
+  {
+   "expected": {
+    "disposition": "malformed_return_to_adjudicator_for_correction_do_not_import",
+    "malformed": true,
+    "structural_error_count": 1
+   },
+   "id": "C07_changed_issued_cell",
+   "observed": {
+    "complete": false,
+    "counts": {
+     "answered": 0,
+     "code_outside_codebook": 0,
+     "complete_rows": 0,
+     "missing_verdict": 2,
+     "notes_without_verdict": 0,
+     "verdict_missing_notes": 0
+    },
+    "disposition": "malformed_return_to_adjudicator_for_correction_do_not_import",
+    "exit_code": 1,
+    "malformed": true,
+    "rows_with_issues": [
+     {
+      "adj_order": "1",
+      "csv_line": 2,
+      "malformed": [],
+      "missing": [
+       "resolved_verdict"
+      ]
+     },
+     {
+      "adj_order": "2",
+      "csv_line": 3,
+      "malformed": [],
+      "missing": [
+       "resolved_verdict"
+      ]
+     }
+    ],
+    "structural_error_count": 1
+   },
+   "ok": true
+  },
+  {
+   "expected": {
+    "malformed": true
+   },
+   "id": "C08_short_row",
+   "observed": {
+    "disposition": "malformed_return_to_adjudicator_for_correction_do_not_import",
+    "malformed": true,
+    "rows_with_issues": [],
+    "structural_error_count": 1
+   },
+   "ok": true
+  }
+ ],
+ "schema": "malha-v22-fp-adjudication-execution-automation-1",
+ "status": "post_hoc"
+}

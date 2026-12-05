@@ -16898,3 +16898,70 @@ the archive commit makes wave 14 the open wave again (D190's clause).
 Reverting the frozen-base advance makes the formal frozen gate stale again
 without finding a frozen-file difference. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D223 — stopped-early local-receipt closure rows made machine-distinguishable from completed red rows without rewriting the append-only ledger (2026-12-05)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes. Nothing
+was tagged, uploaded, submitted or opened as a pull request. This entry is a
+post-hoc repair of closure evidence semantics, not a result measurement.
+
+- **Finding repaired.** The wave-15 independent verifier's non-blocking
+  finding 3: the stopped-early `local_receipt` rows of
+  `results/ci/walks/w15.jsonl` were bare `step_failed` rows with exit codes,
+  so a reader of the ledger alone could mistake them for completed red
+  validation runs. The integration report explained the stopping in prose;
+  the row did not carry the distinction in a machine-readable form.
+- **Explanatory row field.** `results/ci/closure_fixedpoint.py` now writes
+  `completion_evidence` into new `step_failed` rows. The value is derived
+  from the bytes the failed command left in the slot, not from the bare event
+  or exit code: `red_receipt_evidence` only when a local receipt left as
+  evidence reads as red; `receipt_evidence_not_read_red`,
+  `unparseable_receipt_evidence` or `no_receipt_evidence` when the evidence
+  does not carry that positive reading; `not_a_receipt_step` outside the
+  local-receipt step. `no_receipt_evidence` is deliberately narrower than a
+  claim that the command was stopped: it means the row names no differing
+  local-receipt bytes. The outcome renderer prints the field only for rows
+  that carry it, so a ledger written before the field existed renders to the
+  same historical outcome bytes.
+- **Migration, not rewrite.** Neither the wave-15 ledger nor its hash-named
+  closing outcome is edited. `scripts/closure_step_semantics.py` migrates
+  legacy rows in memory by the same evidence rule and writes
+  `results/closure_semantics/w15_step_failed_semantics.json` and its Markdown
+  rendering. In that reading the stopped-early wave-15 rows are
+  `no_receipt_evidence`, `positive_completed_red_evidence: false` and
+  `compatible_but_not_proven` for a stopped or interrupted cause. A completed
+  red row is distinguished by positive red receipt bytes, never by the event
+  name, exit code, or a hand-written claim.
+- **Reader controls.** When evidence bytes are committed, the reader
+  recomputes a row's own `completion_evidence` field and a contradiction is a
+  problem. When bytes are unavailable, the row's claim is marked
+  unrecomputable and is not positive evidence. Missing, replaced, ambiguous,
+  malformed or out-of-enum evidence is a failure, not a silent fallback.
+  `make closure-step-semantics-check` compares both committed artifacts with
+  a fresh rendering. `tests/test_closure_step_semantics.py` attacks the
+  reader with fabricated red claims, unavailable bytes, removed and replaced
+  copies, tampered positive flags, false migration-rewrite claims and bad
+  counts; `tests/test_closure_fixedpoint.py` holds the new row field on both
+  receipt and non-receipt steps and on a local command that stops before
+  receipt evidence exists.
+- **Placement.** `closure-step-semantics-check` is worker-only in
+  `scripts/lane_check_tier.py`: it reads the closing ledger and evidence
+  under `results/ci/`, which no receipt hashes, and there is no experiment
+  record of the new program at a receipt commit and a closed head. This is a
+  placement limitation, not a claim of receipt-tier coverage.
+- **What this does not show.** It does not prove why either historical
+  command stopped, reconstruct output that was not stored, convert the rows
+  into receipts, or change any verdict of the wave-15 closing run. It does
+  not make a bare legacy row positive evidence of completion. It also does
+  not protect a reader who ignores the migration artifact and reads only the
+  historical outcome file; that file is preserved byte-for-byte because it is
+  closure evidence.
+
+Reversal clause: revert the commits of this entry. New `step_failed` rows
+return to bare exit-code rows, the migration artifacts and reader are
+removed, and the wave-15 ledger and outcome remain as they were. Reverting
+does not rewrite the append-only ledger and does not move any registered or
+sealed result.

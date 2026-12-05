@@ -99,6 +99,17 @@ hosted run at the pushed head that completed with `failure`, `timed_out` or
 `startup_failure` is recorded by its run id; a run that is pending only blocks. A
 repeated call that finds the same failure with the same bytes adds no row.
 
+Since D223 a row also carries `completion_evidence`, derived from the bytes the failed
+command left rather than from the exit code. `red_receipt_evidence` is the only value
+that is positive evidence of a completed red validation run. In particular
+`no_receipt_evidence` means the row names no differing local-receipt bytes; it is
+compatible with a stopped or interrupted command, and also with other causes, so it is
+not a claim about why the command stopped. Rows written before the field existed are
+not rewritten. `make closure-step-semantics-check` reads them through the additive
+migration artifact `results/closure_semantics/w15_step_failed_semantics.json`; rows
+that carry the field are explained in the outcome rendering, while legacy rows keep
+their historical outcome bytes.
+
 Limits. The hosted jobs' own receipts of a red run are not fetched (`make ci-fetch`
 stores green ones only); the row holds the run ids. A copy above 2 MB is recorded by
 hash and not copied. The ledger carries no clock time; rows are in the order of events.

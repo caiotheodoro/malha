@@ -39,7 +39,11 @@ run on; a receipt the failed command left in the slot is copied, byte for byte, 
 `results/ci/walks/<wave>/walk-<n>/failed-<step>/` and committed there as failed
 evidence. It is never committed in the slot, and nothing is reverted. A hosted run at
 the pushed head that completed without success is recorded the same way, by its run
-ids. The ledger carries no clock time; rows are a function of git and of the files.
+ids. From wave 16 a row also carries `completion_evidence`: what the bytes the command left
+say about completion, so a stopped or otherwise incomplete local receipt run is not read as
+a completed red validation run from the bare event. Rows written before the field existed are
+not rewritten; scripts/closure_step_semantics.py migrates them by the same evidence rule.
+The ledger carries no clock time; rows are a function of git and of the files.
 
 **One pushed-head entry.** The entry is derived, not typed: the commit origin holds
 after step 3, required to be an ancestor of HEAD with HEAD's contents outside
@@ -191,6 +195,12 @@ OWN = ("guards", "ledger", "report", "walk", "pushed_head_entry", "entry_pushed"
 REFUSE_ONLY = ("guards", "ledger", "report")
 BEFORE_WALK = (*REFUSE_ONLY, "walk")  # a call that stops here has not entered a walk
 STOP_KINDS = ("refused", "not_holding_after_run", "interrupted")
+# What a `step_failed` row observed about completion. The row is written from the files the
+# command left, not from the mere fact that the command exited non-zero. Rows written before
+# this field existed have neither key nor value; closure_step_semantics.py migrates them by
+# the same rule instead of rewriting the ledger.
+COMPLETION_EVIDENCE = ("not_a_receipt_step", "red_receipt_evidence", "receipt_evidence_not_read_red",
+                       "unparseable_receipt_evidence", "no_receipt_evidence")
 EVENTS = ("walk_open", "step_failed", "call_stopped", "pushed_head_entry", "receipts_closed",
           "lease_taken_over")
 JOURNAL = "closure-fixedpoint.call.json"
@@ -367,6 +377,48 @@ def canonical(row: dict) -> str:
     return json.dumps(row, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
 
+def receipt_read_red(obj: dict) -> bool:
+    """Positive evidence that a validation receipt is red. Missing or green fields are not it."""
+    return bool(obj.get("all_steps_passed") is False or obj.get("failing_tests")
+                or obj.get("steps_not_passed"))
+
+
+def completion_evidence(step: str, left: dict[str, bytes]) -> str:
+    """The completion evidence of a failed command, from the bytes it left in the slot.
+
+    `left` maps slot paths to the bytes that differed from HEAD. In particular,
+    `no_receipt_evidence` does not say that no receipt existed; it says that the failed
+    command left no local-receipt evidence for the ledger to copy. That is enough to stop a
+    reader from treating the row as a completed red run, and not enough to claim why the
+    command stopped.
+    """
+    if step != "local_receipt":
+        return "not_a_receipt_step"
+    raw = left.get(ci.RECEIPT)
+    if raw is None:
+        return "no_receipt_evidence"
+    try:
+        obj = json.loads(raw)
+    except ValueError:
+        return "unparseable_receipt_evidence"
+    if not isinstance(obj, dict):
+        return "unparseable_receipt_evidence"
+    return "red_receipt_evidence" if receipt_read_red(obj) else "receipt_evidence_not_read_red"
+
+
+COMPLETION_TEXT = {
+    "not_a_receipt_step": "not a local-receipt step; receipt-completion evidence does not apply",
+    "red_receipt_evidence": ("a local receipt read as red was left in the slot: positive evidence "
+                             "of a completed red validation run"),
+    "receipt_evidence_not_read_red": ("a local receipt was left in the slot and is not read as red: "
+                                      "no positive evidence of a completed red validation run"),
+    "unparseable_receipt_evidence": ("what was left as the local receipt is not parseable as a receipt: "
+                                     "no positive evidence of a completed red validation run"),
+    "no_receipt_evidence": ("no local receipt differing from HEAD was left in the slot: no positive "
+                            "evidence of a completed red validation run"),
+}
+
+
 def read_ledger(repo: Path, wave: str) -> tuple[list[dict], list[str]]:
     """The rows and why the file is not a ledger. Reads the working tree."""
     p = repo / ledger_path(wave)
@@ -434,10 +486,12 @@ def read_ledger(repo: Path, wave: str) -> tuple[list[dict], list[str]]:
 
 def _failed_row_ok(row: dict) -> bool:
     ev = row.get("evidence")
+    completion_ok = ("completion_evidence" not in row
+                     or row.get("completion_evidence") in COMPLETION_EVIDENCE)
     return (isinstance(row.get("step"), str) and isinstance(row.get("command"), list)
             and all(isinstance(x, str) for x in row["command"]) and isinstance(row.get("exit_code"), int)
             and isinstance(row.get("head"), str) and isinstance(row.get("content_tree_sha256"), str)
-            and isinstance(row.get("hosted_runs"), list) and isinstance(ev, list)
+            and isinstance(row.get("hosted_runs"), list) and isinstance(ev, list) and completion_ok
             and all(isinstance(e, dict) and isinstance(e.get("path"), str)
                     and isinstance(e.get("sha256"), str) and isinstance(e.get("bytes"), int)
                     and (e.get("copy") is None or isinstance(e["copy"], str)) for e in ev))
@@ -704,6 +758,9 @@ def render_outcome(wave: str, rows: list[dict]) -> str:
     for r in fails:
         lines.append(f"- walk {r['walk']}, step `{r['step']}`: `{' '.join(r['command'])}` exited "
                      f"{r['exit_code']} at `{r['head'][:12]}` (contents `{r['content_tree_sha256'][:16]}`).")
+        if r.get("completion_evidence"):
+            lines.append(f"  - completion evidence `{r['completion_evidence']}`: "
+                         f"{COMPLETION_TEXT[r['completion_evidence']]}.")
         for e in r.get("evidence", []):
             where = f"`{e['copy']}`" if e.get("copy") else "not copied (too large)"
             lines.append(f"  - failed evidence: what the command left in `{e['path']}`, {where}, "
@@ -1336,12 +1393,13 @@ def record_failure(repo: Path, s: dict, session: str, step: str, cmd: list[str],
     the bytes left in the slot, the hosted runs): a repeated call that learns nothing adds
     nothing. A failed run that leaves other bytes is another run, and another row."""
     wave, walk = s["wave"], s["walk"]
-    evidence, copies = [], []
+    evidence, copies, left = [], [], {}
     for rel in EVIDENCE.get(step, ()):
         p = repo / rel
         if not p.is_file() or p.read_bytes() == rb.committed(repo, rel):
             continue
         b = p.read_bytes()
+        left[rel] = b
         # content-addressed: a later failed run of the step never overwrites an earlier copy
         copy = (evidence_dir(wave, walk, step) + f"{sha256(b)[:12]}-{Path(rel).name}"
                 if len(b) <= EVIDENCE_MAX_BYTES else None)
@@ -1350,7 +1408,7 @@ def record_failure(repo: Path, s: dict, session: str, step: str, cmd: list[str],
             copies.append((copy, b))
     fields = {"step": step, "command": cmd, "exit_code": rc, "head": s["head"],
               "content_tree_sha256": s["content_tree_sha256"], "evidence": evidence,
-              "hosted_runs": hosted or []}
+              "hosted_runs": hosted or [], "completion_evidence": completion_evidence(step, left)}
     rows, _ = read_ledger(repo, wave)
     same = [r for r in walk_rows(rows, walk) if r["event"] == "step_failed"
             and all(r.get(k) == v for k, v in fields.items() if k != "head")]

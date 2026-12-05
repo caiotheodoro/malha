@@ -270,6 +270,14 @@ TABLE = [
         "Run by hand at the final head; tests/test_w14_adversarial_audit.py reads the committed record in "
         "the suite"),
     row("w14-adversarial-audit", "D221", BUILDER, WORKER, "writes the audit record"),
+    # D223: completion semantics of step_failed closure-ledger rows
+    row("closure-step-semantics-check", "D223", CHECK, WORKER,
+        "reads the closing ledger and evidence copies under results/ci/, which no receipt hashes; no "
+        "experiment record holds it at a receipt commit and at a closed head because the program is new. "
+        "tests/test_closure_step_semantics.py attacks the reader in scratch repositories and reads the "
+        "committed migration artifact in the suite"),
+    row("closure-step-semantics", "D223", BUILDER, WORKER,
+        "writes the machine-readable migration artifact and its Markdown rendering"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",

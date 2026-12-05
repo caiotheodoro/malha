@@ -281,6 +281,7 @@ def test_a_failed_local_run_is_failed_evidence_and_the_next_walk_closes_beside_i
     fail = rows(world)[-1]
     assert (fail["event"], fail["step"], fail["exit_code"], fail["walk"]) == ("step_failed", "local_receipt", 1, 1)
     assert fail["command"] == ["make", "fresh-receipt", "CI_TIER=full"]
+    assert fail["completion_evidence"] == "red_receipt_evidence"
     [ev] = fail["evidence"]
     copy = repo / ev["copy"]
     assert ev["path"] == ci.RECEIPT and ev["copy"].startswith(f"{CI}walks/w15/walk-1/failed-local_receipt/")
@@ -334,6 +335,18 @@ def test_a_failed_local_run_is_failed_evidence_and_the_next_walk_closes_beside_i
     assert ro.check(repo) == [] and checked(world)[0] == fx.OK
 
 
+def test_a_local_receipt_command_that_stops_before_receipt_evidence_is_not_a_completed_red_row(world):
+    world.red.add("make fresh-receipt")                         # exits before writing any slot file
+    rc, out = run(world)
+    assert rc == fx.REFUSED and "walk 1 failed at `local_receipt`" in out
+    fail = rows(world)[-1]
+    assert (fail["event"], fail["step"], fail["evidence"]) == ("step_failed", "local_receipt", [])
+    assert fail["completion_evidence"] == "no_receipt_evidence"
+    text = fx.render_outcome(WAVE, rows(world))
+    assert "completion evidence `no_receipt_evidence`" in text
+    assert "no positive evidence of a completed red validation run" in text
+
+
 def test_a_hosted_run_that_completed_without_success_fails_the_walk_and_a_pending_one_only_blocks(world):
     world.hosted_pending = True
     rc, out = run(world)
@@ -343,6 +356,7 @@ def test_a_hosted_run_that_completed_without_success_fails_the_walk_and_a_pendin
     assert rc == fx.REFUSED and "completed without success (7)" in out and "Waiting will not help" in out
     fail = rows(world)[-1]
     assert fail["event"] == "step_failed" and fail["step"] == "hosted_receipts" and fail["evidence"] == []
+    assert fail["completion_evidence"] == "not_a_receipt_step"
     assert fail["hosted_runs"] == [{"id": 7, "head_sha": world.remote, "conclusion": "failure"}]
     n = len(rows(world))
     rc, out = run(world)                                               # the same red run, read again

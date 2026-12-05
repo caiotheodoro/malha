@@ -67,10 +67,12 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `w13-adversarial-audit-check` | D210 | check | worker_only | 0 | 11 archive, 5 generated_directory | not run | reads the stored hosted run and the attempts under results/ci/, so no receipt covers it; and no experiment record holds it at a receipt commit and at the closed head of one wave: the program did not exist at a closed wave. Run by hand at the final head; tests/test_w13_adversarial_audit.py reads the committed record in the suite |
 | `w13-adversarial-audit` | D210 | builder | worker_only |  | not probed | not run | writes the audit record |
 | `w13-unaggregated-checks` | D210 | tool | worker_only |  | not probed | not run | an aggregate with prerequisites, written by the audit lane before it knew of the two tiers of D202; the tiers are the gate, this target is a convenience and is in no gate |
+| `revenue-field-execution-check` | D212 | check | suite: `tests/test_revenue_field_execution_deepening.py::test_the_committed_files_are_what_the_script_writes_now` | 0 | nothing | not run | the suite runs the same function on the committed tree; the scan opens no file under results/ci/ (they are excluded by prefix, as in D205). It is not placed in the receipt tier because it is a census of the whole tracked tree: a lane that adds a file pinning a hash of an edited file makes the committed report stale, and a receipt of a merged head would then be red for a reason a lane check repair commit handles in the suite (`make revenue-field-execution`, seconds) |
+| `revenue-field-execution` | D212 | builder | worker_only |  | not probed | not run | writes the report and its document |
 
 ## The records
 
-- `results/lane_check_tier/PROBE.json`: probed at `572a1f82e760`; 11 of 26 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `fb33f4917dca`; 11 of 27 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 
 ## What the gate holds (`make lane-check-tier-check`, also in the suite)

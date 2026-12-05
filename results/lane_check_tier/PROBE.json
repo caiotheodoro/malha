@@ -1,5 +1,5 @@
 {
-  "commit": "572a1f82e760bcb44c382dadf8f9ce9c06933316",
+  "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -7,9 +7,14 @@
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
   "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "results/revenue_field_deepening/deepening.json"
+    "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
+    "results/revenue_field_execution/",
+    "scripts/revenue_field_execution_deepening.py",
+    "tests/test_revenue_field_execution_deepening.py"
   ],
+  "rows_probed_at": {
+    "revenue-field-execution-check": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+  },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
     {
@@ -606,6 +611,19 @@
         "scripts/w13_adversarial_audit.py": "7f0467d797e26704c180d27a4830104a4e330e7d"
       },
       "target": "w13-adversarial-audit-check"
+    },
+    {
+      "commands": [
+        "scripts/revenue_field_execution_deepening.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/revenue_field_execution_deepening.py": "24a85fa976c948bd23845dfe519294a2596d0240"
+      },
+      "target": "revenue-field-execution-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

@@ -1,0 +1,350 @@
+{
+ "what": "every validation step run separately at one commit; see scripts/ci_validate.py",
+ "decision": "D080",
+ "tier": "full",
+ "commit": "45e6172f021afe4f7e38e08a12635062d38ea728",
+ "content_tree_sha256": "1e92998e5eaf09203e9a13a4d31183a36a160fcee9c35d3578b622b87e3133e3",
+ "content_tree_excludes": "results/ci/",
+ "tree_clean_before": true,
+ "tree_clean_after": true,
+ "changed_by_validation": [],
+ "runner": "local",
+ "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+ "cpu_count": 8,
+ "tmpdir": "private to this run (--tmpdir)",
+ "omp_thread_limit": null,
+ "tools": {
+  "uv": "uv 0.13.10 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.12.16",
+  "tesseract": "tesseract 5.5.5",
+  "pdflatex": "pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)",
+  "tectonic": "tectonic 0.15.0Tectonic 0.15.0"
+ },
+ "frozen_base": {
+  "ref": "hillclimb/w15-integrated-malha",
+  "commit": "00df87dc626cf1664900e883d12614b96ff67a0e",
+  "role": "previous_integrated_head",
+  "source": "results/provenance/frozen_bases.json",
+  "source_sha256": "06646cc43bfd39c2041cc627ebac02c8f54507c21b669c32a6501336999c9741",
+  "chain": [
+   {
+    "ref": "v22-exploratory-snapshot",
+    "wave": null,
+    "commit": "a2895a5a8d86ccd5c31f25150dc505c08bf1b916"
+   },
+   {
+    "ref": "hillclimb/w1-integrated-malha",
+    "wave": 1,
+    "commit": "3b2df2f7225ff9fdfdcab2ee9b226ca0f9f42f3d"
+   },
+   {
+    "ref": "hillclimb/w2-integrated-malha",
+    "wave": 2,
+    "commit": "228bb9ba1f6188eb448eed162196e152d4835141"
+   },
+   {
+    "ref": "hillclimb/w3-integrated-malha",
+    "wave": 3,
+    "commit": "556a5f2300a080e75dabcd0ddef6829dfb1ccc2b"
+   },
+   {
+    "ref": "hillclimb/w4-integrated-malha",
+    "wave": 4,
+    "commit": "ea90a7094d9b4981d3ffcbb61bf4dd628ba92110"
+   },
+   {
+    "ref": "hillclimb/w5-integrated-malha",
+    "wave": 5,
+    "commit": "63b2218015b03542151aa6bbfb99f6e7f34398f3"
+   },
+   {
+    "ref": "hillclimb/w6-integrated-malha",
+    "wave": 6,
+    "commit": "771203d0e14e71ac3329ca29db19bd8dd5f75b2d"
+   },
+   {
+    "ref": "hillclimb/w7-integrated-malha",
+    "wave": 7,
+    "commit": "89d2064ef14a4e49a0b0cb8aba317fd4a4b9fe0a"
+   },
+   {
+    "ref": "hillclimb/w8-integrated-malha",
+    "wave": 8,
+    "commit": "105bd1d23a34f2f1c70e3432e164fea6f81a737d"
+   },
+   {
+    "ref": "hillclimb/w9-integrated-malha",
+    "wave": 9,
+    "commit": "5cb5770d2aeb0003cd34e9c4257e9428d1a2300d"
+   },
+   {
+    "ref": "hillclimb/w10-integrated-malha",
+    "wave": 10,
+    "commit": "4a2db80b694dd805957937721182a8b0f09c7719"
+   },
+   {
+    "ref": "hillclimb/w11-integrated-malha",
+    "wave": 11,
+    "commit": "bdb6ac6ef2b273ad3c5ab32e63bef57b4aecd80c"
+   },
+   {
+    "ref": "hillclimb/w12-integrated-malha",
+    "wave": 12,
+    "commit": "62cec51bc672fddd502334ccdcef64a147e90898"
+   },
+   {
+    "ref": "hillclimb/w13-integrated-malha",
+    "wave": 13,
+    "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"
+   },
+   {
+    "ref": "hillclimb/w14-integrated-malha",
+    "wave": 14,
+    "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a"
+   },
+   {
+    "ref": "hillclimb/w15-integrated-malha",
+    "wave": 15,
+    "commit": "00df87dc626cf1664900e883d12614b96ff67a0e"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": "lint",
+   "command": "make lint",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "test",
+   "command": "uv run pytest --junitxml=results/generated/ci/logs/junit.xml",
+   "status": "failed",
+   "exit_code": 1,
+   "seconds": 2489,
+   "log_tail": [
+    "E       AssertionError: assert ['the pins, s...port records'] == []",
+    "E         ",
+    "E         Left contains one more item: 'the pins, searched again now, are not what the report records'",
+    "E         Use -v to get more diff",
+    "",
+    "tests/test_v3x_seed521_owner_readiness.py:39: AssertionError",
+    "=========================== short test summary info ============================",
+    "FAILED tests/test_evidence_atomicity.py::test_the_record_is_what_git_gives_here",
+    "FAILED tests/test_skip_execution_cover.py::test_the_archive_gate_carries_the_cover_and_the_slot_is_not_held_to_it",
+    "FAILED tests/test_skip_reconciliation.py::test_every_skip_site_under_tests_is_declared_with_a_cause_and_no_declared_site_is_gone",
+    "FAILED tests/test_skip_reconciliation.py::test_the_committed_reconciliation_is_the_rendering_and_has_no_problem",
+    "FAILED tests/test_skip_reconciliation.py::test_the_gate_holds_here_slot_included",
+    "FAILED tests/test_skip_reconciliation.py::test_a_stale_or_missing_rendering_fails_the_check",
+    "FAILED tests/test_v3x_seed521_owner_readiness.py::test_check_passes_on_the_committed_files",
+    "7 failed, 2677 passed, 7 skipped in 2487.42s (0:41:27)"
+   ],
+   "tests": {
+    "collected": 2691,
+    "passed": 2677,
+    "failed": [
+     "tests.test_evidence_atomicity::test_the_record_is_what_git_gives_here",
+     "tests.test_skip_execution_cover::test_the_archive_gate_carries_the_cover_and_the_slot_is_not_held_to_it",
+     "tests.test_skip_reconciliation::test_a_stale_or_missing_rendering_fails_the_check",
+     "tests.test_skip_reconciliation::test_every_skip_site_under_tests_is_declared_with_a_cause_and_no_declared_site_is_gone",
+     "tests.test_skip_reconciliation::test_the_committed_reconciliation_is_the_rendering_and_has_no_problem",
+     "tests.test_skip_reconciliation::test_the_gate_holds_here_slot_included",
+     "tests.test_v3x_seed521_owner_readiness::test_check_passes_on_the_committed_files"
+    ],
+    "errors": [],
+    "skipped": [
+     {
+      "test": "tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable",
+      "reason": "the public ref that holds the gate-refused files is not fetched here"
+     },
+     {
+      "test": "tests.test_prereg_v3_execution_pack::test_guarded_push_and_rollback_against_a_scratch_remote",
+      "reason": "the public ref that holds two files of the closure is not fetched here"
+     },
+     {
+      "test": "tests.test_prereg_v3_owner_package::test_postflight_after_a_push_to_a_scratch_remote",
+      "reason": "the public ref that holds two files of the closure is not fetched here"
+     },
+     {
+      "test": "tests.test_prereg_v3_owner_package::test_preflight_is_no_go_without_a_decision_and_go_with_one",
+      "reason": "the public ref that holds two files of the closure is not fetched here"
+     },
+     {
+      "test": "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_set_date_a_tag_already_there_and_a_finding_no_longer_public",
+      "reason": "the public ref that holds two files of the closure is not fetched here"
+     },
+     {
+      "test": "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_source_whose_tag_is_another_object",
+      "reason": "the public ref that holds two files of the closure is not fetched here"
+     },
+     {
+      "test": "tests.test_v22_fp_adjudication_absence::test_nothing_of_d116_d163_d172_or_d181_is_edited",
+      "reason": "the wave-12 integrated head is not in this clone"
+     }
+    ],
+    "messages": {
+     "tests.test_evidence_atomicity::test_the_record_is_what_git_gives_here": "AssertionError: assert ['results/ci/...f the record'] == []\n  \n  Left contains 2 more items, first extra item: 'results/ci/evidence_atomicity/ATOMICITY.json is not what git gives (run `make evidence-atomicity-write`)'\n  Use -v to get more diff",
+     "tests.test_skip_execution_cover::test_the_archive_gate_carries_the_cover_and_the_slot_is_not_held_to_it": "assert ['tests/test_...it skips for'] == []\n  \n  Left contains one more item: 'tests/test_w15_adversarial_audit.py:23: `skipif` in `pytestmark` with the reason \"the audited head is not in this clone\" is not in SITES of scripts/skip_reconciliation.py: declare the cause it skips for'\n  Use -v to get more diff",
+     "tests.test_skip_reconciliation::test_every_skip_site_under_tests_is_declared_with_a_cause_and_no_declared_site_is_gone": "assert ['tests/test_...it skips for'] == []\n  \n  Left contains one more item: 'tests/test_w15_adversarial_audit.py:23: `skipif` in `pytestmark` with the reason \"the audited head is not in this clone\" is not in SITES of scripts/skip_reconciliation.py: declare the cause it skips for'\n  Use -v to get more diff",
+     "tests.test_skip_reconciliation::test_the_committed_reconciliation_is_the_rendering_and_has_no_problem": "AssertionError: results/ci/SKIP_RECONCILIATION.json: run `make skip-reconcile`\nassert '{\\n \"axes\": ...el slot\"\\n}\\n' == '{\\n \"axes\": ...el slot\"\\n}\\n'\n  \n  Skipping 2442 identical leading characters in diff, use -v to show\n    d\": [\n  -   \"00df87dc626cf1664900e883d12614b96ff67a0e\",\n      \"029239cb5d842ed4b3ce1172f6a96c2b0b9735e6\",\n      \"105bd1d23a34f2f1c70e3432e164fea6f81a737d\",\n      \"12d631593b",
+     "tests.test_skip_reconciliation::test_the_gate_holds_here_slot_included": "assert ['tests/test_...-reconcile`)'] == []\n  \n  Left contains 3 more items, first extra item: 'tests/test_w15_adversarial_audit.py:23: `skipif` in `pytestmark` with the reason \"the audited head is not in this clone\" is not in SITES of scripts/skip_reconciliation.py: declare the cause it skips for'\n  Use -v to get more diff",
+     "tests.test_skip_reconciliation::test_a_stale_or_missing_rendering_fails_the_check": "assert (3 == 2)\n +  where 3 = len(['tests/test_w15_adversarial_audit.py:23: `skipif` in `pytestmark` with the reason \"the audited head is not in this cl...oncile`)', 'results/ci/SKIP_RECONCILIATION.md: not the rendering of the archived receipts (run `make skip-reconcile`)'])",
+     "tests.test_v3x_seed521_owner_readiness::test_check_passes_on_the_committed_files": "AssertionError: assert ['the pins, s...port records'] == []\n  \n  Left contains one more item: 'the pins, searched again now, are not what the report records'\n  Use -v to get more diff"
+    }
+   }
+  },
+  {
+   "step": "privacy_gate",
+   "command": "make privacy-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 35
+  },
+  {
+   "step": "provenance_gate",
+   "command": "make provenance-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 32
+  },
+  {
+   "step": "frozen_gate",
+   "command": "make frozen-gate",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 3
+  },
+  {
+   "step": "repro_v22",
+   "command": "make repro-v22",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 728
+  },
+  {
+   "step": "repro_pool_sample",
+   "command": "make repro-pool",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 36
+  },
+  {
+   "step": "export_check",
+   "command": "make export-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 38
+  },
+  {
+   "step": "realism_check",
+   "command": "make realism-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 235
+  },
+  {
+   "step": "missing_cells_plan_check",
+   "command": "uv run python scripts/v22_missing_cells.py plan --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "missing_cells_backtest_check",
+   "command": "uv run python scripts/v22_missing_cells_backtest.py --check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 0
+  },
+  {
+   "step": "ci_final_head_check",
+   "command": "make ci-final-head-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 1
+  },
+  {
+   "step": "lane_check_tier",
+   "command": "make lane-check-tier",
+   "status": "failed",
+   "exit_code": 2,
+   "seconds": 63,
+   "log_tail": [
+    "  \"REASON=adjudicator_did_not_return   # or adjudicator_declined, adjudicator_unavailable\",",
+    "  \"SHEET=\\\"results/v22/fp_audit/reconciliation/${A}__${B}.adjudication.${ADJ}.sheet.csv\\\"\"",
+    " ],",
+    " \"stage\": \"O01\",",
+    " \"supersedes\": \"the command list of D172 owner-next only where that list predates the guarded D208 closure/import; the stage reading itself is unchanged\",",
+    " \"waits_on\": \"owner\",",
+    " \"what\": \"the owner has not decided\"",
+    "}",
+    "fp adjudication operator-next: O01 (waits on owner)",
+    "lane check tier: ok     `make fp-adjudication-execution-operator-next` exit 2, expected 2 (shut by design)",
+    "seed521-decision-consequence-check: 0 problem(s)",
+    "lane check tier: ok     `make seed521-decision-consequence-check` exit 0, expected 0",
+    "lane check tier: receipt: RED at 45e6172f021a: 1 of 19 members: seed521-owner-readiness-check",
+    "make[2]: *** [Makefile:743: lane-check-tier] Error 1",
+    "make[2]: Leaving directory '<repo>'"
+   ]
+  },
+  {
+   "step": "arxiv_check",
+   "command": "make arxiv-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 38
+  },
+  {
+   "step": "paper_preflight_check",
+   "command": "make paper-preflight-check",
+   "status": "passed",
+   "exit_code": 0,
+   "seconds": 6
+  }
+ ],
+ "failing_tests": [
+  "tests.test_evidence_atomicity::test_the_record_is_what_git_gives_here",
+  "tests.test_skip_execution_cover::test_the_archive_gate_carries_the_cover_and_the_slot_is_not_held_to_it",
+  "tests.test_skip_reconciliation::test_a_stale_or_missing_rendering_fails_the_check",
+  "tests.test_skip_reconciliation::test_every_skip_site_under_tests_is_declared_with_a_cause_and_no_declared_site_is_gone",
+  "tests.test_skip_reconciliation::test_the_committed_reconciliation_is_the_rendering_and_has_no_problem",
+  "tests.test_skip_reconciliation::test_the_gate_holds_here_slot_included",
+  "tests.test_v3x_seed521_owner_readiness::test_check_passes_on_the_committed_files"
+ ],
+ "skipped_tests": [
+  {
+   "test": "tests.test_prereg_v3_closure::test_dropping_a_finding_is_caught_when_the_file_is_resolvable",
+   "reason": "the public ref that holds the gate-refused files is not fetched here"
+  },
+  {
+   "test": "tests.test_prereg_v3_execution_pack::test_guarded_push_and_rollback_against_a_scratch_remote",
+   "reason": "the public ref that holds two files of the closure is not fetched here"
+  },
+  {
+   "test": "tests.test_prereg_v3_owner_package::test_postflight_after_a_push_to_a_scratch_remote",
+   "reason": "the public ref that holds two files of the closure is not fetched here"
+  },
+  {
+   "test": "tests.test_prereg_v3_owner_package::test_preflight_is_no_go_without_a_decision_and_go_with_one",
+   "reason": "the public ref that holds two files of the closure is not fetched here"
+  },
+  {
+   "test": "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_set_date_a_tag_already_there_and_a_finding_no_longer_public",
+   "reason": "the public ref that holds two files of the closure is not fetched here"
+  },
+  {
+   "test": "tests.test_prereg_v3_owner_package::test_preflight_refuses_a_source_whose_tag_is_another_object",
+   "reason": "the public ref that holds two files of the closure is not fetched here"
+  },
+  {
+   "test": "tests.test_v22_fp_adjudication_absence::test_nothing_of_d116_d163_d172_or_d181_is_edited",
+   "reason": "the wave-12 integrated head is not in this clone"
+  }
+ ],
+ "steps_not_passed": [
+  "test",
+  "lane_check_tier"
+ ],
+ "all_steps_passed": false
+}

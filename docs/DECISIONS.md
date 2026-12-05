@@ -16374,3 +16374,84 @@ the status fields added to `scripts/repro_pool_env.py`, the D212 rows and probe
 rendering of the lane-check table, and the D212 tests and runbook text; restore
 those files from the wave-14 integrated head. Nothing registered depends on
 any of them, and the D201 historical receipt remains as it was.
+
+## D217 (wave-15 lane `wave14-slot-final-head-archival-design`) — POST HOC: the hand-over of the wave-14 slot and final-head rows is prepared and rehearsed, the exported rows already carried under refs are stored append-only, the red-row rehearsal control left open in D211 is repaired, and no wave-14 archive or hosted-run evidence commit is made here (2026-12-05)
+
+Post-freeze entry, post hoc. No frozen file is edited: nothing under `src/`,
+no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and
+no sealed result input. No agent episode was run or rescored, no provider
+was called, and no registered point, interval, decision or status changes.
+Nothing was tagged, uploaded, submitted or opened as a pull request, and no
+ref other than this lane's branch is pushed by this entry. This entry
+answers the wave-14 verifier report, non-blocking finding 4. It closes no
+head and archives no wave.
+
+- **The exported rows are in the tree.** The two bundle refs the wave-14
+  integration carried on origin were fetched with the ref-only transport of
+  D203, read by the rules of `final_head_export.py verify`, and stored under
+  `results/ci/final_head_local/`: the red row of the head the first walk
+  closed, and the bundle of the final head whose rows are local and hosted.
+  The red row stays red and visible. A stored bundle is consistent with the
+  commit it names; it still does not show that the run took place, and it
+  opens no final-head gate. `results/ci/final_head_local/REHEARSAL.json` is
+  rebuilt for the enlarged store.
+- **The red-row control is repaired.** D211 recorded that storing the red
+  row made the rehearsal fail because changing its exit code to 1 changed
+  nothing in a row that was already red. The control now breaks the same
+  rule from the other side in that case: it makes the row say green while
+  its fields still give red. No verdict rule is weakened, and a test covers
+  the red case.
+- **The hosted run is pinned, not stored.** `results/ci/final_head_evidence.py`
+  pins wave 14 to the final head and hosted run named by the wave-14
+  verifier report. Typing the pin stores nothing: `make ci-final-head-check`
+  reports the wave as pending while it is unarchived. The integration still
+  has to run `make ci-final-head FINAL_HEAD_WAVE=w14` once with the token,
+  and that evidence commit is deliberately not made here.
+- **The hand-over is rehearsed at the wave-14 head.** `HANDOVER` types the
+  pushed head the verifier read. `results/ci/slot_handover/w14/` is the
+  generated rehearsal: the archive in a scratch clone, the wrong orders
+  refused, the receipts left in the slot refused as the next wave's, and
+  the stored final-head bundle carried out of one clone through a bare
+  repository into one that never held it. The rehearsal now also exercises
+  the archive's byte-copy path for a stored hosted run, but with small
+  files marked as fixtures. They are not an observation, not receipts and
+  not evidence about the wave-14 run; the real hosted row is step 1 of the
+  plan and remains the integration's.
+- **The archive cannot copy uncommitted hosted evidence.** The stored-run
+  half of `slot_transition.py archive` now copies a file only when the
+  working-tree bytes are the blob of `HEAD`; an uncommitted or edited stored
+  run is refused before anything is written. The scratch rehearsal commits
+  its fixture first, as the integration must commit the real evidence first,
+  and a negative control covers both refusals.
+- **The transport is easier to use without trusting a git directory.**
+  `make final-head-carry-in FETCH=1` fetches `refs/malha/final-head-local/*`
+  from origin without moving a branch or writing the tree, then applies
+  the same verification as before; `STORE=1` stores only consistent
+  bundles. The hand-over record is wave-specific so a later rehearsal does
+  not rewrite wave 13's record. `make slot-handover-plan HANDOVER_WAVE=w14`
+  still prints the hosted-run store, table entries, archive and rendering
+  as open steps.
+- **What this does not show, and what is left.** Nothing under
+  `results/ci/w14/` is created, `receipt_index.ARCHIVE` and
+  `closing_record.WAVES` are not edited, no hosted evidence is stored, and
+  no closing or validation run is made. The integration performs those
+  final-head-dependent archive commits. Owner items remain owner items.
+  `make ci-final-head-dry-run FINAL_HEAD_WAVE=w14` did read the pinned run
+  and its receipt artifacts once and wrote nothing; it reconciled both
+  tiers with the slot receipts (`results/ci/slot_handover/w14/FINAL_HEAD_DRY_RUN.log`).
+  The focused checks run for this lane were the export, hand-over,
+  slot-transition and final-head-evidence test files, the export rehearsal,
+  the hand-over rehearsal check, the carry-in fetch, the final-head local
+  check, the pinned final-head check, the hosted-run dry run, and the
+  lane-check-tier static gate; the whole suite was not run.
+
+Reversal clause: remove the two stored wave-14 bundles and rebuild or revert
+`results/ci/final_head_local/REHEARSAL.json`; delete
+`results/ci/slot_handover/w14/`; revert the changes to
+`results/ci/slot_handover.py`, `results/ci/slot_transition.py`,
+`results/ci/final_head_export.py`, `results/ci/final_head_evidence.py`, their tests, the Makefile,
+`docs/CI-COVERAGE.md`, `scripts/lane_check_tier.py`,
+`results/lane_check_tier/` and `docs/LANE_CHECK_TIER.md`. The wave-14 pin
+then disappears and the red-row control returns to the defect D211 named.
+A reversal changes files outside `results/ci/` and so restarts the D107
+order.

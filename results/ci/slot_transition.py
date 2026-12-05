@@ -27,7 +27,8 @@ three things were held by no program.
 
 `archive` writes results/ci/<wave>/<file> from the git objects of the wave's slot commit
 (receipt_index.ARCHIVE, typed before it is called), never from the working tree, and
-copies the stored run of the pushed head beside them. It refuses when the tree holds a
+copies the stored run of the pushed head beside them only when each stored file is the
+same bytes as the blob of HEAD (uncommitted or edited evidence is refused). It refuses when the tree holds a
 closing record of a later wave, when a destination exists with other bytes, and when the
 wave's own record is not in the slot commit. It edits no table and renders nothing.
 
@@ -134,9 +135,21 @@ def archive(wave: str, ci_dir: Path = HERE, repo: Path = ROOT, table: dict | Non
     for store in STORES:                # the stored run of the pushed head, byte copies
         d = ci_dir / store / wave
         if (d / ri.FINAL_OBS).is_file():
-            todo[ci_dir / wave / ri.FINAL_OBS] = (d / ri.FINAL_OBS).read_bytes()
-            for f in sorted((d / ri.FINAL_DIR).glob("*.json")):
-                todo[ci_dir / wave / ri.FINAL_DIR / f.name] = f.read_bytes()
+            copied = [d / ri.FINAL_OBS] + sorted((d / ri.FINAL_DIR).glob("*.json"))
+            for src in copied:
+                data = src.read_bytes()
+                rel = src.relative_to(repo).as_posix()
+                committed = subprocess.run(["git", "cat-file", "blob", f"HEAD:{rel}"], cwd=repo,
+                                           capture_output=True, check=False)
+                if committed.returncode != 0:
+                    bad.append(f"{rel} is not a blob of HEAD: a stored run is committed before "
+                               "the archive is made")
+                    continue
+                if committed.stdout != data:
+                    bad.append(f"{rel} differs from HEAD: a stored run is copied from the commit, "
+                               "not from uncommitted bytes")
+                    continue
+                todo[ci_dir / wave / src.relative_to(d).as_posix()] = data
     for dest, data in todo.items():
         if dest.is_file() and dest.read_bytes() != data:
             bad.append(f"{dest.relative_to(ci_dir).as_posix()} exists with other bytes: an "

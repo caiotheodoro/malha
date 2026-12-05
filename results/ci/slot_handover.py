@@ -2,7 +2,7 @@
 
     uv run python results/ci/slot_handover.py plan                 # what the archive of the open wave needs, in order, and what is done; writes nothing
     uv run python results/ci/slot_handover.py carry-out FILE       # a bundle as a blob under refs/malha/final-head-local/ of this clone; no commit, no branch moves
-    uv run python results/ci/slot_handover.py carry-in [--store]   # read every such ref of this clone; refuse what is not its name; with --store, into the tree
+    uv run python results/ci/slot_handover.py carry-in [--fetch] [--store]   # read every such ref; --fetch takes them from origin first, moving no branch
     uv run python results/ci/slot_handover.py rehearse --write     # the hand-over in scratch clones, results/ci/slot_handover/
     uv run python results/ci/slot_handover.py rehearse --check     # the committed record is what a rerun gives
 
@@ -20,19 +20,26 @@ that head is the hosted run, read again through the API. A row that waits in a g
 directory for the next commit is lost with the directory; `carry-out` puts the bundle
 under a ref of its own, which can be pushed to any remote without a commit and without
 moving a branch, and `carry-in` reads it in another clone, by the rules of
-`final_head_export.py verify`, and stores it there. Whether a host accepts such a ref was
-not observed: this lane pushed none.
+`final_head_export.py verify`, and stores it there. In D203 whether a host accepted such
+a ref was not observed; the transport does not depend on a host's keeping it, because a
+consistent bundle can be carried again or stored in the tree.
 
 `plan` reads the tree and git and is committed nowhere, because the hand-over changes it.
-What is typed is HANDOVER (the pushed head of the wave) and LOST. The table entry the
+What is typed is HANDOVER (the pushed head of each wave) and LOST. The table entry the
 integration types into receipt_index.ARCHIVE is printed from git: the commit the slot
 receipts name, and that the pushed head differs from it under results/ci/ only.
 
 `rehearse` works at the pushed head of the wave, in clones that share objects and check
 out results/ci/ only, with fixed names and dates, so the record names the same commits
 on every machine and does not move with HEAD. It moves when a bundle of that head is
-stored, as REHEARSAL.json of D192 does. Nothing here is a validation run, and no test is
-run. The script sits under results/ci/ for the reason slot_transition.py does.
+stored, as REHEARSAL.json of D192 does. Wave 13 keeps the two files written before the
+record became wave-specific; wave 14 and later waves write under a directory of their
+own. Since D217 the rehearsal also exercises the archive's copy of the stored hosted
+row with small fixture files marked as fixtures: the real observation is evidence and
+is never invented. `carry-in --fetch` fetches the transport refs without moving a
+branch; a ref is transport, not evidence, and the tracked store is the durable hand-over.
+Nothing here is a validation run, and no test is run. The script sits under results/ci/
+for the reason slot_transition.py does.
 """
 from __future__ import annotations
 
@@ -64,14 +71,26 @@ ri, cr, ci, ft = st.ri, st.cr, st.ci, fx.ft
 
 SCHEMA = "malha-slot-handover/1"
 OUT_DIR = HERE / "slot_handover"
+# wave 13 was rehearsed before the record became wave-specific; keep its two files where
+# that lane wrote them. Wave 14 and later waves have a directory of their own, so a later
+# rehearsal never rewrites the record of an earlier hand-over.
 RECORD, NOTE = OUT_DIR / "HANDOVER.json", OUT_DIR / "README.md"
+
+
+def record_paths(wave: str) -> tuple[Path, Path]:
+    if wave == "w13":
+        return RECORD, NOTE
+    return OUT_DIR / wave / "HANDOVER.json", OUT_DIR / wave / "README.md"
 SCRATCH_DIR = "slot-handover"                    # inside the git directory
 REF_PREFIX = "refs/malha/final-head-local"
 REF = re.compile(rf"^{re.escape(REF_PREFIX)}/([0-9a-f]{{40}})/([0-9a-f]{{16}})$")
 SLOT_FILES = [*ri.RECEIPT_NAMES, ri.OBSERVATION_NAME, "fresh_clone_run.json"]
 OK, RED, REFUSED = 0, 1, 2
 # wave -> the head origin held when the wave was closed, as its verifier read it. Typed.
-HANDOVER = {"w13": {"pushed_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"}}
+HANDOVER = {"w13": {"pushed_head": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8"},
+            # the head of hillclimb/w14-integrated-malha as the wave-14 verifier read it;
+            # its slot receipts were run on an ancestor and differ under results/ci/ only
+            "w14": {"pushed_head": "fb33f4917dcae57e57dde80903ae62dcb063365a"}}
 # Bundles that were named and are held by no file this lane could read. Typed: the names
 # were listed by this lane with `ls` in the git directories of the two clones on the
 # shared machine, and the directory that held both clones was gone at the next command.
@@ -171,13 +190,13 @@ def plan(wave: str | None = None, repo: Path = ROOT, ci_dir: Path | None = None)
     steps = [
         {"n": 1, "what": f"the hosted run of the pushed head {head[:12]} is stored "
                          f"({ci.CI_DIR}/final_head/{wave}/ when green, final_head_tests/{wave}/ "
-                         "when red): `make ci-final-head FINAL_HEAD_WAVE=" + wave + "` after "
-                         "its pin is typed; D157 lets no wave be archived without it",
+                         "when red): `make ci-final-head FINAL_HEAD_WAVE=" + wave + "` with "
+                         "its pin in final_head_evidence.FINAL_HEADS; D157 lets no wave be archived without it",
          "done": bool(stores), "found": stores},
         {"n": 2, "what": f"every bundle of rows about {head[:12]} that still exists is in "
                          f"{ci.CI_DIR}/{fx.STORE}/: `make final-head-export-store BUNDLE=<file>`, "
-                         "or `carry-in --store` for one carried under a ref; then "
-                         "`make final-head-export-rehearsal`",
+                         "or `make final-head-carry-in FETCH=1 STORE=1` for ones carried "
+                         "under refs; then `make final-head-export-rehearsal`",
          "done": bool(bundles), "found": sources,
          "named_and_held_by_no_file": [f"{x['commit'][:12]}.{x['sha256_16']}" for x in lost],
          "local_row_stored": any("local" in s for s in sources.values())},
@@ -292,9 +311,27 @@ def carried(repo: Path = ROOT) -> list[dict]:
     return res
 
 
-def carry_in(repo: Path = ROOT, store: bool = False, out=print) -> int:
+def fetch_carried(repo: Path = ROOT, remote: str = "origin", out=print) -> int:
+    """Fetch every carried bundle ref, moving no branch and writing nothing in the tree."""
+    tag = "slot handover carry-in"
+    refspec = f"{REF_PREFIX}/*:{REF_PREFIX}/*"
+    p = git("fetch", "--no-tags", remote, refspec, repo=repo)
+    if p.returncode:
+        out(f"{tag}: REFUSED (git fetch {remote} {refspec} exited {p.returncode}: "
+            f"{p.stderr.decode(errors='replace').strip()[:200]})")
+        return REFUSED
+    out(f"{tag}: fetched {refspec} from {remote}; no branch moved and nothing in the tree was written")
+    return OK
+
+
+def carry_in(repo: Path = ROOT, store: bool = False, fetch: bool = False,
+             remote: str = "origin", out=print) -> int:
     tag = "slot handover carry-in"
     rc = OK
+    if fetch:
+        rc = fetch_carried(repo, remote, out)
+        if rc:
+            return rc
     found = carried(repo)
     for e in found:
         for p in e["problems"]:
@@ -356,6 +393,23 @@ def rehearse_archive(wave: str, source: Path, tmp: Path) -> dict:
     nxt = f"W{st.num(wave) + 1}_CLOSING.md"
     repo = _clone(source, tmp, "archive", head)
     cdir = repo / ci.CI_DIR
+    # Step 1 of the plan ends in a commit that stores the hosted run under final_head/<wave>/.
+    # That commit is the integration's and does not exist yet for the open wave. The archive
+    # mechanism copies bytes and judges nothing about them, so exercise that copy with a
+    # fixture plainly marked as one; nothing here is evidence about the wave's run.
+    fixture = {
+        ri.FINAL_OBS: (json.dumps({"fixture": "byte-copy rehearsal only, not a hosted observation",
+                                   "wave": wave}, sort_keys=True) + "\n").encode(),
+        f"{ri.FINAL_DIR}/github_actions_receipt.json":
+            b"{\"fixture\": \"byte-copy rehearsal only, extended\"}\n",
+        f"{ri.FINAL_DIR}/github_actions_full_receipt.json":
+            b"{\"fixture\": \"byte-copy rehearsal only, full\"}\n",
+    }
+    for rel, data in sorted(fixture.items()):
+        f = cdir / "final_head" / wave / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(data)
+    fixture_commit = _commit(repo, "store the hosted-run copy fixture")
     lines: list[str] = []
     steps = []
 
@@ -383,8 +437,10 @@ def rehearse_archive(wave: str, source: Path, tmp: Path) -> dict:
     rc = st.archive(wave, cdir, repo, tbl, out=lines.append)
     blobs = {n: fx._sgit(repo, "hash-object", "--no-filters", f"{ci.CI_DIR}/{wave}/{n}")
              == fx._sgit(repo, "rev-parse", f"{head}:{ci.CI_DIR}/{n}") for n in SLOT_FILES}
+    copied = {rel: (cdir / wave / rel).is_file() and (cdir / wave / rel).read_bytes() == data
+              for rel, data in fixture.items()}
     step("archive", OK, rc, files=len(blobs), each_is_the_blob_of_the_pushed_head=all(blobs.values()),
-         stored_run_of_the_pushed_head_copied=(cdir / wave / ri.FINAL_OBS).is_file() or None)
+         stored_run_of_the_pushed_head_copied=all(copied.values()))
     step("archive again", OK, st.archive(wave, cdir, repo, tbl, out=lines.append),
          tree_unchanged=fx._sgit(repo, "status", "--porcelain", "--", ci.CI_DIR).count("\n") == 0)
     at = _commit(repo, f"archive {wave}")
@@ -419,6 +475,13 @@ def rehearse_archive(wave: str, source: Path, tmp: Path) -> dict:
     after_gate = st.tree_problems(fdir, first, {"waves": [st.wave_facts(wave, first, tbl)]})
     return {
         "wave": wave, "at": head, "table_entry": tbl[wave], "steps": steps,
+        "hosted_row_copy_fixture": {
+            "what": "three small files under results/ci/final_head/<wave>/ in the scratch clone, "
+                    "committed there before the archive; they exercise the byte-copy path of "
+                    "slot_transition.archive and are not a hosted observation",
+            "commit": fixture_commit,
+            "files": {rel: {"sha256": fx.sha256(data), "copied_byte_for_byte": copied[rel]}
+                      for rel, data in sorted(fixture.items())}},
         "in_order": {**good, "archive_commit_changes_results_ci_only":
                      ft.content_tree_sha256(at, repo) == ft.content_tree_sha256(head, repo)},
         "receipts_left_in_the_slot_are_refused_as_the_next_wave_s": moved,
@@ -570,9 +633,26 @@ def render(r: dict) -> str:
           f"{len(moved)} is refused as a receipt of the next wave (`moved_receipt_problems`): "
           f"{_yn(all(moved.values()))}. The gate of D190 refuses that tree: "
           f"{_yn(a['gate_of_the_scratch_tree_refuses'])}."),
-          ("- The stored hosted run of the pushed head is copied beside the archive when "
-          f"`results/ci/final_head/{w}/` exists. At the pushed head it does not, so the "
-          "rehearsal copied none; storing it is step 1 of the plan."), "",
+          ]
+    if a.get("hosted_row_copy_fixture"):
+        L += [("- The stored hosted run of the pushed head is copied beside the archive when "
+              f"`results/ci/final_head/{w}/` exists. The real stored run is step 1 of the plan and "
+              "is the integration's. The rehearsal exercises the byte-copy path with the fixture "
+              "the next section names, never with evidence."), "",
+              "## The hosted-row copy path, with a fixture", "",
+              ("The real hosted observation and receipts are stored by `make ci-final-head` and "
+               "are evidence. The rehearsal may not invent them, so the scratch clone commits three "
+               "small files marked as a byte-copy fixture under `results/ci/final_head/<wave>/` "
+               "before archiving. `slot_transition.archive` is then asked whether each fixture byte "
+               "reappears beside the archived slot."), "",
+              "| fixture file | SHA-256 | copied byte for byte |", "|---|---|---|"]
+        for rel, x in sorted(a["hosted_row_copy_fixture"]["files"].items()):
+            L.append(f"| `{rel}` | `{x['sha256']}` | {_yn(x['copied_byte_for_byte'])} |")
+    else:
+        L += [("- The stored hosted run of the pushed head is copied beside the archive when "
+              f"`results/ci/final_head/{w}/` exists. At the pushed head it does not, so the "
+              "rehearsal copied none; storing it is step 1 of the plan.")]
+    L += ["",
           "## Bundles carried out of a clone without a commit", "",
           ("Each bundle stored for the pushed head is put under a ref of a scratch clone, the "
            "ref is pushed to a bare repository, the clone is removed, and a clone that never "
@@ -589,8 +669,11 @@ def render(r: dict) -> str:
                  f"{_yn(c['carry_in']['control_a_ref_whose_blob_is_not_its_name']['refused'])} | "
                  f"{_yn(c['store_in_the_reader']['stored'] and c['store_in_the_reader']['check_after_the_commit'] == 0)} | "
                  f"{_yn(c['gate_of_the_reader_stays_shut'])} |")
-    L += ["", "Not shown: that a host accepts a ref under `refs/malha/`. None was pushed to one.",
-          "", "## Named, and held by no file (typed)", ""]
+    carry_note = ("This rehearsal pushed no ref to a host; the bare repository above is local. "
+                  "A hosted remote is not part of the negative control.") \
+        if a.get("hosted_row_copy_fixture") else \
+        "Not shown: that a host accepts a ref under `refs/malha/`. None was pushed to one."
+    L += ["", carry_note, "", "## Named, and held by no file (typed)", ""]
     for x in r["named_and_held_by_no_file"]:
         L.append(f"- `{x['commit']}.{x['sha256_16']}.json`: {x['of']}; named by {x['named_by']}. "
                  + ("A file of that name is now stored." if x["held_now"] else
@@ -608,12 +691,13 @@ def render(r: dict) -> str:
 
 def outputs(wave: str | None = None, source: Path = ROOT) -> tuple[dict, dict[Path, str]]:
     r = rehearsal(wave, source)
-    return r, {RECORD: json.dumps(r, indent=1, ensure_ascii=False) + "\n", NOTE: render(r)}
+    record, note = record_paths(r["wave"])
+    return r, {record: json.dumps(r, indent=1, ensure_ascii=False) + "\n", note: render(r)}
 
 
-def rehearse_cmd(mode: str, out=print) -> int:
+def rehearse_cmd(mode: str, wave: str | None = None, out=print) -> int:
     tag = "slot handover rehearsal"
-    r, texts = outputs()
+    r, texts = outputs(wave)
     out(f"{tag}: {r['wave']} at {r['pushed_head'][:12]}: archive "
         f"{'as expected' if r['archive']['all_as_expected'] else 'NOT as expected'}; "
         f"{len(r['carried_bundles'])} bundle(s) carried, "
@@ -623,6 +707,7 @@ def rehearse_cmd(mode: str, out=print) -> int:
     if mode == "--write":
         OUT_DIR.mkdir(exist_ok=True)
         for p, text in texts.items():
+            p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(text)
             out(f"wrote {p.relative_to(ROOT).as_posix()}")
     else:
@@ -643,13 +728,14 @@ def main() -> int:
     if cmd == "carry-out" and len(args) > 1 and Path(args[1]).is_file():
         return carry_out(Path(args[1]))
     if cmd == "carry-in":
-        return carry_in(store="--store" in args)
+        return carry_in(store="--store" in args, fetch="--fetch" in args)
     if cmd == "rehearse" and len(args) > 1 and args[1] in ("--write", "--check"):
-        if open_wave() not in HANDOVER:
-            print(f"slot handover rehearsal: no pushed head is typed for {open_wave()}; the "
+        wave = fx._opt(args, "--wave") or open_wave()
+        if wave not in HANDOVER:
+            print(f"slot handover rehearsal: no pushed head is typed for {wave}; the "
                   "committed record is of an archived wave and is not rerun")
             return OK
-        return rehearse_cmd(args[1])
+        return rehearse_cmd(args[1], wave)
     print(__doc__.split("\n\n")[0])
     return REFUSED
 

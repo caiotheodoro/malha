@@ -196,6 +196,27 @@ def test_archive_writes_the_blobs_of_the_slot_commit_and_not_the_working_tree(sc
     assert cr.moved_receipt_problems(fresh, repo) == []
 
 
+def test_negative_control_a_stored_run_is_copied_only_when_committed_and_unedited(scratch):
+    repo, d, table = scratch
+    store = d / "final_head" / "w3"
+    receipt = store / ri.FINAL_DIR / "github_actions_receipt.json"
+    receipt.parent.mkdir(parents=True)
+    (store / ri.FINAL_OBS).write_bytes(b"{\"observation\": true}\n")
+    receipt.write_bytes(b"{\"receipt\": true}\n")
+    out: list[str] = []
+    assert st.archive("w3", d, repo, table, out.append) == st.REFUSED
+    assert "not a blob of HEAD" in out[-1] and not (d / "w3").exists()
+    sh(repo, "add", "-A")
+    sh(repo, "commit", "-q", "-m", "store the run")
+    assert st.archive("w3", d, repo, table, out.append) == st.OK
+    assert (d / "w3" / ri.FINAL_OBS).read_bytes() == (store / ri.FINAL_OBS).read_bytes()
+    assert (d / "w3" / ri.FINAL_DIR / receipt.name).read_bytes() == receipt.read_bytes()
+    receipt.write_bytes(b"{\"receipt\": \"edited after the commit\"}\n")
+    assert st.archive("w3", d, repo, table, out.append) == st.REFUSED
+    assert "differs from HEAD" in out[-1]
+    assert (d / "w3" / ri.FINAL_DIR / receipt.name).read_bytes() != receipt.read_bytes()
+
+
 def test_negative_control_archive_refuses_a_later_record_other_bytes_and_a_commit_without_the_record(scratch):
     repo, d, table = scratch
     out: list[str] = []

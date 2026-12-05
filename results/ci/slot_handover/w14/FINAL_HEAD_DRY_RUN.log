@@ -1,0 +1,6 @@
+$ make ci-final-head-dry-run FINAL_HEAD_WAVE=w14
+final head dry run: run 47319382552 of fb33f4917dca on hillclimb/w14-integrated-malha is completed/success with 2 job(s); the branch points at fb33f4917dca
+final head dry run: github_actions_receipt.json (extended tier of fb33f4917dca, 13 of 13 steps passed, 2549 tests collected, 0 failed or errored) reconciles with the slot receipt; SHA-256 8a140d09d21b0dcdce76f58b44ec9cad9f5b5879bc76e1fd6b48dd21d168e326; not stored
+final head dry run: github_actions_full_receipt.json (full tier of fb33f4917dca, 15 of 15 steps passed, 2549 tests collected, 0 failed or errored) reconciles with the slot receipt; SHA-256 7a229b579182801ccbeb46affffcdcf0038e7d476d6a8e60dda675bee5114920; not stored
+final head dry run: 2 receipt(s) would be stored; nothing was written
+exit 0

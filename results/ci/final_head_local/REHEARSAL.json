@@ -12,7 +12,9 @@
    "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/e2279b896e69798c.json"
   ],
   "not_compared": [
-   "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json"
+   "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
+   "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
+   "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json"
   ]
  },
  "what": "every stored bundle read in a scratch clone at its commit (shared objects, only the store checked out), with one changed copy per rule of `verify`; then stored, committed and checked there, with one step per rule of the store. Scratch commits carry a fixed date, so a rerun gives these bytes. No test is run and no row is written in any git directory",
@@ -359,6 +361,163 @@
    "cases_are_the_ids_collected": true
   },
   {
+   "bundle": "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json",
+   "sha256": "19e1bb8347a9bebbb175e9e1f0d4df6cb65bdede6eed60215085ceda811ed330",
+   "commit": "bed9eee6739e15a77d45b280147f4d1a6108af48",
+   "case_ids_sha256": "4566b816474ef8ebe94f7b8bb7af38863c7b4819270a0d7ea7c74cf0fb137cf8",
+   "import": {
+    "expected_exit": 1,
+    "exit": 1,
+    "state": "consistent",
+    "verdict": "red",
+    "problems": [],
+    "as_expected": true
+   },
+   "import_controls": [
+    {
+     "control": "rows edited, hash kept",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the rows are not the bytes the bundle hashes"
+    },
+    {
+     "control": "a local row counts one more passed test, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list counts 2549 collected, 2548 passed, 1 failed, 0 errored, 0 skipped and row 1 says 2550 collected, 2549 passed, 1 failed, 0 errored, 0 skipped"
+    },
+    {
+     "control": "a local row exited 1 and still says green, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1 says green and its fields give red"
+    },
+    {
+     "control": "a full local row had a pytest variable set, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1 says full=True and its command and environment say False"
+    },
+    {
+     "control": "the rows moved to another commit of the clone, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "git gives tree 2d8a8882a73b10d3f64c11ed42908b2037622505 for d1ccf9226d51, the bundle a47f7619b2a66231179f86c828f6e3822ac70a7c"
+    },
+    {
+     "control": "another contents hash",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the contents hash of the bundle is not the one git gives for the commit"
+    },
+    {
+     "control": "a commit that no clone holds, rows re-hashed",
+     "expected_exit": 3,
+     "exit": 3,
+     "as_expected": true,
+     "first_refusal": "commit 0000000000000000000000000000000000000000 is not in this clone; nothing about it can be recomputed here"
+    },
+    {
+     "control": "one case removed, cases re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list counts 2548 collected, 2547 passed, 1 failed, 0 errored, 0 skipped and row 1 says 2549 collected, 2548 passed, 1 failed, 0 errored, 0 skipped"
+    },
+    {
+     "control": "one case turned failed, cases re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list counts 2549 collected, 2547 passed, 2 failed, 0 errored, 0 skipped and row 1 says 2549 collected, 2548 passed, 1 failed, 0 errored, 0 skipped"
+    },
+    {
+     "control": "one case renamed, hash kept",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list is not the bytes the bundle hashes"
+    }
+   ],
+   "gate_after_import": {
+    "refuses": true,
+    "rows_in_the_git_directory": 0
+   },
+   "tracked_path": [
+    {
+     "step": "store at the commit itself (its child will carry the file)",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "store the same bytes again",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "check before the commit",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "check after the commit that adds it",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "store rows of a commit that HEAD does not descend from",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "eaf2c90efeb4 is neither HEAD nor an ancestor of HEAD: rows of a commit are stored by a descendant of it"
+    },
+    {
+     "step": "check with such a file placed by hand",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/eaf2c90efeb4688ee3a19b86c6c10c4e620a268d/18dd490b0b82178d.json: the bundle's commit is neither HEAD nor an ancestor of HEAD"
+    },
+    {
+     "step": "check after a stored file was edited in place",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json: the file is not the bytes its name is the hash of"
+    },
+    {
+     "step": "check after the edit was committed and the bytes put back",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb.json: the history of the file is not one addition (M in 1963ef0fcdf0, M in 194ed62f8847)"
+    },
+    {
+     "step": "check after a stored file was removed by a commit",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json was stored and is no longer in the tree: a stored file is not removed"
+    }
+   ],
+   "all_as_expected": true,
+   "cases_are_the_ids_collected": null
+  },
+  {
    "bundle": "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json",
    "sha256": "b92a4bb4787a2cc9f7c2a4a5963be87372d0d6f1bc469cccf8b45697c3c23d90",
    "commit": "d1f32ae390174cd88bc20e8ccc47d1e0128515a8",
@@ -482,6 +641,184 @@
      "exit": 1,
      "as_expected": true,
      "first_refusal": "results/ci/final_head_local/d1f32ae390174cd88bc20e8ccc47d1e0128515a8/b92a4bb4787a2cc9.json: the history of the file is not one addition (M in a317900675e7, M in 19a40273b84a)"
+    },
+    {
+     "step": "check after a stored file was removed by a commit",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json was stored and is no longer in the tree: a stored file is not removed"
+    }
+   ],
+   "all_as_expected": true,
+   "cases_are_the_ids_collected": null
+  },
+  {
+   "bundle": "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json",
+   "sha256": "711052ca793f84358daedab79d67074a2e3d916de017d9e9b25120a5dfdb6d38",
+   "commit": "fb33f4917dcae57e57dde80903ae62dcb063365a",
+   "case_ids_sha256": "4566b816474ef8ebe94f7b8bb7af38863c7b4819270a0d7ea7c74cf0fb137cf8",
+   "import": {
+    "expected_exit": 0,
+    "exit": 0,
+    "state": "consistent",
+    "verdict": "green",
+    "problems": [],
+    "as_expected": true
+   },
+   "import_controls": [
+    {
+     "control": "rows edited, hash kept",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the rows are not the bytes the bundle hashes"
+    },
+    {
+     "control": "a local row counts one more passed test, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list counts 2549 collected, 2549 passed, 0 failed, 0 errored, 0 skipped and row 1 says 2550 collected, 2550 passed, 0 failed, 0 errored, 0 skipped"
+    },
+    {
+     "control": "a local row exited 1 and still says green, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1 says green and its fields give red"
+    },
+    {
+     "control": "a full local row had a pytest variable set, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 1 says full=True and its command and environment say False"
+    },
+    {
+     "control": "a hosted row has a tier whose tests are not green and still says green, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 2: the hosted block says green and its tiers, jobs and runs give red"
+    },
+    {
+     "control": "a hosted row names no run, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 2 is hosted and names no run"
+    },
+    {
+     "control": "a hosted row holds a receipt of another commit, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 2: the extended receipt is of d0977b672399a30d40ab7e6a372e695407fa1b37, not of the bundle's commit"
+    },
+    {
+     "control": "the rows moved to another commit of the clone, rows re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "git gives tree 4247bab74f7bde47a5b2c72060c358d9a7dea5ac for d0977b672399, the bundle 991b037eed04f1fb96d46f05e15e36bb574b7ef2"
+    },
+    {
+     "control": "another contents hash",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the contents hash of the bundle is not the one git gives for the commit"
+    },
+    {
+     "control": "a commit that no clone holds, rows re-hashed",
+     "expected_exit": 3,
+     "exit": 3,
+     "as_expected": true,
+     "first_refusal": "commit 0000000000000000000000000000000000000000 is not in this clone; nothing about it can be recomputed here"
+    },
+    {
+     "control": "one case removed, cases re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list counts 2548 collected, 2548 passed, 0 failed, 0 errored, 0 skipped and row 1 says 2549 collected, 2549 passed, 0 failed, 0 errored, 0 skipped"
+    },
+    {
+     "control": "one case turned failed, cases re-hashed",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list counts 2549 collected, 2548 passed, 1 failed, 0 errored, 0 skipped and row 1 says 2549 collected, 2549 passed, 0 failed, 0 errored, 0 skipped"
+    },
+    {
+     "control": "one case renamed, hash kept",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "the case list is not the bytes the bundle hashes"
+    }
+   ],
+   "gate_after_import": {
+    "refuses": true,
+    "rows_in_the_git_directory": 0
+   },
+   "tracked_path": [
+    {
+     "step": "store at the commit itself (its child will carry the file)",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "store the same bytes again",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "check before the commit",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "check after the commit that adds it",
+     "expected_exit": 0,
+     "exit": 0,
+     "as_expected": true,
+     "first_refusal": null
+    },
+    {
+     "step": "store rows of a commit that HEAD does not descend from",
+     "expected_exit": 2,
+     "exit": 2,
+     "as_expected": true,
+     "first_refusal": "row 2: the extended receipt is of fb33f4917dcae57e57dde80903ae62dcb063365a, not of the bundle's commit"
+    },
+    {
+     "step": "check with such a file placed by hand",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/5045b80c59469a1fb83ce8946b6949cdc7183485/dde7e033dc910863.json: row 2: the extended receipt is of fb33f4917dcae57e57dde80903ae62dcb063365a, not of the bundle's commit"
+    },
+    {
+     "step": "check after a stored file was edited in place",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json: the file is not the bytes its name is the hash of"
+    },
+    {
+     "step": "check after the edit was committed and the bytes put back",
+     "expected_exit": 1,
+     "exit": 1,
+     "as_expected": true,
+     "first_refusal": "results/ci/final_head_local/fb33f4917dcae57e57dde80903ae62dcb063365a/711052ca793f8435.json: the history of the file is not one addition (M in 6b639bbfd3bf, M in 345686dbae1d)"
     },
     {
      "step": "check after a stored file was removed by a commit",

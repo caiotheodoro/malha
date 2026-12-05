@@ -138,6 +138,17 @@ def test_the_committed_evidence_passes_and_is_the_rendering():
         assert path.read_text() == text, path
 
 
+def test_the_wave14_pin_is_the_final_head_the_verifier_read_and_check_accepts_its_state():
+    pin = fh.FINAL_HEADS["w14"]
+    assert pin["branch"] == "hillclimb/w14-integrated-malha"
+    assert pin["final_head"] == "fb33f4917dcae57e57dde80903ae62dcb063365a"
+    assert pin["run_id"] == 47319382552
+    lines: list[str] = []
+    assert fh.check(["w14"], out=lines.append) == 0, lines
+    assert lines and lines[0].startswith("final head w14: ")
+    assert "pending" in lines[0] or "ok" in lines[0]
+
+
 def test_what_the_evidence_says_is_what_git_and_the_files_say():
     e = json.loads((CI / fh.STORE / WAVE / fh.EVIDENCE).read_text())
     run_on = e["receipts_commit"]

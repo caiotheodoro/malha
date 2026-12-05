@@ -16806,3 +16806,95 @@ final-head export copies, the stored final hosted observation, the target
 rows and the suite test are removed; the wave-14 ledger and outcome are as
 they were, and the evidence-continuity correction is withdrawn. The remote
 refs themselves are not altered by this entry or by reverting it.
+
+## D222 — wave-15 integration: ten lanes merged, entries renumbered in merge order, the slot of `results/ci/` handed from wave 14 to wave 15 in the order D217 prints, and the closing order of wave 15 walked on the merged tree; the head is closed by that walk and not by this entry (2026-12-05)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, and no registered point, interval, decision or status changes.
+Nothing was tagged, uploaded, submitted or opened as a pull request. No
+count is typed here; counts are in the receipts under `results/ci/` and in
+the generated files each lane entry names.
+
+- **Lanes.** Ten were offered and ten are merged, each by a merge commit
+  that keeps the lane's commits in history: D212 (the revenue-field lineage
+  census and freshness tier), D213 (the migration rehearsal rebuilt and its
+  tiers named honestly), D214 (the seed-521 readiness rebuild drift confined
+  to the scratch clone's refs), D215 (the unresolved H5 paper/blog wording
+  made direction-neutral), D216 (exact-image container controls and bounded
+  local sample evidence), D217 (the wave-14 slot/final-head hand-over
+  prepared), D218 (non-gating arXiv packaging repairs), D219 (the human
+  false-positive adjudication operator package), D220 (the revenue-field
+  execution package deepened), D221 (adversarial audit of the wave-14 head).
+  Every lane numbered its entry D212. They are renumbered in merge order;
+  the first is unchanged. No lane is rejected.
+- **Where integration edited a lane's text or code.** The renumbering is
+  carried consistently into scripts, generated artifacts, tests and lane-tier
+  rows. Two lint defects in D221's script are repaired without changing the
+  audit's meaning: one implicit string concatenation is parenthesized and
+  one timezone spelling uses the current alias; the audit is rebuilt and its
+  check passes. D214's `scrub_integrated_refs` is declared in
+  `scripts/prereg_v3_execution_pack.py` as the scratch-only ref write it is;
+  the execution pack, certificate and owner packet are rebuilt, and the
+  certificate still reads `no_push` awaiting the owner. No gate rule,
+  refusal, evidence boundary or test oracle is weakened.
+- **Dependent artifacts.** The lane-tier table is the union of the lanes'
+  rows; probes are rerun for every changed or new tier-relevant program.
+  Because the merged tree adds prose and tracked files after D212's lineage
+  artifact, the D197/D220 cascade is rebuilt in order: first
+  `make revenue-field-deepening`, then `make revenue-field-execution`. The
+  lineage census, deepening census and execution check then pass. This is
+  freshness maintenance of exploratory artifacts, not adoption of any owner
+  option.
+- **The frozen-base record.** The inherited record ended at wave 13 while
+  the wave-14 integrated head was already in history. The wave-14 head is
+  appended by `scripts/frozen_base.py advance`; every frozen path and sealed
+  input is then identical to every recorded base. This is bookkeeping of a
+  head already integrated, not a frozen-file change.
+- **The slot.** The hosted run of the wave-14 pushed head is stored under
+  `results/ci/final_head/w14/` before the archive, including both hosted
+  receipts and the observation. The local green bundle and the red bundle of
+  the superseded head remain stored append-only. Wave 14 is archived
+  (`results/ci/w14/`) by `slot_transition.py archive` from the objects of
+  its slot commit, in one commit that changes `results/ci/` only, before any
+  record of wave 15 existed. Wave 14's receipts are not receipts of wave 15:
+  the receipts of this closing run are made on the merged tree, by a fresh
+  clone locally and by the hosted workflow of the pushed commit.
+  `closing_record.PUSHED_HEAD` of wave 15 is entered by the wrapper during
+  the walk.
+- **Tests that state which wave is open.** The closure fixed-point,
+  fixed-point-refusal, runbook and slot-transition tests are advanced from
+  wave 14 to wave 15, and their archived-wave expectations gain wave 14.
+  `tests/test_closing_record_pushed_head.py` fails on any tree between an
+  archive and the `pushed` step of the next order, because the open wave has
+  no pushed-head entry until that step writes one; it is left failing until
+  then and is not edited.
+- **What the integration rebuilt, once, on the merged tree.** The lane-tier
+  rendering and probe record, the revenue-field deepening and execution
+  artifacts, the wave-14 adversarial audit, the wording/qualification and
+  claim-readability records, the decision-range macro and tag statement,
+  both paper PDFs, and the arXiv manifest and preflight are written again by
+  their own programs where their inputs moved.
+- **What stays as the lanes left it.** `prereg-v3` is not pushed and no
+  owner decision exists. Nothing is on Hugging Face and nothing was
+  submitted to arXiv. No human false-positive verdict exists. The
+  revenue-field and seed-521 choices are the owner's and nothing is adopted.
+  D216's evidence remains local sample evidence; no full-pool, hosted or
+  third-party reproduction is claimed. D221 does not rewrite the wave-14
+  ledger and does not hide red intermediate runs.
+- **What this entry does not show.** It is written before the order is
+  walked. Whether the head that holds it is closed is what
+  `make closure-fixedpoint-check CLOSURE_WAVE=w15` and
+  `make closure-verify CLOSURE_WAVE=w15` print at that head; a failed walk
+  or a stopped call of the run is a row of `results/ci/walks/w15.jsonl`,
+  and a hosted run that did not end green is in the observation and, for
+  the final head, under `results/ci/run_attempts/` once a later commit
+  stores it.
+
+Reversal clause: revert the merge commits of the lanes in reverse order and
+the commits of this entry; each lane entry carries its own clause. Reverting
+the archive commit makes wave 14 the open wave again (D190's clause).
+Reverting the frozen-base advance makes the formal frozen gate stale again
+without finding a frozen-file difference. Any reversal changes files outside
+`results/ci/` and so restarts the D107 order.

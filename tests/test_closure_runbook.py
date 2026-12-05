@@ -26,7 +26,7 @@ rb = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(rb)
 
 ci, HF, GH, CI = ro.ci, ro.HF_INDEX, ro.GH_INDEX, rb.CI
-WAVE, BRANCH = "w14", "main"
+WAVE, BRANCH = "w15", "main"
 RECORD = rb.record_path(WAVE)
 ORDER = ["index", "preflight", "cross_gzip", "offline_proof", "slot", "pushed", "local_receipt",
          "hosted_receipts", "closing_record", "commit_receipts", "release_close"]
@@ -145,7 +145,7 @@ def test_the_whole_order_runs_once_and_each_commit_holds_only_its_layer(world):
     assert rc == rb.OK, out
     assert world.calls == ["make release-refresh", "make paper-preflight", "make hf-cross-gzip",
                            "make hf-offline-proof", "push origin HEAD:refs/heads/main", "make fresh-receipt", "make ci-fetch",
-                           "results/ci/closing_record.py --wave w14", "make release-close"]
+                           "results/ci/closing_record.py --wave w15", "make release-close"]
     assert state(world) == {"next": None, "done": ORDER}
     assert ro.status(world.repo)["verdict"] == "closed" and ro.check(world.repo) == []
     commits = ro.git("rev-list", "--reverse", f"{start}..HEAD", repo=world.repo).split()
@@ -359,13 +359,14 @@ def test_this_branch_holds_the_runbook_where_it_changes_no_content_hash():
     # wave 7 was closed and archived at the wave-8 integration (D141), wave 8 at the wave-9 one (D154),
     # wave 9 at the wave-10 one (D165), wave 10 at the wave-11 one (D176); wave 11 is the open one
     # wave 11 by the wave-13 lane of D190; wave 12 has no slot of its own; wave 13 at the wave-14 integration
-    # in the order D203 prints (D211); wave 14 is the open one
-    assert rb.open_waves() == ["w14"] and {"w7", "w8", "w9", "w10", "w11", "w13"} <= rb.cr.ARCHIVED
+    # in the order D203 prints (D211); wave 14 at the wave-15 integration in the order D217 prints;
+    # wave 15 is the open one
+    assert rb.open_waves() == ["w15"] and {"w7", "w8", "w9", "w10", "w11", "w13", "w14"} <= rb.cr.ARCHIVED
     assert "w12" not in rb.cr.WAVES and rb.cr.CLOSED_BY_EARLIER_ORDER == {"w12": "w11"}
     text = (ROOT / "docs/RELEASE_ORDERING.md").read_text() + (ROOT / "Makefile").read_text()
     for cmd in ("closure-plan", "closure-run", "closure-verify"):
         assert cmd in text
-    p = rb.plan(ROOT, "w14", ro.git("rev-parse", "--abbrev-ref", "HEAD"), remote_head=lambda *_: None)
+    p = rb.plan(ROOT, "w15", ro.git("rev-parse", "--abbrev-ref", "HEAD"), remote_head=lambda *_: None)
     assert [s["id"] for s in p["steps"]] == ORDER and p["schema"] == "malha-closure-runbook/1"
 
 
@@ -373,15 +374,15 @@ def test_the_record_of_an_open_wave_names_the_earlier_waves_that_have_none(monke
     cr = rb.cr
     obs = {"observed_at_utc": "t", "branches": []}
     (tmp_path / "github_observation.json").write_text(json.dumps(obs))
-    monkeypatch.setitem(cr.WAVES, "w14", (tmp_path, "HEAD", tmp_path / "W14_CLOSING.md"))
+    monkeypatch.setitem(cr.WAVES, "w15", (tmp_path, "HEAD", tmp_path / "W15_CLOSING.md"))
     # wave 7 is archived in the committed script (D141); first as it was while still open
     archived = cr.ARCHIVED
     monkeypatch.setattr(cr, "ARCHIVED", archived - {"w7"})
-    text = cr.render("w14")
-    assert text.startswith("# Wave-14 closing record") and "hillclimb/w14-integrated-malha" in text
+    text = cr.render("w15")
+    assert text.startswith("# Wave-15 closing record") and "hillclimb/w15-integrated-malha" in text
     assert "No record exists for waves 6 and 7" in text and "**no**" in text and rb.YES not in text
     # D190: wave 12 is not a wave pushed without receipts; its head is the end of wave 11's order
     assert "Wave 12 has no record of its own" in text and "waves 6 and 7 and 12" not in text
     assert "MISSING results/ci/validation_receipt.json" in text
     monkeypatch.setattr(cr, "ARCHIVED", archived)
-    assert "w7" in archived and "No record exists for wave 6:" in cr.render("w14")
+    assert "w7" in archived and "No record exists for wave 6:" in cr.render("w15")

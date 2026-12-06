@@ -11,12 +11,22 @@
     "docs/REPRO_POOL_RUNBOOK.md",
     "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
     "docs/V3X_SEED521_EXECUTION_READINESS.md",
+    "results/audit/w17_adversarial/AUDIT.json",
+    "results/audit/w17_adversarial/AUDIT.md",
+    "results/ci/SKIP_RECONCILIATION.json",
+    "results/ci/SKIP_RECONCILIATION.md",
     "results/ci/closing_record.py",
     "results/ci/closure_endgame.py",
     "results/ci/closure_endgame/",
     "results/ci/evidence_atomicity.py",
     "results/ci/evidence_atomicity/ATOMICITY.json",
     "results/ci/evidence_atomicity/README.md",
+    "results/ci/final_head_tests.py",
+    "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.json",
+    "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.md",
+    "results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json",
+    "results/ci/final_head_tests/w17/final_push/github_actions_receipt.json",
+    "results/ci/final_head_tests/w17/final_push_observation.json",
     "results/ci/run_attempts.py",
     "results/ci/slot_transition.py",
     "results/repro/pool_env/container_evidence_matrix_w17.json",
@@ -30,7 +40,9 @@
     "scripts/repro_pool_container_readiness.py",
     "scripts/repro_pool_evidence.py",
     "scripts/revenue_field_execution_deepening.py",
+    "scripts/skip_reconciliation.py",
     "scripts/v3x_seed521_execution_readiness.py",
+    "scripts/w17_adversarial_audit.py",
     "tests/test_ci_validate.py",
     "tests/test_closure_endgame.py",
     "tests/test_evidence_atomicity.py",
@@ -40,7 +52,9 @@
     "tests/test_repro_pool_evidence.py",
     "tests/test_revenue_field_execution_deepening.py",
     "tests/test_slot_transition.py",
-    "tests/test_v3x_seed521_execution_readiness.py"
+    "tests/test_v3x_seed521_execution_readiness.py",
+    "tests/test_w16_adversarial_audit.py",
+    "tests/test_w17_adversarial_audit.py"
   ],
   "rows_probed_at": {
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -54,7 +68,8 @@
     "run-attempts-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "seed521-execution-readiness-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "seed521-owner-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
-    "slot-transition-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
+    "slot-transition-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+    "w17-adversarial-audit-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495"
   },
   "schema": "malha-lane-check-tier-probe/1",
   "targets": [
@@ -1557,6 +1572,25 @@
         "scripts/repro_pool_container_readiness.py": "ff0638537a93a96ac2f23d62aee09ca9f4e104ff"
       },
       "target": "repro-pool-container-readiness-check"
+    },
+    {
+      "commands": [
+        "scripts/w17_adversarial_audit.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {
+        "generated_directory": 3
+      },
+      "opened_under_results_ci": [
+        "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.json",
+        "results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head_tests/w17/final_push/github_actions_receipt.json"
+      ],
+      "opens_results_ci": true,
+      "program_blobs": {
+        "scripts/w17_adversarial_audit.py": "b221438fd6cb23f90412b414b4080ae970a2893b"
+      },
+      "target": "w17-adversarial-audit-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

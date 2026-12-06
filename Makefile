@@ -34,6 +34,7 @@
         w14-adversarial-audit w14-adversarial-audit-check \
         w15-adversarial-audit w15-adversarial-audit-check \
         w16-adversarial-audit w16-adversarial-audit-check \
+        w17-adversarial-audit w17-adversarial-audit-check \
         skip-reconcile skip-reconcile-check skip-explain \
         skip-profile-replay skip-profile-check skip-profile-reach skip-profile-render \
         slot-tier slot-guard-check slot-guard-reach \
@@ -778,6 +779,12 @@ w16-adversarial-audit:  ## D236: rebuild the audit of the wave-16 integrated hea
 
 w16-adversarial-audit-check:  ## D236: write nothing; fails when the final hosted observation is not green exact-head evidence with matching artifact digests, when transport pins moved in the committed reading, when release metadata again carries directional unresolved-H5 wording, or when the record is not its rendering (also in the test suite)
 	@uv run python scripts/w16_adversarial_audit.py check
+
+w17-adversarial-audit:  ## D244: rebuild the audit of the wave-17 integrated head from git, the stored red final-head evidence and committed artifacts (hosted-red causality, stale generated evidence, skip/test integration, closure openness, lane coverage, container limits, H5 post hoc framing and owner evidence); writes results/audit/w17_adversarial/AUDIT.json and AUDIT.md, no network
+	@uv run python scripts/w17_adversarial_audit.py build --write
+
+w17-adversarial-audit-check:  ## D244: write nothing; fails when the stored wave-17 final-head evidence is not exact-head red logical-test evidence, when an ENOSPC explanation is invented, when the owner-dossier dependency defect is hidden, when the small seed/skip/whitespace repairs regress, or when the record is not its rendering (also in the test suite)
+	@uv run python scripts/w17_adversarial_audit.py check
 
 release-records-status:  ## D171: print the ledger rows and the owner's choices; writes nothing
 	@uv run python scripts/release_record_ledger.py status

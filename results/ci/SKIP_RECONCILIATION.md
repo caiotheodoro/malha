@@ -13,7 +13,7 @@ A count is comparable between two receipts only after each skip is put under its
 | `clone` | which commits, tags and other objects the clone fetched | yes |
 | `machine` | a tool installed on the machine | yes |
 
-Declared in the script: 41 skip sites under `tests/`, 9 causes. The causes the archived receipts recorded:
+Declared in the script: 42 skip sites under `tests/`, 9 causes. The causes the archived receipts recorded:
 
 - `closure_object_not_fetched` (axis `clone`): two files the recorded `prereg-v3` tag reaches are neither in the tree nor embedded (`results/provenance/prereg_v3_closure.json`, `public_locator`); they are in a commit that only another public branch reaches. A clone that fetched that branch resolves them from git.
   - hosted job: does not skip: `actions/checkout` with `fetch-depth: 0` fetches every branch
@@ -835,6 +835,29 @@ Commits: `4a2db80b694d`, `c51f9cbf88af`. Skip counts differ: yes. Skips the cont
 | `results/ci/w10/github_actions_full_receipt.json` | no | no | `c51f9cbf88af:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
 | `results/ci/w10/github_actions_receipt.json` | no | no | `c51f9cbf88af:.github/workflows/repro.yml` checks out with `fetch-depth: 0, 0`, which fetches every branch; the closure names the public ref(s) v21-corrected-snapshot-20261129 for the holding commit |
 | `results/ci/w10/validation_receipt.json` | yes | yes | the fresh clone fetched `c51f9cbf88af`, the frozen base `5cb5770d2aeb` and the tags; the holding commit is an ancestor of neither |
+
+## Content `d1895534fabd`
+
+Commits: `f1caac4fde59`. Skip counts differ: yes. Skips the content decides are the same in every receipt: yes. Every difference explained: yes.
+
+| receipt | runner | tier | run on | clone | collected | passed | skipped | `content` | `ci_layer` | `clone` | `machine` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json` | github-actions | full | `f1caac4fde59` | `hosted` | 2772 | 2763 | 0 | 0 | 0 | 0 | 0 |
+| `results/ci/final_head_tests/w17/final_push/github_actions_receipt.json` | github-actions | extended | `f1caac4fde59` | `hosted` | 2772 | 2761 | 2 | 0 | 0 | 0 | 2 |
+
+**`tests.test_h5_wording_qualification::test_negative_control_a_pdf_phrase_that_is_not_in_the_pdf_is_reported`**: cause `pdftotext_absent`, axis `machine`, `explained_by_declared_cause`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/final_head_tests/w17/final_push/github_actions_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+
+**`tests.test_h5_wording_qualification::test_the_committed_pdf_carries_the_qualification`**: cause `pdftotext_absent`, axis `machine`, `explained_by_declared_cause`.
+
+| receipt | skipped | git says it should skip | because |
+|---|---|---|---|
+| `results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json` | no | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
+| `results/ci/final_head_tests/w17/final_push/github_actions_receipt.json` | yes | not decidable here | no evidence rule for this cause; the declared cause is the explanation |
 
 ## Content `b70988bb1742`
 

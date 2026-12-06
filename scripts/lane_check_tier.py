@@ -377,6 +377,13 @@ TABLE = [
         "the moving results/ci/ slot; its probe opens nothing under results/ci/, and the suite reads the "
         "committed record too"),
     row("w16-adversarial-audit", "D236", BUILDER, WORKER, "writes the audit record"),
+    # D244: the audit of the wave-17 head
+    row("w17-adversarial-audit-check", "D244", CHECK, SUITE,
+        "the suite runs the same read-only check on the committed audit; it reads stored red final-head "
+        "evidence under results/ci/, so it is not a receipt-tier member, and the target would repeat the "
+        "suite test",
+        test="tests/test_w17_adversarial_audit.py::test_the_committed_record_is_current_and_is_its_rendering"),
+    row("w17-adversarial-audit", "D244", BUILDER, WORKER, "writes the audit record"),
     # D238: exact-final-head local-row export tracking
     row("final-head-export-tracking-check", "D238", CHECK, SUITE,
         "the suite runs the same read-only check on the committed tracking record; it reads the "
@@ -500,6 +507,7 @@ WORKER_JUSTIFICATIONS = {
     "seed521-decision-consequence": {"kind": BUILDER_WRITES},
     "w15-adversarial-audit": {"kind": BUILDER_WRITES},
     "w16-adversarial-audit": {"kind": BUILDER_WRITES},
+    "w17-adversarial-audit": {"kind": BUILDER_WRITES},
     "final-head-export-tracking": {"kind": BUILDER_WRITES},
     "owner-decision-dossier": {"kind": BUILDER_WRITES},
     "h5-statistical": {"kind": BUILDER_WRITES},

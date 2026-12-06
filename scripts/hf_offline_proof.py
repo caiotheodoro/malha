@@ -1252,7 +1252,7 @@ def machine() -> dict:
             "gzip": first(["gzip", "--version"]), "system": platform.system()}
 
 
-def measure(index: Path, work: Path, reuse: bool = False) -> dict:
+def measure(index: Path, work: Path, reuse: bool = False, jobs: int = 4) -> dict:
     src = json.loads((index / "MANIFEST.json").read_text())["source"]["commit"]
     ref = work / "ref"
     work.mkdir(parents=True, exist_ok=True)
@@ -1274,7 +1274,7 @@ def measure(index: Path, work: Path, reuse: bool = False) -> dict:
         "token_in_syntax_env", "requests", "sockets_opened_by_this_process", "cli_calls",
         "hub_changed", "files_written_by_this_process", "marked_token_in_output_or_files")}
     m = json.loads((ref / "MANIFEST.json").read_text())
-    rows, fixture = attack_rows(work / "attacks")
+    rows, fixture = attack_rows(work / "attacks", jobs=jobs)
     return {
         "schema": SCHEMA, "decision": DECISION, "uploaded": False,
         "builders_sha256": {p: sha256((ROOT / p).read_bytes()) for p in BUILDERS},
@@ -1490,11 +1490,15 @@ def main(argv=None) -> int:
     m.add_argument("--reuse", action="store_true",
                    help="keep an existing reference build in the work directory (it is audited "
                         "against git and compared with the second build either way)")
+    m.add_argument("--jobs", type=int, default=4,
+                   help="attack rows to run at once; the rows are independent and ordered")
     k = sub.add_parser("check", help="re-derive the verdicts of the committed receipt")
     k.add_argument("--rerun", action="store_true", help="also run the attack rows again")
     t = sub.add_parser("attacks", help="run the attack rows on the fixture; write nothing")
     for s in (k, t):
         s.add_argument("--work", default=WORK)
+        s.add_argument("--jobs", type=int, default=4,
+                       help="attack rows to run at once; the rows are independent and ordered")
     c = sub.add_parser("compare", help="identical (0), gzip_only (1) or content_differs (2)")
     c.add_argument("a")
     c.add_argument("b")
@@ -1518,7 +1522,7 @@ def main(argv=None) -> int:
               + ("" if r["compared_with_git"] else "; not compared with git"))
         return 0 if r["ok"] else 1
     if args.cmd == "attacks":
-        rows, _ = attack_rows(ROOT / args.work / "attacks")
+        rows, _ = attack_rows(ROOT / args.work / "attacks", jobs=args.jobs)
         for x in rows:
             print(f"{'ok  ' if x['holds'] else 'FAIL'}  {x['class']:20} {x['name']}")
             if not x["holds"]:
@@ -1528,7 +1532,7 @@ def main(argv=None) -> int:
               f"not caught: {', '.join(s['not_caught'])}")
         return 0 if s["all_hold"] else 1
     if args.cmd == "measure":
-        r = measure(ROOT / args.index, ROOT / args.work, reuse=args.reuse)
+        r = measure(ROOT / args.index, ROOT / args.work, reuse=args.reuse, jobs=args.jobs)
         r["package"]["index"] = args.index
         (ROOT / RECEIPT).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / RECEIPT).write_bytes(dumps(r))
@@ -1539,7 +1543,7 @@ def main(argv=None) -> int:
               f"checks, second build {r['package']['rebuild_elsewhere']['verdict']}, "
               f"{s['n_rows_that_hold']} of {s['n_rows']} attack rows as expected; nothing uploaded")
         return 1 if bad else 0
-    rows = attack_rows(ROOT / args.work / "attacks")[0] if args.rerun else None
+    rows = attack_rows(ROOT / args.work / "attacks", jobs=args.jobs)[0] if args.rerun else None
     bad = check(ROOT / RECEIPT, ROOT / NOTE, rows)
     print("\n".join(bad) or f"{RECEIPT}: holds" + (" and a fresh run of the attack rows gives "
                                                   "the same rows" if args.rerun else ""))

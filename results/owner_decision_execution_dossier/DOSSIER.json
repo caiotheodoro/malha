@@ -104,7 +104,7 @@
  "inputs_sha256": {
   ".zenodo.json": "86b89210a43dc7aaf149beda68052cf4571ce9961af37573dbc1af9807d71afd",
   "CITATION.cff": "cfb3fa0611aec5ef48038795f47d89ef36776a53dd15cb26d30bb63114b7632f",
-  "Makefile": "a97a97196b9be7f6e1f7e7da7ba9037fe3057a521d798674f8ffd9e94eadaa9a",
+  "Makefile": "9a40f062efe225d1b80b661542e1ad0b3b649c8711d0b02161e4b10a595d6539",
   "docs/HF_UPLOAD_RUNBOOK.md": "e018d2d2311133d9153af49737a4f4e97b1638b52f6954264b1441d597c5518d",
   "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728",
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
@@ -128,7 +128,7 @@
   "results/v3x_seed521/decision_consequence/REPORT.json": "3c03c4959f5e5953ad468afa1c511b736b87fdf3b381ed053975389a34c76007",
   "results/v3x_seed521/owner_readiness/REPORT.json": "b33ee33396a2b80b561150d2e4c4a1f8468a810d678a917e6e2fcdfdf004ec75",
   "scripts/fp_adjudication_guard.py": "37856bba00e856771629c83a83dc5de1d1fd41895c959b6f6c9aecc674da97bb",
-  "scripts/owner_decision_execution_dossier.py": "f6dcc82a9a962b5c41962ffd926c6780674a51750a84abc33d6ccbcd03d825bb"
+  "scripts/owner_decision_execution_dossier.py": "f328d218856515a4cb580fd564f4a470efb2ce4a078c7c0527ed16fe356bc26c"
  },
  "lane": "owner-decision-consolidated-execution-dossier",
  "owner_items": {
@@ -567,13 +567,13 @@
      "sha256": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728"
     },
     {
-     "bytes": 110040,
+     "bytes": 110211,
      "exists": true,
      "expected": "present",
      "path": "Makefile",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "current wiring of `make fp-close`",
-     "sha256": "a97a97196b9be7f6e1f7e7da7ba9037fe3057a521d798674f8ffd9e94eadaa9a"
+     "sha256": "9a40f062efe225d1b80b661542e1ad0b3b649c8711d0b02161e4b10a595d6539"
     },
     {
      "exists": false,

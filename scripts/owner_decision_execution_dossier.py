@@ -1343,7 +1343,7 @@ def render(rep: dict[str, Any]) -> str:
         "",
         "## Check",
         "",
-        "`make owner-decision-dossier-check` regenerates the dossier and scratch fixed-point rehearsal in memory, compares all committed generated files byte-for-byte, verifies the seven-item schema, resolves explicitly classified stable artifact hashes, refuses byte pins on closure/release dependencies and unclassified future followers, scans owner-item semantics for volatile command/hash/provenance transcription, checks the known owner-decision files are absent, checks source-specific open states, and refuses hidden weakening of the guarded close. `uv run python scripts/owner_decision_execution_dossier.py verify` is the read-only committed-record check.",
+        "`uv run python scripts/owner_decision_execution_dossier.py --check` (the first command of `make owner-decision-dossier-check`) regenerates the dossier and scratch fixed-point rehearsal in memory, compares all committed generated files byte-for-byte, verifies the seven-item schema, resolves explicitly classified stable artifact hashes, refuses byte pins on closure/release dependencies and unclassified future followers, scans owner-item semantics for volatile command/hash/provenance transcription, checks the known owner-decision files are absent, checks source-specific open states, and refuses hidden weakening of the guarded close. `uv run python scripts/owner_decision_execution_dossier.py verify` is the read-only committed-record check.",
     ]
     return "\n".join(L) + "\n"
 

@@ -419,13 +419,16 @@ TABLE = [
         test="tests/test_final_head_export_tracking.py::test_committed_wave16_tracking_record_is_current_and_the_negative_is_visible"),
     row("final-head-export-tracking", "D238", BUILDER, WORKER,
         "writes the tracking record and its Markdown rendering"),
-    # D241/D244: the consolidated owner-decision execution dossier and its dependency fixed point
+    # D241/D244/D270: the consolidated owner-decision execution dossier, its dependency fixed point
+    # and the operator external-evidence packet derived from it.
     row("owner-decision-dossier-check", "D241", CHECK, RECEIPT,
-        "read-only, seconds: regenerates the dossier and scratch fixed-point rehearsal in memory, byte-checks "
-        "the outputs, resolves stable artifact hashes outside results/ci/, keeps closure-phase dependencies "
-        "unpinned and refuses a hidden decision or weakened guarded close"),
+        "read-only, seconds: regenerates the dossier, scratch fixed-point rehearsal and operator evidence "
+        "packet in memory, byte-checks the outputs, resolves stable artifact hashes outside results/ci/, "
+        "keeps closure-phase dependencies unpinned, requires unfilled attestation/evidence slots and refuses "
+        "a hidden decision or weakened guarded close"),
     row("owner-decision-dossier", "D241", BUILDER, WORKER,
-        "writes the consolidated dossier, its rendering and the fixed-point rehearsal artifacts"),
+        "writes the consolidated dossier, its rendering, the fixed-point rehearsal artifacts and the "
+        "operator external-evidence packet"),
     # D242: statistical deepening of the H5 decomposition
     row("h5-statistical-check", "D242", CHECK, RECEIPT,
         "offline, under a minute: rebuilds the committed artifact and summary in memory and compares bytes; "

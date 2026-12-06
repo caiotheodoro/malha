@@ -1,5 +1,5 @@
 {
-  "commit": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
+  "commit": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -14,7 +14,7 @@
     "final-head-transport-scope": "e55a73fd6e3a1928bcec621730227a9edfe2a857",
     "final-head-transport-scope-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "fp-adjudication-execution-automation": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
-    "fp-adjudication-execution-automation-check": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
+    "fp-adjudication-execution-automation-check": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
     "fp-adjudication-execution-automation-verify": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "fp-adjudication-execution-drills": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
     "fp-adjudication-execution-operator-next": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
@@ -23,7 +23,9 @@
     "fp-adjudication-execution-validate-csv": "e9f89400c63aa70b59a2c28458cf40d9bc7ad222",
     "fp-adjudication-guard-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
     "fp-adjudication-human-package-check": "dc30ea24245adbfed706515c726e99eccbc36a60",
-    "revenue-field-cascade-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
+    "revenue-field-cascade-check": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+    "revenue-field-deepening-census-check": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+    "revenue-field-deepening-check": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
     "seed521-decision-consequence-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe",
     "slot-handover-rehearsal-check": "e1db796ae304e8fdecaa0d38294f7631a00d4cbf",
     "w15-adversarial-audit-check": "edbcc2d6340c640b99d092c585652c929a4b9dbe"
@@ -293,14 +295,14 @@
       "commands": [
         "scripts/revenue_field_decision_deepening.py check"
       ],
-      "exit_code": 1,
+      "exit_code": 0,
       "opened_by_kind": {
-        "archive": 15,
-        "closing_record": 16,
-        "generated_directory": 8,
+        "archive": 17,
+        "closing_record": 18,
+        "generated_directory": 9,
         "generated_top_level": 3,
         "ledger": 1,
-        "program": 11
+        "program": 12
       },
       "opened_under_results_ci": [
         "results/ci/README.md",
@@ -316,6 +318,8 @@
         "results/ci/W14_CLOSING_OUTCOME.md",
         "results/ci/W15_CLOSING.md",
         "results/ci/W15_CLOSING_OUTCOME.md",
+        "results/ci/W16_CLOSING.md",
+        "results/ci/W16_CLOSING_OUTCOME.md",
         "results/ci/W4_CLOSING.md",
         "results/ci/W5_CLOSING.md",
         "results/ci/W7_CLOSING.md",
@@ -330,12 +334,15 @@
         "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head_evidence.py",
         "results/ci/final_head_export.py",
         "results/ci/final_head_tests.py",
         "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.md",
+        "results/ci/final_head_transport.py",
+        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
         "results/ci/receipt_index.py",
         "results/ci/run_attempts.py",
         "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
@@ -350,6 +357,7 @@
         "results/ci/w11/README.md",
         "results/ci/w13/README.md",
         "results/ci/w14/README.md",
+        "results/ci/w15/README.md",
         "results/ci/w4/README.md",
         "results/ci/w5/README.md",
         "results/ci/w6/README.md",
@@ -478,14 +486,14 @@
       "commands": [
         "scripts/revenue_field_decision_deepening.py check --no-recompute"
       ],
-      "exit_code": 1,
+      "exit_code": 0,
       "opened_by_kind": {
-        "archive": 15,
-        "closing_record": 16,
-        "generated_directory": 8,
+        "archive": 17,
+        "closing_record": 18,
+        "generated_directory": 9,
         "generated_top_level": 3,
         "ledger": 1,
-        "program": 11
+        "program": 12
       },
       "opened_under_results_ci": [
         "results/ci/README.md",
@@ -501,6 +509,8 @@
         "results/ci/W14_CLOSING_OUTCOME.md",
         "results/ci/W15_CLOSING.md",
         "results/ci/W15_CLOSING_OUTCOME.md",
+        "results/ci/W16_CLOSING.md",
+        "results/ci/W16_CLOSING_OUTCOME.md",
         "results/ci/W4_CLOSING.md",
         "results/ci/W5_CLOSING.md",
         "results/ci/W7_CLOSING.md",
@@ -515,12 +525,15 @@
         "results/ci/final_head/w11/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w13/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w14/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w9/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head_evidence.py",
         "results/ci/final_head_export.py",
         "results/ci/final_head_tests.py",
         "results/ci/final_head_tests/w10/FINAL_HEAD_TESTS.md",
+        "results/ci/final_head_transport.py",
+        "results/ci/final_head_transport/CLOSURE_SCOPE.md",
         "results/ci/receipt_index.py",
         "results/ci/run_attempts.py",
         "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
@@ -535,6 +548,7 @@
         "results/ci/w11/README.md",
         "results/ci/w13/README.md",
         "results/ci/w14/README.md",
+        "results/ci/w15/README.md",
         "results/ci/w4/README.md",
         "results/ci/w5/README.md",
         "results/ci/w6/README.md",
@@ -1000,7 +1014,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/fp_adjudication_execution_automation.py": "0dd11ad3a2fa971fdd5973513e563960e3ec310f"
+        "scripts/fp_adjudication_execution_automation.py": "4db338197c648dc1219d545c4ee6ac6356d5954c"
       },
       "target": "fp-adjudication-execution-automation-check"
     },
@@ -1008,13 +1022,13 @@
       "commands": [
         "scripts/revenue_field_execution_deepening.py cascade-check"
       ],
-      "exit_code": 2,
+      "exit_code": 0,
       "opened_by_kind": {
-        "archive": 102,
-        "closing_record": 16,
+        "archive": 116,
+        "closing_record": 18,
         "generated_directory": 32,
         "generated_top_level": 6,
-        "ledger": 16,
+        "ledger": 19,
         "program": 12,
         "slot": 5
       },
@@ -1035,6 +1049,8 @@
         "results/ci/W14_CLOSING_OUTCOME.md",
         "results/ci/W15_CLOSING.md",
         "results/ci/W15_CLOSING_OUTCOME.md",
+        "results/ci/W16_CLOSING.md",
+        "results/ci/W16_CLOSING_OUTCOME.md",
         "results/ci/W4_CLOSING.md",
         "results/ci/W5_CLOSING.md",
         "results/ci/W7_CLOSING.md",
@@ -1062,6 +1078,11 @@
         "results/ci/final_head/w14/final_push/github_actions_full_receipt.json",
         "results/ci/final_head/w14/final_push/github_actions_receipt.json",
         "results/ci/final_head/w14/final_push_observation.json",
+        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.json",
+        "results/ci/final_head/w15/FINAL_HEAD_EVIDENCE.md",
+        "results/ci/final_head/w15/final_push/github_actions_full_receipt.json",
+        "results/ci/final_head/w15/final_push/github_actions_receipt.json",
+        "results/ci/final_head/w15/final_push_observation.json",
         "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.json",
         "results/ci/final_head/w8/FINAL_HEAD_EVIDENCE.md",
         "results/ci/final_head/w8/final_push/github_actions_full_receipt.json",
@@ -1151,6 +1172,15 @@
         "results/ci/w14/github_actions_receipt.json",
         "results/ci/w14/github_observation.json",
         "results/ci/w14/validation_receipt.json",
+        "results/ci/w15/README.md",
+        "results/ci/w15/final_push/github_actions_full_receipt.json",
+        "results/ci/w15/final_push/github_actions_receipt.json",
+        "results/ci/w15/final_push_observation.json",
+        "results/ci/w15/fresh_clone_run.json",
+        "results/ci/w15/github_actions_full_receipt.json",
+        "results/ci/w15/github_actions_receipt.json",
+        "results/ci/w15/github_observation.json",
+        "results/ci/w15/validation_receipt.json",
         "results/ci/w4/README.md",
         "results/ci/w4/github_actions_full_receipt.json",
         "results/ci/w4/github_actions_receipt.json",
@@ -1207,6 +1237,9 @@
         "results/ci/walks/w14/walk-2/failed-local_receipt/5f3dbe00dbc8-validation_receipt.json",
         "results/ci/walks/w14/walk-2/failed-local_receipt/ae57347480be-fresh_clone_run.json",
         "results/ci/walks/w15.jsonl",
+        "results/ci/walks/w16.jsonl",
+        "results/ci/walks/w16/walk-3/failed-local_receipt/4bf282db5c4c-validation_receipt.json",
+        "results/ci/walks/w16/walk-3/failed-local_receipt/5b72be6fa42f-fresh_clone_run.json",
         "results/ci/walks/w9.jsonl"
       ],
       "opens_results_ci": true,

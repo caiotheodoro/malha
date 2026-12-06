@@ -1,0 +1,340 @@
+{
+  "closed_head": "b881778410975b6e172cf2c6d17b8ab668ac1cb4",
+  "closed_head_descends_from_receipt_commit": true,
+  "content_tree_sha256": {
+    "closed_head": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d",
+    "receipt_commit": "c5f4bb236b8f26323ce8d7419e407d50761a3527367671113de53cb5bf15001d"
+  },
+  "decision": "D202",
+  "limits": [
+    "The clones are made from this repository's objects and have it as their only remote.",
+    "A check is read by its exit code against the code the table expects; `says` is the first lines it printed.",
+    "One closed wave. A check that holds at both commits here can still hold a record that another wave's closing writes move.",
+    "The interpreter and the installed packages are this machine's, the same in both clones.",
+    "Rows may come from more than one invocation of the same commit-pair experiment; merged_from_runs names the targets each invocation selected."
+  ],
+  "merged_from_runs": [
+    {
+      "targets_selected": [
+        "slot-handover-rehearsal-check",
+        "run-attempts-check",
+        "w13-adversarial-audit-check",
+        "revenue-field-cascade-check",
+        "w14-adversarial-audit-check",
+        "final-head-transport-check",
+        "final-head-transport-scope-check",
+        "w15-adversarial-audit-check"
+      ]
+    },
+    {
+      "targets_selected": [
+        "revenue-field-deepening-check"
+      ]
+    },
+    {
+      "targets_selected": [
+        "slot-transition-check",
+        "final-head-local-check",
+        "final-head-export-rehearsal-check",
+        "w12-adversarial-audit-check"
+      ]
+    }
+  ],
+  "paths_changed_between": [
+    {
+      "kind": "generated_top_level",
+      "path": "results/ci/RELEASE_CLOSURE.json"
+    },
+    {
+      "kind": "generated_top_level",
+      "path": "results/ci/RELEASE_CLOSURE.md"
+    },
+    {
+      "kind": "closing_record",
+      "path": "results/ci/W16_CLOSING.md"
+    },
+    {
+      "kind": "closing_record",
+      "path": "results/ci/W16_CLOSING_OUTCOME.md"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/fresh_clone_run.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/github_actions_full_receipt.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/github_actions_receipt.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/github_observation.json"
+    },
+    {
+      "kind": "slot",
+      "path": "results/ci/validation_receipt.json"
+    },
+    {
+      "kind": "ledger",
+      "path": "results/ci/walks/w16.jsonl"
+    }
+  ],
+  "receipt_commit": "0d78a2977afaf09c48485dce5662f7580710f746",
+  "same_contents_outside_results_ci": true,
+  "schema": "malha-lane-check-tier-experiment/1",
+  "targets": [
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "slot handover rehearsal: no pushed head is typed for w16; the committed record is of an archived wave and is not rerun"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "slot handover rehearsal: no pushed head is typed for w16; the committed record is of an archived wave and is not rerun"
+        ]
+      },
+      "target": "slot-handover-rehearsal-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "run attempts w13: ok (run 47219036052 of d1f32ae39017: 2 attempt(s) stored, counted as validation runs: 2; not counted: 1 (cancelled); the last attempt ran every job: no; verdict success_on_the_last_a",
+          "run attempts: w13: final_head stores the same run; attempt and receipts compared"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "run attempts w13: ok (run 47219036052 of d1f32ae39017: 2 attempt(s) stored, counted as validation runs: 2; not counted: 1 (cancelled); the last attempt ran every job: no; verdict success_on_the_last_a",
+          "run attempts: w13: final_head stores the same run; attempt and receipts compared"
+        ]
+      },
+      "target": "run-attempts-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "w13 adversarial audit (D210): ok: the record is current, every attempt of a re-run final-head run is stored, the census does not read the layer, the README says the field, the aggregate names its targ"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "w13 adversarial audit (D210): ok: the record is current, every attempt of a re-run final-head run is stored, the census does not read the layer, the README says the field, the aggregate names its targ"
+        ]
+      },
+      "target": "w13-adversarial-audit-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "revenue-field-cascade-check: 0 problem(s)"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "revenue-field-cascade-check: 0 problem(s)"
+        ]
+      },
+      "target": "revenue-field-cascade-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "w14 adversarial audit (D221): ok: the record is current, both final-head exports are consistent, the final hosted observation fits the green row, and red intermediate runs are surfaced"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "w14 adversarial audit (D221): ok: the record is current, both final-head exports are consistent, the final hosted observation fits the green row, and red intermediate runs are surfaced"
+        ]
+      },
+      "target": "w14-adversarial-audit-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "final head transport: note (refs/malha/final-head-local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874: first advertised as 2ef337bacf26 in 2026-12-05T19:52:07Z)",
+          "final head transport: note (refs/malha/final-head-local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb: first advertised as ccd41b8d57f8 in 2026-12-05T19:52:07Z)"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "final head transport: note (refs/malha/final-head-local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874: first advertised as 2ef337bacf26 in 2026-12-05T19:52:07Z)",
+          "final head transport: note (refs/malha/final-head-local/bed9eee6739e15a77d45b280147f4d1a6108af48/19e1bb8347a9bebb: first advertised as ccd41b8d57f8 in 2026-12-05T19:52:07Z)"
+        ]
+      },
+      "target": "final-head-transport-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "final head transport scope: the closure-scope rendering is current"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "final head transport scope: the closure-scope rendering is current"
+        ]
+      },
+      "target": "final-head-transport-scope-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "w15 adversarial audit: ok (record current, rendering current, export and hosted evidence consistent)"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "w15 adversarial audit: ok (record current, rendering current, export and hosted evidence consistent)"
+        ]
+      },
+      "target": "w15-adversarial-audit-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "prose under results/ci/ on this tree, read and not counted: 48 files",
+          "revenue-field-deepening-check: ok"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "prose under results/ci/ on this tree, read and not counted: 46 files",
+          "revenue-field-deepening-check: ok"
+        ]
+      },
+      "target": "revenue-field-deepening-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "slot transition: ok (2 files equal the rendering; archived under the rule and holding: w11, w13, w14, w15; recorded as they are: w4, w5, w7, w8, w9, w10)"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "slot transition: ok (2 files equal the rendering; archived under the rule and holding: w11, w13, w14, w15; recorded as they are: w4, w5, w7, w8, w9, w10)"
+        ]
+      },
+      "target": "slot-transition-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "final head local: results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json: consistent, green at 00df87dc626c",
+          "final head local: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json: consistent, green at 62cec51bc672"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "final head local: results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json: consistent, green at 00df87dc626c",
+          "final head local: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json: consistent, green at 62cec51bc672"
+        ]
+      },
+      "target": "final-head-local-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "final head export rehearsal: results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json: 21 step(s), all as expected",
+          "final head export rehearsal: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json: 21 step(s), all as expected"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "final head export rehearsal: results/ci/final_head_local/00df87dc626cf1664900e883d12614b96ff67a0e/8bf72dd8a7e7a874.json: 21 step(s), all as expected",
+          "final head export rehearsal: results/ci/final_head_local/62cec51bc672fddd502334ccdcef64a147e90898/34ef884d2c221cb7.json: 21 step(s), all as expected"
+        ]
+      },
+      "target": "final-head-export-rehearsal-check",
+      "verdict": "holds_at_both"
+    },
+    {
+      "closed_head": {
+        "exit_code": 0,
+        "says": [
+          "w12 adversarial audit (D199): ok: the log holds no conflict marker line beyond those of 62cec51bc672, the held files hold none, the H5 sentences are what the artifacts hold, the record is current"
+        ]
+      },
+      "expect_exit": 0,
+      "receipt_commit": {
+        "exit_code": 0,
+        "says": [
+          "w12 adversarial audit (D199): ok: the log holds no conflict marker line beyond those of 62cec51bc672, the held files hold none, the H5 sentences are what the artifacts hold, the record is current"
+        ]
+      },
+      "target": "w12-adversarial-audit-check",
+      "verdict": "holds_at_both"
+    }
+  ],
+  "targets_selected": [
+    "final-head-export-rehearsal-check",
+    "final-head-local-check",
+    "final-head-transport-check",
+    "final-head-transport-scope-check",
+    "revenue-field-cascade-check",
+    "revenue-field-deepening-check",
+    "run-attempts-check",
+    "slot-handover-rehearsal-check",
+    "slot-transition-check",
+    "w12-adversarial-audit-check",
+    "w13-adversarial-audit-check",
+    "w14-adversarial-audit-check",
+    "w15-adversarial-audit-check"
+  ],
+  "tools": {
+    "git": "git version 2.56.0"
+  },
+  "what": "each check target's recipe run as `python <program> <args>` in two scratch clones: the commit the receipts of a closed wave name, and the head that wave's closing order produced; about the commits named and the programs as they were there, not about HEAD; not a validation run"
+}

@@ -20,7 +20,9 @@ The operator command templates in the report are evidence, not authorization.
 Execution still requires the owner, a closed release head where the repository's
 release order requires one, and credentials supplied outside this repository.
 The scope is GitHub Releases and the named Hugging Face dataset only. arXiv is
-explicitly outside the package.
+explicitly outside the package. Since D281 the package also finalizes the
+pre-owner dry-run/not-started state, the proof reach and the GitHub/HF
+release-order execution graph without copying the moving D107 verdict.
 """
 from __future__ import annotations
 
@@ -37,10 +39,13 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+import release_ordering as ro
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = "scripts/publication_evidence_package.py"
 SCHEMA = "malha-publication-evidence-package/1"
 DECISION = "D277"
+FINALIZED_DECISION = "D281"
 REPORT_REL = "results/release/publication_evidence_package.json"
 DOC_REL = "docs/PUBLICATION_EVIDENCE_PACKAGE.md"
 REPORT = ROOT / REPORT_REL
@@ -56,6 +61,10 @@ GH_REPO = "caiotheodoro/malha"
 HF_REPO = "caiotheodoro/malha-benchmark"
 PROBE_TAG = "w20-evidence-dry-run-not-a-release"
 OWNER_TAG_PLACEHOLDER = "<OWNER-CHOSEN-TAG>"
+# The D107 order as this package integrates it. Current-mode validation and the
+# tests compare the generated order with scripts/release_ordering.py; the static
+# integrity check compares the snapshot with this schema-level expectation only.
+EXPECTED_D107_LAYERS = ("index", "preflight", "cross_gzip", "offline_proof", "ci")
 
 # Byte-pinned inputs are the object of the package: this script and the committed
 # release index files whose checksums/provenance it binds. Evidence generated in a
@@ -81,6 +90,7 @@ SEMANTIC_INPUTS = (
     "Makefile",
     "docs/HF_UPLOAD_RUNBOOK.md",
     "docs/RELEASE_ORDERING.md",
+    "scripts/release_ordering.py",
     HF_OFFLINE,
     HF_CROSS_GZIP,
     HF_CASCADE,
@@ -323,6 +333,307 @@ def hf_steps(plan: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+def upload_plan_finalization(hf_plan: dict[str, Any]) -> dict[str, Any]:
+    """The terminal state of the pre-owner evidence: dry-run and not started.
+
+    `not_started` is the correct state of a release whose bytes are absent from the
+    remote. It is not an upload failure, and this function does not try to advance it:
+    only the owner can execute the already-planned commands with a credential supplied
+    outside the repository.
+    """
+    cli = hf_plan.get("cli_check") or {}
+    return {
+        "state_label": "dry_run_not_started_owner_action_required",
+        "state_is_finalized_as_evidence": True,
+        "finalized_means": [
+            "the committed upload plan is internally bound to the committed indexes",
+            "the dry-run/proof evidence is bounded by the proof matrix in this package",
+            "the next execution transition is owner action after the release-order gate; a failed freshness check reopens packaging",
+        ],
+        "finalized_does_not_mean": [
+            "the hub or GitHub accepts the commands",
+            "the credential has the needed scope",
+            "the owner has decided to publish",
+            "the release head is closed",
+            "the remote state is live rather than the committed observation",
+        ],
+        "not_started_is_not_a_failed_upload": True,
+        "credentials_absent_is_a_stop_condition_not_a_defect": True,
+        "credential_absence_scope": (
+            "the committed HF plan was written with no credential present; whether one is "
+            "present now is machine-local and is answered only by the upload gate"
+        ),
+        "huggingface": {
+            "mode": hf_plan["mode"],
+            "remote_state": hf_plan["remote_state"],
+            "uploaded": hf_plan["uploaded"],
+            "remote_observed": hf_plan["remote_observed"],
+            "blocker_count": len(hf_plan["blockers"]),
+            "credentials_present_when_planned": hf_plan["credentials"]["present"],
+            "credential_sources_when_planned": list(hf_plan["credentials"]["sources"]),
+            "cli_all_arguments_accepted_at_loopback": cli.get("all_accepted"),
+            "execution_requires": [
+                "the owner chooses to publish the dataset",
+                "the release-order closure checks pass at the intended head",
+                "a scoped HF credential is present outside the repository",
+                "the live remote still matches the committed observation",
+            ],
+        },
+        "github": {
+            "state": "template_not_started_owner_tag_and_decision_required",
+            "release_created": False,
+            "asset_uploaded": False,
+            "tag_chosen": False,
+            "probe_is_loopback_only": True,
+            "execution_requires": [
+                "the owner chooses to create the release",
+                "the owner chooses the release tag",
+                "the release-order closure checks pass at the intended head",
+                "a scoped GitHub credential is present outside the repository",
+            ],
+        },
+    }
+
+
+def proof_matrix() -> list[dict[str, Any]]:
+    """What each piece of publication evidence proves, and what it cannot prove."""
+    return [
+        {
+            "id": "hf_index_checksum_binding",
+            "artifact": f"{HF_INDEX}/MANIFEST.json",
+            "evidence_kind": "offline checksum and manifest binding",
+            "supports": [
+                "which bytes the committed HF index names",
+                "whether a rebuilt folder is the indexed folder",
+            ],
+            "does_not_support": ["remote integrity", "hub acceptance", "credential scope"],
+        },
+        {
+            "id": "hf_offline_package_proof",
+            "artifact": HF_OFFLINE,
+            "evidence_kind": "independent audit, second-clone rebuild and dry-run replay",
+            "supports": [
+                "the audited folder agreed with the committed index at the measured commit",
+                "the replayed dry run changed no hub and carried no credential",
+            ],
+            "does_not_support": [
+                "live remote state",
+                "acceptance by the real hub",
+                "the two residual not-caught attack rows",
+            ],
+        },
+        {
+            "id": "hf_cli_loopback_syntax",
+            "artifact": f"{HF_INDEX}/UPLOAD_PLAN.json",
+            "evidence_kind": "pinned CLI syntax check at a dead loopback endpoint",
+            "supports": ["the planned HF commands parse under the pinned CLI"],
+            "does_not_support": ["hub acceptance", "token scope", "upload success"],
+        },
+        {
+            "id": "hf_remote_observation",
+            "artifact": f"{HF_INDEX}/REMOTE_STATE.json",
+            "evidence_kind": "public unauthenticated observation committed with the plan",
+            "supports": ["the public HF remote state at the committed observation time"],
+            "does_not_support": ["the remote state now", "write permission"],
+        },
+        {
+            "id": "github_asset_checksum_binding",
+            "artifact": f"{GH_INDEX}/SHA256SUMS",
+            "evidence_kind": "offline checksum binding of release assets",
+            "supports": ["which asset bytes the committed GitHub release index names"],
+            "does_not_support": ["GitHub release existence", "asset availability", "token scope"],
+        },
+        {
+            "id": "github_cli_loopback_probe",
+            "artifact": REPORT_REL,
+            "evidence_kind": "GitHub CLI argument probe at a refused loopback endpoint",
+            "supports": ["the assembled gh release command reaches release lookup argument validation"],
+            "does_not_support": ["GitHub acceptance", "tag availability", "token scope"],
+        },
+        {
+            "id": "d107_release_order_position",
+            "artifact": "scripts/release_ordering.py",
+            "evidence_kind": "dependency-position proof",
+            "supports": [
+                "this package is downstream evidence, not a closure layer",
+                "execution is gated by the release-order authority",
+            ],
+            "does_not_support": ["a closed head", "validation receipt freshness", "permission to publish"],
+        },
+    ]
+
+
+def integrated_release_order(
+    hf_plan: dict[str, Any], gh_operator_argv: list[str]
+) -> dict[str, Any]:
+    """The partial execution order across GitHub and HF, without choosing publication.
+
+    There is deliberately no edge between the two target branches. They share the
+    closure, freshness and owner gates; neither remote publication is evidence for the
+    other. The DAG is an operator plan, not a decision to run it.
+    """
+    package_paths = (REPORT_REL, DOC_REL)
+    nodes = [
+        {
+            "id": "owner_authorization",
+            "kind": "human_gate",
+            "depends_on": [],
+            "writes_remote": False,
+            "satisfied": False,
+            "not_a_decision_record": True,
+            "required_missing_choices": [
+                "whether each target is published at all",
+                "the GitHub release tag",
+                "operator identity and credential-scope attestation outside the repository",
+            ],
+        },
+        {
+            "id": "release_order_closed",
+            "kind": "machine_gate",
+            "depends_on": [],
+            "writes_remote": False,
+            "commands": ["make release-order", "make release-closure-check"],
+            "passes_only_when": "HEAD is closed and the closure record is about its contents",
+        },
+        {
+            "id": "package_freshness",
+            "kind": "machine_gate",
+            "depends_on": [],
+            "writes_remote": False,
+            "commands": [
+                "uv run python scripts/publication_evidence_package.py check --current",
+                "make hf-readiness",
+                "make hf-readiness-attacks",
+                "make hf-offline-proof-check",
+                "make hf-cross-gzip-check",
+            ],
+        },
+        {
+            "id": "github_materialize_verify",
+            "kind": "local_build_gate",
+            "depends_on": ["owner_authorization", "release_order_closed", "package_freshness"],
+            "writes_remote": False,
+            "commands": [
+                "uv run python scripts/build_release.py build --ref "
+                + hf_plan["source_commit"]
+                + " --out dist/release",
+                (
+                    "uv run python scripts/build_release.py verify --dir dist/release "
+                    f"--index {GH_INDEX}"
+                ),
+            ],
+        },
+        {
+            "id": "github_execute",
+            "kind": "owner_remote_execution",
+            "depends_on": ["github_materialize_verify"],
+            "writes_remote": True,
+            "command_argv_template": gh_operator_argv,
+            "credential_sources_allowed": ["GH_TOKEN", "GITHUB_TOKEN"],
+            "not_executed_here": True,
+        },
+        {
+            "id": "github_post_verify",
+            "kind": "post_execution_verification",
+            "depends_on": ["github_execute"],
+            "writes_remote": False,
+            "commands": [
+                "download every release asset into an empty directory",
+                "run sha256sum -c SHA256SUMS there",
+                "compare RELEASE.json and the asset list with this package's checksum binding",
+            ],
+        },
+        {
+            "id": "hf_upload_gate",
+            "kind": "machine_gate",
+            "depends_on": ["owner_authorization", "release_order_closed", "package_freshness"],
+            "writes_remote": False,
+            "commands": ["make hf-upload-gate"],
+            "exit_3_means_ready_without_a_credential": True,
+        },
+        {
+            "id": "hf_execute",
+            "kind": "owner_remote_execution",
+            "depends_on": ["hf_upload_gate"],
+            "writes_remote": True,
+            "command": "make hf-publish",
+            "planned_step_count": len(hf_plan["steps"]),
+            "not_executed_here": True,
+        },
+        {
+            "id": "hf_post_verify",
+            "kind": "post_execution_verification",
+            "depends_on": ["hf_execute"],
+            "writes_remote": False,
+            "commands": [
+                "read release/hf-v2.2/UPLOAD_RECEIPT.json and require uploaded=true",
+                "require state_after=complete and round_trip_checked=true",
+                "inspect the public dataset page and viewer as the runbook requires",
+            ],
+        },
+    ]
+    edges = sorted((dep, node["id"]) for node in nodes for dep in node["depends_on"])
+    return {
+        "authority": {
+            "verdict_command": "make release-order",
+            "closure_check_command": "make release-closure-check",
+            "verdict_is_not_copied_into_this_package": True,
+            "why_not_copied": (
+                "the verdict depends on HEAD, hosted receipts and uncommitted state; copying it "
+                "into a committed artifact would falsely freeze a moving release-order fact"
+            ),
+        },
+        "package_position": {
+            "paths": {path: ro.layer_of(path) for path in package_paths},
+            "in_proof_downstream": all(path in ro.PROOF_DOWNSTREAM for path in package_paths),
+            "is_not_a_closure_layer": True,
+            "why": (
+                "the package binds proof and operator evidence after the offline-proof layer; "
+                "treating its regeneration as source movement would make the D107 fixed point circular"
+            ),
+        },
+        "d107_layer_order": [
+            {
+                "index": i,
+                "layer": name,
+                "written_by": step,
+                "may_name": may_name,
+            }
+            for i, (name, _prefixes, _exact, step, may_name) in enumerate(ro.LAYERS)
+        ],
+        "execution_dag": {
+            "partial_order_not_a_target_choice": True,
+            "independent_target_branches_after_common_gates": True,
+            "no_github_huggingface_order_edge": True,
+            "nodes": nodes,
+            "edges": [[a, b] for a, b in edges],
+        },
+        "stop_conditions": [
+            "any common gate fails",
+            "the owner authorization template is still all-null",
+            "a credential is absent, overbroad, on a command line, or written to the repository",
+            "a live remote differs from the committed observation",
+            "a target outside GitHub Releases and the named HF dataset is requested",
+        ],
+    }
+
+
+def dag_edges(nodes: list[dict[str, Any]]) -> set[tuple[str, str]]:
+    return {(dep, node["id"]) for node in nodes for dep in node.get("depends_on", [])}
+
+
+def reachable(edges: set[tuple[str, str]], start: str) -> set[str]:
+    seen = set()
+    todo = [start]
+    while todo:
+        node = todo.pop()
+        if node in seen:
+            continue
+        seen.add(node)
+        todo.extend(b for a, b in edges if a == node)
+    return seen
+
+
 def build() -> dict[str, Any]:
     gh_rel = github_release()
     gh_sums_raw = read_bytes(f"{GH_INDEX}/SHA256SUMS")
@@ -350,6 +661,7 @@ def build() -> dict[str, Any]:
     report: dict[str, Any] = {
         "schema": SCHEMA,
         "decision": DECISION,
+        "finalized_by_decision": FINALIZED_DECISION,
         "generated_by": SCRIPT,
         "generated_artifact": True,
         "inputs_sha256": input_hashes(),
@@ -506,6 +818,9 @@ def build() -> dict[str, Any]:
                 "no_github_upload_or_release_dry_run_against_github": True,
             },
         },
+        "upload_plan_finalization": upload_plan_finalization(hf_plan),
+        "proof_matrix": proof_matrix(),
+        "release_order_integration": integrated_release_order(hf_plan, gh_operator_argv),
         "credential_contract": {
             "common": {
                 "credentials_are_operator_supplied_outside_the_repository": True,
@@ -623,11 +938,14 @@ def render(report: dict[str, Any]) -> str:
     state = report["publication_state"]
     hf_ev = report["offline_and_dry_run_evidence"]["huggingface"]
     gh_ev = report["offline_and_dry_run_evidence"]["github"]["cli_probe"]
+    fin = report["upload_plan_finalization"]
+    roi = report["release_order_integration"]
+    dag = roi["execution_dag"]
     lines = [
         "# GitHub/Hugging Face publication evidence package",
         "",
         f"Generated by `{SCRIPT}` from committed artifacts; do not edit by hand.",
-        f"Schema `{SCHEMA}`, decision `{DECISION}`.",
+        f"Schema `{SCHEMA}`, decision `{DECISION}`, finalized by `{FINALIZED_DECISION}`.",
         "",
         "**This package decides and publishes nothing.** It is evidence binding for",
         "GitHub Releases and the named Hugging Face dataset only. It is not an arXiv",
@@ -707,6 +1025,74 @@ def render(report: dict[str, Any]) -> str:
         "`GH_HOST=127.0.0.1:9`. It proves argument acceptance and containment to",
         "loopback only; it proves nothing about GitHub acceptance or token scope.",
         "",
+        "## Finalized not-started state",
+        "",
+        "| field | value |",
+        "|---|---|",
+        f"| state label | `{fin['state_label']}` |",
+        f"| HF mode / remote state / uploaded | `{fin['huggingface']['mode']}` / `{fin['huggingface']['remote_state']}` / `{fin['huggingface']['uploaded']}` |",
+        f"| HF credential present when planned | `{fin['huggingface']['credentials_present_when_planned']}` |",
+        f"| credential-absence scope | {fin['credential_absence_scope']} |",
+        f"| HF blockers | `{fin['huggingface']['blocker_count']}` |",
+        f"| GitHub state | `{fin['github']['state']}` |",
+        f"| GitHub release created / asset uploaded / tag chosen | `{fin['github']['release_created']}` / `{fin['github']['asset_uploaded']}` / `{fin['github']['tag_chosen']}` |",
+        "",
+        "`not_started` is the correct pre-execution state of a release whose bytes are",
+        "absent from the remote. It is not a failed upload, and credential absence is a",
+        "stop condition rather than a defect. Finalized here means the evidence packing",
+        "is finished for this dry-run state; it does not mean the owner decided, the",
+        "head is closed, a credential has the needed scope, or either service accepts",
+        "the commands.",
+        "",
+        "## Proof matrix",
+        "",
+        "| evidence | artifact | supports | does not support |",
+        "|---|---|---|---|",
+        *[
+            "| `{}` | `{}` | {} | {} |".format(
+                row["id"],
+                row["artifact"],
+                "; ".join(row["supports"]),
+                "; ".join(row["does_not_support"]),
+            )
+            for row in report["proof_matrix"]
+        ],
+        "",
+        "## Release-order execution integration",
+        "",
+        "| field | value |",
+        "|---|---|",
+        f"| release-order authority | `{roi['authority']['verdict_command']}` then `{roi['authority']['closure_check_command']}` |",
+        f"| verdict copied into this package | `{not roi['authority']['verdict_is_not_copied_into_this_package']}` |",
+        "| package paths classified as | `{}` |".format(
+            ", ".join(
+                f"{path}: {layer}"
+                for path, layer in sorted(roi["package_position"]["paths"].items())
+            )
+        ),
+        f"| package is a closure layer | `{not roi['package_position']['is_not_a_closure_layer']}` |",
+        f"| target branches independent after common gates | `{dag['independent_target_branches_after_common_gates']}` |",
+        f"| GitHub/HF execution order edge | `{not dag['no_github_huggingface_order_edge']}` |",
+        "",
+        "The D107 layer order carried in the JSON is "
+        + " → ".join(f"`{x['layer']}`" for x in roi["d107_layer_order"])
+        + ". This package is downstream evidence, not a layer: copying the moving",
+        "release-order verdict into it would freeze a fact about HEAD that the commit",
+        "cannot contain. The authoritative verdict remains the command output at the",
+        "intended head.",
+        "",
+        "| node | depends on | writes remote | kind |",
+        "|---|---|---|---|",
+        *[
+            f"| `{node['id']}` | `{', '.join(node['depends_on']) or '—'}` | `{node['writes_remote']}` | `{node['kind']}` |"
+            for node in dag["nodes"]
+        ],
+        "",
+        "The execution graph is a partial order, not a publication decision and not a",
+        "target choice. The GitHub and HF branches share owner, closure and freshness",
+        "gates, but neither branch depends on the other branch's remote execution.",
+        "Every execution node remains unexecuted here.",
+        "",
         "## Credential-bound operator boundary",
         "",
         "No credential is in this package. Before any execution the owner must choose",
@@ -760,6 +1146,8 @@ def validate_report(rep: dict[str, Any], *, current: bool = False) -> list[str]:
         errors.append("schema mismatch")
     if rep.get("decision") != DECISION:
         errors.append("decision mismatch")
+    if rep.get("finalized_by_decision") != FINALIZED_DECISION:
+        errors.append("finalizing decision mismatch")
     state = rep.get("publication_state", {})
     for key in (
         "upload_performed",
@@ -793,6 +1181,136 @@ def validate_report(rep: dict[str, Any], *, current: bool = False) -> list[str]:
         errors.append("owner authorization template is no longer all-null/not-decided")
     if owner_path.get("nulls_mean_not_decided") is not True:
         errors.append("owner authorization null semantics were removed")
+
+    fin = rep.get("upload_plan_finalization", {})
+    if fin.get("state_label") != "dry_run_not_started_owner_action_required":
+        errors.append("upload finalization state label changed")
+    for key in (
+        "state_is_finalized_as_evidence",
+        "not_started_is_not_a_failed_upload",
+        "credentials_absent_is_a_stop_condition_not_a_defect",
+    ):
+        if fin.get(key) is not True:
+            errors.append(f"upload finalization {key} is not true")
+    if "machine-local" not in fin.get("credential_absence_scope", ""):
+        errors.append("credential absence is not scoped to the committed planning observation")
+    hf_fin = fin.get("huggingface", {})
+    for key, wanted in (
+        ("mode", "dry-run"),
+        ("remote_state", "not_started"),
+        ("uploaded", False),
+        ("remote_observed", True),
+        ("blocker_count", 0),
+        ("credentials_present_when_planned", False),
+        ("credential_sources_when_planned", []),
+        ("cli_all_arguments_accepted_at_loopback", True),
+    ):
+        if hf_fin.get(key) != wanted:
+            errors.append(f"HF finalization {key} is not {wanted!r}")
+    gh_fin = fin.get("github", {})
+    if gh_fin.get("state") != "template_not_started_owner_tag_and_decision_required":
+        errors.append("GitHub finalization state changed")
+    for key in ("release_created", "asset_uploaded", "tag_chosen"):
+        if gh_fin.get(key) is not False:
+            errors.append(f"GitHub finalization {key} is not false")
+    if gh_fin.get("probe_is_loopback_only") is not True:
+        errors.append("GitHub finalization lost the loopback-only boundary")
+    if not fin.get("finalized_does_not_mean") or not any(
+        "owner has decided" in x for x in fin.get("finalized_does_not_mean", [])
+    ):
+        errors.append("upload finalization no longer says what it does not mean")
+
+    matrix = rep.get("proof_matrix", [])
+    if [row.get("id") for row in matrix] != [row["id"] for row in proof_matrix()]:
+        errors.append("proof matrix rows are not the finalized rows")
+    for row in matrix:
+        if not row.get("supports") or not row.get("does_not_support"):
+            errors.append(f"proof matrix row {row.get('id')} lost a support boundary")
+    proof_text = json.dumps(matrix, sort_keys=True)
+    for phrase in ("hub acceptance", "token scope", "a closed head"):
+        if phrase not in proof_text:
+            errors.append(f"proof matrix no longer keeps {phrase!r} outside the evidence")
+
+    roi = rep.get("release_order_integration", {})
+    auth = roi.get("authority", {})
+    if auth.get("verdict_command") != "make release-order":
+        errors.append("release-order authority command changed")
+    if auth.get("closure_check_command") != "make release-closure-check":
+        errors.append("release-closure authority command changed")
+    if auth.get("verdict_is_not_copied_into_this_package") is not True:
+        errors.append("a moving release-order verdict was copied into the package")
+    pos = roi.get("package_position", {})
+    if pos.get("paths") != {REPORT_REL: "downstream_evidence", DOC_REL: "downstream_evidence"}:
+        errors.append("package paths are not classified as downstream evidence")
+    if pos.get("in_proof_downstream") is not True or pos.get("is_not_a_closure_layer") is not True:
+        errors.append("the package lost its non-closure downstream-evidence position")
+    if [x.get("layer") for x in roi.get("d107_layer_order", [])] != list(EXPECTED_D107_LAYERS):
+        errors.append("the D107 layer order is not the package's integrated order")
+
+    dag = roi.get("execution_dag", {})
+    nodes = dag.get("nodes", [])
+    ids = [node.get("id") for node in nodes]
+    if len(ids) != len(set(ids)):
+        errors.append("execution DAG has duplicate node ids")
+    by_id = {node.get("id"): node for node in nodes}
+    needed = {
+        "owner_authorization",
+        "release_order_closed",
+        "package_freshness",
+        "github_materialize_verify",
+        "github_execute",
+        "github_post_verify",
+        "hf_upload_gate",
+        "hf_execute",
+        "hf_post_verify",
+    }
+    if set(ids) != needed:
+        errors.append("execution DAG nodes are not the finalized GitHub/HF nodes")
+    edges = dag_edges(nodes)
+    if edges != {tuple(x) for x in dag.get("edges", [])}:
+        errors.append("execution DAG edges do not match node dependencies")
+    for a, b in edges:
+        if a in reachable(edges, b):
+            errors.append(f"execution DAG has a cycle through {a}->{b}")
+    if "hf_execute" in reachable(edges, "github_execute") or (
+        "github_execute" in reachable(edges, "hf_execute")
+    ):
+        errors.append("execution DAG orders one target's execution behind the other")
+    if dag.get("partial_order_not_a_target_choice") is not True:
+        errors.append("execution DAG is no longer labelled as not a target choice")
+    if dag.get("independent_target_branches_after_common_gates") is not True:
+        errors.append("execution DAG lost the independent-branch boundary")
+    if dag.get("no_github_huggingface_order_edge") is not True:
+        errors.append("execution DAG claims a GitHub/HF target order edge")
+    owner_node = by_id.get("owner_authorization", {})
+    if owner_node.get("satisfied") is not False or owner_node.get("not_a_decision_record") is not True:
+        errors.append("owner authorization DAG node is satisfied or a decision record")
+    for nid in ("github_execute", "hf_execute"):
+        node = by_id.get(nid, {})
+        if node.get("writes_remote") is not True or node.get("not_executed_here") is not True:
+            errors.append(f"{nid} lost its unexecuted owner-remote boundary")
+    if OWNER_TAG_PLACEHOLDER not in by_id.get("github_execute", {}).get(
+        "command_argv_template", []
+    ):
+        errors.append("GitHub execution node does not keep the owner tag placeholder")
+    if by_id.get("hf_execute", {}).get("command") != "make hf-publish":
+        errors.append("HF execution node is not the gated publish command")
+    contract_node_argv = (
+        rep.get("credential_contract", {})
+        .get("github_release", {})
+        .get("operator_command_argv_template", [])
+    )
+    if by_id.get("github_execute", {}).get("command_argv_template") != contract_node_argv:
+        errors.append("GitHub execution node and credential-contract command differ")
+    if current:
+        hf_plan_now = read_json(f"{HF_INDEX}/UPLOAD_PLAN.json")
+        if fin != upload_plan_finalization(hf_plan_now):
+            errors.append("upload plan finalization is not current")
+        expected_now = integrated_release_order(
+            hf_plan_now, by_id.get("github_execute", {}).get("command_argv_template", [])
+        )
+        if roi != expected_now:
+            errors.append("release-order integration is not current")
 
     hashes = rep.get("inputs_sha256", {})
     missing_inputs = sorted(set(PINNED_INPUTS) - set(hashes))
@@ -966,6 +1484,12 @@ def validate_report(rep: dict[str, Any], *, current: bool = False) -> list[str]:
     for step in contract.get("huggingface_dataset", {}).get("planned_steps", []):
         all_commands.append(step.get("command", ""))
     all_commands.append(github_contract.get("operator_command_shell_template", ""))
+    for node in dag.get("nodes", []):
+        all_commands.extend(node.get("commands", []))
+        if node.get("command"):
+            all_commands.append(node["command"])
+        if node.get("command_argv_template"):
+            all_commands.append(shlex.join(node["command_argv_template"]))
     for cmd in all_commands:
         low = cmd.lower()
         if "arxiv" in low or "--token" in low or MARK in cmd:

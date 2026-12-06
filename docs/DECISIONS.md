@@ -20838,3 +20838,87 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states; it does not delete stored red or green evidence as
 evidence, does not close or validate any wave, does not execute a container or
 third-party replication packet, and does not perform an owner action.
+
+## D281 — wave-21 lane `hf-release-upload-readiness-finalization` — POST HOC: the GitHub/HF publication package now finalizes the dry-run/not-started state, the proof reach and the release-order execution graph; nothing is uploaded, tagged or decided (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-20 integrated head `d05f21e5daa9a988e6922c06ee51b2946735e984` as the
+  previous integrated head for wave-21 work. This is append-only provenance
+  bookkeeping required by D111 once a lane descends from that head; it does not
+  edit a frozen file or a sealed input and does not itself validate the wave-20
+  head.
+- **Gap.** D277 bound the GitHub and Hugging Face release evidence, but the
+  correct terminal pre-owner state was still easy to misread: the HF plan is a
+  dry run whose remote state is `not_started`, credentials were absent when it
+  was written, and neither fact is an upload failure. The package also carried
+  the pieces of proof without one machine-checked matrix of what each piece
+  does and does not show, and it did not make the GitHub/HF execution
+  dependencies explicit against the D107 release order. The source commit
+  remains the ancestor named by the committed indexes; nothing here redescribes
+  it as an exact-final-head upload plan.
+- **Finalized state.** `scripts/publication_evidence_package.py` now writes an
+  `upload_plan_finalization` object in
+  `results/release/publication_evidence_package.json` and renders it in
+  `docs/PUBLICATION_EVIDENCE_PACKAGE.md`. Its state label is
+  `dry_run_not_started_owner_action_required`: the HF mode, remote state,
+  upload flag, blocker count, credential absence at planning time and loopback
+  CLI syntax result are bound together, while the GitHub half remains a
+  tag-placeholder template with no release, asset upload or tag choice. The
+  artifact states that `not_started` is the correct pre-execution state, not a
+  failed upload, and that credential absence is a stop condition, not a defect.
+- **Proof reach.** A generated proof matrix now pairs each evidence row with
+  what it supports and what it does not support. HF checksums bind indexed
+  bytes, not remote integrity; the offline package proof binds the measured
+  audit/rebuild/dry run, not live hub acceptance; the HF and GitHub loopback
+  CLI evidence binds argument parsing or lookup reach, not service acceptance
+  or token scope; the committed remote observation is time-bound; and the D107
+  dependency-position evidence does not imply a closed head or permission to
+  publish. The two residual HF attack rows remain visible elsewhere in the
+  same package and are not narrowed here.
+- **Release-order integration.** The package now carries a partial execution
+  graph for the only two in-scope targets. Owner authorization, a closed and
+  checked release head, and current evidence freshness are shared gates. The
+  GitHub branch materializes and verifies the indexed release directory before
+  the owner-tag release template and post-release checksum verification. The
+  HF branch passes `make hf-upload-gate` before `make hf-publish` and the
+  receipt/viewer inspection. There is deliberately no edge between GitHub and
+  HF execution: neither remote publication is evidence for the other, and the
+  graph is not a target choice. The moving release-order verdict is not copied
+  into the package; `make release-order` remains the authority at the intended
+  head. The package's own two paths remain downstream evidence rather than a
+  closure layer, and `scripts/release_ordering.py` is named as a semantic input
+  rather than byte-pinned into a fixed-point follower.
+- **Checks.** The package builder validates the new state, matrix and graph in
+  `--current` mode before writing. `tests/test_publication_evidence_package.py`
+  now holds the not-started state, credential absence, proof non-support
+  boundaries, downstream-evidence classification, D107 layer order, acyclic
+  independent-target execution graph, owner gate nullness and mutation refusals
+  for completed/uploaded states, copied verdicts, target-order edges and owner
+  satisfaction. No Makefile target or lane-tier row is added; the existing
+  package targets build and check the artifact.
+- **Boundary.** This lane does not close the release ordering, does not repair
+  the stale CI receipts, does not regenerate the independent revenue-field
+  cascade, does not contact GitHub or Hugging Face, does not read or embed a
+  credential, does not choose a GitHub tag, does not create a release or HF
+  tag, does not upload any asset, does not open a pull request, does not make
+  an owner decision and does not prepare or submit anything to arXiv. The
+  GitHub probe remains loopback-only evidence. The operator templates remain
+  evidence of what an owner could run after deciding, not authorization.
+
+Reversal clause: revert this entry, the D281 changes to
+`scripts/publication_evidence_package.py` and
+`tests/test_publication_evidence_package.py`, the wave-20 append to
+`results/provenance/frozen_bases.json`, and regenerate or remove the resulting
+`results/release/publication_evidence_package.json` and
+`docs/PUBLICATION_EVIDENCE_PACKAGE.md` so they return to their D277 form.
+Reversal removes the finalized not-started state, proof matrix and execution
+graph; it does not alter a frozen file, sealed input, scientific result,
+existing release gate, owner decision, upload, tag, submission or pull
+request.

@@ -1,0 +1,1214 @@
+#!/usr/bin/env python3
+"""One machine-checked execution dossier for the owner decisions left open.
+
+POST HOC (docs/DECISIONS.md D233). This script decides nothing. It writes no owner
+file, pushes no tag, uploads nothing, submits nothing, adjudicates nothing, applies
+no patch and points no closure command anywhere else. It reads the committed owner
+packages and records for the seven owner items named by the wave-16 verifier and
+writes one consolidated dossier:
+
+    uv run python scripts/owner_decision_execution_dossier.py            # write artifacts
+    uv run python scripts/owner_decision_execution_dossier.py --check    # byte check + guards
+    uv run python scripts/owner_decision_execution_dossier.py verify     # committed-record check
+
+The dossier is evidence organization, not authorization. Where a committed package
+has an exact command, the dossier carries it as text. Where execution is an owner
+action in a web interface, or no committed rollback exists, the dossier says that
+explicitly rather than inventing a command. Every file hash is computed at build
+time; no result figure is typed here.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = "scripts/owner_decision_execution_dossier.py"
+SCHEMA = "malha-owner-decision-execution-dossier/1"
+LANE = "owner-decision-consolidated-execution-dossier"
+DECISION = "D233"  # the lane's number; the integration may renumber it
+OUT_DIR = ROOT / "results" / "owner_decision_execution_dossier"
+REPORT = OUT_DIR / "DOSSIER.json"
+DOC = ROOT / "docs" / "OWNER_DECISION_EXECUTION_DOSSIER.md"
+REPORT_REL = "results/owner_decision_execution_dossier/DOSSIER.json"
+DOC_REL = "docs/OWNER_DECISION_EXECUTION_DOSSIER.md"
+
+PREREG_PACKET = "results/provenance/prereg_v3_owner_execution_packet.json"
+PREREG_PACK = "results/provenance/prereg_v3_execution_pack.json"
+HF_PLAN = "release/hf-v2.2/UPLOAD_PLAN.json"
+HF_OFFLINE = "results/release/hf_offline_proof.json"
+HF_CROSS_GZIP = "results/release/hf_cross_gzip.json"
+HF_VIEWER = "results/release/hf_viewer_loadability.json"
+ARXIV_MANIFEST = "paper/arxiv/MANIFEST.json"
+ARXIV_PREFLIGHT = "paper/arxiv/PREFLIGHT.json"
+ARXIV_ABSTRACT = "paper/arxiv/ABSTRACT_FIELD.txt"
+H5_DECOMPOSITION = "results/v22/h5_decomposition.json"
+FP_OPERATOR_NEXT = "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json"
+FP_PRECONDITIONS = "results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.json"
+FP_ROLLBACK = "results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.json"
+FP_CSV_DRILLS = "results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.json"
+FP_MISSING = "results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.json"
+FP_OPERATOR_PACKET = "results/v22_fp_adjudication_human_package/OPERATOR_PACKET.json"
+FP_TEMPLATE = "results/v22/fp_audit/execution/OWNER_DECISION.template.json"
+FP_DECISION = "results/v22/fp_audit/execution/OWNER_DECISION.json"
+REVENUE_EXECUTION = "results/revenue_field_execution/execution.json"
+REVENUE_CASCADE = "results/revenue_field_cascade/cascade.json"
+REVENUE_PACKAGE = "migration/revenue_field_draft/DECISION_PACKAGE.json"
+REVENUE_NO_ADOPTION = "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json"
+REVENUE_DECISION = "migration/revenue_field_draft/OWNER_DECISION.json"
+SEED_CONSEQUENCE = "results/v3x_seed521/decision_consequence/REPORT.json"
+SEED_PACKAGE = "results/v3x_seed521/OWNER_PACKAGE.json"
+SEED_READINESS = "results/v3x_seed521/owner_readiness/REPORT.json"
+SEED_DECISION = "migration/seed521_owner/OWNER_DECISION.json"
+GUARD_REHEARSAL = "results/v22_fp_adjudication_guard/GUARD_REHEARSAL.json"
+GUARD_SCRIPT = "scripts/fp_adjudication_guard.py"
+GUARD_OWNER_SH = "results/v22_fp_adjudication_guard/OWNER_GUARD.sh"
+PREREG_DECISION = "results/provenance/prereg_v3_owner_decision.json"
+
+# Inputs whose bytes pin this consolidation. The exact-artifact sections name more
+# files; these are the records the dossier interprets. The output files are not in
+# this list: their check is regeneration and byte comparison.
+INPUTS = [
+    SCRIPT,
+    "Makefile",
+    PREREG_PACKET,
+    PREREG_PACK,
+    HF_PLAN,
+    HF_OFFLINE,
+    HF_CROSS_GZIP,
+    HF_VIEWER,
+    "docs/HF_UPLOAD_RUNBOOK.md",
+    "docs/HF_OFFLINE_PROOF.md",
+    ARXIV_MANIFEST,
+    ARXIV_PREFLIGHT,
+    ARXIV_ABSTRACT,
+    "CITATION.cff",
+    ".zenodo.json",
+    H5_DECOMPOSITION,
+    FP_OPERATOR_NEXT,
+    FP_PRECONDITIONS,
+    FP_ROLLBACK,
+    FP_CSV_DRILLS,
+    FP_MISSING,
+    FP_OPERATOR_PACKET,
+    FP_TEMPLATE,
+    REVENUE_EXECUTION,
+    REVENUE_CASCADE,
+    REVENUE_PACKAGE,
+    REVENUE_NO_ADOPTION,
+    SEED_CONSEQUENCE,
+    SEED_PACKAGE,
+    SEED_READINESS,
+    GUARD_REHEARSAL,
+    GUARD_SCRIPT,
+    GUARD_OWNER_SH,
+    "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md",
+]
+
+OWNER_DECISION_FILES = [
+    PREREG_DECISION,
+    FP_DECISION,
+    REVENUE_DECISION,
+    SEED_DECISION,
+]
+
+ITEM_ORDER = [
+    "prereg_v3_push",
+    "huggingface_upload",
+    "arxiv_submission",
+    "human_fp_adjudication",
+    "revenue_field_choice",
+    "seed521_choice",
+    "guarded_close_choice",
+]
+
+REQUIRED_ITEM_KEYS = {
+    "id",
+    "owner_item",
+    "status",
+    "not_decided",
+    "decision_file",
+    "current_state",
+    "exact_artifacts",
+    "decision_space",
+    "pre_execution_commands",
+    "execution_commands",
+    "verification_commands",
+    "consequences",
+    "rollback",
+    "stop_conditions",
+    "does_not_show",
+}
+
+
+def canon(obj: Any) -> str:
+    return json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def sha_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def sha_path(path: Path) -> str:
+    return sha_bytes(path.read_bytes())
+
+
+def load_json(rel: str) -> Any:
+    return json.loads((ROOT / rel).read_text())
+
+
+def artifact(rel: str, role: str, *, expected: str = "present", self_generated: bool = False) -> dict[str, Any]:
+    p = ROOT / rel
+    row: dict[str, Any] = {
+        "path": rel,
+        "role": role,
+        "expected": expected,
+        "exists": p.exists(),
+    }
+    if self_generated:
+        row["self_generated"] = True
+        row["hashing"] = "not pinned inside the dossier it describes; --check regenerates and compares bytes"
+        return row
+    if p.is_file():
+        row["sha256"] = sha_path(p)
+        row["bytes"] = p.stat().st_size
+    return row
+
+
+def input_hashes() -> dict[str, str | None]:
+    return {rel: sha_path(ROOT / rel) if (ROOT / rel).is_file() else None for rel in INPUTS}
+
+
+def command(text: str, purpose: str, *, writes: str, executor: str, remote: bool = False,
+            owner_only: bool = False, exact_source: str | None = None) -> dict[str, Any]:
+    row: dict[str, Any] = {
+        "kind": "shell_command",
+        "command": text,
+        "purpose": purpose,
+        "writes": writes,
+        "executor": executor,
+        "writes_to_remote": remote,
+        "owner_only": owner_only,
+    }
+    if exact_source:
+        row["exact_source"] = exact_source
+    return row
+
+
+def manual(action: str, purpose: str, *, writes: str, remote: bool = True) -> dict[str, Any]:
+    return {
+        "kind": "owner_external_action",
+        "action": action,
+        "command": None,
+        "purpose": purpose,
+        "writes": writes,
+        "executor": "owner",
+        "writes_to_remote": remote,
+        "owner_only": True,
+        "why_no_shell_command": "no committed program may supply the owner action or account",
+    }
+
+
+def _steps_commands(steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows = []
+    for s in steps:
+        rows.append({
+            "step": s["id"],
+            "by": s["by"],
+            "writes_to_remote": s["writes_to_remote"],
+            "before": s["before"],
+            "after": s["after"],
+            "stop_if": s["stop_if"],
+        })
+    return rows
+
+
+def prereg_item() -> dict[str, Any]:
+    packet = load_json(PREREG_PACKET)
+    pack = load_json(PREREG_PACK)
+    artifacts = []
+    for rel, pinned in packet["manifest"].items():
+        expected = "absent_until_the_owner_decides" if pinned is None else "present"
+        row = artifact(rel, "artifact pinned by the prereg-v3 owner execution packet manifest", expected=expected)
+        if pinned is not None:
+            row["packet_manifest_sha256"] = pinned
+            row["matches_packet_manifest"] = row.get("sha256") == pinned
+        artifacts.append(row)
+    artifacts += [
+        artifact(PREREG_PACKET, "machine-readable consolidated prereg-v3 owner execution packet"),
+        artifact("docs/PREREG_V3_OWNER_EXECUTION_PACKET.md", "human rendering of the prereg-v3 owner execution packet"),
+        artifact(REPORT_REL, "this dossier", self_generated=True),
+        artifact(DOC_REL, "human rendering of this dossier", self_generated=True),
+    ]
+    templates = packet["decision_templates"]
+    return {
+        "id": "prereg_v3_push",
+        "owner_item": "push the recorded `prereg-v3` tag object, or decline that push",
+        "status": "open_no_owner_decision",
+        "not_decided": True,
+        "decision_file": {
+            "path": PREREG_DECISION,
+            "exists": (ROOT / PREREG_DECISION).exists(),
+            "written_by": "the owner only; no lane script writes it",
+            "template_command": "uv run python scripts/prereg_v3_owner_package.py decision-template --decision <push_with_waiver|decline_push>",
+        },
+        "current_state": {
+            "verdict": packet["state"]["verdict"],
+            "class": packet["state"]["class"],
+            "exit": packet["state"]["exit"],
+            "next_step": packet["state"]["next_step"],
+            "next_step_by": packet["state"]["next_step_by"],
+            "permitted_command": packet["state"]["permitted_command"],
+            "certificate_blocking": packet["state"]["certificate"]["blocking"],
+            "tag": packet["tag"],
+            "ref": packet["ref"],
+            "recorded": packet["recorded"],
+            "verification_ok": packet["verification_ok"],
+            "observation_boundary": "the committed readings are observations, not a promise about the remote now",
+        },
+        "exact_artifacts": artifacts,
+        "decision_space": {
+            "push_with_waiver": {
+                "template_present": "push_with_waiver" in templates,
+                "accepted_findings": templates["push_with_waiver"]["accepted_findings"],
+                "effect": "permits exactly the recorded tag object after the records and the fresh preflight agree",
+            },
+            "decline_push": {
+                "template_present": "decline_push" in templates,
+                "effect": "closes the owner question as a limitation without adding the remote ref",
+            },
+        },
+        "pre_execution_commands": _steps_commands(packet["steps"][:2]),
+        "execution_commands": [
+            command(packet["commands"]["stage"], "rebuild the recorded tag object into an empty staged directory with the guard", writes="local scratch directory only", executor="program", exact_source=PREREG_PACKET),
+            command(packet["commands"]["dry_run"], "push dry-run: exactly one new tag and nothing else", writes="nothing", executor="owner", remote=False, owner_only=True, exact_source=PREREG_PACKET),
+            command(packet["commands"]["push"], "the only permitted push command", writes="refs/tags/prereg-v3 on the remote", executor="owner", remote=True, owner_only=True, exact_source=PREREG_PACKET),
+        ],
+        "verification_commands": [
+            command(packet["commands"]["remote_listing"], "read the remote tag refs after the push", writes="nothing", executor="owner", exact_source=PREREG_PACKET),
+            *_steps_commands(packet["steps"][3:]),
+        ],
+        "consequences": {
+            "remote_effect_if_executed": "one annotated tag name for the recorded object; no branch and no other tag is pushed",
+            "expected_remote_listing": packet["commands"]["remote_then_lists"],
+            "post_execution_record_work": [s["id"] for s in packet["steps"][3:]],
+            "registration_evidence_boundary": packet["not_shown"],
+            "accepted_disclosures_if_push_with_waiver": templates["push_with_waiver"]["accepted_findings"],
+        },
+        "rollback": {
+            "states": pack["rollback"],
+            "does_not_undo": pack["rollback_does_not_undo"],
+            "exact_remote_delete_command": packet["commands"]["rollback"],
+        },
+        "stop_conditions": [s["stop_if"] for s in packet["steps"]],
+        "does_not_show": packet["not_shown"],
+    }
+
+
+def hf_item() -> dict[str, Any]:
+    plan = load_json(HF_PLAN)
+    offline = load_json(HF_OFFLINE)
+    cross = load_json(HF_CROSS_GZIP)
+    viewer = load_json(HF_VIEWER)
+    artifacts = [
+        artifact("release/hf-v2.2/MANIFEST.json", "committed Hugging Face release index manifest"),
+        artifact(HF_PLAN, "machine-readable upload plan and remote observation"),
+        artifact("release/hf-v2.2/UPLOAD_PLAN.md", "human rendering of the upload plan"),
+        artifact("release/hf-v2.2/REMOTE_STATE.json", "observed public remote state used by the plan"),
+        artifact("release/hf-v2.2/SHA256SUMS", "release checksums"),
+        artifact("release/hf-v2.2/VERSIONS.json", "release version metadata"),
+        artifact("release/hf-v2.2/BUILDINFO.json", "release build metadata"),
+        artifact(HF_OFFLINE, "offline package/rebuild/dry-run proof receipt"),
+        artifact("docs/HF_OFFLINE_PROOF.md", "human rendering and limits of the offline proof"),
+        artifact(HF_CROSS_GZIP, "cross-gzip reproducibility receipt"),
+        artifact("docs/HF_CROSS_GZIP.md", "human rendering of the cross-gzip receipt"),
+        artifact(HF_VIEWER, "viewer-loadability receipt"),
+        artifact("docs/HF_VIEWER_LOADABILITY.md", "human rendering of viewer loadability"),
+        artifact("docs/HF_UPLOAD_RUNBOOK.md", "operator runbook"),
+    ]
+    steps = [
+        command(s["command"], s["what"], writes=("the hub" if i in (1, 2, 3) else "nothing on the hub"), executor="owner", remote=i in (1, 2, 3), owner_only=True, exact_source=HF_PLAN)
+        for i, s in enumerate(plan["steps"])
+    ]
+    return {
+        "id": "huggingface_upload",
+        "owner_item": "upload the v2.2 exploratory artifacts to the public Hugging Face dataset",
+        "status": "open_not_uploaded_in_committed_plan",
+        "not_decided": True,
+        "decision_file": {
+            "path": None,
+            "exists": False,
+            "written_by": "no dedicated HF owner-decision file exists; the owner acts through the token-holder runbook",
+        },
+        "current_state": {
+            "mode": plan["mode"],
+            "uploaded": plan["uploaded"],
+            "offline_proof_uploaded": offline["uploaded"],
+            "remote_state": plan["remote_state"],
+            "source_commit_of_plan": plan["source_commit"],
+            "target": plan["target"],
+            "credential_present_when_planned": plan["credentials"]["present"],
+            "blockers": plan["blockers"],
+            "remote_observation": {k: plan["remote"].get(k) for k in ("observed_at", "sha", "n_files", "tags")},
+            "evidence_boundary": "the plan and remote listing are committed observations; they must be renewed at the release head before execution",
+        },
+        "exact_artifacts": artifacts,
+        "decision_space": {
+            "publish_at_a_closed_release_head": {
+                "effect": "create the v2.1 freeze tag, upload the planned files, create v2.2-exploratory and verify the round trip",
+                "requires": ["a closed release head", "current readiness records", "a token that can write only the target dataset repository"],
+            },
+            "do_not_publish": {
+                "effect": "the public dataset remains as observed; the release stays local and exploratory",
+                "requires": ["no token-scoped publish command"],
+            },
+        },
+        "pre_execution_commands": [
+            command("make release-order", "confirm HEAD is a closed release head", writes="nothing", executor="program"),
+            command("make release-closure-check", "confirm the committed closure record is about HEAD", writes="nothing", executor="program"),
+            command("make hf-readiness", "read the release records together", writes="nothing", executor="program"),
+            command("make hf-readiness-attacks", "prove the stale-release attacks are refused", writes="nothing", executor="program"),
+            command("make hf-offline-proof-check", "check the offline proof and rerun its stale-state rows", writes="nothing", executor="program"),
+            command("make hf-cross-gzip-check", "check the cross-gzip receipt", writes="nothing", executor="program"),
+            command("make hf-remote-compare", "compare the live public remotes with the committed observation", writes="nothing", executor="program"),
+            command("make hf-publish HF_PUBLISH_FLAGS=--dry-run", "rebuild, compare, read remotes and write the plan without uploading", writes="release-plan artifacts", executor="program"),
+            command("make hf-commands", "print the exact planned commands and credentials they need", writes="nothing", executor="program"),
+            command("make hf-upload-gate", "local go/no-go; exit 0 ready with a credential, 3 ready without one, 2 not ready", writes="nothing", executor="program"),
+        ],
+        "execution_commands": steps,
+        "verification_commands": [
+            command(plan["steps"][-1]["command"], "download the published revision and check checksums", writes="local round-trip directory only", executor="owner", owner_only=True, exact_source=HF_PLAN),
+            command("docs/RELEASE_ORDERING.md steps h and i", "audit the returned copy and commit the publish record", writes="post-publication audit/record artifacts", executor="owner", owner_only=True),
+        ],
+        "consequences": {
+            "effect": plan["effect"],
+            "target": plan["target"],
+            "local_files_in_package": plan["local"],
+            "package_audit_ok": offline["package"]["audit"]["ok"],
+            "rebuild_elsewhere_verdict": offline["package"]["rebuild_elsewhere"]["verdict"],
+            "dry_run_hub_changed": offline["package"]["dry_run_replay"]["hub_changed"],
+            "cross_gzip_summary": cross["summary"],
+            "viewer_verdict": viewer["verdict"]["card_statement"],
+        },
+        "rollback": {
+            "before_publish": "stop before the publish step; no remote write of the publish sequence has happened",
+            "in_envelope_post_publish_commands": [],
+            "post_publish": "no committed rollback command exists in the approved execution envelope",
+            "scope_control": "the readiness grammar is written to fail upload plans carrying delete, repository-delete or tag-delete steps",
+            "scope_control_evidence": ["upload_that_deletes", "repository_deletion_step", "tag_deletion_step"],
+            "honest_boundary": "a public upload is therefore not covered by rollback evidence; treating it as reversible would invent a guarantee the repository does not have",
+        },
+        "stop_conditions": [
+            "make hf-upload-gate exits 2",
+            "make hf-remote-compare says either remote moved",
+            "the planned dry-run is not byte-identical to the committed index",
+            "the token scope is not limited to the target dataset repository",
+            "the release head is not closed",
+        ],
+        "does_not_show": [
+            "that the hub accepts any command",
+            "that a particular token has the needed scope until the first write is attempted",
+            "that the remote is still in the committed observed state",
+            "that the hosted dataset viewer renders the rows; a person must inspect it after upload",
+        ],
+    }
+
+
+def _phrase_counts() -> dict[str, dict[str, int]]:
+    out = {}
+    for rel in ("CITATION.cff", ".zenodo.json", ARXIV_ABSTRACT, "paper/malha.tex", "paper/blog.md", "README.md", "llms.txt"):
+        p = ROOT / rel
+        text = p.read_text() if p.is_file() else ""
+        out[rel] = {"not cheaper": text.count("not cheaper"), "not dearer": text.count("not dearer")}
+    return out
+
+
+def arxiv_item() -> dict[str, Any]:
+    manifest = load_json(ARXIV_MANIFEST)
+    preflight = load_json(ARXIV_PREFLIGHT)
+    h5 = load_json(H5_DECOMPOSITION)
+    counts = _phrase_counts()
+    files_holding_directional = sorted(rel for rel, c in counts.items() if c["not cheaper"] or c["not dearer"])
+    without_class = h5["contrasts"]["without_surface_form_class"]
+    unresolved = without_class["decision"] == "not_resolved"
+    metadata_gap = unresolved and bool(files_holding_directional)
+    abstract_checks = [c for c in preflight["checks"] if "abstract" in c["check"].lower()]
+    artifacts = [
+        artifact(ARXIV_MANIFEST, "committed arXiv package manifest: hashes of the reproducible source package"),
+        artifact(ARXIV_PREFLIGHT, "paper preflight report"),
+        artifact("docs/PAPER_PREFLIGHT.md", "human rendering of the paper preflight"),
+        artifact(ARXIV_ABSTRACT, "copy-ready abstract field exactly tied to CITATION.cff"),
+        artifact("CITATION.cff", "citation metadata whose abstract is the submission abstract field"),
+        artifact(".zenodo.json", "release metadata sharing the unresolved directional wording gap"),
+        artifact("paper/malha.tex", "paper source read by the package"),
+        artifact("paper/malha.pdf", "committed compiled paper"),
+        artifact("refs.bib" if (ROOT / "refs.bib").exists() else "paper/refs.bib", "bibliography source used by the package"),
+    ]
+    # The bibliography lives inside the paper directory in this tree; do not emit a
+    # misleading duplicate row if the fallback also does not exist.
+    seen = set()
+    artifacts = [a for a in artifacts if not (a["path"] in seen or seen.add(a["path"]))]
+    return {
+        "id": "arxiv_submission",
+        "owner_item": "submit the paper source package to arXiv",
+        "status": "open_not_submitted_and_metadata_wording_gap_unresolved" if metadata_gap else "open_not_submitted",
+        "not_decided": True,
+        "decision_file": {
+            "path": None,
+            "exists": False,
+            "written_by": "no dedicated arXiv owner-decision file exists; category, license, comments and submission are owner/account actions",
+        },
+        "current_state": {
+            "manifest_note": manifest["note"],
+            "tarball_sha256": manifest["package"]["tarball_sha256"],
+            "tarball_bytes": manifest["package"]["tarball_bytes"],
+            "main": manifest["package"]["main"],
+            "verification": manifest["verification"],
+            "abstract_field_sha256": sha_path(ROOT / ARXIV_ABSTRACT),
+            "h5_without_surface_form_class_decision": without_class["decision"],
+            "h5_interval_includes_zero": without_class["ci95"][0] <= 0 <= without_class["ci95"][1],
+            "directional_phrase_counts_by_file": counts,
+            "files_holding_directional_phrase": files_holding_directional,
+            "metadata_wording_gap_present": metadata_gap,
+            "evidence_boundary": "the manifest is evidence for the commit it was verified on; rebuild and recheck before any submission from a later head",
+        },
+        "exact_artifacts": artifacts,
+        "decision_space": {
+            "submit_after_repair_and_recheck": {
+                "effect": "the owner uses the arXiv account interface to create a public submission from the rebuilt source package",
+                "requires": ["the directional abstract/metadata wording is corrected or explicitly accepted by the owner in a dated entry", "make arxiv-check and make paper-preflight-check pass at the submission head"],
+            },
+            "do_not_submit": {
+                "effect": "nothing becomes public on arXiv; the package remains local reproducibility evidence",
+                "requires": ["no owner account action"],
+            },
+        },
+        "pre_execution_commands": [
+            command("make arxiv-package", "rebuild the source package twice and compile it standalone", writes="paper/arxiv/MANIFEST.json and local package artifacts", executor="program"),
+            command("make arxiv-check", "independently verify the package equals the committed manifest", writes="nothing", executor="program"),
+            command("make paper-preflight", "rebuild the paper preflight report", writes="paper/arxiv/PREFLIGHT.json and rendering", executor="program"),
+            command("make paper-preflight-check", "check the committed preflight report", writes="nothing", executor="program"),
+        ],
+        "execution_commands": [
+            manual("submit the rebuilt source package through the arXiv web interface", "only the owner can make the public submission and choose account-scoped metadata", writes="a public arXiv submission"),
+        ],
+        "verification_commands": [
+            command("make arxiv-check", "byte/package verification before submission", writes="nothing", executor="program"),
+            manual("inspect the arXiv submission preview and metadata before final approval", "the submission form and arXiv's own TeX installation are outside this repository", writes="nothing before final approval"),
+        ],
+        "consequences": {
+            "external_effect_if_executed": "a public submission exists under the owner's arXiv account",
+            "abstract_checks": abstract_checks,
+            "unrepaired_scientific_framing_gap": metadata_gap,
+            "interactive_metadata_not_decided_here": ["arXiv category", "license", "comments", "whether the copy-ready abstract is corrected before use"],
+            "not_tested_here": ["arXiv's own TeX installation", "arXiv's submission form"],
+        },
+        "rollback": {
+            "before_submission": "stop before the owner approves the web submission; no remote effect",
+            "in_envelope_post_submission_commands": [],
+            "post_submission": "no committed rollback, withdrawal or replacement runbook exists in this repository",
+            "honest_boundary": "the dossier therefore treats arXiv submission as outside rollback evidence; any post-submission remedy would need a new owner decision and a new audited runbook",
+        },
+        "stop_conditions": [
+            "paper/arxiv/ABSTRACT_FIELD.txt, CITATION.cff or .zenodo.json still says `not cheaper` while the H5 artifact decision is `not_resolved`",
+            "make arxiv-check or make paper-preflight-check fails",
+            "the package was verified on another head and has not been rebuilt at the submission head",
+            "the owner has not chosen category, license and metadata in the arXiv interface",
+        ],
+        "does_not_show": [
+            "that arXiv accepts the package or metadata",
+            "that the abstract wording is scientifically safe to submit while the gap is present",
+            "that a submission can be reversed",
+        ],
+    }
+
+
+def fp_item() -> dict[str, Any]:
+    op = load_json(FP_OPERATOR_NEXT)
+    pre = load_json(FP_PRECONDITIONS)
+    rollback = load_json(FP_ROLLBACK)
+    csv_drills = load_json(FP_CSV_DRILLS)
+    missing = load_json(FP_MISSING)
+    packet = load_json(FP_OPERATOR_PACKET)
+    artifacts = [
+        artifact(FP_OPERATOR_NEXT, "current operator-next state and guarded commands"),
+        artifact("results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.md", "human rendering of operator-next"),
+        artifact(FP_PRECONDITIONS, "owner/machine preconditions"),
+        artifact("results/v22_fp_adjudication_execution_automation/OWNER_PRECONDITIONS.md", "human rendering of preconditions"),
+        artifact(FP_ROLLBACK, "machine-readable rollback drill matrix"),
+        artifact("results/v22_fp_adjudication_execution_automation/ROLLBACK_DRILLS.md", "human rendering of rollback drills"),
+        artifact(FP_CSV_DRILLS, "returned-CSV validation drills"),
+        artifact("results/v22_fp_adjudication_execution_automation/RETURNED_CSV_DRILLS.md", "human rendering of CSV drills"),
+        artifact(FP_MISSING, "current missing-data audit"),
+        artifact("results/v22_fp_adjudication_human_package/MISSING_DATA_AUDIT.md", "human rendering of missing-data audit"),
+        artifact(FP_OPERATOR_PACKET, "operator packet and ordering invariant"),
+        artifact("results/v22_fp_adjudication_human_package/OPERATOR_PACKET.md", "human rendering of operator packet"),
+        artifact(FP_TEMPLATE, "owner decision template with every answer null"),
+        artifact(FP_DECISION, "owner decision file", expected="absent_until_the_owner_decides"),
+        artifact("docs/W16_FP_ADJUDICATION_EXECUTION_AUTOMATION_REPORT.md", "lane report and limits"),
+    ]
+    return {
+        "id": "human_fp_adjudication",
+        "owner_item": "run the human false-positive adjudication review",
+        "status": "open_no_owner_decision_no_human_verdict",
+        "not_decided": True,
+        "decision_file": {
+            "path": FP_DECISION,
+            "exists": (ROOT / FP_DECISION).exists(),
+            "written_by": "the owner only; every null in the template is replaced by a person",
+            "template": FP_TEMPLATE,
+        },
+        "current_state": {
+            "stage": op["stage"],
+            "what": op["what"],
+            "waits_on": op["waits_on"],
+            "exit_code": op["exit_code"],
+            "preflight": op["preflight"],
+            "review_state": pre["review_state"],
+            "machine_rows_ok": pre["machine_rows_ok"],
+            "decision_present": pre["decision_present"],
+            "decision_valid": pre["decision_valid"],
+            "decision_problems": pre["decision_problems"],
+            "missing_required_now": missing["missing_required_now"],
+            "observed_rater_file_sets": len(missing["observed_rater_file_sets"]),
+            "no_human_verdict_exists": True,
+        },
+        "exact_artifacts": artifacts,
+        "decision_space": {
+            "two_raters": {"field": "design", "effect": "two people label and an adjudicator may be needed"},
+            "single_rater": {"field": "design", "effect": "one person labels; second-rater and adjudicator fields stay null"},
+            "unresolved_across_boundary_adjudicate": {"field": "unresolved_across_the_defensible_boundary", "effect": "the guarded close refuses while adjudication items are unresolved"},
+            "unresolved_across_boundary_leave": {"field": "unresolved_across_the_defensible_boundary", "effect": "the guarded close can close with those items left open, as an explicit owner policy"},
+        },
+        "pre_execution_commands": [
+            command(c, "current operator-next command", writes="as printed by the committed operator-next artifact", executor="owner/coordinator", exact_source=FP_OPERATOR_NEXT)
+            for c in op["commands"]
+        ],
+        "execution_commands": [
+            {
+                "kind": "ordered_operator_steps",
+                "ordering_invariant": packet["ordering_invariant"],
+                "variables": packet["variables"],
+                "steps": packet["steps"],
+            }
+        ],
+        "verification_commands": [
+            command("uv run python scripts/fp_adjudication_execution_automation.py owner-preconditions", "re-read owner and machine preconditions", writes="nothing", executor="program"),
+            command("uv run python scripts/fp_adjudication_execution_automation.py operator-next", "re-read the exact current operator step", writes="nothing", executor="program"),
+            command("uv run python scripts/fp_adjudication_execution_automation.py validate-csv --sheet <issued csv> --filled <returned csv>", "validate a returned adjudication CSV without copying answers", writes="nothing", executor="program"),
+        ],
+        "consequences": {
+            "ordering_invariant": packet["ordering_invariant"],
+            "external_human_effect_if_executed": "people see blinded review packets and may produce human labels; no model or program judges or resolves an item",
+            "returned_csv_dispositions": sorted({r["observed"]["disposition"] for r in csv_drills["rows"] if "disposition" in r.get("observed", {})}),
+            "csv_drills_ok": csv_drills["ok"],
+            "rollback_drills_ok": rollback["ok"],
+            "closure_coupling": "the same owner decision's policy feeds the guarded close item; no closure is rewritten after it is written",
+        },
+        "rollback": {
+            "drill_matrix": rollback["rows"],
+            "commands": rollback["commands"],
+            "controls": rollback["controls"],
+            "evidential_status": rollback["evidential_status"],
+            "honest_boundary": "rollback is drilled before closure; a closure is not rewritten, and a closed review over a gap is named by audit rather than repaired",
+        },
+        "stop_conditions": [
+            "the owner decision file is absent, malformed or still contains null answers",
+            "a machine preflight row is wrong",
+            "a returned CSV is malformed; it goes back for correction and is not imported",
+            "a sheet is out and neither returned nor withdrawn",
+            "a late adjudication file has not been taken back before closure",
+        ],
+        "does_not_show": [
+            "who will write the owner decision",
+            "that any person has judged an item",
+            "any verdict, adjudication code or item id",
+            "that partial abstention is intentional until a person confirms it",
+        ],
+    }
+
+
+def revenue_item() -> dict[str, Any]:
+    execution = load_json(REVENUE_EXECUTION)
+    cascade = load_json(REVENUE_CASCADE)
+    package = load_json(REVENUE_PACKAGE)
+    noad = load_json(REVENUE_NO_ADOPTION)
+    artifacts = [
+        artifact(REVENUE_EXECUTION, "execution consequences and transcripts of the revenue-field choice"),
+        artifact("docs/REVENUE_FIELD_EXECUTION_DEEPENING.md", "human rendering of execution consequences"),
+        artifact(REVENUE_CASCADE, "staleness/cascade detector and rebuild order"),
+        artifact(REVENUE_PACKAGE, "owner decision package"),
+        artifact(REVENUE_NO_ADOPTION, "no-adoption package in force"),
+        artifact("docs/REVENUE_FIELD_OWNER_DECISION.md", "human rendering of the owner decision package"),
+        artifact("docs/REVENUE_FIELD_DECISION_ANALYSIS.md", "decision analysis"),
+        artifact("docs/REVENUE_FIELD_DECISION_DEEPENING.md", "decision deepening"),
+        artifact("docs/REVENUE_FIELD_LINEAGE.md", "field lineage"),
+        artifact("docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md", "migration rehearsal"),
+        artifact(REVENUE_DECISION, "owner decision file", expected="absent_until_the_owner_decides"),
+    ]
+    for rel in package["patches"]:
+        artifacts.append(artifact(f"migration/revenue_field_draft/{rel}", "draft patch for the revenue-field choice"))
+    artifacts.append(artifact("migration/revenue_field_draft/test_revenue_entry_points.py", "draft gate test copied only inside an adoption transcript"))
+    return {
+        "id": "revenue_field_choice",
+        "owner_item": "choose which revenue field prices new runs, or keep and declare the discrepancy",
+        "status": "open_no_owner_decision_no_adoption_in_force",
+        "not_decided": True,
+        "decision_file": {
+            "path": REVENUE_DECISION,
+            "exists": (ROOT / REVENUE_DECISION).exists(),
+            "written_by": "a person, on the committed D136 package, together with a dated owner entry",
+        },
+        "current_state": {
+            "decision_in_force": execution["decision_in_force"],
+            "owner_decision_file_present": execution["owner_decision_file_present"],
+            "decided": execution["decided"],
+            "applied_to_this_tree": execution["applied_to_this_tree"],
+            "no_adoption_tree_outcome": noad["on_this_tree"],
+            "created_files_absent_at_head": execution["created_files_absent_at_head"],
+            "cascade_rebuild_required": cascade["rebuild_required"],
+            "cascade_rebuild_order_valid": cascade["rebuild_order_valid"],
+        },
+        "exact_artifacts": artifacts,
+        "decision_space": package["options"],
+        "pre_execution_commands": [
+            command(noad["commands"]["execute"], "execute the decision in force (currently no-adoption)", writes="nothing while no adoption is in force", executor="program", exact_source=REVENUE_NO_ADOPTION),
+            command(noad["commands"]["adoption_gate"], "gate an adoption; shut while no valid owner decision and entry exist", writes="nothing", executor="program", exact_source=REVENUE_NO_ADOPTION),
+            command(noad["commands"]["check"], "check the no-adoption package", writes="nothing", executor="program", exact_source=REVENUE_NO_ADOPTION),
+        ],
+        "execution_commands": execution["execution_transcripts"]["per_option"],
+        "verification_commands": [
+            command("make revenue-field-execution-check", "check the execution-deepening report", writes="nothing", executor="program"),
+            command("make revenue-field-cascade-check", "check cascade freshness and ordering", writes="nothing", executor="program"),
+        ],
+        "consequences": {
+            "edited_files": execution["edited_files"],
+            "created_files": execution["created_files"],
+            "artifact_rebuild_order": execution["execution_transcripts"]["artifact_rebuild_order"],
+            "h5_sensitivity": execution["h5_sensitivity"],
+            "freshness_closure": execution["freshness_closure"],
+            "cascade_rebuild_order": cascade["rebuild_order"],
+            "an_adoption_needs": noad["an_adoption_needs"],
+        },
+        "rollback": {
+            "draft_rehearsal": execution["draft_rehearsal"],
+            "honest_boundary": "the rehearsal restores scratch bytes for the patches; once applied and committed in the real tree, rollback is a new revert commit plus the cascade rebuilds, not an edit of history",
+        },
+        "stop_conditions": [
+            "no dated owner entry authorizes edits to frozen files",
+            "the owner decision file is absent or not written on the committed package",
+            "the frozen gate has not been taught the authorized edit",
+            "the no-adoption package refuses the tree",
+            "a cascade artifact is stale and has not been rebuilt in order",
+        ],
+        "does_not_show": [
+            "which option is correct as a matter of law or benchmark design",
+            "that committed rows are repriced by any option in the package",
+            "that a draft applied in scratch is adopted here",
+        ],
+    }
+
+
+def seed_item() -> dict[str, Any]:
+    consequence = load_json(SEED_CONSEQUENCE)
+    readiness = load_json(SEED_READINESS)
+    artifacts = []
+    for row in consequence["owner_packet"]["artifacts"]:
+        # Reuse the exact packet inventory but verify the bytes in this build rather
+        # than trusting the copied hash. Self-generated rows of D230 keep their
+        # no-self-pin rule; this dossier is separately self-checked.
+        copied = artifact(row["path"], row["role"], expected=row["expected"], self_generated=row.get("self_generated", False))
+        for k in ("use", "owner_package_pin_sha256"):
+            if k in row:
+                copied[k] = row[k]
+        if "owner_package_pin_sha256" in copied and copied.get("sha256"):
+            copied["matches_owner_package_pin"] = copied["sha256"] == copied["owner_package_pin_sha256"]
+        artifacts.append(copied)
+    artifacts += [
+        artifact(REPORT_REL, "this dossier", self_generated=True),
+        artifact(DOC_REL, "human rendering of this dossier", self_generated=True),
+    ]
+    return {
+        "id": "seed521_choice",
+        "owner_item": "choose what to do with the seed-521 generator/correction design",
+        "status": "open_no_owner_decision_negative_result_preserved",
+        "not_decided": True,
+        "decision_file": consequence["owner_packet"]["decision_file"] | {"exists": (ROOT / SEED_DECISION).exists()},
+        "current_state": {
+            "verdict": consequence["verdict"],
+            "no_adoption_decision": consequence["no_adoption_decision"],
+            "negative_result_preservation": consequence["negative_result_preservation"],
+            "owner_packet_complete": consequence["owner_packet"]["artifact_packet_complete_before_this_lane_s_outputs"],
+            "owner_packet_pins_current": consequence["owner_packet"]["artifact_packet_pins_current"],
+            "decision_file_exists": (ROOT / SEED_DECISION).exists(),
+        },
+        "exact_artifacts": artifacts,
+        "decision_space": {
+            opt: {
+                "what": row["what"],
+                "requires": row.get("requires", []),
+                "what_a_valid_decision_can_close": consequence["counterfactuals"]["option_consequences"][opt]["what_a_valid_decision_can_close"],
+                "what_the_decision_file_alone_does_not_create": consequence["counterfactuals"]["option_consequences"][opt]["what_the_decision_file_alone_does_not_create"],
+            }
+            for opt, row in consequence["implementation_readiness"]["by_option"].items()
+        },
+        "pre_execution_commands": [
+            command(consequence["owner_packet"]["exact_execution_interfaces"]["owner_check_make_target"], "check the owner package before any decision", writes="nothing", executor="program", exact_source=SEED_CONSEQUENCE),
+            command(consequence["owner_packet"]["exact_execution_interfaces"]["readiness_check_make_target"], "check implementation-readiness evidence", writes="nothing", executor="program", exact_source=SEED_CONSEQUENCE),
+            command(consequence["owner_packet"]["exact_execution_interfaces"]["decision_template"], "print the owner decision template for one option", writes="stdout only", executor="program", exact_source=SEED_CONSEQUENCE),
+        ],
+        "execution_commands": {
+            "interfaces": consequence["owner_packet"]["exact_execution_interfaces"],
+            "forward_transcripts_by_option": {opt: row["forward_transcript"] for opt, row in consequence["implementation_readiness"]["by_option"].items()},
+        },
+        "verification_commands": {
+            "interfaces": {k: v for k, v in consequence["owner_packet"]["exact_execution_interfaces"].items() if k.endswith("make_target") or k == "status_make_target"},
+            "verify_transcripts_by_option": {opt: row["verify_transcript"] for opt, row in consequence["implementation_readiness"]["by_option"].items()},
+        },
+        "consequences": {
+            "implementation_readiness": consequence["implementation_readiness"],
+            "counterfactuals": consequence["counterfactuals"],
+            "negative_result_preservation": consequence["negative_result_preservation"],
+            "readiness_walk_verdict": readiness["verdict"],
+        },
+        "rollback": {
+            "rollback_transcripts_by_option": {opt: row["rollback_transcript"] for opt, row in consequence["implementation_readiness"]["by_option"].items()},
+            "rollback_restores_the_work_tree": consequence["implementation_readiness"]["rollback_restores_the_work_tree"],
+            "rollback_restores_the_battery": consequence["implementation_readiness"]["rollback_restores_the_battery"],
+            "honest_boundary": "the readiness walk restores the work tree but not every battery state; the dossier keeps that negative consequence visible rather than calling rollback clean",
+        },
+        "stop_conditions": [
+            "the owner decision file is absent or not valid",
+            "the preflight for the chosen option does not say go",
+            "the negative result would be rewritten or the artifact of record replaced without a new protocol",
+            "P_patch is attempted while the lineage guards it trips by design are not explicitly handled",
+            "G_adopt_gen3 is treated as measured on an agent: it is not",
+        ],
+        "does_not_show": {
+            "not_measured_by_source_package": consequence["not_measured"],
+            "lane_boundaries": [
+                "that any option is adopted",
+                "that a rollback restores every check state",
+            ],
+        },
+    }
+
+
+def _make_target_recipe(target: str) -> list[str]:
+    lines = (ROOT / "Makefile").read_text().splitlines()
+    out, inside = [], False
+    for line in lines:
+        if re.match(rf"^{re.escape(target)}(?:\s*:)", line):
+            inside = True
+            out.append(line)
+            continue
+        if inside:
+            if line.startswith("\t") or not line.strip():
+                out.append(line)
+                continue
+            break
+    return out
+
+
+def guarded_close_item() -> dict[str, Any]:
+    rehearsal = load_json(GUARD_REHEARSAL)
+    fp_pre = load_json(FP_PRECONDITIONS)
+    recipe = _make_target_recipe("fp-close")
+    recipe_text = "\n".join(recipe)
+    guard_rows = rehearsal.get("rows", [])
+    gaps = {}
+    for row in guard_rows:
+        answer = row.get("answers")
+        if answer:
+            gaps.setdefault(answer, []).append(row.get("id"))
+    artifacts = [
+        artifact(GUARD_SCRIPT, "guarded close/import/take-back/audit implementation"),
+        artifact(GUARD_REHEARSAL, "machine-readable guard rehearsal"),
+        artifact("results/v22_fp_adjudication_guard/GUARD_REHEARSAL.md", "human rendering of the guard rehearsal"),
+        artifact(GUARD_OWNER_SH, "owner/operator shell commands printed by the rehearsal"),
+        artifact("results/v22_fp_adjudication_guard/README.md", "guard artifact README"),
+        artifact("docs/W14_FP_ADJUDICATION_GUARD_REPORT.md", "lane report and limits"),
+        artifact("Makefile", "current wiring of `make fp-close`"),
+        artifact(FP_DECISION, "FP owner decision file whose policy feeds G03", expected="absent_until_the_owner_decides"),
+    ]
+    return {
+        "id": "guarded_close_choice",
+        "owner_item": "whether `make fp-close` stays pointed at the guarded close",
+        "status": "open_currently_wired_to_guarded_close_no_owner_choice",
+        "not_decided": True,
+        "decision_file": {
+            "path": FP_DECISION,
+            "exists": (ROOT / FP_DECISION).exists(),
+            "written_by": "the owner only; the closure policy field is part of the FP owner decision, while the Makefile wiring itself has no separate owner-decision template",
+        },
+        "current_state": {
+            "make_fp_close_recipe": recipe,
+            "wired_to_guarded_close": "scripts/fp_adjudication_guard.py close" in recipe_text,
+            "direct_protocol_close_in_recipe": "scripts/fp_protocol.py close" in recipe_text,
+            "guard_rehearsal_ok": rehearsal.get("ok"),
+            "owner_policy_available": fp_pre["decision_present"] and fp_pre["decision_valid"],
+            "guard_rehearsal_rows": len(guard_rows),
+            "gap_rows": gaps,
+        },
+        "exact_artifacts": artifacts,
+        "decision_space": {
+            "keep_guarded_close": {
+                "effect": "`make fp-close` continues to refuse closure over an unwithdrawn sheet, an untaken late file or unresolved across-boundary items under `adjudicate`",
+                "requires": ["no Makefile edit", "the FP owner decision supplies the closure policy before a real close"],
+            },
+            "return_to_unguarded_close": {
+                "effect": "the D208 protection is removed from the convenience target; the direct D116 closure again does what D196 found",
+                "requires": ["an explicit owner-authored dated entry and the D208 reversal path"],
+                "lane_position": "enumerated because it is the owner question; not recommended, not executed and not implemented by this dossier",
+            },
+        },
+        "pre_execution_commands": [
+            command("make fp-close-audit A=<id> B=<id2>", "name which D196 gap a review is in before closure", writes="nothing", executor="program"),
+            command("uv run python scripts/fp_adjudication_guard.py close --a <id> --b <id2> --dry-run", "guarded close dry-run; writes nothing", writes="nothing", executor="program"),
+        ],
+        "execution_commands": [
+            command("make fp-close A=<id> B=<id2> DRY=1", "guarded close dry-run through the current Makefile wiring", writes="nothing", executor="program"),
+            command("make fp-close A=<id> B=<id2>", "guarded close of a real review only after the FP adjudication prerequisites and owner policy exist", writes="the review closure record", executor="owner/coordinator", owner_only=True),
+        ],
+        "verification_commands": [
+            command("make fp-adjudication-guard-verify", "check guard rehearsal coherence read-only", writes="nothing", executor="program"),
+            command("make fp-close-audit A=<id> B=<id2>", "audit the open or closed review for the four gaps", writes="nothing", executor="program"),
+        ],
+        "consequences": {
+            "guards": {
+                "G01": "a sheet out and not withdrawn blocks closure",
+                "G02": "a late file applied after withdrawal and not taken back blocks closure",
+                "G03": "owner policy `adjudicate` blocks closure while across-boundary disagreements are unresolved",
+                "G04": "an all-empty adjudication file is not imported",
+                "G05": "a written closure is not rewritten",
+            },
+            "if_guarded": "failed preconditions write nothing; the review remains open and repairable before closure",
+            "if_unguarded_reversion_were_chosen": "the four gaps documented by D196 are again reachable through the convenience path; this dossier does not weaken the guard",
+        },
+        "rollback": {
+            "before_close": "a refused or dry-run close writes nothing; adjudication rollback is the drill matrix in the human-FP item",
+            "after_close": "no committed command rewrites or removes a closure; G05 refuses closure rewriting",
+            "wiring_reversal": "D208's own reversal clause is the only documented path back for the wiring and would itself need explicit owner authorization; it is not executed here",
+            "honest_boundary": "closure rollback is therefore intentionally asymmetric: pre-close refusal is cheap, post-close repair is audit/disclosure rather than silent removal",
+        },
+        "stop_conditions": [
+            "the FP owner decision file is absent or invalid, so G03 cannot be evaluated on a real review",
+            "a dry-run close prints any G01/G02/G03/G05 refusal",
+            "`make fp-close` no longer calls scripts/fp_adjudication_guard.py close",
+            "anyone proposes editing history to remove a written closure",
+        ],
+        "does_not_show": [
+            "that keeping the guarded close has been chosen by the owner",
+            "that a real review is ready to close",
+            "that the unguarded direct script is repaired; it intentionally remains historical",
+        ],
+    }
+
+
+def build() -> dict[str, Any]:
+    items = [prereg_item(), hf_item(), arxiv_item(), fp_item(), revenue_item(), seed_item(), guarded_close_item()]
+    by_id = {x["id"]: x for x in items}
+    report = {
+        "_schema": SCHEMA,
+        "_note": "Generated by scripts/owner_decision_execution_dossier.py. Post hoc. It organizes execution evidence and makes no owner decision.",
+        "decision": DECISION,
+        "lane": LANE,
+        "status": "post_hoc_no_owner_decision",
+        "generated_by": SCRIPT,
+        "inputs_sha256": input_hashes(),
+        "owner_items_in_order": ITEM_ORDER,
+        "owner_items": by_id,
+        "global_state": {
+            "owner_decision_files": {rel: {"exists": (ROOT / rel).exists(), "path": rel} for rel in OWNER_DECISION_FILES},
+            "no_owner_decision_file_exists": not any((ROOT / rel).exists() for rel in OWNER_DECISION_FILES),
+            "nothing_pushed_uploaded_submitted_adjudicated_or_adopted_here": True,
+            "remote_observations_are_not_live_guarantees": True,
+            "future_head_refresh_required": True,
+        },
+        "cross_item_execution_boundaries": [
+            {
+                "id": "external_public_actions_are_not_byte_reversible",
+                "items": ["huggingface_upload", "arxiv_submission"],
+                "reading": "both have public external effects and no committed post-effect rollback command in the execution envelope",
+            },
+            {
+                "id": "fp_policy_couples_adjudication_and_close",
+                "items": ["human_fp_adjudication", "guarded_close_choice"],
+                "reading": "the same owner decision file supplies rater/adjudicator identity and the unresolved-across-boundary policy read by G03",
+            },
+            {
+                "id": "scientific_wording_blocks_arxiv_submission_until_owner_action",
+                "items": ["arxiv_submission"],
+                "reading": "the copy-ready metadata still carries a directional phrase for an unresolved H5 contrast in the committed tree",
+            },
+            {
+                "id": "frozen_file_choices_need_explicit_owner_entries",
+                "items": ["revenue_field_choice", "seed521_choice"],
+                "reading": "both can require edits under frozen paths; no execution transcript begins without a dated owner authorization",
+            },
+        ],
+        "verification": {
+            "check_command": "uv run python scripts/owner_decision_execution_dossier.py --check",
+            "make_check_command": "make owner-decision-dossier-check",
+            "verify_command": "uv run python scripts/owner_decision_execution_dossier.py verify",
+        },
+    }
+    report["verdict"] = {
+        "seven_owner_items_present": list(report["owner_items"]) == ITEM_ORDER,
+        "all_items_not_decided": all(x["not_decided"] for x in items),
+        "all_items_have_exact_artifacts_consequences_rollback_and_commands": all(
+            x["exact_artifacts"] and x["consequences"] and x["rollback"] and x["pre_execution_commands"] and x["execution_commands"] and x["verification_commands"]
+            for x in items
+        ),
+        "no_owner_decision_file_exists": report["global_state"]["no_owner_decision_file_exists"],
+        "no_decision_made_by_this_lane": True,
+    }
+    return report
+
+
+def _yn(x: bool) -> str:
+    return "yes" if x else "no"
+
+
+def render(rep: dict[str, Any]) -> str:
+    L = [
+        "# Owner decision execution dossier (D233, post hoc)",
+        "",
+        f"Generated by `{SCRIPT}` from `{REPORT_REL}`. Do not edit by hand; `make owner-decision-dossier-check` regenerates and compares it.",
+        "",
+        "This dossier consolidates the execution evidence for the seven owner items left open by the wave-16 verifier. **It makes none of the decisions.** No tag is pushed, nothing is uploaded or submitted, no person is asked to adjudicate by this artifact, no revenue or seed-521 option is adopted, and the guarded close is not repointed.",
+        "",
+        "The commands below are exact because they are copied or derived from the committed owner packages at build time. They are not executed here. Remote observations remain observations, not live guarantees; every external action must be preceded by the refresh/go-no-go command its own row names at the then-current head.",
+        "",
+        "| owner item | state now | owner decision file | execution boundary | rollback boundary |",
+        "|---|---|---|---|---|",
+    ]
+    for item_id in ITEM_ORDER:
+        x = rep["owner_items"][item_id]
+        df = x["decision_file"].get("path") or "no dedicated file"
+        exists = x["decision_file"].get("exists")
+        df = df + (" (present)" if exists else " (absent)" if x["decision_file"].get("path") else "")
+        execution = x["execution_commands"]
+        if isinstance(execution, dict):
+            exdesc = "interfaces/transcripts in JSON"
+        elif execution and execution[0].get("kind") == "owner_external_action":
+            exdesc = "owner external action; no shell command"
+        else:
+            exdesc = f"{len(execution)} exact command/group rows"
+        rollback = x["rollback"].get("honest_boundary") or x["rollback"].get("post_publish") or x["rollback"].get("post_submission") or "see state rollback table"
+        L.append(f"| `{item_id}` | {x['status']} | `{df}` | {exdesc} | {rollback} |")
+    L += ["", "## Global stops", ""]
+    L += [
+        "- No known owner decision file exists in this tree: `" + _yn(rep["global_state"]["no_owner_decision_file_exists"]) + "`.",
+        "- A future integration or release commit can stale the underlying package evidence. The dossier is current only as a consolidation of the artifacts it hashes; it is not release authorization at a later head.",
+        "- Public external effects are not treated as reversible merely because a local artifact can be rebuilt.",
+    ]
+    for row in rep["cross_item_execution_boundaries"]:
+        L.append(f"- **{row['id']}** ({', '.join(f'`{x}`' for x in row['items'])}): {row['reading']}")
+    L += ["", "## Item details", ""]
+    for item_id in ITEM_ORDER:
+        x = rep["owner_items"][item_id]
+        L += [
+            f"### `{item_id}` — {x['owner_item']}",
+            "",
+            f"- Status: **{x['status']}**; not decided: **{_yn(x['not_decided'])}**.",
+            f"- Exact artifact rows in the JSON: **{len(x['exact_artifacts'])}**; every present non-self-generated row carries a build-time SHA-256.",
+            "- Stop conditions:",
+        ]
+        L += [f"  - {s}" for s in x["stop_conditions"]]
+        L.append("- Commands and execution rows are in the JSON under `pre_execution_commands`, `execution_commands` and `verification_commands`; rollback is under `rollback`. The Markdown does not transcribe them.")
+        if item_id == "arxiv_submission":
+            gap = x["current_state"]["metadata_wording_gap_present"]
+            L.append(f"- Scientific-framing stop: metadata/submission files carry directional wording for an unresolved H5 contrast: **{_yn(gap)}**.")
+        if item_id == "huggingface_upload":
+            L.append("- Rollback truth: the approved command envelope contains no post-publish delete/tag-delete rollback command.")
+        if item_id == "guarded_close_choice":
+            wired = x["current_state"]["wired_to_guarded_close"]
+            L.append(f"- Current wiring: `make fp-close` calls the guarded close: **{_yn(wired)}**. This dossier does not repoint it.")
+        L.append("")
+    L += [
+        "## What this does not show",
+        "",
+        "- That the owner has chosen anything, or should.",
+        "- That a committed remote observation still describes the remote now.",
+        "- That an external upload, tag push or arXiv submission can be undone byte-for-byte.",
+        "- That a human false-positive verdict exists. None does.",
+        "- That any negative result or unresolved registered contrast has moved. None is rescored here.",
+        "",
+        "## Check",
+        "",
+        "`make owner-decision-dossier-check` regenerates the dossier in memory, compares both committed files byte-for-byte, verifies the seven-item schema, resolves artifact hashes, checks the known owner-decision files are absent, checks source-specific open states, and refuses hidden weakening of the guarded close. `uv run python scripts/owner_decision_execution_dossier.py verify` is the read-only committed-record check.",
+    ]
+    return "\n".join(L) + "\n"
+
+
+def validate_report(rep: dict[str, Any], *, committed: bool = False) -> list[str]:
+    bad = []
+    if rep.get("_schema") != SCHEMA:
+        bad.append("schema is not the dossier schema")
+    if rep.get("owner_items_in_order") != ITEM_ORDER:
+        bad.append("the seven owner items are not in the registered dossier order")
+    items = rep.get("owner_items", {})
+    if sorted(items) != sorted(ITEM_ORDER):
+        bad.append("owner_items does not hold exactly the seven owner items")
+    for item_id in ITEM_ORDER:
+        x = items.get(item_id)
+        if not isinstance(x, dict):
+            bad.append(f"{item_id}: missing")
+            continue
+        missing = sorted(REQUIRED_ITEM_KEYS - set(x))
+        if missing:
+            bad.append(f"{item_id}: missing keys {missing}")
+            continue
+        if x["not_decided"] is not True:
+            bad.append(f"{item_id}: not_decided is not true")
+        for key in ("exact_artifacts", "pre_execution_commands", "execution_commands", "verification_commands"):
+            if not x[key]:
+                bad.append(f"{item_id}: {key} is empty")
+        if not x["consequences"] or not x["rollback"]:
+            bad.append(f"{item_id}: consequences or rollback is empty")
+        for row in x["exact_artifacts"]:
+            p = ROOT / row["path"]
+            expected = row.get("expected", "present")
+            if expected == "present" and not p.is_file():
+                bad.append(f"{item_id}: artifact {row['path']} is absent")
+            if expected.startswith("absent") and p.exists():
+                bad.append(f"{item_id}: artifact/decision file {row['path']} exists")
+            if p.is_file() and not row.get("self_generated") and row.get("sha256") != sha_path(p):
+                bad.append(f"{item_id}: artifact {row['path']} sha256 is not current")
+            if "packet_manifest_sha256" in row and row.get("sha256") != row["packet_manifest_sha256"]:
+                bad.append(f"{item_id}: artifact {row['path']} does not match its packet manifest pin")
+            if "owner_package_pin_sha256" in row and row.get("sha256") != row["owner_package_pin_sha256"]:
+                bad.append(f"{item_id}: artifact {row['path']} does not match its seed owner-package pin")
+    for rel in OWNER_DECISION_FILES:
+        if (ROOT / rel).exists():
+            bad.append(f"owner decision file exists in this lane: {rel}")
+    if not rep.get("global_state", {}).get("no_owner_decision_file_exists"):
+        bad.append("global state does not preserve no-owner-decision")
+    for rel, digest in rep.get("inputs_sha256", {}).items():
+        p = ROOT / rel
+        if not p.is_file():
+            bad.append(f"input {rel} is absent")
+        elif digest != sha_path(p):
+            bad.append(f"input {rel} is stale or mis-hashed")
+    try:
+        preg = items["prereg_v3_push"]["current_state"]
+        if preg["verdict"] != "no_push" or preg["class"] != "awaiting_owner_decision":
+            bad.append("prereg-v3 state is no longer the expected no-push/awaiting-owner state")
+        hf = items["huggingface_upload"]["current_state"]
+        if hf["uploaded"] is not False or hf["offline_proof_uploaded"] is not False:
+            bad.append("Hugging Face artifacts no longer say not-uploaded")
+        rb = items["huggingface_upload"]["rollback"]
+        if rb["in_envelope_post_publish_commands"] != []:
+            bad.append("Hugging Face rollback row invented a post-publish command")
+        guard_src = (ROOT / "scripts/hf_readiness.py").read_text()
+        for name in rb["scope_control_evidence"]:
+            if name not in guard_src:
+                bad.append(f"Hugging Face scope-control evidence {name} is not in hf_readiness.py")
+        arx = items["arxiv_submission"]["current_state"]
+        counts = _phrase_counts()
+        if arx["directional_phrase_counts_by_file"] != counts:
+            bad.append("arXiv directional phrase counts are not the current files")
+        without = load_json(H5_DECOMPOSITION)["contrasts"]["without_surface_form_class"]
+        expected_gap = without["decision"] == "not_resolved" and bool(arx["files_holding_directional_phrase"])
+        if arx["metadata_wording_gap_present"] is not expected_gap:
+            bad.append("arXiv metadata wording gap is miscomputed")
+        if arx["metadata_wording_gap_present"] and not any("not cheaper" in s for s in items["arxiv_submission"]["stop_conditions"]):
+            bad.append("arXiv stop conditions omit the unresolved-directional-wording stop")
+        fp = items["human_fp_adjudication"]["current_state"]
+        if fp["decision_present"] or fp["preflight"]["verdict"] != "no_go":
+            bad.append("FP adjudication no longer reads as no-go/no-decision")
+        if items["human_fp_adjudication"]["rollback"]["controls"].get("no_unguarded_close_or_import") is not True:
+            bad.append("FP rollback drill control for unguarded close/import does not hold")
+        rev = items["revenue_field_choice"]["current_state"]
+        if rev["owner_decision_file_present"] or rev["decided"] or rev["applied_to_this_tree"]:
+            bad.append("revenue-field choice no longer reads as undecided/unapplied")
+        if rev["decision_in_force"].get("outcome") != "no_adoption":
+            bad.append("revenue-field decision in force is not no_adoption")
+        seed = items["seed521_choice"]["current_state"]
+        if seed["decision_file_exists"] or seed["no_adoption_decision"] is not True:
+            bad.append("seed-521 choice no longer reads as no adoption decision")
+        if seed["negative_result_preservation"].get("preserved") is not True:
+            bad.append("seed-521 negative-result preservation is not true")
+        close = items["guarded_close_choice"]["current_state"]
+        if close["wired_to_guarded_close"] is not True or close["direct_protocol_close_in_recipe"] is not False:
+            bad.append("make fp-close is not wired exactly to the guarded close")
+        if "G05" not in (ROOT / GUARD_SCRIPT).read_text():
+            bad.append("guarded-close implementation no longer carries the no-rewrite G05 refusal")
+    except (KeyError, TypeError) as exc:
+        bad.append(f"source-specific validation shape error: {exc}")
+    return bad
+
+
+def check() -> list[str]:
+    rep = build()
+    bad = validate_report(rep)
+    if not REPORT.is_file():
+        bad.append(f"{REPORT_REL} is absent: run make owner-decision-dossier")
+    elif REPORT.read_text() != canon(rep):
+        bad.append(f"{REPORT_REL} is not what the script writes now: run make owner-decision-dossier")
+    if not DOC.is_file():
+        bad.append(f"{DOC_REL} is absent: run make owner-decision-dossier")
+    elif DOC.read_text() != render(rep):
+        bad.append(f"{DOC_REL} is not the rendering of the dossier: run make owner-decision-dossier")
+    if not rep["verdict"]["seven_owner_items_present"]:
+        bad.append("verdict: seven owner items are not present")
+    if not rep["verdict"]["all_items_not_decided"]:
+        bad.append("verdict: an item is marked decided")
+    if not rep["verdict"]["all_items_have_exact_artifacts_consequences_rollback_and_commands"]:
+        bad.append("verdict: an item lacks exact artifacts, consequences, rollback or commands")
+    return bad
+
+
+def verify() -> list[str]:
+    if not REPORT.is_file():
+        return [f"{REPORT_REL} is absent"]
+    try:
+        rep = json.loads(REPORT.read_text())
+    except json.JSONDecodeError:
+        return [f"{REPORT_REL} is not JSON"]
+    bad = validate_report(rep, committed=True)
+    if not DOC.is_file():
+        bad.append(f"{DOC_REL} is absent")
+    elif not DOC.read_text().startswith("# Owner decision execution dossier"):
+        bad.append(f"{DOC_REL} is not the dossier rendering")
+    return bad
+
+
+def write() -> None:
+    rep = build()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(canon(rep))
+    DOC.write_text(render(rep))
+    print(f"owner decision dossier: wrote {REPORT_REL} and {DOC_REL}; no decision made")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", nargs="?", choices=("verify",))
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args(argv)
+    if a.check:
+        bad = check()
+        for row in bad:
+            print(f"owner decision dossier: {row}")
+        if not bad:
+            print(f"owner decision dossier ({DECISION}): current; seven owner items exact; no decision made")
+        return 1 if bad else 0
+    if a.cmd == "verify":
+        bad = verify()
+        for row in bad:
+            print(f"owner decision dossier: {row}")
+        if not bad:
+            print(f"owner decision dossier ({DECISION}): committed record coherent; no decision made")
+        return 1 if bad else 0
+    write()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

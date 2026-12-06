@@ -342,6 +342,12 @@ TABLE = [
         "committed record in the suite",
         wanted=CLOSED),
     row("w15-adversarial-audit", "D231", BUILDER, WORKER, "writes the audit record"),
+    # D233: the consolidated owner-decision execution dossier
+    row("owner-decision-dossier-check", "D233", CHECK, RECEIPT,
+        "read-only, seconds: regenerates the dossier in memory, byte-checks both outputs, resolves artifact "
+        "hashes outside results/ci/ and refuses a hidden decision or weakened guarded close"),
+    row("owner-decision-dossier", "D233", BUILDER, WORKER,
+        "writes the consolidated dossier and its rendering"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -434,6 +440,7 @@ WORKER_JUSTIFICATIONS = {
     "seed521-decision-consequence": {"kind": BUILDER_WRITES},
     "w15-adversarial-audit-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "w15-adversarial-audit": {"kind": BUILDER_WRITES},
+    "owner-decision-dossier": {"kind": BUILDER_WRITES},
 }
 
 

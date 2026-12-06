@@ -17697,3 +17697,72 @@ the archive commit makes wave 15 the open wave again (D190's clause).
 Reverting the renumbering repair does not change any lane's content but
 restores the collision it repaired. Any reversal changes files outside
 `results/ci/` and so restarts the D107 order.
+
+## D233 (wave-17 lane `owner-decision-consolidated-execution-dossier`) — POST HOC: the owner items the wave-16 verifier left open are consolidated into one machine-checked execution dossier across the `prereg-v3` push, the Hugging Face upload, arXiv submission, human false-positive adjudication, the revenue-field choice, the seed-521 choice and the guarded-close choice; exact artifacts, consequences, commands and rollback boundaries are carried together; nothing is decided (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No earlier entry of this file is edited. No agent episode
+was run or rescored, no provider was called, no remote was written, no tag was
+made or pushed, nothing was uploaded or submitted, no human judged anything, no
+patch was applied, no owner decision file was written, and `make fp-close` was
+not repointed. Numbers are not repeated here; the generated dossier and the
+artifacts it cites carry them.
+
+- **What is added.** `scripts/owner_decision_execution_dossier.py` writes
+  `results/owner_decision_execution_dossier/DOSSIER.json` and the generated
+  rendering `docs/OWNER_DECISION_EXECUTION_DOSSIER.md`. Each owner item has one
+  machine-readable row set: current state, exact artifacts with build-time
+  hashes, decision space, pre-execution commands, execution commands or an
+  explicit owner-external action, verification commands, consequences, rollback,
+  stop conditions and limits. The prereg-v3 section carries the state rollback
+  table of the execution pack. The seed-521 section carries the owner packet
+  inventory, implementation transcripts and the preserved negative result. The
+  false-positive section carries the guarded operator sequence and the rollback
+  drill matrix without a verdict, code or item id. The revenue-field section
+  carries the option transcripts, patch-reversal rehearsal and cascade order.
+- **Negative boundaries are part of the dossier.** The Hugging Face row says the
+  approved execution envelope has no post-publish rollback command; the arXiv row
+  says the repository has no post-submission rollback runbook. The arXiv row also
+  computes, from the current metadata files and `results/v22/h5_decomposition.json`,
+  that the copy-ready metadata still carries directional wording for a contrast
+  whose artifact is unresolved. The seed-521 row keeps the readiness finding that
+  rollback restores the work tree but not every battery state. The guarded-close
+  row keeps the asymmetry that pre-close refusal is cheap while a written closure
+  is not rewritten.
+- **Machine checking.** `make owner-decision-dossier` writes the two artifacts;
+  `make owner-decision-dossier-check` regenerates in memory, compares both
+  committed files byte-for-byte, resolves artifact hashes and packet pins, checks
+  the source-specific open states, checks that the known owner-decision files are
+  absent and refuses a hidden weakening of the guarded close. The target is in
+  the receipt lane-check tier; the builder is a worker-only artifact writer, and
+  `scripts/lane_check_tier.py`, its probe, coverage artifact and rendering were
+  updated by their own machinery. `tests/test_owner_decision_execution_dossier.py`
+  holds the byte generation, artifact inventory, open-state, rollback-boundary,
+  negative-result and tamper-refusal readings.
+- **What this does not show.** It does not say the remote states are still as the
+  committed observations recorded them, that a future head is closed, that the
+  Hugging Face hub or arXiv would accept anything, that a public upload or
+  submission can be reversed byte-for-byte, or that any owner should choose any
+  option. It does not repair the arXiv/release-metadata wording gap; it makes the
+  gap a computed stop condition. It does not close verifier finding N5's owner
+  items; it makes their execution evidence auditable in one place while they
+  remain open.
+- **Checked in the lane, and not.** The focused new test file passed under the
+  repository's existing Python environment. `make owner-decision-dossier-check`
+  passed. `scripts/lane_check_tier.py --check` passed after a probe of only the
+  new receipt-tier target. Ruff passed on the new script, the new test file and
+  the edited lane-check script. Not run, by the rule of the worker phase: the
+  whole suite, `make validate`, any broad tier, a dataset regeneration, a clone
+  reproduction or any closing-order walk.
+
+Reversal clause: delete `scripts/owner_decision_execution_dossier.py`,
+`tests/test_owner_decision_execution_dossier.py`,
+`results/owner_decision_execution_dossier/` and
+`docs/OWNER_DECISION_EXECUTION_DOSSIER.md`; remove the two
+`owner-decision-dossier*` Makefile targets and their `.PHONY` names; remove the
+two rows and the builder justification of those targets from
+`scripts/lane_check_tier.py` and run its build machinery again. Nothing else
+reads the dossier. Reverting this entry makes no owner decision and restores no
+remote state; the underlying owner packages and their negative results are as
+they were.

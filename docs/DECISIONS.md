@@ -19133,3 +19133,65 @@ at the wave-16 head, no wave-17-reference matrix, no hosted-runner receipt
 semantics, and the full-pool/hosted/third-party container debts standing.
 Reverting this entry does not alter frozen files, committed pool manifests,
 any image, any remote ref or any registered result.
+
+## D244 — wave-18 lane `lane-check-closedwave-experiment-completion`: the two remaining closed-wave lane-check experiments are recorded as principally non-applicable at the pinned wave-17 post-integration state, with no promotion (2026-12-06)
+
+Post-freeze entry, post hoc engineering. No frozen file is edited: nothing
+under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`,
+`taxonomy.json` and no sealed result input. No agent episode was run or
+rescored, no provider was called, no world or pool was built, and no
+registered point, interval, decision or status changes. Nothing was tagged,
+uploaded, submitted or opened as a pull request. No owner file exists or is
+created. The lane does not run the two checks as an experiment; it records why
+no honest experiment of the required kind existed to run.
+
+- **The residual.** After D243, `slot-handover-rehearsal-check` and
+  `revenue-field-cascade-check` remained worker-only. Their wave-16
+  two-commit rows say `holds_at_both`, but those rows are evidence about
+  entry-program bytes superseded before the wave-17 integrated head. The
+  byte-applicability rule therefore neither promotes nor permanently bars the
+  current programs: it leaves a debt for a closed-wave experiment of the
+  current bytes.
+- **Why no such experiment is recorded here.** The D202 experiment is defined
+  on the receipt commit and closed head of one closed wave. The pinned
+  wave-17 post-integration head had no closed wave-17 pair: its closure ledger
+  had not reached `receipts_closed`, and neither closing record existed in
+  that commit. Re-running the wave-16 pair would measure the superseded
+  programs again, not the current ones. This is principled non-applicability,
+  not a passing experiment and not a failure newly imputed to either check.
+- **The record.** `scripts/lane_closedwave_debt.py` reads immutable git
+  objects — the pinned wave-17 head and the older experiment commits its
+  records name — and writes
+  `results/lane_check_tier/W17_CLOSEDWAVE_DEBT.json` and
+  `results/lane_check_tier/W17_CLOSEDWAVE_DEBT.md`. The record names the
+  closure state, the older experiment rows, the entry-program blob mismatch
+  that makes them inapplicable, and the future evidence that would count. It
+  is historical evidence about the pinned state, not a live closure gate.
+- **No false promotion.** The lane-tier table still places both checks in
+  `worker_only` with `closed_head_tier` as the tier they await. Only their
+  explanatory rows now point at the D244 record; no placement, expected exit,
+  experiment verdict, worker-only justification, test oracle, gate or refusal
+  is weakened. `tests/test_lane_closedwave_debt.py` holds the generated record
+  to the script, holds the non-applicability reading, and holds the continued
+  worker-only placement visible.
+- **Focused evidence on this lane.** The record builder and read-only check
+  passed; ruff on the new script, its focused test and the edited lane-tier
+  script passed; the static lane-tier gate passed; the focused
+  closed-wave-debt and lane-tier test files passed. No full suite, broad
+  validation, complete lane-check tier, multi-shard mutation test, multi-clone
+  reproduction, world build, pool run or heavyweight rehearsal was run in this
+  worker phase. In particular, no closed-head experiment was run, because the
+  record shows none was applicable at the pinned state.
+- **What would reverse the debt.** Once a wave containing unchanged
+  entry-program bytes closes, the D202 two-commit experiment can be run for
+  the two targets at that wave's receipt commit and closed head. Only an
+  experiment record applicable to current bytes and saying `holds_at_both` may
+  promote them. A later closure of wave 17 does not retroactively make this
+  pinned non-applicability record false; it is explicitly not a claim about
+  later closure.
+
+Reversal clause: revert the commits of this entry. The generated
+non-applicability record, its script and tests, the explanatory lane-tier row
+references and this entry are removed; the two checks remain exactly as D243
+left them, worker-only and unpromoted. No frozen file, sealed input,
+registered result, owner decision or scientific claim depends on this entry.

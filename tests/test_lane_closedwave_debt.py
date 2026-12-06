@@ -27,6 +27,12 @@ def test_the_committed_non_applicability_record_is_what_the_script_writes_from_t
     assert cd.problems_for(rec, written) == []
 
 
+def test_the_make_target_is_the_actual_script_check_not_shorthand_for_another_command():
+    cmds, why = lt.recipe("lane-closedwave-debt-check", lt.SG.make_targets(ROOT))
+    assert why is None
+    assert cmds == [["scripts/lane_closedwave_debt.py", "check"]]
+
+
 def test_the_record_proves_non_applicability_without_turning_it_into_experiment_evidence():
     rec = json.loads((ROOT / cd.OUT_JSON).read_text())
     closure = rec["wave17_closure_at_pin"]

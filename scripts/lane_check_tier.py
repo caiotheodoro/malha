@@ -421,6 +421,19 @@ TABLE = [
         "writes the ordering artifact, its rendering and the operator commands"),
     row("closure-endgame-plan", "D249", TOOL, WORKER,
         "prints the ordering for the operator; judges nothing and writes nothing"),
+    # D258: closed-wave lane-check completion readiness without promotion
+    row("lane-closedwave-debt-check", "D258", CHECK, SUITE,
+        "the suite byte-checks the pinned wave-17 non-applicability record; the record is built from "
+        "immutable git objects rather than the moving results/ci/ slot, and the target would repeat the suite test",
+        test="tests/test_lane_closedwave_debt.py::test_the_committed_non_applicability_record_is_what_the_script_writes_from_the_pin"),
+    row("lane-closedwave-readiness-check", "D258", CHECK, SUITE,
+        "the suite byte-checks the pinned readiness artifact and its false-promotion refusals; the artifact is "
+        "built from immutable git objects rather than the moving results/ci/ slot, and the target would repeat the suite test",
+        test="tests/test_lane_closedwave_readiness.py::test_the_committed_readiness_record_is_what_the_script_writes_from_the_pin"),
+    row("lane-closedwave-readiness", "D258", BUILDER, WORKER,
+        "writes the pinned readiness JSON and Markdown"),
+    row("lane-closedwave-readiness-scan", "D258", TOOL, WORKER,
+        "prints a read-only live scan for the operator; writes nothing and never promotes a check"),
 ]
 OWN_TARGETS = ("lane-check-tier", "lane-check-tier-closed", "lane-check-tier-plan", "lane-check-tier-probe",
                "lane-check-tier-experiment", "lane-check-tier-controls", "lane-check-tier-build",
@@ -521,6 +534,8 @@ WORKER_JUSTIFICATIONS = {
     "h5-statistical": {"kind": BUILDER_WRITES},
     "closure-endgame-build": {"kind": BUILDER_WRITES},
     "closure-endgame-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
+    "lane-closedwave-readiness": {"kind": BUILDER_WRITES},
+    "lane-closedwave-readiness-scan": {"kind": TOOL_OPERATOR_CONVENIENCE},
 }
 
 
@@ -738,6 +753,8 @@ def _own_path(rel: str) -> bool:
     return (rel.startswith((OUT_DIR + "/", "results/v22_h5_statistical/",
                             "results/owner_decision_execution_dossier/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
+                       "scripts/lane_closedwave_debt.py", "tests/test_lane_closedwave_debt.py",
+                       "scripts/lane_closedwave_readiness.py", "tests/test_lane_closedwave_readiness.py",
                        "Makefile", CI_VALIDATE, RUNBOOK, "docs/DECISIONS.md",
                        "docs/CI-COVERAGE.md", "docs/RELEASE_ORDERING.md",
                        "docs/REPRODUCTION.md", "docs/HANDOFF.md",

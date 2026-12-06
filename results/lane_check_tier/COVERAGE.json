@@ -1,14 +1,14 @@
 {
-  "aggregate_or_suite_targets": 29,
+  "aggregate_or_suite_targets": 31,
   "base": "62cec51bc672fddd502334ccdcef64a147e90898",
   "decision": "D223",
   "extends": "D202",
   "placements": {
     "closed_head_tier": 4,
     "existing_gate": 1,
-    "receipt_tier": 19,
+    "receipt_tier": 21,
     "suite": 5,
-    "worker_only": 60
+    "worker_only": 64
   },
   "reading": [
     "a builder or tool outside the tiers is not an unaggregated check",
@@ -16,24 +16,24 @@
     "the coverage denominator is targets, not checks: most worker-only rows write or operate artifacts"
   ],
   "schema": "malha-lane-check-aggregate-coverage/1",
-  "targets": 89,
+  "targets": 95,
   "what": "the aggregate-coverage reading of the lane-check table: which rows run in the receipt or closed-head tier, an existing gate or the suite, and why each worker-only row is outside; derived from scripts/lane_check_tier.py, with no typed count",
   "worker_only": {
     "by_kind": {
       "awaiting_closed_experiment": 8,
-      "builder_writes_artifacts": 20,
-      "covered_strong_check": 3,
+      "builder_writes_artifacts": 21,
+      "covered_strong_check": 4,
       "receipt_blocked_by_results_ci": 1,
       "tool_clone_state": 2,
       "tool_host_or_network": 10,
       "tool_needs_argument": 6,
-      "tool_operator_convenience": 9,
+      "tool_operator_convenience": 11,
       "tool_superseded_aggregate": 1
     },
     "by_role": {
-      "builder": 20,
-      "check": 12,
-      "tool": 28
+      "builder": 21,
+      "check": 13,
+      "tool": 30
     },
     "check_rows": [
       {
@@ -82,6 +82,13 @@
         "wanted": null
       },
       {
+        "covered_by": "fp-adjudication-owner-cascade-verify",
+        "decision": "D233",
+        "kind": "covered_strong_check",
+        "target": "fp-adjudication-owner-cascade-check",
+        "wanted": null
+      },
+      {
         "decision": "D229",
         "kind": "awaiting_closed_experiment",
         "target": "revenue-field-cascade-check",
@@ -112,8 +119,8 @@
         "wanted": "closed_head_tier"
       }
     ],
-    "checks": 12,
-    "non_checks": 48,
-    "total": 60
+    "checks": 13,
+    "non_checks": 51,
+    "total": 64
   }
 }

@@ -101,12 +101,17 @@ between steps; it prints the next command.
 
 0. **Source.** Commit everything that is not in the table above: code, text, decision
    entry, and what a decision entry regenerates (`scripts/provenance_consistency.py
-   build`, the PDFs, `make arxiv-package`). `make lint`, the privacy gate and the provenance gate pass; the
+   build`, the PDFs, `make arxiv-package`). The provenance/PDF/arXiv-manifest part has
+   its own byte order: once the provenance outputs are current and committed,
+   `uv run python scripts/arxiv_manifest_fixedpoint.py refresh` rebuilds the two PDFs
+   and then the independent arXiv package manifest; those downstream bytes are the next
+   source commit, and `uv run python scripts/arxiv_manifest_fixedpoint.py build-report`
+   records the mutation rehearsal. `make lint`, the privacy gate and the provenance gate pass; the
    test suite may fail here only in tests that read a layer file steps 1 to 3 rewrite
    (a new decision entry, for one, makes the committed preflight's decision-range row
    stale), and step 4 is where the whole suite is run and recorded. Push: the upload
    plan blocks on a source commit that no branch or tag of the public source repository
-   reaches. Call this commit S.
+   reaches. Call the last source commit S.
 1. **Index.** `make release-refresh` at S. Commit `release/` alone.
 2. **Preflight.** `make paper-preflight` (needs TeX). Commit the two preflight files.
 3. **Cross-gzip receipt.** `make hf-cross-gzip`. Commit the receipt and its note.

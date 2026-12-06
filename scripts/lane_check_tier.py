@@ -326,6 +326,12 @@ TABLE = [
         "and opens nothing under results/ci/"),
     row("seed521-decision-consequence", "D230", BUILDER, WORKER,
         "writes the consequence report and its document"),
+    # D233: owner execution readiness for seed 521
+    row("seed521-execution-readiness-check", "D233", CHECK, RECEIPT,
+        "read-only, seconds: regenerates the execution-readiness packet in memory, resolves every evidence "
+        "pointer, checks the patch inventory and missing-evidence matrix, and opens nothing under results/ci/"),
+    row("seed521-execution-readiness", "D233", BUILDER, WORKER,
+        "writes the execution-readiness report and its document"),
     # D231: the audit of the wave-15 head
     row("w15-adversarial-audit-check", "D231", CHECK, CLOSED,
         "reads the committed detailed final-run observation, the closing ledger and committed final-head "
@@ -390,6 +396,7 @@ WORKER_JUSTIFICATIONS = {
     "seed521-blast-radius-build-check": {"kind": COVERED_STRONG_CHECK,
                                           "covered_by": "seed521-blast-radius-check"},
     "seed521-blast-radius": {"kind": BUILDER_WRITES},
+    "seed521-execution-readiness": {"kind": BUILDER_WRITES},
     "repro-pool-container-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "repro-pool-container-preflight": {"kind": TOOL_HOST_OR_NETWORK},
     "repro-pool-container-build": {"kind": TOOL_HOST_OR_NETWORK},

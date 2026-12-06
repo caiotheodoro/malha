@@ -18134,3 +18134,85 @@ and coverage renderings, the pinned observation and the hosted-only export
 bundle go with it; the missing original local row is not restored or rewritten
 in either direction. Reverting this entry does not alter the remote transport
 namespace, which this lane did not write.
+## D239 (wave-17 lane `seed521-owner-implementation-readiness`) — POST HOC: the seed-521 owner decision has an execution-readiness packet joining the exact patch, application and reversion inventory, a guard-neutral repair plan, a missing-evidence matrix and machine-checked consequences; nothing is chosen, applied, repaired or counterfactually inferred (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No owner file is written, no owner option is chosen, no
+patch is applied or reverted in this tree, no world is built, no provider is
+called and no agent episode is run or invented. No registered point, interval,
+decision or status changes.
+
+- **What is added.** `scripts/v3x_seed521_execution_readiness.py` generates
+  `results/v3x_seed521/execution_readiness/REPORT.json` and
+  `docs/V3X_SEED521_EXECUTION_READINESS.md` from the committed wave-16
+  consequence ledger, implementation-readiness walk, owner package, owner
+  rehearsal, blast-radius and remediation artifacts. The report is a packet
+  for execution readiness, not a new measurement: its inputs are committed
+  bytes and its claims are evidence pointers resolved again by its read-only
+  check.
+- **Exact inventory.** The packet enumerates the pinned patch bytes and the
+  files each patch writes, the forward, verification and rollback transcripts
+  of every owner option, the rehearsal states that reach or undo those steps,
+  the files that differ in each state, the states whose work trees are equal,
+  and the checks moved or writing the tree. It distinguishes rollback before a
+  commit from `git revert` after one. K/W are not treated as patch options;
+  P_patch and G_adopt_gen3 keep their exact patch hashes and owner-package
+  pins visible. The packet also separates the historical D162 package
+  transcript from the copyable owner interface: the rehearsed guarded
+  interface is `preflight` followed by `execute`; the older `run` command is
+  evidence, not the command to copy.
+- **Guard-neutral repair plan.** The rehearsal showed that even a valid owner
+  decision moves state-sensitive checks, that rollback restores the rehearsed
+  work tree but not the whole battery, that P_patch trips lineage/protocol
+  guards by design, and that generator adoption makes frozen-engine artifacts
+  stale and leaves frozen-base history touched even after reversion. The
+  packet turns those findings into conditional repair rows. Guard-neutral is
+  a stated machine-checked invariant of the plan: no refusal is weakened, no
+  assertion is deleted, no history is rewritten, and no frozen input is edited
+  as a repair side effect. The rows are plans only; none is implemented here.
+- **Missing evidence.** The matrix carries the absent owner decision and
+  entry binding, the generator-adoption precondition gaps, the evidence each
+  owner file does not create, and every `not_measured` limitation of the
+  implementation-readiness report exactly once. Rows about noisy scans, draft
+  worlds, the adopting-head suite and agents remain open evidence debts. In
+  particular, the changed instruction still means no committed episode says
+  what an agent under the amended engine would have done; this lane does not
+  fill that hole with a counterfactual.
+- **Machine-checked consequences.** The consequence rows state that no owner
+  decision exists, the negative result is preserved, implementation is not
+  guard-neutral, reversion restores bytes rather than the whole battery, the
+  generator draft is not the engine D198 priced, the scripted row transform is
+  not a retroactive fix, the owner file alone creates no missing evidence, and
+  the repair plan is conditional and guard-neutral as stated.
+  `tests/test_v3x_seed521_execution_readiness.py` holds the generated files
+  byte-for-byte, resolves the pointers, checks the exact inventory and repair
+  invariants, and refuses a tampered report or a tree in which a decision or
+  draft output exists.
+- **Aggregate wiring.** `seed521-execution-readiness` and
+  `seed521-execution-readiness-check` are Make targets. The check is added to
+  the receipt tier of the lane-check table because its probe ran in seconds
+  and opened nothing under `results/ci/`; the builder remains worker-only
+  because builders write artifacts. The lane-tier probe, coverage reading and
+  rendering are regenerated.
+- **Frozen-base bookkeeping.** This lane descends from the wave-16
+  integrated head, so the committed base record that still ended at wave 15
+  made `make frozen-gate` call the lane stale. `scripts/frozen_base.py
+  advance` appended the wave-16 integrated head to
+  `results/provenance/frozen_bases.json`. That is append-only provenance
+  bookkeeping of a head already in history: no frozen file or sealed input is
+  edited, and the append itself neither closes nor validates anything.
+
+**What this does not show.** That any owner option should be chosen; that the
+conditional repairs are correct as implemented code (they are not implemented);
+that a real owner entry passes every gate; that the whole suite, noisy scans,
+draft worlds or agent episodes have been measured; that the negative result is
+weaker or stronger than the committed artifacts state; or that any frozen file
+may now be edited. The packet is pre-decision evidence and becomes stale when
+an owner decision or draft output exists.
+
+Reversal clause: revert the commits of this entry. The execution-readiness
+script, generated report and document, tests, Makefile targets, lane-check row
+and regenerated lane-tier artifacts go with it. No frozen file, sealed input,
+owner package, owner decision or registered result is altered by this entry,
+so there is nothing of those kinds to restore.

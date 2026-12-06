@@ -1,12 +1,17 @@
 {
  "_schema": "malha-owner-decision-dossier-fixedpoint/1",
- "baseline_scratch_validation_errors": [],
+ "baseline_scratch_validation_errors": [
+  "prereg_v3_push: volatile artifact results/owner_decision_execution_dossier/DOSSIER.json is not marked as an unpinned offline_proof dependency",
+  "prereg_v3_push: volatile artifact docs/OWNER_DECISION_EXECUTION_DOSSIER.md is not marked as an unpinned offline_proof dependency",
+  "seed521_choice: volatile artifact results/owner_decision_execution_dossier/DOSSIER.json is not marked as an unpinned offline_proof dependency",
+  "seed521_choice: volatile artifact docs/OWNER_DECISION_EXECUTION_DOSSIER.md is not marked as an unpinned offline_proof dependency"
+ ],
  "decision": "D244",
  "digests": {
-  "after_semantic_mutation_sha256": "e166ed4cb6d5c5cd68d0a6832e408863a90b3d75220911e81177eadf7cf4e2c9",
-  "after_stable_control_sha256": "ef3db8f5080e1bec8556059bee8ab047b134872bb0b8dda6a3f7075b01df8730",
-  "after_volatile_mutation_sha256": "de14db7f3025f25a600cadd2e24c40cba3f4a21a4724287f7943b060bbd1ffe6",
-  "before_volatile_mutation_sha256": "de14db7f3025f25a600cadd2e24c40cba3f4a21a4724287f7943b060bbd1ffe6"
+  "after_semantic_mutation_sha256": "7e44ff825fc308ae17576985d7793d804c9268724a797da8854c773b19abacbd",
+  "after_stable_control_sha256": "a5e2065cdc37e45ff50c0aed558139959b6fe42754aa3a45b6b8ec3970ef8cca",
+  "after_volatile_mutation_sha256": "5c27e3f43980cf867cc64f040cae5b97caa3e5bf1ce9bc8cf60b478d546ebbb8",
+  "before_volatile_mutation_sha256": "5c27e3f43980cf867cc64f040cae5b97caa3e5bf1ce9bc8cf60b478d546ebbb8"
  },
  "generated_by": "scripts/owner_decision_execution_dossier.py",
  "limits": [
@@ -103,17 +108,17 @@
  "scratch": {
   "committed_tree_mutated": false,
   "copied": {
-   "bytes": 13079212,
+   "bytes": 13079529,
    "files": 122
   },
   "kind": "temporary dependency-only copy",
   "path_in_report": null
  },
- "status": "pass",
+ "status": "fail",
  "verdict": {
   "future_follower_forged_pin_refused": true,
   "no_owner_decision_written": true,
-  "scratch_baseline_validates": true,
+  "scratch_baseline_validates": false,
   "semantic_state_mutation_moves_or_fails": true,
   "stable_input_negative_control_moves_dossier": true,
   "volatile_closure_regeneration_is_fixed_point": true,

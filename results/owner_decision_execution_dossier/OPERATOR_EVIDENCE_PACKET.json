@@ -649,7 +649,7 @@
   }
  ],
  "input_dossier": {
-  "canonical_sha256": "de14db7f3025f25a600cadd2e24c40cba3f4a21a4724287f7943b060bbd1ffe6",
+  "canonical_sha256": "5c27e3f43980cf867cc64f040cae5b97caa3e5bf1ce9bc8cf60b478d546ebbb8",
   "currency_rule": "the committed dossier must byte-equal the dossier rebuilt from current inputs before this packet is accepted",
   "generated_by": "scripts/owner_decision_execution_dossier.py",
   "path": "results/owner_decision_execution_dossier/DOSSIER.json",

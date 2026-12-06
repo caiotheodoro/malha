@@ -1,0 +1,72 @@
+{
+ "schema": "malha.repro_pool_execution_packet_index/1",
+ "decision": "D264",
+ "what": "the committed exact-head execution packets for manual hosted and local container pool reproduction at the wave-20 integrated head; preparation only",
+ "reference": {
+  "label": "wave-20 integrated head",
+  "commit": "d05f21e5daa9a988e6922c06ee51b2946735e984",
+  "tree": "266b97c2a7cd2dce40b46fe1fd9152ed567cb5b9"
+ },
+ "dispatch_ref": "hillclimb/w20-integrated-malha",
+ "execution_state": "prepared_not_executed",
+ "packets": [
+  {
+   "scope": "sample",
+   "directory": "sample",
+   "required_receipt_outcome": "reproduced_sample",
+   "files": {
+    "sample/EXECUTION_PACKET.json": {
+     "sha256": "b2933213c2480a1541b37342525b98da6f015d3a934cb16661fe8d0665ce8177",
+     "bytes": 4742
+    },
+    "sample/README.md": {
+     "sha256": "4150b927cfe50d7332ccf8d2b6a3dded587873b14ea1f9c171636eb3d1e3e64c",
+     "bytes": 1950
+    },
+    "sample/collect_manual_hosted_receipt.sh": {
+     "sha256": "97cc29665d768faa32381754c66ded65aa7a65e2bbcadfcea0d80086a54d84b6",
+     "bytes": 1701
+    },
+    "sample/dispatch_manual_hosted.sh": {
+     "sha256": "2510017f47c445e4b6215e8efd660c1fb31cb4fab68a7b73f9fc34403c26571a",
+     "bytes": 1450
+    }
+   }
+  },
+  {
+   "scope": "full",
+   "directory": "full",
+   "required_receipt_outcome": "reproduced_full",
+   "files": {
+    "full/EXECUTION_PACKET.json": {
+     "sha256": "44888782f17aba58e7d1bdc068b520afe5df800e90c0c6e430bc908e752376d1",
+     "bytes": 4892
+    },
+    "full/README.md": {
+     "sha256": "c1653e39065afaeb2e1700884a7d4ff247d6ab771bbf112345267fdacef26d73",
+     "bytes": 2000
+    },
+    "full/collect_manual_hosted_receipt.sh": {
+     "sha256": "cbd87e47194e330b96cc8ad5602c91a20ed42a5eb0bc6aa0c7a99d57454c7bda",
+     "bytes": 1699
+    },
+    "full/dispatch_manual_hosted.sh": {
+     "sha256": "9a30b6aad9f10143a5f504cc97be146ecac853daca10d551f41ad6b576213b1a",
+     "bytes": 1773
+    }
+   }
+  }
+ ],
+ "evidence_boundary": {
+  "generation_started_no_container": true,
+  "generation_dispatched_no_workflow": true,
+  "generation_regenerated_no_world": true,
+  "no_receipt_is_included": true,
+  "third_party_execution": false
+ },
+ "reading": [
+  "The packet is executable preparation, not a run.",
+  "The sample and full scopes are separate so a sample can never be renamed full-pool evidence.",
+  "A later artifact must be bound to the packet and independently observed before even GitHub-hosted evidence is claimed; it is never third-party evidence."
+ ]
+}

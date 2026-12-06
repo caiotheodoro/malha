@@ -1,0 +1,110 @@
+{
+ "schema": "malha.repro_pool_operator_execution/1",
+ "decision": "D273",
+ "lane": "fullpool-container-operator-execution",
+ "what": "operator execution report for one exact packet scope; the receipt and binding carry the evidence, while this report binds command, artifacts and boundaries",
+ "mode": "local_sample",
+ "execution_state": "executed_local_sample_reproduced",
+ "reference": {
+  "label": "wave-20 integrated head",
+  "commit": "d05f21e5daa9a988e6922c06ee51b2946735e984",
+  "tree": "266b97c2a7cd2dce40b46fe1fd9152ed567cb5b9"
+ },
+ "packet": {
+  "path": "results/repro/pool_env/execution_packet_w20/sample",
+  "scope": "sample"
+ },
+ "operator_command": {
+  "one_command": "uv run python scripts/repro_pool_operator_execution.py local-sample --execute --workdir results/generated/repro_pool_operator_w20 --cpus 2 --workers 2 --packet results/repro/pool_env/execution_packet_w20/sample --install-receipt results/repro/pool_env/container_receipt_w20_operator_sample.json --binding-out results/repro/pool_env/operator_execution_w20/LOCAL_BINDING.json --report-out results/repro/pool_env/operator_execution_w20/OPERATOR_EXECUTION.json",
+  "required_explicit_execute": true,
+  "worker_phase_executed_full_pool": false
+ },
+ "execution": {
+  "started_utc": "2026-12-06T20:50:25Z",
+  "finished_utc": "2026-12-06T20:51:30Z",
+  "scratch_policy": "the exact-checkout clone and harness logs stay in gitignored scratch; machine paths are not evidence",
+  "cpus": 2,
+  "workers": 2,
+  "hosted_run_id": null,
+  "steps": [
+   {
+    "name": "container_run_preflight",
+    "argv": [
+     "<python-3.12>",
+     "scripts/repro_pool_container.py",
+     "preflight",
+     "--json"
+    ],
+    "cwd": "<scratch-checkout>",
+    "exit_code": 0,
+    "stdout_tail": [
+     "  }",
+     " }",
+     "}"
+    ],
+    "stderr_tail": []
+   },
+   {
+    "name": "run_sample_container",
+    "argv": [
+     "<python-3.12>",
+     "scripts/repro_pool_container.py",
+     "run",
+     "--cpus",
+     "2",
+     "--workers",
+     "2",
+     "--out",
+     "<scratch-receipt>"
+    ],
+    "cwd": "<scratch-checkout>",
+    "exit_code": 0,
+    "stdout_tail": [
+     "repro_pool_container run: container output at <repository>/results/generated/repro_pool_operator_w20/repo/results/generated/repro_pool_container/run_sample_d05f21e5daa9.log",
+     "repro_pool_container: reproduced_sample; receipt at <repository>/results/generated/repro_pool_operator_w20/local_container_receipt.json"
+    ],
+    "stderr_tail": []
+   }
+  ]
+ },
+ "artifacts": {
+  "receipt": {
+   "path": "results/repro/pool_env/container_receipt_w20_operator_sample.json",
+   "sha256": "f3ca676733cbbc65f02e6389fd3f2ee1db6ed3fb61c6fc8cd751c8a5914ddbaf"
+  },
+  "binding": {
+   "path": "results/repro/pool_env/operator_execution_w20/LOCAL_BINDING.json",
+   "sha256": "98032534bab18c613d8f49797ba885cc1a01c9cbaef6414037415b4501cbdbee"
+  }
+ },
+ "result": {
+  "outcome": "reproduced_sample",
+  "pool_scope": "sample",
+  "runner_kind": "local",
+  "worlds_regenerated": 12,
+  "worlds_matching": 12,
+  "image_id": "sha256:0ff9d4f72dba187f1c367c6ccc807016977b7f575d9290d40ec8f98a486793cb",
+  "container_network": "none"
+ },
+ "evidence_boundary": {
+  "is_container_execution": true,
+  "is_sample_scope": true,
+  "is_full_pool_reproduction": false,
+  "is_hosted_execution": false,
+  "is_third_party_execution": false,
+  "extends_to_later_commits": false,
+  "extends_to_other_machines": false
+ },
+ "counts_as": {
+  "local_exact_commit_container_reproduction": true,
+  "local_full_pool_container_reproduction": false,
+  "hosted_execution": false,
+  "third_party_execution": false,
+  "tracked_repository_evidence": true
+ },
+ "reading": [
+  "The command executed the packet's sample scope only when the result says so; this report never turns a sample into full-pool evidence.",
+  "A local receipt is self-reported by one machine; a hosted receipt is GitHub-hosted only after observation and is never third-party execution.",
+  "The exact commit, exact inspected image, networkless run and artifact hashes are the evidence links; machine-local scratch paths are not."
+ ]
+}

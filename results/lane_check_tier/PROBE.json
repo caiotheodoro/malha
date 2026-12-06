@@ -1,5 +1,5 @@
 {
-  "commit": "80ef5ae98f0de7201710e0ed6adaedf710344c8f",
+  "commit": "d05f21e5daa9a988e6922c06ee51b2946735e984",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
@@ -21,7 +21,8 @@
     "repro-pool-container-readiness-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
     "repro-pool-evidence-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-execution-packet-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
-    "repro-pool-operator-execution-check": "481fa7eb808fa5810dc1afb2750f6920b854c115",
+    "repro-pool-operator-execution-check": "d05f21e5daa9a988e6922c06ee51b2946735e984",
+    "repro-pool-w20-currenthead-evidence-check": "d05f21e5daa9a988e6922c06ee51b2946735e984",
     "revenue-field-cascade-check": "053847edd3635769b7013cfd809246a384a60b06",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "run-attempts-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
@@ -1651,7 +1652,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_operator_execution.py": "f32ff211142436f057b6d70ac58c2344f21fef52"
+        "scripts/repro_pool_operator_execution.py": "391316bfbb690e01ad36056c2a3754e8b7c2ef35"
       },
       "target": "repro-pool-operator-execution-check"
     },
@@ -1728,6 +1729,19 @@
         "scripts/fp_adjudication_execution_packet.py": "049fd1070d2fd6191ce7e034c89b8855afef3397"
       },
       "target": "fp-adjudication-execution-packet-check"
+    },
+    {
+      "commands": [
+        "scripts/repro_pool_w20_currenthead_evidence.py check"
+      ],
+      "exit_code": 0,
+      "opened_by_kind": {},
+      "opened_under_results_ci": [],
+      "opens_results_ci": false,
+      "program_blobs": {
+        "scripts/repro_pool_w20_currenthead_evidence.py": "14c6c5496a8ba9e73d5b0c67b08ae88ae59b91d8"
+      },
+      "target": "repro-pool-w20-currenthead-evidence-check"
     }
   ],
   "what": "each check target's recipe run as `python <program> <args>` under an audit hook that lists the files under results/ci/ opened by that process and by every Python process it started (the hook of D167, scripts/slot_guard.py); not a validation run"

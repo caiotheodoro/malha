@@ -260,10 +260,21 @@ def _display_path(path: Path) -> str:
         return str(path)
 
 
-def local_command(workdir: Path, cpus: int, workers: int) -> list[str]:
-    return ["uv", "run", "python", "scripts/repro_pool_operator_execution.py", "local-sample",
-            "--execute", "--workdir", _display_path(workdir), "--cpus", str(cpus),
-            "--workers", str(workers)]
+def local_command(workdir: Path, cpus: int, workers: int,
+                  packet_dir: Path | None = None, install_receipt: Path | None = None,
+                  binding_out: Path | None = None, report_out: Path | None = None) -> list[str]:
+    cmd = ["uv", "run", "python", "scripts/repro_pool_operator_execution.py", "local-sample",
+           "--execute", "--workdir", _display_path(workdir), "--cpus", str(cpus),
+           "--workers", str(workers)]
+    if packet_dir is not None and packet_dir.resolve() != (P.DEFAULT_PACKET_ROOT / "sample").resolve():
+        cmd += ["--packet", _display_path(packet_dir)]
+    for option, path, default in (
+            ("--install-receipt", install_receipt, DEFAULT_RECEIPT),
+            ("--binding-out", binding_out, DEFAULT_BINDING),
+            ("--report-out", report_out, DEFAULT_REPORT)):
+        if path is not None and Path(path).resolve() != default.resolve():
+            cmd += [option, _display_path(Path(path).resolve())]
+    return cmd
 
 
 def hosted_command(scope: str, outdir: Path) -> list[str]:
@@ -300,7 +311,8 @@ def build_operator_report(*, mode: str, execution_state: str, packet: dict, step
                           receipt_path: Path | None, binding_path: Path | None,
                           started: str, finished: str, cpus: int | None = None,
                           workers: int | None = None, hosted_run_id: str | None = None,
-                          workdir: Path | None = None) -> dict:
+                          workdir: Path | None = None, packet_dir: Path | None = None,
+                          report_out: Path | None = None) -> dict:
     receipt = json.loads(receipt_path.read_text()) if receipt_path and receipt_path.is_file() else None
     binding = json.loads(binding_path.read_text()) if binding_path and binding_path.is_file() else None
     inner = (receipt or {}).get("inner_receipt") or {}
@@ -323,6 +335,7 @@ def build_operator_report(*, mode: str, execution_state: str, packet: dict, step
             "third_party_execution": False,
             "tracked_repository_evidence": False,
         }
+    packet_path = packet_dir or (P.DEFAULT_PACKET_ROOT / packet["pool_scope"])
     return {
         "schema": SCHEMA_REPORT,
         "decision": DECISION,
@@ -333,10 +346,12 @@ def build_operator_report(*, mode: str, execution_state: str, packet: dict, step
         "execution_state": execution_state,
         "reference": {"label": packet["reference"]["label"], "commit": packet["reference"]["commit"],
                       "tree": packet["reference"]["tree"]},
-        "packet": {"path": _path_for_report(P.DEFAULT_PACKET_ROOT / packet["pool_scope"]),
+        "packet": {"path": _path_for_report(packet_path),
                    "scope": packet["pool_scope"]},
         "operator_command": {
-            "one_command": shlex.join(local_command(workdir or DEFAULT_WORKDIR, cpus or 2, workers or 2))
+            "one_command": shlex.join(local_command(workdir or DEFAULT_WORKDIR, cpus or 2, workers or 2,
+                                                     packet_dir=packet_path, install_receipt=receipt_path,
+                                                     binding_out=binding_path, report_out=report_out))
             if local else shlex.join(hosted_command(packet["pool_scope"], ROOT / "results" / "generated" / ("hosted_" + packet["pool_scope"] + "_w18"))),
             "required_explicit_execute": True,
             "worker_phase_executed_full_pool": False,
@@ -466,7 +481,7 @@ def prepare_exact_checkout(commit: str, checkout: Path, steps: list[dict]) -> bo
 
 
 def cmd_local_sample(a) -> int:
-    packet_dir = Path(a.packet)
+    packet_dir = Path(a.packet).resolve()
     packet, bad = _load_packet(packet_dir)
     if bad or packet is None:
         for x in bad:
@@ -479,7 +494,9 @@ def cmd_local_sample(a) -> int:
     if a.cpus < 1 or a.workers < 1:
         print("local-sample: cpus and workers must be positive", file=sys.stderr)
         return 2
-    cmd = local_command(Path(a.workdir), a.cpus, a.workers)
+    cmd = local_command(Path(a.workdir), a.cpus, a.workers, packet_dir=packet_dir,
+                        install_receipt=Path(a.install_receipt), binding_out=Path(a.binding_out),
+                        report_out=Path(a.report_out))
     if not a.execute:
         print("dry run only; no clone, image, container or world was created")
         print(shlex.join(cmd))
@@ -540,17 +557,18 @@ def cmd_local_sample(a) -> int:
               file=sys.stderr)
         return 1
 
-    install_receipt = Path(a.install_receipt)
+    install_receipt = Path(a.install_receipt).resolve()
     _write_bytes_atomic(install_receipt, scratch_receipt.read_bytes())
     binding = build_local_binding(packet_dir, install_receipt, tracked=True)
-    binding_out = Path(a.binding_out)
+    binding_out = Path(a.binding_out).resolve()
     _write_json_atomic(binding_out, binding)
     state = "executed_local_sample_reproduced" if receipt.get("outcome") == "reproduced_sample" else "executed_local_sample_not_reproduced"
     report = build_operator_report(mode="local_sample", execution_state=state, packet=packet,
                                    steps=steps, receipt_path=install_receipt,
                                    binding_path=binding_out, started=started, finished=finished,
-                                   cpus=a.cpus, workers=a.workers, workdir=workdir)
-    report_out = Path(a.report_out)
+                                   cpus=a.cpus, workers=a.workers, workdir=workdir,
+                                   packet_dir=packet_dir, report_out=Path(a.report_out).resolve())
+    report_out = Path(a.report_out).resolve()
     _write_json_atomic(report_out, report)
     print(f"local-sample: {receipt.get('outcome')}; receipt installed at {install_receipt}; "
           f"binding at {binding_out}; report at {report_out}")
@@ -696,7 +714,8 @@ def cmd_hosted(a) -> int:
 # ---------------------------------------------------------------- offline check
 
 def artifact_problems(report_path: Path = DEFAULT_REPORT, binding_path: Path = DEFAULT_BINDING,
-                      receipt_path: Path = DEFAULT_RECEIPT) -> list[str]:
+                      receipt_path: Path = DEFAULT_RECEIPT,
+                      packet_dir: Path | None = None) -> list[str]:
     bad = []
     for path, name in ((report_path, "operator report"), (binding_path, "local binding"),
                        (receipt_path, "preserved receipt")):
@@ -711,13 +730,26 @@ def artifact_problems(report_path: Path = DEFAULT_REPORT, binding_path: Path = D
     except json.JSONDecodeError as exc:
         return [f"an operator artifact is not JSON: {exc}"]
     bad += report_problems(report)
-    packet, packet_bad = _load_packet(P.DEFAULT_PACKET_ROOT / "sample")
+    if packet_dir is None:
+        report_packet = (report.get("packet") or {}).get("path")
+        if isinstance(report_packet, str) and report_packet:
+            candidate = (ROOT / report_packet).resolve()
+            try:
+                candidate.relative_to(ROOT)
+            except ValueError:
+                bad.append("the report packet path escapes the repository")
+                candidate = None
+            if candidate is not None:
+                packet_dir = candidate
+        if packet_dir is None:
+            packet_dir = P.DEFAULT_PACKET_ROOT / "sample"
+    packet, packet_bad = _load_packet(Path(packet_dir))
     if packet_bad or packet is None:
         bad += [f"sample packet: {x}" for x in packet_bad]
     else:
         bad += local_binding_problems(packet, receipt)
         try:
-            expected = build_local_binding(P.DEFAULT_PACKET_ROOT / "sample", receipt_path, tracked=True)
+            expected = build_local_binding(Path(packet_dir), receipt_path, tracked=True)
             if expected != binding:
                 bad.append("LOCAL_BINDING.json is not the deterministic local binding of the preserved receipt")
         except ValueError as exc:
@@ -752,14 +784,16 @@ def cmd_plan(a) -> int:
 
 
 def cmd_check(a) -> int:
-    bad = artifact_problems(Path(a.report), Path(a.binding), Path(a.receipt))
+    bad = artifact_problems(Path(a.report), Path(a.binding), Path(a.receipt),
+                            Path(a.packet).resolve() if a.packet else None)
     for x in bad:
         print(f"repro_pool_operator_execution check: {x}", file=sys.stderr)
     if bad:
         return 1
     report = json.loads(Path(a.report).read_text())
     result = report["result"]
-    print("repro_pool_operator_execution check: ok: exact-wave-18-head local sample execution "
+    label = (report.get("reference") or {}).get("label", "the packet reference")
+    print(f"repro_pool_operator_execution check: ok: {label} local sample execution "
           f"report/binding/receipt agree ({result['worlds_matching']} of "
           f"{result['worlds_regenerated']} regenerated sample worlds match); never full-pool, "
           "hosted or third-party evidence")
@@ -804,6 +838,7 @@ def main(argv=None) -> int:
     c.add_argument("--report", default=str(DEFAULT_REPORT))
     c.add_argument("--binding", default=str(DEFAULT_BINDING))
     c.add_argument("--receipt", default=str(DEFAULT_RECEIPT))
+    c.add_argument("--packet", help="packet directory; default is read from the report")
     c.set_defaults(fn=cmd_check)
     a = ap.parse_args(argv)
     return a.fn(a)

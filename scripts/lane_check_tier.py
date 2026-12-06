@@ -214,6 +214,14 @@ TABLE = [
     row("repro-pool-operator-local-sample", "D273", TOOL, WORKER,
         "executes the exact wave-18-head sample in Docker and installs a receipt; needs the exact "
         "image or one network-using image build, starts a container and regenerates the sample"),
+    # D281: exact wave-20-head operator execution evidence, still sample-only
+    row("repro-pool-w20-currenthead-evidence-check", "D281", CHECK, RECEIPT,
+        "recomputes the wave-20 packet and matrix, validates the exact local sample report/binding/receipt "
+        "and keeps full-pool/hosted/third-party evidence absent; runs no docker, no GitHub API, "
+        "no Tesseract and no world regeneration; seconds"),
+    row("repro-pool-w20-currenthead-evidence-build", "D281", BUILDER, WORKER,
+        "writes only the static execution packet and wave-20 evidence matrix, never the execution report "
+        "or receipt"),
     # D203: the hand-over of the slot
     row("slot-handover-rehearsal-check", "D203", CHECK, WORKER,
         "reads and rehearses on results/ci/, so no receipt covers it. The wave-16 experiment is of "
@@ -556,6 +564,7 @@ WORKER_JUSTIFICATIONS = {
     "repro-pool-execution-packet": {"kind": BUILDER_WRITES},
     "repro-pool-operator-execution-plan": {"kind": TOOL_OPERATOR_CONVENIENCE},
     "repro-pool-operator-local-sample": {"kind": TOOL_HOST_OR_NETWORK},
+    "repro-pool-w20-currenthead-evidence-build": {"kind": BUILDER_WRITES},
     "paper-pdf": {"kind": BUILDER_WRITES},
     "slot-handover-rehearsal-check": {"kind": AWAITING_CLOSED_EXPERIMENT},
     "slot-handover-rehearsal": {"kind": BUILDER_WRITES},
@@ -832,8 +841,20 @@ def probe(root: Path = ROOT, table: list[dict] = TABLE, python: str = sys.execut
 def _own_path(rel: str) -> bool:
     return (rel.startswith((OUT_DIR + "/", "results/v22_h5_statistical/",
                             "results/owner_decision_execution_dossier/",
-                            "results/audit/w19_ready_verifier/"))
+                            "results/audit/w19_ready_verifier/",
+                            "results/repro/pool_env/execution_packet_w20/",
+                            "results/repro/pool_env/operator_execution_w20/"))
             or rel in (DOC, "scripts/lane_check_tier.py", "tests/test_lane_check_tier.py",
+                       "docs/REPRO_POOL_RUNBOOK.md",
+                       "results/repro/pool_env/container_evidence_matrix_w16.json",
+                       "results/repro/pool_env/container_evidence_matrix_w17.json",
+                       "results/repro/pool_env/container_evidence_matrix_w20.json",
+                       "results/repro/pool_env/container_evidence_readiness_w17.json",
+                       "results/repro/pool_env/container_evidence_readiness_w17.md",
+                       "results/repro/pool_env/container_receipt_w20_operator_sample.json",
+                       "scripts/repro_pool_operator_execution.py",
+                       "scripts/repro_pool_w20_currenthead_evidence.py",
+                       "tests/test_repro_pool_w20_currenthead_evidence.py",
                        "scripts/w19_ready_verifier_audit.py", "tests/test_w19_ready_verifier_audit.py",
                        "scripts/lane_closedwave_debt.py", "tests/test_lane_closedwave_debt.py",
                        "scripts/lane_closedwave_readiness.py", "tests/test_lane_closedwave_readiness.py",

@@ -176,6 +176,36 @@
     "hosted_execution",
     "third_party_execution"
    ]
+  },
+  {
+   "file": "results/repro/pool_env/container_receipt_w20_operator_sample.json",
+   "receipt_sha256": "f3ca676733cbbc65f02e6389fd3f2ee1db6ed3fb61c6fc8cd751c8a5914ddbaf",
+   "receipt_problems": [],
+   "git_commit": "d05f21e5daa9a988e6922c06ee51b2946735e984",
+   "harness_version": 3,
+   "outcome": "reproduced_sample",
+   "requested_scope": "sample",
+   "effective_scope": "sample",
+   "runner_kind": "local",
+   "worlds_regenerated": 12,
+   "worlds_matching": 12,
+   "exact_inspected_image_reference": true,
+   "counts_as_full_pool_reproduction": false,
+   "reference_relation": "same_inputs_as_reference",
+   "exact_reference_commit": false,
+   "inputs_current_at_reference": true,
+   "input_changes_at_reference": [],
+   "evidence_class": "current_input_sample_local_container",
+   "may_be_cited_as": [
+    "current_input_sample_local_container"
+   ],
+   "never_evidence_for": [
+    "full_pool_reproduction",
+    "commits_later_than_the_receipt",
+    "other_machines",
+    "hosted_execution",
+    "third_party_execution"
+   ]
   }
  ],
  "claims": {

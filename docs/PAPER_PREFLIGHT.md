@@ -5,7 +5,7 @@ Nothing was submitted, uploaded or deposited. No result of the paper is read or
 compared here: these are checks of the document and its package.
 
 - Source `paper/malha.tex`: sha256 `08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7`
-- Committed `paper/malha.pdf`: sha256 `580a4c9de859986690d3833384be725697daf53bb31ee6c279ecc0d08be0de6b`
+- Committed `paper/malha.pdf`: sha256 `24432f5e20353b0f38f7f48af5c0955c02fa362ad11dc099c9c3660ca1224402`
 - arXiv source package (`paper/arxiv/MANIFEST.json`): 60 files, tarball sha256 `7021870d30b5023902c061d31834adb6e70e71d04f87ffaf1a410642b19089cf`
 - Built: 61 pages, 6 figures, 40 tables; page size 612 x 792 pts (letter)
 - Engines: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian); pdftotext version 22.02.0
@@ -70,10 +70,10 @@ Checks: 55 pass, 0 fail, 11 observations (an observation gates nothing).
 | status | check | detail |
 |---|---|---|
 | pass | arXiv manifest matches the tracked sources (verify_arxiv_package.py --static) | `"arxiv manifest matches the paper sources in the tree, with generated macro pruning accounted for"` |
-| pass | arXiv manifest names the committed paper/malha.pdf | `"580a4c9de859986690d3833384be725697daf53bb31ee6c279ecc0d08be0de6b"` |
+| pass | arXiv manifest names the committed paper/malha.pdf | `"24432f5e20353b0f38f7f48af5c0955c02fa362ad11dc099c9c3660ca1224402"` |
 | pass | arXiv manifest hashes the present paper/malha.tex | `"08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"` |
 | note | paper/malha_v22_draft.pdf is byte-identical to paper/malha.pdf (the wrapper compiles the same source) | `true` |
-| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": [], "source_commit": "21d55c026f8d403806ee553ee6de9c3b0419113b"}, "release/v22-exploratory": {"paper_changed_since": [], "source_commit": "21d55c026f8d403806ee553ee6de9c3b0419113b"}}` |
+| note | release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper) | `{"release/hf-v2.2": {"paper_changed_since": [], "source_commit": "71622a75835855844b1bbe8c3ce9f841dd1ad93b"}, "release/v22-exploratory": {"paper_changed_since": [], "source_commit": "71622a75835855844b1bbe8c3ce9f841dd1ad93b"}}` |
 | pass | the committed PDF has the text and page count of a build of this source | `{"pages_built": 61, "pages_committed": 61}` |
 | pass | page count equals the arXiv manifest's | `61` |
 

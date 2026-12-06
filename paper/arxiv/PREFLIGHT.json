@@ -599,7 +599,7 @@
     },
     {
       "check": "arXiv manifest names the committed paper/malha.pdf",
-      "detail": "580a4c9de859986690d3833384be725697daf53bb31ee6c279ecc0d08be0de6b",
+      "detail": "24432f5e20353b0f38f7f48af5c0955c02fa362ad11dc099c9c3660ca1224402",
       "group": "package",
       "status": "pass"
     },
@@ -620,11 +620,11 @@
       "detail": {
         "release/hf-v2.2": {
           "paper_changed_since": [],
-          "source_commit": "21d55c026f8d403806ee553ee6de9c3b0419113b"
+          "source_commit": "71622a75835855844b1bbe8c3ce9f841dd1ad93b"
         },
         "release/v22-exploratory": {
           "paper_changed_since": [],
-          "source_commit": "21d55c026f8d403806ee553ee6de9c3b0419113b"
+          "source_commit": "71622a75835855844b1bbe8c3ce9f841dd1ad93b"
         }
       },
       "group": "package",
@@ -842,7 +842,7 @@
     "package": {
       "arxiv_files": 60,
       "arxiv_tarball_sha256": "7021870d30b5023902c061d31834adb6e70e71d04f87ffaf1a410642b19089cf",
-      "committed_pdf_sha256": "580a4c9de859986690d3833384be725697daf53bb31ee6c279ecc0d08be0de6b",
+      "committed_pdf_sha256": "24432f5e20353b0f38f7f48af5c0955c02fa362ad11dc099c9c3660ca1224402",
       "malha_tex_sha256": "08f6d06a5e5404e8e1137297f8c647c5b2377421981a5068743fb9e5847f0bb7"
     }
   },

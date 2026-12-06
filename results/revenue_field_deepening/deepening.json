@@ -23,7 +23,7 @@
   "migration/revenue_field_draft/test_revenue_entry_points.py": "4162410641573cb70fd3949e0c1c525c633c1060c9db025abae2b8bd96c58352",
   "results/revenue_field_decision/decision_analysis.json": "44feadb4a6ecbdeb2803cc3af5c01ec7d806f2cabda294035230d7137dd5cdd9",
   "results/revenue_field_lineage/lineage.json": "822e3df3447318e0060c00dfe858470733b668ff127b0a30eb96cb6806d0a2de",
-  "results/revenue_field_rehearsal/rehearsal.json": "96a0f995866b932315f9704963b2f86f0ee695d343c711fc02d42a3f806d8012",
+  "results/revenue_field_rehearsal/rehearsal.json": "6855c788743d717ec273a493899721b2c850881e595f810be352960f013d579d",
   "results/v22/design/confirmatory_601_660.json": "f6e98b80ca744ab2615a36fbb101814e13dcbb1045cab6fc73f7f9552601f71f",
   "results/v22/design/subtle_701_730.json": "e3e88fed262465f9d204d598e82597d2b0a6bdbfa74c45dcb5d8863552484e3d",
   "results/v22/episodes_frontier.jsonl": "c20b8599345d4b544b1a105e0ee43e931788c3bdce9ba46ffeb3bae7c94daecf",
@@ -56,7 +56,7 @@
  },
  "consequences": {
   "readers": {
-   "python_files_read": 434,
+   "python_files_read": 432,
    "files_that_read_a_field": 23,
    "by_root": {
     "scripts": 16,

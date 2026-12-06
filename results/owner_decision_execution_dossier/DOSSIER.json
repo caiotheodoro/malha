@@ -112,8 +112,8 @@
   "paper/arxiv/ABSTRACT_FIELD.txt": "916318d3e46c85bc162bcf49e33cac6d523941343cfa6b158b6e7ef197bfbe51",
   "results/provenance/prereg_v3_execution_pack.json": "3bed52eb4c8696e0f4eed451334dc3d5f4fed5b77e306169034d1a7822b2a38c",
   "results/provenance/prereg_v3_owner_execution_packet.json": "de7817a72745819821c51fbcf4739a28607eb0ceff51e53accd1c4ecb596e450",
-  "results/revenue_field_cascade/cascade.json": "653e259227f6f86125fbd86728956706967092bc2fb29fc1e16513d4188c39ed",
-  "results/revenue_field_execution/execution.json": "6d3189b769dd986cba28a422099ecf4e54a4723161665125af529783db2038fc",
+  "results/revenue_field_cascade/cascade.json": "406ef403c85e761880e38eaaec8573d022688ace9d782ce453a6e1f67b67de45",
+  "results/revenue_field_execution/execution.json": "73754315cb0a3c411001faa6638eacbc7d748d3c6fedc293563f582605f234b9",
   "results/v22/fp_audit/execution/OWNER_DECISION.template.json": "d155d18c649528d6b92f54f96e6acfdf8d4b040c7a70193ad7f7433832143012",
   "results/v22/h5_decomposition.json": "c650e75bbb0ee2c78c2d1e11efd9981dbfbe3c46c621b194b48d65c5a909c3c0",
   "results/v22_fp_adjudication_execution_automation/OPERATOR_NEXT.json": "5f2a2a970c9667f4b0b365cfdb1aae7d752ed4e54443921a4bdbd8f08e900aa9",
@@ -126,7 +126,7 @@
   "results/v22_fp_adjudication_human_package/OPERATOR_PACKET.json": "37bb9794bd13aaa173aceeadce39269cdff089180beec7bd5c0400b293f92987",
   "results/v3x_seed521/OWNER_PACKAGE.json": "1cc4d76bc66afee88b0bd64bc5a0a9c559fe89aecbf22f00b03206e065af3278",
   "results/v3x_seed521/decision_consequence/REPORT.json": "3c03c4959f5e5953ad468afa1c511b736b87fdf3b381ed053975389a34c76007",
-  "results/v3x_seed521/owner_readiness/REPORT.json": "b33ee33396a2b80b561150d2e4c4a1f8468a810d678a917e6e2fcdfdf004ec75",
+  "results/v3x_seed521/owner_readiness/REPORT.json": "26057676a07080ca133c64eb872fb58f25e15e3d921e421c9fe5fcf6411cccc0",
   "scripts/fp_adjudication_guard.py": "37856bba00e856771629c83a83dc5de1d1fd41895c959b6f6c9aecc674da97bb",
   "scripts/owner_decision_execution_dossier.py": "59ba58c720ced15516223166b14313d78228f047b399b42547a526ba5510d65c"
  },
@@ -2126,7 +2126,8 @@
      "migration/revenue_field_no_adoption/NO_ADOPTION_PACKAGE.json",
      "release/hf-v2.2/SHA256SUMS",
      "results/revenue_field_deepening/deepening.json",
-     "results/owner_decision_execution_dossier/DOSSIER.json"
+     "results/owner_decision_execution_dossier/DOSSIER.json",
+     "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json"
     ],
     "cascade_rebuild_order": [],
     "created_files": [
@@ -2171,6 +2172,10 @@
         "hash_kind": "short12"
        },
        {
+        "file": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+        "hash_kind": "short12"
+       },
+       {
         "file": "results/revenue_field_deepening/deepening.json",
         "hash_kind": "full"
        },
@@ -2206,6 +2211,10 @@
        },
        {
         "file": "results/owner_decision_execution_dossier/DOSSIER.json",
+        "hash_kind": "short12"
+       },
+       {
+        "file": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
         "hash_kind": "short12"
        },
        {
@@ -2247,6 +2256,10 @@
         "hash_kind": "short12"
        },
        {
+        "file": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+        "hash_kind": "short12"
+       },
+       {
         "file": "results/revenue_field_deepening/deepening.json",
         "hash_kind": "full"
        },
@@ -2271,6 +2284,7 @@
       "release/hf-v2.2/MANIFEST.json",
       "release/hf-v2.2/SHA256SUMS",
       "results/owner_decision_execution_dossier/DOSSIER.json",
+      "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
       "results/revenue_field_deepening/deepening.json",
       "results/v22/posthoc_art12/art12_reading.json",
       "results/v22/posthoc_revenue_base/revenue_base.json",
@@ -2281,10 +2295,12 @@
      ],
      "levels_computed": 2,
      "second_order_files": [
+      "docs/PUBLICATION_EVIDENCE_PACKAGE.md",
       "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
       "release/hf-v2.2/UPLOAD_PLAN.json",
       "release/hf-v2.2/UPLOAD_PLAN.md",
       "results/owner_decision_execution_dossier/FIXEDPOINT_REHEARSAL.json",
+      "results/release/publication_evidence_package.json",
       "results/v3x_seed521/ADOPTION_POSTANCHOR.json",
       "results/v3x_seed521/OWNER_PACKAGE.json",
       "results/v3x_seed521/OWNER_REHEARSAL.json",
@@ -2535,31 +2551,31 @@
    ],
    "exact_artifacts": [
     {
-     "bytes": 36223,
+     "bytes": 38731,
      "exists": true,
      "expected": "present",
      "path": "results/revenue_field_execution/execution.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "execution consequences and transcripts of the revenue-field choice",
-     "sha256": "6d3189b769dd986cba28a422099ecf4e54a4723161665125af529783db2038fc"
+     "sha256": "73754315cb0a3c411001faa6638eacbc7d748d3c6fedc293563f582605f234b9"
     },
     {
-     "bytes": 17957,
+     "bytes": 19697,
      "exists": true,
      "expected": "present",
      "path": "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "human rendering of execution consequences",
-     "sha256": "bcd6d58281f47f5e429fe8dd19a24ddaa3e3908303715978c521b2c0cb92fb52"
+     "sha256": "79655b864521d54d63654cb5377be335f396f287cfb4db0f0dc22d0373eebc1c"
     },
     {
-     "bytes": 26625,
+     "bytes": 26862,
      "exists": true,
      "expected": "present",
      "path": "results/revenue_field_cascade/cascade.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "staleness/cascade detector and rebuild order",
-     "sha256": "653e259227f6f86125fbd86728956706967092bc2fb29fc1e16513d4188c39ed"
+     "sha256": "406ef403c85e761880e38eaaec8573d022688ace9d782ce453a6e1f67b67de45"
     },
     {
      "bytes": 41476,
@@ -2604,7 +2620,7 @@
      "path": "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "decision deepening",
-     "sha256": "289f447bd59398c0a2594b80b671eb16ae109f11f05d9466baea6aee44233260"
+     "sha256": "0ac891ba01a25c763cb35888bdf4a67d72a4664e94e1d614275c772c4747adc7"
     },
     {
      "bytes": 32034,
@@ -2616,13 +2632,13 @@
      "sha256": "1a0734a8d28e1cc80469699ca02752c6e12d63e205548d62d56e61fb4361cc07"
     },
     {
-     "bytes": 16026,
+     "bytes": 16323,
      "exists": true,
      "expected": "present",
      "path": "docs/REVENUE_FIELD_MIGRATION_REHEARSAL.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "migration rehearsal",
-     "sha256": "3ca59c80f21285bda00aa0b4caf260b01ba594f8834c556c03c8ee9ec6a40f64"
+     "sha256": "240cb07250cd3dab74b6a8f73d03a574b1d6158dab6b66cdde8b01fce676c82b"
     },
     {
      "exists": false,
@@ -2700,7 +2716,7 @@
     "B": {
      "name": "both fields, named; every default as it is",
      "option": "B",
-     "rebuild_count": 13,
+     "rebuild_count": 14,
      "steps": [
       {
        "kind": "owner_decision_entry",
@@ -2847,8 +2863,15 @@
        "what": "rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)"
       },
       {
-       "kind": "replace_no_adoption_package",
+       "artifact": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+       "kind": "rebuild_artifact",
+       "make_targets": [],
        "step": 19,
+       "what": "rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)"
+      },
+      {
+       "kind": "replace_no_adoption_package",
+       "step": 20,
        "what": "the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited"
       }
      ]
@@ -2856,7 +2879,7 @@
     "C": {
      "name": "the post-injection field prices everywhere",
      "option": "C",
-     "rebuild_count": 13,
+     "rebuild_count": 14,
      "steps": [
       {
        "kind": "owner_decision_entry",
@@ -3008,8 +3031,15 @@
        "what": "rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)"
       },
       {
-       "kind": "replace_no_adoption_package",
+       "artifact": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+       "kind": "rebuild_artifact",
+       "make_targets": [],
        "step": 20,
+       "what": "rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)"
+      },
+      {
+       "kind": "replace_no_adoption_package",
+       "step": 21,
        "what": "the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited"
       }
      ]
@@ -3017,7 +3047,7 @@
     "W": {
      "name": "the pre-injection field prices everywhere",
      "option": "W",
-     "rebuild_count": 13,
+     "rebuild_count": 14,
      "steps": [
       {
        "kind": "owner_decision_entry",
@@ -3169,8 +3199,15 @@
        "what": "rebuild results/owner_decision_execution_dossier/DOSSIER.json (no make target names it: rebuilt by the script that writes it)"
       },
       {
-       "kind": "replace_no_adoption_package",
+       "artifact": "results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json",
+       "kind": "rebuild_artifact",
+       "make_targets": [],
        "step": 20,
+       "what": "rebuild results/owner_decision_execution_dossier/OPERATOR_EVIDENCE_PACKET.json (no make target names it: rebuilt by the script that writes it)"
+      },
+      {
+       "kind": "replace_no_adoption_package",
+       "step": 21,
        "what": "the D197 package refuses every tree on which a draft file is applied: it is replaced by a new package in the same entry, not edited"
       }
      ]
@@ -5075,23 +5112,23 @@
      "use": "read and diff; regenerate only with the lane script"
     },
     {
-     "bytes": 48978,
+     "bytes": 49126,
      "exists": true,
      "expected": "present",
      "path": "docs/V3X_SEED521_OWNER_READINESS.md",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "human rendering of the implementation-readiness walk",
-     "sha256": "724348ea6648d7c8c4c6aaed1655ffd070952db5e07af5994752adc4c9fe0453",
+     "sha256": "598f573243f2a22e3cc9d4e23bafdf0e971a7519053aa89d088082927cb97bbc",
      "use": "read; do not edit by hand"
     },
     {
-     "bytes": 86307,
+     "bytes": 86545,
      "exists": true,
      "expected": "present",
      "path": "results/v3x_seed521/owner_readiness/REPORT.json",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "state-by-state implementation consequences of deciding, executing, committing, rolling back and reverting each option",
-     "sha256": "b33ee33396a2b80b561150d2e4c4a1f8468a810d678a917e6e2fcdfdf004ec75",
+     "sha256": "26057676a07080ca133c64eb872fb58f25e15e3d921e421c9fe5fcf6411cccc0",
      "use": "read before writing any owner decision"
     },
     {

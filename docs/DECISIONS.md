@@ -20993,3 +20993,44 @@ the runbook wording and the tests of both rules, then regenerate the dependent
 paper/release evidence with the owning programs. Reversal restores the prior
 ordering defect as evidence; it does not close the CI layer, delete red or open
 evidence, upload anything, or validate the resulting head.
+## D283 — wave-21 lane `exact-finalhead-hosted-validation-completion` — POST HOC: the wave-20 final hosted run completed red, its failure evidence is stored as failure evidence, and the stale generated cascade is repaired without moving a frozen or registered result (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes.
+
+- **Hosted conclusion.** The wave-20 verifier correctly refused to treat hosted
+  run `47692452632` of pushed final head `d05f21e5d` as green or red while it
+  was still in progress. The run has now completed and is red. The pin in
+  `results/ci/final_head_tests.py` names branch, commit, run and this entry;
+  the stored observation and receipt bytes under
+  `results/ci/final_head_tests/w20/` are failure evidence only. They are not a
+  close of wave 20, not validation evidence for any later tree, and not an
+  independent re-execution. The harvested artifact logs were used to identify
+  the failing generated-artifact currency family; no secret or owner credential
+  is written by that harvest.
+- **Failure family.** Both hosted tiers fail the same ordinary suite family:
+  the revenue-field migration rehearsal/deepening/execution/cascade artifacts
+  are stale after wave-20 integration, and the seed-521 owner-readiness pin
+  report is stale downstream of them. The job-level `lane_check_tier` step is
+  red for the same seed-521 owner-readiness member. The failure is logical
+  generated-evidence staleness, not a missing hosted artifact and not a claim
+  about a registered scientific measurement.
+- **Repair rule.** The repair rebuilds only the owning generated artifacts in
+  dependency order and reruns focused checks. It does not weaken a test, scan,
+  receipt rule or privacy gate; does not overwrite current red evidence; does
+  not edit a committed label or sealed input; and does not treat a rebuild as a
+  scientific result. Exact final-head validation remains open until a run of
+  the repaired exact head completes and its receipts are independently
+  observed.
+
+Reversal clause: revert this entry, the wave-20 pin addition in
+`results/ci/final_head_tests.py`, the stored wave-20 red-run evidence, and the
+generated-artifact rebuilds made under it. Reversal restores the stale final
+integration artifacts and removes the portable red evidence from the tree; it
+does not make the wave-20 hosted run green, does not alter a frozen file,
+sealed input, scientific result or owner decision, and does not close exact
+validation of any later head.

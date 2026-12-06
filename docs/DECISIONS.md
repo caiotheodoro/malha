@@ -20052,3 +20052,44 @@ then unmerge the ten worker branches named above. Reversal restores the
 uncoordinated lane states and the wave-18 generated-artifact red state; it does
 not delete the stored red evidence as evidence, does not validate either open
 wave, and does not perform an owner action.
+
+## D270 — wave-20 lane `wave17-closure-fixedpoint-endgame` — POST HOC: wave-19 frozen-base bookkeeping is repaired before the wave-17 closure fixed point is reopened; the pre-bookkeeping walk probe is superseded and no close is claimed (2026-12-06)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered point, interval, decision
+or scientific status changes.
+
+- **Frozen-base bookkeeping.** This lane descends from the wave-19 integrated
+  head `12434422b230c4c2fd244ee0775c91ddc9e9e42e`. Once its first commit
+  descended from that head, the frozen gate correctly reported that the committed
+  base record still ended at wave 18. `scripts/frozen_base.py advance --ref
+  origin/hillclimb/w19-integrated-malha` appended that exact commit by the
+  mechanism the record names. The append is provenance bookkeeping only: it does
+  not close or validate wave 19, does not alter a frozen file or sealed input,
+  and does not move a remote ref.
+- **Why this precedes closure.** The wave-17 closure reconciliation also descends
+  from the wave-19 integrated head. A validation checkout that sees that later
+  integrated ref would correctly refuse a tree whose committed base record ends
+  at wave 18. The first walk-opening probe,
+  `175184548f24ce2d6c20fd2497a0d37478bc0ae4`, was executed before this bookkeeping
+  repair. It remains visible in the append-only wave-17 ledger and in worker-branch
+  history, but it is a superseded probe and must not be pushed as the wave-17
+  closure candidate. No ledger row is rewritten or deleted.
+- **Scope of this source state.** This entry deliberately names no future closure
+  candidate: a lawful candidate can only be produced by the fixed point after the
+  source state including this bookkeeping is committed and available to the remote.
+  Any later handoff artifact is outside the candidate it names. This state itself
+  replaces no receipt, appends no closure ledger row, runs no exact-head suite,
+  observes no hosted tail, verifies no closure and closes no wave.
+
+Reversal clause: revert this entry and the final wave-19 entry of
+`results/provenance/frozen_bases.json` when this lane's bookkeeping is reversed.
+Do not rewrite or delete the fixed-point-produced ledger commit
+`175184548f24ce2d6c20fd2497a0d37478bc0ae4` or any ledger row: the pre-bookkeeping
+probe remains append-only operational history even when it is not used. Reversal
+restores the stale-base refusal on descendant clones; it does not make wave 17 or
+wave 19 green or closed, does not alter red evidence, and does not perform an
+owner action.

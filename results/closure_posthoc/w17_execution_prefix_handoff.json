@@ -1,0 +1,411 @@
+{
+ "authoritative_operator_commands": "results/ci/closure_endgame/w17/OPERATOR_COMMANDS.md",
+ "base_commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
+ "boundary": {
+  "candidate_is_the_only_fixedpoint_candidate": true,
+  "worker_head_after_the_handoff_commit_is_not_a_closure_candidate": true,
+  "worker_observed_hosted_ci_after_a_tail_push": false,
+  "worker_pushed_the_wave17_branch": false,
+  "worker_ran_exact_head_validation": false,
+  "worker_replaced_a_receipt": false,
+  "worker_verified_closure": false
+ },
+ "candidate_commit": "5afbd59db9a6447e36a65735417397c73a844b92",
+ "decision": "D270",
+ "facts": {
+  "base_is_ancestor_of_candidate": true,
+  "candidate_parent": "847af9f45a0377e0f324b9a92d67cbb91d8a92af",
+  "closing_files": {
+   "results/ci/W17_CLOSING.md": {
+    "present_at_candidate": false
+   },
+   "results/ci/W17_CLOSING_OUTCOME.md": {
+    "present_at_candidate": false
+   }
+  },
+  "diff_from_base": [
+   "docs/DECISIONS.md",
+   "docs/HF_CROSS_GZIP.md",
+   "docs/HF_OFFLINE_PROOF.md",
+   "docs/PAPER_PREFLIGHT.md",
+   "paper/arxiv/MANIFEST.json",
+   "paper/arxiv/PREFLIGHT.json",
+   "paper/malha.pdf",
+   "paper/malha_v22_draft.pdf",
+   "paper/tables/provenance_macros.tex",
+   "release/hf-v2.2/BUILDINFO.json",
+   "release/hf-v2.2/MANIFEST.json",
+   "release/hf-v2.2/README.md",
+   "release/hf-v2.2/REMOTE_STATE.json",
+   "release/hf-v2.2/SHA256SUMS",
+   "release/hf-v2.2/UPLOAD_PLAN.json",
+   "release/hf-v2.2/UPLOAD_PLAN.md",
+   "release/hf-v2.2/VERSIONS.json",
+   "release/v22-exploratory/BUILDINFO.json",
+   "release/v22-exploratory/README.md",
+   "release/v22-exploratory/RELEASE.json",
+   "release/v22-exploratory/SHA256SUMS",
+   "results/ci/walks/w17.jsonl",
+   "results/provenance/frozen_bases.json",
+   "results/provenance/tag_statement.json",
+   "results/release/hf_cross_gzip.json",
+   "results/release/hf_offline_proof.json"
+  ],
+  "diff_outside_results_ci": [
+   "docs/DECISIONS.md",
+   "docs/HF_CROSS_GZIP.md",
+   "docs/HF_OFFLINE_PROOF.md",
+   "docs/PAPER_PREFLIGHT.md",
+   "paper/arxiv/MANIFEST.json",
+   "paper/arxiv/PREFLIGHT.json",
+   "paper/malha.pdf",
+   "paper/malha_v22_draft.pdf",
+   "paper/tables/provenance_macros.tex",
+   "release/hf-v2.2/BUILDINFO.json",
+   "release/hf-v2.2/MANIFEST.json",
+   "release/hf-v2.2/README.md",
+   "release/hf-v2.2/REMOTE_STATE.json",
+   "release/hf-v2.2/SHA256SUMS",
+   "release/hf-v2.2/UPLOAD_PLAN.json",
+   "release/hf-v2.2/UPLOAD_PLAN.md",
+   "release/hf-v2.2/VERSIONS.json",
+   "release/v22-exploratory/BUILDINFO.json",
+   "release/v22-exploratory/README.md",
+   "release/v22-exploratory/RELEASE.json",
+   "release/v22-exploratory/SHA256SUMS",
+   "results/provenance/frozen_bases.json",
+   "results/provenance/tag_statement.json",
+   "results/release/hf_cross_gzip.json",
+   "results/release/hf_offline_proof.json"
+  ],
+  "fixedpoint_log": {
+   "apply_command_line": "uv run python results/ci/closure_fixedpoint.py run --apply --session w20-w17-endgame --wave w17 ",
+   "blocked_at": "pushed",
+   "bytes": 10795,
+   "done_steps_in_final_state": [
+    "guards",
+    "ledger",
+    "report",
+    "walk",
+    "index",
+    "preflight",
+    "cross_gzip",
+    "offline_proof",
+    "slot"
+   ],
+   "last_next_step": "pushed",
+   "path": "results/closure_posthoc/w17_execution_prefix_fixedpoint.log",
+   "sha256": "d3fc1aef09bf6d23b2f808e45207bca05d02dd5b147f52c84882dea72ccbac7a",
+   "states": [
+    {
+     "head_prefix": "54f448039389",
+     "ledger_rows": 11,
+     "walk": 5
+    },
+    {
+     "head_prefix": "68d33d550d79",
+     "ledger_rows": 11,
+     "walk": 5
+    },
+    {
+     "head_prefix": "9be7ce501cf4",
+     "ledger_rows": 11,
+     "walk": 5
+    },
+    {
+     "head_prefix": "847af9f45a03",
+     "ledger_rows": 11,
+     "walk": 5
+    },
+    {
+     "head_prefix": "5afbd59db9a6",
+     "ledger_rows": 11,
+     "walk": 5
+    }
+   ]
+  },
+  "ledger": {
+   "base_chain_problems": [],
+   "base_is_byte_prefix_of_candidate": true,
+   "base_rows": 6,
+   "base_sha256": "082321636770a9409fb52e4137b460f294f9f669f4630349d33de9adeb31f314",
+   "candidate_chain_problems": [],
+   "candidate_rows": 11,
+   "candidate_sha256": "322fc5bd71f6965945a99e89ea89ccbc67f3b8f4ea56519289ca007fa6c6b6bf",
+   "events": [
+    "walk_open",
+    "call_stopped",
+    "step_failed",
+    "walk_open",
+    "call_stopped",
+    "pushed_head_entry",
+    "walk_open",
+    "walk_open",
+    "call_stopped",
+    "walk_open",
+    "call_stopped"
+   ],
+   "last_row": {
+    "content_tree_sha256": "36fecfc2159b1bdb692ded2c892a4b905d379a2e1973b2a39bf9a49a8a970221",
+    "event": "call_stopped",
+    "head": "f5e40d0c0cf57d22ee48911bf14cee97557470e4",
+    "kind": "refused",
+    "prev": "06c10edc8a878b028933a84715b097b346d02b5f311e1564be41ad53a3a541e0",
+    "reason": [
+     "step `index` wrote an index that does not hold:",
+     "- the committed upload plan has 1 blocker(s)",
+     "nothing committed, nothing reverted, so the source commit is still HEAD; remove the cause (a source commit that is not on the remote is pushed first) and call again"
+    ],
+    "reason_key_sha256": "9f76f9da7795c8d333dcf62136d8833b841519810ae20aade68efaf075c1279f",
+    "schema": "malha-closure-fixedpoint/1",
+    "seq": 11,
+    "session": "w20-w17-endgame",
+    "step": "index",
+    "walk": 5,
+    "wave": "w17"
+   },
+   "path": "results/ci/walks/w17.jsonl",
+   "receipts_closed_rows": 0
+  },
+  "red_evidence_files": [
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "9a8dcd5550563320be55d00b2bf9701f9456e3e3bec0b89216bf71a95df58f09",
+    "sha256_at_candidate": "9a8dcd5550563320be55d00b2bf9701f9456e3e3bec0b89216bf71a95df58f09"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/final_head_tests/w17/FINAL_HEAD_TESTS.md",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "20e10f953f176a824ac1f68cb4597014ba4a10d7eb896684bdcaffc7553433c3",
+    "sha256_at_candidate": "20e10f953f176a824ac1f68cb4597014ba4a10d7eb896684bdcaffc7553433c3"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/final_head_tests/w17/final_push/github_actions_full_receipt.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "3610051097ffdcdbca713ed8e5eadf495988935eee5521c3968805832d401e44",
+    "sha256_at_candidate": "3610051097ffdcdbca713ed8e5eadf495988935eee5521c3968805832d401e44"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/final_head_tests/w17/final_push/github_actions_receipt.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "54878bb0c9198d23d06b75175246b7a08e5513c309c1bc6fdb0bfc45df2801ca",
+    "sha256_at_candidate": "54878bb0c9198d23d06b75175246b7a08e5513c309c1bc6fdb0bfc45df2801ca"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/final_head_tests/w17/final_push_observation.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "2bcda2fc07faad878dcbabab50ced444b82c4673ed9fd3e2705ffb18813642cb",
+    "sha256_at_candidate": "2bcda2fc07faad878dcbabab50ced444b82c4673ed9fd3e2705ffb18813642cb"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/final_head_tests/w18/FINAL_HEAD_TESTS.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "ea96f1de31112daccea971e7fd0250ab50f5b0d2e9030b0d99856a8188811228",
+    "sha256_at_candidate": "ea96f1de31112daccea971e7fd0250ab50f5b0d2e9030b0d99856a8188811228"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/final_head_tests/w18/FINAL_HEAD_TESTS.md",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "aa7578c53d70e869d6458e9f79116c84c5e037b23bedae5858a406a6484748d9",
+    "sha256_at_candidate": "aa7578c53d70e869d6458e9f79116c84c5e037b23bedae5858a406a6484748d9"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/final_head_tests/w18/final_push/github_actions_full_receipt.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "ae292cb81d8470e126e76170ab7beb003ac2eab752c706363742abdb25bae3a3",
+    "sha256_at_candidate": "ae292cb81d8470e126e76170ab7beb003ac2eab752c706363742abdb25bae3a3"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/final_head_tests/w18/final_push/github_actions_receipt.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "cbe2f39b88459ab355674b9526e1ee9ed9f91efe118e7879676f457085827d92",
+    "sha256_at_candidate": "cbe2f39b88459ab355674b9526e1ee9ed9f91efe118e7879676f457085827d92"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/final_head_tests/w18/final_push_observation.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "b447097dc9183fffd57908ffe4671833b80a4fefa30c6fc70360ae20b6c20179",
+    "sha256_at_candidate": "b447097dc9183fffd57908ffe4671833b80a4fefa30c6fc70360ae20b6c20179"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/run_attempts/w17/RUN_ATTEMPTS.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "d25c3bb8e40d425fb57103bb15e88249adb396d9123954673395a294ba224667",
+    "sha256_at_candidate": "d25c3bb8e40d425fb57103bb15e88249adb396d9123954673395a294ba224667"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/run_attempts/w17/RUN_ATTEMPTS.md",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "45c58782446f131a460fb6102a016266deef8cdccb19672a45cf7af41003b963",
+    "sha256_at_candidate": "45c58782446f131a460fb6102a016266deef8cdccb19672a45cf7af41003b963"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/run_attempts/w17/attempts_observation.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "4e4b591dcb7bb64149d047aeaeb4673b049c2878bc05fc5aa438e9550cf39e5a",
+    "sha256_at_candidate": "4e4b591dcb7bb64149d047aeaeb4673b049c2878bc05fc5aa438e9550cf39e5a"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/run_attempts/w17/receipts/15971469937.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "3610051097ffdcdbca713ed8e5eadf495988935eee5521c3968805832d401e44",
+    "sha256_at_candidate": "3610051097ffdcdbca713ed8e5eadf495988935eee5521c3968805832d401e44"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/run_attempts/w17/receipts/15971951840.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "54878bb0c9198d23d06b75175246b7a08e5513c309c1bc6fdb0bfc45df2801ca",
+    "sha256_at_candidate": "54878bb0c9198d23d06b75175246b7a08e5513c309c1bc6fdb0bfc45df2801ca"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/run_attempts/w18/RUN_ATTEMPTS.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "a221b23226986dcb10c2776f2245fb4d1753b3f500af2ff12399db14b705dc55",
+    "sha256_at_candidate": "a221b23226986dcb10c2776f2245fb4d1753b3f500af2ff12399db14b705dc55"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/run_attempts/w18/RUN_ATTEMPTS.md",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "021e33e49157883501dc93b672c57f0fea59af3b0f8a9cdf36ed0d3b7c14278f",
+    "sha256_at_candidate": "021e33e49157883501dc93b672c57f0fea59af3b0f8a9cdf36ed0d3b7c14278f"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/run_attempts/w18/attempts_observation.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "14e002d867e315a74178b792adb3a7527342a16b59973a494b19efef5e62a680",
+    "sha256_at_candidate": "14e002d867e315a74178b792adb3a7527342a16b59973a494b19efef5e62a680"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/run_attempts/w18/receipts/15977409451.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "ae292cb81d8470e126e76170ab7beb003ac2eab752c706363742abdb25bae3a3",
+    "sha256_at_candidate": "ae292cb81d8470e126e76170ab7beb003ac2eab752c706363742abdb25bae3a3"
+   },
+   {
+    "bytes_unchanged_at_candidate": true,
+    "path": "results/ci/run_attempts/w18/receipts/15977636745.json",
+    "present_at_base": true,
+    "present_at_candidate": true,
+    "sha256_at_base": "cbe2f39b88459ab355674b9526e1ee9ed9f91efe118e7879676f457085827d92",
+    "sha256_at_candidate": "cbe2f39b88459ab355674b9526e1ee9ed9f91efe118e7879676f457085827d92"
+   }
+  ],
+  "red_open_head_is_ancestor_of_candidate": true,
+  "slot_files": [
+   {
+    "archive_path": "results/ci/w16/validation_receipt.json",
+    "archive_present": true,
+    "archive_sha256": "b03ae6c3a5152861c0d8246cec56c03e2c51c2222715b424398ab608169eb404",
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "b03ae6c3a5152861c0d8246cec56c03e2c51c2222715b424398ab608169eb404",
+    "path": "results/ci/validation_receipt.json",
+    "present_at_candidate": true,
+    "replaced_for_wave17": false
+   },
+   {
+    "archive_path": "results/ci/w16/github_actions_receipt.json",
+    "archive_present": true,
+    "archive_sha256": "cca8567ba0c0b1a0d65d1c2a18e5f759b3b2b6c9385c2c39dcbbf750c9f3ac52",
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "cca8567ba0c0b1a0d65d1c2a18e5f759b3b2b6c9385c2c39dcbbf750c9f3ac52",
+    "path": "results/ci/github_actions_receipt.json",
+    "present_at_candidate": true,
+    "replaced_for_wave17": false
+   },
+   {
+    "archive_path": "results/ci/w16/github_actions_full_receipt.json",
+    "archive_present": true,
+    "archive_sha256": "43147cd01fefd7764b91765c9ed5ffc6754f2b43c453bf97da236ad117eb7214",
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "43147cd01fefd7764b91765c9ed5ffc6754f2b43c453bf97da236ad117eb7214",
+    "path": "results/ci/github_actions_full_receipt.json",
+    "present_at_candidate": true,
+    "replaced_for_wave17": false
+   },
+   {
+    "archive_path": "results/ci/w16/github_observation.json",
+    "archive_present": true,
+    "archive_sha256": "8dd8d285e78bd2ba7d74f8e343da667f7d5c472e5d947021bac00a7ca9ba7e7e",
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "8dd8d285e78bd2ba7d74f8e343da667f7d5c472e5d947021bac00a7ca9ba7e7e",
+    "path": "results/ci/github_observation.json",
+    "present_at_candidate": true,
+    "replaced_for_wave17": false
+   },
+   {
+    "archive_path": "results/ci/w16/fresh_clone_run.json",
+    "archive_present": true,
+    "archive_sha256": "30a9971924bac7406d980dcdcebe0b9f1397399ddf0bbe1f7e8214ce54d0b8a5",
+    "bytes_are_wave16_archive_copy": true,
+    "candidate_sha256": "30a9971924bac7406d980dcdcebe0b9f1397399ddf0bbe1f7e8214ce54d0b8a5",
+    "path": "results/ci/fresh_clone_run.json",
+    "present_at_candidate": true,
+    "replaced_for_wave17": false
+   }
+  ]
+ },
+ "integration_recipe": [
+  "git fetch origin hillclimb/w20/malha-wave17-closure-fixedpoint-endgame",
+  "git switch hillclimb/w17-integrated-malha 2>/dev/null || \\",
+  "  git switch -c hillclimb/w17-integrated-malha --track origin/hillclimb/w17-integrated-malha",
+  "git merge --ff-only 5afbd59db9a6447e36a65735417397c73a844b92",
+  "make closure-fixedpoint-plan CLOSURE_WAVE=w17",
+  "# only after the plan names `pushed` as the next step and integration inspects HEAD:",
+  "git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha",
+  "make closure-fixedpoint-run CLOSURE_WAVE=w17 CLOSURE_SESSION=<integration-session>"
+ ],
+ "red_open_head": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+ "remaining_fixedpoint_order": [
+  "at the entry_pushed block, push only the derived pushed-head-entry commit once",
+  "let the fixed point replace the local full-tier fresh-clone receipt",
+  "let the fixed point fetch the green hosted receipts of the exact contents",
+  "render the closing record, append receipts_closed, render the outcome and commit atomically",
+  "run release-close only after that atomic receipt commit",
+  "before tail_pushed, run and export a green exact-head full-suite row",
+  "push the tail once, observe hosted CI at that exact final head",
+  "only then run closure-verify and closure-fixedpoint-check for w17"
+ ],
+ "schema": "malha-w17-execution-prefix-handoff/1",
+ "wave": "w17",
+ "wave_branch": "hillclimb/w17-integrated-malha",
+ "worker_branch": "hillclimb/w20/malha-wave17-closure-fixedpoint-endgame"
+}

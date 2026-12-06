@@ -55,6 +55,9 @@ def test_the_pinned_record_separates_closedwave_debt_from_covered_strong_checks_
     assert rec["state_at_pin"]["promoted_targets_at_pin"] == []
     assert rec["completion_contract"]["automatic_promotion"] is False
     assert rec["completion_contract"]["completion_means_zero_worker_only_checks"] is False
+    assert "make lane-closedwave-experiment" in rec["completion_contract"]["experiment_command_template"]
+    assert "make lane-check-tier-experiment" not in rec["completion_contract"]["experiment_command_template"]
+    assert "not a claim that the target existed" in rec["completion_contract"]["runner_temporal_scope"]
     for target in census["awaiting_closed_experiment"]:
         row = next(t for t in rec["targets_at_pin"] if t["target"] == target)
         assert row["conclusion"] == "no_current_byte_closed_wave_experiment_at_pin"

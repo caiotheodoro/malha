@@ -92,26 +92,25 @@ def worker_check_census_at_pin(pin: str, root: Path = ROOT) -> dict:
                         "covered strong checks are deliberate worker-only recomputations, not missing aggregation")}
 
 
-def target_order_for_command(targets: list[str]) -> str:
-    return " ".join(targets)
-
-
 def completion_contract(targets: list[str]) -> dict:
-    only = target_order_for_command(targets)
     return {"automatic_promotion": False,
             "completion_means_zero_worker_only_checks": False,
+            "targets": list(targets),
+            "runner_temporal_scope": ("the lane-closedwave-experiment target is current D270 machinery, not a "
+                                      "claim that the target existed at the pinned wave-18 head"),
             "covered_strong_checks": ("remain worker-only by design while their covering aggregate rows remain "
                                       "in force; they are not closed-wave debt"),
             "required_before_promotion": [
                 "a real wave close supplies a receipt commit and closed head of the same closed wave",
                 "the candidate pair validates: ancestry, same contents outside results/ci, terminal receipts_closed row, receipts naming the receipt commit, and release closure of the outcome bytes",
                 "the recipe and every entry-program blob at the receipt commit are the bytes this tree has",
+                "the D270 runner also requires every entry-program blob to be the same at the receipt commit and the closed head",
                 "the focused two-commit experiment is run and committed, and the row for the target says holds_at_both",
                 "only then is the lane-tier table edited for that target, with the worker-only justification removed"],
             "experiment_command_template": (
-                "make lane-check-tier-experiment RECEIPT_COMMIT=<validated receipt commit> "
-                "CLOSED_HEAD=<validated closed head of the same wave> "
-                f"ONLY=\"{only}\" MERGE=1"),
+                "make lane-closedwave-experiment CLOSEDWAVE_WAVE=w17 "
+                "RECEIPT_COMMIT=<validated receipt commit> "
+                "CLOSED_HEAD=<validated closed head of the same wave>"),
             "after_experiment": [
                 "inspect the experiment record; rows that do not say holds_at_both are not promoted",
                 "move each evidenced row to closed_head_tier and remove only that row's worker-only justification",
@@ -200,7 +199,8 @@ def render(report: dict) -> str:
     contract = report["completion_contract"]
     lines += ["", "## Completion contract", ""]
     lines += [f"- {x}" for x in contract["required_before_promotion"]]
-    lines += ["", f"Experiment command template: `{contract['experiment_command_template']}`", ""]
+    lines += ["", f"Experiment command template: `{contract['experiment_command_template']}`", "",
+              f"Runner temporal scope: {contract['runner_temporal_scope']}.", ""]
     lines += ["After the experiment:"]
     lines += [f"- {x}" for x in contract["after_experiment"]]
     lines += ["", "## Live scan", "",
@@ -494,9 +494,9 @@ def scan(wave: str = WAVE, receipt_commit: str | None = None, closed_head: str |
     false = [t["target"] for t in targets if t["state"] == "false_promotion_no_current_byte_hold"]
     command = None
     if pair and pair["valid"] and ready:
-        command = ("make lane-check-tier-experiment "
-                   f"RECEIPT_COMMIT={pair['receipt_commit']} CLOSED_HEAD={pair['closed_head']} "
-                   f"ONLY=\"{' '.join(ready)}\" MERGE=1")
+        command = ("make lane-closedwave-experiment "
+                   f"CLOSEDWAVE_WAVE={wave} RECEIPT_COMMIT={pair['receipt_commit']} "
+                   f"CLOSED_HEAD={pair['closed_head']}")
     states = {}
     for t in targets:
         states[t["state"]] = states.get(t["state"], 0) + 1

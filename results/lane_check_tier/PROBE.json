@@ -1,27 +1,16 @@
 {
-  "commit": "b52b59c4c25fdda5913725b3698c43e97d1109ce",
+  "commit": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
-    "paper/arxiv/MANIFEST.json",
-    "paper/malha.pdf",
-    "paper/malha_v22_draft.pdf",
-    "results/ci/SKIP_RECONCILIATION.json",
-    "results/ci/SKIP_RECONCILIATION.md",
-    "results/revenue_field_deepening/deepening.json",
-    "results/revenue_field_execution/execution.json",
-    "results/revenue_field_rehearsal/rehearsal.json"
-  ],
+  "paths_changed_outside_this_lane_s_files": [],
   "rows_probed_at": {
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "lane-closedwave-debt-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
-    "lane-closedwave-readiness-check": "48561c3e15c4565e5ad677e82312dffcc34aa2f8",
+    "lane-closedwave-readiness-check": "12434422b230c4c2fd244ee0775c91ddc9e9e42e",
     "owner-decision-dossier-check": "b52b59c4c25fdda5913725b3698c43e97d1109ce",
     "repro-pool-container-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -1641,7 +1630,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/lane_closedwave_readiness.py": "cea5e50a9a76745fcefd9ec97ab983d247f4246d"
+        "scripts/lane_closedwave_readiness.py": "0216f81d0a81022818027996f08dce420c5580c9"
       },
       "target": "lane-closedwave-readiness-check"
     }

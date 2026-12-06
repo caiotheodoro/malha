@@ -1,0 +1,387 @@
+{
+ "arxiv_manifest_at_the_audited_head": {
+  "artifact": "paper/arxiv/MANIFEST.json",
+  "bytes_at_audited_head": 1385,
+  "changed_input": "paper/tables/provenance_macros.tex",
+  "manifest_carries_pruned_output_not_tracked_input": true,
+  "manifest_row": {
+   "bytes": 1441,
+   "sha256": "251f6f3935381d715c191dc4f5d51daef117ba46e768a3c5984ed10ee392cd54"
+  },
+  "provenance_decision_last_at_audited_head": "D257",
+  "reading": "the manifest's pruning record pins the pre-refresh provenance macro as its input; the blob at the audited head is the refreshed macro, so the manifest is stale even though the packaged row is intentionally the pruned output hash",
+  "sha256_at_audited_head": "a549ff7bd2442fe4a4eed50eb43d1bf24924f547c6b4c3b6ed2897018091c459",
+  "tracked_input_differs_from_pruning_input": true,
+  "transform_row": {
+   "bytes_after": 1441,
+   "bytes_before": 1385,
+   "defined": 11,
+   "pruned": 1,
+   "retained": 10,
+   "sha256_after": "251f6f3935381d715c191dc4f5d51daef117ba46e768a3c5984ed10ee392cd54",
+   "sha256_before": "5397e1c7d72e809ae23e8745ce7ea16b680a43456fbf3201714ac34ed67f8699"
+  }
+ },
+ "audited_branch": "hillclimb/w18-integrated-malha",
+ "audited_head": "911a404e1a251889a5eb555436d31235933eef99",
+ "closure_and_owner_boundaries_at_the_audited_head": {
+  "closing_outcome_present": false,
+  "closing_record_present": false,
+  "endgame_depends_on_head": false,
+  "endgame_non_claims": [
+   "no receipt was run or replaced by this lane",
+   "no hosted artifact was downloaded by this lane",
+   "no ledger row was appended, rewritten or deleted",
+   "no closing record, outcome or release closure of the wave exists because of this lane",
+   "the red run id remains a typed pin until run_attempts.py stores the API observation and artifact bytes",
+   "the rehearsal exercises ordering controls in a model; the real gates remain the executors of the close"
+  ],
+  "owner_decision_files_present_at_audited_head": [],
+  "owner_dossier_status": "post_hoc_no_owner_decision",
+  "owner_dossier_verdict": {
+   "all_items_have_exact_artifacts_consequences_rollback_and_commands": true,
+   "all_items_not_decided": true,
+   "no_decision_made_by_this_lane": true,
+   "no_owner_decision_file_exists": true,
+   "seven_owner_items_present": true
+  },
+  "owner_item_count": 7,
+  "owner_items_not_decided": 7,
+  "reading": "the closure design and audit artifacts are honestly open: they do not close wave 17, do not move the wave-18 repairs onto the wave-17 closure branch, and do not convert owner packages into decisions",
+  "release_closure_head": null,
+  "release_closure_is_about_audited_head": false,
+  "wave17_last_event": "pushed_head_entry",
+  "wave17_ledger_rows": 6,
+  "wave18_branch_is_not_wave17_closure_branch": true
+ },
+ "comparison_base": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+ "decision": "D258",
+ "findings": [
+  {
+   "closed_here": true,
+   "id": "wave18_exact_head_hosted_red",
+   "severity": "blocking_readiness",
+   "state": "confirmed, stored and disclosed; the same five logical generated-artifact tests fail in both tiers"
+  },
+  {
+   "closed_here": true,
+   "id": "arxiv_manifest_stale",
+   "severity": "blocking_generated_evidence",
+   "state": "confirmed against the refreshed provenance macro at the audited head; regenerated in the lane cascade"
+  },
+  {
+   "closed_here": true,
+   "id": "paper_preflight_and_pdf_evidence_stale",
+   "severity": "blocking_generated_evidence",
+   "state": "confirmed as stale generated prose/evidence, not as a scientific-result edit; regenerated in the lane cascade"
+  },
+  {
+   "closed_here": true,
+   "id": "hf_offline_proof_stale_builder",
+   "severity": "blocking_generated_evidence",
+   "state": "confirmed: scripts/release_ordering.py changed without rerunning the proof; regenerated in the lane cascade"
+  },
+  {
+   "closed_here": true,
+   "id": "integration_dependency_refresh_order_incomplete",
+   "severity": "blocking_process",
+   "state": "confirmed from commit paths and blob hashes; the fixed-point cascade is the correction"
+  },
+  {
+   "closed_here": false,
+   "id": "wave17_closure_still_open",
+   "severity": "blocking_readiness",
+   "state": "correctly open and not hidden; wave-18 repairs are not wave-17 closure evidence"
+  },
+  {
+   "closed_here": false,
+   "id": "owner_items_open",
+   "severity": "owner_decision",
+   "state": "intentionally open; no owner action is taken or inferred"
+  }
+ ],
+ "frozen_and_append_only_boundary": {
+  "decision_log_added_lines_in_wave18_range": 775,
+  "decision_log_append_only_by_numstat": true,
+  "decision_log_deleted_lines_in_wave18_range": 0,
+  "frozen_changed_between_wave17_and_wave18_heads": [],
+  "frozen_changed_from_audited_head_to_this_head": [],
+  "frozen_compliant_in_this_lane": true,
+  "frozen_compliant_in_wave18_range": true,
+  "frozen_pathspec": [
+   "src",
+   "taxonomy.json",
+   "CONTRACTS.md",
+   "AGENTS.md",
+   ":(glob)PRE-REGISTRATION*.md",
+   "results/v2",
+   "results/v22"
+  ],
+  "last_decision_at_audited_head": "D257",
+  "reading": "the verified wave-18 integration and this lane stay outside frozen source, frozen text and sealed result inputs"
+ },
+ "hf_offline_proof_at_the_audited_head": {
+  "artifact": "results/release/hf_offline_proof.json",
+  "builder_rows": [
+   {
+    "matches": true,
+    "path": "scripts/build_hf_artifacts.py",
+    "pinned_sha256": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8",
+    "sha256_at_audited_head": "1e08d613f01d8b52493c8185b71a4d18f87d749928bdea34a97776a7b8d0e4e8"
+   },
+   {
+    "matches": true,
+    "path": "scripts/build_release.py",
+    "pinned_sha256": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb",
+    "sha256_at_audited_head": "43eff9eda105cff35e008099f0ce2de31c858b43fa09ed53aa66a3e8815738eb"
+   },
+   {
+    "matches": true,
+    "path": "scripts/hf_offline_proof.py",
+    "pinned_sha256": "9fa4c5aa5bc1ee2574d8ef48f5d64211a8b3364b7af27bbf7c8ce67898cca7a2",
+    "sha256_at_audited_head": "9fa4c5aa5bc1ee2574d8ef48f5d64211a8b3364b7af27bbf7c8ce67898cca7a2"
+   },
+   {
+    "matches": false,
+    "path": "scripts/release_ordering.py",
+    "pinned_sha256": "b35815efae0b21dd5024eafc86d6ba458ca780cbc218f9f1ea4e349068f545db",
+    "sha256_at_audited_head": "6e94e071286a18cd85ffa481dc1b911382413495dbb0258f6761c1b945aa83ba"
+   }
+  ],
+  "builders_compared": 4,
+  "checker_rule": "scripts/hf_offline_proof.py byte-pins its builder scripts and requires the measurement to be rerun",
+  "mismatch_count": 1,
+  "mismatches_at_audited_head": [
+   {
+    "matches": false,
+    "path": "scripts/release_ordering.py",
+    "pinned_sha256": "b35815efae0b21dd5024eafc86d6ba458ca780cbc218f9f1ea4e349068f545db",
+    "sha256_at_audited_head": "6e94e071286a18cd85ffa481dc1b911382413495dbb0258f6761c1b945aa83ba"
+   }
+  ],
+  "reading": "the only stale builder is the slot-provenance hardening in scripts/release_ordering.py; that hardening may be substantively right, but the dependent offline proof was not rebuilt after it",
+  "release_ordering_is_the_stale_builder": true
+ },
+ "hosted_red_causality": {
+  "attempts": {
+   "attempts_counted_as_validation_runs": [],
+   "attempts_not_counted": [
+    {
+     "attempt": 1,
+     "conclusion": "failure"
+    }
+   ],
+   "attempts_stored": 1,
+   "failure_annotations": [
+    "Process completed with exit code 1.",
+    "Process completed with exit code 1."
+   ],
+   "jobs_carried_from_an_earlier_attempt": [],
+   "jobs_that_ran_to_the_time_limit": [],
+   "last_attempt_ran_every_job": true,
+   "verdict": "not_success"
+  },
+  "boundary": "the API observation and uploaded receipts are stored evidence of the hosted run, not a re-execution",
+  "causality_reading": "both stored hosted tiers fail the same five logical generated-artifact tests; the stored failure messages contain no ENOSPC or no-space text, the one attempt is not counted as validation, and no job ran to its workflow time limit. This does not prove the hosted environment was ideal; it does refuse disk exhaustion or cancellation as the explanation of the exact-head red",
+  "enospc_or_no_space_rows": [],
+  "evidence": "results/ci/final_head_tests/w18/FINAL_HEAD_TESTS.json",
+  "evidence_sha256": "8a96f92236db7bf95bf75c098eb970466b4614054637e1cfdc82bd8636d4c7e2",
+  "expected_failures": [
+   "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources",
+   "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+   "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+   "tests.test_paper_preflight::test_committed_report_carries_the_static_checks_as_they_come_out_now",
+   "tests.test_paper_preflight::test_static_preflight_has_no_failure"
+  ],
+  "failing_test_set_is_identical_across_stored_tiers": true,
+  "failing_tests": [
+   "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources",
+   "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+   "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+   "tests.test_paper_preflight::test_committed_report_carries_the_static_checks_as_they_come_out_now",
+   "tests.test_paper_preflight::test_static_preflight_has_no_failure"
+  ],
+  "failing_tests_are_exactly_the_verifier_five": true,
+  "failure_families": {
+   "arxiv_manifest_stale": 1,
+   "hf_offline_proof_stale_builder": 2,
+   "paper_preflight_stale": 2
+  },
+  "failure_family_by_test": {
+   "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources": "arxiv_manifest_stale",
+   "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual": "hf_offline_proof_stale_builder",
+   "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives": "hf_offline_proof_stale_builder",
+   "tests.test_paper_preflight::test_committed_report_carries_the_static_checks_as_they_come_out_now": "paper_preflight_stale",
+   "tests.test_paper_preflight::test_static_preflight_has_no_failure": "paper_preflight_stale"
+  },
+  "failure_message_rows": 10,
+  "failure_messages_with_enospc_or_no_space_left": 0,
+  "final_head": "911a404e1a251889a5eb555436d31235933eef99",
+  "jobs_not_succeeded": [
+   "fresh-clone",
+   "fresh-clone-tex"
+  ],
+  "observation": "results/ci/final_head_tests/w18/final_push_observation.json",
+  "pinned_run_id": 47623270817,
+  "run_attempts": "results/ci/run_attempts/w18/RUN_ATTEMPTS.json",
+  "run_conclusion": "failure",
+  "tests_verdict": "red",
+  "tiers": [
+   {
+    "collected": 2822,
+    "commit": "911a404e1a251889a5eb555436d31235933eef99",
+    "error_count": 0,
+    "failed": [
+     "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources",
+     "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+     "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+     "tests.test_paper_preflight::test_committed_report_carries_the_static_checks_as_they_come_out_now",
+     "tests.test_paper_preflight::test_static_preflight_has_no_failure"
+    ],
+    "failed_count": 5,
+    "passed": 2815,
+    "receipt": "results/ci/final_head_tests/w18/final_push/github_actions_receipt.json",
+    "receipt_sha256": "cbe2f39b88459ab355674b9526e1ee9ed9f91efe118e7879676f457085827d92",
+    "skipped": 2,
+    "steps_not_passed": [
+     "test"
+    ],
+    "tier": "extended"
+   },
+   {
+    "collected": 2822,
+    "commit": "911a404e1a251889a5eb555436d31235933eef99",
+    "error_count": 0,
+    "failed": [
+     "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources",
+     "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+     "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+     "tests.test_paper_preflight::test_committed_report_carries_the_static_checks_as_they_come_out_now",
+     "tests.test_paper_preflight::test_static_preflight_has_no_failure"
+    ],
+    "failed_count": 5,
+    "passed": 2817,
+    "receipt": "results/ci/final_head_tests/w18/final_push/github_actions_full_receipt.json",
+    "receipt_sha256": "ae292cb81d8470e126e76170ab7beb003ac2eab752c706363742abdb25bae3a3",
+    "skipped": 0,
+    "steps_not_passed": [
+     "test",
+     "arxiv_check",
+     "paper_preflight_check"
+    ],
+    "tier": "full"
+   }
+  ],
+  "verdict": "final_head_run_red_stored"
+ },
+ "integration_ordering_omissions": {
+  "final_provenance_commit": {
+   "commit": "911a404e1a251889a5eb555436d31235933eef99",
+   "dependent_paths_missing_in_same_commit": [
+    "docs/PAPER_PREFLIGHT.md",
+    "paper/arxiv/MANIFEST.json",
+    "paper/arxiv/PREFLIGHT.json",
+    "paper/malha.pdf",
+    "paper/malha_v22_draft.pdf"
+   ],
+   "dependent_paths_touched_in_same_commit": [],
+   "paths": [
+    "paper/tables/provenance_macros.tex",
+    "results/provenance/tag_statement.json"
+   ],
+   "subject": "provenance: refresh tag statement after integration decisions",
+   "touched_provenance_macros": true
+  },
+  "first_source_paths_changed_since_release_source": [
+   ".github/workflows/repro-pool-container.yml",
+   "Makefile",
+   "docs/DECISIONS.md",
+   "docs/LANE_CHECK_TIER.md",
+   "docs/OWNER_DECISION_EXECUTION_DOSSIER.md",
+   "docs/REPRO_POOL_RUNBOOK.md",
+   "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
+   "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
+   "docs/V3X_SEED521_DECISION_CONSEQUENCE.md",
+   "docs/V3X_SEED521_EXECUTION_READINESS.md",
+   "paper/tables/provenance_macros.tex",
+   "results/audit/w17_adversarial/AUDIT.json"
+  ],
+  "offline_proof_changed_in_or_after_that_commit": [],
+  "offline_proof_not_rebuilt_after_builder_change": true,
+  "paths_changed_since_release_source_count": 102,
+  "reading": "the failure is an ordering omission, not evidence of scientific-result tampering: the final provenance refresh and the release-ordering hardening were real source changes, but their dependent release, package, paper and proof artifacts were not carried through the fixed point",
+  "release_index_source_commit_at_audited_head": "3b48db71403d5d5851b67fe3e3ec18777d539ea4",
+  "release_ordering_last_changed_in": "c5fcc4c2965a26c50644ef7c95c8f65c68907210",
+  "source_paths_changed_since_release_source_count": 60
+ },
+ "lane": "adversarial-w18-closure-verifier-audit",
+ "paper_preflight_at_the_audited_head": {
+  "artifact": "paper/arxiv/PREFLIGHT.json",
+  "arxiv_manifest_row": {
+   "check": "arXiv manifest matches the tracked sources (verify_arxiv_package.py --static)",
+   "detail": "arxiv manifest matches the paper sources in the tree, with generated macro pruning accounted for",
+   "group": "package",
+   "status": "pass"
+  },
+  "committed_report_claimed_manifest_current": true,
+  "decision_range_is_stale_against_macro": true,
+  "decision_row": {
+   "check": "decision range: the last decision printed in the paper is the last entry of docs/DECISIONS.md",
+   "detail": {
+    "decisions_md": "D243",
+    "paper": "D243"
+   },
+   "group": "metadata",
+   "status": "pass"
+  },
+  "decisions_md_last_reported": "D243",
+  "failure_count_in_committed_report": 0,
+  "paper_decision_last_reported": "D243",
+  "provenance_macro_decision_last_at_audited_head": "D257",
+  "reading": "the committed report is internally generated prose of an earlier state: it reports zero failures, a decision range ending before the provenance macro's own last decision, a clean release-index paper row and a current arXiv manifest, while the audited head's blobs contradict those facts",
+  "release_index_truth_at_audited_head": {
+   "release/hf-v2.2": {
+    "paper_changed_since_at_audited_head": [
+     "paper/tables/provenance_macros.tex"
+    ],
+    "source_commit": "3b48db71403d5d5851b67fe3e3ec18777d539ea4"
+   },
+   "release/v22-exploratory": {
+    "paper_changed_since_at_audited_head": [
+     "paper/tables/provenance_macros.tex"
+    ],
+    "source_commit": "3b48db71403d5d5851b67fe3e3ec18777d539ea4"
+   }
+  },
+  "release_row": {
+   "check": "release indexes: files under paper/ that differ from the commit each index was built from (an index describes its own commit; a non-empty list means the paper bundle it hashes is not this paper)",
+   "detail": {
+    "release/hf-v2.2": {
+     "paper_changed_since": [],
+     "source_commit": "3b48db71403d5d5851b67fe3e3ec18777d539ea4"
+    },
+    "release/v22-exploratory": {
+     "paper_changed_since": [],
+     "source_commit": "3b48db71403d5d5851b67fe3e3ec18777d539ea4"
+    }
+   },
+   "group": "package",
+   "status": "note"
+  },
+  "release_row_omits_changed_provenance_macro": true,
+  "status_counts_in_committed_report": {
+   "note": 11,
+   "pass": 55
+  }
+ },
+ "repairs_in_this_lane": {
+  "no_failed_artifact_counted_as_validation": true,
+  "reading": "the corrections store the red evidence and regenerate only what the repository's existing programs write; they do not edit a receipt into green, weaken a checker, or hide the wave-17 closure debt",
+  "red_final_head_evidence_stored": true,
+  "run_attempts_stored": true,
+  "w18_red_pin_in_final_head_tests": true,
+  "w18_red_pin_in_run_attempts": true
+ },
+ "schema": "malha-w18-adversarial-audit/1",
+ "status": "post_hoc"
+}

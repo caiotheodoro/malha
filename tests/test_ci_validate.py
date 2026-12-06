@@ -319,3 +319,54 @@ def test_committed_receipts_and_observation_are_well_formed_and_carry_no_token(t
         assert o["observed"] in (True, False)
         if o["observed"]:
             assert o["runs_listed"] == len(o["runs"])
+
+
+def test_process_lock_is_exclusive_and_process_death_safe_by_design(tmp_path):
+    first = ci.ProcessLock(tmp_path / "validation.lock", "first")
+    second = ci.ProcessLock(tmp_path / "validation.lock", "second")
+    assert first.acquire()
+    assert not second.acquire()
+    first.release()
+    assert second.acquire()
+    second.release()
+
+
+def test_a_second_validation_is_refused_before_it_can_merge_or_overwrite(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(ci, "validation_lock_path", lambda root=ci.ROOT: tmp_path / "ci.lock")
+    holder = ci.ProcessLock(tmp_path / "ci.lock", "holder")
+    assert holder.acquire()
+
+    def must_not_run(_a):
+        raise AssertionError("a second validation entered the locked section")
+
+    monkeypatch.setattr(ci, "cmd_run_locked", must_not_run)
+    assert ci.cmd_run(None) == 3
+    assert "LOCKED" in capsys.readouterr().out
+    holder.release()
+
+
+def test_run_writes_one_atomic_receipt_and_a_durable_step_journal(monkeypatch, tmp_path):
+    import argparse
+    monkeypatch.setattr(ci, "validation_lock_path", lambda root=ci.ROOT: tmp_path / "ci.lock")
+    monkeypatch.setattr(ci, "dirty", list)
+    probe = [sys.executable, "-c", "print('probe')"]
+    monkeypatch.setattr(ci, "TIERS", {**ci.TIERS, "validate": [("probe", probe, [])]})
+    out, logdir = tmp_path / "receipt.json", tmp_path / "logs"
+    a = argparse.Namespace(tier="validate", out=str(out), logdir=str(logdir), frozen_base="HEAD",
+                           tmpdir=str(tmp_path / "private_tmp"))
+    assert ci.cmd_run(a) == 0
+    data = out.read_bytes()
+    receipt = json.loads(data)
+    run_id = receipt["validation_run_id"]
+    assert run_id.startswith("ci-")
+    journals = sorted(logdir.glob("validation_run_*.jsonl"))
+    assert len(journals) == 1
+    rows = [json.loads(ln) for ln in journals[0].read_text().splitlines()]
+    events = [r["event"] for r in rows]
+    assert events == ["validation_started", "step_started", "step_finished",
+                      "receipt_written", "validation_finished"]
+    assert rows[0]["run_id"] == run_id and rows[-1]["all_steps_passed"] is True
+    written = next(r for r in rows if r["event"] == "receipt_written")
+    import hashlib
+    assert written["sha256"] == hashlib.sha256(data).hexdigest()
+    assert not list(tmp_path.glob("*.tmp")) and not list(logdir.glob("*.tmp"))

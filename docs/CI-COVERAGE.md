@@ -87,21 +87,37 @@ command from a commit to a receipt:
    `--tmpdir` set to a directory of this run, so the steps share no temporary
    name and no pytest base directory with another clone on the machine.
 
-Nothing is rerun and no two runs are merged. `results/ci/validation_receipt.json`
-is the file step 3 wrote, byte for byte; `results/ci/fresh_clone_run.json`
-records the invocation: commit, frozen base, the two steps with their exit
-codes, and the hash of the receipt. Both are written only when the clone's
-contents equal HEAD's outside `results/ci/`. `make fresh-receipt-check` holds
-the record against the receipt (same bytes, same commit, one validation
-invocation, bootstrap exit 0); `tests/test_fresh_clone_receipt.py` does the
-same in `make validate` whenever a record is committed. Whether the receipt is
-green and current is still `make ci-receipt-check`.
+Nothing is rerun and no two runs are merged. Cooperating fresh validations on
+one machine exclude one another with a process-lifetime flock, and a second
+writer in the source checkout is refused before cloning. The outer run writes
+a manifest and an fsynced JSONL progress journal in its durable run directory;
+the inner validation writes its own step journal beside its logs, and the
+receipt is written by atomic rename. A run directory whose lock is free and
+whose journal has no terminal row is interrupted evidence, never a partial
+pass. `scripts/fresh_clone_receipt.py harvest` classifies those directories
+and can copy a finished inner receipt only as explicitly uncounted harvest
+evidence.
+
+`results/ci/validation_receipt.json` is the file step 3 wrote, byte for byte;
+`results/ci/fresh_clone_run.json` records the invocation: commit, frozen base,
+the two steps with their exit codes, the hash of the receipt and privacy-
+preserving before/after source-tree state. Both are written only when the
+clone's contents equal HEAD's outside `results/ci/` and that source state did
+not move during the run. `make fresh-receipt-check` holds the record against
+the receipt (same bytes, same commit, one validation invocation, bootstrap
+exit 0); `tests/test_fresh_clone_receipt.py` does the same in `make validate`
+whenever a record is committed. Whether the receipt is green and current is
+still `make ci-receipt-check`.
 
 `FROZEN_BASE=<ref>` adds one base to the frozen gate's committed list (D111; the
 default is the list alone) and `FRESH_WORKDIR=<dir>` chooses
-the parent of the run's directory (default: the temporary directory). On a
-machine whose `/tmp` is shared with other jobs, point `FRESH_WORKDIR` at a disk
-with room: the clone carries full history, an environment and Tesseract.
+the parent of the run's durable directory (default: the ignored
+`results/generated/fresh_receipt/runs/`). On a machine whose default disk is
+shared with other jobs, point `FRESH_WORKDIR` at a disk with room: the clone
+carries full history, an environment and Tesseract. The machine-wide lock file
+defaults to `/tmp/malha-fresh-validation.lock` and can be directed with
+`MALHA_FRESH_VALIDATION_LOCK`; it excludes cooperating writers, and does not
+ration CPU or stop a writer that bypasses it.
 
 On a machine shared with other jobs, Tesseract's OpenMP threads contend with
 them and a single page can take minutes. `OMP_THREAD_LIMIT=1 make fresh-receipt`

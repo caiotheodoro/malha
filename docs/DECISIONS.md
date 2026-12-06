@@ -19371,3 +19371,58 @@ Reversal clause: revert this entry and the two test corrections. The reversal
 restores tests that deny the committed red-evidence store and omit the
 slot-transition byte debt; it does not remove evidence, promote a check or close
 the wave.
+
+## D258 — fresh-validation interruption resilience: durable journals, serialization, source-mutation provenance and harvest scanning (2026-12-06)
+
+Post-freeze lane entry for `fresh-validation-interruption-resilience`. No frozen
+file is edited: nothing under `src/`, no `PRE-REGISTRATION*.md`, `CONTRACTS.md`,
+`AGENTS.md`, `taxonomy.json` and no sealed result input. No validation tier is
+run by this lane, no receipt is installed or counted, no owner decision is made
+and no scientific result changes.
+
+- **Defect.** A fresh validation previously had no durable outer progress record
+  until it finished. If the shared machine killed the wrapper, or another worker
+  regenerated the source tree while it ran, the remains did not say whether the
+  run was active, interrupted, superseded, red or harvestable. A direct
+  validation writer likewise wrote its receipt only at the end and had no
+  writer exclusion in one clone.
+- **Durable progress and serialization.** `scripts/ci_validate.py` now holds a
+  process-lifetime flock in the git directory of the clone it validates, writes
+  a fsynced JSONL journal of validation start, step starts and finishes, the
+  receipt hash and validation finish, and writes the receipt by atomic rename.
+  `scripts/fresh_clone_receipt.py` holds a machine-wide fresh-validation flock
+  (overridable for tests or operating policy) and a source-repository flock for
+  the outer fresh-validation writer, creates a durable run directory under the
+  ignored fresh-receipt scratch tree unless the caller chooses another parent,
+  writes a manifest before cloning, journals the clone and outer step
+  transitions, and keeps the small manifest, journal and logs even when the
+  heavy clone of a successful run is removed.
+- **Source-mutation provenance.** The outer record now carries privacy-preserving
+  before/after source state: HEAD, the committed-content hash and hashes/counts
+  of dirty status rather than untracked path names. `--install` is refused when
+  those state fields move during validation, including a write confined to
+  `results/ci/`; the outcome is labelled source-moved rather than silently
+  treated as current. This detects the end state of concurrent mutation. It
+  cannot detect a write that is byte-perfectly reverted before the final
+  reading. The machine-wide flock excludes only cooperating fresh-validation
+  writers on one host; it does not ration CPU or stop a writer that bypasses it.
+- **Harvest boundary.** `fresh_clone_receipt.py harvest` classifies durable run
+  directories by their terminal journal row and by whether the process-lifetime
+  run lock is still held. An inactive directory with no terminal row is
+  interrupted evidence, never a partial pass. A receipt is copied only when the
+  inner validation is known to have finished, and only into a harvest directory
+  whose record says it is not installed or counted as validation evidence.
+  Active runs are never harvested.
+- **Controls and boundary.** Focused tests cover lock exclusion and refusal,
+  atomic receipt writing, journal ordering, inner-run-id consistency,
+  source-mutation consistency, active versus interrupted classification, and
+  the harvest boundary. They are synthetic and use no full validation, world
+  regeneration, hosted API or model call. This lane does not repair the red
+  wave-18 release/paper/offline-proof chain, does not store or disclose hosted
+  wave-18 attempts, and does not close wave 17.
+
+Reversal clause: revert this entry, the changes in `scripts/ci_validate.py`,
+`scripts/fresh_clone_receipt.py` and `docs/CI-COVERAGE.md`, and their tests.
+Reversal removes the durable journals, writer exclusion, source-mutation
+install refusal and harvest scanner; it does not create or destroy any
+validation receipt, close a wave or alter a scientific result.

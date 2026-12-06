@@ -541,3 +541,17 @@ def test_the_make_targets_run_this_script():
                            ("run-attempts-dry-run", "--dry-run")):
         block = make.split(f"\n{target}:", 1)[1].split("\n\n", 1)[0]
         assert needle in block and target in phony
+
+
+def test_the_wave18_red_attempt_is_stored_and_counts_as_no_validation_run():
+    w = "w18"
+    pin = ra.PINNED[w]
+    assert pin["commit"] == "911a404e1a251889a5eb555436d31235933eef99"
+    assert pin["run_id"] == 47623270817
+    rec = ra.record(w)
+    assert rec["verdict"] == "not_success"
+    assert rec["attempts_counted_as_validation_runs"] == []
+    assert rec["attempts_not_counted"] == [{"attempt": 1, "conclusion": "failure"}]
+    assert rec["last_attempt_ran_every_job"] is True
+    assert all(not x["counted"] for x in rec["artifacts"])
+    assert all(t["counted_artifact"] is None for t in rec["tiers"])

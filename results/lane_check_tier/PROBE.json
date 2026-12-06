@@ -1,19 +1,12 @@
 {
-  "commit": "053847edd3635769b7013cfd809246a384a60b06",
+  "commit": "64602946a6edd1fa38d53cca8aa7547233c7038f",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [
-    "docs/REVENUE_FIELD_DECISION_DEEPENING.md",
-    "docs/REVENUE_FIELD_EXECUTION_DEEPENING.md",
-    "results/revenue_field_cascade/cascade.json",
-    "results/revenue_field_deepening/deepening.json",
-    "results/revenue_field_execution/execution.json",
-    "results/revenue_field_rehearsal/rehearsal.json"
-  ],
+  "paths_changed_outside_this_lane_s_files": [],
   "rows_probed_at": {
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "owner-decision-dossier-check": "053847edd3635769b7013cfd809246a384a60b06",
@@ -23,7 +16,7 @@
     "repro-pool-evidence-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "revenue-field-cascade-check": "053847edd3635769b7013cfd809246a384a60b06",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
-    "run-attempts-check": "053847edd3635769b7013cfd809246a384a60b06",
+    "run-attempts-check": "64602946a6edd1fa38d53cca8aa7547233c7038f",
     "seed521-execution-readiness-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "seed521-owner-readiness-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "slot-transition-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
@@ -487,7 +480,7 @@
       "exit_code": 0,
       "opened_by_kind": {
         "archive": 7,
-        "generated_directory": 14,
+        "generated_directory": 20,
         "program": 1
       },
       "opened_under_results_ci": [
@@ -502,6 +495,7 @@
         "results/ci/final_head/w9/final_push_observation.json",
         "results/ci/final_head_tests/w10/final_push_observation.json",
         "results/ci/final_head_tests/w17/final_push_observation.json",
+        "results/ci/final_head_tests/w18/final_push_observation.json",
         "results/ci/run_attempts.py",
         "results/ci/run_attempts/w13/RUN_ATTEMPTS.json",
         "results/ci/run_attempts/w13/RUN_ATTEMPTS.md",
@@ -512,11 +506,16 @@
         "results/ci/run_attempts/w17/RUN_ATTEMPTS.md",
         "results/ci/run_attempts/w17/attempts_observation.json",
         "results/ci/run_attempts/w17/receipts/15971469937.json",
-        "results/ci/run_attempts/w17/receipts/15971951840.json"
+        "results/ci/run_attempts/w17/receipts/15971951840.json",
+        "results/ci/run_attempts/w18/RUN_ATTEMPTS.json",
+        "results/ci/run_attempts/w18/RUN_ATTEMPTS.md",
+        "results/ci/run_attempts/w18/attempts_observation.json",
+        "results/ci/run_attempts/w18/receipts/15977409451.json",
+        "results/ci/run_attempts/w18/receipts/15977636745.json"
       ],
       "opens_results_ci": true,
       "program_blobs": {
-        "results/ci/run_attempts.py": "a607aa2d92f7463c3a8a37d0eac9cb6803ef3f5a"
+        "results/ci/run_attempts.py": "0fbbb0942dad1871e1295141c9a959b38a6ad51c"
       },
       "target": "run-attempts-check"
     },

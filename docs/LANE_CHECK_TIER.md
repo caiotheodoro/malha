@@ -62,7 +62,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 | `slot-handover-plan` | D203 | tool | worker_only |  | not probed | not run | tool_operator_convenience | prints the steps of the hand-over; judges nothing, writes nothing |
 | `final-head-carry-out` | D203 | tool | worker_only |  | not probed | not run | tool_needs_argument | needs BUNDLE=<file>; writes a ref of the clone |
 | `final-head-carry-in` | D203 | tool | worker_only |  | not probed | not run | tool_clone_state | reads refs under refs/malha/ of the clone, which a fresh clone does not hold; FETCH=1 fetches them from origin without moving a branch |
-| `run-attempts-check` | D204 | check | worker_only (wants closed_head_tier) | 0 | 7 archive, 14 generated_directory, 1 program | holds_at_both (superseded program bytes) | awaiting_closed_experiment | its records are under results/ci/run_attempts/, so no receipt covers it. D249 changes the entry program by pinning the red wave-17 attempt, so the wave-16 closed-head experiment is of other bytes; a closed-wave experiment of the current bytes is owed |
+| `run-attempts-check` | D204 | check | worker_only (wants closed_head_tier) | 0 | 7 archive, 20 generated_directory, 1 program | holds_at_both (superseded program bytes) | awaiting_closed_experiment | its records are under results/ci/run_attempts/, so no receipt covers it. D249 changes the entry program by pinning the red wave-17 attempt, so the wave-16 closed-head experiment is of other bytes; a closed-wave experiment of the current bytes is owed |
 | `run-attempts` | D204 | tool | worker_only |  | not probed | not run | tool_host_or_network | needs GITHUB_TOKEN and the network; writes the stored attempts |
 | `run-attempts-dry-run` | D204 | tool | worker_only |  | not probed | not run | tool_host_or_network | needs GITHUB_TOKEN and the network; writes nothing |
 | `revenue-field-deepening-census-check` | D205 | check | suite: `tests/test_revenue_field_decision_deepening.py::test_the_census_of_the_report_is_this_trees` | 0 | 19 archive, 18 closing_record, 10 generated_directory, 3 generated_top_level, 1 ledger, 13 program | not run |  | the suite runs the same function on the committed tree; it reads prose under results/ci/ (and counts none of it), so it is not a step of a receipt |
@@ -136,7 +136,7 @@ A check that fits neither is `worker_only`, with the tier it would join where th
 ## The records
 
 - `results/lane_check_tier/COVERAGE.json`: the machine-readable form of the coverage reading above (`7` worker-only checks, `60` worker-only builders/tools).
-- `results/lane_check_tier/PROBE.json`: probed at `053847edd363`; 21 of 53 programs opened a file under `results/ci/`.
+- `results/lane_check_tier/PROBE.json`: probed at `64602946a6ed`; 21 of 53 programs opened a file under `results/ci/`.
 - `results/lane_check_tier/experiment_0d78a2977afa_b88177841097.json`: receipt commit `0d78a2977afa`, closed head `b88177841097`, same contents outside `results/ci/`: yes; merged from 3 selected runs; holds_at_both 13. Flipped to fail: none.
 - `results/lane_check_tier/experiment_2f202d1a5328_d1f32ae39017.json`: receipt commit `2f202d1a5328`, closed head `d1f32ae39017`, same contents outside `results/ci/`: yes; flips_to_fail 1, flips_to_hold 1, holds_at_both 12. Flipped to fail: `revenue-field-deepening-check`.
 

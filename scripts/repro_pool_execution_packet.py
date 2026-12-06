@@ -53,6 +53,10 @@ WORKFLOW_NAME = "repro-pool-container.yml"
 FULL_CONFIRMATION = "REGENERATE-EVERY-SELECTED-WORLD"
 SCOPES = ("sample", "full")
 PUBLIC_REMOTE = "https://github.com/caiotheodoro/malha.git"
+GITHUB_REPOSITORY = PUBLIC_REMOTE.removeprefix("https://github.com/").removesuffix(".git")
+HOSTED_JOB = "container-pool-reproduction"
+HOSTED_RUNNER_OS = "Linux"
+HOSTED_IMAGE_OS = "ubuntu24"
 
 
 def _load(name: str, path: Path):
@@ -439,10 +443,16 @@ def packet_semantic_problems(p: dict) -> list[str]:
     if p.get("execution_state") != "prepared_not_executed":
         bad.append("the packet is not typed as prepared-not-executed")
     boundary = p.get("evidence_boundary") or {}
-    if any(boundary.get(k) for k in (
-            "is_execution_evidence", "is_container_receipt", "is_hosted_execution",
-            "is_full_pool_reproduction", "is_third_party_execution", "run_observed")):
-        bad.append("the packet carries an execution/evidence claim")
+    want_boundary = {
+        "is_execution_evidence": False,
+        "is_container_receipt": False,
+        "is_hosted_execution": False,
+        "is_full_pool_reproduction": False,
+        "is_third_party_execution": False,
+        "run_observed": False,
+    }
+    if boundary != want_boundary:
+        bad.append("the packet evidence boundary is not exactly the six false negative claims")
     scope = p.get("pool_scope")
     if scope not in SCOPES:
         bad.append("unknown packet scope")
@@ -536,13 +546,20 @@ def binding_problems(packet: dict, receipt: dict, *, run_id: str,
         bad.append(f"container receipt against the repository: {x}")
     runner = receipt.get("runner") or {}
     github = runner.get("github") or {}
+    packet_harness = ((packet.get("reference") or {}).get("harness") or {}).get("sha256")
     comparisons = {
         "receipt commit": (receipt.get("git_commit"), commit),
         "receipt scope": (receipt.get("pool_scope"), scope),
         "receipt outcome": (receipt.get("outcome"), required["outcome"]),
+        "harness script": (receipt.get("harness_script_sha256"), packet_harness),
         "runner kind": (runner.get("kind"), "github-actions"),
         "GitHub run id": (str(github.get("GITHUB_RUN_ID")), str(run_id)),
         "GitHub sha": (github.get("GITHUB_SHA"), commit),
+        "GitHub ref": (github.get("GITHUB_REF"), "refs/heads/" + dispatch_ref),
+        "GitHub repository": (github.get("GITHUB_REPOSITORY"), GITHUB_REPOSITORY),
+        "GitHub job": (github.get("GITHUB_JOB"), HOSTED_JOB),
+        "hosted runner OS": (github.get("RUNNER_OS"), HOSTED_RUNNER_OS),
+        "hosted runner image": (github.get("ImageOS"), HOSTED_IMAGE_OS),
     }
     for name, (got, want) in comparisons.items():
         if got != want:
@@ -573,6 +590,8 @@ def binding_problems(packet: dict, receipt: dict, *, run_id: str,
             bad.append("the Actions observation head branch is not the pinned dispatch ref")
         if observation.get("event") != "workflow_dispatch":
             bad.append("the Actions observation is not workflow_dispatch")
+        if observation.get("name") != "repro-pool-container" or observation.get("path") != WORKFLOW_REL:
+            bad.append("the Actions observation is not of the pinned container workflow")
         if observation.get("status") != "completed" or observation.get("conclusion") != "success":
             bad.append("the Actions observation is not a completed success")
         if str(observation.get("run_attempt")) != str(github.get("GITHUB_RUN_ATTEMPT")):

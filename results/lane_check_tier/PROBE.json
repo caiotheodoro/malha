@@ -1,12 +1,19 @@
 {
-  "commit": "2647d5107997f2a68090aaf9459be4cdca5fd883",
+  "commit": "b5d7ff3130278e0703ed65441737ce2e600e8c74",
   "decision": "D202",
   "limits": [
     "A reader that is not a Python process (git, grep, a shell) is not seen.",
     "The exit code is recorded as it was on this machine; for a row outside a tier it is not this record's subject.",
     "A row is about the blobs it names; `--check` asks for a new probe of a tier member, or of a row that names the tier it wants, when the entry program has other bytes."
   ],
-  "paths_changed_outside_this_lane_s_files": [],
+  "paths_changed_outside_this_lane_s_files": [
+    "docs/REPRO_POOL_RUNBOOK.md",
+    "results/repro/pool_env/execution_packet_w18/EXECUTION_PACKETS.json",
+    "results/repro/pool_env/execution_packet_w18/full/EXECUTION_PACKET.json",
+    "results/repro/pool_env/execution_packet_w18/sample/EXECUTION_PACKET.json",
+    "scripts/repro_pool_execution_packet.py",
+    "tests/test_repro_pool_execution_packet.py"
+  ],
   "rows_probed_at": {
     "closure-endgame-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "owner-decision-dossier-check": "053847edd3635769b7013cfd809246a384a60b06",
@@ -14,7 +21,7 @@
     "repro-pool-container-controls": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-container-readiness-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
     "repro-pool-evidence-check": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
-    "repro-pool-execution-packet-check": "2647d5107997f2a68090aaf9459be4cdca5fd883",
+    "repro-pool-execution-packet-check": "b5d7ff3130278e0703ed65441737ce2e600e8c74",
     "revenue-field-cascade-check": "053847edd3635769b7013cfd809246a384a60b06",
     "revenue-field-deepening-check": "ba0277be00fa1a834e9ce1a9348cc7877154f65a",
     "run-attempts-check": "053847edd3635769b7013cfd809246a384a60b06",
@@ -1572,7 +1579,7 @@
       "opened_under_results_ci": [],
       "opens_results_ci": false,
       "program_blobs": {
-        "scripts/repro_pool_execution_packet.py": "d3478c937105532765d11b688dfce9b446a4bfe0"
+        "scripts/repro_pool_execution_packet.py": "3ef1e24131cfb57eeb3ab129340278cfa1f3cdf7"
       },
       "target": "repro-pool-execution-packet-check"
     }

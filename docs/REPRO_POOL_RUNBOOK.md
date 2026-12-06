@@ -287,12 +287,13 @@ for the full scope it also requires the literal confirmation to be repeated as
 its second argument. The collection file downloads a named run artifact,
 requires exactly one `hosted_container_receipt.json`, runs the container
 receipt checker, and writes a binding report. The binder compares commit,
-scope, outcome, outer GitHub-hosted runner metadata, local inner runner,
-networkless execution and exact inspected-image use. Without an Actions API
-observation the result is typed only as self-reported and unobserved; with a
-consistent observation it is GitHub-observed hosted evidence of that exact
-commit and scope, still not third-party execution and still not tracked until
-separately preserved. Neither writing nor checking the packet dispatches a
+scope, outcome, harness-script hash, canonical repository/ref/job/runner
+metadata, local inner runner, networkless execution and exact inspected-image
+use. Without an Actions API observation the result is typed only as
+self-reported and unobserved; with a consistent observation of the pinned
+workflow it is GitHub-observed hosted evidence of that exact commit and scope,
+still not third-party execution and still not tracked until separately
+preserved. Neither writing nor checking the packet dispatches a
 workflow, downloads an artifact, builds an image, starts a container or
 regenerates a world. No such execution was run in this worker phase.
 

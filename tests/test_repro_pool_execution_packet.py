@@ -103,6 +103,7 @@ def test_packet_semantic_controls_reject_execution_or_evidence_overclaiming():
     for change in (
         lambda x: x.update(execution_state="executed"),
         lambda x: x["evidence_boundary"].update(is_hosted_execution=True),
+        lambda x: x["evidence_boundary"].pop("run_observed"),
         lambda x: x["manual_hosted_dispatch"]["inputs"].update(scope="full"),
         lambda x: x["manual_hosted_dispatch"].update(expected_dispatch_head="0" * 40),
         lambda x: x["required_receipt"].update(outcome="reproduced_full"),
@@ -229,7 +230,7 @@ def test_binding_with_a_consistent_actions_observation_is_observed_but_not_third
     receipt = _hosted_receipt(tmp_path)
     observation = {"id": int(RUN_ID), "head_sha": W18, "head_branch": P.W18_DISPATCH_REF,
                    "event": "workflow_dispatch", "status": "completed", "conclusion": "success",
-                   "run_attempt": 1}
+                   "run_attempt": 1, "name": "repro-pool-container", "path": P.WORKFLOW_REL}
     report, _out = _write_binding(tmp_path, receipt, observation=observation)
     assert report["classification"] == (
         "github_api_observed_github_hosted_container_receipt_not_tracked")
@@ -249,6 +250,15 @@ def test_binding_refuses_scope_outcome_runner_or_run_id_substitution(tmp_path):
     local = copy.deepcopy(good)
     local["runner"]["kind"] = "local"
     variants.append(local)
+    wrong_harness = copy.deepcopy(good)
+    wrong_harness["harness_script_sha256"] = "0" * 64
+    variants.append(wrong_harness)
+    wrong_repository = copy.deepcopy(good)
+    wrong_repository["runner"]["github"]["GITHUB_REPOSITORY"] = "example/not-malha"
+    variants.append(wrong_repository)
+    wrong_image = copy.deepcopy(good)
+    wrong_image["runner"]["github"]["ImageOS"] = "ubuntu22"
+    variants.append(wrong_image)
     wrong_commit = copy.deepcopy(good)
     wrong_commit["git_commit"] = "0" * 40
     variants.append(wrong_commit)
@@ -263,8 +273,11 @@ def test_binding_refuses_an_inconsistent_actions_observation(tmp_path):
     receipt = _hosted_receipt(tmp_path)
     observation = {"id": int(RUN_ID) + 1, "head_sha": W18, "head_branch": P.W18_DISPATCH_REF,
                    "event": "workflow_dispatch", "status": "completed", "conclusion": "success",
-                   "run_attempt": 1}
+                   "run_attempt": 1, "name": "repro-pool-container", "path": P.WORKFLOW_REL}
     assert P.binding_problems(packet, receipt, run_id=RUN_ID, observation=observation)
     observation["id"] = int(RUN_ID)
     observation["conclusion"] = "failure"
+    assert P.binding_problems(packet, receipt, run_id=RUN_ID, observation=observation)
+    observation["conclusion"] = "success"
+    observation["path"] = ".github/workflows/repro.yml"
     assert P.binding_problems(packet, receipt, run_id=RUN_ID, observation=observation)

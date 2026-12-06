@@ -16,7 +16,7 @@
    "required_receipt_outcome": "reproduced_sample",
    "files": {
     "sample/EXECUTION_PACKET.json": {
-     "sha256": "11370abea0520e8afd6b4d89ab1dda354c4ee9ca4db27cd63472f1d19ba9efe0",
+     "sha256": "926002bd616241d45f38bc4845cb47ed2224a37edd555d7879557d19762809b7",
      "bytes": 4742
     },
     "sample/README.md": {
@@ -39,7 +39,7 @@
    "required_receipt_outcome": "reproduced_full",
    "files": {
     "full/EXECUTION_PACKET.json": {
-     "sha256": "14aff5717394da60fdffda49f3afe380ad24cb986937a28429fd42d53016166a",
+     "sha256": "ecdc9bd25f981f1e38f2e6372e014810314af5f1bcbc111dc18edb5fb06a9644",
      "bytes": 4892
     },
     "full/README.md": {

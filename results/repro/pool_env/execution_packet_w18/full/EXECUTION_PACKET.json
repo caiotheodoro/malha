@@ -4,7 +4,7 @@
  "what": "an executable preparation packet for one manual GitHub-hosted container pool run at one exact commit; prepared only, with no execution or evidence claimed",
  "generator": {
   "path": "scripts/repro_pool_execution_packet.py",
-  "sha256": "22505a8f19e36c6255eaa495f6c90c3716cc57063264ffc527c6b55db3f9c2cf"
+  "sha256": "e65293037dc19ab0eb5bfa7156c4c02a21df357cbc7b06b9eeb11db374ba7573"
  },
  "reference": {
   "label": "wave-18 integrated head",

@@ -138,7 +138,7 @@ def test_install_built_pdf_refuses_bytes_that_are_not_a_complete_pdf(tmp_path):
 
 def test_generated_rendering_does_not_claim_a_fresh_human_page_read():
     m = _load()
-    doc = m.render_doc(json.loads(m.REPORT.read_text()))
+    doc = " ".join(m.render_doc(json.loads(m.REPORT.read_text())).split())
     assert "regenerating this report does not re-attest them" in doc
     assert "by eye for this report" not in doc
 

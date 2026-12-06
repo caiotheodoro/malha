@@ -96,7 +96,7 @@
  "inputs_sha256": {
   ".zenodo.json": "86b89210a43dc7aaf149beda68052cf4571ce9961af37573dbc1af9807d71afd",
   "CITATION.cff": "cfb3fa0611aec5ef48038795f47d89ef36776a53dd15cb26d30bb63114b7632f",
-  "Makefile": "4c71287f499b901479c74f5541f7ca51dbfa3567d9f491be96b1b37359e8d45e",
+  "Makefile": "b0bda4f7e3ef47d4204a4ca165b350abde446709912d8d1ca34a1f4c89ae5def",
   "docs/HF_UPLOAD_RUNBOOK.md": "e018d2d2311133d9153af49737a4f4e97b1638b52f6954264b1441d597c5518d",
   "docs/W14_FP_ADJUDICATION_GUARD_REPORT.md": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728",
   "migration/revenue_field_draft/DECISION_PACKAGE.json": "81563497cc51702be1b577f242f3467f4892d3a48725df25860cae81189bf35a",
@@ -559,13 +559,13 @@
      "sha256": "4a5a48b8fcc1cdeee5ba0843ae11d18a3fab01083d0ccaf2199fe1c8f3327728"
     },
     {
-     "bytes": 107065,
+     "bytes": 108221,
      "exists": true,
      "expected": "present",
      "path": "Makefile",
      "pinning": "byte_pinned_stable_input_or_upstream_artifact",
      "role": "current wiring of `make fp-close`",
-     "sha256": "4c71287f499b901479c74f5541f7ca51dbfa3567d9f491be96b1b37359e8d45e"
+     "sha256": "b0bda4f7e3ef47d4204a4ca165b350abde446709912d8d1ca34a1f4c89ae5def"
     },
     {
      "exists": false,

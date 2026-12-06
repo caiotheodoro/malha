@@ -19424,3 +19424,31 @@ does not edit frozen files, hide red evidence, upload anything, make an owner
 decision or close the wave. If a later D107-wide regeneration engine subsumes
 this graph, this entry may be replaced by a dated entry naming that engine and
 its stronger fixed-point proof.
+
+## D259 — wave-19 lane `hf-offline-proof-builder-cascade` — POST HOC: frozen-base bookkeeping advance for wave-19 lanes descending from the wave-18 integrated head; neither closure nor validation is implied (2026-12-06)
+
+Post-freeze entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no registered point, interval, decision or status changes, and nothing
+was tagged, uploaded, submitted or opened as a pull request.
+
+- **Frozen-base bookkeeping.** `results/provenance/frozen_bases.json` appends
+  the wave-18 integrated head `911a404e1a251889a5eb555436d31235933eef99` as
+  the previous integrated head for lanes that descend from it, exactly as the
+  wave-18 lanes appended the wave-17 head for their descendants. Without the
+  append the frozen gate names the wave-18 head stale at every proper
+  descendant, so no wave-19 lane can pass the gate.
+- **Boundary.** The append is provenance bookkeeping only. It neither closes
+  nor validates wave 17 or wave 18, does not make the hosted-red wave-18 head
+  green, does not discharge the wave-18 verifier's remaining release/paper/CI
+  findings, edits no frozen file or sealed input, and is checked by the frozen
+  gate's append-only comparisons. The verified empty frozen diff of the
+  wave-18 range is what makes the append sound; the gate re-checks that
+  comparison against every listed base on every run.
+
+Reversal clause: remove the appended wave-18 entry from
+`results/provenance/frozen_bases.json` and this entry. That reversal restores
+the stale-record refusal of the frozen gate at every wave-19 descendant; it
+does not close or open any wave, edit a frozen path, alter the offline-proof
+cascade of D258, or hide any red evidence.

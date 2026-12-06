@@ -25,6 +25,7 @@ def _load(name: str):
 
 
 ce = _load("closure_endgame")
+w18re = _load("w18_repair_endgame")
 ra = ce.ra
 WAVE = "w17"
 PIN = ce.RED_OPEN[WAVE]
@@ -141,3 +142,88 @@ def test_the_script_claims_no_close_and_no_receipt_work():
     assert "no receipt was run or replaced by this lane" in text
     assert "no hosted artifact was downloaded by this lane" in text
     assert "no ledger row was appended, rewritten or deleted" in text
+
+
+# --------------------------------------------------------- wave-18 repair ordering (D258)
+
+
+def test_the_committed_w18_repair_endgame_artifacts_are_what_the_script_writes():
+    lines: list[str] = []
+    assert w18re.check(out=lines.append) == w18re.OK, lines
+    for p, text in w18re.outputs().items():
+        assert p.read_text() == text
+
+
+def test_the_w18_red_evidence_is_stored_failure_evidence_not_validation():
+    rec = w18re.build()
+    assert rec["problems"] == []
+    ev = rec["wave18_red_evidence"]
+    assert ev["pin"] == w18re.PIN
+    assert ev["final_head_evidence"]["verdict"] == "final_head_run_red_stored"
+    assert ev["final_head_evidence"]["run_conclusion"] == "failure"
+    assert ev["final_head_evidence"]["tests_verdict"] == "red"
+    assert ev["run_attempts"]["verdict"] == "not_success"
+    assert ev["run_attempts"]["counted_as_validation_runs"] == []
+    assert "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources" in \
+        ev["final_head_evidence"]["failing_tests"]
+
+
+def test_the_w18_repair_order_puts_evidence_source_cascade_push_blocks_and_verification_in_order():
+    ids = [x["id"] for x in w18re.ordering()]
+    assert ids[:3] == [
+        "pin_the_wave18_red_exact_head", "store_the_wave18_red_final_head_once",
+        "store_every_wave18_attempt_once"]
+    assert ids.index("store_every_wave18_attempt_once") < ids.index("finish_source_repairs_before_closure")
+    assert ids.index("finish_source_repairs_before_closure") < ids.index("rebuild_source_phase_artifacts_first")
+    assert ids.index("rebuild_source_phase_artifacts_first") < ids.index("rebuild_release_layers_in_dependency_order")
+    assert ids.index("rebuild_release_layers_in_dependency_order") < ids.index("push_and_observe_the_integration_branch")
+    assert ids.index("push_and_observe_the_integration_branch") < ids.index("reconcile_the_repair_into_the_exact_w17_branch")
+    assert ids.index("reconcile_the_repair_into_the_exact_w17_branch") < ids.index("open_the_w17_walk_without_push_permission")
+    assert ids.index("push_only_at_the_two_fixedpoint_blocks") < ids.index("replace_receipts_and_close_atomically")
+    assert ids.index("validate_export_and_only_then_push_the_tail") < ids.index("observe_hosted_exact_head_then_verify")
+    action = {x["id"]: x["action"] for x in w18re.ordering()}
+    assert "without CLOSURE_FLAGS=--push" in action["open_the_w17_walk_without_push_permission"]
+    assert "final-head-tests-run" in action["validate_export_and_only_then_push_the_tail"]
+    assert "final-head-export" in action["validate_export_and_only_then_push_the_tail"]
+    assert "closure-verify CLOSURE_WAVE=w17" in action["observe_hosted_exact_head_then_verify"]
+
+
+def test_the_w18_repair_rehearsal_and_direct_negative_controls_are_as_expected():
+    reh = w18re.rehearsal()
+    assert reh["all_as_expected"] is True
+    assert reh["valid_sequence"]["final_state"]["verified"] is True
+    assert reh["control_coverage"]["missing"] == []
+    assert all(x["as_expected"] for x in reh["negative_controls"])
+
+    before_layers, _ = w18re.play(w18re.VALID_SEQUENCE[:2])
+    changed, bad = w18re.apply_action(before_layers, "rebuild_release_layers")
+    assert changed is before_layers and bad["control"] == "source_package_before_release_layers"
+
+    before_tail, _ = w18re.play(w18re.VALID_SEQUENCE[:13])
+    changed, bad = w18re.apply_action(before_tail, "push_tail")
+    assert changed is before_tail and bad["control"] == "exact_head_green_before_tail_push"
+
+    red_exact, _ = w18re.play(w18re.VALID_SEQUENCE[:13] + [("run_exact_head", "red"), ("export_exact_head_row", None)])
+    changed, bad = w18re.apply_action(red_exact, "push_tail")
+    assert changed is red_exact and bad["control"] == "exact_head_green_before_tail_push"
+
+
+def test_the_w18_operator_commands_keep_push_permission_behind_exact_head_evidence():
+    text = (CI / "closure_endgame" / "w18_repair" / "OPERATOR_COMMANDS.md").read_text()
+    assert "make final-head-tests-check" in text and "make run-attempts-check" in text
+    assert "make closure-fixedpoint-run CLOSURE_WAVE=w17 CLOSURE_SESSION=w17-endgame" in text
+    assert "CLOSURE_FLAGS=--push" not in text
+    first_push = text.index("git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha")
+    assert "only at the `pushed` block" in text[first_push:first_push + 100]
+    assert text.index("make final-head-tests-run") < text.index("make final-head-export") \
+        < text.index("git push origin HEAD:refs/heads/hillclimb/w17-integrated-malha", text.index("make final-head-tests-run"))
+    assert "make final-head-tests-observe" in text and "make closure-verify CLOSURE_WAVE=w17" in text
+
+
+def test_the_w18_repair_artifact_claims_no_close_and_preserves_red_evidence():
+    text = (CI / "closure_endgame" / "w18_repair" / "README.md").read_text()
+    assert "not a close, not a validation receipt" in text
+    assert "stored failure evidence" in text
+    assert "counted validation receipts for nothing" in text
+    assert "no wave-17 ledger row was appended, rewritten or deleted" in text
+    assert "preserved, not overwritten or hidden" in text

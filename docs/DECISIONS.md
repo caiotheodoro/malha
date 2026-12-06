@@ -19371,3 +19371,56 @@ Reversal clause: revert this entry and the two test corrections. The reversal
 restores tests that deny the committed red-evidence store and omit the
 slot-transition byte debt; it does not remove evidence, promote a check or close
 the wave.
+
+## D258 — wave-19 lane `exacthead-validation-closure-endgame` — POST HOC: the red wave-18 exact head is ledgered as failure evidence and the repair-to-closure ordering is machine-rehearsed; no close is executed here (2026-12-06)
+
+Post-freeze lane entry. No frozen file is edited: nothing under `src/`, no
+`PRE-REGISTRATION*.md`, `CONTRACTS.md`, `AGENTS.md`, `taxonomy.json` and no
+sealed result input. No agent episode was run or rescored, no provider was
+called, no owner decision file was written, and nothing was tagged, uploaded,
+submitted or opened as a pull request. No registered result changes.
+
+- **Finding answered.** The exact wave-18 integrated head
+  `911a404e1a251889a5eb555436d31235933eef99` completed hosted-red in run
+  47623270817 after the wave-18 integration report had been written. That run is
+  now pinned in `results/ci/final_head_tests.py` and `results/ci/run_attempts.py`,
+  and its API observation, uploaded receipts, every attempt, job annotations,
+  artifacts and generated readings are stored under `results/ci/final_head_tests/w18/`
+  and `results/ci/run_attempts/w18/`. The evidence is red failure evidence: no
+  attempt counts as a validation run and no artifact uploaded by a failed job
+  counts as a validation receipt. The earlier red wave-17 evidence is left intact.
+- **Integration-safe ordering.** `results/ci/w18_repair_endgame.py` generates
+  `results/ci/closure_endgame/w18_repair/` and rehearses the order from this red
+  ledger through source repair, source-phase artifact regeneration, release-layer
+  regeneration, integration-branch observation, reconciliation into the exact
+  wave-17 branch, the two fixed-point push blocks, atomic receipt closure,
+  exact-head validation and export, the tail push, hosted exact-head observation
+  and closure verification. The ordering makes the wave-18 red evidence a
+  precondition, not something later repair work may hide or overwrite.
+- **Negative controls.** The rehearsal refuses hiding or replacing the red
+  evidence, counting failed-job artifacts as validation, rebuilding release
+  layers before the source package, treating a green integration branch as the
+  wave-17 close, pushing the wave-17 branch outside the fixed-point blocks,
+  pushing the tail before or after a red or unexported exact-head row, and
+  verifying after a red hosted exact-head observation. This is a state-machine
+  rehearsal, not a validation run.
+- **Lane-tier bookkeeping.** Because the pin edits `results/ci/run_attempts.py`,
+  the lane-tier probe row for `run-attempts-check` is refreshed after the lane
+  commit and the generated coverage is rebuilt. The target stays worker-only
+  awaiting a closed-wave experiment of current bytes; no target is run as a tier
+  member and nothing is promoted.
+- **Boundary.** This lane executes only the red-evidence fetch/store step and the
+  ordering artifact. It does not repair the generated-artifact cascade, append a
+  wave-17 ledger row, replace a receipt, run the full suite, run a fresh receipt,
+  open or close the fixed point, push the wave-17 branch, or verify closure.
+  Those steps remain integration work under the ordering artifact and the D249
+  endgame design. The wave-18 integrated branch is not moved by this entry.
+
+Reversal clause: revert this entry, the wave-18 pins in
+`results/ci/final_head_tests.py` and `results/ci/run_attempts.py`, the stored
+`results/ci/final_head_tests/w18/` and `results/ci/run_attempts/w18/` evidence,
+`results/ci/w18_repair_endgame.py`, `results/ci/closure_endgame/w18_repair/`,
+the lane-tier probe/coverage refresh of this lane, and the focused tests of this lane. Reversal removes the wave-18 red-evidence
+store and ordering rehearsal; it does not make the wave-18 hosted run green,
+repair the generated-artifact cascade, close wave 17 or alter the separately
+stored wave-17 red evidence.

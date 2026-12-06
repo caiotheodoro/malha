@@ -387,3 +387,21 @@ def test_an_archived_wave_in_neither_table_fails_both_checks(monkeypatch):
     assert ft.coverage_problems(archive) == []
     early = {"w7": {"branch": "b", "integrated_head": "7" * 40}}
     assert ft.coverage_problems(early) == []                 # before the first stored run
+
+
+def test_the_wave18_exact_head_red_run_is_stored_and_disclosed_as_failure_evidence():
+    pin = ft.RED_FINAL_HEADS["w18"]
+    assert pin["final_head"] == "911a404e1a251889a5eb555436d31235933eef99"
+    assert pin["run_id"] == 47623270817
+    assert ft.disclosure_problems("w18") == []
+    e = ft.evidence("w18")
+    assert e["verdict"] == "final_head_run_red_stored"
+    assert e["run_conclusion"] == "failure" and e["tests_verdict"] == "red"
+    assert set(e["failing_tests"]) == {
+        "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources",
+        "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+        "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+        "tests.test_paper_preflight::test_committed_report_carries_the_static_checks_as_they_come_out_now",
+        "tests.test_paper_preflight::test_static_preflight_has_no_failure",
+    }
+    assert all(t["receipt_stored"] for t in e["tiers"])

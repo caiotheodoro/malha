@@ -1,0 +1,500 @@
+{
+ "decision": "D258",
+ "depends_on_head": false,
+ "non_claims": [
+  "no wave-17 ledger row was appended, rewritten or deleted by this lane",
+  "no receipt was run or replaced by this lane",
+  "no closing record, outcome or release closure exists because of this lane",
+  "the wave-18 failed artifacts are failure evidence and counted validation receipts for nothing",
+  "a green integration branch would not itself close wave 17",
+  "the rehearsal exercises ordering controls in a model; the real gates remain the executors"
+ ],
+ "ordering": [
+  {
+   "action": "Pin the wave-18 integrated branch, exact head and hosted run in results/ci/final_head_tests.py and results/ci/run_attempts.py.",
+   "id": "pin_the_wave18_red_exact_head",
+   "n": 1,
+   "phase": "red ledger",
+   "refusals": [
+    "a pin alone stores no evidence and counts no validation"
+   ],
+   "status": "executed_in_this_lane",
+   "validation": "the pins are compared with the stored API observation and receipts",
+   "writes": [
+    "results/ci/final_head_tests.py",
+    "results/ci/run_attempts.py"
+   ]
+  },
+  {
+   "action": "Run `make final-head-tests FINAL_HEAD_WAVE=w18`; store the observation and uploaded receipts byte for byte under results/ci/final_head_tests/w18/.",
+   "id": "store_the_wave18_red_final_head_once",
+   "n": 2,
+   "phase": "red ledger",
+   "refusals": [
+    "an existing observation is never replaced",
+    "a red uploaded receipt is failure evidence, never a counted validation receipt"
+   ],
+   "status": "executed_in_this_lane",
+   "validation": "make final-head-tests-check",
+   "writes": [
+    "results/ci/final_head_tests/w18/"
+   ]
+  },
+  {
+   "action": "Run `make run-attempts RUN_ATTEMPTS_WAVE=w18`; store every attempt, job, annotation, artifact and receipt under results/ci/run_attempts/w18/.",
+   "id": "store_every_wave18_attempt_once",
+   "n": 3,
+   "phase": "red ledger",
+   "refusals": [
+    "an attempt left out refuses the store",
+    "an attempt that did not conclude success counts as no validation run"
+   ],
+   "status": "executed_in_this_lane",
+   "validation": "make run-attempts-check",
+   "writes": [
+    "results/ci/run_attempts/w18/"
+   ]
+  },
+  {
+   "action": "Merge the generated-artifact repair lanes and commit every source repair before opening the wave-17 endgame walk. A receipt, ledger or layer edit is not a source repair.",
+   "id": "finish_source_repairs_before_closure",
+   "n": 4,
+   "phase": "repair integration",
+   "refusals": [
+    "editing a receipt or ledger to make red evidence look green refuses the walk"
+   ],
+   "status": "integration_executes",
+   "validation": "frozen-gate, append-only-gate, privacy-gate and the focused repair tests named by the lanes",
+   "writes": [
+    "source paths and decision entries"
+   ]
+  },
+  {
+   "action": "At the source commit, rebuild the provenance statement/macros, compile and replace both paper PDFs, run `make arxiv-package`, then rebuild the owner decision dossier. Commit this source phase before any release layer; do not change provenance_macros.tex after it.",
+   "id": "rebuild_source_phase_artifacts_first",
+   "n": 5,
+   "phase": "repair integration",
+   "refusals": [
+    "a later provenance-only edit reopens the source phase",
+    "the arXiv manifest may not pin bytes the source no longer has",
+    "if owner-dossier semantic fields move, that is a source change and the cascade restarts; volatile artifacts are never byte-pinned to hide it"
+   ],
+   "status": "integration_executes",
+   "validation": "uv run python scripts/provenance_consistency.py check, `make arxiv-check` and `make owner-decision-dossier-check`",
+   "writes": [
+    "results/provenance/tag_statement.json",
+    "paper/tables/provenance_macros.tex",
+    "paper/tables/provenance_tags.tex",
+    "paper/malha.pdf",
+    "paper/malha_v22_draft.pdf",
+    "paper/arxiv/MANIFEST.json",
+    "results/owner_decision_execution_dossier/",
+    "docs/OWNER_DECISION_EXECUTION_DOSSIER.md"
+   ]
+  },
+  {
+   "action": "Walk the release layers in order, one commit per layer: `make release-refresh` and commit release/; `make paper-preflight` and commit its two outputs; `make hf-cross-gzip` and commit its outputs; `make hf-offline-proof` and commit its two outputs.",
+   "id": "rebuild_release_layers_in_dependency_order",
+   "n": 6,
+   "phase": "repair integration",
+   "refusals": [
+    "redoing an earlier layer reopens later layers",
+    "a stale builder byte-pin is repaired by rerunning the proof, never by editing the receipt"
+   ],
+   "status": "integration_executes",
+   "validation": "`make hf-offline-proof-check`, `make arxiv-check`, `make paper-preflight-check`, and focused pytest on the arXiv, HF-proof and paper-preflight test files",
+   "writes": [
+    "release/",
+    "paper/arxiv/PREFLIGHT.json",
+    "docs/PAPER_PREFLIGHT.md",
+    "results/release/hf_cross_gzip.json",
+    "docs/HF_CROSS_GZIP.md",
+    "results/release/hf_offline_proof.json",
+    "docs/HF_OFFLINE_PROOF.md"
+   ]
+  },
+  {
+   "action": "Only after the focused artifact checks pass, push the integration branch once and observe its exact-head hosted run. If it is red, store and disclose that red run and stop; do not treat the branch as closure evidence. The red run of `hillclimb/w18-integrated-malha` remains visible either way.",
+   "id": "push_and_observe_the_integration_branch",
+   "n": 7,
+   "phase": "repair integration",
+   "refusals": [
+    "a pending or red hosted observation is not a green row",
+    "a green integration branch is not the wave-17 closure fixed point"
+   ],
+   "status": "integration_executes",
+   "validation": "make final-head-tests-observe on the exact integration HEAD",
+   "writes": [
+    "files in the git directory only"
+   ]
+  },
+  {
+   "action": "Check out `hillclimb/w17-integrated-malha` exactly, reconcile the repaired integration head without force or rewriting, clean the tree and stashes, and inspect the ledger. Do not push this reconciliation outside the fixed-point push blocks.",
+   "id": "reconcile_the_repair_into_the_exact_w17_branch",
+   "n": 8,
+   "phase": "wave-17 reconciliation",
+   "refusals": [
+    "never force-push the wave branch",
+    "a diverged origin is reconciled explicitly, never overwritten"
+   ],
+   "status": "integration_executes",
+   "validation": "git status is empty; the wave-17 ledger is append-only; both red evidence stores remain present",
+   "writes": []
+  },
+  {
+   "action": "Run `make closure-fixedpoint-run CLOSURE_WAVE=w17 CLOSURE_SESSION=<session>` without CLOSURE_FLAGS=--push. Let it open the next walk and rebuild the release layers inside that walk.",
+   "id": "open_the_w17_walk_without_push_permission",
+   "n": 9,
+   "phase": "wave-17 closure",
+   "refusals": [
+    "a failed layer command is a step_failed row and the walk is not continued"
+   ],
+   "status": "integration_executes",
+   "validation": "the fixed point blocks at `pushed` or fails with evidence preserved",
+   "writes": [
+    "release/",
+    "paper/arxiv/",
+    "results/release/",
+    "docs/HF_CROSS_GZIP.md",
+    "docs/HF_OFFLINE_PROOF.md",
+    "results/ci/walks/w17.jsonl"
+   ]
+  },
+  {
+   "action": "When and only when the fixed point blocks at `pushed`, push HEAD once to refs/heads/hillclimb/w17-integrated-malha; rerun without --push. When and only when it blocks at `entry_pushed`, push the derived pushed-head-entry commit once and rerun.",
+   "id": "push_only_at_the_two_fixedpoint_blocks",
+   "n": 10,
+   "phase": "wave-17 closure",
+   "refusals": [
+    "no tail is pushed in either contents or entry push",
+    "a duplicate, foreign or manually typed pushed-head entry refuses"
+   ],
+   "status": "integration_executes",
+   "validation": "the fixed point itself derives the block and the entry",
+   "writes": []
+  },
+  {
+   "action": "Let the fixed point replace the local and hosted receipts only after the entry push, render the closing record, append receipts_closed, render the outcome and commit those pieces atomically; then run release-close and commit its record.",
+   "id": "replace_receipts_and_close_atomically",
+   "n": 11,
+   "phase": "wave-17 closure",
+   "refusals": [
+    "archived wave-16 slot bytes are never wave-17 evidence",
+    "a red hosted run is failure evidence, not a receipt",
+    "release-close before the atomic receipt commit refuses"
+   ],
+   "status": "integration_executes",
+   "validation": "make release-order and the fixed-point ledger rules",
+   "writes": [
+    "results/ci/"
+   ]
+  },
+  {
+   "action": "When tail_pushed is the only open step, run `make final-head-tests-run` once on the exact clean candidate HEAD, export with `make final-head-export OUT=<file>` and carry out with `make final-head-carry-out BUNDLE=<file>`. Push the tail once only if that row is green.",
+   "id": "validate_export_and_only_then_push_the_tail",
+   "n": 12,
+   "phase": "wave-17 closure",
+   "refusals": [
+    "a dirty tree, absent row, red row or unexported row bars the tail push"
+   ],
+   "status": "integration_executes",
+   "validation": "the exported row is green and names the exact candidate HEAD",
+   "writes": [
+    "files in the git directory only"
+   ]
+  },
+  {
+   "action": "After hosted CI at the pushed final head completes, run `make final-head-tests-observe`; only a green exact-head hosted observation may be followed by `make closure-verify CLOSURE_WAVE=w17` and `make closure-fixedpoint-check CLOSURE_WAVE=w17`.",
+   "id": "observe_hosted_exact_head_then_verify",
+   "n": 13,
+   "phase": "wave-17 closure",
+   "refusals": [
+    "a pending, foreign or red hosted exact-head row bars verification",
+    "the wave-18 red ledger is preserved, not overwritten or hidden"
+   ],
+   "status": "integration_executes",
+   "validation": "closure-verify and closure-fixedpoint-check both exit 0",
+   "writes": [
+    "files in the git directory only"
+   ]
+  }
+ ],
+ "problems": [],
+ "rehearsal": {
+  "all_as_expected": true,
+  "control_coverage": {
+   "exercised": [
+    "exact_head_green_before_tail_push",
+    "exact_head_row_exported_before_tail_push",
+    "hosted_exact_head_green_before_verification",
+    "integration_branch_is_not_closure",
+    "integration_push_after_focused_checks",
+    "red_artifacts_not_validation",
+    "red_evidence_append_only",
+    "source_package_before_release_layers",
+    "w17_push_only_at_fixedpoint_blocks"
+   ],
+   "missing": [],
+   "required": [
+    "exact_head_green_before_tail_push",
+    "exact_head_row_exported_before_tail_push",
+    "hosted_exact_head_green_before_verification",
+    "integration_branch_is_not_closure",
+    "integration_push_after_focused_checks",
+    "red_artifacts_not_validation",
+    "red_evidence_append_only",
+    "source_package_before_release_layers",
+    "w17_push_only_at_fixedpoint_blocks"
+   ]
+  },
+  "kind": "state-machine ordering rehearsal only; no validation run, no receipt, no network",
+  "negative_controls": [
+   {
+    "action": "hide_w18_red_run",
+    "as_expected": true,
+    "control": "red_evidence_append_only",
+    "expected_control": "red_evidence_append_only",
+    "id": "the_wave18_red_run_is_not_hidden",
+    "prefix_actions": 1,
+    "problem": "stored red evidence is append-only",
+    "refused": true
+   },
+   {
+    "action": "count_w18_artifacts_as_validation",
+    "as_expected": true,
+    "control": "red_artifacts_not_validation",
+    "expected_control": "red_artifacts_not_validation",
+    "id": "failed_wave18_artifacts_are_not_validation",
+    "prefix_actions": 3,
+    "problem": "failed-job artifacts are not validation receipts",
+    "refused": true
+   },
+   {
+    "action": "rebuild_release_layers",
+    "as_expected": true,
+    "control": "source_package_before_release_layers",
+    "expected_control": "source_package_before_release_layers",
+    "id": "release_layers_do_not_precede_the_source_package",
+    "prefix_actions": 2,
+    "problem": "release layers may not precede the source package",
+    "refused": true
+   },
+   {
+    "action": "push_integration_branch",
+    "as_expected": true,
+    "control": "integration_push_after_focused_checks",
+    "expected_control": "integration_push_after_focused_checks",
+    "id": "the_integration_branch_is_not_pushed_before_artifact_checks",
+    "prefix_actions": 4,
+    "problem": "the integration branch is not pushed before its checks",
+    "refused": true
+   },
+   {
+    "action": "treat_integration_green_as_w17_closure",
+    "as_expected": true,
+    "control": "integration_branch_is_not_closure",
+    "expected_control": "integration_branch_is_not_closure",
+    "id": "a_green_integration_branch_is_not_the_w17_close",
+    "prefix_actions": 7,
+    "problem": "the integration branch is not the exact wave branch",
+    "refused": true
+   },
+   {
+    "action": "push_contents_at_block",
+    "as_expected": true,
+    "control": "w17_push_only_at_fixedpoint_blocks",
+    "expected_control": "w17_push_only_at_fixedpoint_blocks",
+    "id": "w17_is_not_pushed_before_the_contents_block",
+    "prefix_actions": 8,
+    "problem": "no `pushed` block is open",
+    "refused": true
+   },
+   {
+    "action": "push_tail",
+    "as_expected": true,
+    "control": "exact_head_green_before_tail_push",
+    "expected_control": "exact_head_green_before_tail_push",
+    "id": "the_tail_is_not_pushed_before_exact_head_validation",
+    "prefix_actions": 13,
+    "problem": "the last exact-head row is absent or red",
+    "refused": true
+   },
+   {
+    "action": "push_tail",
+    "as_expected": true,
+    "control": "exact_head_green_before_tail_push",
+    "expected_control": "exact_head_green_before_tail_push",
+    "id": "a_red_exact_head_row_bars_the_tail_push",
+    "prefix_actions": 15,
+    "problem": "the last exact-head row is absent or red",
+    "refused": true
+   },
+   {
+    "action": "push_tail",
+    "as_expected": true,
+    "control": "exact_head_row_exported_before_tail_push",
+    "expected_control": "exact_head_row_exported_before_tail_push",
+    "id": "an_unexported_exact_head_row_bars_the_tail_push",
+    "prefix_actions": 14,
+    "problem": "the exact-head row is not exported",
+    "refused": true
+   },
+   {
+    "action": "verify_closure",
+    "as_expected": true,
+    "control": "hosted_exact_head_green_before_verification",
+    "expected_control": "hosted_exact_head_green_before_verification",
+    "id": "a_red_hosted_exact_head_observation_bars_verification",
+    "prefix_actions": 17,
+    "problem": "the hosted exact-head observation is absent or red",
+    "refused": true
+   }
+  ],
+  "valid_sequence": {
+   "actions": [
+    "store_w18_red_evidence",
+    "finish_source_repairs",
+    "build_source_package",
+    "rebuild_release_layers",
+    "run_focused_artifact_checks",
+    "push_integration_branch",
+    "observe_integration_hosted",
+    "reconcile_w17_exact_branch",
+    "open_walk_and_rebuild",
+    "push_contents_at_block",
+    "derive_entry_and_block",
+    "push_entry_at_block",
+    "close_receipts_atomically",
+    "run_exact_head",
+    "export_exact_head_row",
+    "push_tail",
+    "observe_hosted_exact_head",
+    "verify_closure"
+   ],
+   "all_as_expected": true,
+   "final_state": {
+    "contents_block": true,
+    "contents_pushed": true,
+    "entry_block": true,
+    "entry_pushed": true,
+    "exact_head_exported": true,
+    "exact_head_row": "green",
+    "hosted_exact_head": "green",
+    "integration_checked": true,
+    "integration_hosted": "green",
+    "integration_pushed": true,
+    "red_ledger": true,
+    "release_layers": true,
+    "source_final": true,
+    "source_package": true,
+    "tail_pushed": true,
+    "tail_ready": true,
+    "verified": true,
+    "w17_ready": true
+   }
+  }
+ },
+ "schema": "malha-w18-repair-endgame/1",
+ "wave17_red_open_state": {
+  "branch": "hillclimb/w17-integrated-malha",
+  "closing_outcome_present": false,
+  "closing_record_present": false,
+  "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+  "ledger": {
+   "entry_content_tree_sha256": "d1895534fabd97bb899c66a744431c792ac2f4caddde3945f0335142840c6e13",
+   "last_event": "pushed_head_entry",
+   "path": "results/ci/walks/w17.jsonl",
+   "pushed_head_entry": "e44338c7d63ab3253dd8aafa3130e16eafca61b7",
+   "rows": 6,
+   "walk": 2
+  },
+  "red_hosted_run": {
+   "commit": "f1caac4fde598019c4f8f1ccfe5b17b289c3f495",
+   "pin_is_typed_until_fetched": true,
+   "run_id": 47609288235,
+   "stored_at_the_red_open_head": false,
+   "stored_observation": "results/ci/run_attempts/w17/attempts_observation.json"
+  },
+  "release_closure_stale": true
+ },
+ "wave18_red_evidence": {
+  "files": {
+   "results/ci/final_head_tests/w18/FINAL_HEAD_TESTS.json": {
+    "present": true,
+    "sha256": "662d4836170743b0f3eb2240a4724bd252008c58fe12b016e2fa6d9528a3e55d"
+   },
+   "results/ci/final_head_tests/w18/final_push_observation.json": {
+    "present": true,
+    "sha256": "4f3aeab47b3554c6246fc49fc1b0e5f62681d2b4f8e929dd94ffc2e598dd8a0b"
+   },
+   "results/ci/run_attempts/w18/RUN_ATTEMPTS.json": {
+    "present": true,
+    "sha256": "5ec6f1782c69bc6fc32efb96c006a64d7eb6ef0f96d210381a7ca1cafa1d72b3"
+   },
+   "results/ci/run_attempts/w18/attempts_observation.json": {
+    "present": true,
+    "sha256": "a10e27bd02a1e5db64e2f197600621f15b00da446c8bb4ede5108e9051543cbf"
+   }
+  },
+  "final_head_evidence": {
+   "failing_tests": [
+    "tests.test_arxiv_package::test_committed_manifest_matches_the_paper_sources",
+    "tests.test_hf_offline_proof::test_check_refuses_a_forged_receipt_stale_builders_and_a_dropped_residual",
+    "tests.test_hf_offline_proof::test_committed_receipt_holds_and_its_rows_are_the_ones_this_checkout_gives",
+    "tests.test_paper_preflight::test_committed_report_carries_the_static_checks_as_they_come_out_now",
+    "tests.test_paper_preflight::test_static_preflight_has_no_failure"
+   ],
+   "path": "results/ci/final_head_tests/w18/",
+   "run_conclusion": "failure",
+   "tests_verdict": "red",
+   "tiers": [
+    {
+     "receipt_stored": true,
+     "steps_not_passed": [
+      "test"
+     ],
+     "tests_collected": 2822,
+     "tests_errored": 0,
+     "tests_failed": 5,
+     "tests_passed": 2815,
+     "tests_skipped": 2,
+     "tier": "extended"
+    },
+    {
+     "receipt_stored": true,
+     "steps_not_passed": [
+      "test",
+      "arxiv_check",
+      "paper_preflight_check"
+     ],
+     "tests_collected": 2822,
+     "tests_errored": 0,
+     "tests_failed": 5,
+     "tests_passed": 2817,
+     "tests_skipped": 0,
+     "tier": "full"
+    }
+   ],
+   "verdict": "final_head_run_red_stored"
+  },
+  "pin": {
+   "branch": "hillclimb/w18-integrated-malha",
+   "final_head": "911a404e1a251889a5eb555436d31235933eef99",
+   "run_id": 47623270817
+  },
+  "problems": [],
+  "run_attempts": {
+   "attempts_stored": 1,
+   "counted_as_validation_runs": [],
+   "not_counted": [
+    {
+     "attempt": 1,
+     "conclusion": "failure"
+    }
+   ],
+   "path": "results/ci/run_attempts/w18/",
+   "verdict": "not_success"
+  }
+ },
+ "what": "the integration-safe order from the red wave-18 exact head through repair, red ledgering, wave-17 reconciliation, exact-head validation/export, push blocks, hosted observation and closure verification; not a close and not validation evidence"
+}
